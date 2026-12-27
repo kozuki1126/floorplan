@@ -1,0 +1,951 @@
+{
+  "scope": "independent Pillow RGBA comparison historical public direct GLB vs offline Skia actual; not browser equivalence or render/package admission",
+  "rawHashes": [
+    "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+    "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+  ],
+  "jsonFieldExact": {
+    "accessors": true,
+    "asset": true,
+    "bufferViews": false,
+    "buffers": false,
+    "extensionsUsed": true,
+    "images": true,
+    "materials": true,
+    "meshes": true,
+    "nodes": true,
+    "samplers": true,
+    "scene": true,
+    "scenes": true,
+    "textures": true
+  },
+  "nonimageBufferViews": 3922,
+  "nonimageBufferViewsExact": 3922,
+  "imageLogicalCount": 341,
+  "encodedImageExactCount": 0,
+  "decodedImageExactCount": 337,
+  "imageGroups": [
+    {
+      "indices": [
+        0
+      ],
+      "oldRawSha": "54ec21a56c87da91b8ba93c8807ad8bc5bf7c8a65ce874a84007457246920b7d",
+      "offlineRawSha": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372",
+      "size": [
+        512,
+        512
+      ],
+      "decodedExact": false,
+      "oldRgbaSha": "5103b8be9a0ab1c512d695c9a9eb978631a313ddefc27becfe43bea97c6bd6b6",
+      "offlineRgbaSha": "e4ef7d680189b90b2cbe56516e18e36379d73990fe6fda4f7e1035a91a8795c5",
+      "differentPixels": 77369,
+      "maxChannelDelta": 4,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": [
+        {
+          "material": {
+            "index": 0,
+            "name": null
+          },
+          "role": "pbrMetallicRoughness.metallicRoughnessTexture",
+          "texture": 0
+        }
+      ]
+    },
+    {
+      "indices": [
+        1
+      ],
+      "oldRawSha": "f9f1bf366f7835199e1a43c2b330b501c6b4255bb50d63213b155b64a3e4f8d4",
+      "offlineRawSha": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f",
+      "size": [
+        512,
+        512
+      ],
+      "decodedExact": false,
+      "oldRgbaSha": "acfecf853e0a243f8666ce1d1d1b2c9009c309ce4c72c0267fafd30e96700376",
+      "offlineRgbaSha": "8201985a44ffcdf13b56e362329d7c282092ccfe62c4f12fe177a2953c4f329d",
+      "differentPixels": 164842,
+      "maxChannelDelta": 6,
+      "channelRanges": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": [
+        {
+          "material": {
+            "index": 0,
+            "name": null
+          },
+          "role": "pbrMetallicRoughness.baseColorTexture",
+          "texture": 1
+        }
+      ]
+    },
+    {
+      "indices": [
+        2
+      ],
+      "oldRawSha": "521bd267dd5d06750e2ff62e07ac83954b542a359269cdaa2250c4e89a38ac35",
+      "offlineRawSha": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f",
+      "size": [
+        512,
+        512
+      ],
+      "decodedExact": false,
+      "oldRgbaSha": "342ff071cd14b926acdbd6089fbd4281b39098eedad6a2def66b72658a8de7ee",
+      "offlineRgbaSha": "b27b15fd10883b8cf2447f39f0a6388cad3ff0a70376d2641141edf30a0a8a14",
+      "differentPixels": 147872,
+      "maxChannelDelta": 7,
+      "channelRanges": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": [
+        {
+          "material": {
+            "index": 0,
+            "name": null
+          },
+          "role": "normalTexture",
+          "texture": 2
+        }
+      ]
+    },
+    {
+      "indices": [
+        3,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78,
+        80,
+        82,
+        84,
+        86,
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118,
+        120,
+        122,
+        124,
+        126,
+        128,
+        130,
+        132,
+        134,
+        136,
+        138,
+        140,
+        142,
+        144,
+        146,
+        148,
+        150,
+        152,
+        154,
+        156,
+        158,
+        160,
+        162,
+        164,
+        166,
+        168,
+        170,
+        172,
+        174,
+        176,
+        178,
+        180,
+        182,
+        184,
+        186,
+        188,
+        190,
+        192,
+        194,
+        196,
+        198,
+        200,
+        202,
+        204,
+        206,
+        208,
+        210,
+        212,
+        214,
+        216,
+        218,
+        220,
+        222,
+        224,
+        226,
+        228,
+        230,
+        232,
+        234,
+        236,
+        238,
+        240,
+        242,
+        244,
+        246,
+        248,
+        250,
+        252,
+        254,
+        256,
+        258,
+        260,
+        262,
+        264,
+        266,
+        268,
+        270,
+        272,
+        274,
+        276,
+        278,
+        280,
+        282,
+        284,
+        286,
+        288,
+        290,
+        292,
+        294,
+        296,
+        298,
+        300,
+        302,
+        304,
+        306,
+        308,
+        310,
+        312,
+        314,
+        327,
+        333,
+        335,
+        337,
+        339
+      ],
+      "oldRawSha": "938fad1a708521a261a321b9070e1c24cd7154df2845c0210a9919d5b0ef57df",
+      "offlineRawSha": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "b734b6810c7149e7e1e1451407c6d73cd9c31e32bbef0e0a6bf8a090312db7f9",
+      "offlineRgbaSha": "b734b6810c7149e7e1e1451407c6d73cd9c31e32bbef0e0a6bf8a090312db7f9",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        4
+      ],
+      "oldRawSha": "4365ab0978e50d741c4fe1f4ddc9edf64d999e0c44820ea5db084a46146e8c52",
+      "offlineRawSha": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "839a3bb6868e6fb5bfad5234c57d3682d437eb6460dc6b6156227325e9019c39",
+      "offlineRgbaSha": "839a3bb6868e6fb5bfad5234c57d3682d437eb6460dc6b6156227325e9019c39",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101,
+        103,
+        105,
+        107,
+        109,
+        111,
+        113,
+        115,
+        117,
+        119,
+        121,
+        123,
+        125,
+        127,
+        129,
+        131,
+        133,
+        135,
+        137,
+        139,
+        141,
+        143,
+        145,
+        147,
+        149,
+        151,
+        153,
+        155,
+        157,
+        159,
+        161,
+        163,
+        165,
+        167,
+        169,
+        171,
+        173,
+        175,
+        177,
+        179,
+        181,
+        183,
+        185,
+        187,
+        189,
+        191,
+        193,
+        195,
+        197,
+        199,
+        201,
+        203,
+        205,
+        207,
+        209,
+        211,
+        213,
+        215,
+        217,
+        219,
+        221,
+        223,
+        225,
+        227,
+        229,
+        231,
+        233,
+        235,
+        237,
+        239,
+        241,
+        243,
+        245,
+        247,
+        249,
+        251,
+        253,
+        255,
+        257,
+        259,
+        261,
+        263,
+        265,
+        267,
+        269,
+        271,
+        273,
+        275,
+        277,
+        279,
+        281,
+        283,
+        285,
+        287,
+        289,
+        291,
+        293,
+        295,
+        297,
+        299,
+        301,
+        303,
+        305,
+        307,
+        309,
+        311,
+        313,
+        315,
+        328,
+        334,
+        336,
+        338,
+        340
+      ],
+      "oldRawSha": "4b3a16aa3ec5093192b2db22984b7c81174a2c9c4980304f0ead2eb52c8e5082",
+      "offlineRawSha": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "7ccce9e4299963d8fc34ce00ac07362fac1337565ba659fdd85d2ef2d3e1deff",
+      "offlineRgbaSha": "7ccce9e4299963d8fc34ce00ac07362fac1337565ba659fdd85d2ef2d3e1deff",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        316
+      ],
+      "oldRawSha": "8ac835a5962b40fe38036639ea7575ffc2a6d4cef819650c32dcace34a290b4d",
+      "offlineRawSha": "1952ecc4164c158ba0b03a0921705ae31ff1079d7de8d70695b989ed0795b905",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": false,
+      "oldRgbaSha": "95caeba26c593de1df2aaf1bacf7dbe440fe0ce80a63f3840e00c77626f31fb5",
+      "offlineRgbaSha": "2f22690de9b9410fa7a9f050e4f004451c7b13d769f9bc09845f2f57115df110",
+      "differentPixels": 28,
+      "maxChannelDelta": 1,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": [
+        {
+          "material": {
+            "index": 172,
+            "name": "FacadeMaterial_facade-pbr-v1_timber_accent"
+          },
+          "role": "pbrMetallicRoughness.metallicRoughnessTexture",
+          "texture": 316
+        }
+      ]
+    },
+    {
+      "indices": [
+        317
+      ],
+      "oldRawSha": "28932bf1732aaa7e8de8a05a8f7bfef040fa590ee71f16426e66377edea38d11",
+      "offlineRawSha": "ae8878ada951468e7f4025223f4910cd5a2bf232bd6e0442e50d24c482fbca77",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "368abb158bdce4d885db84b495147171d5857df5f82263ab202122cbad9b2738",
+      "offlineRgbaSha": "368abb158bdce4d885db84b495147171d5857df5f82263ab202122cbad9b2738",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        318,
+        323,
+        329
+      ],
+      "oldRawSha": "04af16fc6e94f879c288151722b03de98ed549f20a0ed1a3ad8b641bbdcb6581",
+      "offlineRawSha": "50b3f9590039fbbf570db0c2c4d176edbdab30f924d11a495da5516696191c74",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "e20d84f17ce1da8cf9b33a2dd1f7b0c2c27b4b8f7d2bc8fa37c1d3194746abd6",
+      "offlineRgbaSha": "e20d84f17ce1da8cf9b33a2dd1f7b0c2c27b4b8f7d2bc8fa37c1d3194746abd6",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        319
+      ],
+      "oldRawSha": "7e209b10fdce23649d2c98a2fe799d8e00a67a7ff6613f7aadbff3a57349fdfe",
+      "offlineRawSha": "6368443be6bd9f186df7f25fde6697671806f1240d91e4a671a17b3ae6700da2",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "dcd27f762d0b85411988387a49def8beff193bafdbcaed2e4e4a57f999de5fc8",
+      "offlineRgbaSha": "dcd27f762d0b85411988387a49def8beff193bafdbcaed2e4e4a57f999de5fc8",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        320
+      ],
+      "oldRawSha": "51981c518b82ed7a0a7fd9c0922fffc26274570131cbbcab115a5a0d7b4b4893",
+      "offlineRawSha": "4200bf3b5931b156fb6068bb3aa253b550d9a4709bec26d6d935f2cb6f8c94f5",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "653eb641d33c2bd7baaa061e0bc1c87fce88115e1e876f5ccd1b766979729a6c",
+      "offlineRgbaSha": "653eb641d33c2bd7baaa061e0bc1c87fce88115e1e876f5ccd1b766979729a6c",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        321,
+        332
+      ],
+      "oldRawSha": "ee438708d74b3641882722dd3efe5504ca4ff2c03b0407a8c2b1d3a49eb3d0fc",
+      "offlineRawSha": "87ee3ade7a2631514c8b7ff6512c1b7c8dc3b4fbfa07810f0c376445db3db03b",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "f6abe6f8aef50af168e49609e7e2678853ac540b7a297ec3bb9d73f3adc3fe32",
+      "offlineRgbaSha": "f6abe6f8aef50af168e49609e7e2678853ac540b7a297ec3bb9d73f3adc3fe32",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        322
+      ],
+      "oldRawSha": "8531d5c1f4ddc718ee8636f88a251782d9a5aa402f25504af502d6f447e793ed",
+      "offlineRawSha": "3cfc3d629102556aaa0725a1bac40c76e261bbc63f1820a2042bbcfc0e5fa07c",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "290956ced98560928ecc9fdcb6943fb327bd0716e5677bf1d0a96212cb02b8a6",
+      "offlineRgbaSha": "290956ced98560928ecc9fdcb6943fb327bd0716e5677bf1d0a96212cb02b8a6",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        324,
+        330
+      ],
+      "oldRawSha": "f68f50938f84e224b4590429032ad69e6bde43a008533998a6d9ee4a9de82356",
+      "offlineRawSha": "8e702e395821a5bc5794b6a63f1471f7a5d24ebae3e00076bd4b63d907b6f6f9",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "8b5cefe598b37207d0a66f128a4afc7b19b1b35171b9202476e9ff360e3b4877",
+      "offlineRgbaSha": "8b5cefe598b37207d0a66f128a4afc7b19b1b35171b9202476e9ff360e3b4877",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        325
+      ],
+      "oldRawSha": "ade45ae66544b89fc642f38c717fe2b6abc8a88b4119f580d5cd69d2c269c368",
+      "offlineRawSha": "88e6300ae4d4247c27894091880551e0888753b13a26fce216f8eb1a986d2098",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "22468b48de611c4d5532f6bcfe00db08100cbdcf3eb6ad7a7351db89c277ce4f",
+      "offlineRgbaSha": "22468b48de611c4d5532f6bcfe00db08100cbdcf3eb6ad7a7351db89c277ce4f",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    },
+    {
+      "indices": [
+        326,
+        331
+      ],
+      "oldRawSha": "70f7f37f49a43809a1c5e286195050b659db2ebd817dcc2829bba9d21edba74b",
+      "offlineRawSha": "bc68bdc44559ce6c6e699ff2b77c0238400b019c2ccbe8ecd429aa13a61ac02c",
+      "size": [
+        256,
+        256
+      ],
+      "decodedExact": true,
+      "oldRgbaSha": "c2abc2d28382b94666903572e99bd48ab44b63f36922176642939b63a07d42db",
+      "offlineRgbaSha": "c2abc2d28382b94666903572e99bd48ab44b63f36922176642939b63a07d42db",
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "channelRanges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "roles": []
+    }
+  ],
+  "terminal": "OFFLINE_GLTF_GEOMETRY_EXACT_TEXTURE_BACKEND_DIFFERENCES_NO_APP_EQUIVALENCE"
+}

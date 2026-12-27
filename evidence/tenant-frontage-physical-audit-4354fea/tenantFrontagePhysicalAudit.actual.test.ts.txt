@@ -1,0 +1,41 @@
+import {it,expect,beforeAll} from 'vitest';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {buildTenantFrontageElevationDxf} from './tenantFrontageElevationDxf';
+import {verifyTenantPdfFontPack,type VerifiedTenantPdfFontPack} from './tenantFrontagePdfFontPack';
+import {TENANT_PDF_FONT_PACK_PATH} from './tenantFrontagePdfFontCoverage';
+import type {Level,TenantContextV1,TenantFrontageLayoutV1} from '../types';
+import {buildTenantFrontageNativePdf} from './tenantFrontageElevationPdf';
+import type {TenantElevationDownloadInput} from './tenantFrontageElevationDownload';
+const level:Level={id:'ground',name:'1階',height:3.5,elevation:1.2345,locked:false};
+const source={state:'reference',label:'合成参考資料（承認なし）',documentRef:'図面 A & B',recordedOn:'2026-12-25'} as const;
+const context=(w=8):TenantContextV1=>{
+ const vertices=[{id:'a',x:0,y:0},{id:'b',x:w,y:0},{id:'c',x:w,y:12},{id:'d',x:0,y:12}];
+ return {id:'qa-tenant',mode:'commercial-tenant',schemaVersion:1,coordinateUnit:'m',levelId:level.id,facilityName:'合成施設',unitName:'参考区画',evidence:source,vertices,edges:vertices.map((v,i)=>({id:'edge-'+i,startVertexId:v.id,endVertexId:vertices[(i+1)%4].id,role:i===2?'mall-front':'unknown',owner:'tenant',evidence:source})),primaryFrontEdgeId:'edge-2',commonAreas:[],fixedReferences:[],heightLimits:[],utilityHandoffs:[]};
+};
+const layout:TenantFrontageLayoutV1={id:'qa-front',tenantId:'qa-tenant',levelId:level.id,edgeId:'edge-2',schemaVersion:1,coordinateUnit:'mm',heightMm:2600,evidence:source,elements:[
+{id:'glass',kind:'panel',panelKind:'glass',evidence:source,rect:{startStationMm:0,endStationMm:2000.1,bottomFlMm:0,topFlMm:2600}},
+{id:'opening',kind:'entrance',evidence:source,rect:{startStationMm:2000.1,endStationMm:3600.1,bottomFlMm:0,topFlMm:2100}},
+{id:'above',kind:'panel',panelKind:'opaque',evidence:source,rect:{startStationMm:2000.1,endStationMm:3600.1,bottomFlMm:2100,topFlMm:2600}},
+{id:'right',kind:'panel',panelKind:'opaque',evidence:source,rect:{startStationMm:3600.1,endStationMm:8000,bottomFlMm:0,topFlMm:2600}},
+{id:'sign',kind:'sign',evidence:source,rect:{startStationMm:2000.1,endStationMm:3600.1,bottomFlMm:2200,topFlMm:2490}},
+{id:'shutter',kind:'security-shutter',entranceId:'opening',pose:'closed-reference',evidence:source,rect:{startStationMm:2000.1,endStationMm:3600.1,bottomFlMm:0,topFlMm:2100}},
+{id:'unknown',kind:'unknown',evidence:{state:'unknown'},rect:null},
+]};
+const input:TenantElevationDownloadInput={context:context(),levels:[level],activeLevelId:'ground',selectedEdgeId:'edge-2',layouts:[layout]};
+let fonts:VerifiedTenantPdfFontPack;
+beforeAll(async()=>{const raw=Uint8Array.from(readFileSync('public/'+TENANT_PDF_FONT_PACK_PATH)).buffer;const result=await verifyTenantPdfFontPack(raw);if(!result.ok)throw Error(result.issue);fonts=result.fonts;});
+
+it('actual native vector PDF and DXF physical coordinate audit fixtures',()=>{
+ const out=process.env.FLOORPLAN_FRONTAGE_PHYSICAL_AUDIT_DIR;
+ if(!out)throw Error('explicit output directory required');
+ mkdirSync(out);
+ for(const [scale,w] of [[20,4],[50,8]] as const){
+  const c=context(w),l:TenantFrontageLayoutV1={...layout,elements:scale===50?layout.elements:layout.elements.filter(e=>e.kind==='panel'||e.kind==='entrance'||e.kind==='unknown').map(e=>e.id==='right'&&e.rect?{...e,rect:{...e.rect,endStationMm:w*1000}}:e)};
+  const request={...input,context:c,layouts:[l]},before=JSON.stringify(request);
+  const p=buildTenantFrontageNativePdf(request,fonts),d=buildTenantFrontageElevationDxf(c,[level],[l],'edge-2');
+  if(!p.ok||!d.ok)throw Error(JSON.stringify([p.ok?'PDF ok':p,d.ok?'DXF ok':d]));
+  expect(p.scale).toBe(scale);expect(p.imageOps).toBe(0);expect(d.omittedUnknownCount).toBe(1);expect(JSON.stringify(request)).toBe(before);
+  const f=(ext:string,value:string|Uint8Array)=>writeFileSync(out+'/s'+scale+ext,value,{flag:'wx'});
+  f('.source.json',before);f('.pdf',new Uint8Array(p.buffer));f('.dxf',d.dxf);
+ }
+});

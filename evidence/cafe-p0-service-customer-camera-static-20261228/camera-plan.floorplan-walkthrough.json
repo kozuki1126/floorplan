@@ -1,0 +1,73 @@
+{
+  "app": "floorplan-walkthrough-plan",
+  "version": 1,
+  "id": "cafe-service-redesign-P0-customer-focus-v1",
+  "title": "朝灯珈琲 注文カウンター顧客視点4秒・独立試験",
+  "coordinateUnit": "mm",
+  "timeUnit": "seconds",
+  "axis": "plan-x-right-y-down-local-fl",
+  "source": {
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d"
+  },
+  "aspect": {
+    "width": 16,
+    "height": 9
+  },
+  "frameRate": 24,
+  "shots": [
+    {
+      "id": "customer-checkout-focus",
+      "title": "注文・会計参考台",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 4,
+      "transition": {
+        "kind": "start"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4950,
+            "yMm": 6000
+          },
+          {
+            "timeSeconds": 4,
+            "xMm": 3550,
+            "yMm": 5400
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 3550,
+              "yMm": 4050,
+              "flMm": 800
+            },
+            {
+              "timeSeconds": 4,
+              "xMm": 3550,
+              "yMm": 4050,
+              "flMm": 800
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

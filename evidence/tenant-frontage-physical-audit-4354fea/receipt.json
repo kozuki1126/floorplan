@@ -1,0 +1,955 @@
+{
+  "scope": "two synthetic conceptual elevation fixtures; digital page coordinates only, no print/installation/JIS certification",
+  "fitz": "1.26.6",
+  "ezdxf": "1.4.5",
+  "cases": [
+    {
+      "scale": 20,
+      "input_output_sha256": {
+        "source.json": "504ea7e2eae02496622ab9d157383d49f748471a58d41ca60350aedb8d763b20",
+        "pdf": "f8431498ea2111d0e2df0d0d26ececbd703084e38b4818142bac1c820b423baf",
+        "dxf": "2318fbfc134304436b2a7544d5f3eb056c8402e3cff871054edb7e240893277a"
+      },
+      "opening_paper_mm": [
+        79.99999415079752,
+        104.99999703301323
+      ],
+      "pdf_source_corner_model_mm": [
+        399.90009053548135,
+        2099.9997490776914,
+        1999.8999735514321,
+        -0.00019158257373419474
+      ]
+    },
+    {
+      "scale": 50,
+      "input_output_sha256": {
+        "source.json": "7f8872eabcb43dd3fb5fdc289cc4912bfe70dee38809237790a1cd15e0b66577",
+        "pdf": "8cfdaf50728b3d15c489b48fca5c5a121308885b8d37173e25db2e24efa5c04b",
+        "dxf": "8f22937d53b853bb90fe4a12c0043afb0beed7fe3d1606e1e65d413679a6d1dd"
+      },
+      "opening_paper_mm": [
+        32.00000627305772,
+        41.999998813205295
+      ],
+      "pdf_source_corner_model_mm": [
+        4399.8999277750645,
+        2100.000000000001,
+        5999.90024142795,
+        5.933973596938813e-05
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "1:20/fixture-source exact declared stations",
+      "actual": [
+        2000.1,
+        3600.1,
+        0,
+        2100
+      ],
+      "expected": [
+        2000.1,
+        3600.1,
+        0,
+        2100
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/source FL0 building",
+      "actual": 1234.5,
+      "expected": 1234.5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/mediabox width mm",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/mediabox height mm",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/cropbox width mm",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/cropbox height mm",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/image count",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/actual Japanese/scale text",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unique entrance rectangle",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/entrance stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/entrance model corner 0",
+      "actual": 399.90009053548135,
+      "expected": 399.9000000000001,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/entrance model corner 1",
+      "actual": 2099.9997490776914,
+      "expected": 2100,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/entrance model corner 2",
+      "actual": 1999.8999735514321,
+      "expected": 1999.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/entrance model corner 3",
+      "actual": -0.00019158257373419474,
+      "expected": 0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/actual model width",
+      "actual": 1599.9998830159504,
+      "expected": 1600,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/actual model height",
+      "actual": 2099.9999406602647,
+      "expected": 2100,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/unique 50mm print witness",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/witness endpoint left mm",
+      "actual": 345.0000010172526,
+      "expected": 345,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/witness endpoint right mm",
+      "actual": 395.00000678168396,
+      "expected": 395,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/witness length mm",
+      "actual": 50.00000576443142,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/witness stroke mm",
+      "actual": 0.200000009768539,
+      "expected": 0.2,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:20/R12",
+      "actual": "AC1009",
+      "expected": "AC1009",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/CAD parser errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/unknown exclusively text",
+      "actual": [
+        "TEXT"
+      ],
+      "expected": [
+        "TEXT"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/4 CAD entrance edges",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF model corner 0",
+      "actual": 399.9,
+      "expected": 399.9000000000001,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:20/PDF/DXF agreement corner 0",
+      "actual": 399.90009053548135,
+      "expected": 399.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF model corner 1",
+      "actual": 2100.0,
+      "expected": 2100,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:20/PDF/DXF agreement corner 1",
+      "actual": 2099.9997490776914,
+      "expected": 2100.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF model corner 2",
+      "actual": 1999.9,
+      "expected": 1999.9,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:20/PDF/DXF agreement corner 2",
+      "actual": 1999.8999735514321,
+      "expected": 1999.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/DXF model corner 3",
+      "actual": 0.0,
+      "expected": 0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:20/PDF/DXF agreement corner 3",
+      "actual": -0.00019158257373419474,
+      "expected": 0.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:20/input and exports unchanged",
+      "actual": {
+        "source.json": "504ea7e2eae02496622ab9d157383d49f748471a58d41ca60350aedb8d763b20",
+        "pdf": "f8431498ea2111d0e2df0d0d26ececbd703084e38b4818142bac1c820b423baf",
+        "dxf": "2318fbfc134304436b2a7544d5f3eb056c8402e3cff871054edb7e240893277a"
+      },
+      "expected": {
+        "source.json": "504ea7e2eae02496622ab9d157383d49f748471a58d41ca60350aedb8d763b20",
+        "pdf": "f8431498ea2111d0e2df0d0d26ececbd703084e38b4818142bac1c820b423baf",
+        "dxf": "2318fbfc134304436b2a7544d5f3eb056c8402e3cff871054edb7e240893277a"
+      },
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/fixture-source exact declared stations",
+      "actual": [
+        2000.1,
+        3600.1,
+        0,
+        2100
+      ],
+      "expected": [
+        2000.1,
+        3600.1,
+        0,
+        2100
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/source FL0 building",
+      "actual": 1234.5,
+      "expected": 1234.5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/mediabox width mm",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/mediabox height mm",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/cropbox width mm",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/cropbox height mm",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/image count",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/actual Japanese/scale text",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unique entrance rectangle",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/entrance stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/entrance model corner 0",
+      "actual": 4399.8999277750645,
+      "expected": 4399.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/entrance model corner 1",
+      "actual": 2100.000000000001,
+      "expected": 2100,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/entrance model corner 2",
+      "actual": 5999.90024142795,
+      "expected": 5999.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/entrance model corner 3",
+      "actual": 5.933973596938813e-05,
+      "expected": 0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/actual model width",
+      "actual": 1600.000313652886,
+      "expected": 1600,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/actual model height",
+      "actual": 2099.9999406602647,
+      "expected": 2100,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/unique 50mm print witness",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/witness endpoint left mm",
+      "actual": 345.0000010172526,
+      "expected": 345,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/witness endpoint right mm",
+      "actual": 395.00000678168396,
+      "expected": 395,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/witness length mm",
+      "actual": 50.00000576443142,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/witness stroke mm",
+      "actual": 0.200000009768539,
+      "expected": 0.2,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "1:50/R12",
+      "actual": "AC1009",
+      "expected": "AC1009",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/CAD parser errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF line role",
+      "actual": "LINE",
+      "expected": "LINE",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unit XDATA",
+      "actual": "M",
+      "expected": "M",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/station XDATA",
+      "actual": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "expected": [
+        "2000.1",
+        "3600.1",
+        "0",
+        "2100"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/FL0 XDATA",
+      "actual": "1234.5",
+      "expected": "1234.5",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/reversed XDATA",
+      "actual": "true",
+      "expected": "true",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/unknown exclusively text",
+      "actual": [
+        "TEXT"
+      ],
+      "expected": [
+        "TEXT"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/4 CAD entrance edges",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF model corner 0",
+      "actual": 4399.9,
+      "expected": 4399.9,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:50/PDF/DXF agreement corner 0",
+      "actual": 4399.8999277750645,
+      "expected": 4399.9,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF model corner 1",
+      "actual": 2100.0,
+      "expected": 2100,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:50/PDF/DXF agreement corner 1",
+      "actual": 2100.000000000001,
+      "expected": 2100.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF model corner 2",
+      "actual": 5999.900000000001,
+      "expected": 5999.9,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:50/PDF/DXF agreement corner 2",
+      "actual": 5999.90024142795,
+      "expected": 5999.900000000001,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/DXF model corner 3",
+      "actual": 0.0,
+      "expected": 0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "1:50/PDF/DXF agreement corner 3",
+      "actual": 5.933973596938813e-05,
+      "expected": 0.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "1:50/input and exports unchanged",
+      "actual": {
+        "source.json": "7f8872eabcb43dd3fb5fdc289cc4912bfe70dee38809237790a1cd15e0b66577",
+        "pdf": "8cfdaf50728b3d15c489b48fca5c5a121308885b8d37173e25db2e24efa5c04b",
+        "dxf": "8f22937d53b853bb90fe4a12c0043afb0beed7fe3d1606e1e65d413679a6d1dd"
+      },
+      "expected": {
+        "source.json": "7f8872eabcb43dd3fb5fdc289cc4912bfe70dee38809237790a1cd15e0b66577",
+        "pdf": "8cfdaf50728b3d15c489b48fca5c5a121308885b8d37173e25db2e24efa5c04b",
+        "dxf": "8f22937d53b853bb90fe4a12c0043afb0beed7fe3d1606e1e65d413679a6d1dd"
+      },
+      "tolerance": null,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "total": 112
+}
