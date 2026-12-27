@@ -1,0 +1,57 @@
+{
+  "scope": "STATIC raw source AABB volume and camera source-corner projection only; actual BVH/near-frustum and render pending",
+  "DSourceMeshBounds": 1098,
+  "lowSourceBounds": [
+    {
+      "node": 2,
+      "name": "Shell_Floor",
+      "minM": [
+        -4.5,
+        -0.15999999821186067,
+        -5.75
+      ],
+      "maxM": [
+        4.5,
+        -1.7881393449270533e-09,
+        5.75
+      ]
+    }
+  ],
+  "siteBoxPairChecks": 15,
+  "siteSourcePairChecks": 6588,
+  "sitePositiveOverlapCount": 0,
+  "sourceSiteAabbPenetrationCount": 0,
+  "slabSupportGapM": 1.7881393310492655e-09,
+  "oldDFrame0ProjectedBoundsBottomOrigin": [
+    [
+      -0.042488141315961014,
+      0.17776362687300323
+    ],
+    [
+      0.9861528138405629,
+      0.784645654692173
+    ]
+  ],
+  "oldDNearDepthM": 5.916979600187698,
+  "proposedAllExteriorProjectedBoundsBottomOrigin": [
+    [
+      0.1002927893654087,
+      0.23463778270310015
+    ],
+    [
+      0.8997072106345914,
+      0.6810028502351567
+    ]
+  ],
+  "proposedMinMarginFraction": 0.10029278936540864,
+  "proposedMinNearDepthM": 12.450000000223518,
+  "projectedMeshCornerCountPerSample": 8784,
+  "exteriorProjectionSamples": 201,
+  "interiorExactSampleCount": 321,
+  "continuousSegments": 520,
+  "futureNearFrustumProbeCount": 2610,
+  "frameCountDraft2": 26,
+  "frameCountFinal24fps": 312,
+  "actualRendering": "NOT_RUN",
+  "actualBVH": "NOT_RUN"
+}
