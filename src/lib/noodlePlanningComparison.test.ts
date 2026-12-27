@@ -26,6 +26,7 @@ describe('source-only noodle body differences / catalogue functionality, never f
    ['MREY-L04',[300,200],null,'not-specified'],
    ['MREY-06',[450,50],null,'not-specified'],
    ['MRY-CL06',[300,-50],null,'not-specified'],
+   ['MRY-CL04',[300,50],null,'not-specified'],
   ]);
   expect(r.actualRequirements).toEqual({automatic:null,basketCount:null,heatSource:null,facilityServices:null,requiredRaisedHeightMm:null});
   expect(r.synthetic.scenario).toEqual({kind:'synthetic-example-not-project',nominalWidthDepthMm:[500,650],minimumBaskets:6,automaticRequired:true});
@@ -35,6 +36,7 @@ describe('source-only noodle body differences / catalogue functionality, never f
    ['MREY-L04',[-100,200],-2,'matches-catalogue-class'],
    ['MREY-06',[50,50],0,'not-automatic'],
    ['MRY-CL06',[-100,-50],0,'matches-catalogue-class'],
+   ['MRY-CL04',[-100,50],-2,'matches-catalogue-class'],
   ]);
   for(const row of [...r.actual.rows,...r.synthetic.rows]){
    expect([row.occupiedEnvelopeVerified,row.fulfillsDemand,row.admitsFixture,row.contributesToBudget]).toEqual([false,false,false,false]);
@@ -46,10 +48,11 @@ describe('source-only noodle body differences / catalogue functionality, never f
  it('retains distinct SKU, nominal, drawn reference, unmeasured L04W raised height and manual',()=>{
   expect(sourceFacts()).toEqual([
    ['MREY-L06',[600,600,800],950,1215,null,430,6,40,'automatic','side','electric','raw-pass-visual-hold'],
-   ['MREY-L04W',[400,600,800],950,null,null,380,4,28,'automatic','rear-pair','electric','source-only'],
+   ['MREY-L04W',[400,600,800],950,null,null,380,4,28,'automatic','rear-pair','electric','raw-pass-visual-hold'],
    ['MREY-L04',[600,450,800],950,1215,null,430,4,28,'automatic','side','electric','source-only'],
    ['MREY-06',[450,600,800],950,null,null,430,6,40,'manual','none','electric','manual-reference-hold'],
    ['MRY-CL06',[600,700,800],950,1190,1145,null,6,48,'automatic','side','gas','registered-reference-not-equivalent'],
+   ['MRY-CL04',[600,600,800],950,1190,1145,null,4,36,'automatic','side','gas','raw-pass-visual-hold'],
   ]);
  });
  it('refuses adjacent, stale, edited, altered rectangle, other level, and altered source label',async()=>{
