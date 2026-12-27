@@ -1,0 +1,236 @@
+{
+  "scope": "Actual reusable private offline supervisor 4/4 exact known diagnostic source modes; runtime/branch unchanged, no production/browser/package/video/render admission.",
+  "candidateSource": "db06cefc29f66439686552717fc7b3bf4550da2c",
+  "historicalProof": "33894d0bfe1fa80388b1e01d83740bbc532eb27b",
+  "pureTests": "15/15 PASS root actual",
+  "sourceInventory": {
+    "prePostExactAll": true,
+    "files": 1198,
+    "sha256": "6739053c14941918236ffa36b24544e661d3b3dad319f700f3ef7aaf744d1d60",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "backend": {
+    "node": "24.24.0",
+    "three": "0.185.1",
+    "vitest": "4.1.10",
+    "skia": "0.1.100",
+    "nativeBinarySha": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+  },
+  "cases": [
+    {
+      "id": "p0-service-31-active",
+      "stem": "p0",
+      "fixture": 31,
+      "asset": 13,
+      "encoded": 339,
+      "rgba": 91226112,
+      "raw": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "size": 10284932,
+      "receipt": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+      "receiptBytes": 8234566,
+      "trace": "be0730c997984503d198b606ebfddf5454b523312aa7c97cb75577c142ce0b6a",
+      "traceBytes": 3182746,
+      "duplicateOf": "/tmp/offline-skia-cafe-p0-v4-serial/offline-diagnostic.glb",
+      "nativeSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+      "canonicalSha": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+      "wholeRawExactPrior": true,
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 339,
+        "resolved": 339,
+        "rejected": 0
+      },
+      "rawFiles": [
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/worker/offline-diagnostic.glb",
+          "sha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "size": 10284932,
+          "duplicateOf": "/tmp/offline-skia-cafe-p0-v4-serial/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/worker/receipt.json",
+          "sha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "size": 8234566
+        },
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/worker/trace.jsonl",
+          "sha": "be0730c997984503d198b606ebfddf5454b523312aa7c97cb75577c142ce0b6a",
+          "size": 3182746
+        }
+      ],
+      "smallFiles": [
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/manifest.json",
+          "sha": "ecf8344b4c98af6d4a47e7a2d7cc886ff6651c00428f66575395b81fe85b318d",
+          "size": 2042,
+          "git": "48e329f7b2dfba93e96e38a562eaf4a487edf464"
+        },
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/supervisor.json",
+          "sha": "4482683fa498584a956ca149d98e433d0b9d5a2a23ee21212edd8e33b878da6e",
+          "size": 2529,
+          "git": "161ee39c3109dc897a1124e4520cce224fd26211"
+        },
+        {
+          "path": "/tmp/offline-cg-result-p0-v1/worker.log",
+          "sha": "613c716c8f9157e574ab80f75f0ae6cb586a85a260e452e5387b83359b85ac03",
+          "size": 212,
+          "git": "7abb5cdc07ce4a085c318a4cb565d2690a13e5ee"
+        }
+      ]
+    },
+    {
+      "id": "alternate-40-active",
+      "stem": "active",
+      "fixture": 40,
+      "asset": 14,
+      "encoded": 341,
+      "rgba": 91750400,
+      "raw": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "size": 10389808,
+      "receipt": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+      "receiptBytes": 8299382,
+      "trace": "79c3abf4212ed7fbede9521561d5b0a9d74369180997bdbf559a68af087279db",
+      "traceBytes": 3197969,
+      "duplicateOf": "/tmp/offline-skia-cafe-alternate-v3-serial/offline-diagnostic.glb",
+      "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+      "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+      "wholeRawExactPrior": true,
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0
+      },
+      "rawFiles": [
+        {
+          "path": "/tmp/offline-cg-result-active-v1/worker/offline-diagnostic.glb",
+          "sha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "size": 10389808,
+          "duplicateOf": "/tmp/offline-skia-cafe-alternate-v3-serial/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-result-active-v1/worker/receipt.json",
+          "sha": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "size": 8299382
+        },
+        {
+          "path": "/tmp/offline-cg-result-active-v1/worker/trace.jsonl",
+          "sha": "79c3abf4212ed7fbede9521561d5b0a9d74369180997bdbf559a68af087279db",
+          "size": 3197969
+        }
+      ],
+      "smallFiles": [
+        {
+          "path": "/tmp/offline-cg-result-active-v1/manifest.json",
+          "sha": "b276adfc689dad146627128468685d165b0615cdbc1a3c8ceb739a3101abb67f",
+          "size": 2085,
+          "git": "3cea35e8e1a6207d55796a34a93e5c96d3cc4d59"
+        },
+        {
+          "path": "/tmp/offline-cg-result-active-v1/supervisor.json",
+          "sha": "a711b78c5c09ca59eaa4b90acc7ee38fa364638d7f69225800aba7be71d1a918",
+          "size": 2593,
+          "git": "b218c5a88df6cc225c7cf11251bd3f6fd57ac5fc"
+        },
+        {
+          "path": "/tmp/offline-cg-result-active-v1/worker.log",
+          "sha": "67f9b65f825a18903a1fda217cca2a5a082ec17756ff3284ddbaa380fdfa7391",
+          "size": 212,
+          "git": "fb1d22386f470360f0a4e35c636bbaa3f305fd6c"
+        }
+      ]
+    },
+    {
+      "id": "alternate-40-passive",
+      "stem": "passive",
+      "fixture": 40,
+      "asset": 14,
+      "encoded": 341,
+      "rgba": 91750400,
+      "raw": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+      "size": 10389884,
+      "receipt": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+      "receiptBytes": 8300763,
+      "trace": "ce26a8b4751dcd35ec0f0df19a6df8db0238d18fbffe61c3abe9896b350a64e9",
+      "traceBytes": 3199915,
+      "duplicateOf": "/tmp/offline-skia-cafe-alternate-passive-v5/offline-diagnostic.glb",
+      "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+      "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+      "wholeRawExactPrior": true,
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0
+      },
+      "rawFiles": [
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/worker/offline-diagnostic.glb",
+          "sha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "size": 10389884,
+          "duplicateOf": "/tmp/offline-skia-cafe-alternate-passive-v5/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/worker/receipt.json",
+          "sha": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "size": 8300763
+        },
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/worker/trace.jsonl",
+          "sha": "ce26a8b4751dcd35ec0f0df19a6df8db0238d18fbffe61c3abe9896b350a64e9",
+          "size": 3199915
+        }
+      ],
+      "smallFiles": [
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/manifest.json",
+          "sha": "a414e27c79a94b2e248a421f07ff86930a00902a53ec0160ceb4bc9ef73aedbd",
+          "size": 2505,
+          "git": "61ffa5f99abf3d7117c7dd8ab1111e5be8286a7e"
+        },
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/supervisor.json",
+          "sha": "643874271cf93d6a98119a1d55d8b882e438fa752722d6e8ee02df63f27ae062",
+          "size": 2792,
+          "git": "8bcb0d26cdfa839339e769badc827a0b31489128"
+        },
+        {
+          "path": "/tmp/offline-cg-result-passive-v1/worker.log",
+          "sha": "a222355f53bda88418822a7dfd9eb35173e714d5a5cbfb1606012bad18155949",
+          "size": 212,
+          "git": "672bd9e748e2b453182375dd94d60462687c1718"
+        }
+      ]
+    }
+  ],
+  "passiveCross": {
+    "activeSameSourceOnlyTarget187EmissionAndRootMetadata": true,
+    "nonTargetGeometryMaterialLogicalImagesExact": true,
+    "oldBrowserGeometryAndMaterialsExact": true,
+    "oldBrowserEncodedPNGAndRawDifferent": true
+  },
+  "admission": {
+    "rendererAdmission": false,
+    "packageAdmission": false,
+    "videoAdmission": false
+  }
+}
