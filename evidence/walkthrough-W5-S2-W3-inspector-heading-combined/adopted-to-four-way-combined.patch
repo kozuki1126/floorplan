@@ -1,0 +1,1354 @@
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -47,6 +47,7 @@
+ import { ViewPanel } from './components/ViewPanel';
+ import { WalkthroughSidecarPanel } from './components/WalkthroughSidecarPanel';
+ import { useWalkthroughSidecarAppSession } from './lib/useWalkthroughSidecarAppSession';
++import { useWalkthroughProductionPackageAppSession } from './lib/useWalkthroughProductionPackageAppSession';
+ import { SceneErrorBoundary } from './components/SceneErrorBoundary';
+ import { useAppDialog, type AppDialogCopy } from './components/AppDialog';
+ import { generateZonesWithDiagnostics, ZONE_KINDS } from './data/templates';
+@@ -897,6 +898,8 @@
+   ]), [activeZones, activeFixtures, activeObstacles, activeWalls, activeOpenings, activeCeilings]);
+ 
+   const threeRef = useRef<SceneExportHandle>(null);
++  const walkthroughPackageExportLockRef=useRef<object|null>(null);
++  const activeThreeExportCountRef=useRef(0);
+   const threeSceneReadyRef = useRef(false);
+   const threeHandleWaitersRef = useRef<Set<ThreeHandleWaiter>>(new Set());
+   const workspaceRef = useRef<HTMLElement>(null);
+@@ -3228,16 +3231,19 @@
+     });
+   }, []);
+ 
+-  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState): Promise<Blob> => {
++  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState, packageToken?:object): Promise<Blob> => {
++    if((walkthroughPackageExportLockRef.current!==null&&walkthroughPackageExportLockRef.current!==packageToken)||(packageToken&&walkthroughPackageExportLockRef.current!==packageToken)||(packageToken&&activeThreeExportCountRef.current!==0))throw new Error('別の3D出力が処理中です。');
+     if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
+     const assertCgOwner=()=>{if(cgOptions&&(kind!=='glb'||!cgOwner||presentRef.current!==cgOwner||frontageAuthoringLiveRef.current.topologyPending||frontageAuthoringLiveRef.current.rightTab!=='export'||gestureBaseRef.current))throw new Error('CG用GLBの設計が変更されました。現在の設計から再度出力してください');};
+     assertCgOwner();
++    activeThreeExportCountRef.current++;
+     setPendingThreeExports((current) => current + 1);
+     try {
+       const handle = await acquireThreeExportHandle();
+       if(cgOptions){assertCgOwner();const blob=await handle.exportGlb(cgOptions);assertCgOwner();return blob;}
+       return kind === 'glb' ? await handle.exportGlb() : await handle.capturePng();
+     } finally {
++      activeThreeExportCountRef.current=Math.max(0,activeThreeExportCountRef.current-1);
+       if (appMountedRef.current) setPendingThreeExports((current) => Math.max(0, current - 1));
+     }
+   }, [acquireThreeExportHandle]);
+@@ -3349,6 +3355,16 @@
+     viewMode,committedTemplate:viewSettings.template,rightTab:rightTab==='view'?'view':'other',
+     panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
+     appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
++  });
++  const walkthroughPackage=useWalkthroughProductionPackageAppSession({
++    document:documentValue,owner:walkthroughSidecar.owner,record:walkthroughSidecar.session.record,recordReady:walkthroughSidecar.packageRecordReady,nativeOwner:history.present,
++    scope:{eligible:rightTab==='export'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left'&&!topologyPending&&!appDialog.open&&!dimensionReferenceSession&&!tenantConceptActive&&!tenantConceptIntent,
++      viewMode,interactionMode,activeLevelId:resolvedActiveLevelId},
++    lock:walkthroughPackageExportLockRef,threeBusy:pendingThreeExports!==0,threeIdle:()=>activeThreeExportCountRef.current===0,
++    getReplacementEpoch:()=>walkthroughReplacementRef.current,
++    nativeCurrent:()=>appMountedRef.current&&presentRef.current===history.present&&frontageAuthoringLiveRef.current.rightTab==='export'&&frontageAuthoringLiveRef.current.viewMode===viewMode&&!frontageAuthoringLiveRef.current.topologyPending&&!gestureBaseRef.current&&!tenantConceptActiveRef.current&&interactionModeRef.current===interactionMode&&activeLevelIdRef.current===resolvedActiveLevelId,
++    recordCurrent:walkthroughSidecar.packageRecordStillCurrent,
++    requestCg:(options,token)=>requestThreeExport('glb',options,history.present,token),
+   });
+   // UI-only trial ownership. No geometry, type, asset, cost or history changes until
+   // explicit trial-add of one selected candidate. The memo timestamp belongs to this history.
+@@ -3917,7 +3933,7 @@
+                 <div className="dimension-reference-entry">
+                   <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
+                 </div>
+-                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} onImport={handleImport} />
++                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} walkthroughPackage={walkthroughPackage} requestThreePng={requestThreePng} onImport={handleImport} />
+               </>
+             )}
+           </div>
+diff --git a/src/components/ExportPanel.test.ts b/src/components/ExportPanel.test.ts
+--- a/src/components/ExportPanel.test.ts
++++ b/src/components/ExportPanel.test.ts
+@@ -50,7 +50,7 @@
+     const a=renderToStaticMarkup(createElement(ExportPanel,props)),b=renderToStaticMarkup(createElement(ExportPanel,{...props,requestCgGlb:cg}));
+     const start=b.indexOf('data-role="cg-glb-disclosure"'),end=b.indexOf('</details>',start);
+     expect(a).not.toContain('cg-glb-disclosure');expect(start).toBeGreaterThan(b.indexOf('data-role="prototype-plan-exports"'));expect(end).toBeGreaterThan(start);
+-    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
++    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('CG用GLB（画像順安定化）');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
+     expect(b.match(/<details[^>]*data-role="cg-glb-disclosure"[^>]*>/)?.[0]).not.toContain('open=""');
+     const ordinary=(html:string)=>html.slice(html.indexOf('data-role="standard-plan-exports"'),html.indexOf('data-role="prototype-plan-exports"'));
+     expect(ordinary(b)).toBe(ordinary(a));expect(normal).not.toHaveBeenCalled();expect(cg).not.toHaveBeenCalled();expect(JSON.stringify(d)).toBe(before);
+diff --git a/src/components/ExportPanel.tsx b/src/components/ExportPanel.tsx
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -11,6 +11,8 @@
+   FolderInput,
+ } from 'lucide-react';
+ import type { CgGlbExportOptions, Fixture, FloorplanDocument, ValidationResult } from '../types';
++import {WalkthroughProductionPackageExportControl} from './WalkthroughProductionPackageExportControl';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
+ import {
+   downloadBlob,
+   drawingPdfBlob,
+@@ -69,6 +71,7 @@
+   validation: ValidationResult;
+   requestGlb: () => Promise<Blob>;
+   requestCgGlb?: (options: CgGlbExportOptions) => Promise<Blob>;
++  walkthroughPackage?: WalkthroughProductionPackageControlV1;
+   requestThreePng: () => Promise<Blob>;
+   onImport: (raw: string) => boolean | Promise<boolean>;
+ }
+@@ -186,18 +189,20 @@
+   const [ceilingPolicy,setCeilingPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
+   const label='CG用GLB（計画色なし）';
+   const passiveLabel='CG用GLB（標準白天井・補助発光なし）';
+-  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label||busy===passiveLabel}>
++  const stableLabel='CG用GLB（画像順安定化）';
++  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label||busy===passiveLabel||busy===stableLabel}>
+     <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">全階・別出力</span></summary>
+     <div className="panel-disclosure-content">
+       <label className="field"><span>天井</span><select aria-label="CG用GLBの天井方針" style={{minHeight:44}} disabled={busy!==null} value={ceilingPolicy} onChange={event=>setCeilingPolicy(event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered')}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
+       <small>{ceilingCount>0?`登録天井 ${ceilingCount}件`:'天井未登録・補完なし'}／床・壁・什器を保持</small>
+       <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===label} onClick={run(label,async()=>{const options={ceilingPolicy};save(await request(options),options);})}>{busy===label?'書き出し中…':'CG用GLBを書き出す'}</button>
++      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===stableLabel} onClick={run(stableLabel,async()=>{const options={ceilingPolicy,binarySerializationPolicy:'stable-image-order-v1'} as const;save(await request(options),options);})}>{busy===stableLabel?'書き出し中…':'CG用GLB（画像順安定化）'}</button>
+       <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null||ceilingCount===0||ceilingPolicy!=='include-registered'} aria-busy={busy===passiveLabel} onClick={run(passiveLabel,async()=>{const options={ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'} as const;save(await request(options),options);})}>{busy===passiveLabel?'書き出し中…':'標準白天井・補助発光なし（試作）'}</button>
+     </div>
+   </details>;
+ }
+ 
+-export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport }: ExportPanelProps) {
++export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, walkthroughPackage, requestThreePng, onImport }: ExportPanelProps) {
+   const fileRef = useRef<HTMLInputElement>(null);
+   const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
+   const [sampleBusy,setSampleBusy]=useState(false);
+@@ -490,7 +495,8 @@
+             </div>
+           </div>
+         </details>
+-        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}.glb`)}/>}
++        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}${options.binarySerializationPolicy?'_stable-image-order-v1':''}.glb`)}/>}
++        {walkthroughPackage&&<WalkthroughProductionPackageExportControl key={walkthroughPackage.sessionKey} control={walkthroughPackage} busy={busy} run={run}/>}
+         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
+         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
+         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
+diff --git a/src/components/Inspector.tsx b/src/components/Inspector.tsx
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -947,7 +947,7 @@
+       {fixture && (
+         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+           <div className="block-header">
+-            <h2>選択中アセット</h2>
++            <h2 data-role="selected-fixture-heading" aria-label="選択中アセット" title="選択中アセット"><span style={{whiteSpace:'nowrap'}}>選択</span><wbr/><span style={{whiteSpace:'nowrap'}}>什器</span></h2>
+             <div className="inline-tools">
+               <button
+                 type="button"
+diff --git a/src/components/InspectorBasicPlacementOrder.test.tsx b/src/components/InspectorBasicPlacementOrder.test.tsx
+--- a/src/components/InspectorBasicPlacementOrder.test.tsx
++++ b/src/components/InspectorBasicPlacementOrder.test.tsx
+@@ -26,6 +26,15 @@
+       const group=html.slice(html.lastIndexOf('<fieldset',start),end+11);
+       const quick=html.indexOf('data-role="selected-fixture-quick-scope"');
+       const envelope=html.indexOf('aria-label="回転後図面外形とFL"');
++      const heading=html.match(/<h2[^>]*data-role="selected-fixture-heading"[^>]*>([\s\S]*?)<\/h2>/)?.[0];
++      expect(heading).toBeDefined();expect(heading).toContain('aria-label="選択中アセット"');expect(heading).toContain('title="選択中アセット"');
++      expect(heading).toContain('<span style="white-space:nowrap">選択</span><wbr/><span style="white-space:nowrap">什器</span>');
++      expect(heading!.replace(/<[^>]*>/g,'')).toBe('選択什器');
++      const header=html.slice(html.indexOf(heading!),quick);const buttons=[...header.matchAll(/<button([^>]*)>/g)].map(m=>m[1]);
++      expect(buttons.map(b=>b.match(/aria-label="([^"]+)"/)?.[1])).toEqual(['什器を30度回転',locked?'什器のロックを解除':'什器をロック','什器を複製','什器を削除']);
++      expect(buttons.map(b=>b.includes('disabled=""'))).toEqual([readOnly||locked,readOnly,readOnly||locked,readOnly||locked]);
++      expect(buttons[1]).toContain(`aria-pressed="${locked}"`);
++      expect(header).not.toContain('tabindex=');
+       expect(quick).toBeGreaterThan(-1);
+       expect(quick).toBeLessThan(start);
+       expect(html.slice(quick,start)).toContain('施工・安全未確認');
+diff --git a/src/components/ThreePreview.test.ts b/src/components/ThreePreview.test.ts
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -7665,6 +7665,52 @@
+       });
+       expect(fastSignRoot?.scale.x).toBe(-1);
+       expect(detailedSignRoot?.scale.x).toBe(-1);
++      for (const scene of [fast, detailed]) {
++        scene.modelRoot.updateMatrixWorld(true);
++        const signRoots: THREE.Object3D[] = [];
++        scene.modelRoot.traverse((object) => {
++          if (object.userData.facadeRole === 'signage') signRoots.push(object);
++        });
++        expect(signRoots.length).toBeGreaterThan(0);
++        for (const signRoot of signRoots) {
++          expect(signRoot.scale.z).toBe(-1);
++          expect(signRoot.matrixWorld.determinant()).toBeCloseTo(1, 8);
++          const band = signRoot.parent?.children.find((object) => object.userData.facadeRole === 'sign-band');
++          if (!band) throw new Error('Missing source sign band');
++          const outward = new THREE.Vector3(0, 0, -1).transformDirection(band.matrixWorld);
++          const signForward = new THREE.Vector3(0, 0, 1).transformDirection(signRoot.matrixWorld);
++          const signUp = new THREE.Vector3(0, 1, 0).transformDirection(signRoot.matrixWorld);
++          const displayRight = new THREE.Vector3().crossVectors(signUp, outward).normalize();
++          const glyphRight = new THREE.Vector3(1, 0, 0).transformDirection(signRoot.matrixWorld);
++          expect(signForward.dot(outward)).toBeCloseTo(1, 8);
++          expect(glyphRight.dot(displayRight)).toBeCloseTo(1, 8);
++          const glyphs = signRoot.children.filter((object) => object.userData.facadeRole === 'signage-glyph');
++          expect(glyphs.map((object) => object.userData.facadeSignGlyph).join('')).toBe('STORE');
++          for (const [index, face] of glyphs.entries()) {
++            if (index > 0) expect(face.position.x).toBeGreaterThan(glyphs[index - 1].position.x);
++            const channel = signRoot.children.find((object) =>
++              object.userData.facadeRole === 'signage-glyph-return'
++                && object.userData.facadeSignGlyphIndex === face.userData.facadeSignGlyphIndex);
++            if (!(face instanceof THREE.Mesh) || !(channel instanceof THREE.Mesh)) throw new Error('Missing measured glyph pair');
++            expect(face.position.x).toBe(channel.position.x);
++            expect(face.position.y).toBe(channel.position.y);
++            face.geometry.computeBoundingBox(); channel.geometry.computeBoundingBox();
++            const faceBounds = face.geometry.boundingBox!; const returnBounds = channel.geometry.boundingBox!;
++            expect(faceBounds.max.z - faceBounds.min.z).toBeCloseTo(0.026, 6);
++            expect(returnBounds.max.z - returnBounds.min.z).toBeCloseTo(0.052, 6);
++            expect(face.position.z + faceBounds.max.z - channel.position.z - returnBounds.max.z).toBeCloseTo(0.019, 6);
++            expect(channel.position.z + returnBounds.max.z - face.position.z - faceBounds.min.z).toBeCloseTo(0.007, 6);
++          }
++          const lighting = signRoot.children.filter((object) => object.userData.facadeRole === 'signage-lighting');
++          if (illumination === 'backlit' || illumination === 'halo') {
++            expect(lighting).toHaveLength(1);
++            expect(lighting[0].position.z).toBeLessThan(0);
++          } else if (illumination === 'projected') {
++            expect(lighting.filter((object) => object.userData.facadeSignLightingRole === 'projector-housing')).toHaveLength(2);
++            expect(lighting.every((object) => object.position.z > 0)).toBe(true);
++          } else expect(lighting).toHaveLength(0);
++        }
++      }
+       expect(fastSignRoot?.userData).toEqual(expect.objectContaining({
+         facadeSignReadingFace: 'exterior',
+         facadeSignExteriorScaleX: -1,
+diff --git a/src/components/ThreePreview.tsx b/src/components/ThreePreview.tsx
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -43,7 +43,7 @@
+ import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
+ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
+ import { getAssetBlob } from '../lib/assetStore';
+-import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';
++import { assertCgGlbSource, cgGlbArtifactSettings, finalizeCgGlbBinarySerialization } from '../lib/cgGlbExportContract';
+ import { markRegisteredWhiteCeilingFill, suppressRegisteredWhiteCeilingFill, type PassiveCeilingEvidence } from '../lib/cgPassiveCeiling';
+ import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
+ import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+@@ -6506,9 +6506,10 @@
+           storeType: project.storeType,
+           exportQuality: 'detailed',
+           importedFixtureCount: detailed.importedCount,
+-          ...(detailed.cgEvidence?{cgExport:detailed.cgEvidence}:{}),
++          ...(detailed.cgEvidence?{cgExport:{...detailed.cgEvidence,...(cgOptions?.binarySerializationPolicy?{binarySerializationPolicy:cgOptions.binarySerializationPolicy}:{})}}:{}),
+         });
+-        return await exportGlbFromStaging(staging);
++        const blob=await exportGlbFromStaging(staging);
++        return cgOptions?.binarySerializationPolicy?await finalizeCgGlbBinarySerialization(blob,cgOptions):blob;
+       } finally {
+         detailed?.dispose();
+       }
+@@ -9761,10 +9762,11 @@
+     toSceneZ(signPoint.y, project),
+   );
+   signRoot.rotation.y = angle;
+-  // Exterior boundary rings keep the building interior on their left, so the outward face is
+-  // the local -Z face after the edge rotation. Mirror the local X axis once at the signage root;
+-  // otherwise glyph order is correct in data/GLB extras but reads backwards from the street.
++  // Boundary edge rotation gives local -Z outward. Reflect both local X and Z:
++  // +X then reads left-to-right from outside and +Z carries the letter face outward.
++  // Two axis reflections preserve a proper basis (det +1) and keep the existing glyph IDs.
+   signRoot.scale.x = -1;
++  signRoot.scale.z = -1;
+   signRoot.userData = {
+     ...facadeRoot.userData,
+     facadeElementId: signage.id,
+diff --git a/src/components/WalkthroughProductionPackageExportControl.test.tsx b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+@@ -0,0 +1,20 @@
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,expect,it,vi} from 'vitest';
++import {WalkthroughProductionPackageExportControl} from './WalkthroughProductionPackageExportControl';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
++const render=(state:WalkthroughProductionPackageControlV1['state'],busy:string|null=null)=>{
++ const request=vi.fn(),run=vi.fn();const control:WalkthroughProductionPackageControlV1={sessionKey:'a:1',state,request,...(state==='missing'?{}:{title:'参考計画',durationSeconds:13,shotCount:2})};
++ const html=renderToStaticMarkup(<WalkthroughProductionPackageExportControl control={control} busy={busy} run={run}/>);
++ expect(request).not.toHaveBeenCalled();expect(run).not.toHaveBeenCalled();return html;
++};
++describe('explicit collapsed walkthrough package export control',()=>{
++ it('one compact closed disclosure, actual policy name and one ZIP action, no automatic video/renderer',()=>{
++  const html=render('ready');expect(html).toContain('data-role="walkthrough-production-package"');expect(html).not.toContain('open=""');expect(html).toContain('動画制作パック（ZIP）');expect(html).toContain('計画あり・出力時照合');expect(html).toContain('参考計画');expect(html).toContain('13');expect(html).toContain('CGモデル（画像順安定化）＋カメラ計画・動画未生成');expect(html).toContain('aria-label="動画制作パックの天井方針"');expect(html).toContain('include-registered');expect(html).toContain('omit-cutaway');expect(html).toContain('制作パックを書き出す');expect(html).not.toContain('disabled=""');expect(html.match(/<button/g)).toHaveLength(1);expect(html.match(/min-height:44px/g)).toHaveLength(3);
++ });
++ it.each([['missing','表示タブで動画計画を読み込んでください。'],['recheck','表示タブで原本を再照合してください。'],['blocked','現在の操作・出力が完了してから実行。']] as const)('disabled concise reason %s',(state,reason)=>{
++  const html=render(state);expect(html).toContain(reason);expect(html.match(/disabled=""/g)).toHaveLength(2);expect(html).toContain('aria-describedby=');if(state==='missing')expect(html).not.toContain('参考計画');
++ });
++ it('other and own outputs disable controls, own progress visible',()=>{
++  expect(render('ready','CG用GLB')).toContain('disabled=""');const html=render('blocked','動画制作パック（ZIP）');expect(html).toContain('aria-busy="true"');expect(html).toContain('出力中…');expect(html).not.toContain('現在の操作・出力が完了してから実行。');
++ });
++});
+diff --git a/src/components/WalkthroughProductionPackageExportControl.tsx b/src/components/WalkthroughProductionPackageExportControl.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/WalkthroughProductionPackageExportControl.tsx
+@@ -0,0 +1,28 @@
++import {useId,useLayoutEffect,useRef,useState} from 'react';
++import type {CgGlbExportOptions} from '../types';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
++
++type Props={control:WalkthroughProductionPackageControlV1;busy:string|null;run:(label:string,task:()=>Promise<void>)=>()=>void};
++const label='動画制作パック（ZIP）';
++const reasons={missing:'表示タブで動画計画を読み込んでください。',recheck:'表示タブで原本を再照合してください。',blocked:'現在の操作・出力が完了してから実行。'} as const;
++export function WalkthroughProductionPackageExportControl({control,busy,run}:Props){
++ const [policy,setPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
++ const policyRef=useRef(policy),generation=useRef(0),mounted=useRef(false),reasonId=useId();
++ useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;generation.current++;};},[]);
++ const ready=control.state==='ready',working=busy===label,blocked=busy!==null||!ready;
++ const reason=!ready&&!working?reasons[control.state as keyof typeof reasons]:null;
++ const status=working?'出力中…':control.state==='missing'?'計画未読込':control.state==='recheck'?'原本再照合':control.state==='blocked'?'操作待ち':'計画あり・出力時照合';
++ return <details className="panel-disclosure" data-role="walkthrough-production-package" aria-busy={working}>
++  <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">{status}</span></summary>
++  <div className="panel-disclosure-content">
++   {control.title&&<small>{control.title} · {control.durationSeconds}秒 · {control.shotCount}ショット</small>}
++   <label className="field"><span>天井</span><select aria-label="動画制作パックの天井方針" style={{minHeight:44}} disabled={blocked} value={policy} onChange={event=>{const value=event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered';policyRef.current=value;generation.current++;setPolicy(value);}}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
++   <small>CGモデル（画像順安定化）＋カメラ計画・動画未生成</small>
++   {reason&&<small id={reasonId}>{reason}</small>}
++   <button type="button" className="secondary wide" style={{minHeight:44}} disabled={blocked} aria-busy={working} aria-describedby={reason?reasonId:undefined} onClick={()=>{
++    const chosen=policyRef.current,issued=generation.current;
++    void run(label,()=>control.request({ceilingPolicy:chosen,binarySerializationPolicy:'stable-image-order-v1'},()=>mounted.current&&generation.current===issued&&policyRef.current===chosen))();
++   }}>{working?'書き出し中…':'制作パックを書き出す'}</button>
++  </div>
++ </details>;
++}
+diff --git a/src/components/WalkthroughSidecarPanel.test.tsx b/src/components/WalkthroughSidecarPanel.test.tsx
+--- a/src/components/WalkthroughSidecarPanel.test.tsx
++++ b/src/components/WalkthroughSidecarPanel.test.tsx
+@@ -34,6 +34,15 @@
+   expect(html).toContain('計画を読込');expect(html).toContain('別JSON保存');expect(html).not.toMatch(/<button[^>]*>再生/);
+   expect(html).not.toContain('a'.repeat(64));
+  });
++ it('single compact action strip retains public names, actions and warnings without redundant long visible labels',()=>{
++  const html=render();const actions=html.match(/<div[^>]*data-role="walkthrough-sidecar-actions"[^>]*>([\s\S]*?)<\/div>/)?.[0];expect(actions).toBeDefined();
++  expect(actions).toContain('grid-template-columns:repeat(3,minmax(0,1fr))');expect(actions).toContain('grid-column:auto');
++  const buttons=[...actions!.matchAll(/<button([^>]*)>([^<]*)<\/button>/g)];expect(buttons.map(b=>b[2])).toEqual(['読込','保存','閉じる']);expect(buttons.map(b=>b[2]).join('').length).toBe(7);
++  expect(buttons[0][1]).toContain('aria-label="計画を読込"');expect(buttons[1][1]).toContain('aria-label="別JSON保存"');expect(buttons.every(b=>!b[1].includes('disabled=""'))).toBe(true);
++  expect(actions).toContain('aria-label="動画計画JSONを読み込む"');expect(html).toContain('別JSON・設計変更なし。再生／描画・衝突検証は未実装。');expect(html).toContain('原本一致・描画未検証');expect(html).toContain('カット・閉扉参照');expect(html).toContain('開閉状態未確認');expect(html.replace(/<!-- -->/g,'').replace(/<[^>]*>/g,'')).toContain('FL 1620mm');
++  const noRecord=render({session:emptyWalkthroughSidecarSession(owner)});const pending=render({pending:true});
++  const getButtons=(markup:string)=>[...markup.matchAll(/<button([^>]*)>([^<]*)<\/button>/g)];expect(getButtons(noRecord).map(b=>b[1].includes('disabled=""'))).toEqual([false,true,true]);expect(getButtons(pending).map(b=>b[1].includes('disabled=""'))).toEqual([true,true,true]);
++ });
+  it('outside committed scope returns no DOM and no private title or path',()=>{
+   for(const patch of [{viewMode:'plan'},{viewMode:'split'},{committedTemplate:'work'},{committedTemplate:'coordination'},{rightTab:'other'},{panelAvailable:false},{topologyPending:true},{appDialogOpen:true},{tenantConceptActive:true},{pendingThreeExports:1}] as const){
+    expect(render({scope:{...scope,...patch}})).toBe('');
+@@ -47,10 +56,10 @@
+  it('stale valid reference remains explicitly not checked, save copy allowed; pending disables every action',()=>{
+   const stale=render({session:{owner,record:{...record,sourceState:'stale',sourceIssue:'source-fingerprint-changed'}}});
+   expect(stale).toContain('原本変更・再照合要');expect(stale).not.toContain('原本一致・描画未検証');expect(stale).toContain('data-source-state="stale"');
+-  expect(stale.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).not.toContain('disabled=""');
++  const staleSave=stale.match(/<button[^>]*aria-label="別JSON保存"[^>]*>保存<\/button>/)?.[0];expect(staleSave).toBeDefined();expect(staleSave).not.toContain('disabled=""');
+   const pending=render({pending:true});expect(pending).toContain('data-source-state="checking"');expect(pending).not.toContain('原本一致・描画未検証');
+   expect([...pending.matchAll(/<button[^>]*>/g)].every(m=>m[0].includes('disabled=""'))).toBe(true);
+-  const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');expect(empty.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).toContain('disabled=""');
++  const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');const emptySave=empty.match(/<button[^>]*aria-label="別JSON保存"[^>]*>保存<\/button>/)?.[0];expect(emptySave).toBeDefined();expect(emptySave).toContain('disabled=""');
+  });
+ });
+ 
+diff --git a/src/components/WalkthroughSidecarPanel.tsx b/src/components/WalkthroughSidecarPanel.tsx
+--- a/src/components/WalkthroughSidecarPanel.tsx
++++ b/src/components/WalkthroughSidecarPanel.tsx
+@@ -39,11 +39,11 @@
+    <summary><strong>動画計画（参考）</strong><span className="walkthrough-sidecar-status" role="status">{pending?'照合中':status(record)}</span></summary>
+    <div className="walkthrough-sidecar-body">
+     <p className="hint">別JSON・設計変更なし。再生／描画・衝突検証は未実装。</p>
+-    <div className="walkthrough-sidecar-actions">
++    <div className="walkthrough-sidecar-actions" data-role="walkthrough-sidecar-actions" style={{gridTemplateColumns:'repeat(3,minmax(0,1fr))'}}>
+      <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="動画計画JSONを読み込む" disabled={blocked||editing} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file&&!blocked&&!editing)onLoad(file);}}/>
+-     <button type="button" className="secondary" disabled={blocked||editing} onClick={()=>picker.current?.click()}>計画を読込</button>
+-     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onSave}>別JSON保存</button>
+-     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onClear}>閉じる</button>
++     <button type="button" className="secondary" disabled={blocked||editing} onClick={()=>picker.current?.click()} aria-label="計画を読込" title="計画を読込">読込</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onSave} aria-label="別JSON保存" title="別JSON保存">保存</button>
++     <button type="button" className="secondary" disabled={blocked||editing||!record} onClick={onClear} style={{gridColumn:'auto'}}>閉じる</button>
+     </div>
+     {editing&&<p className="hint" role="status">適用または取消後に保存。</p>}
+     {validSameOwner&&notice&&<p role="status" className="hint">{feedback[notice]}</p>}
+diff --git a/src/lib/cgGlbExportContract.test.ts b/src/lib/cgGlbExportContract.test.ts
+--- a/src/lib/cgGlbExportContract.test.ts
++++ b/src/lib/cgGlbExportContract.test.ts
+@@ -1,5 +1,5 @@
+ import {describe,expect,it} from 'vitest';
+-import {cgGlbArtifactSettings,assertCgGlbSource} from './cgGlbExportContract';
++import {cgGlbArtifactSettings,assertCgGlbSource,finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
+ import {DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS} from '../data/architecture';
+ import type {Ceiling,Level,Zone} from '../types';
+ 
+@@ -23,6 +23,17 @@
+     expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'omit-cutaway',ceilingSurfacePolicy:'passive-registered-white'})).toThrow('補助発光除去');
+     expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'unknown'} as never)).toThrow('補助発光除去');
+   });
++  it('stable policy leaves physical settings and legacy Blob unchanged and rejects unsupported combinations',async()=>{
++    const legacy={ceilingPolicy:'include-registered'} as const,stable={...legacy,binarySerializationPolicy:'stable-image-order-v1'} as const;
++    expect(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,stable)).toEqual(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,legacy));
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{...stable,ceilingSurfacePolicy:'passive-registered-white'})).toThrow('安定出力');
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{...legacy,binarySerializationPolicy:'unknown'} as never)).toThrow('安定出力');
++    const raw=new Blob(['legacy'],{type:'model/gltf-binary'});
++    expect(await finalizeCgGlbBinarySerialization(raw)).toBe(raw);
++    expect(await finalizeCgGlbBinarySerialization(raw,legacy)).toBe(raw);
++    expect(await finalizeCgGlbBinarySerialization(raw,{...legacy,ceilingSurfacePolicy:'passive-registered-white'})).toBe(raw);
++    await expect(finalizeCgGlbBinarySerialization(raw,stable)).rejects.toThrow('安定出力');
++  });
+   it('fails closed for duplicate IDs, missing level, invalid geometry or missing authored material',()=>{
+     expect(()=>assertCgGlbSource([level,level],[zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+     expect(()=>assertCgGlbSource([level],[zone,zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+diff --git a/src/lib/cgGlbExportContract.ts b/src/lib/cgGlbExportContract.ts
+--- a/src/lib/cgGlbExportContract.ts
++++ b/src/lib/cgGlbExportContract.ts
+@@ -1,16 +1,34 @@
+ import type { Ceiling, CgGlbExportOptions, Level, MaterialDefinition, ViewSettings, Zone } from '../types';
+ import { polygonArea, zonePolygon } from './geometry';
++import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1} from './cgGlbStableImageOrderV1';
+ 
+ /** Explicit CG-only artifact settings; all physical source layers, not a viewport cutaway. */
+ export function cgGlbArtifactSettings(source: ViewSettings, options: CgGlbExportOptions): ViewSettings {
+   if (!options || (options.ceilingPolicy !== 'include-registered' && options.ceilingPolicy !== 'omit-cutaway')) throw new Error('CG用GLBの天井方針を確認してください');
+   if (options.ceilingSurfacePolicy !== undefined && (options.ceilingSurfacePolicy !== 'passive-registered-white' || options.ceilingPolicy !== 'include-registered')) throw new Error('CG用GLBの標準白天井・補助発光除去は登録天井を含む場合のみ使用できます');
++  assertCgBinaryPolicy(options);
+   return {
+     ...source,
+     template: 'work',
+     layers: {...source.layers, spaces:true,walls:true,openings:true,fixtures:true,obstacles:true,ceilings:options.ceilingPolicy==='include-registered'},
+     sectionBox:{...source.sectionBox,enabled:false},
+   };
++}
++
++export function assertCgBinaryPolicy(options:CgGlbExportOptions):void{
++  if(options.binarySerializationPolicy!==undefined&&(options.binarySerializationPolicy!==STABLE_CG_IMAGE_ORDER_PROFILE_V1||options.ceilingSurfacePolicy!==undefined))throw new Error('CG用GLBの安定出力方針に未対応です');
++}
++/** Shared direct/package producer boundary. Legacy Blob identity and bytes stay untouched. */
++export async function finalizeCgGlbBinarySerialization(blob:Blob,options?:CgGlbExportOptions):Promise<Blob>{
++  if(!options)return blob;
++  assertCgBinaryPolicy(options);
++  if(options.binarySerializationPolicy===undefined)return blob;
++  if(blob.type!=='model/gltf-binary'||blob.size<=0)throw new Error('CG用GLBの安定出力データを確認できません');
++  const bytes=await blob.arrayBuffer();
++  if(bytes.byteLength!==blob.size)throw new Error('CG用GLBの安定出力データを確認できません');
++  const result=canonicalizeCgGlbImageOrderV1(bytes);
++  if(!result.ok)throw new Error('CG用GLBの安定出力に未対応のデータです: '+result.issue);
++  return result.changed?new Blob([result.buffer],{type:blob.type}):blob;
+ }
+ 
+ /** Source identity/envelope guard, not a construction, finish or clearance certification. */
+diff --git a/src/lib/cgGlbStableImageOrderV1.test.ts b/src/lib/cgGlbStableImageOrderV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/cgGlbStableImageOrderV1.test.ts
+@@ -0,0 +1,135 @@
++import {describe,expect,it} from 'vitest';
++import {readFileSync} from 'node:fs';
++import {join} from 'node:path';
++import {createHash} from 'node:crypto';
++import JSZip from 'jszip';
++import {finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
++import {MAX_GLB_ASSET_BYTES} from './assetValidation';
++import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1,type StableCgImageOrderIssueV1} from './cgGlbStableImageOrderV1';
++
++// Exact bytes extracted from actual direct CG raw 6d1ad955… (320px HOLD).
++// The minimal JSON wrapper below is synthetic, not the complete actual model.
++// Actual source views: position0 and four image-only views3906–3909;
++// actual package order was [3907,3908,3909,3906], logical image references
++// [322,324,325,326,330,331] = [A,B,C,D,B,D].
++const source=readFileSync(new URL('./__fixtures__/cgImageOrderActualV1.bin',import.meta.url));
++const sha=(bytes:Uint8Array|ArrayBuffer)=>createHash('sha256').update(bytes instanceof ArrayBuffer?new Uint8Array(bytes):bytes).digest('hex');
++const parts=[
++ {view:0,offset:0,length:288,sha:'d08868faac248b1060fafe4a9e10225fca6b4d8038977ba18fe43e6eb7599109'},
++ {view:3906,offset:7097432,length:31404,sha:'8531d5c1f4ddc718ee8636f88a251782d9a5aa402f25504af502d6f447e793ed'},
++ {view:3907,offset:7128836,length:53540,sha:'f68f50938f84e224b4590429032ad69e6bde43a008533998a6d9ee4a9de82356'},
++ {view:3908,offset:7182376,length:54424,sha:'ade45ae66544b89fc642f38c717fe2b6abc8a88b4119f580d5cd69d2c269c368'},
++ {view:3909,offset:7236800,length:151572,sha:'70f7f37f49a43809a1c5e286195050b659db2ebd817dcc2829bba9d21edba74b'},
++] as const;
++let sourceOffset=0;
++const payloads=parts.map(p=>{const slice=Uint8Array.from(source.subarray(sourceOffset,sourceOffset+p.length));sourceOffset+=p.length;return slice;});
++const bytes=(raw:Uint8Array)=>Uint8Array.from(raw).buffer;
++function encode(json:unknown,bin:Uint8Array<ArrayBuffer>,pretty=false):ArrayBuffer{
++ const j=new TextEncoder().encode(JSON.stringify(json,null,pretty?2:undefined)),n=Math.ceil(j.length/4)*4,total=28+n+bin.length;
++ const raw=new ArrayBuffer(total),v=new DataView(raw),out=new Uint8Array(raw);
++ v.setUint32(0,0x46546c67,true);v.setUint32(4,2,true);v.setUint32(8,total,true);v.setUint32(12,n,true);v.setUint32(16,0x4e4f534a,true);
++ out.set(j,20);out.fill(32,20+j.length,20+n);v.setUint32(20+n,bin.length,true);v.setUint32(24+n,0x004e4942,true);out.set(bin,28+n);return raw;
++}
++function decode(raw:ArrayBuffer){
++ const n=new DataView(raw).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,n)));
++ return {j,bin:new Uint8Array(raw,28+n)};
++}
++/** Synthetic minimal CG wrapper carrying the exact extracted source payloads. */
++function wrapper(order:number[],interleaved=false):{j:any;bin:Uint8Array<ArrayBuffer>}{
++ const physical=interleaved?[order[0],-1,...order.slice(1)]:[-1,...order];
++ const data=physical.map(i=>payloads[i+1]);const total=data.reduce((n,x)=>n+x.length,0),bin=new Uint8Array(total),views:any[]=[];
++ let offset=0;for(const [i,p] of data.entries()){const geometry=physical[i]===-1;views.push({buffer:0,byteOffset:offset,byteLength:p.length,...(geometry?{target:34962,byteStride:12}:{})});bin.set(p,offset);offset+=p.length;}
++ const refs=order.length?[0,1,2,3,1,3]:[];
++ const images=refs.map(i=>({mimeType:'image/png',bufferView:physical.indexOf(i)}));
++ const j={
++  asset:{version:'2.0',generator:'synthetic test wrapper of actual raw byte slices'},
++  scenes:[{nodes:[0]}],scene:0,nodes:[{name:'Floorplan_DetailedExportModel',children:[1],extras:{units:'meters',exportQuality:'detailed',viewportIndependent:true,cgExport:{version:1,ceilingPolicy:'include-registered'}}},{name:'geometry-witness',mesh:0}],
++  bufferViews:views,buffers:[{byteLength:total}],accessors:[{bufferView:physical.indexOf(-1),componentType:5126,count:24,type:'VEC3',max:[4.5,.07999999821186066,5.75],min:[-4.5,-.07999999821186066,-5.75]}],
++  materials:[{name:'material-witness',pbrMetallicRoughness:{baseColorFactor:[.4,.5,.6,1],...(images.length?{baseColorTexture:{index:0}}:{})}}],
++  textures:images.map((_,i)=>({source:i,sampler:0})),images,samplers:[{magFilter:9729,minFilter:9987}],meshes:[{primitives:[{attributes:{POSITION:0},material:0}]}],extensionsUsed:['KHR_texture_transform'],
++ };
++ return {j,bin};
++}
++const raw=(order:number[])=>{const {j,bin}=wrapper(order);return encode(j,bin);};
++const imagePayloads=(data:ReturnType<typeof decode>)=>data.j.images.map((image:any)=>{const v=data.j.bufferViews[image.bufferView];return sha(data.bin.subarray(v.byteOffset,v.byteOffset+v.byteLength));});
++function ok(value:ReturnType<typeof canonicalizeCgGlbImageOrderV1>){expect(value.ok).toBe(true);if(!value.ok)throw Error(value.issue);return value;}
++describe('CG stable image-owned suffix serialization v1, pure; no runtime policy',()=>{
++ it('exact fixture provenance from supplied actual bytes',()=>{
++  expect(sourceOffset).toBe(291228);expect(source.byteLength).toBe(sourceOffset);
++  expect(sha(source)).toBe('29f549e76355a77ec27b6bffed2e0a47adf4d7ab951882ddd07bb69e0abeb68f');
++  expect(payloads.map(sha)).toEqual(parts.map(x=>x.sha));
++  expect(STABLE_CG_IMAGE_ORDER_PROFILE_V1).toBe('stable-image-order-v1');
++ });
++ it('canonical input stays original buffer reference, exact image permutation normalizes to exact direct raw; idempotent',()=>{
++  const a=raw([0,1,2,3]),b=raw([1,2,3,0]),prior=sha(b);expect(sha(a)).not.toBe(prior);
++  const ca=ok(canonicalizeCgGlbImageOrderV1(a)),cb=ok(canonicalizeCgGlbImageOrderV1(b));
++  expect(ca).toMatchObject({changed:false,imageViewCount:4,logicalImageCount:6});expect(ca.buffer).toBe(a);
++  expect(cb).toMatchObject({changed:true,imageViewCount:4,logicalImageCount:6});expect(cb.buffer).not.toBe(b);
++  expect(Buffer.from(cb.buffer).equals(Buffer.from(a))).toBe(true);expect(sha(b)).toBe(prior);
++  const again=ok(canonicalizeCgGlbImageOrderV1(cb.buffer));expect(again.changed).toBe(false);expect(again.buffer).toBe(cb.buffer);
++ });
++ it('preserves every image payload, duplicate refs, nonimage accessor bytes and scene/material JSON',()=>{
++  const original=raw([1,2,3,0]),before=decode(original),after=decode(ok(canonicalizeCgGlbImageOrderV1(original)).buffer);
++  const expected=[parts[1].sha,parts[2].sha,parts[3].sha,parts[4].sha,parts[2].sha,parts[4].sha];
++  expect(imagePayloads(before)).toEqual(expected);expect(imagePayloads(after)).toEqual(expected);
++  expect(after.j.images.map((x:any)=>x.bufferView)).toEqual([1,2,3,4,2,4]);
++  expect(before.bin.subarray(0,288)).toEqual(after.bin.subarray(0,288));expect(sha(after.bin.subarray(0,288))).toBe(parts[0].sha);
++  for(const key of ['nodes','scenes','scene','accessors','materials','textures','samplers','meshes','buffers','extensionsUsed','asset'])expect(after.j[key]).toEqual(before.j[key]);
++  expect(after.j.bufferViews[0]).toEqual(before.j.bufferViews[0]);expect(after.bin.length).toBe(before.bin.length);
++ });
++ it('shared producer yields exact canonical real extracted image payload order; legacy Blob unchanged',async()=>{
++  const options={ceilingPolicy:'include-registered',binarySerializationPolicy:'stable-image-order-v1'} as const;
++  const marked=(order:number[])=>{const {j,bin}=wrapper(order);j.nodes[0].extras.cgExport.binarySerializationPolicy=options.binarySerializationPolicy;return new Blob([encode(j,bin)],{type:'model/gltf-binary'});};
++  const a=marked([0,1,2,3]),b=marked([1,2,3,0]);
++  expect(await finalizeCgGlbBinarySerialization(a,options)).toBe(a);
++  const output=await finalizeCgGlbBinarySerialization(b,options);expect(sha(await output.arrayBuffer())).toBe(sha(await a.arrayBuffer()));
++  expect(await finalizeCgGlbBinarySerialization(b,{ceilingPolicy:'include-registered'})).toBe(b);
++ });
++ it('valid generated CG with no images is unchanged, not a new serialization claim for geometry',()=>{
++  const a=raw([]),out=ok(canonicalizeCgGlbImageOrderV1(a));expect(out).toMatchObject({changed:false,imageViewCount:0,logicalImageCount:0});expect(out.buffer).toBe(a);
++ });
++ const cases:Array<[string,StableCgImageOrderIssueV1,(j:any,bin:Uint8Array<ArrayBuffer>)=>void]>=[
++  ['accessor shares image view','image-shared',j=>{j.accessors[0].bufferView=j.images[0].bufferView;}],
++  ['sparse accessor shares image view','image-shared',j=>{j.accessors[0].sparse={count:1,indices:{bufferView:j.images[0].bufferView,componentType:5123},values:{bufferView:0}};}],
++  ['unknown extension list','unsupported-extension',j=>{j.extensionsUsed.push('KHR_draco_mesh_compression');}],
++  ['unknown extension object','unsupported-extension',j=>{j.extensions={FAKE_ref:{view:j.images[0].bufferView}};}],
++  ['external image URI','image-profile',j=>{j.images[0].uri='https://invalid.example/asset.png';}],
++  ['other external URI','external-uri',j=>{j.extras={uri:'https://invalid.example/asset.bin'};}],
++  ['invalid image index','image-profile',j=>{j.images[0].bufferView=j.bufferViews.length;}],
++  ['invalid other buffer reference','reference',j=>{j.accessors[0].bufferView=j.bufferViews.length;}],
++  ['unknown bufferViews reference','reference',j=>{j.extras={bufferViews:[j.images[0].bufferView]};}],
++  ['overlapping source range','buffer-range',j=>{j.bufferViews[j.images[0].bufferView].byteOffset-=4;}],
++  ['image view has geometry target','image-profile',j=>{j.bufferViews[j.images[0].bufferView].target=34962;}],
++  ['invalid image signature','image-profile',(j,bin)=>{bin[j.bufferViews[j.images[0].bufferView].byteOffset]=0;}],
++  ['ordinary no CG provenance','cg-profile',j=>{delete j.nodes[0].extras.cgExport;}],
++  ['wrong buffer coverage','buffer-range',j=>{j.buffers[0].byteLength-=4;}],
++ ];
++ it.each(cases)('fails closed: %s',(_name,issue,mut)=>{
++  const {j,bin}=wrapper([0,1,2,3]);mut(j,bin);const input=encode(j,bin),before=sha(input);
++  expect(canonicalizeCgGlbImageOrderV1(input)).toEqual({ok:false,issue});expect(sha(input)).toBe(before);
++ });
++ it('valid exclusive image view interleaved with geometry rejects rather than moving geometry',()=>{
++  const {j,bin}=wrapper([0,1,2,3],true);expect(canonicalizeCgGlbImageOrderV1(encode(j,bin))).toEqual({ok:false,issue:'image-suffix'});
++ });
++ it('rejects noncanonical unrelated JSON formatting, invalid chunks and size',()=>{
++  const {j,bin}=wrapper([0,1,2,3]);expect(canonicalizeCgGlbImageOrderV1(encode(j,bin,true))).toEqual({ok:false,issue:'json'});
++  const bad=encode(j,bin);new DataView(bad).setUint32(8,bad.byteLength-4,true);
++  expect(canonicalizeCgGlbImageOrderV1(bad)).toEqual({ok:false,issue:'header'});
++  expect(canonicalizeCgGlbImageOrderV1(new ArrayBuffer(16))).toEqual({ok:false,issue:'size'});
++  expect(canonicalizeCgGlbImageOrderV1(new ArrayBuffer(MAX_GLB_ASSET_BYTES+1))).toEqual({ok:false,issue:'size'});
++ });
++ // Explicit opt-in frozen actual verification; CI unit fixtures above are portable.
++ const actualDir=process.env.FLOORPLAN_STABLE_CG_ACTUAL_DIR;
++ it.skipIf(!actualDir)('full frozen actual 320 direct and mismatched package raw canonicalize to exact same actual direct',async()=>{
++  if(!actualDir)throw Error('explicit actual path required');
++  const direct=bytes(readFileSync(join(actualDir,'direct-include-registered.glb')));
++  const zip=await JSZip.loadAsync(readFileSync(join(actualDir,'package-include-registered.zip')));
++  const pack=await zip.file('scene.cg.glb')?.async('arraybuffer');if(!pack)throw Error('actual GLB missing');
++  expect(sha(direct)).toBe('6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87');
++  expect(sha(pack)).toBe('81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5');
++  const a=ok(canonicalizeCgGlbImageOrderV1(direct)),b=ok(canonicalizeCgGlbImageOrderV1(pack));
++  expect(a).toMatchObject({changed:false,imageViewCount:16,logicalImageCount:333});expect(a.buffer).toBe(direct);
++  expect(b).toMatchObject({changed:true,imageViewCount:16,logicalImageCount:333});expect(sha(b.buffer)).toBe(sha(direct));
++  expect(Buffer.from(b.buffer).equals(Buffer.from(direct))).toBe(true);expect(ok(canonicalizeCgGlbImageOrderV1(b.buffer)).buffer).toBe(b.buffer);
++ });
++});
+diff --git a/src/lib/cgGlbStableImageOrderV1.ts b/src/lib/cgGlbStableImageOrderV1.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/cgGlbStableImageOrderV1.ts
+@@ -0,0 +1,139 @@
++import {MAX_GLB_ASSET_BYTES} from './assetValidation';
++
++/** Private pure CG serializer. Not a general glTF normalizer, image decoder,
++ * geometry certificate, runtime export policy, or scene mutation. */
++export const STABLE_CG_IMAGE_ORDER_PROFILE_V1='stable-image-order-v1' as const;
++export type StableCgImageOrderIssueV1='size'|'header'|'json'|'cg-profile'|'unsupported-extension'|'external-uri'|'buffer-range'|'image-profile'|'image-shared'|'image-suffix'|'reference'|'encode';
++export type StableCgImageOrderResultV1=
++ |{ok:true;buffer:ArrayBuffer;changed:boolean;imageViewCount:number;logicalImageCount:number}
++ |{ok:false;issue:StableCgImageOrderIssueV1};
++type Row=Record<string,unknown>;
++type View={row:Row;offset:number;length:number};
++class StableCgIssue extends Error{constructor(readonly issue:StableCgImageOrderIssueV1){super(issue);}}
++function requireStable(value:unknown,issue:StableCgImageOrderIssueV1):asserts value{if(!value)throw new StableCgIssue(issue);}
++const object=(v:unknown):v is Row=>!!v&&typeof v==='object'&&!Array.isArray(v);
++const integer=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;
++const aligned=(v:number)=>v%4===0;
++const index=(v:unknown,n:number):v is number=>integer(v)&&v<n;
++const bytesEqual=(a:Uint8Array<ArrayBuffer>,b:Uint8Array<ArrayBuffer>)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
++const allowedExtensions=new Set([
++ 'KHR_texture_transform','EXT_materials_bump','KHR_materials_specular','KHR_materials_clearcoat','KHR_materials_transmission',
++ 'KHR_materials_volume','KHR_materials_anisotropy','KHR_materials_emissive_strength',
++]);
++function allowedExtensionList(value:unknown):boolean{return value===undefined||(Array.isArray(value)&&value.every(v=>typeof v==='string'&&allowedExtensions.has(v)));}
++function readGlb(raw:ArrayBuffer):{json:Row;bin:Uint8Array<ArrayBuffer>}{
++ requireStable(raw instanceof ArrayBuffer&&raw.byteLength>=28&&raw.byteLength<=MAX_GLB_ASSET_BYTES,'size');
++ const v=new DataView(raw),n=v.getUint32(12,true);
++ requireStable(v.getUint32(0,true)===0x46546c67&&v.getUint32(4,true)===2&&v.getUint32(8,true)===raw.byteLength&&aligned(n)&&n>0&&v.getUint32(16,true)===0x4e4f534a&&20+n+8<=raw.byteLength,'header');
++ const m=v.getUint32(20+n,true);
++ requireStable(aligned(m)&&m>0&&v.getUint32(24+n,true)===0x004e4942&&28+n+m===raw.byteLength,'header');
++ const jsonBytes=new Uint8Array(raw,20,n);let json:unknown;
++ try{json=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(jsonBytes));}catch{throw new StableCgIssue('json');}
++ requireStable(object(json),'json');
++ // Generated r185 JSON.stringify profile only: do not silently normalize any
++ // unrelated whitespace, duplicate keys, numeric spellings or key order.
++ const encoded=new TextEncoder().encode(JSON.stringify(json));
++ requireStable(encoded.byteLength<=n&&n-encoded.byteLength<=3&&bytesEqual(jsonBytes.subarray(0,encoded.byteLength),encoded)&&jsonBytes.subarray(encoded.byteLength).every(x=>x===32),'json');
++ return {json,bin:new Uint8Array(raw,28+n,m)};
++}
++function assertCgProfile(json:Row):void{
++ requireStable(object(json.asset)&&json.asset.version==='2.0'&&Array.isArray(json.nodes)&&Array.isArray(json.scenes)&&index(json.scene??0,json.scenes.length),'cg-profile');
++ const scene=json.scenes[(json.scene??0) as number];
++ requireStable(object(scene)&&Array.isArray(scene.nodes)&&scene.nodes.length===1&&index(scene.nodes[0],json.nodes.length),'cg-profile');
++ const root=json.nodes[scene.nodes[0]];
++ requireStable(object(root)&&root.name==='Floorplan_DetailedExportModel'&&object(root.extras)&&root.extras.units==='meters'&&root.extras.exportQuality==='detailed'&&root.extras.viewportIndependent===true&&object(root.extras.cgExport)&&root.extras.cgExport.version===1&&(root.extras.cgExport.ceilingPolicy==='include-registered'||root.extras.cgExport.ceilingPolicy==='omit-cutaway'),'cg-profile');
++ requireStable(allowedExtensionList(json.extensionsUsed)&&allowedExtensionList(json.extensionsRequired),'unsupported-extension');
++}
++function readViews(json:Row,bin:Uint8Array<ArrayBuffer>):{views:View[];usedBytes:number}{
++ requireStable(Array.isArray(json.buffers)&&json.buffers.length===1&&object(json.buffers[0])&&json.buffers[0].uri===undefined&&integer(json.buffers[0].byteLength),'buffer-range');
++ const usedBytes=json.buffers[0].byteLength;
++ requireStable(usedBytes<=bin.byteLength&&bin.byteLength-usedBytes<=3&&bin.subarray(usedBytes).every(x=>x===0)&&Array.isArray(json.bufferViews),'buffer-range');
++ let end=0;const views:View[]=[];
++ for(const row of json.bufferViews){
++  requireStable(object(row)&&row.buffer===0&&integer(row.byteOffset??0)&&integer(row.byteLength)&&row.byteLength>0,'buffer-range');
++  const offset=(row.byteOffset??0) as number,length=row.byteLength;
++  requireStable(aligned(offset)&&aligned(length)&&offset===end&&offset+length<=usedBytes,'buffer-range');
++  views.push({row,offset,length});end+=length;
++ }
++ requireStable(end===usedBytes,'buffer-range');return {views,usedBytes};
++}
++function imageSignature(bytes:Uint8Array<ArrayBuffer>,mime:unknown):boolean{
++ if(mime==='image/png')return bytes.length>=8&&[137,80,78,71,13,10,26,10].every((x,i)=>bytes[i]===x);
++ if(mime==='image/jpeg')return bytes.length>=3&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
++ return false;
++}
++function readImages(json:Row,views:View[],bin:Uint8Array<ArrayBuffer>):{images:Row[];order:number[];owned:Set<number>}{
++ const source=json.images??[];
++ requireStable(Array.isArray(source),'image-profile');
++ const images:Row[]=[],order:number[]=[],owned=new Set<number>();
++ for(const image of source){
++  requireStable(object(image)&&image.uri===undefined&&index(image.bufferView,views.length)&&(image.mimeType==='image/png'||image.mimeType==='image/jpeg'),'image-profile');
++  const view=views[image.bufferView];
++  requireStable(imageSignature(bin.subarray(view.offset,view.offset+view.length),image.mimeType),'image-profile');
++  images.push(image);if(!owned.has(image.bufferView)){owned.add(image.bufferView);order.push(image.bufferView);}
++ }
++ return {images,order,owned};
++}
++/** Detect all literal bufferView references, including sparse accessors, and
++ * deny new extension families rather than assume unknown references are safe. */
++function auditReferences(json:Row,images:Row[],owned:Set<number>,viewCount:number):void{
++ const imageObjects=new Set<object>(images);
++ const scan=(value:unknown,depth:number):void=>{
++  requireStable(depth<=64,'reference');
++  if(Array.isArray(value)){for(const nested of value)scan(nested,depth+1);return;}
++  if(!object(value))return;
++  for(const [key,nested]of Object.entries(value)){
++   if(key==='uri')throw new StableCgIssue('external-uri');
++   if(key==='extensions')requireStable(object(nested)&&Object.keys(nested).every(k=>allowedExtensions.has(k)),'unsupported-extension');
++   if(key==='bufferView'){
++    requireStable(index(nested,viewCount),'reference');
++    if(owned.has(nested))requireStable(imageObjects.has(value),'image-shared');
++   }
++   if(key==='bufferViews')requireStable(value===json,'reference');
++   scan(nested,depth+1);
++  }
++ };
++ scan(json,0);
++}
++function allocateGlb(json:Row,binLength:number):{raw:ArrayBuffer;bin:Uint8Array<ArrayBuffer>}{
++ const encoded=new TextEncoder().encode(JSON.stringify(json)),n=Math.ceil(encoded.byteLength/4)*4,total=28+n+binLength;
++ requireStable(total<=MAX_GLB_ASSET_BYTES,'size');
++ const raw=new ArrayBuffer(total),v=new DataView(raw),bytes=new Uint8Array(raw);
++ v.setUint32(0,0x46546c67,true);v.setUint32(4,2,true);v.setUint32(8,total,true);v.setUint32(12,n,true);v.setUint32(16,0x4e4f534a,true);
++ bytes.set(encoded,20);bytes.fill(32,20+encoded.byteLength,20+n);
++ v.setUint32(20+n,binLength,true);v.setUint32(24+n,0x004e4942,true);
++ return {raw,bin:new Uint8Array(raw,28+n,binLength)};
++}
++/** Stable order by first logical image index, only for a verified image-owned
++ * contiguous suffix. Canonical inputs return the original ArrayBuffer exactly;
++ * noncanonical inputs allocate one output GLB, copy every byte unchanged and
++ * update only those suffix offsets/indices. No runtime wiring in this increment. */
++export function canonicalizeCgGlbImageOrderV1(raw:ArrayBuffer):StableCgImageOrderResultV1{
++ try{
++  const {json,bin}=readGlb(raw);assertCgProfile(json);
++  const {views,usedBytes}=readViews(json,bin);
++  const {images,order,owned}=readImages(json,views,bin);
++  auditReferences(json,images,owned,views.length);
++  const ok=(buffer:ArrayBuffer,changed:boolean):StableCgImageOrderResultV1=>({ok:true,buffer,changed,imageViewCount:order.length,logicalImageCount:images.length});
++  if(!order.length)return ok(raw,false);
++  const first=order.reduce((minimum,oldIndex)=>Math.min(minimum,oldIndex),Number.MAX_SAFE_INTEGER);
++  requireStable(order.length===views.length-first,'image-suffix');
++  for(let i=first;i<views.length;i++)requireStable(owned.has(i),'image-suffix');
++  for(const oldIndex of order)requireStable(Object.keys(views[oldIndex].row).sort().join(',')==='buffer,byteLength,byteOffset','image-profile');
++  if(order.every((oldIndex,i)=>oldIndex===first+i))return ok(raw,false);
++  const nextViews=views.map(v=>v.row),mapping=new Map<number,number>(),prefix=views[first].offset;
++  let nextOffset=prefix;
++  for(const [i,oldIndex]of order.entries()){
++   const view=views[oldIndex],newIndex=first+i;
++   mapping.set(oldIndex,newIndex);nextViews[newIndex]={...view.row,byteOffset:nextOffset};nextOffset+=view.length;
++  }
++  requireStable(nextOffset===usedBytes,'image-suffix');
++  json.bufferViews=nextViews;
++  for(const image of images){const next=mapping.get(image.bufferView as number);requireStable(next!==undefined,'reference');image.bufferView=next;}
++  const output=allocateGlb(json,bin.byteLength);output.bin.set(bin.subarray(0,prefix),0);
++  nextOffset=prefix;
++  for(const oldIndex of order){const view=views[oldIndex];output.bin.set(bin.subarray(view.offset,view.offset+view.length),nextOffset);nextOffset+=view.length;}
++  output.bin.set(bin.subarray(usedBytes),usedBytes);
++  return ok(output.raw,true);
++ }catch(error){return {ok:false,issue:error instanceof StableCgIssue?error.issue:'encode'};}
++}
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.test.ts b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+@@ -0,0 +1,78 @@
++import {describe,expect,it,vi} from 'vitest';
++import type {FloorplanDocument} from '../types';
++import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++import type {WalkthroughPackageLeaseV1,WalkthroughPackageCgRequestV1,WalkthroughProductionManifestV1,WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
++import {runWalkthroughProductionPackageAppV1} from './useWalkthroughProductionPackageAppSession';
++const lease:WalkthroughPackageLeaseV1={owner:{projectId:'a',replacementEpoch:3},document:{project:{id:'a'}} as unknown as FloorplanDocument,record:{plan:{source:{projectId:'a',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',sha256:'a'.repeat(64)}}} as unknown as WalkthroughSidecarRecord,eligible:true,generation:1};
++const blob=new Blob(['package'],{type:'application/zip'});
++const success:WalkthroughProductionPackageResultV1={ok:true,blob,filename:'walkthrough-production.zip',manifest:{} as WalkthroughProductionManifestV1,archiveSha256:'b'.repeat(64),rendererAdmission:false};
++const request:WalkthroughPackageCgRequestV1={lease,source:lease.record.plan.source,options:{ceilingPolicy:'include-registered'}};
++const setup=()=>{
++ const lock={current:null as object|null},save=vi.fn(),requestCg=vi.fn(async()=>new Blob(['model'],{type:'model/gltf-binary'})),prepare=vi.fn(async()=>success);
++ return {issued:lease,lock,save,requestCg,prepare,boundaryCurrent:()=>true,policyCurrent:()=>true,getReplacementEpoch:()=>3,threeIdle:()=>true,ceilingPolicy:'include-registered' as const};
++};
++describe('W5b independent export-scope transaction and final download authority',()=>{
++ it('one exact private producer request under held lock; releases transaction after final download',async()=>{
++  const c=setup();let token:object|null=null;
++  const requestCg=vi.fn(async(options:typeof request.options,owned:object)=>{expect(c.lock.current).toBe(owned);token=owned;expect(options).toEqual(request.options);return new Blob(['model'],{type:'model/gltf-binary'});});
++  const wrapped=vi.fn(async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{
++   expect(input.issued).toBe(lease);expect(input.getCurrent()).toBe(lease);
++   const receipt=await input.requestFreshCg(request);expect(receipt.request).toBe(request);expect(receipt.blob.type).toBe('model/gltf-binary');return success;
++  });
++  const save=vi.fn(()=>expect(c.lock.current).toBe(token));
++  await runWalkthroughProductionPackageAppV1({...c,requestCg,prepare:wrapped,save});
++  expect(requestCg).toHaveBeenCalledTimes(1);expect(save).toHaveBeenCalledWith(blob,'walkthrough-production.zip');expect(c.lock.current).toBeNull();
++ });
++ it('fails closed before preparation on stale scope/policy/native replacement or active other export',async()=>{
++  for(const change of [{boundaryCurrent:()=>false},{policyCurrent:()=>false},{getReplacementEpoch:()=>4},{threeIdle:()=>false}]){
++   const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,...change})).rejects.toThrow();expect(c.prepare).not.toHaveBeenCalled();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++  }
++ });
++ it('rejects unknown serialization before lock and forwards explicit stable policy to preparation',async()=>{
++  const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,binarySerializationPolicy:'unknown'})).rejects.toThrow('安定出力');
++  expect(c.prepare).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++  await runWalkthroughProductionPackageAppV1({...c,binarySerializationPolicy:'stable-image-order-v1'});
++  expect(c.prepare).toHaveBeenCalledWith(expect.objectContaining({binarySerializationPolicy:'stable-image-order-v1'}));
++ });
++ it('rejects the passive surface option before preparation, producer, lock or download',async()=>{
++  for(const ceilingPolicy of ['include-registered','omit-cutaway'] as const){
++   const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,ceilingPolicy,ceilingSurfacePolicy:'passive-registered-white'})).rejects.toThrow('天井方針');
++   expect(c.prepare).not.toHaveBeenCalled();expect(c.requestCg).not.toHaveBeenCalled();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++  }
++ });
++ it('no duplicate simultaneous transaction, no late final download after committed scope change',async()=>{
++  const c=setup();let alive=true,release:(r:WalkthroughProductionPackageResultV1)=>void=()=>{};
++  const prepare=vi.fn(()=>new Promise<WalkthroughProductionPackageResultV1>(resolve=>{release=resolve;}));
++  const pending=runWalkthroughProductionPackageAppV1({...c,prepare,boundaryCurrent:()=>alive});
++  expect(c.lock.current).not.toBeNull();await expect(runWalkthroughProductionPackageAppV1(c)).rejects.toThrow('他の3D出力');
++  alive=false;release(success);await expect(pending).rejects.toThrow('操作範囲');expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++ it('no late download on policy generation change or native replacement, preserves unrelated lock',async()=>{
++  for(const mode of ['policy','replace','lock'] as const){
++   const c=setup();let policy=true,epoch=3,release:(r:WalkthroughProductionPackageResultV1)=>void=()=>{};const foreign={};
++   const prepare=vi.fn(()=>new Promise<WalkthroughProductionPackageResultV1>(resolve=>{release=resolve;}));
++   const pending=runWalkthroughProductionPackageAppV1({...c,prepare,policyCurrent:()=>policy,getReplacementEpoch:()=>epoch});
++   if(mode==='policy')policy=false;else if(mode==='replace')epoch=4;else c.lock.current=foreign;
++   release(success);await expect(pending).rejects.toThrow();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBe(mode==='lock'?foreign:null);
++  }
++ });
++ it('producer scope change during awaited CG is rejected, no stale receipt or download',async()=>{
++  const c=setup();let alive=true,release:(b:Blob)=>void=()=>{},entered:()=>void=()=>{};
++  const started=new Promise<void>(resolve=>{entered=resolve;});
++  const requestCg=vi.fn(()=>{entered();return new Promise<Blob>(resolve=>{release=resolve;});});
++  const prepare=vi.fn(async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{
++   await expect(input.requestFreshCg(request)).rejects.toThrow('操作範囲');
++   return {ok:false,issue:'stale-lease'} as const;
++  });
++  const pending=runWalkthroughProductionPackageAppV1({...c,prepare,requestCg,boundaryCurrent:()=>alive});
++  await started;alive=false;release(new Blob(['model'],{type:'model/gltf-binary'}));
++  await expect(pending).rejects.toThrow('操作範囲');expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++ it('pure admission failure emits no package and retains original CG error when still current',async()=>{
++  const c=setup();
++  await expect(runWalkthroughProductionPackageAppV1({...c,prepare:async()=>({ok:false,issue:'source-not-current'})})).rejects.toThrow('再照合');
++  const prepare=async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{try{await input.requestFreshCg(request);}catch{return {ok:false,issue:'cg-export-failed'} as const;}return success;};
++  await expect(runWalkthroughProductionPackageAppV1({...c,prepare,requestCg:async()=>{throw Error('画像指定の建材に未対応');}})).rejects.toThrow('画像指定の建材に未対応');
++  expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++});
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.ts b/src/lib/useWalkthroughProductionPackageAppSession.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/useWalkthroughProductionPackageAppSession.ts
+@@ -0,0 +1,92 @@
++import {useLayoutEffect,useMemo,useRef} from 'react';
++import type {CgGlbExportOptions,FloorplanDocument,ViewMode} from '../types';
++import {downloadBlob} from './exporters';
++import {prepareWalkthroughProductionPackageV1,type WalkthroughPackageLeaseV1,type WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
++import type {SidecarOwner,WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++
++type Lock={current:object|null};
++type RunInput={
++ issued:WalkthroughPackageLeaseV1;lock:Lock;boundaryCurrent:()=>boolean;policyCurrent:()=>boolean;getReplacementEpoch:()=>number;threeIdle:()=>boolean;
++ ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];ceilingSurfacePolicy?:unknown;binarySerializationPolicy?:unknown;requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
++ save:(blob:Blob,filename:string)=>void;
++ prepare?:typeof prepareWalkthroughProductionPackageV1;
++};
++const stale=()=>new Error('設計・動画計画・操作範囲が変わりました。再選択してください。');
++const issueMessage:Record<Exclude<WalkthroughProductionPackageResultV1,{ok:true}>['issue'],string>={
++ 'stale-lease':'設計・動画計画・操作範囲が変わりました。再選択してください。',
++ 'source-not-current':'動画計画の原本を表示タブで再照合してください。',
++ 'invalid-policy':'天井方針を選び直してください。',
++ 'invalid-sidecar':'動画計画の形式を確認してください。',
++ 'cg-export-failed':'CGモデルの出力が完了しませんでした。',
++ 'cg-receipt-mismatch':'CGモデルの原本照合が完了しませんでした。',
++ 'invalid-glb':'CGモデルのデータを確認できませんでした。',
++ 'file-size':'制作パックの容量上限を超えました。',
++ 'encode-failed':'制作パックの生成が完了しませんでした。'
++};
++/** One explicit export transaction; final download happens inside the exact
++ * live boundary, not in an async continuation owned by a stale panel. */
++export async function runWalkthroughProductionPackageAppV1(input:RunInput):Promise<void>{
++ const {issued,lock,boundaryCurrent,policyCurrent,getReplacementEpoch,threeIdle,ceilingPolicy,requestCg,save,prepare=prepareWalkthroughProductionPackageV1}=input;
++ const boundary=()=>{try{return boundaryCurrent()&&policyCurrent()&&getReplacementEpoch()===issued.owner.replacementEpoch;}catch{return false;}};
++ if(!boundary())throw stale();
++ // W5b intentionally packages only the two original CG policies. Do not silently drop a passive request.
++ if(input.ceilingSurfacePolicy!==undefined)throw new Error(issueMessage['invalid-policy']);
++ if(input.binarySerializationPolicy!==undefined&&input.binarySerializationPolicy!=='stable-image-order-v1')throw new Error('CG用GLBの安定出力方針に未対応です');
++ if(lock.current!==null||!threeIdle())throw new Error('他の3D出力が完了してから実行してください。');
++ const token={};lock.current=token;
++ const active=()=>lock.current===token&&boundary();
++ let cgError:unknown;
++ try{
++  const result=await prepare({issued,getCurrent:()=>active()?issued:null,getReplacementEpoch,ceilingPolicy,binarySerializationPolicy:input.binarySerializationPolicy,requestFreshCg:async request=>{
++   if(!active())throw stale();
++   let blob:Blob;
++   try{blob=await requestCg(request.options,token);}catch(error){cgError=error;throw error;}
++   if(!active())throw stale();
++   return {request,blob};
++  }});
++  if(!active())throw stale();
++  if(!result.ok){
++   if(result.issue==='cg-export-failed'&&cgError instanceof Error)throw cgError;
++   throw new Error(issueMessage[result.issue]);
++  }
++  if(result.rendererAdmission!==false)throw new Error('制作パックの範囲を確認できません。');
++  if(!active())throw stale();
++  save(result.blob,result.filename);
++ }finally{if(lock.current===token)lock.current=null;}
++}
++type Scope={eligible:boolean;viewMode:ViewMode;interactionMode:'editing'|'viewing';activeLevelId:string};
++type HookInput={
++ document:FloorplanDocument;owner:SidecarOwner;record:WalkthroughSidecarRecord|null;recordReady:boolean;nativeOwner:object;scope:Scope;
++ lock:Lock;threeBusy:boolean;threeIdle:()=>boolean;getReplacementEpoch:()=>number;
++ nativeCurrent:()=>boolean;recordCurrent:(document:FloorplanDocument,record:WalkthroughSidecarRecord,owner:SidecarOwner)=>boolean;
++ requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
++};
++export type WalkthroughProductionPackageControlV1={
++ sessionKey:string;state:'ready'|'missing'|'recheck'|'blocked';title?:string;durationSeconds?:number;shotCount?:number;
++ request:(options:CgGlbExportOptions,policyCurrent:()=>boolean)=>Promise<void>;
++};
++/** Dedicated export scope: pendingThreeExports from our own request does not
++ * change snapshot identity. Committed tab/mode/panel/owner/source/record
++ * transitions do, including away-and-back (new generation/object). */
++export function useWalkthroughProductionPackageAppSession(input:HookInput):WalkthroughProductionPackageControlV1{
++ const {document,owner,record,recordReady,nativeOwner,scope,lock,threeBusy,threeIdle,getReplacementEpoch,nativeCurrent,recordCurrent,requestCg}=input;
++ const {eligible,viewMode,interactionMode,activeLevelId}=scope;
++ const {projectId,replacementEpoch}=owner;
++ const snapshot=useMemo(()=>({document,owner:{projectId,replacementEpoch},record,recordReady,nativeOwner,eligible,viewMode,interactionMode,activeLevelId}),[document,projectId,replacementEpoch,record,recordReady,nativeOwner,eligible,viewMode,interactionMode,activeLevelId]);
++ const generation=useRef(0),live=useRef<{snapshot:typeof snapshot;lease:WalkthroughPackageLeaseV1|null}|null>(null);
++ useLayoutEffect(()=>{
++  const next={snapshot,lease:snapshot.record?Object.freeze({owner:Object.freeze({...snapshot.owner}),document:snapshot.document,record:snapshot.record,eligible:snapshot.eligible&&snapshot.recordReady,generation:++generation.current}):null};
++  live.current=next;
++  return ()=>{if(live.current===next)live.current=null;};
++ },[snapshot]);
++ const request=async(options:CgGlbExportOptions,policyCurrent:()=>boolean)=>{
++  const issued=live.current;
++  if(!issued||issued.snapshot!==snapshot||!issued.lease||!issued.lease.eligible)throw stale();
++  const lease=issued.lease;
++  await runWalkthroughProductionPackageAppV1({issued:lease,lock,policyCurrent,getReplacementEpoch,threeIdle,
++   boundaryCurrent:()=>live.current===issued&&nativeCurrent()&&recordCurrent(lease.document,lease.record,lease.owner),
++   ceilingPolicy:options.ceilingPolicy,ceilingSurfacePolicy:options.ceilingSurfacePolicy,binarySerializationPolicy:options.binarySerializationPolicy,requestCg,save:downloadBlob});
++ };
++ return {sessionKey:projectId+':'+replacementEpoch,state:!record?'missing':!recordReady?'recheck':!eligible||threeBusy?'blocked':'ready',
++  ...(record?{title:record.plan.title,durationSeconds:record.durationSeconds,shotCount:record.plan.shots.length}:{}),request};
++}
+diff --git a/src/lib/useWalkthroughSidecarAppSession.test.ts b/src/lib/useWalkthroughSidecarAppSession.test.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.test.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.test.ts
+@@ -1,6 +1,6 @@
+ import {describe,expect,it} from 'vitest';
+ import type {FloorplanDocument} from '../types';
+-import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
++import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,walkthroughPackageRecordStillCurrentV1,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
+ import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
+ const document={} as FloorplanDocument;
+ const issue=(replacementEpoch=2,eligible=true):WalkthroughAppLease=>({owner:{projectId:'a',replacementEpoch},document,eligible,generation:1});
+@@ -38,3 +38,15 @@
+   expect(walkthroughAppEditLeaseIsCurrent(issued,{...issued,generation:3},2,document,record,record)).toBe(false);
+  });
+ });
++
++describe('W5b accepted record reference independent of the View edit lease',()=>{
++ it('requires exact owner/epoch/current accepted record/document, not View eligibility',()=>{
++  const issued=issue(2,false),record={sourceState:'current',rendererAdmission:false} as WalkthroughSidecarRecord,owner=issued.owner,session={owner,record};
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,document,record,owner)).toBe(true);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,true,2,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,3,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,{...document},record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,{...session,record:{...record}},false,2,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,document,record,{...owner,replacementEpoch:3})).toBe(false);
++ });
++});
+diff --git a/src/lib/useWalkthroughSidecarAppSession.ts b/src/lib/useWalkthroughSidecarAppSession.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.ts
+@@ -14,6 +14,11 @@
+ /** A sidecar edit also owns exact accepted record and checked native snapshot. */
+ export function walkthroughAppEditLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number,checked:FloorplanDocument|null,expected:WalkthroughSidecarRecord,accepted:WalkthroughSidecarRecord|null):boolean{
+  return walkthroughAppLeaseIsCurrent(issued,current,replacementEpoch)&&checked===issued.document&&expected===accepted;
++}
++// Exact accepted record continuity for a separate export-tab lease. No View
++// eligibility is required here; W5a performs a fresh native source inspection.
++export function walkthroughPackageRecordStillCurrentV1(issued:WalkthroughAppLease|null,session:WalkthroughSidecarSession,pending:boolean,replacementEpoch:number,document:FloorplanDocument,record:WalkthroughSidecarRecord,owner:SidecarOwner):boolean{
++ return !!issued&&!pending&&issued.document===document&&issued.owner.projectId===owner.projectId&&issued.owner.replacementEpoch===owner.replacementEpoch&&replacementEpoch===owner.replacementEpoch&&session.owner.projectId===owner.projectId&&session.owner.replacementEpoch===owner.replacementEpoch&&session.record===record&&record.sourceState==='current'&&record.rendererAdmission===false;
+ }
+ const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
+ /** App-lifetime in-memory reference only. Committed layout effect owns
+@@ -92,7 +97,11 @@
+   if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
+   adopt(issued,{session:clearWalkthroughSidecarRecord(current.session,issued.owner,()=>stillCurrent(issued)),checked:null,pending:false,notice:'cleared'});
+  },[adopt,stillCurrent]);
++ const packageRecordStillCurrent=useCallback((expectedDocument:FloorplanDocument,expectedRecord:WalkthroughSidecarRecord,expectedOwner:SidecarOwner)=>{
++  const state=stateRef.current;
++  return walkthroughPackageRecordStillCurrentV1(live.current,state.session,state.pending,replacementRef.current,expectedDocument,expectedRecord,expectedOwner);
++ },[replacementRef]);
+  const session=reconcileWalkthroughSidecarSession(state.session,owner);
+  const sameOwner=session===state.session;
+- return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit};
++ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit,packageRecordStillCurrent,packageRecordReady:sameOwner&&!state.pending&&!!session.record&&session.record.sourceState==='current'&&session.record.rendererAdmission===false};
+ }
+diff --git a/src/lib/walkthroughProductionPackageV1.test.ts b/src/lib/walkthroughProductionPackageV1.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughProductionPackageV1.test.ts
+@@ -0,0 +1,201 @@
++import JSZip from 'jszip';
++import {finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
++import {describe,expect,it,vi} from 'vitest';
++import {createDefaultProject} from '../data/templates';
++import {makeDocument} from './storage';
++import type {Ceiling,CgGlbExportOptions,FloorplanDocument,Zone} from '../types';
++import {MAX_GLB_ASSET_BYTES} from './assetValidation';
++import {deriveWalkthroughSourceLinkV1,inspectWalkthroughPlanV1,type WalkthroughPlanV1} from './walkthroughPlanV1';
++import {prepareWalkthroughSidecarDownload} from './walkthroughSidecarSessionV1';
++import {prepareWalkthroughProductionPackageV1,walkthroughPackageLeaseIsCurrentV1,type WalkthroughPackageCgReceiptV1,type WalkthroughPackageCgRequestV1,type WalkthroughPackageLeaseV1} from './walkthroughProductionPackageV1';
++
++const doc=(locked=false):FloorplanDocument=>{
++ const d=makeDocument({...createDefaultProject('cafe'),id:'project-a',frontage:9,depth:11.5},[],[],[]);
++ d.levels=[{id:'level_ground',name:'1階',elevation:0,height:2.8,locked},{id:'upper',name:'2階',elevation:3.2,height:2.7,locked}];
++ const z:Zone={id:'z',name:'注文',kind:'checkout',levelId:'level_ground',x:1,y:1,width:2,depth:2,color:'#fff',locked,required:true,notes:''};
++ const c:Ceiling={id:'c',name:'登録天井',levelId:'upper',x:0,y:0,width:4,depth:4,elevation:2.6,thickness:.1,locked};
++ d.zones=[z];d.ceilings=[c];return d;
++};
++async function fixture(document=doc()){
++ const source=await deriveWalkthroughSourceLinkV1(document);if(!source)throw Error('fixture source');
++ const plan:WalkthroughPlanV1={app:'floorplan-walkthrough-plan',version:1,id:'plan-a',title:'制作参考',coordinateUnit:'mm',timeUnit:'seconds',axis:'plan-x-right-y-down-local-fl',source,aspect:{width:16,height:9},frameRate:24,shots:[
++  {id:'outside',title:'外観',levelId:'level_ground',domain:'exterior',durationSeconds:2,transition:{kind:'start'},eyeHeightMm:1620,lens:{focalLengthMm:26,sensorWidthMm:36,nearClipMm:50},position:{interpolation:'linear',keys:[{timeSeconds:0,xMm:100,yMm:15000},{timeSeconds:2,xMm:200,yMm:14000}]},aim:{kind:'target',track:{interpolation:'linear',keys:[{timeSeconds:0,xMm:100,yMm:10000,flMm:1450},{timeSeconds:2,xMm:200,yMm:10000,flMm:1450}]}}},
++  {id:'upper-shot',title:'上階',levelId:'upper',domain:'interior',durationSeconds:2,transition:{kind:'hard-cut',reason:'level-change'},eyeHeightMm:1600.1,lens:{focalLengthMm:28,sensorWidthMm:36,nearClipMm:50},position:{interpolation:'linear',keys:[{timeSeconds:0,xMm:100,yMm:1500},{timeSeconds:2,xMm:200,yMm:1400}]},aim:{kind:'yaw-pitch',yaw:{interpolation:'linear',keys:[{timeSeconds:0,degrees:-18},{timeSeconds:2,degrees:18}]},pitch:{interpolation:'linear',keys:[{timeSeconds:0,degrees:-5},{timeSeconds:2,degrees:-8}]}}}
++ ]};
++ const record=await inspectWalkthroughPlanV1(plan,document);if(!record.ok||record.sourceState!=='current')throw Error('fixture inspection');
++ const lease:WalkthroughPackageLeaseV1={owner:{projectId:document.project.id,replacementEpoch:3},document,record,eligible:true,generation:1};
++ return {document,record,lease,plan};
++}
++function cgJson(document:FloorplanDocument,policy:CgGlbExportOptions['ceilingPolicy']){
++ const registeredCeilingIds=document.ceilings.map(c=>c.id);
++ return {
++  asset:{version:'2.0'},scene:0,scenes:[{nodes:[0]}],
++  nodes:[{name:'Floorplan_DetailedExportModel',children:[1,2],extras:{exportQuality:'detailed',viewportIndependent:true,projectName:document.project.name,storeType:document.project.storeType,units:'meters',importedFixtureCount:0,cgExport:{version:1,ceilingPolicy:policy,registeredCeilingIds,includedCeilingIds:policy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows:document.zones.map(z=>({zoneId:z.id,role:'tint'}))}}},
++   {name:'Level_Model_1階_level_ground',children:[3],extras:{levelId:'level_ground',levelElevation:0}},
++   {name:'Level_Model_2階_upper',children:[4],translation:[0,3.2,0],extras:{levelId:'upper',levelElevation:3.2}},
++   {mesh:0},{mesh:0}],
++  meshes:[{primitives:[{attributes:{POSITION:0}}]}],
++  accessors:[{bufferView:0,componentType:5126,count:3,type:'VEC3',min:[0,0,0],max:[1,0,1]}],
++  bufferViews:[{buffer:0,byteOffset:0,byteLength:36}],buffers:[{byteLength:36}],
++ };
++}
++function glb(json:unknown,type='model/gltf-binary'){
++ const raw=new TextEncoder().encode(JSON.stringify(json)),padded=Math.ceil(raw.length/4)*4;
++ const buffer=new ArrayBuffer(28+padded+36),v=new DataView(buffer),b=new Uint8Array(buffer);
++ v.setUint32(0,0x46546c67,true);v.setUint32(4,2,true);v.setUint32(8,buffer.byteLength,true);
++ v.setUint32(12,padded,true);v.setUint32(16,0x4e4f534a,true);b.fill(32,20,20+padded);b.set(raw,20);
++ v.setUint32(20+padded,36,true);v.setUint32(24+padded,0x004e4942,true);
++ [0,0,0,1,0,0,0,0,1].forEach((n,i)=>v.setFloat32(28+padded+i*4,n,true));
++ return new Blob([buffer],{type});
++}
++const sha=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
++const producer=(document:FloorplanDocument,change?:(j:any)=>void)=>vi.fn(async(request:WalkthroughPackageCgRequestV1)=>{
++ const j=cgJson(document,request.options.ceilingPolicy);change?.(j);return {request,blob:glb(j)};
++});
++const args=(lease:WalkthroughPackageLeaseV1,requestFreshCg: (r:WalkthroughPackageCgRequestV1)=>Promise<WalkthroughPackageCgReceiptV1>,ceilingPolicy:unknown='include-registered')=>({issued:lease,getCurrent:()=>lease,getReplacementEpoch:()=>lease.owner.replacementEpoch,ceilingPolicy,requestFreshCg});
++
++describe('W5a fresh, bounded, source-owned editorial production package',()=>{
++ it.each(['include-registered','omit-cutaway'] as const)('roundtrips exact bytes and deterministic ZIP for %s; no document/sidecar mutation',async policy=>{
++  const f=await fixture(),before=JSON.stringify([f.document,f.record]),raw=glb(cgJson(f.document,policy)),bytes=await raw.arrayBuffer();
++  const requestFreshCg=vi.fn(async(request:WalkthroughPackageCgRequestV1)=>({request,blob:raw}));
++  const out=await prepareWalkthroughProductionPackageV1(args(f.lease,requestFreshCg,policy));
++  expect(out.ok).toBe(true);if(!out.ok)throw Error(out.issue);
++  expect(requestFreshCg).toHaveBeenCalledTimes(1);
++  const issued=requestFreshCg.mock.calls[0][0];expect(issued.lease).toBe(f.lease);expect(issued.source).toEqual(f.plan.source);expect(issued.options).toEqual({ceilingPolicy:policy});expect(Object.isFrozen(issued)).toBe(true);
++  // Raw local and central DOS timestamps must be the ZIP epoch in every timezone.
++  // Checking only repeat bytes or JSZip roundtrip cannot detect a wrapped pre-1980 year.
++  const zipBytes=await out.blob.arrayBuffer(),zipView=new DataView(zipBytes),end=zipBytes.byteLength-22;
++  expect(zipView.getUint32(end,true)).toBe(0x06054b50);
++  expect(zipView.getUint16(end+10,true)).toBe(4);
++  let central=zipView.getUint32(end+16,true);
++  for(let i=0;i<4;i++){
++   expect(zipView.getUint32(central,true)).toBe(0x02014b50);
++   expect(zipView.getUint16(central+12,true)).toBe(0);expect(zipView.getUint16(central+14,true)).toBe(33);
++   const local=zipView.getUint32(central+42,true);
++   expect(zipView.getUint32(local,true)).toBe(0x04034b50);
++   expect(zipView.getUint16(local+10,true)).toBe(0);expect(zipView.getUint16(local+12,true)).toBe(33);
++   central+=46+zipView.getUint16(central+28,true)+zipView.getUint16(central+30,true)+zipView.getUint16(central+32,true);
++  }
++  expect(central).toBe(end);
++  const pack=await JSZip.loadAsync(await out.blob.arrayBuffer());
++  expect(Object.keys(pack.files)).toEqual(['manifest.json','scene.cg.glb','walkthrough.floorplan-walkthrough.json','README.txt']);
++  const manifest=JSON.parse(await pack.file('manifest.json')!.async('string'));expect(manifest).toEqual(out.manifest);
++  expect(manifest.source).toEqual(f.plan.source);expect(manifest.cg.ceilingPolicy).toBe(policy);expect(manifest.cg.registeredCeilingIds).toEqual(['c']);expect(manifest.cg.includedCeilingIds).toEqual(policy==='include-registered'?['c']:[]);
++  expect(manifest.coordinates.levels).toEqual([{id:'level_ground',elevationM:0},{id:'upper',elevationM:3.2}]);
++  expect(manifest.coordinates.gltfAxis).toBe('X=planXmm/1000-frontageM/2;Y=levelElevationM+FLmm/1000;Z=planYmm/1000-depthM/2');
++  expect(manifest.plan).toEqual({id:'plan-a',durationSeconds:4,frameRate:24,aspect:{width:16,height:9},shotIds:['outside','upper-shot']});
++  expect(manifest.limitations).toMatchObject({render:'not-assessed',collision:'not-assessed',audio:'none',video:'none'});
++  expect(out.rendererAdmission).toBe(false);expect(out.filename).toBe('walkthrough-production.zip');expect(out.blob.type).toBe('application/zip');
++  const model=await pack.file('scene.cg.glb')!.async('arraybuffer');expect(new Uint8Array(model)).toEqual(new Uint8Array(bytes));
++  expect(manifest.files.scene.bytes).toBe(bytes.byteLength);expect(manifest.files.scene.sha256).toBe(await sha(bytes));
++  const n=new DataView(bytes).getUint32(12,true);expect(manifest.files.scene.jsonChunkSha256).toBe(await sha(bytes.slice(20,20+n)));expect(manifest.files.scene.binChunkSha256).toBe(await sha(bytes.slice(28+n)));
++  const sidecar=await pack.file('walkthrough.floorplan-walkthrough.json')!.async('string'),expected=prepareWalkthroughSidecarDownload(f.plan,f.lease.owner,()=>true);if(!expected.ok)throw Error('expected');
++  expect(sidecar).toBe(expected.file.json);expect(JSON.parse(sidecar)).toEqual(f.plan);
++  for(const path of ['walkthrough.floorplan-walkthrough.json','README.txt']){const b=await pack.file(path)!.async('arraybuffer');const a=path.endsWith('json')?manifest.files.sidecar:manifest.files.readme;expect(a.bytes).toBe(b.byteLength);expect(a.sha256).toBe(await sha(b));}
++  expect(out.archiveSha256).toBe(await sha(await out.blob.arrayBuffer()));const again=await prepareWalkthroughProductionPackageV1(args(f.lease,requestFreshCg,policy));if(!again.ok)throw Error(again.issue);
++  expect(again.archiveSha256).toBe(out.archiveSha256);expect(new Uint8Array(await again.blob.arrayBuffer())).toEqual(new Uint8Array(await out.blob.arrayBuffer()));expect(JSON.stringify([f.document,f.record])).toBe(before);
++ });
++ it.each(['include-registered','omit-cutaway'] as const)('stable v2 package embeds exact shared producer bytes for %s',async policy=>{
++  const f=await fixture(),options={ceilingPolicy:policy,binarySerializationPolicy:'stable-image-order-v1'} as const;
++  const j=cgJson(f.document,policy);
++  Object.assign(j.nodes[0].extras!.cgExport!,{binarySerializationPolicy:options.binarySerializationPolicy});
++  const direct=await finalizeCgGlbBinarySerialization(glb(j),options);
++  const requestFreshCg=vi.fn(async(request:WalkthroughPackageCgRequestV1)=>({request,blob:await finalizeCgGlbBinarySerialization(glb(j),request.options)}));
++  const a={...args(f.lease,requestFreshCg,policy),binarySerializationPolicy:options.binarySerializationPolicy};
++  const out=await prepareWalkthroughProductionPackageV1(a);if(!out.ok)throw Error(out.issue);
++  expect(requestFreshCg.mock.calls[0][0].options).toEqual(options);
++  expect(out.manifest.version).toBe(2);expect(out.manifest.cg.binarySerializationPolicy).toBe(options.binarySerializationPolicy);
++  expect(out.filename).toBe('walkthrough-production-stable-v1.zip');
++  const pack=await JSZip.loadAsync(await out.blob.arrayBuffer());
++  expect(await sha(await pack.file('scene.cg.glb')!.async('arraybuffer'))).toBe(await sha(await direct.arrayBuffer()));
++  const repeat=await prepareWalkthroughProductionPackageV1(a);if(!repeat.ok)throw Error(repeat.issue);expect(repeat.archiveSha256).toBe(out.archiveSha256);
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,requestFreshCg,policy))).toEqual({ok:false,issue:'invalid-glb'});
++  expect(await prepareWalkthroughProductionPackageV1({...a,requestFreshCg:producer(f.document)})).toEqual({ok:false,issue:'invalid-glb'});
++  requestFreshCg.mockClear();
++  expect(await prepareWalkthroughProductionPackageV1({...a,binarySerializationPolicy:'unknown'})).toEqual({ok:false,issue:'invalid-policy'});
++  expect(await prepareWalkthroughProductionPackageV1({...a,ceilingSurfacePolicy:'passive-registered-white'})).toEqual({ok:false,issue:'invalid-policy'});
++  expect(requestFreshCg).not.toHaveBeenCalled();
++ });
++ it('requires current exact owner/epoch/record and rejects invalid policy before a producer runs',async()=>{
++  const f=await fixture(),requestFreshCg=producer(f.document);
++  expect(walkthroughPackageLeaseIsCurrentV1(f.lease,f.lease,3)).toBe(true);
++  expect(walkthroughPackageLeaseIsCurrentV1(f.lease,{...f.lease},3)).toBe(false);
++  expect(walkthroughPackageLeaseIsCurrentV1(f.lease,f.lease,4)).toBe(false);
++  expect(await prepareWalkthroughProductionPackageV1({...args(f.lease,requestFreshCg),getCurrent:()=>null})).toEqual({ok:false,issue:'stale-lease'});
++  expect(await prepareWalkthroughProductionPackageV1({...args(f.lease,requestFreshCg),getReplacementEpoch:()=>4})).toEqual({ok:false,issue:'stale-lease'});
++  const foreign={...f.lease,owner:{projectId:'other',replacementEpoch:3}};expect(await prepareWalkthroughProductionPackageV1(args(foreign,requestFreshCg))).toEqual({ok:false,issue:'stale-lease'});
++  for(const p of [undefined,null,'auto','visible','include-registered '])expect(await prepareWalkthroughProductionPackageV1({...args(f.lease,requestFreshCg),ceilingPolicy:p})).toEqual({ok:false,issue:'invalid-policy'});
++  for(const policy of ['include-registered','omit-cutaway'] as const)expect(await prepareWalkthroughProductionPackageV1({...args(f.lease,requestFreshCg,policy),ceilingSurfacePolicy:'passive-registered-white'})).toEqual({ok:false,issue:'invalid-policy'});
++  expect(requestFreshCg).not.toHaveBeenCalled();
++ });
++ it('rejects stale, unconfirmed, invalid version and changed native source before CG; valid locked current source remains export-only',async()=>{
++  const f=await fixture(),requestFreshCg=producer(f.document);
++  for(const state of ['stale','source-unconfirmed','unbound'] as const){const lease={...f.lease,record:{...f.record,sourceState:state}};expect(await prepareWalkthroughProductionPackageV1(args(lease,requestFreshCg))).toEqual({ok:false,issue:'source-not-current'});}
++  const changed={...f.lease,document:{...f.document,project:{...f.document.project,depth:12}}};expect(await prepareWalkthroughProductionPackageV1(args(changed,requestFreshCg))).toEqual({ok:false,issue:'source-not-current'});
++  const forged={...f.lease,record:{...f.record,plan:{...f.plan,version:2} as unknown as WalkthroughPlanV1}};expect(await prepareWalkthroughProductionPackageV1(args(forged,requestFreshCg))).toEqual({ok:false,issue:'invalid-sidecar'});
++  const invalid=structuredClone(f.plan);invalid.shots[1].eyeHeightMm=2800;const bad={...f.lease,record:{...f.record,plan:invalid}};expect(await prepareWalkthroughProductionPackageV1(args(bad,requestFreshCg))).toEqual({ok:false,issue:'source-not-current'});expect(requestFreshCg).not.toHaveBeenCalled();
++  const locked=await fixture(doc(true)),snapshot=JSON.stringify(locked.document);expect(await prepareWalkthroughProductionPackageV1(args(locked.lease,producer(locked.document)))).toMatchObject({ok:true});expect(JSON.stringify(locked.document)).toBe(snapshot);
++ });
++ it('rejects an arbitrary old or copied receipt rather than admitting matching project name/raw metadata',async()=>{
++  const f=await fixture(),blob=glb(cgJson(f.document,'include-registered'));let previous:WalkthroughPackageCgReceiptV1|undefined;
++  const fresh=async(request:WalkthroughPackageCgRequestV1)=>{previous={request,blob};return previous;};
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,fresh))).toMatchObject({ok:true});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,async()=>previous!))).toEqual({ok:false,issue:'cg-receipt-mismatch'});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,async request=>({request:{...request},blob})))).toEqual({ok:false,issue:'cg-receipt-mismatch'});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,async()=>{throw Error('unsupported authored CG material');}))).toEqual({ok:false,issue:'cg-export-failed'});
++ });
++ it('does not mistake a direct imported-style child carrying level metadata for another level coordinate root',async()=>{
++  const f=await fixture();const source=producer(f.document,j=>{j.nodes[0].children.push(5);j.nodes.push({name:'Imported_style_reference',mesh:0,extras:{levelId:'upper',levelElevation:3.2,selectableType:'fixture'},translation:[1,3.2,2]});});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,source))).toMatchObject({ok:true});
++ });
++ it('rejects malformed CG structure, ordinary metadata, wrong policy, foreign/duplicate rows and missing/misplaced levels',async()=>{
++  const f=await fixture();
++  for(const change of [
++   (j:any)=>delete j.nodes[0].extras.cgExport,
++   (j:any)=>{j.nodes[0].extras.cgExport.ceilingPolicy='omit-cutaway';},
++   (j:any)=>{j.nodes[0].extras.cgExport.passiveCeiling={policy:'passive-registered-white',changedCeilingIds:['c'],untouchedCeilingIds:[]};},
++   (j:any)=>{j.nodes[0].extras.cgExport.passiveCeiling=null;},
++   (j:any)=>{j.nodes[0].extras.cgExport.includedCeilingIds=[];},
++   (j:any)=>{j.nodes[0].extras.cgExport.registeredCeilingIds=['foreign'];},
++   (j:any)=>{j.nodes[0].extras.cgExport.removedPlanningRows.push({zoneId:'foreign',role:'tint'});},
++   (j:any)=>{j.nodes[0].extras.cgExport.removedPlanningRows.push({zoneId:'z',role:'tint'});},
++   (j:any)=>{j.nodes[0].extras.cgExport.removedPlanningRows=[];},
++   (j:any)=>{j.nodes[2].translation=[0,0,0];},
++   (j:any)=>{j.nodes[2].extras.levelId='foreign';},
++   (j:any)=>{j.nodes[0].children=[1];},
++   (j:any)=>{j.nodes[3].extras={cgExport:{version:1}};},
++   (j:any)=>{j.nodes[0].translation=[1,0,0];},
++   (j:any)=>{j.meshes=[];},
++   (j:any)=>{j.nodes[3].children=[0];},
++   (j:any)=>{j.buffers[0].uri='https://invalid.example/asset.bin';}
++  ])expect(await prepareWalkthroughProductionPackageV1(args(f.lease,producer(f.document,change)))).toEqual({ok:false,issue:'invalid-glb'});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,async request=>({request,blob:new Blob([new Uint8Array([0,1,2,3])],{type:'model/gltf-binary'})})))).toEqual({ok:false,issue:'invalid-glb'});
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,async request=>({request,blob:glb(cgJson(f.document,'include-registered'),'model/gltf+json')})))).toEqual({ok:false,issue:'invalid-glb'});
++ });
++ it('checks size before reading a model; no partial package',async()=>{
++  const f=await fixture(),read=vi.fn(async()=>new ArrayBuffer(1));
++  class Oversize extends Blob {override get size(){return MAX_GLB_ASSET_BYTES+1;}override arrayBuffer(){return read();}}
++  const result=await prepareWalkthroughProductionPackageV1(args(f.lease,async request=>({request,blob:new Oversize([],{type:'model/gltf-binary'})})));
++  expect(result).toEqual({ok:false,issue:'file-size'});expect(read).not.toHaveBeenCalled();
++ });
++ it('same-ID replacement, record/lease ABA and in-place source mutation during fresh CG await cannot publish',async()=>{
++  const f=await fixture(),blob=glb(cgJson(f.document,'include-registered'));
++  let current:WalkthroughPackageLeaseV1|null=f.lease,epoch=3,release:(r:WalkthroughPackageCgReceiptV1)=>void=()=>{},started:(request:WalkthroughPackageCgRequestV1)=>void=()=>{};
++  const start=new Promise<WalkthroughPackageCgRequestV1>(r=>{started=r;});
++  const pending=prepareWalkthroughProductionPackageV1({...args(f.lease,async request=>{started(request);return new Promise(r=>{release=r;});}),getCurrent:()=>current,getReplacementEpoch:()=>epoch});
++  const request=await start;current={...f.lease,generation:3,owner:{...f.lease.owner,replacementEpoch:4}};epoch=4;release({request,blob});
++  expect(await pending).toEqual({ok:false,issue:'stale-lease'});
++  current=f.lease;epoch=3;const changed=await prepareWalkthroughProductionPackageV1({...args(f.lease,async request=>{current={...f.lease,generation:4,record:{...f.record}};return {request,blob};}),getCurrent:()=>current,getReplacementEpoch:()=>epoch});
++  expect(changed).toEqual({ok:false,issue:'stale-lease'});
++  current=f.lease;const edited=await prepareWalkthroughProductionPackageV1({...args(f.lease,async request=>{f.document.project.depth+=.1;return {request,blob};}),getCurrent:()=>current,getReplacementEpoch:()=>epoch});
++  expect(edited).toEqual({ok:false,issue:'source-not-current'});
++ });
++ it('expires during actual Blob read and rejects in-place editorial mutation before package return',async()=>{
++  const f=await fixture();let current:WalkthroughPackageLeaseV1|null=f.lease;
++  class LateRead extends Blob {override async arrayBuffer(){const bytes=await super.arrayBuffer();current=null;return bytes;}}
++  const bytes=await glb(cgJson(f.document,'include-registered')).arrayBuffer();
++  expect(await prepareWalkthroughProductionPackageV1({...args(f.lease,async request=>({request,blob:new LateRead([bytes],{type:'model/gltf-binary'})})),getCurrent:()=>current})).toEqual({ok:false,issue:'stale-lease'});
++  current=f.lease;const edited=await prepareWalkthroughProductionPackageV1(args(f.lease,async request=>{f.record.plan.shots[0].title='別の下書き';return {request,blob:new Blob([bytes],{type:'model/gltf-binary'})};}));
++  expect(edited).toEqual({ok:false,issue:'source-not-current'});
++ });
++});
+diff --git a/src/lib/walkthroughProductionPackageV1.ts b/src/lib/walkthroughProductionPackageV1.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/walkthroughProductionPackageV1.ts
+@@ -0,0 +1,178 @@
++import JSZip from 'jszip';
++import type {CgGlbExportOptions,FloorplanDocument} from '../types';
++import {MAX_GLB_ASSET_BYTES,validateGlbStructure} from './assetValidation';
++import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1} from './cgGlbStableImageOrderV1';
++import {inspectWalkthroughPlanV1,type WalkthroughSourceLinkV1} from './walkthroughPlanV1';
++import {WALKTHROUGH_SIDECAR_MAX_BYTES,prepareWalkthroughSidecarDownload,type SidecarOwner,type WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++
++/** W5a: editorial handoff only. No renderer, download, document/history write,
++ * external GLB import or service. W5b must bind producer to the existing CG
++ * export under its independent committed export-scope lease. */
++export const WALKTHROUGH_PRODUCTION_PACKAGE_MAX_BYTES=MAX_GLB_ASSET_BYTES+WALKTHROUGH_SIDECAR_MAX_BYTES+512*1024;
++const MANIFEST_MAX=256*1024;
++export type WalkthroughPackageLeaseV1=Readonly<{owner:SidecarOwner;document:FloorplanDocument;record:WalkthroughSidecarRecord;eligible:boolean;generation:number}>;
++export type WalkthroughPackageCgRequestV1=Readonly<{lease:WalkthroughPackageLeaseV1;source:Readonly<WalkthroughSourceLinkV1>;options:CgGlbExportOptions}>;
++/** Returned by the private fresh CG producer, never an import API. An exact
++ * request reference is required, but it is not a cryptographic trust token.
++ * The caller must not wrap unrelated or historical blobs in a fresh receipt. */
++export type WalkthroughPackageCgReceiptV1=Readonly<{request:WalkthroughPackageCgRequestV1;blob:Blob}>;
++type Issue='stale-lease'|'source-not-current'|'invalid-policy'|'invalid-sidecar'|'cg-export-failed'|'cg-receipt-mismatch'|'invalid-glb'|'file-size'|'encode-failed';
++type Artifact={path:string;bytes:number;sha256:string};
++type CgMetadata={version:1;binarySerializationPolicy?:typeof STABLE_CG_IMAGE_ORDER_PROFILE_V1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:'tint'|'kind-surface'}>;importedFixtureCount:number};
++export type WalkthroughProductionManifestV1={
++ app:'floorplan-walkthrough-production-package';version:1|2;
++ scope:'editorial-production-input-only';provenance:'same-live-native-document-cg-request-v1';
++ source:WalkthroughSourceLinkV1;
++ cg:CgMetadata;
++ coordinates:{profile:'floorplan-plan-mm-local-fl-to-gltf-y-up-m-v1';frontageM:number;depthM:number;levels:Array<{id:string;elevationM:number}>;gltfAxis:'X=planXmm/1000-frontageM/2;Y=levelElevationM+FLmm/1000;Z=planYmm/1000-depthM/2';yaw:'0=-Z;positive=+X';pitch:'positive=+Y'};
++ plan:{id:string;durationSeconds:number;frameRate:number;aspect:{width:number;height:number};shotIds:string[]};
++ files:{scene:Artifact&{jsonChunkSha256:string;binChunkSha256:string};sidecar:Artifact;readme:Artifact};
++ limitations:{render:'not-assessed';collision:'not-assessed';doorState:'not-assessed';geometryQuality:'not-assessed';audio:'none';video:'none';binaryHashScope:'whole-GLB-and-JSON/BIN-chunks-including-materials'};
++};
++export type WalkthroughProductionPackageResultV1={ok:false;issue:Issue}|{ok:true;blob:Blob;filename:'walkthrough-production.zip'|'walkthrough-production-stable-v1.zip';manifest:WalkthroughProductionManifestV1;archiveSha256:string;rendererAdmission:false};
++const hold=(issue:Issue):WalkthroughProductionPackageResultV1=>({ok:false,issue});
++const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
++const arr=(v:unknown):unknown[]=>Array.isArray(v)?v:[];
++const finite=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
++const validIndex=(v:unknown,n:number):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<n;
++const idsEqual=(v:unknown,expected:readonly string[])=>Array.isArray(v)&&v.length===expected.length&&v.every((x,i)=>x===expected[i]);
++const sameSource=(a:WalkthroughSourceLinkV1,b:WalkthroughSourceLinkV1)=>a.projectId===b.projectId&&a.documentVersion===b.documentVersion&&a.profile===b.profile&&a.sha256===b.sha256;
++const policyValid=(v:unknown):v is CgGlbExportOptions['ceilingPolicy']=>v==='include-registered'||v==='omit-cutaway';
++const encode=(s:string)=>new TextEncoder().encode(s).buffer;
++const digest=async(b:ArrayBuffer|Uint8Array<ArrayBuffer>)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
++// JSZip writes DOS fields from UTC getters: local midnight may be before 1980.
++const fixedDate=()=>new Date(Date.UTC(1980,0,1,0,0,0,0));
++const identity=(node:Record<string,unknown>,y:number)=>node.matrix===undefined&&
++ (node.translation===undefined?y===0:JSON.stringify(node.translation)===JSON.stringify([0,y,0]))&&
++ (node.rotation===undefined||JSON.stringify(node.rotation)===JSON.stringify([0,0,0,1]))&&
++ (node.scale===undefined||JSON.stringify(node.scale)===JSON.stringify([1,1,1]));
++const validIdList=(xs:readonly string[])=>xs.every(x=>typeof x==='string'&&x.length>0&&x.trim()===x)&&new Set(xs).size===xs.length;
++
++export function walkthroughPackageLeaseIsCurrentV1(issued:WalkthroughPackageLeaseV1,current:WalkthroughPackageLeaseV1|null,replacementEpoch:number):boolean{
++ return current===issued&&issued.eligible&&Number.isSafeInteger(issued.generation)&&issued.generation>=0&&Number.isSafeInteger(replacementEpoch)&&replacementEpoch>=0&&
++ issued.owner.replacementEpoch===replacementEpoch&&issued.owner.projectId===issued.document.project.id&&issued.record.plan.source.projectId===issued.owner.projectId;
++}
++type ParsedCg={metadata:CgMetadata;jsonBytes:Uint8Array<ArrayBuffer>;binBytes:Uint8Array<ArrayBuffer>};
++/** Structural and metadata admission only. Existing CG producer owns detailed
++ * physical/fixture roster checks. Do not claim mesh/collision certification. */
++function parseCgArtifact(bytes:ArrayBuffer,document:FloorplanDocument,policy:CgGlbExportOptions['ceilingPolicy'],serialization:CgGlbExportOptions['binarySerializationPolicy']):ParsedCg|null{
++ const structure=validateGlbStructure(bytes);if(structure.chunkCount!==2||!structure.hasBinaryChunk)return null;
++ const v=new DataView(bytes),jsonLength=v.getUint32(12,true),binOffset=20+jsonLength,binLength=v.getUint32(binOffset,true);
++ if(v.getUint32(binOffset+4,true)!==0x004e4942||binLength===0||binOffset+8+binLength!==bytes.byteLength)return null;
++ const j=structure.json,nodes=arr(j.nodes),scenes=arr(j.scenes),meshes=arr(j.meshes),accessors=arr(j.accessors);
++ if(!validIndex(j.scene??0,scenes.length)||!nodes.length||!meshes.length||!accessors.length)return null;
++ const scene=scenes[(j.scene??0) as number];if(!obj(scene)||!Array.isArray(scene.nodes)||scene.nodes.length!==1||!validIndex(scene.nodes[0],nodes.length))return null;
++ const rootIndex=scene.nodes[0],root=nodes[rootIndex];
++ if(!obj(root)||root.name!=='Floorplan_DetailedExportModel'||!identity(root,0)||!obj(root.extras))return null;
++ const meta=root.extras;
++ if(meta.units!=='meters'||meta.exportQuality!=='detailed'||meta.viewportIndependent!==true||meta.projectName!==document.project.name||meta.storeType!==document.project.storeType||
++ !finite(meta.importedFixtureCount)||!Number.isSafeInteger(meta.importedFixtureCount)||meta.importedFixtureCount<0||meta.importedFixtureCount>document.fixtures.length||!obj(meta.cgExport))return null;
++ if(nodes.filter(n=>obj(n)&&obj(n.extras)&&Object.hasOwn(n.extras,'cgExport')).length!==1)return null;
++ const cg=meta.cgExport,registered=document.ceilings.map(c=>c.id),included=policy==='include-registered'?registered:[];
++ // W5b legacy policies cannot admit a passive result with unrepresented material semantics.
++ if(Object.hasOwn(cg,'passiveCeiling'))return null;
++ if(serialization===undefined?Object.hasOwn(cg,'binarySerializationPolicy'):cg.binarySerializationPolicy!==serialization)return null;
++ if(serialization!==undefined){const canonical=canonicalizeCgGlbImageOrderV1(bytes);if(!canonical.ok||canonical.changed||canonical.buffer!==bytes)return null;}
++ if(cg.version!==1||cg.ceilingPolicy!==policy||!validIdList(registered)||!idsEqual(cg.registeredCeilingIds,registered)||!idsEqual(cg.includedCeilingIds,included)||!Array.isArray(cg.removedPlanningRows))return null;
++ const zones=document.zones.map(z=>z.id);if(!validIdList(zones))return null;
++ const removed:CgMetadata['removedPlanningRows']=[],pairs=new Set<string>();
++ for(const row of cg.removedPlanningRows){
++  if(!obj(row)||Object.keys(row).length!==2||typeof row.zoneId!=='string'||!zones.includes(row.zoneId)||(row.role!=='tint'&&row.role!=='kind-surface'))return null;
++  const key=JSON.stringify([row.zoneId,row.role]);if(pairs.has(key))return null;pairs.add(key);removed.push({zoneId:row.zoneId,role:row.role});
++ }
++ if(zones.some(id=>!pairs.has(JSON.stringify([id,'tint']))))return null;
++ const levelIds=document.levels.map(l=>l.id);if(!levelIds.length||!validIdList(levelIds)||document.levels.some(l=>!finite(l.elevation)||!finite(l.height)||l.height<=0))return null;
++ const childIds=arr(root.children),levelsSeen=new Set<string>();
++ for(const id of childIds){
++  if(!validIndex(id,nodes.length))return null;
++  const child=nodes[id];if(!obj(child))return null;
++  const extra=child.extras,levelRoot=typeof child.name==='string'&&child.name.startsWith('Level_Model_');
++  if(!obj(extra)||!Object.hasOwn(extra,'levelId')){if(levelRoot)return null;continue;}
++  const level=document.levels.find(l=>l.id===extra.levelId);
++  if(!level||(Object.hasOwn(extra,'levelElevation')&&extra.levelElevation!==level.elevation))return null;
++  // Imported fixture roots are also direct children carrying levelId and
++  // levelElevation; they are not level-coordinate roots (actual CG evidence).
++  if(!levelRoot)continue;
++  if(Object.keys(extra).length!==2||extra.levelElevation!==level.elevation||levelsSeen.has(level.id)||!identity(child,level.elevation))return null;
++  levelsSeen.add(level.id);
++ }
++ if(levelsSeen.size!==levelIds.length)return null;
++ // At least one reachable POSITION primitive, reject cyclic/repeated hierarchy
++ // and unknown mesh references. This is not a full glTF accessor geometry audit.
++ let geometry=false;const stack=[rootIndex],seen=new Set<number>();
++ while(stack.length){
++  const i=stack.pop()!;if(seen.has(i))return null;seen.add(i);
++  const n=nodes[i];if(!obj(n))return null;
++  if(n.mesh!==undefined){
++   if(!validIndex(n.mesh,meshes.length))return null;const mesh=meshes[n.mesh];if(!obj(mesh)||!Array.isArray(mesh.primitives))return null;
++   for(const primitive of mesh.primitives){if(!obj(primitive)||!obj(primitive.attributes)||!validIndex(primitive.attributes.POSITION,accessors.length))continue;
++    const position=accessors[primitive.attributes.POSITION];if(obj(position)&&position.type==='VEC3'&&position.componentType===5126&&finite(position.count)&&Number.isSafeInteger(position.count)&&position.count>0)geometry=true;
++   }
++  }
++  if(n.children!==undefined&&!Array.isArray(n.children))return null;
++  for(const next of arr(n.children)){if(!validIndex(next,nodes.length))return null;stack.push(next);}
++ }
++ if(!geometry)return null;
++ return {metadata:{version:1,...(serialization?{binarySerializationPolicy:serialization}:{}),ceilingPolicy:policy,registeredCeilingIds:[...registered],includedCeilingIds:[...included],removedPlanningRows:removed,importedFixtureCount:meta.importedFixtureCount},jsonBytes:new Uint8Array(bytes,20,jsonLength),binBytes:new Uint8Array(bytes,binOffset+8,binLength)};
++}
++const README='floorplan 動画制作パック（参考）\n\nscene.cg.glb: CG用3Dモデル（m、glTF Y-up）\nwalkthrough.floorplan-walkthrough.json: 別動画計画（mm、秒、階ローカルFL）\nmanifest.json: 原本・ファイルSHA256、天井方針、座標変換\n\n動画・音声は未生成。描画品質、衝突、扉状態、施工は未検証です。BINハッシュは形状・画像等を含む実バイトであり、形状のみの同一性証明ではありません。原本の照合は同じfloorplan設計データを使用してください。\n';
++
++export async function prepareWalkthroughProductionPackageV1(input:{
++ issued:WalkthroughPackageLeaseV1;getCurrent:()=>WalkthroughPackageLeaseV1|null;getReplacementEpoch:()=>number;ceilingPolicy:unknown;ceilingSurfacePolicy?:unknown;binarySerializationPolicy?:unknown;
++ requestFreshCg:(request:WalkthroughPackageCgRequestV1)=>Promise<WalkthroughPackageCgReceiptV1>;
++}):Promise<WalkthroughProductionPackageResultV1>{
++ const {issued,getCurrent,getReplacementEpoch,requestFreshCg}=input;
++ const document=issued.document,record=issued.record,generation=issued.generation,owner={...issued.owner};
++ const current=()=>{try{return issued.document===document&&issued.record===record&&issued.generation===generation&&issued.owner.projectId===owner.projectId&&issued.owner.replacementEpoch===owner.replacementEpoch&&walkthroughPackageLeaseIsCurrentV1(issued,getCurrent(),getReplacementEpoch());}catch{return false;}};
++ if(!current())return hold('stale-lease');
++ const policy=input.ceilingPolicy,serialization=input.binarySerializationPolicy;if(!policyValid(policy)||input.ceilingSurfacePolicy!==undefined||(serialization!==undefined&&serialization!==STABLE_CG_IMAGE_ORDER_PROFILE_V1))return hold('invalid-policy');
++ if(record.sourceState!=='current'||record.rendererAdmission!==false)return hold('source-not-current');
++ if(!finite(document.project.frontage)||document.project.frontage<=0||!finite(document.project.depth)||document.project.depth<=0)return hold('source-not-current');
++ let checked:Awaited<ReturnType<typeof inspectWalkthroughPlanV1>>;
++ try{checked=await inspectWalkthroughPlanV1(record.plan,document);}catch{return hold(current()?'source-not-current':'stale-lease');}
++ if(!current())return hold('stale-lease');
++ if(!checked.ok)return hold('invalid-sidecar');
++ if(checked.sourceState!=='current'||checked.rendererAdmission!==false||!sameSource(checked.plan.source,record.plan.source))return hold('source-not-current');
++ const plan=checked.plan;
++ const file=prepareWalkthroughSidecarDownload(plan,owner,current);
++ if(!file.ok)return hold(file.issue==='stale-session'?'stale-lease':file.issue==='file-size'?'file-size':'invalid-sidecar');
++ if(!current())return hold('stale-lease');
++ const planBytes=encode(file.file.json);if(planBytes.byteLength>WALKTHROUGH_SIDECAR_MAX_BYTES)return hold('file-size');
++ const request:WalkthroughPackageCgRequestV1=Object.freeze({lease:issued,source:Object.freeze({...plan.source}),options:Object.freeze({ceilingPolicy:policy,...(serialization?{binarySerializationPolicy:serialization}:{})})});
++ let receipt:WalkthroughPackageCgReceiptV1;
++ try{receipt=await requestFreshCg(request);}catch{return hold(current()?'cg-export-failed':'stale-lease');}
++ if(!current())return hold('stale-lease');
++ if(!receipt||receipt.request!==request||!(receipt.blob instanceof Blob))return hold('cg-receipt-mismatch');
++ const blob=receipt.blob;if(blob.type!=='model/gltf-binary')return hold('invalid-glb');
++ if(blob.size<=0||blob.size>MAX_GLB_ASSET_BYTES)return hold('file-size');
++ let bytes:ArrayBuffer,parsed:ParsedCg|null;
++ try{bytes=await blob.arrayBuffer();if(!current())return hold('stale-lease');if(bytes.byteLength!==blob.size)return hold('invalid-glb');parsed=parseCgArtifact(bytes,document,policy,serialization);}catch{return hold(current()?'invalid-glb':'stale-lease');}
++ if(!parsed)return hold('invalid-glb');
++ // Reinspect after async producer; pointer checks alone do not excuse an
++ // accidental in-place native/record mutation. Never update the accepted plan.
++ const sameLiveSource=async()=>{try{const rechecked=await inspectWalkthroughPlanV1(record.plan,document);return current()&&record.sourceState==='current'&&record.rendererAdmission===false&&rechecked.ok&&rechecked.sourceState==='current'&&sameSource(rechecked.plan.source,plan.source)&&JSON.stringify(rechecked.plan)===JSON.stringify(plan);}catch{return false;}};
++ if(!await sameLiveSource())return hold(current()?'source-not-current':'stale-lease');
++ const readme=encode(README+(serialization?'画像の格納順のみ安定化（stable-image-order-v1）。画質・形状の追加補正はありません。\n':''));
++ try{
++  const [glbSha,jsonSha,binSha,sidecarSha,readmeSha]=await Promise.all([digest(bytes),digest(parsed.jsonBytes),digest(parsed.binBytes),digest(planBytes),digest(readme)]);
++  if(!current())return hold('stale-lease');
++  const manifest:WalkthroughProductionManifestV1={
++   app:'floorplan-walkthrough-production-package',version:serialization?2:1,scope:'editorial-production-input-only',provenance:'same-live-native-document-cg-request-v1',
++   source:{...plan.source},cg:parsed.metadata,
++   coordinates:{profile:'floorplan-plan-mm-local-fl-to-gltf-y-up-m-v1',frontageM:document.project.frontage,depthM:document.project.depth,levels:document.levels.map(l=>({id:l.id,elevationM:l.elevation})),gltfAxis:'X=planXmm/1000-frontageM/2;Y=levelElevationM+FLmm/1000;Z=planYmm/1000-depthM/2',yaw:'0=-Z;positive=+X',pitch:'positive=+Y'},
++   plan:{id:plan.id,durationSeconds:checked.durationSeconds,frameRate:plan.frameRate,aspect:{...plan.aspect},shotIds:plan.shots.map(s=>s.id)},
++   files:{scene:{path:'scene.cg.glb',bytes:bytes.byteLength,sha256:glbSha,jsonChunkSha256:jsonSha,binChunkSha256:binSha},sidecar:{path:'walkthrough.floorplan-walkthrough.json',bytes:planBytes.byteLength,sha256:sidecarSha},readme:{path:'README.txt',bytes:readme.byteLength,sha256:readmeSha}},
++   limitations:{render:'not-assessed',collision:'not-assessed',doorState:'not-assessed',geometryQuality:'not-assessed',audio:'none',video:'none',binaryHashScope:'whole-GLB-and-JSON/BIN-chunks-including-materials'},
++  };
++  const manifestBytes=encode(JSON.stringify(manifest,null,2)+'\n');if(manifestBytes.byteLength>MANIFEST_MAX)return hold('file-size');
++  const zip=new JSZip(),options={date:fixedDate(),createFolders:false,unixPermissions:0o100644};
++  zip.file('manifest.json',manifestBytes,options);zip.file(manifest.files.scene.path,bytes,options);zip.file(manifest.files.sidecar.path,planBytes,options);zip.file(manifest.files.readme.path,readme,options);
++  const archiveBytes=await zip.generateAsync({type:'arraybuffer',compression:'STORE',platform:'UNIX'});
++  if(!current())return hold('stale-lease');
++  if(archiveBytes.byteLength>WALKTHROUGH_PRODUCTION_PACKAGE_MAX_BYTES)return hold('file-size');
++  const archiveSha256=await digest(archiveBytes);
++  if(!await sameLiveSource())return hold(current()?'source-not-current':'stale-lease');
++  if(!current())return hold('stale-lease');
++  return {ok:true,blob:new Blob([archiveBytes],{type:'application/zip'}),filename:serialization?'walkthrough-production-stable-v1.zip':'walkthrough-production.zip',manifest,archiveSha256,rendererAdmission:false};
++ }catch{return hold(current()?'encode-failed':'stale-lease');}
++}
+diff --git a/src/types.ts b/src/types.ts
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -850,7 +850,7 @@
+ export type ViewMode = 'plan' | 'split' | 'three';
+ 
+ /** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
+-export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white' }>;
++export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white'; binarySerializationPolicy?: 'stable-image-order-v1' }>;
+ 
+ export interface SceneExportHandle {
+   exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;

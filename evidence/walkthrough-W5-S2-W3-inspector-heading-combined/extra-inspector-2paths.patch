@@ -1,0 +1,31 @@
+diff --git a/src/components/Inspector.tsx b/src/components/Inspector.tsx
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -947,7 +947,7 @@
+       {fixture && (
+         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+           <div className="block-header">
+-            <h2>選択中アセット</h2>
++            <h2 data-role="selected-fixture-heading" aria-label="選択中アセット" title="選択中アセット"><span style={{whiteSpace:'nowrap'}}>選択</span><wbr/><span style={{whiteSpace:'nowrap'}}>什器</span></h2>
+             <div className="inline-tools">
+               <button
+                 type="button"
+diff --git a/src/components/InspectorBasicPlacementOrder.test.tsx b/src/components/InspectorBasicPlacementOrder.test.tsx
+--- a/src/components/InspectorBasicPlacementOrder.test.tsx
++++ b/src/components/InspectorBasicPlacementOrder.test.tsx
+@@ -26,6 +26,15 @@
+       const group=html.slice(html.lastIndexOf('<fieldset',start),end+11);
+       const quick=html.indexOf('data-role="selected-fixture-quick-scope"');
+       const envelope=html.indexOf('aria-label="回転後図面外形とFL"');
++      const heading=html.match(/<h2[^>]*data-role="selected-fixture-heading"[^>]*>([\s\S]*?)<\/h2>/)?.[0];
++      expect(heading).toBeDefined();expect(heading).toContain('aria-label="選択中アセット"');expect(heading).toContain('title="選択中アセット"');
++      expect(heading).toContain('<span style="white-space:nowrap">選択</span><wbr/><span style="white-space:nowrap">什器</span>');
++      expect(heading!.replace(/<[^>]*>/g,'')).toBe('選択什器');
++      const header=html.slice(html.indexOf(heading!),quick);const buttons=[...header.matchAll(/<button([^>]*)>/g)].map(m=>m[1]);
++      expect(buttons.map(b=>b.match(/aria-label="([^"]+)"/)?.[1])).toEqual(['什器を30度回転',locked?'什器のロックを解除':'什器をロック','什器を複製','什器を削除']);
++      expect(buttons.map(b=>b.includes('disabled=""'))).toEqual([readOnly||locked,readOnly,readOnly||locked,readOnly||locked]);
++      expect(buttons[1]).toContain(`aria-pressed="${locked}"`);
++      expect(header).not.toContain('tabindex=');
+       expect(quick).toBeGreaterThan(-1);
+       expect(quick).toBeLessThan(start);
+       expect(html.slice(quick,start)).toContain('施工・安全未確認');
