@@ -1,0 +1,150 @@
+{
+  "app": "floorplan-walkthrough-plan",
+  "version": 1,
+  "id": "cafe-morning-light-gaze-smooth-reference-v2",
+  "title": "朝灯珈琲 13秒 視線構成・緩やか参考V2",
+  "coordinateUnit": "mm",
+  "timeUnit": "seconds",
+  "axis": "plan-x-right-y-down-local-fl",
+  "source": {
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098"
+  },
+  "aspect": {
+    "width": 16,
+    "height": 9
+  },
+  "frameRate": 24,
+  "shots": [
+    {
+      "id": "exterior",
+      "title": "外観",
+      "levelId": "level_ground",
+      "domain": "exterior",
+      "durationSeconds": 5,
+      "transition": {
+        "kind": "start"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 3950,
+            "yMm": 18250
+          },
+          {
+            "timeSeconds": 5,
+            "xMm": 5050,
+            "yMm": 13900
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "smoothstep",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 4500,
+              "yMm": 11500,
+              "flMm": 1450
+            },
+            {
+              "timeSeconds": 5,
+              "xMm": 5050,
+              "yMm": 11500,
+              "flMm": 1450
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "interior",
+      "title": "内観",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 8,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "closed-door-reference",
+        "openingId": "opening-fictional-cafe-morning-light-entry"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 5000,
+            "yMm": 10950
+          },
+          {
+            "timeSeconds": 8,
+            "xMm": 5000,
+            "yMm": 5000
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "smoothstep",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 2050.0,
+              "yMm": 4300.0,
+              "flMm": 1000
+            },
+            {
+              "timeSeconds": 2.1,
+              "xMm": 2050.0,
+              "yMm": 4300.0,
+              "flMm": 1000
+            },
+            {
+              "timeSeconds": 4.8,
+              "xMm": 6650.0,
+              "yMm": 3750.0,
+              "flMm": 850.0
+            },
+            {
+              "timeSeconds": 6.0,
+              "xMm": 6650.0,
+              "yMm": 3750.0,
+              "flMm": 850.0
+            },
+            {
+              "timeSeconds": 7.4,
+              "xMm": 6442.5,
+              "yMm": 700.0,
+              "flMm": 1057.5
+            },
+            {
+              "timeSeconds": 8.0,
+              "xMm": 6442.5,
+              "yMm": 700.0,
+              "flMm": 1057.5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "features": [
+    {
+      "id": "zone-fictional-cafe-morning-light-order",
+      "kind": "planning-zone",
+      "anchorMmFL": [
+        2050,
+        4300,
+        1000
+      ],
+      "holdLocalSeconds": [
+        0,
+        2.1
+      ],
+      "basis": "native order-zone center, reference FL1000; no POS installed",
+      "expectedHoldFrames": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ]
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "kind": "fixture",
+      "anchorMmFL": [
+        6650,
+        3750,
+        850
+      ],
+      "holdLocalSeconds": [
+        4.8,
+        6
+      ],
+      "basis": "native worktable center/top FL850",
+      "expectedHoldFrames": [
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ]
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-display",
+      "kind": "fixture",
+      "anchorMmFL": [
+        6442.5,
+        700,
+        1057.5
+      ],
+      "holdLocalSeconds": [
+        7.4,
+        8
+      ],
+      "basis": "native max-Y envelope, X center,75%H; no actual front orientation claim",
+      "expectedHoldFrames": [
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311
+      ]
+    }
+  ],
+  "creativeBounds": {
+    "angularVelocityDegPerSecond": 60,
+    "angularAccelerationDegPerSecond2": 180,
+    "sampleFps": [
+      24,
+      120
+    ],
+    "scope": "camera orientation angular vector diagnostic only, not medical comfort; no cut bridging"
+  },
+  "math": {
+    "terminal": "SOURCE_CAMERA_MATH_PASS_NO_PACKAGE_ADMISSION",
+    "poseSetSHA": "a91a3d30aa8b95f0997eb50778dcfa8e55275e640980fa98e6869912b8d8743a",
+    "framesSHA": "921fb6b87744dad38b40045866a7766d2d7a7a939cbda152707a688dce2bdc3f",
+    "all312RouteLensCutExact": true,
+    "exterior120Exact": true,
+    "rateRows": [
+      {
+        "shotId": "exterior",
+        "fps": 24,
+        "intervals": 120,
+        "accelerationPairs": 119,
+        "maxAngularVelocityDegPerSecond": 2.0668161938265857,
+        "velocityWitnessLocalSeconds": [
+          3.8333333333333335,
+          3.875
+        ],
+        "maxAngularAccelerationDegPerSecond2": 3.5383974368740776,
+        "accelerationWitnessLocalSeconds": 4.958333333333333,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "interior",
+        "fps": 24,
+        "intervals": 192,
+        "accelerationPairs": 191,
+        "maxAngularVelocityDegPerSecond": 32.57016416753519,
+        "velocityWitnessLocalSeconds": [
+          3.75,
+          3.7916666666666665
+        ],
+        "maxAngularAccelerationDegPerSecond2": 134.10585635285594,
+        "accelerationWitnessLocalSeconds": 6.041666666666667,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "exterior",
+        "fps": 120,
+        "intervals": 600,
+        "accelerationPairs": 599,
+        "maxAngularVelocityDegPerSecond": 2.066988346346181,
+        "velocityWitnessLocalSeconds": [
+          3.8583333333333334,
+          3.8666666666666667
+        ],
+        "maxAngularAccelerationDegPerSecond2": 3.5953883219825924,
+        "accelerationWitnessLocalSeconds": 4.991666666666666,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      },
+      {
+        "shotId": "interior",
+        "fps": 120,
+        "intervals": 960,
+        "accelerationPairs": 959,
+        "maxAngularVelocityDegPerSecond": 32.58240429452011,
+        "velocityWitnessLocalSeconds": [
+          3.75,
+          3.7583333333333333
+        ],
+        "maxAngularAccelerationDegPerSecond2": 136.73389372972397,
+        "accelerationWitnessLocalSeconds": 6.008333333333334,
+        "velocityGate": true,
+        "accelerationGate": true,
+        "endpointDiagnosticOnly": true
+      }
+    ],
+    "allCreativeMathGates": true,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  }
+}

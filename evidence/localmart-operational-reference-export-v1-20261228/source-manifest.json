@@ -1,0 +1,30 @@
+{
+  "baseSource": [
+    1196,
+    "4b9111c3cf807cc9ebc3b43975676c5876b478aa2d7f0203b61b482eb7aaa74a"
+  ],
+  "candidateSource": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "unchangedRequiredLib": {
+    "src/lib/operationalReferenceAuditV1.ts": "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d",
+    "src/lib/operationalReferenceAuditV1.test.ts": "a0db957a3dc78dfd5a29712f6ba891becdafdbbc518a4a269b15ffa404620a21",
+    "src/lib/a3RecoveryCanonicalSource.ts": "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389"
+  },
+  "changedPaths": [
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.test.ts",
+      "oldSHA256": null,
+      "newSHA256": "bce0c2c4f1d32fa0789463071220af775f8c19a44940cbb1200ac889d24285bd",
+      "newGit": "5ca29f2456e2a9ece5401a1dc7b77d9afe6f413b"
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.ts",
+      "oldSHA256": null,
+      "newSHA256": "072d739f495ec6312380b866c5ccb5132005c57a08d51a81e599603a0c8f2198",
+      "newGit": "391d9d932562c8e4d8e84de41a149eada818364a"
+    }
+  ],
+  "scope": "standalone detached pure source report formatter + test; no UI or ordinary output integration"
+}

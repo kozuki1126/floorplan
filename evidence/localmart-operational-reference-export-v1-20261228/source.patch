@@ -1,0 +1,142 @@
+diff --git a/src/lib/operationalReferenceAuditExportV1.test.ts b/src/lib/operationalReferenceAuditExportV1.test.ts
+new file mode 100644
+index 0000000..5ca29f2
+--- /dev/null
++++ b/src/lib/operationalReferenceAuditExportV1.test.ts
+@@ -0,0 +1,26 @@
++import {describe,expect,it} from 'vitest';
++import actualRaw from '../../evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json?raw';
++import type {FloorplanDocument} from '../types';
++import {auditNominalOpeningProjectionV1,type OperationalProjectionRequestV1,type OperationalFrontRequestV1} from './operationalReferenceAuditV1';
++import {buildOperationalReferenceAuditExportV1,OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1,OPERATIONAL_REFERENCE_EXPORT_NOTE_V1} from './operationalReferenceAuditExportV1';
++const source=():FloorplanDocument=>JSON.parse(actualRaw) as FloorplanDocument;
++const changed=()=>{const d=source();Object.assign(d.fixtures.find(f=>f.id==='fx-mart-stock')!,{x:.175,y:.55,rotation:90});Object.assign(d.fixtures.find(f=>f.id==='fx-mart-receiving-rack')!,{x:1.85,y:.625,rotation:270});return d;};
++const P:OperationalProjectionRequestV1={levelId:'level_ground',openingId:'opening-mart-receiving',toward:'positive-normal',depthMm:2065,basis:'nominal-opening-cut-from-wall-face'};
++const FR:OperationalFrontRequestV1={levelId:'level_ground',first:{fixtureId:'fx-mart-stock',presetId:'okamura-63y6am-za75',revision:'0.1.2',basis:'registered-native-plan-negative-y-reference'},second:{fixtureId:'fx-mart-receiving-rack',presetId:'tanico-tre-pr-150',revision:'0.1.0',basis:'registered-native-plan-negative-y-reference'}};
++const freeze=<T,>(v:T):T=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
++const run=(s:FloorplanDocument|null,p:OperationalProjectionRequestV1|null=P,f:OperationalFrontRequestV1|null=FR)=>buildOperationalReferenceAuditExportV1({source:s,projectionRequest:p,frontRequest:f});
++// Minimal RFC4180 reader: verify complete cell values incl embedded newline/quotes.
++function rows(s:string){expect(s.charCodeAt(0)).toBe(0xfeff);const out:string[][]=[];let row:string[]=[],v='',q=false;for(let i=1;i<s.length;i++){const ch=s[i];if(ch==='"'){if(q&&s[i+1]==='"'){v+='"';i++;}else q=!q;}else if(!q&&ch===','){row.push(v);v='';}else if(!q&&ch==='\r'&&s[i+1]==='\n'){row.push(v);out.push(row);row=[];v='';i++;}else v+=ch;}expect(q).toBe(false);expect(row).toEqual([]);expect(v).toBe('');expect(out.every(x=>x.length===16&&x.every(c=>c.length>0))).toBe(true);return out.slice(1);}
++const metric=(r:string[][],name:string,section?:string)=>r.find(x=>x[11]===name&&(!section||x[0]===section));
++const value=(r:string[][],name:string,section?:string)=>metric(r,name,section)?.[12];
++const sha=(r:Awaited<ReturnType<typeof run>>)=>r.report.source.state==='captured'?r.report.source.sha256:null;
++describe('separate operational reference audit JSON/CSV formatter',()=>{
++ it('actual A/B exact native numeric witnesses match pure/UI, unchanged source and explicit request provenance',async()=>{const a=source(),b=changed(),beforeA=JSON.stringify(a),beforeB=JSON.stringify(b);const A=await run(freeze(a),freeze(P),freeze(FR)),B=await run(freeze(b));expect(JSON.stringify(a)).toBe(beforeA);expect(JSON.stringify(b)).toBe(beforeB);expect(A.jsonFilename).toBe('operational-reference-audit.json');expect(A.csvFilename).toBe('operational-reference-audit.csv');expect(JSON.parse(A.json)).toEqual(A.report);expect(JSON.parse(B.json)).toEqual(B.report);expect(A.report.units).toEqual({length:'mm',area:'m2',exactArea:'mm2'});expect(A.report.note).toBe(OPERATIONAL_REFERENCE_EXPORT_NOTE_V1);expect(A.report.actualOperation).toBe('not-assessed');expect(A.report.legal).toBe('not-assessed');expect(A.report.scope).toBe('authored-closed-rectangle-reference-only');expect(A.report.source).toMatchObject({state:'captured',profile:OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1,projectId:a.project.id,updatedAt:a.updatedAt});expect(sha(A)).toMatch(/^[0-9a-f]{64}$/);expect(sha(B)).not.toBe(sha(A));expect(A.json).not.toContain('referenceGeometryKey');expect(A.json).not.toContain('"severity"');expect(A.report.projection.request).toEqual({state:'selected',value:P});expect(B.report.front.request).toEqual({state:'selected',value:FR});const ar=rows(A.csv),br=rows(B.csv);expect(value(ar,'既知矩形重複面積（和集合）','入口投影')).toBe('0.4875');expect(value(br,'既知矩形重複面積（和集合）','入口投影')).toBe('0');expect(value(br,'前面帯重複面積','対向什器')).toBe('0.6');expect(value(br,'閉矩形間隔','対向什器')).toBe('1300');expect(value(br,'開口呼称幅','入口投影')).toBe('1100');expect(value(br,'前面参照帯','対向什器')).toBe('900');expect(metric(br,'前面帯重複面積')?.[13]).toBe('㎡');expect(metric(br,'閉矩形間隔')?.[13]).toBe('mm');expect(ar.filter(r=>r[6]==='known-closed-rectangle')).toHaveLength(21);expect(br.filter(r=>r[6]==='known-closed-rectangle')).toHaveLength(21);expect(br.every(r=>r[15].includes('0㎡は安全・通行可・実作業可を意味しません'))).toBe(true);expect(A.report.front.status==='reference-result'&&A.report.front.result.status).toBe('not-assessed');expect(B.report.front.status==='reference-result'&&B.report.front.result.status).toBe('reference-only');});
++ it('partial known zero stays distinct from 3 unknown cases, excluded demolition and no fake metrics',async()=>{const b=changed();b.fixtures.find(f=>f.id==='fx-mart-stock')!.rotation=45;b.fixtures.find(f=>f.id==='fx-mart-receiving-rack')!.shapeKey=undefined;b.fixtures.find(f=>f.id==='fx-mart-cart')!.placementMode='surface';const partial=await run(b);const r=rows(partial.csv);expect(value(r,'既知矩形重複面積（和集合）')).toBe('0');expect(value(r,'未確認什器数')).toBe('3');expect(value(r,'既知矩形対象数')).toBe('18');expect(r.filter(x=>x[6]==='unknown-fixture').map(x=>[x[9],x[12],x[14]]).sort()).toEqual([['fx-mart-cart','未確認','unsupported-fixture-envelope'],['fx-mart-receiving-rack','未確認','unsupported-fixture-envelope'],['fx-mart-stock','未確認','unsupported-orientation']]);expect(partial.report.projection.status==='reference-result'&&partial.report.projection.result.status).toBe('partial-reference');expect(value(r,'参照計算結果','対向什器')).toBe('未確認');const a=source();a.fixtures.find(f=>f.id==='fx-mart-stock')!.phase='demolish';const rr=rows((await run(a)).csv);expect(rr.find(x=>x[6]==='excluded-demolition')?.[12]).toBe('対象外');});
++ it('missing selection, missing source, invalid/unserializable source or request, unknown and unsupported return explicit unconfirmed, not zero',async()=>{const empty=await run(null,null,null),missing=await run(null),unknown=await run(source(),{...P,openingId:'missing'},null),unsupported=await run(source(),{...P,depthMm:10000},null);expect(empty.report.projection.status).toBe('not-selected');expect(missing.report.source.state).toBe('unconfirmed');expect(missing.report.projection.status).toBe('not-calculated');for(const x of [empty,missing,unknown,unsupported]){const r=rows(x.csv);expect(value(r,'参照計算結果','入口投影')).toBe('未確認');expect(value(r,'既知矩形重複面積（和集合）')).toBeUndefined();}expect(metric(rows(unknown.csv),'参照計算結果','入口投影')?.[14]).toBe('unknown-opening');expect(metric(rows(unsupported.csv),'参照計算結果','入口投影')?.[14]).toBe('projection-outside-footprint');const bad=source();bad.fixtures[0].x=NaN;const fail=await run(bad);expect(fail.report.source.state).toBe('unconfirmed');expect(fail.report.projection.status).toBe('not-calculated');expect(value(rows(fail.csv),'参照計算結果','入口投影')).toBe('未確認');const badRequest=await run(source(),{...P,depthMm:Infinity},null);expect(badRequest.report.projection.request.state).toBe('unconfirmed');expect(badRequest.report.projection.status).toBe('not-calculated');});
++ it('union and sum distinct; tiny positive area exact decimal retained in CSV, not rounded',async()=>{const a=source();a.fixtures.push({...a.fixtures.find(f=>f.id==='fx-mart-stock')!,id:'extra-static-rect'});const r=rows((await run(a)).csv);expect(value(r,'既知矩形重複面積（和集合）')).toBe('0.4875');expect(value(r,'個別既知重複面積合計')).toBe('0.645');const b=changed();b.fixtures.find(f=>f.id==='fx-mart-stock')!.x=.27501;const p=auditNominalOpeningProjectionV1(b,P);if(p.status!=='complete-reference')throw Error('fixture lost scope');expect(p.knownIntersectionUnion.exactM2).not.toBe('0');expect(value(rows((await run(b)).csv),'既知矩形重複面積（和集合）')).toBe(p.knownIntersectionUnion.exactM2);});
++ it('canonical object key order stable; source geometry and ordering changes fingerprint, view-only data excluded, deterministic bytes',async()=>{const a=source(),A=await run(a),reordered=Object.fromEntries(Object.entries(a).reverse()) as FloorplanDocument;reordered.project=Object.fromEntries(Object.entries(a.project).reverse()) as FloorplanDocument['project'];const B=await run(reordered);expect(sha(B)).toBe(sha(A));expect(B.json).toBe(A.json);expect(B.csv).toBe(A.csv);const view=source();view.viewSettings.exposure=2;expect(sha(await run(view))).toBe(sha(A));const drift=source();drift.fixtures[0].x+=.00001;expect(sha(await run(drift))).not.toBe(sha(A));const order=source();order.fixtures.reverse();expect(sha(await run(order))).not.toBe(sha(A));});
++ it('captures source and requests before await, caller mutation does not mix source fingerprint and result',async()=>{const before=await run(source()),a=source(),request={...P};const pending=run(a,request);request.depthMm=10000;a.fixtures.find(f=>f.id==='fx-mart-stock')!.x+=.25;const result=await pending;expect(result.json).toBe(before.json);expect(result.csv).toBe(before.csv);});
++ it('UTF8 BOM, CRLF, quote/comma/newline and spreadsheet formula guards; raw JSON identifiers preserved',async()=>{const a=source();const projectId='=HYPERLINK("a","b")',id='+OPEN,"Q"',fixture='@stock\nref',other='-rack';a.project.id=projectId;a.openings.find(x=>x.id===P.openingId)!.id=id;a.fixtures.find(x=>x.id===FR.first.fixtureId)!.id=fixture;a.fixtures.find(x=>x.id===FR.second.fixtureId)!.id=other;const r=await run(a,{...P,openingId:id},{...FR,first:{...FR.first,fixtureId:fixture},second:{...FR.second,fixtureId:other}});const rr=rows(r.csv);expect(rr.some(x=>x[3]==="'"+projectId)).toBe(true);expect(rr.some(x=>x[7]==="'"+id)).toBe(true);expect(rr.some(x=>x[9]==="'"+fixture)).toBe(true);expect(rr.some(x=>x[9]==="'"+other)).toBe(true);expect(r.report.source).toMatchObject({projectId});expect(r.report.projection.request).toMatchObject({state:'selected',value:{openingId:id}});expect(r.report.front.request).toMatchObject({state:'selected',value:{first:{fixtureId:fixture},second:{fixtureId:other}}});const manipulated=await run(source(),{...P,toward:'\t=1+1'} as unknown as OperationalProjectionRequestV1,null);expect(value(rows(manipulated.csv),'指定方向')).toBe("'\t=1+1");expect(manipulated.csv.endsWith('\r\n')).toBe(true);expect(new TextDecoder('utf-8').decode(new TextEncoder().encode(r.csv))).toContain('実運用は未評価');});
++ it('nonplain/getter source cannot produce fake fingerprint and does not invoke accessor',async()=>{const a=source();let called=0;Object.defineProperty(a.fixtures[0],'x',{enumerable:true,get(){called++;return 1;}});const r=await run(a);expect(called).toBe(0);expect(r.report.source.state).toBe('unconfirmed');expect(r.report.projection.status).toBe('not-calculated');expect(value(rows(r.csv),'参照計算結果','入口投影')).toBe('未確認');});
++});
+diff --git a/src/lib/operationalReferenceAuditExportV1.ts b/src/lib/operationalReferenceAuditExportV1.ts
+new file mode 100644
+index 0000000..391d9d9
+--- /dev/null
++++ b/src/lib/operationalReferenceAuditExportV1.ts
+@@ -0,0 +1,104 @@
++import {recoverySha} from './a3RecoveryCanonicalSource';
++import {auditNominalOpeningProjectionV1,auditOpposingFrontBandsV1,OPERATIONAL_REFERENCE_SCOPE_V1,type OperationalReferenceSourceV1,type OperationalProjectionRequestV1,type OperationalFrontRequestV1,type OperationalProjectionResultV1,type OperationalFrontResultV1} from './operationalReferenceAuditV1';
++
++/** Separate detached reference report, not an ordinary drawing, quantities, estimate,
++ * validation issue, source mutation, movement, installation or approval. Caller must
++ * supply current committed source + explicitly chosen requests at invocation, or null. */
++export type OperationalReferenceExportInputV1={source:OperationalReferenceSourceV1|null;projectionRequest:OperationalProjectionRequestV1|null;frontRequest:OperationalFrontRequestV1|null};
++export const OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1='operational-reference-subset-json-sha256-v1' as const;
++export const OPERATIONAL_REFERENCE_EXPORT_JSON_FILENAME_V1='operational-reference-audit.json';
++export const OPERATIONAL_REFERENCE_EXPORT_CSV_FILENAME_V1='operational-reference-audit.csv';
++export const OPERATIONAL_REFERENCE_EXPORT_NOTE_V1='配置時点の閉矩形・指定名目開口投影・登録前面参考帯のみ。0㎡は安全・通行可・実作業可を意味しません。固定・移動・開閉・施工・法令・承認・実運用は未評価。';
++const UNKNOWN='未確認',NA='対象外',MAX_BYTES=2*1024*1024;
++const sourceKeys=['app','version','project','levels','verticalConnections','walls','openings','fixtures','fixtureTypes','assets','updatedAt'] as const;
++const projectionKeys=['levelId','openingId','toward','depthMm','basis'] as const;
++const frontRefKeys=['fixtureId','presetId','revision','basis'] as const;
++/** Canonical JSON semantics for native data only: sorted object keys, ordered arrays,
++ * omitted undefined object properties, finite numbers, no holes/getters/cycles. */
++function canonical(v:unknown,ancestors=new Set<object>()):unknown{
++ if(v===null||typeof v==='string'||typeof v==='boolean')return v;
++ if(typeof v==='number'){if(!Number.isFinite(v))throw Error('nonfinite');return Object.is(v,-0)?0:v;}
++ if(typeof v!=='object'||ancestors.has(v))throw Error('not native JSON');
++ ancestors.add(v);
++ try{
++  const array=Array.isArray(v),proto=Object.getPrototypeOf(v),keys=Reflect.ownKeys(v);
++  if((array&&proto!==Array.prototype)||(!array&&proto!==Object.prototype&&proto!==null)||keys.some(k=>typeof k!=='string'||k==='__proto__'))throw Error('nonplain');
++  if(array){if(keys.length!==v.length+1||keys.some((k,i)=>i<v.length?k!==String(i):k!=='length'))throw Error('array shape');const out:unknown[]=[];for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));if(!d||!('value'in d)||!d.enumerable)throw Error('array property');out.push(canonical(d.value,ancestors));}return out;}
++  const out:Record<string,unknown>=Object.create(null);
++  for(const k of (keys as string[]).sort()){const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!('value'in d)||!d.enumerable)throw Error('object property');if(d.value!==undefined)out[k]=canonical(d.value,ancestors);}
++  return out;
++ }finally{ancestors.delete(v);}
++}
++function pick(v:unknown,keys:readonly string[]):Record<string,unknown>{
++ if(!v||typeof v!=='object'||Array.isArray(v))throw Error('missing input');
++ const out:Record<string,unknown>=Object.create(null);for(const k of keys){const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!('value'in d)||!d.enumerable||d.value===undefined)throw Error('missing input field');out[k]=d.value;}return out;
++}
++function capture<T>(v:unknown):{value:T;text:string}{const text=JSON.stringify(canonical(v));if(new TextEncoder().encode(text).byteLength>MAX_BYTES)throw Error('source cap');return {text,value:JSON.parse(text) as T};}
++type Captured<T>={state:'selected';value:T}|{state:'not-selected'}|{state:'unconfirmed'};
++function captureRequest<T>(v:T|null,select:(v:T)=>unknown):Captured<T>{if(v===null)return{state:'not-selected'};try{return{state:'selected',value:capture<T>(select(v)).value};}catch{return{state:'unconfirmed'};}}
++const selectFront=(v:OperationalFrontRequestV1)=>{const f=pick(v,['levelId','first','second']);return{levelId:f.levelId,first:pick(f.first,frontRefKeys),second:pick(f.second,frontRefKeys)};};
++type SourceLink={state:'captured';profile:typeof OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1;sha256:string;projectId:string;updatedAt:string}|{state:'unconfirmed';profile:typeof OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1;reason:'source-unavailable'|'source-not-json'|'source-fingerprint-unavailable'};
++type Result=OperationalProjectionResultV1|OperationalFrontResultV1;
++type Detached<T> = T extends {snapshot:infer S}?Omit<T,'snapshot'>&{snapshot:Omit<S,'referenceGeometryKey'>&{referenceGeometrySha256:string}}:T extends {snapshot?:infer S}?Omit<T,'snapshot'>&{snapshot?:Omit<NonNullable<S>,'referenceGeometryKey'>&{referenceGeometrySha256:string}}:T;
++type Assessment<T,R>={request:Captured<T>;status:'not-selected'|'not-calculated';reason:'not-selected'|'request-unconfirmed'|'source-unconfirmed'|'calculation-unavailable'}|{request:Extract<Captured<T>,{state:'selected'}>;status:'reference-result';result:Detached<R>};
++async function assess<T,R extends Result>(source:OperationalReferenceSourceV1|null,request:Captured<T>,run:(s:OperationalReferenceSourceV1,r:T)=>R):Promise<Assessment<T,R>>{
++ if(request.state==='not-selected')return{request,status:'not-selected',reason:'not-selected'};
++ if(request.state==='unconfirmed')return{request,status:'not-calculated',reason:'request-unconfirmed'};
++ if(!source)return{request,status:'not-calculated',reason:'source-unconfirmed'};
++ try{const result=run(source,request.value);if(result.snapshot){const {referenceGeometryKey,...rest}=result.snapshot;return{request,status:'reference-result',result:{...result,snapshot:{...rest,referenceGeometrySha256:await recoverySha(referenceGeometryKey)}} as Detached<R>};}return{request,status:'reference-result',result:result as Detached<R>};}catch{return{request,status:'not-calculated',reason:'calculation-unavailable'};}
++}
++type ProjectionAssessment=Assessment<OperationalProjectionRequestV1,OperationalProjectionResultV1>;
++type FrontAssessment=Assessment<OperationalFrontRequestV1,OperationalFrontResultV1>;
++export type OperationalReferenceExportReportV1={schemaVersion:1;kind:'operational-reference-audit';scope:typeof OPERATIONAL_REFERENCE_SCOPE_V1;source:SourceLink;units:{length:'mm';area:'m2';exactArea:'mm2'};actualOperation:'not-assessed';installation:'not-assessed';legal:'not-assessed';approval:'not-assessed';note:string;projection:ProjectionAssessment;front:FrontAssessment};
++const headers=['参照種別','原本SHA256','原本状態','プロジェクトID','原本更新日時','階ID','状態コード','開口ID','壁ID','什器ID','対向什器ID','項目','値','単位','理由','範囲・未評価注記'] as const;
++type Cell={kind:'text'|'number';value:string};
++const text=(v:unknown):Cell=>({kind:'text',value:typeof v==='string'&&v.length?v:UNKNOWN});
++const num=(v:unknown):Cell=>{const s=typeof v==='number'&&Number.isFinite(v)?String(Object.is(v,-0)?0:v):typeof v==='string'?v:'';return /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(s)?{kind:'number',value:s}:text(UNKNOWN);};
++/** Protect untrusted source text from spreadsheet formula execution, including
++ * leading control/whitespace/BOM. Exact numeric strings are emitted as numerics,
++ * never parsed back through Number; original text stays exact in the JSON report. */
++function csvCell(c:Cell):string{
++ const value=c.kind==='number'?c.value:/^(?:[\u0000-\u0020]|[\s\uFEFF\u0000-\u001f]*[=+\-@])/.test(c.value)?`'${c.value}`:c.value;
++ return /[",\r\n]/.test(value)?`"${value.replace(/"/g,'""')}"`:value;
++}
++type RowContext={section:string;level?:string;status:string;opening?:string;wall?:string;fixture?:string;opposite?:string};
++function buildCsv(report:OperationalReferenceExportReportV1){
++ const rows:Cell[][]=[];const src=report.source;const common=[text(src.state==='captured'?src.sha256:UNKNOWN),text(src.state),text(src.state==='captured'?src.projectId:UNKNOWN),text(src.state==='captured'?src.updatedAt:UNKNOWN)];
++ const row=(c:RowContext,item:string,value:Cell,unit=NA,reason=NA)=>rows.push([text(c.section),...common,text(c.level??UNKNOWN),text(c.status),text(c.opening??NA),text(c.wall??NA),text(c.fixture??NA),text(c.opposite??NA),text(item),value,text(unit),text(reason),text(report.note)]);
++ const t=(c:RowContext,item:string,v:unknown,reason=NA)=>row(c,item,text(v),NA,reason);const n=(c:RowContext,item:string,v:unknown,unit:string,reason=NA)=>row(c,item,num(v),unit,reason);
++ t({section:'原本',status:src.state},'原本指紋プロファイル',src.profile,src.state==='captured'?NA:src.reason);
++ const pa=report.projection,pr=pa.request.state==='selected'?pa.request.value:undefined;const rr=pa.status==='reference-result'?pa.result:undefined;
++ const pc:RowContext={section:'入口投影',level:pr?.levelId,status:rr?.status??pa.status,opening:pr?.openingId,wall:rr&&rr.status!=='not-assessed'?rr.opening.hostWallId:UNKNOWN};
++ if(pr){t(pc,'指定方向',pr.toward);t(pc,'指定基準',pr.basis);n(pc,'指定投影奥行',pr.depthMm,'mm');}
++ if(!rr||rr.status==='not-assessed')t(pc,'参照計算結果',UNKNOWN,rr?.reason??(pa.status!=='reference-result'?pa.reason:UNKNOWN));
++ else{
++  t(pc,'参照形状SHA256',rr.snapshot.referenceGeometrySha256);n(pc,'既知矩形重複面積（和集合）',rr.knownIntersectionUnion.exactM2,'㎡');n(pc,'個別既知重複面積合計',rr.knownIntersectionSum.exactM2,'㎡');n(pc,'開口呼称幅',rr.opening.nominalWidthMm,'mm');n(pc,'開口高さ',rr.opening.heightMm,'mm');n(pc,'開口下端FL',rr.opening.sillFlMm,'mm');
++  n(pc,'既知矩形対象数',rr.evaluatedFixtureIds.length,'件');n(pc,'未確認什器数',rr.unknownFixtures.length,'件');n(pc,'撤去指定除外数',rr.excludedDemolitionFixtureIds.length,'件');
++  for(const k of ['minX','minY','maxX','maxY'] as const)n(pc,'投影矩形 '+k,rr.projectionMm[k],'mm');
++  const hits=new Map(rr.hits.map(h=>[h.fixtureId,h.area.exactM2]));for(const id of rr.evaluatedFixtureIds)n({...pc,status:'known-closed-rectangle',fixture:id},'個別既知矩形重複面積',hits.get(id)??'0','㎡');
++  for(const u of rr.unknownFixtures)row({...pc,status:'unknown-fixture',fixture:u.fixtureId},'個別矩形重複面積',text(UNKNOWN),'㎡',u.reason);
++  for(const id of rr.excludedDemolitionFixtureIds)row({...pc,status:'excluded-demolition',fixture:id},'個別矩形重複面積',text(NA),'㎡','demolition-excluded');
++ }
++ const fa=report.front,fr=fa.request.state==='selected'?fa.request.value:undefined;const f=fa.status==='reference-result'?fa.result:undefined;
++ const fc:RowContext={section:'対向什器',level:fr?.levelId,status:f?.status??fa.status,fixture:fr?.first.fixtureId,opposite:fr?.second.fixtureId};
++ if(fr)for(const [i,x]of [fr.first,fr.second].entries()){const c={...fc,fixture:x.fixtureId,opposite:i===0?fr.second.fixtureId:fr.first.fixtureId};t(c,'指定プリセットID',x.presetId);t(c,'指定リビジョン',x.revision);t(c,'指定前面基準',x.basis);}
++ if(!f||f.status==='not-assessed')t(fc,'参照計算結果',UNKNOWN,f?.reason??(fa.status!=='reference-result'?fa.reason:UNKNOWN));
++ else{
++  t(fc,'参照形状SHA256',f.snapshot.referenceGeometrySha256);n(fc,'前面帯重複面積',f.simultaneousReferenceOverlap.exactM2,'㎡');n(fc,'閉矩形間隔',f.facingGapMm,'mm');
++  for(const [i,x]of [f.first,f.second].entries()){const c={...fc,fixture:x.fixtureId,opposite:i===0?f.second.fixtureId:f.first.fixtureId};t(c,'登録什器種別ID',x.fixtureTypeId);t(c,'登録アセットID',x.assetId);t(c,'参照前面方向',x.frontDirection);n(c,'前面参照帯',x.declaredFrontClearanceMm,'mm');n(c,'側面参考寸法',x.declaredSideClearanceMm,'mm');n(c,'前面帯と相手閉矩形の重複面積',(i===0?f.firstBandAgainstSecondClosed:f.secondBandAgainstFirstClosed).exactM2,'㎡');for(const k of ['minX','minY','maxX','maxY']as const)n(c,'前面参照帯 '+k,x.bandMm[k],'mm');}
++ }
++ return '\uFEFF'+[headers.map(x=>csvCell(text(x))).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n')+'\r\n';
++}
++/** Snapshot every input synchronously before first await; no stale cached result.
++ * Fingerprint is this explicit source subset, not a complete project hash or auth token.
++ * If fingerprint capture fails, report unconfirmed and no numeric assessment. */
++export async function buildOperationalReferenceAuditExportV1(input:OperationalReferenceExportInputV1){
++ const projectionRequest=captureRequest(input.projectionRequest,v=>pick(v,projectionKeys));const frontRequest=captureRequest(input.frontRequest,selectFront);
++ let captured:{value:OperationalReferenceSourceV1;text:string}|null=null;let source:SourceLink={state:'unconfirmed',profile:OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1,reason:input.source===null?'source-unavailable':'source-not-json'};
++ try{if(input.source!==null)captured=capture<OperationalReferenceSourceV1>(pick(input.source,sourceKeys));}catch{/* explicit unconfirmed only */}
++ let assessed:OperationalReferenceSourceV1|null=null;
++ if(captured){try{const sha256=await recoverySha(captured.text);if(typeof captured.value.project?.id!=='string'||!captured.value.project.id||typeof captured.value.updatedAt!=='string'||!captured.value.updatedAt)throw Error('identity missing');source={state:'captured',profile:OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1,sha256,projectId:captured.value.project.id,updatedAt:captured.value.updatedAt};assessed=captured.value;}catch{source={state:'unconfirmed',profile:OPERATIONAL_REFERENCE_EXPORT_PROFILE_V1,reason:'source-fingerprint-unavailable'};}}
++ const projection=await assess(assessed,projectionRequest,auditNominalOpeningProjectionV1),front=await assess(assessed,frontRequest,auditOpposingFrontBandsV1);
++ const report:OperationalReferenceExportReportV1={schemaVersion:1,kind:'operational-reference-audit',scope:OPERATIONAL_REFERENCE_SCOPE_V1,source,units:{length:'mm',area:'m2',exactArea:'mm2'},actualOperation:'not-assessed',installation:'not-assessed',legal:'not-assessed',approval:'not-assessed',note:OPERATIONAL_REFERENCE_EXPORT_NOTE_V1,projection,front};
++ return{report,json:JSON.stringify(report,null,2)+'\n',csv:buildCsv(report),jsonFilename:OPERATIONAL_REFERENCE_EXPORT_JSON_FILENAME_V1,csvFilename:OPERATIONAL_REFERENCE_EXPORT_CSV_FILENAME_V1};
++}
