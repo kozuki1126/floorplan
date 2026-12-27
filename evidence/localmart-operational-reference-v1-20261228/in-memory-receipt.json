@@ -1,0 +1,309 @@
+{
+  "sourceBase": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+  "originalA_SHA256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "candidateB_SHA256": "91b16dfcf84b78688a5fa4bf80982219e538219f2e0c98c282cbc5b20b4f5b7f",
+  "sourceEvidenceB": "evidence/localmart-receiving-p0-20261228/localmart-receiving-100mm-B.floorplan.json",
+  "status": "PASS_IN_MEMORY_SOURCE_REFERENCE_ASSERTIONS_ONLY",
+  "A": {
+    "status": "complete-reference",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-localmart",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[10.8,0],[10.8,9.6],[0,9.6]],[[\"level_ground\",0,2.7]],[[\"wall-mart-back\",\"level_ground\",0,0,10.8,0,0.15,2.7,0,\"new\"],[\"wall-mart-front\",\"level_ground\",0,9.6,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-left\",\"level_ground\",0,0,0,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-right\",\"level_ground\",10.8,0,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-stock-front\",\"level_ground\",0,2.2,3.3,2.2,0.12,2.7,0,\"new\"],[\"wall-mart-stock-side\",\"level_ground\",3.3,0,3.3,2.2,0.12,2.7,0,\"new\"]],[[\"opening-mart-entry\",\"wall-mart-front\",\"door\",5.4,2.4,2.25,0,\"sliding\",\"left\",2,null],[\"opening-mart-glass-left\",\"wall-mart-front\",\"window\",2.1,1.8,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-glass-right\",\"wall-mart-front\",\"window\",8.7,2.2,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-receiving\",\"wall-mart-back\",\"door\",1.65,1.1,2.2,0,\"sliding\",\"left\",1,null],[\"opening-mart-stock\",\"wall-mart-stock-front\",\"door\",1.6,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-mart-basket\",\"level_ground\",3.25,8.6,0.32,0.345,0.9,0,\"new\",\"floor\",\"storeexpress-61-778-61-2-black-net-basket-three-tier\",\"type-fx-mart-basket\",\"ストア・エキスプレス\",\"61-778-61-2\",\"basket-stand-three-tier-open\",null,null,null,null,null],[\"fx-mart-cart\",\"level_ground\",2.35,3,0.521,0.571,0.951,0,\"new\",\"floor\",\"yamato-pvn901ec100\",\"type-fx-mart-cart\",\"大和産業\",\"PVN901E-C100\",\"shopping-cart-two-tier-empty\",null,null,null,null,null],[\"fx-mart-chilled1\",\"level_ground\",3.5,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled2\",\"level_ground\",4.41,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled3\",\"level_ground\",5.32,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled3\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled4\",\"level_ground\",6.23,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled4\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled5\",\"level_ground\",7.14,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled5\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled6\",\"level_ground\",8.05,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled6\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-freezer\",\"level_ground\",9.52075,5.72925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fx-mart-freezer\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fx-mart-gondola1-1\",\"level_ground\",3.025,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-2\",\"level_ground\",3.025,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-3\",\"level_ground\",3.025,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-1\",\"level_ground\",6.175,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-2\",\"level_ground\",6.175,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-3\",\"level_ground\",6.175,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-island\",\"level_ground\",8.3,7.35,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fx-mart-island\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fx-mart-pos\",\"level_ground\",0.35,7.4,1.7,0.45,1.38,0,\"new\",\"floor\",\"teraoka-webspeeza-sl-s\",\"type-fx-mart-pos\",\"寺岡精工\",\"WebSpeezaSL-S\",\"pos-checkout-lane-tower\",null,null,null,null,null],[\"fx-mart-receiving-rack\",\"level_ground\",1.65,0.25,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fx-mart-receiving-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-mart-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-wall-single1\",\"level_ground\",9.596,3.224,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single1\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null],[\"fx-mart-wall-single2\",\"level_ground\",9.596,4.324,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single2\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null]],[[\"type-fx-mart-basket\",0.32,0.345,0.9,0.9,0.1,\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"ストア・エキスプレス\",\"61-778-61-2\"],[\"type-fx-mart-cart\",0.521,0.571,0.951,0.9,0.1,\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"大和産業\",\"PVN901E-C100\"],[\"type-fx-mart-chilled1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled3\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled4\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled5\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled6\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-freezer\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fx-mart-gondola1-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-island\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fx-mart-pos\",1.7,0.45,1.38,0.9,0.1,\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"寺岡精工\",\"WebSpeezaSL-S\"],[\"type-fx-mart-receiving-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fx-mart-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-mart-wall-single1\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"],[\"type-fx-mart-wall-single2\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"]],[[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",42424,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",484000,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",218204,\"model/gltf-binary\"],[\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",115448,\"model/gltf-binary\"]]]"
+    },
+    "opening": {
+      "id": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "nominalWidthMm": 1100,
+      "heightMm": 2200,
+      "sillFlMm": 0,
+      "toward": "positive-normal",
+      "depthMm": 2065
+    },
+    "projectionMm": {
+      "minX": 1100,
+      "minY": 75,
+      "maxX": 2200,
+      "maxY": 2140
+    },
+    "evaluatedFixtureIds": [
+      "fx-mart-basket",
+      "fx-mart-cart",
+      "fx-mart-chilled1",
+      "fx-mart-chilled2",
+      "fx-mart-chilled3",
+      "fx-mart-chilled4",
+      "fx-mart-chilled5",
+      "fx-mart-chilled6",
+      "fx-mart-freezer",
+      "fx-mart-gondola1-1",
+      "fx-mart-gondola1-2",
+      "fx-mart-gondola1-3",
+      "fx-mart-gondola2-1",
+      "fx-mart-gondola2-2",
+      "fx-mart-gondola2-3",
+      "fx-mart-island",
+      "fx-mart-pos",
+      "fx-mart-receiving-rack",
+      "fx-mart-stock",
+      "fx-mart-wall-single1",
+      "fx-mart-wall-single2"
+    ],
+    "excludedDemolitionFixtureIds": [],
+    "unknownFixtures": [],
+    "hits": [
+      {
+        "fixtureId": "fx-mart-receiving-rack",
+        "fixtureBoxMm": {
+          "minX": 1650,
+          "minY": 250,
+          "maxX": 3150,
+          "maxY": 850
+        },
+        "intersectionMm": {
+          "minX": 1650,
+          "minY": 250,
+          "maxX": 2200,
+          "maxY": 850
+        },
+        "area": {
+          "mm2": 330000,
+          "m2": 0.33,
+          "exactMm2": "330000",
+          "exactM2": "0.33",
+          "exactGridArea": "13200000000"
+        }
+      },
+      {
+        "fixtureId": "fx-mart-stock",
+        "fixtureBoxMm": {
+          "minX": 250,
+          "minY": 250,
+          "maxX": 1450,
+          "maxY": 700
+        },
+        "intersectionMm": {
+          "minX": 1100,
+          "minY": 250,
+          "maxX": 1450,
+          "maxY": 700
+        },
+        "area": {
+          "mm2": 157500,
+          "m2": 0.1575,
+          "exactMm2": "157500",
+          "exactM2": "0.1575",
+          "exactGridArea": "6300000000"
+        }
+      }
+    ],
+    "knownIntersectionUnion": {
+      "mm2": 487500,
+      "m2": 0.4875,
+      "exactMm2": "487500",
+      "exactM2": "0.4875",
+      "exactGridArea": "19500000000"
+    },
+    "knownIntersectionSum": {
+      "mm2": 487500,
+      "m2": 0.4875,
+      "exactMm2": "487500",
+      "exactM2": "0.4875",
+      "exactGridArea": "19500000000"
+    }
+  },
+  "B": {
+    "status": "complete-reference",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-localmart",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[10.8,0],[10.8,9.6],[0,9.6]],[[\"level_ground\",0,2.7]],[[\"wall-mart-back\",\"level_ground\",0,0,10.8,0,0.15,2.7,0,\"new\"],[\"wall-mart-front\",\"level_ground\",0,9.6,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-left\",\"level_ground\",0,0,0,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-right\",\"level_ground\",10.8,0,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-stock-front\",\"level_ground\",0,2.2,3.3,2.2,0.12,2.7,0,\"new\"],[\"wall-mart-stock-side\",\"level_ground\",3.3,0,3.3,2.2,0.12,2.7,0,\"new\"]],[[\"opening-mart-entry\",\"wall-mart-front\",\"door\",5.4,2.4,2.25,0,\"sliding\",\"left\",2,null],[\"opening-mart-glass-left\",\"wall-mart-front\",\"window\",2.1,1.8,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-glass-right\",\"wall-mart-front\",\"window\",8.7,2.2,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-receiving\",\"wall-mart-back\",\"door\",1.65,1.1,2.2,0,\"sliding\",\"left\",1,null],[\"opening-mart-stock\",\"wall-mart-stock-front\",\"door\",1.6,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-mart-basket\",\"level_ground\",3.25,8.6,0.32,0.345,0.9,0,\"new\",\"floor\",\"storeexpress-61-778-61-2-black-net-basket-three-tier\",\"type-fx-mart-basket\",\"ストア・エキスプレス\",\"61-778-61-2\",\"basket-stand-three-tier-open\",null,null,null,null,null],[\"fx-mart-cart\",\"level_ground\",2.35,3,0.521,0.571,0.951,0,\"new\",\"floor\",\"yamato-pvn901ec100\",\"type-fx-mart-cart\",\"大和産業\",\"PVN901E-C100\",\"shopping-cart-two-tier-empty\",null,null,null,null,null],[\"fx-mart-chilled1\",\"level_ground\",3.5,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled2\",\"level_ground\",4.41,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled3\",\"level_ground\",5.32,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled3\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled4\",\"level_ground\",6.23,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled4\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled5\",\"level_ground\",7.14,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled5\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled6\",\"level_ground\",8.05,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled6\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-freezer\",\"level_ground\",9.52075,5.72925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fx-mart-freezer\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fx-mart-gondola1-1\",\"level_ground\",3.025,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-2\",\"level_ground\",3.025,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-3\",\"level_ground\",3.025,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-1\",\"level_ground\",6.175,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-2\",\"level_ground\",6.175,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-3\",\"level_ground\",6.175,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-island\",\"level_ground\",8.3,7.35,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fx-mart-island\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fx-mart-pos\",\"level_ground\",0.35,7.4,1.7,0.45,1.38,0,\"new\",\"floor\",\"teraoka-webspeeza-sl-s\",\"type-fx-mart-pos\",\"寺岡精工\",\"WebSpeezaSL-S\",\"pos-checkout-lane-tower\",null,null,null,null,null],[\"fx-mart-receiving-rack\",\"level_ground\",1.85,0.625,1.5,0.6,1.85,270,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fx-mart-receiving-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-stock\",\"level_ground\",0.175,0.55,1.2,0.45,2.1,90,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-mart-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-wall-single1\",\"level_ground\",9.596,3.224,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single1\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null],[\"fx-mart-wall-single2\",\"level_ground\",9.596,4.324,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single2\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null]],[[\"type-fx-mart-basket\",0.32,0.345,0.9,0.9,0.1,\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"ストア・エキスプレス\",\"61-778-61-2\"],[\"type-fx-mart-cart\",0.521,0.571,0.951,0.9,0.1,\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"大和産業\",\"PVN901E-C100\"],[\"type-fx-mart-chilled1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled3\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled4\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled5\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled6\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-freezer\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fx-mart-gondola1-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-island\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fx-mart-pos\",1.7,0.45,1.38,0.9,0.1,\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"寺岡精工\",\"WebSpeezaSL-S\"],[\"type-fx-mart-receiving-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fx-mart-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-mart-wall-single1\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"],[\"type-fx-mart-wall-single2\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"]],[[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",42424,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",484000,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",218204,\"model/gltf-binary\"],[\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",115448,\"model/gltf-binary\"]]]"
+    },
+    "opening": {
+      "id": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "nominalWidthMm": 1100,
+      "heightMm": 2200,
+      "sillFlMm": 0,
+      "toward": "positive-normal",
+      "depthMm": 2065
+    },
+    "projectionMm": {
+      "minX": 1100,
+      "minY": 75,
+      "maxX": 2200,
+      "maxY": 2140
+    },
+    "evaluatedFixtureIds": [
+      "fx-mart-basket",
+      "fx-mart-cart",
+      "fx-mart-chilled1",
+      "fx-mart-chilled2",
+      "fx-mart-chilled3",
+      "fx-mart-chilled4",
+      "fx-mart-chilled5",
+      "fx-mart-chilled6",
+      "fx-mart-freezer",
+      "fx-mart-gondola1-1",
+      "fx-mart-gondola1-2",
+      "fx-mart-gondola1-3",
+      "fx-mart-gondola2-1",
+      "fx-mart-gondola2-2",
+      "fx-mart-gondola2-3",
+      "fx-mart-island",
+      "fx-mart-pos",
+      "fx-mart-receiving-rack",
+      "fx-mart-stock",
+      "fx-mart-wall-single1",
+      "fx-mart-wall-single2"
+    ],
+    "excludedDemolitionFixtureIds": [],
+    "unknownFixtures": [],
+    "hits": [],
+    "knownIntersectionUnion": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    },
+    "knownIntersectionSum": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    }
+  },
+  "Afront": {
+    "status": "not-assessed",
+    "reason": "not-opposing-faces",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-localmart",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[10.8,0],[10.8,9.6],[0,9.6]],[[\"level_ground\",0,2.7]],[[\"wall-mart-back\",\"level_ground\",0,0,10.8,0,0.15,2.7,0,\"new\"],[\"wall-mart-front\",\"level_ground\",0,9.6,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-left\",\"level_ground\",0,0,0,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-right\",\"level_ground\",10.8,0,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-stock-front\",\"level_ground\",0,2.2,3.3,2.2,0.12,2.7,0,\"new\"],[\"wall-mart-stock-side\",\"level_ground\",3.3,0,3.3,2.2,0.12,2.7,0,\"new\"]],[[\"opening-mart-entry\",\"wall-mart-front\",\"door\",5.4,2.4,2.25,0,\"sliding\",\"left\",2,null],[\"opening-mart-glass-left\",\"wall-mart-front\",\"window\",2.1,1.8,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-glass-right\",\"wall-mart-front\",\"window\",8.7,2.2,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-receiving\",\"wall-mart-back\",\"door\",1.65,1.1,2.2,0,\"sliding\",\"left\",1,null],[\"opening-mart-stock\",\"wall-mart-stock-front\",\"door\",1.6,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-mart-basket\",\"level_ground\",3.25,8.6,0.32,0.345,0.9,0,\"new\",\"floor\",\"storeexpress-61-778-61-2-black-net-basket-three-tier\",\"type-fx-mart-basket\",\"ストア・エキスプレス\",\"61-778-61-2\",\"basket-stand-three-tier-open\",null,null,null,null,null],[\"fx-mart-cart\",\"level_ground\",2.35,3,0.521,0.571,0.951,0,\"new\",\"floor\",\"yamato-pvn901ec100\",\"type-fx-mart-cart\",\"大和産業\",\"PVN901E-C100\",\"shopping-cart-two-tier-empty\",null,null,null,null,null],[\"fx-mart-chilled1\",\"level_ground\",3.5,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled2\",\"level_ground\",4.41,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled3\",\"level_ground\",5.32,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled3\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled4\",\"level_ground\",6.23,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled4\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled5\",\"level_ground\",7.14,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled5\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled6\",\"level_ground\",8.05,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled6\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-freezer\",\"level_ground\",9.52075,5.72925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fx-mart-freezer\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fx-mart-gondola1-1\",\"level_ground\",3.025,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-2\",\"level_ground\",3.025,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-3\",\"level_ground\",3.025,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-1\",\"level_ground\",6.175,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-2\",\"level_ground\",6.175,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-3\",\"level_ground\",6.175,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-island\",\"level_ground\",8.3,7.35,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fx-mart-island\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fx-mart-pos\",\"level_ground\",0.35,7.4,1.7,0.45,1.38,0,\"new\",\"floor\",\"teraoka-webspeeza-sl-s\",\"type-fx-mart-pos\",\"寺岡精工\",\"WebSpeezaSL-S\",\"pos-checkout-lane-tower\",null,null,null,null,null],[\"fx-mart-receiving-rack\",\"level_ground\",1.65,0.25,1.5,0.6,1.85,0,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fx-mart-receiving-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-mart-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-wall-single1\",\"level_ground\",9.596,3.224,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single1\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null],[\"fx-mart-wall-single2\",\"level_ground\",9.596,4.324,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single2\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null]],[[\"type-fx-mart-basket\",0.32,0.345,0.9,0.9,0.1,\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"ストア・エキスプレス\",\"61-778-61-2\"],[\"type-fx-mart-cart\",0.521,0.571,0.951,0.9,0.1,\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"大和産業\",\"PVN901E-C100\"],[\"type-fx-mart-chilled1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled3\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled4\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled5\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled6\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-freezer\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fx-mart-gondola1-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-island\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fx-mart-pos\",1.7,0.45,1.38,0.9,0.1,\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"寺岡精工\",\"WebSpeezaSL-S\"],[\"type-fx-mart-receiving-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fx-mart-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-mart-wall-single1\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"],[\"type-fx-mart-wall-single2\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"]],[[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",42424,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",484000,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",218204,\"model/gltf-binary\"],[\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",115448,\"model/gltf-binary\"]]]"
+    },
+    "targetKind": "fixture",
+    "targetIds": [
+      "fx-mart-stock",
+      "fx-mart-receiving-rack"
+    ]
+  },
+  "Bfront": {
+    "status": "reference-only",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-localmart",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[10.8,0],[10.8,9.6],[0,9.6]],[[\"level_ground\",0,2.7]],[[\"wall-mart-back\",\"level_ground\",0,0,10.8,0,0.15,2.7,0,\"new\"],[\"wall-mart-front\",\"level_ground\",0,9.6,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-left\",\"level_ground\",0,0,0,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-right\",\"level_ground\",10.8,0,10.8,9.6,0.15,2.7,0,\"new\"],[\"wall-mart-stock-front\",\"level_ground\",0,2.2,3.3,2.2,0.12,2.7,0,\"new\"],[\"wall-mart-stock-side\",\"level_ground\",3.3,0,3.3,2.2,0.12,2.7,0,\"new\"]],[[\"opening-mart-entry\",\"wall-mart-front\",\"door\",5.4,2.4,2.25,0,\"sliding\",\"left\",2,null],[\"opening-mart-glass-left\",\"wall-mart-front\",\"window\",2.1,1.8,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-glass-right\",\"wall-mart-front\",\"window\",8.7,2.2,1.8,0.35,\"fixed\",\"left\",1,null],[\"opening-mart-receiving\",\"wall-mart-back\",\"door\",1.65,1.1,2.2,0,\"sliding\",\"left\",1,null],[\"opening-mart-stock\",\"wall-mart-stock-front\",\"door\",1.6,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-mart-basket\",\"level_ground\",3.25,8.6,0.32,0.345,0.9,0,\"new\",\"floor\",\"storeexpress-61-778-61-2-black-net-basket-three-tier\",\"type-fx-mart-basket\",\"ストア・エキスプレス\",\"61-778-61-2\",\"basket-stand-three-tier-open\",null,null,null,null,null],[\"fx-mart-cart\",\"level_ground\",2.35,3,0.521,0.571,0.951,0,\"new\",\"floor\",\"yamato-pvn901ec100\",\"type-fx-mart-cart\",\"大和産業\",\"PVN901E-C100\",\"shopping-cart-two-tier-empty\",null,null,null,null,null],[\"fx-mart-chilled1\",\"level_ground\",3.5,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled1\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled2\",\"level_ground\",4.41,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled2\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled3\",\"level_ground\",5.32,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled3\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled4\",\"level_ground\",6.23,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled4\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled5\",\"level_ground\",7.14,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled5\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-chilled6\",\"level_ground\",8.05,0.25,0.89,0.6,1.5,180,\"new\",\"floor\",\"panasonic-sar350tvc-open-three-shelf-glass-sides\",\"type-fx-mart-chilled6\",\"パナソニック\",\"SAR-350TVC\",\"refrigerated-open-three-shelf-glass-sides-reference\",null,null,null,null,null],[\"fx-mart-freezer\",\"level_ground\",9.52075,5.72925,0.602,0.7435,1.5,90,\"new\",\"floor\",\"galilei-mrs060fwsr2-15-closed-rear7435-reference\",\"type-fx-mart-freezer\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\",\"freezer-single-glass-door-six-shelf-closed-reference\",null,null,null,null,null],[\"fx-mart-gondola1-1\",\"level_ground\",3.025,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-2\",\"level_ground\",3.025,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola1-3\",\"level_ground\",3.025,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola1-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-1\",\"level_ground\",6.175,3.175,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-1\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-2\",\"level_ground\",6.175,4.475,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-2\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-gondola2-3\",\"level_ground\",6.175,5.775,1.226,0.876,1.2,90,\"new\",\"floor\",\"storeexpress-61-535-29-1-black-board-double\",\"type-fx-mart-gondola2-3\",\"ストア・エキスプレス\",\"61-535-29-1\",\"gondola-double-board-empty-static\",null,null,null,null,null],[\"fx-mart-island\",\"level_ground\",8.3,7.35,1.17,0.87,0.83,0,\"new\",\"floor\",\"panasonic-sar-es120fu-open-glass\",\"type-fx-mart-island\",\"パナソニック\",\"SAR-ES120FU\",\"showcase-island-open-glass\",null,null,null,null,null],[\"fx-mart-pos\",\"level_ground\",0.35,7.4,1.7,0.45,1.38,0,\"new\",\"floor\",\"teraoka-webspeeza-sl-s\",\"type-fx-mart-pos\",\"寺岡精工\",\"WebSpeezaSL-S\",\"pos-checkout-lane-tower\",null,null,null,null,null],[\"fx-mart-receiving-rack\",\"level_ground\",1.85,0.625,1.5,0.6,1.85,270,\"new\",\"floor\",\"tanico-tre-pr-150\",\"type-fx-mart-receiving-rack\",\"タニコー\",\"TRE-PR-150\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-stock\",\"level_ground\",0.175,0.55,1.2,0.45,2.1,90,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-mart-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-mart-wall-single1\",\"level_ground\",9.596,3.224,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single1\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null],[\"fx-mart-wall-single2\",\"level_ground\",9.596,4.324,0.926,0.478,1.2,90,\"new\",\"floor\",\"storeexpress-61-26-5-1-white-board-single\",\"type-fx-mart-wall-single2\",\"ストア・エキスプレス\",\"61-26-5-1\",\"gondola-single-board-empty-static\",null,null,null,null,null]],[[\"type-fx-mart-basket\",0.32,0.345,0.9,0.9,0.1,\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"ストア・エキスプレス\",\"61-778-61-2\"],[\"type-fx-mart-cart\",0.521,0.571,0.951,0.9,0.1,\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"大和産業\",\"PVN901E-C100\"],[\"type-fx-mart-chilled1\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled2\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled3\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled4\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled5\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-chilled6\",0.89,0.6,1.5,0.9,0.1,\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"パナソニック\",\"SAR-350TVC\"],[\"type-fx-mart-freezer\",0.602,0.7435,1.5,0.9,0.1,\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"フクシマガリレイ株式会社\",\"MRS-060FWSR2-15\"],[\"type-fx-mart-gondola1-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola1-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-1\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-2\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-gondola2-3\",1.226,0.876,1.2,0.9,0.1,\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"ストア・エキスプレス\",\"61-535-29-1\"],[\"type-fx-mart-island\",1.17,0.87,0.83,0.9,0.1,\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"パナソニック\",\"SAR-ES120FU\"],[\"type-fx-mart-pos\",1.7,0.45,1.38,0.9,0.1,\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"寺岡精工\",\"WebSpeezaSL-S\"],[\"type-fx-mart-receiving-rack\",1.5,0.6,1.85,0.9,0.1,\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"タニコー\",\"TRE-PR-150\"],[\"type-fx-mart-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-mart-wall-single1\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"],[\"type-fx-mart-wall-single2\",0.926,0.478,1.2,0.9,0.1,\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"ストア・エキスプレス\",\"61-26-5-1\"]],[[\"builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",\"builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d\",41032,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",\"builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1\",155608,\"model/gltf-binary\"],[\"builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",\"builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c\",66852,\"model/gltf-binary\"],[\"builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",\"builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa\",42424,\"model/gltf-binary\"],[\"builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",\"builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc\",61876,\"model/gltf-binary\"],[\"builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",\"builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6\",484000,\"model/gltf-binary\"],[\"builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",\"builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c\",338364,\"model/gltf-binary\"],[\"builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",\"builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b\",218204,\"model/gltf-binary\"],[\"builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",\"builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218\",115448,\"model/gltf-binary\"]]]"
+    },
+    "first": {
+      "fixtureId": "fx-mart-stock",
+      "fixtureTypeId": "type-fx-mart-stock",
+      "assetId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "frontDirection": "+X",
+      "declaredFrontClearanceMm": 900,
+      "declaredSideClearanceMm": 100,
+      "fixtureBoxMm": {
+        "minX": 550,
+        "minY": 175,
+        "maxX": 1000,
+        "maxY": 1375
+      },
+      "bandMm": {
+        "minX": 1000,
+        "minY": 175,
+        "maxX": 1900,
+        "maxY": 1375
+      }
+    },
+    "second": {
+      "fixtureId": "fx-mart-receiving-rack",
+      "fixtureTypeId": "type-fx-mart-receiving-rack",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "frontDirection": "-X",
+      "declaredFrontClearanceMm": 900,
+      "declaredSideClearanceMm": 100,
+      "fixtureBoxMm": {
+        "minX": 2300,
+        "minY": 175,
+        "maxX": 2900,
+        "maxY": 1675
+      },
+      "bandMm": {
+        "minX": 1400,
+        "minY": 175,
+        "maxX": 2300,
+        "maxY": 1675
+      }
+    },
+    "facingGapMm": 1300,
+    "overlapMm": {
+      "minX": 1400,
+      "minY": 175,
+      "maxX": 1900,
+      "maxY": 1375
+    },
+    "simultaneousReferenceOverlap": {
+      "mm2": 600000,
+      "m2": 0.6,
+      "exactMm2": "600000",
+      "exactM2": "0.6",
+      "exactGridArea": "24000000000"
+    },
+    "firstBandAgainstSecondClosed": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    },
+    "secondBandAgainstFirstClosed": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    }
+  },
+  "unknown": {
+    "status": "partial-reference",
+    "rows": [
+      {
+        "fixtureId": "fx-mart-stock",
+        "reason": "unsupported-orientation"
+      }
+    ]
+  },
+  "union": {
+    "knownIntersectionUnion": {
+      "mm2": 487500,
+      "m2": 0.4875,
+      "exactMm2": "487500",
+      "exactM2": "0.4875",
+      "exactGridArea": "19500000000"
+    },
+    "knownIntersectionSum": {
+      "mm2": 645000,
+      "m2": 0.645,
+      "exactMm2": "645000",
+      "exactM2": "0.645",
+      "exactGridArea": "25800000000"
+    }
+  }
+}
