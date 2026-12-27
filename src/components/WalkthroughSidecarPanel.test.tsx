@@ -2,6 +2,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,expect,it,vi} from 'vitest';
 import {validateWalkthroughPlanV1,type WalkthroughPlanV1} from '../lib/walkthroughPlanV1';
 import {emptyWalkthroughSidecarSession,type WalkthroughSidecarRecord,type WalkthroughSidecarScope} from '../lib/walkthroughSidecarSessionV1';
+import {WalkthroughShotInspector} from './WalkthroughShotInspector';
 import {WalkthroughSidecarPanel} from './WalkthroughSidecarPanel';
 
 const owner={projectId:'project-a',replacementEpoch:1};
@@ -50,5 +51,18 @@ describe('compact explicit walkthrough reference panel',()=>{
   const pending=render({pending:true});expect(pending).toContain('data-source-state="checking"');expect(pending).not.toContain('原本一致・描画未検証');
   expect([...pending.matchAll(/<button[^>]*>/g)].every(m=>m[0].includes('disabled=""'))).toBe(true);
   const empty=render({session:emptyWalkthroughSidecarSession(owner)});expect(empty).toContain('未読込');expect(empty.match(/<button[^>]*>別JSON保存<\/button>/)?.[0]).toContain('disabled=""');
+ });
+});
+
+describe('W4a selected camera inspector',()=>{
+ it('no default expanded editor or hidden input, explicit closed-door source reference remains',()=>{
+  const html=render({onApplyEdit:vi.fn()});expect(html).not.toContain('data-role="walkthrough-shot-inspector"');
+  expect(html).toContain('扉参照');expect(html).toContain('開閉状態未確認');expect(html).not.toContain('>外観 ／ 外観<');
+ });
+ it('selected basic view shows exact units, one mode-specific track selector, no playback or unintended input',()=>{
+  const noop=vi.fn();const html=renderToStaticMarkup(<WalkthroughShotInspector record={record} shot={record.plan.shots[0]} blocked={false} onDraftChange={noop} onApply={noop} onFinish={noop}/>);
+  expect(html).toContain('data-role="walkthrough-shot-inspector"');expect(html).toContain('目線 FL (mm)');expect(html).toContain('焦点距離 (mm)');expect(html).toContain('センサー幅 (mm)');expect(html).toContain('近クリップ (mm)');
+  expect(html).toContain('aria-label="項目"');expect(html).toContain('<label class="field"><span>項目</span>');
+  expect(html).toContain('<output>1620</output>');expect(html).toContain('<output>26</output>');expect(html).toContain('注視点');expect(html).not.toContain('ヨー');expect(html).not.toContain('type="text"');expect(html).not.toContain('再生');expect(noop).not.toHaveBeenCalled();
  });
 });

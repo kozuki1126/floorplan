@@ -13,3 +13,21 @@
 .walkthrough-shot-heading { display: flex; gap: 4px; justify-content: space-between; flex-wrap: wrap; font-size: 11px; }
 .walkthrough-sidecar-timeline li details { margin: 0; min-width: 0; }
 .walkthrough-sidecar-timeline li summary { font-size: 12px; }
+
+/* W4a selected shot only, no global panel or renderer styles. */
+.walkthrough-sidecar-panel .walkthrough-sidecar-timeline > li > details > summary,
+.walkthrough-sidecar-panel .walkthrough-shot-inspector details > summary {
+ box-sizing:border-box; min-height:44px; min-width:44px;
+}
+.walkthrough-sidecar-panel .walkthrough-sidecar-timeline > li > details > summary[aria-disabled=true] { cursor:default; }
+.walkthrough-shot-inspector { display:grid; gap:6px; min-width:0; margin-top:8px; }
+.walkthrough-shot-inspector label { display:grid; gap:3px; min-width:0; overflow-wrap:anywhere; }
+.walkthrough-shot-inspector .walkthrough-inspector-fields { display:grid; min-width:0; gap:5px; }
+.walkthrough-shot-inspector output { display:block; min-width:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.walkthrough-sidecar-panel .walkthrough-shot-inspector input,
+.walkthrough-sidecar-panel .walkthrough-shot-inspector select,
+.walkthrough-sidecar-panel .walkthrough-shot-inspector button.secondary {
+ box-sizing:border-box; width:100%; min-width:44px; min-height:44px; max-width:100%; white-space:normal;
+}
+.walkthrough-shot-inspector .walkthrough-inspector-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.walkthrough-shot-inspector details { min-width:0; }

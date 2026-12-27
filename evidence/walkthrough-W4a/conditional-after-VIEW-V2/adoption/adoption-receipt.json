@@ -1,0 +1,37 @@
+{
+  "status": "ADOPTED_CONSTRAINED_EXISTING_SHOT_AND_KEY_EDIT_UI_ONLY",
+  "base": "f0b35a1c6a1c279a63ff6cc108d87bb9ac095576",
+  "source": {
+    "count": 1186,
+    "digest": "0b95533eb0f879491de1af2197a00f4ff76b8e3ae6973a82f11756554c2217fc"
+  },
+  "data318": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+  "dist": {
+    "count": 7,
+    "digest": "1168b23aa84660a72121ba2f8eac36947a06ed86027dcddd8e319a8b7d3c75b9",
+    "index": "d0d06a9d4433b56e50ce9320610468e0b0c1fdc915e47679ff3b72ccb6084542"
+  },
+  "tests": {
+    "targetFiles": 8,
+    "target": 57,
+    "fullFiles": 440,
+    "full": 4538,
+    "docs": 341,
+    "broken": 0,
+    "workers": 2,
+    "fullLog": "96cd6879c55ba34bd69e48dc0d5e440f7a96788e"
+  },
+  "actual": {
+    "width1440": 166,
+    "width390": 166,
+    "width320": 166,
+    "total": 498,
+    "priorW900V3Separate": 498
+  },
+  "limits": [
+    "Existing shot basic and existing key value only, explicit Apply/Cancel and independent sidecar save.",
+    "No new key or retiming, no camera playback/renderer/video generation, no StoreProject/history or ordinary export changes.",
+    "WebGL disabled UI-only actual; no rendering certification.",
+    "No main/production."
+  ]
+}

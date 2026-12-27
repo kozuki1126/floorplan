@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import type {FloorplanDocument} from '../types';
-import {walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
+import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
+import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
 const document={} as FloorplanDocument;
 const issue=(replacementEpoch=2,eligible=true):WalkthroughAppLease=>({owner:{projectId:'a',replacementEpoch},document,eligible,generation:1});
 describe('committed walkthrough app lease',()=>{
@@ -22,5 +23,18 @@ describe('committed walkthrough app lease',()=>{
   const edited={...visibleAgain,document:{} as FloorplanDocument,generation:4};
   const undo={...visibleAgain,generation:5};expect(walkthroughAppLeaseIsCurrent(visibleAgain,edited,2)).toBe(false);
   expect(walkthroughAppLeaseIsCurrent(visibleAgain,undo,2)).toBe(false);
+ });
+});
+
+describe('W4a exact accepted record and checked source edit lease',()=>{
+ it('rejects replaced record even if semantically equal, stale checked document, owner epoch and ABA lease',()=>{
+  const issued=issue(),record={} as WalkthroughSidecarRecord;
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,record)).toBe(true);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,{...record})).toBe(false);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,document,record,null)).toBe(false);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,{...document},record,record)).toBe(false);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,2,null,record,record)).toBe(false);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,issued,3,document,record,record)).toBe(false);
+  expect(walkthroughAppEditLeaseIsCurrent(issued,{...issued,generation:3},2,document,record,record)).toBe(false);
  });
 });

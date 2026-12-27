@@ -1,13 +1,19 @@
 import {useCallback,useLayoutEffect,useRef,useState} from 'react';
 import type {FloorplanDocument} from '../types';
 import {downloadBlob} from './exporters';
-import {acceptWalkthroughSidecarRecord,canUseWalkthroughSidecarScope,clearWalkthroughSidecarRecord,emptyWalkthroughSidecarSession,prepareWalkthroughSidecarDownload,prepareWalkthroughSidecarImport,reconcileWalkthroughSidecarSession,refreshWalkthroughSidecarRecord,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from './walkthroughSidecarSessionV1';
+import {acceptWalkthroughSidecarRecord,canUseWalkthroughSidecarScope,clearWalkthroughSidecarRecord,emptyWalkthroughSidecarSession,prepareWalkthroughSidecarDownload,prepareWalkthroughSidecarImport,reconcileWalkthroughSidecarSession,refreshWalkthroughSidecarRecord,type SidecarOwner,type WalkthroughSidecarIssue,type WalkthroughSidecarRecord,type WalkthroughSidecarScope,type WalkthroughSidecarSession} from './walkthroughSidecarSessionV1';
 
-type Notice=WalkthroughSidecarIssue|'saved'|'cleared';
+import {prepareExistingShotEditV1,canAcceptExistingShotEditV1,type WalkthroughExistingShotEditV1,type WalkthroughExistingShotApplyResultV1} from './walkthroughShotInspectorV1';
+
+type Notice=WalkthroughSidecarIssue|'saved'|'cleared'|'applied';
 type State={session:WalkthroughSidecarSession;checked:FloorplanDocument|null;pending:boolean;notice?:Notice};
 export type WalkthroughAppLease={owner:SidecarOwner;document:FloorplanDocument;eligible:boolean;generation:number};
 export function walkthroughAppLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number):boolean{
  return !!current&&issued===current&&current.eligible&&current.owner.replacementEpoch===replacementEpoch;
+}
+/** A sidecar edit also owns exact accepted record and checked native snapshot. */
+export function walkthroughAppEditLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number,checked:FloorplanDocument|null,expected:WalkthroughSidecarRecord,accepted:WalkthroughSidecarRecord|null):boolean{
+ return walkthroughAppLeaseIsCurrent(issued,current,replacementEpoch)&&checked===issued.document&&expected===accepted;
 }
 const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
 /** App-lifetime in-memory reference only. Committed layout effect owns
@@ -53,6 +59,24 @@ export function useWalkthroughSidecarAppSession(document:FloorplanDocument,repla
    adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,result.record,()=>stillCurrent(issued)),checked:issued.document,pending:false});
   });
  },[adopt,publish,stillCurrent]);
+ const onApplyEdit=useCallback(async(expected:WalkthroughSidecarRecord,action:WalkthroughExistingShotEditV1):Promise<WalkthroughExistingShotApplyResultV1>=>{
+  const issued=live.current,current=stateRef.current;
+  if(!issued||current.pending||!walkthroughAppEditLeaseIsCurrent(issued,live.current,replacementRef.current,current.checked,expected,current.session.record))return 'stale';
+  const editCurrent=()=>walkthroughAppEditLeaseIsCurrent(issued,live.current,replacementRef.current,stateRef.current.checked,expected,stateRef.current.session.record);
+  const edited=prepareExistingShotEditV1(expected,action);
+  if(edited.kind!=='changed')return edited.kind;
+  publish({...current,pending:true,notice:undefined});
+  const result=await refreshWalkthroughSidecarRecord(edited.plan,issued.document,editCurrent);
+  if(!editCurrent())return 'stale';
+  const latest=stateRef.current;
+  if(!latest.pending)return 'stale';
+  if(!result.ok||!canAcceptExistingShotEditV1(expected,result.record)){
+   adopt(issued,{...latest,pending:false});
+   return 'source';
+  }
+  adopt(issued,{session:acceptWalkthroughSidecarRecord(latest.session,issued.owner,result.record,editCurrent),checked:issued.document,pending:false,notice:'applied'});
+  return 'applied';
+ },[adopt,publish,replacementRef]);
  const onSave=useCallback(()=>{
   const issued=live.current,current=stateRef.current;
   if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
@@ -70,5 +94,5 @@ export function useWalkthroughSidecarAppSession(document:FloorplanDocument,repla
  },[adopt,stillCurrent]);
  const session=reconcileWalkthroughSidecarSession(state.session,owner);
  const sameOwner=session===state.session;
- return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear};
+ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit};
 }
