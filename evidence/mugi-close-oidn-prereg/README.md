@@ -1,0 +1,18 @@
+# MUGI independent closeup beauty-only OIDN: pre-filter scope
+Prior closeup 640x360, 32spp, seed17, 35mm, D+48 props, 15-light diagnostic rig, camera and native source fixed. Source receipt 16 visible targets/6819 first-hit pixels. Prior wide B64 guide HOLD (invalid albedo), beauty-only glass+20.047DN ceiling+4.977DN HOLD, crop512 ceiling+3.47DN HOLD, RR3 strict HOLD all remain untouched. Here only the source-independent official OIDN HDR RGB filter is evaluated; no auxiliary guide, clamp, cosmetic filtering, invented detail. Current product shapes generic, top tier hidden behind frame. Filtering may reveal source silhouette; cannot synthesize realistic bread or paper texture. No claim AAA, actual goods, promotion or app integration.
+
+Official OIDN RenderKit v2.5.1 release exact 66613458B SHA743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6; reacquired exact archive from https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x86_64.linux.tar.gz, 56 safe members and all regular file SHA and links independently checked against existing acquisition receipt. CPU AMD EPYC 7763 64-Core device metadata. Isolated /tmp only no install. Official README https://github.com/RenderKit/oidn/tree/v2.5.1 documents RT HDR beauty-only. Float CPU1 high, one filter invocation. No guide accessed.
+
+Original capture is repeated without renderer changes; PNG decoded exact prior close B mandatory before filter. Native Render Result EXR32 RGB saved after PNG, independent FFmpeg exact float header+shape+finite+nonnegative audit. AgX same settings: direct EXR and A0 PFM must decoded exact, route historical can differ by <=2DN only (explicit separate baseline, not historical exact route; capture itself MUST decoded0). A0/B/A1 all compare identical route; A1 fresh same raw PFM decoded0. Independent float SHA after PFM orientation. No clipping/clamping or tolerance after results.
+
+Frozen image ROIs in prereg.json; shelf side edges and left/right visible product silhouette (not isolated exact individual product ownership; source projected bbox and first-hit counts attest visible group). 3 flat MAD noise proxies (wall/glass/wood) <=.8 each; five local mean/clip regions incl paper/bread, window, wall, wood: |mean delta|<=3DN and >250 fraction<.01; 4 signed edges gradient ratio>=.8, same sign and peak displacement<=1px; whole image highlight fraction<.01. Paper/bread interior texture not noise metric. Independent closeup visual HOLD retained unless actual human inspection supports local change. Any failed gate, stop and preserve raw; no new filter retry.
+
+Procedure only on root grant and RAM>=4096MiB, /tmp>=250MiB:
+P=/tmp/mugi-close-oidn-prereg; D=/tmp/mugi-xfx-reference-actual/B; SRC=/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json; O=/tmp/mugi-close-oidn-actual
+test ! -e "$O"
+blender -b -t 1 --python-exit-code 23 --python "$P/capture.py" -- "$SRC" "$D/cg-passive.glb" "$D/passive-direct-raw.json" "$D/passive-architecture-raw.json" "$D/cg-passive-ceiling-raw.json" /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual "$O/CAPTURE" > "$O-capture.log" 2>&1
+PYTHONDONTWRITEBYTECODE=1 python "$P/audit.py" capture "$O" > "$O-capture-gate.log" 2>&1
+blender -b -t 1 --python-exit-code 23 --python "$P/display.py" -- capture "$O" > "$O-display-A0.log" 2>&1
+PYTHONDONTWRITEBYTECODE=1 python "$P/audit.py" filter "$O" > "$O-filter.log" 2>&1
+blender -b -t 1 --python-exit-code 23 --python "$P/display.py" -- filtered "$O" > "$O-display-B.log" 2>&1
+PYTHONDONTWRITEBYTECODE=1 python "$P/audit.py" final "$O" > "$O-final.log" 2>&1

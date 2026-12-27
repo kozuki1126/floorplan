@@ -1,0 +1,154 @@
+{
+  "terminal": "PREREG_CLOSE_BEAUTY_ONLY_NO_FILTER_YET",
+  "historicalSHA": "c9b430ff3e6bb5277ad5e680152396ddb2810f71daffc86752de61a72a59a9f3",
+  "flatROIs": {
+    "wall": [
+      180,
+      170,
+      230,
+      193
+    ],
+    "window": [
+      220,
+      35,
+      310,
+      65
+    ],
+    "wood": [
+      130,
+      150,
+      139,
+      180
+    ]
+  },
+  "meanROIs": {
+    "paper": [
+      275,
+      211,
+      292,
+      216
+    ],
+    "bread": [
+      201,
+      215,
+      217,
+      223
+    ],
+    "window": [
+      220,
+      35,
+      310,
+      65
+    ],
+    "wood": [
+      130,
+      150,
+      139,
+      180
+    ],
+    "wall": [
+      180,
+      170,
+      230,
+      193
+    ]
+  },
+  "edgeROIs": {
+    "leftUprightInner": [
+      140,
+      140,
+      153,
+      192,
+      "x"
+    ],
+    "rightUprightInner": [
+      454,
+      135,
+      473,
+      188,
+      "x"
+    ],
+    "leftProductSilhouette": [
+      198,
+      194,
+      224,
+      223,
+      "y"
+    ],
+    "rightProductSilhouette": [
+      403,
+      211,
+      431,
+      242,
+      "y"
+    ]
+  },
+  "historicalMetrics": {
+    "flat": {
+      "wall": {
+        "mean": 159.99194191304346,
+        "mad": 8.218625000000003,
+        "fractionAbove250": 0.0
+      },
+      "window": {
+        "mean": 120.91489155555556,
+        "mad": 19.675874999999984,
+        "fractionAbove250": 0.0
+      },
+      "wood": {
+        "mean": 59.48409555555556,
+        "mad": 10.305449999999997,
+        "fractionAbove250": 0.0
+      }
+    },
+    "mean": {
+      "paper": {
+        "mean": 101.40980235294118,
+        "highlights": 0.0
+      },
+      "bread": {
+        "mean": 92.108740625,
+        "highlights": 0.0
+      },
+      "window": {
+        "mean": 120.91489155555556,
+        "highlights": 0.0
+      },
+      "wood": {
+        "mean": 59.48409555555556,
+        "highlights": 0.0
+      },
+      "wall": {
+        "mean": 159.99194191304346,
+        "highlights": 0.0
+      }
+    },
+    "edge": {
+      "leftUprightInner": {
+        "coordinate": 147,
+        "gradient": 39.629803846153834
+      },
+      "rightUprightInner": {
+        "coordinate": 462,
+        "gradient": -36.5833660377358
+      },
+      "leftProductSilhouette": {
+        "coordinate": 204,
+        "gradient": -48.0651923076923
+      },
+      "rightProductSilhouette": {
+        "coordinate": 223,
+        "gradient": -46.409171428571426
+      }
+    },
+    "fullHighlights": 0.0
+  },
+  "thresholds": {
+    "madRatioMax": 0.8,
+    "meanDeltaAbsMaxDN": 3,
+    "whiteFractionMax": 0.01,
+    "edgeRatioMin": 0.8,
+    "edgeCoordinateDeltaPxMax": 1,
+    "sameSign": true
+  }
+}
