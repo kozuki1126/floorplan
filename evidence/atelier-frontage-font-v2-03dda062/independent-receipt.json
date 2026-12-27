@@ -1,0 +1,836 @@
+{
+  "scope": "actual fictional ATELIER concept V2 font only; source SVG/DXF raw unchanged; original owner HOLD, historical V1 missing glyph HOLD preserved; physical PDF digital coordinates only",
+  "pass": true,
+  "total": 90,
+  "pdfSha256": "829103be413adf71d980cf5a127cd4bc56c87aa321195a7118fd825160d17d5c",
+  "checks": [
+    {
+      "check": "A0/B exact v2.source.json",
+      "actual": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "expected": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "A0/B exact v2-concept.source.json",
+      "actual": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "expected": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "A0/B exact v2-concept.svg",
+      "actual": "e44f8eeddebd835686c3b92dff862e90385e2a1916cb670017a318e92b3d105b",
+      "expected": "e44f8eeddebd835686c3b92dff862e90385e2a1916cb670017a318e92b3d105b",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "A0/B exact v2-concept.dxf",
+      "actual": "460013177ad962c30a57aca83759e277851ae9756bf37934db6b097d88141c5c",
+      "expected": "460013177ad962c30a57aca83759e277851ae9756bf37934db6b097d88141c5c",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s20.source.json",
+      "actual": "504ea7e2eae02496622ab9d157383d49f748471a58d41ca60350aedb8d763b20",
+      "expected": "504ea7e2eae02496622ab9d157383d49f748471a58d41ca60350aedb8d763b20",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s20.pdf",
+      "actual": "f8431498ea2111d0e2df0d0d26ececbd703084e38b4818142bac1c820b423baf",
+      "expected": "f8431498ea2111d0e2df0d0d26ececbd703084e38b4818142bac1c820b423baf",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s20.dxf",
+      "actual": "2318fbfc134304436b2a7544d5f3eb056c8402e3cff871054edb7e240893277a",
+      "expected": "2318fbfc134304436b2a7544d5f3eb056c8402e3cff871054edb7e240893277a",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s50.source.json",
+      "actual": "7f8872eabcb43dd3fb5fdc289cc4912bfe70dee38809237790a1cd15e0b66577",
+      "expected": "7f8872eabcb43dd3fb5fdc289cc4912bfe70dee38809237790a1cd15e0b66577",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s50.pdf",
+      "actual": "8cfdaf50728b3d15c489b48fca5c5a121308885b8d37173e25db2e24efa5c04b",
+      "expected": "8cfdaf50728b3d15c489b48fca5c5a121308885b8d37173e25db2e24efa5c04b",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "legacy V1 exact s50.dxf",
+      "actual": "8f22937d53b853bb90fe4a12c0043afb0beed7fe3d1606e1e65d413679a6d1dd",
+      "expected": "8f22937d53b853bb90fe4a12c0043afb0beed7fe3d1606e1e65d413679a6d1dd",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "owner unknown A0/B output HOLD",
+      "actual": {
+        "source": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "profile": "v2",
+        "rawParsedTenantSame": true,
+        "sourceUnchanged": true,
+        "svg": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        },
+        "pdf": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        },
+        "dxf": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        }
+      },
+      "expected": {
+        "source": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "profile": "v2",
+        "rawParsedTenantSame": true,
+        "sourceUnchanged": true,
+        "svg": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        },
+        "pdf": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        },
+        "dxf": {
+          "ok": false,
+          "issue": "selected-layout-hold",
+          "reason": "owner-unconfirmed"
+        }
+      },
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "no PDF unknown-owner",
+      "actual": false,
+      "expected": false,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "mediabox W",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "mediabox H",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cropbox W",
+      "actual": 419.9999881320529,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cropbox H",
+      "actual": 297.0000023735894,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "native PDF image count",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "exact source Japanese, five glyphs and scale",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "all source SVG text exactly extracted",
+      "actual": [
+        "テナント正面展開図（概念）",
+        "A3 ｜ 1:50 ｜ mm",
+        "概念・施工/承認未確認 ｜ ゼロ厚参考・光学/開閉/防火/支持・設備取付未認証",
+        "架空駅ビル ／ 区画 2F A-08 ／ 辺 atelier-e2 ／ 階 level_ground ／ 所有区分 共用（権限未確認）",
+        "共用側からの正面 ｜ station 右へ減少 ｜ FL0 = 建物基準 4200 mm ｜ 根拠 区画S1・辺S2・面S3",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "S8400",
+        "S5700",
+        "S3000",
+        "S0",
+        "2400",
+        "2400",
+        "2400",
+        "FL2800",
+        "FL2700",
+        "FL2380",
+        "FL2250",
+        "FL200",
+        "FL0",
+        "全幅 8400",
+        "全高 2800",
+        "FL0",
+        "構成・根拠一覧（mm｜未確認 0 件は図示なし）",
+        "密集station・区間寸法は構成表参照",
+        "番号",
+        "構成 ID",
+        "区分",
+        "station 始 – 終",
+        "FL 下 – 上",
+        "W × H",
+        "根拠",
+        "E01",
+        "atelier-glass-right",
+        "ガラス記号",
+        "300 – 2700",
+        "200 – 2250",
+        "2400 × 2050",
+        "S3",
+        "E02",
+        "atelier-entry-concept",
+        "入口・負領域",
+        "3000 – 5400",
+        "0 – 2250",
+        "2400 × 2250",
+        "S3",
+        "E03",
+        "atelier-glass-left",
+        "ガラス記号",
+        "5700 – 8100",
+        "200 – 2250",
+        "2400 × 2050",
+        "S3",
+        "E04",
+        "atelier-sign-concept",
+        "サイン参考",
+        "3000 – 5400",
+        "2380 – 2700",
+        "2400 × 320",
+        "S3",
+        "根拠参照（出典記載は承認・現地測定の保証ではない）",
+        "S1",
+        "架空区画計画 ／ FIC-A-01",
+        "S2",
+        "架空共用側区分・工事権利未確認 ／ FIC-A-05",
+        "S3",
+        "架空正面計画 ／ FIC-A-04",
+        "不透明",
+        "ガラス記号",
+        "入口・負領域",
+        "サイン参考",
+        "閉シャッター",
+        "無着色域は未割当・入口等であり構造壁ではない。斜辺の表示寸法は0.1mm丸め、図形は正本値。印刷時は実際のサイズ。",
+        "本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。",
+        "印刷確認（図上50 mm）",
+        "実寸 2500 mm"
+      ],
+      "expected": [
+        "テナント正面展開図（概念）",
+        "A3 ｜ 1:50 ｜ mm",
+        "概念・施工/承認未確認 ｜ ゼロ厚参考・光学/開閉/防火/支持・設備取付未認証",
+        "架空駅ビル ／ 区画 2F A-08 ／ 辺 atelier-e2 ／ 階 level_ground ／ 所有区分 共用（権限未確認）",
+        "共用側からの正面 ｜ station 右へ減少 ｜ FL0 = 建物基準 4200 mm ｜ 根拠 区画S1・辺S2・面S3",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "S8400",
+        "S5700",
+        "S3000",
+        "S0",
+        "2400",
+        "2400",
+        "2400",
+        "FL2800",
+        "FL2700",
+        "FL2380",
+        "FL2250",
+        "FL200",
+        "FL0",
+        "全幅 8400",
+        "全高 2800",
+        "FL0",
+        "構成・根拠一覧（mm｜未確認 0 件は図示なし）",
+        "密集station・区間寸法は構成表参照",
+        "番号",
+        "構成 ID",
+        "区分",
+        "station 始 – 終",
+        "FL 下 – 上",
+        "W × H",
+        "根拠",
+        "E01",
+        "atelier-glass-right",
+        "ガラス記号",
+        "300 – 2700",
+        "200 – 2250",
+        "2400 × 2050",
+        "S3",
+        "E02",
+        "atelier-entry-concept",
+        "入口・負領域",
+        "3000 – 5400",
+        "0 – 2250",
+        "2400 × 2250",
+        "S3",
+        "E03",
+        "atelier-glass-left",
+        "ガラス記号",
+        "5700 – 8100",
+        "200 – 2250",
+        "2400 × 2050",
+        "S3",
+        "E04",
+        "atelier-sign-concept",
+        "サイン参考",
+        "3000 – 5400",
+        "2380 – 2700",
+        "2400 × 320",
+        "S3",
+        "根拠参照（出典記載は承認・現地測定の保証ではない）",
+        "S1",
+        "架空区画計画 ／ FIC-A-01",
+        "S2",
+        "架空共用側区分・工事権利未確認 ／ FIC-A-05",
+        "S3",
+        "架空正面計画 ／ FIC-A-04",
+        "不透明",
+        "ガラス記号",
+        "入口・負領域",
+        "サイン参考",
+        "閉シャッター",
+        "無着色域は未割当・入口等であり構造壁ではない。斜辺の表示寸法は0.1mm丸め、図形は正本値。印刷時は実際のサイズ。",
+        "本図は保存済み概念資料の独立参照。通常の平面図・什器図・数量・費用・施工図・承認出力とは別。",
+        "印刷確認（図上50 mm）",
+        "実寸 2500 mm"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "S5400 authoritatively deferred",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "S5400 label mode",
+      "actual": "schedule-reference",
+      "expected": "schedule-reference",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "S5400 exact station paper x",
+      "actual": 186.0,
+      "expected": 186.0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "all five added characters extracted",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "ToUnicode embed",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "DXF CAD audit errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "panel path count",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left DXF four lines",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF model corner 0",
+      "actual": 299.999813503689,
+      "expected": 300,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left CAD model corner 0",
+      "actual": 300.0,
+      "expected": 300,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF/CAD corner 0",
+      "actual": 299.999813503689,
+      "expected": 300.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF model corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left CAD model corner 1",
+      "actual": 2250.0,
+      "expected": 2250,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF/CAD corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF model corner 2",
+      "actual": 2699.9997456868487,
+      "expected": 2700,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left CAD model corner 2",
+      "actual": 2700.0,
+      "expected": 2700,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF/CAD corner 2",
+      "actual": 2699.9997456868487,
+      "expected": 2700.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF model corner 3",
+      "actual": 199.9996948242199,
+      "expected": 200,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left CAD model corner 3",
+      "actual": 200.0,
+      "expected": 200,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left PDF/CAD corner 3",
+      "actual": 199.9996948242199,
+      "expected": 200.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-left stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right DXF four lines",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF model corner 0",
+      "actual": 5699.999660915798,
+      "expected": 5700,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right CAD model corner 0",
+      "actual": 5700.0,
+      "expected": 5700,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF/CAD corner 0",
+      "actual": 5699.999660915798,
+      "expected": 5700.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF model corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right CAD model corner 1",
+      "actual": 2250.0,
+      "expected": 2250,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF/CAD corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF model corner 2",
+      "actual": 8099.999593098957,
+      "expected": 8100,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right CAD model corner 2",
+      "actual": 8100.0,
+      "expected": 8100,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF/CAD corner 2",
+      "actual": 8099.999593098957,
+      "expected": 8100.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF model corner 3",
+      "actual": 199.9996948242199,
+      "expected": 200,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right CAD model corner 3",
+      "actual": 200.0,
+      "expected": 200,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right PDF/CAD corner 3",
+      "actual": 199.9996948242199,
+      "expected": 200.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-glass-right stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "entrance path count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept DXF four lines",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF model corner 0",
+      "actual": 2999.9997372097423,
+      "expected": 3000,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept CAD model corner 0",
+      "actual": 3000.0,
+      "expected": 3000,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF/CAD corner 0",
+      "actual": 2999.9997372097423,
+      "expected": 3000.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF model corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept CAD model corner 1",
+      "actual": 2250.0,
+      "expected": 2250,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF/CAD corner 1",
+      "actual": 2249.9999957614477,
+      "expected": 2250.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF model corner 2",
+      "actual": 5399.999669392902,
+      "expected": 5400,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept CAD model corner 2",
+      "actual": 5400.0,
+      "expected": 5400,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF/CAD corner 2",
+      "actual": 5399.999669392902,
+      "expected": 5400.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF model corner 3",
+      "actual": 5.933973596938813e-05,
+      "expected": 0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept CAD model corner 3",
+      "actual": 0.0,
+      "expected": 0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept PDF/CAD corner 3",
+      "actual": 5.933973596938813e-05,
+      "expected": 0.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-entry-concept stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "entrance paper width",
+      "actual": 47.99999864366319,
+      "expected": 48,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "entrance paper height",
+      "actual": 44.99999872843424,
+      "expected": 45,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "sign path count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept DXF four lines",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF model corner 0",
+      "actual": 2999.9997372097423,
+      "expected": 3000,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept CAD model corner 0",
+      "actual": 3000.0,
+      "expected": 3000,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF/CAD corner 0",
+      "actual": 2999.9997372097423,
+      "expected": 3000.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF model corner 1",
+      "actual": 2699.99998304579,
+      "expected": 2700,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept CAD model corner 1",
+      "actual": 2700.0,
+      "expected": 2700,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF/CAD corner 1",
+      "actual": 2699.99998304579,
+      "expected": 2700.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF model corner 2",
+      "actual": 5399.999669392902,
+      "expected": 5400,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept CAD model corner 2",
+      "actual": 5400.0,
+      "expected": 5400,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF/CAD corner 2",
+      "actual": 5399.999669392902,
+      "expected": 5400.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF model corner 3",
+      "actual": 2380.0001356336816,
+      "expected": 2380,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept CAD model corner 3",
+      "actual": 2380.0,
+      "expected": 2380,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept PDF/CAD corner 3",
+      "actual": 2380.0001356336816,
+      "expected": 2380.0,
+      "tolerance": 0.01,
+      "pass": true
+    },
+    {
+      "check": "atelier-sign-concept stroke mm",
+      "actual": 0.2500000069538752,
+      "expected": 0.25,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "one print witness",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "print witness physical length",
+      "actual": 50.00000576443142,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "terminal": "ONE_FIXED_HERO_DIAGNOSTIC_STILL_TECHNICAL_ONLY_VISUAL_REVIEW_PENDING",
+  "scope": "one fixed visual diagnostic still only; 32spp undenoised noise limitation, no motion/video or quality certification",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "source": {
+    "glbSHA": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+    "nativeSHA": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSHA": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "sourceReceiptSHA": "64999ffd7802966f5d3a69895be406c5424655f4b99f2b0eae72e8fddcf6e8a9",
+    "staticSHA": "61f20b560e7cb850361abcff1ae17ce6fd957a405824d0300fffb6a6b497db05",
+    "importedFingerprintBefore": "61846c945ec95bac3c77aa51f75034092d9007472aedec9801c9b172b6c8a4a5",
+    "fixtureCount": 31,
+    "triangles": 187034,
+    "rawTriangles": 187098,
+    "exactIndexDuplicateCount": 64,
+    "knownReversedRepresentativeCount": 32,
+    "priorQuantizationHoldSHA": "bcd03af54ed47d1675869b4947c115ff4d72d6b8e04e7f64ea7f46d08cbe64fb",
+    "bijectionSHA": "5d2fc61470de5070459816ff57131965a540212354f1b905405e381432bae328",
+    "maxProvenVertexErrorM": 9.740620094191016e-07,
+    "sourceRasterAppearanceEquivalence": false
+  },
+  "settings": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32,
+    "denoise": false,
+    "seed": 17,
+    "engine": "Cycles",
+    "threads": 1,
+    "lights": [
+      {
+        "name": "REFERENCE W1 exterior key",
+        "type": "AREA",
+        "location": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotation": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "powerW": 2600.0,
+        "sizeM": 8.0,
+        "shape": "DISK",
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 overhead fill",
+        "type": "AREA",
+        "location": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotation": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "powerW": 1800.0,
+        "sizeM": 9.0,
+        "shape": "DISK",
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 rear fill",
+        "type": "AREA",
+        "location": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotation": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "powerW": 1100.0,
+        "sizeM": 7.0,
+        "shape": "DISK",
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "worldStrength": 0.45,
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "tone": "AgX",
+    "sourceGeometryAdded": 0,
+    "actualImportedRoleCounts": {
+      "unclassified|None": 2028,
+      "opening|opening-fictional-cafe-morning-light-entry": 1212,
+      "opening|opening-fictional-cafe-morning-light-left": 60,
+      "opening|opening-fictional-cafe-morning-light-right": 60,
+      "assembly-canopy-fascia|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-canopy-gutter|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-canopy-nose|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-canopy-soffit|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-canopy-support|opening-fictional-cafe-morning-light-entry": 24,
+      "entrance-canopy|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-drip|opening-fictional-cafe-morning-light-entry": 12,
+      "assembly-drip|None": 360,
+      "assembly-flashing|None": 360,
+      "assembly-frame-head|None": 360,
+      "assembly-frame-jamb|None": 720,
+      "assembly-frame-sill|None": 360,
+      "assembly-gasket|None": 1440,
+      "glazing|None": 360,
+      "bay-panel|None": 768,
+      "plinth|None": 96,
+      "assembly-reveal|None": 1440,
+      "assembly-spandrel|None": 720,
+      "sign-band|None": 12,
+      "sign-reveal|None": 12,
+      "signage-glyph-return|None": 16800,
+      "signage-glyph|None": 16800,
+      "entrance-vertical-frame|opening-fictional-cafe-morning-light-entry": 24,
+      "entrance-header|opening-fictional-cafe-morning-light-entry": 12,
+      "envelope-plinth|None": 264,
+      "corner-closure|None": 96,
+      "wall|wall-fictional-cafe-service-redesign-kitchen-front": 36,
+      "fixture|fixture-fictional-cafe-morning-light-cold-table-reference": 1940,
+      "fixture|fixture-fictional-cafe-morning-light-dish": 1816,
+      "fixture|fixture-fictional-cafe-morning-light-display": 4096,
+      "fixture|fixture-fictional-cafe-morning-light-fridge": 4700,
+      "fixture|fixture-fictional-cafe-morning-light-m26": 3898,
+      "fixture|fixture-fictional-cafe-morning-light-mod2": 1360,
+      "fixture|fixture-fictional-cafe-morning-light-pickup-table-reference": 1428,
+      "fixture|fixture-fictional-cafe-morning-light-prep": 3420,
+      "fixture|fixture-fictional-cafe-morning-light-seat0-c0n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat0-c0s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat0-c1n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat0-c1s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat0-t": 2444,
+      "fixture|fixture-fictional-cafe-morning-light-seat1-c0n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat1-c0s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat1-c1n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat1-c1s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat1-t": 2444,
+      "fixture|fixture-fictional-cafe-morning-light-seat2-c0n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat2-c0s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat2-c1n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat2-c1s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat2-t": 2444,
+      "fixture|fixture-fictional-cafe-morning-light-seat3-c0n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat3-c0s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat3-c1n": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat3-c1s": 6468,
+      "fixture|fixture-fictional-cafe-morning-light-seat3-t": 2444,
+      "fixture|fixture-fictional-cafe-morning-light-sink": 3376,
+      "fixture|fixture-fictional-cafe-morning-light-wash": 1408,
+      "fixture|fixture-fictional-cafe-service-redesign-bl005-reference": 1832
+    },
+    "frames": [
+      0
+    ]
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "file": "frame-000000.png",
+      "png": {
+        "width": 640,
+        "height": 360,
+        "colorType": 2,
+        "bitDepth": 8,
+        "inflatedScanlineBytes": 691560,
+        "inflatedScanlinesSha256": "2228e2299de8a99f490eb2d824e941cba4ec725b23b3e8c48db715a5bff7ae20",
+        "fileBytes": 386955,
+        "fileSha256": "fe750bb2159b6c870ad9022e46edf67471a257210931fe3c05ee9dc316717311"
+      },
+      "elapsedSeconds": 47.73952223000015,
+      "cameraLocation": [
+        -0.949999988079071,
+        0.3499999940395355,
+        1.6200000047683716
+      ],
+      "cameraQuatWXYZ": [
+        0.8715341091156006,
+        0.4903349280357361,
+        0.0,
+        0.0
+      ],
+      "projectedBBoxNormalized": [
+        [
+          0.21905820071697235,
+          0.10517770051956177
+        ],
+        [
+          0.7809418439865112,
+          0.8280568718910217
+        ]
+      ],
+      "sourceStaticCenterHit": {
+        "distanceM": 1.579525231181345,
+        "pointPlanMmFL": [
+          3550.0,
+          4050.000011920929,
+          800.0000072408607
+        ],
+        "node": 1218,
+        "mesh": "White_coated_wood",
+        "role": "fixture",
+        "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+        "material": "White_coated_wood"
+      },
+      "sampleGridTargetHits": 6,
+      "visualReview": "PENDING"
+    }
+  ],
+  "blenderBvhBeforeRender": {
+    "triangles": 187034,
+    "meshObjects": 1076,
+    "nearestDistanceM": 1.4466859102249146,
+    "center": {
+      "pointM": [
+        -0.949999988079071,
+        1.6999999284744263,
+        0.7999999523162842
+      ],
+      "distanceM": 1.579525113105774,
+      "role": {
+        "object": "White_coated_wood",
+        "ancestorNames": [
+          "White_coated_wood",
+          "Scene.030",
+          "VerifiedNativeFrontAlignment.030",
+          "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+          "Floorplan_DetailedExportModel"
+        ],
+        "sourceProps": {
+          "selectableType": "fixture",
+          "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+          "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+        },
+        "role": "fixture",
+        "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+      }
+    },
+    "nearProbeCount": 5,
+    "nearHits": 0,
+    "gridRays": [
+      {
+        "uv": [
+          -0.8,
+          -0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -2.233811616897583,
+            1.8694727420806885,
+            1.1920928955078125e-07
+          ],
+          "distanceM": 2.565417766571045,
+          "role": {
+            "object": "Shell_Floor",
+            "ancestorNames": [
+              "Shell_Floor",
+              "Level_Model_1階_level_ground",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {},
+            "role": "unclassified",
+            "sourceId": null
+          }
+        }
+      },
+      {
+        "uv": [
+          -0.4,
+          -0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -1.5203115940093994,
+            1.7000001668930054,
+            0.1806849241256714
+          ],
+          "distanceM": 2.0541138648986816,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0,
+          -0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -0.949999988079071,
+            1.7000000476837158,
+            0.18068504333496094
+          ],
+          "distanceM": 1.9733543395996094,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.4,
+          -0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -0.3796883225440979,
+            1.7000001668930054,
+            0.1806849241256714
+          ],
+          "distanceM": 2.0541138648986816,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.8,
+          -0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            0.3338117003440857,
+            1.8694727420806885,
+            1.1920928955078125e-07
+          ],
+          "distanceM": 2.565417766571045,
+          "role": {
+            "object": "Shell_Floor",
+            "ancestorNames": [
+              "Shell_Floor",
+              "Level_Model_1階_level_ground",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {},
+            "role": "unclassified",
+            "sourceId": null
+          }
+        }
+      },
+      {
+        "uv": [
+          -0.8,
+          0
+        ],
+        "firstHit": {
+          "pointM": [
+            -2.427733898162842,
+            2.455000162124634,
+            0.34140706062316895
+          ],
+          "distanceM": 2.8721983432769775,
+          "role": {
+            "object": "Mesh_830",
+            "ancestorNames": [
+              "Mesh_830",
+              "Wall_厨房登録前面壁_独立仮定_",
+              "Level_Model_1階_level_ground",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "wall",
+              "selectableId": "wall-fictional-cafe-service-redesign-kitchen-front"
+            },
+            "role": "wall",
+            "sourceId": "wall-fictional-cafe-service-redesign-kitchen-front"
+          }
+        }
+      },
+      {
+        "uv": [
+          -0.4,
+          0
+        ],
+        "firstHit": {
+          "pointM": [
+            -1.4238576889038086,
+            1.7000001668930054,
+            0.7999997735023499
+          ],
+          "distanceM": 1.6490730047225952,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0,
+          0
+        ],
+        "firstHit": {
+          "pointM": [
+            -0.949999988079071,
+            1.6999999284744263,
+            0.7999999523162842
+          ],
+          "distanceM": 1.579525113105774,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.4,
+          0
+        ],
+        "firstHit": {
+          "pointM": [
+            -0.47614237666130066,
+            1.7000000476837158,
+            0.7999998331069946
+          ],
+          "distanceM": 1.6490728855133057,
+          "role": {
+            "object": "White_coated_wood",
+            "ancestorNames": [
+              "White_coated_wood",
+              "Scene.030",
+              "VerifiedNativeFrontAlignment.030",
+              "Imported_61-830-18-1_組込_白小天板付H1100静止参考__f",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+              "importedAssetVerifiedSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-service-redesign-bl005-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.8,
+          0
+        ],
+        "firstHit": {
+          "pointM": [
+            0.9223151803016663,
+            3.0170726776123047,
+            0.0
+          ],
+          "distanceM": 3.6391263008117676,
+          "role": {
+            "object": "Shell_Floor",
+            "ancestorNames": [
+              "Shell_Floor",
+              "Level_Model_1階_level_ground",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {},
+            "role": "unclassified",
+            "sourceId": null
+          }
+        }
+      },
+      {
+        "uv": [
+          -0.8,
+          0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -2.21396541595459,
+            2.4549999237060547,
+            1.0276923179626465
+          ],
+          "distanceM": 2.525759696960449,
+          "role": {
+            "object": "Mesh_830",
+            "ancestorNames": [
+              "Mesh_830",
+              "Wall_厨房登録前面壁_独立仮定_",
+              "Level_Model_1階_level_ground",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "wall",
+              "selectableId": "wall-fictional-cafe-service-redesign-kitchen-front"
+            },
+            "role": "wall",
+            "sourceId": "wall-fictional-cafe-service-redesign-kitchen-front"
+          }
+        }
+      },
+      {
+        "uv": [
+          -0.4,
+          0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -2.4651167392730713,
+            5.39653205871582,
+            0.20000004768371582
+          ],
+          "distanceM": 5.457056045532227,
+          "role": {
+            "object": "Material_batch_Satin_SUS430_stainless_sink_and_shelf",
+            "ancestorNames": [
+              "Material_batch_Satin_SUS430_stainless_sink_and_shelf",
+              "maruzen-bs2-126n",
+              "Scene.028",
+              "VerifiedNativeFrontAlignment.028",
+              "Imported_BS2-126N_組込_二槽空槽__fixture-fictional-cafe-m",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-morning-light-sink",
+              "importedAssetVerifiedSha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-morning-light-sink"
+          }
+        }
+      },
+      {
+        "uv": [
+          0,
+          0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            -0.949999988079071,
+            5.165529727935791,
+            0.2649998664855957
+          ],
+          "distanceM": 5.00253438949585,
+          "role": {
+            "object": "Material_batch_Satin_stainless_steel_proxy.001",
+            "ancestorNames": [
+              "Material_batch_Satin_stainless_steel_proxy.001",
+              "maruzen-bshd064h",
+              "Scene.029",
+              "VerifiedNativeFrontAlignment.029",
+              "Imported_BSHD-064H_組込_天板850_背込1250__fixture-fiction",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-morning-light-wash",
+              "importedAssetVerifiedSha256": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-morning-light-wash"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.4,
+          0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            0.40823715925216675,
+            4.873999118804932,
+            0.34703099727630615
+          ],
+          "distanceM": 4.892016410827637,
+          "role": {
+            "object": "Material_batch_Satin_stainless_steel_proxy",
+            "ancestorNames": [
+              "Material_batch_Satin_stainless_steel_proxy",
+              "hoshizaki-rt120mncgml",
+              "Scene",
+              "VerifiedNativeFrontAlignment",
+              "Imported_RT-120MNCG-ML_組込_取手込みD626_閉扉__fixture-",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-morning-light-cold-table-reference",
+              "importedAssetVerifiedSha256": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-morning-light-cold-table-reference"
+          }
+        }
+      },
+      {
+        "uv": [
+          0.8,
+          0.66
+        ],
+        "firstHit": {
+          "pointM": [
+            1.8721556663513184,
+            5.049999713897705,
+            0.297507643699646
+          ],
+          "distanceM": 5.639463424682617,
+          "role": {
+            "object": "Lower_machine_housing",
+            "ancestorNames": [
+              "Lower_machine_housing",
+              "hoshizaki-ssb48dt",
+              "Scene.002",
+              "VerifiedNativeFrontAlignment.002",
+              "Imported_SSB-48DT_組込_実寸独自モデル__fixture-fiction",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fixture-fictional-cafe-morning-light-display",
+              "importedAssetVerifiedSha256": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d"
+            },
+            "role": "fixture",
+            "sourceId": "fixture-fictional-cafe-morning-light-display"
+          }
+        }
+      }
+    ],
+    "gridRoleCounts": {
+      "unclassified": 3,
+      "checkout": 6,
+      "wall": 2,
+      "fixture": 4
+    }
+  }
+}
