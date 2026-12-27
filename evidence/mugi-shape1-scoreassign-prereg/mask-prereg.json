@@ -1,0 +1,56 @@
+{
+  "terminal": "PREREG_SCOREASSIGN_V3_MATERIAL_INDEX_ONLY",
+  "historyImageSHA": "f1433b6bb5c9510e0a0f40c5766e773054e9490960ac5bf6a1cd3966a034f911",
+  "historyReceiptSHA": "e17b62f2a4618b69a314ad9aba0944393879d9ae259c0a514a1a4298267c7a57",
+  "predictionSHA": "03192c77ff56de3371034497bf11cf19630cdec0926114193979892874203bbb",
+  "candidateSHA": "6d78825ad17dbf47ad0e0d82b77ea8c55cb474bfccf9d109eb9d2e535b3d9314",
+  "sourceSHA": "bec1963790b57ef2c48ffd78f47ac82625be138161ad479791bb86c18e155b7f",
+  "virtualResolution": [
+    1280,
+    720
+  ],
+  "crop": [
+    760,
+    420,
+    928,
+    510
+  ],
+  "samples": 256,
+  "target": "CG_ONLY_BAKERY_PROP_2_1_1_4",
+  "roll": "CG_ONLY_BAKERY_PROP_2_1_2_4",
+  "nativeControls": {
+    "topWall": [
+      8,
+      2,
+      160,
+      10
+    ],
+    "lowerShelf": [
+      20,
+      78,
+      150,
+      88
+    ]
+  },
+  "thresholds": {
+    "targetMeanAbsMaxDN": 3,
+    "targetClipMax": 0.01,
+    "changedFracMin": 0.6,
+    "changedAbsMinDN": 3,
+    "changedMedianAbsMinDN": 6,
+    "removedSignedMedianMaxDN": -3,
+    "addedSignedMedianMinDN": 3,
+    "pairRadiusPx": 6,
+    "pairMinSamples": 40,
+    "grooveSignedMedianMinDN": 8,
+    "grooveSigned6FracMin": 0.5,
+    "grooveCentroidShiftMaxPx": 3,
+    "unchangedCoreMin": 40,
+    "controlMeanAbsMaxDN": 1,
+    "controlP95AbsMaxDN": 3,
+    "rollCountMin": 100,
+    "nativeCountMin": 40
+  },
+  "regionRule": "fixed exact predicted material field and source owner map. Remove obsolete pale 342px; add physical 273px; retained pale234; groups247/260. No image driven ROI. Same target unmodified-material core erode1. Groove source support pixels pair to median neighboring crust slot1 within6px (>=4 neighbors), matched>=40 each; signed contrast and weighted centroid.",
+  "scope": "independent HDcrop only, all geometry/source/5 PBR values unchanged, prior visual HOLD retained"
+}
