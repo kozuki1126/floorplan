@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "terminal": "PASS_CORRECTED_FOURWAY_STATIC_FULL_BROWSER_HOLD",
+  "baseCommit": "4354fea1b11ae17626a3a01b693c70409a092ea0",
+  "baseSource": [
+    1198,
+    "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977"
+  ],
+  "baseData": [
+    329,
+    "c8f29fc118682178944623f0e0a308e054d8cb1160c5c3f62b49973d79eef981"
+  ],
+  "candidateSource": [
+    1207,
+    "3e61f11c4dc372c911d5b0b3a3b1b33b176d54e62d77201f56af8e44d81aa71e"
+  ],
+  "candidateData": [
+    329,
+    "c8f29fc118682178944623f0e0a308e054d8cb1160c5c3f62b49973d79eef981"
+  ],
+  "priorProofGit": "c1731abf4e7e4cd16c8cf4be166d78afaa9d7a21",
+  "correctedProofGit": "367c1b14641eb636c1c46d869f70c4c319fd0179",
+  "firstFullHOLD": {
+    "gitBlob": "5b392daacd336fd7090a97590f46a03f6222436b",
+    "sha256": "cd5c4b60585346648bd6423faaeb79961b31be3eb6e2314ac94d37cadf8b2f82",
+    "exitCode": 1,
+    "files": 452,
+    "passedFiles": 451,
+    "passedTests": 4641,
+    "failedTests": 1,
+    "skippedOptIn": 1,
+    "seconds": 234.64
+  },
+  "testOnlyCorrection": {
+    "path": "src/components/ReadonlyPanels.test.tsx",
+    "oldSHA": "b1e5862bc528a6e54d3d612ec457029acc4c9def85e7d68a8bc5aa1e6aa4d2aa",
+    "newSHA": "390fd44c27e782b33012f74c830d36687168e559cfc8e403cb7c5c105fce456a",
+    "newGit": "2af8e2b7a868fbdea5f14945946bdb1c6fd5aa29",
+    "patchGit": "6c5929e12b6341f3e63a34df364f0d318398c30f",
+    "runtimeUnchangedFromUncorrectedCandidate": true
+  },
+  "target": {
+    "files": 3,
+    "tests": 54,
+    "skipped": 0
+  },
+  "full": {
+    "files": 452,
+    "tests": 4643,
+    "skipped": 0,
+    "seconds": 263.4,
+    "maxWorkers": 2,
+    "docIndexes": 610,
+    "docBroken": 0,
+    "nodeTsc": "PASS",
+    "appTsc": "PASS",
+    "vite": "PASS"
+  },
+  "frozenHistoricalW5RawOptIn": {
+    "directSha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "packageZipSha256": "e7b6de56cfe07299eb6b89aa2671060fa2fcc147e363bc48767b80e56d4979cb",
+    "packageInnerSha256": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5",
+    "scope": "existing historical W5 frozen raw comparator only; no browser re-export"
+  },
+  "logs": {
+    "target": {
+      "sha256": "62b097e945555496d5be9bd0f04268afff7f953a06e561b8fb03639b2b7fa405",
+      "gitBlob": "c5a15db12f10fd6709b86110916ef95d018d464e",
+      "bytes": 231,
+      "exitCode": 0
+    },
+    "doclinks": {
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "gitBlob": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+      "bytes": 52,
+      "exitCode": 0
+    },
+    "full": {
+      "sha256": "8a73e3574cd0f15de97a665335d9dcbbd3d06476a51259a7564cf027abbabaf1",
+      "gitBlob": "bfc0f29a22428eccb4b18d063b5e3c6afbbbc5aa",
+      "bytes": 246,
+      "exitCode": 0
+    },
+    "node-tsc": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "exitCode": 0
+    },
+    "app-tsc": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "exitCode": 0
+    },
+    "vite": {
+      "sha256": "7332538727624ea0902491ee1c4cb4c09a26eb300f78fbf618813eab2d019449",
+      "gitBlob": "fe8b321e8a91c61abfd90e1195e96d6a84d96e07",
+      "bytes": 576,
+      "exitCode": 0
+    }
+  },
+  "candidateDist": {
+    "count": 7,
+    "digest": "bef3d0e10e922dedf46aa6fb6a47c211693faca15deb6f51f25484a054d2d6c2",
+    "indexSHA": "3039abda55041f5331c850ad0c793c8eabea8f5af437c1b0cb1f65dcdc293767",
+    "files": [
+      {
+        "path": "dist/catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp",
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502",
+        "bytes": 6706
+      },
+      {
+        "path": "dist/catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp",
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+        "bytes": 9142
+      },
+      {
+        "path": "dist/catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp",
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67",
+        "bytes": 6054
+      },
+      {
+        "path": "dist/equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json",
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+        "bytes": 326977
+      },
+      {
+        "path": "dist/index.html",
+        "sha256": "3039abda55041f5331c850ad0c793c8eabea8f5af437c1b0cb1f65dcdc293767",
+        "bytes": 37222278
+      },
+      {
+        "path": "dist/opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json",
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa",
+        "bytes": 69955
+      },
+      {
+        "path": "dist/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json",
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+        "bytes": 314062
+      }
+    ]
+  },
+  "adoptedDistUnchanged": {
+    "count": 7,
+    "digest": "de8c2ae59570c3fe33f1bb2309dba3857b5a8bd76709a976803399d3e62e99aa",
+    "indexSHA": "004c2457c8c77311c4fe98636be261988c482226c8ec6eaa5396987e8923b9c8",
+    "candidateDiffPaths": [
+      "dist/index.html"
+    ]
+  },
+  "browser": "HOLD_SOCKET_EPERM_NOT_RETRIED",
+  "scope": "conditional fourway static source regression only; old real HOLD retained; no browser/native GPU/production, no adoption"
+}
