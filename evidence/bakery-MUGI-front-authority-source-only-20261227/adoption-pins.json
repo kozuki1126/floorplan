@@ -1,0 +1,62 @@
+{
+  "status": "SOURCE_CANDIDATE_PENDING_FULL",
+  "baseSource": "0b95533eb0f879491de1af2197a00f4ff76b8e3ae6973a82f11756554c2217fc",
+  "candidateSource": "89b40b90257bb62e54a5a7dc3648151fdfa89d15803eac79dc72d207e18a6819",
+  "candidateCount": 1188,
+  "dist": "416a4130d97d2ce4cfbd3cd4c27255e575394d900d711088df49eef0bf5e51c0",
+  "index": "a56dbe71cce30e253673fd944ec56a1e6ea7a8a7a579777151c9b68a5f36aa61",
+  "changedSource": [
+    {
+      "path": "src/types.ts",
+      "sha": "39d2ad34807b609c95614f1d80766a41e34672cf",
+      "status": "modified",
+      "before": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "after": "577860afcf262df8dc1610d7fe9732166b6aa16aa38d3fd39f726ff9ec1f9422"
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "sha": "acef8a0bead8dee5fa89cf3d84cb407d03403c40",
+      "status": "modified",
+      "before": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "after": "f1960f7407c04525124a8626b30f16f033d5aaaad0d8fc79e2fe63bf3affa05c"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "sha": "b778a152d2ad7b03ad8761d857c748db6aeb3d4d",
+      "status": "modified",
+      "before": "d1cde0400efafae2cad5703689f16c965e81beb529478747c0ba37562e03610a",
+      "after": "8471bf0705e501492234a8244ea4c13eac2632f87ef04c034dc2e98feed97491"
+    },
+    {
+      "path": "src/lib/zoneFrontWallAuthorityV1.ts",
+      "sha": "3cd403e2cfc88aef3239546a424111cd26bb800d",
+      "status": "added",
+      "before": null,
+      "after": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96"
+    },
+    {
+      "path": "src/lib/zoneFrontWallAuthorityV1.test.ts",
+      "sha": "222296cb23c155443c5828716468f81f5f94af39",
+      "status": "added",
+      "before": null,
+      "after": "b6822622f76addc76d102988f745387315b1dd28b73a225737d1770cdc0b990c"
+    }
+  ],
+  "target522": true,
+  "actual108": true,
+  "removedLegacyOnly": {
+    "meshCount": 5,
+    "triangles": 1788
+  },
+  "actualMeasuredObstruction": {
+    "view": [
+      "21/30",
+      "0/30"
+    ],
+    "replenishment": [
+      "14/14",
+      "0/14"
+    ]
+  },
+  "noPhysicalOperationClaim": true
+}
