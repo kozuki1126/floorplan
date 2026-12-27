@@ -1,0 +1,93 @@
+{
+  "schema": "floorplan-W5b-explicit-production-package-export-UI-static-source-only-v1",
+  "status": "STATIC_ONLY_W5A_PURE_GATE_PASS_W5B_UNRUN",
+  "base": {
+    "source": {
+      "files": 1190,
+      "sha": "b557678c3362f65f55e28ccb3db9a03ba48183a30eca256310189e507b91d6c5"
+    },
+    "stage": "/tmp/W5a-MUGI-source",
+    "w5aProof": "ed457216632b1c0fafd1ba39e7e43c3bfaa18fe7",
+    "w5aTargetLog": "3b25e328aa6318682945df6349be645b525e99f1",
+    "w5aTscLog": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "w5aGate": "7 files /49 tests PASS, TSC exit0 per parent"
+  },
+  "candidate": {
+    "files": 1194,
+    "sha": "429bff120f49713d75927cd8a3da2ebb092b977d6e4082e6c4bdd3acdab7d2c6"
+  },
+  "patch": {
+    "git": "0e787388cc851418484c287cb56c5a17cb7683f3",
+    "sha": "831b265451fac15ea313f470b66b60b834cc7320c56b2e2e1677ebaa286b4804",
+    "applyCheck": true
+  },
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "old": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "new": "5107f69fc388fb7bed1042ddae800e7239c55624d58ea48de1798d1328f7143e",
+      "git": "49bce9dac0f4847ca533bd12b89d673ba4518c3d"
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "old": "b6c910bc86cc6da2294df33b719eb9894920ae0b25953970cf3def56dde3c8ec",
+      "new": "a7aeb00c01a3342d79a1a7fb85fb9a5be9a2433fd67bb82dc545139cc2799c5a",
+      "git": "9de65e50ffa7cf7fb93d4f10eebd2fde4420601c"
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.test.tsx",
+      "old": null,
+      "new": "4dfb51e1089710b7d56c4b561f4cb3c4129d270b72c91539f8c97ad1af867e31",
+      "git": "a758e1a4f89876a4f17f4d52b5c4ffd676dc2d58"
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.tsx",
+      "old": null,
+      "new": "2b7cdee6ef027ea7b493471411e6a71ba49a92734fb31e117588ac51ea512428",
+      "git": "3fee76605d02140896eb7930340ddbabc4c82995"
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.test.ts",
+      "old": null,
+      "new": "3eb24d0510409f1f892d7c4a4fa594bf6bf49acec8bfc3f0239df6ccda93c2ab",
+      "git": "f4660a8922f55dfcc5433dda5dc4d3f7e5409722"
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.ts",
+      "old": null,
+      "new": "5b65c83ac27426ec637412c4aef32d9797874a063a34bb05804e7dd8cfeafad5",
+      "git": "74170a22d044fb691b44f338d1c266c64c55cab7"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "old": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "new": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "git": "1e650413066d5a62017c379dfd26be790b1e855c"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "old": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "new": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "git": "46424bc09321b52ce716bf07d021a925bf8e2d85"
+    }
+  ],
+  "preregGit": "aab04d665940c949e9c97356ce657887a597a677",
+  "scope": "Explicit export-tab W5 package only; independent exact owner/source/record/generation/policy lease, private transaction lock and existing CG route, final download inside live transaction. No new renderer, external service, audio, video, design/history writes; no ordinary artifact bytes or callbacks changed. Existing CG/GLB/PNG request behavior unchanged outside concurrent W5 lock. Source-only, current root not edited.",
+  "targets": [
+    "src/lib/useWalkthroughProductionPackageAppSession.test.ts",
+    "src/components/WalkthroughProductionPackageExportControl.test.tsx",
+    "src/lib/useWalkthroughSidecarAppSession.test.ts",
+    "src/lib/walkthroughProductionPackageV1.test.ts",
+    "src/lib/walkthroughPlanV1.test.ts",
+    "src/lib/walkthroughSidecarSessionV1.test.ts",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/assetValidation.test.ts",
+    "src/App.test.ts",
+    "src/components/ExportPanel.test.tsx (if present)"
+  ],
+  "testsRun": false,
+  "tsc": false,
+  "build": false,
+  "browser": false,
+  "rootWrites": false
+}

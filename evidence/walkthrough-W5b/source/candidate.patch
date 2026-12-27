@@ -1,0 +1,382 @@
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -47,6 +47,7 @@
+ import { ViewPanel } from './components/ViewPanel';
+ import { WalkthroughSidecarPanel } from './components/WalkthroughSidecarPanel';
+ import { useWalkthroughSidecarAppSession } from './lib/useWalkthroughSidecarAppSession';
++import { useWalkthroughProductionPackageAppSession } from './lib/useWalkthroughProductionPackageAppSession';
+ import { SceneErrorBoundary } from './components/SceneErrorBoundary';
+ import { useAppDialog, type AppDialogCopy } from './components/AppDialog';
+ import { generateZonesWithDiagnostics, ZONE_KINDS } from './data/templates';
+@@ -896,6 +897,8 @@
+   ]), [activeZones, activeFixtures, activeObstacles, activeWalls, activeOpenings, activeCeilings]);
+ 
+   const threeRef = useRef<SceneExportHandle>(null);
++  const walkthroughPackageExportLockRef=useRef<object|null>(null);
++  const activeThreeExportCountRef=useRef(0);
+   const threeSceneReadyRef = useRef(false);
+   const threeHandleWaitersRef = useRef<Set<ThreeHandleWaiter>>(new Set());
+   const workspaceRef = useRef<HTMLElement>(null);
+@@ -3227,16 +3230,19 @@
+     });
+   }, []);
+ 
+-  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState): Promise<Blob> => {
++  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState, packageToken?:object): Promise<Blob> => {
++    if((walkthroughPackageExportLockRef.current!==null&&walkthroughPackageExportLockRef.current!==packageToken)||(packageToken&&walkthroughPackageExportLockRef.current!==packageToken)||(packageToken&&activeThreeExportCountRef.current!==0))throw new Error('別の3D出力が処理中です。');
+     if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
+     const assertCgOwner=()=>{if(cgOptions&&(kind!=='glb'||!cgOwner||presentRef.current!==cgOwner||frontageAuthoringLiveRef.current.topologyPending||frontageAuthoringLiveRef.current.rightTab!=='export'||gestureBaseRef.current))throw new Error('CG用GLBの設計が変更されました。現在の設計から再度出力してください');};
+     assertCgOwner();
++    activeThreeExportCountRef.current++;
+     setPendingThreeExports((current) => current + 1);
+     try {
+       const handle = await acquireThreeExportHandle();
+       if(cgOptions){assertCgOwner();const blob=await handle.exportGlb(cgOptions);assertCgOwner();return blob;}
+       return kind === 'glb' ? await handle.exportGlb() : await handle.capturePng();
+     } finally {
++      activeThreeExportCountRef.current=Math.max(0,activeThreeExportCountRef.current-1);
+       if (appMountedRef.current) setPendingThreeExports((current) => Math.max(0, current - 1));
+     }
+   }, [acquireThreeExportHandle]);
+@@ -3348,6 +3354,16 @@
+     viewMode,committedTemplate:viewSettings.template,rightTab:rightTab==='view'?'view':'other',
+     panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
+     appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
++  });
++  const walkthroughPackage=useWalkthroughProductionPackageAppSession({
++    document:documentValue,owner:walkthroughSidecar.owner,record:walkthroughSidecar.session.record,recordReady:walkthroughSidecar.packageRecordReady,nativeOwner:history.present,
++    scope:{eligible:rightTab==='export'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left'&&!topologyPending&&!appDialog.open&&!dimensionReferenceSession&&!tenantConceptActive&&!tenantConceptIntent,
++      viewMode,interactionMode,activeLevelId:resolvedActiveLevelId},
++    lock:walkthroughPackageExportLockRef,threeBusy:pendingThreeExports!==0,threeIdle:()=>activeThreeExportCountRef.current===0,
++    getReplacementEpoch:()=>walkthroughReplacementRef.current,
++    nativeCurrent:()=>appMountedRef.current&&presentRef.current===history.present&&frontageAuthoringLiveRef.current.rightTab==='export'&&frontageAuthoringLiveRef.current.viewMode===viewMode&&!frontageAuthoringLiveRef.current.topologyPending&&!gestureBaseRef.current&&!tenantConceptActiveRef.current&&interactionModeRef.current===interactionMode&&activeLevelIdRef.current===resolvedActiveLevelId,
++    recordCurrent:walkthroughSidecar.packageRecordStillCurrent,
++    requestCg:(options,token)=>requestThreeExport('glb',options,history.present,token),
+   });
+   // UI-only trial ownership. No geometry, type, asset, cost or history changes until
+   // explicit trial-add of one selected candidate. The memo timestamp belongs to this history.
+@@ -3916,7 +3932,7 @@
+                 <div className="dimension-reference-entry">
+                   <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
+                 </div>
+-                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} onImport={handleImport} />
++                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} walkthroughPackage={walkthroughPackage} requestThreePng={requestThreePng} onImport={handleImport} />
+               </>
+             )}
+           </div>
+diff --git a/src/components/ExportPanel.tsx b/src/components/ExportPanel.tsx
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -11,6 +11,8 @@
+   FolderInput,
+ } from 'lucide-react';
+ import type { CgGlbExportOptions, Fixture, FloorplanDocument, ValidationResult } from '../types';
++import {WalkthroughProductionPackageExportControl} from './WalkthroughProductionPackageExportControl';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
+ import {
+   downloadBlob,
+   drawingPdfBlob,
+@@ -69,6 +71,7 @@
+   validation: ValidationResult;
+   requestGlb: () => Promise<Blob>;
+   requestCgGlb?: (options: CgGlbExportOptions) => Promise<Blob>;
++  walkthroughPackage?: WalkthroughProductionPackageControlV1;
+   requestThreePng: () => Promise<Blob>;
+   onImport: (raw: string) => boolean | Promise<boolean>;
+ }
+@@ -195,7 +198,7 @@
+   </details>;
+ }
+ 
+-export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport }: ExportPanelProps) {
++export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, walkthroughPackage, requestThreePng, onImport }: ExportPanelProps) {
+   const fileRef = useRef<HTMLInputElement>(null);
+   const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
+   const [sampleBusy,setSampleBusy]=useState(false);
+@@ -489,6 +492,7 @@
+           </div>
+         </details>
+         {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}.glb`)}/>}
++        {walkthroughPackage&&<WalkthroughProductionPackageExportControl key={walkthroughPackage.sessionKey} control={walkthroughPackage} busy={busy} run={run}/>}
+         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
+         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
+         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
+diff --git a/src/components/WalkthroughProductionPackageExportControl.test.tsx b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+@@ -0,0 +1,20 @@
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,expect,it,vi} from 'vitest';
++import {WalkthroughProductionPackageExportControl} from './WalkthroughProductionPackageExportControl';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
++const render=(state:WalkthroughProductionPackageControlV1['state'],busy:string|null=null)=>{
++ const request=vi.fn(),run=vi.fn();const control:WalkthroughProductionPackageControlV1={sessionKey:'a:1',state,request,...(state==='missing'?{}:{title:'参考計画',durationSeconds:13,shotCount:2})};
++ const html=renderToStaticMarkup(<WalkthroughProductionPackageExportControl control={control} busy={busy} run={run}/>);
++ expect(request).not.toHaveBeenCalled();expect(run).not.toHaveBeenCalled();return html;
++};
++describe('explicit collapsed walkthrough package export control',()=>{
++ it('one compact closed disclosure, actual policy name and one ZIP action, no automatic video/renderer',()=>{
++  const html=render('ready');expect(html).toContain('data-role="walkthrough-production-package"');expect(html).not.toContain('open=""');expect(html).toContain('動画制作パック（ZIP）');expect(html).toContain('計画あり・出力時照合');expect(html).toContain('参考計画');expect(html).toContain('13');expect(html).toContain('CGモデル＋カメラ計画・動画未生成');expect(html).toContain('aria-label="動画制作パックの天井方針"');expect(html).toContain('include-registered');expect(html).toContain('omit-cutaway');expect(html).toContain('制作パックを書き出す');expect(html).not.toContain('disabled=""');expect(html.match(/<button/g)).toHaveLength(1);expect(html.match(/min-height:44px/g)).toHaveLength(3);
++ });
++ it.each([['missing','表示タブで動画計画を読み込んでください。'],['recheck','表示タブで原本を再照合してください。'],['blocked','現在の操作・出力が完了してから実行。']] as const)('disabled concise reason %s',(state,reason)=>{
++  const html=render(state);expect(html).toContain(reason);expect(html.match(/disabled=""/g)).toHaveLength(2);expect(html).toContain('aria-describedby=');if(state==='missing')expect(html).not.toContain('参考計画');
++ });
++ it('other and own outputs disable controls, own progress visible',()=>{
++  expect(render('ready','CG用GLB')).toContain('disabled=""');const html=render('blocked','動画制作パック（ZIP）');expect(html).toContain('aria-busy="true"');expect(html).toContain('出力中…');expect(html).not.toContain('現在の操作・出力が完了してから実行。');
++ });
++});
+diff --git a/src/components/WalkthroughProductionPackageExportControl.tsx b/src/components/WalkthroughProductionPackageExportControl.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/WalkthroughProductionPackageExportControl.tsx
+@@ -0,0 +1,28 @@
++import {useId,useLayoutEffect,useRef,useState} from 'react';
++import type {CgGlbExportOptions} from '../types';
++import type {WalkthroughProductionPackageControlV1} from '../lib/useWalkthroughProductionPackageAppSession';
++
++type Props={control:WalkthroughProductionPackageControlV1;busy:string|null;run:(label:string,task:()=>Promise<void>)=>()=>void};
++const label='動画制作パック（ZIP）';
++const reasons={missing:'表示タブで動画計画を読み込んでください。',recheck:'表示タブで原本を再照合してください。',blocked:'現在の操作・出力が完了してから実行。'} as const;
++export function WalkthroughProductionPackageExportControl({control,busy,run}:Props){
++ const [policy,setPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
++ const policyRef=useRef(policy),generation=useRef(0),mounted=useRef(false),reasonId=useId();
++ useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;generation.current++;};},[]);
++ const ready=control.state==='ready',working=busy===label,blocked=busy!==null||!ready;
++ const reason=!ready&&!working?reasons[control.state as keyof typeof reasons]:null;
++ const status=working?'出力中…':control.state==='missing'?'計画未読込':control.state==='recheck'?'原本再照合':control.state==='blocked'?'操作待ち':'計画あり・出力時照合';
++ return <details className="panel-disclosure" data-role="walkthrough-production-package" aria-busy={working}>
++  <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">{status}</span></summary>
++  <div className="panel-disclosure-content">
++   {control.title&&<small>{control.title} · {control.durationSeconds}秒 · {control.shotCount}ショット</small>}
++   <label className="field"><span>天井</span><select aria-label="動画制作パックの天井方針" style={{minHeight:44}} disabled={blocked} value={policy} onChange={event=>{const value=event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered';policyRef.current=value;generation.current++;setPolicy(value);}}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
++   <small>CGモデル＋カメラ計画・動画未生成</small>
++   {reason&&<small id={reasonId}>{reason}</small>}
++   <button type="button" className="secondary wide" style={{minHeight:44}} disabled={blocked} aria-busy={working} aria-describedby={reason?reasonId:undefined} onClick={()=>{
++    const chosen=policyRef.current,issued=generation.current;
++    void run(label,()=>control.request({ceilingPolicy:chosen},()=>mounted.current&&generation.current===issued&&policyRef.current===chosen))();
++   }}>{working?'書き出し中…':'制作パックを書き出す'}</button>
++  </div>
++ </details>;
++}
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.test.ts b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+@@ -0,0 +1,66 @@
++import {describe,expect,it,vi} from 'vitest';
++import type {FloorplanDocument} from '../types';
++import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++import type {WalkthroughPackageLeaseV1,WalkthroughPackageCgRequestV1,WalkthroughProductionPackageManifestV1,WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
++import {runWalkthroughProductionPackageAppV1} from './useWalkthroughProductionPackageAppSession';
++const lease:WalkthroughPackageLeaseV1={owner:{projectId:'a',replacementEpoch:3},document:{project:{id:'a'}} as unknown as FloorplanDocument,record:{plan:{source:{projectId:'a',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',sha256:'a'.repeat(64)}}} as unknown as WalkthroughSidecarRecord,eligible:true,generation:1};
++const blob=new Blob(['package'],{type:'application/zip'});
++const success:WalkthroughProductionPackageResultV1={ok:true,blob,filename:'walkthrough-production.zip',manifest:{} as WalkthroughProductionPackageManifestV1,archiveSha256:'b'.repeat(64),rendererAdmission:false};
++const request:WalkthroughPackageCgRequestV1={lease,source:lease.record.plan.source,options:{ceilingPolicy:'include-registered'}};
++const setup=()=>{
++ const lock={current:null as object|null},save=vi.fn(),requestCg=vi.fn(async()=>new Blob(['model'],{type:'model/gltf-binary'})),prepare=vi.fn(async()=>success);
++ return {issued:lease,lock,save,requestCg,prepare,boundaryCurrent:()=>true,policyCurrent:()=>true,getReplacementEpoch:()=>3,threeIdle:()=>true,ceilingPolicy:'include-registered' as const};
++};
++describe('W5b independent export-scope transaction and final download authority',()=>{
++ it('one exact private producer request under held lock; releases transaction after final download',async()=>{
++  const c=setup();let token:object|null=null;
++  const requestCg=vi.fn(async(options:typeof request.options,owned:object)=>{expect(c.lock.current).toBe(owned);token=owned;expect(options).toEqual(request.options);return new Blob(['model'],{type:'model/gltf-binary'});});
++  const wrapped=vi.fn(async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{
++   expect(input.issued).toBe(lease);expect(input.getCurrent()).toBe(lease);
++   const receipt=await input.requestFreshCg(request);expect(receipt.request).toBe(request);expect(receipt.blob.type).toBe('model/gltf-binary');return success;
++  });
++  const save=vi.fn(()=>expect(c.lock.current).toBe(token));
++  await runWalkthroughProductionPackageAppV1({...c,requestCg,prepare:wrapped,save});
++  expect(requestCg).toHaveBeenCalledTimes(1);expect(save).toHaveBeenCalledWith(blob,'walkthrough-production.zip');expect(c.lock.current).toBeNull();
++ });
++ it('fails closed before preparation on stale scope/policy/native replacement or active other export',async()=>{
++  for(const change of [{boundaryCurrent:()=>false},{policyCurrent:()=>false},{getReplacementEpoch:()=>4},{threeIdle:()=>false}]){
++   const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,...change})).rejects.toThrow();expect(c.prepare).not.toHaveBeenCalled();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++  }
++ });
++ it('no duplicate simultaneous transaction, no late final download after committed scope change',async()=>{
++  const c=setup();let alive=true,release:(r:WalkthroughProductionPackageResultV1)=>void=()=>{};
++  const prepare=vi.fn(()=>new Promise<WalkthroughProductionPackageResultV1>(resolve=>{release=resolve;}));
++  const pending=runWalkthroughProductionPackageAppV1({...c,prepare,boundaryCurrent:()=>alive});
++  expect(c.lock.current).not.toBeNull();await expect(runWalkthroughProductionPackageAppV1(c)).rejects.toThrow('他の3D出力');
++  alive=false;release(success);await expect(pending).rejects.toThrow('操作範囲');expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++ it('no late download on policy generation change or native replacement, preserves unrelated lock',async()=>{
++  for(const mode of ['policy','replace','lock'] as const){
++   const c=setup();let policy=true,epoch=3,release:(r:WalkthroughProductionPackageResultV1)=>void=()=>{};const foreign={};
++   const prepare=vi.fn(()=>new Promise<WalkthroughProductionPackageResultV1>(resolve=>{release=resolve;}));
++   const pending=runWalkthroughProductionPackageAppV1({...c,prepare,policyCurrent:()=>policy,getReplacementEpoch:()=>epoch});
++   if(mode==='policy')policy=false;else if(mode==='replace')epoch=4;else c.lock.current=foreign;
++   release(success);await expect(pending).rejects.toThrow();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBe(mode==='lock'?foreign:null);
++  }
++ });
++ it('producer scope change during awaited CG is rejected, no stale receipt or download',async()=>{
++  const c=setup();let alive=true,release:(b:Blob)=>void=()=>{},entered:()=>void=()=>{};
++  const started=new Promise<void>(resolve=>{entered=resolve;});
++  const requestCg=vi.fn(()=>{entered();return new Promise<Blob>(resolve=>{release=resolve;});});
++  const prepare=vi.fn(async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{
++   await expect(input.requestFreshCg(request)).rejects.toThrow('操作範囲');
++   return {ok:false,issue:'stale-lease'} as const;
++  });
++  const pending=runWalkthroughProductionPackageAppV1({...c,prepare,requestCg,boundaryCurrent:()=>alive});
++  await started;alive=false;release(new Blob(['model'],{type:'model/gltf-binary'}));
++  await expect(pending).rejects.toThrow('操作範囲');expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++ it('pure admission failure emits no package and retains original CG error when still current',async()=>{
++  const c=setup();
++  await expect(runWalkthroughProductionPackageAppV1({...c,prepare:async()=>({ok:false,issue:'source-not-current'})})).rejects.toThrow('再照合');
++  const prepare=async(input:Parameters<typeof import('./walkthroughProductionPackageV1').prepareWalkthroughProductionPackageV1>[0])=>{try{await input.requestFreshCg(request);}catch{return {ok:false,issue:'cg-export-failed'} as const;}return success;};
++  await expect(runWalkthroughProductionPackageAppV1({...c,prepare,requestCg:async()=>{throw Error('画像指定の建材に未対応');}})).rejects.toThrow('画像指定の建材に未対応');
++  expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++ });
++});
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.ts b/src/lib/useWalkthroughProductionPackageAppSession.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/useWalkthroughProductionPackageAppSession.ts
+@@ -0,0 +1,89 @@
++import {useLayoutEffect,useMemo,useRef} from 'react';
++import type {CgGlbExportOptions,FloorplanDocument,ViewMode} from '../types';
++import {downloadBlob} from './exporters';
++import {prepareWalkthroughProductionPackageV1,type WalkthroughPackageLeaseV1,type WalkthroughProductionPackageResultV1} from './walkthroughProductionPackageV1';
++import type {SidecarOwner,WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
++
++type Lock={current:object|null};
++type RunInput={
++ issued:WalkthroughPackageLeaseV1;lock:Lock;boundaryCurrent:()=>boolean;policyCurrent:()=>boolean;getReplacementEpoch:()=>number;threeIdle:()=>boolean;
++ ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
++ save:(blob:Blob,filename:string)=>void;
++ prepare?:typeof prepareWalkthroughProductionPackageV1;
++};
++const stale=()=>new Error('設計・動画計画・操作範囲が変わりました。再選択してください。');
++const issueMessage:Record<Exclude<WalkthroughProductionPackageResultV1,{ok:true}>['issue'],string>={
++ 'stale-lease':'設計・動画計画・操作範囲が変わりました。再選択してください。',
++ 'source-not-current':'動画計画の原本を表示タブで再照合してください。',
++ 'invalid-policy':'天井方針を選び直してください。',
++ 'invalid-sidecar':'動画計画の形式を確認してください。',
++ 'cg-export-failed':'CGモデルの出力が完了しませんでした。',
++ 'cg-receipt-mismatch':'CGモデルの原本照合が完了しませんでした。',
++ 'invalid-glb':'CGモデルのデータを確認できませんでした。',
++ 'file-size':'制作パックの容量上限を超えました。',
++ 'encode-failed':'制作パックの生成が完了しませんでした。'
++};
++/** One explicit export transaction; final download happens inside the exact
++ * live boundary, not in an async continuation owned by a stale panel. */
++export async function runWalkthroughProductionPackageAppV1(input:RunInput):Promise<void>{
++ const {issued,lock,boundaryCurrent,policyCurrent,getReplacementEpoch,threeIdle,ceilingPolicy,requestCg,save,prepare=prepareWalkthroughProductionPackageV1}=input;
++ const boundary=()=>{try{return boundaryCurrent()&&policyCurrent()&&getReplacementEpoch()===issued.owner.replacementEpoch;}catch{return false;}};
++ if(!boundary())throw stale();
++ if(lock.current!==null||!threeIdle())throw new Error('他の3D出力が完了してから実行してください。');
++ const token={};lock.current=token;
++ const active=()=>lock.current===token&&boundary();
++ let cgError:unknown;
++ try{
++  const result=await prepare({issued,getCurrent:()=>active()?issued:null,getReplacementEpoch,ceilingPolicy,requestFreshCg:async request=>{
++   if(!active())throw stale();
++   let blob:Blob;
++   try{blob=await requestCg(request.options,token);}catch(error){cgError=error;throw error;}
++   if(!active())throw stale();
++   return {request,blob};
++  }});
++  if(!active())throw stale();
++  if(!result.ok){
++   if(result.issue==='cg-export-failed'&&cgError instanceof Error)throw cgError;
++   throw new Error(issueMessage[result.issue]);
++  }
++  if(result.rendererAdmission!==false)throw new Error('制作パックの範囲を確認できません。');
++  if(!active())throw stale();
++  save(result.blob,result.filename);
++ }finally{if(lock.current===token)lock.current=null;}
++}
++type Scope={eligible:boolean;viewMode:ViewMode;interactionMode:'editing'|'viewing';activeLevelId:string};
++type HookInput={
++ document:FloorplanDocument;owner:SidecarOwner;record:WalkthroughSidecarRecord|null;recordReady:boolean;nativeOwner:object;scope:Scope;
++ lock:Lock;threeBusy:boolean;threeIdle:()=>boolean;getReplacementEpoch:()=>number;
++ nativeCurrent:()=>boolean;recordCurrent:(document:FloorplanDocument,record:WalkthroughSidecarRecord,owner:SidecarOwner)=>boolean;
++ requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
++};
++export type WalkthroughProductionPackageControlV1={
++ sessionKey:string;state:'ready'|'missing'|'recheck'|'blocked';title?:string;durationSeconds?:number;shotCount?:number;
++ request:(options:CgGlbExportOptions,policyCurrent:()=>boolean)=>Promise<void>;
++};
++/** Dedicated export scope: pendingThreeExports from our own request does not
++ * change snapshot identity. Committed tab/mode/panel/owner/source/record
++ * transitions do, including away-and-back (new generation/object). */
++export function useWalkthroughProductionPackageAppSession(input:HookInput):WalkthroughProductionPackageControlV1{
++ const {document,owner,record,recordReady,nativeOwner,scope,lock,threeBusy,threeIdle,getReplacementEpoch,nativeCurrent,recordCurrent,requestCg}=input;
++ const {eligible,viewMode,interactionMode,activeLevelId}=scope;
++ const {projectId,replacementEpoch}=owner;
++ const snapshot=useMemo(()=>({document,owner:{projectId,replacementEpoch},record,recordReady,nativeOwner,eligible,viewMode,interactionMode,activeLevelId}),[document,projectId,replacementEpoch,record,recordReady,nativeOwner,eligible,viewMode,interactionMode,activeLevelId]);
++ const generation=useRef(0),live=useRef<{snapshot:typeof snapshot;lease:WalkthroughPackageLeaseV1|null}|null>(null);
++ useLayoutEffect(()=>{
++  const next={snapshot,lease:snapshot.record?Object.freeze({owner:Object.freeze({...snapshot.owner}),document:snapshot.document,record:snapshot.record,eligible:snapshot.eligible&&snapshot.recordReady,generation:++generation.current}):null};
++  live.current=next;
++  return ()=>{if(live.current===next)live.current=null;};
++ },[snapshot]);
++ const request=async(options:CgGlbExportOptions,policyCurrent:()=>boolean)=>{
++  const issued=live.current;
++  if(!issued||issued.snapshot!==snapshot||!issued.lease||!issued.lease.eligible)throw stale();
++  const lease=issued.lease;
++  await runWalkthroughProductionPackageAppV1({issued:lease,lock,policyCurrent,getReplacementEpoch,threeIdle,
++   boundaryCurrent:()=>live.current===issued&&nativeCurrent()&&recordCurrent(lease.document,lease.record,lease.owner),
++   ceilingPolicy:options.ceilingPolicy,requestCg,save:downloadBlob});
++ };
++ return {sessionKey:projectId+':'+replacementEpoch,state:!record?'missing':!recordReady?'recheck':!eligible||threeBusy?'blocked':'ready',
++  ...(record?{title:record.plan.title,durationSeconds:record.durationSeconds,shotCount:record.plan.shots.length}:{}),request};
++}
+diff --git a/src/lib/useWalkthroughSidecarAppSession.test.ts b/src/lib/useWalkthroughSidecarAppSession.test.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.test.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.test.ts
+@@ -1,6 +1,6 @@
+ import {describe,expect,it} from 'vitest';
+ import type {FloorplanDocument} from '../types';
+-import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
++import {walkthroughAppEditLeaseIsCurrent,walkthroughAppLeaseIsCurrent,walkthroughPackageRecordStillCurrentV1,type WalkthroughAppLease} from './useWalkthroughSidecarAppSession';
+ import type {WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
+ const document={} as FloorplanDocument;
+ const issue=(replacementEpoch=2,eligible=true):WalkthroughAppLease=>({owner:{projectId:'a',replacementEpoch},document,eligible,generation:1});
+@@ -38,3 +38,15 @@
+   expect(walkthroughAppEditLeaseIsCurrent(issued,{...issued,generation:3},2,document,record,record)).toBe(false);
+  });
+ });
++
++describe('W5b accepted record reference independent of the View edit lease',()=>{
++ it('requires exact owner/epoch/current accepted record/document, not View eligibility',()=>{
++  const issued=issue(2,false),record={sourceState:'current',rendererAdmission:false} as WalkthroughSidecarRecord,owner=issued.owner,session={owner,record};
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,document,record,owner)).toBe(true);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,true,2,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,3,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,{...document},record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,{...session,record:{...record}},false,2,document,record,owner)).toBe(false);
++  expect(walkthroughPackageRecordStillCurrentV1(issued,session,false,2,document,record,{...owner,replacementEpoch:3})).toBe(false);
++ });
++});
+diff --git a/src/lib/useWalkthroughSidecarAppSession.ts b/src/lib/useWalkthroughSidecarAppSession.ts
+--- a/src/lib/useWalkthroughSidecarAppSession.ts
++++ b/src/lib/useWalkthroughSidecarAppSession.ts
+@@ -14,6 +14,11 @@
+ /** A sidecar edit also owns exact accepted record and checked native snapshot. */
+ export function walkthroughAppEditLeaseIsCurrent(issued:WalkthroughAppLease,current:WalkthroughAppLease|null,replacementEpoch:number,checked:FloorplanDocument|null,expected:WalkthroughSidecarRecord,accepted:WalkthroughSidecarRecord|null):boolean{
+  return walkthroughAppLeaseIsCurrent(issued,current,replacementEpoch)&&checked===issued.document&&expected===accepted;
++}
++// Exact accepted record continuity for a separate export-tab lease. No View
++// eligibility is required here; W5a performs a fresh native source inspection.
++export function walkthroughPackageRecordStillCurrentV1(issued:WalkthroughAppLease|null,session:WalkthroughSidecarSession,pending:boolean,replacementEpoch:number,document:FloorplanDocument,record:WalkthroughSidecarRecord,owner:SidecarOwner):boolean{
++ return !!issued&&!pending&&issued.document===document&&issued.owner.projectId===owner.projectId&&issued.owner.replacementEpoch===owner.replacementEpoch&&replacementEpoch===owner.replacementEpoch&&session.owner.projectId===owner.projectId&&session.owner.replacementEpoch===owner.replacementEpoch&&session.record===record&&record.sourceState==='current'&&record.rendererAdmission===false;
+ }
+ const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
+ /** App-lifetime in-memory reference only. Committed layout effect owns
+@@ -92,7 +97,11 @@
+   if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
+   adopt(issued,{session:clearWalkthroughSidecarRecord(current.session,issued.owner,()=>stillCurrent(issued)),checked:null,pending:false,notice:'cleared'});
+  },[adopt,stillCurrent]);
++ const packageRecordStillCurrent=useCallback((expectedDocument:FloorplanDocument,expectedRecord:WalkthroughSidecarRecord,expectedOwner:SidecarOwner)=>{
++  const state=stateRef.current;
++  return walkthroughPackageRecordStillCurrentV1(live.current,state.session,state.pending,replacementRef.current,expectedDocument,expectedRecord,expectedOwner);
++ },[replacementRef]);
+  const session=reconcileWalkthroughSidecarSession(state.session,owner);
+  const sameOwner=session===state.session;
+- return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit};
++ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit,packageRecordStillCurrent,packageRecordReady:sameOwner&&!state.pending&&!!session.record&&session.record.sourceState==='current'&&session.record.rendererAdmission===false};
+ }
