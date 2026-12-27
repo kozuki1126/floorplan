@@ -1,0 +1,216 @@
+{
+  "terminal": "SELECTED_PLACEMENT_FIRST_SCREEN_SCOPED_PASS",
+  "case": "cafe",
+  "width": 390,
+  "sourceA": "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc",
+  "sourceB": "e9f7c7c6d9fbe1567a10aa7dc88cdec79a46e2125e8fea3c358f1a0d9201b2df",
+  "distA": "f79f73fb9e69190ac64c4b9ae105e795550dab588a4ea1c65c27b62e50c059a9",
+  "distB": "4657651dd0aaa9ce8a71ab2fd6b52074d14d325e9540658110ab84e48b8e68cc",
+  "arms": {
+    "A0": {
+      "terminal": "PASS",
+      "checks": [
+        {
+          "name": "fixture is hit from actual visible plan",
+          "pass": true
+        },
+        {
+          "name": "five existing fields and no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "actual private project identity",
+          "pass": true
+        },
+        {
+          "name": "radio and disclosure navigation no project mutation",
+          "pass": true
+        },
+        {
+          "name": "canonical X+10mm only",
+          "pass": true
+        },
+        {
+          "name": "Undo exact original JSON",
+          "pass": true
+        },
+        {
+          "name": "Redo exact edited JSON",
+          "pass": true
+        },
+        {
+          "name": "locked basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "viewer basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "ordinary six raw exact same arm",
+          "pass": true
+        },
+        {
+          "name": "no browser errors",
+          "pass": true
+        }
+      ],
+      "visibleCount": 0
+    },
+    "B": {
+      "terminal": "PASS",
+      "checks": [
+        {
+          "name": "fixture is hit from actual visible plan",
+          "pass": true
+        },
+        {
+          "name": "five existing fields and no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "visible quick safety",
+          "pass": true
+        },
+        {
+          "name": "actual private project identity",
+          "pass": true
+        },
+        {
+          "name": "advanced disclosure initially closed",
+          "pass": true
+        },
+        {
+          "name": "44px summary touch target",
+          "pass": true
+        },
+        {
+          "name": "open summary Escape keeps parent drawer visible",
+          "pass": true
+        },
+        {
+          "name": "closed summary Escape closes parent drawer",
+          "pass": true
+        },
+        {
+          "name": "duplicate input Escape retains parent drawer behavior",
+          "pass": true
+        },
+        {
+          "name": "radio and disclosure navigation no project mutation",
+          "pass": true
+        },
+        {
+          "name": "canonical X+10mm only",
+          "pass": true
+        },
+        {
+          "name": "Undo exact original JSON",
+          "pass": true
+        },
+        {
+          "name": "Redo exact edited JSON",
+          "pass": true
+        },
+        {
+          "name": "locked basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "viewer basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "ordinary six raw exact same arm",
+          "pass": true
+        },
+        {
+          "name": "no browser errors",
+          "pass": true
+        }
+      ],
+      "visibleCount": 5
+    },
+    "A1": {
+      "terminal": "PASS",
+      "checks": [
+        {
+          "name": "fixture is hit from actual visible plan",
+          "pass": true
+        },
+        {
+          "name": "five existing fields and no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "actual private project identity",
+          "pass": true
+        },
+        {
+          "name": "radio and disclosure navigation no project mutation",
+          "pass": true
+        },
+        {
+          "name": "canonical X+10mm only",
+          "pass": true
+        },
+        {
+          "name": "Undo exact original JSON",
+          "pass": true
+        },
+        {
+          "name": "Redo exact edited JSON",
+          "pass": true
+        },
+        {
+          "name": "locked basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "viewer basic fieldset disabled",
+          "pass": true
+        },
+        {
+          "name": "ordinary six raw exact same arm",
+          "pass": true
+        },
+        {
+          "name": "no browser errors",
+          "pass": true
+        }
+      ],
+      "visibleCount": 0
+    }
+  },
+  "cross": [
+    {
+      "name": "A0/A1 reproducible first-screen visibility",
+      "pass": true
+    },
+    {
+      "name": "390 all five visible and actual benefit",
+      "pass": true
+    },
+    {
+      "name": "all original field value/roles/disabled semantics identical",
+      "pass": true
+    },
+    {
+      "name": "field target size not reduced",
+      "pass": true
+    },
+    {
+      "name": "ordinary six cross-arm exact",
+      "pass": true
+    },
+    {
+      "name": "non-target plan geometry exact",
+      "pass": true
+    },
+    {
+      "name": "source/data/build unchanged",
+      "pass": true
+    }
+  ],
+  "scope": "cafe390 only; no adoption, no other widths tested"
+}

@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "base": {
+    "adoptedLane": "entry B",
+    "source": [
+      1163,
+      "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+    ],
+    "indexSHA": "bc96c0eedd3c4d11470b3f124c4d5882390b2b6a1330c1851a42047d74386a26",
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "adoption": "verify exact current ref/tree in parent; if other lane modifies source re-pin and review overlap"
+  },
+  "candidate": {
+    "source": [
+      1163,
+      "abbf26ffec89bed722e903edfc16977dbdc8d187c88bb49996a071cd24879ef9"
+    ],
+    "files": {
+      "src/components/ThreePreview.tsx": {
+        "preSHA256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+        "postSHA256": "a854d2656a9206659454260c18336bbacca701fc09f0e549523e5c4ecc0183ad",
+        "preGit": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+        "postGit": "b9f5801be0fe3c902f6355859480949bb3cf4b52",
+        "preBytes": 1409238,
+        "postBytes": 1409904
+      },
+      "src/components/ThreePreview.test.ts": {
+        "preSHA256": "186a9a91fc1fd389be85b67eb43f457fdb51bfbcc2e7ce011d5408842f511eb7",
+        "postSHA256": "8462cabf8cea0a81ff1b05ed69852daa71cd8bd333581fe1a9ca85843d7c870d",
+        "preGit": "4469c969f930f8cf5551f52d62402791a87d9813",
+        "postGit": "ca6ea37668b5dc0e65530225acb9cc2ea31e2c12",
+        "preBytes": 845436,
+        "postBytes": 850235
+      }
+    },
+    "AST": "2 PASS source-only; target/full tests, tsc/Vite not run",
+    "scope": "live detailed viewing Presentation/Walkthrough only; same geometry/id retained, non-rendering selectable proxy, Work/adjustment/editing and ordinary artifact unchanged"
+  },
+  "sourceTruth": {
+    "zone": "types.ts Zone has kind/color/rectangle/polygon/notes; no authored surface finish field",
+    "physical": "StoreProject.floorFinish -> createViewportFloorMaterial -> createShellFloor3D; valid global shell and holes preserved; no claim actual physical finish per room",
+    "modeLabels": [
+      "プレゼン",
+      "歩行"
+    ],
+    "limits": "No new finish assignment, texture roughness/color, geometry, camera, light, LOD or performance threshold edits. Future authored zone finish must physically preserve material/geometry independent of semantic overlay. Existing fast mode behavior unchanged. Existing selected outline/keyboard selection unchanged."
+  },
+  "rawObservation": {
+    "rawSHA256": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+    "rawBytes": 10995044,
+    "nodes": 1223,
+    "materials": 239,
+    "items": [
+      {
+        "nodeIndex": 2,
+        "name": "Shell_Floor",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "protected-physical-shell-floor",
+        "extras": {
+          "footprintSetId": "fps_1ghfjuorqz1nj",
+          "footprintRegionId": "fpr_1xsxb8klk52xk",
+          "footprintSlab": true,
+          "verticalFloorPenetrationIds": [],
+          "verticalFloorPenetrationConnectionIds": []
+        },
+        "primitives": [
+          {
+            "materialIndex": 0,
+            "alphaMode": "OPAQUE",
+            "alpha": 1,
+            "positionCount": 24,
+            "positionMin": [
+              -4.5,
+              -0.07999999821186066,
+              -5.75
+            ],
+            "positionMax": [
+              4.5,
+              0.07999999821186066,
+              5.75
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 847,
+        "name": "Zone_Surface_厨房_kitchen",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-kind-surface",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-kitchen",
+          "kind": "kitchen",
+          "presentationSurface": true
+        },
+        "primitives": [
+          {
+            "materialIndex": 181,
+            "alphaMode": "BLEND",
+            "alpha": 0.94,
+            "positionCount": 6,
+            "positionMin": [
+              -4.5,
+              0.006000000052154064,
+              -5.75
+            ],
+            "positionMax": [
+              4.5,
+              0.006000000052154064,
+              -2.5
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 848,
+        "name": "Zone_厨房_kitchen",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-kitchen",
+          "kind": "kitchen",
+          "areaSqm": 29.25
+        },
+        "primitives": [
+          {
+            "materialIndex": 182,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              -4.5,
+              0.03200000151991844,
+              -5.75
+            ],
+            "positionMax": [
+              4.5,
+              0.03200000151991844,
+              -2.5
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 857,
+        "name": "Zone_レジ_order",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-order",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-order",
+          "kind": "checkout",
+          "areaSqm": 8.609999999999996
+        },
+        "primitives": [
+          {
+            "materialIndex": 185,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              -4.5,
+              0.03200000151991844,
+              -2.5
+            ],
+            "positionMax": [
+              -0.4000000059604645,
+              0.03200000151991844,
+              -0.4000000059604645
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 858,
+        "name": "Zone_Surface_サービスカウンター_pickup",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-kind-surface",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-pickup",
+          "kind": "service",
+          "presentationSurface": true
+        },
+        "primitives": [
+          {
+            "materialIndex": 186,
+            "alphaMode": "BLEND",
+            "alpha": 0.56,
+            "positionCount": 6,
+            "positionMin": [
+              1.149999976158142,
+              0.006000000052154064,
+              -2.5
+            ],
+            "positionMax": [
+              3.049999952316284,
+              0.006000000052154064,
+              -1.600000023841858
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 859,
+        "name": "Zone_サービスカウンター_pickup",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-pickup",
+          "kind": "service",
+          "areaSqm": 1.7100000000000009
+        },
+        "primitives": [
+          {
+            "materialIndex": 187,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              1.149999976158142,
+              0.03200000151991844,
+              -2.5
+            ],
+            "positionMax": [
+              3.049999952316284,
+              0.03200000151991844,
+              -1.600000023841858
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 860,
+        "name": "Zone_レジ待ち_queue",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-queue",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-queue",
+          "kind": "queue",
+          "areaSqm": 6.800000000000001
+        },
+        "primitives": [
+          {
+            "materialIndex": 188,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              -4.5,
+              0.03200000151991844,
+              -0.3499999940395355
+            ],
+            "positionMax": [
+              -2.5,
+              0.03200000151991844,
+              3.049999952316284
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 861,
+        "name": "Zone_Surface_客席_dining-west",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-kind-surface",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-dining-west",
+          "kind": "dining",
+          "presentationSurface": true
+        },
+        "primitives": [
+          {
+            "materialIndex": 189,
+            "alphaMode": "BLEND",
+            "alpha": 0.28,
+            "positionCount": 6,
+            "positionMin": [
+              -2.5,
+              0.006000000052154064,
+              -0.05000000074505806
+            ],
+            "positionMax": [
+              -0.4000000059604645,
+              0.006000000052154064,
+              5.449999809265137
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 862,
+        "name": "Zone_客席_dining-west",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-dining-west",
+          "kind": "dining",
+          "areaSqm": 11.549999999999997
+        },
+        "primitives": [
+          {
+            "materialIndex": 190,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              -2.5,
+              0.03200000151991844,
+              -0.05000000074505806
+            ],
+            "positionMax": [
+              -0.4000000059604645,
+              0.03200000151991844,
+              5.449999809265137
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 863,
+        "name": "Zone_Surface_客席_dining-east",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-kind-surface",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-dining-east",
+          "kind": "dining",
+          "presentationSurface": true
+        },
+        "primitives": [
+          {
+            "materialIndex": 191,
+            "alphaMode": "BLEND",
+            "alpha": 0.28,
+            "positionCount": 6,
+            "positionMin": [
+              1.399999976158142,
+              0.006000000052154064,
+              -1.5499999523162842
+            ],
+            "positionMax": [
+              4.199999809265137,
+              0.006000000052154064,
+              4.75
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 864,
+        "name": "Zone_客席_dining-east",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-dining-east",
+          "kind": "dining",
+          "areaSqm": 17.64
+        },
+        "primitives": [
+          {
+            "materialIndex": 192,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              1.399999976158142,
+              0.03200000151991844,
+              -1.5499999523162842
+            ],
+            "positionMax": [
+              4.199999809265137,
+              0.03200000151991844,
+              4.75
+            ]
+          }
+        ]
+      },
+      {
+        "nodeIndex": 865,
+        "name": "Zone_出入口_entrance",
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ],
+        "classification": "planning-tint",
+        "extras": {
+          "zoneId": "zone-fictional-cafe-morning-light-entrance",
+          "selectableType": "zone",
+          "selectableId": "zone-fictional-cafe-morning-light-entrance",
+          "kind": "entrance",
+          "areaSqm": 1.5999999999999943
+        },
+        "primitives": [
+          {
+            "materialIndex": 193,
+            "alphaMode": "BLEND",
+            "alpha": 0.045,
+            "positionCount": 6,
+            "positionMin": [
+              -0.25,
+              0.03200000151991844,
+              4.75
+            ],
+            "positionMax": [
+              1.350000023841858,
+              0.03200000151991844,
+              5.75
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "W1PublicGate": [
+    "Source/target test appended eight cases only, no previous expectation modification; run entire ThreePreview.test.ts under established worker budget, then tsc, Vite, full npm test incl doc link tests. Static AST checked 2. Failure at any point HOLD; no source exclusions or weakened tests.",
+    "Freeze exact base/candidate build and input originals, Chromium/renderer class, viewport dims, fixed camera/scene settings before opening. Keep one preview lane only. A0/B/A1 with fresh contexts: café real original1440 interior/iso plus representative bakery1440; one representative390 after desktop success. If detailed remains timed out, preserve HOLD and never label fast as detailed. Native GPU not inferred.",
+    "First actual Work and 調整 per arm with same camera, layers, document. Frame stage committed/fresh, no retained/completion ambiguity, frame screenshots A0=A1 and all Work/調整 candidate unaffected under original strict gate. Exact score/ordinary 2D interaction/selected ID, no change to floor, templates, no JS injection. Enter viewing プレゼン and 歩行 intentionally; same committed camera geometry/CTM/pose and layer state, exact known project. Capture B and A0/A1. After selection test clear ordinary selection. Return Work→プレゼン and verify fresh frames, no stale mode or lost selection.",
+    "Pre-register interior floor ROI from source-authored zone polygons projected at fixed camera; mask union of visible semantic surfaces with exact occlusion and antialias boundary fixed before B. On café only four kind surfaces' current overlay material becomes non-drawing, remaining already-hidden tint behavior unchanged. Need real floor appearance visible under former kitchen .94 patch, service .56 and two dining .28, including seam continuity from authored global finish. No painting a new tile kind. Compare actual visual ROI to A0/A1 (strict exact non-target regions under established original gate; no post hoc mask/metric or threshold changes). If projected mask not available record screenshot qualitative actual, do not claim pixel proof or AAA.",
+    "Confirm live source raw geometry test material.visible/colorWrite/depthWrite false and object remains visible/raycastable with same zone ID; pointer select same kitchen/zone location in A0/B/A1 from fixed view, keyboard selectable list unchanged, independent selected highlight remains. Test layer spaces off/on retains no unintended geometry and returns same source state. Multi-level ghost/all if applicable must not make pick-only material draw. Current scenario exact four surfaces; other kinds only by explicit source mapping. No physical floor omission even spaces off, shell footprint holes remain exact.",
+    "Public standard detailed GLB export in Work and in explicit CG view as existing options permit: exact A0/B/A1 compare canonical all nodes, meshes/accessor bytes, transform hierarchy, material factors, texture image bytes, fixture lineage and opening slab IDs (normalization only prior frozen documented volatile fields; no new exclusion). All 11 café zone target rows remain unchanged in ordinary Work GLB, including alpha. In standard CG-template export, preserve its existing policy-free inclusion rules and compare to its A baseline (do not assume same rows as Work). No B export delta allowed. Raw ordinary6 JSON/SVG/DXF/fixture/spec/zone CSV exact. A0/A1 existing strict all controls and camera/source exact.",
+    "Save screenshots, actual renderer telemetry including complete detail/retained frame conditions, raw GLB/ordinary documents and target/full logs, first HOLD. No heavy reruns or native-quality claim based on preliminary software proxy."
+  ],
+  "futureOptInCgExport": {
+    "state": "Design contract only, not W1 implementation or adoption",
+    "labels": {
+      "ordinary": "詳細GLB（従来）",
+      "optIn": "CG用GLB（計画色なし）",
+      "help": "用途色のみ非表示。床・壁・什器は保持",
+      "default": "ordinary existing; CG separate explicit action; no project settings migration"
+    },
+    "behavior": "Build from same detailed export authority, not current transient viewport or proxy. Filter only known nonphysical semantic zone-surface and zone-tint leaf nodes from staged clone, not authored scene/build input. Never infer physical material from Zone.kind/color. Preserve current and future authored zone finishes (positive provenance) and physical floor holes/slabs. No broad prefix-only rule, no removing room walls/labels from ordinary docs. Unknown/contradictory provenance -> fail-closed HOLD, preserve not silently delete. No schedule/cost/geometry or compliance claim.",
+    "targetList": [
+      {
+        "nodeIndex": 847,
+        "name": "Zone_Surface_厨房_kitchen",
+        "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+        "classification": "planning-kind-surface",
+        "alpha": 0.94,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 848,
+        "name": "Zone_厨房_kitchen",
+        "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 857,
+        "name": "Zone_レジ_order",
+        "zoneId": "zone-fictional-cafe-morning-light-order",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 858,
+        "name": "Zone_Surface_サービスカウンター_pickup",
+        "zoneId": "zone-fictional-cafe-morning-light-pickup",
+        "classification": "planning-kind-surface",
+        "alpha": 0.56,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 859,
+        "name": "Zone_サービスカウンター_pickup",
+        "zoneId": "zone-fictional-cafe-morning-light-pickup",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 860,
+        "name": "Zone_レジ待ち_queue",
+        "zoneId": "zone-fictional-cafe-morning-light-queue",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 861,
+        "name": "Zone_Surface_客席_dining-west",
+        "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+        "classification": "planning-kind-surface",
+        "alpha": 0.28,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 862,
+        "name": "Zone_客席_dining-west",
+        "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 863,
+        "name": "Zone_Surface_客席_dining-east",
+        "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+        "classification": "planning-kind-surface",
+        "alpha": 0.28,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 864,
+        "name": "Zone_客席_dining-east",
+        "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      },
+      {
+        "nodeIndex": 865,
+        "name": "Zone_出入口_entrance",
+        "zoneId": "zone-fictional-cafe-morning-light-entrance",
+        "classification": "planning-tint",
+        "alpha": 0.045,
+        "parentPath": [
+          "Floorplan_DetailedExportModel",
+          "Level_Model_1階_level_ground"
+        ]
+      }
+    ],
+    "protectedList": [
+      "Shell_Floor and all physical Shell_Floor slabs/groups/regions/voids and boundary walls; fixture IDs and exact source geometry; authored Wall/Opening/facade; ceiling; vertical stairs/EV; obstacles; lighting/visual-only staging as already existing in artifact unless separately contracted; all future positive authored zone finish geometry and material"
+    ],
+    "admission": "Pre-register expected raw per project and actual default source settings: match current typed source zone id/kind/name/level and exact planning-only generated metadata; require unique leaf/expected geometry and role. Existing kind surfaces have presentationSurface=true + exact selectableType/id/zoneId, expected name and no authored material identity. Existing tint areaSqm plus exact zone/source/name, no presentationSurface, matching baseline semantic alpha and structure. Neither identifier alone sufficient. Resolve collisions and future authored flags positively. No deletion by name prefix, alpha alone or generic material. Candidate should add explicit export-only provenance contract where possible without changing default artifact; separate test gate.",
+    "rawComparator": [
+      "Pre-register normal A0/B/A1 public detailed GLB and opt-in B CG file for same source and view controls. Ordinary A0=A1=B canonical complete, original ordinary output bytes when deterministic.",
+      "For the future café Work-scope example ordinary raw SHA b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a contains 4 kind surfaces +7 tint=11 exact target leaves. CG vs its ordinary B only these 11 target leaves removed, not any reclassified wall/fixture/ceiling. Future cases enumerate independently beforehand, no post hoc allowance.",
+      "Canonicalize node-index remapping only using exact node hierarchy path, semantic source extras and stable identity. Require unique key or explicit multiset canonical signatures; parent/child pruning limited to target leaves. Every retained mesh primitive mode, attributes/indices including binary accessor bytes and transforms, texture/image bytes, material/PBR factors and extension, extras and non-target hierarchy exact; no material/mesh/texture index renumber tolerance beyond semantic resolution. Protected Shell_Floor alpha1 and geometry equal (actual position count24), all physical slab thickness and openings/fixture raw identity. Unreferenced resources can be removed only with reference graph proof, no semantic loss.",
+      "Independent actual Blender/GLTF load of ordinary and CG plus fixed rendered camera: physical material continuous, no invisible floor/surface hole, same fixture/architecture placement and dimensions. Preserve both old and new artifacts, actual image, tests, canonical diff and source-based identity proof. Separate full regression before any merge.",
+      "Mismatch / stale source / unknown authored finish / missing ordinary pair => HOLD, default ordinary action remains unchanged; never silently export a filtered file."
+    ],
+    "ceilingPolicy": {
+      "state": "Separate extension to future opt-in CG contract, not W1 runtime or ordinary GLB change.",
+      "source": "Physical authored Ceiling records and material/geometry/FL are independent from editor visibility and transient viewport cutaway. Root CEIL1 actual raw A0 ceilings[] off; B source one FL2740–2800 and layer true gives one exact raw ceiling; those are separate accepted scope facts, not inferred ceilings.",
+      "default": "CG explicit physical ceiling policy: authored valid physical ceilings are included by default within the explicitly chosen CG export action even if editor/viewport layer off/cutaway. Visible small control `天井：含む` default / `省略（断面表現）` explicit; retain user control, preview/list source ceiling count before export. Existing ordinary detailed GLB layer/cutaway behavior unchanged.",
+      "unknown": "When no authored ceiling record exists, display `天井：未登録` and do not invent a slab at project.ceilingHeight; when invalid or contradictory source mark HOLD. Explicit omission is visual-only, never edits project or implies demolished/absent physical ceiling. Do not hide walls or openings implicitly.",
+      "comparator": "Independent prospective CG-with-ceiling and CG-cutaway pairs from same exact input. Pre-register exact authored IDs and base/center/top/bottom FL, layer and template. Same physical plan JSON. CG inclusion must retain each valid authored ceiling geometry/material/transform and all other protected nodes exact; omitted CG option may exclude those exact ceiling leaves only in addition to the declared planning-zone rows. Ordinary A0/B/A1 unchanged; unknown/no physical ceiling cannot pass as included. Save raw GLBs and fixed camera ceiling view; mixed rooms with holes and multi-floor separate tests before adoption."
+    }
+  }
+}

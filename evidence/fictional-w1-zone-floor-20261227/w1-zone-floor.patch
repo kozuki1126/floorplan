@@ -1,0 +1,98 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -11019,6 +11019,10 @@
+     const color = new THREE.Color(zone.color);
+     const surface = renderLod === 'detailed' ? presentationZoneSurface(zone.kind) : null;
+     if (surface) {
++      // Zone.kind/color describe planning, not a physically authored flooring finish.
++      // In explicit live CG views retain the same surface as a non-drawing pick proxy;
++      // Work/coordination and policy-free detailed artifact construction stay unchanged.
++      const surfacePickOnly = renderingPolicy?.intent === 'viewing' && current.presentationView;
+       const surfaceMaterial = new THREE.MeshStandardMaterial({
+         color: surface.color,
+         roughness: surface.roughness,
+@@ -11031,10 +11035,17 @@
+         polygonOffsetFactor: -1,
+         polygonOffsetUnits: -1,
+       });
++      if (surfacePickOnly) {
++        surfaceMaterial.visible = false;
++        surfaceMaterial.colorWrite = false;
++        surfaceMaterial.depthWrite = false;
++      }
+       const zoneSurface = flatPolygonMesh(zonePolygon(zone), 0.006, project, surfaceMaterial);
+-      zoneSurface.receiveShadow = true;
++      zoneSurface.receiveShadow = !surfacePickOnly;
+       zoneSurface.name = `Zone_Surface_${safeObjectName(zone.name)}`;
+-      zoneSurface.userData = { zoneId: zone.id, selectableType: 'zone', selectableId: zone.id, kind: zone.kind, presentationSurface: true };
++      zoneSurface.userData = { zoneId: zone.id, selectableType: 'zone', selectableId: zone.id, kind: zone.kind, presentationSurface: true,
++        ...(surfacePickOnly ? { pickProxy: true, exportExcluded: true, sourceTruth: 'planning-zone-pick-only' } : {}),
++      };
+       modelRoot.add(zoneSurface);
+       surfaceMaterial.dispose();
+     }
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -3887,6 +3887,62 @@
+   });
+ });
+ 
++describe('ThreePreview W1 planning surfaces versus project flooring', () => {
++  // The existing semantic colors remain useful in Work. Explicit CG viewing should
++  // retain floor geometry, real finish, and pointer/keyboard identities without drawing them.
++  it.each([
++    ['work', 'viewing', 'detailed', false],
++    ['coordination', 'viewing', 'detailed', false],
++    ['presentation', 'viewing', 'detailed', true],
++    ['walkthrough', 'viewing', 'detailed', true],
++    ['presentation', 'viewing', 'fast', false],
++    ['work', 'editing', 'fast', false],
++    ['presentation', 'artifact', 'detailed', false],
++    ['work', 'artifact', 'detailed', false],
++  ] as const)('preserves shell and exact zone selection for %s / %s / %s', (template,intent,lod,pickOnly) => {
++    const project = {...createDefaultProject('restaurant'), floorElevation: 0, floorFinish: 'concrete' as const};
++    const levels: Level[] = [{id:'w1-ground',name:'1F',elevation:0,height:3,locked:false}];
++    const zone: Zone = {id:'w1-kitchen',levelId:levels[0].id,name:'W1 kitchen',kind:'kitchen',x:1,y:1,width:2,depth:2,color:'#d19c73',locked:false,required:true,notes:''};
++    const settings: ViewSettings = {...DEFAULT_VIEW_SETTINGS,template,showGrid:false,showShadows:false,
++      layers:{...DEFAULT_VIEW_SETTINGS.layers,spaces:true,walls:false,openings:false,fixtures:false,ceilings:false,obstacles:false,annotations:false}};
++    const policy = intent === 'artifact' ? undefined : deriveRenderingPolicy({intent,viewSettings:settings,fixtureCount:0,requestedLod:lod});
++    const root = new THREE.Group(), helpers = new THREE.Group();
++    buildStackedStoreModel(root,helpers,project,levels,levels[0].id,[zone],[],[],[],[],[],DEFAULT_MATERIALS,settings,lod,1,
++      () => new THREE.MeshStandardMaterial(),policy);
++    root.updateMatrixWorld(true);
++    const floor = root.getObjectByName('Shell_Floor') as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>;
++    expect(floor).toBeDefined();expect(floor.visible).toBe(true);expect(floor.material.visible).toBe(true);
++    expect(floor.material.color.getHexString()).toBe('dacdb9');expect(floor.geometry.attributes.position.count).toBeGreaterThan(3);
++    expect(floor.material.userData.architecturalFloorPbrPreserved).toBe(true);expect(floor.userData.exportExcluded).toBeUndefined();
++    const surfaces: THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>[] = [], tints: THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>[] = [];
++    root.traverse(obj=>{if(obj instanceof THREE.Mesh&&obj.userData.zoneId===zone.id){if(obj.userData.presentationSurface)surfaces.push(obj);else if(obj.userData.areaSqm!==undefined)tints.push(obj);}});
++    const cg = template==='presentation'||template==='walkthrough';
++    expect(tints).toHaveLength(cg?0:1);if(!cg)expect(tints[0].material.opacity).toBe(.045);
++    expect(surfaces).toHaveLength(lod==='detailed'?1:0);
++    if(lod==='detailed'){
++      const surface=surfaces[0];
++      expect(surface.material.opacity).toBe(.94);expect(surface.material.visible).toBe(!pickOnly);
++      expect(surface.material.colorWrite).toBe(!pickOnly);expect(surface.material.depthWrite).toBe(!pickOnly);
++      expect(surface.receiveShadow).toBe(!pickOnly);expect(surface.castShadow).toBe(false);
++      expect(surface.userData.exportExcluded).toBe(pickOnly?true:undefined);
++      expect(surface.userData.pickProxy).toBe(pickOnly?true:undefined);
++      expect(isObjectRaycastable(surface)).toBe(true);expect(resolveSelectionFromIntersection({object:surface})).toEqual({type:'zone',id:zone.id});
++      const count=surface.geometry.attributes.position.count;expect(count).toBe(6);
++      const x=zone.x+zone.width/2-project.frontage/2,z=zone.y+zone.depth/2-project.depth/2;
++      const hits=[...new THREE.Raycaster(new THREE.Vector3(x,3,z),new THREE.Vector3(0,-1,0)).intersectObject(surface),...new THREE.Raycaster(new THREE.Vector3(x,-3,z),new THREE.Vector3(0,1,0)).intersectObject(surface)];
++      expect(hits.length).toBeGreaterThan(0);expect(hits.every(hit=>resolveSelectionFromIntersection(hit)?.id===zone.id)).toBe(true);
++      const presentation=createLevelPresentationState();applyLevelPresentation(root,helpers,levels[0].id,'all',presentation,true);
++      expect(surface.material.visible).toBe(!pickOnly);restoreLevelPresentation(presentation);
++      expect(surface.material.visible).toBe(!pickOnly);
++      const staged=createGlbExportStaging(root,createLevelPresentationState());
++      expect(staged.root.getObjectByName(surface.name)?.visible).toBe(!pickOnly);
++      expect(staged.root.getObjectByName('Shell_Floor')?.visible).toBe(true);staged.dispose();
++    }
++    expect(selectable3DEntities(levels[0].id,[zone],[],[],[],[],[],settings.layers)).toEqual([{type:'zone',id:zone.id}]);
++    disposeTree(root);disposeTree(helpers);
++  });
++});
++
+ describe('ThreePreview architectural visual profile', () => {
+   it('calibrates ACES exposure and creates materially separated floor responses', () => {
+     const referenceExposure = calibratedToneMappingExposure(1.12);

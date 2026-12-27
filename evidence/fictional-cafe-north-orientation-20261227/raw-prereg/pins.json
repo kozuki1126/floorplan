@@ -1,0 +1,56 @@
+{
+  "scope": "N180 project-only original corrected exact 4c public A0/B/A1; same runtime all arms; no BL005/ceiling",
+  "baseCommit": "4c73086d36602ebc6e5a1f222e114c721c979557",
+  "baseTree": "4af8b0a62580ccae204c236f80a961f0d36bb9ae",
+  "inputSHAByArm": {
+    "A0": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "B": "95afe7494e95a361c13afc00a6282c4d72e0e5c11164d579f978695723e51683",
+    "A1": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7"
+  },
+  "expectedA0A1GLBSHA": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+  "chromiumSHA": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "stages": {
+    "A": {
+      "path": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+      "inventory": {
+        "src": [
+          1163,
+          "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+        ],
+        "assets/public/scripts": [
+          318,
+          "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+        ],
+        "dist": [
+          7,
+          "f79f73fb9e69190ac64c4b9ae105e795550dab588a4ea1c65c27b62e50c059a9"
+        ]
+      },
+      "indexSHA": "bc96c0eedd3c4d11470b3f124c4d5882390b2b6a1330c1851a42047d74386a26"
+    },
+    "B": {
+      "path": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+      "inventory": {
+        "src": [
+          1163,
+          "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+        ],
+        "assets/public/scripts": [
+          318,
+          "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+        ],
+        "dist": [
+          7,
+          "f79f73fb9e69190ac64c4b9ae105e795550dab588a4ea1c65c27b62e50c059a9"
+        ]
+      },
+      "indexSHA": "bc96c0eedd3c4d11470b3f124c4d5882390b2b6a1330c1851a42047d74386a26"
+    }
+  },
+  "priorPublicRunnerSHA": "d6d61695613af700c35af339a72c2615e862d17a31ccd02fe9e3d266175d2143",
+  "publicRunnerSHA": "f54997d933b985df043a5936df445664caac7c51d93c1b628c26c8e4de48a529",
+  "rawComparatorSHA": "2b08360b2336455509f78114c1b0564fcd6f113a60d16919fb1a8ba82b0cf507",
+  "verifyHelperSHA": "c2a83d5f14decee0e747b5c593b895790e9b2583955766bd70db67176848907e",
+  "note": "Expected source/dist inventory copied from previously exact corrected B stage. Public runner checks current on-disk inventory before and after. If current root diverges, HOLD, no repin without parent.",
+  "runTripletSHA": "8d10e210ae83dc7134c0e76f43acd58c1207451ef9e5cc10393ec5ea9b513fb3"
+}

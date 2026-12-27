@@ -1,0 +1,171 @@
+{
+  "schema": "floorplan-presentation-context-reference-v1",
+  "scope": "fictional-cafe-standalone-only",
+  "classification": "not-authored-site-not-construction-not-cost",
+  "ordinaryGlbPolicy": "byte-identical-separate-file",
+  "source": {
+    "projectSha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "ordinaryGlbSha256": "b24f5a736fa99691cc914ab06ec4eec784a7ad4e293b0f47da8daf4ab42e260a",
+    "helperSha256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+    "helper": "createArchitecturalSiteContext(project,true)",
+    "helperVersion": "architectural-arrival-v1",
+    "units": "m",
+    "axis": "glTF X right,Y up,Z facade outward; Blender X,Y=-Z,Z=Y"
+  },
+  "enabled": true,
+  "sourceOpening": {
+    "id": "opening-fictional-cafe-morning-light-entry",
+    "offsetX": 5.05,
+    "centerXGLTF": 0.55,
+    "width": 1.6,
+    "height": 2.1,
+    "sillHeight": 0
+  },
+  "surfaces": [
+    {
+      "role": "shadow-receiving-ground",
+      "sourceHelperMesh": "Context_Ground_Base",
+      "shape": "plane",
+      "dimensionsMeters": [
+        276,
+        0,
+        276
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.205,
+        0
+      ],
+      "material": {
+        "baseColorSRGB": "#343d41",
+        "roughness": 1,
+        "metalness": 0,
+        "sourceEnvMapIntensity": 0.18
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    },
+    {
+      "role": "site-apron",
+      "sourceHelperMesh": "Context_Site_Apron",
+      "shape": "plane",
+      "dimensionsMeters": [
+        19,
+        0,
+        20.5
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.115,
+        -0.65
+      ],
+      "material": {
+        "baseColorSRGB": "#666a66",
+        "roughness": 0.94,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.24
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    },
+    {
+      "role": "street",
+      "sourceHelperMesh": "Context_Road",
+      "shape": "plane",
+      "dimensionsMeters": [
+        39,
+        0,
+        6.4
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.17,
+        11.45
+      ],
+      "material": {
+        "baseColorSRGB": "#202527",
+        "roughness": 0.97,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.16
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    },
+    {
+      "role": "sidewalk",
+      "sourceHelperMesh": "Context_Sidewalk",
+      "shape": "plane",
+      "dimensionsMeters": [
+        39,
+        0,
+        2.5
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.045,
+        7
+      ],
+      "material": {
+        "baseColorSRGB": "#a9a69d",
+        "roughness": 0.91,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.32
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    },
+    {
+      "role": "entrance-approach",
+      "sourceHelperMesh": "Context_Entrance_Approach",
+      "shape": "plane",
+      "dimensionsMeters": [
+        3.06,
+        0,
+        2.85
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.012,
+        6.92
+      ],
+      "material": {
+        "baseColorSRGB": "#c6b49b",
+        "roughness": 0.78,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.42
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    },
+    {
+      "role": "curb",
+      "sourceHelperMesh": "Context_Curb",
+      "shape": "box",
+      "dimensionsMeters": [
+        39,
+        0.16,
+        0.2
+      ],
+      "centerMetersGLTF": [
+        0,
+        -0.105,
+        8.25
+      ],
+      "material": {
+        "baseColorSRGB": "#d1ccc0",
+        "roughness": 0.86,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.34
+      },
+      "authorship": "fictional-procedural-presentation-only"
+    }
+  ],
+  "deliberatelyOmitted": [
+    "road-scale-markings",
+    "arrival-bollards",
+    "landscape-planters",
+    "landscape-foliage",
+    "human-scale-cue"
+  ],
+  "admissionNotes": [
+    "approach centered at helper X0, not fabricated offset alignment; source E01 X0.55 contained horizontally",
+    "slab/sidewalk/curb contacts and visible occlusion require actual independent audit",
+    "no land survey, property boundary, road authority, drainage, accessibility or construction assertion",
+    "do not import into design app or ordinary GLB; separate presentation collection only"
+  ]
+}
