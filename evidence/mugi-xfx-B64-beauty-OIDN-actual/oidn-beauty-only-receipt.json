@@ -1,0 +1,44 @@
+{
+  "terminal": "PASS_OFFICIAL_MUGI_B64_BEAUTY_ONLY_OIDN_FLOAT_OUTPUT_ONLY",
+  "preregSHA": "c8f911dc8839818f4c1e535591e1457325b8c962427c5d70ce04f7f8c9535d02",
+  "command": [
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise",
+    "--device",
+    "cpu",
+    "--filter",
+    "RT",
+    "--hdr",
+    "/tmp/mugi-xfx-B64-beauty-oidn-actual/ROUNDTRIP/beauty.pfm",
+    "--quality",
+    "high",
+    "--threads",
+    "1",
+    "--affinity",
+    "0",
+    "--type",
+    "float",
+    "--output",
+    "/tmp/mugi-xfx-B64-beauty-oidn-actual/B-beauty-only-oidn.pfm"
+  ],
+  "device": "CPU",
+  "cleanAux": false,
+  "quality": "high",
+  "filter": "RT",
+  "beautyOnly": true,
+  "albedoAndNormalAccessed": false,
+  "type": "float",
+  "acquisitionGit": "551c2d9f231e944bd570ab32b549ee476860e3d3",
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "gateSHA": "855c41e600c7837934602e81839f285088f285325e30a6ce927244908234f91e",
+  "inputPFM": {
+    "beauty": "8bca24d7b88551f8b74eda68b86696817f931f2a2f3374065601a7a7b926cf0e"
+  },
+  "exit": 0,
+  "wallSeconds": 3.034,
+  "logSHA": "ccf8819c8f967b0a96843481c8858972f3974e6aca2ac8f2744e189d5a137f82",
+  "outputSHA": "af585aceb6afb3d80735464b0b0d6df215409d4ab4e0c14f545eb38c2d0d0a98",
+  "range": [
+    0.0,
+    3.225137233734131
+  ]
+}

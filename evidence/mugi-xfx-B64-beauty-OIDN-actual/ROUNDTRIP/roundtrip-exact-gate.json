@@ -1,0 +1,143 @@
+{
+  "terminal": "PASS_MUGI_B64_BEAUTY_DIRECT_EXR_PFM_ROUTE_EXACT_RGB",
+  "directEXRVsPFM": {
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsChannelDelta": 0.0
+  },
+  "captureVsNewRoute": {
+    "changedPixels": 365996,
+    "maxChannelDelta": 2,
+    "meanAbsChannelDelta": 0.45339699074074075
+  },
+  "preregSHA": "c8f911dc8839818f4c1e535591e1457325b8c962427c5d70ce04f7f8c9535d02",
+  "captureReceiptSHA": "0bd039d98365f81e33f6e9d3bd307745cf1eb84f7779db9934e3774d78ed8753",
+  "roundtripReceiptSHA": "a8f2f7cd184324f307f58d03dc098759abaf325f5aca2245b403ba3b4ce9dba9",
+  "rangeReceiptSHA": "ad435f243dac7271d33e8d60d0150dd95a28880f93c6a45e03a94f86e479a93b",
+  "A0NewRouteStats": {
+    "flat": {
+      "ceiling": {
+        "mean": 123.16373358730158,
+        "highPassRobustMAD": 25.60576221,
+        "highlightsGt250Fraction": 0.0
+      },
+      "partitionWall": {
+        "mean": 169.3425246888889,
+        "highPassRobustMAD": 8.075277420000031,
+        "highlightsGt250Fraction": 0.0
+      },
+      "centerAisleFloor": {
+        "mean": 133.86811953846154,
+        "highPassRobustMAD": 16.331950950000028,
+        "highlightsGt250Fraction": 0.0
+      }
+    },
+    "edge": {
+      "leftBreadDisplayRightUpright": {
+        "locationPx": 371,
+        "signedGradientDN": 42.331999999999994,
+        "profile": [
+          61.481199999999994,
+          62.056,
+          61.702999999999996,
+          64.4222,
+          59.707,
+          77.76599999999999,
+          107.8698,
+          150.2018,
+          153.4224,
+          152.2912,
+          148.5038,
+          147.572,
+          152.345,
+          145.4958,
+          148.15079999999998
+        ]
+      },
+      "rightBreadDisplayLeftUpright": {
+        "locationPx": 587,
+        "signedGradientDN": -45.397799999999975,
+        "profile": [
+          166.83839999999998,
+          166.3318,
+          165.5576,
+          164.4132,
+          168.341,
+          166.345,
+          164.4854,
+          162.69799999999998,
+          117.3002,
+          77.9288,
+          67.7792,
+          66.4944
+        ]
+      },
+      "productionWindowRightJamb": {
+        "locationPx": 397,
+        "signedGradientDN": 73.2756,
+        "profile": [
+          66.0084,
+          61.6554,
+          84.6035,
+          157.8791,
+          164.5556,
+          164.4493,
+          164.66189999999997,
+          164.4493,
+          166.0917,
+          165.1619,
+          164.45389999999998,
+          167.1304
+        ]
+      },
+      "replenishmentOpeningRightJamb": {
+        "locationPx": 884,
+        "signedGradientDN": 11.0762,
+        "profile": [
+          152.4408,
+          143.152,
+          154.2282,
+          161.7714,
+          164.2046,
+          166.1284,
+          165.2728,
+          164.12839999999997,
+          163.1324
+        ]
+      }
+    },
+    "glassHighlightMean": 141.1062989090909
+  },
+  "sourceAnchorAdmission": {
+    "leftBreadDisplayRightUpright": {
+      "sourcePx": 371,
+      "A0Px": 371,
+      "delta": 0,
+      "gating": true,
+      "pass": true
+    },
+    "rightBreadDisplayLeftUpright": {
+      "sourcePx": 587,
+      "A0Px": 587,
+      "delta": 0,
+      "gating": true,
+      "pass": true
+    },
+    "productionWindowRightJamb": {
+      "sourcePx": 397,
+      "A0Px": 397,
+      "delta": 0,
+      "gating": true,
+      "pass": true
+    },
+    "replenishmentOpeningRightJamb": {
+      "sourcePx": 886,
+      "A0Px": 884,
+      "delta": -2,
+      "gating": false,
+      "pass": true
+    }
+  },
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "scope": "valid beauty-only, no guide use; prior E and current MUGI invalid guide HOLD preserved"
+}

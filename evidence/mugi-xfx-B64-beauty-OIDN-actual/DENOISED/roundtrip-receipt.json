@@ -1,0 +1,41 @@
+{
+  "mode": "denoised",
+  "rangeReceiptSHA": "ad435f243dac7271d33e8d60d0150dd95a28880f93c6a45e03a94f86e479a93b",
+  "captureReceiptSHA": "0bd039d98365f81e33f6e9d3bd307745cf1eb84f7779db9934e3774d78ed8753",
+  "rawImageSHA": "9ab85a9fd5958cfd7c2c93bcd436224daa2ce3e63a0e65d86a6a3dc356e2ec35",
+  "preregSHA": "c8f911dc8839818f4c1e535591e1457325b8c962427c5d70ce04f7f8c9535d02",
+  "colorConfig": {
+    "viewLayer": "ViewLayer",
+    "storePasses": true,
+    "fileFormat": "OPEN_EXR",
+    "depth": 32,
+    "codec": "ZIP",
+    "sockets": {
+      "beauty": "Image",
+      "albedo": "Denoising Albedo",
+      "normal": "Denoising Normal"
+    },
+    "displayDevice": "sRGB",
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "useCurveMapping": false,
+    "filmTransparent": false,
+    "pngColorMode": "RGB",
+    "pngColorDepth": "8"
+  },
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "beautyOnly": true,
+  "albedoAndNormalAccessed": false,
+  "denoisedPFMSHA": "af585aceb6afb3d80735464b0b0d6df215409d4ab4e0c14f545eb38c2d0d0a98",
+  "denoisedRange": [
+    0.0,
+    3.225137233734131
+  ],
+  "roundtripReceiptSHA": "a8f2f7cd184324f307f58d03dc098759abaf325f5aca2245b403ba3b4ce9dba9",
+  "A0GateSHA": "855c41e600c7837934602e81839f285088f285325e30a6ce927244908234f91e",
+  "BImageSHA": "2a8e28304e28758e23c2008119793249d15ce2463992dc1de897654d4a652ef0",
+  "A1ImageSHA": "2e34641c0894f9304231e16a462cfda51ac29390ed2ca7b182a3135ffad6e332",
+  "terminal": "PASS_MUGI_B64_BEAUTY_OIDN_DISPLAY_TECHNICAL_RGB_AUDIT_PENDING"
+}
