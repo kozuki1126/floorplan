@@ -1,0 +1,36 @@
+{
+  "scope": "isolated source-only target + TypeScript; no build/browser/renderer/adoption",
+  "sourceCount": 1188,
+  "sourceSha256": "3004ccb088f75af68352bc76f1990b500bcfcca03eb877ac8409ba34384d400f",
+  "w900AdoptedBasePrefix": "fbe2fa9f",
+  "target": {
+    "workers": 1,
+    "files": 9,
+    "tests": 274,
+    "result": "PASS",
+    "durationSeconds": 49.5,
+    "logBytes": 227,
+    "logSha256": "d34b767437b6a28aa4a8d5a904d2cc7a3b97e44391c62fb16a1e67eb0dd12beb",
+    "paths": [
+      "src/lib/floorFinishRegionsV1.test.ts",
+      "src/lib/physicalFloorLifecycle.test.ts",
+      "src/lib/physicalFloorPartitionV1.test.ts",
+      "src/lib/physicalFloorWorldUvV1.test.ts",
+      "src/lib/storage.test.ts",
+      "src/lib/w900AppTrial.test.ts",
+      "src/lib/tenantServiceReferenceNativeStorage.test.ts",
+      "src/App.test.ts",
+      "src/components/Editor2D.test.tsx"
+    ]
+  },
+  "tsc": {
+    "result": "PASS",
+    "exitCode": 0,
+    "exitObservedBy": "parent execution session terminal; independent child readback confirms empty stdout",
+    "logBytes": 0,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independentSourceReadback": true,
+  "distExists": false,
+  "actualRenderer": false
+}
