@@ -1,0 +1,127 @@
+{
+  "terminal": "KPA2_PASSIVE_CEILING_ONLY_FIXED_E24_ACTUAL_STILL_PARTIAL_CHECKPOINT",
+  "visual": "HOLD",
+  "scope": "One exact passive B diagnostic still t5.4; historical KPA2 B legacy actual control, no fresh A1 or full video",
+  "archive": "KPA2-E24-passive-B-exact.zip",
+  "bytes": 1483001,
+  "sha256": "490c88d65bcab4a722e639930a20e0d33fcd3cc2b141663248cfa4d7c749f49d",
+  "parts": [
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-000",
+      "offset": 0,
+      "bytes": 200000,
+      "sha256": "d1c7311ff3fd0cd26304e42b8b2882781d4bcdd70a5997d8abb55fa32d93a4a9",
+      "git": "da7d7905bce83cf9aa977bd9d89efaab5c411ca4"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-001",
+      "offset": 200000,
+      "bytes": 200000,
+      "sha256": "3d5d329b006e48d96d53d4e1a5ae0e80e6fd7733e9339245d05be35fedeb1e63",
+      "git": "b145ee2642762ed6f8a727be26f788d4abb2a3cf"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-002",
+      "offset": 400000,
+      "bytes": 200000,
+      "sha256": "9a4f1fa018bcbf8324edb29986abac8612187d64d8a1561abdadc3a319f649c0",
+      "git": "b233a8d19fd32a971a8338511a25f022b719bd1a"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-003",
+      "offset": 600000,
+      "bytes": 200000,
+      "sha256": "9ca19fe2d26968ae6d1e8b17518e4e74f9d9363d5111ca3bb818cd766fa20c0d",
+      "git": "6b35f5116a4343441d344073d1d45eeeab29f31d"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-004",
+      "offset": 800000,
+      "bytes": 200000,
+      "sha256": "3158ea2686a26c108748b0f52e844003b32adbf568c462eeefb164499c835c12",
+      "git": "b88270ddc3a2f23d7dd5c83d0c9b3dd39f2fe7fa"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-005",
+      "offset": 1000000,
+      "bytes": 200000,
+      "sha256": "3e2e3e2254789aa72cf28cf536292a0f78b807594f87ddbf026bc254cc0271cd",
+      "git": "104fc42c189ac9600d01216be84e1bf62f0b5438"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-006",
+      "offset": 1200000,
+      "bytes": 200000,
+      "sha256": "4691cbc7c75aaa00fe2ea609ee7c8a7cf28a8698ed346287008846b85b132d3d",
+      "git": "66c108d7b18a9ccb91df9450dd5ec444e7153fb9"
+    },
+    {
+      "name": "KPA2-E24-passive-B-exact.zip.part-007",
+      "offset": 1400000,
+      "bytes": 83001,
+      "sha256": "36dadd0075baff42f27b17976edda500f515d984e73f41a2e97a8879344c2830",
+      "git": "0fdc702fd1445aac8a71d22d3b0f0f6715915e94"
+    }
+  ],
+  "objects": [
+    {
+      "name": "frame-000001.png",
+      "sha256": "4e7acd076b41242f6f7343698f1c0e6ed80ed99df42950808363dbd850863989",
+      "bytes": 1394086
+    },
+    {
+      "name": "walkthrough-receipt.json",
+      "sha256": "a18784a9eb8a8696c607c8edb2e2d5d2308515002ae3a7531db51e5f19f7de4b",
+      "bytes": 765677
+    },
+    {
+      "name": "E-MUGI-kitchen-front-E24-passive-B-actual.log",
+      "sha256": "5ed5a00237ee0f0eb438d9178214cca596f53b25bbe96aaf0ac7c755e66d3e07",
+      "bytes": 268150
+    }
+  ],
+  "cameraBvh": {
+    "segments": 520,
+    "probes": 2610,
+    "meshTriangles": 199574,
+    "minEyeM": 0.4958000183105469,
+    "minForwardHitM": 2.3516769409179688,
+    "wallSourceHitGrid": {
+      "left": 3597,
+      "right": 3800,
+      "header": 1136
+    },
+    "allFirstHitArraysExactLegacyControl": true
+  },
+  "frame": {
+    "sourceFingerprintUnchanged": true,
+    "cpuSeconds": 199.115,
+    "resolution": [
+      960,
+      540
+    ],
+    "samples": 24,
+    "denoise": false,
+    "importedPassiveCeilingEmission": {
+      "material": "天井・白",
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "strength": 0
+    }
+  },
+  "visualReview": [
+    "Nonemissive ceiling removes uniform artificial glow; dark/noisy ceiling and floor; native OFF fixtures nearly invisible despite exact masks; HOLD general presentation",
+    "Post-hoc descriptive encoded Y' 0-255 median whole151.17→97.13, ceiling y24:112 x240:700 188.40→80.90, floor y435:520 x290:670 134.32→100.12; not predeclared acceptance nor lux"
+  ],
+  "source": {
+    "projectSHA": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "glbSHA": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+    "legacyControlImageSHA": "4507cf2d6b793ef74af369ffe9b63d111020783712f2513e85a5176f6a432af8",
+    "legacyControlReceiptSHA": "e748ce431c73258b9120dc286f0f10643b4ffbf1965633c2bef2bd8247ea1988",
+    "passivePublicReceiptSHA": "6d8019051812b2cce1b554183a6ef03d72374275a472926d36b84982b6b52987",
+    "driverGit": "3c408d573d4f0f4408d3c3832debe51f3fe1ef62"
+  }
+}
