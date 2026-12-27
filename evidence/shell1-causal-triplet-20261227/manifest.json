@@ -1,0 +1,94 @@
+{
+  "schema": "floorplan-shell1-causal-triplet-archive-v1",
+  "rootCommit": "f8670119f6a3668be695e69186d0dd5fc892ed2f",
+  "priorRawManifest": "df78ad4f2a36f12ed48eddb0bc8a5841168771d5",
+  "writerRecipe": "ab310df6dce15844ea712ca45b9588376137dffb",
+  "auditRecipe": "e55bd22d765caee52930a36f68a9049cbc737c00",
+  "archive": "shell1-f867011-causal-triplet-raw.tar.gz",
+  "bytes": 632598,
+  "sha256": "df4f13ed36907d55b29269c79a88727e428d17c4dd41ebe6b7d07588905b5205",
+  "parts": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "8dc06d27f5cea05068eb8c1e9c553fc494c156137d9df8114ab9ae7ed11e840e",
+      "gitBlob": "5839529965cae2161b335e868d53d54dcd7db2fc",
+      "path": "shell1-f867011-causal-triplet-raw.tar.gz.part000"
+    },
+    {
+      "index": 1,
+      "offset": 480000,
+      "bytes": 152598,
+      "sha256": "496f7a68bec3bf4fe22dc0218196483821a10c2a70b349ac21fa4f1c13e25b70",
+      "gitBlob": "167ca81984d04b593310d02d62aec29b997eab71",
+      "path": "shell1-f867011-causal-triplet-raw.tar.gz.part001"
+    }
+  ],
+  "files": {
+    "shell1-f867011-causal-triplet-actual/A.pdf": {
+      "bytes": 258146,
+      "sha256": "f54115150015651e0dbeed9fc300cca322e25b4668fe9cff16246f1263fcc931",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-actual/B.pdf": {
+      "bytes": 257816,
+      "sha256": "a85b0b6f8fd002906fa73b4733c013416a3929fe83a78351fbfc427fc921b4b1",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-actual/C.pdf": {
+      "bytes": 257897,
+      "sha256": "2aad21fbdf89ad7a5b5f9477aa04e22d79109188748c6e6550411a0a2d3b38bd",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-actual/audit-300.json": {
+      "bytes": 16608,
+      "sha256": "e3bfa9be6612895ea4980dee06da4342c2b791784bd99a8df12e5a538393a984",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-actual/writer.json": {
+      "bytes": 2322,
+      "sha256": "bfd59d5f8238cc941325a9740b68823091fdea21756ae4879407259ef198f6d8",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-audit.log": {
+      "bytes": 2423,
+      "sha256": "1169abd002dd4938078d8b769f12f3f3b1128e07203cf34322c0c37ba2b90d8d",
+      "mode": 420
+    },
+    "shell1-f867011-causal-triplet-create.log": {
+      "bytes": 1958,
+      "sha256": "937c6e8194492d377eb98e2d26738f992f945918a562f38a9a21b5c838b38245",
+      "mode": 420
+    }
+  },
+  "verification": "All 7 member names, modes, SHA256 exact in-memory tar extraction before direct Git upload; each part Git blob SHA matches local framing. Deterministic Python3.12.16/zlib1.4 PAX TarInfo regular sorted names, size/mode original, mtime=0,uid/gid=0,gzip.compress level9 mtime0. No local archive or split files.",
+  "outcome": "HOLD_RASTER_REMOVAL_ONLY",
+  "causalSeparable": true,
+  "strictOutsideZero": false,
+  "dpi": 300,
+  "fixedRadiusMm": 0.6193333333333333,
+  "sameMatrix": true,
+  "priorHoldReceipt": "1ade01b1b0cdd1166259c83f15237868e45a6f9237f9247e515d392467375281",
+  "writerSha": "bfd59d5f8238cc941325a9740b68823091fdea21756ae4879407259ef198f6d8",
+  "auditSha": "e3bfa9be6612895ea4980dee06da4342c2b791784bd99a8df12e5a538393a984",
+  "counts": {
+    "AB": {
+      "changed": 68722,
+      "outside": 7,
+      "maxRgbDeltaOutside": 2,
+      "recordsSha": "b8022c3ed3c5f86b8b64605c7212ac8501451c90963f66e3ddacb1140b877cf5"
+    },
+    "BC": {
+      "changed": 59494,
+      "outside": 0
+    },
+    "AC": {
+      "changed": 31170,
+      "outside": 7,
+      "maxRgbDeltaOutside": 2,
+      "recordsSha": "b8022c3ed3c5f86b8b64605c7212ac8501451c90963f66e3ddacb1140b877cf5"
+    }
+  },
+  "conclusion": "Raster removal contribution yields all outside differences; native increment outside0 independently; original M1 7pixel HOLD permanent. No current full-sheet/ordinary/AOP3 or formal JIS certification; no 600 run."
+}

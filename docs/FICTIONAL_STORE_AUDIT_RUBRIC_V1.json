@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "floorplan-fictional-store-audit/v1",
+  "status": "PROPOSED_STATIC_NOT_EXECUTED",
+  "scope": "架空店舗の実設計→成果物→厳格な実画面監査→改善。JIS参照の設計参考であり、法令・施工・運転・荷重・現地寸法・消防・衛生・アクセシビリティ認証ではない。",
+  "sourceContext": {
+    "existing": [
+      "src/lib/businessSampleLibrary.ts",
+      "src/lib/businessSampleDocument.ts",
+      "src/components/ExportPanel.tsx",
+      "src/components/Sidebar.tsx",
+      "src/components/Inspector.tsx",
+      "src/components/ViewPanel.tsx",
+      "src/components/ThreePreview.tsx",
+      "src/lib/artifactAudit.ts",
+      "docs/AAA_SCORECARD.md",
+      "docs/AAA_QUALITY_LOOP.md",
+      "docs/BUSINESS_SCENARIO_ROADMAP_20261225.md",
+      "assets/catalog/asset-ledger.csv",
+      "assets/catalog/business-asset-backlog.csv"
+    ],
+    "note": "Seed is not actual new store or validated result. Source record at exact commit/build for each subsequent actual run."
+  },
+  "sectors": [
+    {
+      "id": "cafe",
+      "fictionalName": "木漏れ日珈琲",
+      "envelopeMm": [
+        8000,
+        11000
+      ],
+      "seed": "cafe-espresso",
+      "seedCounts": {
+        "fixtures": 28,
+        "gaps": 4,
+        "routes": 2,
+        "zones": 4
+      },
+      "program": [
+        "入口→注文/会計→受取→客席→返却",
+        "スタッフの冷蔵/仕込み/抽出/洗浄",
+        "カウンターと座席の距離、カップ返却、客列とスタッフ交差"
+      ],
+      "priorityAssets": [
+        "espresso/grinder and verified surface host",
+        "sink/worktable width variants",
+        "refrigerator/checkout"
+      ],
+      "specialEvidence": [
+        "入口からカウンター目線",
+        "機器接写と支持FL",
+        "座席数は配置実数",
+        "注文待ち列は想定条件"
+      ]
+    },
+    {
+      "id": "ramen",
+      "fictionalName": "麦音らぁ麺",
+      "envelopeMm": [
+        7000,
+        11000
+      ],
+      "seed": "ramen-hr120bt-cold-access-trial",
+      "seedCounts": {
+        "fixtures": 22,
+        "gaps": 5,
+        "routes": 1,
+        "zones": 5
+      },
+      "program": [
+        "発券/注文→客席→提供→退店",
+        "仕込み→茹で/加熱→盛付→提供→洗浄",
+        "冷蔵庫扉開き、機器後方/側方、フード接続条件"
+      ],
+      "priorityAssets": [
+        "BL022 noodle machine exact SKU and published assumptions",
+        "fryer",
+        "HR-120BT closed footprint vs door-swing reference"
+      ],
+      "specialEvidence": [
+        "厨房作業線図",
+        "冷蔵扉参照空間と通路",
+        "BL022資料条件を実設置離隔と混同しない",
+        "能力/熱/消防/電源未確認"
+      ]
+    },
+    {
+      "id": "bakery",
+      "fictionalName": "麦の庭ベーカリー",
+      "envelopeMm": [
+        8000,
+        12000
+      ],
+      "seed": "bakery-equipment-line",
+      "seedCounts": {
+        "fixtures": 13,
+        "gaps": 8,
+        "routes": 3,
+        "zones": 4
+      },
+      "program": [
+        "搬入→保管→混合→発酵→焼成→冷却→陳列→会計",
+        "製造と販売の分離",
+        "天板/台車/作業台幅の組み合わせ"
+      ],
+      "priorityAssets": [
+        "mixer/oven/proofer",
+        "worktables width variants",
+        "display cabinet and separate stock/custom differences"
+      ],
+      "specialEvidence": [
+        "製造順序2Dと作業線",
+        "オーブン/ホイロ見え方",
+        "熱・排気・給排水/電源未確認",
+        "台車移動は想定"
+      ]
+    },
+    {
+      "id": "foodRetail",
+      "fictionalName": "みどり食品市場",
+      "envelopeMm": [
+        18000,
+        20000
+      ],
+      "seed": "mini-super-sar-es90fu-island-trial",
+      "seedCounts": {
+        "fixtures": 65,
+        "gaps": 9,
+        "routes": 5,
+        "zones": 8
+      },
+      "program": [
+        "入口→青果→常温→冷蔵/冷凍→会計→袋詰め",
+        "搬入/在庫補充と客動線の分離",
+        "島ケース・棚エンド・レジ列と通路"
+      ],
+      "priorityAssets": [
+        "gondola body/shelf exact variants",
+        "refrigerated vs freezer display distinct",
+        "checkout/bagging and receiving"
+      ],
+      "specialEvidence": [
+        "高密度全体と棚接写",
+        "冷蔵/冷凍カテゴリ別台帳",
+        "温度/電力/搬入設備未確認",
+        "客列/搬入想定図"
+      ]
+    },
+    {
+      "id": "apparelTenant",
+      "fictionalName": "紡ぎ衣料店（商業施設内）",
+      "envelopeMm": [
+        10000,
+        12000
+      ],
+      "seed": "apparel-cutaway-checkout",
+      "seedCounts": {
+        "fixtures": 17,
+        "gaps": 4,
+        "routes": 2,
+        "zones": 6
+      },
+      "program": [
+        "共用廊下→借区画入口→陳列→試着→会計",
+        "スタッフ収納と顧客動線",
+        "テナントファサード、サイン、開口、貸主境界/固定設備"
+      ],
+      "priorityAssets": [
+        "checkout counter stock vs height/gap adjustment",
+        "garment rails/display fixtures",
+        "fitting room"
+      ],
+      "specialEvidence": [
+        "既存seedはテナント認定なし、独立したtenantContext/借区画/共用廊下/前面edgeを明示",
+        "外側建物ファサードをテナント前面に置換しない",
+        "天井高/設備引渡点/貸主条件をunknownで保持",
+        "共用廊下からの正面3Dと立面出力"
+      ]
+    },
+    {
+      "id": "convenience",
+      "fictionalName": "まち角ストア",
+      "envelopeMm": [
+        12000,
+        10000
+      ],
+      "seed": "convenience-open-chilled-trial",
+      "seedCounts": {
+        "fixtures": 39,
+        "gaps": 4,
+        "routes": 4,
+        "zones": 5
+      },
+      "program": [
+        "入口→棚/冷設→会計→出口",
+        "補充/バックヤード/搬入の想定",
+        "レジ前列、壁面冷設、棚の間隔"
+      ],
+      "priorityAssets": [
+        "gondola body/shelf/front unit exact dimensions",
+        "open chilled and closed freezer distinct",
+        "POS/payment/stock"
+      ],
+      "specialEvidence": [
+        "入口/レジ視認",
+        "棚とケースの近接判読",
+        "補充経路と客列",
+        "冷設開口/サービス/必要容量未確認"
+      ]
+    }
+  ],
+  "weights": [
+    {
+      "id": "GEO",
+      "weight": 18,
+      "label": "2D/幾何と採寸",
+      "checks": [
+        {
+          "id": "G01",
+          "hard": "P0",
+          "criterion": "v4 source: level, project, fixture/zone/wall/opening/host IDs unique and valid; no unintended overlap/outside; explicit support or workflow reference separately classified",
+          "evidence": [
+            "S1",
+            "S2",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "id": "G02",
+          "hard": "P0",
+          "criterion": "public numeric W/D/H XY/FL/rotation edit at authored precision, UI measurement and exported identity match; unchanged JSON fields exact; Undo/Redo and save/reopen exact content except documented metadata",
+          "evidence": [
+            "S3",
+            "S5",
+            "S8"
+          ]
+        },
+        {
+          "id": "G03",
+          "hard": "P1",
+          "criterion": "actual Fit at desktop/mobile, labels/selection/dimensions readable, scale/units clear, no clipped critical geometry or wrong-level selection",
+          "evidence": [
+            "S2",
+            "S3",
+            "S9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FLOW",
+      "weight": 12,
+      "label": "業態機能・動線設計",
+      "checks": [
+        {
+          "id": "F01",
+          "hard": "P1",
+          "criterion": "stated synthetic customer/staff/receiving/queue/service workflows with measured route widths and witness IDs, clearance conflicts explicit, no inference of code compliance",
+          "evidence": [
+            "S0",
+            "S2",
+            "S3",
+            "S10"
+          ]
+        },
+        {
+          "id": "F02",
+          "hard": "P0",
+          "criterion": "unplaced/reservation/gap no actual fixture, quantity, price, occupancy or fulfilment; authored support and door-envelope distinctions",
+          "evidence": [
+            "S3",
+            "S4",
+            "S8"
+          ]
+        },
+        {
+          "id": "F03",
+          "hard": "P1",
+          "criterion": "sector-specific workflow test and explicit installation/cooling/power/load/hygiene or landlord condition unknown; alternative layout comparison",
+          "evidence": [
+            "S3",
+            "S4",
+            "S6",
+            "S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SKU",
+      "weight": 14,
+      "label": "実製品・寸法・出典",
+      "checks": [
+        {
+          "id": "P01",
+          "hard": "P0",
+          "criterion": "every placed SKU has stable asset/preset ID; official manufacturer source URL, model, edition/date, exact nominal vs occupied W/D/H and source confidence or explicit unknown; no model equivalence inferred",
+          "evidence": [
+            "S3",
+            "S4",
+            "S8"
+          ]
+        },
+        {
+          "id": "P02",
+          "hard": "P0",
+          "criterion": "stock vs customized/adjustment separate, signed ΔW/D/H in mm, material/host unknowns explicit, no fabricated official spec or silently scaled model",
+          "evidence": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "P03",
+          "hard": "P1",
+          "criterion": "ledger/backlog mapping; each unresolved asset has sector count, layout impact, source confidence, next modeling objective; correct native/proxy/ungenerated status",
+          "evidence": [
+            "S3",
+            "S7",
+            "S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DOC",
+      "weight": 16,
+      "label": "JIS参照図面・成果物",
+      "checks": [
+        {
+          "id": "D01",
+          "hard": "P0",
+          "criterion": "real downloads JSON, SVG A3, A3設計図PDF, building DXF R12 1unit=1m, fixtures/spec/zones CSV. Independent source ID/scope/count/geometry/scale/lineage and paper 420×297mm. Standard PDF raster is not all-vector; distinguish optional AOP2/AOP3/SHELL1 preview and machine drawing B0001 scope",
+          "evidence": [
+            "S5",
+            "S8"
+          ]
+        },
+        {
+          "id": "D02",
+          "hard": "P0",
+          "criterion": "GLB actual raw parse source IDs, transform/units/semantic node count, no visualization-only markers or duplicated nodes; PNG actual dimensions/status; no proxy/native mislabel",
+          "evidence": [
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "D03",
+          "hard": "P1",
+          "criterion": "A4 report/whole-building equipment schedule and one representative equipment SVG/PDF/DXF as available; tenant facade front/elevation scope for apparel. Actual paper and crop review, no overlapping/wrong labels. Report any missing 3D or prototype output distinctly; no formal JIS/施工 claim",
+          "evidence": [
+            "S8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BUDGET",
+      "weight": 10,
+      "label": "予算・仕様・計画書",
+      "checks": [
+        {
+          "id": "B01",
+          "hard": "P0",
+          "criterion": "qty×unit price and exact yen totals independently recalculated, actual estimate vs separate manufacturer reference vs unknown, tax/freight/install/custom costs distinctly stated",
+          "evidence": [
+            "S4",
+            "S8"
+          ]
+        },
+        {
+          "id": "B02",
+          "hard": "P1",
+          "criterion": "budget vs estimate, price coverage known/unknown counts, source/date, gaps and pending work separate; PDF report/CSV/UI counts agree within declared rounding",
+          "evidence": [
+            "S4",
+            "S8",
+            "S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RENDER",
+      "weight": 18,
+      "label": "3D実画面・空間表現",
+      "checks": [
+        {
+          "id": "V01",
+          "hard": "P0",
+          "criterion": "actual viewport ready, source geometry/placement/FL/scale and front orientation match JSON; no missing, duplicate, floating or intersecting assets due to render. Explicit actual requested/effective LOD, native/proxy/fallback counts and reasons",
+          "evidence": [
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "V02",
+          "hard": "P1",
+          "criterion": "actual Work overview and Presentation hero, eye-level route and asset close-up with fixed camera/light/viewport; critique silhouette/readability, material differentiation, contact/lighting, composition and operation visibility, no claiming native if fallback",
+          "evidence": [
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "id": "V03",
+          "hard": "P1",
+          "criterion": "close-up actual SKU source confidence and model bounds, Near/Mid/Far triangles/material/GLB byte budget where supported and actual renderer evidence distinct; no native GPU/performance claim on software environment",
+          "evidence": [
+            "S7",
+            "S8",
+            "S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UX",
+      "weight": 10,
+      "label": "設計・閲覧操作UI",
+      "checks": [
+        {
+          "id": "U01",
+          "hard": "P0",
+          "criterion": "public new/import→edit→save/reopen→undo, mode lock protection and cancel=no write, no freeze/error/data loss. Actual public route not programmatic mutation",
+          "evidence": [
+            "S1",
+            "S3",
+            "S5",
+            "S9"
+          ]
+        },
+        {
+          "id": "U02",
+          "hard": "P1",
+          "criterion": "1440 desktop and 390/320 narrow/mobile actual: critical controls reachable (44px touch target for new controls), no main horizontal overflow, visible selected dimension/next action, modal focus/Escape/keyboard, concise text disclosure retains warnings",
+          "evidence": [
+            "S3",
+            "S4",
+            "S9"
+          ]
+        },
+        {
+          "id": "U03",
+          "hard": "P1",
+          "criterion": "measure input response/export/quality state and environment, no hidden busy/fallback; report actual p50/p95/worst and compare existing AAA performance gates rather than inventing pass; 3D failure preserves 2D/save/export",
+          "evidence": [
+            "S6",
+            "S7",
+            "S9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVID",
+      "weight": 2,
+      "label": "独立証跡・再現性",
+      "checks": [
+        {
+          "id": "E01",
+          "hard": "P0",
+          "criterion": "exact commit/build/source/artifact SHA, actual browser/camera/environment and source revision captured; immutable raw files and Git manifest; prior HOLD retained; independent reviewer scores latest evidence only",
+          "evidence": [
+            "S0",
+            "S10"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidenceStages": [
+    {
+      "id": "S0",
+      "name": "Brief/plan",
+      "actual": false,
+      "files": [
+        "brief.json",
+        "seed-reference.json",
+        "program-flow.json"
+      ],
+      "minimum": "fictional name, assumptions, envelope/level/ceiling, target workflows, budget cap and uncertainty register, exact selected baseline Git/source; no source seed counted as new design."
+    },
+    {
+      "id": "S1",
+      "name": "Public project creation",
+      "actual": true,
+      "files": [
+        "01-project-create.png",
+        "01-created-source.json"
+      ],
+      "minimum": "actual new project or public import into independent fictional copy; preserve existing source; choose workflow based on test; no hidden injection; record what was authored vs inherited."
+    },
+    {
+      "id": "S2",
+      "name": "Plan/geometry",
+      "actual": true,
+      "files": [
+        "02-shell-walls-zones.png",
+        "02-plan-source.json",
+        "02-geometry-check.json"
+      ],
+      "minimum": "shell/lease boundaries, walls/openings, zones, one dimension measurement with witness IDs, route diagram synthetic; active level and scale."
+    },
+    {
+      "id": "S3",
+      "name": "Placement and edits",
+      "actual": true,
+      "files": [
+        "03-design-overview.png",
+        "03-selected-dimensions.png",
+        "03-before-edit.json",
+        "03-after-edit.json",
+        "03-undo.json",
+        "03-redo.json",
+        "03-asset-provenance.csv",
+        "03-route-audit.json"
+      ],
+      "minimum": "public numeric edit, one placement/rotation and representative support/host, explicit stock/custom diff, gap ledger, source/route/geometry check; keep negative cancellation and lock check."
+    },
+    {
+      "id": "S4",
+      "name": "Budget/source",
+      "actual": true,
+      "files": [
+        "04-budget.png",
+        "04-source-reference.png",
+        "04-budget-reconciliation.json"
+      ],
+      "minimum": "budget input/estimate/reference numbers, manufacturer price basis, unknowns, quantity and cost formulas; no claim purchase quote."
+    },
+    {
+      "id": "S5",
+      "name": "Persistence",
+      "actual": true,
+      "files": [
+        "05-saved.json",
+        "05-reopened.json",
+        "05-reopen.png",
+        "05-roundtrip.json"
+      ],
+      "minimum": "UI download/read back actual project, source normalized documented timestamps only; compare IDs, levels, geometry, price, support/unknowns."
+    },
+    {
+      "id": "S6",
+      "name": "Work 3D",
+      "actual": true,
+      "files": [
+        "06-work-overview.png",
+        "06-work-render-state.json"
+      ],
+      "minimum": "actual viewport with Work/edit mode, requested/effective LOD, native vs proxy and fallback badge, raw environment and readiness; not staged Blender marketing image."
+    },
+    {
+      "id": "S7",
+      "name": "Presentation 3D",
+      "actual": true,
+      "files": [
+        "07-hero.png",
+        "07-eye-level.png",
+        "07-asset-closeup.png",
+        "07-3d-export.png",
+        "07-render-state.json",
+        "07-camera.json"
+      ],
+      "minimum": "same authored source, fixed camera, lighting, angle and viewport. Actual Presentation viewing+readout. Add tenant facade street/corridor view; separate artist render and app capture labels if both."
+    },
+    {
+      "id": "S8",
+      "name": "Actual document downloads",
+      "actual": true,
+      "files": [
+        "08-source.json",
+        "08-plan.svg",
+        "08-plan-a3.pdf",
+        "08-plan-a3-full.png",
+        "08-plan-a3-detail.png",
+        "08-floor.dxf",
+        "08-fixtures.csv",
+        "08-spec.csv",
+        "08-zones.csv",
+        "08-model.glb",
+        "08-report.pdf",
+        "08-artifact-audit.json"
+      ],
+      "minimum": "public exports exact same source and active/whole scope; actual bytes, hash, independent PDF/GLB/DXF/CSV/XML parse; when option unavailable HOLD and record why, never invent."
+    },
+    {
+      "id": "S9",
+      "name": "Responsive/UX",
+      "actual": true,
+      "files": [
+        "09-1440.png",
+        "09-390.png",
+        "09-320.png",
+        "09-keyboard-focus.png",
+        "09-ux-receipt.json"
+      ],
+      "minimum": "actual desktop and mobile responsive public workflows, no source edit on view/cancel, no control clipping, focus/Escape, loading/fallback/undo checks. Browser emulation not native device."
+    },
+    {
+      "id": "S10",
+      "name": "Independent review/iteration",
+      "actual": false,
+      "files": [
+        "10-scorecard.json",
+        "10-findings.json",
+        "10-next-iteration.json",
+        "manifest.json"
+      ],
+      "minimum": "independent reviewer latest actual images and raw receipts, severity and ownership, fixed prior/current proof, per issue next acceptance, Git backup; no app changes merely to score."
+    }
+  ],
+  "scoreRules": {
+    "scale": [
+      {
+        "value": 0,
+        "label": "critical fail"
+      },
+      {
+        "value": 1,
+        "label": "major gap"
+      },
+      {
+        "value": 2,
+        "label": "partial/prototype"
+      },
+      {
+        "value": 3,
+        "label": "functional reference"
+      },
+      {
+        "value": 4,
+        "label": "professional, complete representative evidence"
+      },
+      {
+        "value": 5,
+        "label": "excellent, strict representative evidence plus independently compared polish"
+      }
+    ],
+    "axisEvidence": "Each required check PASS/HOLD/FAIL/NA with evidence IDs and reviewer. NA only justified and not hiding unresolved applicable work. Missing current actual evidence => axis score null/HOLD, not inferred via code or old images.",
+    "formula": "overall=sum(weight*axisScore/5) only when every required axis has numeric score and mandatory evidence; otherwise overall=null, evidenceCoverage=sum(weights of scored axes)/100. Never average open P0/P1 away.",
+    "review": "Independent visual critic scores 5 render subaxes (shape/readability, material, lighting/contact, composition, source/LOD truth) 0–5 and 3 UI subaxes (task flow, readability, access); conservative lower reviewer score if disagreement unresolved. Functional checks are objective; no screenshot-only PASS.",
+    "release": "AAA goal >=90/100, all functional axes>=4, key render visual subaxes>=4.25/5 (existing 8.5/10 visual target), evidence coverage100%, zero open P0/P1 in audited scope, raw checks PASS. Narrow reversible candidate can progress with all its target gates PASS and documented separate backlog; ~80% design-confidence is not measured proof or compliance."
+  },
+  "severity": {
+    "P0": "data loss, source/ID/unit/price/compliance deception, crash/blocked main action, wrong geometry/export scope, missing/duplicated actual asset, silent fallback or hidden required unknown, major unreadable output",
+    "P1": "workflow or route concern, source dossier/unknown clarity, model/render readable quality failure, mobile reachability or performance failure, noncritical document readability/feature deficit",
+    "P2": "visual/detail/professional polish or minor efficiency; no hidden safety/functional concern",
+    "HOLD": "evidence incomplete, unavailable or failed strict oracle; preserve raw and reason, no PASS. Distinguish expected negative rejection from actual positive HOLD."
+  },
+  "priorityLoop": {
+    "order": "1 P0 fix or fail-closed -> 2 P1 with highest user workflow impact -> 3 P2 polish. Keep parallel lanes by non-overlapping files; one actual heavy slot to avoid interference; exact branch pin before/after. Reproduce issue via public entry, freeze A0, one change B, A1 repeat where relevant, independent reviewer, targeted + full regression on adoption, new raw captures and Git manifest.",
+    "assetRank": "Within same severity, rank descending (unique sector coverage 0–6, layout/dimension impact 0–3, sourceConfidence 0–3, design/operation impact 0–3); if source confidence<2 separate research task before modeling. Existing real asset backlog ID preferred; multiple SKUs separate; gaps remain unfulfilled.",
+    "issueRecord": [
+      "id",
+      "sector",
+      "sceneId",
+      "severity",
+      "checkId",
+      "observed",
+      "expected",
+      "sourceId",
+      "evidencePaths",
+      "reproSteps",
+      "owner",
+      "nextAction",
+      "acceptanceGate",
+      "status",
+      "candidateCommit",
+      "resolvedEvidence"
+    ],
+    "cadence": "15min report actual fresh screenshots/outputs and verified progress, next action and explicit BLOCK/HOLD, no synthetic image presented as app capture; if no new image, accurately state no new actual capture and retain prior labeled reference. Regular scoped Git saves of source and raw manifests; no main/deployment implicit."
+  },
+  "scorecardTemplate": {
+    "sceneId": "",
+    "fictionalName": "",
+    "sector": "",
+    "briefId": "",
+    "candidateCommit": "",
+    "buildSha": "",
+    "sourceJsonSha": "",
+    "activeLevelId": "",
+    "reviewer": "",
+    "environment": {
+      "browser": "",
+      "viewport": "",
+      "gpu": "",
+      "softwareRenderer": null,
+      "deviceEmulation": null
+    },
+    "axes": [
+      {
+        "id": "GEO",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "G01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "G02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "G03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "FLOW",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "F01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "F02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "F03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "SKU",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "P01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "P02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "P03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "DOC",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "D01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "D02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "D03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "BUDGET",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "B01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "B02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "RENDER",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "V01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "V02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "V03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "UX",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "U01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "U02",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          },
+          {
+            "id": "U03",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "EVID",
+        "score": null,
+        "status": "HOLD_NOT_EXECUTED",
+        "checkReceipts": [
+          {
+            "id": "E01",
+            "status": "NOT_RUN",
+            "evidence": [],
+            "observed": null,
+            "reason": "actual evidence pending"
+          }
+        ],
+        "evidence": []
+      }
+    ],
+    "overall": null,
+    "evidenceCoverage": 0,
+    "p0Open": null,
+    "p1Open": null,
+    "p2Open": null,
+    "unknowns": [],
+    "nativeProxyCounts": {
+      "native": null,
+      "proxy": null,
+      "unknown": null
+    },
+    "documents": {
+      "expected": [],
+      "actual": [],
+      "missing": []
+    },
+    "decision": "HOLD_NOT_EXECUTED"
+  },
+  "visualCriticSubaxes": [
+    {
+      "id": "silhouette",
+      "criterion": "eye-level and close-up proportions, equipment shape/function cues, actual source identity, near/mid/far consistency; no unmarked placeholders"
+    },
+    {
+      "id": "materials",
+      "criterion": "wood/metal/glass/fabric/food-retail finishes visibly differentiated by roughness/color/normal at original resolution, no generic uniform finish or false photo equivalence"
+    },
+    {
+      "id": "lightingContact",
+      "criterion": "no clipped white/black, credible ceiling/wall/floor light variation, individual furniture feet contact, elevation shadows, no floating/penetration"
+    },
+    {
+      "id": "composition",
+      "criterion": "fixed eye-height/FOV/camera, hero framing without cropped critical area, clear circulation, readable facade/customer/staff sightline, no wide-angle distortion hiding issue"
+    },
+    {
+      "id": "sourceTruth",
+      "criterion": "actual renderer state, requested/effective LOD and native/proxy/unknown labels match scene; separate Blender source model comparison and app render; no hardware or legal claim beyond receipts"
+    }
+  ]
+}

@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": "floorplan-fictional-store-scorecards/v1",
+  "rubricBlob": "d27b26042c09f3a0164d45916829a936a48de459",
+  "status": "ALL_SIX_NOT_EXECUTED",
+  "seedSnapshot": {
+    "localSourceFiles": 1163,
+    "localDistIndexSha": "5453847ca9eaddec4d1bf05d3a5700bae6b7049048a3308acb192d7b66795bdc",
+    "assetLedgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "note": "Pin actual current source commit/build again at run time. Existing seed source metadata only; no actual fictional output yet."
+  },
+  "suggestedStart": [
+    "cafe",
+    "apparelTenant",
+    "ramen",
+    "bakery",
+    "convenience",
+    "foodRetail"
+  ],
+  "scenes": [
+    {
+      "sceneId": "fictional-cafe-v1",
+      "fictionalName": "木漏れ日珈琲",
+      "sector": "cafe",
+      "seed": {
+        "id": "cafe-espresso",
+        "path": "assets/samples/cafe-espresso-extension.json",
+        "sha256": "972ac346ab3e784bdab7feac6cfbbe5d5d9d092fc168961fd5927c36d7519f47",
+        "counts": {
+          "fixtures": 28,
+          "gaps": 4,
+          "routes": 2,
+          "zones": 4
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          8000,
+          11000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "入口→注文/会計→受取→客席→返却",
+          "スタッフの冷蔵/仕込み/抽出/洗浄",
+          "カウンターと座席の距離、カップ返却、客列とスタッフ交差"
+        ],
+        "unknowns": [
+          "入口からカウンター目線",
+          "機器接写と支持FL",
+          "座席数は配置実数",
+          "注文待ち列は想定条件"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "espresso/grinder and verified surface host",
+        "sink/worktable width variants",
+        "refrigerator/checkout"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    },
+    {
+      "sceneId": "fictional-ramen-v1",
+      "fictionalName": "麦音らぁ麺",
+      "sector": "ramen",
+      "seed": {
+        "id": "ramen-hr120bt-cold-access-trial",
+        "path": "assets/samples/ramen-hr120bt-cold-access-trial.json",
+        "sha256": "50babc7971c3399dac3c78ce9c612c45aea0a0bdb519187e8614d96c832ab552",
+        "counts": {
+          "fixtures": 22,
+          "gaps": 5,
+          "routes": 1,
+          "zones": 5
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          7000,
+          11000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "発券/注文→客席→提供→退店",
+          "仕込み→茹で/加熱→盛付→提供→洗浄",
+          "冷蔵庫扉開き、機器後方/側方、フード接続条件"
+        ],
+        "unknowns": [
+          "厨房作業線図",
+          "冷蔵扉参照空間と通路",
+          "BL022資料条件を実設置離隔と混同しない",
+          "能力/熱/消防/電源未確認"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "BL022 noodle machine exact SKU and published assumptions",
+        "fryer",
+        "HR-120BT closed footprint vs door-swing reference"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    },
+    {
+      "sceneId": "fictional-bakery-v1",
+      "fictionalName": "麦の庭ベーカリー",
+      "sector": "bakery",
+      "seed": {
+        "id": "bakery-equipment-line",
+        "path": "assets/samples/bakery-equipment-line.json",
+        "sha256": "975d1f3fc5a4d40fdf2a069175104327ec464bc45a27fb249c7503a102716ad4",
+        "counts": {
+          "fixtures": 13,
+          "gaps": 8,
+          "routes": 3,
+          "zones": 4
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          8000,
+          12000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "搬入→保管→混合→発酵→焼成→冷却→陳列→会計",
+          "製造と販売の分離",
+          "天板/台車/作業台幅の組み合わせ"
+        ],
+        "unknowns": [
+          "製造順序2Dと作業線",
+          "オーブン/ホイロ見え方",
+          "熱・排気・給排水/電源未確認",
+          "台車移動は想定"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "mixer/oven/proofer",
+        "worktables width variants",
+        "display cabinet and separate stock/custom differences"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    },
+    {
+      "sceneId": "fictional-foodRetail-v1",
+      "fictionalName": "みどり食品市場",
+      "sector": "foodRetail",
+      "seed": {
+        "id": "mini-super-sar-es90fu-island-trial",
+        "path": "assets/samples/mini-super-sar-es90fu-island-trial.json",
+        "sha256": "5c26d257661924e07dbd88eaf610b5b7fe0ced8e9c84ced62388946ee993f64a",
+        "counts": {
+          "fixtures": 65,
+          "gaps": 9,
+          "routes": 5,
+          "zones": 8
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          18000,
+          20000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "入口→青果→常温→冷蔵/冷凍→会計→袋詰め",
+          "搬入/在庫補充と客動線の分離",
+          "島ケース・棚エンド・レジ列と通路"
+        ],
+        "unknowns": [
+          "高密度全体と棚接写",
+          "冷蔵/冷凍カテゴリ別台帳",
+          "温度/電力/搬入設備未確認",
+          "客列/搬入想定図"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "gondola body/shelf exact variants",
+        "refrigerated vs freezer display distinct",
+        "checkout/bagging and receiving"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    },
+    {
+      "sceneId": "fictional-apparelTenant-v1",
+      "fictionalName": "紡ぎ衣料店（商業施設内）",
+      "sector": "apparelTenant",
+      "seed": {
+        "id": "apparel-cutaway-checkout",
+        "path": "assets/samples/apparel-cutaway-checkout.json",
+        "sha256": "e48025c6805d1660712685e26a1334e0f66bf512faa904890c2f9098999c1d16",
+        "counts": {
+          "fixtures": 17,
+          "gaps": 4,
+          "routes": 2,
+          "zones": 6
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          10000,
+          12000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "共用廊下→借区画入口→陳列→試着→会計",
+          "スタッフ収納と顧客動線",
+          "テナントファサード、サイン、開口、貸主境界/固定設備"
+        ],
+        "unknowns": [
+          "既存seedはテナント認定なし、独立したtenantContext/借区画/共用廊下/前面edgeを明示",
+          "外側建物ファサードをテナント前面に置換しない",
+          "天井高/設備引渡点/貸主条件をunknownで保持",
+          "共用廊下からの正面3Dと立面出力"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "checkout counter stock vs height/gap adjustment",
+        "garment rails/display fixtures",
+        "fitting room"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    },
+    {
+      "sceneId": "fictional-convenience-v1",
+      "fictionalName": "まち角ストア",
+      "sector": "convenience",
+      "seed": {
+        "id": "convenience-open-chilled-trial",
+        "path": "assets/samples/convenience-open-chilled-trial.json",
+        "sha256": "e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a",
+        "counts": {
+          "fixtures": 39,
+          "gaps": 4,
+          "routes": 4,
+          "zones": 5
+        },
+        "usage": "reference only, explicit actual design process required"
+      },
+      "brief": {
+        "envelopeMm": [
+          12000,
+          10000
+        ],
+        "ceilingHeightMm": null,
+        "budgetCapYen": null,
+        "program": [
+          "入口→棚/冷設→会計→出口",
+          "補充/バックヤード/搬入の想定",
+          "レジ前列、壁面冷設、棚の間隔"
+        ],
+        "unknowns": [
+          "入口/レジ視認",
+          "棚とケースの近接判読",
+          "補充経路と客列",
+          "冷設開口/サービス/必要容量未確認"
+        ],
+        "decisionRequired": "Author fictional brief/budget/ceiling and assumptions before placement; existing seed is not the result"
+      },
+      "candidateCommit": null,
+      "buildSha": null,
+      "sourceJsonSha": null,
+      "activeLevelId": null,
+      "reviewer": null,
+      "environment": {
+        "browser": null,
+        "viewport": null,
+        "gpu": null,
+        "softwareRenderer": null,
+        "deviceEmulation": null
+      },
+      "stages": [
+        {
+          "id": "S0",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S1",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S2",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S3",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S4",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S5",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S6",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S7",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S8",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S9",
+          "status": "NOT_RUN",
+          "paths": []
+        },
+        {
+          "id": "S10",
+          "status": "NOT_RUN",
+          "paths": []
+        }
+      ],
+      "axes": [
+        {
+          "id": "GEO",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "G01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "G03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "FLOW",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "F01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "F03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "SKU",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "P01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "P03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "DOC",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "D01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "D03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "BUDGET",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "B01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "B02",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "RENDER",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "V01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "V03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "UX",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "U01",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U02",
+              "status": "NOT_RUN",
+              "evidence": []
+            },
+            {
+              "id": "U03",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "EVID",
+          "score": null,
+          "status": "HOLD_NOT_EXECUTED",
+          "checks": [
+            {
+              "id": "E01",
+              "status": "NOT_RUN",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "overall": null,
+      "evidenceCoverage": 0,
+      "p0Open": null,
+      "p1Open": null,
+      "p2Open": null,
+      "knownUnknowns": [],
+      "nativeProxyCounts": {
+        "native": null,
+        "proxy": null,
+        "unknown": null
+      },
+      "documents": {
+        "expected": [
+          "08-source.json",
+          "08-plan.svg",
+          "08-plan-a3.pdf",
+          "08-plan-a3-full.png",
+          "08-plan-a3-detail.png",
+          "08-floor.dxf",
+          "08-fixtures.csv",
+          "08-spec.csv",
+          "08-zones.csv",
+          "08-model.glb",
+          "08-report.pdf",
+          "08-artifact-audit.json"
+        ],
+        "actual": [],
+        "missing": []
+      },
+      "issues": [],
+      "nextAssets": [
+        "gondola body/shelf/front unit exact dimensions",
+        "open chilled and closed freezer distinct",
+        "POS/payment/stock"
+      ],
+      "decision": "HOLD_NOT_EXECUTED"
+    }
+  ]
+}

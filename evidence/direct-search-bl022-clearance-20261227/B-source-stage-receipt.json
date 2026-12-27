@@ -1,0 +1,65 @@
+{
+  "scope": "Current BL022 clearance exact private B source-only stage, no build/actual. Prior V3 original HOLD remains; controlled baseline3 exact permits independent scoped testing only.",
+  "baseCommit": "f8670119f6a3668be695e69186d0dd5fc892ed2f",
+  "baseTree": "2fcf57084b06a937f6091515d51ab3c0b7821d75",
+  "baseSourceCount": 1163,
+  "baseSourceDigest": "b2e0c386c0e58869438dec10c1e69314abec7b4dc452214a27aa7ab7d1a7b545",
+  "baseIndex": "5453847ca9eaddec4d1bf05d3a5700bae6b7049048a3308acb192d7b66795bdc",
+  "baseDistDigest": "2274a17b86bd84995ec20aa0a709fc6b3aac04bc196dc0f271d2a2bd3fa2ca55",
+  "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+  "candidateStage": "/workspace/scratch/ccdb7c42ce26/catalog-direct-search-bl022-clearance-adopted1164",
+  "candidateSourceCount": 1164,
+  "candidateSourceDigest": "3dac10c6b4797300e36cb8ad9d62314ee886946bab94452af455b6ed5011d3ec",
+  "exactDelta": {
+    "src/components/Inspector.tsx": {
+      "before": "ea54122493f8dcb6441cd8ba29ab2bb23f3e356e6a4813ed1cbda139515e5fff",
+      "after": "8205537545184f68995bd4306e37282db4bcc048eb31d5367f5e011e44ac3ebc"
+    },
+    "src/components/Inspector.test.tsx": {
+      "before": "7b9675c0a2b8450d499ec8952c30902ecba1c4a8e8b8b39e79bad0289c146a7a",
+      "after": "959b7c7862be85fb9fa5cb74f55e37083014cc642d82a885eeeb0846663bf70a"
+    },
+    "src/components/CatalogDirectSearch.css": {
+      "before": null,
+      "after": "b8447cb5831e59826a329b5772eb8b598f2d3209c8e66b3e352e73460180b6f5"
+    }
+  },
+  "postGit": {
+    "Inspector.tsx": "e203e2aebfaf355219f56e2ccb35c7dcc94c4077",
+    "Inspector.test.tsx": "94fdefaad49c6b3307cd0441c21c151e48f8786e",
+    "CatalogDirectSearch.css": "8c09913e6380a066bec6f302daafbfbde741ed5f"
+  },
+  "noDist": true,
+  "rootUnchanged": true,
+  "latestBL022DeltaPreserved": {
+    "src/components/NoodleCombustibleReferencePanel.test.tsx": {
+      "before": null,
+      "after": "3c390376d0214f6d8efa975413e9e5b9fe25bb808224f9cf69e3f5f8b9800b1e"
+    },
+    "src/components/NoodleCombustibleReferencePanel.tsx": {
+      "before": null,
+      "after": "94c003d2256e89a258bbcd71ea86b56e00733ea9644698dccc150a6cb1915f7d"
+    },
+    "src/components/NoodlePlanningComparisonPanel.tsx": {
+      "before": "efa0d603c370264f18b2021d1ccc4e06c9ddbb54c3b1d6806bf11096adf3f7db",
+      "after": "d92581f0f33c1ba6d9a13f5f4912a4b12923131f185964755a47988265989195"
+    },
+    "src/lib/noodleCombustibleReference.ts": {
+      "before": null,
+      "after": "321e2ed1db89e28e0f29cada3fb25ae3e56f472e9e65b0ad4c9e7b358a756115"
+    }
+  },
+  "referenceInodeParity": {
+    "docs": 221,
+    "evidence": 4999,
+    "assets": 289,
+    "public": 6,
+    "scripts": 23,
+    "artifacts": 124,
+    "benchmarks": 1
+  },
+  "priorTenantControlledA0Archive": "e706c7f40b960c8a64deff98798f3d69926ad8cd",
+  "currentControlledA0ReportSHA256": "0e4d2b34f66c98cd3dca98e97f4224a1c9bf9e2686821ea5b5c0b878af2080cb",
+  "originalV3HoldArchive": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+  "freshBBuild": "PENDING separate root grant"
+}

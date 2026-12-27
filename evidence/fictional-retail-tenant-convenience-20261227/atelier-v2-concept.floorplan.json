@@ -1,0 +1,1179 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 224940,
+      "id": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "mimeType": "model/gltf-binary",
+      "name": "63Y6AM ZA75（組込・実寸独自モデル）",
+      "storageKey": "builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 76888,
+      "id": "builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "mimeType": "model/gltf-binary",
+      "name": "KALLAX白縦置き（組込・壁固定必須）",
+      "storageKey": "builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 245208,
+      "id": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "mimeType": "model/gltf-binary",
+      "name": "61-427-34-1（組込・詳細床質感）",
+      "storageKey": "builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 121396,
+      "id": "builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "mimeType": "model/gltf-binary",
+      "name": "61-139-7-1（組込・双方向鏡）",
+      "storageKey": "builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 138252,
+      "id": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "mimeType": "model/gltf-binary",
+      "name": "61-818-91-2（組込・最低高固定）",
+      "storageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 299048,
+      "id": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "mimeType": "model/gltf-binary",
+      "name": "61-830-39-2（組込・黒・ガラス棚4枚・閉扉）",
+      "storageKey": "builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 104400,
+      "id": "builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "mimeType": "model/gltf-binary",
+      "name": "CM-691（組込・展開消灯）",
+      "storageKey": "builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 85952,
+      "id": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "mimeType": "model/gltf-binary",
+      "name": "61-830-18-1（組込・白小天板付H1100静止参考）",
+      "storageKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "depth": 0.45,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fx-atelier-stock",
+      "manufacturer": "オカムラ",
+      "model": "63Y6AM ZA75",
+      "name": "63型軽量棚 6段（ネオホワイト）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.2
+    },
+    {
+      "assetModelId": "builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "depth": 0.39,
+      "frontClearance": 0.9,
+      "height": 1.465,
+      "id": "type-fx-atelier-kallax",
+      "manufacturer": "IKEA",
+      "model": "KALLAX 203.518.84",
+      "name": "KALLAX 203.518.84 白（縦置き8区画・壁固定必須）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.765
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "depth": 0.9,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fx-atelier-fitting1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.87
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "depth": 0.9,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fx-atelier-fitting2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.87
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "depth": 0.355,
+      "frontClearance": 0.9,
+      "height": 0.4,
+      "id": "type-fx-atelier-mirror",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-139-7-1",
+      "name": "61-139-7-1 靴売場用ミラー付きスツール（黒座面）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.76
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fx-atelier-left1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fx-atelier-left2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fx-atelier-left3",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fx-atelier-right1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fx-atelier-right2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "depth": 0.419,
+      "frontClearance": 0.9,
+      "height": 1.8,
+      "id": "type-fx-atelier-windowdisplay",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-39-2",
+      "name": "61-830-39-2 ラテラルショーケース（黒・ガラス棚4枚・閉扉）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.954
+    },
+    {
+      "assetModelId": "builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "depth": 0.38,
+      "frontClearance": 0.9,
+      "height": 0.887,
+      "id": "type-fx-atelier-sign",
+      "manufacturer": "FIRST / Comabo",
+      "model": "CM-691",
+      "name": "CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.33
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "depth": 0.6,
+      "frontClearance": 0.9,
+      "height": 1.1,
+      "id": "type-fx-atelier-checkout",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.2
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "okamura-63y6am-za75",
+      "color": "#d6d8d2",
+      "depth": 0.45,
+      "fixtureTypeId": "type-fx-atelier-stock",
+      "height": 2.1,
+      "id": "fx-atelier-stock",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "オカムラ",
+      "model": "63Y6AM ZA75",
+      "name": "63型軽量棚 6段（ネオホワイト）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shelf-open",
+      "sourceUrl": "https://product.okamura.co.jp/ext/DispProductDetail.do?PID=63Y6AMZA75&volumeName=00001",
+      "width": 1.2,
+      "x": 0.25,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "ikea-kallax-20351884-white-upright",
+      "color": "#ecece7",
+      "depth": 0.39,
+      "fixtureTypeId": "type-fx-atelier-kallax",
+      "height": 1.465,
+      "id": "fx-atelier-kallax",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "IKEA",
+      "model": "KALLAX 203.518.84",
+      "name": "KALLAX 203.518.84 白（縦置き8区画・壁固定必須）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shelf-cube-eight-open-upright",
+      "sourceUrl": "https://www.ikea.com/jp/ja/p/kallax-shelving-unit-white-20351884/",
+      "width": 0.765,
+      "x": 1.72,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "storeexpress-61-427-34-1-white-curtainless",
+      "color": "#e3e1df",
+      "depth": 0.9,
+      "fixtureTypeId": "type-fx-atelier-fitting1",
+      "height": 2.1,
+      "id": "fx-atelier-fitting1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "fitting-room-curtainless-open-top",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "width": 0.87,
+      "x": 6.15,
+      "y": 0.3
+    },
+    {
+      "assetPresetId": "storeexpress-61-427-34-1-white-curtainless",
+      "color": "#e3e1df",
+      "depth": 0.9,
+      "fixtureTypeId": "type-fx-atelier-fitting2",
+      "height": 2.1,
+      "id": "fx-atelier-fitting2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "fitting-room-curtainless-open-top",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "width": 0.87,
+      "x": 7.22,
+      "y": 0.3
+    },
+    {
+      "assetPresetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "color": "#252629",
+      "depth": 0.355,
+      "fixtureTypeId": "type-fx-atelier-mirror",
+      "height": 0.4,
+      "id": "fx-atelier-mirror",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-139-7-1",
+      "name": "61-139-7-1 靴売場用ミラー付きスツール（黒座面）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shoe-mirror-stool-dual-ended",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-139-7-1/",
+      "width": 0.76,
+      "x": 7.6,
+      "y": 2.24
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fx-atelier-left1",
+      "height": 1.16,
+      "id": "fx-atelier-left1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.0,
+      "y": 3.75
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fx-atelier-left2",
+      "height": 1.16,
+      "id": "fx-atelier-left2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.0,
+      "y": 5.9
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fx-atelier-left3",
+      "height": 1.16,
+      "id": "fx-atelier-left3",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.0,
+      "y": 7.9
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fx-atelier-right1",
+      "height": 1.16,
+      "id": "fx-atelier-right1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 6.15,
+      "y": 3.75
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fx-atelier-right2",
+      "height": 1.16,
+      "id": "fx-atelier-right2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 6.15,
+      "y": 5.9
+    },
+    {
+      "assetPresetId": "storeexpress-lateral-showcase-90-180",
+      "color": "#24282b",
+      "depth": 0.419,
+      "fixtureTypeId": "type-fx-atelier-windowdisplay",
+      "height": 1.8,
+      "id": "fx-atelier-windowdisplay",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-39-2",
+      "name": "61-830-39-2 ラテラルショーケース（黒・ガラス棚4枚・閉扉）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "lateral-glass-showcase-closed",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-39-2/",
+      "width": 0.954,
+      "x": 0.35,
+      "y": 9.35
+    },
+    {
+      "assetPresetId": "first-comabo-cm691-yellow-open",
+      "color": "#dca921",
+      "depth": 0.38,
+      "fixtureTypeId": "type-fx-atelier-sign",
+      "height": 0.887,
+      "id": "fx-atelier-sign",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "FIRST / Comabo",
+      "model": "CM-691",
+      "name": "CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "signage-digital-a-frame-open",
+      "sourceUrl": "https://www.comabo.jp/pdf/t_sp_202011.pdf",
+      "width": 0.33,
+      "x": 1.8,
+      "y": 9.7
+    },
+    {
+      "assetPresetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "color": "#e6e4df",
+      "depth": 0.6,
+      "fixtureTypeId": "type-fx-atelier-checkout",
+      "height": 1.1,
+      "id": "fx-atelier-checkout",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 180,
+      "shapeKey": "checkout-smalltop-open-reference",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+      "width": 1.2,
+      "x": 6.35,
+      "y": 8.65
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 4.2,
+      "height": 2.8,
+      "id": "level_ground",
+      "locked": false,
+      "name": "2F（架空）"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [
+    {
+      "handing": "left",
+      "height": 2.1,
+      "hostWallId": "wall-atelier-stock-front",
+      "id": "opening-atelier-stock",
+      "kind": "door",
+      "leafCount": 1,
+      "locked": false,
+      "name": "スタッフ在庫口",
+      "offset": 1.65,
+      "operation": "sliding",
+      "sillHeight": 0,
+      "width": 1.1
+    },
+    {
+      "handing": "left",
+      "height": 2.25,
+      "hostWallId": "wall-atelier-front",
+      "id": "opening-atelier-entry",
+      "kind": "passage",
+      "leafCount": 1,
+      "locked": false,
+      "name": "計画正面入口",
+      "offset": 4.2,
+      "operation": "none",
+      "sillHeight": 0,
+      "width": 2.4
+    },
+    {
+      "handing": "left",
+      "height": 2.05,
+      "hostWallId": "wall-atelier-front",
+      "id": "opening-atelier-left-glass",
+      "kind": "window",
+      "leafCount": 1,
+      "locked": false,
+      "name": "左ショーウインドウ",
+      "offset": 1.5,
+      "operation": "fixed",
+      "sillHeight": 0.2,
+      "width": 2.4
+    },
+    {
+      "handing": "left",
+      "height": 2.05,
+      "hostWallId": "wall-atelier-front",
+      "id": "opening-atelier-right-glass",
+      "kind": "window",
+      "leafCount": 1,
+      "locked": false,
+      "name": "右ショーウインドウ",
+      "offset": 6.9,
+      "operation": "fixed",
+      "sillHeight": 0.2,
+      "width": 2.4
+    }
+  ],
+  "project": {
+    "aisleWidth": 1.3,
+    "budgetYen": 9500000,
+    "ceilingHeight": 2.8,
+    "depth": 10.8,
+    "expectedCustomers": 180,
+    "facade": {
+      "accentColor": "#a48c67",
+      "awningProjection": 0.9,
+      "frameColor": "#303932",
+      "glassTint": "#9fc8c8",
+      "glassType": "clear-low-e",
+      "materialPreset": "warm-stone",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#eee9df",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.62,
+      "signIllumination": "halo",
+      "signLetterHeight": 0.42,
+      "signText": "ATELIER 8.4",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.68
+    },
+    "floorElevation": 0,
+    "floorFinish": "oak",
+    "footprint": {
+      "base": {
+        "id": "shell-atelier",
+        "regions": [
+          {
+            "holes": [],
+            "id": "region-atelier",
+            "outer": {
+              "id": "ring-atelier",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 8.4,
+                  "y": 0
+                },
+                {
+                  "x": 8.4,
+                  "y": 10.8
+                },
+                {
+                  "x": 0,
+                  "y": 10.8
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 8.4,
+    "id": "fiction-atelier",
+    "name": "ATELIER 8.4 ／ 駅ビル2F・架空アパレル",
+    "notes": "架空の駅ビル2階セレクトショップ。90.72m²の賃貸仮区画。共用通路/貸主資料は仮定、実施設・法令・契約・施工・貸主承認・荷重未確認。商品陳列、試着、会計、スタッフ在庫動線を比較する。費用予算は設計仮定。 正面辺の共用側区分は架空の設計シナリオ選択のみ。実所有・貸主工事権利・承認の証明ではない。",
+    "staffCount": 3,
+    "storeType": "apparel",
+    "tenantContext": {
+      "commonAreas": [
+        {
+          "evidence": {
+            "documentRef": "FIC-A-02",
+            "label": "架空共用資料",
+            "state": "reference"
+          },
+          "id": "atelier-common",
+          "name": "共用通路（仮定）",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 10.8
+            },
+            {
+              "x": 8.4,
+              "y": 10.8
+            },
+            {
+              "x": 8.4,
+              "y": 14.0
+            },
+            {
+              "x": 0,
+              "y": 14.0
+            }
+          ]
+        }
+      ],
+      "coordinateUnit": "m",
+      "edges": [
+        {
+          "endVertexId": "atelier-v1",
+          "evidence": {
+            "documentRef": "FIC-A-01",
+            "label": "架空区画計画",
+            "state": "reference"
+          },
+          "id": "atelier-e0",
+          "owner": "unknown",
+          "role": "service",
+          "startVertexId": "atelier-v0"
+        },
+        {
+          "endVertexId": "atelier-v2",
+          "evidence": {
+            "documentRef": "FIC-A-01",
+            "label": "架空区画計画",
+            "state": "reference"
+          },
+          "id": "atelier-e1",
+          "owner": "unknown",
+          "role": "party-wall",
+          "startVertexId": "atelier-v1"
+        },
+        {
+          "endVertexId": "atelier-v3",
+          "evidence": {
+            "documentRef": "FIC-A-05",
+            "label": "架空共用側区分・工事権利未確認",
+            "state": "reference"
+          },
+          "id": "atelier-e2",
+          "owner": "shared",
+          "role": "mall-front",
+          "startVertexId": "atelier-v2"
+        },
+        {
+          "endVertexId": "atelier-v0",
+          "evidence": {
+            "documentRef": "FIC-A-01",
+            "label": "架空区画計画",
+            "state": "reference"
+          },
+          "id": "atelier-e3",
+          "owner": "unknown",
+          "role": "party-wall",
+          "startVertexId": "atelier-v3"
+        }
+      ],
+      "evidence": {
+        "documentRef": "FIC-A-01",
+        "label": "架空区画計画",
+        "state": "reference"
+      },
+      "facilityName": "架空駅ビル",
+      "fixedReferences": [
+        {
+          "bottomFlM": 0,
+          "evidence": {
+            "documentRef": "FIC-A-03",
+            "label": "架空貸主資料",
+            "state": "reference"
+          },
+          "id": "atelier-column",
+          "kind": "column",
+          "name": "貸主柱（仮定）",
+          "owner": "landlord",
+          "polygon": [
+            {
+              "x": 0.15,
+              "y": 5.0
+            },
+            {
+              "x": 0.6,
+              "y": 5.0
+            },
+            {
+              "x": 0.6,
+              "y": 5.45
+            },
+            {
+              "x": 0.15,
+              "y": 5.45
+            }
+          ],
+          "topFlM": 2.8
+        }
+      ],
+      "heightLimits": [
+        {
+          "evidence": {
+            "state": "unknown"
+          },
+          "id": "atelier-height",
+          "maxFlM": null,
+          "name": "正面上部の高さ資料未確認",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 9.9
+            },
+            {
+              "x": 8.4,
+              "y": 9.9
+            },
+            {
+              "x": 8.4,
+              "y": 10.8
+            },
+            {
+              "x": 0,
+              "y": 10.8
+            }
+          ]
+        }
+      ],
+      "id": "tenant-atelier",
+      "levelId": "level_ground",
+      "mode": "commercial-tenant",
+      "primaryFrontEdgeId": "atelier-e2",
+      "schemaVersion": 1,
+      "unitName": "2F A-08",
+      "utilityHandoffs": [
+        {
+          "capacity": null,
+          "evidence": {
+            "state": "unknown"
+          },
+          "id": "atelier-power",
+          "kind": "power",
+          "location": null,
+          "name": "電気引渡し未確認"
+        }
+      ],
+      "vertices": [
+        {
+          "id": "atelier-v0",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "atelier-v1",
+          "x": 8.4,
+          "y": 0
+        },
+        {
+          "id": "atelier-v2",
+          "x": 8.4,
+          "y": 10.8
+        },
+        {
+          "id": "atelier-v3",
+          "x": 0,
+          "y": 10.8
+        }
+      ]
+    },
+    "tenantFrontageLayouts": [
+      {
+        "coordinateUnit": "mm",
+        "edgeId": "atelier-e2",
+        "elements": [
+          {
+            "evidence": {
+              "documentRef": "FIC-A-04",
+              "label": "架空正面計画",
+              "state": "reference"
+            },
+            "id": "atelier-glass-right",
+            "kind": "panel",
+            "panelKind": "glass",
+            "rect": {
+              "bottomFlMm": 200,
+              "endStationMm": 2700,
+              "startStationMm": 300,
+              "topFlMm": 2250
+            }
+          },
+          {
+            "evidence": {
+              "documentRef": "FIC-A-04",
+              "label": "架空正面計画",
+              "state": "reference"
+            },
+            "id": "atelier-entry-concept",
+            "kind": "entrance",
+            "rect": {
+              "bottomFlMm": 0,
+              "endStationMm": 5400,
+              "startStationMm": 3000,
+              "topFlMm": 2250
+            }
+          },
+          {
+            "evidence": {
+              "documentRef": "FIC-A-04",
+              "label": "架空正面計画",
+              "state": "reference"
+            },
+            "id": "atelier-glass-left",
+            "kind": "panel",
+            "panelKind": "glass",
+            "rect": {
+              "bottomFlMm": 200,
+              "endStationMm": 8100,
+              "startStationMm": 5700,
+              "topFlMm": 2250
+            }
+          },
+          {
+            "evidence": {
+              "documentRef": "FIC-A-04",
+              "label": "架空正面計画",
+              "state": "reference"
+            },
+            "id": "atelier-sign-concept",
+            "kind": "sign",
+            "rect": {
+              "bottomFlMm": 2380,
+              "endStationMm": 5400,
+              "startStationMm": 3000,
+              "topFlMm": 2700
+            }
+          }
+        ],
+        "evidence": {
+          "documentRef": "FIC-A-04",
+          "label": "架空正面計画",
+          "state": "reference"
+        },
+        "heightMm": 2800,
+        "id": "frontage-atelier",
+        "levelId": "level_ground",
+        "schemaVersion": 1,
+        "tenantId": "tenant-atelier"
+      }
+    ]
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-27T09:40:00.000Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": true,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": true,
+      "spaces": true,
+      "underlays": true,
+      "walls": true
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 2.8,
+        "y": 2.5
+      },
+      "height": 2.8,
+      "id": "wall-atelier-stock-front",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "在庫間仕切り（設計）",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 2.5
+      },
+      "thickness": 0.12
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 2.8,
+        "y": 2.5
+      },
+      "height": 2.8,
+      "id": "wall-atelier-stock-side",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "在庫側壁（設計）",
+      "phase": "new",
+      "start": {
+        "x": 2.8,
+        "y": 0
+      },
+      "thickness": 0.12
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 8.4,
+        "y": 10.8
+      },
+      "height": 2.8,
+      "id": "wall-atelier-front",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "計画テナント正面・躯体所有未確認",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 10.8
+      },
+      "thickness": 0.12
+    }
+  ],
+  "zones": [
+    {
+      "color": "#a8a29a",
+      "depth": 2.5,
+      "id": "zone-fiction-atelier-1",
+      "kind": "storage",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "在庫・梱包",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.8,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "color": "#b79ccb",
+      "depth": 2.7,
+      "id": "zone-fiction-atelier-2",
+      "kind": "fitting",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "試着2室・鏡",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.6,
+      "x": 5.8,
+      "y": 0
+    },
+    {
+      "color": "#e9c46a",
+      "depth": 4.4,
+      "id": "zone-fiction-atelier-3",
+      "kind": "sales",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "主売場・回遊",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 6.9,
+      "x": 0.75,
+      "y": 2.8
+    },
+    {
+      "color": "#f1d9a0",
+      "depth": 3.15,
+      "id": "zone-fiction-atelier-4",
+      "kind": "display",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "入口左・季節展示",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.6,
+      "x": 0.15,
+      "y": 7.4
+    },
+    {
+      "color": "#8fa9d8",
+      "depth": 2.15,
+      "id": "zone-fiction-atelier-5",
+      "kind": "checkout",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "会計・スタッフ",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.1,
+      "x": 6.05,
+      "y": 8.4
+    },
+    {
+      "color": "#d5d8d4",
+      "depth": 1.0,
+      "id": "zone-fiction-atelier-6",
+      "kind": "queue",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "会計待ち",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.3,
+      "x": 5.9,
+      "y": 7.3
+    },
+    {
+      "color": "#7fb7a8",
+      "depth": 1.8,
+      "id": "zone-fiction-atelier-7",
+      "kind": "entrance",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "共用通路側入口",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.4,
+      "x": 3.0,
+      "y": 9
+    }
+  ]
+}

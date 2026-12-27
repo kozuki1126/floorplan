@@ -1,0 +1,53 @@
+{
+  "status": "Latest BL022 clearance adopted root exact static A0/B repin. No source/branch/stage/build/browser changes. Model exclusive slot respected.",
+  "base": {
+    "commit": "f8670119f6a3668be695e69186d0dd5fc892ed2f",
+    "tree": "2fcf57084b06a937f6091515d51ab3c0b7821d75",
+    "sourceCount": 1163,
+    "sourceDigest": "b2e0c386c0e58869438dec10c1e69314abec7b4dc452214a27aa7ab7d1a7b545",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distCount": 7,
+    "distDigest": "2274a17b86bd84995ec20aa0a709fc6b3aac04bc196dc0f271d2a2bd3fa2ca55",
+    "index": "5453847ca9eaddec4d1bf05d3a5700bae6b7049048a3308acb192d7b66795bdc",
+    "docs": 221,
+    "evidence": 4999,
+    "rootMatchesBL022PrivateStage": true,
+    "deltaVsTenant": [
+      "src/components/NoodleCombustibleReferencePanel.test.tsx",
+      "src/components/NoodleCombustibleReferencePanel.tsx",
+      "src/components/NoodlePlanningComparisonPanel.tsx",
+      "src/lib/noodleCombustibleReference.ts"
+    ],
+    "sourceRoute": "NoodleCombustibleReferencePanel only via NoodlePlanningComparisonPanel, itself conditionally rendered for selected noodleReference in PlanningReservationReference under App rightTab=view. Existing bakery sample no selected noodle reference. Inspector.tsx, Inspector.test.tsx and ExportPanel.tsx exact prior hashes; no ordinary output dependency source or data changed."
+  },
+  "freshA0": {
+    "runnerGit": "ef66909c57a0e58f0f5cbccc58caaa3dc69ce555",
+    "sha256": "a97ee28ac3531ab028a4e0d0b3d68fdb3b3c4ec0032c01adb990bbc59a67b09c",
+    "syntax": "AST/compile/CAPTURE_JS PASS",
+    "priorTenantRunner": "45109051ea964dd61786e4e71cca15072de53885",
+    "previousTenantA0EvidenceArchive": "e706c7f40b960c8a64deff98798f3d69926ad8cd",
+    "previousTenantTreeMapping": "41a6c0f76ba4b7d993fca6dc5066c44baaff3662",
+    "priorTenantEvidenceReachableByRoot": true,
+    "actualRequired": "Three fresh current A0 contexts x2 full viewport exact, same independent no-feedback remount state, DOM/computed/platform fonts/raw six exact, source/data/dist unchanged. New BL022 inactive guard no noodle-combustible-reference when bakery public 表示 and controlled 出力. Tenant/AOP3 inactivity retained. Prior tenant A0 cannot substitute.",
+    "command": "python <runner> --workspace /workspace/scratch/ccdb7c42ce26 --stage /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo --out /workspace/scratch/ccdb7c42ce26/catalog-direct-search-A0-bl022-clearance-controlled-repro-1440"
+  },
+  "candidateB": {
+    "recipeGit": "a5955b4cbd192c0afd6dc8746515a2133d41930b",
+    "recipeSHA256": "7226ff212665a21f77b298c4735c919ebe46e555518aa2e1c6fa766b46207598",
+    "syntax": "AST/compile PASS",
+    "prospectiveSourceCount": 1164,
+    "prospectiveSourceDigest": "3dac10c6b4797300e36cb8ad9d62314ee886946bab94452af455b6ed5011d3ec",
+    "patchGit": "5d45174c6c7fd440b05d9a5da85cb111b235a3ff",
+    "exact3Unchanged": true,
+    "stage": "catalog-direct-search-bl022-clearance-adopted1164",
+    "guard": "Only after current exact A0 terminal three-repeat report passes and separate root authorization; verify current root source/data/dist and BL022 exact4 delta disjoint; no dist/build. Old source three posts copied exactly, no new B implementation.",
+    "command": "python <recipe> --workspace /workspace/scratch/ccdb7c42ce26 --verified-current-commit f8670119f6a3668be695e69186d0dd5fc892ed2f --verified-current-tree 2fcf57084b06a937f6091515d51ab3c0b7821d75 --root-authorized-private-source-stage"
+  },
+  "priorV3": {
+    "archive": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+    "pixelAudit": "e0c859e67219df2a497d199129910258592c8a14",
+    "HOLD": "unchanged, strict message-visible full viewport B120/max1 before and117/max1 after; A0/A1 before74/max3, after0"
+  },
+  "decision": "Independent current A0 first. If unsuitable stop, no B. If exact controlled baseline, only then consider current B source stage/fresh build with separate root grant and scoped independent full-viewport/ordinary6 plus UI/keyboard/AX strict testing; no tolerance/ROI, original V3 HOLD not reclassified. Current root may change; all pins fail safe rather than reuse stale baseline."
+}

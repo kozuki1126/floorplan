@@ -1,0 +1,27 @@
+{
+  "scope": "private source-only patch exact4, no stage/build/test/browser/adoption",
+  "base": "f8670119f6a3668be695e69186d0dd5fc892ed2f",
+  "sourceCountBefore": 1163,
+  "sourceCountAfterExpected": 1165,
+  "baseBuild": "5453847ca9eaddec4d1bf05d3a5700bae6b7049048a3308acb192d7b66795bdc",
+  "exactDelta": {
+    "src/App.tsx": {
+      "before": "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225",
+      "after": "3656a5e1599e0b1dad2057ea240290867083db259546a7d9a74e5c8642d78fe2"
+    },
+    "src/components/ExportPanel.tsx": {
+      "before": "f748cb0a5055d70e816ce7e4f1d71342447177e6370a0be006cae3bbfc1d7eaa",
+      "after": "6d76484e5421c779ed9be0f7073b2f6567115402f10c31a38b2f003992d1cd80"
+    },
+    "src/components/ExportFeedbackHost.css": {
+      "before": null,
+      "after": "c38fed68a645b409631f0cdf38b15f4bc2ca226fe60365db123d62f1d7a2ecb0"
+    },
+    "src/components/ExportFeedbackHost.test.tsx": {
+      "before": null,
+      "after": "41d8c19e2d6e3e0332a6482732cadacaa189068f1820fd0314fce3e7915936f3"
+    }
+  },
+  "aOnlyObservedAuditSHA256": "7ed9ccb12ccb38222baa26cb6f06de4691e4e335cacfd5a9a55263a9032fc146",
+  "workerAndOutputLogicUnchanged": true
+}

@@ -1,0 +1,397 @@
+{
+  "scope": "Prior equipment provenance archives not in current adopted latest evidence paths; no new source/branch changes, original remote CAS already exists",
+  "currentRef": "f8670119f6a3668be695e69186d0dd5fc892ed2f",
+  "historicalOptional": [
+    {
+      "scope": "metric-no-selection-old",
+      "role": "historical metric no-selected 234 prior (earlier revision; optional)",
+      "manifest": {
+        "local": "equipment-history-metric-no-selection-old-remote-manifest.json",
+        "path": "evidence/equipment-overview-history-20261227/metric-no-selection-old/manifest.json",
+        "blob": "1e5738a9f1aa0d17e9fc8d6c663810bd6757c237",
+        "sha256": "f1229c330ec236bf4e0ecc61604ba385116ad4037667c8b0b019bd6d167332b3"
+      },
+      "archive": {
+        "local": "equipment-overview-234-actual-CAS.zip",
+        "size": 943426,
+        "sha256": "610a78b2e429c6d8721082daa9a309648d4c9f0062dfcabef8202a0e2ae18058"
+      },
+      "parts": [
+        {
+          "path": "evidence/equipment-overview-history-20261227/metric-no-selection-old/part00.bin",
+          "blob": "24057519c547824fb458f5dcd18e78231a091039",
+          "sha256": "3c2cf6d46a850fc5b56d57a303a7e5d86148c4fff0b576a695d257a2973b8efc",
+          "archive": "equipment-overview-234-actual-CAS.zip",
+          "offset": 0,
+          "size": 480000,
+          "priorPartName": "equipment-overview-234-actual-CAS.zip.part-0"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/metric-no-selection-old/part01.bin",
+          "blob": "2648ac2ccf4c3fcc27c30534a569e852c3649f66",
+          "sha256": "a016102b4e4252aaf28ce8c6a47acf10c158a2fad633b7683ea6efb2349ba388",
+          "archive": "equipment-overview-234-actual-CAS.zip",
+          "offset": 480000,
+          "size": 463426,
+          "priorPartName": "equipment-overview-234-actual-CAS.zip.part-1"
+        }
+      ]
+    },
+    {
+      "scope": "rotated-locator-initial-hold",
+      "role": "historical first MGF rotated locator HOLD, empty-level PASS; nonduplicate provenance",
+      "manifest": {
+        "local": "equipment-history-rotated-locator-initial-hold-remote-manifest.json",
+        "path": "evidence/equipment-overview-history-20261227/rotated-locator-initial-hold/manifest.json",
+        "blob": "0d5a6db08499b9965b0b03ca027dc2458fd4de74",
+        "sha256": "e0de4b6cfddf585b1d8d007ba46041836a084555b52c1bbe446d849c3cba5b2d"
+      },
+      "archive": {
+        "local": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip",
+        "size": 1289519,
+        "sha256": "8e350d1db3c4154c24d8cba86673fa9010a5f583134942a08840e5fd95816022"
+      },
+      "parts": [
+        {
+          "path": "evidence/equipment-overview-history-20261227/rotated-locator-initial-hold/part00.bin",
+          "blob": "78b3dfae722a885eb3f0ec7e598a15ff4910b2d9",
+          "sha256": "85642b129b372197cbaa26ec6c44c08db03c91a3bb306a742e6055341dc7a548",
+          "archive": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip",
+          "offset": 0,
+          "size": 384000,
+          "priorPartName": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip.part-00"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/rotated-locator-initial-hold/part01.bin",
+          "blob": "901a142f20f884043110ab2849e7a5c98d7e8cc0",
+          "sha256": "981413123aac48984189a4c06f1691462b7ed3c08d583a36b4ff76819def3c44",
+          "archive": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip",
+          "offset": 384000,
+          "size": 384000,
+          "priorPartName": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip.part-01"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/rotated-locator-initial-hold/part02.bin",
+          "blob": "dc98d74f86d44f57404efb30a50e4bcaec4e46c0",
+          "sha256": "03261d1f804da9510cadc0709ff70692ba0a3a5845cab012a96ae9889809280c",
+          "archive": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip",
+          "offset": 768000,
+          "size": 384000,
+          "priorPartName": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip.part-02"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/rotated-locator-initial-hold/part03.bin",
+          "blob": "a6dbb4f826589907077bfcf2ecd01de6b1da51ba",
+          "sha256": "3288fa4470c9b0d7e6d026f5ab5046017e1dc9b38f37497f74999523cc1ac07e",
+          "archive": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip",
+          "offset": 1152000,
+          "size": 137519,
+          "priorPartName": "equipment-resume-mgf-HOLD-empty-level-PASS-archive.zip.part-03"
+        }
+      ]
+    },
+    {
+      "scope": "prior-standalone-pdf-hold-locator",
+      "role": "historical public-vs-standalone raw PDF HOLD and locator prior PASS; nonduplicate",
+      "manifest": {
+        "local": "equipment-history-prior-standalone-pdf-hold-locator-remote-manifest.json",
+        "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/manifest.json",
+        "blob": "15b914cd1fd9c97cfd13797fe41dc3335aeb3190",
+        "sha256": "273fad91944fd6e9e73bbfb55a7334497a259491e88b893a28531642f292627c"
+      },
+      "archive": {
+        "local": "equipment-tenant-mgf-locator-1512-raw.zip",
+        "size": 4678024,
+        "sha256": "7072ce6297f4a791348ee7c2d09bbb548d9f147f3efa946b8a769cf669dd5fa7"
+      },
+      "parts": [
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part00.bin",
+          "blob": "f5d8ee84e458bfd3aa5f9c95c5b040d3ba451be7",
+          "sha256": "333cfc9d34a2f30b8ba1d46f1edc78b56982267908b70a25e3f6a671ac261296",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 0,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-00"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part01.bin",
+          "blob": "ecb46aa9378963f68353c91aed82d9a9703d4b79",
+          "sha256": "cc05a1f1f029d06f981255b03630f34a62af844eea358e37346a98292378192c",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 768000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-01"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part02.bin",
+          "blob": "d48279c1041b7e578541aecac3c938384bc0a85b",
+          "sha256": "c8d1770b4c2c63dcfbf0041e9169f6fe5489792a1e5119d196e3a96c5e2d6417",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 1536000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-02"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part03.bin",
+          "blob": "ca955347b5fa2264993fc09d3dec954414a7e2bd",
+          "sha256": "2e59896e30d8757ac39ce12a0fd7692b774d2de8da55b8028a3c13887ae0b827",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 2304000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-03"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part04.bin",
+          "blob": "0269d399f460d927dc0eea768c4c75712f6c0fd7",
+          "sha256": "cc3fdb03bd0e57fb09aff9f2562332cb2e62da7110a9b4809d605c16dd1f2de2",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 3072000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-04"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part05.bin",
+          "blob": "f18b49fc4f11c36dd2b0bac99395ccd0bbc7a6b4",
+          "sha256": "8ba482fe4a024a9a7eda7e463301be11b18558458916fad0048e7771d9501683",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 3840000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-05"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/prior-standalone-pdf-hold-locator/part06.bin",
+          "blob": "755a11faa04d69d4e87e905b19fc286ea4697734",
+          "sha256": "0b1f8481685dc059e323f9e1df8ef45322792f33d153093165b66a57c5178ff9",
+          "archive": "equipment-tenant-mgf-locator-1512-raw.zip",
+          "offset": 4608000,
+          "size": 70024,
+          "priorPartName": "equipment-tenant-mgf-locator-1512-raw.zip.part-06"
+        }
+      ]
+    },
+    {
+      "scope": "tenant-mgf-old-public-repeat",
+      "role": "historical 4-arm public repeat + candidate cross receipts used by latest bridge; required provenance",
+      "manifest": {
+        "local": "equipment-history-tenant-mgf-old-public-repeat-remote-manifest.json",
+        "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/manifest.json",
+        "blob": "9e86df9320999e6ce569590889d348ee5cb5c776",
+        "sha256": "8f597e9eab8c937ca48696507d536762c2bafe2f26ebf92da222c8ff5b130a95"
+      },
+      "archive": {
+        "local": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+        "size": 8500740,
+        "sha256": "d86f5bbca085b6163992680e25e53b2f83de8da62c3120662f9c4275997f7322"
+      },
+      "parts": [
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part00.bin",
+          "blob": "e79d66918d0e6e3864335a7e9b24516bbcdcef7e",
+          "sha256": "7cf16571d98029240c2c30cfc68ab1df63c76996465fe450145860f9df156a3c",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 0,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-00"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part01.bin",
+          "blob": "bd11dfcf1ab8079c93618469b1464b93d3d10ef6",
+          "sha256": "9f8a9926e953f253bdd8f2787ce02a9b54b3fa293a00c968a2d62da25738e0dc",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 768000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-01"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part02.bin",
+          "blob": "901b32637c22eea2c44ac406b6be71be01d34cd3",
+          "sha256": "beba067b5284a4bb8518e7a3ef26a2e45ec2ba6b3660b73cd887f7e09a3158c5",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 1536000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-02"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part03.bin",
+          "blob": "2caead9ccf7c272fc7d3a405649e4e9cb4849f61",
+          "sha256": "b00480a2f0c310c6e9a3ec3a60e062277861a95843fc6e00fa9841db6b06f320",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 2304000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-03"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part04.bin",
+          "blob": "55091dc92041613a1de78e069bbee84141c20b97",
+          "sha256": "2b24ce312ea0d97b779d3b55fae81e74e0277cef5d0d5ed465805a40dd137e5b",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 3072000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-04"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part05.bin",
+          "blob": "9a9027629630e648162bea8d776f4c846aa918c0",
+          "sha256": "34e4b5ecc5f6b6d0d588cbcbcf8a7435f221918899453227e6c99fba6b0d1c0d",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 3840000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-05"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part06.bin",
+          "blob": "dcabdebd22834dbbf9b97f15576df6f20f73105c",
+          "sha256": "e61da95cdbc9cf67ff74e5d8a5b7cae3950b7e77e5f4a49be601e29e4b72484f",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 4608000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-06"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part07.bin",
+          "blob": "0024237872835c62cc18d33456e733183eff29b7",
+          "sha256": "6566bc6bf4ea505c7453d40d393ae81937da0a950da9e7c702198f410e4330a7",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 5376000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-07"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part08.bin",
+          "blob": "66ae1320db44c0e9f29d3ad0c3c4855eced5df60",
+          "sha256": "8865be669f27eff71655b500171f29edc863b8e374f82550d739bfb623e31fd1",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 6144000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-08"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part09.bin",
+          "blob": "c1710b71b85d11b123889c868d25c4aac0f871dd",
+          "sha256": "ed67addd0d5ba9c6f951a92b00016f533722f483fd7deacea9aa176b956328ad",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 6912000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-09"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part10.bin",
+          "blob": "a9466bf8ffbeabfb8fc70dbd91b1713ea87d7a65",
+          "sha256": "d5ee431845f7e24cbd091fb658130ad782bc41fe5d719fa4706d79dbf6f8cea4",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 7680000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-10"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-mgf-old-public-repeat/part11.bin",
+          "blob": "88c54a24f17e551efb95edb49c383d13efe4baf6",
+          "sha256": "105dc31d5d8a232273fbf2fbca214db493fd6c513a65829a54e1b645831f3db2",
+          "archive": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip",
+          "offset": 8448000,
+          "size": 52740,
+          "priorPartName": "equipment-tenant-mgf-public-repeat-cross-1513-raw.zip.part-11"
+        }
+      ]
+    },
+    {
+      "scope": "tenant-bs-old-public-repeat",
+      "role": "historical 4-arm public repeat + candidate cross receipts used by latest bridge; required provenance",
+      "manifest": {
+        "local": "equipment-history-tenant-bs-old-public-repeat-remote-manifest.json",
+        "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/manifest.json",
+        "blob": "21d700773a6d6ed2b31fb4e8aadb6c4de0536770",
+        "sha256": "2c3295a29d341f9952faad445505e288d22db386cca2295646116de8fbb5e132"
+      },
+      "archive": {
+        "local": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+        "size": 6854535,
+        "sha256": "a2430b52a7ea676ffad3ae46582bf96930c524f8d4eb1a6dc80235c6f04a91df"
+      },
+      "parts": [
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part00.bin",
+          "blob": "2ca778b286bbca0d47012cd8c5bbae1e4beb23d8",
+          "sha256": "4b41f5ecf4bb358dc87f1bb5484a6e1fbb272cafe36ad42dc80ab4bda5ec46a5",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 0,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-00"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part01.bin",
+          "blob": "747dd8f41ab489313a2e749be5e019c32f436bd1",
+          "sha256": "0743616164cbf6f867b32eb45bea9ed36d743375d85176311d5424e93d0d01b0",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 768000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-01"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part02.bin",
+          "blob": "f4de5891bcb64cdb3d9d584673992f5664fa401b",
+          "sha256": "22434808ef895f48071f37cf1e88e7137f9730a221c2cbbe4fa1f12a528749a8",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 1536000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-02"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part03.bin",
+          "blob": "ca6590597aa4c3003c43801fb8f177f9c69c8137",
+          "sha256": "7e3db87af224945441b6b73da3b389c0cd127207ddde6276f421eb49f2586615",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 2304000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-03"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part04.bin",
+          "blob": "147db92e12dd1024df7d887f145fbb975952a0d2",
+          "sha256": "845b8f982d7c4186e12bab048b47e009403d9aa175b05cc4aa2ab29b4b782864",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 3072000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-04"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part05.bin",
+          "blob": "4f1c2d29ef2f2b1710fc417318ddbaa0bcd89b31",
+          "sha256": "2ad3e4e78acd1b3782f22aa7cd0d89fcd07a9eb641461f3da1454c134c5811e0",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 3840000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-05"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part06.bin",
+          "blob": "2e8f95f4c5643ba50f90e2d0a7263b13c7e88c64",
+          "sha256": "b954a232efa456b293ed9240540e09648b0317466bf9dc0aad5a065ca4a30249",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 4608000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-06"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part07.bin",
+          "blob": "afa8032e2ee9028c6223bec193220c4f349e384a",
+          "sha256": "d066154dded5a388282fe48a55be69059d72978f96f58d444a19179bb22ed412",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 5376000,
+          "size": 768000,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-07"
+        },
+        {
+          "path": "evidence/equipment-overview-history-20261227/tenant-bs-old-public-repeat/part08.bin",
+          "blob": "ca7bfd872884d933eee0a95db9847d5675810fd2",
+          "sha256": "0cbb2531af1110f6d66504acf8b68e9f110bcd9e838f8338abdade99e7a5500c",
+          "archive": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip",
+          "offset": 6144000,
+          "size": 710535,
+          "priorPartName": "equipment-tenant-bs-public-repeat-cross-1527-raw.zip.part-08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.tenant-utility-reference-authoring,.tenant-utility-reference-authoring section{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere;}
+.tenant-utility-reference-authoring{padding-block:4px 8px;}
+.tenant-utility-reference-authoring label{display:grid;gap:3px;min-width:0;}
+.tenant-utility-reference-authoring :is(input,select){min-height:44px;min-width:0;width:100%;box-sizing:border-box;color:var(--text);background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;}
+.tenant-utility-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;}
+.tenant-utility-reference-authoring button.tenant-utility-reference-action,.tenant-utility-reference-extra>summary{min-height:44px;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;}
+.tenant-utility-reference-row{display:grid;grid-template-columns:1fr auto;gap:6px;}
+.tenant-utility-reference-warning{color:var(--warn);font-size:.85rem;margin:2px 0;}
+.tenant-utility-reference-note{font-size:.85rem;margin:0;}
+.tenant-utility-reference-preview{display:grid;gap:4px;border:1px solid var(--border);border-radius:6px;padding:6px;min-width:0;}
+.tenant-utility-reference-preview p{margin:0;font-size:.85rem;}
+.tenant-utility-reference-authoring :is(input,select,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:2px;}

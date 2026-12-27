@@ -1,0 +1,35 @@
+/* Export feedback is panel chrome, independent of tab-body scrolling.
+ * Empty host contributes no height, margins or padding. Existing standalone
+ * ExportPanel sticky feedback and existing modal scroll-owner remain unchanged. */
+.export-feedback-host:empty { display: none; }
+.export-feedback-host:not(:empty) {
+  flex: 0 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 10px 0;
+}
+.export-feedback-host > .export-message {
+  position: static;
+  z-index: auto;
+  overflow-wrap: anywhere;
+}
+.export-feedback-host > .a3-recovery-sticky {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--border));
+  border-radius: 7px;
+  background: var(--bg-panel-2);
+}
+.export-feedback-host > .a3-recovery-sticky > .export-message {
+  position: static;
+  z-index: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
