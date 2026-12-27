@@ -1,0 +1,93 @@
+{
+  "schema": "floorplan-W4a-V3-conditional-after-VIEW-plan-only-V2-source-v1",
+  "status": "STATIC_ONLY_PENDING_VIEW_FULL_AND_ADOPTION",
+  "conditionalBase": {
+    "files": 1181,
+    "sha": "d4b4a065390b1aae22ce3be5dfc3596a41d659b403037e2a44f75ce0898287a9",
+    "stage": "/tmp/VIEW-W900V4-plan-only-v2-source",
+    "dist": "b1be7ba5348c97021289e675b03a214e0d227ceb3a4576b0ed3765f0dd1d6b83",
+    "index": "2ba1df6a30739c7fa07c01f91fd1eeb9eec421d02e42b16d0643fdc2a55054b0"
+  },
+  "sourceB": {
+    "files": 1186,
+    "sha": "0b95533eb0f879491de1af2197a00f4ff76b8e3ae6973a82f11756554c2217fc"
+  },
+  "patchGit": "dfed147d35212aa882ffb8bf4162381268ffde5d",
+  "patchSha": "c024c0c10682c8aa4b84a572f3e2a443645c9917082544e93b9cbd6cf6c74ffb",
+  "applyCheck": true,
+  "rows": [
+    {
+      "path": "src/components/WalkthroughShotInspector.tsx",
+      "old": null,
+      "new": "6bb5c383e8b4f3eff6796a7846aaa3b6b07235c74cd70356e0716abf4de501e0",
+      "git": "0176d72b3000359e612669c3b3a4c90d1c4bdff3"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.css",
+      "old": "4b79300d6ac0f3b68b0c28e087a77a986bec6982296c793645c6790768858288",
+      "new": "49ba5aa8f959e4aff3627d308d480323310c121dfee829fea9aab3d704a3c4e6",
+      "git": "2f4ae2676b99931a91c80109e37803d01aece4eb"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.test.tsx",
+      "old": "72f38a4b96296770733c0b1321c45dea23982aa8d7547a54effbc7b63b7341f4",
+      "new": "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+      "git": "3e0192928ef78ba1fce87c8767bf5d8a57d40bb6"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.tsx",
+      "old": "ed4fba897df25ca3fdbfafdd479559e790336b68ca0aef1af8993e9b265e91fd",
+      "new": "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+      "git": "ec90b070e2ee59629070f101703c8b8c4ab4d3a5"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "old": "9612a3d79ad508c26cf2bbedf32fe693da17bdf00accecf642bbc30d0a9f9a67",
+      "new": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "git": "69a9775e452dfa1a55aa221248ecae6bda5de70b"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "old": "cc5c641c609d9d6b1bbf5f3449d6b89ff82436b51511a3e59ed1b41f9cd4c2d2",
+      "new": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "git": "bd351a2211dea046e955e953009345bbeaee4475"
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.test.ts",
+      "old": null,
+      "new": "8a34dc2c083fed850527e94c0d24815c79867dcc2018c63a036d44542dfd44c8",
+      "git": "74b6dc2cdbef01f441715bc54c0de9994357dec2"
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.ts",
+      "old": null,
+      "new": "d7a3cba0fdcc988b4107c747eae407fe35eb021ab291477cd78b6d71340e2fa2",
+      "git": "e615686b497dc0d7826e6a9afb8c958e7b3a8c4b"
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.test.ts",
+      "old": null,
+      "new": "76d8d4bb10b883ffbe6e306f39b1128d1cc128c5c4a88657a9ecdfbf94e60c07",
+      "git": "453c27cd0c99e2ae684d89beb33dd1981b374609"
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.ts",
+      "old": null,
+      "new": "9c66c62a798da0c3807d17066df79f9b758e0341d2afec6dbfdcb322b0f8b3fb",
+      "git": "0d7f84593076a8f31f6c28cb8faa3df50655bd83"
+    }
+  ],
+  "VIEWpaths": [
+    "src/App.tsx",
+    "src/components/ViewPanel.tsx",
+    "src/components/ViewPanelViewingTemplatePriority.test.tsx"
+  ],
+  "allVIEWPathsExact": true,
+  "stageRecipe": "6390c31d0fb2b5bd78106d1171f195c9a9f1e062",
+  "priorActual": "W900 exact 3 widths scoped 498 PASS; historical only, fresh current A0/B/A1 all widths after VIEW adopted",
+  "priorRunner": "8aabbb5de7888581c4d69816bfe2cd5f14611a60",
+  "noRuntimeOrRootWrite": true,
+  "testsRun": false,
+  "build": false,
+  "browser": false
+}
