@@ -1,0 +1,125 @@
+{
+  "scope": "representative mobile actual 320 and 390 each A0/B/A1 84/121/103 PASS; desktop separate",
+  "schema": "exact-content-cas-zip-stream-v1",
+  "sourcePinSHA256": "421708554d9938cc616e3f32284e86b11bfa5d4f379be2a75bfee34477f9e74d",
+  "archives": {
+    "320": {
+      "archive": "bl022-clearance-tenant-f239db7-320-representative-CAS.zip",
+      "archiveBytes": 985246,
+      "archiveSHA256": "9490dfcd1882c1cf9b6425f95758db1f268865692d1d7b80d8710ee7561ef6f0",
+      "pathCount": 78,
+      "objectCount": 29,
+      "parts": [
+        {
+          "index": 0,
+          "offset": 0,
+          "bytes": 480000,
+          "sha256": "ddf4d0c78342e2457c5b5282930ba36a5e84b63de1a5a3093aac13bd246deeac",
+          "git": "3756610d08b903912ab7335be80597c8a6237b03",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-000.bin",
+          "remoteGit": "3756610d08b903912ab7335be80597c8a6237b03"
+        },
+        {
+          "index": 1,
+          "offset": 480000,
+          "bytes": 480000,
+          "sha256": "cb747adbdd659cdf3a6a1b7b71a1fab5ac6466b25af0b7f777a805b99a23680a",
+          "git": "10e1ea6e484eb0bbc525b667af9093050b2b3bd7",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-001.bin",
+          "remoteGit": "10e1ea6e484eb0bbc525b667af9093050b2b3bd7"
+        },
+        {
+          "index": 2,
+          "offset": 960000,
+          "bytes": 25246,
+          "sha256": "d1713c5081a5f5870057bfc7c0c56f2b34a1cf4df433c5f085dc5723d26d52bf",
+          "git": "b3afe007e69a7c3e1df2ec77122d6b2fd3ee4f3d",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-002.bin",
+          "remoteGit": "b3afe007e69a7c3e1df2ec77122d6b2fd3ee4f3d"
+        }
+      ],
+      "internalManifestSHA256": "1bd60682d9028c76324ae67e233ab5ddbc53e0de5f2089761c9c03234f551eb0",
+      "independentRawAudit": {
+        "checks": [
+          84,
+          121,
+          103
+        ],
+        "all72ScreensDownloadsExact": true,
+        "allSixRawExportsExact": true,
+        "existingSixRowsAndSyntheticDOMExact": true,
+        "fitSemanticExact": true,
+        "closedHeight": [
+          215,
+          215,
+          215
+        ],
+        "expandedHeight": [
+          1457,
+          1506,
+          1457
+        ],
+        "localRestoreByteExact": true
+      }
+    },
+    "390": {
+      "archive": "bl022-clearance-tenant-f239db7-390-representative-CAS.zip",
+      "archiveBytes": 1329269,
+      "archiveSHA256": "7650b6413e4c2044426ca99840cebbba8cd442f433b8b6f38d49e5d9abbbb72c",
+      "pathCount": 78,
+      "objectCount": 30,
+      "parts": [
+        {
+          "index": 0,
+          "offset": 0,
+          "bytes": 480000,
+          "sha256": "a12b35fe27554789e2c669b130021b4b39f8d0a4788028e3b33c0339191dddfd",
+          "git": "29bf1634acf4729243b746742127cc4469fddb49",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-000.bin",
+          "remoteGit": "29bf1634acf4729243b746742127cc4469fddb49"
+        },
+        {
+          "index": 1,
+          "offset": 480000,
+          "bytes": 480000,
+          "sha256": "fa80ce7f2200fe1eb30883cb2e5a578332dec2bb6ce8d5a39347e7a4458c8e24",
+          "git": "fc1788796fbbe91e4db0df5c4614c67eb3e8141e",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-001.bin",
+          "remoteGit": "fc1788796fbbe91e4db0df5c4614c67eb3e8141e"
+        },
+        {
+          "index": 2,
+          "offset": 960000,
+          "bytes": 369269,
+          "sha256": "4c24fbd2cd5c325123e5260e2a44b4bf9e4c3b283c913d8ddb07c8262220391d",
+          "git": "84cca5a006f67d7bad2f420807c3aa628242b8cb",
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-002.bin",
+          "remoteGit": "84cca5a006f67d7bad2f420807c3aa628242b8cb"
+        }
+      ],
+      "internalManifestSHA256": "92c57a4bec95cbe4a729d23af9f026d41a1c3688b88eb30745492e2de89ebebf",
+      "independentRawAudit": {
+        "checks": [
+          84,
+          121,
+          103
+        ],
+        "all72ScreensDownloadsExact": true,
+        "allSixRawExportsExact": true,
+        "existingSixRowsAndSyntheticDOMExact": true,
+        "fitSemanticExact": true,
+        "closedHeight": [
+          197,
+          197,
+          197
+        ],
+        "expandedHeight": [
+          1387,
+          1436,
+          1387
+        ],
+        "localRestoreByteExact": true
+      }
+    }
+  }
+}

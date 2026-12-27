@@ -1,0 +1,34 @@
+{
+  "scope": "BL022 conditional stage static prereg; no stage writes/build/browser/root edits",
+  "baseCommit": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+  "baseTree": "6ee39cc0dd5a672e376e6a0013ea0da37e57bed9",
+  "baseBuild": "69b8ce63c26d3f349c7c005638cb68b0c8afb1f07cb7c4c25cc138c42d063c57",
+  "candidateStaticManifestGit": "272dc888294f6fd48bb621d2358cac9b4c2ab448",
+  "stageScriptGit": "b6fedd8a2ec12cca1143b9fdac75228164fc8457",
+  "actualRunnerGit": "f4ce134b953a68f6f0ea5a5e02ef2f7a241a2087",
+  "pinGeneratorGit": "b1cbbdfb5665c130bc85670aef14f47c5d6032b4",
+  "dryRun": {
+    "dryRun": true,
+    "baseCommit": "1f75030a4f62c29c6f79b0807d6c963757d2f941",
+    "baseTree": "6ee39cc0dd5a672e376e6a0013ea0da37e57bed9",
+    "baseBuild": "69b8ce63c26d3f349c7c005638cb68b0c8afb1f07cb7c4c25cc138c42d063c57",
+    "root": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+    "stage": "/workspace/scratch/ccdb7c42ce26/bl022-clearance-main1f75030-stage1141",
+    "rootRegularFileCount": 6387,
+    "sourceCountBefore": 1138,
+    "sourceCountAfterExpected": 1141,
+    "expectedSourceDelta": [
+      "src/components/NoodleCombustibleReferencePanel.test.tsx",
+      "src/components/NoodleCombustibleReferencePanel.tsx",
+      "src/components/NoodlePlanningComparisonPanel.tsx",
+      "src/lib/noodleCombustibleReference.ts"
+    ],
+    "allPostGitVerified": true,
+    "stageDistAbsent": true,
+    "scope": "separate optional conditional drawing arithmetic; main BL022 source unchanged; no App/placement/model/data edit"
+  },
+  "parseReceipt": "Python AST/compile stage, runner, pin PASS; static source TS/TSX AST earlier 4/4 PASS; no runtime/tsc",
+  "futureScope": "exact 7 source desktop and representative 390/320, A0/B/A1 normal6; quiet A3 separately if slot; no cap-start or data/app global edits",
+  "diskObservedMiB": 94,
+  "rootOrRefsChanged": false
+}

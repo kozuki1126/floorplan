@@ -1,0 +1,36 @@
+{
+  "status": "Tenant adoption verified by root; private A0-only repin actually materialized by root, independently byte-verified and archived. No browser/build/B.",
+  "root": {
+    "commit": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+    "tree": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+    "sourceCount": 1160,
+    "sourceDigest": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distCount": 7,
+    "distDigest": "39e11bfbea6d2d486b602cda078fb20cd0586bad6c6c5a92d7dea8bc5b65fabb",
+    "index": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+    "docs": 221,
+    "evidence": 4887,
+    "fullSourceDataDistEqualsTenantStage": true
+  },
+  "runner": {
+    "git": "45109051ea964dd61786e4e71cca15072de53885",
+    "sha256": "b17244959b0b5d029656f8f7a8e98ea756d53edff96830a61a2292b91d4b14cc",
+    "localPath": "catalog-direct-search-tenant-controlled-pins/run_catalog_direct_search_a0_tenant_controlled.py",
+    "bytes": 15120,
+    "recipeGeneratedExact": true,
+    "syntax": "Python AST/compile/CAPTURE_JS PASS"
+  },
+  "proof": {
+    "git": "bdade402ef8d1ac695c74913bae106b175641a9f",
+    "sha256": "b1165800c41a7b4bc597ab18b64d14773683304c5512c7a0ba3af64092c4a09c",
+    "bytes": 2847,
+    "localPath": "catalog-direct-search-tenant-controlled-pins/conditional-proof.json",
+    "gitByteExact": true
+  },
+  "recipeManifest": "7f7cf14f843da43659453b41f3e48a0b19386d92",
+  "priorV3Hold": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+  "actualAfterGrant": "python catalog-direct-search-tenant-controlled-pins/run_catalog_direct_search_a0_tenant_controlled.py --workspace /workspace/scratch/ccdb7c42ce26 --stage /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo --out /workspace/scratch/ccdb7c42ce26/catalog-direct-search-A0-tenant-controlled-repro-1440",
+  "outputEstimate": "3 contexts x (2 full screenshots,2 DOM+computed CSS snapshots,2 platform-font snapshots,6 raw ordinary files,small receipt). Estimated8–20MB, conservative reserve30MB; ~1.5–3min, estimated not measured. No additional B stage/build. Stops first unsuitable baseline repeat/precondition."
+}

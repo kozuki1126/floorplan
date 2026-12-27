@@ -1,0 +1,845 @@
+{
+  "scope": "Verified raw CAS for BL022 condition comparison, seven exact desktop original layouts and representative 320/390, all 2628 actual checks PASS; full regression & quiet A3 separate.",
+  "baseCommit": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+  "baseTree": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+  "sourcePinSHA256": "421708554d9938cc616e3f32284e86b11bfa5d4f379be2a75bfee34477f9e74d",
+  "build": "5453847ca9eaddec4d1bf05d3a5700bae6b7049048a3308acb192d7b66795bdc",
+  "combinedTree": "7c9c4c0eefaa53f52c0cb492b96990d1c89f9d1a",
+  "combinedCommit": "84cf996e348d6fc03966e55fa4cfa835ea607db0",
+  "total": {
+    "bytes": 22241768,
+    "paths": 630,
+    "archiveLocalObjects": 207,
+    "archives": 9,
+    "parts": 51,
+    "manifests": 8,
+    "archiveEntries": 59,
+    "independentChecks": 2628
+  },
+  "archiveEntries": [
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/manifest.json",
+      "git": "b7ef8321caebbab53e419ef3831b78a39d684ad9"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-000.bin",
+      "git": "abc3b22f63320e5fb0805222f14388be979a420a",
+      "bytes": 480000,
+      "sha256": "e7dd771d22ac032461cf106da56231767d361f6c830377eb04bf718d870604bc"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-001.bin",
+      "git": "e433218a15c8d83d2d8f2b1459f35fa6924ce4dd",
+      "bytes": 480000,
+      "sha256": "51359f6617e7c27e743f71bd29de5b92c2f8ba56fd24f075939d07418bc8fe98"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-002.bin",
+      "git": "ebf5df32ca132914b9ef682aaa2799d9c0497593",
+      "bytes": 480000,
+      "sha256": "cb072ff3da4140f57fc44c62e60eb422a199965a2816299c6b20d01cd1e9c53d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-003.bin",
+      "git": "34cfeb5511f63633e24b2779b512a4aab09f4d3a",
+      "bytes": 480000,
+      "sha256": "1f38a8c5d41d57d9a346b0a8750ba333818e1e3d2e9fa31d30be25fe2a591edd"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-004.bin",
+      "git": "85e44659cbbff56ca714700bd0b5ddb795b6fb14",
+      "bytes": 480000,
+      "sha256": "33c1d66c81485448a4a7626fc74cae92946ae799b0a700bd7b58e1d9950decdb"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-005.bin",
+      "git": "5bb2fc6fb315f2f71b05373cd27d7530067b419a",
+      "bytes": 480000,
+      "sha256": "3573f971a59391e95ee91d5f8e4aa205366ea484aa41811c6567a562f78b1309"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-006.bin",
+      "git": "5340f917698dba7fc94d00ebc8282ef9cba8efad",
+      "bytes": 480000,
+      "sha256": "c20d057c13df814160f5155d04154006a8dce7306c800079bb1f31ae6305de08"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-007.bin",
+      "git": "ab992a7e00992e11b3c8354d5355736c155a1bd8",
+      "bytes": 152784,
+      "sha256": "525ed063921f88160af55b77cae76efa5c40e77fc50d539ffff2e7b7bf5ebf77"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/manifest.json",
+      "git": "5686d97f27c7d4dbeecd6a55395704903e1ca542"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-000.bin",
+      "git": "3756610d08b903912ab7335be80597c8a6237b03",
+      "bytes": 480000,
+      "sha256": "ddf4d0c78342e2457c5b5282930ba36a5e84b63de1a5a3093aac13bd246deeac"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-001.bin",
+      "git": "10e1ea6e484eb0bbc525b667af9093050b2b3bd7",
+      "bytes": 480000,
+      "sha256": "cb747adbdd659cdf3a6a1b7b71a1fab5ac6466b25af0b7f777a805b99a23680a"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-002.bin",
+      "git": "b3afe007e69a7c3e1df2ec77122d6b2fd3ee4f3d",
+      "bytes": 25246,
+      "sha256": "d1713c5081a5f5870057bfc7c0c56f2b34a1cf4df433c5f085dc5723d26d52bf"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-000.bin",
+      "git": "29bf1634acf4729243b746742127cc4469fddb49",
+      "bytes": 480000,
+      "sha256": "a12b35fe27554789e2c669b130021b4b39f8d0a4788028e3b33c0339191dddfd"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-001.bin",
+      "git": "fc1788796fbbe91e4db0df5c4614c67eb3e8141e",
+      "bytes": 480000,
+      "sha256": "fa80ce7f2200fe1eb30883cb2e5a578332dec2bb6ce8d5a39347e7a4458c8e24"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-002.bin",
+      "git": "84cca5a006f67d7bad2f420807c3aa628242b8cb",
+      "bytes": 369269,
+      "sha256": "4c24fbd2cd5c325123e5260e2a44b4bf9e4c3b283c913d8ddb07c8262220391d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/manifest.json",
+      "git": "89d59da799977527ca15cc98571bfa2915001b14"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-000.bin",
+      "git": "ec508c0464307f0b9f7b2d31683eeb5b126e9304",
+      "bytes": 480000,
+      "sha256": "33e350bb130eeadc9a62451d639afb8fa8ab238b16ac4840db4c7cf68a28225c"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-001.bin",
+      "git": "82414d66d8c7839d6561cbd88e3442577d01695f",
+      "bytes": 480000,
+      "sha256": "f216bb3ffd66bf1c4cda64e8eb2e74cc6c99d8668773516f987faeef9470e143"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-002.bin",
+      "git": "3efbf5d28e3f81d752ce1a50a0df47f78b4f30c7",
+      "bytes": 480000,
+      "sha256": "ec0e46000228eb0658e0ba00161404cc7d4f1a4dab49c6e28c80ba2caa430ba5"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-003.bin",
+      "git": "8e56b970b6c8c229ec8645c256ccb2158a6d898b",
+      "bytes": 480000,
+      "sha256": "29c768bf3826c8cd19cfb308968ad58eb5907ebd9151e4b645817e24d689d380"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-004.bin",
+      "git": "5b647374c7ff9b64e3752bfc6fce0d61d5b7d59f",
+      "bytes": 480000,
+      "sha256": "00ea93c44d96dba11fac3297612b1bd30a0b6aea49f45674dc3904ac87d93b30"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-005.bin",
+      "git": "b4c1866a301d43a8de38b92f30d8b9dbca41d976",
+      "bytes": 418149,
+      "sha256": "44ea27f4cc2dc4902825e30527f3762d06ae2905958bd3b25a9651fd6795e909"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/manifest.json",
+      "git": "1093ebcef3ea78a1542bab86a99a0095b8f46173"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-000.bin",
+      "git": "259ff7fe8c5dff96facdd05b9445e59c6cecde44",
+      "bytes": 480000,
+      "sha256": "6d3774d98a37f45b304c4e6070177e14d6e75a02b94cd2194f53547d068ffdf8"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-001.bin",
+      "git": "023b12ce3675433cdb55bd3753fd3ac10c379ed8",
+      "bytes": 480000,
+      "sha256": "9af4be850bcf7ff8471a2c5a322f535809862ad07c221934c0174e6975864e8d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-002.bin",
+      "git": "35e3fc02829aa2560e4c96f1238a03fbe1468e0e",
+      "bytes": 480000,
+      "sha256": "a5dd0a36cc914cefceb989a26a86ab96c07fae7550656f5eb9b0e251467cd74e"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-003.bin",
+      "git": "17bd5505160958175cc46391abceb7e2b1be44bf",
+      "bytes": 480000,
+      "sha256": "a8dd3beea0a83b142bf5048a93964f57ae58c7eef63c9ad427a077d4b002d0f1"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-004.bin",
+      "git": "b87979630a13de7504c35f58857fdc81e8fea110",
+      "bytes": 480000,
+      "sha256": "b5a631b62b2348add6043f7ca7f31c2f739e5fb2fadd6299b71771b26220ec8d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-005.bin",
+      "git": "ba5d53a2316e317e74b91f3f75ef02cf2c580e3f",
+      "bytes": 475971,
+      "sha256": "e31c76b4f04efb1c8abc324f819e430768b1132b5ce918b7e34cf94dea5d201a"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/manifest.json",
+      "git": "5a0741546e503158b02f10eb484aa1d97b53f28b"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-000.bin",
+      "git": "5a2515d8c50a4211d6f8850e73f300b95d22c429",
+      "bytes": 480000,
+      "sha256": "b1423c831843aedb2743cc11dcc01f7200c7c90c06f41c2b2ef432a500eea197"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-001.bin",
+      "git": "3207a8ae18748d06a2d1a5dc8cbad90108132be7",
+      "bytes": 480000,
+      "sha256": "9ae37e3c512b287c95572f53f79a78e7759b106d55e915a73aba96cd3a171839"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-002.bin",
+      "git": "76d5c3abf07a3d1c702e76f42bf28a61a92f301c",
+      "bytes": 480000,
+      "sha256": "dcc9e68ff3072b0f549c435bb2af1625d1c293177cb922863e28daa1024d4df4"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-003.bin",
+      "git": "e650c3357183130ea68df92c0d03c5cf80b10564",
+      "bytes": 480000,
+      "sha256": "91e012d3a768a0799e464983693940070f63c6ba85b976084ec9fa01417a4b51"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-004.bin",
+      "git": "b4b01a8d73a46f0f4df9b67c9846f2b2cfd20496",
+      "bytes": 480000,
+      "sha256": "288a5eb66a7f2f4cc29be7a43b55f2100bddcbc5eaecab46025c12c51fe2a786"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-005.bin",
+      "git": "3bebe477da2552406ae34ebf88a40bb9865c1c21",
+      "bytes": 480000,
+      "sha256": "67ec612b8eb73de7724c8d013416c07855d86656e0c413f6172064e1f71eb6ae"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-006.bin",
+      "git": "4bcd233ac2f92260f0186312081dcd5f331c369e",
+      "bytes": 14887,
+      "sha256": "266ac223f497885f7ecadc4b248134a386dd5e5f4894e5ee570e3a683620eecc"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/manifest.json",
+      "git": "589fe6d6e2bcada53c845c369d6078cd8de60117"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-000.bin",
+      "git": "c8e224d105b861d02189c942b8ecd36192da9319",
+      "bytes": 480000,
+      "sha256": "c17e55f63a53352890035c68221b89933bb724c3f680b1dc28fc49836665b1e3"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-001.bin",
+      "git": "6c86881e99981f9168cd2221197ac2845421b87c",
+      "bytes": 480000,
+      "sha256": "f2eb65fd6e60489ad77f61541849fbd521d8a8c6343579894e117e67803a33c4"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-002.bin",
+      "git": "4c88e7f378982553a59e5dcd0406854fa22e8356",
+      "bytes": 480000,
+      "sha256": "901eebb4f70027443942e031a2d171d2aac74a2fc565657d78b2c5a313cad506"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-003.bin",
+      "git": "a6cf7db6c9e89723b054ed2c86359166b631ae6f",
+      "bytes": 480000,
+      "sha256": "5e48a9589590676b426c9560dc79f3ba4729c46c2236ebb87aaf7b17d6171d5d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-004.bin",
+      "git": "6507608df5f1cbdcd5a4bdcd87ede6c905dc1507",
+      "bytes": 480000,
+      "sha256": "1ee8bb078a28289b3910d815ec215f7ac563895ad2ca75f7d48099795cd28901"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-005.bin",
+      "git": "7dc83756d096208b9e680400654a515869e65073",
+      "bytes": 218035,
+      "sha256": "286e6a21618cca0d6e5147830e9d0e5f4b2d03fe159726eeae6d7d4aad3b623d"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/manifest.json",
+      "git": "648eeb3864af0c38a131ad7b6100f1d8d7051bb0"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-000.bin",
+      "git": "c94af9e0c238c6a487a9285b44fc0fdde107f2f2",
+      "bytes": 480000,
+      "sha256": "5f3dfce811981aa3f61802abaffa6752319ec526043ae7fb22a3b504752b9581"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-001.bin",
+      "git": "aff7cb11fadd3b7dc1e5d8e89c57c2295bacb28d",
+      "bytes": 480000,
+      "sha256": "31666d219e662c8511c3958938a3fb5185cd528ac3c9d9b849f9b5d02739b1eb"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-002.bin",
+      "git": "50a39859468ebe10936970e4a5b30ff9a152ca8f",
+      "bytes": 480000,
+      "sha256": "65d41b1f96062c3e8a92f0c910d1d8ba2e6da9fc25156ffb22c2d8c458a622ca"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-003.bin",
+      "git": "83863229e6d6656e0e4e055515ab570e496dc077",
+      "bytes": 480000,
+      "sha256": "e777b55a36f07a9af7e1175410037fa26f772e00feae38417274bc57440a79e0"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-004.bin",
+      "git": "a3ca249fd0d5d6052d392acf8fdcbe55620d3381",
+      "bytes": 480000,
+      "sha256": "2a739a935e80bac05dae1085813d3c1b71f2a780f43fff61e7ea17f0bd4463d7"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-005.bin",
+      "git": "1a636616e62ce61c422ccc7611a51274184d5422",
+      "bytes": 216408,
+      "sha256": "dfcd729555ec3574a8c903023a8eb878eaeac55359a65953788f3aa9c25dc810"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/manifest.json",
+      "git": "8456821ef3f08db09f2fb94225a871c6868ca2ea"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-000.bin",
+      "git": "695106484f359498f12029eff0ff14ac08f63a21",
+      "bytes": 480000,
+      "sha256": "05ac1bf670ea08e8fb1e3371edd89971a120cd54cddde2f4587aeb857e1ae7cb"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-001.bin",
+      "git": "2e808a551934c967a6de0b2c9104b920b246f1a7",
+      "bytes": 480000,
+      "sha256": "e54a33c486b0d757a9fa132dac9e0d9d1b985522a2d7d853274bee3fc89ce0bd"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-002.bin",
+      "git": "077d6e39b61dac59a918e1b8103188a24e328ba8",
+      "bytes": 480000,
+      "sha256": "f3f35c685098a3613f86d3c64d2d7cc4c4e0b67146caf2c00152f6659bbcca65"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-003.bin",
+      "git": "f68914eddb531bb95c1bb093adc80bc944897cc6",
+      "bytes": 480000,
+      "sha256": "30088e828126a0373d6cf702ed9642eb75d127f047316a788999691b304526d8"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-004.bin",
+      "git": "c51fb0163c185f1b4e458cf4f96449ff4324c393",
+      "bytes": 480000,
+      "sha256": "ee6956e1751da179820005ac59a9b356884d42b52ed7b95c55f0e824970d7f76"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-005.bin",
+      "git": "d2cf0bd60e361c9575cdc38cd6f1f2fa8bbf0c5e",
+      "bytes": 191019,
+      "sha256": "32d39c7a92f2d16b57b2bc16b4a9f4d36b57a7d5611dd5941d0de65e9453b1a5"
+    }
+  ],
+  "staticDirectEvidence": [
+    {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/stage.py",
+      "git": "d75dce18b91fa185a9ad4f35ec5fa54e896dedb0"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/runner.py",
+      "git": "41d7a62e313e3b3d5e6d57305addfbf4097d483c"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/pin.py",
+      "git": "6ac8026ffccef23193dee8e25f087f03b26d4a6e"
+    },
+    {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/manifest.json",
+      "git": "6d67065b64c2e5fbfd180aaf22a54270b9128e02"
+    }
+  ],
+  "archives": [
+    {
+      "key": "clear1440",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/manifest.json",
+        "git": "b7ef8321caebbab53e419ef3831b78a39d684ad9"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-000.bin",
+          "git": "abc3b22f63320e5fb0805222f14388be979a420a",
+          "bytes": 480000,
+          "sha256": "e7dd771d22ac032461cf106da56231767d361f6c830377eb04bf718d870604bc"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-001.bin",
+          "git": "e433218a15c8d83d2d8f2b1459f35fa6924ce4dd",
+          "bytes": 480000,
+          "sha256": "51359f6617e7c27e743f71bd29de5b92c2f8ba56fd24f075939d07418bc8fe98"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-002.bin",
+          "git": "ebf5df32ca132914b9ef682aaa2799d9c0497593",
+          "bytes": 480000,
+          "sha256": "cb072ff3da4140f57fc44c62e60eb422a199965a2816299c6b20d01cd1e9c53d"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-003.bin",
+          "git": "34cfeb5511f63633e24b2779b512a4aab09f4d3a",
+          "bytes": 480000,
+          "sha256": "1f38a8c5d41d57d9a346b0a8750ba333818e1e3d2e9fa31d30be25fe2a591edd"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-004.bin",
+          "git": "85e44659cbbff56ca714700bd0b5ddb795b6fb14",
+          "bytes": 480000,
+          "sha256": "33c1d66c81485448a4a7626fc74cae92946ae799b0a700bd7b58e1d9950decdb"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-005.bin",
+          "git": "5bb2fc6fb315f2f71b05373cd27d7530067b419a",
+          "bytes": 480000,
+          "sha256": "3573f971a59391e95ee91d5f8e4aa205366ea484aa41811c6567a562f78b1309"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-006.bin",
+          "git": "5340f917698dba7fc94d00ebc8282ef9cba8efad",
+          "bytes": 480000,
+          "sha256": "c20d057c13df814160f5155d04154006a8dce7306c800079bb1f31ae6305de08"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-representative-20261227/part-007.bin",
+          "git": "ab992a7e00992e11b3c8354d5355736c155a1bd8",
+          "bytes": 152784,
+          "sha256": "525ed063921f88160af55b77cae76efa5c40e77fc50d539ffff2e7b7bf5ebf77"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 3512784,
+          "sha256": "b7fd155abf0195c9e97d7557d7d9e10df19d0f25c912c7707e3465d08efc7cda",
+          "paths": 78,
+          "objects": 25
+        }
+      ],
+      "detachedCommit": "bb13f6668beae6108c47517b1b5b471cfa0a53db",
+      "detachedTree": "9b8258e68c55ac183d54a1c05134d4f1c9534749"
+    },
+    {
+      "key": "clearMobile",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/manifest.json",
+        "git": "5686d97f27c7d4dbeecd6a55395704903e1ca542"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-000.bin",
+          "git": "3756610d08b903912ab7335be80597c8a6237b03",
+          "bytes": 480000,
+          "sha256": "ddf4d0c78342e2457c5b5282930ba36a5e84b63de1a5a3093aac13bd246deeac"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-001.bin",
+          "git": "10e1ea6e484eb0bbc525b667af9093050b2b3bd7",
+          "bytes": 480000,
+          "sha256": "cb747adbdd659cdf3a6a1b7b71a1fab5ac6466b25af0b7f777a805b99a23680a"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/320-part-002.bin",
+          "git": "b3afe007e69a7c3e1df2ec77122d6b2fd3ee4f3d",
+          "bytes": 25246,
+          "sha256": "d1713c5081a5f5870057bfc7c0c56f2b34a1cf4df433c5f085dc5723d26d52bf"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-000.bin",
+          "git": "29bf1634acf4729243b746742127cc4469fddb49",
+          "bytes": 480000,
+          "sha256": "a12b35fe27554789e2c669b130021b4b39f8d0a4788028e3b33c0339191dddfd"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-001.bin",
+          "git": "fc1788796fbbe91e4db0df5c4614c67eb3e8141e",
+          "bytes": 480000,
+          "sha256": "fa80ce7f2200fe1eb30883cb2e5a578332dec2bb6ce8d5a39347e7a4458c8e24"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-mobile-representative-20261227/390-part-002.bin",
+          "git": "84cca5a006f67d7bad2f420807c3aa628242b8cb",
+          "bytes": 369269,
+          "sha256": "4c24fbd2cd5c325123e5260e2a44b4bf9e4c3b283c913d8ddb07c8262220391d"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 985246,
+          "sha256": "9490dfcd1882c1cf9b6425f95758db1f268865692d1d7b80d8710ee7561ef6f0",
+          "paths": 78,
+          "objects": 29
+        },
+        {
+          "bytes": 1329269,
+          "sha256": "7650b6413e4c2044426ca99840cebbba8cd442f433b8b6f38d49e5d9abbbb72c",
+          "paths": 78,
+          "objects": 30
+        }
+      ],
+      "detachedCommit": "857b2f787c18a29bda9facee19a6b2311a18935d",
+      "detachedTree": "544fd26c82262c0c9c6d2fb2fcb0b625a810e8ea"
+    },
+    {
+      "key": "clearQuick",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/manifest.json",
+        "git": "89d59da799977527ca15cc98571bfa2915001b14"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-000.bin",
+          "git": "ec508c0464307f0b9f7b2d31683eeb5b126e9304",
+          "bytes": 480000,
+          "sha256": "33e350bb130eeadc9a62451d639afb8fa8ab238b16ac4840db4c7cf68a28225c"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-001.bin",
+          "git": "82414d66d8c7839d6561cbd88e3442577d01695f",
+          "bytes": 480000,
+          "sha256": "f216bb3ffd66bf1c4cda64e8eb2e74cc6c99d8668773516f987faeef9470e143"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-002.bin",
+          "git": "3efbf5d28e3f81d752ce1a50a0df47f78b4f30c7",
+          "bytes": 480000,
+          "sha256": "ec0e46000228eb0658e0ba00161404cc7d4f1a4dab49c6e28c80ba2caa430ba5"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-003.bin",
+          "git": "8e56b970b6c8c229ec8645c256ccb2158a6d898b",
+          "bytes": 480000,
+          "sha256": "29c768bf3826c8cd19cfb308968ad58eb5907ebd9151e4b645817e24d689d380"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-004.bin",
+          "git": "5b647374c7ff9b64e3752bfc6fce0d61d5b7d59f",
+          "bytes": 480000,
+          "sha256": "00ea93c44d96dba11fac3297612b1bd30a0b6aea49f45674dc3904ac87d93b30"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-quick-20261227/part-005.bin",
+          "git": "b4c1866a301d43a8de38b92f30d8b9dbca41d976",
+          "bytes": 418149,
+          "sha256": "44ea27f4cc2dc4902825e30527f3762d06ae2905958bd3b25a9651fd6795e909"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2818149,
+          "sha256": "35cc5f92751ee0b348090332967a26cf7a5c6a929e3fcec483aed50639293b94",
+          "paths": 66,
+          "objects": 21
+        }
+      ],
+      "detachedCommit": "86a09e12f6eae9960764976840566bbf5190abd9",
+      "detachedTree": "596c4e70d44c7ca92d7dd9cdd0db8b15c927aa11"
+    },
+    {
+      "key": "clearBS096",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/manifest.json",
+        "git": "1093ebcef3ea78a1542bab86a99a0095b8f46173"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-000.bin",
+          "git": "259ff7fe8c5dff96facdd05b9445e59c6cecde44",
+          "bytes": 480000,
+          "sha256": "6d3774d98a37f45b304c4e6070177e14d6e75a02b94cd2194f53547d068ffdf8"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-001.bin",
+          "git": "023b12ce3675433cdb55bd3753fd3ac10c379ed8",
+          "bytes": 480000,
+          "sha256": "9af4be850bcf7ff8471a2c5a322f535809862ad07c221934c0174e6975864e8d"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-002.bin",
+          "git": "35e3fc02829aa2560e4c96f1238a03fbe1468e0e",
+          "bytes": 480000,
+          "sha256": "a5dd0a36cc914cefceb989a26a86ab96c07fae7550656f5eb9b0e251467cd74e"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-003.bin",
+          "git": "17bd5505160958175cc46391abceb7e2b1be44bf",
+          "bytes": 480000,
+          "sha256": "a8dd3beea0a83b142bf5048a93964f57ae58c7eef63c9ad427a077d4b002d0f1"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-004.bin",
+          "git": "b87979630a13de7504c35f58857fdc81e8fea110",
+          "bytes": 480000,
+          "sha256": "b5a631b62b2348add6043f7ca7f31c2f739e5fb2fadd6299b71771b26220ec8d"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-bs096-width-trial-20261227/part-005.bin",
+          "git": "ba5d53a2316e317e74b91f3f75ef02cf2c580e3f",
+          "bytes": 475971,
+          "sha256": "e31c76b4f04efb1c8abc324f819e430768b1132b5ce918b7e34cf94dea5d201a"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2875971,
+          "sha256": "59c53314c47cd90d4417b3aa1e95cad651beb9d2241fced4c25c5b7ff26ce205",
+          "paths": 66,
+          "objects": 21
+        }
+      ],
+      "detachedCommit": "fefb20cd9df16d16838fca9b980a180dcce00a4d",
+      "detachedTree": "8e7be2a2cf0e733e29fc7cfe19a994995ce6e03c"
+    },
+    {
+      "key": "clearHR120",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/manifest.json",
+        "git": "5a0741546e503158b02f10eb484aa1d97b53f28b"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-000.bin",
+          "git": "5a2515d8c50a4211d6f8850e73f300b95d22c429",
+          "bytes": 480000,
+          "sha256": "b1423c831843aedb2743cc11dcc01f7200c7c90c06f41c2b2ef432a500eea197"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-001.bin",
+          "git": "3207a8ae18748d06a2d1a5dc8cbad90108132be7",
+          "bytes": 480000,
+          "sha256": "9ae37e3c512b287c95572f53f79a78e7759b106d55e915a73aba96cd3a171839"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-002.bin",
+          "git": "76d5c3abf07a3d1c702e76f42bf28a61a92f301c",
+          "bytes": 480000,
+          "sha256": "dcc9e68ff3072b0f549c435bb2af1625d1c293177cb922863e28daa1024d4df4"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-003.bin",
+          "git": "e650c3357183130ea68df92c0d03c5cf80b10564",
+          "bytes": 480000,
+          "sha256": "91e012d3a768a0799e464983693940070f63c6ba85b976084ec9fa01417a4b51"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-004.bin",
+          "git": "b4b01a8d73a46f0f4df9b67c9846f2b2cfd20496",
+          "bytes": 480000,
+          "sha256": "288a5eb66a7f2f4cc29be7a43b55f2100bddcbc5eaecab46025c12c51fe2a786"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-005.bin",
+          "git": "3bebe477da2552406ae34ebf88a40bb9865c1c21",
+          "bytes": 480000,
+          "sha256": "67ec612b8eb73de7724c8d013416c07855d86656e0c413f6172064e1f71eb6ae"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-hr120bt-cold-access-trial-20261227/part-006.bin",
+          "git": "4bcd233ac2f92260f0186312081dcd5f331c369e",
+          "bytes": 14887,
+          "sha256": "266ac223f497885f7ecadc4b248134a386dd5e5f4894e5ee570e3a683620eecc"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2894887,
+          "sha256": "c35d15e4437b6e8dcd25cde1ae5fb053141475ea7da3a9fba27a15e1af286f88",
+          "paths": 66,
+          "objects": 21
+        }
+      ],
+      "detachedCommit": "1f4e15e0d217e2e582652b2c86be2390ef1ab052",
+      "detachedTree": "5a6fd5e9ac1fae92fd579678c6a922c37212ed78"
+    },
+    {
+      "key": "clearMIHL",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/manifest.json",
+        "git": "589fe6d6e2bcada53c845c369d6078cd8de60117"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-000.bin",
+          "git": "c8e224d105b861d02189c942b8ecd36192da9319",
+          "bytes": 480000,
+          "sha256": "c17e55f63a53352890035c68221b89933bb724c3f680b1dc28fc49836665b1e3"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-001.bin",
+          "git": "6c86881e99981f9168cd2221197ac2845421b87c",
+          "bytes": 480000,
+          "sha256": "f2eb65fd6e60489ad77f61541849fbd521d8a8c6343579894e117e67803a33c4"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-002.bin",
+          "git": "4c88e7f378982553a59e5dcd0406854fa22e8356",
+          "bytes": 480000,
+          "sha256": "901eebb4f70027443942e031a2d171d2aac74a2fc565657d78b2c5a313cad506"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-003.bin",
+          "git": "a6cf7db6c9e89723b054ed2c86359166b631ae6f",
+          "bytes": 480000,
+          "sha256": "5e48a9589590676b426c9560dc79f3ba4729c46c2236ebb87aaf7b17d6171d5d"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-004.bin",
+          "git": "6507608df5f1cbdcd5a4bdcd87ede6c905dc1507",
+          "bytes": 480000,
+          "sha256": "1ee8bb078a28289b3910d815ec215f7ac563895ad2ca75f7d48099795cd28901"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mihl10-reference-trial-20261227/part-005.bin",
+          "git": "7dc83756d096208b9e680400654a515869e65073",
+          "bytes": 218035,
+          "sha256": "286e6a21618cca0d6e5147830e9d0e5f4b2d03fe159726eeae6d7d4aad3b623d"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2618035,
+          "sha256": "5e60989b1f03efbefdb0e54fb9e5b9542847e2fb412caed1b77fec1a073f2d6e",
+          "paths": 66,
+          "objects": 20
+        }
+      ],
+      "detachedCommit": "ac29c1f8dbb37a26f46b8eee8eef3b0b9b4a5d28",
+      "detachedTree": "cf8e88a6d2bfbf5f724efac23ba535f8529944d1"
+    },
+    {
+      "key": "clearMRY",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/manifest.json",
+        "git": "648eeb3864af0c38a131ad7b6100f1d8d7051bb0"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-000.bin",
+          "git": "c94af9e0c238c6a487a9285b44fc0fdde107f2f2",
+          "bytes": 480000,
+          "sha256": "5f3dfce811981aa3f61802abaffa6752319ec526043ae7fb22a3b504752b9581"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-001.bin",
+          "git": "aff7cb11fadd3b7dc1e5d8e89c57c2295bacb28d",
+          "bytes": 480000,
+          "sha256": "31666d219e662c8511c3958938a3fb5185cd528ac3c9d9b849f9b5d02739b1eb"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-002.bin",
+          "git": "50a39859468ebe10936970e4a5b30ff9a152ca8f",
+          "bytes": 480000,
+          "sha256": "65d41b1f96062c3e8a92f0c910d1d8ba2e6da9fc25156ffb22c2d8c458a622ca"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-003.bin",
+          "git": "83863229e6d6656e0e4e055515ab570e496dc077",
+          "bytes": 480000,
+          "sha256": "e777b55a36f07a9af7e1175410037fa26f772e00feae38417274bc57440a79e0"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-004.bin",
+          "git": "a3ca249fd0d5d6052d392acf8fdcbe55620d3381",
+          "bytes": 480000,
+          "sha256": "2a739a935e80bac05dae1085813d3c1b71f2a780f43fff61e7ea17f0bd4463d7"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-mrycl06-fixed-trial-20261227/part-005.bin",
+          "git": "1a636616e62ce61c422ccc7611a51274184d5422",
+          "bytes": 216408,
+          "sha256": "dfcd729555ec3574a8c903023a8eb878eaeac55359a65953788f3aa9c25dc810"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2616408,
+          "sha256": "e4a3afd3522b823a92f1da35317514e2aea48cec62bf01b85c41fabe255885da",
+          "paths": 66,
+          "objects": 20
+        }
+      ],
+      "detachedCommit": "f12d3c3fd5531aea0e60bcf305e3f474ba38b869",
+      "detachedTree": "aa396bda48fd448b10a0aa6908f2e684c1ecc06b"
+    },
+    {
+      "key": "clearVTB",
+      "manifest": {
+        "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/manifest.json",
+        "git": "8456821ef3f08db09f2fb94225a871c6868ca2ea"
+      },
+      "parts": [
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-000.bin",
+          "git": "695106484f359498f12029eff0ff14ac08f63a21",
+          "bytes": 480000,
+          "sha256": "05ac1bf670ea08e8fb1e3371edd89971a120cd54cddde2f4587aeb857e1ae7cb"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-001.bin",
+          "git": "2e808a551934c967a6de0b2c9104b920b246f1a7",
+          "bytes": 480000,
+          "sha256": "e54a33c486b0d757a9fa132dac9e0d9d1b985522a2d7d853274bee3fc89ce0bd"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-002.bin",
+          "git": "077d6e39b61dac59a918e1b8103188a24e328ba8",
+          "bytes": 480000,
+          "sha256": "f3f35c685098a3613f86d3c64d2d7cc4c4e0b67146caf2c00152f6659bbcca65"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-003.bin",
+          "git": "f68914eddb531bb95c1bb093adc80bc944897cc6",
+          "bytes": 480000,
+          "sha256": "30088e828126a0373d6cf702ed9642eb75d127f047316a788999691b304526d8"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-004.bin",
+          "git": "c51fb0163c185f1b4e458cf4f96449ff4324c393",
+          "bytes": 480000,
+          "sha256": "ee6956e1751da179820005ac59a9b356884d42b52ed7b95c55f0e824970d7f76"
+        },
+        {
+          "path": "evidence/bl022-clearance-tenant-1440-ramen-vtb20-estimated-ticket-trial-20261227/part-005.bin",
+          "git": "d2cf0bd60e361c9575cdc38cd6f1f2fa8bbf0c5e",
+          "bytes": 191019,
+          "sha256": "32d39c7a92f2d16b57b2bc16b4a9f4d36b57a7d5611dd5941d0de65e9453b1a5"
+        }
+      ],
+      "archive": [
+        {
+          "bytes": 2591019,
+          "sha256": "1ad2f803fdb61acaef8c61d90a692248ed569ec8fd66084d2c85ac085a64f5c9",
+          "paths": 66,
+          "objects": 20
+        }
+      ],
+      "detachedCommit": "84cf996e348d6fc03966e55fa4cfa835ea607db0",
+      "detachedTree": "7c9c4c0eefaa53f52c0cb492b96990d1c89f9d1a"
+    }
+  ],
+  "integrity": "All 51 part create_blob returned Git SHA1 exact; each of 9 archives local complete path byte restore; first and last binary paths each remote fetched byte exact; all 8 manifests remote UTF8 fetch exact; other intermediate pieces not read back. No ref update.",
+  "notes": "Archive-local objects summed, not global unique. Static direct evidence four files separately read back from detached 2d239e39. Direct source4/target/full logs and any quiet A3 later to be added by root separately."
+}

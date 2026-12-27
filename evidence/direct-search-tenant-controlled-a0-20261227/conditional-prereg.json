@@ -1,0 +1,48 @@
+{
+  "status": "Conditional tenant-adopted A0-only controlled repin prepared; source candidate observed pre-adoption, no write/build/browser/B. Historical V3 pixel HOLD preserved.",
+  "recipe": {
+    "git": "6ae87d051b460d43b77ce8502dd8c75e96ef3050",
+    "sha256": "3f318eca6bc65c8546873d86965a2ec9ff6717a7092114b3d219040553062a81",
+    "syntax": "Python AST/compile, in-memory dummy commit/tree repin CAPTURE_JS compile PASS",
+    "priorA0Git": "4eff64ecd08131898b203768c7d28de8821f62db",
+    "priorA0Manifest": "9413d320ecf1e32330d8033d53577883e78887c1"
+  },
+  "anticipatedBase": {
+    "privateStage": "tenant-landlord-fixed-ui-07cf258",
+    "commit": "PENDING actual root adoption",
+    "tree": "PENDING actual root adoption",
+    "sourceCount": 1160,
+    "sourceDigest": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distCount": 7,
+    "distDigest": "39e11bfbea6d2d486b602cda078fb20cd0586bad6c6c5a92d7dea8bc5b65fabb",
+    "index": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+    "exactDelta": [
+      "src/App.tsx",
+      "src/components/TenantContextReference.tsx",
+      "src/components/TenantFixedReferenceAuthoring.css",
+      "src/components/TenantFixedReferenceAuthoring.test.tsx",
+      "src/components/TenantFixedReferenceAuthoring.tsx",
+      "src/lib/tenantFixedReferenceAuthoringV1.test.ts",
+      "src/lib/tenantFixedReferenceAuthoringV1.ts",
+      "src/lib/tenantFixedReferenceCommitHistory.test.ts"
+    ],
+    "inspectorTestUnchanged": true,
+    "ordinaryDataUnchanged": true
+  },
+  "sourceCondition": {
+    "sample": "business-sample-bakery-equipment-line",
+    "inputSHA": "f7ada5f6946f7f48a1de9b8ad976278268f65e3b6a1519db4494b8012dea0cfb",
+    "tenantKeysAbsent": true,
+    "source": "App.tsx plan/view + tenantContext gates TenantContextPanel and landlord-fixed authoring same-level; standalone sample has no tenant context. Repin explicitly asserts input and ordinary JSON no tenant keys, public 表示 route no tenant-fixed-authoring/form/receipt, controlled 出力 remount snapshot counts zero. Existing AOP3 inactive disclosure/fontpack guard retained."
+  },
+  "priorV3": {
+    "archive": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+    "fatal": "B-ordinary-before-full-nontarget-strict-exact",
+    "staticPixelDiagnosis": "e0c859e67219df2a497d199129910258592c8a14"
+  },
+  "commandAfterVerifiedAdoption": "python <recipe> --workspace /workspace/scratch/ccdb7c42ce26 --adopted-tenant-commit <verified-40hex> --adopted-tenant-tree <verified-40hex> --remote-adoption-verified-by-root --prior-a0-runner /workspace/scratch/ccdb7c42ce26/catalog-direct-search-aop3-baseline-1725/actual.py --out /workspace/scratch/ccdb7c42ce26/catalog-direct-search-tenant-controlled-pins",
+  "commandActualOnlyAfterGrant": "python /workspace/scratch/ccdb7c42ce26/catalog-direct-search-tenant-controlled-pins/run_catalog_direct_search_a0_tenant_controlled.py --workspace /workspace/scratch/ccdb7c42ce26 --stage /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo --out /workspace/scratch/ccdb7c42ce26/catalog-direct-search-A0-tenant-controlled-repro-1440",
+  "decision": "Exact current adopted root must equal tenant stage source/data/dist and verified remote commit/tree before any private repin write. A0 only three fresh baseline contexts, stable remount, full viewport pixels/no tolerance, exact DOM/style/fonts/raw6. Any repeat difference unsuitable; no B stage or rebase, no source change, no old V3 reclassification or adoption."
+}

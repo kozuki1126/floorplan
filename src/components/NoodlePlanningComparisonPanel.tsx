@@ -1,4 +1,6 @@
 import type {NoodleComparisonRow,NoodlePlanningComparison} from '../lib/noodlePlanningComparison';
+import {noodleCombustibleReference} from '../lib/noodleCombustibleReference';
+import {NoodleCombustibleReferencePanel} from './NoodleCombustibleReferencePanel';
 
 const summaryStyle={boxSizing:'border-box' as const,minHeight:44,padding:'10px 0',lineHeight:1.45,cursor:'pointer'};
 const signed=(v:number)=>v<0?'−'+Math.abs(v):v>0?'+'+v:'0';
@@ -39,10 +41,12 @@ function synthetic(r:NoodleComparisonRow){
  * Synthetic requirement is explicitly isolated from original reservation evidence. */
 export function NoodlePlanningComparisonPanel({readout:r}:{readout:NoodlePlanningComparison}){
  if(r.state==='hold')return <p data-role="noodle-planning-comparison" data-state="hold" role="status">現図との原本照合HOLD・比較を保留。</p>;
+ const combustible=noodleCombustibleReference(r);
  return <section data-role="noodle-planning-comparison" data-state={r.state} aria-label="麺ゆで機の資料比較（未配置参考）" style={{marginTop:6,minWidth:0,overflowWrap:'anywhere'}}>
   <details data-role="noodle-comparison-details">
    <summary style={summaryStyle}><strong>麺ゆで機：寸法・方式比較（{r.actual.rows.length}機種）</strong></summary>
    <p data-role="noodle-actual-scenario" style={{margin:'4px 0'}}><strong>元の設計仮予約 {r.actual.scenario.nominalWidthDepthMm.join(' × ')} mm</strong><br/>マルゼン／公称本体 W×D×H、差は元枠−公称。設置余裕ではありません。自動・籠数・熱源・設備条件・昇降高さの現要求は未設定。</p>
+   {combustible&&<NoodleCombustibleReferencePanel readout={combustible}/>}
    <div data-role="noodle-actual-source-rows" aria-label="元予約の比較">{r.actual.rows.map(body)}</div>
    <details data-role="noodle-synthetic-details" style={{marginTop:6,borderTop:'1px solid var(--border)'}}>
     <summary style={summaryStyle}><strong>合成例：{r.synthetic.scenario.nominalWidthDepthMm.join(' × ')} mm・自動{r.synthetic.scenario.minimumBaskets}籠以上</strong></summary>

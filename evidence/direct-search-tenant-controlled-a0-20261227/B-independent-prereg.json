@@ -1,0 +1,66 @@
+{
+  "status": "New independent controlled-context B test plan only; candidate source unchanged. Prior V3 original whole-viewport HOLD remains, not reclassified. No B stage/build/browser at preparation.",
+  "base": {
+    "commit": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+    "tree": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+    "sourceCount": 1160,
+    "sourceDigest": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "distCount": 7,
+    "distDigest": "39e11bfbea6d2d486b602cda078fb20cd0586bad6c6c5a92d7dea8bc5b65fabb",
+    "index": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70"
+  },
+  "controlledBaselineProof": {
+    "archive": "e706c7f40b960c8a64deff98798f3d69926ad8cd",
+    "reportSHA256": "90f144273beed3db083d234476e25be42b8fbb18d95a254fb3c4e1a47ff403d1",
+    "result": "THREE_FRESH_A0_FULL_VIEWPORT_EXACT_CONTROLLED_CONTEXT_ONLY",
+    "threeContexts12Each": true,
+    "sixFramesExact": true,
+    "sourceDataDistUnchanged": true,
+    "fullPngSHA256": "98dd60cc86ba627ba4325f8400ac620167c448b5c41d24c483107bebbcf389ff",
+    "domSHA256": "68acfb932fa84825a70c897616913aa97453e8a41a1c4ecd77c85a60c13ec2d0",
+    "platformFontsSHA256": "ff424e7a1377f94d051d8dd858ce6f2e32f91769ea99ab922c91c896e0a28855",
+    "ordinarySixExact": true,
+    "rawPaths": 40,
+    "uniqueObjects": 11,
+    "logicalBytes": 7244279,
+    "uniqueRawBytes": 1285371
+  },
+  "priorV3": {
+    "archive": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+    "reportSHA256": "32e28a88d86ff8cae09d8133af24446116d671498e22981683aec85a924051ac",
+    "fatal": "B-ordinary-before-full-nontarget-strict-exact",
+    "A0Bbefore": "120 pixels max1",
+    "A0Bafter": "117 pixels max1",
+    "A0A1before": "74 pixels max3",
+    "A0A1after": "0",
+    "audit": "e0c859e67219df2a497d199129910258592c8a14",
+    "decision": "HOLD retained original message-visible full viewport, no tolerance/ROI/mask."
+  },
+  "candidate": {
+    "stageRecipeGit": "dc6488ae484c0131ea9642e545369ed303effcce",
+    "stageRecipeSHA256": "76b2372001f34bc0c21e6872e12992c0ae442a7959c8388e18ce59f55b116e35",
+    "sourceCount": 1161,
+    "sourceDigest": "0ed63428ce335b042560049d38ed034ef56a68d9f6a16a567513a9d7a6307386",
+    "exactPatchGit": "5d45174c6c7fd440b05d9a5da85cb111b235a3ff",
+    "exactThreePosts": [
+      "e203e2aebfaf355219f56e2ccb35c7dcc94c4077",
+      "94fdefaad49c6b3307cd0441c21c151e48f8786e",
+      "8c09913e6380a066bec6f302daafbfbde741ed5f"
+    ],
+    "freshBuild": "PENDING root separate grant",
+    "stageCommand": "python <recipe> --workspace /workspace/scratch/ccdb7c42ce26 --verified-current-commit f239db7aa7719abb3003f90fabcb6907bbc15394 --verified-current-tree 4d75794b10586f1b48e6e4fa83ceb7f643787158 --root-authorized-private-source-stage"
+  },
+  "newIndependentScopes": [
+    {
+      "name": "Controlled ordinary output full viewport",
+      "protocol": "Same exact predeclared A0 controlled runner workflow: same frozen bakery input, 1440x900/DPR1/sRGB, fixed Date/light/reduced motion. Fresh A0/B/A1 after actual B target/type/build pinned. Each performs actual ordinary6, persistent feedback visible then public 表示→出力 remount, standalone tenant authoring absent, AOP3 disclosure closed/actions unmounted/no pack request. Public output tab focus, wheel-to-top body/panel0, neutral pointer, fonts/animations stable, fixed500ms+RAF and 250ms second frame. Full RGB frames, computed DOM/platform fonts and raw6 exact within each and cross. A0/A1 must reproduce previously proven controlled A0 full viewport/DOM/fonts/raw6 exactly; B must also exact. No tolerance, masking or ROI. If baseline not reproducible, unsuitable and stop. If B differs, HOLD."
+    },
+    {
+      "name": "Direct-search user workflow/semantic",
+      "protocol": "Separate updated current-source A0/B/A1 UI positive triad, original V3 8 cases/arm physical heading fully visible/hit-test, old closed mouse>=2 and /1; B actual direct44 visible 1 click/0 wheel both closed scopes, open controls unchanged, no absolute-Y improvement claim. Header block <= old visible block, 157 rows/title/AX/cautions, all search/category/model/support state, native Tab/Enter/Space, slash text input, no unexpected scroll, source3 thumbnails exact bytes/network, viewing 情報 tab and 157 disabled/support disabled, ArrowDown no transfer, standalone tenant and AOP3 idle guards, editing restored, refusal/lock/floor/tabletop/Undo, Fit, ordinary6 raw before-after and cross exact. Keep original message-visible screenshots in this scope as independent observable evidence and calculate strict full-frame diffs without masks/tolerance; original V3 HOLD remains and this scope does not authorize pixel-identical claim for old state."
+    }
+  ],
+  "decision": "Run controlled non-target full viewport triad first, then UI positive triad only if controlled passes; root approval and fresh B build pins required, current tenant branch unchanged or repin. Both scopes must pass their strict preregistered checks to support limited new controlled-state evidence; original V3 HOLD not overwritten. No adoption unless root independently evaluates product scope/full regression and prior HOLD. Desktop first, 390/320 later separate grant. New UI scope does not hide existing message-visible pixel differences."
+}

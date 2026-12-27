@@ -1,0 +1,52 @@
+{
+  "scope": "Tenant-adopted conditional A0-only controlled baseline repin. No B/build/test/browser. Original V3 strict HOLD untouched.",
+  "remoteTenantCommitVerifiedByRoot": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+  "remoteTenantTreeVerifiedByRoot": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+  "sourceCount": 1160,
+  "sourceDigest": "4f4804fdc1dd4de4a9d6b8df7cc98d7219f4d8f67f3a1157dbba89a8dba45526",
+  "dataCount": 318,
+  "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+  "distCount": 7,
+  "distDigest": "39e11bfbea6d2d486b602cda078fb20cd0586bad6c6c5a92d7dea8bc5b65fabb",
+  "index": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+  "tenantDeltaExact": {
+    "src/App.tsx": {
+      "before": "6277d7a94beee4bb3646f14349b6cc8963f3c16378bebe39e32a2597aa90dfa6",
+      "after": "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225"
+    },
+    "src/components/TenantContextReference.tsx": {
+      "before": "97a4af18724d354a5af8111b210612bac05ed0fb4dd7c76abef5abf4dbc1f6c3",
+      "after": "806b703182345bf188a430811805a73623bb80a70fca60258b3c37457e234367"
+    },
+    "src/components/TenantFixedReferenceAuthoring.css": {
+      "before": null,
+      "after": "9ee430daae98d0dfe38fb33523b77a0ead88b8a6c693ad240ded61ec2dcaccff"
+    },
+    "src/components/TenantFixedReferenceAuthoring.test.tsx": {
+      "before": null,
+      "after": "f5ab07d7f7d12953f47d60ed29f84719d3e80adfba0d3a8a491a953713ea5c62"
+    },
+    "src/components/TenantFixedReferenceAuthoring.tsx": {
+      "before": null,
+      "after": "58398124729fc5ed044470cefba801557c2bac0ddb2f40f3df0934ae76b46d89"
+    },
+    "src/lib/tenantFixedReferenceAuthoringV1.test.ts": {
+      "before": null,
+      "after": "81108e7a4fe76e9cde908d5a0d5d2f0c6097aaf6b8a6bec0bf33fe655644a819"
+    },
+    "src/lib/tenantFixedReferenceAuthoringV1.ts": {
+      "before": null,
+      "after": "41bfbe230ad48d7c3c8988c0f7224092e0ea0c900b127e40d9dd9ccefac55df1"
+    },
+    "src/lib/tenantFixedReferenceCommitHistory.test.ts": {
+      "before": null,
+      "after": "1223cb4921bf1b5fe48250274a5fe98c51e96e111c22c4899d4358c48667f82e"
+    }
+  },
+  "sampleStandaloneTenantContextAbsent": true,
+  "priorAop3RunnerGit": "4eff64ecd08131898b203768c7d28de8821f62db",
+  "runnerSHA256": "b17244959b0b5d029656f8f7a8e98ea756d53edff96830a61a2292b91d4b14cc",
+  "runnerGitExpected": "45109051ea964dd61786e4e71cca15072de53885",
+  "priorV3HoldArchive": "d9125e634acc996aa825079a884dc14a2ddcaa3e",
+  "cliAfterGrant": "python /workspace/scratch/ccdb7c42ce26/catalog-direct-search-tenant-controlled-pins/run_catalog_direct_search_a0_tenant_controlled.py --workspace /workspace/scratch/ccdb7c42ce26 --stage /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo --out /workspace/scratch/ccdb7c42ce26/catalog-direct-search-A0-tenant-controlled-repro-1440"
+}

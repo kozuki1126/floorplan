@@ -1,0 +1,73 @@
+{
+  "scope": "Only re-pin exact BL022 drawing-conditional source candidate/read-only dry-run after tenant adoption. No actual, stage apply or branch updates.",
+  "baseCommit": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+  "baseTree": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+  "baseBuild": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+  "sourceCount": 1160,
+  "docs": 221,
+  "evidence": 4887,
+  "oldPayloadExact": true,
+  "originalRamenCaseSourceGuardsExact": true,
+  "changedLines": {
+    "stage": [
+      6,
+      7,
+      8,
+      9,
+      13,
+      40,
+      61
+    ],
+    "runner": [
+      12,
+      23
+    ],
+    "pin": [
+      6,
+      7,
+      12,
+      26,
+      31
+    ]
+  },
+  "dryRun": {
+    "dryRun": true,
+    "baseCommit": "f239db7aa7719abb3003f90fabcb6907bbc15394",
+    "baseTree": "4d75794b10586f1b48e6e4fa83ceb7f643787158",
+    "baseBuild": "2725c7b20bdc58d6d76605c6ca2acd100c8229aea575c22a3924313aeda30f70",
+    "root": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+    "stage": "/workspace/scratch/ccdb7c42ce26/bl022-clearance-tenant-f239db7-stage1163",
+    "rootRegularFileCount": 6721,
+    "sourceCountBefore": 1160,
+    "sourceCountAfterExpected": 1163,
+    "expectedSourceDelta": [
+      "src/components/NoodleCombustibleReferencePanel.test.tsx",
+      "src/components/NoodleCombustibleReferencePanel.tsx",
+      "src/components/NoodlePlanningComparisonPanel.tsx",
+      "src/lib/noodleCombustibleReference.ts"
+    ],
+    "allPostGitVerified": true,
+    "stageDistAbsent": true,
+    "scope": "separate optional conditional drawing arithmetic; main BL022 source unchanged; no App/placement/model/data edit"
+  },
+  "files": {
+    "stage": {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/stage.py",
+      "git": "d75dce18b91fa185a9ad4f35ec5fa54e896dedb0",
+      "sha256": "519a1082ce46b9e3af05501754e7dd8393f22b0ea0da26a87f6ea5d1d54b7c54",
+      "bytes": 22474
+    },
+    "runner": {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/runner.py",
+      "git": "41d7a62e313e3b3d5e6d57305addfbf4097d483c",
+      "sha256": "6b69ce3bf7529f32dcce73cf380821ae01cda3d013a6c718a61d931209af2aa6",
+      "bytes": 35420
+    },
+    "pin": {
+      "path": "evidence/bl022-clearance-tenant-f239db7-static-20261227/pin.py",
+      "git": "6ac8026ffccef23193dee8e25f087f03b26d4a6e",
+      "sha256": "f268cc3faa6c5c23482e911d98a8a788d064c47b4742d6e51eaf91d3820d8c36",
+      "bytes": 3935
+    }
+  }
+}
