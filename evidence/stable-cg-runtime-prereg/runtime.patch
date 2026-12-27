@@ -1,0 +1,399 @@
+diff --git a/src/components/ExportPanel.test.ts b/src/components/ExportPanel.test.ts
+--- a/src/components/ExportPanel.test.ts
++++ b/src/components/ExportPanel.test.ts
+@@ -50,7 +50,7 @@
+     const a=renderToStaticMarkup(createElement(ExportPanel,props)),b=renderToStaticMarkup(createElement(ExportPanel,{...props,requestCgGlb:cg}));
+     const start=b.indexOf('data-role="cg-glb-disclosure"'),end=b.indexOf('</details>',start);
+     expect(a).not.toContain('cg-glb-disclosure');expect(start).toBeGreaterThan(b.indexOf('data-role="prototype-plan-exports"'));expect(end).toBeGreaterThan(start);
+-    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
++    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('CG用GLB（画像順安定化）');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
+     expect(b.match(/<details[^>]*data-role="cg-glb-disclosure"[^>]*>/)?.[0]).not.toContain('open=""');
+     const ordinary=(html:string)=>html.slice(html.indexOf('data-role="standard-plan-exports"'),html.indexOf('data-role="prototype-plan-exports"'));
+     expect(ordinary(b)).toBe(ordinary(a));expect(normal).not.toHaveBeenCalled();expect(cg).not.toHaveBeenCalled();expect(JSON.stringify(d)).toBe(before);
+diff --git a/src/components/ExportPanel.tsx b/src/components/ExportPanel.tsx
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -189,12 +189,14 @@
+   const [ceilingPolicy,setCeilingPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
+   const label='CG用GLB（計画色なし）';
+   const passiveLabel='CG用GLB（標準白天井・補助発光なし）';
+-  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label||busy===passiveLabel}>
++  const stableLabel='CG用GLB（画像順安定化）';
++  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label||busy===passiveLabel||busy===stableLabel}>
+     <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">全階・別出力</span></summary>
+     <div className="panel-disclosure-content">
+       <label className="field"><span>天井</span><select aria-label="CG用GLBの天井方針" style={{minHeight:44}} disabled={busy!==null} value={ceilingPolicy} onChange={event=>setCeilingPolicy(event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered')}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
+       <small>{ceilingCount>0?`登録天井 ${ceilingCount}件`:'天井未登録・補完なし'}／床・壁・什器を保持</small>
+       <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===label} onClick={run(label,async()=>{const options={ceilingPolicy};save(await request(options),options);})}>{busy===label?'書き出し中…':'CG用GLBを書き出す'}</button>
++      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===stableLabel} onClick={run(stableLabel,async()=>{const options={ceilingPolicy,binarySerializationPolicy:'stable-image-order-v1'} as const;save(await request(options),options);})}>{busy===stableLabel?'書き出し中…':'CG用GLB（画像順安定化）'}</button>
+       <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null||ceilingCount===0||ceilingPolicy!=='include-registered'} aria-busy={busy===passiveLabel} onClick={run(passiveLabel,async()=>{const options={ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'} as const;save(await request(options),options);})}>{busy===passiveLabel?'書き出し中…':'標準白天井・補助発光なし（試作）'}</button>
+     </div>
+   </details>;
+@@ -493,7 +495,7 @@
+             </div>
+           </div>
+         </details>
+-        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}.glb`)}/>}
++        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}${options.binarySerializationPolicy?'_stable-image-order-v1':''}.glb`)}/>}
+         {walkthroughPackage&&<WalkthroughProductionPackageExportControl key={walkthroughPackage.sessionKey} control={walkthroughPackage} busy={busy} run={run}/>}
+         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
+         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
+diff --git a/src/components/ThreePreview.tsx b/src/components/ThreePreview.tsx
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -43,7 +43,7 @@
+ import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
+ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
+ import { getAssetBlob } from '../lib/assetStore';
+-import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';
++import { assertCgGlbSource, cgGlbArtifactSettings, finalizeCgGlbBinarySerialization } from '../lib/cgGlbExportContract';
+ import { markRegisteredWhiteCeilingFill, suppressRegisteredWhiteCeilingFill, type PassiveCeilingEvidence } from '../lib/cgPassiveCeiling';
+ import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
+ import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+@@ -6505,9 +6505,10 @@
+           storeType: project.storeType,
+           exportQuality: 'detailed',
+           importedFixtureCount: detailed.importedCount,
+-          ...(detailed.cgEvidence?{cgExport:detailed.cgEvidence}:{}),
++          ...(detailed.cgEvidence?{cgExport:{...detailed.cgEvidence,...(cgOptions?.binarySerializationPolicy?{binarySerializationPolicy:cgOptions.binarySerializationPolicy}:{})}}:{}),
+         });
+-        return await exportGlbFromStaging(staging);
++        const blob=await exportGlbFromStaging(staging);
++        return cgOptions?.binarySerializationPolicy?await finalizeCgGlbBinarySerialization(blob,cgOptions):blob;
+       } finally {
+         detailed?.dispose();
+       }
+diff --git a/src/components/WalkthroughProductionPackageExportControl.test.tsx b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+--- a/src/components/WalkthroughProductionPackageExportControl.test.tsx
++++ b/src/components/WalkthroughProductionPackageExportControl.test.tsx
+@@ -9,7 +9,7 @@
+ };
+ describe('explicit collapsed walkthrough package export control',()=>{
+  it('one compact closed disclosure, actual policy name and one ZIP action, no automatic video/renderer',()=>{
+-  const html=render('ready');expect(html).toContain('data-role="walkthrough-production-package"');expect(html).not.toContain('open=""');expect(html).toContain('動画制作パック（ZIP）');expect(html).toContain('計画あり・出力時照合');expect(html).toContain('参考計画');expect(html).toContain('13');expect(html).toContain('CGモデル＋カメラ計画・動画未生成');expect(html).toContain('aria-label="動画制作パックの天井方針"');expect(html).toContain('include-registered');expect(html).toContain('omit-cutaway');expect(html).toContain('制作パックを書き出す');expect(html).not.toContain('disabled=""');expect(html.match(/<button/g)).toHaveLength(1);expect(html.match(/min-height:44px/g)).toHaveLength(3);
++  const html=render('ready');expect(html).toContain('data-role="walkthrough-production-package"');expect(html).not.toContain('open=""');expect(html).toContain('動画制作パック（ZIP）');expect(html).toContain('計画あり・出力時照合');expect(html).toContain('参考計画');expect(html).toContain('13');expect(html).toContain('CGモデル（画像順安定化）＋カメラ計画・動画未生成');expect(html).toContain('aria-label="動画制作パックの天井方針"');expect(html).toContain('include-registered');expect(html).toContain('omit-cutaway');expect(html).toContain('制作パックを書き出す');expect(html).not.toContain('disabled=""');expect(html.match(/<button/g)).toHaveLength(1);expect(html.match(/min-height:44px/g)).toHaveLength(3);
+  });
+  it.each([['missing','表示タブで動画計画を読み込んでください。'],['recheck','表示タブで原本を再照合してください。'],['blocked','現在の操作・出力が完了してから実行。']] as const)('disabled concise reason %s',(state,reason)=>{
+   const html=render(state);expect(html).toContain(reason);expect(html.match(/disabled=""/g)).toHaveLength(2);expect(html).toContain('aria-describedby=');if(state==='missing')expect(html).not.toContain('参考計画');
+diff --git a/src/components/WalkthroughProductionPackageExportControl.tsx b/src/components/WalkthroughProductionPackageExportControl.tsx
+--- a/src/components/WalkthroughProductionPackageExportControl.tsx
++++ b/src/components/WalkthroughProductionPackageExportControl.tsx
+@@ -17,11 +17,11 @@
+   <div className="panel-disclosure-content">
+    {control.title&&<small>{control.title} · {control.durationSeconds}秒 · {control.shotCount}ショット</small>}
+    <label className="field"><span>天井</span><select aria-label="動画制作パックの天井方針" style={{minHeight:44}} disabled={blocked} value={policy} onChange={event=>{const value=event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered';policyRef.current=value;generation.current++;setPolicy(value);}}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
+-   <small>CGモデル＋カメラ計画・動画未生成</small>
++   <small>CGモデル（画像順安定化）＋カメラ計画・動画未生成</small>
+    {reason&&<small id={reasonId}>{reason}</small>}
+    <button type="button" className="secondary wide" style={{minHeight:44}} disabled={blocked} aria-busy={working} aria-describedby={reason?reasonId:undefined} onClick={()=>{
+     const chosen=policyRef.current,issued=generation.current;
+-    void run(label,()=>control.request({ceilingPolicy:chosen},()=>mounted.current&&generation.current===issued&&policyRef.current===chosen))();
++    void run(label,()=>control.request({ceilingPolicy:chosen,binarySerializationPolicy:'stable-image-order-v1'},()=>mounted.current&&generation.current===issued&&policyRef.current===chosen))();
+    }}>{working?'書き出し中…':'制作パックを書き出す'}</button>
+   </div>
+  </details>;
+diff --git a/src/lib/cgGlbExportContract.test.ts b/src/lib/cgGlbExportContract.test.ts
+--- a/src/lib/cgGlbExportContract.test.ts
++++ b/src/lib/cgGlbExportContract.test.ts
+@@ -1,5 +1,5 @@
+ import {describe,expect,it} from 'vitest';
+-import {cgGlbArtifactSettings,assertCgGlbSource} from './cgGlbExportContract';
++import {cgGlbArtifactSettings,assertCgGlbSource,finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
+ import {DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS} from '../data/architecture';
+ import type {Ceiling,Level,Zone} from '../types';
+ 
+@@ -23,6 +23,17 @@
+     expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'omit-cutaway',ceilingSurfacePolicy:'passive-registered-white'})).toThrow('補助発光除去');
+     expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'unknown'} as never)).toThrow('補助発光除去');
+   });
++  it('stable policy leaves physical settings and legacy Blob unchanged and rejects unsupported combinations',async()=>{
++    const legacy={ceilingPolicy:'include-registered'} as const,stable={...legacy,binarySerializationPolicy:'stable-image-order-v1'} as const;
++    expect(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,stable)).toEqual(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,legacy));
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{...stable,ceilingSurfacePolicy:'passive-registered-white'})).toThrow('安定出力');
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{...legacy,binarySerializationPolicy:'unknown'} as never)).toThrow('安定出力');
++    const raw=new Blob(['legacy'],{type:'model/gltf-binary'});
++    expect(await finalizeCgGlbBinarySerialization(raw)).toBe(raw);
++    expect(await finalizeCgGlbBinarySerialization(raw,legacy)).toBe(raw);
++    expect(await finalizeCgGlbBinarySerialization(raw,{...legacy,ceilingSurfacePolicy:'passive-registered-white'})).toBe(raw);
++    await expect(finalizeCgGlbBinarySerialization(raw,stable)).rejects.toThrow('安定出力');
++  });
+   it('fails closed for duplicate IDs, missing level, invalid geometry or missing authored material',()=>{
+     expect(()=>assertCgGlbSource([level,level],[zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+     expect(()=>assertCgGlbSource([level],[zone,zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+diff --git a/src/lib/cgGlbExportContract.ts b/src/lib/cgGlbExportContract.ts
+--- a/src/lib/cgGlbExportContract.ts
++++ b/src/lib/cgGlbExportContract.ts
+@@ -1,16 +1,34 @@
+ import type { Ceiling, CgGlbExportOptions, Level, MaterialDefinition, ViewSettings, Zone } from '../types';
+ import { polygonArea, zonePolygon } from './geometry';
++import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1} from './cgGlbStableImageOrderV1';
+ 
+ /** Explicit CG-only artifact settings; all physical source layers, not a viewport cutaway. */
+ export function cgGlbArtifactSettings(source: ViewSettings, options: CgGlbExportOptions): ViewSettings {
+   if (!options || (options.ceilingPolicy !== 'include-registered' && options.ceilingPolicy !== 'omit-cutaway')) throw new Error('CG用GLBの天井方針を確認してください');
+   if (options.ceilingSurfacePolicy !== undefined && (options.ceilingSurfacePolicy !== 'passive-registered-white' || options.ceilingPolicy !== 'include-registered')) throw new Error('CG用GLBの標準白天井・補助発光除去は登録天井を含む場合のみ使用できます');
++  assertCgBinaryPolicy(options);
+   return {
+     ...source,
+     template: 'work',
+     layers: {...source.layers, spaces:true,walls:true,openings:true,fixtures:true,obstacles:true,ceilings:options.ceilingPolicy==='include-registered'},
+     sectionBox:{...source.sectionBox,enabled:false},
+   };
++}
++
++export function assertCgBinaryPolicy(options:CgGlbExportOptions):void{
++  if(options.binarySerializationPolicy!==undefined&&(options.binarySerializationPolicy!==STABLE_CG_IMAGE_ORDER_PROFILE_V1||options.ceilingSurfacePolicy!==undefined))throw new Error('CG用GLBの安定出力方針に未対応です');
++}
++/** Shared direct/package producer boundary. Legacy Blob identity and bytes stay untouched. */
++export async function finalizeCgGlbBinarySerialization(blob:Blob,options?:CgGlbExportOptions):Promise<Blob>{
++  if(!options)return blob;
++  assertCgBinaryPolicy(options);
++  if(options.binarySerializationPolicy===undefined)return blob;
++  if(blob.type!=='model/gltf-binary'||blob.size<=0)throw new Error('CG用GLBの安定出力データを確認できません');
++  const bytes=await blob.arrayBuffer();
++  if(bytes.byteLength!==blob.size)throw new Error('CG用GLBの安定出力データを確認できません');
++  const result=canonicalizeCgGlbImageOrderV1(bytes);
++  if(!result.ok)throw new Error('CG用GLBの安定出力に未対応のデータです: '+result.issue);
++  return result.changed?new Blob([result.buffer],{type:blob.type}):blob;
+ }
+ 
+ /** Source identity/envelope guard, not a construction, finish or clearance certification. */
+diff --git a/src/lib/cgGlbStableImageOrderV1.test.ts b/src/lib/cgGlbStableImageOrderV1.test.ts
+--- a/src/lib/cgGlbStableImageOrderV1.test.ts
++++ b/src/lib/cgGlbStableImageOrderV1.test.ts
+@@ -3,6 +3,7 @@
+ import {join} from 'node:path';
+ import {createHash} from 'node:crypto';
+ import JSZip from 'jszip';
++import {finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
+ import {MAX_GLB_ASSET_BYTES} from './assetValidation';
+ import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1,type StableCgImageOrderIssueV1} from './cgGlbStableImageOrderV1';
+ 
+@@ -76,6 +77,14 @@
+   for(const key of ['nodes','scenes','scene','accessors','materials','textures','samplers','meshes','buffers','extensionsUsed','asset'])expect(after.j[key]).toEqual(before.j[key]);
+   expect(after.j.bufferViews[0]).toEqual(before.j.bufferViews[0]);expect(after.bin.length).toBe(before.bin.length);
+  });
++ it('shared producer yields exact canonical real extracted image payload order; legacy Blob unchanged',async()=>{
++  const options={ceilingPolicy:'include-registered',binarySerializationPolicy:'stable-image-order-v1'} as const;
++  const marked=(order:number[])=>{const {j,bin}=wrapper(order);j.nodes[0].extras.cgExport.binarySerializationPolicy=options.binarySerializationPolicy;return new Blob([encode(j,bin)],{type:'model/gltf-binary'});};
++  const a=marked([0,1,2,3]),b=marked([1,2,3,0]);
++  expect(await finalizeCgGlbBinarySerialization(a,options)).toBe(a);
++  const output=await finalizeCgGlbBinarySerialization(b,options);expect(sha(await output.arrayBuffer())).toBe(sha(await a.arrayBuffer()));
++  expect(await finalizeCgGlbBinarySerialization(b,{ceilingPolicy:'include-registered'})).toBe(b);
++ });
+  it('valid generated CG with no images is unchanged, not a new serialization claim for geometry',()=>{
+   const a=raw([]),out=ok(canonicalizeCgGlbImageOrderV1(a));expect(out).toMatchObject({changed:false,imageViewCount:0,logicalImageCount:0});expect(out.buffer).toBe(a);
+  });
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.test.ts b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+--- a/src/lib/useWalkthroughProductionPackageAppSession.test.ts
++++ b/src/lib/useWalkthroughProductionPackageAppSession.test.ts
+@@ -27,6 +27,12 @@
+   for(const change of [{boundaryCurrent:()=>false},{policyCurrent:()=>false},{getReplacementEpoch:()=>4},{threeIdle:()=>false}]){
+    const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,...change})).rejects.toThrow();expect(c.prepare).not.toHaveBeenCalled();expect(c.save).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
+   }
++ });
++ it('rejects unknown serialization before lock and forwards explicit stable policy to preparation',async()=>{
++  const c=setup();await expect(runWalkthroughProductionPackageAppV1({...c,binarySerializationPolicy:'unknown'})).rejects.toThrow('安定出力');
++  expect(c.prepare).not.toHaveBeenCalled();expect(c.lock.current).toBeNull();
++  await runWalkthroughProductionPackageAppV1({...c,binarySerializationPolicy:'stable-image-order-v1'});
++  expect(c.prepare).toHaveBeenCalledWith(expect.objectContaining({binarySerializationPolicy:'stable-image-order-v1'}));
+  });
+  it('rejects the passive surface option before preparation, producer, lock or download',async()=>{
+   for(const ceilingPolicy of ['include-registered','omit-cutaway'] as const){
+diff --git a/src/lib/useWalkthroughProductionPackageAppSession.ts b/src/lib/useWalkthroughProductionPackageAppSession.ts
+--- a/src/lib/useWalkthroughProductionPackageAppSession.ts
++++ b/src/lib/useWalkthroughProductionPackageAppSession.ts
+@@ -7,7 +7,7 @@
+ type Lock={current:object|null};
+ type RunInput={
+  issued:WalkthroughPackageLeaseV1;lock:Lock;boundaryCurrent:()=>boolean;policyCurrent:()=>boolean;getReplacementEpoch:()=>number;threeIdle:()=>boolean;
+- ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];ceilingSurfacePolicy?:unknown;requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
++ ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];ceilingSurfacePolicy?:unknown;binarySerializationPolicy?:unknown;requestCg:(options:CgGlbExportOptions,token:object)=>Promise<Blob>;
+  save:(blob:Blob,filename:string)=>void;
+  prepare?:typeof prepareWalkthroughProductionPackageV1;
+ };
+@@ -31,12 +31,13 @@
+  if(!boundary())throw stale();
+  // W5b intentionally packages only the two original CG policies. Do not silently drop a passive request.
+  if(input.ceilingSurfacePolicy!==undefined)throw new Error(issueMessage['invalid-policy']);
++ if(input.binarySerializationPolicy!==undefined&&input.binarySerializationPolicy!=='stable-image-order-v1')throw new Error('CG用GLBの安定出力方針に未対応です');
+  if(lock.current!==null||!threeIdle())throw new Error('他の3D出力が完了してから実行してください。');
+  const token={};lock.current=token;
+  const active=()=>lock.current===token&&boundary();
+  let cgError:unknown;
+  try{
+-  const result=await prepare({issued,getCurrent:()=>active()?issued:null,getReplacementEpoch,ceilingPolicy,requestFreshCg:async request=>{
++  const result=await prepare({issued,getCurrent:()=>active()?issued:null,getReplacementEpoch,ceilingPolicy,binarySerializationPolicy:input.binarySerializationPolicy,requestFreshCg:async request=>{
+    if(!active())throw stale();
+    let blob:Blob;
+    try{blob=await requestCg(request.options,token);}catch(error){cgError=error;throw error;}
+@@ -84,7 +85,7 @@
+   const lease=issued.lease;
+   await runWalkthroughProductionPackageAppV1({issued:lease,lock,policyCurrent,getReplacementEpoch,threeIdle,
+    boundaryCurrent:()=>live.current===issued&&nativeCurrent()&&recordCurrent(lease.document,lease.record,lease.owner),
+-   ceilingPolicy:options.ceilingPolicy,ceilingSurfacePolicy:options.ceilingSurfacePolicy,requestCg,save:downloadBlob});
++   ceilingPolicy:options.ceilingPolicy,ceilingSurfacePolicy:options.ceilingSurfacePolicy,binarySerializationPolicy:options.binarySerializationPolicy,requestCg,save:downloadBlob});
+  };
+  return {sessionKey:projectId+':'+replacementEpoch,state:!record?'missing':!recordReady?'recheck':!eligible||threeBusy?'blocked':'ready',
+   ...(record?{title:record.plan.title,durationSeconds:record.durationSeconds,shotCount:record.plan.shots.length}:{}),request};
+diff --git a/src/lib/walkthroughProductionPackageV1.test.ts b/src/lib/walkthroughProductionPackageV1.test.ts
+--- a/src/lib/walkthroughProductionPackageV1.test.ts
++++ b/src/lib/walkthroughProductionPackageV1.test.ts
+@@ -1,4 +1,5 @@
+ import JSZip from 'jszip';
++import {finalizeCgGlbBinarySerialization} from './cgGlbExportContract';
+ import {describe,expect,it,vi} from 'vitest';
+ import {createDefaultProject} from '../data/templates';
+ import {makeDocument} from './storage';
+@@ -94,6 +95,27 @@
+   expect(out.archiveSha256).toBe(await sha(await out.blob.arrayBuffer()));const again=await prepareWalkthroughProductionPackageV1(args(f.lease,requestFreshCg,policy));if(!again.ok)throw Error(again.issue);
+   expect(again.archiveSha256).toBe(out.archiveSha256);expect(new Uint8Array(await again.blob.arrayBuffer())).toEqual(new Uint8Array(await out.blob.arrayBuffer()));expect(JSON.stringify([f.document,f.record])).toBe(before);
+  });
++ it.each(['include-registered','omit-cutaway'] as const)('stable v2 package embeds exact shared producer bytes for %s',async policy=>{
++  const f=await fixture(),options={ceilingPolicy:policy,binarySerializationPolicy:'stable-image-order-v1'} as const;
++  const j=cgJson(f.document,policy);
++  Object.assign(j.nodes[0].extras!.cgExport!,{binarySerializationPolicy:options.binarySerializationPolicy});
++  const direct=await finalizeCgGlbBinarySerialization(glb(j),options);
++  const requestFreshCg=vi.fn(async(request:WalkthroughPackageCgRequestV1)=>({request,blob:await finalizeCgGlbBinarySerialization(glb(j),request.options)}));
++  const a={...args(f.lease,requestFreshCg,policy),binarySerializationPolicy:options.binarySerializationPolicy};
++  const out=await prepareWalkthroughProductionPackageV1(a);if(!out.ok)throw Error(out.issue);
++  expect(requestFreshCg.mock.calls[0][0].options).toEqual(options);
++  expect(out.manifest.version).toBe(2);expect(out.manifest.cg.binarySerializationPolicy).toBe(options.binarySerializationPolicy);
++  expect(out.filename).toBe('walkthrough-production-stable-v1.zip');
++  const pack=await JSZip.loadAsync(await out.blob.arrayBuffer());
++  expect(await sha(await pack.file('scene.cg.glb')!.async('arraybuffer'))).toBe(await sha(await direct.arrayBuffer()));
++  const repeat=await prepareWalkthroughProductionPackageV1(a);if(!repeat.ok)throw Error(repeat.issue);expect(repeat.archiveSha256).toBe(out.archiveSha256);
++  expect(await prepareWalkthroughProductionPackageV1(args(f.lease,requestFreshCg,policy))).toEqual({ok:false,issue:'invalid-glb'});
++  expect(await prepareWalkthroughProductionPackageV1({...a,requestFreshCg:producer(f.document)})).toEqual({ok:false,issue:'invalid-glb'});
++  requestFreshCg.mockClear();
++  expect(await prepareWalkthroughProductionPackageV1({...a,binarySerializationPolicy:'unknown'})).toEqual({ok:false,issue:'invalid-policy'});
++  expect(await prepareWalkthroughProductionPackageV1({...a,ceilingSurfacePolicy:'passive-registered-white'})).toEqual({ok:false,issue:'invalid-policy'});
++  expect(requestFreshCg).not.toHaveBeenCalled();
++ });
+  it('requires current exact owner/epoch/record and rejects invalid policy before a producer runs',async()=>{
+   const f=await fixture(),requestFreshCg=producer(f.document);
+   expect(walkthroughPackageLeaseIsCurrentV1(f.lease,f.lease,3)).toBe(true);
+diff --git a/src/lib/walkthroughProductionPackageV1.ts b/src/lib/walkthroughProductionPackageV1.ts
+--- a/src/lib/walkthroughProductionPackageV1.ts
++++ b/src/lib/walkthroughProductionPackageV1.ts
+@@ -1,6 +1,7 @@
+ import JSZip from 'jszip';
+ import type {CgGlbExportOptions,FloorplanDocument} from '../types';
+ import {MAX_GLB_ASSET_BYTES,validateGlbStructure} from './assetValidation';
++import {canonicalizeCgGlbImageOrderV1,STABLE_CG_IMAGE_ORDER_PROFILE_V1} from './cgGlbStableImageOrderV1';
+ import {inspectWalkthroughPlanV1,type WalkthroughSourceLinkV1} from './walkthroughPlanV1';
+ import {WALKTHROUGH_SIDECAR_MAX_BYTES,prepareWalkthroughSidecarDownload,type SidecarOwner,type WalkthroughSidecarRecord} from './walkthroughSidecarSessionV1';
+ 
+@@ -17,9 +18,9 @@
+ export type WalkthroughPackageCgReceiptV1=Readonly<{request:WalkthroughPackageCgRequestV1;blob:Blob}>;
+ type Issue='stale-lease'|'source-not-current'|'invalid-policy'|'invalid-sidecar'|'cg-export-failed'|'cg-receipt-mismatch'|'invalid-glb'|'file-size'|'encode-failed';
+ type Artifact={path:string;bytes:number;sha256:string};
+-type CgMetadata={version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:'tint'|'kind-surface'}>;importedFixtureCount:number};
++type CgMetadata={version:1;binarySerializationPolicy?:typeof STABLE_CG_IMAGE_ORDER_PROFILE_V1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:'tint'|'kind-surface'}>;importedFixtureCount:number};
+ export type WalkthroughProductionManifestV1={
+- app:'floorplan-walkthrough-production-package';version:1;
++ app:'floorplan-walkthrough-production-package';version:1|2;
+  scope:'editorial-production-input-only';provenance:'same-live-native-document-cg-request-v1';
+  source:WalkthroughSourceLinkV1;
+  cg:CgMetadata;
+@@ -28,7 +29,7 @@
+  files:{scene:Artifact&{jsonChunkSha256:string;binChunkSha256:string};sidecar:Artifact;readme:Artifact};
+  limitations:{render:'not-assessed';collision:'not-assessed';doorState:'not-assessed';geometryQuality:'not-assessed';audio:'none';video:'none';binaryHashScope:'whole-GLB-and-JSON/BIN-chunks-including-materials'};
+ };
+-export type WalkthroughProductionPackageResultV1={ok:false;issue:Issue}|{ok:true;blob:Blob;filename:'walkthrough-production.zip';manifest:WalkthroughProductionManifestV1;archiveSha256:string;rendererAdmission:false};
++export type WalkthroughProductionPackageResultV1={ok:false;issue:Issue}|{ok:true;blob:Blob;filename:'walkthrough-production.zip'|'walkthrough-production-stable-v1.zip';manifest:WalkthroughProductionManifestV1;archiveSha256:string;rendererAdmission:false};
+ const hold=(issue:Issue):WalkthroughProductionPackageResultV1=>({ok:false,issue});
+ const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const arr=(v:unknown):unknown[]=>Array.isArray(v)?v:[];
+@@ -54,7 +55,7 @@
+ type ParsedCg={metadata:CgMetadata;jsonBytes:Uint8Array<ArrayBuffer>;binBytes:Uint8Array<ArrayBuffer>};
+ /** Structural and metadata admission only. Existing CG producer owns detailed
+  * physical/fixture roster checks. Do not claim mesh/collision certification. */
+-function parseCgArtifact(bytes:ArrayBuffer,document:FloorplanDocument,policy:CgGlbExportOptions['ceilingPolicy']):ParsedCg|null{
++function parseCgArtifact(bytes:ArrayBuffer,document:FloorplanDocument,policy:CgGlbExportOptions['ceilingPolicy'],serialization:CgGlbExportOptions['binarySerializationPolicy']):ParsedCg|null{
+  const structure=validateGlbStructure(bytes);if(structure.chunkCount!==2||!structure.hasBinaryChunk)return null;
+  const v=new DataView(bytes),jsonLength=v.getUint32(12,true),binOffset=20+jsonLength,binLength=v.getUint32(binOffset,true);
+  if(v.getUint32(binOffset+4,true)!==0x004e4942||binLength===0||binOffset+8+binLength!==bytes.byteLength)return null;
+@@ -70,6 +71,8 @@
+  const cg=meta.cgExport,registered=document.ceilings.map(c=>c.id),included=policy==='include-registered'?registered:[];
+  // W5b legacy policies cannot admit a passive result with unrepresented material semantics.
+  if(Object.hasOwn(cg,'passiveCeiling'))return null;
++ if(serialization===undefined?Object.hasOwn(cg,'binarySerializationPolicy'):cg.binarySerializationPolicy!==serialization)return null;
++ if(serialization!==undefined){const canonical=canonicalizeCgGlbImageOrderV1(bytes);if(!canonical.ok||canonical.changed||canonical.buffer!==bytes)return null;}
+  if(cg.version!==1||cg.ceilingPolicy!==policy||!validIdList(registered)||!idsEqual(cg.registeredCeilingIds,registered)||!idsEqual(cg.includedCeilingIds,included)||!Array.isArray(cg.removedPlanningRows))return null;
+  const zones=document.zones.map(z=>z.id);if(!validIdList(zones))return null;
+  const removed:CgMetadata['removedPlanningRows']=[],pairs=new Set<string>();
+@@ -110,19 +113,19 @@
+   for(const next of arr(n.children)){if(!validIndex(next,nodes.length))return null;stack.push(next);}
+  }
+  if(!geometry)return null;
+- return {metadata:{version:1,ceilingPolicy:policy,registeredCeilingIds:[...registered],includedCeilingIds:[...included],removedPlanningRows:removed,importedFixtureCount:meta.importedFixtureCount},jsonBytes:new Uint8Array(bytes,20,jsonLength),binBytes:new Uint8Array(bytes,binOffset+8,binLength)};
++ return {metadata:{version:1,...(serialization?{binarySerializationPolicy:serialization}:{}),ceilingPolicy:policy,registeredCeilingIds:[...registered],includedCeilingIds:[...included],removedPlanningRows:removed,importedFixtureCount:meta.importedFixtureCount},jsonBytes:new Uint8Array(bytes,20,jsonLength),binBytes:new Uint8Array(bytes,binOffset+8,binLength)};
+ }
+ const README='floorplan 動画制作パック（参考）\n\nscene.cg.glb: CG用3Dモデル（m、glTF Y-up）\nwalkthrough.floorplan-walkthrough.json: 別動画計画（mm、秒、階ローカルFL）\nmanifest.json: 原本・ファイルSHA256、天井方針、座標変換\n\n動画・音声は未生成。描画品質、衝突、扉状態、施工は未検証です。BINハッシュは形状・画像等を含む実バイトであり、形状のみの同一性証明ではありません。原本の照合は同じfloorplan設計データを使用してください。\n';
+ 
+ export async function prepareWalkthroughProductionPackageV1(input:{
+- issued:WalkthroughPackageLeaseV1;getCurrent:()=>WalkthroughPackageLeaseV1|null;getReplacementEpoch:()=>number;ceilingPolicy:unknown;ceilingSurfacePolicy?:unknown;
++ issued:WalkthroughPackageLeaseV1;getCurrent:()=>WalkthroughPackageLeaseV1|null;getReplacementEpoch:()=>number;ceilingPolicy:unknown;ceilingSurfacePolicy?:unknown;binarySerializationPolicy?:unknown;
+  requestFreshCg:(request:WalkthroughPackageCgRequestV1)=>Promise<WalkthroughPackageCgReceiptV1>;
+ }):Promise<WalkthroughProductionPackageResultV1>{
+  const {issued,getCurrent,getReplacementEpoch,requestFreshCg}=input;
+  const document=issued.document,record=issued.record,generation=issued.generation,owner={...issued.owner};
+  const current=()=>{try{return issued.document===document&&issued.record===record&&issued.generation===generation&&issued.owner.projectId===owner.projectId&&issued.owner.replacementEpoch===owner.replacementEpoch&&walkthroughPackageLeaseIsCurrentV1(issued,getCurrent(),getReplacementEpoch());}catch{return false;}};
+  if(!current())return hold('stale-lease');
+- const policy=input.ceilingPolicy;if(!policyValid(policy)||input.ceilingSurfacePolicy!==undefined)return hold('invalid-policy');
++ const policy=input.ceilingPolicy,serialization=input.binarySerializationPolicy;if(!policyValid(policy)||input.ceilingSurfacePolicy!==undefined||(serialization!==undefined&&serialization!==STABLE_CG_IMAGE_ORDER_PROFILE_V1))return hold('invalid-policy');
+  if(record.sourceState!=='current'||record.rendererAdmission!==false)return hold('source-not-current');
+  if(!finite(document.project.frontage)||document.project.frontage<=0||!finite(document.project.depth)||document.project.depth<=0)return hold('source-not-current');
+  let checked:Awaited<ReturnType<typeof inspectWalkthroughPlanV1>>;
+@@ -135,7 +138,7 @@
+  if(!file.ok)return hold(file.issue==='stale-session'?'stale-lease':file.issue==='file-size'?'file-size':'invalid-sidecar');
+  if(!current())return hold('stale-lease');
+  const planBytes=encode(file.file.json);if(planBytes.byteLength>WALKTHROUGH_SIDECAR_MAX_BYTES)return hold('file-size');
+- const request:WalkthroughPackageCgRequestV1=Object.freeze({lease:issued,source:Object.freeze({...plan.source}),options:Object.freeze({ceilingPolicy:policy})});
++ const request:WalkthroughPackageCgRequestV1=Object.freeze({lease:issued,source:Object.freeze({...plan.source}),options:Object.freeze({ceilingPolicy:policy,...(serialization?{binarySerializationPolicy:serialization}:{})})});
+  let receipt:WalkthroughPackageCgReceiptV1;
+  try{receipt=await requestFreshCg(request);}catch{return hold(current()?'cg-export-failed':'stale-lease');}
+  if(!current())return hold('stale-lease');
+@@ -143,18 +146,18 @@
+  const blob=receipt.blob;if(blob.type!=='model/gltf-binary')return hold('invalid-glb');
+  if(blob.size<=0||blob.size>MAX_GLB_ASSET_BYTES)return hold('file-size');
+  let bytes:ArrayBuffer,parsed:ParsedCg|null;
+- try{bytes=await blob.arrayBuffer();if(!current())return hold('stale-lease');if(bytes.byteLength!==blob.size)return hold('invalid-glb');parsed=parseCgArtifact(bytes,document,policy);}catch{return hold(current()?'invalid-glb':'stale-lease');}
++ try{bytes=await blob.arrayBuffer();if(!current())return hold('stale-lease');if(bytes.byteLength!==blob.size)return hold('invalid-glb');parsed=parseCgArtifact(bytes,document,policy,serialization);}catch{return hold(current()?'invalid-glb':'stale-lease');}
+  if(!parsed)return hold('invalid-glb');
+  // Reinspect after async producer; pointer checks alone do not excuse an
+  // accidental in-place native/record mutation. Never update the accepted plan.
+  const sameLiveSource=async()=>{try{const rechecked=await inspectWalkthroughPlanV1(record.plan,document);return current()&&record.sourceState==='current'&&record.rendererAdmission===false&&rechecked.ok&&rechecked.sourceState==='current'&&sameSource(rechecked.plan.source,plan.source)&&JSON.stringify(rechecked.plan)===JSON.stringify(plan);}catch{return false;}};
+  if(!await sameLiveSource())return hold(current()?'source-not-current':'stale-lease');
+- const readme=encode(README);
++ const readme=encode(README+(serialization?'画像の格納順のみ安定化（stable-image-order-v1）。画質・形状の追加補正はありません。\n':''));
+  try{
+   const [glbSha,jsonSha,binSha,sidecarSha,readmeSha]=await Promise.all([digest(bytes),digest(parsed.jsonBytes),digest(parsed.binBytes),digest(planBytes),digest(readme)]);
+   if(!current())return hold('stale-lease');
+   const manifest:WalkthroughProductionManifestV1={
+-   app:'floorplan-walkthrough-production-package',version:1,scope:'editorial-production-input-only',provenance:'same-live-native-document-cg-request-v1',
++   app:'floorplan-walkthrough-production-package',version:serialization?2:1,scope:'editorial-production-input-only',provenance:'same-live-native-document-cg-request-v1',
+    source:{...plan.source},cg:parsed.metadata,
+    coordinates:{profile:'floorplan-plan-mm-local-fl-to-gltf-y-up-m-v1',frontageM:document.project.frontage,depthM:document.project.depth,levels:document.levels.map(l=>({id:l.id,elevationM:l.elevation})),gltfAxis:'X=planXmm/1000-frontageM/2;Y=levelElevationM+FLmm/1000;Z=planYmm/1000-depthM/2',yaw:'0=-Z;positive=+X',pitch:'positive=+Y'},
+    plan:{id:plan.id,durationSeconds:checked.durationSeconds,frameRate:plan.frameRate,aspect:{...plan.aspect},shotIds:plan.shots.map(s=>s.id)},
+@@ -170,6 +173,6 @@
+   const archiveSha256=await digest(archiveBytes);
+   if(!await sameLiveSource())return hold(current()?'source-not-current':'stale-lease');
+   if(!current())return hold('stale-lease');
+-  return {ok:true,blob:new Blob([archiveBytes],{type:'application/zip'}),filename:'walkthrough-production.zip',manifest,archiveSha256,rendererAdmission:false};
++  return {ok:true,blob:new Blob([archiveBytes],{type:'application/zip'}),filename:serialization?'walkthrough-production-stable-v1.zip':'walkthrough-production.zip',manifest,archiveSha256,rendererAdmission:false};
+  }catch{return hold(current()?'encode-failed':'stale-lease');}
+ }
+diff --git a/src/types.ts b/src/types.ts
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -842,7 +842,7 @@
+ export type ViewMode = 'plan' | 'split' | 'three';
+ 
+ /** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
+-export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white' }>;
++export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white'; binarySerializationPolicy?: 'stable-image-order-v1' }>;
+ 
+ export interface SceneExportHandle {
+   exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;
