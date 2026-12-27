@@ -1,0 +1,57 @@
+{
+  "scope": "W5 independent exact terminal raw, no omitted paths; STORE ZIP reconstruction exact (not re-export)",
+  "root": "W5b-MUGI-v3-1440-negative-replacement-stay-three-v4",
+  "pathCount": 3,
+  "paths": {
+    "B/accepted-edited.sidecar.json": {
+      "sha256": "aec588b47f6c03ed158607fb77dd1e27f6a4357614fe856427b5c10d80ee1359",
+      "bytes": 3308,
+      "mode": 420,
+      "mtimeNs": 1798391731643961600,
+      "priorW5": {
+        "path": "A0/undo-current.sidecar.json",
+        "bytes": 3308,
+        "manifestGit": "462b793482f46571e509b34ddef261980b11b789"
+      }
+    },
+    "B/before.json": {
+      "sha256": "0b24bdc84d970325d574377b1c782f63da02c7cbbbdb234bdf35aa9913806d60",
+      "bytes": 56457,
+      "mode": 420,
+      "mtimeNs": 1798391726856000500,
+      "priorW5": {
+        "path": "A0/before.json",
+        "bytes": 56457,
+        "manifestGit": "462b793482f46571e509b34ddef261980b11b789"
+      }
+    },
+    "report.json": {
+      "sha256": "6faacab657a82f610755187c28361545500622dc45cb2a5a920563904190b8ee",
+      "bytes": 6378,
+      "mode": 420,
+      "mtimeNs": 1798391777146967600,
+      "object": "6faacab657a82f610755187c28361545500622dc45cb2a5a920563904190b8ee"
+    }
+  },
+  "objects": {
+    "6faacab657a82f610755187c28361545500622dc45cb2a5a920563904190b8ee": {
+      "rawRecipe": {
+        "kind": "raw-file",
+        "path": "report.json"
+      },
+      "encoding": "gzip9-mtime0",
+      "rawBytes": 6378,
+      "compressedSHA": "96f37723f66650955da37dd098ab7e2235a049cd08cfba764979fcafa5a165b0",
+      "compressedBytes": 2339,
+      "parts": [
+        {
+          "index": 0,
+          "sha256": "96f37723f66650955da37dd098ab7e2235a049cd08cfba764979fcafa5a165b0",
+          "git": "02060f5dbd5ec3a619cb44fdafaf63ec2bb23bc6",
+          "bytes": 2339
+        }
+      ]
+    }
+  },
+  "exactRestoreVerified": true
+}
