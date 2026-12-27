@@ -1,0 +1,42 @@
+{
+  "scope": "actual old texture vs intended encoded mathematical values, not corrected Blender model/render",
+  "archive": "diagnostic-proof.zip",
+  "bytes": 576708,
+  "sha256": "02f969c1e1304df767657b058f62d8e69badb5d925214162f96a6a43879722ee",
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "41794deb7c8f34efd8959be7e25e7ac85c14cd56233891286b88e0179e47d5e4",
+      "git": "b6f087c1c16c4a5ebc4f0ccb38b0131cb06df213"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 400000,
+      "bytes": 176708,
+      "sha256": "b2ca37294b112367bd0ef623121d6bd6e99a49381799485f3a5ad3df78c85738",
+      "git": "b46f302692c781ce2b0a02c98530550058d74156"
+    }
+  ],
+  "dependencies": {
+    "sourceEncodingPreregGit": "6d938513826efafc315d0702170404204813909b"
+  },
+  "files": [
+    {
+      "name": "compose.py",
+      "sha256": "84efeb05558c8661e544b1958a8a9e0d1d4be2dcdd31e3f6764f5a05d559ae13",
+      "bytes": 2364
+    },
+    {
+      "name": "receipt.json",
+      "sha256": "0a6d0f535cb0004d49b526a4adaa8e48be5bc3298e00497beed258b0ce32824a",
+      "bytes": 508
+    },
+    {
+      "name": "texture-data-comparison.png",
+      "sha256": "cd586f21ccc3845d27e60fd9833edc8630eb228798fda5ec8c579e23c5712c2f",
+      "bytes": 576848
+    }
+  ]
+}
