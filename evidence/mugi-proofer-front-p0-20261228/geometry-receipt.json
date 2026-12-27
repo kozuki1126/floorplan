@@ -1,0 +1,389 @@
+{
+  "scope": "source closed rectangles, drawing longitudinal door projection, generic front-band; no physical collision or operation certification",
+  "inputSha256": {
+    "evidence/fictional-bakery-foodretail-20261227/bakery.project.json": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+    "evidence/fictional-bakery-foodretail-20261227/plans.json": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "assets/catalog/maruzen-mbkh4e-handle680-closed.json": "7bbed2b44e84bfc36a6a5d32f91e6ee155b7b7752d50a6147af47deb3772af5f",
+    "src/assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-near.glb": "887f7805105d3e8a70a784af1545a9404da938b2991d9e6e481c30b8ef0184a4"
+  },
+  "sourceCounts": {
+    "fixtures": 17,
+    "fixtureTypes": 17,
+    "assets": 14,
+    "walls": 5,
+    "openings": 6,
+    "zones": 7,
+    "ceilings": 0
+  },
+  "changedPaths": [
+    "fixtures[id=fixture-fictional-bakery-mugi-20261227-proofer].rotation",
+    "fixtures[id=fixture-fictional-bakery-mugi-20261227-proofer].y"
+  ],
+  "selected": "B1",
+  "A": {
+    "closedBoxMm": [
+      3800,
+      350,
+      4570,
+      1030
+    ],
+    "frontDirection": "-Y",
+    "nominalFrontDatumYmm": 385,
+    "doorProjectionTipYmm": -135,
+    "conditionalBeyondInnerRearWallMm": 215,
+    "backOrFrontClosedGapToRearWallMm": 270,
+    "genericFrontBandMm": [
+      3800,
+      -550,
+      4570,
+      350
+    ],
+    "doorProjectionFullWidthIllustrativeRectMm": [
+      3800,
+      -135,
+      4570,
+      350
+    ],
+    "doorTipToKitchenCrossMm": null,
+    "closedFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedWallIntersectionMm2": {
+      "wall-fictional-bakery-mugi-20261227-rear": 0,
+      "wall-fictional-bakery-mugi-20261227-left": 0,
+      "wall-fictional-bakery-mugi-20261227-right": 0,
+      "wall-fictional-bakery-mugi-20261227-front": 0,
+      "wall-fictional-bakery-mugi-20261227-partition": 0
+    },
+    "closedRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "openProjectionRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "openProjectionOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "genericBandReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "openProjectionReservedIntersectionMm2": {
+      "oven": 0
+    }
+  },
+  "B0RotationOnly": {
+    "closedBoxMm": [
+      3800,
+      350,
+      4570,
+      1030
+    ],
+    "frontDirection": "+Y",
+    "nominalFrontDatumYmm": 995,
+    "doorProjectionTipYmm": 1515,
+    "conditionalBeyondInnerRearWallMm": 0,
+    "backOrFrontClosedGapToRearWallMm": 270,
+    "genericFrontBandMm": [
+      3800,
+      1030,
+      4570,
+      1930
+    ],
+    "doorProjectionFullWidthIllustrativeRectMm": [
+      3800,
+      1030,
+      4570,
+      1515
+    ],
+    "doorTipToKitchenCrossMm": 285,
+    "closedFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedWallIntersectionMm2": {
+      "wall-fictional-bakery-mugi-20261227-rear": 0,
+      "wall-fictional-bakery-mugi-20261227-left": 0,
+      "wall-fictional-bakery-mugi-20261227-right": 0,
+      "wall-fictional-bakery-mugi-20261227-front": 0,
+      "wall-fictional-bakery-mugi-20261227-partition": 0
+    },
+    "closedRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandRouteIntersectionMm2": {
+      "kitchen-cross": 100100,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "openProjectionRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "openProjectionOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "genericBandReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "openProjectionReservedIntersectionMm2": {
+      "oven": 0
+    }
+  },
+  "B1RotationAndMinShift": {
+    "closedBoxMm": [
+      3800,
+      220,
+      4570,
+      900
+    ],
+    "frontDirection": "+Y",
+    "nominalFrontDatumYmm": 865,
+    "doorProjectionTipYmm": 1385,
+    "conditionalBeyondInnerRearWallMm": 0,
+    "backOrFrontClosedGapToRearWallMm": 140,
+    "genericFrontBandMm": [
+      3800,
+      900,
+      4570,
+      1800
+    ],
+    "doorProjectionFullWidthIllustrativeRectMm": [
+      3800,
+      900,
+      4570,
+      1385
+    ],
+    "doorTipToKitchenCrossMm": 415,
+    "closedFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedWallIntersectionMm2": {
+      "wall-fictional-bakery-mugi-20261227-rear": 0,
+      "wall-fictional-bakery-mugi-20261227-left": 0,
+      "wall-fictional-bakery-mugi-20261227-right": 0,
+      "wall-fictional-bakery-mugi-20261227-front": 0,
+      "wall-fictional-bakery-mugi-20261227-partition": 0
+    },
+    "closedRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "genericBandOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "openProjectionRouteIntersectionMm2": {
+      "kitchen-cross": 0,
+      "kitchen-to-sales": 0,
+      "stock-to-display": 0,
+      "main-shop": 0,
+      "cross-shop": 0,
+      "cash-staff": 0
+    },
+    "openProjectionOtherFixtureIntersectionMm2": {
+      "fixture-fictional-bakery-mugi-20261227-blast": 0,
+      "fixture-fictional-bakery-mugi-20261227-fridge": 0,
+      "fixture-fictional-bakery-mugi-20261227-mixer": 0,
+      "fixture-fictional-bakery-mugi-20261227-sink": 0,
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-cart-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-large": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-mid": 0,
+      "fixture-fictional-bakery-mugi-20261227-prep-small": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-a": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 0,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 0,
+      "fixture-fictional-bakery-mugi-20261227-cold": 0,
+      "fixture-fictional-bakery-mugi-20261227-cash": 0,
+      "fixture-fictional-bakery-mugi-20261227-pack-aux": 0
+    },
+    "closedReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "genericBandReservedIntersectionMm2": {
+      "oven": 0
+    },
+    "openProjectionReservedIntersectionMm2": {
+      "oven": 0
+    }
+  },
+  "minimalShiftMm": 130,
+  "frontRefMm": 900,
+  "sideRefMm": 100,
+  "drawing": "06926 2017.2 standard non-L; 520 from nominal face, 35 closed handle; longitudinal difference 485; full-width projection is illustrative not actual sweep or lateral extent",
+  "allNonTargetDeepExact": true,
+  "candidateSha256": "487c33f151c6a727fbd30397c286c2cca68a72be21e90ebdce0b4eb9190055aa"
+}
