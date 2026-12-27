@@ -45,6 +45,8 @@ import { ValidationPanel } from './components/ValidationPanel';
 import { ExportPanel } from './components/ExportPanel';
 import { MetricsPanel } from './components/MetricsPanel';
 import { ViewPanel } from './components/ViewPanel';
+import { WalkthroughSidecarPanel } from './components/WalkthroughSidecarPanel';
+import { useWalkthroughSidecarAppSession } from './lib/useWalkthroughSidecarAppSession';
 import { SceneErrorBoundary } from './components/SceneErrorBoundary';
 import { useAppDialog, type AppDialogCopy } from './components/AppDialog';
 import { generateZonesWithDiagnostics, ZONE_KINDS } from './data/templates';
@@ -792,6 +794,10 @@ export default function App() {
   const [selections, setSelections] = useState<EntitySelection[]>([]);
   const [activeLevelId, setActiveLevelId] = useState(() => history.present.levels[0]?.id ?? 'level_ground');
   const [viewMode, setViewMode] = useState<ViewMode>(initialWorkspaceLayout.viewMode);
+  // Independent, memory-only sidecar. Explicit replacement invalidates even same project ID.
+  const walkthroughReplacementRef=useRef(0);
+  const [walkthroughReplacementEpoch,setWalkthroughReplacementEpoch]=useState(0);
+  const invalidateWalkthroughReplacement=useCallback(()=>{setWalkthroughReplacementEpoch(++walkthroughReplacementRef.current);},[]);
   const reference=project.planningReference;
   const referenceStatus=useMemo(()=>planningReferenceStatus({project,levels,verticalConnections,zones,fixtures,obstacles,walls,openings,ceilings}),[project,levels,verticalConnections,zones,fixtures,obstacles,walls,openings,ceilings]);
   const [planningUI,setPlanningUI]=useState<{reference:StoreProject['planningReference'];visible:boolean;selectedKey:string|null}>({reference:undefined,visible:false,selectedKey:null});
@@ -2958,12 +2964,13 @@ export default function App() {
       tone: 'danger',
       confirmLabel: '読み込んで置き換える',
     })) return false;
+    invalidateWalkthroughReplacement();
     dispatch({ type: 'reset', next: historyStateFromDocument(doc), reason: 'confirmed-document-import' });
     claimActiveLevel(doc.levels[0]?.id ?? 'level_ground', doc.levels);
     setSelection(null);
     setSelections([]);
     return true;
-  }, [claimActiveLevel, showConfirm]);
+  }, [claimActiveLevel, showConfirm,invalidateWalkthroughReplacement]);
 
   const handleSaveSnapshot = useCallback(async () => {
     const label = await showPrompt({
@@ -3020,11 +3027,12 @@ export default function App() {
       confirmLabel: 'この状態を復元',
     })) return;
     const doc = snapshot.document;
+    invalidateWalkthroughReplacement();
     dispatch({ type: 'restoreSnapshot', next: historyStateFromDocument(doc), reason: 'confirmed-snapshot-restore' });
     claimActiveLevel(doc.levels[0]?.id ?? 'level_ground', doc.levels);
     setSelection(null);
     setSelections([]);
-  }, [claimActiveLevel, showConfirm, snapshots]);
+  }, [claimActiveLevel, showConfirm, snapshots,invalidateWalkthroughReplacement]);
 
   const handleDeleteSnapshot = useCallback(async (id: string) => {
     const target = snapshots.find((item) => item.id === id);
@@ -3331,6 +3339,11 @@ export default function App() {
     () => makeDocument(project, zones, fixtures, obstacles, documentExtras(history.present)),
     [history.present, project, zones, fixtures, obstacles],
   );
+  const walkthroughSidecar=useWalkthroughSidecarAppSession(documentValue,walkthroughReplacementEpoch,walkthroughReplacementRef,{
+    viewMode,committedTemplate:viewSettings.template,rightTab:rightTab==='view'?'view':'other',
+    panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
+    appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
+  });
   // UI-only trial ownership. No geometry, type, asset, cost or history changes until
   // explicit trial-add of one selected candidate. The memo timestamp belongs to this history.
   const [nkbRotation,setNkbRotation]=useState<NkbTrialRotation>(0);
@@ -3447,6 +3460,7 @@ export default function App() {
       return;
     }
     setSnapshots(snapshotResult.snapshots);
+    invalidateWalkthroughReplacement();
     dispatch({ type: 'replaceWithReference', next: historyStateFromDocument(replacement), reason: 'confirmed-golden-repair' });
     claimActiveLevel(replacement.levels[0]?.id ?? 'level_ground', replacement.levels);
     setAnalysisScopeMode('building');
@@ -3454,7 +3468,7 @@ export default function App() {
     setSelections([]);
     setValidationFocus(null);
     setActiveValidationIssueId(null);
-  }, [claimActiveLevel, documentValue, goldenRepairMode, showAlert, showConfirm, snapshots]);
+  }, [claimActiveLevel, documentValue, goldenRepairMode, showAlert, showConfirm, snapshots,invalidateWalkthroughReplacement]);
 
   const totalArea = shellArea(project, resolvedActiveLevelId);
   const zonedArea = activeZones.reduce((sum, zone) => sum + zoneArea(zone), 0);
@@ -3850,6 +3864,7 @@ export default function App() {
                 onUpdate={updateViewSettings}
                 onUpdateProject={updateProject}
                 onTemplate={handleViewTemplate}
+                walkthroughSidecar={<WalkthroughSidecarPanel {...walkthroughSidecar}/>}
                 onImportAsset={handleImportAsset}
                 modelImportDisabled={selectedFixtureIsReadOnly}
                 selectedFixtureName={selectedFixture?.name}

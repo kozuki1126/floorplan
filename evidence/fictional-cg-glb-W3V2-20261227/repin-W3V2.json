@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "scope": "Conditional CG artifact re-pin only after W3 V2 adoption; if W3 HOLD use prior independent D1 candidate unchanged. No staging, browser, build, root/ref mutation.",
+  "base": {
+    "observedStage": "/tmp/walkthrough-app-wire-D1V4-private",
+    "source": [
+      1173,
+      "dcb2aead3215f63d6fcc3ab697f4677154a56362d73b0f46c681256476e3e8b7"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "0cf70f1ebc000a644a5a95529110e6bb61e5a9e1e44f8f56ca0598a3f78b60b6"
+    ],
+    "indexSHA": "b0e16d972e1cb8e1036fafad7ffe154a095e0d155eeacb506181e29622d9635f",
+    "adoption": "pending; parent verifies full official and remote ref/tree + root sync before apply"
+  },
+  "previousD1": {
+    "commit": "df8a8e08d9f335362e82591b0c377b4551d637d9",
+    "tree": "46414aba62e35abe05b5a32a65e237236f6b1826",
+    "source": [
+      1166,
+      "26135763e638ee5f62fcc301b32ca6566a695521e4180540a28b4180fe73455d"
+    ],
+    "gateBlob": "e253349caa1e47438670b7d85446d9f9f0219fe5",
+    "priorPatch": "a0226913deec6b416d3f99e7d3ca9b2f39d0ec23",
+    "pureDirectAssertions": 31
+  },
+  "D1toW3ExactDiff": {
+    "src/App.tsx": [
+      "f31da4a4f42237f8d6474e13f28f8c773ae19ff2e873452d1637c7a4557ae804",
+      "3e1dce2fc5d97b85177b07ceaeaf264e310e156d7f74ebc482897857f9be8a99"
+    ],
+    "src/components/ViewPanel.tsx": [
+      "a5e14898fedeb6540212389940e7b4bd36af7478b6cc5439bf28870eda14d23c",
+      "93c8392e4b50b37fefc6e19253372ff7f9e6ea581d13d95ce81459fed631d681"
+    ],
+    "src/components/WalkthroughSidecarPanel.css": [
+      null,
+      "4b79300d6ac0f3b68b0c28e087a77a986bec6982296c793645c6790768858288"
+    ],
+    "src/components/WalkthroughSidecarPanel.test.tsx": [
+      null,
+      "72f38a4b96296770733c0b1321c45dea23982aa8d7547a54effbc7b63b7341f4"
+    ],
+    "src/components/WalkthroughSidecarPanel.tsx": [
+      null,
+      "ed4fba897df25ca3fdbfafdd479559e790336b68ca0aef1af8993e9b265e91fd"
+    ],
+    "src/lib/useWalkthroughSidecarAppSession.test.ts": [
+      null,
+      "9612a3d79ad508c26cf2bbedf32fe693da17bdf00accecf642bbc30d0a9f9a67"
+    ],
+    "src/lib/useWalkthroughSidecarAppSession.ts": [
+      null,
+      "cc5c641c609d9d6b1bbf5f3449d6b89ff82436b51511a3e59ed1b41f9cd4c2d2"
+    ],
+    "src/lib/walkthroughPlanV1.test.ts": [
+      null,
+      "91d1fd11dd235d9391989f42d65818caa7349b65e2e0b1b5b45874392ea5bb73"
+    ],
+    "src/lib/walkthroughPlanV1.ts": [
+      null,
+      "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5"
+    ],
+    "src/lib/walkthroughSidecarSessionV1.test.ts": [
+      null,
+      "4c28d8b007f67a5ce4169aff4e13edd9c635e85e70fd1a16e99e16294c1ab103"
+    ],
+    "src/lib/walkthroughSidecarSessionV1.ts": [
+      null,
+      "7f423ece571489eb9873f347ab2357f0872a40731830240f18fbb1514fae2d6f"
+    ]
+  },
+  "candidate": {
+    "source": [
+      1175,
+      "9bcd25984ed0050f783c29a7352135b0773561365c41bd6874fb301c739ee081"
+    ],
+    "paths": {
+      "src/types.ts": {
+        "preSHA256": "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+        "postSHA256": "98e2104261cc647e5d423d1c4e2cf70593ced1a882bc1115824565bcc23dc191",
+        "preGit": "04fe0cbabe13ae5db81da4bd3601b6e6ea458b9c",
+        "postGit": "0da05b1a06c8af1d23b3ce50e52edc46b2ad46d5",
+        "preBytes": 27692,
+        "postBytes": 27922
+      },
+      "src/App.tsx": {
+        "preSHA256": "3e1dce2fc5d97b85177b07ceaeaf264e310e156d7f74ebc482897857f9be8a99",
+        "postSHA256": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+        "preGit": "8d1de651fe3a425ce33a15e71a45fcb71aca98f1",
+        "postGit": "dd42374118d874d1dddaae9109167aa17a16193c",
+        "preBytes": 254226,
+        "postBytes": 254996
+      },
+      "src/components/ExportPanel.tsx": {
+        "preSHA256": "f748cb0a5055d70e816ce7e4f1d71342447177e6370a0be006cae3bbfc1d7eaa",
+        "postSHA256": "b6c910bc86cc6da2294df33b719eb9894920ae0b25953970cf3def56dde3c8ec",
+        "preGit": "f9b15ab0083cc30a6c5219974f7241ed5d953c4e",
+        "postGit": "3e27ab4150bd2d242b001c36ff68345c5164f1c6",
+        "preBytes": 32444,
+        "postBytes": 34437
+      },
+      "src/components/ThreePreview.tsx": {
+        "preSHA256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+        "postSHA256": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+        "preGit": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+        "postGit": "4c706bb2c7f841fbfcf92322010e23f7a96c9575",
+        "preBytes": 1409238,
+        "postBytes": 1417039
+      },
+      "src/components/ThreePreview.test.ts": {
+        "preSHA256": "186a9a91fc1fd389be85b67eb43f457fdb51bfbcc2e7ce011d5408842f511eb7",
+        "postSHA256": "de6a104d2d4dfdd886f0e2f86b7960d8fa04681924d9457229985492ed648157",
+        "preGit": "4469c969f930f8cf5551f52d62402791a87d9813",
+        "postGit": "abb0d5ad93e3f98aeb9f0de67a682cf6896831fa",
+        "preBytes": 845436,
+        "postBytes": 851651
+      },
+      "src/components/ExportPanel.test.ts": {
+        "preSHA256": "57598d1a61b0b3f209ea6277f9be107ffa89ae9a4ce1349aeeeddd816a41e829",
+        "postSHA256": "a94f7908f37fd4f449df2395b5deb4fb2a3b0ea837195cb4c3a2b6c2607ac672",
+        "preGit": "b1c36e0b201d75950b039500ca514f94bdae6ebd",
+        "postGit": "f9a07edc5ffea9099e0093784acdff298fee5273",
+        "preBytes": 16450,
+        "postBytes": 18068
+      },
+      "src/lib/cgGlbExportContract.ts": {
+        "preSHA256": null,
+        "postSHA256": "25dab215fc197f126c3f46b5da157b12e2a4c2c043b8dac5dac6021c3c8bb3b2",
+        "preGit": null,
+        "postGit": "9889d82f08ec4240e06cf0be8ad0a1896e0114db",
+        "preBytes": 0,
+        "postBytes": 2572
+      },
+      "src/lib/cgGlbExportContract.test.ts": {
+        "preSHA256": null,
+        "postSHA256": "808915d48b23cbd84d9c9088e03d131919ca4e0e9aa6e23366b2f0dfc74934c7",
+        "preGit": null,
+        "postGit": "94f901939a2c8a93c8f0d448d1593be525f5abf2",
+        "preBytes": 0,
+        "postBytes": 2736
+      }
+    },
+    "AppProof": {
+      "sourceSHA": "3e1dce2fc5d97b85177b07ceaeaf264e310e156d7f74ebc482897857f9be8a99",
+      "postSHA": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+      "postGit": "dd42374118d874d1dddaae9109167aa17a16193c",
+      "anchors": 5,
+      "reversibility": "all 5 original CG exact anchors match 1 each; reverse only those replaces recovers W3 source bytes exact; all previous W3 sidecar wiring and D1 Escape helper untouched"
+    },
+    "nonApp": "Other 7 pre/post raw file pins byte-identical to prior D1 candidate, new helper/test absent in W3",
+    "static": "8 AST PASS and stage AST compile PASS; pure31 from byte-identical helper prior D1 proof, not rerun. No target/full/build/actual CG."
+  },
+  "priorW3Observed": {
+    "scope": "UI-only, renderer disabled",
+    "width1440": "PASS_UI_ONLY 83/83",
+    "reportSHA": "b5da09e4424f38ad0b7112cf82f0a84eca7b1889248019bac47fced7b1a9c6e5",
+    "runnerSHA": "2fcfbaa7ddcaa0f1f11ad665ad02e1893e4fcf93be2547564f4c379a88d6531d",
+    "sourceProjectSHA": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "sidecarSHA": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+    "sourceCanonicalSHA": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "mobileFull": "pending at this re-pin observation"
+  },
+  "gateCarryover": [
+    "Use prior actual-gate-and-contract.json exactly, except base/source/dist/build and App post pins updated to current fully adopted W3 V2. Target pure CG/ThreePreview/ExportPanel/App plus W3 existing sidecar/session/plan tests; full original tests/doc links unchanged, no exclusions. W3 source candidate pending full/mobile; no CG run before adoption.",
+    "Additional non-target W3 public A0/B/A1 control: in 3D committed Presentation/Walkthrough + right-tab view, load exact sidecar, verify current status and save `.floorplan-walkthrough.json` source plan exact. Switch to Export; sidecar card absent by existing scope. Invoke ordinary GLB and B explicit CG option; use existing pendingThreeExports control, no new sidecar state or renderer authorization. Return to view; same owner/document is rechecked by W3 hook and retained in-memory record current, independent save semantic exact before/after. Current route/memory is not copied into CG root or ordinary project, no sidecar plan or camera/video output in GLB. Explicit replacement same-id and stale-source behavior from existing W3 gate unchanged.",
+    "Do not use previous UI-only W3 runner's `--disable-webgl` condition as proof CG output; W3 sidecar regression stays UI-only, CG actual requires ordinary detailed artifact/source export readiness with actual renderer as allowed by original prereg. No actual camera/video quality assertion.",
+    "Existing W3 pendingThreeExports===0 eligibility preserved, current App CG owner checks do not modify W3 replacement ref/epoch; D1 Escape handling untouched. Re-run original W3 four-scope evidence as appropriate, first HOLD retained, no reduced criteria."
+  ],
+  "command": "python stage-W3V2.py --root floorplan-recovered-repo --stage fictional-cg-glb-private-W3V2; dry-run default, explicit --apply by parent only after W3 adoption/root sync. No new src candidate if actual base differs."
+}

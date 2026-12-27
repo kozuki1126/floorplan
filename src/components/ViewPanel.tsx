@@ -5,7 +5,7 @@ import './ViewPanelSingleFloorVertical.css';
 import './ViewPanelLayerGrid.css';
 import {ViewSectionBoxControls} from './ViewSectionBoxControls';
 import {ModelAssetLibraryRow} from './ModelAssetLibraryRow';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { FileImage, Layers3, Plus, Upload } from 'lucide-react';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT } from '../lib/levels';
 import {
@@ -40,6 +40,7 @@ interface ViewPanelProps {
   onUpdate: (patch: Partial<ViewSettings>) => void;
   onUpdateProject?: (patch: Partial<StoreProject>) => void | Promise<unknown>;
   onTemplate: (template: ViewSettings['template']) => void;
+  walkthroughSidecar?: ReactNode;
   onImportAsset: (file: File, role: 'underlay' | 'model') => Promise<void>;
   modelImportDisabled: boolean;
   selectedFixtureName?: string;
@@ -112,6 +113,7 @@ export function ViewPanel({
   onUpdate,
   onUpdateProject,
   onTemplate,
+  walkthroughSidecar,
   onImportAsset,
   modelImportDisabled,
   selectedFixtureName,
@@ -518,6 +520,7 @@ export function ViewPanel({
         </div>
       </section>
 
+      {walkthroughSidecar}
       <section className="panel-block">
         <h2>レイヤー</h2>
         <div className="layer-list">

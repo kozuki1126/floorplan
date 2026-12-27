@@ -1,0 +1,100 @@
+{
+  "status": "STATIC_PRIVATE_SOURCE_ONLY_NO_RUNTIME_BUILD_OR_ADOPTION",
+  "zipSHA": "18f80361113abc5a47d9a2ee102533455fe5f25d15ee65d361538b87e4542665",
+  "zipGit": "7087a18e853daa4628ff52e58f3a2dc2a8911d0e",
+  "zipBytes": 511957,
+  "paths": 15,
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "44254fb13e9576266abfe26f139f7ecdb97490734b3748bc1d6d784ccea4eca7",
+      "git": "aa4eeb4ebb546ebdb034ea0ec2edb738f1e0d97f"
+    },
+    {
+      "path": "part01.bin",
+      "offset": 480000,
+      "bytes": 31957,
+      "sha256": "e3969970809861b10b89935abe1351e22dddc09c6fb62f3d56a511d2a645f58a",
+      "git": "809c487bc74319e955668818bd79b8ac99ac1c89"
+    }
+  ],
+  "files": {
+    "cafe-W900-private-trial.floorplan.json": {
+      "sha256": "a163437d4b6563b9d463fc59f09518355d0eb1b17ecab3ad6ab45045d67c3947",
+      "gitBlob": "4a5b7d3740ce36d3f898c8ecdb5e26f233565574",
+      "bytes": 45843
+    },
+    "README.md": {
+      "sha256": "3779c1e5329d7b896588cd1e05f8260103b6c8cfccf3b09e1201c84ee06f792d",
+      "gitBlob": "0d516bf2ca5641b91dcab035e84b95852d4ead0f",
+      "bytes": 3110
+    },
+    "prepare.py": {
+      "sha256": "32b89b9543624ef68d43d23a04417234eb872219f7870346ab631d2020f0cdad",
+      "gitBlob": "4c80b31e13c9e3359472ee7346c132bce0a535e7",
+      "bytes": 11139
+    },
+    "overlay/source-map.json": {
+      "sha256": "8bf7bcdd445c1822b40eab98bfc2d4205f26ae213ad9b5a60c2c7244cb8dc9f3",
+      "gitBlob": "1611a68fa30b0417fd30752e05bc4054e43828e9",
+      "bytes": 3692
+    },
+    "overlay/src/components/Inspector.tsx": {
+      "sha256": "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f",
+      "gitBlob": "9bdbb828b54b6209fc1d9869af1412920977e1a1",
+      "bytes": 211978
+    },
+    "overlay/src/components/ThreePreview.tsx": {
+      "sha256": "8e92547f9307246f3bef1d3621ca97ce7185383c8eec9a2d55adbbed0c39a450",
+      "gitBlob": "7ffbd98374a9cc59890e3dd84da1fe3facac69fb",
+      "bytes": 1410210
+    },
+    "overlay/src/data/fixtureAssets.ts": {
+      "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "gitBlob": "22c0d02f92df51374d436310c42b33b17586a728",
+      "bytes": 119247
+    },
+    "overlay/src/lib/w900AppTrial.test.ts": {
+      "sha256": "6c8e599d1ad2d6cd388874fa8061eddb37fe93cc9ad65071e97f7dec9d22d2a4",
+      "gitBlob": "f888b7b42cd989d1cd24caaed22f49ebbff84659",
+      "bytes": 7219
+    },
+    "overlay/src/lib/fixtureModelStatus.ts": {
+      "sha256": "d8c54ca6ecb8c67684f56cd816a0656fb68f562a89f4298ea1288bd59c676b85",
+      "gitBlob": "8801a760f0222dca0f1a7c38e58ceb5624cd1b13",
+      "bytes": 81029
+    },
+    "overlay/src/lib/fixturePlacement.ts": {
+      "sha256": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "gitBlob": "c28ecd7fb051ac683771c63b4e253bc755d66048",
+      "bytes": 159666
+    },
+    "overlay/src/lib/builtinAssets.ts": {
+      "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "gitBlob": "244d970ad3834b26156d4eea5c182b621a05fb18",
+      "bytes": 58714
+    },
+    "overlay/src/lib/verifiedImportRegistry.ts": {
+      "sha256": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "gitBlob": "87e4b1cd1184f35bc595797dd6e82dbf3ffba33d",
+      "bytes": 91324
+    },
+    "overlay/src/lib/rcs612nTrialContract.ts": {
+      "sha256": "785c7be3f4ecd0524081f193b7ebc5778b275cfb0abeb8c151ab92bf01deb4d1",
+      "gitBlob": "ad298a3f4503809562bb12511db389c07774163a",
+      "bytes": 4012
+    },
+    "overlay/src/lib/w900TrialDescriptor.ts": {
+      "sha256": "3b3d11e7d4b3417e54193d7536b4fb26507370f83608fdef9ab37d05247700e3",
+      "gitBlob": "09c790ff7979c27b71076e2dee1291c1f8dd2d62",
+      "bytes": 6841
+    },
+    "overlay/src/assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb": {
+      "sha256": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
+      "gitBlob": "84f75e7b52e04a42c744ca9e134fd53b25481716",
+      "bytes": 100148
+    }
+  }
+}

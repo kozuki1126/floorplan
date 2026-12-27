@@ -1,0 +1,495 @@
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -838,8 +838,11 @@
+ 
+ export type ViewMode = 'plan' | 'split' | 'three';
+ 
++/** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
++export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway' }>;
++
+ export interface SceneExportHandle {
+-  exportGlb: () => Promise<Blob>;
++  exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;
+   capturePng: () => Promise<Blob>;
+   resetCamera: () => void;
+   setCameraPreset: (preset: 'iso' | 'top' | 'front' | 'walk') => void;
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -126,6 +126,7 @@
+ import type {
+   AssetModel,
+   Ceiling,
++  CgGlbExportOptions,
+   EntitySelection,
+   Fixture,
+   FixtureKind,
+@@ -3218,11 +3219,14 @@
+     });
+   }, []);
+ 
+-  const requestThreeExport = useCallback(async (kind: 'glb' | 'png'): Promise<Blob> => {
++  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState): Promise<Blob> => {
+     if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
++    const assertCgOwner=()=>{if(cgOptions&&(kind!=='glb'||!cgOwner||presentRef.current!==cgOwner||frontageAuthoringLiveRef.current.topologyPending||frontageAuthoringLiveRef.current.rightTab!=='export'||gestureBaseRef.current))throw new Error('CG用GLBの設計が変更されました。現在の設計から再度出力してください');};
++    assertCgOwner();
+     setPendingThreeExports((current) => current + 1);
+     try {
+       const handle = await acquireThreeExportHandle();
++      if(cgOptions){assertCgOwner();const blob=await handle.exportGlb(cgOptions);assertCgOwner();return blob;}
+       return kind === 'glb' ? await handle.exportGlb() : await handle.capturePng();
+     } finally {
+       if (appMountedRef.current) setPendingThreeExports((current) => Math.max(0, current - 1));
+@@ -3230,6 +3234,7 @@
+   }, [acquireThreeExportHandle]);
+ 
+   const requestGlb = useCallback(() => requestThreeExport('glb'), [requestThreeExport]);
++  const requestCgGlb = useCallback((options:CgGlbExportOptions) => requestThreeExport('glb',options,history.present), [requestThreeExport,history.present]);
+   const requestThreePng = useCallback(() => requestThreeExport('png'), [requestThreeExport]);
+ 
+   const handleSceneSelect = useCallback((
+@@ -3895,7 +3900,7 @@
+                 <div className="dimension-reference-entry">
+                   <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
+                 </div>
+-                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestThreePng={requestThreePng} onImport={handleImport} />
++                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} onImport={handleImport} />
+               </>
+             )}
+           </div>
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -10,7 +10,7 @@
+   FileType2,
+   FolderInput,
+ } from 'lucide-react';
+-import type { Fixture, FloorplanDocument, ValidationResult } from '../types';
++import type { CgGlbExportOptions, Fixture, FloorplanDocument, ValidationResult } from '../types';
+ import {
+   downloadBlob,
+   drawingPdfBlob,
+@@ -68,6 +68,7 @@
+   activeLevelId: string;
+   validation: ValidationResult;
+   requestGlb: () => Promise<Blob>;
++  requestCgGlb?: (options: CgGlbExportOptions) => Promise<Blob>;
+   requestThreePng: () => Promise<Blob>;
+   onImport: (raw: string) => boolean | Promise<boolean>;
+ }
+@@ -181,7 +182,20 @@
+   </details>;
+ }
+ 
+-export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
++export function CgGlbExportControl({ceilingCount,busy,request,save,run}:{ceilingCount:number;busy:string|null;request:(options:CgGlbExportOptions)=>Promise<Blob>;save:(blob:Blob,options:CgGlbExportOptions)=>void;run:(label:string,task:()=>Promise<void>)=>()=>void}){
++  const [ceilingPolicy,setCeilingPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
++  const label='CG用GLB（計画色なし）';
++  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label}>
++    <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">全階・別出力</span></summary>
++    <div className="panel-disclosure-content">
++      <label className="field"><span>天井</span><select aria-label="CG用GLBの天井方針" style={{minHeight:44}} disabled={busy!==null} value={ceilingPolicy} onChange={event=>setCeilingPolicy(event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered')}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
++      <small>{ceilingCount>0?`登録天井 ${ceilingCount}件`:'天井未登録・補完なし'}／床・壁・什器を保持</small>
++      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===label} onClick={run(label,async()=>{const options={ceilingPolicy};save(await request(options),options);})}>{busy===label?'書き出し中…':'CG用GLBを書き出す'}</button>
++    </div>
++  </details>;
++}
++
++export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport }: ExportPanelProps) {
+   const fileRef = useRef<HTMLInputElement>(null);
+   const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
+   const [sampleBusy,setSampleBusy]=useState(false);
+@@ -474,6 +488,7 @@
+             </div>
+           </div>
+         </details>
++        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}.glb`)}/>}
+         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
+         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
+         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -42,6 +42,7 @@
+ import { deduplicateEmbeddedGlbImages } from '../lib/glbImageDedup';
+ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
+ import { getAssetBlob } from '../lib/assetStore';
++import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';
+ import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
+ import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+ import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
+@@ -104,7 +105,7 @@
+   type InteractionModeTransitionTiming,
+   type QualityTransitionMilestone,
+ } from '../lib/qualityTransitionTiming';
+-import type { AssetModel, Ceiling, EntitySelection, Fixture, FixtureTypeDefinition, FootprintRingV4, FootprintSetV4, GestureFinalUpdate, Level, MaterialDefinition, Obstacle, Opening, Point, SceneExportHandle, Selection, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
++import type { AssetModel, Ceiling, CgGlbExportOptions, EntitySelection, Fixture, FixtureTypeDefinition, FootprintRingV4, FootprintSetV4, GestureFinalUpdate, Level, MaterialDefinition, Obstacle, Opening, Point, SceneExportHandle, Selection, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
+ import {
+   deriveVerticalConnectionDesign,
+   deriveVerticalCirculationDesign,
+@@ -6455,7 +6456,7 @@
+   },[viewingSelectionHidden]);
+ 
+   useImperativeHandle(ref, () => ({
+-    exportGlb: () => sceneReadiness.runWhenReady(async () => {
++    exportGlb: (cgOptions?: CgGlbExportOptions) => sceneReadiness.runWhenReady(async () => {
+       if(tenantConceptRunRef.current)throw new Error('概念3D検証中は通常GLB出力停止');
+       const viewportRoot = modelRootRef.current;
+       if (!viewportRoot) throw new Error('3D model is not ready.');
+@@ -6476,6 +6477,7 @@
+         materials,
+         assets,
+         viewSettings,
++        ...(cgOptions ? {cgOptions} : {}),
+         maxAnisotropy: rendererRef.current?.capabilities.getMaxAnisotropy() ?? 1,
+         sourceRoot: viewportRoot,
+         sourcePresentationState: levelPresentationRef.current,
+@@ -6491,6 +6493,7 @@
+       let detailed: DetailedExportScene | undefined;
+       try {
+         detailed = await buildWork;
++        if(cgOptions&&(detailed.cancelled||detailed.failedImports||!detailed.cgEvidence))throw new Error('CG用GLBの原本モデル確認が完了していません');
+         const staging = createGlbExportStaging(detailed.root, createLevelPresentationState(), {
+           generator: 'floorplan v3.0',
+           units: 'meters',
+@@ -6498,6 +6501,7 @@
+           storeType: project.storeType,
+           exportQuality: 'detailed',
+           importedFixtureCount: detailed.importedCount,
++          ...(detailed.cgEvidence?{cgExport:detailed.cgEvidence}:{}),
+         });
+         return await exportGlbFromStaging(staging);
+       } finally {
+@@ -11035,6 +11039,7 @@
+       zoneSurface.receiveShadow = true;
+       zoneSurface.name = `Zone_Surface_${safeObjectName(zone.name)}`;
+       zoneSurface.userData = { zoneId: zone.id, selectableType: 'zone', selectableId: zone.id, kind: zone.kind, presentationSurface: true };
++      cgPlanningZoneProof.set(zoneSurface,{zone,role:'kind-surface'});
+       modelRoot.add(zoneSurface);
+       surfaceMaterial.dispose();
+     }
+@@ -11055,8 +11060,10 @@
+     zoneFloor.renderOrder = 2;
+     zoneFloor.name = `Zone_${safeObjectName(zone.name)}`;
+     zoneFloor.userData = { zoneId: zone.id, selectableType: 'zone', selectableId: zone.id, kind: zone.kind, areaSqm: zoneArea(zone) };
+-    if (zoneOpacity > 0.001) modelRoot.add(zoneFloor);
+-    else disposeObject(zoneFloor);
++    if (zoneOpacity > 0.001) {
++      cgPlanningZoneProof.set(zoneFloor,{zone,role:'tint'});
++      modelRoot.add(zoneFloor);
++    } else disposeObject(zoneFloor);
+ 
+     const outline = polygonLine(zonePolygon(zone), selected ? 0.043 : 0.025, project, selected ? '#35a48f' : '#354f49', selected ? 0.8 : (current.presentationView ? 0 : 0.16));
+     if (selected || !current.presentationView) helperRoot.add(outline);
+@@ -11209,6 +11216,82 @@
+   else disposeObject(contextGround);
+     },
+   };
++}
++
++type CgPlanningZoneProof = Readonly<{ zone: Zone; role: 'kind-surface' | 'tint' }>;
++// Private object identity, not a marker from GLB extras. A vendor/future authored
++// mesh with merely similar names or metadata is never admitted to this removal.
++const cgPlanningZoneProof = new WeakMap<THREE.Mesh, CgPlanningZoneProof>();
++
++export function filterCgPlanningZoneMeshes(root: THREE.Group, zones: readonly Zone[]): Array<{zoneId:string;role:CgPlanningZoneProof['role']}> {
++  const expected = new Map<string,CgPlanningZoneProof>();
++  for(const zone of zones){
++    const tint={zone,role:'tint' as const};
++    const key=(role:CgPlanningZoneProof['role'])=>JSON.stringify([zone.id,role]);
++    if(expected.has(key('tint')))throw new Error('CG用GLBのゾーンIDが重複しています');
++    expected.set(key('tint'),tint);
++    if(presentationZoneSurface(zone.kind))expected.set(key('kind-surface'),{zone,role:'kind-surface'});
++  }
++  const admitted: Array<{node:THREE.Mesh;proof:CgPlanningZoneProof}>=[];
++  root.traverse(node=>{
++    if(!(node instanceof THREE.Mesh))return;
++    const proof=cgPlanningZoneProof.get(node);if(!proof)return;
++    const {zone,role}=proof;
++    const k=JSON.stringify([zone.id,role]),source=expected.get(k),meta=node.userData;
++    const material=node.material,kindSurface=role==='kind-surface';
++    const profile=kindSurface?presentationZoneSurface(zone.kind):null;
++    if(!source||source.zone!==zone||node.children.length||!node.parent||objectLevelId(node)!==zone.levelId||meta.zoneId!==zone.id||meta.selectableId!==zone.id||meta.selectableType!=='zone'||meta.kind!==zone.kind||
++      node.name!==`Zone_${kindSurface?'Surface_':''}${safeObjectName(zone.name)}`||
++      !(material instanceof THREE.MeshStandardMaterial)||!node.geometry.attributes.position||node.geometry.attributes.position.count===0||
++      (kindSurface?(!profile||meta.presentationSurface!==true||meta.areaSqm!==undefined||material.opacity!==profile.opacity):(meta.presentationSurface!==undefined||meta.areaSqm!==zoneArea(zone)||material.opacity!==.045)))throw new Error('CG用GLBの計画ゾーン識別が一致しません');
++    expected.delete(k);admitted.push({node,proof});
++  });
++  if(expected.size)throw new Error('CG用GLBの計画ゾーン識別が不足しています');
++  // Verify the complete target set before touching any mesh. This never modifies
++  // input source arrays or the independently retained viewport.
++  for(const {node}of admitted){node.removeFromParent();disposeObject(node);}
++  return admitted.map(({proof})=>({zoneId:proof.zone.id,role:proof.role}));
++}
++
++function assertCgPhysicalScene(root:THREE.Group,levels:readonly Level[],ceilings:readonly Ceiling[],includeCeiling:boolean):void{
++  const floors=new Set<string>(),seenCeilings=new Map<string,THREE.Mesh>();
++  root.traverse(node=>{
++    if(node.name==='Shell_Floor_Invalid_Authoritative_Footprint')throw new Error('CG用GLBの登録床が無効です');
++    if(!(node instanceof THREE.Mesh))return;
++    if((node.name==='Shell_Floor'||(node.parent?.name==='Shell_Floor'&&node.userData.footprintSlab===true))&&node.geometry.attributes.position?.count>0){
++      const id=objectLevelId(node);if(id)floors.add(id);
++    }
++    if(node.userData.selectableType==='ceiling'&&node.userData.ceilingCutaway===true){
++      const id=node.userData.selectableId;
++      if(typeof id!=='string'||seenCeilings.has(id))throw new Error('CG用GLBの登録天井が重複しています');
++      seenCeilings.set(id,node);
++    }
++  });
++  if(levels.some(level=>!floors.has(level.id)))throw new Error('CG用GLBの登録床が不足しています');
++  if(!includeCeiling){if(seenCeilings.size)throw new Error('CG用GLBの天井省略方針が一致しません');return;}
++  if(seenCeilings.size!==ceilings.length)throw new Error('CG用GLBの登録天井数が一致しません');
++  for(const ceiling of ceilings){
++    const node=seenCeilings.get(ceiling.id);
++    if(!node||objectLevelId(node)!==ceiling.levelId||node.position.y!==ceilingCenterElevation(ceiling)||!node.geometry.attributes.position?.count)throw new Error('CG用GLBの登録天井識別が一致しません');
++    node.geometry.computeBoundingBox();const size=node.geometry.boundingBox?.getSize(new THREE.Vector3());
++    if(!size||Math.abs(size.y-ceiling.thickness)>1e-5)throw new Error('CG用GLBの登録天井厚が一致しません');
++  }
++}
++
++function assertCgFixtureRoster(root:THREE.Group,fixtures:readonly Fixture[]):void{
++  const expected=new Map(fixtures.map(f=>[f.id,f]));
++  if(expected.size!==fixtures.length)throw new Error('CG用GLBの什器IDが重複しています');
++  const actual=new Set<string>();
++  const roots=root.children.flatMap(child=>child.name.startsWith('Level_Model_')?child.children.filter(node=>node.name.startsWith('Fixture_')&&node.userData.selectableType==='fixture'):(child.name.startsWith('Imported_')?[child]:[]));
++  for(const node of roots){
++    if(!node.visible)continue;
++    const id=node.userData.selectableId,fixture=expected.get(id);
++    if(!fixture||actual.has(id)||objectLevelId(node)!==fixture.levelId)throw new Error('CG用GLBの什器識別が一致しません');
++    let meshVisible=false;node.traverseVisible(obj=>{if(obj instanceof THREE.Mesh&&!obj.userData.exportExcluded&&obj.geometry.attributes.position?.count)meshVisible=true;});
++    if(!meshVisible)throw new Error('CG用GLBの什器原本が不足しています');
++    actual.add(id);
++  }
++  if(actual.size!==expected.size)throw new Error('CG用GLBの什器件数が一致しません');
+ }
+ 
+ export type PresentationZoneSurface = {
+@@ -21916,6 +21999,7 @@
+   materials: MaterialDefinition[];
+   assets: AssetModel[];
+   viewSettings: ViewSettings;
++  cgOptions?: CgGlbExportOptions;
+   maxAnisotropy?: number;
+   sourceRoot?: THREE.Object3D;
+   sourcePresentationState?: LevelPresentationState;
+@@ -21929,11 +22013,15 @@
+   importedCount: number;
+   failedImports: number;
+   cancelled: boolean;
++  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>};
+   dispose: () => void;
+ }
+ 
+ /** Builds an artifact-quality model independently from the viewport LOD. */
+ export async function createDetailedExportScene(options: DetailedExportSceneOptions): Promise<DetailedExportScene> {
++  const cgOptions=options.cgOptions;
++  const artifactSettings=cgOptions?cgGlbArtifactSettings(options.viewSettings,cgOptions):options.viewSettings;
++  if(cgOptions)assertCgGlbSource(options.levels,options.zones,options.ceilings,options.materials);
+   const root = new THREE.Group();
+   root.name = 'Floorplan_DetailedExportModel';
+   root.userData = { exportQuality: 'detailed', viewportIndependent: true };
+@@ -21951,7 +22039,7 @@
+     options.openings,
+     options.ceilings,
+     options.materials,
+-    options.viewSettings,
++    artifactSettings,
+     'detailed',
+     options.maxAnisotropy ?? 1,
+     options.floorMaterialFactory,
+@@ -21959,6 +22047,18 @@
+     options.verticalConnections ?? [],
+   );
+   disposeObject(helpers);
++  let cgEvidence: DetailedExportScene['cgEvidence'];
++  if(cgOptions){
++    try{
++      assertCgPhysicalScene(root,options.levels,options.ceilings,cgOptions.ceilingPolicy==='include-registered');
++      const removedPlanningRows=filterCgPlanningZoneMeshes(root,options.zones);
++      // The legacy texture copier depends on viewport availability. Until this opt-in
++      // owns independent decoding, do not publish a false authored image material.
++      if(collectAuthoredMaterialTargets(root,options.materials).length)throw new Error('CG用GLBは画像指定の建材に未対応です。通常GLBを使用してください');
++      const registeredCeilingIds=options.ceilings.map(c=>c.id);
++      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows};
++    }catch(error){disposeObject(root);root.clear();throw error;}
++  }
+   if (options.sourceRoot) {
+     copyAuthoredTexturesForExport(options.sourceRoot, root, options.materials, options.sourcePresentationState);
+   }
+@@ -21975,7 +22075,7 @@
+     proceduralFixtures.set(fixtureId, objects);
+   });
+ 
+-  const requests = options.viewSettings.layers.fixtures
++  const requests = artifactSettings.layers.fixtures
+     ? fixtureImportRequestsForLod('detailed', options.fixtures, options.fixtureTypes, options.assets)
+     : [];
+   const sourcePromises = new Map<string, Promise<THREE.Group>>();
+@@ -22041,12 +22141,14 @@
+   const failedImports = outcome.cancelled
+     ? Math.max(0, requests.length - importedIds.size)
+     : outcome.results.filter((result) => result.status === 'rejected').length;
++  if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);}catch(error){disposeObject(root);root.clear();throw error;}}
+   let disposed = false;
+   return {
+     root,
+     importedCount: importedIds.size,
+     failedImports,
+     cancelled: outcome.cancelled,
++    ...(cgEvidence?{cgEvidence}:{}),
+     dispose: () => {
+       if (disposed) return;
+       disposed = true;
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -137,6 +137,7 @@
+   prewarmArchitecturalTextureData,
+   presentationEnhancementPrewarmTasks,
+   presentationZoneSurface,
++  filterCgPlanningZoneMeshes,
+   raycastRootsForLevel,
+   releaseViewportPresentationCpuCaches,
+   renderedQualityStageForPolicy,
+@@ -3884,6 +3885,64 @@
+     expect(worldZ('Context_Landscape_Planters', 0)).toBeGreaterThan(front);
+     expect(worldZ('Context_Landscape_Planters', 2)).toBeLessThan(front);
+     disposeTree(context);
++  });
++});
++
++describe('ThreePreview explicit CG artifact, independent of live planning view',()=>{
++  const project={...createDefaultProject('restaurant'),floorFinish:'concrete' as const};
++  const levels:Level[]=[{id:'cg-ground',name:'1F',elevation:0,height:3,locked:false}];
++  const zones:Zone[]=[
++    {id:'cg-kitchen',name:'kitchen',kind:'kitchen',levelId:levels[0].id,x:1,y:1,width:2,depth:3,color:'#d8ab73',locked:false,required:true,notes:''},
++    {id:'cg-entrance',name:'entry',kind:'entrance',levelId:levels[0].id,x:4,y:project.depth-1,width:2,depth:1,color:'#d8ab73',locked:false,required:true,notes:''},
++  ];
++  const ceilings:Ceiling[]=[{id:'cg-ceiling',name:'registered ceiling',levelId:levels[0].id,x:1,y:1,width:4,depth:5,elevation:2.74,thickness:.06,materialId:'mat_ceiling_white',locked:false}];
++  const fixture={...createFixture('table2',4,4,levels[0].id),id:'cg-fixture'};
++  const settings:ViewSettings={...DEFAULT_VIEW_SETTINGS,template:'work',showGrid:false,showShadows:false,layers:{...DEFAULT_VIEW_SETTINGS.layers,ceilings:true}};
++  const loadGltfScene=vi.fn(async()=>new THREE.Group());
++  const make=(view:ViewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'}, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
++    project,levels,activeLevelId:levels[0].id,zones,fixtures:[fixture],fixtureTypes:[],obstacles:[],walls:[],openings:[],ceilings:ceilingSource,materials,assets:[],viewSettings:view,cgOptions,
++    loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
++  });
++  const nodes=(root:THREE.Group)=>{
++    const rows:string[]=[];root.traverse(obj=>{if(obj instanceof THREE.Mesh)rows.push(JSON.stringify([obj.name,obj.userData,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.geometry.attributes.position?.count]));});return rows;
++  };
++  const planning=(obj:THREE.Object3D)=>obj.userData.selectableType==='zone'&&(obj.userData.presentationSurface===true||obj.userData.areaSqm!==undefined);
++  it('CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched',async()=>{
++    const original=await make(settings),cg=await make(settings,{ceilingPolicy:'include-registered'});
++    try{
++      const expected:string[]=[];const targets:THREE.Object3D[]=[];original.root.traverse(obj=>{if(planning(obj))targets.push(obj);else if(obj instanceof THREE.Mesh)expected.push(JSON.stringify([obj.name,obj.userData,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.geometry.attributes.position?.count]));});
++      expect(targets).toHaveLength(3);expect(original.cgEvidence).toBeUndefined();
++      expect(cg.cgEvidence).toEqual({version:1,ceilingPolicy:'include-registered',registeredCeilingIds:['cg-ceiling'],includedCeilingIds:['cg-ceiling'],removedPlanningRows:[{zoneId:'cg-kitchen',role:'kind-surface'},{zoneId:'cg-kitchen',role:'tint'},{zoneId:'cg-entrance',role:'tint'}]});
++      expect(nodes(cg.root)).toEqual(expected);expect(cg.root.getObjectByName('Shell_Floor')).toBeDefined();
++      expect(expected.some(row=>row.includes('cg-fixture'))).toBe(true);
++      expect(nodes(original.root)).toHaveLength(expected.length+3);
++    }finally{original.dispose();cg.dispose();}
++  });
++  it('explicit include uses registered ceiling despite hidden editor layers; omit and absent never synthesize geometry',async()=>{
++    const hidden={...settings,template:'walkthrough' as const,layers:{...settings.layers,ceilings:false,spaces:false,walls:false,openings:false,fixtures:false,obstacles:false}};
++    const original=JSON.stringify(hidden),normal=await make(hidden),cg=await make(hidden,{ceilingPolicy:'include-registered'}),omit=await make(settings,{ceilingPolicy:'omit-cutaway'}),absent=await make(hidden,{ceilingPolicy:'include-registered'},[]);
++    try{
++      const count=(root:THREE.Group)=>{let n=0;root.traverse(obj=>{if(obj.userData.selectableType==='ceiling')n++;});return n;};
++      expect(count(normal.root)).toBe(0);expect(count(cg.root)).toBe(1);expect(count(omit.root)).toBe(0);expect(count(absent.root)).toBe(0);
++      const ceiling=cg.root.getObjectByName('Ceiling_registered_ceiling') as THREE.Mesh;
++      expect(ceiling.userData.selectableId).toBe('cg-ceiling');expect(ceiling.position.y).toBeCloseTo(2.77,8);
++      ceiling.geometry.computeBoundingBox();expect(ceiling.geometry.boundingBox?.getSize(new THREE.Vector3()).y).toBeCloseTo(.06,6);
++      expect(nodes(cg.root).some(row=>row.includes('cg-fixture'))).toBe(true);expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
++      expect(JSON.stringify(hidden)).toBe(original);
++    }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispose();}
++  });
++  it('never treats unauthenticated metadata as generated plan surface; rejects incomplete authentic target set without partial deletion',()=>{
++    const root=new THREE.Group(),helpers=new THREE.Group();
++    buildStackedStoreModel(root,helpers,project,levels,levels[0].id,zones,[],[],[],[],[],DEFAULT_MATERIALS,settings,'detailed',1,()=>new THREE.MeshStandardMaterial());
++    const spoof=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial());spoof.name='Zone_Surface_kitchen';spoof.userData={zoneId:'cg-kitchen',selectableId:'cg-kitchen',selectableType:'zone',kind:'kitchen',presentationSurface:true,authored:true,physicalFinishId:'test-future'};root.add(spoof);
++    try{
++      const removed=filterCgPlanningZoneMeshes(root,zones);expect(removed).toHaveLength(3);expect(spoof.parent).toBe(root);
++      expect(()=>filterCgPlanningZoneMeshes(root,zones)).toThrow('識別が不足');expect(spoof.parent).toBe(root);
++    }finally{disposeTree(root);disposeTree(helpers);}
++  });
++  it('holds rather than silently replacing explicitly referenced external ceiling texture',async()=>{
++    const materials=DEFAULT_MATERIALS.map(m=>m.id==='mat_ceiling_white'?{...m,baseColorAssetId:'source-image'}:m);
++    await expect(make(settings,{ceilingPolicy:'include-registered'},ceilings,materials)).rejects.toThrow('画像指定の建材に未対応');
+   });
+ });
+ 
+--- a/src/components/ExportPanel.test.ts
++++ b/src/components/ExportPanel.test.ts
+@@ -43,6 +43,20 @@
+   });
+ });
+ 
++describe('Explicit CG GLB opt-in disclosure',()=>{
++  it('adds a separate closed CG action only with an explicit handler; leaves all normal actions and source unchanged',()=>{
++    const d=makeDocument(createDefaultProject('retail'),[],[],[]);const before=JSON.stringify(d),normal=vi.fn(),cg=vi.fn(),png=vi.fn(),onImport=vi.fn();
++    const props={document:d,activeLevelId:d.levels[0]!.id,validation:{score:100,issues:[]},requestGlb:normal,requestThreePng:png,onImport};
++    const a=renderToStaticMarkup(createElement(ExportPanel,props)),b=renderToStaticMarkup(createElement(ExportPanel,{...props,requestCgGlb:cg}));
++    const start=b.indexOf('data-role="cg-glb-disclosure"'),end=b.indexOf('</details>',start);
++    expect(a).not.toContain('cg-glb-disclosure');expect(start).toBeGreaterThan(b.indexOf('data-role="prototype-plan-exports"'));expect(end).toBeGreaterThan(start);
++    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');
++    expect(b.match(/<details[^>]*data-role="cg-glb-disclosure"[^>]*>/)?.[0]).not.toContain('open=""');
++    const ordinary=(html:string)=>html.slice(html.indexOf('data-role="standard-plan-exports"'),html.indexOf('data-role="prototype-plan-exports"'));
++    expect(ordinary(b)).toBe(ordinary(a));expect(normal).not.toHaveBeenCalled();expect(cg).not.toHaveBeenCalled();expect(JSON.stringify(d)).toBe(before);
++  });
++});
++
+ describe('ExportPanel paint barrier', () => {
+   afterEach(() => vi.unstubAllGlobals());
+ 
+--- /dev/null
++++ b/src/lib/cgGlbExportContract.ts
+@@ -0,0 +1,24 @@
++import type { Ceiling, CgGlbExportOptions, Level, MaterialDefinition, ViewSettings, Zone } from '../types';
++import { polygonArea, zonePolygon } from './geometry';
++
++/** Explicit CG-only artifact settings; all physical source layers, not a viewport cutaway. */
++export function cgGlbArtifactSettings(source: ViewSettings, options: CgGlbExportOptions): ViewSettings {
++  if (!options || (options.ceilingPolicy !== 'include-registered' && options.ceilingPolicy !== 'omit-cutaway')) throw new Error('CG用GLBの天井方針を確認してください');
++  return {
++    ...source,
++    template: 'work',
++    layers: {...source.layers, spaces:true,walls:true,openings:true,fixtures:true,obstacles:true,ceilings:options.ceilingPolicy==='include-registered'},
++    sectionBox:{...source.sectionBox,enabled:false},
++  };
++}
++
++/** Source identity/envelope guard, not a construction, finish or clearance certification. */
++export function assertCgGlbSource(levels: readonly Level[], zones: readonly Zone[], ceilings: readonly Ceiling[], materials: readonly MaterialDefinition[]): void {
++  const unique = (rows: readonly {id:string}[]) => rows.every(row=>typeof row.id==='string'&&row.id.trim()&&row.id===row.id.trim()) && new Set(rows.map(row=>row.id)).size===rows.length;
++  if(!levels.length||!unique(levels)||!unique(zones)||!unique(ceilings)||!unique(materials))throw new Error('CG用GLBの階・ゾーン・天井・材質IDを確認してください');
++  const levelIds=new Set(levels.map(level=>level.id));
++  if(levels.some(level=>!Number.isFinite(level.elevation)||!Number.isFinite(level.height)||level.height<=0))throw new Error('CG用GLBの階高を確認してください');
++  const validPoints=(points:readonly {x:number;y:number}[])=>points.length>=3&&points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))&&polygonArea([...points])>0;
++  for(const zone of zones)if(!levelIds.has(zone.levelId)||![zone.x,zone.y,zone.width,zone.depth].every(Number.isFinite)||zone.width<=0||zone.depth<=0||!validPoints(zonePolygon(zone)))throw new Error('CG用GLBのゾーン形状を確認してください');
++  for(const ceiling of ceilings)if(!levelIds.has(ceiling.levelId)||![ceiling.x,ceiling.y,ceiling.width,ceiling.depth,ceiling.elevation,ceiling.thickness].every(Number.isFinite)||ceiling.width<=0||ceiling.depth<=0||ceiling.thickness<=0||(ceiling.polygon!==undefined&&!validPoints(ceiling.polygon))||(ceiling.materialId!==undefined&&!materials.some(material=>material.id===ceiling.materialId)))throw new Error('CG用GLBの登録天井形状・材質を確認してください');
++}
+--- /dev/null
++++ b/src/lib/cgGlbExportContract.test.ts
+@@ -0,0 +1,28 @@
++import {describe,expect,it} from 'vitest';
++import {cgGlbArtifactSettings,assertCgGlbSource} from './cgGlbExportContract';
++import {DEFAULT_MATERIALS,DEFAULT_VIEW_SETTINGS} from '../data/architecture';
++import type {Ceiling,Level,Zone} from '../types';
++
++describe('CG GLB explicit artifact settings',()=>{
++  const level:Level={id:'ground',name:'1F',elevation:0,height:3,locked:false};
++  const zone:Zone={id:'z',name:'kitchen',kind:'kitchen',levelId:'ground',x:1,y:1,width:2,depth:3,color:'#d8ab73',locked:false,required:true,notes:''};
++  const ceiling:Ceiling={id:'c',name:'ceiling',levelId:'ground',x:0,y:0,width:4,depth:5,elevation:2.74,thickness:.06,materialId:'mat_ceiling_white',locked:false};
++  it.each(['include-registered','omit-cutaway'] as const)('includes every physical source layer except explicit ceiling policy %s without mutating settings',ceilingPolicy=>{
++    const input={...DEFAULT_VIEW_SETTINGS,template:'walkthrough' as const,layers:{...DEFAULT_VIEW_SETTINGS.layers,spaces:false,walls:false,openings:false,fixtures:false,obstacles:false,ceilings:ceilingPolicy==='omit-cutaway'},sectionBox:{...DEFAULT_VIEW_SETTINGS.sectionBox,enabled:true}};
++    const original=JSON.stringify(input),next=cgGlbArtifactSettings(input,{ceilingPolicy});
++    expect(next.template).toBe('work');expect(next.sectionBox.enabled).toBe(false);expect(next.layers).toMatchObject({spaces:true,walls:true,openings:true,fixtures:true,obstacles:true,ceilings:ceilingPolicy==='include-registered'});expect(JSON.stringify(input)).toBe(original);expect(next.layers).not.toBe(input.layers);expect(next.sectionBox).not.toBe(input.sectionBox);
++  });
++  it('rejects missing policy, while no authored ceiling creates no inferred record',()=>{
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{} as never)).toThrow('天井方針');
++    expect(()=>assertCgGlbSource([level],[zone],[],DEFAULT_MATERIALS)).not.toThrow();
++    expect(()=>assertCgGlbSource([level],[zone],[ceiling],DEFAULT_MATERIALS)).not.toThrow();
++  });
++  it('fails closed for duplicate IDs, missing level, invalid geometry or missing authored material',()=>{
++    expect(()=>assertCgGlbSource([level,level],[zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
++    expect(()=>assertCgGlbSource([level],[zone,zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
++    expect(()=>assertCgGlbSource([level],[zone],[ceiling,ceiling],DEFAULT_MATERIALS)).toThrow();
++    expect(()=>assertCgGlbSource([level],[{...zone,levelId:'unknown'}],[ceiling],DEFAULT_MATERIALS)).toThrow();
++    expect(()=>assertCgGlbSource([level],[zone],[{...ceiling,thickness:0}],DEFAULT_MATERIALS)).toThrow();
++    expect(()=>assertCgGlbSource([level],[zone],[{...ceiling,materialId:'absent'}],DEFAULT_MATERIALS)).toThrow();
++  });
++});
