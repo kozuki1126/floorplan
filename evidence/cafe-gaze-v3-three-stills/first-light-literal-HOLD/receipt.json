@@ -1,0 +1,344 @@
+{
+  "terminal": "HOLD",
+  "scope": "B-only three fixed diagnostic stills from historical W5 direct, no final quality/production/video/package/job admission",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "audio": "none",
+  "video": "none",
+  "frames": [
+    {
+      "index": 250,
+      "timeSecondsExact": {
+        "numerator": 125,
+        "denominator": 12
+      },
+      "file": "frame-000250.png",
+      "png": {
+        "width": 640,
+        "height": 360,
+        "colorType": 2,
+        "bitDepth": 8,
+        "inflatedScanlineBytes": 691560,
+        "inflatedScanlinesSha256": "0f502528d1589955d1a6d1a03d78bd61de3305dfe71db927714886d815176d0f",
+        "fileBytes": 450598,
+        "fileSha256": "21b5523bdbea7205b3366456d3c134224420e6d2149371ec35e56dcd381de2db"
+      },
+      "elapsedSeconds": 22.430085190000682,
+      "cameraPose": {
+        "index": 250,
+        "shotId": "interior",
+        "levelId": "level_ground",
+        "localFrame": 130,
+        "timeSecondsExact": {
+          "numerator": 125,
+          "denominator": 12
+        },
+        "localTimeSecondsExact": {
+          "numerator": 65,
+          "denominator": 12
+        },
+        "firstFrameOfShot": false,
+        "transitionAtFirstFrame": null,
+        "planEyeMmFL": [
+          5000.0,
+          6460.612770363136,
+          1620.0
+        ],
+        "gltfEyeM": [
+          0.5,
+          1.62,
+          0.710612770363
+        ],
+        "blenderEyeM": [
+          0.5,
+          -0.710612770363,
+          1.62
+        ],
+        "gltfForward": [
+          0.505298341584,
+          -0.235805892739,
+          -0.830101901541
+        ],
+        "blenderForward": [
+          0.505298341584,
+          0.830101901541,
+          -0.235805892739
+        ],
+        "blenderUp": [
+          0.122609904331,
+          0.201423013607,
+          0.971800175422
+        ],
+        "blenderCameraBasisRows": [
+          [
+            0.854189907077,
+            0.122609904331,
+            -0.505298341584
+          ],
+          [
+            -0.519961154941,
+            0.201423013607,
+            -0.830101901541
+          ],
+          [
+            0.0,
+            0.971800175422,
+            0.235805892739
+          ]
+        ],
+        "blenderQuaternionWXYZ": [
+          0.756871655802,
+          0.59518085502,
+          -0.166903575299,
+          -0.21224571377
+        ],
+        "aim": {
+          "kind": "target",
+          "planTargetMmFL": [
+            6650.0,
+            3750.0,
+            850.0
+          ],
+          "gltfTargetM": [
+            2.15,
+            0.85,
+            -2.0
+          ],
+          "blenderTargetM": [
+            2.15,
+            2.0,
+            0.85
+          ]
+        },
+        "lens": {
+          "sensorFit": "HORIZONTAL",
+          "focalLengthMm": 26.0,
+          "sensorWidthMm": 36.0,
+          "sensorHeightEquivalentMm": 20.25,
+          "nearClipM": 0.05,
+          "horizontalFovDeg": 69.390307062468,
+          "verticalFovDeg": 42.554173413155,
+          "aspect": {
+            "width": 16,
+            "height": 9
+          },
+          "pixelAspect": 1
+        }
+      },
+      "actualCamera": {
+        "locationM": [
+          0.5,
+          -0.7106127738952637,
+          1.6200000047683716
+        ],
+        "quaternionWXYZ": [
+          0.7568716406822205,
+          0.595180869102478,
+          -0.1669035702943802,
+          -0.21224571764469147
+        ],
+        "horizontalFovDeg": 69.39030706246794,
+        "verticalFovDeg": 42.55417341315535
+      },
+      "staticFirstHit": {
+        "pointM": [
+          2.1499998569488525,
+          2.0,
+          0.8500000238418579
+        ],
+        "distanceM": 3.265397071838379,
+        "role": {
+          "object": "Batch_Satin_SUS430_worktop_reference",
+          "ancestorNames": [
+            "Batch_Satin_SUS430_worktop_reference",
+            "tanico-tre-wt150nb",
+            "Scene.006",
+            "VerifiedNativeFrontAlignment.006",
+            "Imported_TRE-WT-150NB_組込_背板なし着脱板参考4枚__f",
+            "Floorplan_DetailedExportModel"
+          ],
+          "sourceProps": {
+            "selectableType": "fixture",
+            "selectableId": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+            "importedAssetVerifiedSha256": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd"
+          },
+          "role": "fixture",
+          "sourceId": "fixture-fictional-cafe-morning-light-pickup-table-reference"
+        }
+      },
+      "targetProjection": {
+        "sourceId": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+        "meshObjects": 4,
+        "verticesProjected": 2376,
+        "verticesAtOrBehindNearClip": 0,
+        "normalizedBBoxBottomLeft": [
+          [
+            0.31650370359420776,
+            0.06852268427610397
+          ],
+          [
+            0.6694512367248535,
+            0.5502526760101318
+          ]
+        ],
+        "projectedSizePx": [
+          225.88642120361328,
+          173.42279702425003
+        ],
+        "fullyInsideImage": true,
+        "insideFourPercentMargin": true,
+        "scope": "geometry projection only, not actual visible pixel mask or readability"
+      },
+      "importedFingerprintAfter": "e855d206fc50213c43b87a2cda0c8df4c705c928c1ae28a6b450030ff1c6754b",
+      "visualReview": "PENDING"
+    }
+  ],
+  "source": {
+    "nativeSHA": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonicalSHA": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "glbSHA": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "gazeSidecarSHA": "83992e1768da6ca3ffbfb8ca145bbc9fdd0b0ee8cd8d75d4f5f031014bde0595",
+    "poseSetSHA": "d9d937e5342ff32f17db77073dba7977eb5b025366cd7d758c7b0cc960999c62",
+    "framesSHA": "19a4356c3fa7e9b7ec22b2f3216922c0cf3cfd9603109af1634cb0c4466e3c53",
+    "staticV3SHA": "203528f0385f52f54419ac8d1f7f0f251c7f864717e23ec3ad40b4c52f3158ae",
+    "importedFingerprintBefore": "e855d206fc50213c43b87a2cda0c8df4c705c928c1ae28a6b450030ff1c6754b",
+    "triangles": 186954,
+    "fixtureCount": 30,
+    "oldW5PackageHOLD": true
+  },
+  "nativeLimitations": [
+    "架空原本・天井未登録",
+    "提供・会計カウンター/POS未配置",
+    "受取参考台は営業カウンターではない",
+    "厨房・商品展示・保冷用途の実運用未確認",
+    "敷地/実照度/電気/衛生/荷重/施工/扉動作/避難未確認",
+    "静的カメラプローブは実人通行・実画面遮蔽認証ではない"
+  ],
+  "unplacedPlanningGaps": [
+    {
+      "key": "counter",
+      "label": "提供・会計カウンター",
+      "state": "unplaced-reference"
+    },
+    {
+      "key": "pastry",
+      "label": "菓子ショーケース",
+      "state": "unplaced-reference"
+    },
+    {
+      "key": "milk",
+      "label": "乳製品保冷",
+      "state": "unplaced-reference"
+    },
+    {
+      "key": "filtration",
+      "label": "浄水・給排水",
+      "state": "unplaced-reference"
+    }
+  ],
+  "settings": {
+    "engine": "Cycles",
+    "device": "CPU",
+    "threads": 1,
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 16,
+    "seed": 17,
+    "denoise": false,
+    "adaptive": false,
+    "maxBounces": 6,
+    "diffuseBounces": 3,
+    "glossyBounces": 3,
+    "transmissionBounces": 4,
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "lightingPreset": "W1-documented-3-area-neutral-fixed-reference-v1; no interior proxy/CEIL/W2/C1",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "lights": [
+      {
+        "name": "REFERENCE W1 exterior key",
+        "type": "AREA",
+        "locationM": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotationEulerRad": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "powerW": 2600.0,
+        "shape": "DISK",
+        "sizeM": 8.0,
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 overhead fill",
+        "type": "AREA",
+        "locationM": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotationEulerRad": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "powerW": 1100.0,
+        "shape": "DISK",
+        "sizeM": 9.0,
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 rear fill",
+        "type": "AREA",
+        "locationM": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotationEulerRad": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "powerW": 1100.0,
+        "shape": "DISK",
+        "sizeM": 7.0,
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "sourceGeometryAdditionCount": 0,
+    "cameraClipEndM": 1000
+  },
+  "expectedFrames": [
+    250,
+    281,
+    305
+  ],
+  "visualReview": "PENDING; all three technical frames are only diagnostics; no video until separate independent review"
+}

@@ -1,0 +1,17 @@
+--- gaze-v3-three-stills.py
++++ gaze-v3-three-stills-v2.py
+@@ -90,12 +90,13 @@
+   scene.world=bpy.data.worlds.new('REFERENCE W1 three-area neutral world');scene.world.use_nodes=True
+   bg=scene.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.65,.65,.65,1);bg.inputs[1].default_value=.45
+   W,D,Ht=9.,11.5,2.8
+-  lights=[light(scene,'REFERENCE W1 exterior key',(W*.5,-D*.85,Ht*2.1),2600,8,(0,0,1)),light(scene,'REFERENCE W1 overhead fill',(-W*.35,D*.2,Ht*3),1100,9,(0,0,0)),light(scene,'REFERENCE W1 rear fill',(W*.4,D*.7,Ht*1.1),1100,7,(0,0,1))]
++  lights=[light(scene,'REFERENCE W1 exterior key',(W*.5,-D*.85,Ht*2.1),2600,8,(0,0,1)),light(scene,'REFERENCE W1 overhead fill',(-W*.35,D*.2,Ht*3),1800,9,(0,0,0)),light(scene,'REFERENCE W1 rear fill',(W*.4,D*.7,Ht*1.1),1100,7,(0,0,1))]
+   # W1 documented common historical rig: rear W*.4,D*.7,Ht*2,
+   # exact correction to formula below is set by declared preset, not outcome.
+   # Override initialization above before any rendering so only fixed 2*Ht is used.
+   lights[2].location=(W*.4,D*.7,Ht*2);point(lights[2],(0,0,1))
+   frozen_lights=[serial_light(o)for o in lights]
++  need([(x['name'],x['powerW'],x['sizeM'],x['shape'])for x in frozen_lights]==[('REFERENCE W1 exterior key',2600.0,8.0,'DISK'),('REFERENCE W1 overhead fill',1800.0,9.0,'DISK'),('REFERENCE W1 rear fill',1100.0,7.0,'DISK')],'preregistered light literal mismatch before rendering')
+   camdata=bpy.data.cameras.new('REFERENCE V3 exact source pose');cam=bpy.data.objects.new('REFERENCE V3 exact source pose',camdata);scene.collection.objects.link(cam);scene.camera=cam
+   camdata.type='PERSP';camdata.sensor_fit='HORIZONTAL';camdata.lens=26.;camdata.sensor_width=36.;camdata.sensor_height=20.25;camdata.clip_start=.05;camdata.clip_end=1000.;cam.rotation_mode='QUATERNION'
+   scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=16;scene.cycles.seed=17;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=False;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=3;scene.cycles.glossy_bounces=3;scene.cycles.transmission_bounces=4

@@ -1,0 +1,42 @@
+{
+  "scope": "original first actual partial HOLD, corrected source setup only, no threshold or geometry/camera changes",
+  "first": {
+    "terminal": "HOLD_LIGHT_LITERAL_MISMATCH",
+    "exitCode": 130,
+    "frame250": "actual only; frame281 interrupted; frame305 never started",
+    "declaredOverheadW": 1800,
+    "actualOverheadW": 1100,
+    "originalSourceGit": "61c8581dd848ee0e3fbc5ae6fe11225b264b987b",
+    "rows": {
+      "evidence/cafe-gaze-v3-three-stills/first-light-literal-HOLD/receipt.json": {
+        "sha256": "a06af480639cf001024f5baab16377105fae246adc4536aef353f10cb0e05920",
+        "bytes": 9419,
+        "git": "c216af9b2243a7405769d42f3869a130bd780691"
+      },
+      "evidence/cafe-gaze-v3-three-stills/first-light-literal-HOLD/frame-000250.png": {
+        "sha256": "21b5523bdbea7205b3366456d3c134224420e6d2149371ec35e56dcd381de2db",
+        "bytes": 450598,
+        "git": "b3c7a76e74fab31c3e495d91a485602973f70e36"
+      },
+      "evidence/cafe-gaze-v3-three-stills/first-light-literal-HOLD/actual.log": {
+        "sha256": "3c9d136a82edc54a4ef6cac0dfb52a02b93dfd7c8bae8a92af29883f6cd4aaca",
+        "bytes": 481081,
+        "git": "c10d82804518e6b3183958369b0f676c4aec05e8"
+      }
+    },
+    "library": "libfile_fde3_f-0592b60378288191a8fbe1e309dd6474_82339af13d2c81919adf618810d35f9d",
+    "visual": "source-faithful empty reference worktable, green wall, grain, no real pickup context; diagnostic only HOLD"
+  },
+  "fix": {
+    "sourceGit": "699a1e34228e18dc7ebc175bfac9153eae27fde1",
+    "sha256": "2ad505309c4957657c901c23969183300ebfa43f39f337cc950668202a4255a9",
+    "diffGit": "f10fbe22fc526e2f2a8a9e78248413ffa13c4575",
+    "only": "overhead literal 1100→1800 matching original prereg, exact three light name/power/size/shape assertion before any render",
+    "freshOutput": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual",
+    "actual": "NOT_RUN root grants CPU"
+  },
+  "prereg": "58f67253eae40ae86977bfc47aebb0f51ed364db",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
