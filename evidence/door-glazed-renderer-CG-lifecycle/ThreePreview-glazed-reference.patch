@@ -1,0 +1,57 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -60,6 +60,8 @@
+ import { decideCameraViewRequest, isSafeSelectedNdc, validateCameraViewToken, type CameraViewFrame, type CameraViewToken } from '../lib/cameraViewContract';
+ import { levelElevation, levelHeight, levelWorldY } from '../lib/levels';
+ import { resolveOpeningPlanSemantics } from '../lib/openingGeometry2D';
++import {buildGlazedDoorLeafReference3D} from '../lib/doorGlazedLeafReference3D';
++import {DEFAULT_MATERIALS} from '../data/architecture';
+ import {
+   buildExteriorShellSegments2D,
+   type ExteriorOpeningPlan2D,
+@@ -17261,18 +17263,29 @@
+         openingGroup.add(head);
+         if (opening.operation !== 'none') {
+           const leafWidth = Math.max(0.24, openingWidth - frameWidth * 2.4);
+-          const leafMaterial = new THREE.MeshStandardMaterial({ color: '#9a724d', roughness: 0.62, metalness: 0.02, envMapIntensity: 0.58 });
++          const wantsGlazed=opening.leafAppearance?.kind==='glazed-frame';
++          const glazed=wantsGlazed&&Number.isFinite(doorHeight-frameWidth*1.5)&&doorHeight-frameWidth*1.5>0;
++          // Only explicit authored intent enters the frame/pane path. Old/no
++          // appearance and explicit opaque keep the exact legacy leaf meshes.
++          const leafMaterial=glazed?undefined:new THREE.MeshStandardMaterial({ color: '#9a724d', roughness: 0.62, metalness: 0.02, envMapIntensity: 0.58 });
++          const glassDefinition=glazed?(materials.find(item=>item.id==='mat_glass_clear'&&item.category==='glass')??DEFAULT_MATERIALS.find(item=>item.id==='mat_glass_clear')):undefined;
++          const leafPane=glazed?pbrMaterial(glassDefinition,'#bfe8ee',allowPbrMaps):undefined;
++          if(leafPane){leafPane.transparent=true;leafPane.opacity=Math.min(.38,leafPane.opacity);leafPane.depthWrite=false;}
++          const makeLeaf=(width:number,height:number):THREE.Object3D=>leafPane
++            ?buildGlazedDoorLeafReference3D(width,height,.038,trimMaterial,leafPane)
++            :roundedBoxMesh(width,height,.038,.008,leafMaterial!);
+           const semantics = resolveOpeningPlanSemantics(opening);
+           if (semantics.variant === 'sliding') {
+             const panelCount = semantics.leafCount === 1 ? 1 : 2;
+             const panelWidth = panelCount === 1 ? leafWidth : leafWidth * 0.54;
+             Array.from({ length: panelCount }, (_, index) => {
+-              const panel = roundedBoxMesh(panelWidth, doorHeight - frameWidth * 1.5, 0.038, 0.008, leafMaterial);
++              const panel = makeLeaf(panelWidth,doorHeight-frameWidth*1.5);
+               const signedIndex = panelCount === 1 ? (semantics.handing === 'left' ? -0.08 : 0.08) : index === 0 ? -0.23 : 0.23;
+               panel.position.set(leafWidth * signedIndex, doorHeight / 2, wall.thickness * (panelCount === 1 ? 0.22 : index === 0 ? 0.22 : -0.22));
+               panel.castShadow = true;
+               panel.name = `Opening_DoorSlidingLeaf_${index}`;
+               panel.userData = { openingDoorLeaf: true, leafIndex: index, sliding: true };
++              if(wantsGlazed&&!glazed)panel.userData.doorLeafGlazedReferenceStatus='unsupported-envelope';
+               openingGroup.add(panel);
+             });
+           } else {
+@@ -17293,11 +17306,12 @@
+                 opensToward: semantics.opensToward,
+                 normalSign,
+               };
+-              const leaf = roundedBoxMesh(width, leafHeight, 0.038, 0.008, leafMaterial);
++              const leaf = makeLeaf(width,leafHeight);
+               leaf.name = `Opening_DoorLeaf_${role}`;
+               leaf.position.set(closedDirection * width / 2, doorHeight / 2, 0);
+               leaf.castShadow = true;
+               leaf.userData = { openingDoorLeaf: true, leafIndex: index, role };
++              if(wantsGlazed&&!glazed)leaf.userData.doorLeafGlazedReferenceStatus='unsupported-envelope';
+               hinge.add(leaf);
+               const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.055, 12), trimMaterial);
+               handle.rotation.x = Math.PI / 2;
