@@ -1,0 +1,180 @@
+{
+  "status": "PASS_INDEPENDENT_CLOSED_AND_DECLARED_OPEN_POSE_BOUND_SOURCE_ONLY",
+  "original": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "bytes": 40326
+  },
+  "candidate": {
+    "sha256": "fc38a3f161425febb11bcb037693ced6faeb7f15a3b6930d9759797785b60df7",
+    "bytes": 40327,
+    "onlyChanges": {
+      "fixtureId": "fx-mart-freezer",
+      "xM": [
+        9.52075,
+        9.87075
+      ],
+      "rotationDeg": [
+        90,
+        270
+      ]
+    },
+    "reverseExactOriginalObject": true,
+    "fixtures": 21,
+    "assets": 10,
+    "dimensionsAllExact": true,
+    "allOtherFieldsExact": true,
+    "noNewModelOrStock": true
+  },
+  "manufacturer": {
+    "sourcePDF": "https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf",
+    "sourcePage": "https://www.galilei.co.jp/products/syosai/?daibunrui_id=2&seihin_id=12657&syobunrui_id=50&tyubunrui_id=5",
+    "archivedPDFSHA256": "8bf28403927e0952060512f140ea2d06977c59f5a615dd298b897021d3e0aeaf",
+    "archiveSourceResearchSHA256": "cddf8839d00a067a5c905efdc138fde3e33b52ef56039be99f7d7f8445370916",
+    "drawingDate": "2025-03-28",
+    "drawingInternalModel": "MRS-060FWSR2-15 (PDF metadata heading R1 differs; internal sheet R2-15 and page SKU R2-15)",
+    "closedNominalMm": [
+      600,
+      650,
+      1500
+    ],
+    "closedNativeEnvelopeMm": [
+      602,
+      743.5,
+      1500
+    ],
+    "closedSharedRearTabDatumMm": [
+      50,
+      600,
+      93.5
+    ],
+    "openSameRearTabDatumMm": [
+      50,
+      600,
+      612
+    ],
+    "openAngleDeg": 110,
+    "openTotalDepthMm": 1262,
+    "openDeltaFromClosedMm": 518.5,
+    "openRightLateralFromBodySideMm": 227,
+    "lateralConservativeBound": "extend 227 beyond maximum closed 602 width, ~1mm conservative if body W600",
+    "powerSourceConflict": "drawing cooling667/667W vs product page6,667/667W; do not impute circuit load until verified",
+    "otherSourceFacts": {
+      "supply": "single-phase100V",
+      "groundedReceptacle": "2-pole 15A125V",
+      "breakerA": 15,
+      "heatDischargeW": [
+        1360,
+        1580
+      ],
+      "ambientC": [
+        5,
+        35
+      ],
+      "rearAirDischarge": "drawing rear black exhaust arrow; exact installed free distance unknown",
+      "massKg": 110,
+      "ratedVolumeL": 205,
+      "coolingVolumeL": 280
+    }
+  },
+  "geometry": {
+    "A_closedMm": [
+      9450,
+      5800,
+      10193.5,
+      6402
+    ],
+    "A_openPoseBoundMm": [
+      9450,
+      5573,
+      10712,
+      6402
+    ],
+    "A_frontDirection": "+X toward inner wall",
+    "A_closedFrontToWallMm": 531.5,
+    "A_openFrontToWallMm": 13,
+    "A_rightRouteRearSideGapMm": 200,
+    "B_closedMm": [
+      9800,
+      5800,
+      10543.5,
+      6402
+    ],
+    "B_openPoseBoundMm": [
+      9281.5,
+      5800,
+      10543.5,
+      6629
+    ],
+    "B_frontDirection": "-X toward right aisle",
+    "B_rearTabToInnerWallMm": 181.5,
+    "B_openPoseToRightRouteMm": 31.5,
+    "B_closedFrontToRightRouteMm": 550,
+    "B_lateralTowardIslandMm": 227,
+    "B_openBoundToIslandMm": 721,
+    "B_openBoundToAdjacentSingleShelfMm": 774,
+    "A_openBoundToAdjacentSingleShelfMm": 547,
+    "closedFixturePairOverlapA_B": [
+      0,
+      0
+    ],
+    "closedFixtureRouteOverlapA_B": [
+      0,
+      0
+    ],
+    "openPoseBoundOtherFixtureOverlapA_B": [
+      0,
+      0
+    ],
+    "openPoseBoundRouteOverlapA_B": [
+      0,
+      0
+    ],
+    "routesMm": {
+      "入口→中央主動線": [
+        4350,
+        2600,
+        5900,
+        9500
+      ],
+      "冷蔵陳列前": [
+        3450,
+        950,
+        10300,
+        2500
+      ],
+      "補充スタッフ区間": [
+        1100,
+        2300,
+        2100,
+        7100
+      ],
+      "右側回遊": [
+        7400,
+        2800,
+        9250,
+        6750
+      ],
+      "前方クロス動線": [
+        2500,
+        7050,
+        8100,
+        8200
+      ]
+    },
+    "straightReceivingDoorProjectionMm": [
+      1100,
+      75,
+      2200,
+      2140
+    ],
+    "straightReceivingProjectionFixtureHits": [
+      "fx-mart-stock",
+      "fx-mart-receiving-rack"
+    ],
+    "warning": "Open-pose rectangular reference, not actual swing trajectory or service space. Clear route width/proximity is not access or collision safety certification; actual user/body, hinge, frame, walls, power cable, heat, product/stock not modeled. Straight receiving projection hit is a planning concern only, no delivery-path feasibility conclusion."
+  },
+  "notAssessed": [
+    "actual install rear ventilation, power/wiring/drain, vehicle/door/turns, load/anchoring, operating cold capacity or glass optical quality, actual door swing/safety/accessibility/fire/evacuation, actual UI/GLB. BL-040/054/055 requirements are not fulfilled by a layout change."
+  ]
+}

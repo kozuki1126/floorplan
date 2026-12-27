@@ -1,0 +1,352 @@
+{
+  "status": "PASS_INDEPENDENT_CLOSED_AABB_SOURCE_ONLY",
+  "source": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "bytes": 40326,
+    "ledgerRows": 157,
+    "backlogRows": 64,
+    "ledgerSHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSHA256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "note": "64 current ledger rows include child SKUs; 57 historical issues not directly comparable."
+  },
+  "assetFOS": {
+    "archivedNative": "evidence/aaa-20261224-1820/fos-raw-isolated-glb.zip!/scene.json",
+    "nativeSHA256": "b717615bd2cd48db5547572f297fa2479ae46a536c99c91df0297c26b8be90c0",
+    "GLBPath": "src/assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb",
+    "GLBSHA256": "4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb",
+    "bytes": 35560,
+    "revision": "0.1.2",
+    "officialListing": "https://rakudana.com/products/h1500-w900-d330mm",
+    "observedListingPriceTaxInclYen": 15500,
+    "priceScope": "manufacturer display only; freight/variant availability/estimate not assessed; no unitCostYen written",
+    "physicalLevels": "base 880×410 plus upper 875×360×2 per archived source facts, gross horizontal reference total 990800mm²; actual permissible product footprint/load not assessed.",
+    "sourceAdvertisedLoadKgPerStage": 60,
+    "loadScope": "merchant statement only; no actual app/structure/load capability or installation verified",
+    "front": "authenticated glTF +Z -> source ThreePreview local -Z -> plan -Y at rotation0"
+  },
+  "candidate": {
+    "sha256": "77db324bce9e9cc0e8b451164c845f69900dffb2fc0dd7fe20e67a4797ecc220",
+    "bytes": 41939,
+    "movedOnly": [
+      {
+        "id": "fx-mart-gondola1-1",
+        "beforeYmm": 3175,
+        "afterYmm": 3325
+      },
+      {
+        "id": "fx-mart-gondola1-2",
+        "beforeYmm": 4475,
+        "afterYmm": 4625
+      },
+      {
+        "id": "fx-mart-gondola1-3",
+        "beforeYmm": 5775,
+        "afterYmm": 5925
+      }
+    ],
+    "addedFixture": "fx-mart-fos-end-display-hyp",
+    "addedType": "type-mart-fos-end-display-hyp",
+    "addedExistingAsset": "builtin-rakudana-fos-900-470-1500-single-2shelf-0.1.2-near-4172d5fa776c",
+    "reverseExactOriginalObject": true,
+    "originalRows21Candidate22": true,
+    "originalAssets10Candidate11": true,
+    "newModelCount": 0,
+    "productObjectsAdded": 0,
+    "priceNotWritten": true,
+    "nonTargetSourceFieldsExact": true
+  },
+  "currentNativeRoster": {
+    "galilei-mrs060fwsr2-15-closed-rear7435-reference": {
+      "count": 1,
+      "model": "MRS-060FWSR2-15",
+      "dimsMm": [
+        "602",
+        "743.5",
+        "1500"
+      ],
+      "revision": "0.1.0",
+      "modelEvidence": "21st convenience alternative34, native Near raw actual, 2D A3/DXF/CSV/JSON price57; evidence/aaa-20261225-1613/mrs060-software-mixed-viewfirst-proof-v1.zip; evidence/aaa-20261225-1610/mrs060-a3-quality-actual-proof.zip (rail candidate not adopted)",
+      "visualStatus": "Mixed34 viewing-first strict software Far target native11 total,23 other proxies; 2009.5ms, first1925ms, GL0. Original placement front occlusion guard preserves eye; separate studio9/9 front. Native GPU/AAA appearance not certified."
+    },
+    "okamura-63y6am-za75": {
+      "count": 1,
+      "model": "63Y6AM ZA75",
+      "dimsMm": [
+        "1200",
+        "450",
+        "2100"
+      ],
+      "revision": "0.1.2",
+      "modelEvidence": "compiled both authentic; actual catalog add exact dimensions/near link and Undo; actual 12/12 software WebGL scene, raw exported world dimensions 450x2100x1200mm at 90 degrees /3896tri, six top planes at 120/506/892/1278/1664/2050mm; evidence/aaa-20261223-1650/cutaway",
+      "visualStatus": "Blender CPU visual support coplanar issue resolved; far 440tri/1 draw; actual combined cutaway 12/12 native with no errors; GPU unverified"
+    },
+    "panasonic-sar-es120fu-open-glass": {
+      "count": 1,
+      "model": "SAR-ES120FU",
+      "dimsMm": [
+        "1170",
+        "870",
+        "830"
+      ],
+      "revision": "0.1.2",
+      "modelEvidence": "Final bc14e8 actual isolated1/full12/invalid0/paired2; raw exact glass and open tray checks; UI17/17, JIS A3/A4/CSV/DXF actual, 49 paths/6 DXF audit0. Legacy generic unchanged. evidence/aaa-20261224-1505/sar-ui-actual-compact.zip; evidence/aaa-20261224-1505/sar-jis-crossformat-actual.zip; evidence/aaa-20261224-1505/sar-jis-native-pdf-exact.zip; evidence/aaa-20261224-1505/sar-jis-a3-a4-pdf.zip; evidence/aaa-20261224-1505/sar-renderer-final-actual-compact.zip",
+      "visualStatus": "VM software WebGL only; Far486/4, actual transparent panes and open empty tray; opaque cabinet occlusion sampled, faint glass edge, dark white cabinet and fine seams. No optics, hardware or AAA certification"
+    },
+    "panasonic-sar350tvc-open-three-shelf-glass-sides": {
+      "count": 6,
+      "model": "SAR-350TVC",
+      "dimsMm": [
+        "890",
+        "600",
+        "1500"
+      ],
+      "revision": "0.1.0",
+      "modelEvidence": "39 sample 9 exact Near roots raw audited; A3 1:20, CAD/CSV/JSON, price 52 actual checks; evidence/aaa-20261225-1330/sar350-mixed-hold-near-export.zip",
+      "visualStatus": "Mixed 39 HOLD shader stabilization; rollback pass. Separate single diagnostic strict Far 498 triangles/7 draws and 2 transparent meshes; both side orbits actual, SwiftShader only."
+    },
+    "storeexpress-61-26-5-1-white-board-single": {
+      "count": 2,
+      "model": "61-26-5-1",
+      "dimsMm": [
+        "926",
+        "478",
+        "1200"
+      ],
+      "revision": "0.1.0",
+      "modelEvidence": "33 trial actual exact Near both roots raw validated, A3/CAD/CSV/JSON and price38; evidence/aaa-20261225-1338/kz-board-actual-compact.zip",
+      "visualStatus": "Mixed33 HOLD/rollback pass; separate single diagnostic strict Far software 4 draws; black appearance dark and white shadow approximation."
+    },
+    "storeexpress-61-535-29-1-black-board-double": {
+      "count": 6,
+      "model": "61-535-29-1",
+      "dimsMm": [
+        "1226",
+        "876",
+        "1200"
+      ],
+      "revision": "0.1.0",
+      "modelEvidence": "33 trial actual exact Near both roots raw validated, A3/CAD/CSV/JSON and price38; evidence/aaa-20261225-1338/kz-board-actual-compact.zip",
+      "visualStatus": "Mixed33 HOLD/rollback pass; separate single diagnostic strict Far software 4 draws; black appearance dark and white shadow approximation."
+    },
+    "storeexpress-61-778-61-2-black-net-basket-three-tier": {
+      "count": 1,
+      "model": "61-778-61-2",
+      "dimsMm": [
+        "320",
+        "345",
+        "900"
+      ],
+      "revision": "0.1.2",
+      "modelEvidence": "Actual ISO34/full35/invalid4, UI24/24 first run, exact metadata X±160/Z±172.5, A3 native83 paths1:10, six output formats/six R12 rereads/architectural audit0/0, export JSON exact. Full suite2404/2404. Static three open baskets only, no functionality or physical certification.",
+      "visualStatus": "VM software WebGL only; three real open net baskets and stationary four feet, Far sparse, no native GPU or AAA certification."
+    },
+    "tanico-tre-pr-150": {
+      "count": 1,
+      "model": "TRE-PR-150",
+      "dimsMm": [
+        "1500",
+        "600",
+        "1850"
+      ],
+      "revision": "near/mid/original far 0.1.0; batched far 0.1.1",
+      "modelEvidence": "Blender 3 LOD; actual offline canonical preset and raw native GLB vertices 1500x600x1850, 5232tris; evidence/aaa-20261223-1405; actual viewing fast four models, exported five near native vertices exact evidence/aaa-20261223-1420; exact Blender batch of far material/triangle/normal zero difference, old source SHA retained; new E2E pending; actual six native viewing; exact prior native near export byte-identical; evidence/aaa-20261223-1450",
+      "visualStatus": "actual six native SwiftShader viewing incl two SSB transparent meshes, 52 draws / 2088 effective tris; hardware unverified"
+    },
+    "teraoka-webspeeza-sl-s": {
+      "count": 1,
+      "model": "WebSpeezaSL-S",
+      "dimsMm": [
+        "1700",
+        "450",
+        "1380"
+      ],
+      "revision": "0.1.2",
+      "modelEvidence": "Native exact S floor full12/12 and isolated1/1, all authentic Near; raw21/21 twice, native1 scale, FL0, open bays/working top/tower; old S/W and generic shapes remain excluded; evidence/aaa-20261224-1220/webspeeza-render-compact.zip",
+      "visualStatus": "Fixed Near/Rear/Far and A/B black countertop region100% to0%; runtime hardware unverified; Far384/4; actual four viewpoints/top and true open shelves; angular tower/feet and flat gray, hardware unverified"
+    },
+    "yamato-pvn901ec100": {
+      "count": 1,
+      "model": "PVN901E-C100",
+      "dimsMm": [
+        "521",
+        "571",
+        "951"
+      ],
+      "revision": "0.1.2",
+      "modelEvidence": "floor; full12/12 and isolated1/1 all Near, raw3128 FL0; eight groups incl wheel, frame, handle and support arm rays; not support plane; evidence/aaa-20261224-0035/checkpoint.md",
+      "visualStatus": "VM software WebGL only; Far496/4; thin aliasing/angular wheels and flat gray; explicit near visual separately tested 0050; hardware/high-quality certification absent"
+    }
+  },
+  "coldAndMerchBacklog": {
+    "BL-003": {
+      "family": "ゴンドラ両面ボード",
+      "candidate_model": "61-535-29-1",
+      "model_status": "integrated_development",
+      "integration_status": "native_export_and_single_fast_verified_mixed_preview_hold",
+      "source_scope_status": "公式SKU公称確認済;本体/標準ステージ;棚板別"
+    },
+    "BL-004": {
+      "family": "ゴンドラ片面ボード",
+      "candidate_model": "61-26-5-1",
+      "model_status": "integrated_development",
+      "integration_status": "native_export_and_single_fast_verified_mixed_preview_hold",
+      "source_scope_status": "公式SKU公称確認済;標準ステージD400含;棚板別"
+    },
+    "BL-008": {
+      "family": "多段ロー冷蔵ケース",
+      "candidate_model": "SAR-350TVC",
+      "model_status": "integrated_development",
+      "integration_status": "native_export_and_single_fast_verified_mixed_preview_hold",
+      "source_scope_status": "公式商品仕様 W890 D600 H1500、メーカー原図2019.03.06、棚3/内W845、両側ガラス/前開放。側板脱着未確認。"
+    },
+    "BL-009": {
+      "family": "アイランド冷蔵ケース",
+      "candidate_model": "SAR-ES90FU",
+      "model_status": "integrated_development",
+      "integration_status": "near_export_and_isolated_loader_verified_mixed_detailed_visual_hold",
+      "source_scope_status": "現公式SKU外形870×870×830、公称静止参考モデル同寸法・追加実占有未確認。メーカー個別承認図SAR-ES90FU-00 2022.02.22 product847-000-96 https://www.epoch88.com/wp-content/item_spec/SAR-ES90FU.pdf#page=1、庫内790×697×257、FL308/563/830、胴860・pedestal700、4キャスター芯592×506、前188。上開放四面透明guard・棚扉なし。現公式写真ES120FU共有、旧販売店内寸137L/250mmとは別。ガラス厚/絶対FL/ベント/調整・接合等推定。"
+    },
+    "BL-027": {
+      "family": "ゴンドラ棚板/エンド/連結部材",
+      "candidate_model": "",
+      "model_status": "pending_source",
+      "integration_status": "not_integrated",
+      "source_scope_status": "別SKU照合必要;実部品型番未確定"
+    },
+    "BL-040": {
+      "family": "リーチイン冷凍ケース",
+      "candidate_model": "USF-120AT3",
+      "model_status": "blender_candidate_visual_hold",
+      "integration_status": "raw_candidate_visual_hold_not_integrated",
+      "source_scope_status": "公式現SKU製品/機種一覧で公称1200×700×1945、承認図D20135（2018.02.28）公式PDF確認 https://www.hoshizaki.co.jp/dimensions/USF-120AT3_D20135.PDF。650+後部50、取手35別の閉静止モデル占有1200×735×1945参考、公称と登録寸法未確定を区別。開D1246/調整H1975別。棚網8+底網2、庫内1096×498×1398。網材/固定FL/透明一面代理・白仕上げ推定、実機未測定。"
+    },
+    "BL-047": {
+      "family": "KZ両面ネット連結 H1200",
+      "candidate_model": "61-651-4-1",
+      "model_status": "component_candidate",
+      "integration_status": "component_candidate_joint_hold_not_integrated",
+      "source_scope_status": "公式連結SKU、公称W900 D876 H1200・網50pitch・両stage D400、本体必須・単独不可。連結実ジョイント/固定ピン未寸法、参照元本体W926を変更しない。"
+    },
+    "BL-048": {
+      "family": "KZ両面ネット連結 H1650",
+      "candidate_model": "61-651-4-4",
+      "model_status": "component_candidate",
+      "integration_status": "component_candidate_joint_hold_not_integrated",
+      "source_scope_status": "公式連結SKU、公称W900 D876 H1650・網50pitch・両stage D400、本体必須・単独不可。既存H1650実原本専用、H1200拡大なし。連結金具/取付実寸未確認。"
+    },
+    "BL-049": {
+      "family": "KZ追加棚 黒 D40",
+      "candidate_model": "61-27-11-6",
+      "model_status": "component_candidate",
+      "integration_status": "component_candidate_mount_interference_hold",
+      "source_scope_status": "公式棚水平実寸W899 D405 板厚27。棚1＋ブラケット2、芯888、角度選択0/15/30。板厚は組立高さではない。"
+    },
+    "BL-054": {
+      "family": "低背リーチイン冷凍ショーケース（BL-040子候補）",
+      "candidate_model": "MRS-060FWSR2-15",
+      "model_status": "integrated_development",
+      "integration_status": "native_export_and_mixed_fast_verified_front_studio_only",
+      "source_scope_status": "公式現SKU2025.03.28・W600(正面602) D650 H1500、閉参照602×743.5×1500（胴D600+後タブ50+把手前93.5）、開110度D1262/横227及び調整H1510別。庫内500×525×1029、6棚490×400ピッチ155/155/130/130/130、絶対FL推定。公式三重ガラス、独自透明一面代理。現SKU写真旧family名。"
+    },
+    "BL-055": {
+      "family": "上ユニットリーチイン冷凍ショーケース（BL-040子候補）",
+      "candidate_model": "FS-63BT3",
+      "model_status": "blender_candidate_visual_hold",
+      "integration_status": "raw_candidate_visual_hold_not_integrated",
+      "source_scope_status": "公式現SKU写真＋承認図D40385 2025.01.17。公称625×650×1910、取手35含む閉参考625×685×1910、開D1196/調整H1940別。棚網3＋底網1 W500×435、庫内521×498×1398、脚芯505×480。ヒーター入り複層ガラスは一面透過代理。"
+    },
+    "BL-062": {
+      "family": "惣菜用対面・島型冷蔵ショーケース（BL-008関連別SKU）",
+      "candidate_model": "MRN-63RGBSPS",
+      "model_status": "blender_candidate_visual_hold",
+      "integration_status": "raw_candidate_visual_hold_not_integrated",
+      "source_scope_status": "公式型番明記2022.09.15 release個別実写真・承認図TS3-50312-0 2022/07/04、現SKU価格一覧。公称1790×900×890、前リップFL820/ガラスH90、panelFL715、庫内W1710/D730/H220、deckFL485推定、底スカート1406×678×270、4輪φ75芯1280×465。公式図に本体連結不可、後方排熱50mm以上資料別、コード/固定突出・実最大設置空間未確認。ナイトカバー(N)別。"
+    }
+  },
+  "geometry": {
+    "originalBandDepthMm": 500,
+    "candidateBandDepthMm": 650,
+    "stockDepthMm": 470,
+    "originalBandResidualMm": 30,
+    "candidateBandResidualMm": 180,
+    "candidateFOSBoxMm": [
+      3188,
+      2600,
+      4088,
+      3070
+    ],
+    "frontColdRouteMarginMm": 100,
+    "rearBoardMarginMm": 80,
+    "frontCrossRouteMarginBeforeMm": 224,
+    "frontCrossRouteMarginAfterMm": 74,
+    "stockWidthDiffBoardEndMm": 24,
+    "allOldRouteRectsMm": {
+      "入口→中央主動線": [
+        4350,
+        2600,
+        5900,
+        9500
+      ],
+      "冷蔵陳列前": [
+        3450,
+        950,
+        10300,
+        2500
+      ],
+      "補充スタッフ区間": [
+        1100,
+        2300,
+        2100,
+        7100
+      ],
+      "右側回遊": [
+        7400,
+        2800,
+        9250,
+        6750
+      ],
+      "前方クロス動線": [
+        2500,
+        7050,
+        8100,
+        8200
+      ]
+    },
+    "originalAndCandidateFixturePairOverlapCount": 0,
+    "originalAndCandidateFixtureRouteOverlapCount": 0,
+    "interiorWallOverlapCount": 0,
+    "closedFixtureAabbInnerWallContainment": true,
+    "candidateFOSNearestOtherFixtureDistanceMm": 80,
+    "scope": "Closed occupied boxes and old route rectangles only; cannot certify moving trolley, cooling flow, cleaning, hinge/assembly, stock, actual customer or delivery."
+  },
+  "coldPriority": {
+    "coldFixtureCount": 8,
+    "SAR350Count": 6,
+    "SAR350ClosedNominalRowSpanMm": 5440,
+    "SAR350InterUnitGapMm": 20,
+    "SAR350ShelvesVisible3Each": 18,
+    "mRSClosedBoxMm": [
+      9450,
+      5800,
+      10193.5,
+      6402
+    ],
+    "mRSFrontDirection": "plan +X (right wall) at rot90",
+    "innerWallXmm": 10725,
+    "closedFrontGapMm": 531.5,
+    "conditionalOpenD1262MinusClosedD743_5Mm": 518.5,
+    "conditionalResidualSameRearDatumMm": 13,
+    "lateral227Mm": "official open state reference only, not a sweep; same rear datum and hinge details unknown",
+    "sourceUncertainties": [
+      "electrical circuit capacity, exact ventilation/heat clearances, delivery opening and route, operating temperatures, product capacities, hygiene, support and actual door sweep"
+    ]
+  },
+  "notFulfilled": [
+    "BL-027/047/048/049 component compatibility, existing board quantities, product inventory, shelf support/attachment/installation",
+    "BL-008 and BL-009 chilled merchandising and distinct product demand",
+    "BL-040/054/055 frozen operational or nominal demand",
+    "BL-062 deli display existing separate HOLD",
+    "checkout/other original requirements"
+  ]
+}

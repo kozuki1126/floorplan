@@ -1,0 +1,68 @@
+{
+  "sourceCount": 1194,
+  "sourceDigest": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+  "method": "actual storage parser and makeDocument via read-only in-memory Rolldown source modules, no files/browser",
+  "initialFOS": {
+    "candidateSHA": "5c159e42d6ca24bd9603b895e1320bf9a502dc6dd143b7d78272c63a67774120",
+    "observation": {
+      "changedByParse": [
+        "fixtureTypes"
+      ],
+      "exactRound": true,
+      "fixtures": 22,
+      "assets": 11,
+      "types": 22,
+      "diffs": {
+        "fixtureTypes": [
+          {
+            "id": "type-mart-fos-end-display-hyp",
+            "before": {
+              "assetModelId": "builtin-rakudana-fos-900-470-1500-single-2shelf-0.1.2-near-4172d5fa776c",
+              "depth": 0.47,
+              "frontClearance": 0.9,
+              "height": 1.5,
+              "id": "type-mart-fos-end-display-hyp",
+              "manufacturer": "楽棚",
+              "model": "FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成",
+              "name": "楽棚 FOS片面ゴンドラ（上段棚2枚・白）",
+              "sideClearance": 0.1,
+              "utilities": [],
+              "width": 0.9,
+              "placementMode": "floor"
+            },
+            "after": {
+              "id": "type-mart-fos-end-display-hyp",
+              "name": "楽棚 FOS片面ゴンドラ（上段棚2枚・白）",
+              "manufacturer": "楽棚",
+              "model": "FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成",
+              "width": 0.9,
+              "depth": 0.47,
+              "height": 1.5,
+              "assetModelId": "builtin-rakudana-fos-900-470-1500-single-2shelf-0.1.2-near-4172d5fa776c",
+              "frontClearance": 0.9,
+              "sideClearance": 0.1,
+              "utilities": []
+            }
+          }
+        ]
+      }
+    },
+    "decision": "new type-only archived placementMode omitted in V2, fixture floor remains, no existing source data mutation"
+  },
+  "final": {
+    "FOS": {
+      "changedByParse": [],
+      "exactRound": true,
+      "fixtures": 22,
+      "assets": 11,
+      "types": 22
+    },
+    "MRS": {
+      "changedByParse": [],
+      "exactRound": true,
+      "fixtures": 21,
+      "assets": 10,
+      "types": 21
+    }
+  }
+}
