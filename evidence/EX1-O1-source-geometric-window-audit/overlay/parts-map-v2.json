@@ -1,0 +1,38 @@
+{
+  "scope": "actual W1 image with geometric straight-behind-window oracle overlay, not optical image or O1 render",
+  "sourceAuditManifest": "7c1b94377ea323b4697bed2b813da707e52579d7",
+  "imageSHA": "5570833ea970b41a5ddae973f7dfce24e3c4d6b3c23dff77aed32109bb0aebf1",
+  "parts": [
+    {
+      "file": "part-00",
+      "sha256": "73666cd806fbcae77e513be02ff41afcc22ead1aaad5628ddeb6e48edc8ecd6b",
+      "gitBlob": "5c87d3cc5c1575e0d6f0b6c807794a4d0832237c",
+      "bytes": 250000
+    },
+    {
+      "file": "part-01a",
+      "sha256": "82e1872c5bb21670deb7cf68db0359de6338c004e920724b12036baf60800d86",
+      "gitBlob": "b3f9e7672aa918da69c719d42c7ed6b17ca697c9",
+      "bytes": 125000
+    },
+    {
+      "file": "part-01b",
+      "sha256": "af91d36d228883a8bbbf549a91f87d9b9b3ff420feb98411a41056d66461d747",
+      "gitBlob": "8fcda95c2e8f18e99e2769bed45bf897f7fda12c",
+      "bytes": 125000
+    },
+    {
+      "file": "part-02",
+      "sha256": "8e338e52d2d236529b33795bed61d75a574efbd7d5ea37565a527a442175aa78",
+      "gitBlob": "bdea51bf0425d57785c61c83f730e457c2819eb7",
+      "bytes": 250000
+    },
+    {
+      "file": "part-03",
+      "sha256": "c318f2490fa63bb674ffa0387835459cd11eef75f4c9b2634c97c6f91179dde6",
+      "gitBlob": "0cf7ee587dc41198efeaf191bf5bbad7b5ed84d5",
+      "bytes": 96709
+    }
+  ],
+  "repair": "Exact bytes retained; original 250000-byte part-01 returned GitHub 404 after create. Rechunk only, all image bytes unchanged."
+}
