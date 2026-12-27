@@ -1,0 +1,242 @@
+{
+  "status": "PASS_INDEPENDENT_INTEGER_MM_AND_EXACT_ADDITIVE_SOURCE_ONLY",
+  "original": {
+    "archive": "docs/evidence/20261226-1147/tenant-final-receipts-exports.zip",
+    "member": "A0-desktop/apparel-archived-source.json",
+    "archiveSHA256": "50fd649db621fee9d62d21c88ca1f03c9ca3533de70455adf7e094b77a64abd3",
+    "nativeSHA256": "2290fdb865a681f8087359e0b59e6e83943ddd067daa6f8ae573131ab173c01b",
+    "nativeBytes": 37296,
+    "manifest": "assets/samples/apparel-smalltop-checkout.json",
+    "manifestSHA256": "5b9bb3ca1160f51414646b2ba811c156b2cec8f7bf7426a00ab4e20b2dad5af9",
+    "sourceVersion": "manifest-v1-fnv32-17ffd8cb-5887"
+  },
+  "candidate": {
+    "sha256": "d110eea01448c631fbbeb7f1de09325ccd728e44af60d3d3d2613b2e96b102f5",
+    "bytes": 43912,
+    "onlyAdditions": [
+      "project.tenantContext",
+      "project.tenantFrontageLayouts",
+      "walls[0]",
+      "openings[0]"
+    ],
+    "reverseExactObject": true,
+    "unchangedFixtures": 17,
+    "unchangedZones": 6,
+    "unchangedGaps": 4,
+    "unchangedOriginAndBaseline": true
+  },
+  "geometry": {
+    "leaseOutlineMm": [
+      0,
+      0,
+      10000,
+      12000
+    ],
+    "commonAssumedMm": [
+      0,
+      12000,
+      10000,
+      15000
+    ],
+    "hostWallCentrelineMm": [
+      [
+        0,
+        12000
+      ],
+      [
+        10000,
+        12000
+      ]
+    ],
+    "wallThicknessMm": 120,
+    "sharedDatumHalfThicknessOutsideMm": 60,
+    "openingMm": {
+      "worldX": [
+        3700,
+        6300
+      ],
+      "worldY": 12000,
+      "station": [
+        3700,
+        6300
+      ],
+      "fl": [
+        0,
+        2400
+      ],
+      "wallHeight": 2800,
+      "leftRightResidual": 3700,
+      "aboveResidual": 400,
+      "kind": "passage",
+      "operation": "none"
+    },
+    "flowDirection": "common +Y to tenant -Y; no door opening direction/leaf specified",
+    "oldSecurityGapMm": [
+      650,
+      11200,
+      1050,
+      11800
+    ],
+    "oldSecurityGapDistanceToEntryZoneMm": 2550,
+    "newBandsMm": {
+      "approach-inside": [
+        3700,
+        9600,
+        6300,
+        12000
+      ],
+      "cross-band": [
+        3200,
+        9600,
+        7400,
+        11000
+      ],
+      "common-approach": [
+        3700,
+        12000,
+        6300,
+        15000
+      ]
+    },
+    "existingRoutesMm": {
+      "route1": [
+        3200,
+        3000,
+        4550,
+        9600
+      ],
+      "route2": [
+        6050,
+        3000,
+        7400,
+        9600
+      ]
+    },
+    "newBandsAndOldRoutesFixtureAABBOverlapCount": 0,
+    "wallPartsFixtureAABBOverlapCount": 0,
+    "minimumFixtureDistanceMmByBand": {
+      "approach-inside": 480,
+      "cross-band": 480,
+      "common-approach": 2774.361
+    },
+    "note": "Bands are geometric analysis only, not native routes, statutory clear widths or movement certification."
+  },
+  "comparisonSelection": {
+    "projectId": "business-sample-apparel-smalltop-checkout",
+    "tenantId": "apparel-smalltop-tenant-entry-hyp",
+    "levelId": "level_ground",
+    "edgeId": "apparel-smalltop-tenant-entry-hyp-e2",
+    "layoutId": "apparel-smalltop-tenant-entry-hyp-frontage",
+    "entranceId": "apparel-smalltop-tenant-entry-hyp-entrance",
+    "wallId": "apparel-smalltop-tenant-entry-hyp-wall",
+    "openingId": "apparel-smalltop-tenant-entry-hyp-opening",
+    "datum": "wall-centerline-reference",
+    "targetOwner": "tenant",
+    "targetEvidence": {
+      "state": "reference",
+      "label": "架空テナントの設計仮定（未実測・未承認）"
+    }
+  },
+  "review": [
+    "Fictitious shared centreline assumption projects 60mm outside lease reference; facility permission/actual datum unknown. If face datum is required, redesign rather than silently offset.",
+    "Passage only; no physical doors, gates, shutters, rails, detection capacity or product placement.",
+    "Unknown landlord columns/shafts/ceiling/service capacity; empty fixedReferences is not confirmation none exist.",
+    "Legacy source route/gaps/cost/fixtures retained; BL-041 remains unplaced, no 1/2 device installation feasibility or legal/egress claim."
+  ],
+  "nativeSourceReceipt": {
+    "sourceRoot": "exact source snapshot 1194 (no modifications)",
+    "sourceCount": 1194,
+    "sourceDigest": "8ef3782bb78269ff5b9ed2374b2f1a1580d6c1ccf02f53b322a8c5924b6b8eec",
+    "method": "in-memory Rolldown generate; no build files/network/browser",
+    "status": "in-memory source modules",
+    "changedByParse": [],
+    "exactRound": true,
+    "planningStatus": "edited-layout",
+    "layout": [
+      {
+        "state": "concept-valid",
+        "issues": [
+          "element-type-unknown:apparel-smalltop-tenant-entry-hyp-finish-unknown",
+          "element-source-unknown:apparel-smalltop-tenant-entry-hyp-finish-unknown"
+        ]
+      }
+    ],
+    "comparison": {
+      "profile": "tenant-frontage-authored-opening-reference-v1",
+      "approval": "not-assessed",
+      "construction": "not-assessed",
+      "egress": "not-assessed",
+      "fire": "not-assessed",
+      "usableOpeningWidth": "not-assessed",
+      "operation": "not-assessed",
+      "state": "reference-comparison",
+      "geometry": "same-authored-envelope-reference",
+      "evidenceState": "reference",
+      "referenceReviewRequired": true,
+      "ids": {
+        "projectId": "business-sample-apparel-smalltop-checkout",
+        "tenantId": "apparel-smalltop-tenant-entry-hyp",
+        "levelId": "level_ground",
+        "edgeId": "apparel-smalltop-tenant-entry-hyp-e2",
+        "layoutId": "apparel-smalltop-tenant-entry-hyp-frontage",
+        "entranceId": "apparel-smalltop-tenant-entry-hyp-entrance",
+        "wallId": "apparel-smalltop-tenant-entry-hyp-wall",
+        "openingId": "apparel-smalltop-tenant-entry-hyp-opening"
+      },
+      "datum": "wall-centerline-reference",
+      "edgeOwner": "shared",
+      "targetOwner": "tenant",
+      "levelElevationMm": 0,
+      "edgeLengthMm": 10000,
+      "entrance": {
+        "startStationMm": 3700,
+        "endStationMm": 6300,
+        "bottomFlMm": 0,
+        "topFlMm": 2400,
+        "widthMm": 2600,
+        "heightMm": 2400
+      },
+      "opening": {
+        "startStationMm": 3700,
+        "endStationMm": 6300,
+        "bottomFlMm": 0,
+        "topFlMm": 2400,
+        "widthMm": 2600,
+        "heightMm": 2400,
+        "stationSpanMm": 2600,
+        "startNormalMm": 0,
+        "endNormalMm": 0,
+        "wallThicknessMm": 120
+      },
+      "delta": {
+        "startStationMm": 0,
+        "endStationMm": 0,
+        "bottomFlMm": 0,
+        "topFlMm": 0,
+        "widthMm": 0,
+        "heightMm": 0,
+        "stationSpanMm": 0
+      },
+      "parallelWallReference": true,
+      "issues": [],
+      "frontageReviewIssues": [
+        "element-type-unknown:apparel-smalltop-tenant-entry-hyp-finish-unknown",
+        "element-source-unknown:apparel-smalltop-tenant-entry-hyp-finish-unknown"
+      ]
+    },
+    "authoredWallIds": [
+      "apparel-smalltop-tenant-entry-hyp-wall"
+    ],
+    "exteriorOpeningPlans": [
+      {
+        "source": "authored",
+        "wallId": "apparel-smalltop-tenant-entry-hyp-wall",
+        "openingId": "apparel-smalltop-tenant-entry-hyp-opening"
+      }
+    ],
+    "outputChunks": 1
+  },
+  "manualPending": [
+    "Public current runtime import/visible plan and authored opening selection; normal 2D/SVG/DXF/PDF and elevation station/FL; ordinary GLB raw exterior shell authored portal and no coincident inferred portal or facade closure; native visual/access operation; landlord facade/door clear dimensions, load, fire/egress, power/data, actual shared passage width and lease datum."
+  ]
+}

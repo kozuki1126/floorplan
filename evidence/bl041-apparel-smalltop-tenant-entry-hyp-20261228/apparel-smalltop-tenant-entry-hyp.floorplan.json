@@ -1,0 +1,1233 @@
+{
+  "app": "floorplan",
+  "assets": [
+    {
+      "byteLength": 224940,
+      "id": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "mimeType": "model/gltf-binary",
+      "name": "63Y6AM ZA75（組込・実寸独自モデル）",
+      "storageKey": "builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 76888,
+      "id": "builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "mimeType": "model/gltf-binary",
+      "name": "KALLAX白縦置き（組込・壁固定必須）",
+      "storageKey": "builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 245208,
+      "id": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "mimeType": "model/gltf-binary",
+      "name": "61-427-34-1（組込・詳細床質感）",
+      "storageKey": "builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 121396,
+      "id": "builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "mimeType": "model/gltf-binary",
+      "name": "61-139-7-1（組込・双方向鏡）",
+      "storageKey": "builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 299048,
+      "id": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "mimeType": "model/gltf-binary",
+      "name": "61-830-39-2（組込・黒・ガラス棚4枚・閉扉）",
+      "storageKey": "builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 104400,
+      "id": "builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "mimeType": "model/gltf-binary",
+      "name": "CM-691（組込・展開消灯）",
+      "storageKey": "builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 138252,
+      "id": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "mimeType": "model/gltf-binary",
+      "name": "61-818-91-2（組込・最低高固定）",
+      "storageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "byteLength": 85952,
+      "id": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "mimeType": "model/gltf-binary",
+      "name": "61-830-18-1（組込・白小天板付H1100静止参考）",
+      "storageKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ],
+  "ceilings": [],
+  "fixtureTypes": [
+    {
+      "assetModelId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "depth": 0.45,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fixture-apparel-smalltop-checkout-stock",
+      "manufacturer": "オカムラ",
+      "model": "63Y6AM ZA75",
+      "name": "63型軽量棚 6段（ネオホワイト）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.2
+    },
+    {
+      "assetModelId": "builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+      "depth": 0.39,
+      "frontClearance": 0.9,
+      "height": 1.465,
+      "id": "type-fixture-apparel-smalltop-checkout-kallax",
+      "manufacturer": "IKEA",
+      "model": "KALLAX 203.518.84",
+      "name": "KALLAX 203.518.84 白（縦置き8区画・壁固定必須）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.765
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "depth": 0.9,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fixture-apparel-smalltop-checkout-fit1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.87
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+      "depth": 0.9,
+      "frontClearance": 0.9,
+      "height": 2.1,
+      "id": "type-fixture-apparel-smalltop-checkout-fit2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.87
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+      "depth": 0.355,
+      "frontClearance": 0.9,
+      "height": 0.4,
+      "id": "type-fixture-apparel-smalltop-checkout-mirror",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-139-7-1",
+      "name": "61-139-7-1 靴売場用ミラー付きスツール（黒座面）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.76
+    },
+    {
+      "assetModelId": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+      "depth": 0.419,
+      "frontClearance": 0.9,
+      "height": 1.8,
+      "id": "type-fixture-apparel-smalltop-checkout-showcase",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-39-2",
+      "name": "61-830-39-2 ラテラルショーケース（黒・ガラス棚4枚・閉扉）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.954
+    },
+    {
+      "assetModelId": "builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+      "depth": 0.38,
+      "frontClearance": 0.9,
+      "height": 0.887,
+      "id": "type-fixture-apparel-smalltop-checkout-sign",
+      "manufacturer": "FIRST / Comabo",
+      "model": "CM-691",
+      "name": "CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 0.33
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack0-0",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack0-1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack0-2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack1-0",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack1-1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack1-2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack2-0",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack2-1",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+      "depth": 0.47,
+      "frontClearance": 0.9,
+      "height": 1.16,
+      "id": "type-fixture-apparel-smalltop-checkout-rack2-2",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.25
+    },
+    {
+      "assetModelId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "depth": 0.6,
+      "frontClearance": 0.9,
+      "height": 1.1,
+      "id": "type-fixture-apparel-smalltop-checkout-smalltop-checkout",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "sideClearance": 0.1,
+      "utilities": [],
+      "width": 1.2
+    }
+  ],
+  "fixtures": [
+    {
+      "assetPresetId": "okamura-63y6am-za75",
+      "color": "#d6d8d2",
+      "depth": 0.45,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-stock",
+      "height": 2.1,
+      "id": "fixture-apparel-smalltop-checkout-stock",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "オカムラ",
+      "model": "63Y6AM ZA75",
+      "name": "63型軽量棚 6段（ネオホワイト）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shelf-open",
+      "sourceUrl": "https://product.okamura.co.jp/ext/DispProductDetail.do?PID=63Y6AMZA75&volumeName=00001",
+      "width": 1.2,
+      "x": 0.25,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "ikea-kallax-20351884-white-upright",
+      "color": "#ecece7",
+      "depth": 0.39,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-kallax",
+      "height": 1.465,
+      "id": "fixture-apparel-smalltop-checkout-kallax",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "IKEA",
+      "model": "KALLAX 203.518.84",
+      "name": "KALLAX 203.518.84 白（縦置き8区画・壁固定必須）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shelf-cube-eight-open-upright",
+      "sourceUrl": "https://www.ikea.com/jp/ja/p/kallax-shelving-unit-white-20351884/",
+      "width": 0.765,
+      "x": 1.6,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "storeexpress-61-427-34-1-white-curtainless",
+      "color": "#e3e1df",
+      "depth": 0.9,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-fit1",
+      "height": 2.1,
+      "id": "fixture-apparel-smalltop-checkout-fit1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "fitting-room-curtainless-open-top",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "width": 0.87,
+      "x": 7.5,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "storeexpress-61-427-34-1-white-curtainless",
+      "color": "#e3e1df",
+      "depth": 0.9,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-fit2",
+      "height": 2.1,
+      "id": "fixture-apparel-smalltop-checkout-fit2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-427-34-1",
+      "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "fitting-room-curtainless-open-top",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-427-34-1/",
+      "width": 0.87,
+      "x": 8.5,
+      "y": 0.25
+    },
+    {
+      "assetPresetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "color": "#252629",
+      "depth": 0.355,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-mirror",
+      "height": 0.4,
+      "id": "fixture-apparel-smalltop-checkout-mirror",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-139-7-1",
+      "name": "61-139-7-1 靴売場用ミラー付きスツール（黒座面）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "shoe-mirror-stool-dual-ended",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-139-7-1/",
+      "width": 0.76,
+      "x": 8.5,
+      "y": 2.5
+    },
+    {
+      "assetPresetId": "storeexpress-lateral-showcase-90-180",
+      "color": "#24282b",
+      "depth": 0.419,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-showcase",
+      "height": 1.8,
+      "id": "fixture-apparel-smalltop-checkout-showcase",
+      "kind": "shelf",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-39-2",
+      "name": "61-830-39-2 ラテラルショーケース（黒・ガラス棚4枚・閉扉）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "lateral-glass-showcase-closed",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-39-2/",
+      "width": 0.954,
+      "x": 0.4,
+      "y": 10.1
+    },
+    {
+      "assetPresetId": "first-comabo-cm691-yellow-open",
+      "color": "#dca921",
+      "depth": 0.38,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-sign",
+      "height": 0.887,
+      "id": "fixture-apparel-smalltop-checkout-sign",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "FIRST / Comabo",
+      "model": "CM-691",
+      "name": "CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "signage-digital-a-frame-open",
+      "sourceUrl": "https://www.comabo.jp/pdf/t_sp_202011.pdf",
+      "width": 0.33,
+      "x": 9.2,
+      "y": 10.5
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack0-0",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack0-0",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.8,
+      "y": 3.3
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack0-1",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack0-1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.8,
+      "y": 5.95
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack0-2",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack0-2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 1.8,
+      "y": 8.65
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack1-0",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack1-0",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 4.65,
+      "y": 3.3
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack1-1",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack1-1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 4.65,
+      "y": 5.95
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack1-2",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack1-2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 4.65,
+      "y": 8.65
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack2-0",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack2-0",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 7.5,
+      "y": 3.3
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack2-1",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack2-1",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 7.5,
+      "y": 5.95
+    },
+    {
+      "assetPresetId": "storeexpress-61-818-91-2-black-min1160",
+      "color": "#27292b",
+      "depth": 0.47,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-rack2-2",
+      "height": 1.16,
+      "id": "fixture-apparel-smalltop-checkout-rack2-2",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-818-91-2",
+      "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "garment-rack-h-base-min1160",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-818-91-2/",
+      "width": 1.25,
+      "x": 7.5,
+      "y": 8.65
+    },
+    {
+      "assetPresetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "color": "#e6e4df",
+      "depth": 0.6,
+      "fixtureTypeId": "type-fixture-apparel-smalltop-checkout-smalltop-checkout",
+      "height": 1.1,
+      "id": "fixture-apparel-smalltop-checkout-smalltop-checkout",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "locked": false,
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "phase": "new",
+      "placementMode": "floor",
+      "rotation": 0,
+      "shapeKey": "checkout-smalltop-open-reference",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+      "width": 1.2,
+      "x": 4.2,
+      "y": 0.5
+    }
+  ],
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.8,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1階"
+    }
+  ],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "openings": [
+    {
+      "id": "apparel-smalltop-tenant-entry-hyp-opening",
+      "name": "入口開口（扉・ゲート未選定）",
+      "kind": "passage",
+      "hostWallId": "apparel-smalltop-tenant-entry-hyp-wall",
+      "offset": 5,
+      "width": 2.6,
+      "height": 2.4,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "none",
+      "locked": false
+    }
+  ],
+  "project": {
+    "aisleWidth": 1.2,
+    "budgetYen": 15000000,
+    "ceilingHeight": 2.8,
+    "depth": 12,
+    "expectedCustomers": 200,
+    "facade": {
+      "accentColor": "#b9874e",
+      "awningProjection": 0.9,
+      "frameColor": "#24322f",
+      "glassTint": "#9fc8c8",
+      "glassType": "clear-low-e",
+      "materialPreset": "warm-stone",
+      "maximumBayWidth": 1.8,
+      "panelColor": "#ddd8cc",
+      "plinthHeight": 0.32,
+      "preferredBayWidth": 1.5,
+      "signBandHeight": 0.62,
+      "signIllumination": "halo",
+      "signLetterHeight": 0.42,
+      "signText": "STORE",
+      "style": "contemporary",
+      "targetGlazingRatio": 0.62
+    },
+    "floorElevation": 0,
+    "floorFinish": "concrete",
+    "footprint": {
+      "base": {
+        "id": "fps_sdhmp21mhasnj",
+        "regions": [
+          {
+            "holes": [],
+            "id": "fpr_towvru2vossu",
+            "outer": {
+              "id": "fpring_outer_1s6cx901na066j",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 10,
+                  "y": 0
+                },
+                {
+                  "x": 10,
+                  "y": 12
+                },
+                {
+                  "x": 0,
+                  "y": 12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "coordinateUnit": "m",
+      "levelOverrides": [],
+      "schemaVersion": 4
+    },
+    "frontage": 10,
+    "id": "business-sample-apparel-smalltop-checkout",
+    "name": "アパレル・小天板レジ原寸配置検証案",
+    "notes": "設計仮定のサンプル。法令・施工・実測・機能・荷重は未確認。\n合成検証用。実店舗・実地計測ではない。\n予約寸法は設計上の仮定。製品公称寸法と別。\n通路目標は図上の参考値。施工、水道、電気、換気、避難、衛生、アクセシビリティ未認証。\n既存アパレル16設備・6ゾーン・2図上動線を維持。会計カウンター予約1800×600のうちBL005の原寸W1200×D600×H1100をX4200/Y500/回転0で1台だけ配置。残余600×600はBL007独立未解決。BL006別型番・POS自動載置なし。\nスタッフ側正面は計画上−Y、客側＋Y。図上スタッフ側500mm・客側900mmのゾーン境界までの寸法、既存対象動線Y3000まで1900mmであり、作業・アクセシビリティ・機器占有・施工仕様の保証ではない。元予約深600に対し奥行余り0。\nスタッフ天板H900、客小天板H1100/D200/T30、下空170、下部開口1156×579×648、閉引出2右鍵、可動棚0。開閉・支持・POS互換・荷重・施工未認証。\n未生成要件: 会計カウンター残余／BL007別要件 / 防犯ゲート / 試着カーテン / 衣類占有量・ラック幅展開",
+    "planningReference": {
+      "baselineLayoutKey": "{\"ceilings\":[],\"fixtures\":[[\"fixture-apparel-smalltop-checkout-fit1\",\"level_ground\",7.5,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-fit2\",\"level_ground\",8.5,0.25,0.87,0.9,2.1,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-kallax\",\"level_ground\",1.6,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-mirror\",\"level_ground\",8.5,2.5,0.76,0.355,0.4,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack0-0\",\"level_ground\",1.8,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack0-1\",\"level_ground\",1.8,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack0-2\",\"level_ground\",1.8,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack1-0\",\"level_ground\",4.65,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack1-1\",\"level_ground\",4.65,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack1-2\",\"level_ground\",4.65,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack2-0\",\"level_ground\",7.5,3.3,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack2-1\",\"level_ground\",7.5,5.95,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-rack2-2\",\"level_ground\",7.5,8.65,1.25,0.47,1.16,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-showcase\",\"level_ground\",0.4,10.1,0.954,0.419,1.8,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-sign\",\"level_ground\",9.2,10.5,0.33,0.38,0.887,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-smalltop-checkout\",\"level_ground\",4.2,0.5,1.2,0.6,1.1,0,\"new\",\"floor\",null,null,null,null],[\"fixture-apparel-smalltop-checkout-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",null,null,null,null]],\"levels\":[[\"level_ground\",0,2.8]],\"obstacles\":[],\"openings\":[],\"project\":[10,12,null,{\"base\":{\"id\":\"fps_sdhmp21mhasnj\",\"regions\":[{\"holes\":[],\"id\":\"fpr_towvru2vossu\",\"outer\":{\"id\":\"fpring_outer_1s6cx901na066j\",\"points\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":12},{\"x\":0,\"y\":12}]}}]},\"coordinateUnit\":\"m\",\"levelOverrides\":[],\"schemaVersion\":4},0,2.8],\"verticalConnections\":[],\"walls\":[],\"zones\":[[\"zone-apparel-smalltop-checkout-z1\",\"level_ground\",0,0,3.2,2.5,null],[\"zone-apparel-smalltop-checkout-z2\",\"level_ground\",7.3,0,2.7,2.4,null],[\"zone-apparel-smalltop-checkout-z3\",\"level_ground\",4,0,2.2,2,null],[\"zone-apparel-smalltop-checkout-z4\",\"level_ground\",0,2.8,10,6.8,null],[\"zone-apparel-smalltop-checkout-z5\",\"level_ground\",0,9.85,2.6,1.75,null],[\"zone-apparel-smalltop-checkout-z6\",\"level_ground\",3.6,11,2.8,1,null]]}",
+      "gaps": [
+        {
+          "backlogIds": [
+            "BL-007"
+          ],
+          "key": "cash",
+          "label": "会計カウンター残余／BL007別要件",
+          "priority": "P0",
+          "reason": "BL005参考配置済。BL007独立の製品適合・占有、施工・荷重条件は未確認。残余不足なら別候補必要。",
+          "rectMm": [
+            5400,
+            500,
+            600,
+            600
+          ],
+          "sizeBasis": "元仮予約1800×600の原寸配置後残余600×600（製品寸法ではない）",
+          "state": "unplaced-reference"
+        },
+        {
+          "backlogIds": [
+            "BL-041"
+          ],
+          "key": "security",
+          "label": "防犯ゲート",
+          "priority": "P1",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "rectMm": [
+            650,
+            11200,
+            400,
+            600
+          ],
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "state": "unplaced-reference"
+        },
+        {
+          "backlogIds": [
+            "BL-042"
+          ],
+          "key": "curtain",
+          "label": "試着カーテン",
+          "priority": "P1",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "state": "unplaced-reference"
+        },
+        {
+          "backlogIds": [
+            "BL-043"
+          ],
+          "key": "garment",
+          "label": "衣類占有量・ラック幅展開",
+          "priority": "P1",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "state": "unplaced-reference"
+        }
+      ],
+      "origin": {
+        "originalFootprintMm": [
+          10000,
+          12000
+        ],
+        "sampleId": "apparel-smalltop-checkout",
+        "sourceKind": "builtin-business-sample",
+        "sourceLevelId": "level_ground",
+        "sourceVersion": "manifest-v1-fnv32-17ffd8cb-5887"
+      },
+      "schemaVersion": 1
+    },
+    "staffCount": 4,
+    "storeType": "apparel",
+    "tenantContext": {
+      "schemaVersion": 1,
+      "coordinateUnit": "m",
+      "mode": "commercial-tenant",
+      "id": "apparel-smalltop-tenant-entry-hyp",
+      "levelId": "level_ground",
+      "facilityName": "架空モール（検証用）",
+      "unitName": "アパレル小天板比較テナント仮定",
+      "evidence": {
+        "state": "reference",
+        "label": "架空テナントの設計仮定（未実測・未承認）"
+      },
+      "vertices": [
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-v0",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-v1",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-v2",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-v3",
+          "x": 0,
+          "y": 12
+        }
+      ],
+      "edges": [
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-e0",
+          "startVertexId": "apparel-smalltop-tenant-entry-hyp-v0",
+          "endVertexId": "apparel-smalltop-tenant-entry-hyp-v1",
+          "role": "unknown",
+          "owner": "unknown",
+          "evidence": {
+            "state": "unknown"
+          }
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-e1",
+          "startVertexId": "apparel-smalltop-tenant-entry-hyp-v1",
+          "endVertexId": "apparel-smalltop-tenant-entry-hyp-v2",
+          "role": "unknown",
+          "owner": "unknown",
+          "evidence": {
+            "state": "unknown"
+          }
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-e2",
+          "startVertexId": "apparel-smalltop-tenant-entry-hyp-v2",
+          "endVertexId": "apparel-smalltop-tenant-entry-hyp-v3",
+          "role": "mall-front",
+          "owner": "shared",
+          "evidence": {
+            "state": "reference",
+            "label": "架空テナントの設計仮定（未実測・未承認）"
+          }
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-e3",
+          "startVertexId": "apparel-smalltop-tenant-entry-hyp-v3",
+          "endVertexId": "apparel-smalltop-tenant-entry-hyp-v0",
+          "role": "unknown",
+          "owner": "unknown",
+          "evidence": {
+            "state": "unknown"
+          }
+        }
+      ],
+      "primaryFrontEdgeId": "apparel-smalltop-tenant-entry-hyp-e2",
+      "commonAreas": [
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-common",
+          "name": "共用通路（幅3000mm仮定）",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 12
+            },
+            {
+              "x": 10,
+              "y": 12
+            },
+            {
+              "x": 10,
+              "y": 15
+            },
+            {
+              "x": 0,
+              "y": 15
+            }
+          ],
+          "evidence": {
+            "state": "reference",
+            "label": "架空テナントの設計仮定（未実測・未承認）"
+          }
+        }
+      ],
+      "fixedReferences": [],
+      "heightLimits": [
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-height-unknown",
+          "name": "施設天井・梁下上限未確認",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 12
+            },
+            {
+              "x": 0,
+              "y": 12
+            }
+          ],
+          "maxFlM": null,
+          "evidence": {
+            "state": "unknown"
+          }
+        }
+      ],
+      "utilityHandoffs": [
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-utility-power",
+          "name": "電源引渡し未確認",
+          "kind": "power",
+          "location": null,
+          "capacity": null,
+          "evidence": {
+            "state": "unknown"
+          }
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-utility-data",
+          "name": "通信引渡し未確認",
+          "kind": "data",
+          "location": null,
+          "capacity": null,
+          "evidence": {
+            "state": "unknown"
+          }
+        },
+        {
+          "id": "apparel-smalltop-tenant-entry-hyp-utility-exhaust",
+          "name": "換気引渡し未確認",
+          "kind": "exhaust",
+          "location": null,
+          "capacity": null,
+          "evidence": {
+            "state": "unknown"
+          }
+        }
+      ]
+    },
+    "tenantFrontageLayouts": [
+      {
+        "schemaVersion": 1,
+        "coordinateUnit": "mm",
+        "id": "apparel-smalltop-tenant-entry-hyp-frontage",
+        "tenantId": "apparel-smalltop-tenant-entry-hyp",
+        "levelId": "level_ground",
+        "edgeId": "apparel-smalltop-tenant-entry-hyp-e2",
+        "heightMm": 2800,
+        "evidence": {
+          "state": "reference",
+          "label": "架空テナントの設計仮定（未実測・未承認）"
+        },
+        "elements": [
+          {
+            "id": "apparel-smalltop-tenant-entry-hyp-entrance",
+            "kind": "entrance",
+            "rect": {
+              "startStationMm": 3700,
+              "endStationMm": 6300,
+              "bottomFlMm": 0,
+              "topFlMm": 2400
+            },
+            "evidence": {
+              "state": "reference",
+              "label": "架空テナントの設計仮定（未実測・未承認）"
+            }
+          },
+          {
+            "id": "apparel-smalltop-tenant-entry-hyp-finish-unknown",
+            "kind": "unknown",
+            "rect": null,
+            "evidence": {
+              "state": "unknown"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "underlays": [],
+  "updatedAt": "2026-12-25T14:45:29.491Z",
+  "version": 4,
+  "verticalConnections": [],
+  "viewSettings": {
+    "exposure": 1.08,
+    "layers": {
+      "annotations": true,
+      "ceilings": false,
+      "fixtures": true,
+      "obstacles": true,
+      "openings": true,
+      "spaces": true,
+      "underlays": true,
+      "walls": true
+    },
+    "projection": "perspective",
+    "sectionBox": {
+      "enabled": false,
+      "maxX": 100,
+      "maxY": 20,
+      "maxZ": 100,
+      "minX": -100,
+      "minY": -1,
+      "minZ": -100
+    },
+    "showEdges": true,
+    "showGrid": true,
+    "showShadows": true,
+    "template": "work"
+  },
+  "walls": [
+    {
+      "id": "apparel-smalltop-tenant-entry-hyp-wall",
+      "name": "入口ホスト壁（共用境界中心線仮定）",
+      "levelId": "level_ground",
+      "start": {
+        "x": 0,
+        "y": 12
+      },
+      "end": {
+        "x": 10,
+        "y": 12
+      },
+      "thickness": 0.12,
+      "height": 2.8,
+      "baseOffset": 0,
+      "phase": "new",
+      "locked": false
+    }
+  ],
+  "zones": [
+    {
+      "color": "#a8a29a",
+      "depth": 2.5,
+      "id": "zone-apparel-smalltop-checkout-z1",
+      "kind": "storage",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "バックヤード z1",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 3.2,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "color": "#b79ccb",
+      "depth": 2.4,
+      "id": "zone-apparel-smalltop-checkout-z2",
+      "kind": "fitting",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "試着室 z2",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 2.7,
+      "x": 7.3,
+      "y": 0
+    },
+    {
+      "color": "#8fa9d8",
+      "depth": 2,
+      "id": "zone-apparel-smalltop-checkout-z3",
+      "kind": "checkout",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "レジ z3",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 2.2,
+      "x": 4,
+      "y": 0
+    },
+    {
+      "color": "#e9c46a",
+      "depth": 6.8,
+      "id": "zone-apparel-smalltop-checkout-z4",
+      "kind": "sales",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "売場 z4",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 10,
+      "x": 0,
+      "y": 2.8
+    },
+    {
+      "color": "#f1d9a0",
+      "depth": 1.75,
+      "id": "zone-apparel-smalltop-checkout-z5",
+      "kind": "display",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "ディスプレイ z5",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 2.6,
+      "x": 0,
+      "y": 9.85
+    },
+    {
+      "color": "#7fb7a8",
+      "depth": 1,
+      "id": "zone-apparel-smalltop-checkout-z6",
+      "kind": "entrance",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "出入口 z6",
+      "notes": "業態別設計仮定",
+      "required": false,
+      "width": 2.8,
+      "x": 3.6,
+      "y": 11
+    }
+  ]
+}
