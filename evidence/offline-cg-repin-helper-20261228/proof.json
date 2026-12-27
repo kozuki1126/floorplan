@@ -1,0 +1,84 @@
+{
+  "scope": "Independent read-only developer transition helper source candidate, actual pure and intended source1201→1203 proposal. No runtime/branch edits/approval.",
+  "baseStandaloneDevCommit": "73661f274aee9883e5995229c2913b39240de436",
+  "priorCliPackagingProof": "dcc96c9af4724ec4384a7e1c60e1200d41e1a0de",
+  "sourceFiles": [
+    {
+      "path": "scripts/offline-cg/repin-transition.mjs",
+      "git": "e46d6fcb7dd711bdd374318d108c63e0179fc108",
+      "sha": "e6fcef5250368b97cae8770a2be3ad3a8bf3ae5261a6a8801d996c82d234ad84",
+      "size": 9977
+    },
+    {
+      "path": "scripts/offline-cg/repin-transition.unit.mjs",
+      "git": "75ee9eaa65fc51e430a015e1278c36f1887e4274",
+      "sha": "cdc8c9ee25ff776f7da0b59a115407ac3c641f40b71fd05b1224ec8c5bfdc0d5",
+      "size": 7447
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "8ab8e9739a20244af24ac822b1acfe97086a33b1",
+      "sha": "387e7f080a9480595892f83963a4b12d141d78fa10a6dbfbb80fbe6eb204b7d2",
+      "size": 9429,
+      "note": "documentation appended to exact1203 README only; if source already1206, repin inventory documentation independently"
+    }
+  ],
+  "actual": {
+    "terminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+    "tests": "10/10 PASS",
+    "priorExact": true,
+    "comparison": {
+      "unchanged": 1197,
+      "add": 2,
+      "modify": 4,
+      "remove": 0
+    },
+    "approvedExact": true,
+    "unexpected": 0,
+    "missing": 0,
+    "mismatch": 0,
+    "criticalRowsBoth": 12,
+    "criticalFilesExact": true,
+    "backendExact": true,
+    "candidateInventory": {
+      "files": 1203,
+      "sha256": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "raw": [
+      {
+        "path": "/tmp/offline-cg-repin-font-v1.err",
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "/tmp/offline-cg-repin-unit-v1.log",
+        "sha": "b10e2a0da13207874666306d18391794e6c5925c2e8de1a8c676e3c651d5bc43",
+        "size": 1004,
+        "git": "248c6d31080a006de13c94b4afb1f49a9eb1d074"
+      },
+      {
+        "path": "/tmp/offline-cg-repin-font-v1.json",
+        "sha": "c22b132c8efc42993b0431a7e8dabd04b435c1d227ab7f22699e89dd7b88fc0a",
+        "size": 13596,
+        "git": "338fb4ba31964d30580757684681180a2447758c"
+      },
+      {
+        "path": "/tmp/offline-cg-font-transition-intent.json",
+        "sha": "1ff865ade839275bab232a3672b621b795cb174b02800a6a89bdfa23d85f4003",
+        "size": 2356,
+        "git": "03b5b7b3c96cd1e92c716cc216917abe6f1ab936"
+      }
+    ],
+    "flags": {
+      "sourceEdited": false,
+      "admissionApproved": false,
+      "rawExpectedHashesEdited": false,
+      "rendererAdmission": false,
+      "videoAdmission": false,
+      "packageAdmission": false
+    }
+  },
+  "adoptionPlan": "Add only two scripts plus documentation; no app source, config, package-lock, normal runtime imports or existing CLI core/worker/expected raw changed. Explicit Node unit runner, default regular Vitest discovery unaffected. Root verify same-layout exact runtime all8 and default discovery/regular gates appropriate, no repeated GLB rendering required for this purely read-only helper. A future source re-pin still requires 17 pure + all4 exact supervisor actual as already specified."
+}

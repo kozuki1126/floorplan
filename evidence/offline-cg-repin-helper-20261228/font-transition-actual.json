@@ -1,0 +1,377 @@
+{
+  "terminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+  "scope": "read-only exact intended diff; never automatic approval/admission",
+  "priorRoot": "/tmp/offline-cg-source-package-1201",
+  "candidateRoot": "/tmp/offline-cg-source-package-1203",
+  "priorExpected": {
+    "files": 1201,
+    "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "priorActual": {
+    "files": 1201,
+    "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "newObserved": {
+    "files": 1203,
+    "sha256": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "sourceBytes": {
+    "prior": 31806338,
+    "candidate": 31813597
+  },
+  "priorExact": true,
+  "comparison": {
+    "unchanged": 1197,
+    "diff": [
+      {
+        "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+        "change": "modify",
+        "before": {
+          "size": 6354,
+          "sha256": "baaa9cf2711b2224c5734fe5b81ed34b5c0eec08a16e7647bcf5f1f5fdf5704f"
+        },
+        "after": {
+          "size": 6377,
+          "sha256": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+        }
+      },
+      {
+        "path": "src/lib/tenantFrontageElevationPdf.ts",
+        "change": "modify",
+        "before": {
+          "size": 14279,
+          "sha256": "e23d7313309b22d2327be3ca8c3a8cd3c17796d96581863e6122324818ec5067"
+        },
+        "after": {
+          "size": 14556,
+          "sha256": "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+        }
+      },
+      {
+        "path": "src/lib/tenantFrontageNativePdfAction.ts",
+        "change": "modify",
+        "before": {
+          "size": 4607,
+          "sha256": "6256bb33f6a04a75d20752e73c3c88d341db3062e26f2a4ce88490788e91912c"
+        },
+        "after": {
+          "size": 5074,
+          "sha256": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+        }
+      },
+      {
+        "path": "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 413,
+          "sha256": "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a"
+        }
+      },
+      {
+        "path": "src/lib/tenantFrontagePdfFontPack.ts",
+        "change": "modify",
+        "before": {
+          "size": 4750,
+          "sha256": "984758275b990dadb4e158f4f18901083d1c3b20ad35216e57878f87f0c45ab0"
+        },
+        "after": {
+          "size": 5405,
+          "sha256": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+        }
+      },
+      {
+        "path": "src/lib/tenantFrontagePdfFontV2.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 5424,
+          "sha256": "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+        }
+      }
+    ],
+    "added": 2,
+    "removed": 0,
+    "modified": 4
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6354,
+        "sha256": "baaa9cf2711b2224c5734fe5b81ed34b5c0eec08a16e7647bcf5f1f5fdf5704f"
+      },
+      "after": {
+        "size": 6377,
+        "sha256": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationPdf.ts",
+      "change": "modify",
+      "before": {
+        "size": 14279,
+        "sha256": "e23d7313309b22d2327be3ca8c3a8cd3c17796d96581863e6122324818ec5067"
+      },
+      "after": {
+        "size": 14556,
+        "sha256": "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontageNativePdfAction.ts",
+      "change": "modify",
+      "before": {
+        "size": 4607,
+        "sha256": "6256bb33f6a04a75d20752e73c3c88d341db3062e26f2a4ce88490788e91912c"
+      },
+      "after": {
+        "size": 5074,
+        "sha256": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 413,
+        "sha256": "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontPack.ts",
+      "change": "modify",
+      "before": {
+        "size": 4750,
+        "sha256": "984758275b990dadb4e158f4f18901083d1c3b20ad35216e57878f87f0c45ab0"
+      },
+      "after": {
+        "size": 5405,
+        "sha256": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontV2.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 5424,
+        "sha256": "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+      }
+    }
+  ],
+  "reconciliation": {
+    "exact": true,
+    "unexpected": [],
+    "missing": [],
+    "mismatch": []
+  },
+  "critical": {
+    "prior": {
+      "rows": {
+        "src/components/ThreePreview.tsx": {
+          "expected": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+          "actual": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+          "size": 1421127,
+          "exact": true
+        },
+        "src/lib/threeMaterials.ts": {
+          "expected": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "actual": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "size": 24609,
+          "exact": true
+        },
+        "src/lib/gltfMaterialCompatibility.ts": {
+          "expected": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "actual": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "size": 4400,
+          "exact": true
+        },
+        "src/lib/builtinAssets.ts": {
+          "expected": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "actual": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "size": 58714,
+          "exact": true
+        },
+        "src/lib/verifiedImportRegistry.ts": {
+          "expected": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "actual": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "size": 91324,
+          "exact": true
+        },
+        "src/lib/storage.ts": {
+          "expected": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "actual": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "size": 56752,
+          "exact": true
+        },
+        "src/lib/walkthroughPlanV1.ts": {
+          "expected": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "actual": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "size": 13663,
+          "exact": true
+        },
+        "src/lib/cgGlbExportContract.ts": {
+          "expected": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "actual": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "size": 2859,
+          "exact": true
+        },
+        "src/lib/glbImageDedup.ts": {
+          "expected": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "actual": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "size": 9271,
+          "exact": true
+        },
+        "src/lib/proceduralMaterialMaps.ts": {
+          "expected": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "actual": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "size": 27178,
+          "exact": true
+        },
+        "package-lock.json": {
+          "expected": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "actual": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "size": 77493,
+          "exact": true
+        },
+        "vite.config.ts": {
+          "expected": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "actual": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "size": 291,
+          "exact": true
+        }
+      },
+      "backend": {
+        "exact": true,
+        "value": {
+          "node": "24.24.0",
+          "three": "0.185.1",
+          "vitest": "4.1.10",
+          "canvas": "0.1.100",
+          "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+        }
+      },
+      "exact": true
+    },
+    "candidate": {
+      "rows": {
+        "src/components/ThreePreview.tsx": {
+          "expected": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+          "actual": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+          "size": 1421127,
+          "exact": true
+        },
+        "src/lib/threeMaterials.ts": {
+          "expected": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "actual": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "size": 24609,
+          "exact": true
+        },
+        "src/lib/gltfMaterialCompatibility.ts": {
+          "expected": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "actual": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "size": 4400,
+          "exact": true
+        },
+        "src/lib/builtinAssets.ts": {
+          "expected": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "actual": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "size": 58714,
+          "exact": true
+        },
+        "src/lib/verifiedImportRegistry.ts": {
+          "expected": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "actual": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "size": 91324,
+          "exact": true
+        },
+        "src/lib/storage.ts": {
+          "expected": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "actual": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "size": 56752,
+          "exact": true
+        },
+        "src/lib/walkthroughPlanV1.ts": {
+          "expected": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "actual": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "size": 13663,
+          "exact": true
+        },
+        "src/lib/cgGlbExportContract.ts": {
+          "expected": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "actual": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "size": 2859,
+          "exact": true
+        },
+        "src/lib/glbImageDedup.ts": {
+          "expected": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "actual": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "size": 9271,
+          "exact": true
+        },
+        "src/lib/proceduralMaterialMaps.ts": {
+          "expected": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "actual": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "size": 27178,
+          "exact": true
+        },
+        "package-lock.json": {
+          "expected": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "actual": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "size": 77493,
+          "exact": true
+        },
+        "vite.config.ts": {
+          "expected": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "actual": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "size": 291,
+          "exact": true
+        }
+      },
+      "backend": {
+        "exact": true,
+        "value": {
+          "node": "24.24.0",
+          "three": "0.185.1",
+          "vitest": "4.1.10",
+          "canvas": "0.1.100",
+          "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+        }
+      },
+      "exact": true
+    },
+    "filesExact": true,
+    "backendExact": true
+  },
+  "candidateInventory": {
+    "files": 1203,
+    "sha256": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "candidatePin": {
+    "files": 1203,
+    "sha256": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "sourceEdited": false,
+  "admissionApproved": false,
+  "rawExpectedHashesEdited": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "requiredNext": [
+    "explicit root review of candidate pin",
+    "fresh isolated source re-pin without raw expectation changes",
+    "17 pure opt-in tests",
+    "default discovery and regular full regression",
+    "all four fresh known-source supervisor raw gates",
+    "no production deployment"
+  ],
+  "specSha": "1ff865ade839275bab232a3672b621b795cb174b02800a6a89bdfa23d85f4003"
+}

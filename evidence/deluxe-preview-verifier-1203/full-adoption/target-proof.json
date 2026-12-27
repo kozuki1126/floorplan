@@ -1,0 +1,41 @@
+{
+  "scope": "standalone unadopted DELUXE reference-preview binary verifier; no runtime mount or asset registry",
+  "stage": "deluxe-preview-verifier-source-1203",
+  "source": [
+    {
+      "path": "src/lib/deluxe900ReferencePreviewVerifier.ts",
+      "git": "0800c79270db89c25d943d525d33518b7620797a",
+      "sha256": "21bf4d5009df78778a0da4cf14a2819b71652e0355d9ed24bf9bcf07c3a9bb6a"
+    },
+    {
+      "path": "src/lib/deluxe900ReferencePreviewVerifier.test.ts",
+      "git": "6d54521eaab2c0167fda46fbe61ff6f73d439bb8",
+      "sha256": "df9f72444928693aaabcde63cf3c1d208dd2debbcb76f867a31bc39c162a1cc7"
+    },
+    {
+      "path": "src/lib/__fixtures__/deluxe900-jc682k-unadopted-near.glb",
+      "git": "8e09b452b7458ae3bca0fa7957ec725d273c1af5",
+      "bytes": 221104,
+      "sha256": "ba9c937743e762f4a531e38557692407b3b2dce7b096b23697e2b4f0f74b7e42"
+    }
+  ],
+  "sourcePrereg": "db87406a60fa1f899bf64de516b2becbb1ba757f",
+  "target": "1 file 6/6 PASS 5.94s",
+  "appTsc": "exit0 parent confirmed; stdout empty",
+  "logs": [
+    {
+      "path": "deluxe-preview-verifier-target-1203.log",
+      "bytes": 225,
+      "sha256": "6ac7165cecb5aa69f24df6954930f985a5583c16b08bc08b1dff5c0337b3d80b",
+      "git": "574e440ec56976eeee7a5540c12257a4e55e5338"
+    },
+    {
+      "path": "deluxe-preview-verifier-tsc-1203.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "independentReview": "rg exact only validator definition + its test import. Binary fixture readFileSync in test only. No import.meta.glob in non-test src. Source imports adopted pure descriptor only. No App/Three/registry/sidecar/normal asset touched. Full/runtime exact pending root.",
+  "limits": "Actual source geometry and encoded UV/image bytes authenticated; no GLTF runtime or visual color decode, no renderer/placement/operation/installation or support; unadopted visual HOLD; no price or quantity change."
+}

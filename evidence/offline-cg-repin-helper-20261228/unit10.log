@@ -1,0 +1,18 @@
+✔ canonical explicit transition spec, exact add/modify/remove (3.633053ms)
+✔ reject malformed/noncanonical, duplicate and unapproved source scope (0.824484ms)
+✔ reject unsafe roots, source traversal, unordered/duplicate diff paths (1.309342ms)
+✔ reject invalid before/after operation, digest or artificial unchanged modify (0.670496ms)
+✔ compare full set identifies unexpected, missing and hash mismatches independently (0.752198ms)
+✔ synthetic pure proposal only; never edits or approves admission (0.748321ms)
+✔ no candidate pin for stale prior source, unexpected path or unexpected approved hash (1.449144ms)
+✔ critical GLB, lockfile, Vite and backend mismatches refuse candidate (0.767377ms)
+✔ real temp source scan deterministic, non-mutating and compares complete path set (1.812244ms)
+✔ source symlink and symlink root fail closed in temp fixtures (0.78981ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.263707

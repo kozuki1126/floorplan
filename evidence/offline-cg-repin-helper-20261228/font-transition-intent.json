@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1201",
+  "candidateRoot": "/tmp/offline-cg-source-package-1203",
+  "priorInventory": {
+    "files": 1201,
+    "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6354,
+        "sha256": "baaa9cf2711b2224c5734fe5b81ed34b5c0eec08a16e7647bcf5f1f5fdf5704f"
+      },
+      "after": {
+        "size": 6377,
+        "sha256": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationPdf.ts",
+      "change": "modify",
+      "before": {
+        "size": 14279,
+        "sha256": "e23d7313309b22d2327be3ca8c3a8cd3c17796d96581863e6122324818ec5067"
+      },
+      "after": {
+        "size": 14556,
+        "sha256": "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontageNativePdfAction.ts",
+      "change": "modify",
+      "before": {
+        "size": 4607,
+        "sha256": "6256bb33f6a04a75d20752e73c3c88d341db3062e26f2a4ce88490788e91912c"
+      },
+      "after": {
+        "size": 5074,
+        "sha256": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 413,
+        "sha256": "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontPack.ts",
+      "change": "modify",
+      "before": {
+        "size": 4750,
+        "sha256": "984758275b990dadb4e158f4f18901083d1c3b20ad35216e57878f87f0c45ab0"
+      },
+      "after": {
+        "size": 5405,
+        "sha256": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+      }
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontV2.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 5424,
+        "sha256": "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+      }
+    }
+  ]
+}
