@@ -1,0 +1,44 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseDocument} from './storage';
+import {prepareTenantElevationDownload} from './tenantFrontageElevationDownload';
+import {prepareTenantNativePdfAction} from './tenantFrontageNativePdfAction';
+import {parseSvg,type SvgNode} from './svgCanvasRenderer';
+import {TENANT_PDF_JP_CODEPOINTS} from './tenantFrontagePdfFontCoverage';
+import {TENANT_PDF_JP_ADDED_CODEPOINTS} from './tenantFrontagePdfFontCoverageV2';
+import {canonicalTenantOpeningMetadataJson as canonical} from './tenantOpeningCoordinationReferenceSvg';
+const digest=(v:Buffer|string)=>createHash('sha256').update(v).digest('hex');
+const supported=new Set<number>([...TENANT_PDF_JP_CODEPOINTS,...TENANT_PDF_JP_ADDED_CODEPOINTS]);
+const codepoint=(c:string)=>'U+'+c.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0');
+it('actual persisted corpus native admission and per-edge generated labels from committed source',()=>{
+ const dir=process.env.TENANT_PDF_CORPUS_DIR;if(!dir)throw Error('explicit corpus required');
+ const manifest=JSON.parse(readFileSync(dir+'/manifest.json','utf8')) as {entries:{sha256:string,locations:unknown[]}[]};
+ const results:unknown[]=[];
+ for(const row of manifest.entries){
+  const path=dir+'/'+row.sha256+'.json',raw=readFileSync(path);expect(digest(raw)).toBe(row.sha256);
+  const doc=parseDocument(raw.toString('utf8')),native=JSON.parse(raw.toString('utf8'));
+  if(!doc){results.push({sha256:row.sha256,locations:row.locations,native:'rejected'});continue;}
+  const context=doc.project.tenantContext,layouts=doc.project.tenantFrontageLayouts;
+  const before=canonical(doc),sameNative=canonical(context)===canonical(native.project.tenantContext)&&canonical(layouts)===canonical(native.project.tenantFrontageLayouts);
+  const authority=(id:string)=>context?.edges.find(e=>e.id===id)?.owner;
+  const edges:unknown[]=[];
+  for(const l of layouts??[]){
+   const input={context,layouts,levels:doc.levels,activeLevelId:l.levelId,selectedEdgeId:l.edgeId};
+   const svg=prepareTenantElevationDownload(input),pdf=prepareTenantNativePdfAction(input);
+   if(!svg.ok){edges.push({edgeId:l.edgeId,layoutId:l.id,owner:authority(l.edgeId),svg,pdf});continue;}
+   const tree=parseSvg(svg.svg),labels:string[]=[];
+   function walk(n:SvgNode){if(n.name==='text')labels.push(n.children.map(c=>c.text).join(''));n.children.forEach(walk);}
+   walk(tree);
+   const rawSourceStrings=new Set<string>();function collect(v:unknown){if(typeof v==='string')rawSourceStrings.add(v);else if(Array.isArray(v))v.forEach(collect);else if(v&&typeof v==='object')Object.values(v).forEach(collect);}
+   // Only authored context/layout/level ID, not unrelated product/project text.
+   collect(context);collect(l);collect(l.levelId);
+   const missing=[...new Set(labels.flatMap(s=>Array.from(s).filter(c=>!supported.has(c.codePointAt(0)!))))].map(c=>({char:c,codepoint:codepoint(c),sourceMatches:[...rawSourceStrings].filter(s=>s.includes(c)),generatedLabels:labels.filter(s=>s.includes(c))}));
+   expect(pdf.ok?[]:pdf.issue==='font-glyph-hold'?pdf.missing:[]).toEqual(missing.map(m=>m.char));
+   edges.push({edgeId:l.edgeId,layoutId:l.id,owner:authority(l.edgeId),svg:{ok:true,scale:svg.scale,sha256:digest(svg.svg),labelCount:labels.length},pdf:pdf.ok?{ok:true,fontVersion:pdf.fontVersion}:pdf,missing});
+  }
+  expect(digest(readFileSync(path))).toBe(row.sha256);expect(canonical(doc)).toBe(before);
+  results.push({sha256:row.sha256,locations:row.locations,native:'accepted',nativeTenantMetadataExact:sameNative,facilityName:context?.facilityName,unitName:context?.unitName,edges});
+ }
+ writeFileSync(dir+'/result.json',JSON.stringify({sourceScope:'read-only exact saved native data; generated source SVG labels, current PDF preflight; no PDF renderer or browser; no owner reinterpretation',documents:results},null,2),{flag:'wx'});
+});

@@ -1,0 +1,31 @@
+{
+  "scope": "DELUXE dimension-only sidecar source candidate, no actual/browser/native registration",
+  "originalV2": {
+    "target": "5 files 35 PASS 14.67s",
+    "appTsc": "HOLD TS6133 unused ReferenceEntry import line6",
+    "testGit": "7a7de3043bcacdd607e8d13d78ba9fc522d9d32f",
+    "logs": [
+      {
+        "path": "deluxe-dimension-target-1203.log",
+        "bytes": 233,
+        "sha256": "fb9e165aabc1f4f835e707eafd47c4a228bd357fdd98d017db2f3a4e9872c0d5",
+        "git": "94811462bfe6c58169d87f6068b860042d82dca0"
+      },
+      {
+        "path": "deluxe-dimension-tsc-1203.log",
+        "bytes": 132,
+        "sha256": "efe764dd11b86dede22a4b41e2ad0f3e9fcfef4a0432efab734dccbd2087b3fd",
+        "git": "47b0b25162e6353690073cf18484c2fdeef9ae27"
+      }
+    ]
+  },
+  "correctionV3": {
+    "testGit": "6f95149a935d0825e1a3b9fef7c17a098fa374f0",
+    "sha256": "b2e15171365beee8d802fe8c5c9b7ed4bbd1331b1047c6f9f4b8ee23201491c5",
+    "onlyDelta": "remove unused type ReferenceEntry import on line6; all assertions and runtime unchanged",
+    "target": "pending",
+    "tsc": "pending"
+  },
+  "old4Proof": "d6a952aa9451747790fb3a77fd0fba54a951c3ea",
+  "prereg": "a4250ccd15577f0affa4ad1471a9b961e4e34dd1"
+}

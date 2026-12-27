@@ -1,0 +1,21 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {parseDocument} from './storage';
+import {sanitizeTenantContextV1} from './tenantContextV1';
+import {inspectTenantFrontageLayoutsV1} from './tenantFrontageLayoutsV1';
+import {parseTenantServiceReferenceMetadataV1} from './tenantServiceReferenceMetadataV1';
+import {validateFootprintModelV4} from './projectFootprintV4';
+it('archived synthetic pure QA sources: independent current structural rejection diagnostics only',()=>{
+ const dir=process.env.TENANT_PDF_CORPUS_DIR!;
+ const ids=['017ea342f11d95dcb19ae34b5ddcfc821c62996672d0e9880eb11429dc470c7d','26285dac776177fee3ffb613ca699c9b4931c4e3fcb304cc61d029f86c7a964c'];
+ const out=[];
+ for(const sha256 of ids){
+  const raw=readFileSync(dir+'/'+sha256+'.json','utf8'),d=JSON.parse(raw),p=d.project;
+  expect(parseDocument(raw)).toBe(null);
+  const context=sanitizeTenantContextV1(p.tenantContext,new Set(d.levels.map((l:{id:string})=>l.id)));
+  const layouts=inspectTenantFrontageLayoutsV1(p.tenantFrontageLayouts,context,d.levels);
+  const service=parseTenantServiceReferenceMetadataV1(p);const footprint=validateFootprintModelV4(p.footprint);
+  out.push({sha256,context:context!==null,layouts:layouts.ok?{ok:true}:layouts,service:service.ok?{ok:true}:service,footprint,updatedAt:d.updatedAt,levelRefCollections:['zones','fixtures','obstacles','walls','ceilings','underlays'].map(k=>[k,(d[k]??[]).filter((v:{levelId?:string})=>!v.levelId).length])});
+ }
+ writeFileSync(dir+'/rejected-diagnostic.json',JSON.stringify(out,null,2),{flag:'wx'});
+});
