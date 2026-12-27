@@ -1,0 +1,50 @@
+{
+  "scope": "Private diagnostic instrumentation-only patch against adopted passive, no build/browser/adoption",
+  "baseCommit": "86ca6049ad83f21cf19d52e19a663cafd58f127d",
+  "baseSource": [
+    1189,
+    "6f2ef1edd080a0a4385aeff54539e2bc668b3094592c4c0e504666fdc330a6d2"
+  ],
+  "candidateSource": [
+    1190,
+    "24b372777f374b3a4ee36a38f03486247585934ccbb7846fb0393e1d81f2fb4f"
+  ],
+  "patchGit": "cc28e8bfed95a490676658385060788500001613",
+  "patchSHA": "f1117055e3e66a4ae61ff8d1e39ca7a3dfe633d66d1cd8a1b5b19b25ac239902",
+  "patchBytes": 9619,
+  "recipeGit": "407ab858ea5ba75a4d6ea28f0562722a284789c5",
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "oldSHA": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "newSHA": "34fe61a3fc2e2e2f706aadca0a597bd127376b3897301117d9c132998adb25f1",
+      "bytes": 256768,
+      "gitSHA": "1cf4706caaa35d002eb8cbe15469110cc08d3366"
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "oldSHA": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+      "newSHA": "ac3a472791df816ad0a3eace2514bbf09b17fbca91309fefe76cc8d9dfc739f1",
+      "bytes": 15933,
+      "gitSHA": "e2385d1745a34bacd3045558ff0c6bb4fe1923ca"
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "oldSHA": "785dde2039484af4010d954e7ddbc09ec3f269f27058c12d7414f44f2d57802b",
+      "newSHA": "1aba5cac5999b17f5878675630e1fdab84cee4fe9fc8174ebff876b384e3a7b0",
+      "bytes": 1422346,
+      "gitSHA": "2bd92c4c19e29f647f8a33e69831d0f006594577"
+    },
+    {
+      "path": "src/lib/viewLifecycleDiagnostic.ts",
+      "oldSHA": null,
+      "newSHA": "6f3111806de5fb5f27a6aea4d0a88df4a4c5b1ea2123033ea14fd2083b1c1a60",
+      "bytes": 906,
+      "gitSHA": "4e9325280cb8c1be87cda9edba1fa4bb70347055"
+    }
+  ],
+  "cleanupOriginalCallsExact": true,
+  "applyCheck": "git apply --check - PASS against adopted exact source",
+  "constraints": "4 paths/1 new helper, bound128 marks/generation, no state writes/behavior changes, original cleanup text identical after removing mark lines, no awaits/traversal/disposal order/lease changes, RAF post-commit diagnostic only, no native GPU/VRAM claim; diagnostic never adopted",
+  "prereg": "84bc8d19ea583592db0f47aba9780d628394379f"
+}

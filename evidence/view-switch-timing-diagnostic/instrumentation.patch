@@ -1,0 +1,148 @@
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -32,7 +32,8 @@
+ import {nkb120PlacementTrial,NKB_TRIAL_ROTATIONS,type Nkb120PlacementTrial,type NkbTrialRotation,type NkbTrialRequest} from './lib/nkb120PlacementTrial';
+ import {nkbTrialAuthoringDocument,prepareNkbTrialCommit} from './lib/nkb120PlacementTransaction';
+ import { planningReferenceStatus } from './lib/planningReservationReference';
+-import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
++import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
++import {beginViewLifecycleDiagnostic,isViewLifecycleDiagnosticActive,markViewLifecycleDiagnostic} from './lib/viewLifecycleDiagnostic';
+ import type { LengthInputUnit } from './lib/units';
+ import { previewFloorReferenceAlignment, referenceAlignmentWarningMessage, referenceAlignmentStillCurrent, referenceAlignmentSameWarning, type ReferenceAlignmentOwnership, type ReferenceAlignmentPreview } from './lib/referenceAlignmentPreview';
+ import { Header } from './components/Header';
+@@ -963,6 +964,24 @@
+   const fixedReferencePanelAvailableRef=useRef(fixedReferencePanelAvailable);
+   fixedReferencePanelAvailableRef.current=fixedReferencePanelAvailable;
+   const threeMountPolicy = deriveThreePreviewMountPolicy(viewMode, pendingThreeExports);
++  // Private diagnostic only: read committed DOM/mount policy and paint opportunities.
++  const diagnosticPreviousViewModeRef=useRef(viewMode);
++  useLayoutEffect(()=>{
++    const previous=diagnosticPreviousViewModeRef.current;
++    diagnosticPreviousViewModeRef.current=viewMode;
++    if(previous!=='three'||viewMode!=='plan'||!isViewLifecycleDiagnosticActive())return;
++    markViewLifecycleDiagnostic('mode-dom-commit',{from:previous,to:viewMode,mount:threeMountPolicy.mount,visible:threeMountPolicy.visible,exportOnly:threeMountPolicy.exportOnly,pendingThreeExports});
++    if(typeof requestAnimationFrame!=='function'||typeof cancelAnimationFrame!=='function')return;
++    let second:number|null=null;
++    const first=requestAnimationFrame(()=>{
++      markViewLifecycleDiagnostic('plan-raf-first',{planButtonPressed:document.querySelector('button[data-group-value="plan"]')?.getAttribute('aria-pressed')==='true',threeWrapPresent:!!document.querySelector('.three-wrap')});
++      second=requestAnimationFrame(()=>{
++        markViewLifecycleDiagnostic('plan-raf-second-opportunity',{planSvgPresent:!!document.querySelector('.editor2d-svg'),threeWrapPresent:!!document.querySelector('.three-wrap')});
++        second=null;
++      });
++    });
++    return ()=>{cancelAnimationFrame(first);if(second!==null)cancelAnimationFrame(second);};
++  },[viewMode,pendingThreeExports,threeMountPolicy.mount,threeMountPolicy.visible,threeMountPolicy.exportOnly]);
+   const openTenantConceptWorkspace=()=>{
+     if(viewMode!=='plan'||!tenantVisible||!tenantContext||!tenantUI.selectedEdgeId||pendingThreeExports>0||topologyPending)return;
+     const check=deriveTenantFrontageGeometry(tenantContext,levels,project.tenantFrontageLayouts,[tenantUI.selectedEdgeId]);
+@@ -3130,6 +3149,7 @@
+       }
+       if (event.altKey && ['1', '2', '3'].includes(event.key)) {
+         event.preventDefault();
++        if(event.key==='1'&&frontageAuthoringLiveRef.current.viewMode==='three')beginViewLifecycleDiagnostic('keyboard');
+         setViewMode(event.key === '1' ? 'plan' : event.key === '2' ? 'split' : 'three');
+         return;
+       }
+diff --git a/src/components/Header.tsx b/src/components/Header.tsx
+--- a/src/components/Header.tsx
++++ b/src/components/Header.tsx
+@@ -1,4 +1,5 @@
+ import { useEffect, useRef, useState } from 'react';
++import {beginViewLifecycleDiagnostic} from '../lib/viewLifecycleDiagnostic';
+ import {
+   Camera,
+   Eye,
+@@ -337,7 +338,7 @@
+               aria-pressed={viewMode === item.mode}
+               aria-keyshortcuts={item.mode === 'plan' ? 'Alt+1' : item.mode === 'split' ? 'Alt+2' : 'Alt+3'}
+               tabIndex={viewMode === item.mode ? 0 : -1}
+-              onClick={() => onViewMode(item.mode)}
++              onClick={() => {if(viewMode==='three'&&item.mode==='plan')beginViewLifecycleDiagnostic('pointer');onViewMode(item.mode);}}
+             >
+               {item.icon}
+               {item.label}
+diff --git a/src/components/ThreePreview.tsx b/src/components/ThreePreview.tsx
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -1,4 +1,5 @@
+ import { forwardRef, useEffect, useImperativeHandle, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
++import {isViewLifecycleDiagnosticActive,markViewLifecycleDiagnostic} from '../lib/viewLifecycleDiagnostic';
+ import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, rayClientPosition, sameRayCandidates, type LastRaySample, type RaySampleContext, type RayFixtureResult } from '../lib/rayOverlapSelection';
+ import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
+ import * as THREE from 'three';
+@@ -4580,6 +4581,7 @@
+     invalidateRef.current();
+ 
+     return () => {
++      if(isViewLifecycleDiagnosticActive())markViewLifecycleDiagnostic('three-dispose-enter',{rendererClass:renderer.domElement.dataset.webglRendererClass??'',qualityStage:renderer.domElement.dataset.qualityStage??'',geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,renderCalls:renderer.info.render.calls,renderTriangles:renderer.info.render.triangles,programs:renderer.info.programs?.length??null,sceneChildren:scene.children.length,gltfCacheEntries:gltfCacheRef.current.size,scenePending:sceneReadiness.status.pending});
+       tenantConceptStopRef.current(undefined,true);
+       onSceneDisposedRef.current?.();
+       sceneReadiness.cancelAll();
+@@ -4612,11 +4614,17 @@
+       controls.removeEventListener('end', onControlEnd);
+       controls.stopListenToKeyEvents();
+       controls.dispose();
++      markViewLifecycleDiagnostic('three-readiness-camera-controls-exit');
+       restoreLevelPresentation(levelPresentationRef.current);
+       const currentLightingRoot = lightingRootRef.current;
+       if (currentLightingRoot) disposeLightingRigResources(currentLightingRoot);
++      markViewLifecycleDiagnostic('three-level-lighting-exit');
++      markViewLifecycleDiagnostic('three-scene-dispose-enter');
+       disposeObject(scene);
++      if(isViewLifecycleDiagnosticActive())markViewLifecycleDiagnostic('three-scene-dispose-exit',{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures});
++      if(isViewLifecycleDiagnosticActive())markViewLifecycleDiagnostic('three-gltf-cache-enter',{entries:gltfCacheRef.current.size});
+       disposeGltfCache(gltfCacheRef.current);
++      if(isViewLifecycleDiagnosticActive())markViewLifecycleDiagnostic('three-gltf-cache-exit',{entries:gltfCacheRef.current.size});
+       environmentResourcesRef.current?.dispose();
+       environmentResourcesRef.current = null;
+       disposeArchitecturalTexturePool(viewportTexturePoolRef.current);
+@@ -4624,11 +4632,17 @@
+       releaseViewportPresentationCpuCaches();
+       releaseMaterialShaderLease('unmount',true);
+       committedShaderLeaseScopeTokenRef.current='';
++      markViewLifecycleDiagnostic('three-environment-texture-cpu-shader-exit');
+       renderer.domElement.removeEventListener('webglcontextlost',onShaderLeaseContextLost);
+       renderer.domElement.removeEventListener('webglcontextrestored',onShaderLeaseContextRestored);
++      markViewLifecycleDiagnostic('three-renderer-dispose-enter');
+       renderer.dispose();
++      markViewLifecycleDiagnostic('three-renderer-dispose-exit');
++      markViewLifecycleDiagnostic('three-context-loss-enter');
+       renderer.forceContextLoss();
++      markViewLifecycleDiagnostic('three-context-loss-exit');
+       renderer.domElement.remove();
++      markViewLifecycleDiagnostic('three-canvas-removed');
+       sceneRef.current = null;
+       rendererRef.current = null;
+       cameraRef.current = null;
+@@ -4647,6 +4661,7 @@
+       presentationSceneSettingsRef.current = '';
+       shadowPresentationRef.current = '';
+       activeOnlyCameraFitRef.current = '';
++      markViewLifecycleDiagnostic('three-dispose-exit');
+     };
+   }, []);
+ 
+diff --git a/src/lib/viewLifecycleDiagnostic.ts b/src/lib/viewLifecycleDiagnostic.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/viewLifecycleDiagnostic.ts
+@@ -0,0 +1,18 @@
++// Private instrumentation only. Never enable/adopt this diagnostic stage in runtime.
++type DiagnosticPrimitive=string|number|boolean|null;
++type DiagnosticDetail=Readonly<Record<string,DiagnosticPrimitive>>;
++let generation=0,markCount=0;
++const limit=128;
++export function isViewLifecycleDiagnosticActive():boolean{return generation>0&&markCount<limit;}
++export function markViewLifecycleDiagnostic(stage:string,detail:DiagnosticDetail={}):void{
++ if(!isViewLifecycleDiagnosticActive())return;
++ try{
++  if(typeof performance==='undefined'||typeof performance.mark!=='function')return;
++  performance.mark('fp-viewdiag:'+stage,{detail:{generation,...detail}});
++  markCount++;
++ }catch{/* diagnostics cannot own or alter editor behavior */}
++}
++export function beginViewLifecycleDiagnostic(origin:'pointer'|'keyboard'):void{
++ generation++;
++ markViewLifecycleDiagnostic('view-input',{origin,from:'three',to:'plan'});
++}
