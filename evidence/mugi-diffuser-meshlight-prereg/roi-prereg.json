@@ -1,0 +1,105 @@
+{
+  "terminal": "PREREG_MESH_L1_SOURCE_LIGHT_REPRESENTATION_ONLY_NO_RENDER",
+  "historicalImageSHA": "ec930c2fd43e3169079c522198a51bb7e31d2f9ab63c0deb3048c2d1b5f7eb52",
+  "historicalReceiptSHA": "18eed732d09bfeb38a3356cdd57d2e4726711d5368748fd256990dc864a9cb92",
+  "staticSourceSHA": "cb711263be1c5c49f377ae8f325bcc1093d3467e3f9b69a5fa838ebe67a7b80b",
+  "flatROIs": {
+    "ceiling": [
+      273,
+      17,
+      366,
+      47
+    ],
+    "partitionWall": [
+      300,
+      140,
+      366,
+      200
+    ],
+    "centerAisleFloor": [
+      280,
+      297,
+      366,
+      343
+    ]
+  },
+  "edgeROIs": {
+    "leftBreadDisplayRightUpright": [
+      243,
+      188,
+      254,
+      217
+    ],
+    "rightBreadDisplayLeftUpright": [
+      386,
+      188,
+      395,
+      217
+    ],
+    "productionWindowRightJamb": [
+      263,
+      121,
+      272,
+      164
+    ]
+  },
+  "glassROI": [
+    173,
+    109,
+    223,
+    118
+  ],
+  "thresholds": {
+    "directEmitterMinPixels": 30,
+    "directEmitterFixtureMin": 2,
+    "housingMinPixels": 10,
+    "emitterMedianGainMinDN": 40,
+    "emitterMedianMinDN": 220,
+    "emitter200FracMin": 0.7,
+    "housingClipMax": 0.01,
+    "roomMeanAbsMaxDN": 3,
+    "roomLinearMeanRatioMin": 0.8,
+    "roomLinearMeanRatioMax": 1.25,
+    "roomMADRatioMax": 1.2,
+    "roomClipMax": 0.01,
+    "glassMeanAbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "historicalStats": {
+    "flat": {
+      "ceiling": {
+        "mean": 110.67670487455196,
+        "mad": 35.336149999999996,
+        "whiteFraction": 0.0
+      },
+      "partitionWall": {
+        "mean": 167.95416393939394,
+        "mad": 10.633049999999997,
+        "whiteFraction": 0.0
+      },
+      "centerAisleFloor": {
+        "mean": 122.23561117290191,
+        "mad": 34.49312499999998,
+        "whiteFraction": 0.0
+      }
+    },
+    "edge": {
+      "leftBreadDisplayRightUpright": {
+        "x": 246,
+        "gradient": 40.918427586206874
+      },
+      "rightBreadDisplayLeftUpright": {
+        "x": 391,
+        "gradient": -49.85386896551725
+      },
+      "productionWindowRightJamb": {
+        "x": 264,
+        "gradient": 82.46981860465118
+      }
+    },
+    "glassMean": 104.22190711111112
+  },
+  "maskRule": "actual source+prop nearest camera center rays all640x360 before B, native exact geom source role. Emitter=registered diffuser triangle outward normal dot down>.5 and front visible; housing=other registered XFX first hits; source owner maps identical all arms. No image-selected ROI.",
+  "scope": "fictional renderer light-source representation, not photometric/electrical/physical compliance or AAA"
+}
