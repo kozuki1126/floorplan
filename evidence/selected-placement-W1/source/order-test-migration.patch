@@ -1,0 +1,33 @@
+diff --git a/src/components/InspectorBasicPlacementOrder.test.tsx b/src/components/InspectorBasicPlacementOrder.test.tsx
+--- a/src/components/InspectorBasicPlacementOrder.test.tsx
++++ b/src/components/InspectorBasicPlacementOrder.test.tsx
+@@ -24,21 +24,25 @@
+       const start=html.indexOf('aria-label="基本配置"');
+       const end=html.indexOf('</fieldset>',start);
+       const group=html.slice(html.lastIndexOf('<fieldset',start),end+11);
+-      expect(start).toBeGreaterThan(html.indexOf('aria-label="回転後図面外形とFL"'));
+-      expect(html.indexOf('aria-label="回転後図面外形とFL"')).toBeGreaterThan(-1);
++      const quick=html.indexOf('data-role="selected-fixture-quick-scope"');
++      const envelope=html.indexOf('aria-label="回転後図面外形とFL"');
++      expect(quick).toBeGreaterThan(-1);
++      expect(quick).toBeLessThan(start);
++      expect(html.slice(quick,start)).toContain('施工・安全未確認');
++      expect(envelope).toBeGreaterThan(end);
+       if(locked) expect(start).toBeGreaterThan(html.indexOf('id="selected-element-lock-hint"'));
+       expect(html.indexOf('aria-label="床置き精密複製方向"')).toBeGreaterThan(end);
+       expect(html.indexOf('<span>概算単価</span>')).toBeGreaterThan(end);
+       expect(group).toContain(`aria-disabled="${readOnly||locked}"`);
+       expect(group.slice(0,group.indexOf('>')).includes(' disabled')).toBe(readOnly||locked);
+-      const markers=['<span>名称</span>','aria-label="什器寸法の入力単位"','aria-label="什器座標基準"','<span>X</span>','<span>Y</span>','<span>幅</span>','<span>奥行</span>','<span>高さ</span>','<span>回転角度（30°刻み）</span>'];
++      const markers=['aria-label="什器寸法の入力単位"','aria-label="什器座標基準"','<span>X</span>','<span>Y</span>','<span>幅</span>','<span>奥行</span>','<span>高さ</span>','<span>名称</span>','<span>回転角度（30°刻み）</span>'];
+       let pos=0;
+       for(const marker of markers){
+         expect(group.indexOf(marker)).toBeGreaterThanOrEqual(pos);
+         expect(group.split(marker).length).toBe(2);
+         pos=group.indexOf(marker)+marker.length;
+       }
+-      for(const marker of [markers[1],markers[2],markers[8]])expect(html.split(marker).length).toBe(2);
++      for(const marker of [markers[0],markers[1],markers[8]])expect(html.split(marker).length).toBe(2);
+       expect(group).not.toContain('概算単価');
+       expect(group).not.toContain('精密複製方向');
+     });

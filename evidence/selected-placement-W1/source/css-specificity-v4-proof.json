@@ -1,0 +1,40 @@
+{
+  "schema": "selected-placement-D1-CSS-specificity-v4",
+  "base": {
+    "commit": "4c73086d36602ebc6e5a1f222e114c721c979557",
+    "src1163": "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+  },
+  "v3": {
+    "sourceDigest": "e9f7c7c6d9fbe1567a10aa7dc88cdec79a46e2125e8fea3c358f1a0d9201b2df",
+    "distDigest": "4657651dd0aaa9ce8a71ab2fd6b52074d14d325e9540658110ab84e48b8e68cc",
+    "index": "215c3852cefd07bb55462e5efbc5e29e1eac628b8fa9c4bd6e9c6a43cad81264",
+    "actual": {
+      "cafe390": "a6fbd7f3b8b748d8f89fe645437e1ecf6e13a256",
+      "cafe320": "54a7b9e6bfbc5f05ddac2472ffc18acca2f59925",
+      "cafe1440Hold": "e229552fa878df77a89893eb33a26c4b264f3f44",
+      "atelier390": "NOT_RUN"
+    },
+    "firstEscapeHold": "0105d044dae6fa1ebe7d2eb213e764e011d3c4ba"
+  },
+  "sourceCause": {
+    "actualSummaryHeight": 34,
+    "localRuleOffset": 36897755,
+    "globalSameSpecificityOffset": 36943623,
+    "mobileOverrideOffset": 36944791,
+    "scope": "exact compiled V3 dist index, no assumed causation"
+  },
+  "v4": {
+    "path": "src/components/SelectedFixturePlacement.css",
+    "before": "1001a1ac0a6282668e8a97ca031de1f9d5801e15e116fcc3759ae77d0d80600e",
+    "after": "ba20c6d4124d8e62c7582e7029729a0e6f69dea6a59a9ad2964ae584a78cc4f7",
+    "sourceCount": 1164,
+    "sourceDigest": "5dddb026ec330dde4c3b7b758d4fe950dc8f33bbef748186ea04c9a293c0ff81",
+    "file": "140e3aa3160f2559ddfd753a1094b5a5d51c24c2",
+    "patch": "0c78c078f453b8bd7af3d4ff5ba102b4f9cf4bf2",
+    "runner": "b15235c5ca77c7f52c1e0f0d11e3ab09d70827f1",
+    "ast": "AST PASS\n",
+    "diff": "diff --git a/src/components/SelectedFixturePlacement.css b/src/components/SelectedFixturePlacement.css\n--- a/src/components/SelectedFixturePlacement.css\n+++ b/src/components/SelectedFixturePlacement.css\n@@ -13,7 +13,7 @@\n .inspector .selected-fixture-quick-scope > strong {\n   font-weight: 600;\n }\n-.inspector .selected-fixture-precision-duplicate > summary {\n+.inspector .model-reference-details.selected-fixture-precision-duplicate > summary {\n   min-height: 44px;\n }\n .inspector .selected-fixture-precision-duplicate > .property-fields {\n"
+  },
+  "staticCheck": "Root applied V4 while preapply check was being prepared; preapply check not completed, stage already contains exact V4 CSS SHA and 1164 source inventory digest independently verified. Python runner AST PASS; no target/tsc/build/browser run by child.",
+  "actualGate": "Same 44px, first-screen/semantic/raw gates unchanged. Fresh café1440 then 320/390 and independent Atelier390 on same V4 exact build; all original PASS/HOLD records retained."
+}

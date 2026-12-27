@@ -1,0 +1,157 @@
+{
+  "schema": "D1-selected-placement-packed-tree-map-v1",
+  "adoptedBase": "4c73086d36602ebc6e5a1f222e114c721c979557",
+  "status": "cafe390 scoped PASS only; other widths/sample/full pending",
+  "manifests": [
+    {
+      "root": "/tmp/selected-placement-W1-cafe390-v2",
+      "git": "0105d044dae6fa1ebe7d2eb213e764e011d3c4ba",
+      "rawFiles": 29,
+      "archiveSHA": "63ac040f7f6021eb371606743a02c2a448fe4a4a87e7f1adf160f2540c0b6d04",
+      "chunks": [
+        {
+          "index": 0,
+          "bytes": 327680,
+          "sha256": "c5db2ac8fa7d4a2ee89f7c768917559c85a63d22f115c0f1ed9a5faccb835aab",
+          "git": "f1a6363036d4b93c8a0e13fef4c176f78bb036f0"
+        },
+        {
+          "index": 1,
+          "bytes": 231388,
+          "sha256": "948aa2e6c242a82e4c5803685912db7ae920ba6e72ab522e3ab28ef2b7f567c1",
+          "git": "4191b0143da07c7d19f20c4222cdb19bf45106d9"
+        }
+      ]
+    },
+    {
+      "root": "/tmp/selected-placement-W1-cafe390-v3",
+      "git": "a6fbd7f3b8b748d8f89fe645437e1ecf6e13a256",
+      "rawFiles": 56,
+      "archiveSHA": "3f016408dc3c58e4f1657de49f407a61196616b1325f597084bc3e0696d0f86b",
+      "chunks": [
+        {
+          "index": 0,
+          "bytes": 327680,
+          "sha256": "9440f2d7b8f5aacb2054bb56a34c59dc8db5e38ecef3d9f08ae06e9ca4a034b1",
+          "git": "3ef7b0e625f24cca530352d9334983e2c2101f8e"
+        },
+        {
+          "index": 1,
+          "bytes": 226627,
+          "sha256": "cc27b9b43080d9356b744fc16d4c553569f905d59a0e670217c6924917fe23bf",
+          "git": "9f0ef46bd1560a6bd84585cff2b653352c69a627"
+        }
+      ]
+    }
+  ],
+  "treeEntries": [
+    {
+      "path": "evidence/selected-placement-W1/manifests/cafe390-v2-HOLD.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0105d044dae6fa1ebe7d2eb213e764e011d3c4ba"
+    },
+    {
+      "path": "evidence/selected-placement-W1/chunks/f1a6363036d4b93c8a0e13fef4c176f78bb036f0",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a6363036d4b93c8a0e13fef4c176f78bb036f0"
+    },
+    {
+      "path": "evidence/selected-placement-W1/chunks/4191b0143da07c7d19f20c4222cdb19bf45106d9",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4191b0143da07c7d19f20c4222cdb19bf45106d9"
+    },
+    {
+      "path": "evidence/selected-placement-W1/manifests/cafe390-v3-PASS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6fbd7f3b8b748d8f89fe645437e1ecf6e13a256"
+    },
+    {
+      "path": "evidence/selected-placement-W1/chunks/3ef7b0e625f24cca530352d9334983e2c2101f8e",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ef7b0e625f24cca530352d9334983e2c2101f8e"
+    },
+    {
+      "path": "evidence/selected-placement-W1/chunks/9f0ef46bd1560a6bd84585cff2b653352c69a627",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f0ef46bd1560a6bd84585cff2b653352c69a627"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/run-selected-placement-v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "073d00269fb46c96ba319339dcfd17ca8bacea73"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/run-selected-placement-v3.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c68e20a430a293f12bffae39fc2bbec043f48f7e"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/pack-evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7008461401341c205ccefc21968118ca0be25f24"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/restore-packed-evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb04d29aacc7cc0c4517c086a79114bd4f01d009"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/selected-placement.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a8737cd5e501c52af87467a329e97d6013f9d3"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/order-test-migration.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c67444937e250e24c700190d874e4bd347b9e5ef"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/escape-fix.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f91f173d5e8817b68809ccd02e1c7f4edf2adb5c"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/old-order-test-original.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d0c2477b3a9998ee68fb1ac5543a5f637646d17"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/source-prereg.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3eb5f98eee882325633f9707b0b03e691196e05c"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/source-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ffb0a5f1d6708fab929dff6ae9b18f85ae6f05c"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/order-migration-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b54e0e257ff84e50d2894d663e4afb8138853ca0"
+    },
+    {
+      "path": "evidence/selected-placement-W1/source/escape-fix-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8d8fbc9cb3e6d6635b575560620ba92e6a86127"
+    }
+  ]
+}

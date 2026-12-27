@@ -1,0 +1,60 @@
+[
+  {
+    "name": "cafe-w1-door-glazed-design-reference.floorplan.json",
+    "sourcePath": "fictional-cafe-ramen-1842/native-output/cafe.floorplan.json",
+    "sourceSha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "candidateSha256": "db12be2d8525c5989833344b5016f649285c2bc7d2778a3124f018ed3a1fe687",
+    "openingId": "opening-fictional-cafe-morning-light-entry",
+    "sourceOpening": {
+      "id": "opening-fictional-cafe-morning-light-entry",
+      "name": "仮定入口（; 施工未確認）",
+      "kind": "door",
+      "hostWallId": "wall-fictional-cafe-morning-light-front",
+      "offset": 5.05,
+      "width": 1.6,
+      "height": 2.1,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "sliding",
+      "leafCount": 2,
+      "locked": false
+    },
+    "onlySemanticDelta": {
+      "leafAppearance": {
+        "schemaVersion": 1,
+        "kind": "glazed-frame",
+        "basis": "authored-design-reference"
+      }
+    },
+    "scope": "fictional design intent only, no renderer/physical panes/door motion/certification; all original design fields preserved; original source unchanged"
+  },
+  {
+    "name": "cafe-ceil1-door-glazed-design-reference.floorplan.json",
+    "sourcePath": "/tmp/fictional-cafe-ceiling-triplet-capture30-2001/B/baseline.json",
+    "sourceSha256": "3302ab316411ff92f23d0f6a0b33716431f6bbb8d3f306c59e3e6f8eb08873b6",
+    "candidateSha256": "e54fc44523901513e93cc32b05f543c54ad5747d2995e22ce13bfe4a449dc57a",
+    "openingId": "opening-fictional-cafe-morning-light-entry",
+    "sourceOpening": {
+      "handing": "left",
+      "height": 2.1,
+      "hostWallId": "wall-fictional-cafe-morning-light-front",
+      "id": "opening-fictional-cafe-morning-light-entry",
+      "kind": "door",
+      "leafCount": 2,
+      "locked": false,
+      "name": "仮定入口（; 施工未確認）",
+      "offset": 5.05,
+      "operation": "sliding",
+      "sillHeight": 0,
+      "width": 1.6
+    },
+    "onlySemanticDelta": {
+      "leafAppearance": {
+        "schemaVersion": 1,
+        "kind": "glazed-frame",
+        "basis": "authored-design-reference"
+      }
+    },
+    "scope": "fictional design intent only, no renderer/physical panes/door motion/certification; all original design fields preserved; original source unchanged"
+  }
+]
