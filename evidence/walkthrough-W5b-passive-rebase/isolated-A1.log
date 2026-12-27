@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /tmp/cg-passive-ceiling-MUGI-v2-source
+
+ ❯ src/components/ThreePreview.test.ts (458 tests | 1 failed | 456 skipped) 9943ms
+     × CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched 5467ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview explicit CG artifact, independent of live planning view > CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:3954:3
+    3952|   };
+    3953|   const planning=(obj:THREE.Object3D)=>obj.userData.selectableType==='…
+    3954|   it('CG removes exactly trusted generated planning leaves and preserv…
+       |   ^
+    3955|     const original=await make(settings),cg=await make(settings,{ceilin…
+    3956|     try{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 456 skipped (458)
+   Start at  02:36:04
+   Duration  36.63s (transform 20.14s, setup 0ms, import 26.09s, tests 9.94s, environment 0ms)
+

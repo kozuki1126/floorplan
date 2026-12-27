@@ -1,0 +1,53 @@
+=== A0 ===
+
+ RUN  v4.1.10 /tmp/cg-passive-ceiling-MUGI-v2-source
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 456 skipped (458)
+   Start at  02:34:30
+   Duration  28.39s (transform 15.29s, setup 0ms, import 19.92s, tests 7.46s, environment 0ms)
+
+=== B ===
+
+ RUN  v4.1.10 /tmp/W5b-PASSIVE-v3-source
+
+ ❯ src/components/ThreePreview.test.ts (458 tests | 2 failed | 456 skipped) 11935ms
+     × CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched 5896ms
+     × passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact 6029ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview explicit CG artifact, independent of live planning view > CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:3954:3
+    3952|   };
+    3953|   const planning=(obj:THREE.Object3D)=>obj.userData.selectableType==='…
+    3954|   it('CG removes exactly trusted generated planning leaves and preserv…
+       |   ^
+    3955|     const original=await make(settings),cg=await make(settings,{ceilin…
+    3956|     try{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview explicit CG artifact, independent of live planning view > passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:3978:3
+    3976|     }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispo…
+    3977|   });
+    3978|   it('passive opt-in changes only known registered white ceiling emiss…
+       |   ^
+    3979|     const other={...ceilings[0],id:'cg-other-ceiling',name:'other ceil…
+    3980|     const source=[...ceilings,other], materials=[...DEFAULT_MATERIALS,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 456 skipped (458)
+   Start at  02:35:02
+   Duration  45.97s (transform 25.74s, setup 0ms, import 33.35s, tests 11.93s, environment 0ms)
+
+B HOLD

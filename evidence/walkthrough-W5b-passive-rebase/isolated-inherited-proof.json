@@ -1,0 +1,25 @@
+{
+  "scope": "Inherited exact two-test A0/B/A1 diagnostic; full target HOLD retained, no candidate causation or scheduler claim",
+  "prior": "425820fea8841d0761b490f7c1e48dd44ce540bc",
+  "logs": [
+    {
+      "name": "isolated-inherited",
+      "path": "/tmp/W5b-PASSIVE-v3-isolated-inherited.log",
+      "sha256": "c8d7ee33adf1cf37e968db4096eedff59865cfec39cf1453e7e6fa2987424f78",
+      "git": "b037cb0f090fb174e87ffe140c2c5bd093f1144c"
+    },
+    {
+      "name": "isolated-inherited-A1-separate",
+      "path": "/tmp/W5b-PASSIVE-v3-isolated-inherited-A1-separate.log",
+      "sha256": "adb7edb618b918e6e8353ab3f48f648155d827e197ff8128d7f490aaaeee0fb5",
+      "git": "18ef1f0aa9165fd8215adb6d19215449c8c9aa63"
+    }
+  ],
+  "results": {
+    "A0": "2/2 PASS; total28.39s import19.92 test7.46",
+    "B": "2/2 timeout5000ms, actual5896/6029; total45.97s import33.35 test11.93",
+    "A1": "1 PASS +1 timeout5000ms actual5467; total36.63s import26.09 test9.94"
+  },
+  "source": "Both inherited test and source exact; static literal relative closure105 exact, zero W5 overlap. Config files and dependency path exact. Baseline itself not reproducibly under threshold; no source-causation evidence.",
+  "futureDiagnostic": "a289d1e11ef278820913e475644cdf470cff686f same neutral fixed private path, exact A/B/A source and 5000ms test filter, external monotonic/rusage/host stats; not run, no retry on same path. Full 585 target remains HOLD. Separately scoped W5 target/build may proceed but not adoption."
+}
