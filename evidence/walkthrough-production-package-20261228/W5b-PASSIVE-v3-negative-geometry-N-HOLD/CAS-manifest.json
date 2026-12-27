@@ -1,0 +1,82 @@
+{
+  "scope": "W5 independent exact terminal raw, no omitted paths; STORE ZIP reconstruction exact (not re-export)",
+  "root": "W5b-PASSIVE-v3-1440-negative-geometry-stay-three-v4",
+  "pathCount": 4,
+  "paths": {
+    "B/HOLD.png": {
+      "sha256": "1831f3047a5ffbbf4da295430b78153abf42fae7540692f2c877bf3e7707bac2",
+      "bytes": 201851,
+      "mode": 420,
+      "mtimeNs": 1798393487591518700,
+      "object": "1831f3047a5ffbbf4da295430b78153abf42fae7540692f2c877bf3e7707bac2"
+    },
+    "B/accepted-edited.sidecar.json": {
+      "sha256": "aec588b47f6c03ed158607fb77dd1e27f6a4357614fe856427b5c10d80ee1359",
+      "bytes": 3308,
+      "mode": 420,
+      "mtimeNs": 1798393448413129500,
+      "priorW5": {
+        "path": "A0/undo-current.sidecar.json",
+        "bytes": 3308,
+        "manifestGit": "462b793482f46571e509b34ddef261980b11b789"
+      }
+    },
+    "B/before.json": {
+      "sha256": "0b24bdc84d970325d574377b1c782f63da02c7cbbbdb234bdf35aa9913806d60",
+      "bytes": 56457,
+      "mode": 420,
+      "mtimeNs": 1798393442893176600,
+      "priorW5": {
+        "path": "A0/before.json",
+        "bytes": 56457,
+        "manifestGit": "462b793482f46571e509b34ddef261980b11b789"
+      }
+    },
+    "report.json": {
+      "sha256": "76f8a0b82ad3943102851852f31994cd2527d31f94af64be9e2b4202b56812f2",
+      "bytes": 7042,
+      "mode": 420,
+      "mtimeNs": 1798393488020974000,
+      "object": "76f8a0b82ad3943102851852f31994cd2527d31f94af64be9e2b4202b56812f2"
+    }
+  },
+  "objects": {
+    "1831f3047a5ffbbf4da295430b78153abf42fae7540692f2c877bf3e7707bac2": {
+      "rawRecipe": {
+        "kind": "raw-file",
+        "path": "B/HOLD.png"
+      },
+      "encoding": "gzip9-mtime0",
+      "rawBytes": 201851,
+      "compressedSHA": "b24fbbb4013f3b700aa5fede6b57531099b1b49ab7aa65743f117e9d29e9543f",
+      "compressedBytes": 198192,
+      "parts": [
+        {
+          "index": 0,
+          "sha256": "b24fbbb4013f3b700aa5fede6b57531099b1b49ab7aa65743f117e9d29e9543f",
+          "git": "c60d8e2ef8eb641ab7b343c2efbc0907881c5f1e",
+          "bytes": 198192
+        }
+      ]
+    },
+    "76f8a0b82ad3943102851852f31994cd2527d31f94af64be9e2b4202b56812f2": {
+      "rawRecipe": {
+        "kind": "raw-file",
+        "path": "report.json"
+      },
+      "encoding": "gzip9-mtime0",
+      "rawBytes": 7042,
+      "compressedSHA": "0149b99411a4489056de8ba4ed7bdbb2ac4141fa19a1fa07f105c0a98f12c71d",
+      "compressedBytes": 2602,
+      "parts": [
+        {
+          "index": 0,
+          "sha256": "0149b99411a4489056de8ba4ed7bdbb2ac4141fa19a1fa07f105c0a98f12c71d",
+          "git": "eb2afb42f36e8ebeb55ed2823a47266c8685b243",
+          "bytes": 2602
+        }
+      ]
+    }
+  },
+  "exactRestoreVerified": true
+}
