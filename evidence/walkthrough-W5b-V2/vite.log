@@ -1,0 +1,23 @@
+vite v8.1.4 building client environment for production...
+[2Ktransforming...[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:terser`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:worker`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:worker`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2727 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DWOGYMTx.js
+[plugin vite:singlefile] Inlining: style-BXR1Nw_a.css
+computing gzip size...
+dist/index.html  37,206.61 kB │ gzip: 8,501.22 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:asset (76%)
+  - vite:worker (11%)
+  - vite:css (7%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 10.88s
