@@ -1,0 +1,116 @@
+{
+  "scope": "KPA2 passive B36 only actual, first comparator serialization HOLD then strict 7/8 true response HOLD without changing math; no A1 or visual pass",
+  "archive": "KPA2-E24-passive-energy-B36-exact.zip",
+  "archiveBytes": 1489977,
+  "archiveSHA256": "293618d57522f0c708fe22b5d56a4c1b0e5478925adcc8d2120500653b8558ba",
+  "objects": [
+    {
+      "name": "comparison-serialization-only.json",
+      "bytes": 6998,
+      "sha256": "5abb3733c1cd3a678d0b60caa52d1ff4a82e716f1d56b81973e7f0c57b0b60ef"
+    },
+    {
+      "name": "comparison-serialization-only.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "comparison.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "comparison.log",
+      "bytes": 2454,
+      "sha256": "3fea69d00768302b959908baa5e76af841266d1668b484d24139c52a4dfb1220"
+    },
+    {
+      "name": "frame-000001.png",
+      "bytes": 1398037,
+      "sha256": "7236ade0bce2949c8761ff4d34c48f131a74bfc970a854c7844c4e05f89ea09e"
+    },
+    {
+      "name": "walkthrough-receipt.json",
+      "bytes": 766160,
+      "sha256": "d167b63abedf04d93030bf5d31023fb56a8eefb095d31494ce6eb35fc549332c"
+    },
+    {
+      "name": "E-MUGI-kitchen-front-E24-passive-energy-B36.log",
+      "bytes": 268152,
+      "sha256": "cae1e282e0cbb5e850c68c251f4de0bd0292fb262f36601be0c11e16f15b9554"
+    }
+  ],
+  "exactRestoreVerified": true,
+  "parts": [
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-000",
+      "offset": 0,
+      "bytes": 200000,
+      "sha256": "73d318aaa51f5eb5f18987ca21fa8e37514af81b721d27f871c3868aec98ca54",
+      "git": "f22d9f59019a45595371aa086a8411b0aecfd14f"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-001",
+      "offset": 200000,
+      "bytes": 200000,
+      "sha256": "ac5b21ebf435f23b4597dec58428cf7e2e4b2f7982218a3b236a7a5b8d591b5b",
+      "git": "9cf5838fc56299a9c9d29ed874bdf3cf7d8c7321"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-002",
+      "offset": 400000,
+      "bytes": 200000,
+      "sha256": "7c9de9a1049ddf28c7ef8b33cfac72058437f7bd3b2b10fe560587d52baf8f46",
+      "git": "0469f2146209910453ff09a797feb879b47fdd12"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-003",
+      "offset": 600000,
+      "bytes": 200000,
+      "sha256": "c10d18debf62496e5983ec3762b939a68b0f6fe446af8cd661d184cdcad6fc91",
+      "git": "da7fc1c7fa00b111edc9d84a1f288196efd87975"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-004",
+      "offset": 800000,
+      "bytes": 200000,
+      "sha256": "3ce7c9460541e085d241dbb998f0afd24dc806bab43f9ae930955e8567398a9a",
+      "git": "1043d1239648bdb5a5517da8f3e84712b98f75f4"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-005",
+      "offset": 1000000,
+      "bytes": 200000,
+      "sha256": "cbf0c4e1c63dda1d7282ca6775dc982c5287fe93e84dc2b1bc3cd1334f9ad8f1",
+      "git": "5d0ce2f0a907ed1b29f76d06395b22d407cfbffa"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-006",
+      "offset": 1200000,
+      "bytes": 200000,
+      "sha256": "a4b6a470f8167306b0502eeb7c2ac05b6e6c2fcf191b515a6c8ee7d83035c448",
+      "git": "b43d965e041aeef786ff0794feec1670268d7445"
+    },
+    {
+      "name": "KPA2-E24-passive-energy-B36-exact.zip.part-007",
+      "offset": 1400000,
+      "bytes": 89977,
+      "sha256": "c574856c25a7221c680e540fedfe8a27cf3cf17fb9ffbe1993f38533928041df",
+      "git": "35939f1f33fefceb66f3935fd0e48dc566a94f33"
+    }
+  ],
+  "terminal": "HOLD_KPA2_PASSIVE_ENERGY_RESPONSE",
+  "comparatorFirst": "HOLD_JSON_SERIALIZATION_NUMPY_BOOL",
+  "correctedComparatorGit": "ac81bf8671736eb337b9521fb8c534efa642168f",
+  "strictResponse": {
+    "passed": 7,
+    "total": 8,
+    "edgeRightInner": {
+      "ratio": 0.6386746195473434,
+      "min": 0.65,
+      "locA0": 589,
+      "locB": 590
+    },
+    "visual": "HOLD"
+  }
+}
