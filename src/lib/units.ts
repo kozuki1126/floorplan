@@ -7,6 +7,15 @@ export function parseLengthExpression(source: string, defaultUnit: LengthInputUn
   const input = source.normalize('NFKC').trim().toLowerCase().replace(/,/g, '').replace(/×/g, '*').replace(/÷/g, '/');
   const scale = defaultUnit === 'mm' ? .001 : 1;
   if (!input) return null;
+  // An authored naked mm decimal is a direct coordinate, not an arithmetic
+  // expression. Dividing by the exact integer denominator avoids the extra
+  // binary error of multiplying by the approximate constant .001 (1660 -> 1.66).
+  // Do not round to display precision, rewrite prior coordinates or alter the
+  // existing explicit-unit/general-expression evaluator.
+  if (defaultUnit === 'mm' && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(input)) {
+    const metres = Number(input) / 1000;
+    return Number.isFinite(metres) ? metres : null;
+  }
   let index = 0;
   const skip = () => { while (/\s/.test(input[index] ?? '')) index += 1; };
   const expression = (): number => {

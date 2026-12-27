@@ -43,3 +43,33 @@ it('formats zone dimensions at authored input precision without trailing zeros o
   expect(formatZoneDimensions(0.1+0.2,1.0002)).toBe('0.3×1.0002m');
   expect(formatZoneDimensions(NaN,2)).toBe('—×2m');
 });
+
+
+describe('naked mm decimal exact direct-coordinate serialization',()=>{
+  it.each([
+    ['1660',1.66],['1650',1.65],['1660.1',1.6601],['-1660.1',-1.6601],
+    ['+1660',1.66],['１，６６０',1.66],['１６６０．１',1.6601],
+    ['0',0],['.1',.0001],['1660.',1.66],['1660.12345',1660.12345/1000],
+    ['0.0001',.0001/1000]
+  ] as const)('preserves naked %s mm exactly without rounding',(raw,expected)=>{
+    expect(parseLengthExpression(raw,'mm')).toBe(expected);
+    expect(JSON.stringify(parseLengthExpression(raw,'mm'))).toBe(JSON.stringify(expected));
+  });
+  it('keeps signed zero, invalid and non-finite input behavior',()=>{
+    expect(Object.is(parseLengthExpression('-0','mm'),-0)).toBe(true);
+    expect(parseLengthExpression('1.6.6','mm')).toBeNull();
+    expect(parseLengthExpression('9'.repeat(400),'mm')).toBeNull();
+    expect(parseLengthExpression('1/0','mm')).toBeNull();
+  });
+  it('does not change explicit-unit, general arithmetic or metre-mode paths',()=>{
+    // Existing expression evaluator remains untouched, including its historical
+    // numeric result. Do not treat expression rounding as part of this fix.
+    expect(parseLengthExpression('1660mm','mm')).toBe(1660*.001);
+    expect(parseLengthExpression('830+830','mm')).toBe(1660*.001);
+    expect(parseLengthExpression('1.66m','mm')).toBe(1.66*1000*.001);
+    expect(parseLengthExpression('1660','m')).toBe(1660);
+    expect(parseLengthExpression('1660mm','m')).toBe(1660*.001);
+    expect(parseLengthExpression('1/3','mm')).toBe((1/3)*.001);
+    expect(parseLengthExpression('799.5','mm')).toBe(.7995);
+  });
+});
