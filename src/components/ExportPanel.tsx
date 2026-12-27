@@ -10,7 +10,7 @@ import {
   FileType2,
   FolderInput,
 } from 'lucide-react';
-import type { Fixture, FloorplanDocument, ValidationResult } from '../types';
+import type { CgGlbExportOptions, Fixture, FloorplanDocument, ValidationResult } from '../types';
 import {
   downloadBlob,
   drawingPdfBlob,
@@ -68,6 +68,7 @@ interface ExportPanelProps {
   activeLevelId: string;
   validation: ValidationResult;
   requestGlb: () => Promise<Blob>;
+  requestCgGlb?: (options: CgGlbExportOptions) => Promise<Blob>;
   requestThreePng: () => Promise<Blob>;
   onImport: (raw: string) => boolean | Promise<boolean>;
 }
@@ -181,7 +182,20 @@ export function EquipmentDrawingOverview({levelName,optionCount,equipment,error,
   </details>;
 }
 
-export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestThreePng, onImport }: ExportPanelProps) {
+export function CgGlbExportControl({ceilingCount,busy,request,save,run}:{ceilingCount:number;busy:string|null;request:(options:CgGlbExportOptions)=>Promise<Blob>;save:(blob:Blob,options:CgGlbExportOptions)=>void;run:(label:string,task:()=>Promise<void>)=>()=>void}){
+  const [ceilingPolicy,setCeilingPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
+  const label='CG用GLB（計画色なし）';
+  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label}>
+    <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">全階・別出力</span></summary>
+    <div className="panel-disclosure-content">
+      <label className="field"><span>天井</span><select aria-label="CG用GLBの天井方針" style={{minHeight:44}} disabled={busy!==null} value={ceilingPolicy} onChange={event=>setCeilingPolicy(event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered')}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
+      <small>{ceilingCount>0?`登録天井 ${ceilingCount}件`:'天井未登録・補完なし'}／床・壁・什器を保持</small>
+      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===label} onClick={run(label,async()=>{const options={ceilingPolicy};save(await request(options),options);})}>{busy===label?'書き出し中…':'CG用GLBを書き出す'}</button>
+    </div>
+  </details>;
+}
+
+export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport }: ExportPanelProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
   const [sampleBusy,setSampleBusy]=useState(false);
@@ -474,6 +488,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
             </div>
           </div>
         </details>
+        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}.glb`)}/>}
         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>

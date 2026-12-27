@@ -1,0 +1,132 @@
+{
+  "status": "STATIC_CG_CONDITIONAL_REBASE_EXACT_NO_BUILD_NO_ADOPTION",
+  "csvBase": {
+    "sourceCount": 1175,
+    "sourceDigest": "3554ca29717716b8cca5c07746bba813a623848e6813c659f6f96192c29c39e8"
+  },
+  "cgBase": {
+    "sourceCount": 1177,
+    "sourceDigest": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3",
+    "changesFromCsv": {
+      "src/App.tsx": [
+        "3e1dce2fc5d97b85177b07ceaeaf264e310e156d7f74ebc482897857f9be8a99",
+        "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7"
+      ],
+      "src/components/ExportPanel.test.ts": [
+        "57598d1a61b0b3f209ea6277f9be107ffa89ae9a4ce1349aeeeddd816a41e829",
+        "a94f7908f37fd4f449df2395b5deb4fb2a3b0ea837195cb4c3a2b6c2607ac672"
+      ],
+      "src/components/ExportPanel.tsx": [
+        "f748cb0a5055d70e816ce7e4f1d71342447177e6370a0be006cae3bbfc1d7eaa",
+        "b6c910bc86cc6da2294df33b719eb9894920ae0b25953970cf3def56dde3c8ec"
+      ],
+      "src/components/ThreePreview.test.ts": [
+        "186a9a91fc1fd389be85b67eb43f457fdb51bfbcc2e7ce011d5408842f511eb7",
+        "c5c9ae19b25754f201a1865a02eb922e85af5b2a924bafdb64628e7eed2765cf"
+      ],
+      "src/components/ThreePreview.tsx": [
+        "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+        "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5"
+      ],
+      "src/lib/cgGlbExportContract.test.ts": [
+        null,
+        "808915d48b23cbd84d9c9088e03d131919ca4e0e9aa6e23366b2f0dfc74934c7"
+      ],
+      "src/lib/cgGlbExportContract.ts": [
+        null,
+        "25dab215fc197f126c3f46b5da157b12e2a4c2c043b8dac5dac6021c3c8bb3b2"
+      ],
+      "src/types.ts": [
+        "81b69ce49447b4eff271b165d3803d729aff373d2e4959cdf98f8b8466725551",
+        "98e2104261cc647e5d423d1c4e2cf70593ced1a882bc1115824565bcc23dc191"
+      ]
+    }
+  },
+  "combined": {
+    "sourceCount": 1180,
+    "sourceDigest": "80063bb2215afff6128d58db547661b60fac2d9be4029b6af00ba8e6e03debf4",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  },
+  "sourceFiles": {
+    "src/lib/w900TrialDescriptor.ts": {
+      "beforeSha256": null,
+      "afterSha256": "3b3d11e7d4b3417e54193d7536b4fb26507370f83608fdef9ab37d05247700e3",
+      "gitBlob": "09c790ff7979c27b71076e2dee1291c1f8dd2d62",
+      "bytes": 6841
+    },
+    "src/lib/rcs612nTrialContract.ts": {
+      "beforeSha256": "7900a7b84fa9b7f864cbb0cd5ae7afec59fc79d77117e62dd9c1c4733b00e766",
+      "afterSha256": "785c7be3f4ecd0524081f193b7ebc5778b275cfb0abeb8c151ab92bf01deb4d1",
+      "gitBlob": "ad298a3f4503809562bb12511db389c07774163a",
+      "bytes": 4012
+    },
+    "src/data/fixtureAssets.ts": {
+      "beforeSha256": "8c6ce3e62fe12ce231ef5bb84ad553532c541b854649c65977f4b78ab294fca7",
+      "afterSha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "gitBlob": "22c0d02f92df51374d436310c42b33b17586a728",
+      "bytes": 119247
+    },
+    "src/lib/verifiedImportRegistry.ts": {
+      "beforeSha256": "1612f579ee59bdd33879a7fa1958751eddec9a67b707e27e726237c39aef6b9a",
+      "afterSha256": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "gitBlob": "87e4b1cd1184f35bc595797dd6e82dbf3ffba33d",
+      "bytes": 91324
+    },
+    "src/lib/builtinAssets.ts": {
+      "beforeSha256": "b8f016483de1dcca3e69401d8385e369c47b3af4f835c405c81009d5298e6398",
+      "afterSha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "gitBlob": "244d970ad3834b26156d4eea5c182b621a05fb18",
+      "bytes": 58714
+    },
+    "src/assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb": {
+      "beforeSha256": null,
+      "afterSha256": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
+      "gitBlob": "84f75e7b52e04a42c744ca9e134fd53b25481716",
+      "bytes": 100148
+    },
+    "src/lib/fixturePlacement.ts": {
+      "beforeSha256": "f49d5f33246f4af408f326fbbd72537c035a0e14b40132ade4b604610466cc47",
+      "afterSha256": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "gitBlob": "c28ecd7fb051ac683771c63b4e253bc755d66048",
+      "bytes": 159666
+    },
+    "src/components/ThreePreview.tsx": {
+      "beforeSha256": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+      "afterSha256": "db72b74744e682bcd0d5b3512f24923c86fdcc7f29baca575403e6b9e4ec58d5",
+      "gitBlob": "8a8f0add22bc639a3f634dc713ae4b53f46d3ea2",
+      "bytes": 1418011
+    },
+    "src/lib/fixtureModelStatus.ts": {
+      "beforeSha256": "c0ff6418d579c9beee176ae36658309da64234cc6811dd5df09f33780704f32c",
+      "afterSha256": "d8c54ca6ecb8c67684f56cd816a0656fb68f562a89f4298ea1288bd59c676b85",
+      "gitBlob": "8801a760f0222dca0f1a7c38e58ceb5624cd1b13",
+      "bytes": 81029
+    },
+    "src/components/Inspector.tsx": {
+      "beforeSha256": "a871d5018341f003e98ad096fdfdd8b33ccca748f24cb55bde23e52f613cc7c5",
+      "afterSha256": "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f",
+      "gitBlob": "9bdbb828b54b6209fc1d9869af1412920977e1a1",
+      "bytes": 211978
+    },
+    "src/lib/w900AppTrial.test.ts": {
+      "beforeSha256": null,
+      "afterSha256": "6c8e599d1ad2d6cd388874fa8061eddb37fe93cc9ad65071e97f7dec9d22d2a4",
+      "gitBlob": "f888b7b42cd989d1cd24caaed22f49ebbff84659",
+      "bytes": 7219
+    }
+  },
+  "singleOverlap": "src/components/ThreePreview.tsx",
+  "mergeProof": {
+    "commonAncestorSha": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+    "cgSha": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+    "w900Sha": "8e92547f9307246f3bef1d3621ca97ce7185383c8eec9a2d55adbbed0c39a450",
+    "mergedSha": "db72b74744e682bcd0d5b3512f24923c86fdcc7f29baca575403e6b9e4ec58d5",
+    "reciprocalMergeExact": true,
+    "eachDeltaEditLinesExactBothWays": true,
+    "rationale": "CG imports/type, imperative export, trusted zone removal, exact physical and fixture roster, detailed export artifact settings/ceiling/evidence guards remain byte-exact. W900 changes add only trial import, Fast rejection, native identity/dims/floor/roles and W900-specific metadata; no CG guard changed. Other 10 paths exact preimages and outputs; RCS/SAR unchanged from W900 candidate. Raw Near only and visual HOLD/cost limits retained."
+  },
+  "rawNearSha": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
+  "previousOverlayCAS": "149b41449a125bc5f1e2b88b573fe5856f94f09b",
+  "gate": "Only after CG adoption remote/local verification; otherwise previous CSV conditional overlay remains valid."
+}

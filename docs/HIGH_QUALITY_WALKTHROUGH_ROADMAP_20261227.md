@@ -46,3 +46,11 @@ W3 sidecar V1を設計原本（version4）と独立管理するUI。プレゼン
 - L2: 既存Panasonic XFX450DEN LE9 9台をFL2690–2740天井hostへの原寸消灯別案として、実GLB36件、旧30什器/3開口/天井/1224非対象原本一致。B39/13。実同一視点で5台が視野内、582第一ヒット、照明はL1と同じ演出光・器具は非発光。ノイズ・白色器具への間接光で全体HOLD。公式IESを転載/埋込しない、出典URL・型番・条件のみ。消費Wや画像階調をルクスと扱わない。
 - W900: Store Express 61-829-91-1実SKU原寸Blender新規3LOD raw合格（2172/1272/444tri）、メーカー画像転用なし、5 actual stillsで視覚HOLD。元のFloat32体積誤算HOLDは保持し、局所binary64正体積/閉成分を厳格維持。隔離Near参考（未採用・外見HOLD、実用未認証）、既存BL005 H1100とは別、通常登録/見積額の自動変更なし。
 次の段階はCG専用GLB（計画用途色だけ分離、物理Shell_Floor/登録天井/什器保持、通常GLB/ZIP別）を厳密A/B/A1で実装・検証。実際の高品質完成動画は視覚ゲート後の短い連続PNG/時間整合から。
+
+## 21:24–21:30 JST：CG専用GLBの独立出力
+既存通常GLB/ZIP/図面/CSVをそのまま維持し、明示「CG用GLB（計画色なし）」を別artifactとする。正本物理レイヤーと原寸native rosterを厳格確認し、計画用途の出力由来を持つ正確な11葉だけを除外する。外観・床仕上げ・什器・壁/開口/hostは勝手に変更しない。登録天井は`含む（登録のみ）` / `省略（断面）`、未登録を推測生成しない。編集用レイヤーの天井表示に依存せず、明示CG含むで同じ登録天井を保持。新しいファイルsuffix _CG_、通常出力は旧routeのまま。外部画像材の独立デコード未検証・欠落native・範囲失敗・cancelは成功扱いにしない。
+- 元café実1440 A0/B/A1 public64・raw canonical PASS：通常1223node/計画11/native30→CG含/省とも1212/計画0/native30、その他raw accessor/index/material/image/TRS/hierarchy exact、通常GLB b24f5a…と全通常6出力前後/A0/B/A1 byte exact。
+- CEIL1 1440 public89・raw canonical PASS：通常1224/計画11/天井1（b8028902…）→CG含1213/0/1、省1212/0/0。通常編集非表示天井0のordinary raw b24f5a…既存一致。CG含むはeditor visible/hidden byte exact SHA69eac289…、登録天井ID/原寸FL2740–2800と全30native/3 opening維持。
+- 初回対象テスト2失敗ログ保持。追加テストの一時UUIDは同root内の実壁参照に厳格解決し、安定した親/兄弟pathへ正規化。他material/mesh attributes/indices/metadata比較強化、fixture parent Group厳格ID/pose/visible geometry確認。renderer実装は変更せずwitnessのみ修正、対象529/tsc/Vite PASS。
+- 実独立CG source CEIL1 includeからt5.4同じL1 9演出光、24spp/OFF、全30 fixture/opening/ceiling raw独立再確認後に実レンダー。11計画quad除去分の実BVH186966tri、520区間/2610近視野・最小表面0.4958m同値。計画床パッチが消えて物理Shell oak連続面、厨房もoakとなるのは個別物理仕上げ未登録のため。粗さ/ノイズ/壁・照明/店舗機能は依然視覚HOLD、床用途色を物理材として再利用しない。次の実設計課題は厨房の物理床仕上げを明示すること。
+- 21:36 JST 320/390の元café/CEIL1 4狭幅UI-only各33、計132 PASS（CG artifact未生成）、desktop実153と合わせ285。正式全回帰436ファイル4,511試験、文書リンク341/破損0合格。開発枝へ採用、通常出力と本番は未変更。実レンダリング結果は診断、完成予想CG/動画・施工適合の認定ではない。

@@ -838,8 +838,11 @@ export interface GestureFinalUpdate {
 
 export type ViewMode = 'plan' | 'split' | 'three';
 
+/** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
+export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway' }>;
+
 export interface SceneExportHandle {
-  exportGlb: () => Promise<Blob>;
+  exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;
   capturePng: () => Promise<Blob>;
   resetCamera: () => void;
   setCameraPreset: (preset: 'iso' | 'top' | 'front' | 'walk') => void;

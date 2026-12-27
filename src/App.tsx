@@ -128,6 +128,7 @@ import {
 import type {
   AssetModel,
   Ceiling,
+  CgGlbExportOptions,
   EntitySelection,
   Fixture,
   FixtureKind,
@@ -3226,11 +3227,14 @@ export default function App() {
     });
   }, []);
 
-  const requestThreeExport = useCallback(async (kind: 'glb' | 'png'): Promise<Blob> => {
+  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState): Promise<Blob> => {
     if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
+    const assertCgOwner=()=>{if(cgOptions&&(kind!=='glb'||!cgOwner||presentRef.current!==cgOwner||frontageAuthoringLiveRef.current.topologyPending||frontageAuthoringLiveRef.current.rightTab!=='export'||gestureBaseRef.current))throw new Error('CG用GLBの設計が変更されました。現在の設計から再度出力してください');};
+    assertCgOwner();
     setPendingThreeExports((current) => current + 1);
     try {
       const handle = await acquireThreeExportHandle();
+      if(cgOptions){assertCgOwner();const blob=await handle.exportGlb(cgOptions);assertCgOwner();return blob;}
       return kind === 'glb' ? await handle.exportGlb() : await handle.capturePng();
     } finally {
       if (appMountedRef.current) setPendingThreeExports((current) => Math.max(0, current - 1));
@@ -3238,6 +3242,7 @@ export default function App() {
   }, [acquireThreeExportHandle]);
 
   const requestGlb = useCallback(() => requestThreeExport('glb'), [requestThreeExport]);
+  const requestCgGlb = useCallback((options:CgGlbExportOptions) => requestThreeExport('glb',options,history.present), [requestThreeExport,history.present]);
   const requestThreePng = useCallback(() => requestThreeExport('png'), [requestThreeExport]);
 
   const handleSceneSelect = useCallback((
@@ -3910,7 +3915,7 @@ export default function App() {
                 <div className="dimension-reference-entry">
                   <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
                 </div>
-                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestThreePng={requestThreePng} onImport={handleImport} />
+                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} onImport={handleImport} />
               </>
             )}
           </div>

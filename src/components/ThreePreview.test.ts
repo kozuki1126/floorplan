@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import JSZip from 'jszip';
 import { authenticateVerifiedNativeAsset } from '../lib/verifiedImportRegistry';
 import { builtinAssetForPreset, builtinManifestForPreset, getBuiltinAssetBlob } from '../lib/builtinAssets';
@@ -137,6 +138,7 @@ import {
   prewarmArchitecturalTextureData,
   presentationEnhancementPrewarmTasks,
   presentationZoneSurface,
+  filterCgPlanningZoneMeshes,
   raycastRootsForLevel,
   releaseViewportPresentationCpuCaches,
   renderedQualityStageForPolicy,
@@ -3884,6 +3886,107 @@ describe('ThreePreview site context orientation', () => {
     expect(worldZ('Context_Landscape_Planters', 0)).toBeGreaterThan(front);
     expect(worldZ('Context_Landscape_Planters', 2)).toBeLessThan(front);
     disposeTree(context);
+  });
+});
+
+describe('ThreePreview explicit CG artifact, independent of live planning view',()=>{
+  const project={...createDefaultProject('restaurant'),floorFinish:'concrete' as const};
+  const levels:Level[]=[{id:'cg-ground',name:'1F',elevation:0,height:3,locked:false}];
+  const zones:Zone[]=[
+    {id:'cg-kitchen',name:'kitchen',kind:'kitchen',levelId:levels[0].id,x:1,y:1,width:2,depth:3,color:'#d8ab73',locked:false,required:true,notes:''},
+    {id:'cg-entrance',name:'entry',kind:'entrance',levelId:levels[0].id,x:4,y:project.depth-1,width:2,depth:1,color:'#d8ab73',locked:false,required:true,notes:''},
+  ];
+  const ceilings:Ceiling[]=[{id:'cg-ceiling',name:'registered ceiling',levelId:levels[0].id,x:1,y:1,width:4,depth:5,elevation:2.74,thickness:.06,materialId:'mat_ceiling_white',locked:false}];
+  const fixture={...createFixture('table2',4,4,levels[0].id),id:'cg-fixture'};
+  const settings:ViewSettings={...DEFAULT_VIEW_SETTINGS,template:'work',showGrid:false,showShadows:false,layers:{...DEFAULT_VIEW_SETTINGS.layers,ceilings:true}};
+  const loadGltfScene=vi.fn(async()=>new THREE.Group());
+  const make=(view:ViewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'}, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
+    project,levels,activeLevelId:levels[0].id,zones,fixtures:[fixture],fixtureTypes:[],obstacles:[],walls:[],openings:[],ceilings:ceilingSource,materials,assets:[],viewSettings:view,cgOptions,
+    loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
+  });
+  const pathFor=(obj:THREE.Object3D):string=>obj.parent?pathFor(obj.parent)+'/'+obj.name+'#'+obj.parent.children.filter(sibling=>sibling.name===obj.name).indexOf(obj):obj.name;
+  const rawArray=(array:ArrayBufferView)=>({type:array.constructor.name,bytes:array.byteLength,sha:createHash('sha256').update(new Uint8Array(array.buffer,array.byteOffset,array.byteLength)).digest('hex')});
+  const attr=(a:THREE.BufferAttribute|THREE.InterleavedBufferAttribute)=>a instanceof THREE.InterleavedBufferAttribute
+    ? {count:a.count,itemSize:a.itemSize,normalized:a.normalized,offset:a.offset,stride:a.data.stride,array:rawArray(a.data.array)}
+    : {count:a.count,itemSize:a.itemSize,normalized:a.normalized,array:rawArray(a.array)};
+  const textureFingerprint=(t:THREE.Texture|null|undefined)=>{
+    if(!t)return null;
+    const image=t.image as {data?:ArrayBufferView;width?:number;height?:number}|undefined;
+    return {type:t.constructor.name,name:t.name,mapping:t.mapping,channel:t.channel,wrapS:t.wrapS,wrapT:t.wrapT,minFilter:t.minFilter,magFilter:t.magFilter,anisotropy:t.anisotropy,format:t.format,dataType:t.type,colorSpace:t.colorSpace,
+      repeat:t.repeat.toArray(),offset:t.offset.toArray(),center:t.center.toArray(),rotation:t.rotation,flipY:t.flipY,generateMipmaps:t.generateMipmaps,
+      image:image?{width:image.width,height:image.height,raw:image.data&&ArrayBuffer.isView(image.data)?rawArray(image.data):null}:null,
+      userData:t.userData};
+  };
+  const materialFingerprint=(m:THREE.Material)=>{
+    const p=m as THREE.MeshPhysicalMaterial;
+    return {type:m.type,name:m.name,visible:m.visible,opacity:m.opacity,transparent:m.transparent,depthWrite:m.depthWrite,colorWrite:m.colorWrite,side:m.side,
+      color:p.color?.toArray(),emissive:p.emissive?.toArray(),emissiveIntensity:p.emissiveIntensity,roughness:p.roughness,metalness:p.metalness,
+      clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,transmission:p.transmission,thickness:p.thickness,ior:p.ior,envMapIntensity:p.envMapIntensity,
+      maps:[p.map,p.normalMap,p.roughnessMap,p.metalnessMap,p.bumpMap,p.alphaMap,p.aoMap,p.emissiveMap].map(textureFingerprint),normalScale:p.normalScale?.toArray(),bumpScale:p.bumpScale,userData:m.userData};
+  };
+  const meshRow=(root:THREE.Group,obj:THREE.Mesh)=>{
+    const metadata={...obj.userData};
+    if(metadata.cutawaySourceUuid!==undefined){
+      expect(metadata.cutawaySectionTrace).toBe(true);expect(metadata.exportExcluded).toBe(true);expect(metadata.ignoreRaycast).toBe(true);
+      const source=root.getObjectByProperty('uuid',metadata.cutawaySourceUuid);
+      expect(source).toBeInstanceOf(THREE.Mesh);expect(source?.userData.shellCutaway).toBe(true);expect(source?.parent).toBe(obj.parent);expect(source?.name).toMatch(/^(Wall_|Shell_Wall_)/);
+      // Resolve the ephemeral UUID to its exact wall source path; not a dropped field.
+      metadata.cutawaySourceUuid=pathFor(source!);
+    }
+    const geometry=obj.geometry,attributes=Object.fromEntries(Object.entries(geometry.attributes).map(([name,a])=>[name,attr(a)]));
+    return JSON.stringify([pathFor(obj),metadata,obj.position.toArray(),obj.quaternion.toArray(),obj.scale.toArray(),obj.visible,obj.castShadow,obj.receiveShadow,
+      attributes,geometry.index?attr(geometry.index):null,geometry.groups,geometry.drawRange,
+      (Array.isArray(obj.material)?obj.material:[obj.material]).map(materialFingerprint)]);
+  };
+  const nodes=(root:THREE.Group)=>{
+    const rows:string[]=[];root.traverse(obj=>{if(obj instanceof THREE.Mesh)rows.push(meshRow(root,obj));});return rows;
+  };
+  const assertFixtureWitness=(root:THREE.Group)=>{
+    const groups:THREE.Object3D[]=[];root.traverse(obj=>{if(obj.userData.selectableType==='fixture'&&obj.userData.selectableId==='cg-fixture')groups.push(obj);});
+    expect(groups).toHaveLength(1);const group=groups[0];expect(group.userData.fixtureId).toBe('cg-fixture');expect(group.visible).toBe(true);
+    expect(group.position.toArray()).toEqual([fixture.x+fixture.width/2-project.frontage/2,0,fixture.y+fixture.depth/2-project.depth/2]);
+    expect(group.parent?.userData.levelId).toBe(levels[0].id);
+    const visibleMeshes:THREE.Mesh[]=[];group.traverseVisible(obj=>{if(obj instanceof THREE.Mesh&&obj.geometry.attributes.position?.count>0&&!obj.userData.exportExcluded)visibleMeshes.push(obj);});
+    expect(visibleMeshes.length).toBeGreaterThan(0);
+    return visibleMeshes.map(mesh=>meshRow(root,mesh));
+  };
+  const planning=(obj:THREE.Object3D)=>obj.userData.selectableType==='zone'&&(obj.userData.presentationSurface===true||obj.userData.areaSqm!==undefined);
+  it('CG removes exactly trusted generated planning leaves and preserves all other mesh identity, ordinary artifact untouched',async()=>{
+    const original=await make(settings),cg=await make(settings,{ceilingPolicy:'include-registered'});
+    try{
+      const expected:string[]=[];const targets:THREE.Object3D[]=[];original.root.traverse(obj=>{if(planning(obj))targets.push(obj);else if(obj instanceof THREE.Mesh)expected.push(meshRow(original.root,obj));});
+      expect(targets).toHaveLength(3);expect(original.cgEvidence).toBeUndefined();
+      expect(cg.cgEvidence).toEqual({version:1,ceilingPolicy:'include-registered',registeredCeilingIds:['cg-ceiling'],includedCeilingIds:['cg-ceiling'],removedPlanningRows:[{zoneId:'cg-kitchen',role:'kind-surface'},{zoneId:'cg-kitchen',role:'tint'},{zoneId:'cg-entrance',role:'tint'}]});
+      expect(nodes(cg.root)).toEqual(expected);expect(cg.root.getObjectByName('Shell_Floor')).toBeDefined();
+      expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(original.root));
+      expect(nodes(original.root)).toHaveLength(expected.length+3);
+    }finally{original.dispose();cg.dispose();}
+  });
+  it('explicit include uses registered ceiling despite hidden editor layers; omit and absent never synthesize geometry',async()=>{
+    const hidden={...settings,template:'walkthrough' as const,layers:{...settings.layers,ceilings:false,spaces:false,walls:false,openings:false,fixtures:false,obstacles:false}};
+    const original=JSON.stringify(hidden),normal=await make(hidden),cg=await make(hidden,{ceilingPolicy:'include-registered'}),omit=await make(settings,{ceilingPolicy:'omit-cutaway'}),absent=await make(hidden,{ceilingPolicy:'include-registered'},[]);
+    try{
+      const count=(root:THREE.Group)=>{let n=0;root.traverse(obj=>{if(obj.userData.selectableType==='ceiling')n++;});return n;};
+      expect(count(normal.root)).toBe(0);expect(count(cg.root)).toBe(1);expect(count(omit.root)).toBe(0);expect(count(absent.root)).toBe(0);
+      const ceiling=cg.root.getObjectByName('Ceiling_registered_ceiling') as THREE.Mesh;
+      expect(ceiling.userData.selectableId).toBe('cg-ceiling');expect(ceiling.position.y).toBeCloseTo(2.77,8);
+      ceiling.geometry.computeBoundingBox();expect(ceiling.geometry.boundingBox?.getSize(new THREE.Vector3()).y).toBeCloseTo(.06,6);
+      expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(omit.root));expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
+      expect(JSON.stringify(hidden)).toBe(original);
+    }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispose();}
+  });
+  it('never treats unauthenticated metadata as generated plan surface; rejects incomplete authentic target set without partial deletion',()=>{
+    const root=new THREE.Group(),helpers=new THREE.Group();
+    buildStackedStoreModel(root,helpers,project,levels,levels[0].id,zones,[],[],[],[],[],DEFAULT_MATERIALS,settings,'detailed',1,()=>new THREE.MeshStandardMaterial());
+    const spoof=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial());spoof.name='Zone_Surface_kitchen';spoof.userData={zoneId:'cg-kitchen',selectableId:'cg-kitchen',selectableType:'zone',kind:'kitchen',presentationSurface:true,authored:true,physicalFinishId:'test-future'};root.add(spoof);
+    try{
+      const removed=filterCgPlanningZoneMeshes(root,zones);expect(removed).toHaveLength(3);expect(spoof.parent).toBe(root);
+      expect(()=>filterCgPlanningZoneMeshes(root,zones)).toThrow('識別が不足');expect(spoof.parent).toBe(root);
+    }finally{disposeTree(root);disposeTree(helpers);}
+  });
+  it('holds rather than silently replacing explicitly referenced external ceiling texture',async()=>{
+    const materials=DEFAULT_MATERIALS.map(m=>m.id==='mat_ceiling_white'?{...m,baseColorAssetId:'source-image'}:m);
+    await expect(make(settings,{ceilingPolicy:'include-registered'},ceilings,materials)).rejects.toThrow('画像指定の建材に未対応');
   });
 });
 
