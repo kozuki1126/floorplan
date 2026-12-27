@@ -1,0 +1,186 @@
+{
+  "schema": "github-blob-parts-cas-archive-v1",
+  "archive": "bk93w-tenant-mobile-quiet-a3-actual-CAS.zip",
+  "bytes": 6484350,
+  "sha256": "5ccbd3e4de7e1074f9889b5bea9de42864c53f87c8a513b2019d7e60c002356b",
+  "partBytes": 480000,
+  "baseCommit": "bf93ec7741f9e05242275e6f051d094ded246ac0",
+  "scope": "BK-93W 390/320 representative source-only and separate quiet ordinary A3 representative 1440; no actual model registration, physical/installation/safety/JIS certification or all-layout A3 coverage",
+  "restoration": "Concatenate decoded bytes by part index; verify each byte count/SHA256/Git blob SHA1 then archive byte count/SHA256, unzip manifest and restore files from objects/<sha256>; verify every path, byte count and SHA256.",
+  "verifiedLocalRestore": {
+    "pathCount": 186,
+    "objectCount": 60,
+    "originalBytes": 15823605,
+    "allByteExact": true
+  },
+  "verifiedGitObjectIdentity": {
+    "parts": 14,
+    "allExact": true
+  },
+  "testSummary": {
+    "mobile390": {
+      "A0": 60,
+      "B": 102,
+      "A1": 78,
+      "total": 240,
+      "closedHeightBeforeAfterPx": [
+        247,
+        247
+      ],
+      "expandedBeforeAfterPx": [
+        401,
+        605
+      ]
+    },
+    "mobile320": {
+      "A0": 60,
+      "B": 102,
+      "A1": 78,
+      "total": 240,
+      "closedHeightBeforeAfterPx": [
+        247,
+        247
+      ],
+      "expandedBeforeAfterPx": [
+        417,
+        658
+      ]
+    },
+    "quietA3": {
+      "A0": 63,
+      "B": 97,
+      "A1": 73,
+      "total": 233,
+      "ordinaryA3PDFSHA256": "0485c928c4a9abbf601c6cc0c29c17cc6bfa11374aa7ad79625c85295c9718da",
+      "onePageA3LandscapePts": [
+        1190.55,
+        841.89
+      ],
+      "candidateColdMs": 582.3064690048341,
+      "candidateWarmMs": 110.99663100321777,
+      "deadlineMs": 15000
+    },
+    "total": 713,
+    "ordinaryRawFiles": 84,
+    "screens": 75
+  },
+  "sourceRunnerGit": "48f99ef84e8d4862d0bd0c9c716241d5a97ba89c",
+  "quietA3RunnerGit": "52188dd7f637d3c9f74e365a279daa3151d52dd9",
+  "rawReceiptSHA256": {
+    "mobile390": {
+      "A0": "abc69509404c4ef48bb58ce1e93080b06d12933ad9090469de6d165072a9800d",
+      "B": "22099ee1003dbcb855dde3f006f4ac753d50eaed79599a5a8264f830b0a254f2",
+      "A1": "d6505b7239d86eeeacd5a3209eb0406b1c2f306e15404b264a8fc9c2abcffb8b"
+    },
+    "mobile320": {
+      "A0": "5e95b65fa5f6c8c1a32c6f8eb90c07d4ddba9d39a8d0b47757850946e6389afb",
+      "B": "33db2d9820c3a243b6ec51f71dd35366af9963c37c2257596040070f464ef707",
+      "A1": "c82526aa0ffe69765394b05827e573f5f94bdad4a5371f1e2fcce93c961d431e"
+    },
+    "quietA3": {
+      "A0": "ce3c5aa7073cf8de4c55059d554172bf26af3744291c3b07b669945cd471ee21",
+      "B": "90863ef004bbd53c2d75929e0879602f63dca6e8c2c41e0d59dfe2ca4c8da9b9",
+      "A1": "3d6fa7405948b0c2d9d917095173eeea4631eac66bbde182d98b798c2f2b64d9"
+    }
+  },
+  "parts": [
+    {
+      "index": 0,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-000.bin",
+      "bytes": 480000,
+      "sha256": "62a0a1b3cd6029f1cc9fd8aef4a4694966a4e18d477db471376ba079a11d238a",
+      "gitBlob": "ee4e69f9e5c97364c9a6ddcebf43012bf294cdb6"
+    },
+    {
+      "index": 1,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-001.bin",
+      "bytes": 480000,
+      "sha256": "535ba25302f4ede2b8f19ebe7f4869e37a9f4ecad7ab0253da910a7dca67c0cd",
+      "gitBlob": "16cae53061220ecbe30b84bee16f19b6eb1b7794"
+    },
+    {
+      "index": 2,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-002.bin",
+      "bytes": 480000,
+      "sha256": "1ae98be10d5485a18872cef590b1177dac137cf52d96d283c84290e2d8fb425c",
+      "gitBlob": "92632e20c1a5510a0a4a94a09d69bc8d262f9410"
+    },
+    {
+      "index": 3,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-003.bin",
+      "bytes": 480000,
+      "sha256": "7ec9a494347fd2a9a12f717e642a95e8dafb9afb59780db01a91db69927cd973",
+      "gitBlob": "824f6aaee558050b6f0bffc7bc3720dd98d3f755"
+    },
+    {
+      "index": 4,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-004.bin",
+      "bytes": 480000,
+      "sha256": "7c7ccd6cd4f9ae82f927d8473bdb9b6ea8c898497172bcbf79ff14c78cabedf1",
+      "gitBlob": "3163c0f3c6c91eb04a02e1385ddbf58f9f37ede6"
+    },
+    {
+      "index": 5,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-005.bin",
+      "bytes": 480000,
+      "sha256": "b885780939461d01578232e948265f9730d64d74463fdedbbb990260963b6a03",
+      "gitBlob": "c76c09bba3f104ba3b12899759bbe7a4bae30497"
+    },
+    {
+      "index": 6,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-006.bin",
+      "bytes": 480000,
+      "sha256": "4f0cbec99b8343705a29431a5a730d99cf132c794ab7e2806b70412f7ceecf6d",
+      "gitBlob": "2008d8a809bd776f327fe701a692874ba4ad0ee7"
+    },
+    {
+      "index": 7,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-007.bin",
+      "bytes": 480000,
+      "sha256": "a1055c0c4f106cc0bd11910abd9681cdd38f53f85fd89515f7fa0d3b3a4a081f",
+      "gitBlob": "b6a8d7f324a3daa908aa7099b978141f3b2bdb98"
+    },
+    {
+      "index": 8,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-008.bin",
+      "bytes": 480000,
+      "sha256": "d9c39b776374b66354853bed08713f8a19bbee25fd544034c502a12a1aa2106d",
+      "gitBlob": "f3c64604d4933af405fcd9b8e5b79064e610e37f"
+    },
+    {
+      "index": 9,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-009.bin",
+      "bytes": 480000,
+      "sha256": "7bba81a45798499424969b9ff25d88c9818608aed54528c6df062a7e479702fb",
+      "gitBlob": "5d462a4b572c015209c0525e230623ac97ff45e5"
+    },
+    {
+      "index": 10,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-010.bin",
+      "bytes": 480000,
+      "sha256": "d3a551c61fb7b04aa3e25d9af0adc29632374d3d933e241dd00413754bef7d02",
+      "gitBlob": "e8f4066f90fb24c491ae38bdfd72bed396a5d8b2"
+    },
+    {
+      "index": 11,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-011.bin",
+      "bytes": 480000,
+      "sha256": "f5727db26bea74d528e9c8e39a6246a9d0cdb566ac4f6b2dcc309ea6b0c4cad4",
+      "gitBlob": "fb454922537f4ca6a0e0e5840e56dfd5d252cbb5"
+    },
+    {
+      "index": 12,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-012.bin",
+      "bytes": 480000,
+      "sha256": "fa1f9dd5cde314c5bc13be992aedc47c7505ec3d725e39ae1001683e6974a341",
+      "gitBlob": "d14971022ddcee6841c42d6668c2b64d6ab14af9"
+    },
+    {
+      "index": 13,
+      "path": "evidence/bk93w-mobile-a3-20261227/part-013.bin",
+      "bytes": 244350,
+      "sha256": "ad2c5c950af3aade68c0ab2fba2d7493da80bb86e29d9c8fcf80f32eb778e0df",
+      "gitBlob": "b3567ca7ad98fcbe8bcde8056b1478ab2141792f"
+    }
+  ]
+}

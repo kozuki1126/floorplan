@@ -28,12 +28,24 @@ export const NKB_WIDTH_SOURCE=Object.freeze({
   Object.freeze({model:'NKB-150',nominalMm:triple(1500,600,1500),sourceSlidingDoors:4,state:'source-only-not-registered' as const}),
  ] as const),
 });
+/** Distinct open, three-tray rack, existing independent candidate raw; no new model. */
+export const BK93W_SOURCE=Object.freeze({
+ maker:'愛知ディスプレイ製作所',model:'BK-93W',url:'https://www.aichi-display.co.jp/item/bk-93wtoreirakku900',
+ nominalMm:triple(940,450,1500),trayCount:3,trayOuterMm:pair(860,400),frontRearLipMm:pair(40,90),adjustPitchMm:100,
+ lowerStage:'open',casters:true,sourcePrice:null,sourceObservedDate:'2026-12-26',
+ rawStatus:'raw-geometry-pass-only',visualStatus:'whole-visual-hold',registration:'not-registered',
+ rawNearSha256:'4b7f6dbf5a80da7450261576f10200faf09da2dbcb6a8c0efe64f546e170d433',
+ rawArchiveGit:'2ebdc092ed795981a734d494da8b9b36f9ded531',visualReviewGit:'bf6d2534b6e4e84b9e91dfc7988f85ee95a2f4a2',
+ actualTrayAngle:null,actualTrayLevelsMm:null,actualCasterSweep:null,actualOccupiedEnvelope:null,
+ actualLoad:null,actualCapacity:null,actualInstallation:null,
+} as const);
+type Bk93wComparison=Readonly<{source:typeof BK93W_SOURCE;nominalResidualMm:readonly[number,number];differenceVsNkb120Mm:readonly[number,number,number];physicalFit:'not-assessed';placement:null;fulfillsDemand:false;admitsFixture:false;contributesToBudget:false}>;
 const HOLD=Object.freeze({state:'hold',reason:'source-or-layout-unverified'} as const);
 const restrictions=Object.freeze({actualOccupiedEnvelope:null,actualClearance:null,actualDoorMotion:null,actualLoad:null,actualStability:null,actualInstallation:null,actualCapacity:null,actualStockWidthCustom:null,actualPrice:null});
 type Variant=typeof NKB_WIDTH_SOURCE.variants[number];
 type WidthRow=Variant&Readonly<{nominalResidualMm:readonly[number,number];widthVsNkb120Mm:number;nominalWidthComparison:'exceeds-frame-width'|'within-frame-width-arithmetic-only';physicalFit:'not-assessed';placement:null;price:null}>;
 export type NkbWidthReservationReadout=typeof HOLD|Readonly<{
- state:'source-arithmetic-only';source:typeof NKB_WIDTH_SOURCE;originalRectMm:typeof BREAD_RECTS[BreadKey];rows:readonly WidthRow[];
+ state:'source-arithmetic-only';source:typeof NKB_WIDTH_SOURCE;originalRectMm:typeof BREAD_RECTS[BreadKey];rows:readonly WidthRow[];bk93w:Bk93wComparison;
  actualRequirements:typeof restrictions;placement:null;fulfillsDemand:false;admitsFixture:false;contributesToBudget:false;physicalCertification:false;
 }>;
 const same=(a:readonly unknown[]|undefined,b:readonly unknown[])=>Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>a[i]===v);
@@ -51,6 +63,7 @@ export function nkbWidthReservationComparison(r:SamplePlanningReferenceV1,g:Samp
  nominalResidualMm:pair(rect[2]-v.nominalMm[0],rect[3]-v.nominalMm[1]),widthVsNkb120Mm:v.nominalMm[0]-1200,
  nominalWidthComparison:v.nominalMm[0]>rect[2]?'exceeds-frame-width' as const:'within-frame-width-arithmetic-only' as const,
  physicalFit:'not-assessed' as const,placement:null,price:null})));
- return Object.freeze({state:'source-arithmetic-only',source:NKB_WIDTH_SOURCE,originalRectMm:rect,rows,actualRequirements:restrictions,placement:null,
+ const bk93w:Bk93wComparison=Object.freeze({source:BK93W_SOURCE,nominalResidualMm:pair(rect[2]-BK93W_SOURCE.nominalMm[0],rect[3]-BK93W_SOURCE.nominalMm[1]),differenceVsNkb120Mm:triple(BK93W_SOURCE.nominalMm[0]-1200,BK93W_SOURCE.nominalMm[1]-600,BK93W_SOURCE.nominalMm[2]-1500),physicalFit:'not-assessed',placement:null,fulfillsDemand:false,admitsFixture:false,contributesToBudget:false});
+ return Object.freeze({state:'source-arithmetic-only',source:NKB_WIDTH_SOURCE,originalRectMm:rect,rows,bk93w,actualRequirements:restrictions,placement:null,
  fulfillsDemand:false,admitsFixture:false,contributesToBudget:false,physicalCertification:false});
 }

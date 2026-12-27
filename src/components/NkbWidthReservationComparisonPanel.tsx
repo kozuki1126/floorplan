@@ -14,6 +14,15 @@ export function NkbWidthReservationComparisonPanel({readout:r}:{readout:NkbWidth
      <small data-role="nkb-width-registration" style={{color:'var(--text-dim)'}}>{row.state==='existing-registered-static-reference'?'既存登録・静止参考':'資料のみ・未登録'}</small>
     </li>)}
    </ul>
+   <section data-role="bk93w-source-reference" aria-label="別形状 BK-93W 公称資料比較" style={{border:'1px solid var(--border)',borderRadius:5,padding:'5px 6px',marginTop:6,minWidth:0,fontSize:12,fontVariantNumeric:'tabular-nums'}}>
+    <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',gap:'2px 6px',alignItems:'baseline'}}><strong>{r.bk93w.source.model}</strong><span>開放下段・3トレー</span></div>
+    <div data-role="bk93w-nominal">W{r.bk93w.source.nominalMm[0]} × D{r.bk93w.source.nominalMm[1]} × H{r.bk93w.source.nominalMm[2]} mm</div>
+    <div data-role="bk93w-residual"><strong>{signed(r.bk93w.nominalResidualMm[0])} / {signed(r.bk93w.nominalResidualMm[1])} mm</strong>（NKB-120：+200 / +50）</div>
+    <div data-role="bk93w-trays">トレー {r.bk93w.source.trayOuterMm.join(' × ')}・前後縁 {r.bk93w.source.frontRearLipMm.join(' / ')}・{r.bk93w.source.adjustPitchMm}ピッチ mm</div>
+    <div data-role="bk93w-status" style={{color:'var(--warn)'}}>原寸raw合格・全外観HOLD・未登録</div>
+    <div style={{color:'var(--text-dim)'}}>実棚角・高さ・車輪最大出・支持・容量・価格は未確認。収納・機能同等ではありません。</div>
+    <a href={r.bk93w.source.url} data-role="bk93w-source" target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',minHeight:44,maxWidth:'100%',padding:'0 4px',color:'var(--accent-strong)'}}>BK-93W メーカー資料</a>
+   </section>
    <p data-role="nkb-width-warning" style={{fontSize:11,margin:'6px 0 2px',color:'var(--warn)'}}>公称差のみ。離隔・実配置・必要容量・支持・施工・価格は未確認。要求は未充足。</p>
    <a data-role="nkb-width-source" href={r.source.url} target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',minHeight:44,maxWidth:'100%',padding:'0 4px',color:'var(--accent-strong)'}}>メーカー寸法・型番資料</a>
   </>}
