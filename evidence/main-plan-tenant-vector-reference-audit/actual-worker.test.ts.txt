@@ -1,0 +1,43 @@
+import {it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {parseDocument} from './storage';
+import {buildPlanSvg} from './planSvg';
+import {parseSvg,type SvgNode} from './svgCanvasRenderer';
+import {prepareTenantVectorStreetLabel,TENANT_VECTOR_CORRIDOR_LABEL} from './tenantPlanVectorPreviewStreetV1';
+import {splitOverallDimensionsForPdf} from './planPdfVectorDimensions';
+import {DRAFT_JP_STATIC_LABELS} from './floorplanDraftJpFont';
+import type {FloorplanDocument} from '../types';
+const repo=process.env.FLOORPLAN_MAIN_PLAN_REPO;
+const read=(p:string)=>{if(!repo)throw Error('explicit repo required');const d=parseDocument(readFileSync(repo+'/'+p,'utf8'));if(!d)throw Error('native rejected');return d;};
+const source='evidence/fictional-retail-tenant-convenience-20261227/atelier-v2-concept.floorplan.json';
+const opts={levelId:'level_ground',drawingScaleMode:'jis'} as const;
+const road=(r:SvgNode)=>r.children.find(n=>n.attributes['data-role']==='street-label')?.children[0]?.text;
+it('actual authored tenant, standalone, unknown owner and synthetic ambiguity negatives; only vector root changes',()=>{
+ const d=read(source),before=JSON.stringify(d),svg=buildPlanSvg(d,opts),root=parseSvg(svg),raw=JSON.stringify(root);
+ const p=prepareTenantVectorStreetLabel(root,d,opts.levelId);
+ expect(p.state).toBe('tenant-corridor-entry');expect(road(p.root)).toBe(TENANT_VECTOR_CORRIDOR_LABEL);
+ expect(Array.from(TENANT_VECTOR_CORRIDOR_LABEL).every(c=>DRAFT_JP_STATIC_LABELS.includes(c))).toBe(true);
+ const a=splitOverallDimensionsForPdf(root,true,true)!,b=splitOverallDimensionsForPdf(p.root,true,true,true)!;
+ expect(a.vectorLines).toEqual(b.vectorLines);expect(a.vectorRects).toEqual(b.vectorRects);expect(a.rasterRoot).toEqual(b.rasterRoot);
+ expect(a.vectorLabels.map((x,i)=>i===a.vectorLabels.length-1?{...x,text:TENANT_VECTOR_CORRIDOR_LABEL}:x)).toEqual(b.vectorLabels);
+ expect(JSON.stringify(d)).toBe(before);expect(JSON.stringify(root)).toBe(raw);expect(buildPlanSvg(d,opts)).toBe(svg);
+ const cafe=read('evidence/fictional-store-audit-20261227/cafe.floorplan.json'),croot=parseSvg(buildPlanSvg(cafe,opts));
+ expect(prepareTenantVectorStreetLabel(croot,cafe,opts.levelId)).toEqual({root:croot,state:'standalone'});
+ const originalUnknown=read('evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json');
+ expect(prepareTenantVectorStreetLabel(parseSvg(buildPlanSvg(originalUnknown,opts)),originalUnknown,opts.levelId).state).toBe('tenant-unconfirmed-omitted');
+ const variants:((x:FloorplanDocument)=>void)[]=[
+  x=>{x.project.tenantContext!.primaryFrontEdgeId=null;},
+  x=>{x.project.tenantContext!.commonAreas[0]!.name='共用通路未確認';},
+  x=>{x.project.tenantContext!.commonAreas[0]!.polygon.forEach(p=>{p.y+=.1;});},
+  x=>{x.project.tenantContext!.commonAreas[0]!.evidence={state:'unknown'};},
+  x=>{x.project.tenantContext!.edges[2]!.owner='unknown';},
+  x=>{x.project.tenantContext!.edges[2]!.owner='landlord';},
+  x=>{x.project.tenantFrontageLayouts![0]!.elements=x.project.tenantFrontageLayouts![0]!.elements.filter(e=>e.kind!=='entrance');},
+  x=>{x.openings=x.openings.filter(o=>o.id!=='opening-atelier-entry');},
+  x=>{x.openings.find(o=>o.id==='opening-atelier-entry')!.width=2.3999;},
+  x=>{x.walls.find(w=>w.id==='wall-atelier-front')!.phase='demolish';},
+  x=>{x.project.tenantContext!.edges[1]!.role='mall-front';},
+ ];
+ for(const f of variants){const candidate=structuredClone(d);f(candidate);const before=JSON.stringify(candidate);const r=prepareTenantVectorStreetLabel(root,candidate,opts.levelId);expect(r.state).toBe('tenant-unconfirmed-omitted');expect(road(r.root)).toBeUndefined();expect(JSON.stringify(candidate)).toBe(before);}
+ const foreign=prepareTenantVectorStreetLabel(root,d,'missing-level');expect(foreign.state).toBe('tenant-unconfirmed-omitted');expect(road(foreign.root)).toBeUndefined();
+});

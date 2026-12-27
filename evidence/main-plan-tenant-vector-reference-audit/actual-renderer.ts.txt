@@ -1,0 +1,48 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {deflateSync} from 'node:zlib';
+import {parseDocument} from './storage';
+import {pdfArtifactLineage,dxfBlob} from './exporters';
+import {buildPlanSvg,PLAN_SVG_SIZE} from './planSvg';
+import {parseSvg,renderSvgToContext,collectImageHrefs} from './svgCanvasRenderer';
+import {prepareTenantVectorStreetLabel} from './tenantPlanVectorPreviewStreetV1';
+import {splitOverallDimensionsForPdf} from './planPdfVectorDimensions';
+import {canEmbedDraftJpPlanFont,canEmbedDraftJpTitlePlanFont,buildA3DrawingPdfBuffer,rgbaToRgb} from './planPdfWorker';
+const require=createRequire(import.meta.url),canvas=require('@napi-rs/canvas');
+const sha=(v:Buffer|Uint8Array|string)=>createHash('sha256').update(v).digest('hex');
+it('native existing cafe and ATELIER source; exact current SVG/DXF and shared assembly with independent Node canvas (not browser)',async()=>{
+ const source=process.env.FLOORPLAN_MAIN_PLAN_REPO!,out=process.env.FLOORPLAN_MAIN_PLAN_OUT!;
+ const files=[['cafe','evidence/fictional-store-audit-20261227/cafe.floorplan.json'],['atelier','evidence/fictional-retail-tenant-convenience-20261227/atelier-v2-concept.floorplan.json']];
+ for(const [key,path] of files){
+  const bytes=readFileSync(source+'/'+path),d=parseDocument(bytes.toString('utf8'));if(!d)throw Error(key+' native rejected');
+  const before=JSON.stringify(d),levelId=d.levels[0]!.id,options={levelId,drawingScaleMode:'jis'} as const;
+  const svg=buildPlanSvg(d,options),parsed=parseSvg(svg);
+  const preview=svg.replace('>初期検討用図面（施工・申請用途不可）</text>', '>寸法線ベクター試作（正本・施工・申請不可）</text>');
+  const prepared=prepareTenantVectorStreetLabel(parseSvg(preview),d,levelId);
+  expect(prepared.state).toBe(key==='atelier'?'tenant-corridor-entry':'standalone');
+  const split=splitOverallDimensionsForPdf(prepared.root,canEmbedDraftJpPlanFont(),canEmbedDraftJpTitlePlanFont(),prepared.state==='tenant-corridor-entry');
+  const write=(ext:string,b:string|Uint8Array)=>writeFileSync(out+'/'+key+ext,b,{flag:'wx'});
+  write('.source.json',bytes);write('.svg',svg);write('.dxf',new Uint8Array(await dxfBlob(d,{levelId}).arrayBuffer()));
+  if(!split){write('.receipt.json',JSON.stringify({sourceSHA:sha(bytes),issue:'vector split held',scope:'source-only no browser'},null,2));throw Error(key+' actual rectangular split held');}
+  const width=Math.round(PLAN_SVG_SIZE.width*2.4),height=Math.round(PLAN_SVG_SIZE.height*2.4);
+  const raster=(root:ReturnType<typeof parseSvg>)=>{
+   const hrefs=collectImageHrefs(root);if(hrefs.length)throw Error(key+' raster resource explicit decoder required');
+   const c=canvas.createCanvas(width,height);const ctx=c.getContext('2d',{alpha:false});
+   // Node-only CJK fallback: raster tree clone; canonical SVG and exact split native vectors untouched.
+   const cjkRoot={...root,attributes:{...root.attributes,'font-family':"'Noto Sans CJK JP',sans-serif"}};
+   renderSvgToContext(ctx,cjkRoot,{width,height,background:'#fcfbf7',createCanvas:canvas.createCanvas,createPath:(x?:string)=>new canvas.Path2D(x)});
+   const rgba=ctx.getImageData(0,0,width,height).data;return {width,height,flateRgb:deflateSync(rgbaToRgb(rgba))};
+  };
+  const dt=new Date(d.updatedAt);expect(dt.toISOString()).toMatch(/^20/);
+  const creationDate="D:"+dt.toISOString().replace(/[-:T]/g,'').slice(0,14)+"+00'00'";
+  for(const [kind,root,profile,lines,labels,rects] of [['ordinary',parsed,'a3-jis-plan',[],[],[]],['vector',split.rasterRoot,'a3-vector-dimensions-preview',split.vectorLines,split.vectorLabels,split.vectorRects]] as const){
+   const info=pdfArtifactLineage(d,profile,levelId);
+   const pdf=buildA3DrawingPdfBuffer(raster(root),creationDate,{fileId:info.fileId,title:info.title,subject:info.subject,keywords:info.keywords,creator:'floorplan v3.0'},lines,labels,rects);
+   write('.'+kind+'.pdf',new Uint8Array(pdf));
+  }
+  expect(JSON.stringify(d)).toBe(before);expect(sha(readFileSync(source+'/'+path))).toBe(sha(bytes));
+  write('.receipt.json',JSON.stringify({sourceSHA:sha(bytes),sourcePath:path,sourceUnchanged:true,scope:'current canonical renderer/split/assembly with independent native Node Skia canvas, raster-only explicit local Noto Sans CJK JP fallback; no browser/worker public execution; no print/JIS certification',scale:parsed.attributes['data-scale-denominator'],svgSHA:sha(svg),vectorLines:split.vectorLines,vectorLabels:split.vectorLabels,vectorRects:split.vectorRects,geometry:{frontage:d.project.frontage,depth:d.project.depth,fixtureCount:d.fixtures.length,levelId}},null,2));
+ }
+});

@@ -1,0 +1,1548 @@
+{
+  "scope": "digital CAD/PDF physical dimensions only; no current browser/printer/JIS/construction certification",
+  "pass": true,
+  "total": 186,
+  "cases": [
+    {
+      "case": "cafe",
+      "scope": "current source independent Node canvas assembly",
+      "dimensionsMm": [
+        9000,
+        11500.0
+      ],
+      "scale": 100,
+      "text": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "sha256": {
+        "source.json": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "svg": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+        "dxf": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+        "ordinary.pdf": "53aa9e3339e4c5c9e855e334926e0729b26d95058c37cae778dbb57110d6c105",
+        "vector.pdf": "72ec10e4768c184f19f75f53827a0e875364b5efc32e569bde7f001a6c0776b6"
+      }
+    },
+    {
+      "case": "atelier",
+      "scope": "current source independent Node canvas assembly",
+      "dimensionsMm": [
+        8400.0,
+        10800.0
+      ],
+      "scale": 100,
+      "text": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 道路・入口側"
+      ],
+      "sha256": {
+        "source.json": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+        "svg": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+        "dxf": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+        "ordinary.pdf": "ec72c7ed3646f928e89e62fa4436ff8a98d246fb48c82495afaeb3b6b5317872",
+        "vector.pdf": "12097c614b941fd08d35478f9afd78c705c23a59eacd2adf8c1a62546f504e52"
+      }
+    },
+    {
+      "case": "bl007",
+      "scope": "historical browser raw",
+      "dimensionsMm": [
+        10000,
+        12000
+      ],
+      "scale": 100,
+      "text": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 10000",
+        "外形奥行 12000",
+        "▼ 道路・入口側"
+      ],
+      "sha256": {
+        "source.json": "c3d792dffdaa2af4bdb51cc517f124f02e4f7f3f22fa63db77b439a26f45af4f",
+        "svg": "40971f3a9e4e08d3307fdad03fdc769de61c2d56c9a4502f66f20fdf1e84217f",
+        "dxf": "024db7dce743ca757894d41c93275ed7ad3ff20e1fadfe145ff26665a31733ea",
+        "ordinary.pdf": "546f8a01735bb69a9995337b3d545495f9a3ecbb47498e48b43b67ea2161774c",
+        "vector.pdf": "82711ae5838cad082f8ea6501e21dddaae7c3372aacc074d03075627c45b00e0"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "cafe/source project ID",
+      "actual": "business-sample-fictional-cafe-morning-light",
+      "expected": "business-sample-fictional-cafe-morning-light",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/A3 SVG",
+      "actual": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "expected": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/standard scale",
+      "actual": 100,
+      "expected": 100,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/mm per metre",
+      "actual": 10.0,
+      "expected": 10,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary no selectable text",
+      "actual": "",
+      "expected": "",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ordinary no native shapes",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/vector exact native extracted labels",
+      "actual": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "expected": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/native Japanese font embedded",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/ten native dimension lines",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-line actual unique path 0",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-line lineweight 0",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-line model mm",
+      "actual": 9000.000822279188,
+      "expected": 9000,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-witness actual unique path 1",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-witness lineweight 1",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-tick actual unique path 2",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-tick lineweight 2",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-witness actual unique path 3",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-witness lineweight 3",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-tick actual unique path 4",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/frontage-dimension-tick lineweight 4",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-line actual unique path 5",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-line lineweight 5",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-line model mm",
+      "actual": 11500.000033908418,
+      "expected": 11500.0,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-witness actual unique path 6",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-witness lineweight 6",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-tick actual unique path 7",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-tick lineweight 7",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-witness actual unique path 8",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-witness lineweight 8",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-tick actual unique path 9",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/depth-dimension-tick lineweight 9",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/5 bar segments SVG",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/5 native bar segments PDF",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/actual native bar span paper mm",
+      "actual": 49.99998423258463,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/segment width 0",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/segment width 1",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/segment width 2",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/segment width 3",
+      "actual": 9.999992540147568,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/segment width 4",
+      "actual": 9.999992540147568,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "cafe/R12",
+      "actual": "AC1009",
+      "expected": "AC1009",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/CAD parser errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/shell edge count",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/DXF shell width mm",
+      "actual": 9000.0,
+      "expected": 9000,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "cafe/DXF shell depth mm",
+      "actual": 11500.0,
+      "expected": 11500.0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "cafe/CAD unit XDATA",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "cafe/all inputs/output unchanged",
+      "actual": {
+        "source.json": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "svg": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+        "dxf": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+        "ordinary.pdf": "53aa9e3339e4c5c9e855e334926e0729b26d95058c37cae778dbb57110d6c105",
+        "vector.pdf": "72ec10e4768c184f19f75f53827a0e875364b5efc32e569bde7f001a6c0776b6"
+      },
+      "expected": {
+        "source.json": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "svg": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+        "dxf": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+        "ordinary.pdf": "53aa9e3339e4c5c9e855e334926e0729b26d95058c37cae778dbb57110d6c105",
+        "vector.pdf": "72ec10e4768c184f19f75f53827a0e875364b5efc32e569bde7f001a6c0776b6"
+      },
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/source project ID",
+      "actual": "fiction-atelier",
+      "expected": "fiction-atelier",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/A3 SVG",
+      "actual": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "expected": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/standard scale",
+      "actual": 100,
+      "expected": 100,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/mm per metre",
+      "actual": 10.0,
+      "expected": 10,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary no selectable text",
+      "actual": "",
+      "expected": "",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ordinary no native shapes",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/vector exact native extracted labels",
+      "actual": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 道路・入口側"
+      ],
+      "expected": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 道路・入口側"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/native Japanese font embedded",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/ten native dimension lines",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-line actual unique path 0",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-line lineweight 0",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-line model mm",
+      "actual": 8399.999762641059,
+      "expected": 8400.0,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-witness actual unique path 1",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-witness lineweight 1",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-tick actual unique path 2",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-tick lineweight 2",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-witness actual unique path 3",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-witness lineweight 3",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-tick actual unique path 4",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/frontage-dimension-tick lineweight 4",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-line actual unique path 5",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-line lineweight 5",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-line model mm",
+      "actual": 10799.999694824219,
+      "expected": 10800.0,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-witness actual unique path 6",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-witness lineweight 6",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-tick actual unique path 7",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-tick lineweight 7",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-witness actual unique path 8",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-witness lineweight 8",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-tick actual unique path 9",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/depth-dimension-tick lineweight 9",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/5 bar segments SVG",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/5 native bar segments PDF",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/actual native bar span paper mm",
+      "actual": 49.99999499850802,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/segment width 0",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/segment width 1",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/segment width 2",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/segment width 3",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/segment width 4",
+      "actual": 9.999992540147568,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "atelier/R12",
+      "actual": "AC1009",
+      "expected": "AC1009",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/CAD parser errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/shell edge count",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/DXF shell width mm",
+      "actual": 8400.0,
+      "expected": 8400.0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier/DXF shell depth mm",
+      "actual": 10800.0,
+      "expected": 10800.0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "atelier/CAD unit XDATA",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "atelier/all inputs/output unchanged",
+      "actual": {
+        "source.json": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+        "svg": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+        "dxf": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+        "ordinary.pdf": "ec72c7ed3646f928e89e62fa4436ff8a98d246fb48c82495afaeb3b6b5317872",
+        "vector.pdf": "12097c614b941fd08d35478f9afd78c705c23a59eacd2adf8c1a62546f504e52"
+      },
+      "expected": {
+        "source.json": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+        "svg": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+        "dxf": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+        "ordinary.pdf": "ec72c7ed3646f928e89e62fa4436ff8a98d246fb48c82495afaeb3b6b5317872",
+        "vector.pdf": "12097c614b941fd08d35478f9afd78c705c23a59eacd2adf8c1a62546f504e52"
+      },
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/source project ID",
+      "actual": "business-sample-apparel-cutaway-checkout",
+      "expected": "business-sample-apparel-cutaway-checkout",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/A3 SVG",
+      "actual": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "expected": [
+        "420mm",
+        "297mm",
+        "0 0 1400 990"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/standard scale",
+      "actual": 100,
+      "expected": 100,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/mm per metre",
+      "actual": 10.0,
+      "expected": 10,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector page count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector page rotation",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector mediabox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector mediabox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector cropbox W",
+      "actual": 419.9996005588107,
+      "expected": 420,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector cropbox H",
+      "actual": 297.0000885009765,
+      "expected": 297,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector one raster image",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector native raster geometry",
+      "actual": [
+        3360,
+        2376
+      ],
+      "expected": [
+        3360,
+        2376
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary no selectable text",
+      "actual": "",
+      "expected": "",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ordinary no native shapes",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/vector exact native extracted labels",
+      "actual": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 10000",
+        "外形奥行 12000",
+        "▼ 道路・入口側"
+      ],
+      "expected": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 10000",
+        "外形奥行 12000",
+        "▼ 道路・入口側"
+      ],
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/native Japanese font embedded",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/ten native dimension lines",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-line actual unique path 0",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-line lineweight 0",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-line model mm",
+      "actual": 10000.000076293943,
+      "expected": 10000,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-witness actual unique path 1",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-witness lineweight 1",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-tick actual unique path 2",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-tick lineweight 2",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-witness actual unique path 3",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-witness lineweight 3",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-tick actual unique path 4",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/frontage-dimension-tick lineweight 4",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-line actual unique path 5",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-line lineweight 5",
+      "actual": 0.3599999881452984,
+      "expected": 0.36,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-line model mm",
+      "actual": 11999.999660915797,
+      "expected": 12000,
+      "tolerance": 0.02,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-witness actual unique path 6",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-witness lineweight 6",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-tick actual unique path 7",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-tick lineweight 7",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-witness actual unique path 8",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-witness lineweight 8",
+      "actual": 0.2399999991059303,
+      "expected": 0.24,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-tick actual unique path 9",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/depth-dimension-tick lineweight 9",
+      "actual": 0.4199999931785795,
+      "expected": 0.42,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/5 bar segments SVG",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/5 native bar segments PDF",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/actual native bar span paper mm",
+      "actual": 50.00000576443142,
+      "expected": 50,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/segment width 0",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/segment width 1",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/segment width 2",
+      "actual": 10.000003306070962,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/segment width 3",
+      "actual": 9.999992540147568,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/segment width 4",
+      "actual": 9.999992540147568,
+      "expected": 10,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "bl007/R12",
+      "actual": "AC1009",
+      "expected": "AC1009",
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/CAD parser errors",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/shell edge count",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/DXF shell width mm",
+      "actual": 10000.0,
+      "expected": 10000,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "bl007/DXF shell depth mm",
+      "actual": 12000.0,
+      "expected": 12000,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "bl007/CAD unit XDATA",
+      "actual": true,
+      "expected": true,
+      "tolerance": null,
+      "pass": true
+    },
+    {
+      "check": "bl007/all inputs/output unchanged",
+      "actual": {
+        "source.json": "c3d792dffdaa2af4bdb51cc517f124f02e4f7f3f22fa63db77b439a26f45af4f",
+        "svg": "40971f3a9e4e08d3307fdad03fdc769de61c2d56c9a4502f66f20fdf1e84217f",
+        "dxf": "024db7dce743ca757894d41c93275ed7ad3ff20e1fadfe145ff26665a31733ea",
+        "ordinary.pdf": "546f8a01735bb69a9995337b3d545495f9a3ecbb47498e48b43b67ea2161774c",
+        "vector.pdf": "82711ae5838cad082f8ea6501e21dddaae7c3372aacc074d03075627c45b00e0"
+      },
+      "expected": {
+        "source.json": "c3d792dffdaa2af4bdb51cc517f124f02e4f7f3f22fa63db77b439a26f45af4f",
+        "svg": "40971f3a9e4e08d3307fdad03fdc769de61c2d56c9a4502f66f20fdf1e84217f",
+        "dxf": "024db7dce743ca757894d41c93275ed7ad3ff20e1fadfe145ff26665a31733ea",
+        "ordinary.pdf": "546f8a01735bb69a9995337b3d545495f9a3ecbb47498e48b43b67ea2161774c",
+        "vector.pdf": "82711ae5838cad082f8ea6501e21dddaae7c3372aacc074d03075627c45b00e0"
+      },
+      "tolerance": null,
+      "pass": true
+    }
+  ]
+}

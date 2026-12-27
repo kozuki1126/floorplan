@@ -1,0 +1,490 @@
+{
+  "scope": "Exact packaged current source1206 opt-in private diagnostic all4 actual. No runtime or production admission.",
+  "sourceRepin": "94274e9aa9100d8b1c1ce64661225338af2c998a",
+  "prior1203Actual": "adff3ed54c8b8df5ed0aeaf13ab69a4b8de293bb",
+  "contractGit": "43490e5a307c2737a403f3de9c4e7b9abdf7e24b",
+  "readmeGit": "835dd3b2c7898eee623c033c3e1b4d7de2e1225d",
+  "sourceInventory": {
+    "files": 1206,
+    "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+    "prePostExact": true,
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "actualTransition": {
+    "terminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+    "candidatePin": {
+      "files": 1206,
+      "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "comparison": {
+      "unchanged": 1203,
+      "diff": [
+        {
+          "path": "src/lib/__fixtures__/deluxe900-jc682k-unadopted-near.glb",
+          "change": "add",
+          "before": null,
+          "after": {
+            "size": 221104,
+            "sha256": "ba9c937743e762f4a531e38557692407b3b2dce7b096b23697e2b4f0f74b7e42"
+          }
+        },
+        {
+          "path": "src/lib/deluxe900ReferencePreviewVerifier.test.ts",
+          "change": "add",
+          "before": null,
+          "after": {
+            "size": 5961,
+            "sha256": "df9f72444928693aaabcde63cf3c1d208dd2debbcb76f867a31bc39c162a1cc7"
+          }
+        },
+        {
+          "path": "src/lib/deluxe900ReferencePreviewVerifier.ts",
+          "change": "add",
+          "before": null,
+          "after": {
+            "size": 13308,
+            "sha256": "21bf4d5009df78778a0da4cf14a2819b71652e0355d9ed24bf9bcf07c3a9bb6a"
+          }
+        }
+      ],
+      "added": 3,
+      "removed": 0,
+      "modified": 0
+    },
+    "criticalFilesExact": true,
+    "backendExact": true,
+    "reconciliation": {
+      "exact": true,
+      "unexpected": [],
+      "missing": [],
+      "mismatch": []
+    },
+    "admissionApproved": false
+  },
+  "units": "27/27 actual, 17 core +10 helper",
+  "defaultDiscovery": "451 regular, no diagnostic worker; opt-in only worker",
+  "rawSmall": [
+    {
+      "path": "/tmp/offline-cg-repin-deluxe1206.json",
+      "sha": "b195ae1f11f92b86a01c34b09c03e86bb6ba1e4a30d1385a6723421504ed2a9d",
+      "size": 11185,
+      "git": "47d8c481f029d841252cabb9321fdffdb131fd67"
+    },
+    {
+      "path": "/tmp/offline-cg-package-1206-contract.log",
+      "sha": "baac1eb056eea14b078ebcdc6d05ea65c857744299a9aabb51bb864d28bfca31",
+      "size": 2513,
+      "git": "119675c58efda5d3bf67057992d8911746c796f1"
+    },
+    {
+      "path": "/tmp/offline-cg-package-1206-default-discovery.log",
+      "sha": "729e962ba938b78c55c7932093b7de866a88b4fbb241cd101193a70bf076df3d",
+      "size": 18523,
+      "git": "9632d902389ad664e0e7a215b2bd67801c9f2cce"
+    }
+  ],
+  "other": [
+    {
+      "path": "/tmp/offline-cg-deluxe-transition1206-intent.json",
+      "size": 1200,
+      "sha": "3cbd1df16ed00ca9591db45ea6ac20dde141442f5541fcd25c62b75ce84dc877"
+    },
+    {
+      "path": "/tmp/offline-cg-repin-deluxe1206.json",
+      "size": 11185,
+      "sha": "b195ae1f11f92b86a01c34b09c03e86bb6ba1e4a30d1385a6723421504ed2a9d"
+    },
+    {
+      "path": "/tmp/offline-cg-repin-deluxe1206.err",
+      "size": 0,
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/offline-cg-package-1206-contract.log",
+      "size": 2513,
+      "sha": "baac1eb056eea14b078ebcdc6d05ea65c857744299a9aabb51bb864d28bfca31"
+    },
+    {
+      "path": "/tmp/offline-cg-package-1206-default-discovery.log",
+      "size": 18523,
+      "sha": "729e962ba938b78c55c7932093b7de866a88b4fbb241cd101193a70bf076df3d"
+    },
+    {
+      "path": "/tmp/offline-cg-package-1206-optin-discovery.log",
+      "size": 54,
+      "sha": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee"
+    }
+  ],
+  "cases": [
+    {
+      "stem": "historical",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "historical-30-control",
+        "sourceSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+        "outputSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+        "outputBytes": 10356780,
+        "fixtureCount": 30,
+        "assetCount": 12,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 333,
+        "resolved": 333,
+        "rejected": 0,
+        "encodedRgbaBudget": 89653248
+      },
+      "control": {
+        "priorRawSha": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89",
+        "rawExact": false,
+        "logicalPixelsExact": true,
+        "logicalEncodedExact": true,
+        "exactFields": true,
+        "nonImageExact": true,
+        "oldImageCount": 333,
+        "newImageCount": 333
+      },
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/manifest.json",
+          "size": 2258,
+          "sha": "614420c96791b08d951ed8441e6c65ef666733f91082c6394de2751acb7e623e"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/supervisor.json",
+          "size": 2522,
+          "sha": "b3225ed2aa30543befe841fbe31a2925b24dcc1f41231a40012fc777af70e9a5"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/worker.log",
+          "size": 222,
+          "sha": "15837ab411f7c7c22a7fb44a70e301879c7d26b9e26471bd642f501e331f09c5"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/worker/receipt.json",
+          "size": 8211033,
+          "sha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-historical/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/worker/trace.jsonl",
+          "size": 3745969,
+          "sha": "643e847cbdf2b19760502f0e219c80456925376b63fcea8670c2816d6f8d2f75"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-historical/worker/offline-diagnostic.glb",
+          "size": 10356780,
+          "sha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-historical/worker/offline-diagnostic.glb"
+        }
+      ]
+    },
+    {
+      "stem": "p0",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "p0-service-31-active",
+        "sourceSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+        "canonicalSha": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+        "outputSha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "outputBytes": 10284932,
+        "fixtureCount": 31,
+        "assetCount": 13,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 339,
+        "resolved": 339,
+        "rejected": 0,
+        "encodedRgbaBudget": 91226112
+      },
+      "control": null,
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/manifest.json",
+          "size": 2256,
+          "sha": "4d59581d9f67e7dd967a05eb3e4994aa2130c0d0139476963dc2881bd73b70d9"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/supervisor.json",
+          "size": 2529,
+          "sha": "769e1b7340bce20e31250cdcba5faebedae005c4af47ba268c83371e23668585"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/worker.log",
+          "size": 222,
+          "sha": "ba620b0d844867d488d9883f8da2c4070927a54888b362e69c14773413b1be81"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/worker/receipt.json",
+          "size": 8234566,
+          "sha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-p0/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/worker/trace.jsonl",
+          "size": 3185405,
+          "sha": "cba298595a52c5ac7120397a9a6cc452dbc9f1fe2bbdcee17808d0c9c5520a63"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-p0/worker/offline-diagnostic.glb",
+          "size": 10284932,
+          "sha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-p0/worker/offline-diagnostic.glb"
+        }
+      ]
+    },
+    {
+      "stem": "active",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "alternate-40-active",
+        "sourceSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+        "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+        "outputSha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "outputBytes": 10389808,
+        "fixtureCount": 40,
+        "assetCount": 14,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "control": null,
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/manifest.json",
+          "size": 2299,
+          "sha": "ac84c2b61ab8054d87343031d02b4f87efbd23f19aa8201e7deb07fe76fc05bc"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/supervisor.json",
+          "size": 2593,
+          "sha": "d73e303c34520f4057fe3ec2ee3245d8bd3bd109bcdd12f9bc2e0d93bf770092"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/worker.log",
+          "size": 222,
+          "sha": "213842c1802f458c91349c803ad99379a341a413c42e334cf1e55cb3b486fc1b"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/worker/receipt.json",
+          "size": 8299382,
+          "sha": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-active/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/worker/trace.jsonl",
+          "size": 3199717,
+          "sha": "9f238ff151332fa5e2e0e6934c6a234c8d725bd3c3793954069feddbd038f5d1"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-active/worker/offline-diagnostic.glb",
+          "size": 10389808,
+          "sha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-active/worker/offline-diagnostic.glb"
+        }
+      ]
+    },
+    {
+      "stem": "passive",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1206,
+        "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "alternate-40-passive",
+        "sourceSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+        "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+        "outputSha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+        "outputBytes": 10389884,
+        "fixtureCount": 40,
+        "assetCount": 14,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "control": null,
+      "passiveCross": {
+        "activeSha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "historicalBrowserPassiveSha": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+        "activeCross": {
+          "sourceSame": true,
+          "fieldsExact": true,
+          "nonImageExact": true,
+          "materialOnlyExpectedEmissionRemoved": true,
+          "nodeOnlyExpectedPassiveMetadata": true,
+          "logicalEncodedImagesExact": true,
+          "targetIndex": 187
+        },
+        "browserCross": {
+          "fieldsExact": true,
+          "nonImageExact": true,
+          "materialsExact": true,
+          "nodesExact": true,
+          "logicalEncodedImagesExact": false,
+          "rawExact": false,
+          "scope": "browser historical reference; encoded/image backend differences remain possible, no application equivalence"
+        }
+      },
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/manifest.json",
+          "size": 2719,
+          "sha": "be2a26f6bae3a80742c7e4bd42632a13c3a5d2964bdcb3e56c0c8b400e2a4e8e"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/supervisor.json",
+          "size": 2792,
+          "sha": "0020f2652671eb28e25ba6996e133260973efb71a6da2fca90e3629bb049ba48"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/worker.log",
+          "size": 222,
+          "sha": "01937a7cd8985b1fcab29f78fa07563a59fbc803ac9af3c7a97b8c44a0c6679a"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/worker/receipt.json",
+          "size": 8300763,
+          "sha": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-passive/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/worker/trace.jsonl",
+          "size": 3198483,
+          "sha": "a36ab760253504b347182364e369db317a80cf41ffe8d379bbd1fe7d46506c41"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1206-passive/worker/offline-diagnostic.glb",
+          "size": 10389884,
+          "sha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "duplicateOf": "/tmp/offline-cg-result-pack-1203-passive/worker/offline-diagnostic.glb"
+        }
+      ]
+    }
+  ],
+  "workerReceiptsAndRawAll4IdenticalPrior": true,
+  "admissionFlags": {
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "rootNext": "dev only contract+README re-pin; app runtime unchanged, no production deployment; older source versions raw evidence retained separately."
+}

@@ -1,0 +1,229 @@
+{
+  "scope": "offline current-candidate Node CJK adapter same renderer/assembly; independent PyMuPDF native text, vector geometry, embedded image and 300dpi pixel parity only; browser/JIS/physical print unverified",
+  "pass": true,
+  "total": 28,
+  "checks": [
+    {
+      "check": "refined exact candidate cafe.source.json",
+      "actual": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "expected": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact cafe.source.json",
+      "actual": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "expected": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate cafe.svg",
+      "actual": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+      "expected": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact cafe.svg",
+      "actual": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+      "expected": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate cafe.dxf",
+      "actual": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+      "expected": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact cafe.dxf",
+      "actual": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+      "expected": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate cafe.ordinary.pdf",
+      "actual": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87",
+      "expected": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact cafe.ordinary.pdf",
+      "actual": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87",
+      "expected": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate cafe.vector.pdf",
+      "actual": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a",
+      "expected": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact cafe.vector.pdf",
+      "actual": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a",
+      "expected": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a",
+      "pass": true
+    },
+    {
+      "check": "cafe full vector lines/rectangles exact",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "cafe raster image unchanged",
+      "actual": [
+        "1c8961d49f01c82e630f7645a0d632b4"
+      ],
+      "expected": [
+        "1c8961d49f01c82e630f7645a0d632b4"
+      ],
+      "pass": true
+    },
+    {
+      "check": "standalone native labels exact",
+      "actual": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "expected": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate atelier.source.json",
+      "actual": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "expected": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact atelier.source.json",
+      "actual": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "expected": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate atelier.svg",
+      "actual": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+      "expected": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact atelier.svg",
+      "actual": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+      "expected": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate atelier.dxf",
+      "actual": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+      "expected": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact atelier.dxf",
+      "actual": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+      "expected": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate atelier.ordinary.pdf",
+      "actual": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06",
+      "expected": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06",
+      "pass": true
+    },
+    {
+      "check": "A/B non-target exact atelier.ordinary.pdf",
+      "actual": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06",
+      "expected": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06",
+      "pass": true
+    },
+    {
+      "check": "refined exact candidate atelier.vector.pdf",
+      "actual": "c2a338559469f4bcb9c78d7b2ed168189a2e31f830eab17e007cbb5c9ba1d7d4",
+      "expected": "c2a338559469f4bcb9c78d7b2ed168189a2e31f830eab17e007cbb5c9ba1d7d4",
+      "pass": true
+    },
+    {
+      "check": "atelier full vector lines/rectangles exact",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "atelier raster image unchanged",
+      "actual": [
+        "7fe38a5a08bf1094ff285bc543a7c70b"
+      ],
+      "expected": [
+        "7fe38a5a08bf1094ff285bc543a7c70b"
+      ],
+      "pass": true
+    },
+    {
+      "check": "one native label exact replacement",
+      "actual": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 通路・入口側"
+      ],
+      "expected": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 通路・入口側"
+      ],
+      "pass": true
+    },
+    {
+      "check": "old/new label one each",
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "check": "target label changed",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "outside exact pixels",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ]
+}

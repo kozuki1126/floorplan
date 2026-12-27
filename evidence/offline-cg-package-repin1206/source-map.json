@@ -1,0 +1,66 @@
+{
+  "scope": "Source-only latest standalone CLI diagnostic re-pin proposal after adopted DELUXE pure texture verifier. No automatic source edit or approval. Root to run read-only transition helper first.",
+  "newAdoptedCommit": "564464629dcc6ec26fe15ab3b1d3a616735e71",
+  "transitionHelperDevCommit": "d6664cd2",
+  "oldSource": {
+    "files": 1203,
+    "sha": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "packagedAll4Proof": "adff3ed54c8b8df5ed0aeaf13ab69a4b8de293bb",
+    "standaloneRuntimeExactProof": "dcc96c9af4724ec4384a7e1c60e1200d41e1a0de"
+  },
+  "newSource": {
+    "files": 1206,
+    "sha": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "unchanged": 1203,
+    "added": [
+      [
+        "src/lib/__fixtures__/deluxe900-jc682k-unadopted-near.glb",
+        221104,
+        "ba9c937743e762f4a531e38557692407b3b2dce7b096b23697e2b4f0f74b7e42"
+      ],
+      [
+        "src/lib/deluxe900ReferencePreviewVerifier.test.ts",
+        5961,
+        "df9f72444928693aaabcde63cf3c1d208dd2debbcb76f867a31bc39c162a1cc7"
+      ],
+      [
+        "src/lib/deluxe900ReferencePreviewVerifier.ts",
+        13308,
+        "21bf4d5009df78778a0da4cf14a2819b71652e0355d9ed24bf9bcf07c3a9bb6a"
+      ]
+    ],
+    "removed": 0,
+    "modified": 0,
+    "sourcePinsExact": true,
+    "baseViteConfigExact": true,
+    "packageLockExact": true,
+    "verifierImportReferences": "new explicit test only; no app runtime importer found"
+  },
+  "transition": {
+    "intentGit": "e1c8b60cdcaeb4d3248d87d039ff8a2ce58eee0e",
+    "sha": "3cbd1df16ed00ca9591db45ea6ac20dde141442f5541fcd25c62b75ce84dc877",
+    "size": 1200,
+    "path": "/tmp/offline-cg-deluxe-transition1206-intent.json",
+    "expectedTerminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+    "priorRoot": "/tmp/offline-cg-source-package-1203",
+    "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+    "actualNotRunByChild": true
+  },
+  "candidateFiles": [
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "43490e5a307c2737a403f3de9c4e7b9abdf7e24b",
+      "sha": "062201687a4b14c748629c5ecebb96cf0b61569ce1b1fb11d407085cee85640a",
+      "size": 16937
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "835dd3b2c7898eee623c033c3e1b4d7de2e1225d",
+      "sha": "954cc3de80ad5991f1a319c9161aafdb096e27ad42ab1604ea1b156c37812a86",
+      "size": 7546
+    }
+  ],
+  "changes": "Source inventory count/SHA/comment and README matching pin only, all package worker/config/source critical/backend/admissions/raw expected SHA unchanged.",
+  "validation": "root read-only transition proposal exact then clean private1206, pure17, default regular451 no worker, opt-in single worker, all four fresh supervisors previous exact SHA, regular regression and runtime strict per layout as applicable. No production deployment, no source/approval automatic edits."
+}
