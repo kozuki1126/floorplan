@@ -1,0 +1,75 @@
+{
+  "format": "zip deterministic exact readback",
+  "scope": "DELUXE900 staff/customer actual 64spp, source-backed shape/raw PASS but whole finish and source appearance HOLD, no app/POS/operation approval",
+  "bytes": 1058041,
+  "sha256": "f6dc52d2b0aea5efe5acc880b1e81e595ebbdb5ff3983aa020afb5706de3a67d",
+  "files": [
+    {
+      "path": "visual/customer.json",
+      "bytes": 859,
+      "sha256": "3442688ffd7aa53e048686a3d1378057e823141bee79951d55f0716368170542"
+    },
+    {
+      "path": "visual/customer.log",
+      "bytes": 5936,
+      "sha256": "664dd0180ebb99b2363ef46c9e86375737e87e9cfe2c719cee9ae5e02d953f89"
+    },
+    {
+      "path": "visual/customer.png",
+      "bytes": 502472,
+      "sha256": "dea8ddcab72600091a6b37b37676edf4488f35cf79c0b900cd1e00ca17cdcd95"
+    },
+    {
+      "path": "visual/staff.json",
+      "bytes": 859,
+      "sha256": "89b8000c7c5446a8c842ad2ca12967eadd9793eea5e07254c3fbc7f45c212e7c"
+    },
+    {
+      "path": "visual/staff.log",
+      "bytes": 5807,
+      "sha256": "18fc164dcdaf803004c9567eb71a010e04193b12c21f11c36320fd7144b018d4"
+    },
+    {
+      "path": "visual/staff.png",
+      "bytes": 554596,
+      "sha256": "999eedaa4dfa710a4213ca32d32d79df071f7785b08260677e98c88961b99fd0"
+    }
+  ],
+  "parts": [
+    {
+      "path": "part-00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "16fd2798dca6a38264121e69820579c4dbe1cb98ff04a60870be805023eef5ee",
+      "git": "bcdcbb572bd28d346d0b53b561c78aaf3e2740e2"
+    },
+    {
+      "path": "part-01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "eee55a12967b497a49ff8a5f8ac8974bc00abdc0714d24547e169bef5b63314b",
+      "git": "2f642bcf5a2a8da51eab70ce49ba54bdfad6d2a0"
+    },
+    {
+      "path": "part-02.bin",
+      "offset": 480000,
+      "bytes": 240000,
+      "sha256": "f524d25ef977828e647fd593b3a6105e68b8bfeb47bb16de11cc38eb60f87428",
+      "git": "4bcc75eddccddc43b03c1efdac1acdbce462baae"
+    },
+    {
+      "path": "part-03.bin",
+      "offset": 720000,
+      "bytes": 240000,
+      "sha256": "93edba8862acd6bba9d7b1d0ee990bb50ef6fb7a66f1be79d0d2dde8a981e78a",
+      "git": "c0e418a8a932a69ae67d2d875668640024747117"
+    },
+    {
+      "path": "part-04.bin",
+      "offset": 960000,
+      "bytes": 98041,
+      "sha256": "817775f3624ccb3bfa1f68e642dd04a234be95990938d669ec8820e7498cef46",
+      "git": "6d7350c99c4cb9cdfa8557a46174994e0110b7f0"
+    }
+  ]
+}
