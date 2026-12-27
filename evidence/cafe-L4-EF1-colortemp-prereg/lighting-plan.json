@@ -1,0 +1,28 @@
+{
+  "scope":"fictional base-light design reference, not electrical/MEP/illumination approval; layout geometry and diagnostic light energy separate",
+  "sourceProjectSHA":"6ecfe2f4bc02e9c2ccdaa4c9dc61aa6be6993cf356b8298d6a0e5c1d5685a602",
+  "sourceGLBSHA":"b80289026718843ce8af8ad536030b8a55ff84f223612379ed5e290dd35bc394",
+  "ceilingId":"ceiling-fictional-cafe-morning-light-reference-v1",
+  "ceilingUndersideM":2.74,
+  "presetId":"panasonic-xfx450denle9",
+  "manufacturerModel":"XFX450DEN LE9",
+  "catalog":{
+    "officialProduct":"https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN+LE9&id=S00391063",
+    "officialDrawing":"https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF",
+    "officialPhotometricPDF":"https://www2.panasonic.biz/jp/lighting/lighting_export/haiko/pdf/a015/a015ol.pdf",
+    "fixtureLumens":5200,"colorTemperatureK":5000,"Ra":83,"electricInputW":31.9,"voltageV":[100,242],"weightKg":2.4,"taxExclusiveManufacturerListYen":33600,"nonDimmable":true,"photometry":"official PDF exists, no numeric IES/LDT spectral calibration loaded"
+  },
+  "registeredOFFGeometry":{"widthM":1.25,"depthM":0.23,"heightM":0.05,"bottomFLM":2.69,"topFLM":2.74,"coverLengthM":1.21,"coverWidthM":0.076,"coverScope":"source model approximate, not manufacturer exact component dimensions"},
+  "proxyLight":{"shape":"RECTANGLE","widthM":1.21,"depthM":0.076,"planeFLM":2.689,"radiantPowerW":18,"colorLinearRGB":[1.0,1.0,1.0],"directionWorld":[0,0,-1],"scope":"diagnostic proposed area light, neutral-white proxy; 18 W is Blender illustrative radiometric setting, NOT catalog electrical 31.9 W or calibrated 5200 lm/5000K, no actual photometric or colorimetric claim"},
+  "positions":[
+    {"key":"kitchen-01","zone":"kitchen","centerXYm":[1.60,1.55]},
+    {"key":"kitchen-02","zone":"kitchen","centerXYm":[4.50,1.55]},
+    {"key":"kitchen-03","zone":"kitchen","centerXYm":[7.40,1.55]},
+    {"key":"order-01","zone":"order reference","centerXYm":[2.10,4.20]},
+    {"key":"pickup-01","zone":"pickup reference","centerXYm":[6.70,4.20]},
+    {"key":"dining-w-01","zone":"west dining reference","centerXYm":[2.90,7.20]},
+    {"key":"dining-w-02","zone":"west dining reference","centerXYm":[2.90,9.90]},
+    {"key":"dining-e-01","zone":"east dining reference","centerXYm":[7.00,6.40]},
+    {"key":"dining-e-02","zone":"east dining reference","centerXYm":[7.00,9.20]}
+  ]
+}

@@ -1,0 +1,33 @@
+--- a/src/lib/cgPassiveCeiling.ts
++++ b/src/lib/cgPassiveCeiling.ts
+@@ -38,7 +38,10 @@
+   for(const {mesh,material} of targets.values()){
+     const detached=material.clone();
+     detached.emissive.setRGB(0,0,0);
+-    detached.emissiveIntensity=0;
++    // Black RGB times the default intensity1 is exactly zero radiance.
++    // GLTFExporter r185 emits a strength extension for every non-default intensity,
++    // even black; keep the canonical no-emission representation and no extension.
++    detached.emissiveIntensity=1;
+     mesh.material=detached;
+     material.dispose();
+   }
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -3987,11 +3987,15 @@
+         const p=JSON.parse(row);
+         if(p[1].selectableType==='ceiling'&&p[1].selectableId==='cg-ceiling'){
+           expect(p[12][0].emissive).toEqual(new THREE.Color('#d4cbbb').toArray());expect(p[12][0].emissiveIntensity).toBe(1);
+-          p[12][0].emissive=[0,0,0];p[12][0].emissiveIntensity=0;
++          p[12][0].emissive=[0,0,0];p[12][0].emissiveIntensity=1;
+         }
+         return JSON.stringify(p);
+       });
+       expect(nodes(b.root)).toEqual(expected);expect(nodes(a1.root)).toEqual(nodes(a.root));
++      const passiveMesh=b.root.getObjectByName('Ceiling_registered_ceiling') as THREE.Mesh;
++      const passiveMaterial=passiveMesh.material as THREE.MeshStandardMaterial;
++      expect(passiveMaterial.emissiveIntensity).toBe(1);expect(passiveMaterial.emissiveMap).toBeNull();
++      expect(passiveMaterial.emissive.clone().multiplyScalar(passiveMaterial.emissiveIntensity).toArray()).toEqual([0,0,0]);
+       expect(b.cgEvidence?.passiveCeiling).toEqual({policy:'passive-registered-white',changedCeilingIds:['cg-ceiling'],untouchedCeilingIds:['cg-other-ceiling']});
+       expect(a.cgEvidence?.passiveCeiling).toBeUndefined();expect(a1.cgEvidence).toEqual(a.cgEvidence);expect(JSON.stringify([source,materials,settings])).toBe(before);
+     }finally{a.dispose();b.dispose();a1.dispose();}

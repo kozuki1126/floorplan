@@ -1,0 +1,201 @@
+{
+  "terminal": "MUGI_NARRATIVE_SOURCE_PROJECTION_PASS_ONLY",
+  "projectSHA": "6797b597624eada75073e365fcacd65c68613f3198b0dbdb7b49be205ac6cb0d",
+  "actualGLBSHA": "506b16f0f378f2d768696cf068c32c9adae980cbfab2e1d8974fc31f81158459",
+  "actualFrontFacadeMeshCount": 134,
+  "actualFrontVertices": 85032,
+  "actualFrontPlanBBox": [
+    [
+      -0.1959999997019768,
+      12.799999988079072,
+      -4.038885232475611e-16
+    ],
+    [
+      9.795999999701976,
+      13.649999999776483,
+      3.023999997973442
+    ]
+  ],
+  "durationSeconds": 16.0,
+  "cutsSeconds": [
+    5.0,
+    11.0
+  ],
+  "eyeHeightM": 1.62,
+  "lensMm": 26.0,
+  "sensorMm": 36.0,
+  "hFovDeg": 69.39030706246794,
+  "vFovDeg": 42.55417341315535,
+  "fixedStills": [
+    {
+      "seconds": 2.5,
+      "shot": "storefront-establishing",
+      "planXYZm": [
+        4.8,
+        21.530719533527698,
+        1.62
+      ],
+      "planTargetXYZm": [
+        4.8,
+        12.8,
+        1.5
+      ],
+      "blenderXYZm": [
+        0.0,
+        -15.130719533527698,
+        1.62
+      ],
+      "blenderTargetXYZm": [
+        0.0,
+        -6.4,
+        1.5
+      ]
+    },
+    {
+      "seconds": 8.0,
+      "shot": "customer-sales-aisle",
+      "planXYZm": [
+        4.85,
+        10.319088518122792,
+        1.62
+      ],
+      "planTargetXYZm": [
+        4.85,
+        7.6,
+        1.45
+      ],
+      "blenderXYZm": [
+        0.04999999999999982,
+        -3.9190885181227912,
+        1.62
+      ],
+      "blenderTargetXYZm": [
+        0.04999999999999982,
+        -1.1999999999999993,
+        1.45
+      ]
+    },
+    {
+      "seconds": 13.5,
+      "shot": "production-viewing-window-context",
+      "planXYZm": [
+        2.35,
+        7.985955810546875,
+        1.62
+      ],
+      "planTargetXYZm": [
+        2.6,
+        5.3,
+        1.65
+      ],
+      "blenderXYZm": [
+        -2.4499999999999997,
+        -1.5859558105468743,
+        1.62
+      ],
+      "blenderTargetXYZm": [
+        -2.1999999999999997,
+        1.1000000000000005,
+        1.65
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "storefront-establishing",
+      "start": 0.0,
+      "end": 5.0,
+      "holdStart": 0.7,
+      "holdEnd": 0.8,
+      "a": [
+        4.8,
+        22.0,
+        1.62
+      ],
+      "b": [
+        4.8,
+        21.1,
+        1.62
+      ],
+      "target": [
+        4.8,
+        12.8,
+        1.5
+      ]
+    },
+    {
+      "name": "customer-sales-aisle",
+      "start": 5.0,
+      "end": 11.0,
+      "holdStart": 0.6,
+      "holdEnd": 0.8,
+      "a": [
+        4.85,
+        12.05,
+        1.62
+      ],
+      "b": [
+        4.85,
+        8.8,
+        1.62
+      ],
+      "target": [
+        4.85,
+        7.6,
+        1.45
+      ]
+    },
+    {
+      "name": "production-viewing-window-context",
+      "start": 11.0,
+      "end": 16.0,
+      "holdStart": 0.8,
+      "holdEnd": 1.0,
+      "a": [
+        2.35,
+        8.15,
+        1.62
+      ],
+      "b": [
+        2.35,
+        7.85,
+        1.62
+      ],
+      "target": [
+        2.6,
+        5.3,
+        1.65
+      ]
+    }
+  ],
+  "pathSegments": 640,
+  "maxStepM": 0.026493521795636354,
+  "maxSpeedMPerSec": 1.059740871825439,
+  "margins": [
+    {
+      "shot": "storefront-establishing",
+      "staticPlanAabbMinM": 8.22,
+      "projectedFrameMinimumMarginFraction": 0.05574415149723261,
+      "scope": "actual raw front facade vertices"
+    },
+    {
+      "shot": "customer-sales-aisle",
+      "staticPlanAabbMinM": 0.6699999999999999,
+      "projectedFrameMinimumMarginFraction": null,
+      "scope": "sales aisle source plan only"
+    },
+    {
+      "shot": "production-viewing-window-context",
+      "staticPlanAabbMinM": 0.6964194138592059,
+      "projectedFrameMinimumMarginFraction": 0.05223109775744489,
+      "scope": "registered opening corners"
+    }
+  ],
+  "windowAabbOcclusionAt13_5": {
+    "samples": 420,
+    "potentialFixtureBoxObstruction": 0,
+    "byFixture": {},
+    "scope": "conservative plan boxes, not exact source mesh, glass, transmission or actual visual view; no physical clearance or operational claims"
+  },
+  "next": "actual same-source full imported BVH for each 40Hz shot with no ray crossing either cut, source fingerprint and one actual still per shot before any silent preview/video"
+}

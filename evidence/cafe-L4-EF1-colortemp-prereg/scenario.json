@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "scope": "L4 explicit visualization lighting colour study only, nine exact source OFF fixtures; no geometry/material emission, no actual lamp operation or calibrated photometry",
+  "sourceProjectSHA": "c620934407d40e2fb8a1a50345a115cf5d7edff507323480f6f88d1027e8e275",
+  "default": "neutral-reference",
+  "states": [
+    "neutral-reference",
+    "D50-illustrative"
+  ],
+  "manufacturerReference": {
+    "sku": "XFX450DEN LE9",
+    "nominalCCTK": 5000,
+    "ratedFluxLm": 5200,
+    "electricInputW": 31.9,
+    "sourceUrl": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN&id=S00391063",
+    "calibration": "none; no numeric IES or diffuser radiance retrieved"
+  },
+  "emitters": [
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-01",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        1600,
+        1550
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-02",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        4500,
+        1550
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-kitchen-03",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        7400,
+        1550
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-order-01",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        2100,
+        4200
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-pickup-01",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        6700,
+        4200
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-w-01",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        2900,
+        7200
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-w-02",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        2900,
+        9900
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-e-01",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        7000,
+        6400
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    },
+    {
+      "fixtureId": "fixture-fictional-cafe-light-reference-dining-e-02",
+      "presetId": "panasonic-xfx450denle9",
+      "sourceAssetSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+      "sourcePhysicalState": "off-static-reference",
+      "sourceBaseFLMm": 2690,
+      "sourceTopFLMm": 2740,
+      "sourceLocalDiffuserBoundsMm": [
+        [
+          -605,
+          0,
+          -38
+        ],
+        [
+          605,
+          21,
+          38
+        ]
+      ],
+      "sourceDiffuserRole": "Material batch Milky polycarbonate inactive diffuser",
+      "sourceDiffuserTriangleCount": 212,
+      "sourceDiffuserMaterial": "Milky polycarbonate inactive diffuser",
+      "sourceLocalAxis": "X length, Y up, Z depth; verified front correction180",
+      "planCenterMm": [
+        7000,
+        9200
+      ],
+      "sourceAuthoredRotationDegrees": 0,
+      "analyticEmitter": {
+        "shape": "rectangle",
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "planeFLMm": 2689,
+        "downwardWorldNormal": [
+          0,
+          -1,
+          0
+        ],
+        "radiometricIllustrativeWatts": 18,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ],
+        "role": "existing independent L1 renderer approximation, not electrical W or calibrated light output",
+        "scenarioColors": {
+          "neutral-reference": [
+            1,
+            1,
+            1
+          ],
+          "D50-illustrative": [
+            1,
+            0.8297230113120748,
+            0.6139949527028182
+          ]
+        }
+      },
+      "sourceVisualizationState": "off-default"
+    }
+  ],
+  "noDoubleEnergyPolicy": "Exactly one analytic area emitter per valid fixture ID, same nine baseline emitter objects and nominal 18W setting each. No imported material changes, camera-only override, emissive GLB, added light object, doubled energy, or physical diffuser recoloring. L3 camera-only visual branch was HOLD and remains excluded.",
+  "sourceGLBSHA": "2cb1d8612c2a149942794105faf51ace19d196e18bec1f2b74d4d033e3b0b9b1",
+  "colorStudy": {
+    "sourceManufacturerRatedCCTK": 5000,
+    "sourceRatedLumens": 5200,
+    "reference": "D50 correlated daylight-white illustration; not same as measured XFX SPD/CRI/IES, use explicit RGB only",
+    "xy": [
+      0.34567,
+      0.3585
+    ],
+    "xyzWhitePointY1": [
+      0.9642119944211994,
+      1,
+      0.8251882845188288
+    ],
+    "linearRGBMaxNormalized": [
+      1,
+      0.8297230113120748,
+      0.6139949527028182
+    ],
+    "powerKnobsWEach": 18,
+    "totalWSettings": 162,
+    "normalization": "normalize by maximum RGB channel; changes chromaticity and RGB transport/encoded intensity, not calibrated radiant power/lux",
+    "colorReference": "https://www.w3.org/TR/css-color-4/#color-conversion-code"
+  }
+}
