@@ -1,0 +1,38 @@
+{
+  "format": "tar-pax-gzip9-mtime0-hardlink-content-dedup",
+  "root": "/tmp/floorplan-fictional-ramen-plan-390",
+  "files": [
+    {
+      "path": "HOLD-actual-screen.png",
+      "bytes": 76149,
+      "sha256": "ca8e6458c5ac699a6fca3dbbe6f6ee673f3849f7514a5eda7737600636af198b",
+      "mode": 420,
+      "mtimeNs": 1798365628366340900
+    },
+    {
+      "path": "report.json",
+      "bytes": 6558,
+      "sha256": "a7a03140a22f89a90e60f852a9734cb2bf432fb3c13e87a8b0a5206dda7f9fc7",
+      "mode": 420,
+      "mtimeNs": 1798365628376745200
+    }
+  ],
+  "archiveBytes": 77795,
+  "archiveSha256": "14b9c7323f6755b6886ccb76ecb7795065d54b23508b1c777abab48d5845a56e",
+  "chunks": [
+    {
+      "index": 0,
+      "bytes": 77795,
+      "sha256": "14b9c7323f6755b6886ccb76ecb7795065d54b23508b1c777abab48d5845a56e",
+      "git": "254c2ad89dc8901239d77025c4d0dc2de5e6303f"
+    }
+  ],
+  "result": {
+    "terminal": "HOLD",
+    "failure": "Locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-group-value=\\\"plan\\\"]\")\n    - locator resolved to <button tabindex=\"0\" type=\"button\" aria-pressed=\"true\" data-group-value=\"plan\" aria-keyshortcuts=\"Alt+1\" class=\"view-button active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    22 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div aria-hidden=\"true\" class=\"panel-scrim\"></div> from <main class=\"app-main left-collapsed\">…</main> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+    "countChecks": 0
+  },
+  "schema": "fictional-industry-packed-evidence-v1",
+  "recipeGit": "7008461401341c205ccefc21968118ca0be25f24",
+  "runnerGit": "cdc35f61460be18eaa7c161ce0cf93e886ffea05"
+}
