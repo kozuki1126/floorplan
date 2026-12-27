@@ -1,0 +1,35 @@
+{
+  "scope": "Historical exact source Node Skia v1 actual abrupt worker failure; HOLD; no GLB, no browser or render admission",
+  "sourceDriver": "14d2f74ff355f662ed79c5c5ad4279eff39dc2ec",
+  "sourceDriverSha": "3697032ec68e99031ba431e09b02f6b0391f92218a5ac3cf6ea0fb6c25d2e3f0",
+  "raw": [
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v1/receipt.json",
+      "sha": "d7c464e53887151da1b191d3590a54e1d7ccf83e4224e05e6c73adbce0f0149e",
+      "size": 47988,
+      "git": "318b7676dd9070bbf56f21cd17e683abceac5e42"
+    },
+    {
+      "path": "/tmp/offline-skia-cafe-historical-v1.log",
+      "sha": "a4d7237590cd47fbbd9db845011f272ef72899d260e8e4dc48385cf8e2db8e11",
+      "size": 1430,
+      "git": "cbe724a67f9ade53e12b64aa57df8ac959f5d2f7"
+    }
+  ],
+  "evidence": {
+    "actualSourceCanonicalExact": true,
+    "assetRoster": 12,
+    "fixtureRows": 30,
+    "cgPlanningRowsRemoved": 11,
+    "registeredCeilings": 0,
+    "syntheticWitnessExact": true,
+    "glb": false,
+    "compare": false,
+    "caughtError": false,
+    "workerUnexpectedExit": true,
+    "durationSeconds": 9.72
+  },
+  "diagnosis": "last durable record after createDetailedExportScene and fixtureRows, before staging/export completed. Worker exited unexpectedly, no code/signal captured; no claimed OOM/native crash causality. Need instrumentation.",
+  "traceDriverGit": "782dbb218f9b81bca9a9a01a707982d7ad5668a6",
+  "traceScope": "V1 entire gates unchanged; private driver only. Real canvas methods wrappers using Reflect.apply; original Promise returned, observed resolve; bounded max20000 JSONL before/after actual native call + memory and exact stage markers. Trace output not production performance. No app source behavior changed; source no build/browser, actual root controlled. Fresh output."
+}

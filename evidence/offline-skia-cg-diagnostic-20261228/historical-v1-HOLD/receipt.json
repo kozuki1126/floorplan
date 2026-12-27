@@ -1,0 +1,2022 @@
+{
+  "terminal": "HOLD",
+  "scope": "offline real Skia CG diagnostic only; no browser/WebGL/package/video/job equivalence",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "backend": {
+    "version": "0.1.100",
+    "node": "24.24.0",
+    "three": "185",
+    "nativeSha": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+  },
+  "sourcePins": {
+    "src/components/ThreePreview.tsx": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+    "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+    "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+    "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+    "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+    "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+    "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+    "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
+  },
+  "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+  "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+  "syntheticTextureWitness": {
+    "scope": "synthetic real texture witness only",
+    "sha": "3afda32147d3b33cec57428a7403840da175f9f53ce2785102cd42cd97f43635",
+    "images": [
+      {
+        "i": 0,
+        "byteSha": "a1236de4c08694cda9bdd962f3f2610b32f0ce986a5d72fa276c7f91a2c8b096",
+        "decodedRgbaSha": "7f92999f328659eb1301c9659d50056cee4e8ec099236c0b81840db178d16c81",
+        "width": 16,
+        "height": 16,
+        "visiblePixels": 256,
+        "firstPixel": [
+          0,
+          204,
+          85,
+          255
+        ]
+      },
+      {
+        "i": 1,
+        "byteSha": "04d37c8712866e26ec2ed83f1d491ecef1b1a94ed2cadb9c995e267ab37a88f7",
+        "decodedRgbaSha": "b210b4f0264e4bce205a43b5cf6b814d5c91ab3f31fe42c6cb28265e8ba42300",
+        "width": 16,
+        "height": 16,
+        "visiblePixels": 256,
+        "firstPixel": [
+          170,
+          51,
+          51,
+          255
+        ]
+      },
+      {
+        "i": 2,
+        "byteSha": "dcee5e23fa1b5bce3a472adf7fcd7c9effa6b2fc4242c74b852ac06e6cbedabf",
+        "decodedRgbaSha": "b7a8af2963a41ba863fa9251381f3114edb28e02f1a23ce01232ca59e5ba0604",
+        "width": 16,
+        "height": 16,
+        "visiblePixels": 256,
+        "firstPixel": [
+          128,
+          127,
+          255,
+          255
+        ]
+      }
+    ]
+  },
+  "assetRoster": [
+    {
+      "id": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "sha": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+      "size": 104100
+    },
+    {
+      "id": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+      "sha": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+      "size": 106360
+    },
+    {
+      "id": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "sha": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+      "size": 293728
+    },
+    {
+      "id": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+      "sha": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+      "size": 268784
+    },
+    {
+      "id": "builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+      "sha": "e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1",
+      "size": 210868
+    },
+    {
+      "id": "builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+      "sha": "fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c",
+      "size": 42216
+    },
+    {
+      "id": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "sha": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "size": 70140
+    },
+    {
+      "id": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "sha": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+      "size": 189684
+    },
+    {
+      "id": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "size": 216456
+    },
+    {
+      "id": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "sha": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "size": 147788
+    },
+    {
+      "id": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "sha": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "size": 173480
+    },
+    {
+      "id": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+      "sha": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+      "size": 69696
+    }
+  ],
+  "fixtureRows": [
+    {
+      "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+      "asset": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "sha": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 626
+      },
+      "targetMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 626
+      },
+      "fittedMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 626
+      },
+      "sourceBoundsMm": {
+        "minX": -600,
+        "minY": 0,
+        "minZ": -313,
+        "maxX": 600,
+        "maxY": 800,
+        "maxZ": 313
+      },
+      "worldAabbM": {
+        "min": [
+          0.24999997615814173,
+          0,
+          -5.499999993562699
+        ],
+        "max": [
+          1.4500000238418576,
+          0.7999999523162842,
+          -4.8739999766349795
+        ]
+      },
+      "worldAabbSizeM": [
+        1.2000000476837158,
+        0.7999999523162842,
+        0.6260000169277191
+      ],
+      "position": [
+        0.8499999999999996,
+        0,
+        -5.187
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 4.75,
+        "y": 0.25,
+        "width": 1.2,
+        "depth": 0.626,
+        "height": 0.8,
+        "rotation": 0
+      },
+      "triangleCount": 1940
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-dish",
+      "asset": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+      "sha": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 600,
+        "height": 800,
+        "depth": 600
+      },
+      "targetMm": {
+        "width": 600,
+        "height": 800,
+        "depth": 600
+      },
+      "fittedMm": {
+        "width": 600,
+        "height": 800,
+        "depth": 600
+      },
+      "sourceBoundsMm": {
+        "minX": -300,
+        "minY": 0,
+        "minZ": -300,
+        "maxX": 300,
+        "maxY": 800,
+        "maxZ": 300
+      },
+      "worldAabbM": {
+        "min": [
+          -1.8500000119209292,
+          0,
+          -5.500000011920929
+        ],
+        "max": [
+          -1.2499999880790713,
+          0.800000011920929,
+          -4.899999988079071
+        ]
+      },
+      "worldAabbSizeM": [
+        0.6000000238418579,
+        0.800000011920929,
+        0.6000000238418579
+      ],
+      "position": [
+        -1.5500000000000003,
+        0,
+        -5.2
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.65,
+        "y": 0.25,
+        "width": 0.6,
+        "depth": 0.6,
+        "height": 0.8,
+        "rotation": 0
+      },
+      "triangleCount": 1816
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-display",
+      "asset": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "sha": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 485,
+        "height": 1410,
+        "depth": 450
+      },
+      "targetMm": {
+        "width": 485,
+        "height": 1410,
+        "depth": 450
+      },
+      "fittedMm": {
+        "width": 485,
+        "height": 1410,
+        "depth": 450
+      },
+      "sourceBoundsMm": {
+        "minX": -243,
+        "minY": 0,
+        "minZ": -225,
+        "maxX": 243,
+        "maxY": 1410,
+        "maxZ": 225
+      },
+      "worldAabbM": {
+        "min": [
+          1.6999999928474425,
+          0,
+          -5.500000006961637
+        ],
+        "max": [
+          2.1850000071525573,
+          1.4100000523030758,
+          -5.049999994784594
+        ]
+      },
+      "worldAabbSizeM": [
+        0.48500001430511475,
+        1.4100000523030758,
+        0.45000001217704266
+      ],
+      "position": [
+        1.9425,
+        0,
+        -5.275
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 6.2,
+        "y": 0.25,
+        "width": 0.485,
+        "depth": 0.45,
+        "height": 1.41,
+        "rotation": 0
+      },
+      "triangleCount": 4096
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-fridge",
+      "asset": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+      "sha": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 750,
+        "height": 1910,
+        "depth": 650
+      },
+      "targetMm": {
+        "width": 750,
+        "height": 1910,
+        "depth": 650
+      },
+      "fittedMm": {
+        "width": 750,
+        "height": 1910,
+        "depth": 650
+      },
+      "sourceBoundsMm": {
+        "minX": -375,
+        "minY": 0,
+        "minZ": -325,
+        "maxX": 375,
+        "maxY": 1910,
+        "maxZ": 325
+      },
+      "worldAabbM": {
+        "min": [
+          -4.2,
+          0,
+          -5.500000010430813
+        ],
+        "max": [
+          -3.45,
+          1.9100000262260437,
+          -4.850000011920929
+        ]
+      },
+      "worldAabbSizeM": [
+        0.75,
+        1.9100000262260437,
+        0.6499999985098839
+      ],
+      "position": [
+        -3.825,
+        0,
+        -5.175
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 0.3,
+        "y": 0.25,
+        "width": 0.75,
+        "depth": 0.65,
+        "height": 1.91,
+        "rotation": 0
+      },
+      "triangleCount": 4700
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-m26",
+      "asset": "builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+      "sha": "e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 604,
+        "height": 558,
+        "depth": 600
+      },
+      "targetMm": {
+        "width": 604,
+        "height": 558,
+        "depth": 600
+      },
+      "fittedMm": {
+        "width": 604,
+        "height": 558,
+        "depth": 600
+      },
+      "sourceBoundsMm": {
+        "minX": -302,
+        "minY": 0,
+        "minZ": -300,
+        "maxX": 302,
+        "maxY": 558,
+        "maxZ": 300
+      },
+      "worldAabbM": {
+        "min": [
+          -4.0999999861717225,
+          0.85,
+          -3.350000011920929
+        ],
+        "max": [
+          -3.4960000138282776,
+          1.4080000281333924,
+          -2.7499999880790713
+        ]
+      },
+      "worldAabbSizeM": [
+        0.6039999723434448,
+        0.5580000281333924,
+        0.6000000238418579
+      ],
+      "position": [
+        -3.798,
+        0.85,
+        -3.0500000000000003
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 0.4,
+        "y": 2.4,
+        "width": 0.604,
+        "depth": 0.6,
+        "height": 0.558,
+        "rotation": 0
+      },
+      "triangleCount": 3898
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-mod2",
+      "asset": "builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+      "sha": "fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 215,
+        "height": 625,
+        "depth": 405
+      },
+      "targetMm": {
+        "width": 215,
+        "height": 625,
+        "depth": 405
+      },
+      "fittedMm": {
+        "width": 215,
+        "height": 625,
+        "depth": 405
+      },
+      "sourceBoundsMm": {
+        "minX": -107.5,
+        "minY": 0,
+        "minZ": -202.5,
+        "maxX": 107.5,
+        "maxY": 625,
+        "maxZ": 202.5
+      },
+      "worldAabbM": {
+        "min": [
+          -3.2500000017881394,
+          0.85,
+          -3.2500000005960463
+        ],
+        "max": [
+          -3.0349999982118607,
+          1.475,
+          -2.8449999994039534
+        ]
+      },
+      "worldAabbSizeM": [
+        0.2150000035762787,
+        0.6250000000000001,
+        0.4050000011920929
+      ],
+      "position": [
+        -3.1425,
+        0.85,
+        -3.0475
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 1.25,
+        "y": 2.5,
+        "width": 0.215,
+        "depth": 0.405,
+        "height": 0.625,
+        "rotation": 0
+      },
+      "triangleCount": 1360
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "asset": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "sha": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1500,
+        "height": 850,
+        "depth": 600
+      },
+      "targetMm": {
+        "width": 1500,
+        "height": 850,
+        "depth": 600
+      },
+      "fittedMm": {
+        "width": 1500,
+        "height": 850,
+        "depth": 600
+      },
+      "sourceBoundsMm": {
+        "minX": -750,
+        "minY": 0,
+        "minZ": -300,
+        "maxX": 750,
+        "maxY": 850,
+        "maxZ": 300
+      },
+      "worldAabbM": {
+        "min": [
+          1.4000000000000004,
+          0,
+          -2.300000011920929
+        ],
+        "max": [
+          2.9000000000000004,
+          0.8500000238418579,
+          -1.699999988079071
+        ]
+      },
+      "worldAabbSizeM": [
+        1.5,
+        0.8500000238418579,
+        0.6000000238418579
+      ],
+      "position": [
+        2.1500000000000004,
+        0,
+        -2
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 5.9,
+        "y": 3.45,
+        "width": 1.5,
+        "depth": 0.6,
+        "height": 0.85,
+        "rotation": 0
+      },
+      "triangleCount": 1428
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-prep",
+      "asset": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "sha": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1800,
+        "height": 850,
+        "depth": 600
+      },
+      "targetMm": {
+        "width": 1800,
+        "height": 850,
+        "depth": 600
+      },
+      "fittedMm": {
+        "width": 1800,
+        "height": 850,
+        "depth": 600
+      },
+      "sourceBoundsMm": {
+        "minX": -900,
+        "minY": 0,
+        "minZ": -300,
+        "maxX": 900,
+        "maxY": 850,
+        "maxZ": 300
+      },
+      "worldAabbM": {
+        "min": [
+          -4.199999976158142,
+          0,
+          -3.350000011920929
+        ],
+        "max": [
+          -2.4000000238418577,
+          0.8499999839114025,
+          -2.7499999880790713
+        ]
+      },
+      "worldAabbSizeM": [
+        1.7999999523162842,
+        0.8499999839114025,
+        0.6000000238418579
+      ],
+      "position": [
+        -3.3,
+        0,
+        -3.0500000000000003
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 0.3,
+        "y": 2.4,
+        "width": 1.8,
+        "depth": 0.6,
+        "height": 0.85,
+        "rotation": 0
+      },
+      "triangleCount": 3420
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c0n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -2.0499999928474426,
+          0,
+          0.6299999856948855
+        ],
+        "max": [
+          -1.6600000071525574,
+          0.7699999809265137,
+          1.100000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.855,
+        0,
+        0.8650000000000002
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.45,
+        "y": 6.38,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c0s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -2.0499999928474426,
+          0,
+          1.8699999856948857
+        ],
+        "max": [
+          -1.6600000071525574,
+          0.7699999809265137,
+          2.340000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.855,
+        0,
+        2.1050000000000004
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 2.45,
+        "y": 7.62,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c1n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -1.5399999928474428,
+          0,
+          0.6299999856948855
+        ],
+        "max": [
+          -1.1500000071525576,
+          0.7699999809265137,
+          1.100000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.3450000000000002,
+        0,
+        0.8650000000000002
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.96,
+        "y": 6.38,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c1s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -1.5399999928474428,
+          0,
+          1.8699999856948857
+        ],
+        "max": [
+          -1.1500000071525576,
+          0.7699999809265137,
+          2.340000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.3450000000000002,
+        0,
+        2.1050000000000004
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 2.96,
+        "y": 7.62,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-t",
+      "asset": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "sha": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "targetMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "fittedMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "sourceBoundsMm": {
+        "minX": -550,
+        "minY": 0,
+        "minZ": -335,
+        "maxX": 550,
+        "maxY": 750,
+        "maxZ": 335
+      },
+      "worldAabbM": {
+        "min": [
+          -2.1500000119209286,
+          0,
+          1.14999999165535
+        ],
+        "max": [
+          -1.0499999880790707,
+          0.7500000093132257,
+          1.8200000083446506
+        ]
+      },
+      "worldAabbSizeM": [
+        1.100000023841858,
+        0.7500000093132257,
+        0.6700000166893005
+      ],
+      "position": [
+        -1.5999999999999996,
+        0,
+        1.4850000000000003
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.35,
+        "y": 6.9,
+        "width": 1.1,
+        "depth": 0.67,
+        "height": 0.75,
+        "rotation": 0
+      },
+      "triangleCount": 2444
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c0n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.150000007152558,
+          0,
+          -0.07000001430511474
+        ],
+        "max": [
+          2.5399999928474433,
+          0.7699999809265137,
+          0.4000000143051148
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.3450000000000006,
+        0,
+        0.16500000000000004
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 6.65,
+        "y": 5.68,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c0s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.150000007152558,
+          0,
+          1.1699999856948855
+        ],
+        "max": [
+          2.5399999928474433,
+          0.7699999809265137,
+          1.640000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.3450000000000006,
+        0,
+        1.4050000000000002
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 6.65,
+        "y": 6.92,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c1n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.660000007152558,
+          0,
+          -0.07000001430511474
+        ],
+        "max": [
+          3.049999992847443,
+          0.7699999809265137,
+          0.4000000143051148
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.8550000000000004,
+        0,
+        0.16500000000000004
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 7.16,
+        "y": 5.68,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c1s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.660000007152558,
+          0,
+          1.1699999856948855
+        ],
+        "max": [
+          3.049999992847443,
+          0.7699999809265137,
+          1.640000014305115
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.8550000000000004,
+        0,
+        1.4050000000000002
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 7.16,
+        "y": 6.92,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-t",
+      "asset": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "sha": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "targetMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "fittedMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "sourceBoundsMm": {
+        "minX": -550,
+        "minY": 0,
+        "minZ": -335,
+        "maxX": 550,
+        "maxY": 750,
+        "maxZ": 335
+      },
+      "worldAabbM": {
+        "min": [
+          2.0499999880790707,
+          0,
+          0.4499999916553498
+        ],
+        "max": [
+          3.1500000119209286,
+          0.7500000093132257,
+          1.1200000083446504
+        ]
+      },
+      "worldAabbSizeM": [
+        1.100000023841858,
+        0.7500000093132257,
+        0.6700000166893005
+      ],
+      "position": [
+        2.5999999999999996,
+        0,
+        0.7850000000000001
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 6.55,
+        "y": 6.2,
+        "width": 1.1,
+        "depth": 0.67,
+        "height": 0.75,
+        "rotation": 0
+      },
+      "triangleCount": 2444
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c0n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -2.0499999928474426,
+          0,
+          3.4299999856948844
+        ],
+        "max": [
+          -1.6600000071525574,
+          0.7699999809265137,
+          3.900000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.855,
+        0,
+        3.664999999999999
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.45,
+        "y": 9.18,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c0s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -2.0499999928474426,
+          0,
+          4.669999985694885
+        ],
+        "max": [
+          -1.6600000071525574,
+          0.7699999809265137,
+          5.140000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.855,
+        0,
+        4.904999999999999
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 2.45,
+        "y": 10.42,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c1n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -1.5399999928474428,
+          0,
+          3.4299999856948844
+        ],
+        "max": [
+          -1.1500000071525576,
+          0.7699999809265137,
+          3.900000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.3450000000000002,
+        0,
+        3.664999999999999
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.96,
+        "y": 9.18,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c1s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          -1.5399999928474428,
+          0,
+          4.669999985694885
+        ],
+        "max": [
+          -1.1500000071525576,
+          0.7699999809265137,
+          5.140000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        -1.3450000000000002,
+        0,
+        4.904999999999999
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 2.96,
+        "y": 10.42,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-t",
+      "asset": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "sha": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "targetMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "fittedMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "sourceBoundsMm": {
+        "minX": -550,
+        "minY": 0,
+        "minZ": -335,
+        "maxX": 550,
+        "maxY": 750,
+        "maxZ": 335
+      },
+      "worldAabbM": {
+        "min": [
+          -2.1500000119209286,
+          0,
+          3.94999999165535
+        ],
+        "max": [
+          -1.0499999880790707,
+          0.7500000093132257,
+          4.62000000834465
+        ]
+      },
+      "worldAabbSizeM": [
+        1.100000023841858,
+        0.7500000093132257,
+        0.6700000166893005
+      ],
+      "position": [
+        -1.5999999999999996,
+        0,
+        4.285
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 2.35,
+        "y": 9.7,
+        "width": 1.1,
+        "depth": 0.67,
+        "height": 0.75,
+        "rotation": 0
+      },
+      "triangleCount": 2444
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c0n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.150000007152558,
+          0,
+          2.529999985694884
+        ],
+        "max": [
+          2.5399999928474433,
+          0.7699999809265137,
+          3.0000000143051135
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.3450000000000006,
+        0,
+        2.764999999999999
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 6.65,
+        "y": 8.28,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c0s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.150000007152558,
+          0,
+          3.7699999856948843
+        ],
+        "max": [
+          2.5399999928474433,
+          0.7699999809265137,
+          4.240000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.3450000000000006,
+        0,
+        4.004999999999999
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 6.65,
+        "y": 9.52,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c1n",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.660000007152558,
+          0,
+          2.529999985694884
+        ],
+        "max": [
+          3.049999992847443,
+          0.7699999809265137,
+          3.0000000143051135
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.8550000000000004,
+        0,
+        2.764999999999999
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 7.16,
+        "y": 8.28,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 0
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c1s",
+      "asset": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "sha": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "targetMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "fittedMm": {
+        "width": 390,
+        "height": 770,
+        "depth": 470
+      },
+      "sourceBoundsMm": {
+        "minX": -195,
+        "minY": 0,
+        "minZ": -235,
+        "maxX": 195,
+        "maxY": 770,
+        "maxZ": 235
+      },
+      "worldAabbM": {
+        "min": [
+          2.660000007152558,
+          0,
+          3.7699999856948843
+        ],
+        "max": [
+          3.049999992847443,
+          0.7699999809265137,
+          4.240000014305114
+        ]
+      },
+      "worldAabbSizeM": [
+        0.38999998569488525,
+        0.7699999809265137,
+        0.4700000286102295
+      ],
+      "position": [
+        2.8550000000000004,
+        0,
+        4.004999999999999
+      ],
+      "rotationY": -3.141592653589793,
+      "authored": {
+        "x": 7.16,
+        "y": 9.52,
+        "width": 0.39,
+        "depth": 0.47,
+        "height": 0.77,
+        "rotation": 180
+      },
+      "triangleCount": 6472
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-t",
+      "asset": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "sha": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "targetMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "fittedMm": {
+        "width": 1100,
+        "height": 750,
+        "depth": 670
+      },
+      "sourceBoundsMm": {
+        "minX": -550,
+        "minY": 0,
+        "minZ": -335,
+        "maxX": 550,
+        "maxY": 750,
+        "maxZ": 335
+      },
+      "worldAabbM": {
+        "min": [
+          2.0499999880790707,
+          0,
+          3.0499999916553513
+        ],
+        "max": [
+          3.1500000119209286,
+          0.7500000093132257,
+          3.720000008344652
+        ]
+      },
+      "worldAabbSizeM": [
+        1.100000023841858,
+        0.7500000093132257,
+        0.6700000166893005
+      ],
+      "position": [
+        2.5999999999999996,
+        0,
+        3.3850000000000016
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 6.55,
+        "y": 8.8,
+        "width": 1.1,
+        "depth": 0.67,
+        "height": 0.75,
+        "rotation": 0
+      },
+      "triangleCount": 2444
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-sink",
+      "asset": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "sha": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 600
+      },
+      "targetMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 600
+      },
+      "fittedMm": {
+        "width": 1200,
+        "height": 800,
+        "depth": 600
+      },
+      "sourceBoundsMm": {
+        "minX": -600,
+        "minY": 0,
+        "minZ": -300,
+        "maxX": 600,
+        "maxY": 800,
+        "maxZ": 300
+      },
+      "worldAabbM": {
+        "min": [
+          -3.200000023841858,
+          0,
+          -5.500000011920929
+        ],
+        "max": [
+          -1.9999999761581422,
+          0.800000011920929,
+          -4.899999988079071
+        ]
+      },
+      "worldAabbSizeM": [
+        1.2000000476837158,
+        0.800000011920929,
+        0.6000000238418579
+      ],
+      "position": [
+        -2.6,
+        0,
+        -5.2
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 1.3,
+        "y": 0.25,
+        "width": 1.2,
+        "depth": 0.6,
+        "height": 0.8,
+        "rotation": 0
+      },
+      "triangleCount": 3376
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "asset": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+      "sha": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+      "levelId": "level_ground",
+      "sourceMm": {
+        "width": 600,
+        "height": 1250,
+        "depth": 450
+      },
+      "targetMm": {
+        "width": 600,
+        "height": 1250,
+        "depth": 450
+      },
+      "fittedMm": {
+        "width": 600,
+        "height": 1250,
+        "depth": 450
+      },
+      "sourceBoundsMm": {
+        "minX": -300,
+        "minY": 0,
+        "minZ": -225,
+        "maxX": 300,
+        "maxY": 1250,
+        "maxZ": 225
+      },
+      "worldAabbM": {
+        "min": [
+          -1.1000000119209292,
+          0,
+          -5.499999994039536
+        ],
+        "max": [
+          -0.4999999880790713,
+          1.25,
+          -5.050000005960465
+        ]
+      },
+      "worldAabbSizeM": [
+        0.6000000238418579,
+        1.25,
+        0.44999998807907104
+      ],
+      "position": [
+        -0.8000000000000003,
+        0,
+        -5.275
+      ],
+      "rotationY": 0,
+      "authored": {
+        "x": 3.4,
+        "y": 0.25,
+        "width": 0.6,
+        "depth": 0.45,
+        "height": 1.25,
+        "rotation": 0
+      },
+      "triangleCount": 1408
+    }
+  ],
+  "cgEvidence": {
+    "version": 1,
+    "ceilingPolicy": "include-registered",
+    "registeredCeilingIds": [],
+    "includedCeilingIds": [],
+    "removedPlanningRows": [
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+        "role": "kind-surface"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-order",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-pickup",
+        "role": "kind-surface"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-pickup",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-queue",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+        "role": "kind-surface"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+        "role": "kind-surface"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+        "role": "tint"
+      },
+      {
+        "zoneId": "zone-fictional-cafe-morning-light-entrance",
+        "role": "tint"
+      }
+    ]
+  }
+}
