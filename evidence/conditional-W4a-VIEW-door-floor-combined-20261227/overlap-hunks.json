@@ -1,0 +1,414 @@
+{
+  "src/App.tsx": [
+    {
+      "start": 3580,
+      "end": 3580,
+      "old": "",
+      "new": "              onRejectFloorProjectGesture={rejectFloorProjectGesture}\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2635,
+      "end": 2635,
+      "old": "",
+      "new": "    if(physicalFloorAssetInUse())throw new Error('個別床仕上げまたは復元履歴で使用中のため削除できません');\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2618,
+      "end": 2618,
+      "old": "",
+      "new": "    const physicalFloorAssetInUse=()=>[...floorLifecycleHistoryRef.current.past,presentRef.current,...floorLifecycleHistoryRef.current.future,...floorLifecycleSnapshotsRef.current.map(s=>s.document)].some(row=>physicalFloorReferencedAssetIds(row).includes(assetId));\r\n    if(physicalFloorAssetInUse())throw new Error('個別床仕上げまたは復元履歴で使用中のため削除できません');\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2140,
+      "end": 2141,
+      "old": "    if (currentZones.length > 0 && !await showConfirm({\r\n",
+      "new": "    const replacedHosts=new Set(current.walls.filter(wall=>wall.levelId===activeLevelId).map(wall=>wall.id));\r\n    const replacesAuthoredDoor=current.openings.some(opening=>replacedHosts.has(opening.hostWallId)&&hasExplicitDoorLeafAppearance(opening));\r\n    if ((currentZones.length > 0||replacesAuthoredDoor) && !await showConfirm({\r\n",
+      "lane": "door"
+    },
+    {
+      "start": 2060,
+      "end": 2060,
+      "old": "",
+      "new": "  const rejectFloorProjectGesture=useCallback((cancelled:boolean)=>{\r\n    const base=gestureBaseRef.current,current=presentRef.current;\r\n    if(!hasPhysicalFloor(current))return;\r\n    floorGestureDraftRef.current=stageFloorGeometryDraft(floorGestureDraftRef.current,base,current,floorLifecycleHistoryRef.current,undefined,cancelled);\r\n  },[]);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2050,
+      "end": 2050,
+      "old": "",
+      "new": "    }\r\n    if(floorScoped){\r\n      storeFloorDraft(inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok?project:undefined);\r\n      return;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2048,
+      "end": 2049,
+      "old": "      if (!synchronized.ok) return;\r\n",
+      "new": "      if (!synchronized.ok) { if(floorScoped)storeFloorDraft(); return; }\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2042,
+      "end": 2043,
+      "old": "    let project = { ...presentRef.current.project, ...patch };\r\n",
+      "new": "    const current=presentRef.current;\r\n    const base=gestureBaseRef.current;\r\n    let project = { ...current.project, ...patch };\r\n    const floorScoped=hasPhysicalFloor(current);\r\n    const storeFloorDraft=(candidate?:StoreProject)=>{\r\n      floorGestureDraftRef.current=stageFloorGeometryDraft(floorGestureDraftRef.current,base,current,floorLifecycleHistoryRef.current,candidate);\r\n    };\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 2038,
+      "end": 2039,
+      "old": "  }, [resolvedActiveLevelId, showAlert, showConfirm]);\r\n",
+      "new": "  }, [resolvedActiveLevelId, showAlert, showConfirm, commit]);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1908,
+      "end": 1908,
+      "old": "",
+      "new": "    const floorDraft=floorGestureDraftRef.current;\r\n    floorGestureDraftRef.current=null;\r\n    if(floorDraft){\r\n      // Authored-floor shell gestures are deferred drafts, never transient history.\r\n      // A rejected/cancelled final sample therefore leaves the exact pointer-down state intact.\r\n      const decision=finishFloorGeometryDraft(floorDraft,base,presentRef.current,floorLifecycleHistoryRef.current,interactionModeRef.current==='editing');\r\n      if(decision.status==='cancelled'||decision.status==='stale'||!base)return;\r\n      if(decision.status==='rejected'){\r\n        await showAlert({title:'外形変更を取り消しました',message:'個別床仕上げを保持できない外形です。',impact:'操作前の外形と床範囲を保持しています。',recovery:'床範囲が外形内に残る形状で再操作してください。',tone:'warning'});\r\n        return;\r\n      }\r\n      if(decision.status!=='ready')return;\r\n      const outside=new Set(findZonesOutsideShell2D(shellPolygon(base.project),base.zones));\r\n      if(findZonesOutsideShell2D(shellPolygon(decision.project),base.zones).some(id=>!outside.has(id)))return;\r\n      await commit({project:decision.project});\r\n      return;\r\n    }\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1902,
+      "end": 1902,
+      "old": "",
+      "new": "    floorGestureDraftRef.current=null;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1780,
+      "end": 1781,
+      "old": "    commit({ levels: [...current.levels, level] });\r\n",
+      "new": "    if(hasPhysicalFloor(current)){\r\n      if(!await commit({ levels: [...current.levels, level] }))return;\r\n    }else commit({ levels: [...current.levels, level] });\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1768,
+      "end": 1769,
+      "old": "  const addLevel = useCallback(() => {\r\n",
+      "new": "  const addLevel = useCallback(async () => {\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1698,
+      "end": 1703,
+      "old": "      const activeHosts = new Set(presentRef.current.walls.filter((wall) => wall.levelId === resolvedActiveLevelId).map((wall) => wall.id));\r\n      commit(\r\n        { openings: presentRef.current.openings.map((opening) => (opening.id === id && activeHosts.has(opening.hostWallId) ? { ...opening, ...patch } : opening)) },\r\n        `opening:${id}:${Object.keys(patch).join(',')}`,\r\n      );\r\n",
+      "new": "      const current=presentRef.current;\r\n      const activeHosts = new Set(current.walls.filter((wall) => wall.levelId === resolvedActiveLevelId).map((wall) => wall.id));\r\n      const prepared=prepareOpeningAppearanceCommitV1(current.openings,activeHosts,id,patch);\r\n      if(!prepared.ok)return;\r\n      commit({openings:prepared.openings},`opening:${id}:${Object.keys(patch).join(',')}`);\r\n",
+      "lane": "door"
+    },
+    {
+      "start": 1362,
+      "end": 1362,
+      "old": "",
+      "new": "    }\r\n    if(floorScoped){\r\n      if(!appMountedRef.current||floorLifecyclePendingRef.current||floorLifecycleHistoryRef.current!==expectedFloorHistory||presentRef.current!==current||!inspectPhysicalFloorLifecycleTransition(current,merged).ok)return false;\r\n      const requestId=++floorLifecycleSequenceRef.current;\r\n      return new Promise<boolean>(resolve=>{\r\n        floorLifecyclePendingRef.current={requestId,resolve};\r\n        dispatch({type:'commitFloorLifecycle',expectedHistory:expectedFloorHistory,requestId,next:merged,key});\r\n      });\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1310,
+      "end": 1310,
+      "old": "",
+      "new": "    const floorScoped=hasPhysicalFloor(current)||hasPhysicalFloor(merged);\r\n    if(floorScoped&&!inspectPhysicalFloorLifecycleTransition(current,merged).ok){\r\n      await showAlert({title:'個別床仕上げを保持できません',message:'登録済み床範囲・材質または対応する階の条件と一致しない変更です。',impact:'図面と床仕上げは変更されません。',recovery:'個別床仕上げを保持できる条件で再操作してください。',tone:'warning'});\r\n      return false;\r\n    }\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1309,
+      "end": 1309,
+      "old": "",
+      "new": "    const expectedFloorHistory=floorLifecycleHistoryRef.current;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1129,
+      "end": 1129,
+      "old": "",
+      "new": "      const floorPending=floorLifecyclePendingRef.current;\r\n      floorLifecyclePendingRef.current=null;\r\n      floorPending?.resolve(false);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1125,
+      "end": 1125,
+      "old": "",
+      "new": "  useEffect(()=>{\r\n    const pending=floorLifecyclePendingRef.current,receipt=history.floorLifecycleReceipt;\r\n    if(!pending||receipt?.requestId!==pending.requestId)return;\r\n    floorLifecyclePendingRef.current=null;\r\n    pending.resolve(receipt.ok);\r\n  },[history.floorLifecycleReceipt]);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 1052,
+      "end": 1052,
+      "old": "",
+      "new": "      floorGestureDraftRef.current=null;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 914,
+      "end": 914,
+      "old": "",
+      "new": "  const floorLifecycleHistoryRef=useRef(history);\r\n  floorLifecycleHistoryRef.current=history;\r\n  const floorLifecycleSnapshotsRef=useRef(snapshots);\r\n  floorLifecycleSnapshotsRef.current=snapshots;\r\n  const floorLifecycleSequenceRef=useRef(0);\r\n  const floorLifecyclePendingRef=useRef<{requestId:number;resolve:(ok:boolean)=>void}|null>(null);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 903,
+      "end": 903,
+      "old": "",
+      "new": "  const floorGestureDraftRef = useRef<FloorGeometryDraft<HistoryState,AppHistory>|null>(null);\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 409,
+      "end": 409,
+      "old": "",
+      "new": "      if (!validatePhysicalFloorLifecycleState(action.next).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 400,
+      "end": 400,
+      "old": "",
+      "new": "      if (!validatePhysicalFloorLifecycleState(action.next).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 378,
+      "end": 378,
+      "old": "",
+      "new": "      if ([...state.past,state.present,...state.future].some(row=>physicalFloorReferencedAssetIds(row).includes(action.assetId))) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 369,
+      "end": 369,
+      "old": "",
+      "new": "      if (!validatePhysicalFloorLifecycleState(next).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 358,
+      "end": 358,
+      "old": "",
+      "new": "      if (!validatePhysicalFloorLifecycleState(previous).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 346,
+      "end": 346,
+      "old": "",
+      "new": "      if (!inspectPhysicalFloorLifecycleTransition(action.base,next).ok || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 342,
+      "end": 343,
+      "old": "      return next === state.present ? state : { ...state, present: next };\r\n",
+      "new": "      return next === state.present || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok ? state : { ...state, present: next };\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 327,
+      "end": 328,
+      "old": "      if (next === state.present) return state;\r\n",
+      "new": "      if (next === state.present || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok) return state;\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 323,
+      "end": 324,
+      "old": "function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'|'commitTenantHeightLimit'|'commitTenantFixedReference'}>):AppHistory{\r\n",
+      "new": "function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitFloorLifecycle'|'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'|'commitTenantHeightLimit'|'commitTenantFixedReference'}>):AppHistory{\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 305,
+      "end": 306,
+      "old": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\r\n",
+      "new": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\r\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 271,
+      "end": 272,
+      "old": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\r\n",
+      "new": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\r\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 252,
+      "end": 253,
+      "old": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\r\n",
+      "new": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\r\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 233,
+      "end": 234,
+      "old": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\r\n",
+      "new": "    if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\r\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 224,
+      "end": 224,
+      "old": "",
+      "new": "  if(action.type==='commitFloorLifecycle'){\r\n    const receipt=(ok:boolean)=>({requestId:action.requestId,ok});\r\n    if(state!==action.expectedHistory)return {...state,floorLifecycleReceipt:receipt(false)};\r\n    const next=historyReducerUnchecked(state,{type:'commit',next:action.next,key:action.key});\r\n    return {...next,floorLifecycleReceipt:receipt(next!==state)};\r\n  }\r\n  const next=historyReducerUnchecked(state,action);\r\n  return state.floorLifecycleReceipt&&next!==state&&next.floorLifecycleReceipt!==state.floorLifecycleReceipt\r\n    ?{...next,floorLifecycleReceipt:state.floorLifecycleReceipt}:next;\r\n}\r\n\r\nfunction historyReducerUnchecked(state: AppHistory, action: Exclude<HistoryAction,{type:'commitFloorLifecycle'}>): AppHistory {\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 192,
+      "end": 192,
+      "old": "",
+      "new": "  | { type:'commitFloorLifecycle'; expectedHistory:AppHistory; requestId:number; next:HistoryState; key?:string }\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 188,
+      "end": 188,
+      "old": "",
+      "new": "  floorLifecycleReceipt?: {requestId:number;ok:boolean};\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 93,
+      "end": 93,
+      "old": "",
+      "new": "import { hasPhysicalFloor, inspectPhysicalFloorLifecycleTransition, validatePhysicalFloorLifecycleState, physicalFloorReferencedAssetIds, stageFloorGeometryDraft, finishFloorGeometryDraft, type FloorGeometryDraft } from './lib/physicalFloorLifecycle';\r\n",
+      "lane": "floor"
+    },
+    {
+      "start": 47,
+      "end": 47,
+      "old": "",
+      "new": "import {hasExplicitDoorLeafAppearance,prepareOpeningAppearanceCommitV1} from './lib/doorLeafAppearanceV1';\r\n",
+      "lane": "door"
+    }
+  ],
+  "src/lib/storage.ts": [
+    {
+      "start": 754,
+      "end": 754,
+      "old": "",
+      "new": "    ...(appearance.appearance?{leafAppearance:appearance.appearance}:{}),\n",
+      "lane": "door"
+    },
+    {
+      "start": 737,
+      "end": 737,
+      "old": "",
+      "new": "  const appearance=inspectDoorLeafAppearanceV1(v);if(!appearance.ok)return null;\n",
+      "lane": "door"
+    },
+    {
+      "start": 525,
+      "end": 526,
+      "old": "  if ((v.tenantContext !== undefined || v.tenantFrontageLayouts !== undefined || v.ventilationMountReferencesV1 !== undefined || Object.hasOwn(v,'tenantServiceReferenceLinksV1') || Object.hasOwn(v,'tenantAirReturnHandoffReferencesV1')) && !allowPlanningReference) return null;\n",
+      "new": "  if ((v.tenantContext !== undefined || v.tenantFrontageLayouts !== undefined || v.ventilationMountReferencesV1 !== undefined || Object.hasOwn(v,'tenantServiceReferenceLinksV1') || Object.hasOwn(v,'tenantAirReturnHandoffReferencesV1') || Object.hasOwn(v,'floorFinishRegionsV1')) && !allowPlanningReference) return null;\n",
+      "lane": "floor"
+    },
+    {
+      "start": 307,
+      "end": 307,
+      "old": "",
+      "new": "  const physicalFloors = inspectFloorFinishRegionsV1((body.project as Record<string,unknown>).floorFinishRegionsV1, { project, levels, materials, verticalConnections, obstacles });\n  if (!physicalFloors.ok) return null;\n  if (physicalFloors.assignment !== undefined) project = { ...project, floorFinishRegionsV1: physicalFloors.assignment };\n",
+      "lane": "floor"
+    },
+    {
+      "start": 299,
+      "end": 300,
+      "old": "  const openings: Opening[] = Array.isArray(body.openings) ? (body.openings as unknown[]).map((item) => sanitizeOpening(item, wallIds)).filter(isPresent) : [];\n",
+      "new": "  const rawOpenings:unknown[]=Array.isArray(body.openings)?body.openings:[];\n  // Explicit leaf appearance is native-v4 only. Do not silently normalize\n  // a wrong kind, missing leaf, unknown schema or unhosted appearance away.\n  for(const item of rawOpenings){\n    if(!hasExplicitDoorLeafAppearance(item))continue;\n    const checked=inspectDoorLeafAppearanceV1(item),host=(item as Record<string,unknown>).hostWallId;\n    if(marker.version!==4||!checked.ok||typeof host!=='string'||!wallIds.has(host))return null;\n  }\n  const openings: Opening[] = rawOpenings.map((item) => sanitizeOpening(item, wallIds)).filter(isPresent);\n",
+      "lane": "door"
+    },
+    {
+      "start": 277,
+      "end": 278,
+      "old": "  const project: StoreProject = { ...sanitizedProject, ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), ...serviceReferences.metadata, footprint: normalizedFootprint.model };\n",
+      "new": "  let project: StoreProject = { ...sanitizedProject, ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), ...serviceReferences.metadata, footprint: normalizedFootprint.model };\n",
+      "lane": "floor"
+    },
+    {
+      "start": 136,
+      "end": 137,
+      "old": "    materials: extras?.materials ?? DEFAULT_MATERIALS.map((item) => ({ ...item })),\n",
+      "new": "    materials: materialRows,\n",
+      "lane": "floor"
+    },
+    {
+      "start": 131,
+      "end": 132,
+      "old": "    openings: extras?.openings ?? [],\n",
+      "new": "    openings: authoredOpenings.openings,\n",
+      "lane": "door"
+    },
+    {
+      "start": 117,
+      "end": 117,
+      "old": "",
+      "new": "  const materialRows = extras?.materials ?? DEFAULT_MATERIALS.map((item) => ({ ...item }));\n  const physicalFloors = inspectFloorFinishRegionsV1(rawFloorFinishRegions, { project: normalizedProject, levels, materials: materialRows, verticalConnections, obstacles });\n  if (!physicalFloors.ok) throw new Error('Invalid physical floor finish regions: ' + physicalFloors.issue);\n  if (physicalFloors.assignment !== undefined) normalizedProject = { ...normalizedProject, floorFinishRegionsV1: physicalFloors.assignment };\n",
+      "lane": "floor"
+    },
+    {
+      "start": 115,
+      "end": 116,
+      "old": "  const normalizedProject = normalizeProjectPolygon({ ...projectWithFacade, footprint: footprint.model });\n",
+      "new": "  let normalizedProject = normalizeProjectPolygon({ ...projectWithFacade, footprint: footprint.model });\n",
+      "lane": "floor"
+    },
+    {
+      "start": 104,
+      "end": 105,
+      "old": "  const { tenantContext: rawTenantContext, tenantFrontageLayouts: rawTenantFrontageLayouts, ventilationMountReferencesV1: rawVentilationMountReferences, tenantServiceReferenceLinksV1: _rawTenantServiceLinks, tenantAirReturnHandoffReferencesV1: _rawTenantAirReturns, planningReference: rawPlanningReference, ...baseProject } = project;\n",
+      "new": "  const { floorFinishRegionsV1: rawFloorFinishRegions, tenantContext: rawTenantContext, tenantFrontageLayouts: rawTenantFrontageLayouts, ventilationMountReferencesV1: rawVentilationMountReferences, tenantServiceReferenceLinksV1: _rawTenantServiceLinks, tenantAirReturnHandoffReferencesV1: _rawTenantAirReturns, planningReference: rawPlanningReference, ...baseProject } = project;\n",
+      "lane": "floor"
+    },
+    {
+      "start": 102,
+      "end": 102,
+      "old": "",
+      "new": "  const authoredOpenings=prepareDoorLeafAppearanceOpeningsV1(extras?.openings??[],extras?.walls??[]);\n  if(!authoredOpenings.ok)throw new Error('Invalid authored door leaf appearance: '+authoredOpenings.issue+' ('+authoredOpenings.openingId+')');\n",
+      "lane": "door"
+    },
+    {
+      "start": 50,
+      "end": 50,
+      "old": "",
+      "new": "import {hasExplicitDoorLeafAppearance,inspectDoorLeafAppearanceV1,prepareDoorLeafAppearanceOpeningsV1} from './doorLeafAppearanceV1';\n",
+      "lane": "door"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "old": "",
+      "new": "import { inspectFloorFinishRegionsV1 } from './floorFinishRegionsV1';\n",
+      "lane": "floor"
+    }
+  ],
+  "src/types.ts": [
+    {
+      "start": 733,
+      "end": 733,
+      "old": "",
+      "new": "  /** Optional explicit physical floor finish master; global floorFinish remains the fallback. */\n  floorFinishRegionsV1?: FloorFinishRegionsV1;\n",
+      "lane": "floor"
+    },
+    {
+      "start": 716,
+      "end": 716,
+      "old": "",
+      "new": "/** Explicit physical finish assignment. Independent of semantic planning zones. */\nexport interface FloorFinishPointMmV1 { xMm:number; yMm:number }\nexport interface FloorFinishRegionV1 {\n  id:string;\n  levelId:string;\n  footprintRegionId:string;\n  /** Absolute polygon in mm; V1 admits four rectangular corners on 0.1 mm grid. */\n  polygonMm:FloorFinishPointMmV1[];\n  material:{kind:'procedural';preset:FloorFinish}|{kind:'registered-floor';materialId:string};\n  /** Frozen provenance only. Changing/deleting a zone never moves the physical assignment. */\n  origin:{kind:'manual'}|{kind:'zone-copy';zoneId:string;snapshotPolygonMm:FloorFinishPointMmV1[]};\n}\nexport interface FloorFinishRegionsV1 {\n  schemaVersion:1;\n  coordinateUnit:'mm';\n  regions:FloorFinishRegionV1[];\n}\n\n",
+      "lane": "floor"
+    },
+    {
+      "start": 245,
+      "end": 245,
+      "old": "",
+      "new": "  /** Optional v4 door appearance intent. Rendering is a separate contract. */\n  leafAppearance?: DoorLeafAppearanceV1;\n",
+      "lane": "door"
+    },
+    {
+      "start": 228,
+      "end": 228,
+      "old": "",
+      "new": "/** Explicit authored visual reference for an existing door leaf only.\n * Absence is legacy/unspecified, not an assertion of opaque material.\n * No physical pane, optical, door-motion, fire or installation certification. */\nexport interface DoorLeafAppearanceV1 {\n  schemaVersion: 1;\n  kind: 'opaque' | 'glazed-frame';\n  basis: 'authored-design-reference';\n}\n\n",
+      "lane": "door"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  [
+    "import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';",
+    "import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';\nimport { partitionPhysicalFloorV1 } from '../lib/physicalFloorPartitionV1';\nimport { assertPhysicalFloorPilotMaterialsV1, assertPhysicalFloorPartitionSceneV1, createPartitionedShellFloorV1, type ReadyPhysicalFloorPartitionV1 } from '../lib/physicalFloorSceneV1';"
+  ],
+  [
+    "      floorFinish: project.floorFinish,\n      facade: project.facade,",
+    "      floorFinish: project.floorFinish,\n      floorFinishRegionsV1: project.floorFinishRegionsV1,\n      facade: project.facade,"
+  ],
+  [
+    "  floorPenetrations: readonly VerticalFloorPenetration3D[];\n  levelModels: Map<string, THREE.Group>;",
+    "  floorPenetrations: readonly VerticalFloorPenetration3D[];\n  physicalFloorPartition?: ReadyPhysicalFloorPartitionV1;\n  levelModels: Map<string, THREE.Group>;"
+  ],
+  [
+    "    id: 'stack:plan-vertical-circulation',\n    run: () => {\n      input.modelRoot.position.y = 0;",
+    "    id: 'stack:plan-vertical-circulation',\n    run: () => {\n      const physicalFloor=partitionPhysicalFloorV1(input);\n      if(physicalFloor.status==='hold')throw new Error('個別床仕上げ: '+physicalFloor.issue);\n      if(physicalFloor.status==='ready')assertPhysicalFloorPilotMaterialsV1(physicalFloor);\n      input.modelRoot.position.y = 0;"
+  ],
+  [
+    "        floorPenetrations: deriveVerticalFloorPenetrations3D(renderableVerticalDesigns),\n        levelModels: new Map<string, THREE.Group>(),",
+    "        floorPenetrations: deriveVerticalFloorPenetrations3D(renderableVerticalDesigns),\n        ...(physicalFloor.status==='ready'?{physicalFloorPartition:physicalFloor}:{}),\n        levelModels: new Map<string, THREE.Group>(),"
+  ],
+  [
+    "      floorPenetrations: buildState.floorPenetrations.filter((penetration) => penetration.levelId === level.id),\n      facadeStoreyRole:",
+    "      floorPenetrations: buildState.floorPenetrations.filter((penetration) => penetration.levelId === level.id),\n      physicalFloorPartition: buildState.physicalFloorPartition,\n      facadeStoreyRole:"
+  ],
+  [
+    "  floorPenetrations: readonly VerticalFloorPenetration3D[];\n  facadeStoreyRole: FacadeStoreyRole;",
+    "  floorPenetrations: readonly VerticalFloorPenetration3D[];\n  physicalFloorPartition?: ReadyPhysicalFloorPartitionV1;\n  facadeStoreyRole: FacadeStoreyRole;"
+  ],
+  [
+    "    renderingPolicy,\n    floorPenetrations,\n  } = input;\n  let plan: StoreModelBuildPlan",
+    "    renderingPolicy,\n    floorPenetrations,\n    physicalFloorPartition,\n  } = input;\n  let plan: StoreModelBuildPlan"
+  ],
+  [
+    "      if (current.invalidAuthoritativeFootprint) {\n        const rejectedShell = new THREE.Group();",
+    "      if (current.invalidAuthoritativeFootprint) {\n        if(physicalFloorPartition)throw new Error('個別床仕上げ: 元床外形が無効です');\n        const rejectedShell = new THREE.Group();"
+  ],
+  [
+    "      } else {\n        modelRoot.add(createShellFloor3D(\n          project,\n          current.footprintSet,\n          current.resolvedLegacyShell,\n          current.floorThickness,\n          floorShellMaterial!,\n          current.allowShellShadows,\n          current.floorElevation,\n          floorPenetrations,\n        ));\n      }\n    },\n  };\n  yield {\n    id: `level:${levelId}:exterior-shell`,",
+    "      } else {\n        const shell=createShellFloor3D(\n          project,\n          current.footprintSet,\n          current.resolvedLegacyShell,\n          current.floorThickness,\n          floorShellMaterial!,\n          current.allowShellShadows,\n          current.floorElevation,\n          floorPenetrations,\n        );\n        if(!physicalFloorPartition){modelRoot.add(shell);return;}\n        try{\n          if(!(shell instanceof THREE.Mesh)||floorPenetrations.length||physicalFloorPartition.levelId!==levelId)throw new Error('個別床仕上げ: 元床スラブが未対応です');\n          const physical=createPartitionedShellFloorV1(shell,physicalFloorPartition,project,()=>createViewportFloorMaterial(\n            {...project,floorFinish:'dark-tile'},maxAnisotropy,floorMaterialFactory,renderingPolicy,\n          ));\n          modelRoot.add(physical);\n          // New body owns a clone; global material is still shared with the replacement top.\n          shell.geometry.dispose();\n        }catch(error){disposeObject(shell);throw error;}\n      }\n    },\n  };\n  yield {\n    id: `level:${levelId}:exterior-shell`,"
+  ],
+  [
+    "  const helpers = new THREE.Group();\n  buildStackedStoreModel(\n    root,\n    helpers,\n    options.project,",
+    "  const helpers = new THREE.Group();\n  try {\n  buildStackedStoreModel(\n    root,\n    helpers,\n    options.project,"
+  ],
+  [
+    "    options.verticalConnections ?? [],\n  );\n  disposeObject(helpers);\n  let cgEvidence: DetailedExportScene['cgEvidence'];",
+    "    options.verticalConnections ?? [],\n  );\n  if(options.project.floorFinishRegionsV1!==undefined){\n    const partition=partitionPhysicalFloorV1({...options,verticalConnections:options.verticalConnections??[]});\n    if(partition.status!=='ready')throw new Error('個別床仕上げ: 書き出し原本が一致しません');\n    assertPhysicalFloorPartitionSceneV1(root,partition,options.project);\n  }\n  }catch(error){\n    if(options.project.floorFinishRegionsV1!==undefined){disposeObject(helpers);disposeObject(root);root.clear();}\n    throw error;\n  }\n  disposeObject(helpers);\n  let cgEvidence: DetailedExportScene['cgEvidence'];"
+  ]
+]

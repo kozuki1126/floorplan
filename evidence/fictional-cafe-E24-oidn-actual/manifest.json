@@ -1,0 +1,95 @@
+{
+  "status": "GUIDED_OIDN_HOLD_INVALID_TRUE_ALBEDO; BEAUTY_ONLY_OIDN_HOLD_EDGE_GATE",
+  "guided": {
+    "captured_historical_rgb_max": 0,
+    "albedo_max": 1.541426,
+    "albedo_out_of_range_rgb_components": 371396,
+    "filter_invoked": false
+  },
+  "beauty_only": {
+    "previous_historical_roundtrip_max_dn": 2,
+    "current_A0_A1_rgb_max": 0,
+    "checkout_edge_retention": 0.729432,
+    "required_edge_retention": 0.8,
+    "B_library": "libfile_fde3_f-1d68d7b95e808191b48b74fc628ca711_82339af13d2c81919adf618810d35f9d"
+  },
+  "files": {
+    "E24-oidn-actual/CAPTURE/frame-000001.png": {
+      "bytes": 1101328,
+      "sha256": "5d933984925c3348f519f10cbb4890260cb990371d609d1046e08f0385665db3"
+    },
+    "E24-oidn-actual/CAPTURE/guide/albedo-0001.exr": {
+      "bytes": 4984020,
+      "sha256": "ef855bc3f91aa32914537cab7ff9226ab9133489bc4e431ec89ec02d0364587f"
+    },
+    "E24-oidn-actual/CAPTURE/guide/beauty-0001.exr": {
+      "bytes": 6053721,
+      "sha256": "4b6ba9b6cc3a4728ae8b26858665e3ad4d478248ee88a00fbe4d6139f9bfc968"
+    },
+    "E24-oidn-actual/CAPTURE/guide/normal-0001.exr": {
+      "bytes": 4054355,
+      "sha256": "87e564e9302b292a9338dd39d7205495b6244722f2c2f6ca5b4fc1d5ad2a0292"
+    },
+    "E24-oidn-actual/CAPTURE/guide-preflight.json": {
+      "bytes": 764,
+      "sha256": "2e524e42bd5eeabd8c3466ec0879bd7b187f57da92063d0cc5e53ac463bb2689"
+    },
+    "E24-oidn-actual/CAPTURE/guide-receipt.json": {
+      "bytes": 4582,
+      "sha256": "35da3b7d886f48a1efb46df2dd5b7e96d76db9365824f990e43789f4a473da1e"
+    },
+    "E24-oidn-actual/CAPTURE/walkthrough-receipt.json": {
+      "bytes": 86048,
+      "sha256": "868d8be05b790f1239b9014bf6611833086cd527c49b6413494530cb963eeb8e"
+    },
+    "E24-oidn-actual/ROUNDTRIP/A0-PFM.png": {
+      "bytes": 1100552,
+      "sha256": "c6b83acf5ea5a23e4655ddc48b84e5abc43aade12f27e177ebda22d8f4233899"
+    },
+    "E24-oidn-actual/ROUNDTRIP/A0-direct-exr.png": {
+      "bytes": 1100773,
+      "sha256": "96a88e28030d1ec3daeaee07bf918b97e6bfbbfd910240fc4369c24e7ebf2a5f"
+    },
+    "E24-oidn-actual/ROUNDTRIP/beauty.pfm": {
+      "bytes": 6220816,
+      "sha256": "45c71bc64591339c51582fab856d17fd12102ae1605b8c5fe277261ef36bf94c"
+    },
+    "E24-oidn-beauty-only-actual/B-beauty-only.pfm": {
+      "bytes": 6220816,
+      "sha256": "efb06963e64b8b2783d838be5747994c13f74db8a902b4cc97159754b7d097ce"
+    },
+    "E24-oidn-beauty-only-actual/DISPLAY/A1-raw-replay.png": {
+      "bytes": 1100552,
+      "sha256": "c6b83acf5ea5a23e4655ddc48b84e5abc43aade12f27e177ebda22d8f4233899"
+    },
+    "E24-oidn-beauty-only-actual/DISPLAY/B-beauty-only.png": {
+      "bytes": 400070,
+      "sha256": "056aeda9157c2f9f7fff59c3361857ab0839d8bdbcbfc47b2f55c014bb013a50"
+    },
+    "E24-oidn-beauty-only-actual/DISPLAY/beauty-display-receipt.json": {
+      "bytes": 1393,
+      "sha256": "651b15767e3e7be81177e9c53871a0617c7ba862eee2e3252b509ff55b8a98c3"
+    },
+    "E24-oidn-beauty-only-actual/oidn-actual.log": {
+      "bytes": 632,
+      "sha256": "b4d5cd60fd2fbf208cf9ab0d6559df1353d3ccbae8dc76c49f5cd1c97495740d"
+    },
+    "E24-oidn-beauty-only-display.log": {
+      "bytes": 85,
+      "sha256": "ed7d55cf67fb841239668018f0e2c9f894e6c6a7b8d691953cc32b21324e98be"
+    },
+    "E24-oidn-beauty-only-prereg.log": {
+      "bytes": 6953,
+      "sha256": "245aaff040376b56e8577d6939a8624be82ad9fedacd71ba2577e1aa6fde8221"
+    },
+    "E24-oidn-capture.log": {
+      "bytes": 268489,
+      "sha256": "16bbff057f779a183390d23ec6df9d54a4f2ca5dbc961dcbf86d4b97ddb9a614"
+    },
+    "E24-oidn-roundtrip.log": {
+      "bytes": 833,
+      "sha256": "ac8a0c7fbeefa0ab2c2c806774222c48600f837db3dc7d1bac185b3417fb7460"
+    }
+  },
+  "raw_status": "local raw file list only; no remote raw binary archive in this manifest"
+}

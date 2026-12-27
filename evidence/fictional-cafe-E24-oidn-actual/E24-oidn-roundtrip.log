@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/E24-oidn-actual-driver/E_guide_roundtrip.py", line 62, in <module>
+    im,q,info=read_image(f,kind);pfm=out/(kind+".pfm");write_pfm(pfm,q)
+              ~~~~~~~~~~^^^^^^^^
+  File "/tmp/E24-oidn-actual-driver/E_guide_roundtrip.py", line 37, in read_image
+    elif kind=="albedo":req(float(q.min())>=0 and float(q.max())<=1 and float(q.std())>.01,"albedo range/nonempty")
+                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/E24-oidn-actual-driver/E_guide_roundtrip.py", line 10, in req
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: albedo range/nonempty
+
+Error: script failed, file: '/tmp/E24-oidn-actual-driver/E_guide_roundtrip.py', exiting.
+Blender 4.3.2
+
+Blender quit

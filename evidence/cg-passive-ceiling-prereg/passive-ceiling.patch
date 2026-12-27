@@ -1,0 +1,209 @@
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -840,7 +840,7 @@
+ export type ViewMode = 'plan' | 'split' | 'three';
+ 
+ /** Explicit opt-in CG artifact policy; never saved in the project or applied to ordinary GLB. */
+-export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway' }>;
++export type CgGlbExportOptions = Readonly<{ ceilingPolicy: 'include-registered' | 'omit-cutaway'; ceilingSurfacePolicy?: 'passive-registered-white' }>;
+ 
+ export interface SceneExportHandle {
+   exportGlb: (cgOptions?: CgGlbExportOptions) => Promise<Blob>;
+--- a/src/lib/cgGlbExportContract.ts
++++ b/src/lib/cgGlbExportContract.ts
+@@ -4,6 +4,7 @@
+ /** Explicit CG-only artifact settings; all physical source layers, not a viewport cutaway. */
+ export function cgGlbArtifactSettings(source: ViewSettings, options: CgGlbExportOptions): ViewSettings {
+   if (!options || (options.ceilingPolicy !== 'include-registered' && options.ceilingPolicy !== 'omit-cutaway')) throw new Error('CG用GLBの天井方針を確認してください');
++  if (options.ceilingSurfacePolicy !== undefined && (options.ceilingSurfacePolicy !== 'passive-registered-white' || options.ceilingPolicy !== 'include-registered')) throw new Error('CG用GLBの標準白天井・補助発光除去は登録天井を含む場合のみ使用できます');
+   return {
+     ...source,
+     template: 'work',
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -43,6 +43,7 @@
+ import { snapFixturePosition, snapRectPosition } from '../lib/magnetSnap';
+ import { getAssetBlob } from '../lib/assetStore';
+ import { assertCgGlbSource, cgGlbArtifactSettings } from '../lib/cgGlbExportContract';
++import { markRegisteredWhiteCeilingFill, suppressRegisteredWhiteCeilingFill, type PassiveCeilingEvidence } from '../lib/cgPassiveCeiling';
+ import { builtinAssetForPreset, builtinManifestForPreset } from '../lib/builtinAssets';
+ import { authenticateVerifiedNativeAsset, type VerifiedNativeAsset } from '../lib/verifiedImportRegistry';
+ import { auditThreeShaderLease } from '../lib/threeShaderLeaseAdapter';
+@@ -11012,6 +11013,7 @@
+     mesh.name = `Ceiling_${safeObjectName(ceiling.name)}`;
+     mesh.userData = { selectableType: 'ceiling', selectableId: ceiling.id };
+     markCeilingCutaway(mesh);
++    markRegisteredWhiteCeilingFill(mesh,ceiling,definition);
+     material.dispose();
+     modelRoot.add(mesh);
+     },
+@@ -22020,7 +22022,7 @@
+   importedCount: number;
+   failedImports: number;
+   cancelled: boolean;
+-  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>};
++  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>;passiveCeiling?:PassiveCeilingEvidence};
+   dispose: () => void;
+ }
+ 
+@@ -22063,7 +22065,8 @@
+       // owns independent decoding, do not publish a false authored image material.
+       if(collectAuthoredMaterialTargets(root,options.materials).length)throw new Error('CG用GLBは画像指定の建材に未対応です。通常GLBを使用してください');
+       const registeredCeilingIds=options.ceilings.map(c=>c.id);
+-      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows};
++      const passiveCeiling=cgOptions.ceilingSurfacePolicy==='passive-registered-white'?suppressRegisteredWhiteCeilingFill(root,options.ceilings,options.materials):undefined;
++      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows,...(passiveCeiling?{passiveCeiling}:{})};
+     }catch(error){disposeObject(root);root.clear();throw error;}
+   }
+   if (options.sourceRoot) {
+--- a/src/components/ExportPanel.tsx
++++ b/src/components/ExportPanel.tsx
+@@ -185,12 +185,14 @@
+ export function CgGlbExportControl({ceilingCount,busy,request,save,run}:{ceilingCount:number;busy:string|null;request:(options:CgGlbExportOptions)=>Promise<Blob>;save:(blob:Blob,options:CgGlbExportOptions)=>void;run:(label:string,task:()=>Promise<void>)=>()=>void}){
+   const [ceilingPolicy,setCeilingPolicy]=useState<CgGlbExportOptions['ceilingPolicy']>('include-registered');
+   const label='CG用GLB（計画色なし）';
+-  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label}>
++  const passiveLabel='CG用GLB（標準白天井・補助発光なし）';
++  return <details className="panel-disclosure" data-role="cg-glb-disclosure" aria-busy={busy===label||busy===passiveLabel}>
+     <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>{label}</span><span className="disclosure-summary-value">全階・別出力</span></summary>
+     <div className="panel-disclosure-content">
+       <label className="field"><span>天井</span><select aria-label="CG用GLBの天井方針" style={{minHeight:44}} disabled={busy!==null} value={ceilingPolicy} onChange={event=>setCeilingPolicy(event.target.value==='omit-cutaway'?'omit-cutaway':'include-registered')}><option value="include-registered">含む（登録のみ）</option><option value="omit-cutaway">省略（断面表現）</option></select></label>
+       <small>{ceilingCount>0?`登録天井 ${ceilingCount}件`:'天井未登録・補完なし'}／床・壁・什器を保持</small>
+       <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null} aria-busy={busy===label} onClick={run(label,async()=>{const options={ceilingPolicy};save(await request(options),options);})}>{busy===label?'書き出し中…':'CG用GLBを書き出す'}</button>
++      <button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null||ceilingCount===0||ceilingPolicy!=='include-registered'} aria-busy={busy===passiveLabel} onClick={run(passiveLabel,async()=>{const options={ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'} as const;save(await request(options),options);})}>{busy===passiveLabel?'書き出し中…':'標準白天井・補助発光なし（試作）'}</button>
+     </div>
+   </details>;
+ }
+@@ -488,7 +490,7 @@
+             </div>
+           </div>
+         </details>
+-        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}.glb`)}/>}
++        {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}.glb`)}/>}
+         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
+         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
+         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>
+--- a/src/lib/cgGlbExportContract.test.ts
++++ b/src/lib/cgGlbExportContract.test.ts
+@@ -17,6 +17,12 @@
+     expect(()=>assertCgGlbSource([level],[zone],[],DEFAULT_MATERIALS)).not.toThrow();
+     expect(()=>assertCgGlbSource([level],[zone],[ceiling],DEFAULT_MATERIALS)).not.toThrow();
+   });
++  it('admits explicit passive white only with included ceilings; leaves original settings exactly unchanged',()=>{
++    const legacy=cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered'});
++    expect(cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'})).toEqual(legacy);
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'omit-cutaway',ceilingSurfacePolicy:'passive-registered-white'})).toThrow('補助発光除去');
++    expect(()=>cgGlbArtifactSettings(DEFAULT_VIEW_SETTINGS,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'unknown'} as never)).toThrow('補助発光除去');
++  });
+   it('fails closed for duplicate IDs, missing level, invalid geometry or missing authored material',()=>{
+     expect(()=>assertCgGlbSource([level,level],[zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+     expect(()=>assertCgGlbSource([level],[zone,zone],[ceiling],DEFAULT_MATERIALS)).toThrow();
+--- a/src/components/ExportPanel.test.ts
++++ b/src/components/ExportPanel.test.ts
+@@ -50,7 +50,7 @@
+     const a=renderToStaticMarkup(createElement(ExportPanel,props)),b=renderToStaticMarkup(createElement(ExportPanel,{...props,requestCgGlb:cg}));
+     const start=b.indexOf('data-role="cg-glb-disclosure"'),end=b.indexOf('</details>',start);
+     expect(a).not.toContain('cg-glb-disclosure');expect(start).toBeGreaterThan(b.indexOf('data-role="prototype-plan-exports"'));expect(end).toBeGreaterThan(start);
+-    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');
++    const cgSection=b.slice(start,end);expect(cgSection).toContain('CG用GLB（計画色なし）');expect(cgSection).toContain('天井未登録・補完なし');expect(cgSection).toContain('含む（登録のみ）');expect(cgSection).toContain('省略（断面表現）');expect(cgSection).toContain('CG用GLBを書き出す');expect(cgSection).toContain('標準白天井・補助発光なし（試作）');
+     expect(b.match(/<details[^>]*data-role="cg-glb-disclosure"[^>]*>/)?.[0]).not.toContain('open=""');
+     const ordinary=(html:string)=>html.slice(html.indexOf('data-role="standard-plan-exports"'),html.indexOf('data-role="prototype-plan-exports"'));
+     expect(ordinary(b)).toBe(ordinary(a));expect(normal).not.toHaveBeenCalled();expect(cg).not.toHaveBeenCalled();expect(JSON.stringify(d)).toBe(before);
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -198,7 +198,7 @@
+ import { deriveFacadeDesign } from '../lib/facadeDesign';
+ import { resolveFacadeMaterialProfiles } from '../lib/facadeMaterialProfiles';
+ import { normalizeFacadeSpecification } from '../lib/facadeSettings';
+-import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
++import type { AssetModel, Ceiling, CgGlbExportOptions, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
+ 
+ function levelRoot(id: string, elevation: number): THREE.Group {
+   const root = new THREE.Group();
+@@ -3900,7 +3900,7 @@
+   const fixture={...createFixture('table2',4,4,levels[0].id),id:'cg-fixture'};
+   const settings:ViewSettings={...DEFAULT_VIEW_SETTINGS,template:'work',showGrid:false,showShadows:false,layers:{...DEFAULT_VIEW_SETTINGS.layers,ceilings:true}};
+   const loadGltfScene=vi.fn(async()=>new THREE.Group());
+-  const make=(view:ViewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'}, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
++  const make=(view:ViewSettings,cgOptions?:CgGlbExportOptions, ceilingSource=ceilings, materials=DEFAULT_MATERIALS)=>createDetailedExportScene({
+     project,levels,activeLevelId:levels[0].id,zones,fixtures:[fixture],fixtureTypes:[],obstacles:[],walls:[],openings:[],ceilings:ceilingSource,materials,assets:[],viewSettings:view,cgOptions,
+     loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
+   });
+@@ -3974,6 +3974,28 @@
+       expect(assertFixtureWitness(cg.root)).toEqual(assertFixtureWitness(omit.root));expect(cg.cgEvidence?.includedCeilingIds).toEqual(['cg-ceiling']);expect(omit.cgEvidence?.includedCeilingIds).toEqual([]);expect(absent.cgEvidence?.registeredCeilingIds).toEqual([]);
+       expect(JSON.stringify(hidden)).toBe(original);
+     }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispose();}
++  });
++  it('passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact',async()=>{
++    const other={...ceilings[0],id:'cg-other-ceiling',name:'other ceiling',materialId:'other-ceiling'};
++    const source=[...ceilings,other], materials=[...DEFAULT_MATERIALS,{...DEFAULT_MATERIALS.find(m=>m.id==='mat_ceiling_white')!,id:'other-ceiling',name:'custom white'}];
++    const before=JSON.stringify([source,materials,settings]);
++    const a=await make(settings,{ceilingPolicy:'include-registered'},source,materials);
++    const b=await make(settings,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'},source,materials);
++    const a1=await make(settings,{ceilingPolicy:'include-registered'},source,materials);
++    try{
++      const expected=nodes(a.root).map(row=>{
++        const p=JSON.parse(row);
++        if(p[1].selectableType==='ceiling'&&p[1].selectableId==='cg-ceiling'){
++          expect(p[12][0].emissive).toEqual(new THREE.Color('#d4cbbb').toArray());expect(p[12][0].emissiveIntensity).toBe(1);
++          p[12][0].emissive=[0,0,0];p[12][0].emissiveIntensity=0;
++        }
++        return JSON.stringify(p);
++      });
++      expect(nodes(b.root)).toEqual(expected);expect(nodes(a1.root)).toEqual(nodes(a.root));
++      expect(b.cgEvidence?.passiveCeiling).toEqual({policy:'passive-registered-white',changedCeilingIds:['cg-ceiling'],untouchedCeilingIds:['cg-other-ceiling']});
++      expect(a.cgEvidence?.passiveCeiling).toBeUndefined();expect(a1.cgEvidence).toEqual(a.cgEvidence);expect(JSON.stringify([source,materials,settings])).toBe(before);
++    }finally{a.dispose();b.dispose();a1.dispose();}
++    await expect(make(settings,{ceilingPolicy:'include-registered',ceilingSurfacePolicy:'passive-registered-white'},[other],materials)).rejects.toThrow('対象がありません');
+   });
+   it('never treats unauthenticated metadata as generated plan surface; rejects incomplete authentic target set without partial deletion',()=>{
+     const root=new THREE.Group(),helpers=new THREE.Group();
+--- /dev/null
++++ b/src/lib/cgPassiveCeiling.ts
+@@ -0,0 +1,46 @@
++import * as THREE from 'three';
++import type { Ceiling,MaterialDefinition } from '../types';
++
++const passivePolicy='passive-registered-white' as const;
++const whiteMaterialId='mat_ceiling_white';
++const knownViewportFill=new THREE.Color('#d4cbbb');
++const proof=new WeakMap<THREE.Mesh,{ceiling:Ceiling;definition:MaterialDefinition;material:THREE.MeshStandardMaterial}>();
++export type PassiveCeilingEvidence={policy:typeof passivePolicy;changedCeilingIds:string[];untouchedCeilingIds:string[]};
++const isTarget=(ceiling:Ceiling,definition:MaterialDefinition|undefined):definition is MaterialDefinition=>
++  ceiling.materialId===whiteMaterialId&&definition?.id===whiteMaterialId&&definition.category==='ceiling';
++
++/** Called solely by the registered ceiling mesh producer after its cutaway clone is made. Metadata alone is not provenance. */
++export function markRegisteredWhiteCeilingFill(mesh:THREE.Mesh,ceiling:Ceiling,definition:MaterialDefinition|undefined):void{
++  if(!isTarget(ceiling,definition)||!(mesh.material instanceof THREE.MeshStandardMaterial)||mesh.material instanceof THREE.MeshPhysicalMaterial)return;
++  proof.set(mesh,{ceiling,definition,material:mesh.material});
++}
++
++/** Explicit CG-only detached artifact. No unknown emitter, authored texture, mesh or source data is edited. */
++export function suppressRegisteredWhiteCeilingFill(root:THREE.Group,ceilings:readonly Ceiling[],definitions:readonly MaterialDefinition[]):PassiveCeilingEvidence{
++  const expected=ceilings.filter(c=>isTarget(c,definitions.find(d=>d.id===c.materialId)));
++  if(!expected.length)throw new Error('CG用GLBの標準白天井・補助発光除去の対象がありません');
++  const targets=new Map<Ceiling,{mesh:THREE.Mesh;material:THREE.MeshStandardMaterial}>();
++  const owners=new Map<THREE.Material,number>();
++  root.traverse(node=>{
++    if(!(node instanceof THREE.Mesh))return;
++    for(const material of Array.isArray(node.material)?node.material:[node.material])owners.set(material,(owners.get(material)??0)+1);
++    const id=node.userData.selectableId;
++    if(node.userData.selectableType!=='ceiling'||!expected.some(c=>c.id===id))return;
++    const witness=proof.get(node);
++    if(!witness||!expected.includes(witness.ceiling)||witness.ceiling.id!==id||definitions.find(d=>d.id===witness.ceiling.materialId)!==witness.definition||node.userData.ceilingCutaway!==true||node.material!==witness.material||
++      witness.material.userData.materialDefinitionId!==whiteMaterialId||!witness.material.emissive.equals(knownViewportFill)||witness.material.emissiveIntensity!==1||witness.material.emissiveMap!==null||targets.has(witness.ceiling))
++      throw new Error('CG用GLBの標準白天井・補助発光の原本識別が一致しません');
++    targets.set(witness.ceiling,{mesh:node,material:witness.material});
++  });
++  if(targets.size!==expected.length||[...targets.values()].some(t=>owners.get(t.material)!==1))
++    throw new Error('CG用GLBの標準白天井・補助発光の原本識別が不足しています');
++  // All admission checks finish before the first edit. Clone keeps every map and non-emissive field.
++  for(const {mesh,material} of targets.values()){
++    const detached=material.clone();
++    detached.emissive.setRGB(0,0,0);
++    detached.emissiveIntensity=0;
++    mesh.material=detached;
++    material.dispose();
++  }
++  return {policy:passivePolicy,changedCeilingIds:expected.map(c=>c.id),untouchedCeilingIds:ceilings.filter(c=>!expected.includes(c)).map(c=>c.id)};
++}
