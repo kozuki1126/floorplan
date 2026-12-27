@@ -1,0 +1,228 @@
+{
+  "scope": "Independent payload integrity diagnosis of exact first B ZIP; first strict result HOLD, no overall PASS",
+  "zipSHA": "df43862d8e7c80cf7f075eb71388cc8f61d57ad0fb16e9b423b49ede7cb318cd",
+  "bytes": 10991162,
+  "crcTest": null,
+  "entries": [
+    {
+      "path": "manifest.json",
+      "bytes": 3388,
+      "crc32": 4140305848,
+      "sha256": "083f2f883c39f0214e5e80b976565a5971179bddb0cce09519bc01f9230b8b10",
+      "compression": 0,
+      "flags": 0,
+      "dosDecoded": [
+        2107,
+        12,
+        31,
+        15,
+        0,
+        0
+      ],
+      "localTimeDate": [
+        30720,
+        65439
+      ],
+      "centralTimeDate": [
+        30720,
+        65439
+      ]
+    },
+    {
+      "path": "scene.cg.glb",
+      "bytes": 10983440,
+      "crc32": 3646796497,
+      "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+      "compression": 0,
+      "flags": 0,
+      "dosDecoded": [
+        2107,
+        12,
+        31,
+        15,
+        0,
+        0
+      ],
+      "localTimeDate": [
+        30720,
+        65439
+      ],
+      "centralTimeDate": [
+        30720,
+        65439
+      ]
+    },
+    {
+      "path": "walkthrough.floorplan-walkthrough.json",
+      "bytes": 3308,
+      "crc32": 3862218654,
+      "sha256": "aec588b47f6c03ed158607fb77dd1e27f6a4357614fe856427b5c10d80ee1359",
+      "compression": 0,
+      "flags": 0,
+      "dosDecoded": [
+        2107,
+        12,
+        31,
+        15,
+        0,
+        0
+      ],
+      "localTimeDate": [
+        30720,
+        65439
+      ],
+      "centralTimeDate": [
+        30720,
+        65439
+      ]
+    },
+    {
+      "path": "README.txt",
+      "bytes": 554,
+      "crc32": 798238901,
+      "sha256": "a07ed1ac339d3a8fd0b548848d49db30849e3d2fc9068a5c54ceba17649ca7e6",
+      "compression": 0,
+      "flags": 0,
+      "dosDecoded": [
+        2107,
+        12,
+        31,
+        15,
+        0,
+        0
+      ],
+      "localTimeDate": [
+        30720,
+        65439
+      ],
+      "centralTimeDate": [
+        30720,
+        65439
+      ]
+    }
+  ],
+  "directGlbRawExact": true,
+  "acceptedSidecarRawExact": true,
+  "manifestPayloadHashesExact": true,
+  "manifest": {
+    "app": "floorplan-walkthrough-production-package",
+    "version": 1,
+    "scope": "editorial-production-input-only",
+    "provenance": "same-live-native-document-cg-request-v1",
+    "source": {
+      "projectId": "business-sample-fictional-cafe-morning-light",
+      "documentVersion": 4,
+      "profile": "native-v4-scene-no-view-time-sha256-v1",
+      "sha256": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098"
+    },
+    "cg": {
+      "version": 1,
+      "ceilingPolicy": "include-registered",
+      "registeredCeilingIds": [],
+      "includedCeilingIds": [],
+      "removedPlanningRows": [
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-order",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-queue",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-entrance",
+          "role": "tint"
+        }
+      ],
+      "importedFixtureCount": 30
+    },
+    "coordinates": {
+      "profile": "floorplan-plan-mm-local-fl-to-gltf-y-up-m-v1",
+      "frontageM": 9,
+      "depthM": 11.5,
+      "levels": [
+        {
+          "id": "level_ground",
+          "elevationM": 0
+        }
+      ],
+      "gltfAxis": "X=planXmm/1000-frontageM/2;Y=levelElevationM+FLmm/1000;Z=planYmm/1000-depthM/2",
+      "yaw": "0=-Z;positive=+X",
+      "pitch": "positive=+Y"
+    },
+    "plan": {
+      "id": "cafe-morning-light-walkthrough-13s",
+      "durationSeconds": 13,
+      "frameRate": 24,
+      "aspect": {
+        "width": 16,
+        "height": 9
+      },
+      "shotIds": [
+        "exterior",
+        "interior"
+      ]
+    },
+    "files": {
+      "scene": {
+        "path": "scene.cg.glb",
+        "bytes": 10983440,
+        "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+        "jsonChunkSha256": "0ced45ffab11dc14ec488a14737a6b1ba6799a3794da846d00c44b5742f81618",
+        "binChunkSha256": "c1a86f03aecf2cedc435827b1e63e2fc0c9cf283fd70427625b34da9ee3f11ec"
+      },
+      "sidecar": {
+        "path": "walkthrough.floorplan-walkthrough.json",
+        "bytes": 3308,
+        "sha256": "aec588b47f6c03ed158607fb77dd1e27f6a4357614fe856427b5c10d80ee1359"
+      },
+      "readme": {
+        "path": "README.txt",
+        "bytes": 554,
+        "sha256": "a07ed1ac339d3a8fd0b548848d49db30849e3d2fc9068a5c54ceba17649ca7e6"
+      }
+    },
+    "limitations": {
+      "render": "not-assessed",
+      "collision": "not-assessed",
+      "doorState": "not-assessed",
+      "geometryQuality": "not-assessed",
+      "audio": "none",
+      "video": "none",
+      "binaryHashScope": "whole-GLB-and-JSON/BIN-chunks-including-materials"
+    }
+  },
+  "rendererVideoAudio": false
+}

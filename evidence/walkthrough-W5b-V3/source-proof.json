@@ -1,0 +1,24 @@
+{
+  "scope": "W5b V3 UTC ZIP date narrow source-only fix against frozen V2; no policy/UI/lease/geometry change",
+  "sourceSHA": "5ddb94198806671938a1c609ada8c3186753945c9bb827f492b748a791ca393b",
+  "sourceCount": 1194,
+  "patchGit": "1e65384125f0f963887843e670e8e96f9dc63c74",
+  "patchSHA": "e2a5a827ebc44808b36c1a7682d0bf0434ac97e14068eda0e86bf64a0e1cc06a",
+  "rows": [
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.ts",
+      "oldSHA": "bfed2769c123783ccff9f3433b4cfbde57f306832fd4277d797dd95c5eef8574",
+      "newSHA": "b18b5a9accc45afeb5d34507db912b5f8477d4e79d24fc9688f7baa6037fbd08",
+      "git": "8371be45be6f5a9d9533d9dab8fcd0376ad7f60e"
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.test.ts",
+      "oldSHA": "634295cd7de662546d544db39953134c0bd1344efcf8be0b186b6a39711048d3",
+      "newSHA": "4e497bd96519f9d335ba72b313998d8fe87f8014eca66ea6bc7f7b0e57e3258e",
+      "git": "fe0121a5d9704e1ede60b3a868ccdc7c57afa515"
+    }
+  ],
+  "priorActual": "A0 PASS31; B29 with false raw date; no A1",
+  "cause": "JSZip UTC date getters; local JST epoch becomes 1979-12-31T15:00Z and 7-bit DOS year wraps",
+  "gate": "Run original 10 targets + UTC/Tokyo/Los_Angeles same package pure test (both policies); exact local and central time0 date33, no existing assertion removal; tsc/Vite, then unchanged strict public isolated runner repinned V3. No old HOLD overwrite."
+}

@@ -1,0 +1,38 @@
+diff --git a/src/lib/walkthroughProductionPackageV1.ts b/src/lib/walkthroughProductionPackageV1.ts
+--- a/src/lib/walkthroughProductionPackageV1.ts
++++ b/src/lib/walkthroughProductionPackageV1.ts
+@@ -39,7 +39,8 @@
+ const policyValid=(v:unknown):v is CgGlbExportOptions['ceilingPolicy']=>v==='include-registered'||v==='omit-cutaway';
+ const encode=(s:string)=>new TextEncoder().encode(s).buffer;
+ const digest=async(b:ArrayBuffer|Uint8Array<ArrayBuffer>)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+-const fixedDate=()=>new Date(1980,0,1,0,0,0,0);
++// JSZip writes DOS fields from UTC getters: local midnight may be before 1980.
++const fixedDate=()=>new Date(Date.UTC(1980,0,1,0,0,0,0));
+ const identity=(node:Record<string,unknown>,y:number)=>node.matrix===undefined&&
+  (node.translation===undefined?y===0:JSON.stringify(node.translation)===JSON.stringify([0,y,0]))&&
+  (node.rotation===undefined||JSON.stringify(node.rotation)===JSON.stringify([0,0,0,1]))&&
+diff --git a/src/lib/walkthroughProductionPackageV1.test.ts b/src/lib/walkthroughProductionPackageV1.test.ts
+--- a/src/lib/walkthroughProductionPackageV1.test.ts
++++ b/src/lib/walkthroughProductionPackageV1.test.ts
+@@ -61,6 +61,21 @@
+   expect(out.ok).toBe(true);if(!out.ok)throw Error(out.issue);
+   expect(requestFreshCg).toHaveBeenCalledTimes(1);
+   const issued=requestFreshCg.mock.calls[0][0];expect(issued.lease).toBe(f.lease);expect(issued.source).toEqual(f.plan.source);expect(issued.options).toEqual({ceilingPolicy:policy});expect(Object.isFrozen(issued)).toBe(true);
++  // Raw local and central DOS timestamps must be the ZIP epoch in every timezone.
++  // Checking only repeat bytes or JSZip roundtrip cannot detect a wrapped pre-1980 year.
++  const zipBytes=await out.blob.arrayBuffer(),zipView=new DataView(zipBytes),end=zipBytes.byteLength-22;
++  expect(zipView.getUint32(end,true)).toBe(0x06054b50);
++  expect(zipView.getUint16(end+10,true)).toBe(4);
++  let central=zipView.getUint32(end+16,true);
++  for(let i=0;i<4;i++){
++   expect(zipView.getUint32(central,true)).toBe(0x02014b50);
++   expect(zipView.getUint16(central+12,true)).toBe(0);expect(zipView.getUint16(central+14,true)).toBe(33);
++   const local=zipView.getUint32(central+42,true);
++   expect(zipView.getUint32(local,true)).toBe(0x04034b50);
++   expect(zipView.getUint16(local+10,true)).toBe(0);expect(zipView.getUint16(local+12,true)).toBe(33);
++   central+=46+zipView.getUint16(central+28,true)+zipView.getUint16(central+30,true)+zipView.getUint16(central+32,true);
++  }
++  expect(central).toBe(end);
+   const pack=await JSZip.loadAsync(await out.blob.arrayBuffer());
+   expect(Object.keys(pack.files)).toEqual(['manifest.json','scene.cg.glb','walkthrough.floorplan-walkthrough.json','README.txt']);
+   const manifest=JSON.parse(await pack.file('manifest.json')!.async('string'));expect(manifest).toEqual(out.manifest);
