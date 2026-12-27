@@ -1,0 +1,4615 @@
+{
+  "terminal": "SOURCE_RAY_REFLECTION_DIAGNOSTIC_ONLY_NO_CAUSAL_RENDER_PROOF",
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "captureReceiptSHA": "0bd039d98365f81e33f6e9d3bd307745cf1eb84f7779db9934e3774d78ed8753",
+  "rangeReceiptSHA": "ad435f243dac7271d33e8d60d0150dd95a28880f93c6a45e03a94f86e479a93b",
+  "nonTriangleSourcePrimitives": [
+    {
+      "node": 831,
+      "primitiveMode": 1,
+      "positionCount": 24
+    },
+    {
+      "node": 833,
+      "primitiveMode": 1,
+      "positionCount": 24
+    },
+    {
+      "node": 835,
+      "primitiveMode": 1,
+      "positionCount": 24
+    },
+    {
+      "node": 843,
+      "primitiveMode": 1,
+      "positionCount": 24
+    },
+    {
+      "node": 845,
+      "primitiveMode": 1,
+      "positionCount": 24
+    },
+    {
+      "node": 848,
+      "primitiveMode": 1,
+      "positionCount": 24
+    }
+  ],
+  "invalidPixelCount": 233,
+  "invalidRGBComponents": 696,
+  "firstHits": [
+    {
+      "key": [
+        837,
+        200,
+        "opening-fictional-bakery-mugi-20261227-production-view"
+      ],
+      "count": 233
+    }
+  ],
+  "idealReflectionProxyHits": [],
+  "idealReflectionOcclusions": [],
+  "straightThroughProxyHits": [],
+  "straightThroughOcclusions": [],
+  "controlRays": [
+    {
+      "xy": [
+        298,
+        160
+      ],
+      "firstNode": 834,
+      "firstMaterial": 198,
+      "firstSourceId": "wall-fictional-bakery-mugi-20261227-partition",
+      "albedoRGB": [
+        0.8145380020141602,
+        0.7709842920303345,
+        0.6757401823997498
+      ]
+    },
+    {
+      "xy": [
+        298,
+        180
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "albedoRGB": [
+        0.2013038992881775,
+        0.27530309557914734,
+        0.250789612531662
+      ]
+    },
+    {
+      "xy": [
+        250,
+        171
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "albedoRGB": [
+        0.28249308466911316,
+        0.3487888276576996,
+        0.3225478529930115
+      ]
+    },
+    {
+      "xy": [
+        345,
+        171
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "albedoRGB": [
+        0.28963980078697205,
+        0.35936644673347473,
+        0.3325522541999817
+      ]
+    },
+    {
+      "xy": [
+        298,
+        200
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "albedoRGB": [
+        0.2099854201078415,
+        0.2830970585346222,
+        0.25665897130966187
+      ]
+    },
+    {
+      "xy": [
+        100,
+        230
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "albedoRGB": [
+        0.21325352787971497,
+        0.28752368688583374,
+        0.2649941146373749
+      ]
+    },
+    {
+      "xy": [
+        500,
+        180
+      ],
+      "firstNode": 842,
+      "firstMaterial": 202,
+      "firstSourceId": "wall-fictional-bakery-mugi-20261227-partition",
+      "albedoRGB": [
+        0.8132796883583069,
+        0.7696444392204285,
+        0.6742237210273743
+      ]
+    }
+  ],
+  "targetMaterial": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.5209955731953768,
+        0.8069522576650873,
+        0.85499260812105,
+        0.28
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.12
+    },
+    "alphaMode": "BLEND",
+    "name": "\u900f\u660e\u30ac\u30e9\u30b9",
+    "extras": {
+      "materialDefinitionId": "mat_glass_clear"
+    },
+    "extensions": {
+      "KHR_materials_transmission": {
+        "transmissionFactor": 0.9047999999999999
+      },
+      "KHR_materials_volume": {
+        "thicknessFactor": 0.025,
+        "attenuationDistance": 3.2,
+        "attenuationColor": [
+          0.48514994004665124,
+          0.7304607400847158,
+          0.6938717612856897
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        287,
+        167
+      ],
+      "albedoRGB": [
+        1.441934585571289,
+        1.943725824356079,
+        1.9987056255340576
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.687587306677531,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        290,
+        167
+      ],
+      "albedoRGB": [
+        1.4455872774124146,
+        1.9436391592025757,
+        1.9995214939117432
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.680329575238631,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        305,
+        167
+      ],
+      "albedoRGB": [
+        1.2601410150527954,
+        1.6894869804382324,
+        1.733932375907898
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.645642013583637,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        306,
+        167
+      ],
+      "albedoRGB": [
+        1.4544105529785156,
+        1.959431529045105,
+        2.01511812210083
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.643425018323637,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        321,
+        167
+      ],
+      "albedoRGB": [
+        1.3863624334335327,
+        1.8708831071853638,
+        1.924174189567566
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.611617614215268,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        322,
+        167
+      ],
+      "albedoRGB": [
+        1.3944801092147827,
+        1.8735820055007935,
+        1.9241745471954346
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.609594148575963,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        325,
+        167
+      ],
+      "albedoRGB": [
+        1.480970025062561,
+        1.9918650388717651,
+        2.0502917766571045
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.603596953921693,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        328,
+        167
+      ],
+      "albedoRGB": [
+        2.0443077087402344,
+        2.7724740505218506,
+        2.8646562099456787
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.597709794840454,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        271,
+        168
+      ],
+      "albedoRGB": [
+        1.5405954122543335,
+        2.0663301944732666,
+        2.1166021823883057
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.727189656437488,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        272,
+        168
+      ],
+      "albedoRGB": [
+        1.5066314935684204,
+        2.030308723449707,
+        2.080721378326416
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.724571199004722,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        273,
+        168
+      ],
+      "albedoRGB": [
+        1.5162509679794312,
+        2.0337681770324707,
+        2.083542585372925
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.721964317666116,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        277,
+        168
+      ],
+      "albedoRGB": [
+        2.5667386054992676,
+        3.475040912628174,
+        3.5873403549194336
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.71165282213195,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        278,
+        168
+      ],
+      "albedoRGB": [
+        2.6015560626983643,
+        3.5304484367370605,
+        3.646280288696289
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.709104022577581,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        168
+      ],
+      "albedoRGB": [
+        1.5118528604507446,
+        2.038360595703125,
+        2.088874578475952
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.704041405726985,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        168
+      ],
+      "albedoRGB": [
+        1.4957133531570435,
+        2.0088613033294678,
+        2.0590744018554688
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.701527614857831,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        282,
+        168
+      ],
+      "albedoRGB": [
+        1.5388344526290894,
+        2.0643653869628906,
+        2.1161746978759766
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.699025519908905,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        286,
+        168
+      ],
+      "albedoRGB": [
+        1.4638702869415283,
+        1.9787002801895142,
+        2.027024507522583
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.689134360889302,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        287,
+        168
+      ],
+      "albedoRGB": [
+        1.7124290466308594,
+        2.3228366374969482,
+        2.3884925842285156
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.686690941352143,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        290,
+        168
+      ],
+      "albedoRGB": [
+        1.510869026184082,
+        2.0348494052886963,
+        2.0849766731262207
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.679431377795878,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        291,
+        168
+      ],
+      "albedoRGB": [
+        1.5145865678787231,
+        2.0396759510040283,
+        2.0904383659362793
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.677035130997049,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        292,
+        168
+      ],
+      "albedoRGB": [
+        1.318339467048645,
+        1.7835805416107178,
+        1.8251912593841553
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.674650709298717,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        293,
+        168
+      ],
+      "albedoRGB": [
+        1.4977474212646484,
+        2.0236053466796875,
+        2.0753676891326904
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.672278125378423,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        295,
+        168
+      ],
+      "albedoRGB": [
+        1.464916706085205,
+        1.9742809534072876,
+        2.0225472450256348
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.667568521357077,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        296,
+        168
+      ],
+      "albedoRGB": [
+        1.5312060117721558,
+        2.0565249919891357,
+        2.1072661876678467
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.665231526385162,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        298,
+        168
+      ],
+      "albedoRGB": [
+        2.221900701522827,
+        3.0055134296417236,
+        3.0982348918914795
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.660593212998202,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        300,
+        168
+      ],
+      "albedoRGB": [
+        2.728065252304077,
+        3.7032253742218018,
+        3.824978828430176
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.65600255111959,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        304,
+        168
+      ],
+      "albedoRGB": [
+        3.938333511352539,
+        5.348415851593018,
+        5.539455890655518
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.64696457578325,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        306,
+        168
+      ],
+      "albedoRGB": [
+        1.5339478254318237,
+        2.055854558944702,
+        2.1043508052825928
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.642517457368968,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        308,
+        168
+      ],
+      "albedoRGB": [
+        1.5037202835083008,
+        2.0295915603637695,
+        2.0822107791900635
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6381183805306865,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        310,
+        168
+      ],
+      "albedoRGB": [
+        1.4795283079147339,
+        1.9946881532669067,
+        2.042419672012329
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.633767440842418,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        313,
+        168
+      ],
+      "albedoRGB": [
+        2.7258188724517822,
+        3.6971662044525146,
+        3.8197102546691895
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.627331495572461,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        314,
+        168
+      ],
+      "albedoRGB": [
+        1.4768438339233398,
+        1.9885293245315552,
+        2.0361173152923584
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.625210351220972,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        315,
+        168
+      ],
+      "albedoRGB": [
+        1.1983332633972168,
+        1.6099302768707275,
+        1.6424552202224731
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.623101311646436,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        316,
+        168
+      ],
+      "albedoRGB": [
+        3.229404926300049,
+        4.387536525726318,
+        4.538616180419922
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.621004388416338,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        317,
+        168
+      ],
+      "albedoRGB": [
+        2.7286815643310547,
+        3.6958773136138916,
+        3.8170018196105957
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.618919593046326,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        318,
+        168
+      ],
+      "albedoRGB": [
+        1.5186582803726196,
+        2.0383450984954834,
+        2.0885732173919678
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.616846936999911,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        319,
+        168
+      ],
+      "albedoRGB": [
+        5.200047969818115,
+        7.081423759460449,
+        7.347667217254639
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.614786431688184,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        320,
+        168
+      ],
+      "albedoRGB": [
+        2.727877616882324,
+        3.6963605880737305,
+        3.8159923553466797
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.612738088469523,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        323,
+        168
+      ],
+      "albedoRGB": [
+        1.5316137075424194,
+        2.058610677719116,
+        2.1112799644470215
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.606666144158831,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        324,
+        168
+      ],
+      "albedoRGB": [
+        2.7753028869628906,
+        3.7547008991241455,
+        3.8787100315093994
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.604666561831697,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        326,
+        168
+      ],
+      "albedoRGB": [
+        3.608891487121582,
+        4.895718574523926,
+        5.0675764083862305
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.600704062465566,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        327,
+        168
+      ],
+      "albedoRGB": [
+        3.9902703762054443,
+        5.419459819793701,
+        5.615329265594482
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.5987411674438325,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        328,
+        168
+      ],
+      "albedoRGB": [
+        1.4214894771575928,
+        1.916584849357605,
+        1.9602512121200562
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.596790523449639,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        331,
+        168
+      ],
+      "albedoRGB": [
+        2.7587320804595947,
+        3.7362051010131836,
+        3.859555721282959
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.5910122060633825,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        265,
+        169
+      ],
+      "albedoRGB": [
+        1.5214873552322388,
+        2.0477468967437744,
+        2.097322702407837
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.742272730264846,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        266,
+        169
+      ],
+      "albedoRGB": [
+        1.501377820968628,
+        2.0274457931518555,
+        2.079000234603882
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.739584436725293,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        268,
+        169
+      ],
+      "albedoRGB": [
+        1.52042555809021,
+        2.0428659915924072,
+        2.0913259983062744
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.734242354029107,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        270,
+        169
+      ],
+      "albedoRGB": [
+        1.0853954553604126,
+        1.4425948858261108,
+        1.4650585651397705
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.728946368388148,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        274,
+        169
+      ],
+      "albedoRGB": [
+        2.786080837249756,
+        3.7697699069976807,
+        3.8940281867980957
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.7184931233661045,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        275,
+        169
+      ],
+      "albedoRGB": [
+        2.762925863265991,
+        3.7443816661834717,
+        3.865884304046631
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.715908792224833,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        276,
+        169
+      ],
+      "albedoRGB": [
+        1.5481387376785278,
+        2.077592372894287,
+        2.127997398376465
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.71333607999381,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        277,
+        169
+      ],
+      "albedoRGB": [
+        2.7472238540649414,
+        3.7236268520355225,
+        3.8470606803894043
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.710775000036078,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        278,
+        169
+      ],
+      "albedoRGB": [
+        1.1059296131134033,
+        1.4820219278335571,
+        1.5077860355377197
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.708225565674616,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        279,
+        169
+      ],
+      "albedoRGB": [
+        1.5347286462783813,
+        2.0599517822265625,
+        2.109264373779297
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.705687790192032,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        169
+      ],
+      "albedoRGB": [
+        3.975982904434204,
+        5.41342830657959,
+        5.6075568199157715
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.703161686830267,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        169
+      ],
+      "albedoRGB": [
+        2.742086887359619,
+        3.7216813564300537,
+        3.8454785346984863
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.700647268790276,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        282,
+        169
+      ],
+      "albedoRGB": [
+        1.5223180055618286,
+        2.0510413646698,
+        2.1008646488189697
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.698144549231727,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        283,
+        169
+      ],
+      "albedoRGB": [
+        2.7519619464874268,
+        3.72702693939209,
+        3.849719285964966
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.69565354127269,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        285,
+        169
+      ],
+      "albedoRGB": [
+        1.5356394052505493,
+        2.065534830093384,
+        2.11625599861145
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.690706712415607,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        286,
+        169
+      ],
+      "albedoRGB": [
+        2.7629005908966064,
+        3.740774631500244,
+        3.863891124725342
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.688250917542955,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        287,
+        169
+      ],
+      "albedoRGB": [
+        3.8026645183563232,
+        5.162663459777832,
+        5.346802711486816
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.685806886319991,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        288,
+        169
+      ],
+      "albedoRGB": [
+        1.5338064432144165,
+        2.0617194175720215,
+        2.11018443107605
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.683374631652199,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        289,
+        169
+      ],
+      "albedoRGB": [
+        2.7293789386749268,
+        3.7095723152160645,
+        3.8323566913604736
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.680954166401624,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        290,
+        169
+      ],
+      "albedoRGB": [
+        1.5194566249847412,
+        2.0461950302124023,
+        2.0962562561035156
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6785455033865695,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        291,
+        169
+      ],
+      "albedoRGB": [
+        2.7215914726257324,
+        3.687739610671997,
+        3.807033061981201
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.676148655381293,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        292,
+        169
+      ],
+      "albedoRGB": [
+        2.7436814308166504,
+        3.724386692047119,
+        3.8457581996917725
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.673763635115692,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        293,
+        169
+      ],
+      "albedoRGB": [
+        6.1099324226379395,
+        8.311339378356934,
+        8.628195762634277
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6713904552750085,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        294,
+        169
+      ],
+      "albedoRGB": [
+        2.7572808265686035,
+        3.7397143840789795,
+        3.8623342514038086
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.669029128499521,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        295,
+        169
+      ],
+      "albedoRGB": [
+        2.793606758117676,
+        3.7778964042663574,
+        3.9026873111724854
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.666679667384236,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        299,
+        169
+      ],
+      "albedoRGB": [
+        1.777262568473816,
+        2.39867901802063,
+        2.463958501815796
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.65740072982381,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        302,
+        169
+      ],
+      "albedoRGB": [
+        2.1765971183776855,
+        2.9381160736083984,
+        3.023521661758423
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.650566726396571,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        303,
+        169
+      ],
+      "albedoRGB": [
+        3.9788496494293213,
+        5.4058518409729,
+        5.599804401397705
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.648312638450611,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        304,
+        169
+      ],
+      "albedoRGB": [
+        2.804840087890625,
+        3.785916328430176,
+        3.9086294174194336
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.646070527432715,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        305,
+        169
+      ],
+      "albedoRGB": [
+        5.220022201538086,
+        7.111817359924316,
+        7.382795333862305
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.643840405468523,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        306,
+        169
+      ],
+      "albedoRGB": [
+        2.7581794261932373,
+        3.740649461746216,
+        3.8634579181671143
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.641622284635073,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        307,
+        169
+      ],
+      "albedoRGB": [
+        1.503150224685669,
+        2.021592140197754,
+        2.0718026161193848
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.639416176960514,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        308,
+        169
+      ],
+      "albedoRGB": [
+        2.3544187545776367,
+        3.1756231784820557,
+        3.2722973823547363
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.637222094423799,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        309,
+        169
+      ],
+      "albedoRGB": [
+        1.5040810108184814,
+        2.030580997467041,
+        2.080390691757202
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6350400489543855,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        310,
+        169
+      ],
+      "albedoRGB": [
+        1.4960229396820068,
+        2.0219249725341797,
+        2.0716147422790527
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.632870052431942,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        311,
+        169
+      ],
+      "albedoRGB": [
+        2.768314838409424,
+        3.7508842945098877,
+        3.8733773231506348
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.630712116686044,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        312,
+        169
+      ],
+      "albedoRGB": [
+        2.787707805633545,
+        3.7699992656707764,
+        3.8925302028656006
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.62856625349588,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        313,
+        169
+      ],
+      "albedoRGB": [
+        1.490488052368164,
+        2.01584792137146,
+        2.0665442943573
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6264324745899605,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        314,
+        169
+      ],
+      "albedoRGB": [
+        2.785104274749756,
+        3.766469955444336,
+        3.8869476318359375
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.624310791645809,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        315,
+        169
+      ],
+      "albedoRGB": [
+        1.5180219411849976,
+        2.045875072479248,
+        2.098100423812866
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.622201216289683,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        316,
+        169
+      ],
+      "albedoRGB": [
+        2.504573345184326,
+        3.3922603130340576,
+        3.498981475830078
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.620103760096264,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        317,
+        169
+      ],
+      "albedoRGB": [
+        3.9892938137054443,
+        5.426366329193115,
+        5.621735572814941
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.618018434588371,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        318,
+        169
+      ],
+      "albedoRGB": [
+        1.5156139135360718,
+        2.036134719848633,
+        2.084869146347046
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6159452512366705,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        319,
+        169
+      ],
+      "albedoRGB": [
+        2.7523622512817383,
+        3.7328922748565674,
+        3.8544392585754395
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.613884221459377,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        320,
+        169
+      ],
+      "albedoRGB": [
+        2.745893955230713,
+        3.727362871170044,
+        3.8502695560455322
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.611835356621961,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        321,
+        169
+      ],
+      "albedoRGB": [
+        2.791633367538452,
+        3.775624990463257,
+        3.898345470428467
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.609798668036866,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        323,
+        169
+      ],
+      "albedoRGB": [
+        3.5592153072357178,
+        4.833276271820068,
+        5.001697540283203
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.605761864606488,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        324,
+        169
+      ],
+      "albedoRGB": [
+        1.5243546962738037,
+        2.050588369369507,
+        2.102212905883789
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.60376177211831,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        325,
+        169
+      ],
+      "albedoRGB": [
+        1.5070991516113281,
+        2.033261775970459,
+        2.084587574005127
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.601773900596084,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        326,
+        169
+      ],
+      "albedoRGB": [
+        2.783787727355957,
+        3.763500690460205,
+        3.8841257095336914
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.599798261082745,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        327,
+        169
+      ],
+      "albedoRGB": [
+        2.752122163772583,
+        3.7334635257720947,
+        3.8566296100616455
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.597834864566461,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        328,
+        169
+      ],
+      "albedoRGB": [
+        1.529215931892395,
+        2.050092935562134,
+        2.0974886417388916
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.595883721980349,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        330,
+        169
+      ],
+      "albedoRGB": [
+        1.5130064487457275,
+        2.0410828590393066,
+        2.090890645980835
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.592018242054149,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        331,
+        169
+      ],
+      "albedoRGB": [
+        2.7513537406921387,
+        3.731152057647705,
+        3.8513526916503906
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.590103926302482,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        265,
+        170
+      ],
+      "albedoRGB": [
+        1.5096548795700073,
+        2.025871992111206,
+        2.072887420654297
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.741414942099978,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        266,
+        170
+      ],
+      "albedoRGB": [
+        1.4865058660507202,
+        1.9976545572280884,
+        2.0444178581237793
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.738725988574529,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        267,
+        170
+      ],
+      "albedoRGB": [
+        1.539388656616211,
+        2.0669162273406982,
+        2.1177754402160645
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.736048534365174,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        268,
+        170
+      ],
+      "albedoRGB": [
+        2.742111921310425,
+        3.7210614681243896,
+        3.8419506549835205
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.733382593189634,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        269,
+        170
+      ],
+      "albedoRGB": [
+        1.543643593788147,
+        2.06799578666687,
+        2.116333484649658
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.730728178728335,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        270,
+        170
+      ],
+      "albedoRGB": [
+        2.753692865371704,
+        3.7353668212890625,
+        3.857011318206787
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.728085304624089,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        271,
+        170
+      ],
+      "albedoRGB": [
+        3.9681665897369385,
+        5.400574207305908,
+        5.593335151672363
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.725453984481802,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        272,
+        170
+      ],
+      "albedoRGB": [
+        3.9905014038085938,
+        5.423829078674316,
+        5.617125988006592
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.722834231868147,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        273,
+        170
+      ],
+      "albedoRGB": [
+        1.5139297246932983,
+        2.0422122478485107,
+        2.0933518409729004
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.72022606031127,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        274,
+        170
+      ],
+      "albedoRGB": [
+        1.5100067853927612,
+        2.033564805984497,
+        2.0836551189422607
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.717629483300473,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        276,
+        170
+      ],
+      "albedoRGB": [
+        4.010982990264893,
+        5.447845935821533,
+        5.6427321434021
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.712471166678297,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        277,
+        170
+      ],
+      "albedoRGB": [
+        2.772073268890381,
+        3.75510573387146,
+        3.878396987915039
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.709909453848548,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        278,
+        170
+      ],
+      "albedoRGB": [
+        3.987360954284668,
+        5.418779373168945,
+        5.613366603851318
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.707359389127532,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        170
+      ],
+      "albedoRGB": [
+        4.014841079711914,
+        5.449899196624756,
+        5.643692970275879
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.702294257132934,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        170
+      ],
+      "albedoRGB": [
+        2.763622760772705,
+        3.7439868450164795,
+        3.86525821685791
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.69977921631794,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        283,
+        170
+      ],
+      "albedoRGB": [
+        2.630302667617798,
+        3.5587072372436523,
+        3.672096014022827
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.694784250889702,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        285,
+        170
+      ],
+      "albedoRGB": [
+        3.9959120750427246,
+        5.425168514251709,
+        5.6177520751953125
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6898361943597555,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        286,
+        170
+      ],
+      "albedoRGB": [
+        1.4817588329315186,
+        1.9935871362686157,
+        2.040501832962036
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.687379789509276,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        287,
+        170
+      ],
+      "albedoRGB": [
+        2.707860231399536,
+        3.661426305770874,
+        3.7770071029663086
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.684935150891212,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        288,
+        170
+      ],
+      "albedoRGB": [
+        2.7448325157165527,
+        3.7172725200653076,
+        3.8383376598358154
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.682502291418782,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        290,
+        170
+      ],
+      "albedoRGB": [
+        2.731137752532959,
+        3.7035489082336426,
+        3.8247783184051514
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.677671961346071,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        292,
+        170
+      ],
+      "albedoRGB": [
+        2.663177013397217,
+        3.6127796173095703,
+        3.7304606437683105
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.672888901722237,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        293,
+        170
+      ],
+      "albedoRGB": [
+        1.2956956624984741,
+        1.7459784746170044,
+        1.7833153009414673
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.670515130144502,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        295,
+        170
+      ],
+      "albedoRGB": [
+        5.200461387634277,
+        7.070409774780273,
+        7.335718631744385
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6658031666965805,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        296,
+        170
+      ],
+      "albedoRGB": [
+        1.50275456905365,
+        2.0265145301818848,
+        2.0768227577209473
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.663464999986015,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        297,
+        170
+      ],
+      "albedoRGB": [
+        4.001672267913818,
+        5.435770511627197,
+        5.629139423370361
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.661138726647844,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        298,
+        170
+      ],
+      "albedoRGB": [
+        1.5567383766174316,
+        2.0817086696624756,
+        2.129920244216919
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.658824359146978,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        299,
+        170
+      ],
+      "albedoRGB": [
+        1.4235682487487793,
+        1.9116572141647339,
+        1.95437490940094
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.656521909901839,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        301,
+        170
+      ],
+      "albedoRGB": [
+        2.7689661979675293,
+        3.747605800628662,
+        3.8685507774353027
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.651952815618049,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        302,
+        170
+      ],
+      "albedoRGB": [
+        3.9462900161743164,
+        5.359603404998779,
+        5.550421237945557
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.649686195180978,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        303,
+        170
+      ],
+      "albedoRGB": [
+        2.770894765853882,
+        3.748887777328491,
+        3.8697593212127686
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.647431542202192,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        304,
+        170
+      ],
+      "albedoRGB": [
+        1.599790096282959,
+        2.160245656967163,
+        2.21386456489563
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.645188868863039,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        305,
+        170
+      ],
+      "albedoRGB": [
+        1.4248716831207275,
+        1.9104158878326416,
+        1.9529839754104614
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.64295818729656,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        307,
+        170
+      ],
+      "albedoRGB": [
+        3.905456066131592,
+        5.3030619621276855,
+        5.4900803565979
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.638532847770378,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        308,
+        170
+      ],
+      "albedoRGB": [
+        6.432005882263184,
+        8.762990951538086,
+        9.100921630859375
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.63633821383246,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        309,
+        170
+      ],
+      "albedoRGB": [
+        2.7928524017333984,
+        3.7917611598968506,
+        3.914292097091675
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.634155619710184,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        310,
+        170
+      ],
+      "albedoRGB": [
+        2.769685745239258,
+        3.750354051589966,
+        3.871892213821411
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.631985077290508,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        311,
+        170
+      ],
+      "albedoRGB": [
+        1.517000436782837,
+        2.0424368381500244,
+        2.0923569202423096
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6298265984102684,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        314,
+        170
+      ],
+      "albedoRGB": [
+        1.537745714187622,
+        2.061154365539551,
+        2.108102560043335
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.623423660616632,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        315,
+        170
+      ],
+      "albedoRGB": [
+        3.9919795989990234,
+        5.425937175750732,
+        5.617237567901611
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.621313553249881,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        316,
+        170
+      ],
+      "albedoRGB": [
+        3.0943381786346436,
+        4.198583602905273,
+        4.339725494384766
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.619215567844686,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        317,
+        170
+      ],
+      "albedoRGB": [
+        2.6649765968322754,
+        3.607830762863159,
+        3.7239887714385986
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.61712971593098,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        319,
+        170
+      ],
+      "albedoRGB": [
+        1.511114239692688,
+        2.0332462787628174,
+        2.0794670581817627
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.612994458436598,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        320,
+        170
+      ],
+      "albedoRGB": [
+        2.7798168659210205,
+        3.7627220153808594,
+        3.8838396072387695
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6109450756537145,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        322,
+        170
+      ],
+      "albedoRGB": [
+        2.772630453109741,
+        3.7524263858795166,
+        3.8734560012817383
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.606882858613551,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        324,
+        170
+      ],
+      "albedoRGB": [
+        3.7120463848114014,
+        5.047253131866455,
+        5.225653171539307
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.602869447779736,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        325,
+        170
+      ],
+      "albedoRGB": [
+        2.7614409923553467,
+        3.742046356201172,
+        3.861745595932007
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.600881072552558,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        326,
+        170
+      ],
+      "albedoRGB": [
+        3.2410247325897217,
+        4.395330905914307,
+        4.543837070465088
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.598904932203122,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        327,
+        170
+      ],
+      "albedoRGB": [
+        1.5196937322616577,
+        2.0450093746185303,
+        2.092331647872925
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.596941037726444,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        329,
+        170
+      ],
+      "albedoRGB": [
+        1.5587819814682007,
+        2.0847628116607666,
+        2.1312313079833984
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.593050030095783,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        265,
+        171
+      ],
+      "albedoRGB": [
+        1.5406982898712158,
+        2.060901641845703,
+        2.1092352867126465
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.740569384213838,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        266,
+        171
+      ],
+      "albedoRGB": [
+        2.7418887615203857,
+        3.723336935043335,
+        3.843684673309326
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.737879775360103,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        268,
+        171
+      ],
+      "albedoRGB": [
+        3.959852933883667,
+        5.387068271636963,
+        5.5780158042907715
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.732535076552364,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        269,
+        171
+      ],
+      "albedoRGB": [
+        2.7646536827087402,
+        3.737133026123047,
+        3.854423761367798
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.729880014012387,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        270,
+        171
+      ],
+      "albedoRGB": [
+        1.5114190578460693,
+        2.031862497329712,
+        2.078854560852051
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.727236494261867,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        272,
+        171
+      ],
+      "albedoRGB": [
+        3.96929931640625,
+        5.392971038818359,
+        5.5856475830078125
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.721984137542201,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        274,
+        171
+      ],
+      "albedoRGB": [
+        1.5281537771224976,
+        2.052455425262451,
+        2.1000657081604004
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.716778114835174,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        275,
+        171
+      ],
+      "albedoRGB": [
+        2.7569048404693604,
+        3.7343521118164062,
+        3.856625556945801
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.7141925124547495,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        276,
+        171
+      ],
+      "albedoRGB": [
+        2.687647581100464,
+        3.6402528285980225,
+        3.7574009895324707
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.711618533960944,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        278,
+        171
+      ],
+      "albedoRGB": [
+        1.5145634412765503,
+        2.0387375354766846,
+        2.0867865085601807
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.706505502108147,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        171
+      ],
+      "albedoRGB": [
+        1.5493472814559937,
+        2.0695443153381348,
+        2.1137754917144775
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.701439125824033,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        171
+      ],
+      "albedoRGB": [
+        1.493573784828186,
+        2.017575740814209,
+        2.065629482269287
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.69892346663844,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        282,
+        171
+      ],
+      "albedoRGB": [
+        1.5158336162567139,
+        2.0400495529174805,
+        2.0871825218200684
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6964195110045965,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        283,
+        171
+      ],
+      "albedoRGB": [
+        2.757389783859253,
+        3.7333829402923584,
+        3.853365898132324
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.693927272056127,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        284,
+        171
+      ],
+      "albedoRGB": [
+        1.528880000114441,
+        2.0568668842315674,
+        2.1057662963867188
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.691446762884722,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        285,
+        171
+      ],
+      "albedoRGB": [
+        4.372226715087891,
+        5.942633152008057,
+        6.156126499176025
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.688977996539823,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        289,
+        171
+      ],
+      "albedoRGB": [
+        1.5237926244735718,
+        2.0472066402435303,
+        2.0934267044067383
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.679220618918551,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        291,
+        171
+      ],
+      "albedoRGB": [
+        1.521148681640625,
+        2.0445492267608643,
+        2.0920472145080566
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6744127231961325,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        294,
+        171
+      ],
+      "albedoRGB": [
+        1.4891102313995361,
+        2.0150086879730225,
+        2.0648064613342285
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.667289658481925,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        295,
+        171
+      ],
+      "albedoRGB": [
+        3.706521511077881,
+        5.038681507110596,
+        5.217928886413574
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.664939028608763,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        296,
+        171
+      ],
+      "albedoRGB": [
+        1.4209352731704712,
+        1.9102262258529663,
+        1.9511572122573853
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.662600282230241,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        297,
+        171
+      ],
+      "albedoRGB": [
+        1.5152027606964111,
+        2.038557767868042,
+        2.086482048034668
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.660273431864981,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        300,
+        171
+      ],
+      "albedoRGB": [
+        1.468193531036377,
+        1.9612070322036743,
+        2.0033440589904785
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.653364381339865,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        301,
+        171
+      ],
+      "albedoRGB": [
+        1.52637779712677,
+        2.049982786178589,
+        2.0977232456207275
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.651085239284908,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        302,
+        171
+      ],
+      "albedoRGB": [
+        1.5114384889602661,
+        2.031571388244629,
+        2.0772438049316406
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.648818055136946,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        303,
+        171
+      ],
+      "albedoRGB": [
+        1.5223122835159302,
+        2.0463333129882812,
+        2.094822645187378
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.646562841132728,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        305,
+        171
+      ],
+      "albedoRGB": [
+        1.4893049001693726,
+        1.9963440895080566,
+        2.040757894515991
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.642088372262046,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        307,
+        171
+      ],
+      "albedoRGB": [
+        1.498220443725586,
+        2.003710985183716,
+        2.046454668045044
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.637661929600702,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        309,
+        171
+      ],
+      "albedoRGB": [
+        3.9993443489074707,
+        5.422819137573242,
+        5.613225936889648
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.633283609293503,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        310,
+        171
+      ],
+      "albedoRGB": [
+        1.5059491395950317,
+        2.024508476257324,
+        2.0694804191589355
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.631112524851492,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        311,
+        171
+      ],
+      "albedoRGB": [
+        1.5160454511642456,
+        2.028369665145874,
+        2.072479009628296
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6289535066926435,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        312,
+        171
+      ],
+      "albedoRGB": [
+        2.737699270248413,
+        3.707763671875,
+        3.827069044113159
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.626806566610569,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        314,
+        171
+      ],
+      "albedoRGB": [
+        1.527574896812439,
+        2.0509440898895264,
+        2.097656011581421
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.622548967597227,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        315,
+        171
+      ],
+      "albedoRGB": [
+        1.5064282417297363,
+        2.0301074981689453,
+        2.0781333446502686
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.620438331998342,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        316,
+        171
+      ],
+      "albedoRGB": [
+        2.7555034160614014,
+        3.7310476303100586,
+        3.8494296073913574
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.618339821140401,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        317,
+        171
+      ],
+      "albedoRGB": [
+        1.545326828956604,
+        2.065349817276001,
+        2.110551118850708
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.616253446560402,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        318,
+        171
+      ],
+      "albedoRGB": [
+        1.5202436447143555,
+        2.042102336883545,
+        2.0894827842712402
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.614179219743135,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        321,
+        171
+      ],
+      "albedoRGB": [
+        1.511444330215454,
+        2.0340213775634766,
+        2.0802199840545654
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.608029539926389,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        323,
+        171
+      ],
+      "albedoRGB": [
+        3.8980798721313477,
+        5.301499366760254,
+        5.488972187042236
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.60399070037411,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        326,
+        171
+      ],
+      "albedoRGB": [
+        1.5372635126113892,
+        2.060364007949829,
+        2.10945725440979
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.598024085378423,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        327,
+        171
+      ],
+      "albedoRGB": [
+        1.554693341255188,
+        2.079423189163208,
+        2.1262333393096924
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.596059696482608,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        328,
+        171
+      ],
+      "albedoRGB": [
+        1.5271143913269043,
+        2.051285743713379,
+        2.099133253097534
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.594107567261892,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        329,
+        171
+      ],
+      "albedoRGB": [
+        1.4861689805984497,
+        2.0077097415924072,
+        2.053495407104492
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.592167708607599,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        270,
+        172
+      ],
+      "albedoRGB": [
+        1.2825915813446045,
+        1.7058876752853394,
+        1.7364033460617065
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.7263999463425135,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        271,
+        172
+      ],
+      "albedoRGB": [
+        1.4956485033035278,
+        2.0174341201782227,
+        2.065819263458252
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.723767344371888,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        275,
+        172
+      ],
+      "albedoRGB": [
+        1.536064624786377,
+        2.0597729682922363,
+        2.105464458465576
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.713352795815996,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        276,
+        172
+      ],
+      "albedoRGB": [
+        2.622527837753296,
+        3.5451571941375732,
+        3.6560142040252686
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.710778190935058,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        277,
+        172
+      ],
+      "albedoRGB": [
+        1.5225365161895752,
+        2.042961835861206,
+        2.0898337364196777
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.708215225789905,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        279,
+        172
+      ],
+      "albedoRGB": [
+        1.4645545482635498,
+        1.9746623039245605,
+        2.0193026065826416
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.703124268052304,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        172
+      ],
+      "albedoRGB": [
+        1.5094319581985474,
+        2.0299646854400635,
+        2.0764684677124023
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.700596302031189,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        172
+      ],
+      "albedoRGB": [
+        1.531287670135498,
+        2.0571846961975098,
+        2.104774236679077
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.698080028887914,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        283,
+        172
+      ],
+      "albedoRGB": [
+        1.5089111328125,
+        2.0337002277374268,
+        2.0825376510620117
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.69308261392504,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        286,
+        172
+      ],
+      "albedoRGB": [
+        1.4824533462524414,
+        2.002077341079712,
+        2.0488405227661133
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.685674516278396,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        288,
+        172
+      ],
+      "albedoRGB": [
+        1.4198302030563354,
+        1.903168797492981,
+        1.9438999891281128
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.680794619546451,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        292,
+        172
+      ],
+      "albedoRGB": [
+        1.4515711069107056,
+        1.9638797044754028,
+        2.010378837585449
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.671176494402098,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        293,
+        172
+      ],
+      "albedoRGB": [
+        2.5380754470825195,
+        3.4316139221191406,
+        3.5356545448303223
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.668801551933121,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        295,
+        172
+      ],
+      "albedoRGB": [
+        2.707493305206299,
+        3.6650383472442627,
+        3.780982255935669
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6640872623730765,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        299,
+        172
+      ],
+      "albedoRGB": [
+        1.4290105104446411,
+        1.9217571020126343,
+        1.9629480838775635
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.654801416454698,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        302,
+        172
+      ],
+      "albedoRGB": [
+        1.5220985412597656,
+        2.033287286758423,
+        2.0761780738830566
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.647962315572646,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        306,
+        172
+      ],
+      "albedoRGB": [
+        2.4193813800811768,
+        3.277095079421997,
+        3.379059314727783
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.639011190096042,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        307,
+        172
+      ],
+      "albedoRGB": [
+        2.7184340953826904,
+        3.6761510372161865,
+        3.7931342124938965
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6368034317986275,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        308,
+        172
+      ],
+      "albedoRGB": [
+        2.2776734828948975,
+        3.0811519622802734,
+        3.173278331756592
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.634607706805159,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        312,
+        172
+      ],
+      "albedoRGB": [
+        1.498079776763916,
+        2.010516405105591,
+        2.054612398147583
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.625945378145203,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        313,
+        172
+      ],
+      "albedoRGB": [
+        1.4695605039596558,
+        1.9725010395050049,
+        2.0155110359191895
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.623809997937903,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        315,
+        172
+      ],
+      "albedoRGB": [
+        0.823337197303772,
+        1.0804100036621094,
+        1.0834245681762695
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.619575561942859,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        318,
+        172
+      ],
+      "albedoRGB": [
+        1.289021372795105,
+        1.7241843938827515,
+        1.7567752599716187
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.613314892936485,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        319,
+        172
+      ],
+      "albedoRGB": [
+        1.4823763370513916,
+        1.991593599319458,
+        2.0354154109954834
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.611252311949571,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        323,
+        172
+      ],
+      "albedoRGB": [
+        1.4569624662399292,
+        1.958784580230713,
+        2.002314805984497
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.603123834690564,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        270,
+        173
+      ],
+      "albedoRGB": [
+        1.4571577310562134,
+        1.9598523378372192,
+        2.0056116580963135
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.725575669846087,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        273,
+        173
+      ],
+      "albedoRGB": [
+        1.3624776601791382,
+        1.8255490064620972,
+        1.8624348640441895
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.717710699864313,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        274,
+        173
+      ],
+      "albedoRGB": [
+        1.1029715538024902,
+        1.4709783792495728,
+        1.4922159910202026
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.715112228948265,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        275,
+        173
+      ],
+      "albedoRGB": [
+        1.4817804098129272,
+        1.9917124509811401,
+        2.03564190864563
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.712525373393004,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        278,
+        173
+      ],
+      "albedoRGB": [
+        1.4499605894088745,
+        1.9380481243133545,
+        1.9767982959747314
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.704834633033046,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        280,
+        173
+      ],
+      "albedoRGB": [
+        1.43312668800354,
+        1.9241173267364502,
+        1.9667795896530151
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.699765794820391,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        281,
+        173
+      ],
+      "albedoRGB": [
+        1.4836399555206299,
+        1.9992166757583618,
+        2.0433411598205566
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.697248912140801,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        284,
+        173
+      ],
+      "albedoRGB": [
+        1.0537128448486328,
+        1.4002079963684082,
+        1.4181952476501465
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.689768567970054,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        288,
+        173
+      ],
+      "albedoRGB": [
+        1.437031626701355,
+        1.9273556470870972,
+        1.9692662954330444
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.679959306235243,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        294,
+        173
+      ],
+      "albedoRGB": [
+        1.2808600664138794,
+        1.7286654710769653,
+        1.7649030685424805
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6655996591570315,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        299,
+        173
+      ],
+      "albedoRGB": [
+        0.9060189127922058,
+        1.2034484148025513,
+        1.2142558097839355
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.653959761435534,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        300,
+        173
+      ],
+      "albedoRGB": [
+        1.073755145072937,
+        1.419581413269043,
+        1.4367156028747559
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.651667547860367,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        302,
+        173
+      ],
+      "albedoRGB": [
+        1.41925048828125,
+        1.9008598327636719,
+        1.939615249633789
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6471189857332575,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        303,
+        173
+      ],
+      "albedoRGB": [
+        1.486435055732727,
+        1.9957034587860107,
+        2.040576219558716
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.6448626617317545,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        304,
+        173
+      ],
+      "albedoRGB": [
+        1.1741737127304077,
+        1.564393401145935,
+        1.5893853902816772
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.642618325391977,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        320,
+        173
+      ],
+      "albedoRGB": [
+        1.2083011865615845,
+        1.6184755563735962,
+        1.6474039554595947
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.608349032789586,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    },
+    {
+      "straightThroughProxy": null,
+      "straightThroughOccludedByOtherGeometry": null,
+      "xy": [
+        266,
+        175
+      ],
+      "albedoRGB": [
+        0.9245192408561707,
+        1.2251533269882202,
+        1.2357959747314453
+      ],
+      "firstNode": 837,
+      "firstMaterial": 200,
+      "firstSourceId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "firstDistanceM": 6.734617451067317,
+      "idealReflectedProxy": null,
+      "reflectionOccludedByOtherGeometry": null
+    }
+  ],
+  "scope": "center ray deterministic geometry only, no Cycles sampled bounce/jitter/regenerated render; area proxy plane intersection is source-supported hypothesis not stochastic contribution proof"
+}
