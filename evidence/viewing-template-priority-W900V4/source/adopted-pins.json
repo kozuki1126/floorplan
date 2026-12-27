@@ -1,0 +1,55 @@
+{
+  "schema": "floorplan-W900V4-adopted-independent-UI-source-pins-v1",
+  "status": "ADOPTED_PARENT_VERIFIED_LOCAL_SOURCE_AND_BUILD_REPIN_ONLY",
+  "commit": "fbe2fa9fc10b80ee57ab6a9ea09c17b750074f30",
+  "tree": "2eae4a61862d03fa874eb9c16951764fe77d1596",
+  "source": {
+    "files": 1180,
+    "sha": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3"
+  },
+  "data": {
+    "files": 318,
+    "sha": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  },
+  "dist": {
+    "files": 7,
+    "sha": "dcc95878df96c63375c3c0f2ecfd9cd6152f5ca784e6060f08e6d5c45ed7e4c6",
+    "index": "0f68318f1513eeea4dc3a7f393f3a33255b0e23a4f877801912f2364bbc1edcf"
+  },
+  "conditionalProof": "9feec85176cbd478004fb32b3a3db602fee4f5e9",
+  "stageRecipe": "34d77dd224c11fb9625f39a670b5cb357c28caf1",
+  "W4a": {
+    "source": {
+      "files": 1185,
+      "sha": "29a82507f92fc5c00f881146572661903bea36179e115ec26d937289646a60a8"
+    },
+    "patch": "e0922bf99052454927e98af73921408eee498c80"
+  },
+  "VIEW": {
+    "source": {
+      "files": 1181,
+      "sha": "ddb7cbeeb4d6581f3cf5011c33d945b7bb8cb5041f37f56308078d3108be655a"
+    },
+    "patch": "3337e7b3a167f7b0480533e94405d29fe9085faa",
+    "runner": {
+      "git": "67eac0e5e3cf3e00ca2d3fdda0b9a5d970854a1b",
+      "sha": "d719134c4356d2a5d52f3bd632b57e555c5d10372e5059a7db6557444922537e",
+      "old": "0670eaafc0c54aa0bff9e00a6dc2ab1acfc2ceb9",
+      "changes": [
+        "BASE",
+        "SRC",
+        "BSRC",
+        "DIST",
+        "INDEX",
+        "report schema"
+      ],
+      "AST": "PASS"
+    },
+    "gate": "Current W900 A0 public 390 plan actual first. No candidate B stage without terminal A0_ACCESS_DEFICIT_ADMIT."
+  },
+  "testsRun": false,
+  "browser": false,
+  "build": false,
+  "stageMaterialized": false,
+  "rootChanged": false
+}

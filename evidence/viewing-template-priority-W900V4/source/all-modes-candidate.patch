@@ -1,0 +1,139 @@
+diff --git a/src/components/ViewPanel.tsx b/src/components/ViewPanel.tsx
+--- a/src/components/ViewPanel.tsx
++++ b/src/components/ViewPanel.tsx
+@@ -214,9 +214,48 @@
+       if (mountedRef.current) setAssetActionId(null);
+     }
+   };
++  // Viewing is task-first: the existing display block precedes protected design controls.
++  // Editing keeps the original DOM and keyboard order; the walkthrough sidecar remains separate.
++  const displayTemplateControls = (
++      <section className="panel-block" data-role="view-template-controls">
++        <h2><Layers3 size={14} /> 表示テンプレート</h2>
++        <div className="shape-actions">
++          {([
++            ['work', '作業'],
++            ['coordination', '調整'],
++            ['presentation', 'プレゼン'],
++            ['walkthrough', '歩行'],
++          ] as const).map(([template, label]) => (
++            <button
++              type="button"
++              key={template}
++              className={displayTemplate === template ? 'secondary active' : 'secondary'}
++              aria-pressed={displayTemplate === template}
++              onClick={() => {
++                setDisplayTemplate(template);
++                onTemplate(template);
++              }}
++            >{label}</button>
++          ))}
++        </div>
++        <label className="field"><span>投影方式</span><select value={settings.projection} onChange={(event) => onUpdate({ projection: event.target.value as ViewSettings['projection'] })}>
++          <option value="perspective">透視投影</option><option value="orthographic">平行投影</option>
++        </select></label>
++        <label className="field"><span>露出</span><input type="range" min={0.5} max={2} step={0.02} value={settings.exposure} onChange={(event) => onUpdate({ exposure: Number(event.target.value) })} /></label>
++        <div className="meta-row">
++          <label className="check"><input type="checkbox" checked={settings.showShadows} onChange={(event) => onUpdate({ showShadows: event.target.checked })} />影</label>
++          <label className="check"><input type="checkbox" checked={settings.showEdges} onChange={(event) => onUpdate({ showEdges: event.target.checked })} />輪郭</label>
++          <label className="check"><input type="checkbox" checked={settings.showGrid} onChange={(event) => onUpdate({ showGrid: event.target.checked })} />グリッド</label>
++        </div>
++      </section>
++  );
+   return (
+     <div className="view-panel">
+-      {readOnly && <p className="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>}
++      {readOnly && <p className="mode-readonly-notice" role="status">
++        <span aria-hidden="true">閲覧・編集保護｜表示・カメラ設定のみ</span>
++        <span className="sr-only">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</span>
++      </p>}
++      {readOnly && displayTemplateControls}
+       <section className="panel-block">
+         <div className="block-header"><h2>階・基準高さ</h2><button type="button" className="icon-tool" title={readOnly ? '編集モードで階を追加できます' : '階を追加'} aria-label="階を追加" disabled={readOnly} onClick={onAddLevel}><Plus size={14} /></button></div>
+         <div
+@@ -488,37 +527,7 @@
+         {!singleFloorWithoutConnections && <p className="hint">全館動線は最低FL階の出入口を外部避難点とし、各乗降点までの平面経路、通行方向、バリアフリー属性を含めて評価します。</p>}
+       </section>
+ 
+-      <section className="panel-block">
+-        <h2><Layers3 size={14} /> 表示テンプレート</h2>
+-        <div className="shape-actions">
+-          {([
+-            ['work', '作業'],
+-            ['coordination', '調整'],
+-            ['presentation', 'プレゼン'],
+-            ['walkthrough', '歩行'],
+-          ] as const).map(([template, label]) => (
+-            <button
+-              type="button"
+-              key={template}
+-              className={displayTemplate === template ? 'secondary active' : 'secondary'}
+-              aria-pressed={displayTemplate === template}
+-              onClick={() => {
+-                setDisplayTemplate(template);
+-                onTemplate(template);
+-              }}
+-            >{label}</button>
+-          ))}
+-        </div>
+-        <label className="field"><span>投影方式</span><select value={settings.projection} onChange={(event) => onUpdate({ projection: event.target.value as ViewSettings['projection'] })}>
+-          <option value="perspective">透視投影</option><option value="orthographic">平行投影</option>
+-        </select></label>
+-        <label className="field"><span>露出</span><input type="range" min={0.5} max={2} step={0.02} value={settings.exposure} onChange={(event) => onUpdate({ exposure: Number(event.target.value) })} /></label>
+-        <div className="meta-row">
+-          <label className="check"><input type="checkbox" checked={settings.showShadows} onChange={(event) => onUpdate({ showShadows: event.target.checked })} />影</label>
+-          <label className="check"><input type="checkbox" checked={settings.showEdges} onChange={(event) => onUpdate({ showEdges: event.target.checked })} />輪郭</label>
+-          <label className="check"><input type="checkbox" checked={settings.showGrid} onChange={(event) => onUpdate({ showGrid: event.target.checked })} />グリッド</label>
+-        </div>
+-      </section>
++      {!readOnly && displayTemplateControls}
+ 
+       {walkthroughSidecar}
+       <section className="panel-block">
+diff --git a/src/components/ViewPanelViewingTemplatePriority.test.tsx b/src/components/ViewPanelViewingTemplatePriority.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/ViewPanelViewingTemplatePriority.test.tsx
+@@ -0,0 +1,42 @@
++import {renderToStaticMarkup} from 'react-dom/server';
++import {describe,expect,it,vi} from 'vitest';
++import {ViewPanel} from './ViewPanel';
++import {createDefaultProject} from '../data/templates';
++import {makeDocument} from '../lib/storage';
++
++describe('viewing-only task-first display templates',()=>{
++ const doc=makeDocument(createDefaultProject('restaurant'),[],[],[]);
++ const render=(readOnly:boolean)=>{
++  const level=doc.levels[0]!,noop=vi.fn();
++  const html=renderToStaticMarkup(<ViewPanel readOnly={readOnly} project={doc.project} levels={[level]} verticalConnections={[]} activeLevelId={level.id}
++   onActiveLevel={noop} assets={[]} underlays={[]} settings={doc.viewSettings} onUpdate={noop} onTemplate={noop}
++   walkthroughSidecar={<section data-test-walkthrough-sidecar>動画計画参考</section>}
++   onImportAsset={async()=>{}} modelImportDisabled={true} assetUsage={{}} onAssignModelAsset={noop} onDeleteModelAsset={async()=>false}
++   onUpdateUnderlay={noop} onDeleteUnderlay={noop} onAddLevel={noop} onUpdateLevel={noop}
++   onAddVerticalConnection={noop} onUpdateVerticalConnection={noop} onDeleteVerticalConnection={noop}/>);
++  expect(noop).not.toHaveBeenCalled();
++  return html;
++ };
++ it.each([false,true])('keeps one template group and original section semantics (readOnly=%s)',readOnly=>{
++  const html=render(readOnly),template=html.indexOf('data-role="view-template-controls"'),floor=html.indexOf('階・基準高さ'),facade=html.indexOf('data-role="facade-elevation-summary"'),vertical=html.indexOf('aria-label="階間接続"'),sidecar=html.indexOf('data-test-walkthrough-sidecar');
++  expect(template).toBeGreaterThan(-1);expect(html.split('data-role="view-template-controls"')).toHaveLength(2);
++  expect(floor).toBeGreaterThan(-1);expect(floor).toBeLessThan(facade);expect(facade).toBeLessThan(vertical);expect(vertical).toBeLessThan(sidecar);
++  expect(template).toBeLessThan(sidecar);
++  if(readOnly){
++   expect(template).toBeLessThan(floor);
++   const notice=html.slice(html.indexOf('class="mode-readonly-notice"'),template);
++   expect(notice).toContain('aria-hidden="true">閲覧・編集保護｜表示・カメラ設定のみ');
++   expect(notice).toContain('class="sr-only">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。');
++  }else{
++   expect(vertical).toBeLessThan(template);expect(html).not.toContain('class="mode-readonly-notice"');
++  }
++  const block=html.slice(template,html.indexOf('</section>',template));
++  for(const label of ['作業','調整','プレゼン','歩行'])expect(block.split('>'+label+'</button>')).toHaveLength(2);
++  expect((block.match(/aria-pressed="true"/g)??[])).toHaveLength(1);
++  expect((block.match(/aria-pressed="false"/g)??[])).toHaveLength(3);
++  expect(block).not.toContain('disabled=""');
++  for(const label of ['投影方式','露出','影','輪郭','グリッド'])expect(block).toContain(label);
++  // All original design controls remain in their existing section, protected in viewing.
++  expect(html).toContain('aria-label="階を追加"');expect(html).toContain('aria-label="編集する階"');expect(html).toContain('data-role="level-attributes-disclosure"');
++ });
++});

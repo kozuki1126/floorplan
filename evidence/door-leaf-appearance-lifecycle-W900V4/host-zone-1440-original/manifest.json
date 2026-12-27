@@ -1,0 +1,149 @@
+{
+  "scope": "Separate synthetic host8 PASS and generated-zone11 PASS final selected-zone resize-overlay hit HOLD. Source-only, actual raw all preserved; no physical/renderer claim.",
+  "receipts": {
+    "host": {
+      "terminal": "PASS_SOURCE_ONLY",
+      "checks": 8,
+      "passed": 8,
+      "failure": null
+    },
+    "zone": {
+      "terminal": "HOLD",
+      "checks": 12,
+      "passed": 11,
+      "failure": "exact native opening gap center hit za-opening-00nfomr"
+    }
+  },
+  "archiveBytes": 1473667,
+  "archiveSHA": "5f33aa9d7e23f2b5b5659b2f022100f39f0d8f784a4577529eb33c6212468e81",
+  "archiveGit": "d6ae3a966ba5ed85a2d7931f82171b0670f2fdea",
+  "fileCount": 22,
+  "objectCount": 14,
+  "files": {
+    "host/01-host-transferred.png": {
+      "sha256": "e7d2dcbfc9d77c89c8863a2e1f9bd8326526bdb903e2a9bf452123597f43f75e",
+      "bytes": 305945
+    },
+    "host/base.json": {
+      "sha256": "91c5347362c4fffd0ec5369348dc6a71fccaf08d12ff8b3bdbcaefadf9f5df8e",
+      "bytes": 56992
+    },
+    "host/host-transferred.json": {
+      "sha256": "81110506388953f664e3c2d4e2e67c960af0b64c0ede8459a9cfbde0f8914f75",
+      "bytes": 56997
+    },
+    "host/redo-host.json": {
+      "sha256": "81110506388953f664e3c2d4e2e67c960af0b64c0ede8459a9cfbde0f8914f75",
+      "bytes": 56997
+    },
+    "host/report.json": {
+      "sha256": "7d15330e2bf0ce647d46bb427a6dd536adeaf7b8e9214b7e2de530c59bef0af0",
+      "bytes": 2367
+    },
+    "host/restore-host.json": {
+      "sha256": "91c5347362c4fffd0ec5369348dc6a71fccaf08d12ff8b3bdbcaefadf9f5df8e",
+      "bytes": 56992
+    },
+    "host/undo-host.json": {
+      "sha256": "91c5347362c4fffd0ec5369348dc6a71fccaf08d12ff8b3bdbcaefadf9f5df8e",
+      "bytes": 56992
+    },
+    "host/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "zone/01-stable-appearance.png": {
+      "sha256": "e592558e751c6fb32822576c507851526b4fa0451c1685ae5de807b47404f264",
+      "bytes": 249246
+    },
+    "zone/02-conflict-cancel.png": {
+      "sha256": "0004449594c66944468f8b99e9e91dd04393d9d141f2db1b83176355d7a5d08c",
+      "bytes": 328625
+    },
+    "zone/03-conflict-confirm.png": {
+      "sha256": "5b71408a35b24c5cca5ddac6a48c13177907f343e146f788674584b788634d8a",
+      "bytes": 328633
+    },
+    "zone/HOLD.png": {
+      "sha256": "92a2b84bfed0229133cc9ac95487f181826a98dcf03cb827ec1917a871f7a2b1",
+      "bytes": 249304
+    },
+    "zone/base.json": {
+      "sha256": "3b0ba9dca18975a507524f7fb93e110aec29b3b047e8afbf202c1fa2b39f9a80",
+      "bytes": 6362
+    },
+    "zone/cancel-conflict.json": {
+      "sha256": "3b0ba9dca18975a507524f7fb93e110aec29b3b047e8afbf202c1fa2b39f9a80",
+      "bytes": 6362
+    },
+    "zone/confirmed-generated.json": {
+      "sha256": "83daddc563a6337e5862a27eb418dc1c2e06d700fafb3cf8ad7bc7fd810e102a",
+      "bytes": 6258
+    },
+    "zone/redo-generated.json": {
+      "sha256": "83daddc563a6337e5862a27eb418dc1c2e06d700fafb3cf8ad7bc7fd810e102a",
+      "bytes": 6258
+    },
+    "zone/report.json": {
+      "sha256": "0c895f8fc793ee1a809854c7f945189c0aaff05972cbf9001e7f23e856c394b8",
+      "bytes": 4667
+    },
+    "zone/restore-generated.json": {
+      "sha256": "3b0ba9dca18975a507524f7fb93e110aec29b3b047e8afbf202c1fa2b39f9a80",
+      "bytes": 6362
+    },
+    "zone/stable-generated.json": {
+      "sha256": "1d0969786d2defc11452e8974b58a6dd23cb8b6792efce5181a6136aede8f2b7",
+      "bytes": 6362
+    },
+    "zone/undo-generated.json": {
+      "sha256": "3b0ba9dca18975a507524f7fb93e110aec29b3b047e8afbf202c1fa2b39f9a80",
+      "bytes": 6362
+    },
+    "zone/undo-stable.json": {
+      "sha256": "3b0ba9dca18975a507524f7fb93e110aec29b3b047e8afbf202c1fa2b39f9a80",
+      "bytes": 6362
+    },
+    "zone/runner.log": {
+      "sha256": "5a09128bd9b1175bca5c2c641d6eb1f1a5ee121320cd5e36a4e353b2ab735f2c",
+      "bytes": 1104
+    }
+  },
+  "parts": [
+    {
+      "path": "door-host-zone-1440-original-cas.zip.part000",
+      "offset": 0,
+      "bytes": 360000,
+      "sha256": "6c52a88b1cc83307ec76a4c14f5f75207b663ef349621316bc6124ae5b49fc08",
+      "gitBlob": "899c203acb84996a7ba853ab131ff98155c5c002"
+    },
+    {
+      "path": "door-host-zone-1440-original-cas.zip.part001",
+      "offset": 360000,
+      "bytes": 360000,
+      "sha256": "c05331f845c5a24612c4cf998ae756cff599682b6ebed89f8dd8e56cfd89408d",
+      "gitBlob": "8230d0a6d06ac1b2d2a38890556b7f53f5df4504"
+    },
+    {
+      "path": "door-host-zone-1440-original-cas.zip.part002",
+      "offset": 720000,
+      "bytes": 360000,
+      "sha256": "3f3f4228c8264115bb62e5dd8adfc67e90982eb117d88c46956bd2fe2c769c61",
+      "gitBlob": "4abea928220206c87c77617dc25fb772d1a87910"
+    },
+    {
+      "path": "door-host-zone-1440-original-cas.zip.part003",
+      "offset": 1080000,
+      "bytes": 360000,
+      "sha256": "68b0a2c1a21c43c40212240dc0fb698ae8d73f4e6f60eea42cec123891aff3b0",
+      "gitBlob": "354f27abea75bb47997e598e9d59cb1f820a9e1d"
+    },
+    {
+      "path": "door-host-zone-1440-original-cas.zip.part004",
+      "offset": 1440000,
+      "bytes": 33667,
+      "sha256": "c5524e2b652ef46d5ab331fbe653ce7e54dfbfeb3675f3141b4681d8dba72ee2",
+      "gitBlob": "388371f178e6212510d0f03ddff1fc642e7ce7e3"
+    }
+  ]
+}

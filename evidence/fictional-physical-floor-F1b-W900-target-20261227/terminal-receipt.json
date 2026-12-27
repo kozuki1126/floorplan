@@ -1,0 +1,35 @@
+{
+  "scope": "isolated F1b target and TypeScript only; CPU scene graph; no build/browser/native raw GLB/adoption",
+  "sourceCount": 1190,
+  "sourceSha256": "fb468df28cf1c06e679e8ab792c28e4ff10157dfd8c786fd04c2d7905bc759a3",
+  "baseCount": 1188,
+  "baseSha256": "3004ccb088f75af68352bc76f1990b500bcfcca03eb877ac8409ba34384d400f",
+  "target": {
+    "workers": 1,
+    "files": 6,
+    "tests": 486,
+    "result": "PASS",
+    "durationSeconds": 111.04,
+    "logBytes": 229,
+    "logSha256": "b32f81f4daa7f4a65737774f68bcb78fdcc725239f160108c0607affdb8f6e41",
+    "paths": [
+      "src/lib/physicalFloorSceneV1.test.ts",
+      "src/lib/physicalFloorPartitionV1.test.ts",
+      "src/lib/physicalFloorWorldUvV1.test.ts",
+      "src/lib/w900AppTrial.test.ts",
+      "src/lib/cgGlbExportContract.test.ts",
+      "src/components/ThreePreview.test.ts"
+    ]
+  },
+  "tsc": {
+    "result": "PASS",
+    "exitCode": 0,
+    "exitObservedBy": "parent execution session terminal; independent child verifies empty stdout",
+    "logBytes": 0,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independentSourceReadback": true,
+  "distExists": false,
+  "actualBrowser": false,
+  "actualRawGLB": false
+}

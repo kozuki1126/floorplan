@@ -1,0 +1,54 @@
+{
+  "schema": "floorplan-W900V4-VIEW-plan-only-separate-source-candidate-v1",
+  "base": {
+    "commit": "fbe2fa9fc10b80ee57ab6a9ea09c17b750074f30",
+    "tree": "2eae4a61862d03fa874eb9c16951764fe77d1596",
+    "source": {
+      "files": 1180,
+      "sha": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3"
+    }
+  },
+  "source": {
+    "files": 1181,
+    "sha": "25412292f41d3de6cce59c04db36dc0ab24d8d193c91805f224c80ebbc30cc52"
+  },
+  "patch": {
+    "git": "af51b4dbc9f682fec3f13ed3696bbb2db38c4f5a",
+    "sha": "d67c672b939c391e6433156a7931295eb60a7603d7735eb0e2322a2370101633",
+    "applyCheck": true
+  },
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "old": "7615628fb8d5b71a34972732cd7fa56e550721e35406bcc3495321bee3d467d7",
+      "new": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6"
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "old": "93c8392e4b50b37fefc6e19253372ff7f9e6ea581d13d95ce81459fed631d681",
+      "new": "00b9936cfdbf1af663b9291053255f1bd846ffb0067210156cd8fe1b10ff1c7e"
+    },
+    {
+      "path": "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+      "old": null,
+      "new": "6cc7eccccce9e0050c7c0983d3fca40af7cb7187cb3b35b5d79dbeff15ad294a"
+    }
+  ],
+  "viewSourceGit": "988dd67655c9e3c61a8bfdf91d9e0fae72cdf689",
+  "testSourceGit": "ac0142355a621409192ad585b5db5802f44372b1",
+  "priorAllModesCandidate": "3337e7b3a167f7b0480533e94405d29fe9085faa",
+  "priorThreeFirstHOLD": "642b1c4dcb58236bd3dab5859109d48b23031cda",
+  "priorThreeV2Runner": "c67f2185498843559a03347a53a22d7e6f86f883",
+  "priorPlanPass": [
+    "09176049295e02368f0bebe05d662564721d6ad8",
+    "b0dbcf0b3b6ca6f7201617f369665f699ef00122",
+    "6260a5481a9414b844e847202cfbfaa34215f0d1"
+  ],
+  "scope": "Only actual plan viewing changes priority/compact notice. App committed viewMode explicit optional prop; absent/three/split/editing legacy original DOM/order/notice/no data-role. W3 and all non-template controls untouched. 3D source legacy, not certified.",
+  "gate": "Current W900 A0 deficit already exact; new source B requires fresh target/tsc/build and independent A0/B/A1 plan 320/390/1440 strict all previous gates. Additional public UI source scope proof in three/split using deliberately disabled WebGL, no render or screenshot-quality claim, legacy notice and section order exact against A0/A1. No retries of prior 3D capture failure. Preserve original HOLD separately.",
+  "testsRun": false,
+  "tsc": false,
+  "build": false,
+  "browser": false,
+  "rootWrites": false
+}
