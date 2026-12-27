@@ -1,0 +1,260 @@
+{
+  "terminal": "PASS_COMBINED_FLOOR_DOOR_PUBLIC_LIFECYCLE",
+  "arm": "L",
+  "width": 1440,
+  "pins": {
+    "source": [
+      1201,
+      "5c5c02bceb0d123ca152cf3cf25c6234c3a95b7543db9bd4aeb719ea8e9966c0"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "7e278bde3184f95ba84e07f807bb211f7bfd3222c8f6f5eff7ada6d35638c6cb"
+    ],
+    "index": "d8fccbdc9cbc87dca0d8b171e353e2d3c2382754c5ad94207bce3bda5b18e617"
+  },
+  "inputs": {
+    "original": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "C": "3283e7da4aa35e417a1a453b83b9f710ceecd5342a2d1f2781387b226ae2f92d",
+    "NEG-overlap": "e9c3ebbab2c8ea8c6479d5c364c6e22977a03772098d3c469b2b0a996cc575c8",
+    "NEG-missing": "d20b922a0190070c0904ba0e8e0fddb883e2a4cddc887d9dded7b39319d32c26",
+    "NEG-unsupported": "d4b165737cca647750893c0f2911097400dd1878a036cc0ffe8f25b5832dfb99",
+    "NEG-door": "34cdba9c8471dc0e623c3cdd1260e88e37e2e206658db069616d9c4780b7c4c3"
+  },
+  "checks": [
+    {
+      "name": "exact normalized import",
+      "pass": true
+    },
+    {
+      "name": "autosave-initial",
+      "pass": true
+    },
+    {
+      "name": "global fallback only changes",
+      "pass": true
+    },
+    {
+      "name": "fallback-undo",
+      "pass": true
+    },
+    {
+      "name": "fallback-redo",
+      "pass": true
+    },
+    {
+      "name": "fallback-restored",
+      "pass": true
+    },
+    {
+      "name": "rejected shell unchanged",
+      "pass": true
+    },
+    {
+      "name": "rejected level unchanged",
+      "pass": true
+    },
+    {
+      "name": "zone source changed not floor polygon",
+      "pass": true
+    },
+    {
+      "name": "zone edit retains exact authored door metadata and all openings",
+      "pass": true
+    },
+    {
+      "name": "zone-undo",
+      "pass": true
+    },
+    {
+      "name": "invalid drag unchanged",
+      "pass": true
+    },
+    {
+      "name": "pointercancel unique SVG ancestor witness",
+      "pass": true
+    },
+    {
+      "name": "synthetic pointercancel dispatched on actual SVG",
+      "pass": true
+    },
+    {
+      "name": "pointercancel unchanged",
+      "pass": true
+    },
+    {
+      "name": "NEG-overlap no replacement confirmation",
+      "pass": true
+    },
+    {
+      "name": "NEG-overlap kept current source",
+      "pass": true
+    },
+    {
+      "name": "NEG-missing no replacement confirmation",
+      "pass": true
+    },
+    {
+      "name": "NEG-missing kept current source",
+      "pass": true
+    },
+    {
+      "name": "NEG-door no replacement confirmation",
+      "pass": true
+    },
+    {
+      "name": "NEG-door kept current source",
+      "pass": true
+    },
+    {
+      "name": "autosave-final",
+      "pass": true
+    },
+    {
+      "name": "reload persisted exact source",
+      "pass": true
+    },
+    {
+      "name": "source field retained and no invented costs/geometry",
+      "pass": true
+    },
+    {
+      "name": "source/data/build unchanged",
+      "pass": true
+    },
+    {
+      "name": "input hashes unchanged",
+      "pass": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "screens": {
+    "01-import": {
+      "sha256": "5dafb8ff7f1297b49925fbea771162d73f145bb0360e08232372981f7ed64c71",
+      "bytes": 329793
+    },
+    "shell-shrink-rejected": {
+      "sha256": "635e5bcd519f6a8085e4a3d33eb9c6eab9205e2c682500e398d9ab576532d204",
+      "bytes": 341601
+    },
+    "level-add-rejected": {
+      "sha256": "5063970bf97f1ae44ddadff964abefedb279ad8f104a99302ba75c32f39048eb",
+      "bytes": 344719
+    },
+    "invalid-drag-rejected": {
+      "sha256": "3810c5f0f1354fe222e4cd7e54f5a0fef7356eb906a3259ef0e89002bde85333",
+      "bytes": 344309
+    },
+    "NEG-overlap-rejected": {
+      "sha256": "c98e42768e19f788c16f2488d627698c3b73762c5d6ef3bd4558577682c344b1",
+      "bytes": 323970
+    },
+    "NEG-missing-rejected": {
+      "sha256": "e4801f10845daee94098d54f1ae030a788c5bc4fc9022a24781054fc753f4807",
+      "bytes": 323953
+    },
+    "NEG-door-rejected": {
+      "sha256": "c98e42768e19f788c16f2488d627698c3b73762c5d6ef3bd4558577682c344b1",
+      "bytes": 323970
+    },
+    "final": {
+      "sha256": "752a3e3b1df86eb871a4c6d23006054bfd34a41fbc9fce17c97bb80c98c962d0",
+      "bytes": 325725
+    }
+  },
+  "downloads": {
+    "baseline.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-changed.json": {
+      "sha256": "b1ac515e17c44bf0f6ee53673d6db1b8b026991c4e83419aa1cf052d7288394b",
+      "bytes": 57872,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-undo.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-redo.json": {
+      "sha256": "b1ac515e17c44bf0f6ee53673d6db1b8b026991c4e83419aa1cf052d7288394b",
+      "bytes": 57872,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "fallback-restored.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "shell-after-reject.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "level-after-reject.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "zone-moved.json": {
+      "sha256": "96e44777c0c20132c08b3a12d57fbea4605e223c028a6e8aa78e22ccc83772eb",
+      "bytes": 57866,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "zone-undo.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "after-invalid-drag.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "after-cancel.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "NEG-overlap-after.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "NEG-missing-after.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "NEG-door-after.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "reload.json": {
+      "sha256": "681258fb451bf84b42c5792f13c39eeacfafcf07be98b8a13a7a11fd2c11586c",
+      "bytes": 57867,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    }
+  },
+  "errors": [],
+  "lifecycleReceiptSHA": null,
+  "engine": {
+    "version": "158.0.8127.0",
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--disable-webgl"
+    ]
+  }
+}
