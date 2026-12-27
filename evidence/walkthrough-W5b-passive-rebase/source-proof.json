@@ -1,0 +1,110 @@
+{
+  "scope": "Exact W5b V3 conditional passive rebase patch; source-only, no stage/build/actual",
+  "baseSource": [
+    1189,
+    "6f2ef1edd080a0a4385aeff54539e2bc668b3094592c4c0e504666fdc330a6d2"
+  ],
+  "candidateSource": [
+    1195,
+    "ec4d5fa2a9db52244a6b1faa088a9d647b6592c92cf006514ad508e573d1868c"
+  ],
+  "patchGit": "9870c9fa18faf82fbd968c23edaeb309e8ba3cfd",
+  "patchSHA": "b6cbce4b0f35eb7f18046711437868a9c5a8a9f7a8a665f8608b456a558fd052",
+  "patchBytes": 71213,
+  "applyCheck": "PASS against adopted passive current exact source, git apply --check stdin",
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "baseSHA": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "v3SHA": "5107f69fc388fb7bed1042ddae800e7239c55624d58ea48de1798d1328f7143e",
+      "mergedSHA": "5107f69fc388fb7bed1042ddae800e7239c55624d58ea48de1798d1328f7143e",
+      "git": "49bce9dac0f4847ca533bd12b89d673ba4518c3d",
+      "bytes": 257019
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "baseSHA": "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f",
+      "v3SHA": "a7aeb00c01a3342d79a1a7fb85fb9a5be9a2433fd67bb82dc545139cc2799c5a",
+      "mergedSHA": "c1e2d09290ff8d08f03f449faf4caf0024d116d6f7f6a5d0141c14be230731ff",
+      "git": "4d66f4fed826d53726cf6cef2e81ab034f3fd217",
+      "bytes": 35546
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.test.tsx",
+      "baseSHA": null,
+      "v3SHA": "4dfb51e1089710b7d56c4b561f4cb3c4129d270b72c91539f8c97ad1af867e31",
+      "mergedSHA": "4dfb51e1089710b7d56c4b561f4cb3c4129d270b72c91539f8c97ad1af867e31",
+      "git": "a758e1a4f89876a4f17f4d52b5c4ffd676dc2d58",
+      "bytes": 2636
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.tsx",
+      "baseSHA": null,
+      "v3SHA": "2b7cdee6ef027ea7b493471411e6a71ba49a92734fb31e117588ac51ea512428",
+      "mergedSHA": "2b7cdee6ef027ea7b493471411e6a71ba49a92734fb31e117588ac51ea512428",
+      "git": "3fee76605d02140896eb7930340ddbabc4c82995",
+      "bytes": 2916
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.test.ts",
+      "baseSHA": null,
+      "v3SHA": "34b4382346e9a93350c4e50c0a5d9e47b046ae5c9e5b2c9406e26d685fb20b7f",
+      "mergedSHA": "5e536b5f8d86c3834ac0c0f797138fd5238d0ca62efc8dcf6779b5d1c629f0d1",
+      "git": "b49aa5ef3aeb1394ccda8080e5a27ffb0b875606",
+      "bytes": 6930
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.ts",
+      "baseSHA": null,
+      "v3SHA": "5b65c83ac27426ec637412c4aef32d9797874a063a34bb05804e7dd8cfeafad5",
+      "mergedSHA": "21cbc2e7491c3bc8f679ba549f6892ded4fd39de5a6ec01e02d85e0075a1d6ab",
+      "git": "709219400397813372030b66d700a78011f5a34f",
+      "bytes": 6600
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "baseSHA": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "v3SHA": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "mergedSHA": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "git": "1e650413066d5a62017c379dfd26be790b1e855c",
+      "bytes": 3896
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "baseSHA": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "v3SHA": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "mergedSHA": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "git": "46424bc09321b52ce716bf07d021a925bf8e2d85",
+      "bytes": 8838
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.test.ts",
+      "baseSHA": null,
+      "v3SHA": "4e497bd96519f9d335ba72b313998d8fe87f8014eca66ea6bc7f7b0e57e3258e",
+      "mergedSHA": "f84b8cf98796fc661638974fb4c799bd647106de521f1609ef2ab62bda2e1b24",
+      "git": "0047d1cf41d71410d09181350fb38cd7866d1c72",
+      "bytes": 19037
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.ts",
+      "baseSHA": null,
+      "v3SHA": "b18b5a9accc45afeb5d34507db912b5f8477d4e79d24fc9688f7baa6037fbd08",
+      "mergedSHA": "24ab3ab2ea08072d7c0cc62bb94569db112de4e0d875ceb38df2a4061e7d1a5f",
+      "git": "d0b52b54d6a3fe32bc2c9c4cb5103c8745dbf7e6",
+      "bytes": 17576
+    }
+  ],
+  "priorVirtualPlan": "7e0a2ec4b452dc1838120c8fa65c1af950fdb2d4",
+  "passiveUnchangedExceptExportPanel": [
+    "src/components/ExportPanel.test.ts",
+    "src/components/ThreePreview.test.ts",
+    "src/components/ThreePreview.tsx",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/cgGlbExportContract.ts",
+    "src/lib/cgPassiveCeiling.ts",
+    "src/types.ts"
+  ],
+  "actualLimitations": [
+    "Frozen V3 positive183 strict PASS, lock15 and replacement13 raw PASS with separate capture HOLD, tab57 visible in-flight PASS, original hidden plan pending scope unresolved, initial geometry12 raw capture HOLD no cross; fresh current merged candidate requires exact scoped gates."
+  ]
+}
