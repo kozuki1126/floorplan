@@ -1,0 +1,60 @@
+{
+  "schema": "viewing-template-priority-CG-source-proof-v1",
+  "base": {
+    "commit": "65c1791826e0bbd1c36a5bad84b8d028783979af",
+    "tree": "74a51d8b356e5abe9bdb2746e06d66eb60ffa025",
+    "sourceCount": 1177,
+    "sourceDigest": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3",
+    "distDigest": "7a3599df11c1645856946fde191becd7b23f4b699f3c8dd4faece3512388e927",
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168",
+    "index": "624101f35eb7fc3af338e946c8cdb924fda202433b4140ac287ef2c24789c7b3"
+  },
+  "candidate": {
+    "patch": "3337e7b3a167f7b0480533e94405d29fe9085faa",
+    "refs": [
+      {
+        "path": "src/components/ViewPanel.tsx",
+        "before": "93c8392e4b50b37fefc6e19253372ff7f9e6ea581d13d95ce81459fed631d681",
+        "after": "d13f37cca6bf6c3adb9f08d54e9c72e07ff7145ff67ef8be90e59978b3206309",
+        "git": "cea4ce096d6df3879ea26fd6873ff25d47cf7964"
+      },
+      {
+        "path": "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+        "before": null,
+        "after": "cba7e2ddc8bd48efa27234a16c49bea1ab30393553ffc8f7ffeed09e6b0a3aec",
+        "git": "8e33a6a79f86ff09552479f9e9d990c15f03f902"
+      }
+    ],
+    "sourceCount": 1178,
+    "sourceDigest": "44fe4491d7e22867cf3130518b8594d4464ac77006119812a04e72db72081e30"
+  },
+  "preregGit": "2f27368c66f1a3066117819928c59dd240f6afab",
+  "actualRunnerGit": "0670eaafc0c54aa0bff9e00a6dc2ab1acfc2ceb9",
+  "conditionalStageGit": "6b7c131b6ed17997552298171de4c46a4682ae8b",
+  "historicalActual": [
+    {
+      "path": "/tmp/w3-sidecar-D1V4-v2-390/B/01-current-timeline.png",
+      "sha256": "bcc5e083781dcc14631084986c7877c0b8c6e2612d2bc89430f519b5435ab256",
+      "viewPanelSourceIdentical": true
+    },
+    {
+      "path": "/tmp/floorplan-fictional-cafe-3d-1440/プレゼン-アイソメ表示.png",
+      "sha256": "e32ccb23e6b487474a4bf3fde51152569d974315b0823bfa1255c88b7c1904bf"
+    }
+  ],
+  "static": {
+    "gitApplyCheck": "PASS",
+    "originalTemplateBlock1909BytesExactExceptDataRole": true,
+    "protectedDesignSectionsByteExact": true,
+    "W3AndAllFollowingSectionsByteExact": true,
+    "editingOrderUnchanged": true,
+    "originalFullNoticeRetainedInSRText": true,
+    "runnerAST": "PASS",
+    "stageAST": "PASS",
+    "tests": "NOT_RUN",
+    "tsc": "NOT_RUN",
+    "build": "NOT_RUN",
+    "browser": "NOT_RUN"
+  },
+  "gate": "A0 clean current first-screen deficit required before staging B; historic images not A0 metric. No source mutation root, no UI/renderer claim."
+}
