@@ -1,0 +1,153 @@
+
+ RUN  v4.1.10 /tmp/walkthrough-plan-v1-adopted4c
+
+ ❯ src/lib/walkthroughPlanV1.test.ts (10 tests | 6 failed) 43ms
+     × rejects duplicate shot id/invalid time units/nonframe-aligned boundary 9ms
+     × rejects missing/continuous cuts, forbids auto-cross-level transitions 2ms
+     × rejects nonfinite and off-grid coordinates, time, lens and eye FL 2ms
+     × rejects nonmonotonic/missing endpoints, coincident look target and impossible pitch 1ms
+     × bounded shot and key counts fail closed 1ms
+     × unbound sidecar and bound current source never mean renderer/collision admission 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough sidecar-v1 structural validation > rejects duplicate shot id/invalid time units/nonframe-aligned boundary
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, issue: 'invalid-shot' }
+
+- Expected
++ Received
+
+  {
+-   "issue": "invalid-shot",
++   "issue": "invalid-source-link",
+    "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:41:52
+     39|  });
+     40|  it('rejects duplicate shot id/invalid time units/nonframe-aligned bou…
+     41|   expect(mutate(p=>{p.shots[1].id=p.shots[0].id})).toMatchObject({ok:f…
+       |                                                    ^
+     42|   expect(validateWalkthroughPlanV1({...plan(),timeUnit:'ms'})).toEqual…
+     43|   expect(mutate(p=>{p.shots[0].durationSeconds=5.001})).toMatchObject(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough sidecar-v1 structural validation > rejects missing/continuous cuts, forbids auto-cross-level transitions
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "issue": "invalid-transition",
++   "issue": "invalid-source-link",
+    "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:46:75
+     44|  });
+     45|  it('rejects missing/continuous cuts, forbids auto-cross-level transit…
+     46|   expect(mutate(p=>{(p.shots[1] as any).transition={kind:'continuous'}…
+       |                                                                           ^
+     47|   expect(mutate(p=>{(p.shots[1] as any).transition={kind:'hard-cut',re…
+     48|   expect(mutate(p=>{p.shots[1].levelId='other'})).toMatchObject({ok:fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough sidecar-v1 structural validation > rejects nonfinite and off-grid coordinates, time, lens and eye FL
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, issue: 'invalid-track' }
+
+- Expected
++ Received
+
+  {
+-   "issue": "invalid-track",
++   "issue": "invalid-source-link",
+    "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:52:108
+     50|  });
+     51|  it('rejects nonfinite and off-grid coordinates, time, lens and eye FL…
+     52|   for(const n of [NaN,Infinity,3950.01,1_000_000.1])expect(mutate(p=>{…
+       |                                                                                                            ^
+     53|   expect(mutate(p=>{p.shots[0].position.keys[1].timeSeconds=4.9999})).…
+     54|   expect(mutate(p=>{p.shots[0].lens.focalLengthMm=0})).toMatchObject({…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough sidecar-v1 structural validation > rejects nonmonotonic/missing endpoints, coincident look target and impossible pitch
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, issue: 'invalid-track' }
+
+- Expected
++ Received
+
+  {
+-   "issue": "invalid-track",
++   "issue": "invalid-source-link",
+    "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:59:66
+     57|  });
+     58|  it('rejects nonmonotonic/missing endpoints, coincident look target an…
+     59|   expect(mutate(p=>{p.shots[0].position.keys[0].timeSeconds=1})).toMat…
+       |                                                                  ^
+     60|   expect(mutate(p=>{p.shots[0].position.keys.splice(1,0,{timeSeconds:0…
+     61|   expect(mutate(p=>{const s=p.shots[0];if(s.aim.kind==='target')s.aim.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough sidecar-v1 structural validation > bounded shot and key counts fail closed
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, issue: 'limit' }
+
+- Expected
++ Received
+
+  {
+-   "issue": "limit",
++   "issue": "invalid-source-link",
+    "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:65:59
+     63|  });
+     64|  it('bounded shot and key counts fail closed',()=>{
+     65|   expect(validateWalkthroughPlanV1({...plan(),shots:[]})).toEqual({ok:…
+       |                                                           ^
+     66|   expect(validateWalkthroughPlanV1({...plan(),shots:Array(33).fill(pla…
+     67|   expect(mutate(p=>{p.shots[0].position.keys=Array(129).fill(p.shots[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/lib/walkthroughPlanV1.test.ts > walkthrough exact native source identity and live source status > unbound sidecar and bound current source never mean renderer/collision admission
+AssertionError: expected { ok: false, …(1) } to match object { ok: true, …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "rendererAdmission": false,
+-   "sourceState": "unbound",
++   "ok": false,
+  }
+
+ ❯ src/lib/walkthroughPlanV1.test.ts:72:50
+     70| describe('walkthrough exact native source identity and live source sta…
+     71|  it('unbound sidecar and bound current source never mean renderer/coll…
+     72|   expect(await inspectWalkthroughPlanV1(plan())).toMatchObject({ok:tru…
+       |                                                  ^
+     73|   const d=document(),p=await linked(d),snapshot=JSON.stringify([p,d]);
+     74|   expect(await inspectWalkthroughPlanV1(p,d)).toMatchObject({ok:true,s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+   Start at  19:55:29
+   Duration  1.78s (transform 1.13s, setup 0ms, import 1.39s, tests 43ms, environment 0ms)
+

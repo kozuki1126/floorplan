@@ -1,0 +1,82 @@
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -480,6 +480,20 @@
+   return disclosure !== null && panel.contains(disclosure);
+ }
+ 
++/** Only the exact opened precision-duplicate summary owns Escape. Its local
++ * handler closes the disclosure; inputs, closed/unrelated details and other
++ * drawer targets retain the existing parent Escape behavior. */
++export function inspectorPrecisionDuplicateOwnsDrawerEscape(
++  drawer: 'left' | 'right',
++  key: string,
++  panel: Pick<Element, 'contains'>,
++  target: Element | null,
++): boolean {
++  if (drawer !== 'right' || key !== 'Escape' || !target || !panel.contains(target)) return false;
++  const disclosure = target.closest('details[data-role="selected-fixture-precision-duplicate"][open]');
++  return disclosure !== null && panel.contains(disclosure) && disclosure.querySelector(':scope > summary') === target;
++}
++
+ export type InitialWorkspaceLayout = Readonly<{
+   viewMode: ViewMode;
+   leftPanelOpen: boolean;
+@@ -1147,6 +1161,7 @@
+         // The exact opened Inspector disclosure handles its own Escape on the
+         // local React handler; do not let this window capture close its drawer.
+         if(inspectorEnvelopeOwnsDrawerEscape(activeDrawer,event.key,panel,target instanceof Element ? target : null))return;
++        if(inspectorPrecisionDuplicateOwnsDrawerEscape(activeDrawer,event.key,panel,target instanceof Element ? target : null))return;
+         event.preventDefault();
+         event.stopImmediatePropagation();
+         closeDrawer(activeDrawer);
+diff --git a/src/App.test.ts b/src/App.test.ts
+--- a/src/App.test.ts
++++ b/src/App.test.ts
+@@ -21,6 +21,7 @@
+   decideBuiltinPresetAttachment,
+   deriveInitialWorkspaceLayout,
+   inspectorEnvelopeOwnsDrawerEscape,
++  inspectorPrecisionDuplicateOwnsDrawerEscape,
+   deriveWorkspaceSplitOrientation,
+   deriveThreePreviewMountPolicy,
+   nextLevelSelectionOwnership,
+@@ -77,6 +78,38 @@
+     const n=nodes();
+     expect(inspectorEnvelopeOwnsDrawerEscape('right','Escape',n.panel,null)).toBe(false);
+     expect(n.contains).not.toHaveBeenCalled();
++  });
++});
++
++describe('Inspector precision duplicate Escape ownership inside the responsive drawer', () => {
++  const selector='details[data-role="selected-fixture-precision-duplicate"][open]';
++  function nodes(openExact=true,targetIsSummary=true,targetInside=true,disclosureInside=true) {
++    const summary={} as Element;
++    const querySelector=vi.fn((value:string)=>value===':scope > summary'?summary:null);
++    const disclosure={querySelector} as unknown as Element;
++    const closest=vi.fn((value:string)=>openExact&&value===selector?disclosure:null);
++    const target=targetIsSummary?Object.assign(summary,{closest}):{closest} as unknown as Element;
++    const contains=vi.fn((node:Node|null)=>(node===target&&targetInside)||(node===disclosure&&disclosureInside));
++    return {summary,target,disclosure,closest,querySelector,contains,panel:{contains}};
++  }
++  it('delegates only the exact open precision summary within the active right drawer',()=>{
++    const n=nodes();
++    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(true);
++    expect(n.closest).toHaveBeenCalledTimes(1);expect(n.closest).toHaveBeenCalledWith(selector);
++    expect(n.querySelector).toHaveBeenCalledTimes(1);expect(n.querySelector).toHaveBeenCalledWith(':scope > summary');
++    expect(n.contains.mock.calls.map(row=>row[0])).toEqual([n.target,n.disclosure]);
++  });
++  it.each([[false,true,true,true],[true,false,true,true],[true,true,false,true],[true,true,true,false]] as const)(
++    'retains parent Escape for open=%s, exact summary=%s, target inside=%s, detail inside=%s',(openExact,targetIsSummary,targetInside,disclosureInside)=>{
++      const n=nodes(openExact,targetIsSummary,targetInside,disclosureInside);
++      expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,n.target)).toBe(false);
++    });
++  it('does not delegate closed/unrelated details, duplicate field targets, Tab, left drawer or a null event target',()=>{
++    const n=nodes();
++    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Tab',n.panel,n.target)).toBe(false);
++    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('left','Escape',n.panel,n.target)).toBe(false);
++    expect(inspectorPrecisionDuplicateOwnsDrawerEscape('right','Escape',n.panel,null)).toBe(false);
++    expect(n.closest).not.toHaveBeenCalled();expect(n.contains).not.toHaveBeenCalled();
+   });
+ });
+ 

@@ -1,0 +1,28 @@
+{
+  "status": "STATIC_B0_CORRECTED_ORIENTATION_CANDIDATE_NOT_ACTUAL",
+  "supersededB180": {
+    "sha256": "c6ef90cf85b994a4c08f30a7a3c5ad74e7810e5844990be34cafe84b8c2686c4",
+    "gitBlob": "7c28883ed0efb7bf5d075130527ec2514a890f88",
+    "priorPreregGit": "86a7586235340e4af9fcaad05654d10d584309af"
+  },
+  "B0": {
+    "sha256": "7834293d25cca8b4076c6e270374f4f8841391f00f1618524fff140fa63402d3",
+    "gitBlob": "41fb03f1ab6de94880c0e815f5a270d9ac663b67",
+    "bytes": 45820
+  },
+  "onlyDiff": {
+    "fixtureId": "fixture-fictional-cafe-morning-light-bl005-reference",
+    "rotation": [
+      180,
+      0
+    ]
+  },
+  "source": {
+    "path": "src/components/ThreePreview.tsx",
+    "sha256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+    "gitBlob": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+    "lines": "19854;19973-19980",
+    "wrapper": "verified source glTF +Z front mapped to -Z independently by pi wrapper; root rotates negative fixture angle"
+  },
+  "preserved": "A0 original, B180 raw and prereg, all original and appended fields except rotation, four original unplaced gaps and deliberate gap conflict, no POS, exact source ray gates unchanged"
+}

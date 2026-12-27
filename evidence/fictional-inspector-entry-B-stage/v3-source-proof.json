@@ -1,0 +1,55 @@
+{
+  "schema": "selected-placement-D1-Escape-precedence-fix-v3",
+  "base": {
+    "commit": "4c73086d36602ebc6e5a1f222e114c721c979557",
+    "tree": "4af8b0a62580ccae204c236f80a961f0d36bb9ae",
+    "src1163": "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+  },
+  "priorCandidate": {
+    "sourceDigest": "36d7412332667a664976cd232bb24aa1c4b0ab13fe9eb96683e5d5fa98f726ed",
+    "distDigest": "c5e9c53cb424736e4064a13e5ed8ebedd84480298338a0754e3a13301cc37b47",
+    "index": "484cc410c5f793131708cd46a7edda76e703cc3f03ca6cd35b4b9e480d138ef4",
+    "target": "85/85 PASS",
+    "actual": "HOLD_ESCAPE_PARENT_DRAWER_CLOSED",
+    "archiveGit": "0105d044dae6fa1ebe7d2eb213e764e011d3c4ba",
+    "visibleCount": {
+      "A0": 0,
+      "B": 5,
+      "A1": "NOT_RUN"
+    },
+    "screens": {
+      "A0": "libfile_fde3_f-16abf3e70e1c8191831223728fd10f95_82339af13d2c81919adf618810d35f9d",
+      "B": "libfile_fde3_f-6e6cd9c650808191a70453a4c37fc6c9_82339af13d2c81919adf618810d35f9d"
+    }
+  },
+  "newCandidate": {
+    "sourceCount": 1164,
+    "sourceDigest": "e9f7c7c6d9fbe1567a10aa7dc88cdec79a46e2125e8fea3c358f1a0d9201b2df",
+    "incrementalPatch": "f91f173d5e8817b68809ccd02e1c7f4edf2adb5c",
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "before": "2b29626c36291b3bcd4271f72cbaea10f3afdbf8516d7ca04be5aa36f50fe225",
+        "after": "f31da4a4f42237f8d6474e13f28f8c773ae19ff2e873452d1637c7a4557ae804",
+        "git": "29250b17f8dfd6b242ea29821e8dcf9e90265b79"
+      },
+      {
+        "path": "src/App.test.ts",
+        "before": "02badead6bf9d4688a82a39b026bf44a6eb7ba4d851231cb622ad488124fef0e",
+        "after": "a9b354f235088bace155ec7d2523fccce66ba145bd5def1dfd0987fc77026455",
+        "git": "36f175e269806fad9f8a3cc90a1354f8e0db0369"
+      }
+    ],
+    "actualRunner": "c68e20a430a293f12bffae39fc2bbec043f48f7e"
+  },
+  "sourceCause": "App window capture delegates only legacy envelope, then stopImmediatePropagation and closes parent. New exact active-right/open precision direct summary helper returns before capture closure, local handler already closes only its own disclosure. Closed summary, fields, unrelated details, left drawer, Tab retain old behavior; old envelope helper untouched.",
+  "static": {
+    "gitApplyCheck": "PASS",
+    "runnerAST": "PASS",
+    "tests": "NOT_RUN",
+    "tsc": "NOT_RUN",
+    "build": "NOT_RUN",
+    "actual": "NOT_RUN"
+  },
+  "gate": "Original first HOLD untouched. Rerun separate V3 fresh A0/B/A1 only after approved heavy slot; exact6 guard, same visibility and full raw/AX semantic/camera checks plus actual parent Escape negative. No adoption until all required gates."
+}

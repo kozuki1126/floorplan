@@ -1,0 +1,206 @@
+{
+  "status": "STATIC_N180_ORIENTATION_ONLY_CANDIDATE_NO_ACTUAL_NO_ADOPTION",
+  "A0": {
+    "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "gitBlob": "08720fcc24e9f986c2f97dfe085a07c21daee7e1"
+  },
+  "N180": {
+    "sha256": "95afe7494e95a361c13afc00a6282c4d72e0e5c11164d579f978695723e51683",
+    "gitBlob": "f6f624501a71f4b4761c3065f7f742dfc81f692a",
+    "bytes": 44391
+  },
+  "restoreSixRotationsExactA0": true,
+  "rows": [
+    {
+      "key": "fridge",
+      "id": "fixture-fictional-cafe-morning-light-fridge",
+      "preset": "hoshizaki-hr75bt3",
+      "rectMm": [
+        300,
+        250,
+        750,
+        650
+      ],
+      "heightMm": 1910,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/hr75bt3-v0.1.0.zip",
+      "sourceArchiveSha256": "56303c97eda2748c26bd656ad4ac94a5085d655164354a53047e959f754bb980",
+      "sourceArchiveGit": "d786c71b7a81c0c21ca20a2db830523eceafa3f1",
+      "sourceScript": "assets/blender/generate_hr75bt3.py",
+      "sourceScriptSha256": "28a258d7c560dc9845180bd7720126bc540b427378677eedf4cd69fcf3e3d6b1",
+      "sourceLines": "24–32",
+      "nativeRole": "door/gasket/handle at Blender -Y; native aligned to -planY",
+      "confidence": "high; closed body only, exact opening PDF inaccessible",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 100
+    },
+    {
+      "key": "sink",
+      "id": "fixture-fictional-cafe-morning-light-sink",
+      "preset": "maruzen-bs2-126n",
+      "rectMm": [
+        1300,
+        250,
+        1200,
+        600
+      ],
+      "heightMm": 800,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/maruzen-bs2-126n-v0.1.1-candidate.zip",
+      "sourceArchiveSha256": "24367bda51b5bb0f8aaf0f9341b2011311937d5ab0d668a3281d0a80cb8dce75",
+      "sourceArchiveGit": "ba2b050bf2d6283b7bec5e96573b83e3bef4cdee",
+      "sourceScript": "generate_bs2126n.py",
+      "sourceScriptSha256": "cb887aa4c78156273f015f4120c34b39d30bbbab9deec77bf75b116173aaa8f2",
+      "sourceLines": "39–46,71–77",
+      "nativeRole": "drain offset +25 and overflow +Y rear, front/rear fascia visually symmetric; official approval rear 100/front40; source bowl centered approximation",
+      "confidence": "moderate; rear overflow evidence, no faucet/hoses modeled",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 150
+    },
+    {
+      "key": "dish",
+      "id": "fixture-fictional-cafe-morning-light-dish",
+      "preset": "hoshizaki-jwe400tuc",
+      "rectMm": [
+        2650,
+        250,
+        600,
+        600
+      ],
+      "heightMm": 800,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/hoshizaki-jwe400tuc-v0.1.2-candidate.zip",
+      "sourceArchiveSha256": "9c026a9204433cd5b6f28f8cad0b4f16b74ba65c3876ac5a05dc54cc291e0000",
+      "sourceArchiveGit": "14917139dd12e4621ed3f1c50570fddad3ac22c1",
+      "sourceScript": "generate_jwe400tuc.py",
+      "sourceScriptSha256": "62edf8e4fabc748728644da75edbf7310cddeea7ca23516d74fce8c197c62fdd",
+      "sourceLines": "26–27,44–67",
+      "nativeRole": "control/door/pull/service -Y, actual rear pipe/cable unknown",
+      "confidence": "high; official opening depth 991 including 391 projection",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 150
+    },
+    {
+      "key": "wash",
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "preset": "maruzen-bshd064h",
+      "rectMm": [
+        3400,
+        250,
+        600,
+        450
+      ],
+      "heightMm": 1250,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/maruzen-bshd064h-v0.1.2-candidate.zip",
+      "sourceArchiveSha256": "b5c4935938a846df745617761914ba3a336a0aeee25332844fbde67868fb10cc",
+      "sourceArchiveGit": "e078867196ad69f242125ace082363888a469580",
+      "sourceScript": "generate_bshd064h.py",
+      "sourceScriptSha256": "72de1f62b30ce1a7e9f868c9709b351c4ce4e24850588b5651235c451a637e01",
+      "sourceLines": "26–27,45–46,65–77",
+      "nativeRole": "raised backguard +Y, faucet/dispenser face toward -Y, dry bowl",
+      "confidence": "high; no wall/pipe host inferred",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 300
+    },
+    {
+      "key": "cold-table-reference",
+      "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+      "preset": "hoshizaki-rt120mncgml",
+      "rectMm": [
+        4750,
+        250,
+        1200,
+        626
+      ],
+      "heightMm": 800,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/hoshizaki-rt120mncgml-v0.1.2-candidate.zip",
+      "sourceArchiveSha256": "d3a41a5c79849c756ea5818f90a321250c3afdfa70ebf4de0d4b7daf7a41b9db",
+      "sourceArchiveGit": "e4ac5b4e84f4c98a6e0693e207f9a3897e105caf",
+      "sourceScript": "generate_rt120mncgml.py",
+      "sourceScriptSha256": "972b26fa73abd885de70957d11a94caa70970b2c3b5328533b442b2ecb1b5be0",
+      "sourceLines": "26–54,63–69",
+      "nativeRole": "two grips/front doors, left machine front -Y; rear vent +Y",
+      "confidence": "high; official open depth1007/body600 and closed handle26",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 124
+    },
+    {
+      "key": "display",
+      "id": "fixture-fictional-cafe-morning-light-display",
+      "preset": "hoshizaki-ssb48dt",
+      "rectMm": [
+        6200,
+        250,
+        485,
+        450
+      ],
+      "heightMm": 1410,
+      "rotation": [
+        0,
+        180
+      ],
+      "sourceArchive": "assets/pilots/ssb48dt-v0.1.0.zip",
+      "sourceArchiveSha256": "5d08e6106f51a7e2c0d338a261e510d02ac8f9c6d0613ad212238749c3586d1a",
+      "sourceArchiveGit": "8ad0016d502b64833b0c43646a797b18c7510e18",
+      "sourceScript": "assets/blender/generate_ssb48dt.py",
+      "sourceScriptSha256": "057011bb2e27df379e9fa86a16bdcf9d2dc3bc6dc25c2da025b2f893a6f78804",
+      "sourceLines": "43–70",
+      "nativeRole": "sliding glass/pulls/grille -Y, insulated liner +Y",
+      "confidence": "high; maker confirms slide type, no swing inference, exact opening PDF unavailable",
+      "rearToPlanBoundaryMm": 250,
+      "closedFrontToStaffStripMm": 300
+    }
+  ],
+  "sameClosedFootprintsAndOriginalGaps": true,
+  "counts": {
+    "fixtures": 30,
+    "assets": 12,
+    "gaps": 4
+  },
+  "sourceAlignment": {
+    "path": "src/components/ThreePreview.tsx",
+    "sha256": "38a903d02c00028b0cb42da0fba139d68743442feabc26b23c6f2e0d1f5b23da",
+    "gitBlob": "7c03ada5c7d9bc3413a23c5a86a751dabe33e6e2",
+    "lines": "19854;19973–19980"
+  },
+  "expectedPlanningStatus": "edited-layout",
+  "doorIntrusionsReferenceOnly": {
+    "dish": {
+      "openProjectedFromClosedFrontMm": 391,
+      "openFrontPlanYmm": 1241,
+      "intrusionIntoStaffStripMm": 241,
+      "remainingStaffStripDepthAtDoorMm": 1009
+    },
+    "cold-table-reference": {
+      "openDepthFromRearMm": 1007,
+      "closedDepthMm": 626,
+      "openFrontPlanYmm": 1257,
+      "intrusionIntoStaffStripMm": 257,
+      "remainingStaffStripDepthAtDoorMm": 993,
+      "rightLateralReferenceMm": 146
+    }
+  },
+  "limits": [
+    "No actor/door simulation, no install/clearance/functional certification. Actual raw inspection required before use.",
+    "No B0/BL005 or other fixture combined; support links and original gap planning reference exact.",
+    "Sink source moderate: official unequal rim, current symmetric mouth approximation retained. No faucet/plumbing inference.",
+    "Opening interaction consumes nominal 1250 staff strip, leave as reference warning not pass."
+  ]
+}
