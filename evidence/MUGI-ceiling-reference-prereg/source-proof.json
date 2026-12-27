@@ -1,0 +1,58 @@
+{
+  "terminal": "MUGI_CEILING_PRIVATE_SOURCE_REFERENCE_ONLY",
+  "priorSourceSHA": "6797b597624eada75073e365fcacd65c68613f3198b0dbdb7b49be205ac6cb0d",
+  "candidateSourceSHA": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+  "sourceDeltaFields": [
+    "ceilings append exactly one source record",
+    "viewSettings.layers.ceilings false→true"
+  ],
+  "authoredCeiling": {
+    "id": "ceiling-fictional-bakery-mugi-reference-v1",
+    "name": "主天井（架空意匠参考・FL2940）",
+    "levelId": "level_ground",
+    "x": 0,
+    "y": 0,
+    "width": 9.6,
+    "depth": 12.8,
+    "elevation": 2.94,
+    "thickness": 0.06,
+    "materialId": "mat_ceiling_white",
+    "locked": false
+  },
+  "sourceMaterial": {
+    "id": "mat_ceiling_white",
+    "name": "天井・白",
+    "category": "ceiling",
+    "baseColor": "#f5f3ed",
+    "roughness": 0.92,
+    "metalness": 0,
+    "opacity": 1,
+    "textureScale": 1,
+    "unitCostYen": 6200
+  },
+  "areaM2": 122.88,
+  "sourceFixtureTopMaxM": 1.95,
+  "sourceReferenceMinVerticalEnvelopeGapM": 0.99,
+  "sourceOpeningTopMaxM": 2.45,
+  "sourceOpeningTopId": "opening-fictional-bakery-mugi-20261227-show-right",
+  "sourceReferenceOpeningTopToCeilingM": 0.48999999999999977,
+  "expectedRawCeilingBBoxGLBWorldM": [
+    [
+      -4.8,
+      2.94,
+      -6.4
+    ],
+    [
+      4.8,
+      3,
+      6.4
+    ]
+  ],
+  "fixtureCount": 17,
+  "distinctSourceAssetCount": 14,
+  "registeredWalls": 5,
+  "registeredOpenings": 6,
+  "unfulfilledPlanningRequirements": 5,
+  "scope": "fictional source-only architectural reference; no installation/clearance/structure/MEP/price/photometry proof; no actual render or runtime edit",
+  "staticSourceCorrection": "Opening top initially guessed 2.30m entry; verified actual source storefront windows FL0.45+H2.0=2.45m maximum, exact value used; no actual gate change."
+}
