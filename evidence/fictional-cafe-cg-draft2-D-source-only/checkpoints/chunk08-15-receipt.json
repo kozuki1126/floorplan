@@ -1,0 +1,1006 @@
+{
+  "header": {
+    "stage": "draft2",
+    "backendConfig": {
+      "engine": "CYCLES",
+      "samples": 4,
+      "device": "CPU",
+      "seed": 17,
+      "denoise": false,
+      "adaptive": false
+    },
+    "projectSHA": "530069e45e531c78c892612228c96b62b2c8bdaeee57dfeccb0e3ae9bbfb59d1",
+    "glbSHA": "75c0f3c94d95ba598ba1bd8dbcb22a36f28d47eadf22d4cbe2e45674c293ced1",
+    "rawReceiptSHA": "a6c789a67b15e36b34966742048ddb62d37afec6ebc171d743011cfb5d0796b0",
+    "renderer": "4.3.2",
+    "scriptSHA": "0eb6a2496a92404ce19aacaf95e0dc048e1cdadae2c17f4a556bba7492072d7a",
+    "pathRecipeSHA": "d073736898556920de0bf4877d3cac0a1b280c1f37124268574dbc7410fba41c",
+    "sourceFingerprint": "a19a6fc807546e73e7c7d463aa307a59980a89837a053b234fed3651f4575007",
+    "sourceSupplementaryFingerprint": "5aa995a091787030118437828ebb19f0b2681aca668c233d19a3b2de268bcc5a",
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": 4,
+    "denoise": false,
+    "denoiseReason": "not a final-quality render; Eevee controls distinct, prior Cycles OIDN unsupported",
+    "fps": 2,
+    "durationSeconds": 13.0,
+    "cutSeconds": 5.0,
+    "eyeHeightM": 1.62,
+    "lensMm": 26.0,
+    "sensorMm": 36.0,
+    "horizontalFovDeg": 69.39030706246794,
+    "verticalFovDeg": 42.55417341315535,
+    "expectedFrameCount": 26,
+    "cameraBvh": {
+      "terminal": "SYNTHETIC_CAMERA_BVH_PATH_PASS_ONLY",
+      "meshTriangles": 199494,
+      "segments": 520,
+      "nearFrustumProbes": 2610,
+      "minEyeToMeshSurfaceM": 0.4958000183105469,
+      "minForwardHitM": 2.3516769409179688,
+      "hardCutSeconds": 5.0,
+      "cameraRadiusM": 0.2,
+      "sampleMarginM": 0.23,
+      "scope": "solid imported surfaces only, not real body/egress/door motion"
+    },
+    "lighting": "same fixed diagnostic area lamps (2600 W/8m,1800 W/9m,1100 W/7m) and neutral world strength.45; illustrative energy settings, not lux/actual luminaire photometry",
+    "lightingPlanSHA": "22e2989bcbc75ef4df2ac88b67c30b0a7dc5d85326af01e36e446e6c306b6fe8",
+    "lightingMode": "proposed",
+    "unchangedExternalLights": [
+      {
+        "name": "DIAGNOSTIC exterior key",
+        "type": "AREA",
+        "position": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotationEuler": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "energyW": 2600.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "DISK",
+        "sizeM": 8.0,
+        "sizeYM": 0.25
+      },
+      {
+        "name": "DIAGNOSTIC overhead fill",
+        "type": "AREA",
+        "position": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotationEuler": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "energyW": 1800.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "DISK",
+        "sizeM": 9.0,
+        "sizeYM": 0.25
+      },
+      {
+        "name": "DIAGNOSTIC rear fill",
+        "type": "AREA",
+        "position": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotationEuler": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "energyW": 1100.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "DISK",
+        "sizeM": 7.0,
+        "sizeYM": 0.25
+      }
+    ],
+    "proposedInternalLights": [
+      {
+        "name": "DIAGNOSTIC XFX position kitchen-01",
+        "type": "AREA",
+        "position": [
+          -2.9000000953674316,
+          4.199999809265137,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "kitchen-01",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position kitchen-02",
+        "type": "AREA",
+        "position": [
+          0.0,
+          4.199999809265137,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "kitchen-02",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position kitchen-03",
+        "type": "AREA",
+        "position": [
+          2.9000000953674316,
+          4.199999809265137,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "kitchen-03",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position order-01",
+        "type": "AREA",
+        "position": [
+          -2.4000000953674316,
+          1.5499999523162842,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "order-01",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position pickup-01",
+        "type": "AREA",
+        "position": [
+          2.200000047683716,
+          1.5499999523162842,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "pickup-01",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position dining-w-01",
+        "type": "AREA",
+        "position": [
+          -1.600000023841858,
+          -1.4500000476837158,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "dining-w-01",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position dining-w-02",
+        "type": "AREA",
+        "position": [
+          -1.600000023841858,
+          -4.150000095367432,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "dining-w-02",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position dining-e-01",
+        "type": "AREA",
+        "position": [
+          2.5,
+          -0.6499999761581421,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "dining-e-01",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      },
+      {
+        "name": "DIAGNOSTIC XFX position dining-e-02",
+        "type": "AREA",
+        "position": [
+          2.5,
+          -3.450000047683716,
+          2.688999891281128
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyW": 18.0,
+        "colorLinearRGB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": 1.2100000381469727,
+        "sizeYM": 0.07599999755620956,
+        "sourcePlacementKey": "dining-e-02",
+        "scope": "illustrative analytic area emitter, not installed product or calibrated photometry"
+      }
+    ],
+    "addedGeometryCount": 0,
+    "silent": true,
+    "priorIndependentVisualReview": null,
+    "diagnosticSchedule": "2fps actual frames 0..25; final 24fps ideal 312 samples, not rendered",
+    "historicalCGReceiptSHA": "a083581ce76c02aefe7c47ac1f0af4fecf14a0fdccc8945bd1a0136ba5b954b2",
+    "DCombinedTripletSHA": "2195bdb27a2dceb93fe995b22960c27ff0ea19f43d427634069cef109a9eef33",
+    "DNativeOrientationSHA": "a1f0d2ab967b9acc74b66ab701d31b02a7a2f4f4fcee7f37dd8b5514d4f8a4e8",
+    "DAuthoredCeilingRawSHA": "11f3ab6e1e610cad6a71a044a0e03a6045449032af33d827bd5cece216612946",
+    "method": "unchanged actual exported GLB geometry/material/transforms, camera/light only, no architecture or product additions, no hidden mesh"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "timeSeconds": 0.0,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 0.0,
+        "shot": "exterior",
+        "planXYZm": [
+          3.95,
+          18.25,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.5,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          -0.5499999999999998,
+          -12.5,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.0,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000000.png",
+      "sha256": "0be899c3e997db5f660d585ab24a438159949bcd5629b43c594a2a202fda0106",
+      "bytes": 102854,
+      "elapsedSeconds": 7.174,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 1,
+      "timeSeconds": 0.5,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 0.5,
+        "shot": "exterior",
+        "planXYZm": [
+          3.9808000000000003,
+          18.1282,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.5154,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          -0.5191999999999997,
+          -12.3782,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.015399999999999636,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000001.png",
+      "sha256": "042eb8cf2a6448ce6c04dd719d3b37f1d34b3ddf1932dbc10c6a334bc8a1a29c",
+      "bytes": 104086,
+      "elapsedSeconds": 7.491,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 2,
+      "timeSeconds": 1.0,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 1.0,
+        "shot": "exterior",
+        "planXYZm": [
+          4.0644,
+          17.7976,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.5572,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          -0.4356,
+          -12.0476,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.05719999999999992,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000002.png",
+      "sha256": "42382504a87b32000afcf36d94255263670a71e37468510eceb2744a2f29acd3",
+      "bytes": 108572,
+      "elapsedSeconds": 7.025,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 3,
+      "timeSeconds": 1.5,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 1.5,
+        "shot": "exterior",
+        "planXYZm": [
+          4.1876,
+          17.3104,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.6188,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          -0.31240000000000023,
+          -11.560400000000001,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.11880000000000024,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000003.png",
+      "sha256": "f35c0f6d78dfa29e441d1f0161611290de036f867d4ad5c5e5da4e928636460e",
+      "bytes": 114451,
+      "elapsedSeconds": 6.149,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 4,
+      "timeSeconds": 2.0,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 2.0,
+        "shot": "exterior",
+        "planXYZm": [
+          4.3372,
+          16.718799999999998,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.6936,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          -0.16279999999999983,
+          -10.968799999999998,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.1936,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000004.png",
+      "sha256": "3f3c8cb4aca2e8231b8d3b0d32d6e2dcea537a96175da74399844cdae81a779c",
+      "bytes": 122074,
+      "elapsedSeconds": 7.053,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 5,
+      "timeSeconds": 2.5,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 2.5,
+        "shot": "exterior",
+        "planXYZm": [
+          4.5,
+          16.075,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.775,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.0,
+          -10.325,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.27500000000000036,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000005.png",
+      "sha256": "03857786fcac783c9e4abe813450f08d119b06b3e774adb8b2571e41b506578a",
+      "bytes": 133783,
+      "elapsedSeconds": 8.538,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 6,
+      "timeSeconds": 3.0,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 3.0,
+        "shot": "exterior",
+        "planXYZm": [
+          4.6628,
+          15.4312,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.8564,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.16279999999999983,
+          -9.6812,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.35639999999999983,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000006.png",
+      "sha256": "78cd7e254859952c1200218d8d508bfe3bc5b5cfe1c64046d241d3de7f9ced03",
+      "bytes": 145962,
+      "elapsedSeconds": 7.018,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 7,
+      "timeSeconds": 3.5,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 3.5,
+        "shot": "exterior",
+        "planXYZm": [
+          4.8124,
+          14.8396,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.9312,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.31240000000000023,
+          -9.0896,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.4311999999999996,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000007.png",
+      "sha256": "86ca3875c860953feec8ba71ba6eae4092cd418c044b2cad178d312df3155f65",
+      "bytes": 148340,
+      "elapsedSeconds": 8.417,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 8,
+      "timeSeconds": 4.0,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 4.0,
+        "shot": "exterior",
+        "planXYZm": [
+          4.9356,
+          14.3524,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.9928,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.4356,
+          -8.6024,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.4927999999999999,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000008.png",
+      "sha256": "9e60e7d0a6978a9abd2d21caa7050ee6311df30f62d931acdb25fc69ffa29dd2",
+      "bytes": 149798,
+      "elapsedSeconds": 6.94,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 9,
+      "timeSeconds": 4.5,
+      "shot": "exterior",
+      "camera": {
+        "seconds": 4.5,
+        "shot": "exterior",
+        "planXYZm": [
+          5.0192,
+          14.0218,
+          1.62
+        ],
+        "planTargetXYZm": [
+          5.0346,
+          11.5,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.5191999999999997,
+          -8.2718,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.5346000000000002,
+          -5.75,
+          1.45
+        ]
+      },
+      "file": "frame-000009.png",
+      "sha256": "b097d582785c0d7e80617630f2eca42533b3d156f1ce64eefeb0f506b6909029",
+      "bytes": 148837,
+      "elapsedSeconds": 6.092,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 10,
+      "timeSeconds": 5.0,
+      "shot": "interior",
+      "camera": {
+        "seconds": 5.0,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          10.95,
+          1.62
+        ],
+        "planTargetXYZm": [
+          5.0,
+          7.949999999999999,
+          1.4627766621508764
+        ],
+        "blenderXYZm": [
+          0.5,
+          -5.199999999999999,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.5,
+          -2.1999999999999993,
+          1.4627766621508764
+        ]
+      },
+      "file": "frame-000010.png",
+      "sha256": "8ae7453a26b9a7102ea3b94ff1700992ba7bb26cf4863e166e66cc2082dd6e4c",
+      "bytes": 148675,
+      "elapsedSeconds": 6.569,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 11,
+      "timeSeconds": 5.5,
+      "shot": "interior",
+      "camera": {
+        "seconds": 5.5,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          10.8831787109375,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.911398251192038,
+          7.884487374686273,
+          1.4590166409917464
+        ],
+        "blenderXYZm": [
+          0.5,
+          -5.1331787109375,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.411398251192038,
+          -2.134487374686273,
+          1.4590166409917464
+        ]
+      },
+      "file": "frame-000011.png",
+      "sha256": "e2bcd6b6c470527ce8a33e83ed53111e5a153b54ec346b84624ccbe14ee7a1e8",
+      "bytes": 148816,
+      "elapsedSeconds": 9.293,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 12,
+      "timeSeconds": 6.0,
+      "shot": "interior",
+      "camera": {
+        "seconds": 6.0,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          10.6943359375,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.697279886989092,
+          7.709648259839461,
+          1.4489668643257236
+        ],
+        "blenderXYZm": [
+          0.5,
+          -4.9443359375,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.19727988698909193,
+          -1.9596482598394607,
+          1.4489668643257236
+        ]
+      },
+      "file": "frame-000012.png",
+      "sha256": "7de4c68ad94e9b34fbddfd2aa109e459de3af63ff164aeddfe1e4da75376a5af",
+      "bytes": 149299,
+      "elapsedSeconds": 8.505,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 13,
+      "timeSeconds": 6.5,
+      "shot": "interior",
+      "camera": {
+        "seconds": 6.5,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          10.4009033203125,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.436338951111252,
+          7.454331376177139,
+          1.4344711265513064
+        ],
+        "blenderXYZm": [
+          0.5,
+          -4.6509033203125,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          -0.0636610488887479,
+          -1.704331376177139,
+          1.4344711265513064
+        ]
+      },
+      "file": "frame-000013.png",
+      "sha256": "220dee29c2af09d1d7602709b2362219ec66ce3e52980a88804261e767b2191f",
+      "bytes": 149611,
+      "elapsedSeconds": 7.111,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 14,
+      "timeSeconds": 7.0,
+      "shot": "interior",
+      "camera": {
+        "seconds": 7.0,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          10.0203125,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.206394010745338,
+          7.127184515651722,
+          1.4173735208297784
+        ],
+        "blenderXYZm": [
+          0.5,
+          -4.270312499999999,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          -0.29360598925466164,
+          -1.377184515651722,
+          1.4173735208297784
+        ]
+      },
+      "file": "frame-000014.png",
+      "sha256": "777ad5c7b643aa36e4091011084f7025370371f0e022f20eb3c2328d00a77865",
+      "bytes": 149424,
+      "elapsedSeconds": 7.71,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 15,
+      "timeSeconds": 7.5,
+      "shot": "interior",
+      "camera": {
+        "seconds": 7.5,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          9.5699951171875,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.080246867738601,
+          6.714464662841872,
+          1.3995212297159203
+        ],
+        "blenderXYZm": [
+          0.5,
+          -3.8199951171874993,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          -0.4197531322613992,
+          -0.9644646628418716,
+          1.3995212297159203
+        ]
+      },
+      "file": "frame-000015.png",
+      "sha256": "4428987714e0856fb1486cc919c15c54e42d33c0e0c41fdb7de3b6e4673b51bb",
+      "bytes": 149651,
+      "elapsedSeconds": 6.785,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    },
+    {
+      "frame": 25,
+      "timeSeconds": 12.5,
+      "shot": "interior",
+      "camera": {
+        "seconds": 12.5,
+        "shot": "interior",
+        "planXYZm": [
+          5.0,
+          5.0668212890625,
+          1.62
+        ],
+        "planTargetXYZm": [
+          6.193166720110734,
+          2.3143036818490255,
+          1.2067857574813887
+        ],
+        "blenderXYZm": [
+          0.5,
+          0.6831787109374998,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          1.6931667201107343,
+          3.4356963181509745,
+          1.2067857574813887
+        ]
+      },
+      "file": "frame-000025.png",
+      "sha256": "b831953eb69a292f176fdfc479b425b2207f44edd106a01bbaf1a99f75dffe33",
+      "bytes": 162957,
+      "elapsedSeconds": 7.816,
+      "sourceFingerprintUnchanged": true,
+      "sourceSupplementaryFingerprintUnchanged": true
+    }
+  ],
+  "immutableHeaderSHA": "2455ce5f888fd3dcbc0284fd4928e07e7aba760df3440cb6f777bbfc03c57800",
+  "actualSessions": [
+    {
+      "mode": "benchmark",
+      "indices": [
+        0,
+        11,
+        25
+      ],
+      "startedWallUnix": 1798378090.990273,
+      "preflightSeconds": 21.364,
+      "benchmarkReviewSHA": null,
+      "elapsedAfterPreflightSeconds": 38.678
+    },
+    {
+      "mode": "resume",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startedWallUnix": 1798378249.9796708,
+      "preflightSeconds": 17.605,
+      "benchmarkReviewSHA": "fc7923372aa2d9b7449e14fb586d73eabb10c7c1f84bb708281beeab18937b3d",
+      "elapsedAfterPreflightSeconds": 79.293
+    },
+    {
+      "mode": "resume",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "startedWallUnix": 1798378366.9271631,
+      "preflightSeconds": 16.232,
+      "benchmarkReviewSHA": "fc7923372aa2d9b7449e14fb586d73eabb10c7c1f84bb708281beeab18937b3d",
+      "elapsedAfterPreflightSeconds": 73.347
+    }
+  ],
+  "terminal": "PARTIAL_CHECKPOINT"
+}
