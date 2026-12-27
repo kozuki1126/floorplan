@@ -1,0 +1,110 @@
+{
+  "schema": "floorplan-walkthrough-W4a-source-only-v1",
+  "base": {
+    "commit": "65c1791826e0bbd1c36a5bad84b8d028783979af",
+    "tree": "74a51d8b356e5abe9bdb2746e06d66eb60ffa025",
+    "source": {
+      "files": 1177,
+      "sha": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+    },
+    "data": {
+      "files": 318,
+      "sha": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    },
+    "dist": {
+      "files": 7,
+      "sha": "7a3599df11c1645856946fde191becd7b23f4b699f3c8dd4faece3512388e927",
+      "index": "624101f35eb7fc3af338e946c8cdb924fda202433b4140ac287ef2c24789c7b3"
+    }
+  },
+  "candidate": {
+    "files": 1182,
+    "sha": "a5f782bac670c9d389e88c250d0d4fdd064d7db384eb9a118a45100d79c4275b"
+  },
+  "patch": {
+    "git": "e0922bf99052454927e98af73921408eee498c80",
+    "sha256": "d67b4f62d27ac400a368c45845da1f221ed768c2eec78f31c6c883be74f9a1da",
+    "gitApplyCheck": true
+  },
+  "files": [
+    {
+      "path": "src/components/WalkthroughShotInspector.tsx",
+      "old": null,
+      "new": "3d24491e0d38f30f7c2507f91e6656930304926fa6236541cbafdd0e86e46cfc",
+      "git": "bb23f0b6841a7ff63dc1bac7148d960fb9d58e10"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.css",
+      "old": "4b79300d6ac0f3b68b0c28e087a77a986bec6982296c793645c6790768858288",
+      "new": "49ba5aa8f959e4aff3627d308d480323310c121dfee829fea9aab3d704a3c4e6",
+      "git": "2f4ae2676b99931a91c80109e37803d01aece4eb"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.test.tsx",
+      "old": "72f38a4b96296770733c0b1321c45dea23982aa8d7547a54effbc7b63b7341f4",
+      "new": "de9024552020315bb8307a44992d18bcea562bff0c8be6c5a9cb33e5c9291064",
+      "git": "27cd2dec2ec4f2e74e5d4cc86911c187625fe123"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.tsx",
+      "old": "ed4fba897df25ca3fdbfafdd479559e790336b68ca0aef1af8993e9b265e91fd",
+      "new": "89b4b17583751b66ed403d0650897b0790a0cd143c4be3d911cab289f5bebbe5",
+      "git": "ec90b070e2ee59629070f101703c8b8c4ab4d3a5"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "old": "9612a3d79ad508c26cf2bbedf32fe693da17bdf00accecf642bbc30d0a9f9a67",
+      "new": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "git": "69a9775e452dfa1a55aa221248ecae6bda5de70b"
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "old": "cc5c641c609d9d6b1bbf5f3449d6b89ff82436b51511a3e59ed1b41f9cd4c2d2",
+      "new": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "git": "bd351a2211dea046e955e953009345bbeaee4475"
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.test.ts",
+      "old": null,
+      "new": "8a34dc2c083fed850527e94c0d24815c79867dcc2018c63a036d44542dfd44c8",
+      "git": "74b6dc2cdbef01f441715bc54c0de9994357dec2"
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.ts",
+      "old": null,
+      "new": "3d9b99590a9b561cb619886decaf949ab82012898c563df6a9aead192d7e40b6",
+      "git": "a67ff18617f55dc49f4a4c7d7967122a219c8bc6"
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.test.ts",
+      "old": null,
+      "new": "76d8d4bb10b883ffbe6e306f39b1128d1cc128c5c4a88657a9ecdfbf94e60c07",
+      "git": "453c27cd0c99e2ae684d89beb33dd1981b374609"
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.ts",
+      "old": null,
+      "new": "9c66c62a798da0c3807d17066df79f9b758e0341d2afec6dbfdcb322b0f8b3fb",
+      "git": "0d7f84593076a8f31f6c28cb8faa3df50655bd83"
+    }
+  ],
+  "stageGit": "83cc2768a22556c813757a1bea8af20d241025eb",
+  "preregGit": "238c4650890dd22b3a9ca205f57c547bd31f7839",
+  "scope": "one selected existing shot basics or one existing fixed-time native track key value only; Apply/Cancel; no cut/time/append/delete/reorder/renderer",
+  "testsRun": false,
+  "build": false,
+  "browser": false,
+  "rootWrites": false,
+  "oldW3SaveLoadClearCallbacksUnchanged": true,
+  "ordinaryOutputSourceUnchanged": true,
+  "targets": [
+    "src/lib/walkthroughPlanEditV1.test.ts",
+    "src/lib/walkthroughShotInspectorV1.test.ts",
+    "src/lib/useWalkthroughSidecarAppSession.test.ts",
+    "src/lib/walkthroughPlanV1.test.ts",
+    "src/lib/walkthroughSidecarSessionV1.test.ts",
+    "src/components/WalkthroughSidecarPanel.test.tsx",
+    "src/App.test.ts"
+  ],
+  "limitations": "Source-only overlay computed; no stage materialized in read-only child, no test/typecheck/browser/actual. Fresh root pins required before stage if CG adopted source changes. User-visible timeline uses existing native details summary as explicit selection; one draft, track/key nav disabled until Apply/Cancel. No new native render/geometry/path/collision or legal claim."
+}

@@ -1,0 +1,689 @@
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -4,6 +4,7 @@
+ import {CatalogThumbnail,useCatalogThumbnails} from './CatalogThumbnail';
+ import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
+ import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
++import {W900_TRIAL} from '../lib/w900TrialDescriptor';
+ import { InspectorOperationGuide } from './InspectorOperationGuide';
+ import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+ import { FixturePlacementModeControls } from './FixturePlacementModeControls';
+@@ -202,6 +203,7 @@
+   const preset = findAssetPreset(presetId);
+   const native = catalogNativeManifest(preset);
+   if(presetId===SAR_ES90_TRIAL.presetId)return {label:'未採用・視覚HOLD／Near候補',detail:'隔離試験のみ。公称参考W870×D870×H830、四面透明ガード・上開放、実描画未確認。冷却・光学・追加占有・施工未確認。'};
++  if(presetId===W900_TRIAL.presetId)return {label:'未採用・視覚HOLD／Near候補',detail:'隔離計画参考のみ。公式W900×D600×H900、小天板なし・2閉引出・右錠、公式税抜72,000円（積算外）。実描画/外観/支持/荷重/施工未認証。'};
+   if(presetId===RCS612N_TRIAL.presetId)return {label:'未採用・視覚HOLD／Near候補',detail:'隔離試験のみ。公称参考W1825×D600×H1200、天板FL800推定、実描画未確認、実占有追加条件・カート通過・支持・荷重・施工未確認。'};
+   if (!preset || !native) {
+     if(presetId==='maruzen-mgtx-126e')return {label:'汎用3D・旧型番参照',detail:'従来MGTX-126EのW1200 D600 H800mmを保持し、新F型の固定背板込み公称モデルとは区別します。既存配置を自動変更しません。'};
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -54,6 +54,7 @@
+ import {referencesSarEs90Trial,exactSarEs90TrialAdmission} from '../lib/sarEs90TrialContract';
+ import {assertSarEs90TrialRoles} from '../lib/sarEs90TrialRoles';
+ import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
++import {W900_TRIAL} from '../lib/w900TrialDescriptor';
+ import {referencesTrial,exactTrialAdmission} from '../lib/rcs612nTrialContract';
+ import {assertOpaqueTrialRoles} from '../lib/rcs612nTrialRoles';
+ import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
+@@ -2916,6 +2917,7 @@
+     });
+     const requests=candidates.flatMap(request=>{
+       const {asset:selected,fixture}=request;
++      if(referencesTrial(W900_TRIAL,fixture)||selected?.storageKey.startsWith('builtin:'+W900_TRIAL.presetId+'-'))return [];
+       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
+       if(isByfpVisibleReference(fixture)&&presetId!==BYFP_VISIBLE_PRESET_ID)return [];
+       if(isVisualOnlyQt300(fixture)&&presetId!=='toshibatec-qt300-15-white-max419')return [];
+@@ -19613,6 +19615,10 @@
+     if(!exactSarEs90TrialAdmission(SAR_ES90_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-.87)>1e-4||Math.abs(size.y-.83)>1e-4||Math.abs(size.z-.87)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('SAR-ES90FU 未採用試験: 原寸・型番・床・実GLB識別不一致');
+     assertSarEs90TrialRoles(SAR_ES90_TRIAL,object,'near');
+   }
++  if(referencesTrial(W900_TRIAL,fixture)||verified?.presetId===W900_TRIAL.presetId){
++    if(!exactTrialAdmission(W900_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-.9)>1e-4||Math.abs(size.y-.9)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('W900 未採用試験: 原寸・型番・床・実GLB識別不一致');
++    assertOpaqueTrialRoles(W900_TRIAL,object,'near');
++  }
+   if(referencesTrial(RCS612N_TRIAL,fixture)||verified?.presetId===RCS612N_TRIAL.presetId){
+     if(!exactTrialAdmission(RCS612N_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-1.825)>1e-4||Math.abs(size.y-1.2)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('RCS612N 未採用試験: 原寸・型番・床・実GLB識別不一致');
+     assertOpaqueTrialRoles(RCS612N_TRIAL,object,'near');
+@@ -19985,6 +19991,7 @@
+       importedAssetFrontCorrectionMilliDegrees: 180000,
+       importedAssetInstallationStatus: 'unverified',
+       importedAssetAppearanceStatus: 'illustrative-unverified',
++      ...(verified.presetId===W900_TRIAL.presetId?{importedAssetEvidenceStatus:'candidate-visual-HOLD-not-adopted',importedAssetAdmissionScope:'isolated-near-only',importedAssetOperationStatus:'not-modeled',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true}:{}),
+       ...(verified.presetId===BKW62K_PRESET_ID?{importedAssetDimensionScope:'nominal-static-open-wall-reference',importedAssetSeatState:'open-unoccupied-static-reference',importedAssetReferenceClosedDepthMm:98,importedAssetSourceInstalledSeatFLMm:450,importedAssetSourceInstalledSeatFLStatus:'informational-only-not-applied',importedAssetReferenceLocalSeatElevationMm:{center:144,rim:171},importedAssetSeatComponentStatus:'illustrative-unverified',importedAssetWallFixingRequired:true,importedAssetWallReinforcementRequired:true,importedAssetWallFixingStatus:'unverified',importedAssetChildSafetyStatus:'unverified',importedAssetOperationStatus:'not-modeled',importedAssetAccessibilityStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
+       ...(verified.presetId===GK2509S3_PRESET_ID?{importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-horizontal-body-plus-rear-reference-plate',importedAssetReferenceBodyDepthMm:190,importedAssetReferenceRearPlateDepthMm:25,importedAssetReferenceRearPlateHeightMm:105,importedAssetReferenceRearPlateTopOffsetMm:20,importedAssetReferenceRearFixingPitchMm:[750,70],importedAssetReferenceTopGrilleWidthMm:870,importedAssetReferenceTopCircularStationsSourceCount:5,importedAssetReferenceUndersideSpanMm:130,importedAssetReferenceUndersideCentralBandMm:80,importedAssetGrilleStatus:'decorative-opaque-backed-reference',importedAssetFanMotorStatus:'not-modeled',importedAssetAirflowStatus:'unverified',importedAssetOperationStatus:'not-modeled',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true,importedAssetElectricalStatus:'unverified',importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
+       ...(verified.presetId===JTSB116LH_PRESET_ID?{importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-static-open-wall-body-plus-rear-reference-plate',importedAssetReferenceBodyDepthMm:219,importedAssetReferenceRearPlateDepthMm:2,importedAssetReferencePlateSourceMm:[230,63,1.2],importedAssetReferenceSourceThroatMm:77,importedAssetReferenceSourceThroatStatus:'source-section-datum-only-not-hand-clearance',importedAssetOperationStatus:'not-modeled',importedAssetAirflowStatus:'unverified',importedAssetWaterStatus:'unverified',importedAssetElectricalStatus:'unverified',importedAssetHygieneStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true,importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
+@@ -22142,6 +22149,32 @@
+     ? Math.max(0, requests.length - importedIds.size)
+     : outcome.results.filter((result) => result.status === 'rejected').length;
+   if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);}catch(error){disposeObject(root);root.clear();throw error;}}
++  // W900 is an isolated Near-only trial. An ordinary artifact must never
++  // silently substitute its procedural proxy when the authenticated native
++  // root could not be admitted. Other ordinary GLB behavior is unchanged.
++  // An intentionally hidden fixture layer does not request an asset.
++  if(artifactSettings.layers.fixtures){
++    const trialAssetPrefix='builtin-'+W900_TRIAL.presetId+'-';
++    const trialStoragePrefix='builtin:'+W900_TRIAL.presetId+'-';
++    const trialFixtures=options.fixtures.filter(f=>{
++      if(referencesTrial(W900_TRIAL,f))return true;
++      const t=options.fixtureTypes.find(t=>t.id===f.fixtureTypeId);
++      return !!t?.assetModelId&&(t.assetModelId.startsWith(trialAssetPrefix)||
++        options.assets.some(a=>a.id===t.assetModelId&&a.storageKey.startsWith(trialStoragePrefix)));
++    });
++    if(trialFixtures.some(f=>{
++      const roots=completedImports.filter(c=>c.fixtureId===f.id);
++      return outcome.cancelled||roots.length!==1||!importedIds.has(f.id)||
++        roots[0].root.userData.importedAssetVerifiedPresetId!==W900_TRIAL.presetId||
++        roots[0].root.userData.importedAssetVerifiedLod!=='near'||
++        roots[0].root.userData.importedAssetVerifiedSha256!==W900_TRIAL.lods.near.sha256||
++        roots[0].root.userData.importedAssetUniformScaleMicrounits!==1000000||
++        roots[0].root.userData.importedAssetEvidenceStatus!=='candidate-visual-HOLD-not-adopted';
++    })){
++      disposeObject(root);root.clear();
++      throw new Error('W900 未採用試験: 原寸・型番・床・実GLB識別不一致（代理形状でのGLB出力を停止）');
++    }
++  }
+   let disposed = false;
+   return {
+     root,
+--- a/src/data/fixtureAssets.ts
++++ b/src/data/fixtureAssets.ts
+@@ -36,6 +36,7 @@
+ export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'ticketing', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
+ 
+ export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
++  {id:'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference',category:'display',label:'61-829-91-1 白平台W900（未採用・視覚HOLD／隔離計画参考）',manufacturer:'ストア・エキスプレス',model:'61-829-91-1',kind:'counter',widthMm:900,depthMm:600,heightMm:900,color:'#e6e4df',sourceUrl:'https://www.store-express.com/shop/g/g61-829-91-1/',sourceNote:'公式900×600×900、収納855×577×647、天板30、台輪894×556×70。小天板なし・右錠/2閉引出・可動棚0。公式税抜72000円（2026-12-27掲載、積算外）。外観未採用・視覚HOLD、支持/荷重/動作/施工未認証、隔離Near試験のみ。'},
+   {id:'panasonic-sar-es90fu-four-side-open-island-reference',category:'refrigeration',label:'SAR-ES90FU 島型冷蔵ケース（未採用試験参考）',manufacturer:'パナソニック',model:'SAR-ES90FU',kind:'fridge',widthMm:870,depthMm:870,heightMm:830,color:'#e4e6e2',sourceUrl:'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-ES90FU',sourceNote:'メーカー公称W870 D870 H830、庫内790×697×257mm。四面透明ガードの空・上開放・棚扉なし静止参考。庫内絶対床高/ガラス厚/光学/換気/冷却/温度/支持荷重/施工未認証、実占有追加条件未確認。現公式税抜917000円（2026-12-26、旧873000円とは別）。隔離試験のみ、未採用。'},
+   {id:'sanyoss-rcs612n-white-open-cart-in-reference',category:'pos',label:'RCS-612N カートイン袋詰台（未採用試験参考）',manufacturer:'三洋スーパースタンド株式会社',model:'RCS-612N',kind:'custom',widthMm:1825,depthMm:600,heightMm:1200,color:'#dadbd9',sourceUrl:'https://www.sanyoss.jp/products/register/checker/checker-sacker/cart-in.html',sourceNote:'公称W1825 D600 H1200・天板D550・高さ25mmピッチ資料値、天板FL800と外観推定。天板下開放・2区画。カート・オプションなし。実適合/調整範囲/作業/支持/荷重/施工未認証。メーカー価格未確認。販売店税込標準225060円・販売163918円（2026-12-26表示、別参考・積算外）。隔離試験のみ、未採用。'},
+   {
+@@ -1796,6 +1797,7 @@
+ }
+ 
+ const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
++  'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference': {shapeKey:'checkout-w900-flat-open-isolated-reference',placementMode:'floor'},
+   'panasonic-sar-es90fu-four-side-open-island-reference': {shapeKey:'refrigerated-island-four-side-open-reference',placementMode:'floor'},
+   'sanyoss-rcs612n-white-open-cart-in-reference': {shapeKey:'cart-in-bagging-two-open-bays-reference',placementMode:'floor'},
+   'maruzen-meg066': { shapeKey: 'electric-griddle-countertop', placementMode: 'surface' },
+--- a/src/lib/builtinAssets.ts
++++ b/src/lib/builtinAssets.ts
+@@ -246,6 +246,7 @@
+ import sarEs90NearUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb?inline';
+ import sarEs90MidUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb?inline';
+ import sarEs90FarUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb?inline';
++import w900TrialNearUrl from '../assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb?inline';
+ import rcs612nNearUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb?inline';
+ import rcs612nMidUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb?inline';
+ import rcs612nFarUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb?inline';
+@@ -267,6 +268,7 @@
+   };
+ }
+ const records=Object.freeze([
++  record('storeexpress-61-829-91-1-white-flat-open-w900-h900-reference','near','61-829-91-1（隔離試験・視覚HOLD／未採用計画参考）',w900TrialNearUrl,'0.1.0'),
+   record('panasonic-sar-es90fu-four-side-open-island-reference','near','SAR-ES90FU（隔離試験・未採用参考）',sarEs90NearUrl,'0.1.0'),
+   record('panasonic-sar-es90fu-four-side-open-island-reference','mid','SAR-ES90FU（隔離試験・未採用参考）',sarEs90MidUrl,'0.1.0'),
+   record('panasonic-sar-es90fu-four-side-open-island-reference','far','SAR-ES90FU（隔離試験・未採用参考）',sarEs90FarUrl,'0.1.0'),
+--- a/src/lib/fixtureModelStatus.ts
++++ b/src/lib/fixtureModelStatus.ts
+@@ -2,6 +2,7 @@
+ import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+ import {referencesSarEs90Trial,nominalSarEs90Trial} from './sarEs90TrialContract';
+ import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
++import {W900_TRIAL} from './w900TrialDescriptor';
+ import {referencesTrial,nominalTrial} from './rcs612nTrialContract';
+ import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
+ import { RTS90_PRESET_ID, HRF120_PRESET_ID, RT150_MNCJ_PRESET_ID, BW096_BG_PRESET_ID, BW156_BG_PRESET_ID, isBwWidthVariantReference, bwWidthVariantNominal, isStrictRefrigerationReference, strictRefrigerationNominal } from './fixturePlacement';
+@@ -72,6 +73,38 @@
+ }
+ const mm=(value:number|undefined)=>typeof value==='number'&&Number.isFinite(value)?Number((value*1000).toFixed(6)):null;
+ const delta=(a:number|null,b:number)=>a===null?null:Number((a-b).toFixed(6));
++
++/** W900 is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
++function inspectW900TrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
++ const expected=builtinAssetForPreset(W900_TRIAL.presetId,'near',W900_TRIAL.revision);
++ const candidates=(['near','mid','far'] as const).map(l=>builtinAssetForPreset(W900_TRIAL.presetId,l,W900_TRIAL.revision));
++ const types=state.fixtureTypes.filter(t=>!!f.fixtureTypeId&&t.id===f.fixtureTypeId),t=types[0];
++ const related=types.some(x=>!!x.assetModelId&&candidates.some(a=>!!a&&a.id===x.assetModelId));
++ if(!referencesTrial(W900_TRIAL,f)&&!related)return null;
++ const assets=state.assets.filter(a=>!!t?.assetModelId&&a.id===t.assetModelId),a=assets[0];
++ const levelId=f.levelId;
++ // Status lacks project-owned level list; real admission separately checks levels.
++ const nominal=nominalTrial(W900_TRIAL,f,[levelId]);
++ const dimExact=f.width===.9&&f.depth===.6&&f.height===.9;
++ const rows:ModelDimensionRow[]=([['幅',900,mm(f.width)],['奥行',600,mm(f.depth)],['高さ',900,mm(f.height)]] as const).map(([axis,registeredMm,editedMm])=>({axis,registeredMm,editedMm,deltaMm:delta(editedMm,registeredMm)}));
++ const unknown=rows.some(r=>r.editedMm===null||r.editedMm<=0);
++ const typeOK=types.length===1&&t.manufacturer==='ストア・エキスプレス'&&t.model==='61-829-91-1'&&t.width===.9&&t.depth===.6&&t.height===.9;
++ const assetOK=!!expected&&assets.length===1&&a.id===expected.id&&a.storageKey===expected.storageKey&&a.mimeType==='model/gltf-binary'&&a.byteLength===expected.byteLength&&!state.assets.some(z=>z!==a&&z.storageKey===a.storageKey);
++ const instanceOK=typeof f.id==='string'&&f.id.trim().length>0&&state.fixtures.filter(x=>x.id===f.id).length===1;
++ const matched=instanceOK&&nominal&&typeOK&&assetOK&&!state.fixtures.some(x=>x.supportFixtureId===f.id);
++ const placementOK=instanceOK&&f.placementMode==='floor'&&!!f.levelId&&f.phase!=='demolish'&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
++ return {headline:matched?'61-829-91-1 未採用試験・視覚HOLD':'61-829-91-1 試験原寸・識別要確認／視覚HOLD',
++  registration:matched?'内蔵Near候補の登録情報一致・実描画/採用未確認':'内蔵Near候補の原寸・型番・割当条件不一致/未確認',
++  dimensions:unknown?'寸法未確認':dimExact?'登録公称参考900×600×900一致（未採用）':'登録原寸不一致・試験モデル条件外',
++  rows,componentGeometryApproximate:true,trialVisualHold:true,placement:placementOK?'床置参考・支持対象外（階所有は実描画で確認）':'床置/支持条件未確認',
++  shape:f.assetPresetId===W900_TRIAL.presetId&&f.shapeKey===W900_TRIAL.shapeKey?'61-829-91-1 白平台・閉2引出・空開放静止参考':'試験専用型番・形状不一致',
++  reference:'61-829-91-1 / v'+W900_TRIAL.revision+' Near raw v1',
++  referenceNote:'視覚HOLD・隔離Nearのみ。公式W900 D600 H900／収納855×577×647、天板30、台輪894×556×70。閉2引出・右錠・可動棚0。公式税抜72,000円（掲載値、積算外）。支持・実運用・施錠・荷重・施工・動線未確認。元要求未充足。',
++  referenceConditionsMatch:false,dimensionStatus:unknown?'unknown':dimExact?'exact':'mismatch',
++  registrationStatus:matched?'matched':!instanceOK?'invalid':!t?.assetModelId?'unassigned':'invalid',
++  placementStatus:placementOK?'matched':'unconfirmed',
++  shapeStatus:f.assetPresetId===W900_TRIAL.presetId&&f.shapeKey===W900_TRIAL.shapeKey?'matched':'mismatch'};
++}
+ 
+ /** RCS612N is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
+ function inspectRcs612nTrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
+@@ -138,6 +171,7 @@
+ }
+ 
+ export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,context:PlacementContext={}):FixtureModelReferenceStatus|null {
++  const w900=inspectW900TrialReference(fixture,state);if(w900)return w900;
+   const sarEs90=inspectSarEs90TrialReference(fixture,state);if(sarEs90)return sarEs90;
+   const rcs612n=inspectRcs612nTrialReference(fixture,state);if(rcs612n)return rcs612n;
+   if(!fixture.assetPresetId&&!fixture.fixtureTypeId)return null;
+--- a/src/lib/fixturePlacement.ts
++++ b/src/lib/fixturePlacement.ts
+@@ -1,6 +1,7 @@
+ import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
+ import {referencesSarEs90Trial,rejectSarEs90TrialSupport} from './sarEs90TrialContract';
+ import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
++import {W900_TRIAL} from './w900TrialDescriptor';
+ import {referencesTrial,rejectTrialSupport} from './rcs612nTrialContract';
+ import { FIXTURE_KINDS } from '../data/fixtures';
+ import { resolveAssetRenderProfile } from '../data/fixtureAssets';
+@@ -117,6 +118,7 @@
+ export function isSurfacePlaceable(fixture: Fixture): boolean {
+   if(referencesSarEs90Trial(SAR_ES90_TRIAL,fixture))return false;
+   if(referencesTrial(RCS612N_TRIAL,fixture))return false;
++  if(referencesTrial(W900_TRIAL,fixture))return false;
+   return !isMbk4Reference(fixture)&&!isMihl10Reference(fixture)&&!isMrs060Reference(fixture)&&!isNkb120Reference(fixture)&&!isVtb20Reference(fixture)&&!isMpr3Reference(fixture)&&!isMrycl06Reference(fixture)&&!isHr120btReference(fixture)&&!isTreWtNbReference(fixture)&&!isKzBoardReference(fixture)&&!isSar350tvcReference(fixture)&&!isBs096BgReference(fixture)&&!isCheckoutCutawayReference(fixture)&&!isCheckoutSmalltopReference(fixture)&&!isMgf18kReference(fixture)&&fixturePlacementMode(fixture) === 'surface';
+ }
+ 
+@@ -1204,6 +1206,7 @@
+ export function fixtureSupportPlane(fixture:Fixture):FixtureSupportPlane|null {
+   if(referencesSarEs90Trial(SAR_ES90_TRIAL,fixture))return null;
+   if(referencesTrial(RCS612N_TRIAL,fixture))return null;
++  if(referencesTrial(W900_TRIAL,fixture))return null;
+   if(isMbk4Reference(fixture))return null;
+   if(isMihl10Reference(fixture))return null;
+   if(isMrs060Reference(fixture))return null;
+@@ -1620,6 +1623,7 @@
+ export function isValidFixtureSupport(fixtures: Fixture[], child: Fixture, support: Fixture): boolean {
+   if(rejectSarEs90TrialSupport(SAR_ES90_TRIAL,child,support))return false;
+   if(rejectTrialSupport(RCS612N_TRIAL,child,support))return false;
++  if(rejectTrialSupport(W900_TRIAL,child,support))return false;
+   if(isMbk4Reference(child)||isMbk4Reference(support))return false;
+   if(isMihl10Reference(child)||isMihl10Reference(support))return false;
+   if(isMrs060Reference(child)||isMrs060Reference(support))return false;
+--- a/src/lib/rcs612nTrialContract.ts
++++ b/src/lib/rcs612nTrialContract.ts
+@@ -6,7 +6,7 @@
+ type Role={readonly name:string;readonly role:string;readonly tri:number;readonly rgb:readonly number[];readonly metal:number;readonly rough:number};
+ type Raw={readonly sha256:string;readonly bytes:number;readonly roles:readonly Role[];readonly triangles:number;readonly draws:number};
+ export interface FloorTrial {
+- readonly key:string;readonly presetId:string;readonly shapeKey:string;readonly maker:string;readonly model:string;readonly sku:string;readonly kind:string;readonly nominalMm:Mm;readonly closedModelMm:Mm;readonly realOccupiedMm:Mm|null;readonly sourceUrl:string;readonly priceSource:string|null;readonly referencePriceExTaxYen:number|null;readonly rawReceiptSha256:string;readonly retailerPriceTaxInc:{readonly url:string;readonly standard:number;readonly offer:number;readonly scope:string};readonly priceObservedJst:string;readonly sourceArchive:string;readonly layoutExample:string;readonly layoutStatus:string;readonly revision:string;readonly placement:'floor';readonly admissionScope:'isolated-near-only';readonly appearanceStatus:'illustrative-unverified';readonly installationStatus:'unverified';readonly evidenceStatus:'candidate-visual-HOLD-not-adopted';readonly lods:Readonly<Record<Lod,Raw>>;
++ readonly key:string;readonly presetId:string;readonly shapeKey:string;readonly maker:string;readonly model:string;readonly sku:string;readonly kind:string;readonly nominalMm:Mm;readonly closedModelMm:Mm;readonly realOccupiedMm:Mm|null;readonly sourceUrl:string;readonly priceSource:string|null;readonly referencePriceExTaxYen:number|null;readonly rawReceiptSha256:string;readonly retailerPriceTaxInc?:{readonly url:string;readonly standard:number;readonly offer:number;readonly scope:string};readonly priceObservedJst:string;readonly sourceArchive:string;readonly layoutExample:string;readonly layoutStatus:string;readonly revision:string;readonly placement:'floor';readonly admissionScope:'isolated-near-only';readonly appearanceStatus:'illustrative-unverified';readonly installationStatus:'unverified';readonly evidenceStatus:'candidate-visual-HOLD-not-adopted';readonly lods:Readonly<Record<Lod,Raw>>;
+ }
+ type F=Pick<Fixture,'assetPresetId'|'shapeKey'|'manufacturer'|'model'|'sourceUrl'|'kind'|'placementMode'|'phase'|'supportFixtureId'|'hostWallId'|'hostWallSide'|'wallMountBaseElevation'|'adjustment'|'levelId'|'width'|'depth'|'height'|'x'|'y'|'rotation'|'fixtureTypeId'|'id'>;
+ const exact=(w:number,d:number,h:number|undefined,mm:Mm)=>w===mm[0]/1000&&d===mm[1]/1000&&h===mm[2]/1000;
+--- a/src/lib/storage.ts
++++ b/src/lib/storage.ts
+@@ -8,6 +8,7 @@
+ } from './initialLayout';
+ import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT, normalizeLevelPatch } from './levels';
+ import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
++import {W900_TRIAL} from './w900TrialDescriptor';
+ import { normalizeFacadeSpecification } from './facadeSettings';
+ import { sanitizeTenantContextV1 } from './tenantContextV1';
+ import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
+@@ -54,7 +55,7 @@
+ const LEGACY_SNAPSHOT_KEYS = ['floorplan.snapshots.v3', 'floorplan.snapshots.v2', 'storedraft.snapshots.v1', 'storedraft-studio.snapshots'];
+ const FIXTURE_PLACEMENT_MODES: FixturePlacementMode[] = ['floor', 'surface', 'ceiling', 'wall'];
+ const FIXTURE_SHAPE_KEYS: FixtureShapeKey[] = [
+-  'pos-compact', 'pos-flat', 'pos-self-checkout', 'pos-checkout-lane-tower', 'worktable-open', 'cart-in-bagging-two-open-bays-reference', 'refrigerated-island-four-side-open-reference', 'worktable-no-backguard-removable-slat-reference', 'worktable-backguard-shelf-open', 'worktable-backguard-shelf-open-width-variant', 'cabinet-solid', 'checkout-flat-open-storage-reference', 'checkout-cutaway-open-reference', 'checkout-smalltop-open-reference', 'spiral-mixer-closed-empty-reference', 'gas-fryer-open-empty-closed-controls-reference', 'stand-seven-rail-open-bay-reference', 'induction-floor-single-plate-tall-backguard-static-reference', 'freezer-single-glass-door-six-shelf-closed-reference', 'shelf-back-open-two-box-sliding-storage-reference', 'ticket-vender-64keys-closed-static-reference', 'rollbox-cage-deployed-closed-bar-reference', 'noodle-boiler-auto-lift-closed-shutter-reference', 'proofer-ten-rail-closed-reference', 'cart-in-disinfection-cabinet-ramp-reference', 'linear-led-base-light-surface', 'pos-compact-15-integrated-printer', 'pos-flat-12-fixed18', 'pos-portrait-156-fixed20',
++  'pos-compact', 'pos-flat', 'pos-self-checkout', 'pos-checkout-lane-tower', 'worktable-open', 'cart-in-bagging-two-open-bays-reference', 'refrigerated-island-four-side-open-reference', 'worktable-no-backguard-removable-slat-reference', 'worktable-backguard-shelf-open', 'worktable-backguard-shelf-open-width-variant', 'cabinet-solid', 'checkout-flat-open-storage-reference', 'checkout-cutaway-open-reference', 'checkout-smalltop-open-reference', 'checkout-w900-flat-open-isolated-reference', 'spiral-mixer-closed-empty-reference', 'gas-fryer-open-empty-closed-controls-reference', 'stand-seven-rail-open-bay-reference', 'induction-floor-single-plate-tall-backguard-static-reference', 'freezer-single-glass-door-six-shelf-closed-reference', 'shelf-back-open-two-box-sliding-storage-reference', 'ticket-vender-64keys-closed-static-reference', 'rollbox-cage-deployed-closed-bar-reference', 'noodle-boiler-auto-lift-closed-shutter-reference', 'proofer-ten-rail-closed-reference', 'cart-in-disinfection-cabinet-ramp-reference', 'linear-led-base-light-surface', 'pos-compact-15-integrated-printer', 'pos-flat-12-fixed18', 'pos-portrait-156-fixed20',
+   'sink-single', 'sink-single-bg950-reference', 'sink-double-bg950-reference', 'sink-drainboard-right-backguard', 'sink-multi', 'sink-triple-backguard-open', 'stove-tabletop', 'stove-range', 'gas-table-four-ring-backguard-nominal', 'fridge-vertical', 'blast-chiller-handleless-split-closed',
+   'fridge-counter', 'showcase-island', 'showcase-island-open-glass', 'refrigerated-open-three-shelf-glass-sides-reference', 'hot-storage-glass-double-closed', 'showcase-glass', 'shelf-open', 'cabinet-open-three-drawers', 'rack-five-level-open-medium', 'frameless-glass-counter-closed', 'bookcase-six-bay-anchoring-reference', 'shelf-gondola', 'gondola-single-two-shelves', 'gondola-single-mesh-base', 'gondola-double-net-empty-static', 'gondola-double-board-empty-static', 'gondola-single-board-empty-static', 'showcase-three-glass-mirror-closed', 'combi-oven-static-glass-closed', 'espresso-two-group-static', 'coffee-grinder-empty-hopper-static', 'induction-single-raised-rear-static', 'shelf-cube-eight-open-upright', 'basket-stand-three-tier-open', 'cleaning-locker-single-door-closed', 'chest-freezer-lid-closed', 'wire-wagon-single-lowest-reference',
+   'shelf-glass', 'lateral-glass-showcase-closed', 'aircon-cassette', 'aircon-wall', 'aircon-wall-closed-rounded', 'baby-seat-wall-open-reference', 'air-curtain-wall-horizontal-static', 'hand-dryer-wall-open-static', 'paper-holder-dual-empty-wall-static', 'aircon-wall-dual-side-pods', 'table-light', 'dining-table-rounded-splayed', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ceiling-cassette-compact-panel-visible', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'electric-griddle-countertop', 'rice-cart-low', 'dish-cupboard-closed', 'combi-oven-closed', 'cold-worktable-closed', 'coldtable-double-right-doors-left-unit-closed', 'cold-freezer-worktable-closed', 'coldtable-single-left-unit-closed', 'showcase-sliding-glass-left-unit-closed', 'fridge-four-door-split-freezer-closed', 'fridge-four-door-single-refrigerator-closed', 'handwash-dispenser-stand', 'dual-inlet-wastebin', 'tea-dispenser-counter', 'knife-board-cabinet-closed', 'open-lift-dish-dispenser', 'x-frame-dust-cart-open', 'umbrella-stand-octo-open', 'guide-pole-belt-stowed', 'sign-brilliant-c-blank', 'bakery-rack-cart-empty', 'stand-support-chair-min600', 'three-seat-plywood-bench', 'shopping-cart-two-tier-empty', 'shopping-basket-perforated-folded', 'garment-rack-h-base-min1160', 'fitting-room-curtainless-open-top', 'shoe-mirror-stool-dual-ended', 'signage-digital-a-frame-open', 'sink-double-no-backguard',
+@@ -245,6 +246,7 @@
+   if (marker.app !== undefined && marker.app !== 'floorplan') return null;
+   if (marker.version !== undefined && ![1, 2, 3, 4].includes(marker.version as number)) return null;
+   if (marker.version === 4 && hasInvalidNativeV4Shape(marker)) return null;
++  if (hasInvalidW900RawPlacement(marker)) return null;
+   const isStrictDocument = marker.version === 3 || marker.version === 4;
+   if (hasInvalidExplicitLevelIds(marker, isStrictDocument)) return null;
+   if (marker.version === 4) {
+@@ -325,6 +327,33 @@
+   };
+ }
+ 
++// W900 is a new isolated v4 reference, not a legacy migration target.  Reject
++// prohibited raw host/support/adjustment claims before generic normalizers can
++// erase them and accidentally turn an invalid draft into an admitted Near.
++function hasInvalidW900RawPlacement(body: Record<string,unknown>): boolean {
++  const records=(value:unknown):Record<string,unknown>[]=>Array.isArray(value)?value.filter((v):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)):[];
++  const fixtures=records(body.fixtures);
++  const trials=fixtures.filter(f=>f.assetPresetId===W900_TRIAL.presetId||f.shapeKey===W900_TRIAL.shapeKey);
++  if(!trials.length)return false;
++  if(body.version!==4)return true;
++  const valid=(value:unknown,min:number,max:number)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
++  const prohibited=['supportFixtureId','hostWallId','hostWallSide','wallMountBaseElevation','adjustment'] as const;
++  const ids=new Set(trials.map(f=>f.id));
++  if(fixtures.some(f=>ids.has(f.supportFixtureId)))return true;
++  const types=records(body.fixtureTypes),assets=records(body.assets);
++  return trials.some(f=>{
++    if(prohibited.some(k=>Object.prototype.hasOwnProperty.call(f,k)))return true;
++    // Valid edited non-nominal sizes remain editable and persist exactly;
++    // the authenticated runtime identity/size gate still rejects them.
++    if(!valid(f.x,-500,500)||!valid(f.y,-500,500)||!valid(f.width,.001,60)||!valid(f.depth,.001,60)||!valid(f.height,.001,20)||!(typeof f.rotation==='number'&&Number.isFinite(f.rotation)&&f.rotation>=0&&f.rotation<360))return true;
++    if(f.phase!==undefined&&f.phase!=='new'&&f.phase!=='existing'&&f.phase!=='demolish')return true;
++    const linked=types.filter(t=>t.id===f.fixtureTypeId).map(t=>t.assetModelId);
++    // Generic asset sanitizer String(mimeType) must not coerce a malformed
++    // trial-linked MIME object/array into an authenticated asset descriptor.
++    return assets.some(a=>linked.includes(a.id)&&typeof a.mimeType!=='string');
++  });
++}
++
+ function normalizeLevelIds(levels: Level[]): Level[] {
+   return levels.map((level) => {
+     const id = level.id.trim() || 'level';
+--- a/src/lib/verifiedImportRegistry.ts
++++ b/src/lib/verifiedImportRegistry.ts
+@@ -138,9 +138,11 @@
+ const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
+ const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
+ const sarEs90Trial={presetId:'panasonic-sar-es90fu-four-side-open-island-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:870,depth:870,height:830}),placementMode:'floor' as const};
++const w900Trial={presetId:'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:900,depth:600,height:900}),placementMode:'floor' as const};
+ const rcsTrial={presetId:'sanyoss-rcs612n-white-open-cart-in-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:1825,depth:600,height:1200}),placementMode:'floor' as const};
+ const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
+ const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
++  Object.freeze({...common,...w900Trial,lod:'near' as const,byteLength:100148,sha256:'78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710'}),
+   Object.freeze({...common,...sarEs90Trial,lod:'near' as const,byteLength:138392,sha256:'d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629'}),
+   Object.freeze({...common,...sarEs90Trial,lod:'mid' as const,byteLength:70800,sha256:'0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683'}),
+   Object.freeze({...common,...sarEs90Trial,lod:'far' as const,byteLength:29220,sha256:'4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb'}),
+--- /dev/null
++++ b/src/lib/w900AppTrial.test.ts
+@@ -0,0 +1,130 @@
++/** Isolated W900 planning geometry candidate. No ordinary registration or appearance claims. */
++import {describe,it,expect} from 'vitest';
++import * as THREE from 'three';
++import {W900_TRIAL as C} from './w900TrialDescriptor';
++import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
++import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
++import {createDefaultProject} from '../data/templates';
++import {findAssetPreset,createFixtureFromPreset} from '../data/fixtureAssets';
++import {fixtureTypeFromFixture} from '../data/architecture';
++import {makeDocument,parseDocument} from './storage';
++import {builtinAssetForPreset,builtinManifestForPreset,getBuiltinAssetBlob} from './builtinAssets';
++import {authenticateVerifiedNativeAsset} from './verifiedImportRegistry';
++import {fixtureSupportPlane,isSurfacePlaceable,isValidFixtureSupport} from './fixturePlacement';
++import {inspectFixtureModelReference,summarizeFixtureModelReference} from './fixtureModelStatus';
++import {catalogModelAvailability} from '../components/Inspector';
++import {createImportedFixtureRoot,parseImportedGltfBuffer,fastBuiltinFixtureImportRequests,createDetailedExportScene} from '../components/ThreePreview';
++import {assertOpaqueTrialRoles} from './rcs612nTrialRoles';
++import {buildEquipmentDrawingSvg} from './fixtureDrawingSvg';
++import {buildEquipmentDrawingDxf} from './fixtureDrawingDxf';
++import {parseSvg} from './svgCanvasRenderer';
++import {fixturesCsvBlob} from './exporters';
++import {summarizeManufacturerReferenceBudget} from './manufacturerReferenceBudget';
++import type {Fixture} from '../types';
++function trial(){
++ const p=findAssetPreset(C.presetId)!;const asset=builtinAssetForPreset(C.presetId,'near',C.revision)!;
++ const fixture:Fixture={...createFixtureFromPreset(p,3.45,3.75),id:'w900-isolated',phase:'new',fixtureTypeId:'w900-type'};
++ const type={...fixtureTypeFromFixture(fixture),id:'w900-type',assetModelId:asset.id};
++ const d=makeDocument(createDefaultProject('cafe'),[],[fixture],[],{fixtureTypes:[type],assets:[asset]});
++ return {d,f:d.fixtures[0],t:d.fixtureTypes[0],a:d.assets[0]};
++}
++describe('W900 exact isolated near-only planning reference',()=>{
++ it('source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged',()=>{
++  const {d,f}=trial();
++  expect(C.referencePriceExTaxYen).toBe(72000);expect(C).not.toHaveProperty('retailerPriceTaxInc');
++  expect(C.admissionScope).toBe('isolated-near-only');
++  expect(C.evidenceStatus).toBe('candidate-visual-HOLD-not-adopted');
++  expect([f.x,f.y,f.width,f.depth,f.height,f.rotation]).toEqual([3,3.45,.9,.6,.9,0]);
++  expect(f).toMatchObject({assetPresetId:C.presetId,shapeKey:C.shapeKey,manufacturer:C.maker,model:C.model,sourceUrl:C.sourceUrl,kind:'counter',placementMode:'floor'});
++  expect(f.unitCostYen).not.toBe(72000);
++  expect(builtinAssetForPreset(C.presetId,'mid')).toBeNull();expect(builtinAssetForPreset(C.presetId,'far')).toBeNull();
++  expect(RCS612N_TRIAL.retailerPriceTaxInc.offer).toBe(163918);
++  expect(catalogModelAvailability(RCS612N_TRIAL.presetId).label).toBe('未採用・視覚HOLD／Near候補');
++  expect(catalogModelAvailability(SAR_ES90_TRIAL.presetId).label).toBe('未採用・視覚HOLD／Near候補');
++  const budget=summarizeManufacturerReferenceBudget(d.fixtures,d.levels.map(l=>l.id));
++  expect(budget.subtotalExTaxYen).toBeNull();expect(budget.lines).toEqual([]);expect(budget.newFixtureRecordCount).toBe(1);expect(budget.pricedFixtureCount).toBe(0);expect(budget.unconfirmedPriceCount).toBe(1);
++  const restored=parseDocument(JSON.stringify(d))!;
++  expect(restored.fixtures[0].shapeKey).toBe(C.shapeKey);
++  expect(JSON.parse(JSON.stringify(restored))).toEqual(JSON.parse(JSON.stringify(d)));
++  expect(inspectFixtureModelReference(restored.fixtures[0],restored)!.registrationStatus).toBe('matched');
++ });
++ it('explicit visual HOLD for status and catalog; forbidden support; no Fast preview',()=>{
++  const {d,f,t,a}=trial();const status=inspectFixtureModelReference(f,d)!;
++  expect(status).toMatchObject({dimensionStatus:'exact',registrationStatus:'matched',trialVisualHold:true,referenceConditionsMatch:false});
++  expect(status.referenceNote).toContain('72,000円（掲載値、積算外）');expect(summarizeFixtureModelReference(status).attention).toBe(true);
++  expect(catalogModelAvailability(C.presetId).label).toBe('未採用・視覚HOLD／Near候補');
++  expect(fixtureSupportPlane(f)).toBeNull();expect(isSurfacePlaceable({...f,placementMode:'surface'})).toBe(false);
++  expect(isValidFixtureSupport([f,{...f,id:'child',placementMode:'surface'}],{...f,id:'child',placementMode:'surface'},f)).toBe(false);
++  expect(fastBuiltinFixtureImportRequests([f],[t],[a],f.levelId)).toEqual([]);
++  for(const bad of [{...f,height:.9000001},{...f,model:'61-830-18-1'},{...f,sourceUrl:'wrong'},{...f,supportFixtureId:'x'},{...f,hostWallSide:1 as const}]){
++   expect(inspectFixtureModelReference(bad,{...d,fixtures:[bad]})!.registrationStatus).toBe('invalid');
++   expect(inspectFixtureModelReference(bad,{...d,fixtures:[bad]})!.referenceConditionsMatch).toBe(false);
++  }
++ });
++ it('rejects malformed raw W900 host/support/adjustment before normalization and preserves valid edited size or wrong source as unadmitted',()=>{
++  const {d,f}=trial();const raw=JSON.parse(JSON.stringify(d));
++  const variant=(patch:Record<string,unknown>)=>({...raw,fixtures:[{...raw.fixtures[0],...patch}]});
++  for(const patch of [{supportFixtureId:'missing'},{supportFixtureId:null},{hostWallId:'missing'},{hostWallSide:1},{wallMountBaseElevation:0},{placementMode:'wall',hostWallId:'missing',hostWallSide:1,wallMountBaseElevation:.1},{adjustment:{kind:'custom-dimension',reason:'invalid'}},{adjustment:{}},{height:null},{height:'0.9'},{rotation:360},{phase:'invalid'}]){
++   expect(parseDocument(JSON.stringify(variant(patch)))).toBeNull();
++  }
++  expect(parseDocument(JSON.stringify({...raw,fixtures:[raw.fixtures[0],{...raw.fixtures[0],id:'child',assetPresetId:undefined,shapeKey:undefined,kind:'custom',placementMode:'surface',supportFixtureId:f.id}]}))).toBeNull();
++  expect(parseDocument(JSON.stringify({...raw,assets:[{...raw.assets[0],mimeType:['model/gltf-binary']}]}))).toBeNull();
++  expect(parseDocument(JSON.stringify({...raw,version:3}))).toBeNull();
++  for(const patch of [{width:.901},{sourceUrl:'wrong'},{placementMode:'surface'}]){
++   const candidate=variant(patch),restored=parseDocument(JSON.stringify(candidate))!;
++   expect(restored.fixtures[0].shapeKey).toBe(C.shapeKey);
++   expect(JSON.parse(JSON.stringify(restored.fixtures[0]))).toEqual(candidate.fixtures[0]);
++   expect(inspectFixtureModelReference(restored.fixtures[0],restored)!.registrationStatus).toBe('invalid');
++   expect(inspectFixtureModelReference(restored.fixtures[0],restored)!.referenceConditionsMatch).toBe(false);
++  }
++ });
++ it('authenticated Near material/geometry contract and strict negative admission',async()=>{
++  const {d,f,t,a}=trial();const man=builtinManifestForPreset(C.presetId,'near',C.revision)!;
++  const blob=await getBuiltinAssetBlob(a.storageKey),buf=await blob!.arrayBuffer();expect((await authenticateVerifiedNativeAsset(buf))?.sha256).toBe(C.lods.near.sha256);expect(man.byteLength).toBe(100148);
++  const source=await parseImportedGltfBuffer(buf);expect(()=>assertOpaqueTrialRoles(C,source,'near')).not.toThrow();
++  const root=createImportedFixtureRoot(source,f,t,a,d.project,d.levels,d.fixtures,[],1);
++  expect(root.userData).toMatchObject({importedAssetVerifiedSha256:C.lods.near.sha256,importedAssetScalePolicy:'manufacturer-envelope-native',importedAssetRenderedTriangleCount:2172,importedAssetEvidenceStatus:'candidate-visual-HOLD-not-adopted',importedAssetAdmissionScope:'isolated-near-only',importedAssetSupportSurfaceStatus:'excluded-reference-only'});
++  for(const bad of [{...f,width:.90000001},{...f,assetPresetId:undefined},{...f,shapeKey:undefined},{...f,manufacturer:'wrong'},{...f,model:'wrong'},{...f,sourceUrl:'wrong'},{...f,supportFixtureId:'x'},{...f,hostWallSide:1 as const},{...f,levelId:'other'}]){
++   expect(()=>createImportedFixtureRoot(source,bad as Fixture,t,a,d.project,d.levels,[bad as Fixture],[],1)).toThrow('W900');
++  }
++  expect(()=>createImportedFixtureRoot(source,f,t,{...a,byteLength:a.byteLength+1},d.project,d.levels,[f],[],1)).toThrow('W900');
++  expect(()=>createImportedFixtureRoot(source,f,t,a,d.project,d.levels,[f,{...f,id:'child',supportFixtureId:f.id}],[],1)).toThrow('W900');
++  expect(()=>createImportedFixtureRoot(source,f,t,a,d.project,d.levels,[f,f],[],1)).toThrow('W900');
++ });
++ it('detailed ordinary artifact cannot silently substitute W900 proxy; valid native and unrelated behavior retained',async()=>{
++  const {d,f,t,a}=trial();
++  const blob=await getBuiltinAssetBlob(a.storageKey),buf=await blob!.arrayBuffer();
++  const load=()=>parseImportedGltfBuffer(buf.slice(0));
++  const make=(fixtures:Fixture[]=[f],fixtureTypes=[t],assets=[a],viewSettings=d.viewSettings,cgOptions?:{ceilingPolicy:'include-registered'|'omit-cutaway'},loadGltfScene:typeof load=load)=>createDetailedExportScene({
++   project:d.project,levels:d.levels,activeLevelId:d.levels[0].id,zones:d.zones,fixtures,fixtureTypes,assets,obstacles:d.obstacles,walls:d.walls,openings:d.openings,ceilings:d.ceilings,materials:d.materials,viewSettings,cgOptions,loadGltfScene,floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),
++  });
++  const exact=await make();
++  try{
++   expect(exact.importedCount).toBe(1);expect(exact.failedImports).toBe(0);
++   const original:THREE.Object3D[]=[];exact.root.traverse(o=>{if(o.userData.importedAssetVerifiedPresetId===C.presetId)original.push(o);});
++   expect(original).toHaveLength(1);expect(original[0].userData).toMatchObject({importedAssetVerifiedSha256:C.lods.near.sha256,importedAssetVerifiedLod:'near',importedAssetUniformScaleMicrounits:1000000,importedAssetEvidenceStatus:'candidate-visual-HOLD-not-adopted'});
++  }finally{exact.dispose();}
++  const message='W900 未採用試験: 原寸・型番・床・実GLB識別不一致（代理形状でのGLB出力を停止）';
++  for(const bad of [{...f,width:.901},{...f,hostWallId:'missing',hostWallSide:1 as const},{...f,supportFixtureId:'missing'},{...f,assetPresetId:undefined,shapeKey:undefined}]){
++   await expect(make([bad])).rejects.toThrow(message);
++  }
++  await expect(make([f,{...f,id:'child',assetPresetId:undefined,shapeKey:undefined,fixtureTypeId:undefined,supportFixtureId:f.id}])).rejects.toThrow(message);
++  await expect(make([f],[{...t,assetModelId:undefined}],[])).rejects.toThrow(message);
++  await expect(make([f],[t],[a],d.viewSettings,undefined,async()=>{throw new Error('decoder failed');})).rejects.toThrow(message);
++  await expect(make([{...f,width:.901}],[t],[a],d.viewSettings,{ceilingPolicy:'include-registered'})).rejects.toThrow('CG用GLBの原本モデル確認が完了していません');
++  const hidden=await make([f],[t],[a],{...d.viewSettings,layers:{...d.viewSettings.layers,fixtures:false}});
++  try{expect(hidden.importedCount).toBe(0);expect(hidden.failedImports).toBe(0);}finally{hidden.dispose();}
++  // Existing unrelated ordinary failed-import fallback remains untouched.
++  const other={...f,id:'other',assetPresetId:undefined,shapeKey:undefined,model:'other',manufacturer:'other',sourceUrl:undefined,fixtureTypeId:'other-type'};
++  const otherType={...t,id:'other-type',assetModelId:'other-asset'};
++  const otherAsset={...a,id:'other-asset',storageKey:'other-source'};
++  const ordinary=await make([other],[otherType],[otherAsset],d.viewSettings,undefined,async()=>{throw new Error('other decoder failed');});
++  try{expect(ordinary.importedCount).toBe(0);expect(ordinary.failedImports).toBe(1);}finally{ordinary.dispose();}
++ });
++ it('ordinary A3 envelope and CSV retain exact size/source, read-only',async()=>{
++  const {d,f}=trial();const before=JSON.stringify(d);const svg=parseSvg(buildEquipmentDrawingSvg(d,f.id));const meta=JSON.parse(svg.children.find(n=>n.name==='metadata')!.children[0]!.text);
++  expect(meta.registeredDimensionsMm).toEqual({width:900,depth:600,height:900});expect(svg.attributes['data-conformity']).toBe('not-certified');
++  const dxf=buildEquipmentDrawingDxf(d,f.id);for(const text of ['REGISTERED_W_MM=900','REGISTERED_D_MM=600','REGISTERED_H_MM=900','CONFORMITY=NOT_CERTIFIED'])expect(dxf).toContain(text);
++  const csv=await fixturesCsvBlob(d).text();expect(csv).toContain('61-829-91-1');expect(csv).toContain(C.sourceUrl);expect(csv).toContain('視覚HOLD');expect(JSON.stringify(d)).toBe(before);
++ });
++});
+--- /dev/null
++++ b/src/lib/w900TrialDescriptor.ts
+@@ -0,0 +1,242 @@
++import type { FloorTrial } from './rcs612nTrialContract';
++// Isolated Near-only planning candidate; Mid/Far are raw evidence, not app assets.
++export const W900_TRIAL = {
++  "key": "W900-P0-trial",
++  "presetId": "storeexpress-61-829-91-1-white-flat-open-w900-h900-reference",
++  "shapeKey": "checkout-w900-flat-open-isolated-reference",
++  "maker": "ストア・エキスプレス",
++  "model": "61-829-91-1",
++  "sku": "61-829-91-1",
++  "kind": "counter",
++  "nominalMm": [
++    900,
++    600,
++    900
++  ],
++  "closedModelMm": [
++    900,
++    600,
++    900
++  ],
++  "realOccupiedMm": null,
++  "sourceUrl": "https://www.store-express.com/shop/g/g61-829-91-1/",
++  "priceSource": "https://www.store-express.com/shop/g/g61-829-91-1/",
++  "referencePriceExTaxYen": 72000,
++  "priceObservedJst": "2026-12-27",
++  "sourceArchive": "cd5a0616e6ac6ef07772804967eb080c2303f0d7",
++  "rawReceiptSha256": "51aea48e729b6b9f4f75fd19b666e9cd020c6ebb2ba86d952fcb741edd515e06",
++  "layoutExample": "private-cafe-w900-static-fit-comparison-not-sample",
++  "layoutStatus": "旧4 gap未充足。配置・予約静的比較のみ、営業・動線・視覚HOLD。",
++  "revision": "0.1.0",
++  "placement": "floor",
++  "admissionScope": "isolated-near-only",
++  "appearanceStatus": "illustrative-unverified",
++  "installationStatus": "unverified",
++  "evidenceStatus": "candidate-visual-HOLD-not-adopted",
++  "lods": {
++    "near": {
++      "sha256": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
++      "bytes": 100148,
++      "roles": [
++        {
++          "name": "White_coated_wood",
++          "role": "static-material-batch",
++          "tri": 144,
++          "rgb": [
++            0.8100000023841858,
++            0.8199999928474426,
++            0.800000011920929
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.6000000238418579
++        },
++        {
++          "name": "White_melamine",
++          "role": "static-material-batch",
++          "tri": 212,
++          "rgb": [
++            0.8799999952316284,
++            0.8799999952316284,
++            0.8500000238418579
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.3799999952316284
++        },
++        {
++          "name": "Dark_static_markers",
++          "role": "static-material-batch",
++          "tri": 1256,
++          "rgb": [
++            0.017999999225139618,
++            0.019999999552965164,
++            0.01899999938905239
++          ],
++          "metal": 0.05000000074505806,
++          "rough": 0.6499999761581421
++        },
++        {
++          "name": "Satin_hardware",
++          "role": "static-material-batch",
++          "tri": 176,
++          "rgb": [
++            0.5,
++            0.5199999809265137,
++            0.5299999713897705
++          ],
++          "metal": 0.75,
++          "rough": 0.3199999928474426
++        },
++        {
++          "name": "White_adjuster",
++          "role": "static-material-batch",
++          "tri": 384,
++          "rgb": [
++            0.6499999761581421,
++            0.6700000166893005,
++            0.6299999952316284
++          ],
++          "metal": 0.029999999329447746,
++          "rough": 0.5799999833106995
++        }
++      ],
++      "triangles": 2172,
++      "draws": 5
++    },
++    "mid": {
++      "sha256": "32fa61e163d50e23e264ce435271d862e1f9fc9280bd79b56474557a98f65540",
++      "bytes": 62296,
++      "roles": [
++        {
++          "name": "White_coated_wood",
++          "role": "static-material-batch",
++          "tri": 144,
++          "rgb": [
++            0.8100000023841858,
++            0.8199999928474426,
++            0.800000011920929
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.6000000238418579
++        },
++        {
++          "name": "White_melamine",
++          "role": "static-material-batch",
++          "tri": 120,
++          "rgb": [
++            0.8799999952316284,
++            0.8799999952316284,
++            0.8500000238418579
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.3799999952316284
++        },
++        {
++          "name": "Dark_static_markers",
++          "role": "static-material-batch",
++          "tri": 656,
++          "rgb": [
++            0.017999999225139618,
++            0.019999999552965164,
++            0.01899999938905239
++          ],
++          "metal": 0.05000000074505806,
++          "rough": 0.6499999761581421
++        },
++        {
++          "name": "Satin_hardware",
++          "role": "static-material-batch",
++          "tri": 128,
++          "rgb": [
++            0.5,
++            0.5199999809265137,
++            0.5299999713897705
++          ],
++          "metal": 0.75,
++          "rough": 0.3199999928474426
++        },
++        {
++          "name": "White_adjuster",
++          "role": "static-material-batch",
++          "tri": 224,
++          "rgb": [
++            0.6499999761581421,
++            0.6700000166893005,
++            0.6299999952316284
++          ],
++          "metal": 0.029999999329447746,
++          "rough": 0.5799999833106995
++        }
++      ],
++      "triangles": 1272,
++      "draws": 5
++    },
++    "far": {
++      "sha256": "8b9d4d97d377c063804f5faf5e2577e43c193aca307a9c4d59af4301fcc8baf7",
++      "bytes": 25632,
++      "roles": [
++        {
++          "name": "White_coated_wood",
++          "role": "static-material-batch",
++          "tri": 144,
++          "rgb": [
++            0.8100000023841858,
++            0.8199999928474426,
++            0.800000011920929
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.6000000238418579
++        },
++        {
++          "name": "White_melamine",
++          "role": "static-material-batch",
++          "tri": 84,
++          "rgb": [
++            0.8799999952316284,
++            0.8799999952316284,
++            0.8500000238418579
++          ],
++          "metal": 0.019999999552965164,
++          "rough": 0.3799999952316284
++        },
++        {
++          "name": "Dark_static_markers",
++          "role": "static-material-batch",
++          "tri": 64,
++          "rgb": [
++            0.017999999225139618,
++            0.019999999552965164,
++            0.01899999938905239
++          ],
++          "metal": 0.05000000074505806,
++          "rough": 0.6499999761581421
++        },
++        {
++          "name": "Satin_hardware",
++          "role": "static-material-batch",
++          "tri": 24,
++          "rgb": [
++            0.5,
++            0.5199999809265137,
++            0.5299999713897705
++          ],
++          "metal": 0.75,
++          "rough": 0.3199999928474426
++        },
++        {
++          "name": "White_adjuster",
++          "role": "static-material-batch",
++          "tri": 128,
++          "rgb": [
++            0.6499999761581421,
++            0.6700000166893005,
++            0.6299999952316284
++          ],
++          "metal": 0.029999999329447746,
++          "rough": 0.5799999833106995
++        }
++      ],
++      "triangles": 444,
++      "draws": 5
++    }
++  }
++} as const satisfies FloorTrial;
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -378,6 +378,7 @@
+   | 'checkout-flat-open-storage-reference'
+   | 'checkout-cutaway-open-reference'
+   | 'checkout-smalltop-open-reference'
++  | 'checkout-w900-flat-open-isolated-reference'
+   | 'spiral-mixer-closed-empty-reference'
+   | 'gas-fryer-open-empty-closed-controls-reference'
+   | 'stand-seven-rail-open-bay-reference'

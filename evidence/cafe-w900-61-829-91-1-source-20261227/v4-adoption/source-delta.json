@@ -1,0 +1,120 @@
+{
+  "status": "EXACT_CONDITIONAL_ADOPTION_DELTA_NO_REF_UPDATE_FULL_PENDING",
+  "base": {
+    "sourceCount": 1177,
+    "sourceDigest": "41688f55d3245c960517f5b46cd753b46a6fc089e132ac5a0e0a2006c1ff6fc3"
+  },
+  "candidate": {
+    "sourceCount": 1180,
+    "sourceDigest": "ce6b989d29fe5e48a1903cbb75e81fa2c8e91fb574ef78505ede1209429bd7f3",
+    "dataCount": 318,
+    "dataDigest": "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+  },
+  "changedSources": {
+    "src/assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb": {
+      "beforeSHA": null,
+      "afterSHA": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
+      "gitBlob": "84f75e7b52e04a42c744ca9e134fd53b25481716",
+      "bytes": 100148,
+      "new": true
+    },
+    "src/components/Inspector.tsx": {
+      "beforeSHA": "a871d5018341f003e98ad096fdfdd8b33ccca748f24cb55bde23e52f613cc7c5",
+      "afterSHA": "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f",
+      "gitBlob": "9bdbb828b54b6209fc1d9869af1412920977e1a1",
+      "bytes": 211978,
+      "new": false
+    },
+    "src/components/ThreePreview.tsx": {
+      "beforeSHA": "e3b337182d869bb10929efddba6e7c623832a54ca3c30bda36fc0a8b3ae0ede5",
+      "afterSHA": "d1cde0400efafae2cad5703689f16c965e81beb529478747c0ba37562e03610a",
+      "gitBlob": "ff6aa1e22df83bde8d1bb4476ee61bc4a2277589",
+      "bytes": 1419622,
+      "new": false
+    },
+    "src/data/fixtureAssets.ts": {
+      "beforeSHA": "8c6ce3e62fe12ce231ef5bb84ad553532c541b854649c65977f4b78ab294fca7",
+      "afterSHA": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "gitBlob": "22c0d02f92df51374d436310c42b33b17586a728",
+      "bytes": 119247,
+      "new": false
+    },
+    "src/lib/builtinAssets.ts": {
+      "beforeSHA": "b8f016483de1dcca3e69401d8385e369c47b3af4f835c405c81009d5298e6398",
+      "afterSHA": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "gitBlob": "244d970ad3834b26156d4eea5c182b621a05fb18",
+      "bytes": 58714,
+      "new": false
+    },
+    "src/lib/fixtureModelStatus.ts": {
+      "beforeSHA": "c0ff6418d579c9beee176ae36658309da64234cc6811dd5df09f33780704f32c",
+      "afterSHA": "d8c54ca6ecb8c67684f56cd816a0656fb68f562a89f4298ea1288bd59c676b85",
+      "gitBlob": "8801a760f0222dca0f1a7c38e58ceb5624cd1b13",
+      "bytes": 81029,
+      "new": false
+    },
+    "src/lib/fixturePlacement.ts": {
+      "beforeSHA": "f49d5f33246f4af408f326fbbd72537c035a0e14b40132ade4b604610466cc47",
+      "afterSHA": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "gitBlob": "c28ecd7fb051ac683771c63b4e253bc755d66048",
+      "bytes": 159666,
+      "new": false
+    },
+    "src/lib/rcs612nTrialContract.ts": {
+      "beforeSHA": "7900a7b84fa9b7f864cbb0cd5ae7afec59fc79d77117e62dd9c1c4733b00e766",
+      "afterSHA": "785c7be3f4ecd0524081f193b7ebc5778b275cfb0abeb8c151ab92bf01deb4d1",
+      "gitBlob": "ad298a3f4503809562bb12511db389c07774163a",
+      "bytes": 4012,
+      "new": false
+    },
+    "src/lib/storage.ts": {
+      "beforeSHA": "005bbf01622b6ca1b8281e3aa53daa4cc9072430033359e1556773a405c0891c",
+      "afterSHA": "5542ddc79a41a4fa9c9ef7d7222808e31c7d428e205b1082fbc2cf64db802223",
+      "gitBlob": "6c4c07bb8e08f2072e8d917c901471fae5e5d0b3",
+      "bytes": 55855,
+      "new": false
+    },
+    "src/lib/verifiedImportRegistry.ts": {
+      "beforeSHA": "1612f579ee59bdd33879a7fa1958751eddec9a67b707e27e726237c39aef6b9a",
+      "afterSHA": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "gitBlob": "87e4b1cd1184f35bc595797dd6e82dbf3ffba33d",
+      "bytes": 91324,
+      "new": false
+    },
+    "src/lib/w900AppTrial.test.ts": {
+      "beforeSHA": null,
+      "afterSHA": "253b983515562caf01735c08e5dd847bc04f1fd433e4e2c58ed1a0d4bac1a314",
+      "gitBlob": "1eee6aa1c14fa98d4eb9c67264092c5a14783ee5",
+      "bytes": 12449,
+      "new": true
+    },
+    "src/lib/w900TrialDescriptor.ts": {
+      "beforeSHA": null,
+      "afterSHA": "3b3d11e7d4b3417e54193d7536b4fb26507370f83608fdef9ab37d05247700e3",
+      "gitBlob": "09c790ff7979c27b71076e2dee1291c1f8dd2d62",
+      "bytes": 6841,
+      "new": true
+    },
+    "src/types.ts": {
+      "beforeSHA": "98e2104261cc647e5d423d1c4e2cf70593ced1a882bc1115824565bcc23dc191",
+      "afterSHA": "5faa5f255be5cac7ece8cac9c3204731c50a03cd0e1cc6f69bf4e5227d1e2f02",
+      "gitBlob": "947eff65b109e0e50b04aae41ab88e4ec319d979",
+      "bytes": 27971,
+      "new": false
+    }
+  },
+  "textPatch": {
+    "sha256": "f87adb4bc5641ddd391bc85d11509dfc0e3afff4c460b321320caa9b22f1d03f",
+    "gitBlob": "040f7c048556fe221ece73506aa05415aac81470",
+    "bytes": 55273,
+    "scope": "12 textual paths; exact binary Near GLB separately"
+  },
+  "limitations": [
+    "isolated Near planning reference only; explicit visual HOLD/unadopted label; no normal asset certification",
+    "Fast viewport unverified; V3/V4 baseline HOLD preserved",
+    "real operation, load, support, installation, egress, actual finish, JIS formal conformity not certified",
+    "price ¥72,000 official separate source note, not manufacturer-reference totals/estimate; no Mid/Far app assets",
+    "W900 source host/support raw malformed import explicitly rejected; valid edited width saved but detailed W900 GLB fail-closed; unrelated ordinary/CG source behavior unchanged",
+    "full regression and root Git ref adoption separate; no branch change by preparer"
+  ]
+}
