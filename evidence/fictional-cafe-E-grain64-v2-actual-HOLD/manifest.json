@@ -1,0 +1,77 @@
+{
+  "bytes": 1006480,
+  "sha256": "b14061e906bc2f88fd315ff7b87acb02a0eb129566f03e027bc2065c19fba5c8",
+  "files": {
+    "E-grain64-v2-B.log": {
+      "size": 268661,
+      "sha256": "07db868c103ed3495db6213074353c42dbc2503dcd75950c65f33c0a01dbf91b"
+    },
+    "E-grain64-v2-actual/B/frame-000001.png": {
+      "size": 976413,
+      "sha256": "3f94dd857cb4967a367c4c8078f2c1bc603b509d79be897e34ec03d0256dadae"
+    },
+    "E-grain64-v2-actual/B/grain-preflight.json": {
+      "size": 758,
+      "sha256": "fa9350e5e295c69c5328c903fd907225f98a774972c6722f7accaec9053ab0cd"
+    },
+    "E-grain64-v2-actual/B/grain-receipt.json": {
+      "size": 1575,
+      "sha256": "3d2b5c05d19bba9ff1bf445c79b51b49504c313c34543b452be07ef8d483fdba"
+    },
+    "E-grain64-v2-actual/B/walkthrough-receipt.json": {
+      "size": 86046,
+      "sha256": "85320267dae472daf542485ca14c869ee3b005675102bf8fcb35a7201d651fb6"
+    },
+    "E-grain64-v2-comparison-HOLD.json": {
+      "size": 8911,
+      "sha256": "b2b0c2233a298f5eaf94de2d1926d86c4937ed79d88a0eb7511ee32427b42f61"
+    }
+  },
+  "parts": [
+    {
+      "name": "E-grain64-v2-actual-HOLD.tar.gz.part000",
+      "size": 480000,
+      "offset": 0,
+      "sha256": "4fb0fee86c1caa4628962644196e78ac78c04e4a3d97c487304c7fceae5586f5",
+      "gitBlob": "f54011b4916f4a0eb1432a7356710b1ef26d9e47"
+    },
+    {
+      "name": "E-grain64-v2-actual-HOLD.tar.gz.part001",
+      "size": 480000,
+      "offset": 480000,
+      "sha256": "9949df855070c207cd8fe3de1a611bb5ad5e0f15cdfc45b903accb4328e2fd26",
+      "gitBlob": "699ba008bedde0de5275d621f9ec93d597694a62"
+    },
+    {
+      "name": "E-grain64-v2-actual-HOLD.tar.gz.part002",
+      "size": 46480,
+      "offset": 960000,
+      "sha256": "bc02032cd327276703a67b1929ffb667796912198a09ac889e7a7dd2b7238d9f",
+      "gitBlob": "f2ede07f45ef76bf3d2b7286471910b6b1b1da3e"
+    }
+  ],
+  "technical": "PASS_E_GRAIN_TECHNICAL_SINGLE_ARM",
+  "comparison": "HOLD_E_GRAIN_NOISE_OR_EDGE",
+  "historicalA0ImageSHA": "57c9b3a1d0716ac60a14e6bdbb112a2d0e1b34364586897679a15455bc035d13",
+  "actualBImageSHA": "3f94dd857cb4967a367c4c8078f2c1bc603b509d79be897e34ec03d0256dadae",
+  "A1": "not run due first genuine HOLD",
+  "timingsSeconds": [
+    183.629,
+    456.05
+  ],
+  "BProcessWallSeconds": 487.075,
+  "flatMADRatio": {
+    "ceiling": 0.670731409300844,
+    "greenWall": 0.46135837373827865,
+    "floor": 0.6150626656631452
+  },
+  "checkoutEdge": {
+    "ratio": 0.7615147886326465,
+    "required": 0.8,
+    "locationDelta": 0,
+    "passed": false
+  },
+  "visual": "HOLD overall: particle noise visibly reduced; checkout white block, generic source finish and visible grain remain; no denoise, no A1, no rerun",
+  "libraryImage": "libfile_fde3_f-3c5a04fb91b481918b6ce6d5e2471dce_82339af13d2c81919adf618810d35f9d",
+  "originalPreflightHoldManifestGit": "9f909f665ecc1039aa129717b6576dfef3f1c76d"
+}
