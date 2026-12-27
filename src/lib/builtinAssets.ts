@@ -246,6 +246,7 @@ import type { AssetModel } from '../types';
 import sarEs90NearUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb?inline';
 import sarEs90MidUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb?inline';
 import sarEs90FarUrl from '../assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb?inline';
+import w900TrialNearUrl from '../assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb?inline';
 import rcs612nNearUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb?inline';
 import rcs612nMidUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb?inline';
 import rcs612nFarUrl from '../assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb?inline';
@@ -267,6 +268,7 @@ function record(presetId:string,lod:VerifiedNativeAsset['lod'],name:string,url:s
   };
 }
 const records=Object.freeze([
+  record('storeexpress-61-829-91-1-white-flat-open-w900-h900-reference','near','61-829-91-1（隔離試験・視覚HOLD／未採用計画参考）',w900TrialNearUrl,'0.1.0'),
   record('panasonic-sar-es90fu-four-side-open-island-reference','near','SAR-ES90FU（隔離試験・未採用参考）',sarEs90NearUrl,'0.1.0'),
   record('panasonic-sar-es90fu-four-side-open-island-reference','mid','SAR-ES90FU（隔離試験・未採用参考）',sarEs90MidUrl,'0.1.0'),
   record('panasonic-sar-es90fu-four-side-open-island-reference','far','SAR-ES90FU（隔離試験・未採用参考）',sarEs90FarUrl,'0.1.0'),

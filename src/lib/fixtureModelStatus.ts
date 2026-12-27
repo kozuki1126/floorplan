@@ -2,6 +2,7 @@ import type { AssetModel, Ceiling, Fixture, FixtureTypeDefinition, Opening, Wall
 import {SAR_ES90_TRIAL} from './sarEs90TrialDescriptor';
 import {referencesSarEs90Trial,nominalSarEs90Trial} from './sarEs90TrialContract';
 import {RCS612N_TRIAL} from './rcs612nTrialDescriptor';
+import {W900_TRIAL} from './w900TrialDescriptor';
 import {referencesTrial,nominalTrial} from './rcs612nTrialContract';
 import { builtinAssetForPreset, builtinManifestForPreset, isReservedBuiltinStorageKey } from './builtinAssets';
 import { RTS90_PRESET_ID, HRF120_PRESET_ID, RT150_MNCJ_PRESET_ID, BW096_BG_PRESET_ID, BW156_BG_PRESET_ID, isBwWidthVariantReference, bwWidthVariantNominal, isStrictRefrigerationReference, strictRefrigerationNominal } from './fixturePlacement';
@@ -73,6 +74,38 @@ function exactBuiltinMetadata(asset:AssetModel):VerifiedNativeAsset|null {
 const mm=(value:number|undefined)=>typeof value==='number'&&Number.isFinite(value)?Number((value*1000).toFixed(6)):null;
 const delta=(a:number|null,b:number)=>a===null?null:Number((a-b).toFixed(6));
 
+/** W900 is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
+function inspectW900TrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
+ const expected=builtinAssetForPreset(W900_TRIAL.presetId,'near',W900_TRIAL.revision);
+ const candidates=(['near','mid','far'] as const).map(l=>builtinAssetForPreset(W900_TRIAL.presetId,l,W900_TRIAL.revision));
+ const types=state.fixtureTypes.filter(t=>!!f.fixtureTypeId&&t.id===f.fixtureTypeId),t=types[0];
+ const related=types.some(x=>!!x.assetModelId&&candidates.some(a=>!!a&&a.id===x.assetModelId));
+ if(!referencesTrial(W900_TRIAL,f)&&!related)return null;
+ const assets=state.assets.filter(a=>!!t?.assetModelId&&a.id===t.assetModelId),a=assets[0];
+ const levelId=f.levelId;
+ // Status lacks project-owned level list; real admission separately checks levels.
+ const nominal=nominalTrial(W900_TRIAL,f,[levelId]);
+ const dimExact=f.width===.9&&f.depth===.6&&f.height===.9;
+ const rows:ModelDimensionRow[]=([['幅',900,mm(f.width)],['奥行',600,mm(f.depth)],['高さ',900,mm(f.height)]] as const).map(([axis,registeredMm,editedMm])=>({axis,registeredMm,editedMm,deltaMm:delta(editedMm,registeredMm)}));
+ const unknown=rows.some(r=>r.editedMm===null||r.editedMm<=0);
+ const typeOK=types.length===1&&t.manufacturer==='ストア・エキスプレス'&&t.model==='61-829-91-1'&&t.width===.9&&t.depth===.6&&t.height===.9;
+ const assetOK=!!expected&&assets.length===1&&a.id===expected.id&&a.storageKey===expected.storageKey&&a.mimeType==='model/gltf-binary'&&a.byteLength===expected.byteLength&&!state.assets.some(z=>z!==a&&z.storageKey===a.storageKey);
+ const instanceOK=typeof f.id==='string'&&f.id.trim().length>0&&state.fixtures.filter(x=>x.id===f.id).length===1;
+ const matched=instanceOK&&nominal&&typeOK&&assetOK&&!state.fixtures.some(x=>x.supportFixtureId===f.id);
+ const placementOK=instanceOK&&f.placementMode==='floor'&&!!f.levelId&&f.phase!=='demolish'&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined;
+ return {headline:matched?'61-829-91-1 未採用試験・視覚HOLD':'61-829-91-1 試験原寸・識別要確認／視覚HOLD',
+  registration:matched?'内蔵Near候補の登録情報一致・実描画/採用未確認':'内蔵Near候補の原寸・型番・割当条件不一致/未確認',
+  dimensions:unknown?'寸法未確認':dimExact?'登録公称参考900×600×900一致（未採用）':'登録原寸不一致・試験モデル条件外',
+  rows,componentGeometryApproximate:true,trialVisualHold:true,placement:placementOK?'床置参考・支持対象外（階所有は実描画で確認）':'床置/支持条件未確認',
+  shape:f.assetPresetId===W900_TRIAL.presetId&&f.shapeKey===W900_TRIAL.shapeKey?'61-829-91-1 白平台・閉2引出・空開放静止参考':'試験専用型番・形状不一致',
+  reference:'61-829-91-1 / v'+W900_TRIAL.revision+' Near raw v1',
+  referenceNote:'視覚HOLD・隔離Nearのみ。公式W900 D600 H900／収納855×577×647、天板30、台輪894×556×70。閉2引出・右錠・可動棚0。公式税抜72,000円（掲載値、積算外）。支持・実運用・施錠・荷重・施工・動線未確認。元要求未充足。',
+  referenceConditionsMatch:false,dimensionStatus:unknown?'unknown':dimExact?'exact':'mismatch',
+  registrationStatus:matched?'matched':!instanceOK?'invalid':!t?.assetModelId?'unassigned':'invalid',
+  placementStatus:placementOK?'matched':'unconfirmed',
+  shapeStatus:f.assetPresetId===W900_TRIAL.presetId&&f.shapeKey===W900_TRIAL.shapeKey?'matched':'mismatch'};
+}
+
 /** RCS612N is only an isolated visual-HOLD trial, with exact identity not generic tolerance. */
 function inspectRcs612nTrialReference(f:Fixture,state:ModelState):FixtureModelReferenceStatus|null{
  const expected=builtinAssetForPreset(RCS612N_TRIAL.presetId,'near',RCS612N_TRIAL.revision);
@@ -138,6 +171,7 @@ function inspectSarEs90TrialReference(f:Fixture,state:ModelState):FixtureModelRe
 }
 
 export function inspectFixtureModelReference(fixture:Fixture,state:ModelState,context:PlacementContext={}):FixtureModelReferenceStatus|null {
+  const w900=inspectW900TrialReference(fixture,state);if(w900)return w900;
   const sarEs90=inspectSarEs90TrialReference(fixture,state);if(sarEs90)return sarEs90;
   const rcs612n=inspectRcs612nTrialReference(fixture,state);if(rcs612n)return rcs612n;
   if(!fixture.assetPresetId&&!fixture.fixtureTypeId)return null;

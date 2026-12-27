@@ -378,6 +378,7 @@ export type FixtureShapeKey =
   | 'checkout-flat-open-storage-reference'
   | 'checkout-cutaway-open-reference'
   | 'checkout-smalltop-open-reference'
+  | 'checkout-w900-flat-open-isolated-reference'
   | 'spiral-mixer-closed-empty-reference'
   | 'gas-fryer-open-empty-closed-controls-reference'
   | 'stand-seven-rail-open-bay-reference'

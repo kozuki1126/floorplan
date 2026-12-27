@@ -8,6 +8,7 @@ import {
 } from './initialLayout';
 import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_HEIGHT, normalizeLevelPatch } from './levels';
 import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
+import {W900_TRIAL} from './w900TrialDescriptor';
 import { normalizeFacadeSpecification } from './facadeSettings';
 import { sanitizeTenantContextV1 } from './tenantContextV1';
 import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
@@ -54,7 +55,7 @@ const LEGACY_KEYS = ['floorplan.autosave.v3', 'floorplan.autosave.v2', 'storedra
 const LEGACY_SNAPSHOT_KEYS = ['floorplan.snapshots.v3', 'floorplan.snapshots.v2', 'storedraft.snapshots.v1', 'storedraft-studio.snapshots'];
 const FIXTURE_PLACEMENT_MODES: FixturePlacementMode[] = ['floor', 'surface', 'ceiling', 'wall'];
 const FIXTURE_SHAPE_KEYS: FixtureShapeKey[] = [
-  'pos-compact', 'pos-flat', 'pos-self-checkout', 'pos-checkout-lane-tower', 'worktable-open', 'cart-in-bagging-two-open-bays-reference', 'refrigerated-island-four-side-open-reference', 'worktable-no-backguard-removable-slat-reference', 'worktable-backguard-shelf-open', 'worktable-backguard-shelf-open-width-variant', 'cabinet-solid', 'checkout-flat-open-storage-reference', 'checkout-cutaway-open-reference', 'checkout-smalltop-open-reference', 'spiral-mixer-closed-empty-reference', 'gas-fryer-open-empty-closed-controls-reference', 'stand-seven-rail-open-bay-reference', 'induction-floor-single-plate-tall-backguard-static-reference', 'freezer-single-glass-door-six-shelf-closed-reference', 'shelf-back-open-two-box-sliding-storage-reference', 'ticket-vender-64keys-closed-static-reference', 'rollbox-cage-deployed-closed-bar-reference', 'noodle-boiler-auto-lift-closed-shutter-reference', 'proofer-ten-rail-closed-reference', 'cart-in-disinfection-cabinet-ramp-reference', 'linear-led-base-light-surface', 'pos-compact-15-integrated-printer', 'pos-flat-12-fixed18', 'pos-portrait-156-fixed20',
+  'pos-compact', 'pos-flat', 'pos-self-checkout', 'pos-checkout-lane-tower', 'worktable-open', 'cart-in-bagging-two-open-bays-reference', 'refrigerated-island-four-side-open-reference', 'worktable-no-backguard-removable-slat-reference', 'worktable-backguard-shelf-open', 'worktable-backguard-shelf-open-width-variant', 'cabinet-solid', 'checkout-flat-open-storage-reference', 'checkout-cutaway-open-reference', 'checkout-smalltop-open-reference', 'checkout-w900-flat-open-isolated-reference', 'spiral-mixer-closed-empty-reference', 'gas-fryer-open-empty-closed-controls-reference', 'stand-seven-rail-open-bay-reference', 'induction-floor-single-plate-tall-backguard-static-reference', 'freezer-single-glass-door-six-shelf-closed-reference', 'shelf-back-open-two-box-sliding-storage-reference', 'ticket-vender-64keys-closed-static-reference', 'rollbox-cage-deployed-closed-bar-reference', 'noodle-boiler-auto-lift-closed-shutter-reference', 'proofer-ten-rail-closed-reference', 'cart-in-disinfection-cabinet-ramp-reference', 'linear-led-base-light-surface', 'pos-compact-15-integrated-printer', 'pos-flat-12-fixed18', 'pos-portrait-156-fixed20',
   'sink-single', 'sink-single-bg950-reference', 'sink-double-bg950-reference', 'sink-drainboard-right-backguard', 'sink-multi', 'sink-triple-backguard-open', 'stove-tabletop', 'stove-range', 'gas-table-four-ring-backguard-nominal', 'fridge-vertical', 'blast-chiller-handleless-split-closed',
   'fridge-counter', 'showcase-island', 'showcase-island-open-glass', 'refrigerated-open-three-shelf-glass-sides-reference', 'hot-storage-glass-double-closed', 'showcase-glass', 'shelf-open', 'cabinet-open-three-drawers', 'rack-five-level-open-medium', 'frameless-glass-counter-closed', 'bookcase-six-bay-anchoring-reference', 'shelf-gondola', 'gondola-single-two-shelves', 'gondola-single-mesh-base', 'gondola-double-net-empty-static', 'gondola-double-board-empty-static', 'gondola-single-board-empty-static', 'showcase-three-glass-mirror-closed', 'combi-oven-static-glass-closed', 'espresso-two-group-static', 'coffee-grinder-empty-hopper-static', 'induction-single-raised-rear-static', 'shelf-cube-eight-open-upright', 'basket-stand-three-tier-open', 'cleaning-locker-single-door-closed', 'chest-freezer-lid-closed', 'wire-wagon-single-lowest-reference',
   'shelf-glass', 'lateral-glass-showcase-closed', 'aircon-cassette', 'aircon-wall', 'aircon-wall-closed-rounded', 'baby-seat-wall-open-reference', 'air-curtain-wall-horizontal-static', 'hand-dryer-wall-open-static', 'paper-holder-dual-empty-wall-static', 'aircon-wall-dual-side-pods', 'table-light', 'dining-table-rounded-splayed', 'washbasin-vessel', 'toilet-tankless-closed', 'chair-counter-high', 'aircon-cassette-panel', 'ceiling-cassette-compact-panel-visible', 'ice-maker-undercounter', 'microwave-counter', 'dishwasher-undercounter', 'rice-cooker-closed', 'water-dispenser-counter', 'digital-scale-counter', 'fryer-counter', 'electric-griddle-countertop', 'rice-cart-low', 'dish-cupboard-closed', 'combi-oven-closed', 'cold-worktable-closed', 'coldtable-double-right-doors-left-unit-closed', 'cold-freezer-worktable-closed', 'coldtable-single-left-unit-closed', 'showcase-sliding-glass-left-unit-closed', 'fridge-four-door-split-freezer-closed', 'fridge-four-door-single-refrigerator-closed', 'handwash-dispenser-stand', 'dual-inlet-wastebin', 'tea-dispenser-counter', 'knife-board-cabinet-closed', 'open-lift-dish-dispenser', 'x-frame-dust-cart-open', 'umbrella-stand-octo-open', 'guide-pole-belt-stowed', 'sign-brilliant-c-blank', 'bakery-rack-cart-empty', 'stand-support-chair-min600', 'three-seat-plywood-bench', 'shopping-cart-two-tier-empty', 'shopping-basket-perforated-folded', 'garment-rack-h-base-min1160', 'fitting-room-curtainless-open-top', 'shoe-mirror-stool-dual-ended', 'signage-digital-a-frame-open', 'sink-double-no-backguard',
@@ -245,6 +246,7 @@ export function parseDocument(raw: string): FloorplanDocument | null {
   if (marker.app !== undefined && marker.app !== 'floorplan') return null;
   if (marker.version !== undefined && ![1, 2, 3, 4].includes(marker.version as number)) return null;
   if (marker.version === 4 && hasInvalidNativeV4Shape(marker)) return null;
+  if (hasInvalidW900RawPlacement(marker)) return null;
   const isStrictDocument = marker.version === 3 || marker.version === 4;
   if (hasInvalidExplicitLevelIds(marker, isStrictDocument)) return null;
   if (marker.version === 4) {
@@ -323,6 +325,33 @@ export function parseDocument(raw: string): FloorplanDocument | null {
     }),
     updatedAt: typeof body.updatedAt === 'string' ? body.updatedAt : new Date().toISOString(),
   };
+}
+
+// W900 is a new isolated v4 reference, not a legacy migration target.  Reject
+// prohibited raw host/support/adjustment claims before generic normalizers can
+// erase them and accidentally turn an invalid draft into an admitted Near.
+function hasInvalidW900RawPlacement(body: Record<string,unknown>): boolean {
+  const records=(value:unknown):Record<string,unknown>[]=>Array.isArray(value)?value.filter((v):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)):[];
+  const fixtures=records(body.fixtures);
+  const trials=fixtures.filter(f=>f.assetPresetId===W900_TRIAL.presetId||f.shapeKey===W900_TRIAL.shapeKey);
+  if(!trials.length)return false;
+  if(body.version!==4)return true;
+  const valid=(value:unknown,min:number,max:number)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
+  const prohibited=['supportFixtureId','hostWallId','hostWallSide','wallMountBaseElevation','adjustment'] as const;
+  const ids=new Set(trials.map(f=>f.id));
+  if(fixtures.some(f=>ids.has(f.supportFixtureId)))return true;
+  const types=records(body.fixtureTypes),assets=records(body.assets);
+  return trials.some(f=>{
+    if(prohibited.some(k=>Object.prototype.hasOwnProperty.call(f,k)))return true;
+    // Valid edited non-nominal sizes remain editable and persist exactly;
+    // the authenticated runtime identity/size gate still rejects them.
+    if(!valid(f.x,-500,500)||!valid(f.y,-500,500)||!valid(f.width,.001,60)||!valid(f.depth,.001,60)||!valid(f.height,.001,20)||!(typeof f.rotation==='number'&&Number.isFinite(f.rotation)&&f.rotation>=0&&f.rotation<360))return true;
+    if(f.phase!==undefined&&f.phase!=='new'&&f.phase!=='existing'&&f.phase!=='demolish')return true;
+    const linked=types.filter(t=>t.id===f.fixtureTypeId).map(t=>t.assetModelId);
+    // Generic asset sanitizer String(mimeType) must not coerce a malformed
+    // trial-linked MIME object/array into an authenticated asset descriptor.
+    return assets.some(a=>linked.includes(a.id)&&typeof a.mimeType!=='string');
+  });
 }
 
 function normalizeLevelIds(levels: Level[]): Level[] {

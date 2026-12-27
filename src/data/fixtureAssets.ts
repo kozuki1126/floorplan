@@ -36,6 +36,7 @@ export const ASSET_CATEGORY_LABELS: Record<AssetCategory, string> = {
 export const ASSET_CATEGORY_ORDER: AssetCategory[] = ['pos', 'ticketing', 'kitchen', 'refrigeration', 'hvac', 'lighting', 'display', 'furniture', 'sanitary'];
 
 export const FIXTURE_ASSET_PRESETS: FixtureAssetPreset[] = [
+  {id:'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference',category:'display',label:'61-829-91-1 白平台W900（未採用・視覚HOLD／隔離計画参考）',manufacturer:'ストア・エキスプレス',model:'61-829-91-1',kind:'counter',widthMm:900,depthMm:600,heightMm:900,color:'#e6e4df',sourceUrl:'https://www.store-express.com/shop/g/g61-829-91-1/',sourceNote:'公式900×600×900、収納855×577×647、天板30、台輪894×556×70。小天板なし・右錠/2閉引出・可動棚0。公式税抜72000円（2026-12-27掲載、積算外）。外観未採用・視覚HOLD、支持/荷重/動作/施工未認証、隔離Near試験のみ。'},
   {id:'panasonic-sar-es90fu-four-side-open-island-reference',category:'refrigeration',label:'SAR-ES90FU 島型冷蔵ケース（未採用試験参考）',manufacturer:'パナソニック',model:'SAR-ES90FU',kind:'fridge',widthMm:870,depthMm:870,heightMm:830,color:'#e4e6e2',sourceUrl:'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-ES90FU',sourceNote:'メーカー公称W870 D870 H830、庫内790×697×257mm。四面透明ガードの空・上開放・棚扉なし静止参考。庫内絶対床高/ガラス厚/光学/換気/冷却/温度/支持荷重/施工未認証、実占有追加条件未確認。現公式税抜917000円（2026-12-26、旧873000円とは別）。隔離試験のみ、未採用。'},
   {id:'sanyoss-rcs612n-white-open-cart-in-reference',category:'pos',label:'RCS-612N カートイン袋詰台（未採用試験参考）',manufacturer:'三洋スーパースタンド株式会社',model:'RCS-612N',kind:'custom',widthMm:1825,depthMm:600,heightMm:1200,color:'#dadbd9',sourceUrl:'https://www.sanyoss.jp/products/register/checker/checker-sacker/cart-in.html',sourceNote:'公称W1825 D600 H1200・天板D550・高さ25mmピッチ資料値、天板FL800と外観推定。天板下開放・2区画。カート・オプションなし。実適合/調整範囲/作業/支持/荷重/施工未認証。メーカー価格未確認。販売店税込標準225060円・販売163918円（2026-12-26表示、別参考・積算外）。隔離試験のみ、未採用。'},
   {
@@ -1796,6 +1797,7 @@ export interface AssetRenderProfile {
 }
 
 const ASSET_RENDER_PROFILES: Record<string, AssetRenderProfile> = {
+  'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference': {shapeKey:'checkout-w900-flat-open-isolated-reference',placementMode:'floor'},
   'panasonic-sar-es90fu-four-side-open-island-reference': {shapeKey:'refrigerated-island-four-side-open-reference',placementMode:'floor'},
   'sanyoss-rcs612n-white-open-cart-in-reference': {shapeKey:'cart-in-bagging-two-open-bays-reference',placementMode:'floor'},
   'maruzen-meg066': { shapeKey: 'electric-griddle-countertop', placementMode: 'surface' },

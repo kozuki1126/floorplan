@@ -54,6 +54,7 @@ import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
 import {referencesSarEs90Trial,exactSarEs90TrialAdmission} from '../lib/sarEs90TrialContract';
 import {assertSarEs90TrialRoles} from '../lib/sarEs90TrialRoles';
 import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
+import {W900_TRIAL} from '../lib/w900TrialDescriptor';
 import {referencesTrial,exactTrialAdmission} from '../lib/rcs612nTrialContract';
 import {assertOpaqueTrialRoles} from '../lib/rcs612nTrialRoles';
 import { verifiedImportedFixtureScale } from '../lib/verifiedImportScale';
@@ -2916,6 +2917,7 @@ export function planFastBuiltinFixtureImports(fixtures: Fixture[], fixtureTypes:
     });
     const requests=candidates.flatMap(request=>{
       const {asset:selected,fixture}=request;
+      if(referencesTrial(W900_TRIAL,fixture)||selected?.storageKey.startsWith('builtin:'+W900_TRIAL.presetId+'-'))return [];
       const link=links.find(({asset:linked})=>!!selected&&selected.id===linked.id&&selected.storageKey===linked.storageKey&&selected.byteLength===linked.byteLength&&selected.mimeType===linked.mimeType);
       if(isByfpVisibleReference(fixture)&&presetId!==BYFP_VISIBLE_PRESET_ID)return [];
       if(isVisualOnlyQt300(fixture)&&presetId!=='toshibatec-qt300-15-white-max419')return [];
@@ -19613,6 +19615,10 @@ export function createImportedFixtureRoot(
     if(!exactSarEs90TrialAdmission(SAR_ES90_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-.87)>1e-4||Math.abs(size.y-.83)>1e-4||Math.abs(size.z-.87)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('SAR-ES90FU 未採用試験: 原寸・型番・床・実GLB識別不一致');
     assertSarEs90TrialRoles(SAR_ES90_TRIAL,object,'near');
   }
+  if(referencesTrial(W900_TRIAL,fixture)||verified?.presetId===W900_TRIAL.presetId){
+    if(!exactTrialAdmission(W900_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-.9)>1e-4||Math.abs(size.y-.9)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('W900 未採用試験: 原寸・型番・床・実GLB識別不一致');
+    assertOpaqueTrialRoles(W900_TRIAL,object,'near');
+  }
   if(referencesTrial(RCS612N_TRIAL,fixture)||verified?.presetId===RCS612N_TRIAL.presetId){
     if(!exactTrialAdmission(RCS612N_TRIAL,fixture,type,asset,verified,levels.map(l=>l.id),fixtures)||Math.abs(size.x-1.825)>1e-4||Math.abs(size.y-1.2)>1e-4||Math.abs(size.z-.6)>1e-4||Math.abs(box.min.y)>1e-4)throw Error('RCS612N 未採用試験: 原寸・型番・床・実GLB識別不一致');
     assertOpaqueTrialRoles(RCS612N_TRIAL,object,'near');
@@ -19985,6 +19991,7 @@ export function createImportedFixtureRoot(
       importedAssetFrontCorrectionMilliDegrees: 180000,
       importedAssetInstallationStatus: 'unverified',
       importedAssetAppearanceStatus: 'illustrative-unverified',
+      ...(verified.presetId===W900_TRIAL.presetId?{importedAssetEvidenceStatus:'candidate-visual-HOLD-not-adopted',importedAssetAdmissionScope:'isolated-near-only',importedAssetOperationStatus:'not-modeled',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true}:{}),
       ...(verified.presetId===BKW62K_PRESET_ID?{importedAssetDimensionScope:'nominal-static-open-wall-reference',importedAssetSeatState:'open-unoccupied-static-reference',importedAssetReferenceClosedDepthMm:98,importedAssetSourceInstalledSeatFLMm:450,importedAssetSourceInstalledSeatFLStatus:'informational-only-not-applied',importedAssetReferenceLocalSeatElevationMm:{center:144,rim:171},importedAssetSeatComponentStatus:'illustrative-unverified',importedAssetWallFixingRequired:true,importedAssetWallReinforcementRequired:true,importedAssetWallFixingStatus:'unverified',importedAssetChildSafetyStatus:'unverified',importedAssetOperationStatus:'not-modeled',importedAssetAccessibilityStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified'}:{}),
       ...(verified.presetId===GK2509S3_PRESET_ID?{importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-horizontal-body-plus-rear-reference-plate',importedAssetReferenceBodyDepthMm:190,importedAssetReferenceRearPlateDepthMm:25,importedAssetReferenceRearPlateHeightMm:105,importedAssetReferenceRearPlateTopOffsetMm:20,importedAssetReferenceRearFixingPitchMm:[750,70],importedAssetReferenceTopGrilleWidthMm:870,importedAssetReferenceTopCircularStationsSourceCount:5,importedAssetReferenceUndersideSpanMm:130,importedAssetReferenceUndersideCentralBandMm:80,importedAssetGrilleStatus:'decorative-opaque-backed-reference',importedAssetFanMotorStatus:'not-modeled',importedAssetAirflowStatus:'unverified',importedAssetOperationStatus:'not-modeled',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true,importedAssetElectricalStatus:'unverified',importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
       ...(verified.presetId===JTSB116LH_PRESET_ID?{importedAssetDeviceState:'off',importedAssetDimensionScope:'nominal-static-open-wall-body-plus-rear-reference-plate',importedAssetReferenceBodyDepthMm:219,importedAssetReferenceRearPlateDepthMm:2,importedAssetReferencePlateSourceMm:[230,63,1.2],importedAssetReferenceSourceThroatMm:77,importedAssetReferenceSourceThroatStatus:'source-section-datum-only-not-hand-clearance',importedAssetOperationStatus:'not-modeled',importedAssetAirflowStatus:'unverified',importedAssetWaterStatus:'unverified',importedAssetElectricalStatus:'unverified',importedAssetHygieneStatus:'unverified',importedAssetSupportSurfaceStatus:'excluded-reference-only',importedAssetSupportLoadStatus:'unverified',importedAssetComponentGeometryApproximate:true,importedAssetWallHostId:fixture.hostWallId,importedAssetWallHostSide:fixture.hostWallSide}:{}),
@@ -22142,6 +22149,32 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
     ? Math.max(0, requests.length - importedIds.size)
     : outcome.results.filter((result) => result.status === 'rejected').length;
   if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);}catch(error){disposeObject(root);root.clear();throw error;}}
+  // W900 is an isolated Near-only trial. An ordinary artifact must never
+  // silently substitute its procedural proxy when the authenticated native
+  // root could not be admitted. Other ordinary GLB behavior is unchanged.
+  // An intentionally hidden fixture layer does not request an asset.
+  if(artifactSettings.layers.fixtures){
+    const trialAssetPrefix='builtin-'+W900_TRIAL.presetId+'-';
+    const trialStoragePrefix='builtin:'+W900_TRIAL.presetId+'-';
+    const trialFixtures=options.fixtures.filter(f=>{
+      if(referencesTrial(W900_TRIAL,f))return true;
+      const t=options.fixtureTypes.find(t=>t.id===f.fixtureTypeId);
+      return !!t?.assetModelId&&(t.assetModelId.startsWith(trialAssetPrefix)||
+        options.assets.some(a=>a.id===t.assetModelId&&a.storageKey.startsWith(trialStoragePrefix)));
+    });
+    if(trialFixtures.some(f=>{
+      const roots=completedImports.filter(c=>c.fixtureId===f.id);
+      return outcome.cancelled||roots.length!==1||!importedIds.has(f.id)||
+        roots[0].root.userData.importedAssetVerifiedPresetId!==W900_TRIAL.presetId||
+        roots[0].root.userData.importedAssetVerifiedLod!=='near'||
+        roots[0].root.userData.importedAssetVerifiedSha256!==W900_TRIAL.lods.near.sha256||
+        roots[0].root.userData.importedAssetUniformScaleMicrounits!==1000000||
+        roots[0].root.userData.importedAssetEvidenceStatus!=='candidate-visual-HOLD-not-adopted';
+    })){
+      disposeObject(root);root.clear();
+      throw new Error('W900 未採用試験: 原寸・型番・床・実GLB識別不一致（代理形状でのGLB出力を停止）');
+    }
+  }
   let disposed = false;
   return {
     root,

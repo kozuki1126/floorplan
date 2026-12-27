@@ -138,9 +138,11 @@ const sandsbergChair = { presetId: 'ikea-sandsberg-chair-80605430-black', revisi
 const teraoka104 = { presetId: 'teraoka-web3800p-g3-customer104', revision: '0.1.0', dimensionsMm: Object.freeze({ width: 360, depth: 368, height: 332 }), placementMode: 'surface' as const };
 const panasonicLX = { presetId: 'panasonic-cslx903d2', revision: '0.1.2', dimensionsMm: Object.freeze({ width: 799, depth: 385, height: 295 }), placementMode: 'wall' as const };
 const sarEs90Trial={presetId:'panasonic-sar-es90fu-four-side-open-island-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:870,depth:870,height:830}),placementMode:'floor' as const};
+const w900Trial={presetId:'storeexpress-61-829-91-1-white-flat-open-w900-h900-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:900,depth:600,height:900}),placementMode:'floor' as const};
 const rcsTrial={presetId:'sanyoss-rcs612n-white-open-cart-in-reference',revision:'0.1.0',dimensionsMm:Object.freeze({width:1825,depth:600,height:1200}),placementMode:'floor' as const};
 const common = { fidelity: Object.freeze({ dimensions: 'manufacturer-listing-verified' }), coordinateSystem: Object.freeze({ anchor: 'support-plane-centered' }) };
 const VERIFIED_NATIVE_ASSETS: readonly VerifiedNativeAsset[] = Object.freeze([
+  Object.freeze({...common,...w900Trial,lod:'near' as const,byteLength:100148,sha256:'78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710'}),
   Object.freeze({...common,...sarEs90Trial,lod:'near' as const,byteLength:138392,sha256:'d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629'}),
   Object.freeze({...common,...sarEs90Trial,lod:'mid' as const,byteLength:70800,sha256:'0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683'}),
   Object.freeze({...common,...sarEs90Trial,lod:'far' as const,byteLength:29220,sha256:'4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb'}),
