@@ -1,0 +1,76 @@
+import {describe,it,expect} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+import historicalNative from '../lib/__fixtures__/deluxe900-fictional-cafe-native-e95789.floorplan.json?raw';
+import {parseDocument} from '../lib/storage';
+import {DELUXE900_REFERENCE as D,S145_REFERENCE as S} from '../lib/deluxe900ReservationComparison';
+import {dimensionReferenceCandidates,createDimensionReferenceSidecar,measureDimensionReferenceSidecar,exportDimensionReferenceSidecar,parseDimensionReferenceSidecar,type ReferenceEntry} from '../lib/dimensionReferenceSidecar';
+import {blankReferenceDraft,entryFromDraft,pilotDraft,referenceVersionForEntries} from '../lib/dimensionReferenceWorkspaceState';
+import {fixturesCsvBlob} from '../lib/exporters';
+import {fixtureSpecificationAuditCsvBlob} from '../lib/fixtureSpecificationAudit';
+import {summarizeManufacturerReferenceBudget} from '../lib/manufacturerReferenceBudget';
+import {buildEquipmentDrawingSvg} from '../lib/fixtureDrawingSvg';
+import {buildEquipmentDrawingDxf} from '../lib/fixtureDrawingDxf';
+import {FIXTURE_ASSET_PRESETS} from '../data/fixtureAssets';
+import {builtinAssetForPreset} from '../lib/builtinAssets';
+import {DimensionReferenceMeasurementCard,DimensionReferenceWorkspaceView} from './DimensionReferenceWorkspace';
+
+const value=<T,>(r:{ok:true;value:T}|{ok:false;reason:string})=>{if(!r.ok)throw Error(r.reason);return r.value;};
+const noop=()=>{};
+const callbacks={onDraft:noop,onSubmit:noop,onSelect:noop,onNew:noop,onUndo:noop,onDelete:noop,onClose:noop,onDiscardClose:noop,onStay:noop,onExport:noop,onImport:noop};
+const doc=()=>parseDocument(historicalNative)!;
+const draft=()=>({...blankReferenceDraft('level_ground'),candidateKey:'deluxe900-jc682k' as const,xMm:'3000',yMm:'3500',frameEnabled:true,frameX:'300',frameY:'3400',frameW:'3600',frameD:'650'});
+describe('DELUXE900 dimension-only sidecar; actual application interaction separate',()=>{
+ it('fifth explicit reference descriptor; no automatic pilot, normal assets or misrepresented seller price',async()=>{
+  const c=dimensionReferenceCandidates().find(x=>x.candidateKey==='deluxe900-jc682k')!;
+  expect(c).toMatchObject({maker:'ビューティガレージ（掲載元）',model:'DELUXE-900',sku:'119889 / JC-682K',sourceUrl:D.drawingUrl,nominalMm:[900,550,1100],modelClosedBoundsMm:[-450,-275,0,450,275,1100],nearSha256:D.nearSha256,nearByteLength:221104,rawArchiveBlob:D.sourceRawArchive,referencePriceExTaxYen:84500,priceSourceKind:'seller-listing',priceSourceUrl:D.productUrl,realOccupiedMm:null,operatingClearanceMm:null,visual:'HOLD',adoption:'not-registered'});
+  expect(Object.isFrozen(c)&&Object.isFrozen(c.nominalMm)&&Object.isFrozen(c.modelClosedBoundsMm)).toBe(true);
+  expect(pilotDraft(doc(),'deluxe900-jc682k')).toBeNull();
+  const previousDescriptorBytes=new TextEncoder().encode(JSON.stringify(dimensionReferenceCandidates().slice(0,4)));
+  const previousDigest=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',previousDescriptorBytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  expect(previousDigest).toBe('988ba275813154b2b949ff3a78e57cddc7a823c5bca0f7ed4f98258baca816c7');
+  expect(dimensionReferenceCandidates().slice(0,4).map(x=>[x.candidateKey,x.priceSourceKind])).toEqual([['bw186n',undefined],['to500-sa1208',undefined],['hr120b3',undefined],['mrs180fwtr2',undefined]]);
+  expect(dimensionReferenceCandidates().some(x=>x.nearSha256===S.nearSha256||x.model===S.model)).toBe(false);
+  expect(FIXTURE_ASSET_PRESETS.some(x=>x.model===D.model||x.model===S.model)).toBe(false);expect(builtinAssetForPreset(c.candidateKey,'near')).toBeNull();
+ });
+ it('manual reference on historical raw project measures original frame and preserves native exports, budget, gaps and 30 fixtures',async()=>{
+  const d=doc(),before=JSON.stringify(d),f=d.fixtures[0]!;
+  const csv=await fixturesCsvBlob(d).text(),spec=await fixtureSpecificationAuditCsvBlob(d).text(),svg=buildEquipmentDrawingSvg(d,f.id),dxf=buildEquipmentDrawingDxf(d,f.id),budget=summarizeManufacturerReferenceBudget(d.fixtures,d.levels.map(x=>x.id));
+  const entry=value(entryFromDraft(draft(),'ref:deluxe900'));
+  const s=value(await createDimensionReferenceSidecar(before,d,[entry]));
+  expect(s).toMatchObject({app:'floorplan-dimension-reference',schemaVersion:1,scope:'dimension-reference-only',entries:[{id:'ref:deluxe900',candidateKey:'deluxe900-jc682k',nearSha256:D.nearSha256,levelId:'level_ground',xMm:3000,yMm:3500,rotationDeg:0,frameMm:[300,3400,3600,650]}]});
+  const [r]=value(await measureDimensionReferenceSidecar(s,before,d));
+  expect(r).toMatchObject({flBottomMm:0,flTopMm:1100,modelClosedMm:[900,550,1100],footprint:'inside-reference',fulfillment:false,physicalCertification:false,defaultExport:false,sourceRoutes:'not-materialized-in-project',candidateReferencePrice:{yen:84500,scope:'seller-listed-ex-tax-reference-not-budget',sourceUrl:D.productUrl}});
+  for(const [k,v] of Object.entries({minX:3000,minY:3500,maxX:3900,maxY:4050}))expect(r.aabbMm[k as keyof typeof r.aabbMm]).toBeCloseTo(v,6);
+  r.frame!.sizeResidualMm.forEach((x,i)=>expect(x).toBeCloseTo([2700,100][i],6));
+  r.frame!.sideResidualMm.forEach((x,i)=>expect(x).toBeCloseTo([2700,0,100,0][i],6));
+  expect(r.frame).toMatchObject({containsAabb:true,scope:'conceptual-frame-not-clearance'});
+  expect(r.overlaps.filter(o=>o.kind==='fixture'&&o.polygonPositiveAreaMm2>0)).toEqual([]);expect(r.overlaps.find(o=>o.kind==='gap-reference'&&o.id==='counter')?.polygonPositiveAreaMm2).toBeCloseTo(495000,5);
+  expect(r.checksExcluded).toContain('actual route/egress');expect(r.checksExcluded).toContain('support/load/operation/installation');
+  const exported=value(await exportDimensionReferenceSidecar(s,before,d));
+  expect(value(await parseDimensionReferenceSidecar(exported,before,d))).toEqual(s);expect(parseDocument(exported)).toBeNull();
+  expect(d.fixtures).toHaveLength(30);expect(d.project.planningReference!.gaps).toHaveLength(4);expect(d.project.planningReference!.gaps.every(g=>g.state==='unplaced-reference')).toBe(true);
+  expect(JSON.stringify(d)).toBe(before);expect(await fixturesCsvBlob(d).text()).toBe(csv);expect(await fixtureSpecificationAuditCsvBlob(d).text()).toBe(spec);expect(buildEquipmentDrawingSvg(d,f.id)).toBe(svg);expect(buildEquipmentDrawingDxf(d,f.id)).toBe(dxf);expect(summarizeManufacturerReferenceBudget(d.fixtures,d.levels.map(x=>x.id))).toEqual(budget);
+ });
+ it('explicit SSR workspace option and dimensions only; old price labels preserved; no auto pose or 3D',async()=>{
+  const d=doc(),raw=JSON.stringify(d),v=value(await referenceVersionForEntries(raw,d,[]));
+  const empty=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={d} draft={blankReferenceDraft('level_ground')} version={v} loading={false} stale={false} error="" canUndo={false} confirmClose={false} {...callbacks}/>);
+  expect(empty).toContain('value="deluxe900-jc682k"');expect(empty).not.toContain('data-reference-result');expect(empty).not.toContain('value="s145"');
+  expect(empty).not.toContain('DELUXE-900 参考を入力（追加前）');
+  const x=draft(),entry=value(entryFromDraft(x,'ref:deluxe900')),version=value(await referenceVersionForEntries(raw,d,[entry]));
+  const html=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={d} draft={x} selectedId={entry.id} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const q of ['未採用・視覚HOLD','900×550×1,100','販売店掲載税抜参考','販売店掲載参考（税抜・通常積算と別枠）','候補販売店掲載価格の出典','84,500円','+2,700 / +100','既存未配置要件 4件','data-reference-id="ref:deluxe900"','寸法のみ（3D表示・実配置なし）','元の設備要求は未充足','数量、概算、書類の合計へ追加しません'])expect(html).toContain(q);
+  const card=renderToStaticMarkup(<DimensionReferenceMeasurementCard measurement={version.measured[0]!}/>);
+  expect(card).not.toContain('メーカー資料参考（税抜・通常積算と別枠）');expect(card).not.toContain('実寸確認済み');expect(html).not.toContain('GLB 3Dモデル');expect(JSON.stringify(d)).toBe(raw);
+ });
+ it('unknown S145, wrong hash/base/level, raw support/fixture/price injection fail closed',async()=>{
+  const d=doc(),raw=JSON.stringify(d),e=value(entryFromDraft(draft(),'ref:deluxe900'));
+  const fail=async(entry:unknown,reason:string)=>expect(await createDimensionReferenceSidecar(raw,d,[entry])).toEqual({ok:false,reason});
+  await fail({...e,candidateKey:'s145',nearSha256:S.nearSha256},'unknown-candidate');
+  await fail({...e,nearSha256:S.nearSha256},'source-mismatch');await fail({...e,levelId:'foreign'},'invalid-level');
+  for(const patch of [{supportFixtureId:'x'},{hostWallId:'x'},{unitCostYen:84500},{fulfillsDemand:true},{assetPresetId:'deluxe900-jc682k'},{fixture:{id:'x'}}])await fail({...e,...patch},'invalid-sidecar');
+  expect(await createDimensionReferenceSidecar(raw,d,[e,e])).toEqual({ok:false,reason:'invalid-identity'});
+  const s=value(await createDimensionReferenceSidecar(raw,d,[e])),changed=structuredClone(d);changed.fixtures[0].x+=.01;
+  expect(await parseDimensionReferenceSidecar(JSON.stringify(s),JSON.stringify(changed),changed)).toEqual({ok:false,reason:'base-mismatch'});
+  expect(JSON.stringify(d)).toBe(raw);
+ });
+});

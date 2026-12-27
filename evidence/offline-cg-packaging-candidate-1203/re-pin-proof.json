@@ -1,0 +1,100 @@
+{
+  "scope": "Source-only opt-in diagnostic packaging re-pin after font V2 actual adopted. No runtime/branch/deploy. Old1201 actual preserved.",
+  "adoptedCommit": "fde9c3a2941bd2e26e7fd0e601eddaa3aaf60105",
+  "priorPackagingProof": "e8ce94b8ca3819846d4feffda174fbef3f739bf8",
+  "priorPackagingMap": "4a2d89274e28c38f3d88ace9c6ed59f63c9111f9",
+  "old": {
+    "files": 1201,
+    "sha": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a"
+  },
+  "new": {
+    "files": 1203,
+    "sha": "64acecae1111f11e483787174d2891d5069ce8dc203782dbd164e6f1671afa44",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "unchanged": 1197,
+    "modified": [
+      [
+        "src/components/TenantFrontageNativePdfDownload.tsx",
+        6354,
+        "baaa9cf2711b2224c5734fe5b81ed34b5c0eec08a16e7647bcf5f1f5fdf5704f",
+        6377,
+        "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+      ],
+      [
+        "src/lib/tenantFrontageElevationPdf.ts",
+        14279,
+        "e23d7313309b22d2327be3ca8c3a8cd3c17796d96581863e6122324818ec5067",
+        14556,
+        "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+      ],
+      [
+        "src/lib/tenantFrontageNativePdfAction.ts",
+        4607,
+        "6256bb33f6a04a75d20752e73c3c88d341db3062e26f2a4ce88490788e91912c",
+        5074,
+        "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+      ],
+      [
+        "src/lib/tenantFrontagePdfFontPack.ts",
+        4750,
+        "984758275b990dadb4e158f4f18901083d1c3b20ad35216e57878f87f0c45ab0",
+        5405,
+        "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+      ]
+    ],
+    "added": [
+      [
+        "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+        413,
+        "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a"
+      ],
+      [
+        "src/lib/tenantFrontagePdfFontV2.test.ts",
+        5424,
+        "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+      ]
+    ],
+    "removed": 0,
+    "packageLockExact": true,
+    "baseViteConfigExact": true,
+    "criticalGLBPinsExact": true,
+    "directGLBSourceNoPdfDependencyRefs": true,
+    "publicAndScript": {
+      "fontPack": {
+        "path": "public/tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json",
+        "sha": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c",
+        "size": 317506
+      },
+      "generatingScript": {
+        "path": "scripts/build-tenant-frontage-pdf-font-v2.py",
+        "sha": "b7499c55016ccc536bfeb649d08949800ceea35c7ae7f48132c50145de1b3673",
+        "size": 5046
+      },
+      "scope": "old private stage public shared symlink current root, not independent historical public comparison; current added font artifact exact directly read, build script new by old/new regular script compare."
+    }
+  },
+  "candidate": [
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "dea53d8c7fc28397db8fe6533607c874a0ce202b",
+      "sha": "03543787ffa85f01aef311f8a8a31d6c36651fdba4120b7d131361a5932d4419",
+      "size": 16934
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "1a76a2b323ed72095ee1324e604591bf322509f0",
+      "sha": "4ea95cc55dfe6e52e741ca95462430232ac4b012a409610eeb9a1edeaa6a6bfe",
+      "size": 7546
+    }
+  ],
+  "unchangedOtherSix": "priorPackagingMap paths other than contract/README exact",
+  "validation": {
+    "privateRoot": "/tmp/offline-cg-source-package-1203",
+    "pure17": "node --test scripts/offline-cg/contract.unit.mjs",
+    "defaultDiscovery": "expected regular450 files, no scripts/offline-cg",
+    "customDiscovery": "only officialSourceDiagnostic.worker.ts",
+    "actualFourFreshKnownSHA": true,
+    "normalFullExisting": "verify latest combined regular suite plus isolated script packaging; no actual source current pass claimed",
+    "adoptionScope": "standalone scripts in development branch only after root tests; no production deployment nor runtime/default export changes; admissions flags false"
+  }
+}

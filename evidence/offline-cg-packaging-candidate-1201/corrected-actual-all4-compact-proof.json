@@ -1,0 +1,439 @@
+{
+  "scope": "Opt-in CLI packaging private candidate actual; no runtime/branch/browser/package/render/video adoption",
+  "sourceMap": "4a2d89274e28c38f3d88ace9c6ed59f63c9111f9",
+  "sourceInventory": {
+    "files": 1201,
+    "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "prePostAllExact": true
+  },
+  "prior1201SupervisorProof": "a16008784ecb558fd63fb75373a63defbd94cc28",
+  "unit": "17/17 root actual PASS; actual default discovery449 files, no scripts/offline-cg, opt-in exactly worker",
+  "firstInvalidPrivatePathHold": {
+    "diagnostic": "root selected source path outside explicit regex; manifest maker failed, zero-byte file, supervisor HOLD input byte budget, no worker. Corrected paths fresh; no source/gate change.",
+    "raw": [
+      {
+        "path": "/tmp/offline-cg-pack-historical.manifest.json",
+        "size": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "note": "empty file Git canonical blob, root first manifest precheck historical"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-historical.supervisor.log",
+        "size": 153,
+        "sha": "23d704c5d1c18edcbb642732b595f38dffc1a8b9eab53451caad357742264dcf",
+        "git": "d0e77ce7cac1d242eb5b4e2b4466a2845c30996d"
+      },
+      {
+        "path": "/tmp/offline-cg-package-contract.log",
+        "size": 1621,
+        "sha": "1013f8d77664092b7f54c5cb614b2175ec854b1a53bf576460dfbc8e89fb6a66",
+        "git": "9d5d956a3984d7c2c89a7dbbb006f5e19f3e0ee2"
+      },
+      {
+        "path": "/tmp/offline-cg-package-default-discovery.log",
+        "size": 18433,
+        "sha": "7110f3a297eaff2ce80b0885cd557f1abc22e1b39284bf4a37feb5f978a1e747",
+        "git": "3774e9da49f3b47dfcee89e73cc20f748db3f747"
+      },
+      {
+        "path": "/tmp/offline-cg-package-optin-discovery.log",
+        "size": 54,
+        "sha": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee",
+        "git": "367f26f653e60f8cd2b1cb3dc81a379c797352ed"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "stem": "historical",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "historical-30-control",
+        "sourceSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+        "outputSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+        "outputBytes": 10356780,
+        "fixtureCount": 30,
+        "assetCount": 12,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 333,
+        "resolved": 333,
+        "rejected": 0,
+        "encodedRgbaBudget": 89653248
+      },
+      "control": {
+        "priorRawSha": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89",
+        "rawExact": false,
+        "logicalPixelsExact": true,
+        "logicalEncodedExact": true,
+        "exactFields": true,
+        "nonImageExact": true,
+        "oldImageCount": 333,
+        "newImageCount": 333
+      },
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/manifest.json",
+          "size": 2253,
+          "sha": "faaf8327b5e789875f853c9f9bb5f2652bfdc2a72921d040015ea680b9c70e83"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/supervisor.json",
+          "size": 2522,
+          "sha": "b7924285b7a01697b76a7b4f34322f159355dc77e4bb7279f2ffe6f5a1950eeb"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/worker.log",
+          "size": 222,
+          "sha": "a864e4748f6292fca72b3b78afae83591d8d72680c481601aeb34b6f5bcd7683"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/worker/receipt.json",
+          "size": 8211033,
+          "sha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+          "duplicateOf": "/tmp/offline-cg-result-historical-v2/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/worker/trace.jsonl",
+          "size": 3747396,
+          "sha": "fdfeca34a80fff880ba303d144e3724bbf6b00add0ca9ab0c9d00082efddf239"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-historical/worker/offline-diagnostic.glb",
+          "size": 10356780,
+          "sha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "duplicateOf": "/tmp/offline-cg-result-historical-v2/worker/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-correct-historical.supervisor.log",
+          "size": 212,
+          "sha": "9bbb223e0ea39c26dd5d02378591ad09fcf94916daa49b1c1edc91f3f94f605f"
+        }
+      ]
+    },
+    {
+      "stem": "p0",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "p0-service-31-active",
+        "sourceSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+        "canonicalSha": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+        "outputSha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "outputBytes": 10284932,
+        "fixtureCount": 31,
+        "assetCount": 13,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 339,
+        "resolved": 339,
+        "rejected": 0,
+        "encodedRgbaBudget": 91226112
+      },
+      "control": null,
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/manifest.json",
+          "size": 2251,
+          "sha": "54cec7ad5223782eb3cb438ce6396499b9227f433a784a01add7a05b76e1607c"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/supervisor.json",
+          "size": 2529,
+          "sha": "b6ad3fe8ce77f929febae46a9ba3583feb453dc6a2fb3394302b9940d90dc0bf"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/worker.log",
+          "size": 222,
+          "sha": "efe8d29b97e9724dace8bd2f82adc5804459a618a52186bfd611686355f60e5f"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/worker/receipt.json",
+          "size": 8234566,
+          "sha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "duplicateOf": "/tmp/offline-cg-result-p0-v2/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/worker/trace.jsonl",
+          "size": 3183917,
+          "sha": "bb80d291b8ecb0573d7aae92d08e09eb57286b2cc99337cd4028fd2ab93a2db9"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-p0/worker/offline-diagnostic.glb",
+          "size": 10284932,
+          "sha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "duplicateOf": "/tmp/offline-cg-result-p0-v2/worker/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-correct-p0.supervisor.log",
+          "size": 203,
+          "sha": "17aeef7740a38995e1081a7bb1f1865ef768ce69f880a377c577e0dabd689bd7"
+        }
+      ]
+    },
+    {
+      "stem": "active",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "alternate-40-active",
+        "sourceSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+        "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+        "outputSha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "outputBytes": 10389808,
+        "fixtureCount": 40,
+        "assetCount": 14,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "control": null,
+      "passiveCross": null,
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-active/manifest.json",
+          "size": 2294,
+          "sha": "9a7fd7a20250846a802bd5ea187fe4d121e9c7a28c40dd7d967484582adb93fc"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-active/supervisor.json",
+          "size": 2593,
+          "sha": "d1b6ec4b0330e70f5650b9e6efb005254e28e0fa0151d4d0eefe3385a02023f5"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-active/worker.log",
+          "size": 222,
+          "sha": "5447cd2613260c62b8a700712d20e48fd05bb2b1586f0d321f2a4d15bed2d723"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-active/worker/receipt.json",
+          "size": 8299382,
+          "sha": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "duplicateOf": "/tmp/offline-cg-result-active-v2/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-active/worker/trace.jsonl",
+          "size": 3206078,
+          "sha": "28a74902183340288e120935b803a1c53d0c84e0d2a52129535c255fbdacde06"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-active/worker/offline-diagnostic.glb",
+          "size": 10389808,
+          "sha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "duplicateOf": "/tmp/offline-cg-result-active-v2/worker/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-correct-active.supervisor.log",
+          "size": 206,
+          "sha": "b2540a492ef43c18476f8554c0238081179c256174eda99d7562f8085176200a"
+        }
+      ]
+    },
+    {
+      "stem": "passive",
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourcePre": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1201,
+        "sha256": "90bddb48c19a03c38d2bfc32faaa64e1fa2db48d090550dbd6e1fbd594fec20a",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "alternate-40-passive",
+        "sourceSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+        "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+        "outputSha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+        "outputBytes": 10389884,
+        "fixtureCount": 40,
+        "assetCount": 14,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "control": null,
+      "passiveCross": {
+        "activeSha": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "historicalBrowserPassiveSha": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+        "activeCross": {
+          "sourceSame": true,
+          "fieldsExact": true,
+          "nonImageExact": true,
+          "materialOnlyExpectedEmissionRemoved": true,
+          "nodeOnlyExpectedPassiveMetadata": true,
+          "logicalEncodedImagesExact": true,
+          "targetIndex": 187
+        },
+        "browserCross": {
+          "fieldsExact": true,
+          "nonImageExact": true,
+          "materialsExact": true,
+          "nodesExact": true,
+          "logicalEncodedImagesExact": false,
+          "rawExact": false,
+          "scope": "browser historical reference; encoded/image backend differences remain possible, no application equivalence"
+        }
+      },
+      "files": [
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/manifest.json",
+          "size": 2714,
+          "sha": "6f5a682ae8baea75273a76b48b053960ac7a612222d1b1e7579effd081d41bdd"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/supervisor.json",
+          "size": 2792,
+          "sha": "a1d48de859ad9281824692ba1a84d8e2d53f619efdd7e876f46f299870c34828"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/worker.log",
+          "size": 222,
+          "sha": "4b1709be4575eb11d954edf165dc5b53256781ec596db8be52c43377e7de72ad"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/worker/receipt.json",
+          "size": 8300763,
+          "sha": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "duplicateOf": "/tmp/offline-cg-result-passive-v2/worker/receipt.json"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/worker/trace.jsonl",
+          "size": 3207064,
+          "sha": "ac35beb1ce3288109015d545c985fbd446bfd2f6046e82ab57908418b3b9de27"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-passive/worker/offline-diagnostic.glb",
+          "size": 10389884,
+          "sha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "duplicateOf": "/tmp/offline-cg-result-passive-v2/worker/offline-diagnostic.glb"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-correct-passive.supervisor.log",
+          "size": 208,
+          "sha": "026e113142cb31f3b626af77bab96d4a808ee2e15180811ddc21b18575b61761"
+        }
+      ]
+    }
+  ],
+  "knownRawAndWorkerReceiptExactPreviousAll4": true,
+  "admissions": {
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "next": "normal full existing regressions and adopted-source re-pin independently before branch packaging; no default worker/autobackend."
+}
