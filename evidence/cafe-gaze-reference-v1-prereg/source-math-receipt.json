@@ -1,0 +1,828 @@
+{
+  "terminal": "SOURCE_CAMERA_MATH_PASS_NO_PACKAGE_ADMISSION",
+  "poseSetSHA": "7ca8a887ac824bb6641f7c858fa64b121a9b475728e2a3d78fd3cc2157501f8f",
+  "framesSHA": "c1a808d21636956d32fc0cd4ff14b330498a64789eaee0d7672807b22541a280",
+  "frameCount": 312,
+  "exterior120Exact": true,
+  "all312RouteLensCutExact": true,
+  "interiorAimChangedFrames": 192,
+  "sourceSHA": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+  "oldPlanSHA": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+  "oldPoseSetSHA": "c5a476416dea7b7e18318b65b546c2c7ee976ff10abfa284a9075cae75c7a982",
+  "rendererAdmission": false,
+  "packageAdmission": false,
+  "sampleFrames": [
+    {
+      "index": 120,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "timeSecondsExact": {
+        "numerator": 5,
+        "denominator": 1
+      },
+      "localTimeSecondsExact": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "firstFrameOfShot": true,
+      "transitionAtFirstFrame": {
+        "kind": "hard-cut",
+        "reason": "closed-door-reference",
+        "openingId": "opening-fictional-cafe-morning-light-entry"
+      },
+      "planEyeMmFL": [
+        5000,
+        10950,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        5.2
+      ],
+      "blenderEyeM": [
+        0.5,
+        -5.2,
+        1.62
+      ],
+      "gltfForward": [
+        0.72194687219,
+        -0.299092275622,
+        -0.623968368107
+      ],
+      "blenderForward": [
+        0.72194687219,
+        0.623968368107,
+        -0.299092275622
+      ],
+      "blenderUp": [
+        0.226287212635,
+        0.195576805206,
+        0.954224193082
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.653901224294,
+          0.226287212635,
+          -0.72194687219
+        ],
+        [
+          -0.756579928935,
+          0.195576805206,
+          -0.623968368107
+        ],
+        [
+          0,
+          0.954224193082,
+          0.299092275622
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.73290011344,
+        0.538338216985,
+        -0.246263733267,
+        -0.33526640382
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          7100,
+          9135,
+          750
+        ],
+        "gltfTargetM": [
+          2.6,
+          0.75,
+          3.385
+        ],
+        "blenderTargetM": [
+          2.6,
+          -3.385,
+          0.75
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 153,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 33,
+      "timeSecondsExact": {
+        "numerator": 51,
+        "denominator": 8
+      },
+      "localTimeSecondsExact": {
+        "numerator": 11,
+        "denominator": 8
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        10483.113479614258,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        4.733113479614
+      ],
+      "blenderEyeM": [
+        0.5,
+        -4.733113479614,
+        1.62
+      ],
+      "gltfForward": [
+        0.794616433506,
+        -0.329198236738,
+        -0.510111011968
+      ],
+      "blenderForward": [
+        0.794616433506,
+        0.510111011968,
+        -0.329198236738
+      ],
+      "blenderUp": [
+        0.277027617395,
+        0.177840316779,
+        0.944260833101
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.540222567839,
+          0.277027617395,
+          -0.794616433506
+        ],
+        [
+          -0.841522178672,
+          0.177840316779,
+          -0.510111011968
+        ],
+        [
+          0,
+          0.944260833101,
+          0.329198236738
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.715412664369,
+        0.508228298681,
+        -0.277677651334,
+        -0.390875732209
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          7100,
+          9135,
+          750
+        ],
+        "gltfTargetM": [
+          2.6,
+          0.75,
+          3.385
+        ],
+        "blenderTargetM": [
+          2.6,
+          -3.385,
+          0.75
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 188,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 68,
+      "timeSecondsExact": {
+        "numerator": 47,
+        "denominator": 6
+      },
+      "localTimeSecondsExact": {
+        "numerator": 17,
+        "denominator": 6
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        9239.65476707176,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        3.489654767072
+      ],
+      "blenderEyeM": [
+        0.5,
+        -3.489654767072,
+        1.62
+      ],
+      "gltfForward": [
+        -0.509780614387,
+        -0.107140332515,
+        -0.853606861701
+      ],
+      "blenderForward": [
+        -0.509780614387,
+        0.853606861701,
+        -0.107140332515
+      ],
+      "blenderUp": [
+        -0.054934271239,
+        0.091985198238,
+        0.994243908278
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.858548747037,
+          -0.054934271239,
+          0.509780614387
+        ],
+        [
+          0.5127319465,
+          0.091985198238,
+          -0.853606861701
+        ],
+        [
+          0,
+          0.994243908278,
+          0.107140332515
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.717229788455,
+        0.644093008867,
+        0.177690826076,
+        0.197867624462
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          2050,
+          4300,
+          1000
+        ],
+        "gltfTargetM": [
+          -2.45,
+          1,
+          -1.45
+        ],
+        "blenderTargetM": [
+          -2.45,
+          1.45,
+          1
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 211,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 91,
+      "timeSecondsExact": {
+        "numerator": 211,
+        "denominator": 24
+      },
+      "localTimeSecondsExact": {
+        "numerator": 91,
+        "denominator": 24
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        8207.21171343768,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        2.457211713438
+      ],
+      "blenderEyeM": [
+        0.5,
+        -2.457211713438,
+        1.62
+      ],
+      "gltfForward": [
+        -0.597783561535,
+        -0.12563586717,
+        -0.79175150296
+      ],
+      "blenderForward": [
+        -0.597783561535,
+        0.79175150296,
+        -0.12563586717
+      ],
+      "blenderUp": [
+        -0.075702893849,
+        0.100266858844,
+        0.992076422903
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.798075112644,
+          -0.075702893849,
+          0.597783561535
+        ],
+        [
+          0.602557976114,
+          0.100266858844,
+          -0.79175150296
+        ],
+        [
+          0,
+          0.992076422903,
+          0.12563586717
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.711332875428,
+        0.626931492794,
+        0.210092764648,
+        0.238376747861
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          2050,
+          4300,
+          1000
+        ],
+        "gltfTargetM": [
+          -2.45,
+          1,
+          -1.45
+        ],
+        "blenderTargetM": [
+          -2.45,
+          1.45,
+          1
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 245,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 125,
+      "timeSecondsExact": {
+        "numerator": 245,
+        "denominator": 24
+      },
+      "localTimeSecondsExact": {
+        "numerator": 125,
+        "denominator": 24
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        6667.958167747215,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        0.917958167747
+      ],
+      "blenderEyeM": [
+        0.5,
+        -0.917958167747,
+        1.62
+      ],
+      "gltfForward": [
+        0.479726574589,
+        -0.223872401475,
+        -0.848377016126
+      ],
+      "blenderForward": [
+        0.479726574589,
+        0.848377016126,
+        -0.223872401475
+      ],
+      "blenderUp": [
+        0.110194444712,
+        0.194874412114,
+        0.974618462711
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.870470905882,
+          0.110194444712,
+          -0.479726574589
+        ],
+        [
+          -0.492219871615,
+          0.194874412114,
+          -0.848377016126
+        ],
+        [
+          0,
+          0.974618462711,
+          0.223872401475
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.756508050101,
+        0.602437567781,
+        -0.158533202167,
+        -0.19907729873
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          6650,
+          3750,
+          850
+        ],
+        "gltfTargetM": [
+          2.15,
+          0.85,
+          -2
+        ],
+        "blenderTargetM": [
+          2.15,
+          2,
+          0.85
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 273,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 153,
+      "timeSecondsExact": {
+        "numerator": 91,
+        "denominator": 8
+      },
+      "localTimeSecondsExact": {
+        "numerator": 51,
+        "denominator": 8
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        5636.75422668457,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        -0.113245773315
+      ],
+      "blenderEyeM": [
+        0.5,
+        0.113245773315,
+        1.62
+      ],
+      "gltfForward": [
+        0.62927425611,
+        -0.293661319518,
+        -0.719567189369
+      ],
+      "blenderForward": [
+        0.62927425611,
+        0.719567189369,
+        -0.293661319518
+      ],
+      "blenderUp": [
+        0.193316943289,
+        0.221055490812,
+        0.955909529934
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.752756580864,
+          0.193316943289,
+          -0.62927425611
+        ],
+        [
+          -0.658298967009,
+          0.221055490812,
+          -0.719567189369
+        ],
+        [
+          0,
+          0.955909529934,
+          0.293661319518
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.752906599651,
+        0.556336177714,
+        -0.208948313244,
+        -0.282776080955
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          6650,
+          3750,
+          850
+        ],
+        "gltfTargetM": [
+          2.15,
+          0.85,
+          -2
+        ],
+        "blenderTargetM": [
+          2.15,
+          2,
+          0.85
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 298,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 178,
+      "timeSecondsExact": {
+        "numerator": 149,
+        "denominator": 12
+      },
+      "localTimeSecondsExact": {
+        "numerator": 89,
+        "denominator": 12
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        5090.292132342303,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        -0.659707867658
+      ],
+      "blenderEyeM": [
+        0.5,
+        0.659707867658,
+        1.62
+      ],
+      "gltfForward": [
+        0.309861453089,
+        -0.120829856057,
+        -0.943072651377
+      ],
+      "blenderForward": [
+        0.309861453089,
+        0.943072651377,
+        -0.120829856057
+      ],
+      "blenderUp": [
+        0.037716857432,
+        0.114792389906,
+        0.992673232179
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.950033324971,
+          0.037716857432,
+          -0.309861453089
+        ],
+        [
+          -0.31214849262,
+          0.114792389906,
+          -0.943072651377
+        ],
+        [
+          0,
+          0.992673232179,
+          0.120829856057
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.739198141728,
+        0.654677607492,
+        -0.104796479995,
+        -0.118325970502
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          6442.5,
+          700,
+          1057.5
+        ],
+        "gltfTargetM": [
+          1.9425,
+          1.0575,
+          -5.05
+        ],
+        "blenderTargetM": [
+          1.9425,
+          5.05,
+          1.0575
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    {
+      "index": 311,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 191,
+      "timeSecondsExact": {
+        "numerator": 311,
+        "denominator": 24
+      },
+      "localTimeSecondsExact": {
+        "numerator": 191,
+        "denominator": 24
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        5000,
+        5000.482530947084,
+        1620
+      ],
+      "gltfEyeM": [
+        0.5,
+        1.62,
+        -0.749517469053
+      ],
+      "blenderEyeM": [
+        0.5,
+        0.749517469053,
+        1.62
+      ],
+      "gltfForward": [
+        0.315596689821,
+        -0.12306630019,
+        -0.940879065094
+      ],
+      "blenderForward": [
+        0.315596689821,
+        0.940879065094,
+        -0.12306630019
+      ],
+      "blenderUp": [
+        0.039136817399,
+        0.116677434692,
+        0.992398451106
+      ],
+      "blenderCameraBasisRows": [
+        [
+          0.94808598708,
+          0.039136817399,
+          -0.315596689821
+        ],
+        [
+          -0.318014089471,
+          0.116677434692,
+          -0.940879065094
+        ],
+        [
+          0,
+          0.992398451106,
+          0.12306630019
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.739565703971,
+        0.653517836826,
+        -0.1066831142,
+        -0.120729944937
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          6442.5,
+          700,
+          1057.5
+        ],
+        "gltfTargetM": [
+          1.9425,
+          1.0575,
+          -5.05
+        ],
+        "blenderTargetM": [
+          1.9425,
+          5.05,
+          1.0575
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 26,
+        "sensorWidthMm": 36,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 69.390307062468,
+        "verticalFovDeg": 42.554173413155,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    }
+  ]
+}
