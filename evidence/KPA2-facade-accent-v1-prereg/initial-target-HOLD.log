@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /tmp/KPA2-accent-tint-passive1189-source
+
+ ❯ src/components/ThreePreview.test.ts (460 tests | 1 failed) 77764ms
+     × passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact 5184ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ThreePreview.test.ts > ThreePreview explicit CG artifact, independent of live planning view > passive opt-in changes only known registered white ceiling emissive values and leaves unknown ceiling materials and legacy repeat exact
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/ThreePreview.test.ts:3979:3
+    3977|     }finally{normal.dispose();cg.dispose();omit.dispose();absent.dispo…
+    3978|   });
+    3979|   it('passive opt-in changes only known registered white ceiling emiss…
+       |   ^
+    3980|     const other={...ceilings[0],id:'cg-other-ceiling',name:'other ceil…
+    3981|     const source=[...ceilings,other], materials=[...DEFAULT_MATERIALS,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 691 passed (692)
+   Start at  03:39:45
+   Duration  148.15s (transform 25.38s, setup 0ms, import 46.79s, tests 88.61s, environment 2ms)
+
