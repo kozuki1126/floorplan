@@ -1,0 +1,134 @@
+{
+  "terminal": "ONE_SOURCE_AUTHORED_CEILING_RAW_PASS_ONLY",
+  "projectSha256": "c620934407d40e2fb8a1a50345a115cf5d7edff507323480f6f88d1027e8e275",
+  "glbSha256": "2cb1d8612c2a149942794105faf51ace19d196e18bec1f2b74d4d033e3b0b9b1",
+  "ceilingId": "ceiling-fictional-cafe-morning-light-reference-v1",
+  "node": "Ceiling_主天井_架空意匠参考_FL2740_",
+  "triangles": 12,
+  "cornerCount": 8,
+  "bboxMeters": [
+    [
+      -4.5,
+      2.7400000006705523,
+      -5.75
+    ],
+    [
+      4.5,
+      2.7999999993294478,
+      5.75
+    ]
+  ],
+  "faceAreasM2": {
+    "0:-1": 0.6899999845772982,
+    "0:1": 0.6899999845772982,
+    "1:-1": 103.5,
+    "1:1": 103.5,
+    "2:-1": 0.5399999879300594,
+    "2:1": 0.5399999879300594
+  },
+  "sourceMaterial": {
+    "id": "mat_ceiling_white",
+    "name": "天井・白",
+    "category": "ceiling",
+    "baseColor": "#f5f3ed",
+    "roughness": 0.92,
+    "metalness": 0,
+    "opacity": 1,
+    "textureScale": 1,
+    "unitCostYen": 6200
+  },
+  "exportMaterial": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.913098651791473,
+        0.8962693533719567,
+        0.8468732315065057,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1,
+      "metallicRoughnessTexture": {
+        "index": 337,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              6,
+              4
+            ]
+          }
+        }
+      },
+      "baseColorTexture": {
+        "index": 338,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              6,
+              4
+            ]
+          }
+        }
+      }
+    },
+    "emissiveFactor": [
+      0.6583748172725346,
+      0.5972017883558645,
+      0.4969329950515914
+    ],
+    "normalTexture": {
+      "index": 339,
+      "texCoord": 0,
+      "scale": 0.055,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            6,
+            4
+          ]
+        }
+      }
+    },
+    "doubleSided": true,
+    "name": "天井・白",
+    "extras": {
+      "materialDefinitionId": "mat_ceiling_white",
+      "architecturalMicroSurface": "eggshell",
+      "architecturalTextureResolution": 256,
+      "architecturalPhysicalTileMeters": [
+        0.45,
+        0.45
+      ],
+      "hdrReflectionEquivalent": true,
+      "normalOnlyMicroRelief": true,
+      "architecturalMacroResponseProfile": "wall-eggshell",
+      "architecturalMacroResponse": {
+        "primaryCyclesPerMeter": [
+          0.58,
+          0.43,
+          0.19
+        ],
+        "secondaryCyclesPerMeter": [
+          0.23,
+          0.81,
+          0.11
+        ],
+        "phase": 0.35,
+        "albedoAmplitude": 0.045,
+        "roughnessAmplitude": 0.07
+      },
+      "architecturalMacroResponseTextureCost": 0,
+      "cutawayBaseOpacity": 1,
+      "cutawayBaseDepthWrite": true,
+      "cutawayBaseTransparent": false,
+      "cutawayBaseAlphaHash": false
+    },
+    "extensions": {
+      "EXT_materials_bump": {
+        "bumpFactor": 0
+      }
+    }
+  },
+  "scope": "synthetic ceiling finish only, no structural/installation/fire/MEP/photometric approval; pre-existing source soffit emissive fill is not real light"
+}
