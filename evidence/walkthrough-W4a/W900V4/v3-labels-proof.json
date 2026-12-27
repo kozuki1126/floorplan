@@ -1,0 +1,43 @@
+{
+  "schema": "floorplan-W4a-W900V4-v3-accessible-label-only",
+  "priorSource": {
+    "files": 1185,
+    "sha": "ae756517d289d9cf927db4fc8f0050051b346ecf5e8bceafaba2291df68d9421"
+  },
+  "candidate": {
+    "files": 1185,
+    "sha": "35133ac28602448730de05533913be3c349bca50738c5bd07d82bb3ce0c2c479"
+  },
+  "patch": {
+    "git": "7ed10fd6e19fd98b313a908b0fe9315d2f4b657b",
+    "sha": "4d036a35a263167e2dc49ddd2566f9bbce09faf0e2cf5e20dfd5ff01f5a7d479",
+    "applyCheck": true
+  },
+  "files": [
+    {
+      "path": "src/components/WalkthroughShotInspector.tsx",
+      "old": "3d24491e0d38f30f7c2507f91e6656930304926fa6236541cbafdd0e86e46cfc",
+      "new": "6bb5c383e8b4f3eff6796a7846aaa3b6b07235c74cd70356e0716abf4de501e0",
+      "git": "0176d72b3000359e612669c3b3a4c90d1c4bdff3"
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.test.tsx",
+      "old": "de9024552020315bb8307a44992d18bcea562bff0c8be6c5a9cb33e5c9291064",
+      "new": "d125c142582ef5cef687c1b5eb857a5805fe0b9ccf5552842c6ce29c6c89779a",
+      "git": "3e0192928ef78ba1fce87c8767bf5d8a57d40bb6"
+    }
+  ],
+  "priorActual": {
+    "root": "/tmp/W4a-W900V4-v2-1440",
+    "terminal": "HOLD",
+    "A0": 34,
+    "B": 8,
+    "reason": "get_by_label('項目',exact=True) timeout; actual inspector visible and white native select present; no actual AX tree captured, exact accessible name aggregation plausible not proven",
+    "screenSHA": "5758f8f2575916a627de84555b37848470a4c1df183dae147aec59af9a077e7e"
+  },
+  "changes": "explicit aria-label for two selects and all draft text inputs; existing .field/span class restores native theme; one additive SSR assertion. No source ops, validator, lease, callbacks, CSS, renderer, data or ordinary outputs change. Keep prior HOLD and fresh exact same actual oracle after B build.",
+  "testsRun": false,
+  "tsc": false,
+  "build": false,
+  "browser": false
+}

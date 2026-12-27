@@ -1,0 +1,34 @@
+diff --git a/src/components/ViewPanel.tsx b/src/components/ViewPanel.tsx
+--- a/src/components/ViewPanel.tsx
++++ b/src/components/ViewPanel.tsx
+@@ -220,7 +220,7 @@
+   // Only 2D plan viewing is task-first. Three/split and editing keep the legacy order.
+   const planViewing = readOnly && viewMode === 'plan';
+   const displayTemplateControls = (
+-      <section className="panel-block">
++      <section key="display-template-controls" className="panel-block">
+         <h2><Layers3 size={14} /> 表示テンプレート</h2>
+         <div className="shape-actions">
+           {([
+diff --git a/src/components/ViewPanelViewingTemplatePriority.test.tsx b/src/components/ViewPanelViewingTemplatePriority.test.tsx
+--- a/src/components/ViewPanelViewingTemplatePriority.test.tsx
++++ b/src/components/ViewPanelViewingTemplatePriority.test.tsx
+@@ -1,3 +1,4 @@
++import {readFileSync} from 'node:fs';
+ import {renderToStaticMarkup} from 'react-dom/server';
+ import {describe,expect,it,vi} from 'vitest';
+ import {ViewPanel} from './ViewPanel';
+@@ -32,6 +33,13 @@
+   for(const label of ['投影方式','露出','影','輪郭','グリッド'])expect(block).toContain(label);
+   expect(html).toContain('aria-label="階を追加"');expect(html).toContain('aria-label="編集する階"');expect(html).toContain('data-role="level-attributes-disclosure"');
+  });
++ it('uses one stable React key for the same relocated template section without adding DOM attributes',()=>{
++  const source=readFileSync(new URL('./ViewPanel.tsx',import.meta.url),'utf8');
++  expect(source.match(/key="display-template-controls"/g)).toHaveLength(1);
++  expect(source).toContain('const displayTemplateControls = (\n      <section key="display-template-controls"');
++  expect(render(true,'plan')).not.toContain('display-template-controls');
++  expect(render(true,'three')).not.toContain('display-template-controls');
++ });
+  it('exact legacy markup in explicit 3D and split viewer, and all editing modes',()=>{
+   const legacy=render(true);expect(render(true,'three')).toBe(legacy);expect(render(true,'split')).toBe(legacy);
+   expect(legacy).toContain('<p class="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>');

@@ -1,0 +1,28 @@
+diff --git a/src/components/WalkthroughShotInspector.tsx b/src/components/WalkthroughShotInspector.tsx
+--- a/src/components/WalkthroughShotInspector.tsx
++++ b/src/components/WalkthroughShotInspector.tsx
+@@ -29,10 +29,10 @@
+   else setIssue(result);
+   setSubmitting(false);
+  };
+- const field=(name:string):ReactNode=><label key={name}>{fields[name]}{draft?<input type="text" inputMode={name==='title'?undefined:'decimal'} value={draft[name]} disabled={locked} onChange={e=>{const value=e.currentTarget.value;setDraft(d=>d?{...d,[name]:value}:d);setIssue(null);}}/>:<output>{values?.[name]}</output>}</label>;
++ const field=(name:string):ReactNode=><label className="field" key={name}><span>{fields[name]}</span>{draft?<input aria-label={fields[name]} type="text" inputMode={name==='title'?undefined:'decimal'} value={draft[name]} disabled={locked} onChange={e=>{const value=e.currentTarget.value;setDraft(d=>d?{...d,[name]:value}:d);setIssue(null);}}/>:<output>{values?.[name]}</output>}</label>;
+  return <div className="walkthrough-shot-inspector" data-role="walkthrough-shot-inspector" data-track={track}>
+-  <label>項目<select value={track} disabled={locked||editing} onChange={e=>{setTrack(e.currentTarget.value as WalkthroughShotInspectorTrackV1);setTime(0);setIssue(null);}}>{choices.map(c=><option key={c} value={c}>{labels[c]}</option>)}</select></label>
+-  {track!=='basics'&&<label>キーフレーム（ショット内秒）<select value={String(time)} disabled={locked||editing} onChange={e=>{setTime(Number(e.currentTarget.value));setIssue(null);}}>{keys.map((k,i)=><option key={k.timeSeconds} value={String(k.timeSeconds)}>{i+1}/{keys.length} · {k.timeSeconds.toFixed(3)} s</option>)}</select></label>}
++  <label className="field"><span>項目</span><select aria-label="項目" value={track} disabled={locked||editing} onChange={e=>{setTrack(e.currentTarget.value as WalkthroughShotInspectorTrackV1);setTime(0);setIssue(null);}}>{choices.map(c=><option key={c} value={c}>{labels[c]}</option>)}</select></label>
++  {track!=='basics'&&<label className="field"><span>キーフレーム（ショット内秒）</span><select aria-label="キーフレーム（ショット内秒）" value={String(time)} disabled={locked||editing} onChange={e=>{setTime(Number(e.currentTarget.value));setIssue(null);}}>{keys.map((k,i)=><option key={k.timeSeconds} value={String(k.timeSeconds)}>{i+1}/{keys.length} · {k.timeSeconds.toFixed(3)} s</option>)}</select></label>}
+   {track!=='basics'&&<p className="hint">{track==='yaw'?'0°＝−Y、正＝＋X':track==='pitch'?'正＝上向き':'X右／Y下・FLは階基準'} · 時刻固定</p>}
+   {values&&<div className="walkthrough-inspector-fields">{Object.keys(values).filter(k=>k!=='sensorWidthMm'&&k!=='nearClipMm').map(field)}
+    {track==='basics'&&<details><summary>レンズ詳細</summary>{field('sensorWidthMm')}{field('nearClipMm')}{fov&&<p className="hint">参考計算 H {fov.horizontalDeg.toFixed(1)}° / V {fov.verticalDeg.toFixed(1)}°（適用済み値）</p>}</details>}
+diff --git a/src/components/WalkthroughSidecarPanel.test.tsx b/src/components/WalkthroughSidecarPanel.test.tsx
+--- a/src/components/WalkthroughSidecarPanel.test.tsx
++++ b/src/components/WalkthroughSidecarPanel.test.tsx
+@@ -62,6 +62,7 @@
+  it('selected basic view shows exact units, one mode-specific track selector, no playback or unintended input',()=>{
+   const noop=vi.fn();const html=renderToStaticMarkup(<WalkthroughShotInspector record={record} shot={record.plan.shots[0]} blocked={false} onDraftChange={noop} onApply={noop} onFinish={noop}/>);
+   expect(html).toContain('data-role="walkthrough-shot-inspector"');expect(html).toContain('目線 FL (mm)');expect(html).toContain('焦点距離 (mm)');expect(html).toContain('センサー幅 (mm)');expect(html).toContain('近クリップ (mm)');
++  expect(html).toContain('aria-label="項目"');expect(html).toContain('<label class="field"><span>項目</span>');
+   expect(html).toContain('<output>1620</output>');expect(html).toContain('<output>26</output>');expect(html).toContain('注視点');expect(html).not.toContain('ヨー');expect(html).not.toContain('type="text"');expect(html).not.toContain('再生');expect(noop).not.toHaveBeenCalled();
+  });
+ });
