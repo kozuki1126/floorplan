@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --exclude "evidence/**" --maxWorkers 1
+
+Documentation links: 610 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/W5b-facade-V2-stable-source
+
+
+ Test Files  449 passed (449)
+      Tests  4618 passed (4618)
+   Start at  05:17:37
+   Duration  449.04s (transform 23.91s, setup 0ms, import 271.06s, tests 96.37s, environment 59ms)
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
