@@ -1,0 +1,244 @@
+{
+  "terminal": "KPA2_ACTUAL_RAW_SOURCE_ACCENT_AUTHORITY_MISMATCH_OBSERVED",
+  "sourceProjectSHA": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+  "sourceGLBSHA": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1",
+  "sourceAuthoredAccentColor": "#b18455",
+  "sourceLegacyAuthorityAbsent": true,
+  "currentMaterial": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.5332764040016892,
+        0.25818285291079235,
+        0.08865558627723595,
+        1
+      ],
+      "metallicFactor": 0.03,
+      "roughnessFactor": 0.46,
+      "metallicRoughnessTexture": {
+        "index": 316,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              2.4,
+              2.4
+            ]
+          }
+        }
+      },
+      "baseColorTexture": {
+        "index": 317,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              2.4,
+              2.4
+            ]
+          }
+        }
+      }
+    },
+    "normalTexture": {
+      "index": 318,
+      "texCoord": 0,
+      "scale": 0.32,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            2.4,
+            2.4
+          ]
+        }
+      }
+    },
+    "name": "FacadeMaterial_facade-pbr-v1_timber_accent",
+    "extras": {
+      "proceduralPbrProfile": "timber",
+      "proceduralPbrTileMeters": [
+        1.2,
+        0.22
+      ],
+      "albedoContainsLighting": false,
+      "proceduralPbrResourceOwnership": "scene-build-shared",
+      "proceduralPbrMacroResponseGate": {
+        "minimumEnvironmentRatio": {
+          "metalToFabric": 5.5,
+          "ceramicToTimber": 1.4,
+          "timberToFabric": 3.2
+        },
+        "minimumMeanRoughnessGap": {
+          "fabricToTimber": 0.34,
+          "timberToMetal": 0.24,
+          "metalToCeramic": 0.045
+        },
+        "minimumNormalScaleGap": {
+          "fabricToTimber": 0.09,
+          "timberToMetal": 0.14,
+          "metalToCeramic": 0.025
+        }
+      },
+      "architecturalMicroSurface": "timber",
+      "architecturalTextureResolution": 256,
+      "architecturalPhysicalTileMeters": [
+        1.2,
+        0.22
+      ],
+      "proceduralPbrRepeat": [
+        2.4,
+        2.4
+      ],
+      "hdrReflectionEquivalent": true,
+      "normalOnlyMicroRelief": true,
+      "proceduralPbrPipeline": true,
+      "architecturalMacroResponseProfile": "timber",
+      "architecturalMacroResponse": {
+        "primaryCyclesPerMeter": [
+          0.45,
+          2.4,
+          0.25
+        ],
+        "secondaryCyclesPerMeter": [
+          2.8,
+          0.14,
+          0.38
+        ],
+        "phase": 0.72,
+        "albedoAmplitude": 0.07,
+        "roughnessAmplitude": 0.1
+      },
+      "architecturalMacroResponseTextureCost": 0,
+      "facadeMaterialProfileId": "facade-pbr-v1:timber:accent",
+      "facadeMaterialPreset": "timber",
+      "facadeMaterialRole": "accent",
+      "facadeMaterialBaseTint": "#c18b54",
+      "facadeMaterialRoughness": 0.46,
+      "facadeMaterialMetalness": 0.03,
+      "facadeMaterialClearcoat": 0.28,
+      "facadeMaterialEnvironmentIntensity": 0.86,
+      "facadeMaterialMicrostructureProfile": "end-grain-timber",
+      "facadeMaterialMicrostructureSeed": 2817762459,
+      "facadeNonPeriodicRoughness": true,
+      "facadeDirectionalBanding": false
+    },
+    "extensions": {
+      "KHR_materials_specular": {
+        "specularFactor": 0.44,
+        "specularColorFactor": [
+          1,
+          1,
+          1
+        ]
+      },
+      "KHR_materials_clearcoat": {
+        "clearcoatFactor": 0.28,
+        "clearcoatRoughnessFactor": 0.1932
+      },
+      "KHR_materials_anisotropy": {
+        "anisotropyStrength": 0.72,
+        "anisotropyRotation": 0
+      },
+      "EXT_materials_bump": {
+        "bumpFactor": 0
+      }
+    }
+  },
+  "targetMaterialIndex": 172,
+  "targetOwners": [
+    {
+      "node": 193,
+      "name": "Facade_Assembly_canopy-fascia_facade-element_facade-elevation-0fegmea0gp4pj7_entrance_opening-fictional-cafe-morning-light-entry_3150-4750_canopy-fascia_front-fascia",
+      "role": "assembly-canopy-fascia",
+      "primaryFacade": true
+    },
+    {
+      "node": 199,
+      "name": "Facade_Assembly_canopy-top_facade-element_facade-elevation-0fegmea0gp4pj7_entrance_opening-fictional-cafe-morning-light-entry_3150-4750_canopy-top_sloped-top",
+      "role": "entrance-canopy",
+      "primaryFacade": true
+    },
+    {
+      "node": 365,
+      "name": "Facade_SignBand_facade-elevation-0fegmea0gp4pj7",
+      "role": "sign-band",
+      "primaryFacade": true
+    }
+  ],
+  "binSHA": "f470900bb0708364511d643d4453fd6b6284d87692c792ae05a8e7ce1bb8bd87",
+  "fixedSignFaceMaterial180": {
+    "baseColorFactor": [
+      0.9301108583738498,
+      0.8227857543924378,
+      0.6375968739867731,
+      1
+    ],
+    "metallicFactor": 0.88,
+    "roughnessFactor": 0.3,
+    "metallicRoughnessTexture": {
+      "index": 319,
+      "texCoord": 0,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            1.2,
+            1.1
+          ]
+        }
+      }
+    },
+    "baseColorTexture": {
+      "index": 320,
+      "texCoord": 0,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            1.2,
+            1.1
+          ]
+        }
+      }
+    }
+  },
+  "fixedSignReturnMaterial179": {
+    "baseColorFactor": [
+      0.02121901037134225,
+      0.023153366173251363,
+      0.02028856305209031,
+      1
+    ],
+    "metallicFactor": 0.72,
+    "roughnessFactor": 0.36,
+    "metallicRoughnessTexture": {
+      "index": 331,
+      "texCoord": 0,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            2.4,
+            2.4
+          ]
+        }
+      }
+    },
+    "baseColorTexture": {
+      "index": 325,
+      "texCoord": 0,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            2.4,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  "explicitFictionalVariantColor": "#6b452b",
+  "expectedLinearBaseColorFactor": [
+    0.14702726649759498,
+    0.0595112381629812,
+    0.024157632448504756,
+    1
+  ],
+  "scope": "source/UI color stored but renderer uses profile default contract; no causal claim for washed exterior, no physical manufacturer/reflectance claim; variant not yet supported by current runtime"
+}

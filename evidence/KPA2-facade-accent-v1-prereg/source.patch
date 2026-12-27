@@ -1,0 +1,473 @@
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index 401d781..dd2cf62 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -17,6 +17,7 @@ import {
+   facadeStyleLabel,
+   normalizeFacadeSpecification,
+ } from '../lib/facadeSettings';
++import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from '../lib/facadeAccentTintV1';
+ import type {
+   FacadeGlassType,
+   FacadeMaterialPreset,
+@@ -343,13 +344,16 @@ export function Sidebar({
+               <label className="field"><span>腰壁高さ</span><div className="field-input"><input disabled={sharedStructureReadOnly} type="number" min={0.08} max={1.5} step={0.05} value={facade.plinthHeight} onChange={(event) => updateFacade({ plinthHeight: Number(event.target.value) })} /><span className="unit">m</span></div></label>
+               <label className="field"><span>目標ガラス比</span><div className="field-input"><input disabled={sharedStructureReadOnly} type="number" min={15} max={92} step={1} value={Math.round(facade.targetGlazingRatio * 100)} onChange={(event) => updateFacade({ targetGlazingRatio: Number(event.target.value) / 100 })} /><span className="unit">%</span></div></label>
+             </div>
++            <label className="field"><span>サイン帯・庇の3D配色</span><select data-role="facade-accent-tint-authority" style={{ minHeight: 44 }} disabled={sharedStructureReadOnly} value={facade.authoredAccentTintV1 ? 'authored' : 'preset'} onChange={(event) => updateFacade({ authoredAccentTintV1: event.target.value === 'authored' ? FACADE_ACCENT_TINT_AUTHORITY_V1 : undefined })}>
++              <option value="preset">プリセット色</option><option value="authored">指定色を使用</option>
++            </select></label>
+             <div className="facade-color-grid" role="group" aria-label="ファサード配色">
+               {([
+                 ['frameColor', 'フレーム'],
+                 ['panelColor', '外装パネル'],
+                 ['accentColor', 'サイン・庇'],
+                 ['glassTint', 'ガラス'],
+-              ] as const).map(([key, label]) => <label className="field facade-color" key={key}><span>{label}</span><input disabled={sharedStructureReadOnly} type="color" value={facade[key]} onChange={(event) => updateFacade({ [key]: event.target.value })} /></label>)}
++              ] as const).map(([key, label]) => <label className="field facade-color" key={key}><span>{label}</span><input disabled={sharedStructureReadOnly} type="color" style={key === 'accentColor' ? { minHeight: 44 } : undefined} value={facade[key]} onChange={(event) => updateFacade({ [key]: event.target.value })} /></label>)}
+             </div>
+             <p className="hint">正面は出入口のある外周辺を優先し、未配置時は道路側（図面下側）を自動選定します。全階共通のためロック階がある場合は保護されます。</p>
+           </div>
+diff --git a/src/components/SidebarFacadeAccentTintV1.test.tsx b/src/components/SidebarFacadeAccentTintV1.test.tsx
+new file mode 100644
+index 0000000..6ad4169
+--- /dev/null
++++ b/src/components/SidebarFacadeAccentTintV1.test.tsx
+@@ -0,0 +1,29 @@
++import { describe, expect, it, vi } from 'vitest';
++import { renderToStaticMarkup } from 'react-dom/server';
++import { createDefaultProject } from '../data/templates';
++import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from '../lib/facadeAccentTintV1';
++import { normalizeFacadeSpecification } from '../lib/facadeSettings';
++import { Sidebar } from './Sidebar';
++
++function render(enabled: boolean, readOnly: boolean, sharedStructureReadOnly: boolean) {
++  const source = createDefaultProject('cafe');
++  const project = { ...source, facade: normalizeFacadeSpecification({ ...source.facade, accentColor: '#6b452b', ...(enabled ? { authoredAccentTintV1: FACADE_ACCENT_TINT_AUTHORITY_V1 } : {}) }) };
++  const before = JSON.stringify(project), cb = vi.fn();
++  const html = renderToStaticMarkup(<Sidebar project={project} zones={[]} selection={null} readOnly={readOnly} sharedStructureReadOnly={sharedStructureReadOnly} onUpdateProject={cb} onGenerate={cb} onGenerateArchitecture={cb} onAutoFixtures={cb} onAddZone={cb} onSelect={cb} />);
++  expect(cb).not.toHaveBeenCalled();
++  expect(JSON.stringify(project)).toBe(before);
++  return html;
++}
++describe('sidebar explicit accent 3D tint control', () => {
++  it('shows default preset versus explicit existing color within native facade disclosure without writing source', () => {
++    const a = render(false,false,false), b = render(true,false,false);
++    expect(a).toContain('サイン帯・庇の3D配色');
++    expect(a).toMatch(/<select[^>]*data-role="facade-accent-tint-authority"[^>]*min-height:44px[^>]*><option value="preset" selected="">プリセット色<\/option>/);
++    expect(b).toContain('<option value="authored" selected="">指定色を使用</option>');
++    expect(b).toMatch(/<input[^>]*type="color"[^>]*min-height:44px[^>]*value="#6b452b"/);
++  });
++  it('protects source control on read-only and shared locked structure', () => {
++    expect(render(true,true,false)).toMatch(/<fieldset[^>]*class="panel-block"[^>]*disabled=""/);
++    expect(render(true,false,true)).toMatch(/<select[^>]*data-role="facade-accent-tint-authority"[^>]*disabled=""/);
++  });
++});
+diff --git a/src/components/ThreePreview.test.ts b/src/components/ThreePreview.test.ts
+index 4925ef3..4c2c71c 100644
+--- a/src/components/ThreePreview.test.ts
++++ b/src/components/ThreePreview.test.ts
+@@ -198,6 +198,7 @@ import { deriveExteriorOpeningPlans2D, type ExteriorOpeningPlan2D } from '../lib
+ import { deriveFacadeDesign } from '../lib/facadeDesign';
+ import { resolveFacadeMaterialProfiles } from '../lib/facadeMaterialProfiles';
+ import { normalizeFacadeSpecification } from '../lib/facadeSettings';
++import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from '../lib/facadeAccentTintV1';
+ import type { AssetModel, Ceiling, CgGlbExportOptions, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
+ 
+ function levelRoot(id: string, elevation: number): THREE.Group {
+@@ -7511,14 +7512,15 @@ describe('ThreePreview facade PBR and dimensional signage integration', () => {
+   const level: Level = { id: 'facade-level', name: 'Ground', elevation: 0, height: 3.2, locked: false };
+   const floorFactory = () => new THREE.MeshStandardMaterial({ color: '#ffffff' });
+ 
+-  function buildFacadeScene(renderLod: 'fast' | 'detailed', signIllumination: 'none' | 'backlit' | 'halo' | 'projected' = 'halo') {
++  function buildFacadeScene(renderLod: 'fast' | 'detailed', signIllumination: 'none' | 'backlit' | 'halo' | 'projected' = 'halo', facadePatch?: Parameters<typeof normalizeFacadeSpecification>[0], sourceId?: string) {
+     const source = createDefaultProject('retail');
+     const project = {
+       ...source,
++      ...(sourceId ? { id: sourceId } : {}),
+       frontage: 14,
+       depth: 10,
+       ceilingHeight: 3.2,
+-      facade: normalizeFacadeSpecification({ ...source.facade, signText: 'STORE', signIllumination }),
++      facade: normalizeFacadeSpecification({ ...source.facade, signText: 'STORE', signIllumination, ...facadePatch }),
+     };
+     const modelRoot = new THREE.Group();
+     const helperRoot = new THREE.Group();
+@@ -7584,6 +7586,58 @@ describe('ThreePreview facade PBR and dimensional signage integration', () => {
+     }
+   });
+ 
++  it.each(['fast', 'detailed'] as const)('uses explicit authored accent tint only in %s, with all role geometry and non-target material scalars exact', (lod) => {
++    const common = { materialPreset: 'timber' as const, accentColor: '#6b452b' };
++    const a = buildFacadeScene(lod, 'none', common, 'explicit-accent-fixture');
++    const b = buildFacadeScene(lod, 'none', { ...common, authoredAccentTintV1: FACADE_ACCENT_TINT_AUTHORITY_V1 }, 'explicit-accent-fixture');
++    const capture = (root: THREE.Group) => {
++      const rows: { mesh: THREE.Mesh; material: THREE.MeshPhysicalMaterial }[] = [];
++      root.updateMatrixWorld(true);
++      root.traverse((o) => {
++        if (o instanceof THREE.Mesh && (typeof o.userData.facadeMaterialProfileId === 'string' || o.userData.facadeDesign === true || o.userData.facadeCornerClosure === true)) {
++          if (o.material instanceof THREE.MeshPhysicalMaterial) rows.push({ mesh: o, material: o.material });
++        }
++      });
++      return rows;
++    };
++    try {
++      const old = capture(a.modelRoot), next = capture(b.modelRoot);
++      expect(next.length).toBe(old.length);
++      expect(old.length).toBeGreaterThan(3);
++      let targets = 0;
++      for (let i = 0; i < old.length; i += 1) {
++        const x = old[i], y = next[i];
++        expect(y.mesh.name).toBe(x.mesh.name);
++        expect(y.mesh.matrixWorld.elements).toEqual(x.mesh.matrixWorld.elements);
++        expect(y.mesh.geometry.getAttribute('position').array).toEqual(x.mesh.geometry.getAttribute('position').array);
++        expect(y.mesh.geometry.index?.array).toEqual(x.mesh.geometry.index?.array);
++        expect(y.material.name).toBe(x.material.name);
++        expect(y.material.roughness).toBe(x.material.roughness);
++        expect(y.material.metalness).toBe(x.material.metalness);
++        expect(y.material.clearcoat).toBe(x.material.clearcoat);
++        expect(y.material.envMapIntensity).toBe(x.material.envMapIntensity);
++        expect(y.material.map?.name).toBe(x.material.map?.name);
++        expect(y.material.normalMap?.name).toBe(x.material.normalMap?.name);
++        expect(y.material.roughnessMap?.name).toBe(x.material.roughnessMap?.name);
++        if (x.material.userData.facadeMaterialRole === 'accent') {
++          targets += 1;
++          expect(x.material.color.getHexString()).toBe('c18b54');
++          expect(y.material.color.getHexString()).toBe('6b452b');
++          expect(y.material.userData.facadeMaterialTintAuthority).toBe('authored-accent-v1');
++          expect(y.material.userData.facadeMaterialBaseTint).toBe('#c18b54');
++          expect(y.material.userData.facadeMaterialEffectiveTint).toBe('#6b452b');
++        } else {
++          expect(y.material.color.getHexString()).toBe(x.material.color.getHexString());
++          expect(y.material.userData.facadeMaterialTintAuthority).toBeUndefined();
++        }
++      }
++      expect(targets).toBeGreaterThan(0);
++      expect(signageSnapshot(b.modelRoot)).toEqual(signageSnapshot(a.modelRoot));
++    } finally {
++      for (const scene of [a, b]) { disposeTree(scene.modelRoot); disposeTree(scene.helperRoot); }
++    }
++  });
++
+   it.each(['none', 'backlit', 'halo', 'projected'] as const)('keeps %s signage measured and identical in fast/detail', (illumination) => {
+     const fast = buildFacadeScene('fast', illumination);
+     const detailed = buildFacadeScene('detailed', illumination);
+diff --git a/src/components/ThreePreview.tsx b/src/components/ThreePreview.tsx
+index 83b37a1..5b399b0 100644
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -134,6 +134,7 @@ import {
+   type FacadeMaterialProfile,
+   type FacadeMaterialRole,
+ } from '../lib/facadeMaterialProfiles';
++import { resolveFacadeAccentRenderTintV1, validateFacadeAccentTintSourceV1 } from '../lib/facadeAccentTintV1';
+ import {
+   deriveFacadeAssembly,
+   facadeOpeningIntervalsFromPlans,
+@@ -9583,10 +9584,12 @@ function createFacadeNonPeriodicRoughnessTexture(profile: Readonly<FacadeMateria
+ function createFacadeProfileMaterial(
+   profile: Readonly<FacadeMaterialProfile>,
+   renderLod: RenderLod,
++  tintSource: Extract<ReturnType<typeof validateFacadeAccentTintSourceV1>, { ok: true }>,
+ ): THREE.MeshPhysicalMaterial {
++  const appearance = resolveFacadeAccentRenderTintV1(profile, tintSource);
+   const glass = profile.role === 'glass';
+   const material = new THREE.MeshPhysicalMaterial({
+-    color: profile.baseTint,
++    color: appearance.effectiveTint,
+     roughness: profile.roughness,
+     metalness: profile.metalness,
+     clearcoat: profile.clearcoat,
+@@ -9608,7 +9611,7 @@ function createFacadeProfileMaterial(
+     // A single broad repeat keeps the brushed response continuous without the former facade-wide
+     // periodic stripes. The authored profile scalars remain authoritative after map binding.
+     applyArchitecturalMicrostructure(material, surface, surface === 'brushed-metal' ? 1.2 : 2.4, surface === 'brushed-metal' ? 1.1 : 2.4);
+-    material.color.set(profile.baseTint);
++    material.color.set(appearance.effectiveTint);
+     material.roughness = profile.roughness;
+     material.metalness = profile.metalness;
+     material.clearcoat = profile.clearcoat;
+@@ -9634,6 +9637,7 @@ function createFacadeProfileMaterial(
+     facadeMaterialMicrostructureSeed: profile.microstructureSeed,
+     facadeNonPeriodicRoughness: profile.role === 'accent',
+     facadeDirectionalBanding: false,
++    ...(appearance.metadata ?? {}),
+   };
+   return material;
+ }
+@@ -9972,8 +9976,10 @@ function createFacadeDesignModelBuildContext(
+   renderingPolicy?: RenderingPolicy,
+ ): FacadeDesignModelBuildContext {
+   const profiles = resolveFacadeMaterialProfiles(design.settings.materialPreset, design.settings.glassType);
++  const tintSource = validateFacadeAccentTintSourceV1(design.settings.authoredAccentTintV1, design.settings.accentColor);
++  if (!tintSource.ok) throw new Error('Invalid facade accent tint: ' + tintSource.reason);
+   const facadeMaterials: FacadeProfileMaterialSet = Object.freeze(Object.fromEntries(
+-    Object.entries(profiles).map(([role, profile]) => [role, createFacadeProfileMaterial(profile, renderLod)]),
++    Object.entries(profiles).map(([role, profile]) => [role, createFacadeProfileMaterial(profile, renderLod, tintSource)]),
+   ) as Record<FacadeMaterialRole, THREE.MeshPhysicalMaterial>);
+   return { root, design, assembly, project, renderLod, exteriorOpeningPlans, assemblyOpeningIntervals, renderingPolicy, facadeMaterials };
+ }
+diff --git a/src/lib/facadeAccentTintPersistenceV1.test.ts b/src/lib/facadeAccentTintPersistenceV1.test.ts
+new file mode 100644
+index 0000000..1721c48
+--- /dev/null
++++ b/src/lib/facadeAccentTintPersistenceV1.test.ts
+@@ -0,0 +1,53 @@
++import { describe, expect, it } from 'vitest';
++import { createDefaultProject } from '../data/templates';
++import { deriveFacadeDesign } from './facadeDesign';
++import { normalizeFacadeSpecification } from './facadeSettings';
++import { FACADE_ACCENT_TINT_AUTHORITY_V1 } from './facadeAccentTintV1';
++import { makeDocument, parseDocument } from './storage';
++
++const authority = FACADE_ACCENT_TINT_AUTHORITY_V1;
++const fixture = () => makeDocument({ ...createDefaultProject('cafe'), id: 'accent-authority-fixture', facade: normalizeFacadeSpecification({ materialPreset: 'timber', accentColor: '#b18455' }) }, [], [], []);
++
++describe('native v4 explicit facade accent-only tint authority', () => {
++  it('preserves absent legacy rendering marker and exact ordinary source roundtrip', () => {
++    const a = fixture();
++    expect(Object.hasOwn(a.project.facade!, 'authoredAccentTintV1')).toBe(false);
++    const p = parseDocument(JSON.stringify(a));
++    expect(p?.project.facade).toEqual(a.project.facade);
++    expect(Object.hasOwn(p!.project.facade!, 'authoredAccentTintV1')).toBe(false);
++  });
++  it('roundtrips explicit mode, canonical existing accent color and all non-facade source collections', () => {
++    const a = fixture();
++    const b = { ...a, project: { ...a.project, facade: { ...a.project.facade!, accentColor: '#6B452B', authoredAccentTintV1: authority } } };
++    const current = parseDocument(JSON.stringify(b));
++    expect(current?.project.facade?.authoredAccentTintV1).toEqual(authority);
++    expect(current?.project.facade?.accentColor).toBe('#6b452b');
++    expect(current?.project.facade).toEqual({ ...a.project.facade!, accentColor: '#6b452b', authoredAccentTintV1: authority });
++    for (const k of ['levels', 'walls', 'openings', 'ceilings', 'fixtures', 'zones', 'assets', 'materials', 'obstacles'] as const) expect(current?.[k]).toEqual(a[k]);
++    const disabled = normalizeFacadeSpecification({ ...current!.project.facade!, authoredAccentTintV1: undefined });
++    expect(Object.hasOwn(disabled, 'authoredAccentTintV1')).toBe(false);
++    expect(disabled.accentColor).toBe('#6b452b');
++  });
++  it('rejects malformed explicit authority or tint in native and does not silently migrate it from v3', () => {
++    const a = fixture();
++    const withFacade = (facade: unknown, version = 4) => JSON.stringify({ ...a, version, project: { ...a.project, facade } });
++    expect(parseDocument(withFacade({ ...a.project.facade!, authoredAccentTintV1: null }))).toBeNull();
++    expect(parseDocument(withFacade({ ...a.project.facade!, authoredAccentTintV1: { ...authority, extra: 1 } }))).toBeNull();
++    expect(parseDocument(withFacade({ ...a.project.facade!, authoredAccentTintV1: authority, accentColor: 'invalid' }))).toBeNull();
++    expect(parseDocument(withFacade({ ...a.project.facade!, authoredAccentTintV1: authority }, 3))).toBeNull();
++    expect(() => makeDocument({ ...a.project, facade: { ...a.project.facade!, authoredAccentTintV1: authority, accentColor: 'invalid' } }, [], [], [])).toThrow('Invalid facade accent tint');
++  });
++  it('changes revision but preserves exact design/edge/opening/elevation geometry with same authored tint', () => {
++    const a = fixture();
++    const make = (enabled: boolean) => deriveFacadeDesign({ project: { ...a.project, facade: normalizeFacadeSpecification({ ...a.project.facade!, ...(enabled ? { authoredAccentTintV1: authority } : {}) }) }, level: a.levels[0], walls: a.walls, openings: a.openings });
++    const old = make(false), next = make(true);
++    expect(old.ok && next.ok).toBe(true);
++    if (!old.ok || !next.ok) throw new Error('facade');
++    expect(next.design.id).toBe(old.design.id);
++    expect(next.design.revisionKey).not.toBe(old.design.revisionKey);
++    expect(next.design.edges).toEqual(old.design.edges);
++    expect(next.design.openingProjections).toEqual(old.design.openingProjections);
++    expect(next.design.facadeElevations).toEqual(old.design.facadeElevations);
++    expect(next.design.materials).toEqual(old.design.materials);
++  });
++});
+diff --git a/src/lib/facadeAccentTintV1.test.ts b/src/lib/facadeAccentTintV1.test.ts
+new file mode 100644
+index 0000000..fcbf37d
+--- /dev/null
++++ b/src/lib/facadeAccentTintV1.test.ts
+@@ -0,0 +1,43 @@
++import { describe, expect, it } from 'vitest';
++import { resolveFacadeMaterialProfiles } from './facadeMaterialProfiles';
++import { FACADE_ACCENT_TINT_AUTHORITY_V1, resolveFacadeAccentRenderTintV1, validateFacadeAccentTintSourceV1 } from './facadeAccentTintV1';
++
++const profiles = resolveFacadeMaterialProfiles('timber', 'clear-low-e');
++describe('explicit facade accent tint only (legacy profile remains exact)', () => {
++  it('ignores existing stored color in absent legacy mode and emits no override metadata', () => {
++    const source = validateFacadeAccentTintSourceV1(undefined, '#b18455');
++    expect(source).toEqual({ ok: true });
++    if (!source.ok) throw new Error('source');
++    for (const profile of Object.values(profiles)) {
++      expect(resolveFacadeAccentRenderTintV1(profile, source)).toEqual({ effectiveTint: profile.baseTint });
++    }
++  });
++  it('accepts only exact optional marker and canonical hex, preserving profile scalars and identity', () => {
++    const source = validateFacadeAccentTintSourceV1(FACADE_ACCENT_TINT_AUTHORITY_V1, '#6B452B');
++    expect(source).toEqual({ ok: true, authority: FACADE_ACCENT_TINT_AUTHORITY_V1, tint: '#6b452b' });
++    if (!source.ok) throw new Error('source');
++    const original = { ...profiles.accent };
++    expect(resolveFacadeAccentRenderTintV1(profiles.accent, source)).toEqual({
++      effectiveTint: '#6b452b',
++      metadata: {
++        facadeMaterialTintAuthority: 'authored-accent-v1',
++        facadeMaterialAuthoredTint: '#6b452b',
++        facadeMaterialEffectiveTint: '#6b452b',
++      },
++    });
++    expect(profiles.accent).toEqual(original);
++    expect(profiles.accent.baseTint).toBe('#c18b54');
++    expect(profiles.accent.id).toBe('facade-pbr-v1:timber:accent');
++    expect(profiles.accent.microstructureProfile).toBe('end-grain-timber');
++    for (const [role, profile] of Object.entries(profiles)) if (role !== 'accent') {
++      expect(resolveFacadeAccentRenderTintV1(profile, source)).toEqual({ effectiveTint: profile.baseTint });
++    }
++  });
++  it.each([null, true, false, [], {}, { schemaVersion: 2, mode: 'authored-accent-color' },
++    { schemaVersion: 1, mode: 'panel' }, { schemaVersion: 1, mode: 'authored-accent-color', extra: true }])('rejects malformed explicit authority %j', (authority) => {
++    expect(validateFacadeAccentTintSourceV1(authority, '#6b452b')).toEqual({ ok: false, reason: 'invalid-accent-authority' });
++  });
++  it.each([undefined, '', '#123', '#xyzxyz', 'transparent', 123])('rejects invalid explicit tint without fallback %j', (tint) => {
++    expect(validateFacadeAccentTintSourceV1(FACADE_ACCENT_TINT_AUTHORITY_V1, tint)).toEqual({ ok: false, reason: 'invalid-accent-color' });
++  });
++});
+diff --git a/src/lib/facadeAccentTintV1.ts b/src/lib/facadeAccentTintV1.ts
+new file mode 100644
+index 0000000..4992f97
+--- /dev/null
++++ b/src/lib/facadeAccentTintV1.ts
+@@ -0,0 +1,52 @@
++import type { FacadeMaterialProfile } from './facadeMaterialProfiles';
++import type { FacadeAccentTintAuthorityV1 } from '../types';
++export const FACADE_ACCENT_TINT_AUTHORITY_V1 = Object.freeze({
++  schemaVersion: 1,
++  mode: 'authored-accent-color',
++} as const);
++
++type AccentTintSourceResult =
++  | Readonly<{ ok: true; authority?: FacadeAccentTintAuthorityV1; tint?: string }>
++  | Readonly<{ ok: false; reason: 'invalid-accent-authority' | 'invalid-accent-color' }>;
++
++/** Deliberately does not invent a default tint if explicit authority is malformed. */
++export function validateFacadeAccentTintSourceV1(authority: unknown, tint: unknown): AccentTintSourceResult {
++  if (authority === undefined) return { ok: true };
++  if (!authority || typeof authority !== 'object' || Array.isArray(authority)) {
++    return { ok: false, reason: 'invalid-accent-authority' };
++  }
++  const value = authority as Record<string, unknown>;
++  if (Object.keys(value).sort().join('|') !== 'mode|schemaVersion' || value.schemaVersion !== 1 || value.mode !== 'authored-accent-color') {
++    return { ok: false, reason: 'invalid-accent-authority' };
++  }
++  if (typeof tint !== 'string' || !/^#[0-9a-f]{6}$/i.test(tint)) {
++    return { ok: false, reason: 'invalid-accent-color' };
++  }
++  return { ok: true, authority: FACADE_ACCENT_TINT_AUTHORITY_V1, tint: tint.toLowerCase() };
++}
++
++/** Profile ID/scalars/maps stay authoritative; only accent base factor uses explicit authored tint. */
++export function resolveFacadeAccentRenderTintV1(
++  profile: Readonly<FacadeMaterialProfile>,
++  source: Extract<AccentTintSourceResult, { ok: true }>,
++): Readonly<{
++  effectiveTint: string;
++  metadata?: Readonly<{
++    facadeMaterialTintAuthority: 'authored-accent-v1';
++    facadeMaterialAuthoredTint: string;
++    facadeMaterialEffectiveTint: string;
++  }>;
++}> {
++  if (profile.role !== 'accent' || source.authority === undefined) {
++    return { effectiveTint: profile.baseTint };
++  }
++  if (source.tint === undefined) throw new Error('Invalid resolved accent authority');
++  return {
++    effectiveTint: source.tint,
++    metadata: {
++      facadeMaterialTintAuthority: 'authored-accent-v1',
++      facadeMaterialAuthoredTint: source.tint,
++      facadeMaterialEffectiveTint: source.tint,
++    },
++  };
++}
+diff --git a/src/lib/facadeDesign.ts b/src/lib/facadeDesign.ts
+index 3794c61..25c386b 100644
+--- a/src/lib/facadeDesign.ts
++++ b/src/lib/facadeDesign.ts
+@@ -1293,6 +1293,7 @@ function stableSettingsToken(settings: ResolvedFacadeDesignSettings): string {
+     settings.panelColor,
+     settings.accentColor,
+     settings.glassTint,
++    ...(settings.authoredAccentTintV1 ? ['authored-accent-color-v1'] : []),
+   ]);
+ }
+ 
+diff --git a/src/lib/facadeSettings.ts b/src/lib/facadeSettings.ts
+index 3db4dda..ea8a04e 100644
+--- a/src/lib/facadeSettings.ts
++++ b/src/lib/facadeSettings.ts
+@@ -5,6 +5,7 @@ import type {
+   FacadeSpecification,
+   FacadeStyle,
+ } from '../types';
++import { validateFacadeAccentTintSourceV1 } from './facadeAccentTintV1';
+ 
+ export const FACADE_MATERIAL_PRESETS = ['warm-stone', 'porcelain', 'brushed-metal', 'timber'] as const satisfies readonly FacadeMaterialPreset[];
+ export const FACADE_GLASS_TYPES = ['clear-low-e', 'neutral', 'bronze'] as const satisfies readonly FacadeGlassType[];
+@@ -56,6 +57,7 @@ function signText(value: unknown, fallback: string): string {
+ /** Normalizes both persisted input and UI patches to millimetre precision. */
+ export function normalizeFacadeSpecification(value?: Partial<FacadeSpecification> | null): FacadeSpecification {
+   const defaults = DEFAULT_FACADE_SPECIFICATION;
++  const authoredAccent = validateFacadeAccentTintSourceV1(value?.authoredAccentTintV1, value?.accentColor);
+   const preferredBayWidth = quantized(value?.preferredBayWidth, defaults.preferredBayWidth, 0.6, 6);
+   const maximumBayWidth = Math.max(
+     preferredBayWidth,
+@@ -84,6 +86,7 @@ export function normalizeFacadeSpecification(value?: Partial<FacadeSpecification
+     frameColor: color(value?.frameColor, defaults.frameColor),
+     panelColor: color(value?.panelColor, defaults.panelColor),
+     accentColor: color(value?.accentColor, defaults.accentColor),
++    ...(authoredAccent.ok && authoredAccent.authority ? { authoredAccentTintV1: authoredAccent.authority } : {}),
+     glassTint: color(value?.glassTint, defaults.glassTint),
+   };
+ }
+diff --git a/src/lib/storage.ts b/src/lib/storage.ts
+index acef8a0..2b991d6 100644
+--- a/src/lib/storage.ts
++++ b/src/lib/storage.ts
+@@ -10,6 +10,7 @@ import { MAX_LEVEL_ELEVATION, MAX_LEVEL_HEIGHT, MIN_LEVEL_ELEVATION, MIN_LEVEL_H
+ import { normalizeFixtureSupportGraph, normalizeFixtureWallHosts } from './fixturePlacement';
+ import {W900_TRIAL} from './w900TrialDescriptor';
+ import { normalizeFacadeSpecification } from './facadeSettings';
++import { validateFacadeAccentTintSourceV1 } from './facadeAccentTintV1';
+ import { sanitizeZoneFrontWallAuthorityV1 } from './zoneFrontWallAuthorityV1';
+ import { sanitizeTenantContextV1 } from './tenantContextV1';
+ import { inspectTenantFrontageLayoutsV1 } from './tenantFrontageLayoutsV1';
+@@ -111,6 +112,8 @@ export function makeDocument(
+   const ventilation = sanitizeVentilationMountReferencesV1(rawVentilationMountReferences);
+   if (!ventilation.ok) throw new Error('Invalid ventilation mount references: ' + ventilation.issue);
+   const planningReference = sanitizePlanningReference(rawPlanningReference);
++  const accentTint = validateFacadeAccentTintSourceV1(project.facade?.authoredAccentTintV1, project.facade?.accentColor);
++  if (!accentTint.ok) throw new Error('Invalid facade accent tint: ' + accentTint.reason);
+   const projectWithFacade = { ...baseProject, ...(tenantContext ? { tenantContext } : {}), ...(frontages.layouts === undefined ? {} : { tenantFrontageLayouts: frontages.layouts }), ...(ventilation.references === undefined ? {} : { ventilationMountReferencesV1: ventilation.references }), ...serviceReferences.metadata, ...(planningReference ? { planningReference } : {}), facade: normalizeFacadeSpecification(project.facade) };
+   const footprint = normalizeProjectFootprintV4(projectWithFacade, { knownLevelIds: [...levelIds] });
+   if (!footprint.ok) throw new Error(`Invalid project footprint: ${footprint.issues.map((issue) => issue.code).join(', ')}`);
+@@ -528,6 +531,10 @@ function sanitizeProject(value: unknown, allowPlanningReference = false): StoreP
+   const tenantContext = v.tenantContext === undefined ? undefined : sanitizeTenantContextV1(v.tenantContext);
+   if (v.tenantContext !== undefined && !tenantContext) return null;
+   const planningReference = allowPlanningReference ? sanitizePlanningReference(v.planningReference) : undefined;
++  const rawFacade = v.facade && typeof v.facade === 'object' && !Array.isArray(v.facade) ? v.facade as Record<string, unknown> : undefined;
++  if (rawFacade?.authoredAccentTintV1 !== undefined && !allowPlanningReference) return null;
++  const accentTint = validateFacadeAccentTintSourceV1(rawFacade?.authoredAccentTintV1, rawFacade?.accentColor);
++  if (!accentTint.ok) return null;
+   const footprint = v.footprint === undefined ? undefined : normalizeFootprintModelV4(v.footprint);
+   if (footprint && !footprint.ok) return null;
+   return {
+diff --git a/src/types.ts b/src/types.ts
+index df84815..ab89e2c 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -19,6 +19,12 @@ export type FacadeGlassType = 'clear-low-e' | 'neutral' | 'bronze';
+ /** サイン照明の施工方式。 */
+ export type FacadeSignIllumination = 'none' | 'backlit' | 'halo' | 'projected';
+ 
++/** Explicitly authored accent-color authority, opt-in only. */
++export interface FacadeAccentTintAuthorityV1 {
++  readonly schemaVersion: 1;
++  readonly mode: 'authored-accent-color';
++}
++
+ /**
+  * 外観立面の保存正本。形状そのものは外周・壁・開口から決定論的に導出し、
+  * ここには意匠と割付の設計条件だけを保持する。
+@@ -56,6 +62,8 @@ export interface FacadeSpecification {
+   frameColor: string;
+   panelColor: string;
+   accentColor: string;
++  /** Opt-in accent role only (sign band/canopy); absent keeps legacy PBR profile tint. */
++  authoredAccentTintV1?: FacadeAccentTintAuthorityV1;
+   glassTint: string;
+ }
+ 
