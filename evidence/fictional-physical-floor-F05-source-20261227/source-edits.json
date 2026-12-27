@@ -1,0 +1,170 @@
+{
+  "src/App.tsx": [
+    [
+      "import { protectLockedLevelEdits } from './lib/levelLocks';",
+      "import { protectLockedLevelEdits } from './lib/levelLocks';\nimport { hasPhysicalFloor, inspectPhysicalFloorLifecycleTransition, validatePhysicalFloorLifecycleState, physicalFloorReferencedAssetIds, stageFloorGeometryDraft, finishFloorGeometryDraft, type FloorGeometryDraft } from './lib/physicalFloorLifecycle';"
+    ],
+    [
+      "  fixedReferenceReceipt?: {requestId:number;result:TenantFixedReferenceSaveResult};",
+      "  fixedReferenceReceipt?: {requestId:number;result:TenantFixedReferenceSaveResult};\n  floorLifecycleReceipt?: {requestId:number;ok:boolean};"
+    ],
+    [
+      "  | { type: 'commit'; next: HistoryState; key?: string }",
+      "  | { type: 'commit'; next: HistoryState; key?: string }\n  | { type:'commitFloorLifecycle'; expectedHistory:AppHistory; requestId:number; next:HistoryState; key?:string }"
+    ],
+    [
+      "export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {",
+      "export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {\n  if(action.type==='commitFloorLifecycle'){\n    const receipt=(ok:boolean)=>({requestId:action.requestId,ok});\n    if(state!==action.expectedHistory)return {...state,floorLifecycleReceipt:receipt(false)};\n    const next=historyReducerUnchecked(state,{type:'commit',next:action.next,key:action.key});\n    return {...next,floorLifecycleReceipt:receipt(next!==state)};\n  }\n  const next=historyReducerUnchecked(state,action);\n  return state.floorLifecycleReceipt&&next!==state&&next.floorLifecycleReceipt!==state.floorLifecycleReceipt\n    ?{...next,floorLifecycleReceipt:state.floorLifecycleReceipt}:next;\n}\n\nfunction historyReducerUnchecked(state: AppHistory, action: Exclude<HistoryAction,{type:'commitFloorLifecycle'}>): AppHistory {"
+    ],
+    [
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\n      return {...state,fixedReferenceReceipt:receipt({ok:false,issue:'stale-session'})};",
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\n      return {...state,fixedReferenceReceipt:receipt({ok:false,issue:'stale-session'})};"
+    ],
+    [
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\n      return {...state,heightLimitReceipt:receipt({ok:false,issue:'stale-session'})};",
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\n      return {...state,heightLimitReceipt:receipt({ok:false,issue:'stale-session'})};"
+    ],
+    [
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\n      return {...state,exhaustHandoffReceipt:receipt({ok:false,issue:'stale-session'})};",
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\n      return {...state,exhaustHandoffReceipt:receipt({ok:false,issue:'stale-session'})};"
+    ],
+    [
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project))\n      return {...state,tenantServiceReferenceReceipt:receipt({ok:false,issue:'stale-session'})};",
+      "if(projectArchitectureGeometrySignature(current.project)!==projectArchitectureGeometrySignature(project)\n      || !inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok)\n      return {...state,tenantServiceReferenceReceipt:receipt({ok:false,issue:'stale-session'})};"
+    ],
+    [
+      "function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'|'commitTenantHeightLimit'|'commitTenantFixedReference'}>)",
+      "function historyReducerCore(state:AppHistory,action:Exclude<HistoryAction,{type:'commitFloorLifecycle'|'commitTenantServiceReference'|'commitNkbPlacementTrial'|'commitTenantExhaustHandoff'|'commitTenantHeightLimit'|'commitTenantFixedReference'}>)"
+    ],
+    [
+      "      if (next === state.present) return state;\n      const now = Date.now();",
+      "      if (next === state.present || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok) return state;\n      const now = Date.now();"
+    ],
+    [
+      "      return next === state.present ? state : { ...state, present: next };",
+      "      return next === state.present || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok ? state : { ...state, present: next };"
+    ],
+    [
+      "      if (next === action.base) return { ...state, present: action.base };",
+      "      if (!inspectPhysicalFloorLifecycleTransition(action.base,next).ok || !inspectPhysicalFloorLifecycleTransition(state.present,next).ok) return state;\n      if (next === action.base) return { ...state, present: action.base };"
+    ],
+    [
+      "      const previous = state.past[state.past.length - 1];",
+      "      const previous = state.past[state.past.length - 1];\n      if (!validatePhysicalFloorLifecycleState(previous).ok) return state;"
+    ],
+    [
+      "      const [next, ...rest] = state.future;",
+      "      const [next, ...rest] = state.future;\n      if (!validatePhysicalFloorLifecycleState(next).ok) return state;"
+    ],
+    [
+      "    case 'purgeAsset':\n      return {",
+      "    case 'purgeAsset':\n      if ([...state.past,state.present,...state.future].some(row=>physicalFloorReferencedAssetIds(row).includes(action.assetId))) return state;\n      return {"
+    ],
+    [
+      "    case 'replaceWithReference':\n      return {",
+      "    case 'replaceWithReference':\n      if (!validatePhysicalFloorLifecycleState(action.next).ok) return state;\n      return {"
+    ],
+    [
+      "    case 'reset':\n      return {",
+      "    case 'reset':\n      if (!validatePhysicalFloorLifecycleState(action.next).ok) return state;\n      return {"
+    ],
+    [
+      "  const gestureBaseRef = useRef<HistoryState | null>(null);",
+      "  const gestureBaseRef = useRef<HistoryState | null>(null);\n  const floorGestureDraftRef = useRef<FloorGeometryDraft<HistoryState,AppHistory>|null>(null);"
+    ],
+    [
+      "  const presentRef = useRef(history.present);",
+      "  const presentRef = useRef(history.present);\n  const floorLifecycleHistoryRef=useRef(history);\n  floorLifecycleHistoryRef.current=history;\n  const floorLifecycleSequenceRef=useRef(0);\n  const floorLifecyclePendingRef=useRef<{requestId:number;resolve:(ok:boolean)=>void}|null>(null);"
+    ],
+    [
+      "      gestureBaseRef.current = null;\n      topologyRequestRevisionRef.current += 1;",
+      "      gestureBaseRef.current = null;\n      floorGestureDraftRef.current=null;\n      topologyRequestRevisionRef.current += 1;"
+    ],
+    [
+      "  useEffect(() => {\n    appMountedRef.current = true;",
+      "  useEffect(()=>{\n    const pending=floorLifecyclePendingRef.current,receipt=history.floorLifecycleReceipt;\n    if(!pending||receipt?.requestId!==pending.requestId)return;\n    floorLifecyclePendingRef.current=null;\n    pending.resolve(receipt.ok);\n  },[history.floorLifecycleReceipt]);\n  useEffect(() => {\n    appMountedRef.current = true;"
+    ],
+    [
+      "      appMountedRef.current = false;\n      const pending=serviceReferencePendingRef.current;",
+      "      appMountedRef.current = false;\n      const floorPending=floorLifecyclePendingRef.current;\n      floorLifecyclePendingRef.current=null;\n      floorPending?.resolve(false);\n      const pending=serviceReferencePendingRef.current;"
+    ],
+    [
+      "  const commit = useCallback(async (next: Partial<HistoryState>, key?: string) => {\n    const current = presentRef.current;\n    let merged = { ...current, ...next };",
+      "  const commit = useCallback(async (next: Partial<HistoryState>, key?: string) => {\n    const current = presentRef.current;\n    const expectedFloorHistory=floorLifecycleHistoryRef.current;\n    let merged = { ...current, ...next };\n    const floorScoped=hasPhysicalFloor(current)||hasPhysicalFloor(merged);\n    if(floorScoped&&!inspectPhysicalFloorLifecycleTransition(current,merged).ok){\n      await showAlert({title:'個別床仕上げを保持できません',message:'登録済み床範囲・材質または対応する階の条件と一致しない変更です。',impact:'図面と床仕上げは変更されません。',recovery:'個別床仕上げを保持できる条件で再操作してください。',tone:'warning'});\n      return false;\n    }"
+    ],
+    [
+      "    dispatch({ type: 'commit', next: merged, key });\n    return true;\n  }, [showAlert, showConfirm]);",
+      "    if(floorScoped){\n      if(!appMountedRef.current||floorLifecyclePendingRef.current||floorLifecycleHistoryRef.current!==expectedFloorHistory||presentRef.current!==current||!inspectPhysicalFloorLifecycleTransition(current,merged).ok)return false;\n      const requestId=++floorLifecycleSequenceRef.current;\n      return new Promise<boolean>(resolve=>{\n        floorLifecyclePendingRef.current={requestId,resolve};\n        dispatch({type:'commitFloorLifecycle',expectedHistory:expectedFloorHistory,requestId,next:merged,key});\n      });\n    }\n    dispatch({ type: 'commit', next: merged, key });\n    return true;\n  }, [showAlert, showConfirm]);"
+    ],
+    [
+      "  const addLevel = useCallback(() => {",
+      "  const addLevel = useCallback(async () => {"
+    ],
+    [
+      "    commit({ levels: [...current.levels, level] });\n    claimActiveLevel(level.id, [...current.levels, level]);",
+      "    if(hasPhysicalFloor(current)){\n      if(!await commit({ levels: [...current.levels, level] }))return;\n    }else commit({ levels: [...current.levels, level] });\n    claimActiveLevel(level.id, [...current.levels, level]);"
+    ],
+    [
+      "    protectedSurfaceRotationRef.current = null;\n    gestureBaseRef.current = presentRef.current;",
+      "    protectedSurfaceRotationRef.current = null;\n    floorGestureDraftRef.current=null;\n    gestureBaseRef.current = presentRef.current;"
+    ],
+    [
+      "    const base = gestureBaseRef.current;\n    gestureBaseRef.current = null;\n    const protectedRotationId",
+      "    const base = gestureBaseRef.current;\n    gestureBaseRef.current = null;\n    const floorDraft=floorGestureDraftRef.current;\n    floorGestureDraftRef.current=null;\n    if(floorDraft){\n      // Authored-floor shell gestures are deferred drafts, never transient history.\n      // A rejected/cancelled final sample therefore leaves the exact pointer-down state intact.\n      const decision=finishFloorGeometryDraft(floorDraft,base,presentRef.current,floorLifecycleHistoryRef.current,interactionModeRef.current==='editing');\n      if(decision.status==='cancelled'||decision.status==='stale'||!base)return;\n      if(decision.status==='rejected'){\n        await showAlert({title:'外形変更を取り消しました',message:'個別床仕上げを保持できない外形です。',impact:'操作前の外形と床範囲を保持しています。',recovery:'床範囲が外形内に残る形状で再操作してください。',tone:'warning'});\n        return;\n      }\n      if(decision.status!=='ready')return;\n      const outside=new Set(findZonesOutsideShell2D(shellPolygon(base.project),base.zones));\n      if(findZonesOutsideShell2D(shellPolygon(decision.project),base.zones).some(id=>!outside.has(id)))return;\n      await commit({project:decision.project});\n      return;\n    }\n    const protectedRotationId"
+    ],
+    [
+      "  }, [resolvedActiveLevelId, showAlert, showConfirm]);\n\n  const updateProjectTransient",
+      "  }, [resolvedActiveLevelId, showAlert, showConfirm, commit]);\n\n  const updateProjectTransient"
+    ],
+    [
+      "    let project = { ...presentRef.current.project, ...patch };\n    const legacyGeometryChange",
+      "    const current=presentRef.current;\n    const base=gestureBaseRef.current;\n    let project = { ...current.project, ...patch };\n    const floorScoped=hasPhysicalFloor(current);\n    const storeFloorDraft=(candidate?:StoreProject)=>{\n      floorGestureDraftRef.current=stageFloorGeometryDraft(floorGestureDraftRef.current,base,current,floorLifecycleHistoryRef.current,candidate);\n    };\n    const legacyGeometryChange"
+    ],
+    [
+      "      if (!synchronized.ok) return;\n      project = synchronized.project;\n    }\n    dispatch({\n      type: 'transient',",
+      "      if (!synchronized.ok) { if(floorScoped)storeFloorDraft(); return; }\n      project = synchronized.project;\n    }\n    if(floorScoped){\n      storeFloorDraft(inspectPhysicalFloorLifecycleTransition(current,{...current,project}).ok?project:undefined);\n      return;\n    }\n    dispatch({\n      type: 'transient',"
+    ],
+    [
+      "  const updateZoneTransient = useCallback((id: string, patch: Partial<Zone>) => {",
+      "  const rejectFloorProjectGesture=useCallback((cancelled:boolean)=>{\n    const base=gestureBaseRef.current,current=presentRef.current;\n    if(!hasPhysicalFloor(current))return;\n    floorGestureDraftRef.current=stageFloorGeometryDraft(floorGestureDraftRef.current,base,current,floorLifecycleHistoryRef.current,undefined,cancelled);\n  },[]);\n  const updateZoneTransient = useCallback((id: string, patch: Partial<Zone>) => {"
+    ],
+    [
+      "              onUpdateProject={updateProjectTransient}",
+      "              onUpdateProject={updateProjectTransient}\n              onRejectFloorProjectGesture={rejectFloorProjectGesture}"
+    ],
+    [
+      "    const currentReferences = countAssetReferences(current, assetId);",
+      "    const physicalFloorAssetInUse=()=>[...floorLifecycleHistoryRef.current.past,presentRef.current,...floorLifecycleHistoryRef.current.future,...floorLifecycleSnapshotsRef.current.map(s=>s.document)].some(row=>physicalFloorReferencedAssetIds(row).includes(assetId));\n    if(physicalFloorAssetInUse())throw new Error('個別床仕上げまたは復元履歴で使用中のため削除できません');\n    const currentReferences = countAssetReferences(current, assetId);"
+    ],
+    [
+      "    await deleteAssetBlob(asset.storageKey);\n    const purgedSnapshots",
+      "    if(physicalFloorAssetInUse())throw new Error('個別床仕上げまたは復元履歴で使用中のため削除できません');\n    await deleteAssetBlob(asset.storageKey);\n    const purgedSnapshots"
+    ],
+    [
+      "  const floorLifecycleHistoryRef=useRef(history);\n  floorLifecycleHistoryRef.current=history;",
+      "  const floorLifecycleHistoryRef=useRef(history);\n  floorLifecycleHistoryRef.current=history;\n  const floorLifecycleSnapshotsRef=useRef(snapshots);\n  floorLifecycleSnapshotsRef.current=snapshots;"
+    ]
+  ],
+  "src/components/Editor2D.tsx": [
+    [
+      "  onUpdateProject: (patch: Partial<StoreProject>) => void;",
+      "  onUpdateProject: (patch: Partial<StoreProject>) => void;\n  onRejectFloorProjectGesture?: (cancelled:boolean)=>void;"
+    ],
+    [
+      "  onUpdateProject: commitProjectUpdate,\n  onCommitFootprint,",
+      "  onUpdateProject: commitProjectUpdate,\n  onRejectFloorProjectGesture,\n  onCommitFootprint,"
+    ],
+    [
+      "      setShellEditFeedback(`外形変更を保留: ${shellEditInvalidReasonLabel(validation.reason)}`);\n      return false;",
+      "      setShellEditFeedback(`外形変更を保留: ${shellEditInvalidReasonLabel(validation.reason)}`);\n      if(project.floorFinishRegionsV1)onRejectFloorProjectGesture?.(false);\n      return false;"
+    ],
+    [
+      "      setShellEditFeedback(`外形変更を保留: 区画「${names.slice(0, 2).join('、')}」が建物外になります`);\n      return false;",
+      "      setShellEditFeedback(`外形変更を保留: 区画「${names.slice(0, 2).join('、')}」が建物外になります`);\n      if(project.floorFinishRegionsV1)onRejectFloorProjectGesture?.(false);\n      return false;"
+    ],
+    [
+      "    if (drag && drag.mode !== 'pan' && drag.mode !== 'marquee') onEndGesture();",
+      "    if(project.floorFinishRegionsV1&&(drag?.mode==='edit-shell-vertex'||drag?.mode==='edit-shell-shape'))onRejectFloorProjectGesture?.(true);\n    if (drag && drag.mode !== 'pan' && drag.mode !== 'marquee') onEndGesture();"
+    ]
+  ]
+}
