@@ -1,0 +1,712 @@
+{
+  "rawSha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+  "rawBytes": 59278,
+  "sourceCount": 1198,
+  "sourceDigest": "a59af5dac1c5379f155ef4a21cdfdca5dad1359e0d8f7904d52287cb6e9a4977",
+  "walkthroughCanonicalBytes": 59283,
+  "walkthroughSourceLink": {
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d"
+  },
+  "rawParseCanonicalEqual": true,
+  "fixtureCount": 31,
+  "distinctAssetCount": 13,
+  "assetRoster": [
+    {
+      "path": "src/assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb",
+      "sha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+      "byteLength": 268784,
+      "assetId": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-fridge"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb",
+      "sha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "byteLength": 173480,
+      "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-sink"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-jwe400tuc-v0.1.2-near.glb",
+      "sha256": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+      "byteLength": 106360,
+      "assetId": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-dish"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt180nb-v0.1.0-near.glb",
+      "sha256": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+      "byteLength": 189684,
+      "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-prep"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bshd064h-v0.1.2-near.glb",
+      "sha256": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+      "byteLength": 69696,
+      "assetId": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-wash"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-ssb48dt-v0.1.0-near.glb",
+      "sha256": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+      "byteLength": 293728,
+      "assetId": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-display"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-09420394-black-v0.1.0-near.glb",
+      "sha256": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+      "byteLength": 147788,
+      "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-seat0-t",
+        "fixture-fictional-cafe-morning-light-seat1-t",
+        "fixture-fictional-cafe-morning-light-seat2-t",
+        "fixture-fictional-cafe-morning-light-seat3-t"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb",
+      "sha256": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+      "byteLength": 216456,
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-seat0-c0n",
+        "fixture-fictional-cafe-morning-light-seat0-c0s",
+        "fixture-fictional-cafe-morning-light-seat0-c1n",
+        "fixture-fictional-cafe-morning-light-seat0-c1s",
+        "fixture-fictional-cafe-morning-light-seat1-c0n",
+        "fixture-fictional-cafe-morning-light-seat1-c0s",
+        "fixture-fictional-cafe-morning-light-seat1-c1n",
+        "fixture-fictional-cafe-morning-light-seat1-c1s",
+        "fixture-fictional-cafe-morning-light-seat2-c0n",
+        "fixture-fictional-cafe-morning-light-seat2-c0s",
+        "fixture-fictional-cafe-morning-light-seat2-c1n",
+        "fixture-fictional-cafe-morning-light-seat2-c1s",
+        "fixture-fictional-cafe-morning-light-seat3-c0n",
+        "fixture-fictional-cafe-morning-light-seat3-c0s",
+        "fixture-fictional-cafe-morning-light-seat3-c1n",
+        "fixture-fictional-cafe-morning-light-seat3-c1s"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/cimbali-m26dt2cptts-handle600-v0.1.2-near.glb",
+      "sha256": "e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1",
+      "byteLength": 210868,
+      "assetId": "builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-m26"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/cimbali-mod2-empty-hopper-v0.1.1-near.glb",
+      "sha256": "fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c",
+      "byteLength": 42216,
+      "assetId": "builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-mod2"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rt120mncgml-v0.1.2-near.glb",
+      "sha256": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+      "byteLength": 104100,
+      "assetId": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-cold-table-reference"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt150nb-v0.1.0-near.glb",
+      "sha256": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "byteLength": 70140,
+      "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-morning-light-pickup-table-reference"
+      ]
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb",
+      "sha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+      "byteLength": 85952,
+      "assetId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "images": 0,
+      "extensionsUsed": [],
+      "imageExternalURI": 0,
+      "fixtureIds": [
+        "fixture-fictional-cafe-service-redesign-bl005-reference"
+      ]
+    }
+  ],
+  "fixtureRoster": [
+    {
+      "id": "fixture-fictional-cafe-morning-light-fridge",
+      "presetId": "hoshizaki-hr75bt3",
+      "assetId": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+      "x": 0.3,
+      "y": 0.25,
+      "width": 0.75,
+      "depth": 0.65,
+      "height": 1.91,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-sink",
+      "presetId": "maruzen-bs2-126n",
+      "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "x": 1.3,
+      "y": 0.25,
+      "width": 1.2,
+      "depth": 0.6,
+      "height": 0.8,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-dish",
+      "presetId": "hoshizaki-jwe400tuc",
+      "assetId": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+      "x": 2.65,
+      "y": 0.25,
+      "width": 0.6,
+      "depth": 0.6,
+      "height": 0.8,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-prep",
+      "presetId": "tanico-tre-wt180nb",
+      "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "x": 0.3,
+      "y": 2.4,
+      "width": 1.8,
+      "depth": 0.6,
+      "height": 0.85,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "presetId": "maruzen-bshd064h",
+      "assetId": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+      "x": 3.4,
+      "y": 0.25,
+      "width": 0.6,
+      "depth": 0.45,
+      "height": 1.25,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-display",
+      "presetId": "hoshizaki-ssb48dt",
+      "assetId": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+      "x": 6.2,
+      "y": 0.25,
+      "width": 0.485,
+      "depth": 0.45,
+      "height": 1.41,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "x": 2.35,
+      "y": 6.9,
+      "width": 1.1,
+      "depth": 0.67,
+      "height": 0.75,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.45,
+      "y": 6.38,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.45,
+      "y": 7.62,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.96,
+      "y": 6.38,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat0-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.96,
+      "y": 7.62,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "x": 6.55,
+      "y": 6.2,
+      "width": 1.1,
+      "depth": 0.67,
+      "height": 0.75,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 6.65,
+      "y": 5.68,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 6.65,
+      "y": 6.92,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 7.16,
+      "y": 5.68,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat1-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 7.16,
+      "y": 6.92,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "x": 2.35,
+      "y": 9.7,
+      "width": 1.1,
+      "depth": 0.67,
+      "height": 0.75,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.45,
+      "y": 9.18,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.45,
+      "y": 10.42,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.96,
+      "y": 9.18,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat2-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 2.96,
+      "y": 10.42,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-t",
+      "presetId": "ikea-sandsberg-09420394-black",
+      "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+      "x": 6.55,
+      "y": 8.8,
+      "width": 1.1,
+      "depth": 0.67,
+      "height": 0.75,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c0n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 6.65,
+      "y": 8.28,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c0s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 6.65,
+      "y": 9.52,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c1n",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 7.16,
+      "y": 8.28,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 0,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-seat3-c1s",
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+      "x": 7.16,
+      "y": 9.52,
+      "width": 0.39,
+      "depth": 0.47,
+      "height": 0.77,
+      "rotation": 180,
+      "placementMode": null,
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-m26",
+      "presetId": "cimbali-m26dt2cptts-handle600",
+      "assetId": "builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+      "x": 0.4,
+      "y": 2.4,
+      "width": 0.604,
+      "depth": 0.6,
+      "height": 0.558,
+      "rotation": 0,
+      "placementMode": "surface",
+      "supportFixtureId": "fixture-fictional-cafe-morning-light-prep"
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-mod2",
+      "presetId": "cimbali-mod2-empty-hopper",
+      "assetId": "builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+      "x": 1.25,
+      "y": 2.5,
+      "width": 0.215,
+      "depth": 0.405,
+      "height": 0.625,
+      "rotation": 0,
+      "placementMode": "surface",
+      "supportFixtureId": "fixture-fictional-cafe-morning-light-prep"
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+      "presetId": "hoshizaki-rt120mncgml",
+      "assetId": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+      "x": 4.75,
+      "y": 0.25,
+      "width": 1.2,
+      "depth": 0.626,
+      "height": 0.8,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "presetId": "tanico-tre-wt150nb",
+      "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "x": 5.9,
+      "y": 3.45,
+      "width": 1.5,
+      "depth": 0.6,
+      "height": 0.85,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    },
+    {
+      "id": "fixture-fictional-cafe-service-redesign-bl005-reference",
+      "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "assetId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "x": 2.95,
+      "y": 3.45,
+      "width": 1.2,
+      "depth": 0.6,
+      "height": 1.1,
+      "rotation": 0,
+      "placementMode": "floor",
+      "supportFixtureId": null
+    }
+  ],
+  "old30AndProjectExact": true,
+  "explicitFrontAuthority": true,
+  "checkout": {
+    "id": "fixture-fictional-cafe-service-redesign-bl005-reference",
+    "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+    "kind": "counter",
+    "levelId": "level_ground",
+    "assetPresetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-830-18-1",
+    "sourceUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+    "shapeKey": "checkout-smalltop-open-reference",
+    "placementMode": "floor",
+    "x": 2.95,
+    "y": 3.45,
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 1.1,
+    "rotation": 0,
+    "color": "#e6e4df",
+    "fixtureTypeId": "type-fixture-fictional-cafe-service-redesign-bl005-reference",
+    "phase": "new",
+    "locked": false
+  },
+  "checkoutType": {
+    "id": "type-fixture-fictional-cafe-service-redesign-bl005-reference",
+    "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-830-18-1",
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 1.1,
+    "assetModelId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+    "frontClearance": 0.9,
+    "sideClearance": 0.1,
+    "utilities": []
+  },
+  "posCount": 0,
+  "originalRequirements": [
+    {
+      "key": "counter",
+      "label": "提供・会計カウンター",
+      "priority": "P0",
+      "backlogIds": [
+        "BL-005",
+        "BL-006"
+      ],
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "state": "unplaced-reference",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "rectMm": [
+        300,
+        3400,
+        3600,
+        650
+      ]
+    },
+    {
+      "key": "pastry",
+      "label": "菓子ショーケース",
+      "priority": "P1",
+      "backlogIds": [
+        "BL-031"
+      ],
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "state": "unplaced-reference",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+      "rectMm": [
+        300,
+        4500,
+        1000,
+        650
+      ]
+    },
+    {
+      "key": "milk",
+      "label": "乳製品保冷",
+      "priority": "P0",
+      "backlogIds": [
+        "BL-010",
+        "BL-014"
+      ],
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "state": "unplaced-reference",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）"
+    },
+    {
+      "key": "filtration",
+      "label": "浄水・給排水",
+      "priority": "P1",
+      "backlogIds": [
+        "BL-032"
+      ],
+      "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+      "state": "unplaced-reference",
+      "sizeBasis": "設計仮予約寸法（製品寸法ではない）"
+    }
+  ],
+  "levels": [
+    {
+      "id": "level_ground",
+      "elevation": 0,
+      "height": 2.8
+    }
+  ],
+  "walls": 2,
+  "openings": 4,
+  "zones": 7,
+  "ceilings": 0,
+  "sourcePins": {
+    "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+    "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/lib/zoneFrontWallAuthorityV1.ts": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96"
+  }
+}

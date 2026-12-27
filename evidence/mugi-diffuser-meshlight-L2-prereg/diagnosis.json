@@ -1,0 +1,111 @@
+{
+  "terminal": "PASS_L2_STATIC_PHYSICALLY_DISJOINT_CEILING_ROI_ONLY",
+  "originalHOLDReceiptSHA": "121b26f9532c3254a169421bec695ee80cd52ae5d718a6a69348af52ac83e69a",
+  "originalReceiptSHA": "ba8f3de3d9666af3be7323c6373360bdd23bc585330b2783f06d26d831e704d7",
+  "sourceMasksSHA": {
+    "owners": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb",
+    "emitters": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac",
+    "housing": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+  },
+  "oldROIOverlap": {
+    "ceiling": {
+      "rect": [
+        273,
+        17,
+        366,
+        47
+      ],
+      "emitter": 279,
+      "housing": 558
+    },
+    "partitionWall": {
+      "rect": [
+        300,
+        140,
+        366,
+        200
+      ],
+      "emitter": 0,
+      "housing": 0
+    },
+    "centerAisleFloor": {
+      "rect": [
+        280,
+        297,
+        366,
+        343
+      ],
+      "emitter": 0,
+      "housing": 0
+    },
+    "leftBreadDisplayRightUpright": {
+      "rect": [
+        243,
+        188,
+        254,
+        217
+      ],
+      "emitter": 0,
+      "housing": 0
+    },
+    "rightBreadDisplayLeftUpright": {
+      "rect": [
+        386,
+        188,
+        395,
+        217
+      ],
+      "emitter": 0,
+      "housing": 0
+    },
+    "productionWindowRightJamb": {
+      "rect": [
+        263,
+        121,
+        272,
+        164
+      ],
+      "emitter": 0,
+      "housing": 0
+    },
+    "glass": {
+      "rect": [
+        173,
+        109,
+        223,
+        118
+      ],
+      "emitter": 0,
+      "housing": 0
+    }
+  },
+  "oldMixedPixels": 837,
+  "oldMixedFraction": 0.3,
+  "ceilingRawNode": 849,
+  "ceilingRawMesh": 826,
+  "ceilingSourceId": "ceiling-fictional-bakery-mugi-reference-v1",
+  "ceilingOwnerLabel": 80,
+  "ceilingOwnerName": "Ceiling_\u4e3b\u5929\u4e95_\u67b6\u7a7a\u610f\u5320\u53c2\u8003_FL2940_",
+  "newCeilingROI": [
+    273,
+    30,
+    366,
+    60
+  ],
+  "nativeOwnerCount": 2790,
+  "marginOutsideROI": 2,
+  "allMarginOwnerCount": 3298,
+  "newFixtureOverlap": 0,
+  "selection": "same 93x30 rectangle; room upper y2\u201342, minimum Manhattan distance to original top-left, tie |dy| then x then y; all owner native ceiling in ROI+2px border. No pixel color selection.",
+  "oldMixedHistoricalStats": {
+    "mean": 110.67670487455196,
+    "mad": 35.336149999999996,
+    "fractionAbove250": 0.0
+  },
+  "newPureHistoricalStats": {
+    "mean": 112.95605089605735,
+    "mad": 33.60584999999998,
+    "fractionAbove250": 0.0
+  },
+  "scope": "separate prereg new experiment; old mixed ROI HOLD unchanged; old mixed stats unscored diagnostic"
+}

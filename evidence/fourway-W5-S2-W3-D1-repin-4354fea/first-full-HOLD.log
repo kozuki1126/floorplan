@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /tmp/fourway-repin-4354fea-full-source
+
+ ❯ src/components/ReadonlyPanels.test.tsx (28 tests | 1 failed) 665ms
+     × 什器の編集・複製・削除をdisabled fieldset内へ隔離する 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ReadonlyPanels.test.tsx > read-only panel controls > 什器の編集・複製・削除をdisabled fieldset内へ隔離する
+AssertionError: expected null not to be null
+ ❯ src/components/ReadonlyPanels.test.tsx:389:31
+    387|     const markup = inspectorMarkup(true, selection);
+    388|     const selectedPanel = markup.match(new RegExp(`<fieldset[^>]*class…
+    389|     expect(selectedPanel).not.toBeNull();
+       |                               ^
+    390|   });
+    391|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 451 passed (452)
+      Tests  1 failed | 4641 passed | 1 skipped (4643)
+   Start at  07:22:08
+   Duration  234.64s (transform 25.39s, setup 0ms, import 285.85s, tests 96.22s, environment 60ms)
+

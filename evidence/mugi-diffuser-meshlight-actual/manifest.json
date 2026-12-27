@@ -1,0 +1,59 @@
+{
+  "format": "USTAR sorted relative /tmp names, mode0644 uid/gid0 mtime0 empty uname/gname; gzip level6 filename empty mtime0",
+  "archive": "mugi-diffuser-meshlight-actual.tar.gz",
+  "archiveBytes": 674757,
+  "archiveSHA256": "69e79c4ee29a15473d79ec9e4db2b5a730afde63ba8dfb6f4f276f0289967b79",
+  "files": [
+    {
+      "path": "mugi-diffuser-meshlight-actual-render.log",
+      "bytes": 48678,
+      "sha256": "0be6b0bd591b413682d2284506fef1849cdcd93824503b7f202b69b4b0c43b5c"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/A0-emitters.bin",
+      "bytes": 230400,
+      "sha256": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/A0-housing.bin",
+      "bytes": 230400,
+      "sha256": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/A0-mask-gate.json",
+      "bytes": 699,
+      "sha256": "121b26f9532c3254a169421bec695ee80cd52ae5d718a6a69348af52ac83e69a"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/A0-owners.bin",
+      "bytes": 460800,
+      "sha256": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/receipt.json",
+      "bytes": 107315,
+      "sha256": "ba8f3de3d9666af3be7323c6373360bdd23bc585330b2783f06d26d831e704d7"
+    },
+    {
+      "path": "mugi-diffuser-meshlight-actual/source-mask-diagnostic-overlay.png",
+      "bytes": 652207,
+      "sha256": "3db9efb7c560ce54e91afaa1acde94afb5190dcb42df5bee938dd19e7fa7b4ac"
+    }
+  ],
+  "partBytes": 480000,
+  "scope": "pre-render strict HOLD; no new render; overlay diagnostic historical raw source masks",
+  "parts": [
+    {
+      "index": 0,
+      "bytes": 480000,
+      "gitBlob": "71cd7a8bda46beca46a5c16beeae30c9c919ae05",
+      "path": "evidence/mugi-diffuser-meshlight-actual/raw.tar.gz.part000"
+    },
+    {
+      "index": 1,
+      "bytes": 194757,
+      "gitBlob": "3df7d202568771e81db5f112b8aebb858b57b23d",
+      "path": "evidence/mugi-diffuser-meshlight-actual/raw.tar.gz.part001"
+    }
+  ]
+}

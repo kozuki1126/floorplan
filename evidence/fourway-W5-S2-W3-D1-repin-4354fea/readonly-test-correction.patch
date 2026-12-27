@@ -1,0 +1,17 @@
+diff --git a/src/components/ReadonlyPanels.test.tsx b/src/components/ReadonlyPanels.test.tsx
+index c81efa2..2af8e2b 100644
+--- a/src/components/ReadonlyPanels.test.tsx
++++ b/src/components/ReadonlyPanels.test.tsx
+@@ -385,6 +385,12 @@ describe('read-only panel controls', () => {
+     ['天井', { type: 'ceiling', id: ceiling.id } as const, '天井プロパティ'],
+   ])('%sの編集・複製・削除をdisabled fieldset内へ隔離する', (_label, selection, heading) => {
+     const markup = inspectorMarkup(true, selection);
++    if (selection.type === 'fixture') {
++      // D1 compact heading changes visible words only; keep the disabled
++      // fieldset admission and exact accessible/visible heading contract.
++      expect(markup).toMatch(/<fieldset[^>]*class="panel-block selected-properties"[^>]*disabled=""[^>]*><div class="block-header"><h2 data-role="selected-fixture-heading" aria-label="選択中アセット" title="選択中アセット"><span style="white-space:nowrap">選択<\/span><wbr\/><span style="white-space:nowrap">什器<\/span><\/h2>/);
++      return;
++    }
+     const selectedPanel = markup.match(new RegExp(`<fieldset[^>]*class="panel-block selected-properties"[^>]*disabled=""[^>]*>[\\s\\S]*?<h2>${heading}</h2>`));
+     expect(selectedPanel).not.toBeNull();
+   });
