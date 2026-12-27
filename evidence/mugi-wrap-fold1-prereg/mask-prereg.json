@@ -1,0 +1,77 @@
+{
+  "terminal": "PREREG_WRAP_FOLD1_SINGLE_TOP_GEOMETRY_NO_RENDER",
+  "sourceCandidateSHA": "ac7fb4b1fee98d87267306c8a6ab7e8c62db33c2d8c272638f3831559d322b3d",
+  "geometrySHA": "ec29841f15fa82265d16ed42ec34b49e89255b5c9b4ad5294bd86268a0dd16a9",
+  "target": "CG_ONLY_BAKERY_PROP_2_1_2_3",
+  "rollControl": "CG_ONLY_BAKERY_PROP_2_1_1_3",
+  "nativeControls": {
+    "topNative": [
+      10,
+      4,
+      150,
+      14
+    ],
+    "lowerNative": [
+      10,
+      96,
+      150,
+      106
+    ]
+  },
+  "thresholds": {
+    "oldAngularDensityMin": 0.85,
+    "oldAngularDensityMax": 1.15,
+    "foldVisibleMin": 40,
+    "matchedCollarMin": 20,
+    "collarRadiusPx": 6,
+    "targetMeanAbsMaxDN": 3,
+    "clipMax": 0.01,
+    "foldChangedFractionMin": 0.2,
+    "foldDeltaMedianMinDN": 2,
+    "foldContrastMedianMinDN": 6,
+    "foldContrastGainMinDN": 2,
+    "foldContrast4FracMin": 0.5,
+    "foldCentroidShiftMaxPx": 3,
+    "unchangedCoreMin": 100,
+    "rollMin": 100,
+    "nativeMin": 40,
+    "controlMeanAbsMaxDN": 1,
+    "controlP95AbsMaxDN": 3
+  },
+  "virtualResolution": [
+    1280,
+    720
+  ],
+  "crop": [
+    600,
+    410,
+    760,
+    520
+  ],
+  "nativeSize": [
+    160,
+    110
+  ],
+  "samples": 256,
+  "lens": 35,
+  "seed": 17,
+  "originalTargetFullCloseCount": 1039,
+  "targetOnlyProjectionUpperBound": {
+    "terminal": "TARGET_ONLY_PROJECTION_UPPER_BOUND_NOT_ACTUAL_OCCLUSION",
+    "resolution": [
+      1280,
+      720
+    ],
+    "crop": [
+      600,
+      410,
+      760,
+      520
+    ],
+    "targetOnlyPixels": 5181,
+    "foldRegionPixels": 104,
+    "otherPropsAndNativeIgnored": true
+  },
+  "sourceMaskRule": "same target silhouette outer cap and side geometry unchanged; full owner/material byte0 required all arms. B fold source triangle any vertex depression>=.5mm; paper slot4 only. Fixed source same-paper collar before render. No image-based ROI.",
+  "scope": "generic original unbranded paper wrap, independent close crop only; no real packaging, SKU, stock, budget, app, AAA claim"
+}
