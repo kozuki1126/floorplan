@@ -1,0 +1,43 @@
+import {DELUXE900_REFERENCE as D,BL005_ORIGINAL_COMPARISON as O,S145_REFERENCE as S,s145OnDeluxeNominalReference,deluxe900ReservationComparison} from '../lib/deluxe900ReservationComparison';
+export type Deluxe900ReferenceReadout=NonNullable<ReturnType<typeof deluxe900ReservationComparison>>;
+const yen=(n:number)=>'¥'+n.toLocaleString('ja-JP');
+const mm=(r:readonly number[])=>`W${r[0]} D${r[1]} H${r[2]}`;
+const sign=(n:number)=>n===0?'0':n<0?'−'+Math.abs(n):'+'+n;
+const summaryStyle={boxSizing:'border-box' as const,minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'};
+/** Selected unresolved counter reservation only. No preview/placement or purchase
+ * action; the source comparison does not create a fixture or price record. */
+export function Deluxe900ReservationComparisonPanel({readout:r}:{readout:Deluxe900ReferenceReadout}){
+ const s=r.state==='source-arithmetic-only'?s145OnDeluxeNominalReference(D.nearSha256):null;
+ return <section data-role="deluxe900-reference" data-state={r.state} aria-label="DELUXE-900 別製品比較（未配置）"
+  style={{borderTop:'1px dashed var(--border)',paddingTop:8,marginTop:8,minWidth:0,overflowWrap:'anywhere'}}>
+  <strong>DELUXE-900 別製品比較</strong>
+  {r.state==='hold'?<p role="status" style={{margin:'4px 0',color:'var(--warn)'}}>原本照合HOLD。残寸・価格参考は表示しません。</p>:<>
+   <p data-role="deluxe900-warning" style={{margin:'4px 0',color:'var(--danger)',fontWeight:700}}>未登録・視覚HOLD・未配置</p>
+   <dl data-role="deluxe900-dimension-comparison" aria-label="外形比較（mm）" style={{display:'grid',gridTemplateColumns:'minmax(0,auto) minmax(0,1fr)',gap:'3px 8px',margin:'6px 0'}}>
+    <dt style={{fontSize:11,color:'var(--text-dim)'}}>元BL005</dt><dd style={{margin:0}}>{mm(O.nominalMm)}</dd>
+    <dt style={{fontSize:11,color:'var(--text-dim)'}}>別製品</dt><dd style={{margin:0,fontWeight:700}}>{mm(D.nominalMm)}</dd>
+   </dl>
+   <p data-role="deluxe900-residual" style={{margin:'4px 0'}}>仮枠残 <strong>W{r.referenceResidualMm[0]}／D{r.referenceResidualMm[1]} mm</strong></p>
+   <p data-role="deluxe900-reference-price" style={{margin:'4px 0'}}><strong>{yen(D.price.yen)}</strong> <small>税抜参考・積算外</small></p>
+   <small data-role="deluxe900-scope" style={{display:'block',color:'var(--text-dim)'}}>外形算術のみ。実設置・支持・動線未確認。</small>
+   <details data-role="deluxe900-details">
+    <summary style={summaryStyle}>仕様・差分・出典</summary>
+    <dl style={{margin:'4px 0',display:'grid',gridTemplateColumns:'minmax(0,auto) minmax(0,1fr)',gap:'3px 8px'}}>
+     <dt>元BL005との差</dt><dd style={{margin:0}}>W{sign(r.nominalDifferenceMm[0])} D{sign(r.nominalDifferenceMm[1])} H{sign(r.nominalDifferenceMm[2])} mm</dd>
+     <dt>スタッフ／客側高さ</dt><dd style={{margin:0}}>{D.staffTopMm}／{D.customerTopMm} mm（差{r.staffTopDeltaMm}／{r.customerTopDeltaMm}）</dd>
+     <dt>客側天板奥行</dt><dd style={{margin:0}}>{D.customerDepthMm} mm（{sign(r.customerDepthDeltaMm)}）</dd>
+     <dt>別売荷物台付き</dt><dd style={{margin:0}}>D{D.optionalBagShelfDepthMm}：仮枠{Math.abs(r.optionalBagShelfDepthResidualMm)} mm不足</dd>
+     <dt>税抜掲載価格差</dt><dd style={{margin:0}}>{sign(r.listedPriceDeltaExTaxYen)} 円</dd>
+    </dl>
+    <p style={{margin:'6px 0'}}>標準・別売棚なしの参考外形。穴位置・化粧板色・荷重・配線・施工・稼働は未確認。必要台数、充足、概算、通常出力は変更しません。</p>
+    <p style={{margin:'6px 0'}}><a href={D.productUrl} target="_blank" rel="noreferrer">別製品 119889／JC-682K</a>・<a href={D.drawingUrl} target="_blank" rel="noreferrer">メーカー寸法図</a>・<a href={O.url} target="_blank" rel="noreferrer">元BL005 61-830-18-1</a>。掲載参考価格（{D.price.observedJst}／元{O.price.observedJst}）、見積・送料・施工別。</p>
+    {s&&<details data-role="deluxe900-s145-reference">
+     <summary style={summaryStyle}>S145 端末（別参考）</summary>
+     <p style={{margin:'4px 0'}}><a href={S.specUrl} target="_blank" rel="noreferrer">Square Terminal S145</a>：{mm(S.nominalMm)} mm。日本向け第1世代v2。</p>
+     <p style={{margin:'4px 0'}}>未採用DELUXE原本の客側D{s.lipDepthMm} − 端末D{S.nominalMm[1]} ＝ {s.depthResidualMm} mm（奥行算術のみ）。現在の設備への配置・支承ではありません。</p>
+     <p style={{margin:'4px 0'}}>{yen(S.price.yen)} 税込参考・積算外。別製品／未登録・視覚HOLD・未配置。荷重・配線・操作・決済未確認。</p>
+    </details>}
+   </details>
+  </>}
+ </section>;
+}

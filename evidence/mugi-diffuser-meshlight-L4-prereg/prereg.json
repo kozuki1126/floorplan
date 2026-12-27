@@ -1,0 +1,189 @@
+{
+  "terminal": "PREREG_MESH_L4_EXPLICIT_EMITTING_TRIANGLE_SAMPLING_ONLY",
+  "candidateSHA": "ca961f5e2a7a83e444b54732b7005f3e5c46104b90dc64cbed7fe8c8a5add822",
+  "L3ReceiptSHA": "896a11025ae98c43e1cfbe6380b405b910d0b5b665d9d974407f5576d7999dfc",
+  "L3ComparisonSHA": "e93d20111d5a9a3ddf7be6306aa2916f33b3db96edc4ca8b4faa4573b72e292b",
+  "L3PhysicalBaseline": {
+    "pngSHA": "4ee8d94aeb55ed9805270abaae537724175c4067dd84b66dcba5b2b9ee0d9a58",
+    "exrSHA": "56e9f229fccdcc52be462fef85e8ce7aa30bd6c5a2da251153d2211fcf9a94b5",
+    "nativeDigest": "25a73f77b9d27e12a5f557f5ceeb8993647232c585d85c43e720db177377a622",
+    "scope": "L4 new A0/A1 must reproduce L3 physical B decoded RGB0 and independent native linear EXR0; no reinterpretation of L3 HOLD"
+  },
+  "AnalyticOpticalReference": {
+    "pngSHA": "3f1bfed4fd49ebf98651b3e1f2d7845278f300e2da7ef342bec09b2c3eb270e7",
+    "exrSHA": "9dd7218eeb57e3c2c45152221522fd96756cfa4fbfd1b0cb4cfb5c3217bbbf83",
+    "scope": "all existing L3 optical gates compare L4 B versus original analytical A0 raw, unchanged"
+  },
+  "originalThresholds": {
+    "directEmitterMinPixels": 30,
+    "directEmitterFixtureMin": 2,
+    "housingMinPixels": 10,
+    "emitterMedianGainMinDN": 40,
+    "emitterMedianMinDN": 220,
+    "emitter200FracMin": 0.7,
+    "housingClipMax": 0.01,
+    "roomMeanAbsMaxDN": 3,
+    "roomLinearMeanRatioMin": 0.8,
+    "roomLinearMeanRatioMax": 1.25,
+    "roomMADRatioMax": 1.2,
+    "roomClipMax": 0.01,
+    "glassMeanAbsMaxDN": 3,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1
+  },
+  "flatROIs": {
+    "ceiling": [
+      273,
+      30,
+      366,
+      60
+    ],
+    "partitionWall": [
+      300,
+      140,
+      366,
+      200
+    ],
+    "centerAisleFloor": [
+      280,
+      297,
+      366,
+      343
+    ]
+  },
+  "edgeROIs": {
+    "leftBreadDisplayRightUpright": [
+      243,
+      188,
+      254,
+      217
+    ],
+    "rightBreadDisplayLeftUpright": [
+      386,
+      188,
+      395,
+      217
+    ],
+    "productionWindowRightJamb": [
+      263,
+      121,
+      272,
+      164
+    ]
+  },
+  "glassROI": [
+    173,
+    109,
+    223,
+    118
+  ],
+  "mixedCeilingUnscored": [
+    273,
+    17,
+    366,
+    47
+  ],
+  "sourceRayMasksSHA": {
+    "owners": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb",
+    "emitters": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac",
+    "housing": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+  },
+  "physicalBaselineHDRDistribution": {
+    "ceiling": {
+      "A0": {
+        "mean": 0.22195074435976886,
+        "median": 0.17708193105608225,
+        "cv": 0.7712070117266064,
+        "p10p90p99p100": [
+          0.04829321700565518,
+          0.45733783154606816,
+          0.7605741828882708,
+          1.2725666498541832
+        ],
+        "zeroFraction": 0.00035842293906810036,
+        "top1pctEnergyFraction": 0.038768157635145434
+      },
+      "L3B": {
+        "mean": 0.21956689638054672,
+        "median": 0.06938496860750018,
+        "cv": 1.402136740405112,
+        "p10p90p99p100": [
+          0.013361952422875911,
+          0.6911501066613196,
+          1.333334260785222,
+          3.4329877616405486
+        ],
+        "zeroFraction": 0.007168458781362007,
+        "top1pctEnergyFraction": 0.07119127453414678
+      },
+      "linearMeanRatio": 0.9892595630345891
+    },
+    "partitionWall": {
+      "A0": {
+        "mean": 0.5167321346389908,
+        "median": 0.47238209702372547,
+        "cv": 0.34397549914083686,
+        "p10p90p99p100": [
+          0.3397477077704668,
+          0.7512007761597632,
+          1.1390619484562872,
+          1.4703288515806199
+        ],
+        "zeroFraction": 0.0,
+        "top1pctEnergyFraction": 0.023877887710528303
+      },
+      "L3B": {
+        "mean": 0.45660333679051135,
+        "median": 0.2144428336277604,
+        "cv": 1.188686593637613,
+        "p10p90p99p100": [
+          0.027021049435585736,
+          1.2202203458666798,
+          2.283826895287989,
+          4.066269494199752
+        ],
+        "zeroFraction": 0.00202020202020202,
+        "top1pctEnergyFraction": 0.05945121552129511
+      },
+      "linearMeanRatio": 0.883636426268539
+    },
+    "centerAisleFloor": {
+      "A0": {
+        "mean": 0.2606940059189998,
+        "median": 0.22570962820798157,
+        "cv": 0.657860793128753,
+        "p10p90p99p100": [
+          0.051848614834994075,
+          0.48212132079899317,
+          0.6973596716627471,
+          1.1030375493526456
+        ],
+        "zeroFraction": 0.0005055611729019212,
+        "top1pctEnergyFraction": 0.030388264204002743
+      },
+      "L3B": {
+        "mean": 0.24243819376763495,
+        "median": 0.02962407723069191,
+        "cv": 2.3512292669727364,
+        "p10p90p99p100": [
+          0.008088441705331205,
+          0.696516612586379,
+          2.3009108679485317,
+          4.629638845682144
+        ],
+        "zeroFraction": 0.00884732052578362,
+        "top1pctEnergyFraction": 0.11257595842614605
+      },
+      "linearMeanRatio": 0.9299722596727554
+    }
+  },
+  "varianceGates": {
+    "roomLinearMeanRatioVsPhysicalMin": 0.8,
+    "roomLinearMeanRatioVsPhysicalMax": 1.25,
+    "eachRoomSpatialCVRatioMax": 0.8,
+    "eachRoomTop1pctEnergyFractionRatioMax": 0.8,
+    "emitterLinearMedianRatioMin": 0.99,
+    "emitterLinearMedianRatioMax": 1.01
+  },
+  "scope": "CV/tail spatial single-seed proxies, not measured temporal Monte Carlo variance; no arbitrary energy gain or changed sampling count; no visual adoption unless ALL original optical+new variance gates pass"
+}

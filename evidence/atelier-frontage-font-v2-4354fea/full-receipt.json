@@ -1,0 +1,139 @@
+{
+  "baseCommit": "4354fea1b11ae17626a3a01b693c70409a092ea0",
+  "scope": "OFL five glyph versioned optional source candidate, no branch mutation/no browser",
+  "paths": [
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "oid": "12c6b64e2deb16b67a62def5a8b892c810d940ca",
+      "git": "12c6b64e2deb16b67a62def5a8b892c810d940ca",
+      "sha": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationPdf.ts",
+      "oid": "412ed47ab803b261d51d2922345d34f6b384f6fe",
+      "git": "412ed47ab803b261d51d2922345d34f6b384f6fe",
+      "sha": "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+    },
+    {
+      "path": "src/lib/tenantFrontageNativePdfAction.ts",
+      "oid": "3b039031539929c7d0d6129d4bfee7fe03511d7e",
+      "git": "3b039031539929c7d0d6129d4bfee7fe03511d7e",
+      "sha": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontPack.ts",
+      "oid": "6a240d84f95ba62b6711b2ffb668a76674d3ff5f",
+      "git": "6a240d84f95ba62b6711b2ffb668a76674d3ff5f",
+      "sha": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+      "oid": "4ea5e780b0c57105442d42ee44278881b3c83747",
+      "git": "4ea5e780b0c57105442d42ee44278881b3c83747",
+      "sha": "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a"
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontV2.test.ts",
+      "oid": "121022ec2d3527ce582a0ce125f886d5d5729078",
+      "git": "121022ec2d3527ce582a0ce125f886d5d5729078",
+      "sha": "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+    },
+    {
+      "path": "public/tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json",
+      "oid": "10b91fdf22acd3bd5987e659012e8ea24175ce00",
+      "git": "10b91fdf22acd3bd5987e659012e8ea24175ce00",
+      "sha": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+    },
+    {
+      "path": "scripts/build-tenant-frontage-pdf-font-v2.py",
+      "oid": "fcebaa041c2c68be4756cfc6418fd28e066fb77b",
+      "git": "fcebaa041c2c68be4756cfc6418fd28e066fb77b",
+      "sha": "b7499c55016ccc536bfeb649d08949800ceea35c7ae7f48132c50145de1b3673"
+    }
+  ],
+  "treeProof": {
+    "src": {
+      "adoptedCount": 1198,
+      "candidateCount": 1200,
+      "algorithm": "sha256 of sorted relative path entries formatted hex SHA256 + two spaces + relative path + LF",
+      "adoptedSHA": "5413ed81ad1134a3afcedd6cf15524b8a00b721be7087a8a577120aab7a69592",
+      "candidateSHA": "2cf71efd0c48a5d4b39e553f10f9cc9d098521a319bf173674c197c7ef929c8f",
+      "changed": {
+        "components/TenantFrontageNativePdfDownload.tsx": {
+          "old": "baaa9cf2711b2224c5734fe5b81ed34b5c0eec08a16e7647bcf5f1f5fdf5704f",
+          "new": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+        },
+        "lib/tenantFrontageElevationPdf.ts": {
+          "old": "e23d7313309b22d2327be3ca8c3a8cd3c17796d96581863e6122324818ec5067",
+          "new": "9a2ef09b61c09fa12d2639920d0a967ce4ac70f2b9ca585fa60e6389c2227002"
+        },
+        "lib/tenantFrontageNativePdfAction.ts": {
+          "old": "6256bb33f6a04a75d20752e73c3c88d341db3062e26f2a4ce88490788e91912c",
+          "new": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+        },
+        "lib/tenantFrontagePdfFontPack.ts": {
+          "old": "984758275b990dadb4e158f4f18901083d1c3b20ad35216e57878f87f0c45ab0",
+          "new": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+        }
+      },
+      "added": {
+        "lib/tenantFrontagePdfFontCoverageV2.ts": "eab05f805f0fb24ce1153fe0dbb63dc7f81cbf987f2fb8026e2e32a320dda91a",
+        "lib/tenantFrontagePdfFontV2.test.ts": "4254b22b9394a1f759bf5968cc1de479cba750666ef0cddbaa413c47d56d0502"
+      },
+      "deleted": []
+    },
+    "public": {
+      "adoptedCount": 6,
+      "candidateCount": 7,
+      "algorithm": "sha256 of sorted relative path entries formatted hex SHA256 + two spaces + relative path + LF",
+      "adoptedSHA": "117f629be1f8bf3d20eea45cfd1c6e58064b69bd73f157758efe0fe5a9e266ab",
+      "candidateSHA": "ae2d59cd4ad63512d3f0b1eb3ee9706ca4547df9fac8bc3512bda5cd90373888",
+      "changed": {},
+      "added": {
+        "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      },
+      "deleted": []
+    },
+    "scripts": {
+      "adoptedCount": 34,
+      "candidateCount": 35,
+      "algorithm": "sha256 of sorted relative path entries formatted hex SHA256 + two spaces + relative path + LF",
+      "adoptedSHA": "d1001362b67e0cf00fb857ff4c02f933f93e171a9659946de196f4035d67c2e1",
+      "candidateSHA": "a0f7aa3f5a117b96f5e2b32a16f3da75b87276014463b4fbab44183eb1382640",
+      "changed": {},
+      "added": {
+        "build-tenant-frontage-pdf-font-v2.py": "b7499c55016ccc536bfeb649d08949800ceea35c7ae7f48132c50145de1b3673"
+      },
+      "deleted": []
+    },
+    "dist": {
+      "adoptedCount": 7,
+      "candidateCount": 8,
+      "algorithm": "sha256 of sorted relative path entries formatted hex SHA256 + two spaces + relative path + LF",
+      "adoptedSHA": "0a6f8ce7cc83c718c3a12ec57320ee0f3aaced1bebcfcaf19a017759f1357e72",
+      "candidateSHA": "5da6e5f46f15bf8d3b3c2fe135e69ca151f39a9d73d8a7e78f5bc4db2431a5c6",
+      "changed": {
+        "index.html": {
+          "old": "004c2457c8c77311c4fe98636be261988c482226c8ec6eaa5396987e8923b9c8",
+          "new": "c39c63099698a748a70abd7b53fa2041e395d56586173f50e0b67bb88b792165"
+        }
+      },
+      "added": {
+        "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      },
+      "deleted": []
+    }
+  },
+  "target": "8 files 39/39 including two actual fixture tests",
+  "actual": "ATELIER v2-concept native PDF, V1 old pack unresolved if chosen for V2; A0/B actual SVG/DXF/source exact; legacy source/PDF/DXF 6 exact, original authority unknown rejects, independent full source text 90/90 after retained direct S5400 assumption HOLD",
+  "full": {
+    "status": "PASS",
+    "files": 449,
+    "tests": 4595,
+    "durationSeconds": 476.03,
+    "git": "0a7965c5eb3b6ade1a590968bd6999187d31c2d0",
+    "sha": "091cf3c77761c7f61d949dae78aee215c98d81033f79c8f1afdf6896034a03ac"
+  },
+  "rawArchiveManifestGit": "2bf5e3c719c73903ff4e9d3bd5f6bd491a56515d",
+  "fullBase": "1198 src exact old branch4354fea, stage current root advanced only evidence/pure3 separately; no adoption"
+}

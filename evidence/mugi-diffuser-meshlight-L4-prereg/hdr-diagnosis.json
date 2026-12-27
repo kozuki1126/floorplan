@@ -1,0 +1,102 @@
+{
+  "terminal": "PASS_L3_INDEPENDENT_HDR_DISTRIBUTION_DIAGNOSIS_ONLY",
+  "comparisonSHA": "e93d20111d5a9a3ddf7be6306aa2916f33b3db96edc4ca8b4faa4573b72e292b",
+  "actualReceiptSHA": "896a11025ae98c43e1cfbe6380b405b910d0b5b665d9d974407f5576d7999dfc",
+  "rawHDRSHAs": {
+    "A0": "9dd7218eeb57e3c2c45152221522fd96756cfa4fbfd1b0cb4cfb5c3217bbbf83",
+    "B": "56e9f229fccdcc52be462fef85e8ce7aa30bd6c5a2da251153d2211fcf9a94b5",
+    "A1": "ecabc3b9cc0d2e8268fce850d67681dc33089659d45a03af7b372c136b0c32e8"
+  },
+  "room": {
+    "ceiling": {
+      "A0": {
+        "mean": 0.22195074435976886,
+        "median": 0.17708193105608225,
+        "cv": 0.7712070117266064,
+        "p10p90p99p100": [
+          0.04829321700565518,
+          0.45733783154606816,
+          0.7605741828882708,
+          1.2725666498541832
+        ],
+        "zeroFraction": 0.00035842293906810036,
+        "top1pctEnergyFraction": 0.038768157635145434
+      },
+      "L3B": {
+        "mean": 0.21956689638054672,
+        "median": 0.06938496860750018,
+        "cv": 1.402136740405112,
+        "p10p90p99p100": [
+          0.013361952422875911,
+          0.6911501066613196,
+          1.333334260785222,
+          3.4329877616405486
+        ],
+        "zeroFraction": 0.007168458781362007,
+        "top1pctEnergyFraction": 0.07119127453414678
+      },
+      "linearMeanRatio": 0.9892595630345891
+    },
+    "partitionWall": {
+      "A0": {
+        "mean": 0.5167321346389908,
+        "median": 0.47238209702372547,
+        "cv": 0.34397549914083686,
+        "p10p90p99p100": [
+          0.3397477077704668,
+          0.7512007761597632,
+          1.1390619484562872,
+          1.4703288515806199
+        ],
+        "zeroFraction": 0.0,
+        "top1pctEnergyFraction": 0.023877887710528303
+      },
+      "L3B": {
+        "mean": 0.45660333679051135,
+        "median": 0.2144428336277604,
+        "cv": 1.188686593637613,
+        "p10p90p99p100": [
+          0.027021049435585736,
+          1.2202203458666798,
+          2.283826895287989,
+          4.066269494199752
+        ],
+        "zeroFraction": 0.00202020202020202,
+        "top1pctEnergyFraction": 0.05945121552129511
+      },
+      "linearMeanRatio": 0.883636426268539
+    },
+    "centerAisleFloor": {
+      "A0": {
+        "mean": 0.2606940059189998,
+        "median": 0.22570962820798157,
+        "cv": 0.657860793128753,
+        "p10p90p99p100": [
+          0.051848614834994075,
+          0.48212132079899317,
+          0.6973596716627471,
+          1.1030375493526456
+        ],
+        "zeroFraction": 0.0005055611729019212,
+        "top1pctEnergyFraction": 0.030388264204002743
+      },
+      "L3B": {
+        "mean": 0.24243819376763495,
+        "median": 0.02962407723069191,
+        "cv": 2.3512292669727364,
+        "p10p90p99p100": [
+          0.008088441705331205,
+          0.696516612586379,
+          2.3009108679485317,
+          4.629638845682144
+        ],
+        "zeroFraction": 0.00884732052578362,
+        "top1pctEnergyFraction": 0.11257595842614605
+      },
+      "linearMeanRatio": 0.9299722596727554
+    }
+  },
+  "emitterMedianLinear": 114.79067783050536,
+  "nominalMeshRadiance": 114.77731060085006,
+  "scope": "spatial HDR high-tail/CV proxies from single fixed-seed frame, not measured temporal Monte Carlo variance; source optics still strict HOLD"
+}

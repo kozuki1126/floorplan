@@ -1,0 +1,2514 @@
+{
+  "terminal": "BLENDER_IMPORT_BIJECTIVE_SURFACE_REFERENCE_PASS_ONLY",
+  "scope": "separate raw exact index-dedup vs actual imported surface multiset one-to-one per triangle/vertex max Euclidean tolerance0.001mm; orientation comparison separately; no materials/normals/visual/renderer/video/app parity",
+  "glbSha": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+  "rawReceiptSha": "64999ffd7802966f5d3a69895be406c5424655f4b99f2b0eae72e8fddcf6e8a9",
+  "rawDedupSha": "3334ec02a0fbbbb6e66d3e493d6c3d802820c55dcf5653ff6d32b92eab3a88a6",
+  "previousQuantizationHOLD": "bcd03af54ed47d1675869b4947c115ff4d72d6b8e04e7f64ea7f46d08cbe64fb",
+  "sourceImportedFingerprint": "61846c945ec95bac3c77aa51f75034092d9007472aedec9801c9b172b6c8a4a5",
+  "rawTriangleCount": 187098,
+  "expectedDedupTriangles": 187034,
+  "actualTriangles": 187034,
+  "roleCount": 62,
+  "gates": {
+    "roleKeysExact": true,
+    "allRoleBijectionsWithin0001mm": true,
+    "allCountsExact": true,
+    "checkoutExactTargetBijection": true,
+    "noUnexpectedReversedOrientation": true,
+    "sourceFingerprintExactPreviousImport": true,
+    "sourceGlbByteExact": true
+  },
+  "totalMatched": 187034,
+  "maxVertexErrorM": 9.740620094191016e-07,
+  "unexpectedReversedOrientationCount": 0,
+  "knownOppositeDuplicateRepresentativeReversedCount": 32,
+  "comparison": [
+    {
+      "role": "assembly-canopy-fascia|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.251741252589553e-07,
+      "worstMatch": {
+        "actualIndex": 2,
+        "rawIndex": 2,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-fascia_facade-element_facade-elevation-0",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          193,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 3.251741252589553e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "e8ec205e4d3b661d05e6200ee72836e52a359f4c8ebe2fd4072d8611c3a8f72a",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-canopy-gutter|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.9448053746179137e-07,
+      "worstMatch": {
+        "actualIndex": 2,
+        "rawIndex": 2,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-gutter_facade-element_facade-elevation-0",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          194,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.9448053746179137e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "156206a30e6a60415309c864b651fb70fe9d423ee573a4e0aa0a58c476a66502",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-canopy-nose|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.982267774187279e-07,
+      "worstMatch": {
+        "actualIndex": 2,
+        "rawIndex": 2,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-nose_facade-element_facade-elevation-0fe",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          195,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.982267774187279e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "54d6d86077627200ea23fc8905a1d155f5a78d631fbb2e2ab46b71a3183526d8",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-canopy-soffit|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.8504125811047896e-07,
+      "worstMatch": {
+        "actualIndex": 2,
+        "rawIndex": 2,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-soffit_facade-element_facade-elevation-0",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          196,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.8504125811047896e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "1c542dc697424cff20459ceacfb94d26fb1518385a804d200bc964a8f6919d65",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-canopy-support|opening-fictional-cafe-morning-light-entry",
+      "expected": 24,
+      "actual": 24,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 24,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.01701084075542e-07,
+      "worstMatch": {
+        "actualIndex": 1,
+        "rawIndex": 1,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-support_facade-element_facade-elevation-",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          197,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 3.01701084075542e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "89c4ee40361e67ad00b615e51cdbfb15aea286202230cd2ef318765f851e016e",
+      "orientation": {
+        "sameOrientation": 24
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-drip|None",
+      "expected": 360,
+      "actual": 360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.1009896754817046e-07,
+      "worstMatch": {
+        "actualIndex": 84,
+        "rawIndex": 84,
+        "actualObjectTriangle": [
+          "Facade_Assembly_drip_facade-element_facade-elevation-0fegme.007",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          345,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 4.1009896754817046e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "bdf76c677567f8d8c18041a6e6607fb502bad704c0cbc0ed9c0e38ba21dbaff3",
+      "orientation": {
+        "sameOrientation": 360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-drip|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.729530132894369e-07,
+      "worstMatch": {
+        "actualIndex": 3,
+        "rawIndex": 3,
+        "actualObjectTriangle": [
+          "Facade_Assembly_drip_facade-element_facade-elevation-0fegmea0gp",
+          3
+        ],
+        "rawNodePrimitiveTriangle": [
+          200,
+          0,
+          3
+        ],
+        "maxVertexErrorM": 2.729530132894369e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "de858f3d05a25dabf39e318b6d98021ec1243a86abdc90fd8a8601bb9a9202a5",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-flashing|None",
+      "expected": 360,
+      "actual": 360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.913019553818056e-07,
+      "worstMatch": {
+        "actualIndex": 86,
+        "rawIndex": 86,
+        "actualObjectTriangle": [
+          "Facade_Assembly_flashing_facade-element_facade-elevation-0f.006",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          346,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 4.913019553818056e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "40e5ad3d138d9d89fda00d0eab33090dd9f0071dc444fabf4b09aee5bd8d36c4",
+      "orientation": {
+        "sameOrientation": 360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-frame-head|None",
+      "expected": 360,
+      "actual": 360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.2744226415475284e-07,
+      "worstMatch": {
+        "actualIndex": 181,
+        "rawIndex": 181,
+        "actualObjectTriangle": [
+          "Facade_Assembly_frame-head_facade-element_facade-elevation-.013",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          538,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 4.2744226415475284e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "5ce888caffbd319a62df118db2829f875ed3ab394a7182c9ba177f48348018a0",
+      "orientation": {
+        "sameOrientation": 360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-frame-jamb|None",
+      "expected": 720,
+      "actual": 720,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 720,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.7673954082316907e-07,
+      "worstMatch": {
+        "actualIndex": 254,
+        "rawIndex": 254,
+        "actualObjectTriangle": [
+          "Facade_Assembly_frame-jamb_facade-element_facade-elevation-.019",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          440,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.7673954082316907e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "aae1feabd8004935d9794a91cecd0a695b80e6cf3df31ed73cce95e00afee0fa",
+      "orientation": {
+        "sameOrientation": 720
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-frame-sill|None",
+      "expected": 360,
+      "actual": 360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.2576909653229873e-07,
+      "worstMatch": {
+        "actualIndex": 181,
+        "rawIndex": 181,
+        "actualObjectTriangle": [
+          "Facade_Assembly_frame-sill_facade-element_facade-elevation-.013",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          541,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 4.2576909653229873e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "15f242b041857ab4a789163b63540a746352d9148515559b274ca2dbcbd060c5",
+      "orientation": {
+        "sameOrientation": 360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-gasket|None",
+      "expected": 1440,
+      "actual": 1440,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1440,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.304098081849827e-07,
+      "worstMatch": {
+        "actualIndex": 336,
+        "rawIndex": 336,
+        "actualObjectTriangle": [
+          "Facade_Assembly_gasket_facade-element_facade-elevation-0feg.027",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          351,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 4.304098081849827e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "88ee0e9d53144e6e57dd0a2ec34f40af311727ce7cb64f3dfce484dff67405fb",
+      "orientation": {
+        "sameOrientation": 1440
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-reveal|None",
+      "expected": 1440,
+      "actual": 1440,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1440,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.4662473922208574e-07,
+      "worstMatch": {
+        "actualIndex": 336,
+        "rawIndex": 336,
+        "actualObjectTriangle": [
+          "Facade_Assembly_reveal_facade-element_facade-elevation-0feg.027",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          359,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 4.4662473922208574e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "76552cd921e7c1b2e132f6eaf4aa6dff2d198d7b4ddc7203b5aef62fc49529fa",
+      "orientation": {
+        "sameOrientation": 1440
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "assembly-spandrel|None",
+      "expected": 720,
+      "actual": 720,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 720,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 5.554707146147086e-07,
+      "worstMatch": {
+        "actualIndex": 181,
+        "rawIndex": 181,
+        "actualObjectTriangle": [
+          "Facade_Assembly_spandrel_facade-element_facade-elevation-0f.014",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          364,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 5.554707146147086e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "9de73cfb0eabf0b098649e6e2c1b4e88a8aaf1885838fb88c26953311fdbaa6c",
+      "orientation": {
+        "sameOrientation": 720
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "bay-panel|None",
+      "expected": 768,
+      "actual": 768,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 768,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.318383458040324e-07,
+      "worstMatch": {
+        "actualIndex": 744,
+        "rawIndex": 744,
+        "actualObjectTriangle": [
+          "Facade_Assembly_opaque-panel_facade-element_facade-elevatio.058",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          829,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 3.318383458040324e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "0db5bb36ec75c19dcd7de4035f8ee04070d2d04598dbf0132065b2a706e1c9ad",
+      "orientation": {
+        "sameOrientation": 768
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "corner-closure|None",
+      "expected": 96,
+      "actual": 96,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 96,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 0.0,
+      "worstMatch": null,
+      "assignmentSha256": "7f16c5b0273241f4617ccda59c93d764319d143aa66162cbb2539602b44e4ce6",
+      "orientation": {
+        "sameOrientation": 96
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "entrance-canopy|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.1491536151390815e-07,
+      "worstMatch": {
+        "actualIndex": 3,
+        "rawIndex": 3,
+        "actualObjectTriangle": [
+          "Facade_Assembly_canopy-top_facade-element_facade-elevation-0feg",
+          3
+        ],
+        "rawNodePrimitiveTriangle": [
+          199,
+          0,
+          3
+        ],
+        "maxVertexErrorM": 3.1491536151390815e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "1a06c894c2e1a63cac7d646d7f62beeb07aca183dc7f70efe71fc9cd9df9945a",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "entrance-header|opening-fictional-cafe-morning-light-entry",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.5561871338947203e-07,
+      "worstMatch": {
+        "actualIndex": 3,
+        "rawIndex": 3,
+        "actualObjectTriangle": [
+          "Facade_EntrancePortal_opening-fictional-cafe-morning-light-.001",
+          3
+        ],
+        "rawNodePrimitiveTriangle": [
+          394,
+          0,
+          3
+        ],
+        "maxVertexErrorM": 1.5561871338947203e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "6b5a1a65b7a68580b19de6c47c773e42681a2f10906041045b828ceb6806f782",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "entrance-vertical-frame|opening-fictional-cafe-morning-light-entry",
+      "expected": 24,
+      "actual": 24,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 24,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.333384320824903e-07,
+      "worstMatch": {
+        "actualIndex": 3,
+        "rawIndex": 3,
+        "actualObjectTriangle": [
+          "Facade_EntrancePortal_opening-fictional-cafe-morning-light-entr",
+          3
+        ],
+        "rawNodePrimitiveTriangle": [
+          392,
+          0,
+          3
+        ],
+        "maxVertexErrorM": 1.333384320824903e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "264b0692b3124c35d214f8e2cc63974274704f24bf5eab5b42a7d370482e8d1f",
+      "orientation": {
+        "sameOrientation": 24
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "envelope-plinth|None",
+      "expected": 264,
+      "actual": 264,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 264,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 5.722094856250174e-07,
+      "worstMatch": {
+        "actualIndex": 84,
+        "rawIndex": 84,
+        "actualObjectTriangle": [
+          "Facade_Assembly_plinth_facade-element_facade-elevation-1ggd.006",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          549,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 5.722094856250174e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "a6ae22b4bf1478174bc53f2fa246120696b75cdb0ad9e7928d877370b8cc483d",
+      "orientation": {
+        "sameOrientation": 264
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-cold-table-reference",
+      "expected": 1940,
+      "actual": 1940,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1940,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.484300460932024e-07,
+      "worstMatch": {
+        "actualIndex": 389,
+        "rawIndex": 389,
+        "actualObjectTriangle": [
+          "Material_batch_Control_black_polymer_and_recess_proxy",
+          173
+        ],
+        "rawNodePrimitiveTriangle": [
+          863,
+          0,
+          173
+        ],
+        "maxVertexErrorM": 4.484300460932024e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "f6c3dd5dbae446d7087f5a54c456a5da37e82699fb8a428966b06459f6ca8a95",
+      "orientation": {
+        "sameOrientation": 1940
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-dish",
+      "expected": 1816,
+      "actual": 1816,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1816,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.360926087655575e-07,
+      "worstMatch": {
+        "actualIndex": 580,
+        "rawIndex": 580,
+        "actualObjectTriangle": [
+          "Material_batch_Neutral_dark_grips_and_rubber_foot_proxy",
+          28
+        ],
+        "rawNodePrimitiveTriangle": [
+          872,
+          0,
+          28
+        ],
+        "maxVertexErrorM": 4.360926087655575e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "ebbfb4470586ee2c0fc3ade17d74da24c25eba353ae2555c6e05bb88f14d77b6",
+      "orientation": {
+        "sameOrientation": 1816
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-display",
+      "expected": 4096,
+      "actual": 4096,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 4096,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 5.378045679095133e-07,
+      "worstMatch": {
+        "actualIndex": 1573,
+        "rawIndex": 1573,
+        "actualObjectTriangle": [
+          "Panel_0_pull_proxy",
+          63
+        ],
+        "rawNodePrimitiveTriangle": [
+          902,
+          0,
+          63
+        ],
+        "maxVertexErrorM": 5.378045679095133e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "af8adc6e6ea061d810c9f1aa776a71b9c92f1d39236b3d1fe5892747813b4f2e",
+      "orientation": {
+        "sameOrientation": 4096
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-fridge",
+      "expected": 4700,
+      "actual": 4700,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 4700,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 7.694981860063949e-07,
+      "worstMatch": {
+        "actualIndex": 842,
+        "rawIndex": 842,
+        "actualObjectTriangle": [
+          "Foot_proxy002.001",
+          90
+        ],
+        "rawNodePrimitiveTriangle": [
+          965,
+          0,
+          90
+        ],
+        "maxVertexErrorM": 7.694981860063949e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "a38aa076cf27f2b528acee43c31cb852233a5ce4dfcfeefd2c43c07b2bbd6472",
+      "orientation": {
+        "sameOrientation": 4700
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-m26",
+      "expected": 3898,
+      "actual": 3898,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 3898,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.590254694737487e-07,
+      "worstMatch": {
+        "actualIndex": 3128,
+        "rawIndex": 3128,
+        "actualObjectTriangle": [
+          "Material_batch_Polished_steel_capped_grouphead_wand_and_collars",
+          1694
+        ],
+        "rawNodePrimitiveTriangle": [
+          991,
+          0,
+          1694
+        ],
+        "maxVertexErrorM": 3.590254694737487e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "60f086f4d8e15e9c1bcf889e59fc2d12374d668260ed454b18260b841ba54dd5",
+      "orientation": {
+        "sameOrientation": 3898
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-mod2",
+      "expected": 1360,
+      "actual": 1360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.9945717732543793e-07,
+      "worstMatch": {
+        "actualIndex": 68,
+        "rawIndex": 68,
+        "actualObjectTriangle": [
+          "Material_batch_Matte_black_plastic_body_trim_tray_and_lid",
+          64
+        ],
+        "rawNodePrimitiveTriangle": [
+          998,
+          0,
+          64
+        ],
+        "maxVertexErrorM": 2.9945717732543793e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "152c611ff4ada8554a34555a8c9e3f585f029db18ea46342589ce93b635ab572",
+      "orientation": {
+        "sameOrientation": 1360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-pickup-table-reference",
+      "expected": 1428,
+      "actual": 1428,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1428,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.4546695060637097e-07,
+      "worstMatch": {
+        "actualIndex": 667,
+        "rawIndex": 667,
+        "actualObjectTriangle": [
+          "Batch_Satin_steel_frame_and_round_legs",
+          59
+        ],
+        "rawNodePrimitiveTriangle": [
+          1007,
+          0,
+          59
+        ],
+        "maxVertexErrorM": 2.4546695060637097e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "ffe7f8b8153fdae454ff2af37ac1909ad6fa547de248dc32d255efda9f0a5f0b",
+      "orientation": {
+        "sameOrientation": 1428
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-prep",
+      "expected": 3420,
+      "actual": 3420,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 3420,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.9305859930802464e-07,
+      "worstMatch": {
+        "actualIndex": 2264,
+        "rawIndex": 2264,
+        "actualObjectTriangle": [
+          "Shelf_end_support001",
+          92
+        ],
+        "rawNodePrimitiveTriangle": [
+          1051,
+          0,
+          92
+        ],
+        "maxVertexErrorM": 3.9305859930802464e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "332eb14cde4d6a686f173d9ceef79d4de8518c406def310ad4a1301ff60d4b82",
+      "orientation": {
+        "sameOrientation": 3420
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat0-c0n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.4853998883795335e-07,
+      "worstMatch": {
+        "actualIndex": 6391,
+        "rawIndex": 6391,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell",
+          5583
+        ],
+        "rawNodePrimitiveTriangle": [
+          1065,
+          0,
+          5587
+        ],
+        "maxVertexErrorM": 1.4853998883795335e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "a3e1489236d88371ec9e72d224b51b50519f5e9f919ba7664273d4a151981098",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat0-c0s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.798334953712022e-07,
+      "worstMatch": {
+        "actualIndex": 995,
+        "rawIndex": 995,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.001",
+          187
+        ],
+        "rawNodePrimitiveTriangle": [
+          1072,
+          0,
+          188
+        ],
+        "maxVertexErrorM": 1.798334953712022e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "630e984ea52351f39df1da255c8589043d2407a6ce264749bbb082443f028397",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat0-c1n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.120820927012321e-07,
+      "worstMatch": {
+        "actualIndex": 3642,
+        "rawIndex": 3642,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.002",
+          2834
+        ],
+        "rawNodePrimitiveTriangle": [
+          1079,
+          0,
+          2838
+        ],
+        "maxVertexErrorM": 1.120820927012321e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "3b90fab96e2228f4692d80749b7ad9119aabea0a2d93ecab7314eee4d4fa2408",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat0-c1s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.5853492691687855e-07,
+      "worstMatch": {
+        "actualIndex": 2991,
+        "rawIndex": 2991,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.003",
+          2183
+        ],
+        "rawNodePrimitiveTriangle": [
+          1086,
+          0,
+          2186
+        ],
+        "maxVertexErrorM": 1.5853492691687855e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "90d286226560188240af80a2f392471d7cccb357ab426e01e1170075e3a1e7fb",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+      "expected": 2444,
+      "actual": 2444,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 2444,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.7739367759329044e-07,
+      "worstMatch": {
+        "actualIndex": 756,
+        "rawIndex": 756,
+        "actualObjectTriangle": [
+          "Material_batch_Black_polypropylene_foot",
+          568
+        ],
+        "rawNodePrimitiveTriangle": [
+          1092,
+          0,
+          568
+        ],
+        "maxVertexErrorM": 1.7739367759329044e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "ec3ac658365d8baeeefc855512cc9ecec1d58378853a274d78d9b1125bff0fd4",
+      "orientation": {
+        "sameOrientation": 2444
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat1-c0n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.4936881104261602e-07,
+      "worstMatch": {
+        "actualIndex": 5655,
+        "rawIndex": 5655,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.004",
+          4847
+        ],
+        "rawNodePrimitiveTriangle": [
+          1100,
+          0,
+          4851
+        ],
+        "maxVertexErrorM": 1.4936881104261602e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "14825187b9da2892a0b7eb6655976cbdb4b138826d255d02932cce8e985fa53b",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat1-c0s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.7214085542647268e-07,
+      "worstMatch": {
+        "actualIndex": 16,
+        "rawIndex": 16,
+        "actualObjectTriangle": [
+          "Material_batch_Black_bumper.005",
+          16
+        ],
+        "rawNodePrimitiveTriangle": [
+          1105,
+          0,
+          16
+        ],
+        "maxVertexErrorM": 1.7214085542647268e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "d13e094370a2a5da4092a6fc01e0ce68498d8a2271cb9aee1bafa6018436b678",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat1-c1n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.3993769212802073e-07,
+      "worstMatch": {
+        "actualIndex": 14,
+        "rawIndex": 14,
+        "actualObjectTriangle": [
+          "Material_batch_Black_bumper.006",
+          14
+        ],
+        "rawNodePrimitiveTriangle": [
+          1112,
+          0,
+          14
+        ],
+        "maxVertexErrorM": 1.3993769212802073e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "4237a5a3bbd3d418cc72f9ac4c8c7a3d7fe63ed2b6f5506401d2c30d18006d33",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat1-c1s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.6402435816911388e-07,
+      "worstMatch": {
+        "actualIndex": 1019,
+        "rawIndex": 1019,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.007",
+          211
+        ],
+        "rawNodePrimitiveTriangle": [
+          1121,
+          0,
+          212
+        ],
+        "maxVertexErrorM": 1.6402435816911388e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "f43fb4a75cfd5cccdf168bb8bb79d206b1cb1b800242d1a63ca1f3dbd2cbecca",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+      "expected": 2444,
+      "actual": 2444,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 2444,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.7964250565565876e-07,
+      "worstMatch": {
+        "actualIndex": 105,
+        "rawIndex": 105,
+        "actualObjectTriangle": [
+          "Material_batch_Black_melamine_tabletop.001",
+          105
+        ],
+        "rawNodePrimitiveTriangle": [
+          1126,
+          0,
+          105
+        ],
+        "maxVertexErrorM": 1.7964250565565876e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "86899df0dac2004b6909598870a70de0eb2fece1592f510843ec5d93dac59d14",
+      "orientation": {
+        "sameOrientation": 2444
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat2-c0n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.9415132234942931e-07,
+      "worstMatch": {
+        "actualIndex": 3209,
+        "rawIndex": 3209,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.008",
+          2401
+        ],
+        "rawNodePrimitiveTriangle": [
+          1135,
+          0,
+          2404
+        ],
+        "maxVertexErrorM": 1.9415132234942931e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "6f52ddc5736e1e597b4a61088f568e6e51e42c7223f605a1b0fc3ca15bd35db6",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat2-c0s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.690730287541593e-07,
+      "worstMatch": {
+        "actualIndex": 3688,
+        "rawIndex": 3688,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.009",
+          2880
+        ],
+        "rawNodePrimitiveTriangle": [
+          1142,
+          0,
+          2884
+        ],
+        "maxVertexErrorM": 4.690730287541593e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "f74ea1fcfae801473a5163b26461d005386045838824caccc61bf1cadf19803b",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat2-c1n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.8039638853091906e-07,
+      "worstMatch": {
+        "actualIndex": 462,
+        "rawIndex": 462,
+        "actualObjectTriangle": [
+          "Material_batch_Black_powder_coated_steel.010",
+          414
+        ],
+        "rawNodePrimitiveTriangle": [
+          1148,
+          0,
+          414
+        ],
+        "maxVertexErrorM": 1.8039638853091906e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "f00e421236d19b166a2d383668925b18fab4671c3e7d95ab6a5b1b9a98c4fe49",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat2-c1s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.554451133731362e-07,
+      "worstMatch": {
+        "actualIndex": 4925,
+        "rawIndex": 4925,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.011",
+          4117
+        ],
+        "rawNodePrimitiveTriangle": [
+          1156,
+          0,
+          4121
+        ],
+        "maxVertexErrorM": 4.554451133731362e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "960b539fa5cf852fa5c854de6a2208ec6423e276d49ad087c404620fc618ee1f",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat2-t",
+      "expected": 2444,
+      "actual": 2444,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 2444,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.6095817010658184e-07,
+      "worstMatch": {
+        "actualIndex": 1566,
+        "rawIndex": 1566,
+        "actualObjectTriangle": [
+          "Material_batch_Black_powder-coated_steel.002",
+          626
+        ],
+        "rawNodePrimitiveTriangle": [
+          1163,
+          0,
+          626
+        ],
+        "maxVertexErrorM": 3.6095817010658184e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "c8064fc93ff9a4f8d9547648d6c83774a8ac3ec7d571b3516dbbc2b6daad694c",
+      "orientation": {
+        "sameOrientation": 2444
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat3-c0n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.6847244824724617e-07,
+      "worstMatch": {
+        "actualIndex": 6268,
+        "rawIndex": 6268,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.012",
+          5460
+        ],
+        "rawNodePrimitiveTriangle": [
+          1170,
+          0,
+          5464
+        ],
+        "maxVertexErrorM": 2.6847244824724617e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "9fe174e7b6c5373ba64ae3abe3e1666f70e42b48052e1564def7c1b7553829a8",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat3-c0s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.67617657372621e-07,
+      "worstMatch": {
+        "actualIndex": 809,
+        "rawIndex": 809,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.013",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          1177,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 3.67617657372621e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "72a9dbc2ff44e2c6428dcadcd2244e4c4b5e80a0adc815da347a428aa4aa83ff",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat3-c1n",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.6334192874227655e-07,
+      "worstMatch": {
+        "actualIndex": 4,
+        "rawIndex": 4,
+        "actualObjectTriangle": [
+          "Material_batch_Black_bumper.014",
+          4
+        ],
+        "rawNodePrimitiveTriangle": [
+          1182,
+          0,
+          4
+        ],
+        "maxVertexErrorM": 2.6334192874227655e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "dfc949d315a0c0486cf5609a7e89e79492ef08747a288d6f0ab6348713225f38",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat3-c1s",
+      "expected": 6468,
+      "actual": 6468,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 6468,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.6505740540608075e-07,
+      "worstMatch": {
+        "actualIndex": 809,
+        "rawIndex": 809,
+        "actualObjectTriangle": [
+          "Material_batch_Dark_polypropylene_shell.015",
+          1
+        ],
+        "rawNodePrimitiveTriangle": [
+          1191,
+          0,
+          1
+        ],
+        "maxVertexErrorM": 3.6505740540608075e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "27defcc6106e3bf2df5bd68370f13f6808cb9d5e8141a9cb3d0170694570cfca",
+      "orientation": {
+        "sameOrientation": 6466,
+        "reversedKnownOppositeDuplicateRepresentative": 2
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-seat3-t",
+      "expected": 2444,
+      "actual": 2444,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 2444,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.2162719745210982e-07,
+      "worstMatch": {
+        "actualIndex": 829,
+        "rawIndex": 829,
+        "actualObjectTriangle": [
+          "Material_batch_Black_polypropylene_foot.003",
+          641
+        ],
+        "rawNodePrimitiveTriangle": [
+          1197,
+          0,
+          641
+        ],
+        "maxVertexErrorM": 2.2162719745210982e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "3cf54e3f975112176824fa157f195e34095df8b40fb18926585a4b179da1e033",
+      "orientation": {
+        "sameOrientation": 2444
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-sink",
+      "expected": 3376,
+      "actual": 3376,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 3376,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.798081351716068e-07,
+      "worstMatch": {
+        "actualIndex": 2486,
+        "rawIndex": 2486,
+        "actualObjectTriangle": [
+          "Material_batch_SUS304_legs_adjusters_and_drain_trim",
+          222
+        ],
+        "rawNodePrimitiveTriangle": [
+          1206,
+          0,
+          222
+        ],
+        "maxVertexErrorM": 4.798081351716068e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "0e057dee3da226ef2d5eadfc06e9f37a92938aac0a52290b69e6277528f64f38",
+      "orientation": {
+        "sameOrientation": 3376
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-morning-light-wash",
+      "expected": 1408,
+      "actual": 1408,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1408,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.3717478777313376e-07,
+      "worstMatch": {
+        "actualIndex": 1347,
+        "rawIndex": 1347,
+        "actualObjectTriangle": [
+          "Material_batch_White_dispenser_polymer_proxy",
+          155
+        ],
+        "rawNodePrimitiveTriangle": [
+          1214,
+          0,
+          155
+        ],
+        "maxVertexErrorM": 3.3717478777313376e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "a9f37fa406e1a19ec4ba9ca05928613e31a10872b8c51419eff81612a2a1f6f2",
+      "orientation": {
+        "sameOrientation": 1408
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "fixture|fixture-fictional-cafe-service-redesign-bl005-reference",
+      "expected": 1832,
+      "actual": 1832,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1832,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.390207264207688e-07,
+      "worstMatch": {
+        "actualIndex": 0,
+        "rawIndex": 0,
+        "actualObjectTriangle": [
+          "White_coated_wood",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          1218,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 1.390207264207688e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "04b11ad7616d194d0901ba52747666459d17a782e21107043cbe5a9ed012b4cf",
+      "orientation": {
+        "sameOrientation": 1832
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "glazing|None",
+      "expected": 360,
+      "actual": 360,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 360,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.343857733098029e-07,
+      "worstMatch": {
+        "actualIndex": 84,
+        "rawIndex": 84,
+        "actualObjectTriangle": [
+          "Facade_Assembly_glazing_facade-element_facade-elevation-0fe.006",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          355,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 4.343857733098029e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "23d71c800d304c2d38e13633aafcbd8a8667abe30c5c315d102493e1031bd906",
+      "orientation": {
+        "sameOrientation": 360
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "opening|opening-fictional-cafe-morning-light-entry",
+      "expected": 1212,
+      "actual": 1212,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 1212,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.423891557485017e-07,
+      "worstMatch": {
+        "actualIndex": 50,
+        "rawIndex": 50,
+        "actualObjectTriangle": [
+          "Opening_DoorSlidingLeaf_0",
+          14
+        ],
+        "rawNodePrimitiveTriangle": [
+          174,
+          0,
+          14
+        ],
+        "maxVertexErrorM": 4.423891557485017e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "fb11f13bcd0884adc8f0c529084a4decff7496fe479af288f9f5dd3596d46aa4",
+      "orientation": {
+        "sameOrientation": 1212
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "opening|opening-fictional-cafe-morning-light-left",
+      "expected": 60,
+      "actual": 60,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 60,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.0873734664023256e-07,
+      "worstMatch": {
+        "actualIndex": 50,
+        "rawIndex": 50,
+        "actualObjectTriangle": [
+          "Mesh_175",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          183,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.0873734664023256e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "530bc0838cb6a8d6d03e650a8a19d61943e7c58b5e3894e597736837f11de0d5",
+      "orientation": {
+        "sameOrientation": 60
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "opening|opening-fictional-cafe-morning-light-right",
+      "expected": 60,
+      "actual": 60,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 60,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 1.9610041335287708e-07,
+      "worstMatch": {
+        "actualIndex": 50,
+        "rawIndex": 50,
+        "actualObjectTriangle": [
+          "Mesh_180",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          191,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 1.9610041335287708e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "929912def667c8cac8129f6087e43aaf110d1aa55b33e886139f9555b82cf5bc",
+      "orientation": {
+        "sameOrientation": 60
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "plinth|None",
+      "expected": 96,
+      "actual": 96,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 96,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.079551987303813e-07,
+      "worstMatch": {
+        "actualIndex": 14,
+        "rawIndex": 14,
+        "actualObjectTriangle": [
+          "Facade_Assembly_plinth_facade-element_facade-elevation-0feg",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          235,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 4.079551987303813e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "0d519afc67b837464abbe0c5dc3ea2ea6e823450a563bbbe9e673f69bb045d31",
+      "orientation": {
+        "sameOrientation": 96
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "sign-band|None",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.1614364892233436e-07,
+      "worstMatch": {
+        "actualIndex": 0,
+        "rawIndex": 0,
+        "actualObjectTriangle": [
+          "Facade_SignBand_facade-elevation-0fegmea0gp4pj7",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          365,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 3.1614364892233436e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "0e9612814a9799f3f3c3116b0bfe19140f118db94051b37d0d9a5e670e536116",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "sign-reveal|None",
+      "expected": 12,
+      "actual": 12,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 12,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.1770180056466637e-07,
+      "worstMatch": {
+        "actualIndex": 2,
+        "rawIndex": 2,
+        "actualObjectTriangle": [
+          "Facade_SignReveal_facade-elevation-0fegmea0gp4pj7",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          366,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 3.1770180056466637e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "ee325c43e8efadd372dc7703742bfee2fb60d633d06f0474e2f06fea3d06d06a",
+      "orientation": {
+        "sameOrientation": 12
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "signage-glyph-return|None",
+      "expected": 16800,
+      "actual": 16800,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 16800,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 4.4500889316805975e-07,
+      "worstMatch": {
+        "actualIndex": 5477,
+        "rawIndex": 5477,
+        "actualObjectTriangle": [
+          "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_2_52",
+          1877
+        ],
+        "rawNodePrimitiveTriangle": [
+          372,
+          0,
+          1877
+        ],
+        "maxVertexErrorM": 4.4500889316805975e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "46438ff464d8451547670e460ea3c5b684cf5b4d6fc229b073872ffa33f8d8ba",
+      "orientation": {
+        "sameOrientation": 16800
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "signage-glyph|None",
+      "expected": 16800,
+      "actual": 16800,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 16800,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 3.9982409607842426e-07,
+      "worstMatch": {
+        "actualIndex": 4269,
+        "rawIndex": 4269,
+        "actualObjectTriangle": [
+          "Facade_SignGlyph_facade-signage-1bngwpt1cb4q70_glyph_2_52",
+          669
+        ],
+        "rawNodePrimitiveTriangle": [
+          373,
+          0,
+          669
+        ],
+        "maxVertexErrorM": 3.9982409607842426e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "db59da426a51f48d95a0db3d3aaf492c34870c8ed5ade27d4caf1743ad407dbb",
+      "orientation": {
+        "sameOrientation": 16800
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "unclassified|None",
+      "expected": 2028,
+      "actual": 2028,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 2028,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 9.740620094191016e-07,
+      "worstMatch": {
+        "actualIndex": 936,
+        "rawIndex": 936,
+        "actualObjectTriangle": [
+          "Shell_Baseboard_1_1_0",
+          0
+        ],
+        "rawNodePrimitiveTriangle": [
+          80,
+          0,
+          0
+        ],
+        "maxVertexErrorM": 9.740620094191016e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "6970ed4aa90d7fbe4a463129bb2012fbd0a85a7bde16998c0a5719bd0144eb59",
+      "orientation": {
+        "sameOrientation": 2028
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    },
+    {
+      "role": "wall|wall-fictional-cafe-service-redesign-kitchen-front",
+      "expected": 36,
+      "actual": 36,
+      "maxAllowedVertexDistanceM": 1e-06,
+      "matched": 36,
+      "unmatchedExpected": 0,
+      "unmatchedActual": 0,
+      "unmatchedExamplesExpected": [],
+      "unmatchedExamplesActual": [],
+      "actualWithMultipleCandidateFaces": 0,
+      "actualWithNoCandidateFace": 0,
+      "augmentingPathCount": 0,
+      "maxVertexEuclideanErrorM": 2.2391760346531146e-07,
+      "worstMatch": {
+        "actualIndex": 26,
+        "rawIndex": 26,
+        "actualObjectTriangle": [
+          "Mesh_834",
+          2
+        ],
+        "rawNodePrimitiveTriangle": [
+          853,
+          0,
+          2
+        ],
+        "maxVertexErrorM": 2.2391760346531146e-07,
+        "vertexPermutation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "assignmentSha256": "ba00b339dbd255a1f5b27bfebcafafd05a78f30c39aff18d0f8130658629ff4a",
+      "orientation": {
+        "sameOrientation": 36
+      },
+      "unexpectedReversedExamples": [],
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "raw exact64 reverse-winding duplicate faces removed under witnessed importer count; normal/radiance consequences not determined",
+    "all vertex correspondence per triangle only, not material/UV/normal or physical operation",
+    "previous strict quantized hash HOLD preserved, not relabeled"
+  ],
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
