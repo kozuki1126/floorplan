@@ -1,0 +1,55 @@
+{
+  "terminal": "HOLD",
+  "arm": "C",
+  "width": 1440,
+  "pins": {
+    "source": [
+      1201,
+      "5c5c02bceb0d123ca152cf3cf25c6234c3a95b7543db9bd4aeb719ea8e9966c0"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "7e278bde3184f95ba84e07f807bb211f7bfd3222c8f6f5eff7ada6d35638c6cb"
+    ],
+    "index": "d8fccbdc9cbc87dca0d8b171e353e2d3c2382754c5ad94207bce3bda5b18e617"
+  },
+  "inputs": {
+    "original": "56557e6d7ec132e4b7744a74bdb7d9809b0d6b497296b19385f3abde2b19d8e7",
+    "C": "c620934407d40e2fb8a1a50345a115cf5d7edff507323480f6f88d1027e8e275",
+    "NEG-overlap": "8a75cea59fdddf2ee6c92a4d392671812e6d9aa4b40209a75fe82c1630fcafdf",
+    "NEG-missing": "767afb4d013023ffae0f504c7dc554132ef5174a1f3c6efdcda34575368f3a18",
+    "NEG-unsupported": "ccb6cb16cef97025032e515b0ed076042a3928f728d954b6a8c2af499403266d"
+  },
+  "checks": [],
+  "screens": {
+    "HOLD-actual-screen": {
+      "sha256": "c1c806ab7e55294196dc3e5fb20510df57a446bed2d3afed4384cbf3905dabe1",
+      "bytes": 293655
+    }
+  },
+  "downloads": {},
+  "errors": [],
+  "lifecycleReceiptSHA": "bbf0fabb857046781c47aac42ef0dcfeab47f5e1a991628b45cf15eb55e28951",
+  "engine": {
+    "version": "158.0.8127.0",
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ]
+  },
+  "coherentE": {
+    "fixtureCount": 40,
+    "nearAssets": 14,
+    "ceilingCount": 1,
+    "OFFlights": 9,
+    "scope": "E exact source; fresh combined L2 baseline lifecycle prerequisite, no E edit claim"
+  },
+  "failure": "Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/MUGI-combined-floor-gate/E-F1-combined.py\", line 142, in main\n    pg.locator('button[data-group-value=\"plan\"]').click();btn('図面全体を表示').click();screen('01-import')\n                                                                                        ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/MUGI-combined-floor-gate/E-F1-combined.py\", line 96, in screen\n    path=a.out/(n+'.png');pg.screenshot(path=str(path),timeout=30000);r['screens'][n]={'sha256':sha(path),'bytes':path.stat().st_size};persist()\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 10872, in screenshot\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py\", line 828, in screenshot\n    encoded_binary = await self._channel.send(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n\n"
+}

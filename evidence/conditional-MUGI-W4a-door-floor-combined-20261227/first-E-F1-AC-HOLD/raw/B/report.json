@@ -1,0 +1,228 @@
+{
+  "terminal": "PASS_PUBLIC_DOWNLOADS_RAW_COMPARE_PENDING",
+  "arm": "B",
+  "width": 1440,
+  "pins": {
+    "source": [
+      1201,
+      "5c5c02bceb0d123ca152cf3cf25c6234c3a95b7543db9bd4aeb719ea8e9966c0"
+    ],
+    "data": [
+      318,
+      "7f054abdbcabb0e3f5ac7cb02081b0e17832f07088fea8a8676c894384c2b168"
+    ],
+    "dist": [
+      7,
+      "7e278bde3184f95ba84e07f807bb211f7bfd3222c8f6f5eff7ada6d35638c6cb"
+    ],
+    "index": "d8fccbdc9cbc87dca0d8b171e353e2d3c2382754c5ad94207bce3bda5b18e617"
+  },
+  "inputs": {
+    "original": "56557e6d7ec132e4b7744a74bdb7d9809b0d6b497296b19385f3abde2b19d8e7",
+    "C": "c620934407d40e2fb8a1a50345a115cf5d7edff507323480f6f88d1027e8e275",
+    "NEG-overlap": "8a75cea59fdddf2ee6c92a4d392671812e6d9aa4b40209a75fe82c1630fcafdf",
+    "NEG-missing": "767afb4d013023ffae0f504c7dc554132ef5174a1f3c6efdcda34575368f3a18",
+    "NEG-unsupported": "ccb6cb16cef97025032e515b0ed076042a3928f728d954b6a8c2af499403266d"
+  },
+  "checks": [
+    {
+      "name": "exact normalized import",
+      "pass": true
+    },
+    {
+      "name": "ordinary.glb GLB2",
+      "pass": true
+    },
+    {
+      "name": "ordinary ordinary suffix",
+      "pass": true
+    },
+    {
+      "name": "cg-include.glb GLB2",
+      "pass": true
+    },
+    {
+      "name": "cg-include suffix",
+      "pass": true
+    },
+    {
+      "name": "cg-omit.glb GLB2",
+      "pass": true
+    },
+    {
+      "name": "cg-omit suffix",
+      "pass": true
+    },
+    {
+      "name": "ordinary-after.glb GLB2",
+      "pass": true
+    },
+    {
+      "name": "ordinary-after ordinary suffix",
+      "pass": true
+    },
+    {
+      "name": "ordinary raw stable after CG",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary json",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary svg",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary dxf",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary zones.csv",
+      "pass": true
+    },
+    {
+      "name": "same session ordinary specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "source/data/build unchanged",
+      "pass": true
+    },
+    {
+      "name": "input hashes unchanged",
+      "pass": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "screens": {
+    "01-import": {
+      "sha256": "521ff3acf4fcfb1a3b4f670762eaf5e56ff0d70c0da9ebc005a0c5e7576639c6",
+      "bytes": 295382
+    },
+    "cg-include-control": {
+      "sha256": "5393bc68d827f198b81343e343108e2ada64a38079d394298f3d3849b4095ba9",
+      "bytes": 292167
+    },
+    "cg-omit-control": {
+      "sha256": "926559d8b857661369b47f8d95204dae6282ec74455a7737be31d486a77917f5",
+      "bytes": 289879
+    },
+    "final": {
+      "sha256": "2cd93fd866138b6d8b0c1bdc3f00f0ed7357c0d3db262e9e84fd18ad59586f4d",
+      "bytes": 290478
+    }
+  },
+  "downloads": {
+    "baseline.json": {
+      "sha256": "be91ffd6192d4b83e041db03e19695dab963005b0f04e47198fd5d896b1d9793",
+      "bytes": 67651,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "before.json": {
+      "sha256": "be91ffd6192d4b83e041db03e19695dab963005b0f04e47198fd5d896b1d9793",
+      "bytes": 67651,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "before.svg": {
+      "sha256": "8e09d901a22ab1e7812cea17de4cf969dcabc8bc5ff7e839ccc148827e212f9f",
+      "bytes": 90491,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.svg"
+    },
+    "before.dxf": {
+      "sha256": "c698b493a40869d61b181971c7d24c10fbd48624d9dafc703a8f065dfa4e82e4",
+      "bytes": 75666,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.dxf"
+    },
+    "before.fixtures.csv": {
+      "sha256": "99b2ccdd88e5693b900c350e3c71d02a4ff3378b4a5313ec020cae8c28bbf552",
+      "bytes": 16888,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixtures.csv"
+    },
+    "before.zones.csv": {
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_zones.csv"
+    },
+    "before.specifications.csv": {
+      "sha256": "648788b1f613274e87911ab5172b75f8e27d9676be3172e09712728f598054f6",
+      "bytes": 27682,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixture-specification-audit.csv"
+    },
+    "ordinary.glb": {
+      "sha256": "ecf4660910dd8819944d9b94ee08589304758d0c783dd23715d7ed2c3872a562",
+      "bytes": 11190328,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+    },
+    "cg-include.glb": {
+      "sha256": "6782ae7ed6a2d078a909d5c4643b121db113d3b051bd04253dc61006e9e5a663",
+      "bytes": 11178824,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_CG_include-registered.glb"
+    },
+    "cg-omit.glb": {
+      "sha256": "046e5caf55671306f44236a3713d7ab15445b300904c1341a296af3c8ed0f8fc",
+      "bytes": 11175064,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_CG_omit-cutaway.glb"
+    },
+    "ordinary-after.glb": {
+      "sha256": "ecf4660910dd8819944d9b94ee08589304758d0c783dd23715d7ed2c3872a562",
+      "bytes": 11190328,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.glb"
+    },
+    "after.json": {
+      "sha256": "be91ffd6192d4b83e041db03e19695dab963005b0f04e47198fd5d896b1d9793",
+      "bytes": 67651,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26.json"
+    },
+    "after.svg": {
+      "sha256": "8e09d901a22ab1e7812cea17de4cf969dcabc8bc5ff7e839ccc148827e212f9f",
+      "bytes": 90491,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.svg"
+    },
+    "after.dxf": {
+      "sha256": "c698b493a40869d61b181971c7d24c10fbd48624d9dafc703a8f065dfa4e82e4",
+      "bytes": 75666,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階.dxf"
+    },
+    "after.fixtures.csv": {
+      "sha256": "99b2ccdd88e5693b900c350e3c71d02a4ff3378b4a5313ec020cae8c28bbf552",
+      "bytes": 16888,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixtures.csv"
+    },
+    "after.zones.csv": {
+      "sha256": "b06024f04e754acbad003625512e503b313c3f550748694da1743417b86b3ba0",
+      "bytes": 1186,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_zones.csv"
+    },
+    "after.specifications.csv": {
+      "sha256": "648788b1f613274e87911ab5172b75f8e27d9676be3172e09712728f598054f6",
+      "bytes": 27682,
+      "suggested": "架空店舗｜朝灯珈琲_Morning_Light_2026-12-26_1階_fixture-specification-audit.csv"
+    }
+  },
+  "errors": [],
+  "lifecycleReceiptSHA": "bbf0fabb857046781c47aac42ef0dcfeab47f5e1a991628b45cf15eb55e28951",
+  "engine": {
+    "version": "158.0.8127.0",
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ]
+  },
+  "coherentE": {
+    "fixtureCount": 40,
+    "nearAssets": 14,
+    "ceilingCount": 1,
+    "OFFlights": 9,
+    "scope": "E exact source; fresh combined L2 baseline lifecycle prerequisite, no E edit claim"
+  }
+}
