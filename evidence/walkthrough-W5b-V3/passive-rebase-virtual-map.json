@@ -1,0 +1,99 @@
+{
+  "scope": "W5b conditional virtual rebase design only; frozen V3 unchanged; no source stage/build/browser",
+  "baseCount": 1189,
+  "baseSHA": "6f2ef1edd080a0a4385aeff54539e2bc668b3094592c4c0e504666fdc330a6d2",
+  "candidateCount": 1195,
+  "candidateSHA": "ec4d5fa2a9db52244a6b1faa088a9d647b6592c92cf006514ad508e573d1868c",
+  "passiveChanges": [
+    "src/components/ExportPanel.test.ts",
+    "src/components/ExportPanel.tsx",
+    "src/components/ThreePreview.test.ts",
+    "src/components/ThreePreview.tsx",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/cgGlbExportContract.ts",
+    "src/lib/cgPassiveCeiling.ts",
+    "src/types.ts"
+  ],
+  "overlap": [
+    "src/components/ExportPanel.tsx"
+  ],
+  "rows": [
+    {
+      "path": "src/App.tsx",
+      "baseSHA": "02c6820064cc95d096de1a2e8ae515f441f6fbe27e15403604a9ca3e6cad6bf6",
+      "v3SHA": "5107f69fc388fb7bed1042ddae800e7239c55624d58ea48de1798d1328f7143e",
+      "mergedSHA": "5107f69fc388fb7bed1042ddae800e7239c55624d58ea48de1798d1328f7143e",
+      "virtualBytes": 257019
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "baseSHA": "91f1f064504b3de6eae6f7dc1269ce79b9814b9f579f72189ed2b422a57e674f",
+      "v3SHA": "a7aeb00c01a3342d79a1a7fb85fb9a5be9a2433fd67bb82dc545139cc2799c5a",
+      "mergedSHA": "c1e2d09290ff8d08f03f449faf4caf0024d116d6f7f6a5d0141c14be230731ff",
+      "virtualBytes": 35546
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.test.tsx",
+      "baseSHA": null,
+      "v3SHA": "4dfb51e1089710b7d56c4b561f4cb3c4129d270b72c91539f8c97ad1af867e31",
+      "mergedSHA": "4dfb51e1089710b7d56c4b561f4cb3c4129d270b72c91539f8c97ad1af867e31",
+      "virtualBytes": 2636
+    },
+    {
+      "path": "src/components/WalkthroughProductionPackageExportControl.tsx",
+      "baseSHA": null,
+      "v3SHA": "2b7cdee6ef027ea7b493471411e6a71ba49a92734fb31e117588ac51ea512428",
+      "mergedSHA": "2b7cdee6ef027ea7b493471411e6a71ba49a92734fb31e117588ac51ea512428",
+      "virtualBytes": 2916
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.test.ts",
+      "baseSHA": null,
+      "v3SHA": "34b4382346e9a93350c4e50c0a5d9e47b046ae5c9e5b2c9406e26d685fb20b7f",
+      "mergedSHA": "5e536b5f8d86c3834ac0c0f797138fd5238d0ca62efc8dcf6779b5d1c629f0d1",
+      "virtualBytes": 6930
+    },
+    {
+      "path": "src/lib/useWalkthroughProductionPackageAppSession.ts",
+      "baseSHA": null,
+      "v3SHA": "5b65c83ac27426ec637412c4aef32d9797874a063a34bb05804e7dd8cfeafad5",
+      "mergedSHA": "21cbc2e7491c3bc8f679ba549f6892ded4fd39de5a6ec01e02d85e0075a1d6ab",
+      "virtualBytes": 6600
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "baseSHA": "e9ef313c461e304b557d9b509db4552455ff21d70ad43dba90403a7ceae7d612",
+      "v3SHA": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "mergedSHA": "7bcd4452c09e11db5ed97e1aeced7509971ea53beee4746bf86fb621c9c8da61",
+      "virtualBytes": 3896
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "baseSHA": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+      "v3SHA": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "mergedSHA": "928a76d959a97aeb020c537013422680cdcb21dd872e8bb1f4d329045fb703ee",
+      "virtualBytes": 8838
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.test.ts",
+      "baseSHA": null,
+      "v3SHA": "4e497bd96519f9d335ba72b313998d8fe87f8014eca66ea6bc7f7b0e57e3258e",
+      "mergedSHA": "f84b8cf98796fc661638974fb4c799bd647106de521f1609ef2ab62bda2e1b24",
+      "virtualBytes": 19037
+    },
+    {
+      "path": "src/lib/walkthroughProductionPackageV1.ts",
+      "baseSHA": null,
+      "v3SHA": "b18b5a9accc45afeb5d34507db912b5f8477d4e79d24fc9688f7baa6037fbd08",
+      "mergedSHA": "24ab3ab2ea08072d7c0cc62bb94569db112de4e0d875ceb38df2a4061e7d1a5f",
+      "virtualBytes": 17576
+    }
+  ],
+  "gates": [
+    "W5 frozen V3 must independently pass UTC multi-zone targeted/tsc/Vite and strict public positive/negative first.",
+    "Passive base source exact 1189 SHA 6f2ef1ed…; confirm adopted current commit/source/data before stage.",
+    "Merge ExportPanel only 4 W5 additions (imports/prop/destructure/row), preserving passive button, busy and filename suffix; all other passive paths byte-exact.",
+    "Two original package policies only. Existing UI two choices unchanged. RunInput passes ceilingSurfacePolicy through guard (reject non-undefined before lock/preparation/producer); pure direct input likewise reject; legacy parsed CG rejects any own passiveCeiling metadata key instead of silently stripping evidence. Preserve existing lease, raw date assertions, native outputs.",
+    "Same 10 prior W5 targets + inherited passive ExportPanel.test.ts, ThreePreview.test.ts, cgGlbExportContract.test.ts; fresh UTC/Tokyo/LA date pure gate. After exact stage, tsc/Vite and all strict current public scopes. Additional baseline registered standard white fixture to test existing passive CG button/suffix/metadata raw identical with W5 candidate, legacy W5 package include/omit only and no passive metadata. No new 3D render claim."
+  ]
+}
