@@ -1,0 +1,95 @@
+{
+  "terminal": "PREREG_SHAPE1_HDCROP_NO_RENDER",
+  "virtualResolution": [
+    1280,
+    720
+  ],
+  "cropTopDown": [
+    760,
+    420,
+    928,
+    510
+  ],
+  "nativeSize": [
+    168,
+    90
+  ],
+  "samples": 256,
+  "lens": 35,
+  "seed": 17,
+  "noDenoise": true,
+  "AgXUnchanged": true,
+  "oldShapeCandidateSHA": "f5cc3757dfd8d163291cd7f8d60eb51776b4318b2eb68969e17fee791deedd9b",
+  "oldGeometrySHA": "56a237ba1bf153c754cf88be6eb674399e0665b5deeaa180cfd82fb0b1f541b2",
+  "target": "CG_ONLY_BAKERY_PROP_2_1_1_4",
+  "rollControl": "CG_ONLY_BAKERY_PROP_2_1_2_4",
+  "nativeRectControls": {
+    "topWall": [
+      8,
+      2,
+      160,
+      10
+    ],
+    "lowerShelf": [
+      20,
+      78,
+      150,
+      88
+    ]
+  },
+  "thresholds": {
+    "priorAngularCountConsistencyMin": 0.85,
+    "priorAngularCountConsistencyMax": 1.15,
+    "newTargetRatioMin": 0.9,
+    "newTargetRatioMax": 1.2,
+    "bboxShiftMaxPx": 4,
+    "grooveTotalMin": 160,
+    "grooveEachMin": 40,
+    "rollRetainedFractionMin": 0.9,
+    "rollControlMin": 100,
+    "nativeControlMin": 40,
+    "coreMin": 400,
+    "targetMeanAbsMaxDN": 3,
+    "targetChangedMinFraction": 0.2,
+    "targetCoherentMedianMinDN": 2,
+    "clipMax": 0.01,
+    "controlMeanAbsMaxDN": 1,
+    "controlP95AbsMaxDN": 3,
+    "grooveChangedFractionMin": 0.2,
+    "grooveDeltaMedianMinDN": 2,
+    "grooveLocalContrastMedianMinDN": 8,
+    "grooveLocalContrast6DNMinFraction": 0.5,
+    "grooveMatchedSampleMin": 40,
+    "grooveContrastCentroidShiftMaxPx": 3,
+    "grooveCollarRadiusPx": 6
+  },
+  "oldAngularProjectionCounts": {
+    "A0Target": 722,
+    "BTarget": 751,
+    "BGrooves": [
+      40,
+      41
+    ]
+  },
+  "newTargetOnlyProjectionUpperBound": {
+    "terminal": "TARGET_ONLY_PROJECTION_UPPER_BOUND_NOT_ACTUAL_OCCLUSION",
+    "total": 4253,
+    "grooveGroup1": 153,
+    "grooveGroup2": 152,
+    "cameraLensMm": 35,
+    "resolution": [
+      1280,
+      720
+    ],
+    "crop": [
+      760,
+      420,
+      928,
+      510
+    ],
+    "otherPropsAndSourceIgnored": true
+  },
+  "a0a1Rule": "new crop raw decoded RGB0; different sampling/resolution so no historic RGB0 claim",
+  "grooveContrastRule": "per source groove pixel, median same-material non-groove target collar within radius6px; local contrast magnitude, median>=8DN and >=50% >=6DN; contrast-weighted centroid within3px source matched groove centroid. Both groove groups independently; no image-selected ROI. Source geometry before render. Explicit source delta corroboration B vs A0.",
+  "wholeVisualClaim": "independent close crop only, no full frame/video/AAA or photo realism claim"
+}
