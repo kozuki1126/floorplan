@@ -1,0 +1,79 @@
+{
+  "profile": "cafe-authored-ceiling-reference-v1",
+  "outcome": "STATIC_SOURCE_VARIANT_ONLY_NOT_RUNTIME_OR_VALIDATOR_PASS",
+  "parentAdoptedSource": "4c73086 (parent reported)",
+  "source": "/workspace/scratch/ccdb7c42ce26/fictional-cafe-ramen-1842/native-output/cafe.floorplan.json",
+  "A0": {
+    "file": "cafe-A0-original.floorplan.json",
+    "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "bytes": 44379
+  },
+  "B": {
+    "file": "cafe-B-ceiling-reference.floorplan.json",
+    "sha256": "6ecfe2f4bc02e9c2ccdaa4c9dc61aa6be6993cf356b8298d6a0e5c1d5685a602",
+    "bytes": 44630
+  },
+  "restore": {
+    "reverseExactBytePatches": [
+      {
+        "path": "viewSettings.layers.ceilings",
+        "from": "\"ceilings\":true",
+        "to": "\"ceilings\":false"
+      },
+      {
+        "path": "ceilings",
+        "from": "\"ceilings\":[{\"id\":\"ceiling-fictional-cafe-morning-light-reference-v1\",\"name\":\"主天井（架空意匠参考・FL2740）\",\"levelId\":\"level_ground\",\"x\":0,\"y\":0,\"width\":9,\"depth\":11.5,\"elevation\":2.74,\"thickness\":0.06,\"materialId\":\"mat_ceiling_white\",\"locked\":false}]",
+        "to": "\"ceilings\":[]"
+      }
+    ],
+    "restoredSha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "byteExactOriginal": true
+  },
+  "semanticChangedPaths": [
+    "ceilings[0]",
+    "viewSettings.layers.ceilings"
+  ],
+  "allOtherFieldsAndRawBytesPreserved": true,
+  "ceiling": {
+    "id": "ceiling-fictional-cafe-morning-light-reference-v1",
+    "name": "主天井（架空意匠参考・FL2740）",
+    "levelId": "level_ground",
+    "x": 0,
+    "y": 0,
+    "width": 9,
+    "depth": 11.5,
+    "elevation": 2.74,
+    "thickness": 0.06,
+    "materialId": "mat_ceiling_white",
+    "locked": false
+  },
+  "staticCalculations": {
+    "projectCeilingHeightMmUnchanged": 2800,
+    "levelHeightMmUnchanged": 2800,
+    "ceilingUndersideMm": 2740,
+    "ceilingTopMm": 2800,
+    "thicknessMm": 60,
+    "differenceFromProjectReferenceMm": -60,
+    "maxFixtureTopMm": 1910,
+    "clearGeometricHeightMm": 830,
+    "areaSqm": 103.5,
+    "existingEstimateRateYenPerSqm": 6200,
+    "estimatedCeilingCostDeltaYen": 641700,
+    "notQuoteOrConstructionCost": true,
+    "expectedGLBWorldBBoxMeters": [
+      [
+        -4.5,
+        2.74,
+        -5.75
+      ],
+      [
+        4.5,
+        2.8,
+        5.75
+      ]
+    ],
+    "expectedBoxTriangles": 12,
+    "sourceLevelAndProjectHeightNotChanged": true
+  },
+  "caveat": "Synthetic authored ceiling finish reference, not exterior roof/structure/fire/MEP/installation/safety certification. Runtime validator, actual public export/render and geometry comparator not run. Existing A0 remains unchanged; prior entry/fixture source evidence separate. Project revision retained for byte-exact experiment; independent file/source SHA only; public import may normalize documented metadata."
+}

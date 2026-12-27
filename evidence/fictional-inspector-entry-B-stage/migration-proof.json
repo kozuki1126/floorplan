@@ -1,0 +1,28 @@
+{
+  "schema": "selected-placement-W1-test-expectation-migration-v2",
+  "base": {
+    "commit": "4c73086d36602ebc6e5a1f222e114c721c979557",
+    "tree": "4af8b0a62580ccae204c236f80a961f0d36bb9ae",
+    "sourceCount": 1163,
+    "sourceDigest": "5795a0fac6f561df35ca9471221105f2604c132ab367f761c428ffd6c1d83efc"
+  },
+  "oldOrderTest": {
+    "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "sha256": "010c14a9efa9ab1832f332e04fe15198c5785f8aace2b24a721dfd75c5a9d377",
+    "git": "8d0c2477b3a9998ee68fb1ac5543a5f637646d17"
+  },
+  "newOrderTest": {
+    "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+    "git": "9566ee9871b3368ea3df7f5c643d86429f94d494",
+    "patchGit": "c67444937e250e24c700190d874e4bd347b9e5ef"
+  },
+  "unchangedUIOriginal3Patch": "c8a8737cd5e501c52af87467a329e97d6013f9d3",
+  "candidate": {
+    "sourceCount": 1164,
+    "sourceDigest": "36d7412332667a664976cd232bb24aa1c4b0ab13fe9eb96683e5d5fa98f726ed"
+  },
+  "actualRunnerGit": "073d00269fb46c96ba319339dcfd17ca8bacea73",
+  "reason": "Existing task-first test asserted envelope before basic and name before numeric. User's explicit task-first professional UI revision supersedes only those order assumptions. Preserve all lock/viewing/one control/advanced price and duplicate guards; add early visible safety requirement and retain original envelope after basic. Old expected source archived exactly; no result reclassifications.",
+  "status": "SOURCE_ONLY_STATIC_NO_TARGET_OR_BROWSER_YET"
+}

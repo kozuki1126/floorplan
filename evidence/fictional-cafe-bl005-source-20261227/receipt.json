@@ -1,0 +1,163 @@
+{
+  "status": "STATIC_EDITED_PRIVATE_CANDIDATE_ONLY_NO_ACTUAL_ADOPTION",
+  "A0": {
+    "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "gitBlob": "08720fcc24e9f986c2f97dfe085a07c21daee7e1",
+    "bytes": 44379
+  },
+  "B": {
+    "sha256": "c6ef90cf85b994a4c08f30a7a3c5ad74e7810e5844990be34cafe84b8c2686c4",
+    "gitBlob": "7c28883ed0efb7bf5d075130527ec2514a890f88",
+    "bytes": 45822
+  },
+  "sameAfterRemove3AppendedRecords": true,
+  "unchangedKeys": [
+    "app",
+    "version",
+    "project",
+    "levels",
+    "verticalConnections",
+    "zones",
+    "walls",
+    "openings",
+    "ceilings",
+    "obstacles",
+    "materials",
+    "underlays",
+    "viewSettings",
+    "updatedAt"
+  ],
+  "counts": {
+    "fixtures": [
+      30,
+      31
+    ],
+    "fixtureTypes": [
+      30,
+      31
+    ],
+    "assets": [
+      12,
+      13
+    ],
+    "gaps": [
+      4,
+      4
+    ]
+  },
+  "appended": {
+    "fixture": {
+      "id": "fixture-fictional-cafe-morning-light-bl005-reference",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "kind": "counter",
+      "levelId": "level_ground",
+      "assetPresetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "sourceUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+      "shapeKey": "checkout-smalltop-open-reference",
+      "placementMode": "floor",
+      "x": 2.4,
+      "y": 3.45,
+      "width": 1.2,
+      "depth": 0.6,
+      "height": 1.1,
+      "rotation": 180,
+      "color": "#e6e4df",
+      "fixtureTypeId": "type-fixture-fictional-cafe-morning-light-bl005-reference",
+      "phase": "new",
+      "locked": false
+    },
+    "fixtureType": {
+      "id": "type-fixture-fictional-cafe-morning-light-bl005-reference",
+      "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+      "manufacturer": "ストア・エキスプレス",
+      "model": "61-830-18-1",
+      "width": 1.2,
+      "depth": 0.6,
+      "height": 1.1,
+      "assetModelId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "frontClearance": 0.9,
+      "sideClearance": 0.1,
+      "utilities": []
+    },
+    "asset": {
+      "id": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "name": "61-830-18-1（組込・白小天板付H1100静止参考）",
+      "mimeType": "model/gltf-binary",
+      "storageKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "byteLength": 85952,
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  },
+  "sourcePins": {
+    "near": {
+      "path": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb",
+      "sha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+      "gitBlob": "7a674822b62604f9b1cd25b5ed98df4ae88cd031",
+      "bytes": 85952
+    },
+    "far": {
+      "path": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb",
+      "sha256": "0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a",
+      "gitBlob": "8bde9c8111fc83893563be8d1358e833dcadfed6",
+      "bytes": 24744
+    },
+    "src/data/fixtureAssets.ts": {
+      "sha256": "8c6ce3e62fe12ce231ef5bb84ad553532c541b854649c65977f4b78ab294fca7",
+      "gitBlob": "e322ff143d343dd77fac7737715850f27d5f2914"
+    },
+    "src/lib/builtinAssets.ts": {
+      "sha256": "b8f016483de1dcca3e69401d8385e369c47b3af4f835c405c81009d5298e6398",
+      "gitBlob": "13a5c1d98969aaf4ce61f9a6494fc7696ec16f6c"
+    },
+    "src/lib/verifiedImportRegistry.ts": {
+      "sha256": "1612f579ee59bdd33879a7fa1958751eddec9a67b707e27e726237c39aef6b9a",
+      "gitBlob": "4bc90079a9b07441836e0d61842dbf3cd65e1f88"
+    }
+  },
+  "staticAABB": {
+    "fixture": {
+      "rectMm": [
+        2400,
+        3450,
+        1200,
+        600
+      ],
+      "fixtureHits": [],
+      "routeHits": [],
+      "gapHits": [
+        [
+          "counter",
+          720000
+        ]
+      ]
+    },
+    "staff-reference": {
+      "rectMm": [
+        2400,
+        2250,
+        1200,
+        1200
+      ],
+      "fixtureHits": [],
+      "routeHits": [],
+      "gapHits": [
+        [
+          "counter",
+          60000
+        ]
+      ]
+    }
+  },
+  "originalCounterReservationOverlapMm2": 720000,
+  "reservationResidualMm2": 1620000,
+  "expectedPlanningStatus": "edited-layout",
+  "rotationStatus": "candidate180 actual orientation check required",
+  "limitations": [
+    "Original reservation conflict is preserved; native business sample builder would report occupancy, not admitted as new original layout.",
+    "POS unplaced; both BL005 tops are explicitly non-support planes.",
+    "Generated partition/door/staff reach and actual orientation/GLB not tested.",
+    "No native validate/parse/build/render, no closure of gap or safety/operation."
+  ]
+}
