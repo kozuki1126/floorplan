@@ -1,0 +1,83 @@
+{
+  "terminal": "SOURCE_ONLY_NOT_TESTED",
+  "scope": "explicit source-certified mip base sharing private stage only",
+  "base": {
+    "srcFiles": 1258,
+    "digest": "2cb0c3f224ec3fea4d09ed267fbf2b91c47201e0379f663dfdb80b4b60e74681"
+  },
+  "candidate": {
+    "root": "/tmp/offline-cg-source-package-hibiki-public-mip-1258",
+    "srcFiles": 1258,
+    "digest": "2bdcd1be939dbebf36c39ef8a4b680962b3a1eb3e38ca965e5a79be78e419eb5",
+    "changed": {
+      "src/lib/exportOpaqueImageStagingAdapter.ts": {
+        "size": 15756,
+        "sha256": "eece9664d54f262680ec1aad5b97fefc9483e081e4adfd80a5f6670037121587",
+        "git": "ccc3d13ba7315b2f8f881f7a7e15e32523734597"
+      }
+    }
+  },
+  "optIn": {
+    "scripts/offline-cg/opaquePublicMip.synthetic.worker.ts": {
+      "size": 23386,
+      "sha256": "ca7a8d75b990a04a615d060183fdaa38e316337e3153199834e99e70c7426c13",
+      "git": "11d427e8075b7b8a2d6445236a31c875c9b1590c"
+    },
+    "scripts/offline-cg/vitest.opaque-public-mip.config.ts": {
+      "size": 268,
+      "sha256": "83cccde421a3148a2149f1c08bf5da8b5fccc134e68f66ad961083b36cb58165",
+      "git": "144465cb94888d7b47cd793cc0c30dec86dead3d"
+    }
+  },
+  "actualHoldArchive": {
+    "manifest": "95ce58fa8900444a37b0418e8074b70bd1efddc6",
+    "archive": "9fa317eafe4ac7145f7b21820c3e89ac689897dc"
+  },
+  "sourceRules": [
+    "explicit opt-in only; old no-mip eligibility remains default",
+    "known source producer metadata + external owned-source callback, no generic mip acceptance",
+    "exact shape/role/flags/opaque base and fresh deterministic full chain recomputation; original mip arrays/levels/bytes/versions untouched; source snapshot wrappers private",
+    "source read accounting includes 2x all mip bytes within previous 128MiB; same prior native caps",
+    "one-MR, normal, different mip-generation flags and unknown metadata not admitted"
+  ],
+  "syntheticPrereg": {
+    "arms": [
+      "A0 legacy",
+      "B explicit adapter",
+      "A1 legacy"
+    ],
+    "expectedLogicalTextures": 10,
+    "expectedEncodes": {
+      "A0": 10,
+      "B": 7,
+      "A1": 10
+    },
+    "valid": [
+      "data-valid-0",
+      "data-valid-1",
+      "canvas-valid-0",
+      "canvas-valid-1",
+      "packed-valid-0",
+      "packed-valid-1"
+    ],
+    "negative": [
+      "higher-mip-corrupt",
+      "flags-conflict",
+      "metadata-conflict",
+      "truncated-chain"
+    ],
+    "sourceCertifiedMipReads": 6,
+    "rejectedMipReads": 4,
+    "directReplacements": 8,
+    "legacyWholeRawExact": true,
+    "logicExact": true,
+    "sourceBeforeAfterExact": true
+  },
+  "commands": [
+    "./node_modules/.bin/tsc --noEmit -p tsconfig.app.json",
+    "FP_OPAQUE_STAGING_WITNESS_OUT=/tmp/hibiki-public-mip-1258-synthetic ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.opaque-public-mip.config.ts --maxWorkers=1"
+  ],
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}
