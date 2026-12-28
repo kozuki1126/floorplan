@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "terminal": "DORMANT_FLOORPOINT_QUARTERTURN_SOURCE_ONLY_VIRTUAL_EXACT",
+  "base": {
+    "path": "/tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2",
+    "inventoryCount": 1301,
+    "inventorySha": "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c",
+    "status": "qualified private 1301 V2; not inferred adopted. Rebase separately if later root source changes."
+  },
+  "candidate": {
+    "inventoryCount": 1301,
+    "inventorySha": "51c5d28ef52acc4348cbade232ab3eaa2daa9011673c8f272c5693a31314ba51",
+    "rows": {
+      "src/lib/floorPointPlacementIntentV1.ts": {
+        "beforeSha": "bf640184f2db11a7d3c92a2ea8af1ad6123453b8a9872f70ce170bea2a7c62df",
+        "afterSha": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "beforeBytes": 12337,
+        "afterBytes": 13589,
+        "crlf": false,
+        "edits": 7
+      },
+      "src/AppFloorPointPilot.tsx": {
+        "beforeSha": "12a22518dea35ec44b0d7940ca8decdd2e1be2d0887b91441747b0082585dfae",
+        "afterSha": "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e",
+        "beforeBytes": 275399,
+        "afterBytes": 276055,
+        "crlf": true,
+        "edits": 7
+      },
+      "src/components/FloorPointPlacementPilotControls.tsx": {
+        "beforeSha": "ddc194497582b3734f6be1c3330bb2386aeafe72e2de462aaee03242a8475a62",
+        "afterSha": "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+        "beforeBytes": 5253,
+        "afterBytes": 6138,
+        "crlf": false,
+        "edits": 10
+      },
+      "src/components/Editor2DFloorPointPilot.tsx": {
+        "beforeSha": "64f0fe5a3256456fc1107263a3ff32dd9597eac3210a93143fbc6e8d101df013",
+        "afterSha": "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0",
+        "beforeBytes": 321989,
+        "afterBytes": 322097,
+        "crlf": true,
+        "edits": 2
+      },
+      "src/lib/floorPointPlacementIntentV1.test.ts": {
+        "beforeSha": "1fdcb2974b7264ef36dc793cfdef87191e766ba40cfc87f218013540a645d402",
+        "afterSha": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+        "beforeBytes": 8546,
+        "afterBytes": 11702,
+        "crlf": false,
+        "edits": 2
+      },
+      "src/AppFloorPointPilot.test.tsx": {
+        "beforeSha": "9f07b447b72077430e43bf7d6d07c118632f0717a4da1b10b3ba52fcc4d50715",
+        "afterSha": "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+        "beforeBytes": 4545,
+        "afterBytes": 7042,
+        "crlf": false,
+        "edits": 5
+      }
+    }
+  },
+  "stageScript": {
+    "path": "stage-floorpoint-quarterturn-1301.py",
+    "git": "5a24444f6ef4d8f5eea20d26158117d226eac23e",
+    "sha256": "5ef298d89b22b2aa50a8a8a6d4cebc1b8e9475c6d4a26ea61399da3cb9af48e6",
+    "size": 19699,
+    "virtualActualPass": true,
+    "rootStageOnly": "/tmp/floorpoint-quarterturn-1301-private",
+    "apply": "python /tmp/stage-floorpoint-quarterturn-1301.py /tmp/floorpoint-quarterturn-1301-private --write",
+    "check": "python /tmp/stage-floorpoint-quarterturn-1301.py /tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2"
+  },
+  "existingPilot": {
+    "reasonNoDuplicate": "Existing dormant three-preset FloorPoint pilot already offers plan click/tap+ghost, grid/0.1mm numeric, explicit confirm, cancel, history, source CAS/asset association, locked-level and geometry blockers. Default VITE flag off; prior 1271 runtime default exact / enabled build and private CAD evidence, browser actual HOLD, not native public certification.",
+    "gap": "Rotation is fixed zero in existing preview and ghost; orientation determined only after commit. User must often commit and then rotate, may introduce avoidable conflicts or extra history. Increment supports deliberate quarter turns before commit, no arbitrary heading or new supported model authority."
+  },
+  "change": "Only dormant source paths + tests. Default zero branch unchanged by same projected corner function/context, nonzero quarter turns reuse existing planPreciseFloorFixtureHeading at authored integer 0.1mm stored x/y and validated closed envelope. Source W/D/H/asset digest/placement mode invariant; projected spans reflect orientation. Confirm revalidates same ghost quarter-turn and exact source lease/epoch/current document, rejects stale/forged or blocker. App draft rotate updates orientation and regenerates preview for exact chosen center without writing native. New compact 44px 90° button and R canvas/controls (no repeat/modifiers/text input), ghost rotated around center + direction-reference arrow, chosen/blocked/invalid numeric confirmation remains disabled. Cancel/Escape, one atomic native history commit and undo/redo unchanged. Arrow direction is drawing orientation reference only; no physical front/door/swing/load/serviceability claim.",
+  "testsAdded": 5,
+  "testFiles": [
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/AppFloorPointPilot.test.tsx"
+  ],
+  "targetCommand": "npx vitest run --maxWorkers=1 --exclude 'evidence/**' src/lib/floorPointPlacementIntentV1.test.ts src/AppFloorPointPilot.test.tsx src/lib/fixtureAutoPlacement.test.ts src/components/FixturePlacementModeControls.test.tsx src/components/InspectorBasicPlacementOrder.test.tsx src/App.test.ts",
+  "expectedChecks": [
+    "Four quarter turns at HR half-mm center preserve exact stored corner [16600,21587] and source dimensions1200x683x1910; projected-min 90/270=[19185,19002], source immutable, asset pin retained.",
+    "0° clear but 90° blocked by locked obstacle at same center, no relocations; forged ghost rejected even if angle substituted; stale epoch, 45/360 invalid. R only unmodified nonrepeat.",
+    "Reducer single rotated commit with exact history/source metadata, Undo/Redo, forged shown orientation rejection; SSR ghost transform/pivot+width/depth, mismatch blocked, compact rotation control and 44px style, no hover confirm."
+  ],
+  "qualification": [
+    "Do not run heavy until root grants. Current base exact1301 V2 candidate only; if 1302 or other source adopted, recompute source inventory and exact delta rather than apply stale script. Add focused target first, both TS checks, standard one-worker/full test. If fail preserve actual first HOLD and fix only real defect.",
+    "Default OFF Vite all runtime8 bytes exact against current same-layout adopted source, enabled private build with flag explicit; no flag activation in normal App. Re-pin offline ordinary four raw and exact receipt against adopted if parent decides source merge (new dormant code only). Preserve prior browser startup HOLD.",
+    "Actual browser route only on sanctioned supported Chromium after independent startup gate, no EPERM bypass or fake SSR as success. Repin exact source/assets/scripts/config/dist/native before actual; use existing /tmp/floor-point-ui-v2-1271-public.py harness with new source pins and separate new prereg. Desktop1440 and mobile390/320 real public UI. Normal A0/B/A1 six exports baseline/rollback exact; same existing 3-model admission. B: click/tap actual pointer ghost, keyboard R & 90° button cycle with center preserved at0.1mm/44px/no horizontal overflow, no pointer commit, blocked quarter turn/no stale confirmation, invalid typed positions, cancel/Escape/view/level lock/Undo, explicit commit only at valid 90° and one history step, native JSON exact dimensions/rotation/asset/other records; SAVE reopen and SVG/DXF/CSV actual rotation geometry/source dimensions, Undo/Redo exact. For hover rotate before click and numeric exact case, no forced scroll or hidden state; check user-visible warnings remain. Need source-bound real positive and orientation-specific blocked case validated before actual. If browser unavailable, report source/SSR/unit/CAD only, not functional public success."
+  ],
+  "constraints": "No source mutation in adopted or qualified base, no heavy execution, no flag activation, no standard App/Editor/Inspector/data/registry/export contract changes, no new products or physical/price/route admission. No user data writes."
+}
