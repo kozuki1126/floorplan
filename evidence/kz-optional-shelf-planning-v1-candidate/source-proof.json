@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-only KZ optional shelf comparator; app runtime unwired, no placement/support/native/CG/admission",
+  "base": {
+    "files": 1227,
+    "sha256": "460750abec3ea8c0d690cc6163589cb76d22d00d01cf062c0470e93c08a38373"
+  },
+  "candidate": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c"
+  },
+  "add": [
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.ts",
+      "git": "bb8a6e5b477ffbbba8da26d6e87e4fce2b279562",
+      "bytes": 12559,
+      "sha256": "f7c0effc96490efd31a4a5b4770335d2ab1e82f2263edf81fef2598227a40926"
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.test.ts",
+      "git": "0173160dc6d06d9378617ad71b88246944c7b2d8",
+      "bytes": 10394,
+      "sha256": "61ab27b23692773aa44c525da76254b161f6c503d52027e8a6c56091789151a0"
+    },
+    {
+      "path": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb",
+      "git": "308cb782a850bd891c344c3a864b21a451fa0581",
+      "bytes": 7792,
+      "sha256": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774",
+      "scope": "byte-identical existing archived raw, private test fixture only"
+    }
+  ],
+  "sourceResearchGit": "ca2e28d313d9bfcf151dd38af23fa5703e85ede1",
+  "reused": [
+    "kzBoardDrawingReference exact registered SKU/asset/level checks",
+    "kzBoardNominal floor-only/source dimensions",
+    "fixtureSupportPlane must be null",
+    "walkthrough canonical source link, actual raw/canonical and asset hash",
+    "no overlap with kzLinkedReservationComparison linked body"
+  ],
+  "validation": {
+    "syntax": "Node stripTypeScriptTypes both PASS; original attempted JS compiler library path missing because installed native TSC distribution, no actual TSC performed",
+    "targetTests": "vitest run src/lib/kzOptionalShelfPlanningV1.test.ts --exclude 'evidence/**' --maxWorkers=1",
+    "appTsc": "tsc -p tsconfig.app.json --noEmit",
+    "full": "only after focused pass, npm test explicit normal scope, same-layout runtime all8 exact since no imports outside own test files",
+    "qualification": "source-only candidate not adopted; no browser, no runtime worker or new raw"
+  }
+}
