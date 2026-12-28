@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-sar-header-1227",
+  "candidateRoot": "/tmp/offline-cg-source-package-view-1227",
+  "priorInventory": {
+    "files": 1227,
+    "sha256": "90cf01fae55280367dec556425183478cda26e2c31b29480014e2116b6127bf6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "change": "modify",
+      "before": {
+        "size": 49912,
+        "sha256": "364dd9ff05692d2e7a9e1cea1bec58b53f1acbfeb4141dcc61c784e28c1d8a74"
+      },
+      "after": {
+        "size": 49668,
+        "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b"
+      }
+    },
+    {
+      "path": "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+      "change": "modify",
+      "before": {
+        "size": 4569,
+        "sha256": "4261b427245f0b633928fa0252ae3c675f99e60c86d69e7dc21e3f422d97d8c8"
+      },
+      "after": {
+        "size": 5206,
+        "sha256": "478b7826dcc257d6f9d113b7cc128e9ab66526b81dd730398466701baa1a0580"
+      }
+    }
+  ]
+}
