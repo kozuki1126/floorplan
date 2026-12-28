@@ -1,0 +1,34 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1314,
+    "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "npm",
+    "test",
+    "--",
+    "--maxWorkers=1"
+  ],
+  "returncode": 1,
+  "logSha256": "e3b20f5743808953ac44f0bf32de15eea7ee4fff77ebc73d50ca7009eea23368",
+  "logBytes": 1613,
+  "MemAvailableKiBBefore": 4273288,
+  "sourceExact": true,
+  "actualCounts": [
+    null,
+    null
+  ],
+  "expectedCounts": [
+    499,
+    5027
+  ],
+  "exactCounts": false,
+  "docsNoBroken": true,
+  "publicActivation": false,
+  "adoption": false,
+  "browserAdmission": false
+}

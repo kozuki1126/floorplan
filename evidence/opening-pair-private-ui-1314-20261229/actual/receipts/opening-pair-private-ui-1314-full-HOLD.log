@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> floorplan@3.0.0 test
+> node scripts/check-doc-links.mjs && vitest run --exclude "evidence/**" --maxWorkers=1
+
+Documentation links: 610 indexes checked, 0 broken.
+
+ RUN  v4.1.10 /tmp/opening-pair-private-ui-1314-private
+
+ ❯ src/components/AppDialog.test.tsx (4 tests | 1 failed) 75ms
+     × contains no browser-native alert, confirm, or prompt calls in production source 55ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/AppDialog.test.tsx > application dialog contract > contains no browser-native alert, confirm, or prompt calls in production source
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "./OpeningPairPrivateDownload.tsx:confirm",
++   "../lib/openingPairPrivateZipV2.ts:confirm",
++ ]
+
+ ❯ src/components/AppDialog.test.tsx:99:24
+     97|     ));
+     98|
+     99|     expect(violations).toEqual([]);
+       |                        ^
+    100|   });
+    101| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 498 passed (499)
+      Tests  1 failed | 5026 passed (5027)
+   Start at  06:29:35
+   Duration  676.81s (transform 35.14s, setup 0ms, import 393.42s, tests 157.33s, environment 74ms)
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
