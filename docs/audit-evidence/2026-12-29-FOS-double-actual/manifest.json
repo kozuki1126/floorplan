@@ -1,0 +1,98 @@
+{
+  "files": [
+    {
+      "path": "fos-double-actual-v1/fos-double-far.blend",
+      "bytes": 836456,
+      "sha256": "4788468a1da11d70fc8f0803e09bdb7e713e3901a420f5718d0f95346e589dd8"
+    },
+    {
+      "path": "fos-double-actual-v1/fos-double-far.glb",
+      "bytes": 25340,
+      "sha256": "274a9e4d8775351ff6e8cfbde58603d3e6936c0b22709f6be10b25f148dc4877"
+    },
+    {
+      "path": "fos-double-actual-v1/fos-double-mid.blend",
+      "bytes": 724212,
+      "sha256": "6a4e897a0249f2ce8564bac41a8f67be14dc07789ba628fdcf26a969f65bcfd6"
+    },
+    {
+      "path": "fos-double-actual-v1/fos-double-mid.glb",
+      "bytes": 30620,
+      "sha256": "ea98342235895c0486930781bc44868e30bd0d8339044d7185b385c0d7f0cba5"
+    },
+    {
+      "path": "fos-double-actual-v1/fos-double-near.blend",
+      "bytes": 609072,
+      "sha256": "3312906aa61cac4993480e7f9aa14841297bcc34bfc4cfe4237603290219584e"
+    },
+    {
+      "path": "fos-double-actual-v1/fos-double-near.glb",
+      "bytes": 32204,
+      "sha256": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc"
+    },
+    {
+      "path": "fos-double-actual-v1/raw-independent-receipt.json",
+      "bytes": 27461,
+      "sha256": "f59ceab99ba9436e606ead172f0205b4fa7ac3e60a9ccd842be34c176e046c53"
+    },
+    {
+      "path": "fos-double-actual-v1-generate.log",
+      "bytes": 1918,
+      "sha256": "6dd849316cc5bfe3d17031b2b969f93ca56e9fd54cd35a2a13cd51201bbdf7f7"
+    },
+    {
+      "path": "fos-double-actual-v1-verify.log",
+      "bytes": 89,
+      "sha256": "d66363b45de046acf9e9032211b9a47206b1472c36b6f417b0505330cc29925a"
+    },
+    {
+      "path": "fos-double-source-v1/SOURCE.md",
+      "bytes": 5499,
+      "sha256": "274ddd6fecdba94077db9fcee326b6483e23a1420a80d875e1f77d6b56b85a90"
+    },
+    {
+      "path": "fos-double-source-v1/audit_studio.py",
+      "bytes": 2552,
+      "sha256": "c80218c09f05cbd893b10f777c406e0f389a9d427f151040a16cdd8f3ba452c1"
+    },
+    {
+      "path": "fos-double-source-v1/generate.py",
+      "bytes": 4420,
+      "sha256": "0c9a588bdf897a55d37e691321505f1a67d5f22bab1bf116081a55abd32311a1"
+    },
+    {
+      "path": "fos-double-source-v1/render_studio.py",
+      "bytes": 6349,
+      "sha256": "7598d3662efdddf8ec0c1c939ae2fa8e988f11c3f81f0c314fbe5fcf88dd25bf"
+    },
+    {
+      "path": "fos-double-source-v1/verify.py",
+      "bytes": 7065,
+      "sha256": "c6402c9808075290f0acdac9c421c389502f79910c66977927503cb2f82ed653"
+    }
+  ],
+  "bytes": 413729,
+  "sha256": "b880d2530e624497b7be98c02f05099c84b2c5a893b9f54a1f52d519b92f8553",
+  "parts": [
+    {
+      "n": 1,
+      "bytes": 180000,
+      "sha256": "6143586efbf6063ed047a3fe97c7ff598cbe5b0c2d3eb3421f2f07416d3c5642",
+      "git": "7031d31749d1bbcbc48fd3ef7fc7ae8ebfc0d009"
+    },
+    {
+      "n": 2,
+      "bytes": 180000,
+      "sha256": "4cd1d8e697c6e54a0e5b5a7c98f38e44a69dac8638c7899ccfc4aee552fcc256",
+      "git": "886f20a8ec99049bc787391fd3647097cfd86ca0"
+    },
+    {
+      "n": 3,
+      "bytes": 53729,
+      "sha256": "3da67f97be198b9b80374763326f43a1315359c0be868a76bfebd07429512d6d",
+      "git": "d35f754f8243c8073e8bba16285188883e858589"
+    }
+  ],
+  "terminal": "FOS_DOUBLE_RAW_REFERENCE_ACTUAL_PASS_COMPLETE_GIT_BACKUP",
+  "restore": "concatenate parts in ascending n; verify archive sha then extract paths relative to /tmp"
+}
