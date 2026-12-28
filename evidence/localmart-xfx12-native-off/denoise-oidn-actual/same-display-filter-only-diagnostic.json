@@ -1,0 +1,177 @@
+{
+  "terminal": "HOLD_DISTINCT_SAME_DISPLAY_FILTER_ONLY",
+  "scope": "Read-only additional diagnostic after strict HOLD; not a revised original gate. All prior fixed ROI/edge thresholds unchanged; compare reconstructed A0 against filtered B only, A0/A1 exact.",
+  "qualityAdmission": false,
+  "rendererAdmission": false,
+  "physicalLuxAdmission": false,
+  "visualHumanReviewRequired": true,
+  "A0PriorExact": false,
+  "A0A1DecodedExact": true,
+  "filterReceiptSha": "174f79392002f0fc4d2de931f281ea27714a45f7da0c2b1c0cace81abdc78d08",
+  "captureReceiptSha": "fd4d352c20bc396664701a012ae71c7a90de53483dc67a9193f168b01830bafc",
+  "displayReceiptSha": "b6b3645d5856b0f0475df962177e8f7652eb67c47722ee960f343f8435b42e00",
+  "flatRegions": [
+    {
+      "id": "ceiling",
+      "boxXYXY": [
+        280,
+        15,
+        390,
+        54
+      ],
+      "A0NoiseDN": 38.6218,
+      "BNoiseDN": 0,
+      "reduction": 1,
+      "medianLumaShiftDN": 5.280799999999999,
+      "minimumReduction": 0.3,
+      "strongReduction": true,
+      "pass": true
+    },
+    {
+      "id": "rearWall",
+      "boxXYXY": [
+        270,
+        100,
+        380,
+        140
+      ],
+      "A0NoiseDN": 27.859599999999972,
+      "BNoiseDN": 0.07220000000000937,
+      "reduction": 0.997408433717641,
+      "medianLumaShiftDN": 1.9980000000000189,
+      "minimumReduction": 0.3,
+      "strongReduction": true,
+      "pass": true
+    },
+    {
+      "id": "floor",
+      "boxXYXY": [
+        280,
+        295,
+        375,
+        345
+      ],
+      "A0NoiseDN": 12.072199999999981,
+      "BNoiseDN": 0,
+      "reduction": 1,
+      "medianLumaShiftDN": 1.8555999999999813,
+      "minimumReduction": 0.3,
+      "strongReduction": true,
+      "pass": true
+    },
+    {
+      "id": "gondola",
+      "boxXYXY": [
+        520,
+        240,
+        595,
+        285
+      ],
+      "A0NoiseDN": 19.068199999999997,
+      "BNoiseDN": 0,
+      "reduction": 1,
+      "medianLumaShiftDN": 10.136400000000009,
+      "minimumReduction": 0.3,
+      "strongReduction": true,
+      "pass": false
+    }
+  ],
+  "objectEdges": [
+    {
+      "id": "fridge-top-outer",
+      "xSpan": [
+        170,
+        410
+      ],
+      "preRows": [
+        143,
+        150
+      ],
+      "postRows": [
+        156,
+        162
+      ],
+      "crossingWindow": [
+        151,
+        157
+      ],
+      "A0": {
+        "contrastDN": 34.51075,
+        "locationPx": 153.437094006053,
+        "widthPx": 1.1507552020569847,
+        "plateauDN": [
+          153.34485,
+          187.8556
+        ]
+      },
+      "B": {
+        "contrastDN": 29.618049999999982,
+        "locationPx": 153.22709394704972,
+        "widthPx": 1.379097931159606,
+        "plateauDN": [
+          159.34385,
+          188.96189999999999
+        ]
+      },
+      "contrastRatio": 0.8582267844077565,
+      "edgeShiftPx": 0.21000005900327778,
+      "edgeWidthGrowthPx": 0.22834272910262143,
+      "pass": true
+    },
+    {
+      "id": "fridge-top-to-opening",
+      "xSpan": [
+        170,
+        410
+      ],
+      "preRows": [
+        157,
+        163
+      ],
+      "postRows": [
+        167,
+        172
+      ],
+      "crossingWindow": [
+        162,
+        170
+      ],
+      "A0": {
+        "contrastDN": 85.3815,
+        "locationPx": 165.32312790151664,
+        "widthPx": 1.524956579253768,
+        "plateauDN": [
+          186.3109,
+          100.9294
+        ]
+      },
+      "B": {
+        "contrastDN": 69.1474,
+        "locationPx": 165.31745940818206,
+        "widthPx": 1.7134499500006655,
+        "plateauDN": [
+          188.9278,
+          119.78039999999999
+        ]
+      },
+      "contrastRatio": 0.8098639635049748,
+      "edgeShiftPx": 0.005668493334582081,
+      "edgeWidthGrowthPx": 0.18849337074689743,
+      "pass": true
+    }
+  ],
+  "minimumEachNoiseReduction": 0.3,
+  "minimumThreeNoiseReduction": 0.5,
+  "maxFlatMedianShiftDN": 10,
+  "minimumEdgeContrastRetention": 0.75,
+  "maxEdgeShiftPx": 2,
+  "maxEdgeWidthIncreasePx": 2,
+  "error": "fixed noise/edge/display preservation gates",
+  "originalStrictTerminal": "HOLD_LOCALMART_XFX12_GUIDED_NOISE_EDGE",
+  "captureVsReconstructedRaw": {
+    "differentPixelCount": 162709,
+    "totalPixels": 230400,
+    "maxChannelDifferenceDN": 2,
+    "meanAbsChannelDifferenceDN": 0.454224537037037
+  }
+}

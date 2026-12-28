@@ -1,0 +1,103 @@
+{
+  "schema": "fictional-catalog-1268-actual-target-build-hold-v1",
+  "status": "SOURCE_TARGET_AND_PRIVATE_BUILDS_PASS_DEFAULT_RUNTIME_BYTE_DIFFER_HOLD",
+  "files": [
+    {
+      "path": "target.log",
+      "gitSHA": "259bb7585ef482ff9b3fae71b048ef3b0a9029bc",
+      "sha256": "40913925ac8bc0ec1d77775863a590eca60a1351c44c0ac1482ea02a2fe38a6c",
+      "bytes": 245,
+      "remoteExact": true
+    },
+    {
+      "path": "app-tsc.log",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remoteExact": true
+    },
+    {
+      "path": "node-tsc.log",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remoteExact": true
+    },
+    {
+      "path": "docs.log",
+      "gitSHA": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "bytes": 52,
+      "remoteExact": true
+    },
+    {
+      "path": "default-build.log",
+      "gitSHA": "d23f597a510cfe1e6d9e6eaa10bb3e652024aee9",
+      "sha256": "a7ae48fce9fd3d401da88b33a0f42ca75103e019806f79e774c1afaf929f5d27",
+      "bytes": 580,
+      "remoteExact": true
+    },
+    {
+      "path": "enabled-build.log",
+      "gitSHA": "5651282c1e2801753fe6295c0caa247f54af3fa7",
+      "sha256": "99b7d97fba1d2a6fc47561413b9a7a2d78b4d43733fd2f52685eac75401ad018",
+      "bytes": 587,
+      "remoteExact": true
+    },
+    {
+      "path": "runtime-proof.json",
+      "gitSHA": "f477a7dacf5a6b737ecf0d83671a903550f91162",
+      "sha256": "50ce4ebcd0673d32afe2ac56d65d4538d49ec621e1af8d2b0e59a9be795e3096",
+      "bytes": 4881,
+      "remoteExact": true
+    },
+    {
+      "path": "command.log",
+      "gitSHA": "47f502674a972bd184a5c34b3515da5300495b42",
+      "sha256": "6251b9b768092e678e726ff8e47f454080a7a6ffa5cedd4913e41b590c3df682",
+      "bytes": 2856,
+      "remoteExact": true
+    }
+  ],
+  "sourceCount": 1268,
+  "sourceSHA": "b4f5076e6382496b145c31363fbd9c2ae8c4924eb8931d375778f405cb021619",
+  "tests": {
+    "suites": 8,
+    "tests": 135,
+    "allPassed": true,
+    "elapsedSeconds": 27.77,
+    "actualBrowser": false,
+    "appTscExit": 0,
+    "nodeTscExit": 0,
+    "docsPass": true,
+    "all12NativeSourceAdmissionTest": "target PASS on exact native parser+callback guard, not public app actual"
+  },
+  "actualBuilds": {
+    "adopted": {
+      "indexBytes": 37367279,
+      "sha256": "3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e",
+      "scriptBytes": 37197560,
+      "styleBytes": 168860
+    },
+    "off": {
+      "indexBytes": 37892690,
+      "sha256": "16895aa8917c30fbd5d5f831210f080158f0ace51a0d0e44522faffaceea0ec1",
+      "scriptBytes": 37722164,
+      "styleBytes": 169667,
+      "sourceIdentifiersPresent": true,
+      "uiGroupLabelsAbsent": true,
+      "deltaBytes": 525411,
+      "other7FilesExact": true
+    },
+    "enabled": {
+      "indexBytes": 37897518,
+      "sha256": "0dbcaa3d554efde769f78dd93408391774329ec282f66f7f09dbafea894e29d9",
+      "scriptBytes": 37726992,
+      "styleBytes": 169667,
+      "uiGroupLabelsPresent": true,
+      "other7FilesExact": true
+    }
+  },
+  "independentFinding": "Exact HTML byte analysis shows OFF +524604 inline JS bytes, +807 CSS bytes, raw fictional YORU project id and East Court SHA, CG metadata identifiers present despite actual opt-in group label absence. This is retained static imports/module side effects and CSS code, not proof UI rendered. Actual default runtime equality strict HOLD preserved.",
+  "recommendation": "Keep original ExportPanel.tsx/CSS byte-exact; move tested private catalog panel to separate opt-in entry/component + separate CSS imported only in that graph. Build-time exact alias for App sole import only when explicit flag=1 or use a private source overlay; independently prove default graph/runtime8 byte identity, enabled target and UI actual future. No lazy fallback or CSS-only normalization, no default activation; dormant source modules can be retained separately if source-adopted after tests."
+}
