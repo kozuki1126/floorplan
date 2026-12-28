@@ -1,0 +1,112 @@
+{
+  "schema": "compact-authority-private-1259-actual-hold-v1",
+  "status": "BUILD_AND_SOURCE_TARGET_PASS_BROWSER_INFRASTRUCTURE_HOLD",
+  "sourceCandidate": "1259/6e91d44d28b62824909cc523b27a18f195fe5b2c4f78236b70556d2d6351dfca",
+  "sourceManifest": "b98600b8b431185436aa7d7d511914bd34095172",
+  "preregManifest": "816adcaaf02474618a44a80399f2e89211005439",
+  "runner": "5f4f3d5e49849884c04759e170b9fab43ac97fd9",
+  "candidateBuildPins": {
+    "source": [
+      1259,
+      "a6dda16a0a28b95a3320d7b7f3dfb8ae8d4505e7c18acad2210f8b5a6c6b8683"
+    ],
+    "data": [
+      296,
+      "e9d47e185538f913806861bbbdd446c47aa4cb9c4ec076cdaeebc28e2847a535"
+    ],
+    "dist": [
+      8,
+      "bcfd36eb5817c6245c256be61f80456840702ed815f8a7a29b948b3415c83925",
+      {
+        "dist/index.html": "46b07e43cfcca0e35076a52f732d06df60ecfa3bdf4f3b90a4bf0836d7257512",
+        "dist/tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c",
+        "dist/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+        "dist/equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+        "dist/opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa",
+        "dist/catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+        "dist/catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502",
+        "dist/catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      }
+    ],
+    "index": "46b07e43cfcca0e35076a52f732d06df60ecfa3bdf4f3b90a4bf0836d7257512"
+  },
+  "target": {
+    "files": 7,
+    "tests": 85,
+    "passed": 85,
+    "seconds": 23.3,
+    "tsc": "parent execution exit0; stdout exact empty",
+    "build": "Vite actual complete 6.56s"
+  },
+  "actual": {
+    "terminal": "HOLD",
+    "arm": "A0",
+    "case": "original",
+    "width": 1440,
+    "sourceInputSHA": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+    "baselinePins": {
+      "source": [
+        1255,
+        "b0904a5b69109d01a3525b5c4aa229108e4811c6426731639482b33d4f189fdd"
+      ],
+      "data": [
+        296,
+        "e9d47e185538f913806861bbbdd446c47aa4cb9c4ec076cdaeebc28e2847a535"
+      ],
+      "dist": [
+        8,
+        "178ce29f24d0baa4b825714c214ee3ea29d21d21c08b215354f9b1ce50e6fef0"
+      ],
+      "index": "3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e"
+    },
+    "passed": [
+      {
+        "name": "native exact case identity",
+        "pass": true
+      }
+    ],
+    "appOpened": false,
+    "actualScreens": 0,
+    "actualDownloads": 0,
+    "geometry": 0,
+    "reason": "Browser process_singleton_posix.cc:297 socket() failed: Operation not permitted (1), SIGABRT prior to browser context/page. Crashpad --database error also recorded. No candidate B or A1 browser run; no CSS/interaction/product-regression attribution. Stop, no sandbox bypass/retry."
+  },
+  "next": "Use an explicitly supported/authorized browser surface that can access exact A and B builds and exact native input without bypassing process restrictions. Re-pin separate environment/browser/display, preserve original HOLD, rerun predeclared checks and exact independent six-export comparison. If surface cannot support file import/download/keyboard/touch evidence, report partial scope only (not same actual gate). No current UI acceptance or production adoption.",
+  "files": [
+    {
+      "path": "actual-a0-original-1440/report.json",
+      "gitSHA": "4607d4654745175a74402e953014e2d229178aa3",
+      "sha256": "9164c7a9b99f3883626c706f0109c8bcaf18a815960642c002362fe5cd5fc854",
+      "bytes": 23775,
+      "remoteExact": true
+    },
+    {
+      "path": "actual-a0-original-1440/launch.log",
+      "gitSHA": "be5e497c69ce3aa7f98cea9863bf25b232305c46",
+      "sha256": "cb0adfd90cc160721505cfc68b8f4262b7383e07ca1f543ad4f8e3e908625e0a",
+      "bytes": 84,
+      "remoteExact": true
+    },
+    {
+      "path": "build.log",
+      "gitSHA": "93b19fa5f411ba147804d3f5a3f9430f131b254b",
+      "sha256": "6b3f6cab6561e3e1b6f3cef053ddb420b60f546a938f693486a89e962fdf4ab2",
+      "bytes": 576,
+      "remoteExact": true
+    },
+    {
+      "path": "target.log",
+      "gitSHA": "ac4c72b137a20739bcfa52bb982698d09fc5418e",
+      "sha256": "f45d1d1ed7f5927310b36a8eaf8ed47acff55c636aa144225919b18028174026",
+      "bytes": 414,
+      "remoteExact": true
+    },
+    {
+      "path": "app-tsc.log",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remoteExact": true
+    }
+  ]
+}

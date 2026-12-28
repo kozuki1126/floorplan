@@ -1,0 +1,77 @@
+{
+  "schema": "compact-authority-public-plan-acceptance-v1",
+  "status": "SOURCE_ONLY_BROWSER_NOT_EXECUTED",
+  "branch": "work/aaa-foundation-20261223",
+  "sourceBusinessCandidate": {
+    "base": "1255/f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+    "candidate": "1259/6e91d44d28b62824909cc523b27a18f195fe5b2c4f78236b70556d2d6351dfca"
+  },
+  "browserInventory": {
+    "algorithm": "sorted compact JSON mapping relative paths to SHA256; separate from business source digest",
+    "base": [
+      1255,
+      "b0904a5b69109d01a3525b5c4aa229108e4811c6426731639482b33d4f189fdd"
+    ],
+    "candidate": [
+      1259,
+      "a6dda16a0a28b95a3320d7b7f3dfb8ae8d4505e7c18acad2210f8b5a6c6b8683"
+    ],
+    "data": [
+      296,
+      "e9d47e185538f913806861bbbdd446c47aa4cb9c4ec076cdaeebc28e2847a535"
+    ],
+    "baseDist": [
+      8,
+      "178ce29f24d0baa4b825714c214ee3ea29d21d21c08b215354f9b1ce50e6fef0"
+    ],
+    "baseIndex": "3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e",
+    "candidateRuntime": "not yet independently built/pinned at preregistration; required B count/hash/index flags from root exact build",
+    "browserSHA": "10bb21e0ba1d773b58058a8e208e959bbc8790cc7b446458265c054b65c98d43"
+  },
+  "runner": {
+    "path": "public-plan-authority-acceptance.py",
+    "sha256": "50b0ac50382840ef7eb74455d5ec1452c8a21c6096ffe584bf102d40c0bb7f4a",
+    "gitSHA": "5f4f3d5e49849884c04759e170b9fab43ac97fd9",
+    "bytes": 14385,
+    "independent": [
+      "Python AST parsed source, no execution",
+      "Git create and remote fetch text exact"
+    ]
+  },
+  "cases": [
+    {
+      "case": "original",
+      "inputSHA": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "expected": "1 wall/3 openings/0 ceilings, 1 CG reference candidate, original 5 reservations/3 P0"
+    },
+    {
+      "case": "b1",
+      "inputSHA": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+      "expected": "2 wall/4 openings/0 ceilings, 1 CG reference candidate, explicit front-only linked opening, original ledger edited 5/3; not fulfillment"
+    },
+    {
+      "case": "absent",
+      "derivedFrom": "original, sole delete project.planningReference, inverse object exact",
+      "inputSHA": "eb2f4216540f0ea83e8fd0d532eb5be69bf55651ee2387243d7c1bcbf4ea59f3",
+      "expected": "1 wall/3 openings/0 ceilings, 1 CG reference candidate, no ledger, unknown requirements not zero"
+    }
+  ],
+  "widths": [
+    1440,
+    390,
+    320
+  ],
+  "sequence": "Each case,width fresh A0/B/A1, B and A1 require matching A0 terminal/known source pins/raw output hashes. Stop first HOLD, no retry/auto substitution; incomplete scope remains incomplete.",
+  "scope": [
+    "native public plan import",
+    "actual screenshot and keyboard/touch only when browser authorized/available",
+    "A0/B/A1 six ordinary JSON/SVG/DXF/fixture CSV/zone CSV/spec CSV byte comparisons",
+    "B before/after six, all native source fields ignoring only updatedAt on input/storage semantic comparison, storage raw exact before/after",
+    "44px and document/panel/details/summary no horizontal overflow",
+    "no browser errors",
+    "closed default with three compact rows and actual explicit uncertainty",
+    "expanded source role/IDs and gaps; absent not zero",
+    "no GLB/PDF/3D/actual physical or legal claim"
+  ],
+  "actual": "None. Parent confirmed source target7 suites/85 tests and TSC PASS; actual browser independently pending."
+}

@@ -1,0 +1,292 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fiction-localmart",
+  "fixtureCount": 21,
+  "expectedRawTriangleCount": 86690,
+  "source": {
+    "nativeSha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "canonicalSha256": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+    "glbSha256": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+    "rawReceiptSha256": "e58c36e9e5a4ec146a794b362c3099368c031b5e8803a9a7ad124409b3242ca1",
+    "expectedRawTerminal": "LOCALMART_PHASE1_RAW_DISCOVERY_ONLY_NOT_ADMITTED",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "086380531731fd3e8ce073c792ee508f91722f044764b2588e693e6fd199ae58",
+      "terminal": "LOCALMART_CURRENT1255_RAW_INDEPENDENT_SOURCE_GEOMETRY_ONLY",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "3f21f8fb0c21e51e7baf07b33321a53a39904e86382d2d6d11e3f429d7381c67",
+      "terminal": "LOCALMART_CURRENT1255_FIXED_RAW_CAMERA_WITNESS_ONLY",
+      "allShotsExact": true
+    }
+  },
+  "shots": [
+    {
+      "id": "LOCALMART-sales-whole",
+      "label": "Central source customer aisle, registered gondolas and rear cold case; empty shelf/ceiling absent",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5213,
+        7600,
+        1620
+      ],
+      "aimPlanMmFL": [
+        5765,
+        550,
+        1130
+      ],
+      "lensMm": 28,
+      "sourceCameraContext": "Central source customer aisle, registered gondolas and rear cold case; empty shelf/ceiling absent",
+      "targets": [
+        {
+          "ownerId": "fx-mart-gondola1-1",
+          "pointPlanMmFL": [
+            3642.00000018999,
+            3932.100259177992,
+            513.3726684496569
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-1",
+          "pointPlanMmFL": [
+            6783.99999981001,
+            3079.4390358893215,
+            170.3943459914139
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-2",
+          "pointPlanMmFL": [
+            6783.99999981001,
+            5099.487822455685,
+            801.0031413109825
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled1",
+          "pointPlanMmFL": [
+            3947.7960132447415,
+            407.71672520176946,
+            1129.9999952316284
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled3",
+          "pointPlanMmFL": [
+            5765.000005371716,
+            549.9999313938391,
+            1129.9999952316284
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOCALMART-chilled-context",
+      "label": "Prior V2 full cold case composition, source OFF/empty; cooling not assessed",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5213,
+        3400,
+        1620
+      ],
+      "aimPlanMmFL": [
+        5765,
+        550,
+        850
+      ],
+      "lensMm": 28,
+      "sourceCameraContext": "Prior V2 full cold case composition, source OFF/empty; cooling not assessed",
+      "targets": [
+        {
+          "ownerId": "fx-mart-chilled1",
+          "pointPlanMmFL": [
+            4353.035055967372,
+            850.0000119209287,
+            361.19490082466865
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled2",
+          "pointPlanMmFL": [
+            4994.66922485064,
+            850.0000119209287,
+            295.5597828263867
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled3",
+          "pointPlanMmFL": [
+            5708.909049787019,
+            839.6000146865839,
+            217.00484114410523
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled4",
+          "pointPlanMmFL": [
+            6502.039197582085,
+            850.0000119209287,
+            141.36536671620757
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled5",
+          "pointPlanMmFL": [
+            7395.478063459023,
+            850.0000119209287,
+            49.97222054360595
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOCALMART-storefront",
+      "label": "Original exterior reference camera, closed source entrance and façade only, no site/roof",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5400,
+        24000,
+        1620
+      ],
+      "aimPlanMmFL": [
+        5400,
+        9600,
+        1650
+      ],
+      "lensMm": 40,
+      "sourceCameraContext": "Original exterior reference camera, closed source entrance and façade only, no site/roof",
+      "targets": [
+        {
+          "ownerId": "facade-element:facade-elevation-1cac7l31u5t1vc:facade-cell:facade-elevation-1cac7l31u5t1vc:facade-bay-0ucpmrc04fg02b:9600-0-1200-2700:glazing:vision-glass",
+          "pointPlanMmFL": [
+            264.9488562996423,
+            9736.000000104308,
+            1649.7166666664493
+          ]
+        },
+        {
+          "ownerId": "opening-mart-glass-left",
+          "pointPlanMmFL": [
+            2810.424380342568,
+            9613.50000035018,
+            1649.9718749992705
+          ]
+        },
+        {
+          "ownerId": "opening-mart-entry",
+          "pointPlanMmFL": [
+            5400,
+            9651.999999389049,
+            1649.8916666679393
+          ]
+        },
+        {
+          "ownerId": "opening-mart-glass-right",
+          "pointPlanMmFL": [
+            7989.575619657432,
+            9613.500000350183,
+            1649.9718749992705
+          ]
+        },
+        {
+          "ownerId": "facade-element:facade-elevation-1cac7l31u5t1vc:facade-cell:facade-elevation-1cac7l31u5t1vc:facade-bay-073kdqd0aevw08:0-0-1000-2700:glazing:vision-glass",
+          "pointPlanMmFL": [
+            10535.051143700357,
+            9736.000000104308,
+            1649.7166666664493
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "LM reference exterior key",
+        "shape": "DISK",
+        "locationWorldM": [
+          5.4,
+          -8.16,
+          5.67
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 2600,
+        "sizeM": 8,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference overhead fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          -3.78,
+          1.92,
+          8.1
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          0
+        ],
+        "illustrativeEnergyW": 1800,
+        "sizeM": 9,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference rear fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          4.32,
+          6.72,
+          5.4
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 1100,
+        "sizeM": 7,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "limitations": [
+    "No registered ceiling, no fictional stock added, no installation/operation/cooling/route certification, no site/road/roof; original closed raw"
+  ]
+}
