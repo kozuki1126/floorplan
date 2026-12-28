@@ -1,0 +1,14 @@
+{
+  "scope": "static only; no execution; no producer admission",
+  "existing": {
+    "walkthrough_offline_ledger_v3.py": "0e77b446f25bee9697dc256407fd671cc68c3bb7cc82aad298f08802d03f73bb",
+    "walkthrough_offline_preflight_v3.py": "ba47a0c8b2b352bdea08c25b65008b1a8287a6ec37cb3c522074e0c63e9ba173",
+    "walkthrough_frame_ledger_v1.py": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+    "walkthrough_camera_math_v1.py": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386"
+  },
+  "new": {
+    "test_walkthrough_offline_batch_v3.py": "18c35cbeb24135c729d91c8c792bdb59285e68f3a607238bed93a1ca46f148a4",
+    "walkthrough_offline_batch_v3.py": "cbe027040f8ee1f0f58aa84ebfb5b433e4d8d5e07ef71298935271720e1755e0"
+  },
+  "next": "Root target pure test after S1 full. Real integration test using existing frozen context: init cold candidates [0,59,119,120,215,311]; synthetic structurally verified receipt pairs only in isolated root for resume; calibration per authored shot, device manifest CPU vs unavailable GPU; stale pins, partial PNG, changed accepted bytes, cancelled and held rows must refuse. No synthesis of real render receipts. Actual producer must separately pin executable/config/device probe and isolated renderer lease, render one cold frame first, then actual serial one-shot batch. No encoding before verified all/quality. No source or ledger changes."
+}
