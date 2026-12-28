@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-diagnostic-only",
+  "admissionId": "historical-30-control",
+  "sourceRoot": "/tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2-raw4",
+  "sourceInventory": {
+    "files": 1301,
+    "sha256": "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "toolPins": {
+    "runnerSha256": "f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79",
+    "admissionsSha256": "e57091eeadde9a382cffa6b01ae72f4a41373a37c39f45cf6975d3c4c78ea980",
+    "offlineVitestConfigSha256": "077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa",
+    "baseViteConfigSha256": "d0e2d0e8481220e5b1213c0d55b0002178d28b74154c58615a11d7fe03b4b9f6"
+  },
+  "backend": {
+    "node": "24.24.0",
+    "three": "0.185.1",
+    "vitest": "4.1.10",
+    "canvas": "0.1.100",
+    "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+  },
+  "native": {
+    "path": "/tmp/W5b-recovered-inputs/cafe.floorplan.json",
+    "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonicalSha256": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "version": 4
+  },
+  "policy": {
+    "levelId": "level_ground",
+    "ceilingPolicy": "include-registered",
+    "ceilingSurfacePolicy": "none"
+  },
+  "controls": {
+    "historicalBrowser": {
+      "path": "/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B/direct-include-registered.glb",
+      "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87"
+    },
+    "sameBackendV2": {
+      "path": "/tmp/offline-skia-cafe-historical-v2-trace/offline-diagnostic.glb",
+      "sha256": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89"
+    }
+  },
+  "budget": {
+    "timeoutMs": 120000,
+    "killGraceMs": 5000,
+    "maxNativeBytes": 2097152,
+    "maxControlBytes": 33554432,
+    "maxAssetBytes": 1048576,
+    "maxAssetTotalBytes": 8388608,
+    "maxImageCount": 512,
+    "maxImageSide": 2048,
+    "maxEncodedRgbaBytes": 134217728,
+    "maxGlbBytes": 33554432,
+    "maxReceiptBytes": 16777216
+  },
+  "outputDir": "/tmp/offline-cg-result-pack-w5-normal-asset-cause-rotation-1301-v2-historical"
+}
