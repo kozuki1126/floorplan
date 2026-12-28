@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/atelier-L1-source/L1-actual-pixel-gate-V2.py", line 25, in <module>
+    if __name__=='__main__':sys.exit(main())
+                                     ^^^^^^
+  File "/tmp/atelier-L1-source/L1-actual-pixel-gate-V2.py", line 24, in main
+    a.out.write_text(json.dumps(r,indent=2,allow_nan=False)+'\n');print(json.dumps(r));return 0 if r['terminal'].startswith('PASS')else 2
+    ^^^^^
+AttributeError: 'str' object has no attribute 'out'
