@@ -1,0 +1,84 @@
+{
+  "scope": "source-only private candidate, no browser/Vite/Blender or target tests",
+  "base": {
+    "sourceFiles": 1219,
+    "sourceDigest": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779"
+  },
+  "candidate": {
+    "sourceFiles": 1221,
+    "sourceDigest": "e06f6c7ea55e586f92aef29e6558ffd0232fa4d7b18ce2fe20656dda4090c189",
+    "newFiles": {
+      "src/components/ThreePreview.tsx": {
+        "sha256": "b4eb82a94b1383eb95bef4232f3f979222b438e54d387d35da9da922d0b88f21",
+        "git": "b7a754be1235ffbf3e2f21da0f67e2fe45e887cb"
+      },
+      "src/lib/tenantAuthoredGeometryReferenceV1.ts": {
+        "sha256": "040d83adfaff9e9a3acfedaa9aed85b344f0ebd1e754d2f20476bc103a8cc76d",
+        "git": "2ca3b3505662f189ae24222d50f3c31fd9937881"
+      },
+      "src/components/TenantAuthoredGeometryReference.test.ts": {
+        "sha256": "a9b056efb4e8ff7f80d5007f4726e653af8b0e0146029ae4653422e39d96f046",
+        "git": "9188b4160bc5ac53b64e7559e4999bf548947d71"
+      }
+    }
+  },
+  "pureActual": {
+    "profile": "tenant-authored-reference-only-v1",
+    "tenantId": "tenant-atelier",
+    "levelId": "level_ground",
+    "frontEdgeId": "atelier-e2",
+    "frontOwner": "unknown",
+    "authoredWallIds": [
+      "wall-atelier-front",
+      "wall-atelier-stock-front",
+      "wall-atelier-stock-side"
+    ],
+    "authoredOpeningIds": [
+      "opening-atelier-entry",
+      "opening-atelier-left-glass",
+      "opening-atelier-right-glass",
+      "opening-atelier-stock"
+    ],
+    "unmodeledBoundaryEdgeIds": [
+      "atelier-e0",
+      "atelier-e1",
+      "atelier-e3"
+    ],
+    "unknownHeightReferenceIds": [
+      "atelier-height"
+    ],
+    "omittedFacilityReferenceIds": [
+      "atelier-column",
+      "atelier-common",
+      "atelier-height",
+      "atelier-power"
+    ],
+    "omittedGeneratedZoneBoundaryIds": [
+      "zone-fiction-atelier-1",
+      "zone-fiction-atelier-2",
+      "zone-fiction-atelier-3",
+      "zone-fiction-atelier-4",
+      "zone-fiction-atelier-5",
+      "zone-fiction-atelier-6",
+      "zone-fiction-atelier-7"
+    ],
+    "construction": "unverified",
+    "corridor": "unverified",
+    "walkthrough": "not-admitted"
+  },
+  "patch": "a2435a96e0caf002b9e82031bab4467641ef5d00",
+  "testTargets": [
+    "src/components/TenantAuthoredGeometryReference.test.ts",
+    "src/components/ThreePreview.test.ts",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/tenantConceptCorridorViewpointV2.test.ts"
+  ],
+  "limits": [
+    "private API only, not UI",
+    "no actual fixture instance acceptance",
+    "ordinary legacy precondition preserved",
+    "unsupported multi-level/complex/unknown physical geometry fails",
+    "separate source import image hook remains unchanged",
+    "no owner/corridor/installation/whole appearance admission"
+  ]
+}
