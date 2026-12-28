@@ -1,0 +1,120 @@
+{
+  "terminal": "SOURCE_ONLY_CUSTOM_IDB_READ_CLOSE_CANDIDATE_NO_TEST_OR_MEMORY_MEASUREMENT",
+  "scope": "one read ownership error path only, no viewport renderer/cache/LOD/export authority changes",
+  "sourcePlanGit": "74fa88427877fdf9b4ef9fc44bc26394ee213590",
+  "sources": {
+    "src/lib/assetStore.ts": {
+      "pre": [
+        2433,
+        "361ae5c36aaf245aba70b9d8df5758989c671d7659746f508fb1aac371deaca9",
+        "a63be8167dc304396a3e555d01b5bde123775e5a"
+      ],
+      "post": [
+        2542,
+        "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4",
+        "6760630babfea2f10229ead78f3330934e209719"
+      ]
+    },
+    "src/lib/assetStoreReadLifecycle.test.ts": {
+      "pre": null,
+      "post": [
+        4116,
+        "1b52a562a41ceb1b6aada54e6a60b777a6a26151c416f297b2f04dd92a0b93cc",
+        "e1131231d7b97f0e9357cc3e497208f60785a553"
+      ]
+    }
+  },
+  "sourceComposition": {
+    "adopted1309": {
+      "base": [
+        1309,
+        "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+      ],
+      "A0TestOnly": [
+        1310,
+        "f8289d019c5e33d2f8521d378c5cbec1629786480bd70758b7e180a2d439da72"
+      ],
+      "B": [
+        1310,
+        "204dadbe14c9dab63f9c065cc1dcf1bd31472fc37fba303a6fdf8eaf24972805"
+      ],
+      "fullExpected": [
+        498,
+        5031
+      ],
+      "config": "0b8fc4ca9b052d16e043e15c717bfd8df955b142a812923ab1ffb59ad897d880"
+    },
+    "conditionalV3": {
+      "base": [
+        1314,
+        "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+      ],
+      "A0TestOnly": [
+        1315,
+        "560cc27de036646e57f1956cc0eba6605532968a998206e3c13135c180be200b"
+      ],
+      "B": [
+        1315,
+        "817c776373d90379e48516882e9dc2412f5e53dbc9ab292b724d9d1cd23ff64e"
+      ],
+      "fullExpected": [
+        500,
+        5038
+      ],
+      "config": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+      "mustAdoptExactV3BeforeStage": true
+    }
+  },
+  "stageDriver": {
+    "git": "a39a3e3e49f804415d8898c95a6cab34684cbf8c",
+    "sha": "d4c97f9b36f3344c35ad687246541716b634a8b3bc4137537fac6c88ba92d55a",
+    "path": "/tmp/stage-asset-read-lifecycle.py",
+    "payload": "/tmp/asset-read-lifecycle-payload/{assetStore.ts,assetStoreReadLifecycle.test.ts}",
+    "commands": "python stage-asset-read-lifecycle.py 1309|1314-v3 verify|stage-a0|stage-b; conditional V3 --adoption-proof actual root receipt",
+    "A0": "test-only old source, not adopted, expected demonstration 6 close failure / 4 other pass; preserve all first outputs",
+    "B": "source candidate target new10 tests PASS, existing builtinAssets actual compiled rows unchanged",
+    "normalStage": "private src/assets/scripts exact, no actual worker source, all private flags off"
+  },
+  "runGates": {
+    "memoryKiB": 4194304,
+    "cpu": 1,
+    "A0Target": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/lib/assetStoreReadLifecycle.test.ts; actual expected old close assertions fail6 only, 4 pass, first failing archive retained; if any other failure stop",
+    "BTarget": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/lib/assetStoreReadLifecycle.test.ts src/lib/builtinAssets.test.ts; exact new10 plus existing builtin count from current source, no failure",
+    "tsc": [
+      "./node_modules/.bin/tsc --noEmit -p tsconfig.app.json",
+      "./node_modules/.bin/tsc --noEmit -p tsconfig.node.json"
+    ],
+    "full": "npm test -- --maxWorkers=1 clean scripts, expected counts per selected source; no extra diagnostic src",
+    "build": "./node_modules/.bin/vite build --outDir <fresh>; all private flags unset; ordinary JS index intentionally new because runtime read cleanup source; seven static artifacts exact; no claim default8 bytes exact",
+    "native": "separate private actual stage cloned after target/full/build; source manifest exact new source and config, actual custom fault-path/no mutation plus all ordinary source exports (JSON/CSV/SVG/DXF/PDF/ZIP/GLB) same as prior actual root baseline. Fresh repinned default-off raw4 source contract, each worker receipt+GLB byte exact current1309 (or V3 after adoption). No test injection in normal source; no actual run now.",
+    "browser": "isolated custom IDB ownership failure test and separate builtin MUGI view-switch telemetry plan in sourcePlanGit; unsupported browser HOLD, not pretend memory or speed."
+  },
+  "reference": {
+    "specClose": "https://w3c.github.io/IndexedDB/#dom-idbdatabase-close",
+    "specAlgorithm": "https://w3c.github.io/IndexedDB/#closing-a-database-connection",
+    "normalMugi": {
+      "raw": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "builtins": "16/16",
+      "importedImageReferences": 0,
+      "notAffectedByCustomIdbFix": true
+    },
+    "ThreePreviewPinned": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "old1309FullProofSHA": "997c011644828eae0aab8849b9c68070dc768d72c2fcde94d720e8a6549d3ea7",
+    "old1309OffProofSHA": "05a95b75f8dc37d26499d8e1eec5012361fe737f7aebb6fb14df1270aa007325",
+    "old1309Raw4GLB": [
+      "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+    ],
+    "old1309Raw4Receipts": [
+      "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24",
+      "a235aa2e0bc03a09d3ccca54add23cbc9086c6d930a9e118d1a4514a1185b3d2",
+      "aa2ee5d82f8ff8a29f03f49cf8c583a9348a15610a23514babb0f59195fc26f7",
+      "65b8484599bdd4dea5f9d4d2e554700efa7d2109e0a42ae05a4687038fcc3fd6"
+    ]
+  },
+  "executed": false,
+  "measuredMemoryReduction": false,
+  "rootCauseOfOldViewStall": false
+}
