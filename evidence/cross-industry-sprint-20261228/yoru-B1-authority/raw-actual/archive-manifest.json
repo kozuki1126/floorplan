@@ -1,0 +1,99 @@
+{
+  "terminal": "YORU_B1_ORIGINAL_ARCHIVE_FULL_RESTORE_EXACT",
+  "members": 35,
+  "directories": 7,
+  "archiveBytes": 4415085,
+  "archiveSHA256": "f44382f5d35b113eff81c7f4d22d9448d348b8c29a2c081dd5e274f8c4781d81",
+  "parts": [
+    {
+      "index": 0,
+      "name": "part000",
+      "bytes": 480000,
+      "sha256": "595cca6009ba87fbb0874f720a3b08173d667622cc2b9ca646209757c89ee9b1",
+      "git": "a2218cc8cb86fb4544d1c7a0b5f5b2551a079fca",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 1,
+      "name": "part001",
+      "bytes": 480000,
+      "sha256": "4f48e4c87d67e8854276d00a4864427767445a7f967372e57fea07db8396ee50",
+      "git": "acd3147fe59d7760d33380674a9489e739b94406",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 2,
+      "name": "part002",
+      "bytes": 480000,
+      "sha256": "89987218a7f5a426f380a1c23e9585658b90e9cd7ab79fef4baaf6bcbcb24d06",
+      "git": "1ad10146d66f15130cf72fee05634d8b3504950f",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 3,
+      "name": "part003",
+      "bytes": 480000,
+      "sha256": "a8818831d24da4eefce0edd3f491c6d4e73ae975869a4609d3a7126d50ac25ef",
+      "git": "98b0504ed2d288d484b3c0c4f92e007e8031889f",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 4,
+      "name": "part004",
+      "bytes": 480000,
+      "sha256": "63155d6fdda7db6b04117070d1b7b758f2b1433f84c1c051502eb464c059ccd1",
+      "git": "4a58dc67afa1c3bd7e0c18ce7bd870191995120b",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 5,
+      "name": "part005",
+      "bytes": 480000,
+      "sha256": "ac8e245ae401ec588e081724dc4a35188670f9c918d5850898e86abca4bae534",
+      "git": "418b2e704fd4439f735d7be4b51399ab88ce2939",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 6,
+      "name": "part006",
+      "bytes": 480000,
+      "sha256": "9eab729a4392acc46eb1fcda029904b86b5d5f77975951bfc809a812c2770e0a",
+      "git": "2dd8a6943985a1a872ab6b5bf6a19d0e1c3f275a",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 7,
+      "name": "part007",
+      "bytes": 480000,
+      "sha256": "ce6fc20dd3abcdd30e2f5e24927b2b6361f9860527e0b0b9beff7ef3797875db",
+      "git": "9eac51055175caed9d850ee79809a73efcfae54a",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 8,
+      "name": "part008",
+      "bytes": 480000,
+      "sha256": "78cc3617ae5423d086468da85542ede8480faadc31328e5388d1ca12908c7df2",
+      "git": "592619d2bbc9aea61a02be5b54d9f396916a530b",
+      "remoteCreateGitExact": true
+    },
+    {
+      "index": 9,
+      "name": "part009",
+      "bytes": 95085,
+      "sha256": "39b721230adc9180a3daa6a26e33a9b39ea6a8b1d0132738e8eaef6481eb7a6f",
+      "git": "f60ab62dd7040e71d5562cfad696def459ad40df",
+      "remoteCreateGitExact": true
+    }
+  ],
+  "inputManifestGit": "5366d328a1d1d6f02c10e64ed62af590017b3b17",
+  "format": "tar.zst, deterministic mtime0 uid/gid0, zstd-3 (parent created)",
+  "restore": "concatenate part000..009 in order, assert archive SHA, zstd -dc | tar -xf -; verify original member SHA and Git SHA from input manifest. All original member bytes independently verified against source, 35 regular files +7 directories.",
+  "remoteReadback": "unattached binary fetch_blob returned no content; all create_blob SHA exactly matched local Git SHA. Require attached branch path binary readback witness separately.",
+  "rawIndependent": {
+    "sha256": "56d7e48de2d56553f91e46334a90ecaf749b74a0ea713717a2da914124b2c383",
+    "nonTargetGraphExact": 959,
+    "restorationByteExact": true
+  },
+  "scope": "CG-only raw and native CAD; no rendering/browser/ordinary GLB/safety admission"
+}

@@ -1,0 +1,423 @@
+{
+  "terminal": "PASS_B1_ACTUAL_A0_B_A1_VIRTUAL_C320_GEOMETRIC_SWEEPS_ONLY",
+  "sourceB1IndependentReceiptSHA256": "56d7e48de2d56553f91e46334a90ecaf749b74a0ea713717a2da914124b2c383",
+  "sourcePlanSHA256": "8216072f6f1b552c12f812b7f45c2890b8b28ed9b7241c5100509e3f5dab31d2",
+  "arms": [
+    {
+      "arm": "A0",
+      "rawSHA256": "207ce83f32e6387bf7673358997844918133181e46243b7b72a9d071b4b245a1",
+      "actualTriangles": 130524,
+      "actualFixtureCount": 24,
+      "virtualFiveStoolTriangleCounts": {
+        "fixture-fictional-ramen-yoru-stool0": 1864,
+        "fixture-fictional-ramen-yoru-stool1": 1864,
+        "fixture-fictional-ramen-yoru-stool2": 1864,
+        "fixture-fictional-ramen-yoru-stool3": 1864,
+        "fixture-fictional-ramen-yoru-stool4": 1864
+      },
+      "authoredOrLegacyWallGeometry": [
+        {
+          "node": 745,
+          "name": "厨房_kitchen_FrontLeftPartition",
+          "owner": "厨房_kitchen_FrontLeftPartition",
+          "bboxPlanMmFL": [
+            [
+              2.861022994693485e-05,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              2559.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        },
+        {
+          "node": 746,
+          "name": "厨房_kitchen_FrontRightPartition",
+          "owner": "厨房_kitchen_FrontRightPartition",
+          "bboxPlanMmFL": [
+            [
+              5440.0000286102295,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              7999.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        },
+        {
+          "node": 747,
+          "name": "厨房_kitchen_PortalJamb",
+          "owner": "厨房_kitchen_PortalJamb",
+          "bboxPlanMmFL": [
+            [
+              2560.0000001490116,
+              3739.249999821186,
+              5.7220459037665705e-05
+            ],
+            [
+              2614.9999998509884,
+              3860.750000178814,
+              2119.999942779541
+            ]
+          ]
+        },
+        {
+          "node": 748,
+          "name": "厨房_kitchen_PortalJamb",
+          "owner": "厨房_kitchen_PortalJamb",
+          "bboxPlanMmFL": [
+            [
+              5385.000000149012,
+              3739.249999821186,
+              5.7220459037665705e-05
+            ],
+            [
+              5439.999999850988,
+              3860.750000178814,
+              2119.999942779541
+            ]
+          ]
+        },
+        {
+          "node": 749,
+          "name": "厨房_kitchen_PortalHead",
+          "owner": "厨房_kitchen_PortalHead",
+          "bboxPlanMmFL": [
+            [
+              2559.999942779541,
+              3739.249999821186,
+              2065.000000149012
+            ],
+            [
+              5440.000057220459,
+              3860.750000178814,
+              2119.999999850989
+            ]
+          ]
+        }
+      ],
+      "excludedDisplayLines": [],
+      "sweeps": {
+        "staff_vertical": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 425.02489338861085
+          }
+        },
+        "staff_horizontal": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 4.649999821186157,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 4.600000000000364
+          }
+        },
+        "customer_main": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 35.80000061094688,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 585.2349955359813
+          }
+        },
+        "customer_branch": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 30.000006556510925,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 550.0
+          }
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "rawSHA256": "8f75858bdbfe1bc4deebf58dc781d4f38b1b8b11e21a85008287283a35cffcd6",
+      "actualTriangles": 128772,
+      "actualFixtureCount": 24,
+      "virtualFiveStoolTriangleCounts": {
+        "fixture-fictional-ramen-yoru-stool0": 1864,
+        "fixture-fictional-ramen-yoru-stool1": 1864,
+        "fixture-fictional-ramen-yoru-stool2": 1864,
+        "fixture-fictional-ramen-yoru-stool3": 1864,
+        "fixture-fictional-ramen-yoru-stool4": 1864
+      },
+      "authoredOrLegacyWallGeometry": [
+        {
+          "node": 743,
+          "name": null,
+          "owner": "wall-fictional-ramen-yoru-b1-kitchen-front",
+          "bboxPlanMmFL": [
+            [
+              2.861022994693485e-05,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              2559.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        },
+        {
+          "node": 745,
+          "name": null,
+          "owner": "wall-fictional-ramen-yoru-b1-kitchen-front",
+          "bboxPlanMmFL": [
+            [
+              2559.999942779541,
+              3754.9999982118607,
+              2119.9999964237213
+            ],
+            [
+              5440.000057220459,
+              3845.0000017881393,
+              2800.0000035762787
+            ]
+          ]
+        },
+        {
+          "node": 748,
+          "name": null,
+          "owner": "wall-fictional-ramen-yoru-b1-kitchen-front",
+          "bboxPlanMmFL": [
+            [
+              5440.0000286102295,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              7999.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        }
+      ],
+      "excludedDisplayLines": [
+        {
+          "node": 744,
+          "mesh": 726,
+          "material": 178,
+          "mode": 1,
+          "count": 24,
+          "parents": [
+            0,
+            1,
+            742
+          ],
+          "classification": "explicit authored wall display line only, not solid triangle surface"
+        },
+        {
+          "node": 746,
+          "mesh": 728,
+          "material": 180,
+          "mode": 1,
+          "count": 24,
+          "parents": [
+            0,
+            1,
+            742
+          ],
+          "classification": "explicit authored wall display line only, not solid triangle surface"
+        },
+        {
+          "node": 749,
+          "mesh": 730,
+          "material": 182,
+          "mode": 1,
+          "count": 24,
+          "parents": [
+            0,
+            1,
+            742
+          ],
+          "classification": "explicit authored wall display line only, not solid triangle surface"
+        }
+      ],
+      "sweeps": {
+        "staff_vertical": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 425.02489338861085
+          }
+        },
+        "staff_horizontal": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 20.399998211860748,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 4.600000000000364
+          }
+        },
+        "customer_main": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 35.80000061094688,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 585.2349955359813
+          }
+        },
+        "customer_branch": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 30.000006556510925,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 550.0
+          }
+        }
+      }
+    },
+    {
+      "arm": "A1",
+      "rawSHA256": "207ce83f32e6387bf7673358997844918133181e46243b7b72a9d071b4b245a1",
+      "actualTriangles": 130524,
+      "actualFixtureCount": 24,
+      "virtualFiveStoolTriangleCounts": {
+        "fixture-fictional-ramen-yoru-stool0": 1864,
+        "fixture-fictional-ramen-yoru-stool1": 1864,
+        "fixture-fictional-ramen-yoru-stool2": 1864,
+        "fixture-fictional-ramen-yoru-stool3": 1864,
+        "fixture-fictional-ramen-yoru-stool4": 1864
+      },
+      "authoredOrLegacyWallGeometry": [
+        {
+          "node": 745,
+          "name": "厨房_kitchen_FrontLeftPartition",
+          "owner": "厨房_kitchen_FrontLeftPartition",
+          "bboxPlanMmFL": [
+            [
+              2.861022994693485e-05,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              2559.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        },
+        {
+          "node": 746,
+          "name": "厨房_kitchen_FrontRightPartition",
+          "owner": "厨房_kitchen_FrontRightPartition",
+          "bboxPlanMmFL": [
+            [
+              5440.0000286102295,
+              3754.9999982118607,
+              2.3841857821338408e-05
+            ],
+            [
+              7999.9999713897705,
+              3845.0000017881393,
+              2799.999976158142
+            ]
+          ]
+        },
+        {
+          "node": 747,
+          "name": "厨房_kitchen_PortalJamb",
+          "owner": "厨房_kitchen_PortalJamb",
+          "bboxPlanMmFL": [
+            [
+              2560.0000001490116,
+              3739.249999821186,
+              5.7220459037665705e-05
+            ],
+            [
+              2614.9999998509884,
+              3860.750000178814,
+              2119.999942779541
+            ]
+          ]
+        },
+        {
+          "node": 748,
+          "name": "厨房_kitchen_PortalJamb",
+          "owner": "厨房_kitchen_PortalJamb",
+          "bboxPlanMmFL": [
+            [
+              5385.000000149012,
+              3739.249999821186,
+              5.7220459037665705e-05
+            ],
+            [
+              5439.999999850988,
+              3860.750000178814,
+              2119.999942779541
+            ]
+          ]
+        },
+        {
+          "node": 749,
+          "name": "厨房_kitchen_PortalHead",
+          "owner": "厨房_kitchen_PortalHead",
+          "bboxPlanMmFL": [
+            [
+              2559.999942779541,
+              3739.249999821186,
+              2065.000000149012
+            ],
+            [
+              5440.000057220459,
+              3860.750000178814,
+              2119.999999850989
+            ]
+          ]
+        }
+      ],
+      "excludedDisplayLines": [],
+      "sweeps": {
+        "staff_vertical": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 425.02489338861085
+          }
+        },
+        "staff_horizontal": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 4.649999821186157,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 4.600000000000364
+          }
+        },
+        "customer_main": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 35.80000061094688,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 585.2349955359813
+          }
+        },
+        "customer_branch": {
+          "triAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 30.000006556510925,
+          "externalCounter": {
+            "inclusiveAabbIntersection": false,
+            "minHorizontalGapMm": 550.0
+          }
+        }
+      }
+    }
+  ],
+  "sameLaneA0A1ByteExact": true,
+  "nativeC320ActualProduced": false,
+  "counterNativePlaced": false,
+  "sameLaneCeilingCount": 0,
+  "scope": "actual A0/B/A1 raw no-ceiling B1 comparison, virtual five stools + external counter only, no native candidate actual or placement/operation/egress/load approval; customer route starts inside closed door, service zone semantic overrun unresolved"
+}
