@@ -1,0 +1,187 @@
+{
+  "schema": "floorplan-provisional-nominal-reference-ledger-v1-proposal",
+  "state": "source-plan-only-not-admitted",
+  "candidateKey": "rsc-d150kh",
+  "maker": "三洋スーパースタンド株式会社",
+  "sku": "RSC-D150KH",
+  "source": {
+    "current": "https://www.sanyoss.jp/products/register/checker/checker-register/sliding-doors.html",
+    "familyDrawingPhoto": "https://www.sanyo-asco.co.jp/shopping/catalog/img/pdf/catalog-vol2_P213-P233-around-regi-juki.pdf#page=4",
+    "catalogPrintedPage": 216,
+    "identityReview": "f6f3fb594027aec44815eda16c68e05a5ea5024b"
+  },
+  "nominalMm": [
+    1500,
+    450,
+    800
+  ],
+  "sourceBodyWdMm": [
+    1460,
+    410
+  ],
+  "modelBoundsMm": [
+    -750,
+    -225,
+    0,
+    750,
+    225,
+    800
+  ],
+  "modelPose": "assumed-static-two-sliding-leaves-closed",
+  "sourcePhotoPose": "partly-open-family-not-exact-sku",
+  "doorSide": "authored-local-negative-Y",
+  "realOccupiedMm": null,
+  "operatingClearanceMm": null,
+  "price": {
+    "status": "unknown",
+    "yen": null,
+    "sourceUrl": null,
+    "dateJst": null,
+    "scope": "unknown-not-budget"
+  },
+  "raw": {
+    "receiptSha256": "5e4f0ddf5b710b36e45ad26c8e76c6480d5d6911ac617beb3876395f9f2d93c2",
+    "archiveManifest": "fb7078f90e8b27f42db6d87aeb65d76026de0897",
+    "lods": [
+      {
+        "lod": "near",
+        "sha256": "dfe036fb4d7de71b1fa54f4901d930d830d08e3e697fc96a77bbfb3e5c6b976d",
+        "bytes": 44720,
+        "triangles": 820,
+        "draws": 5,
+        "roles": [
+          {
+            "name": "top_light_approx",
+            "triangles": 140
+          },
+          {
+            "name": "top_dark_edge_approx",
+            "triangles": 140
+          },
+          {
+            "name": "white_case_approx",
+            "triangles": 132
+          },
+          {
+            "name": "white_sliding_leaf_approx",
+            "triangles": 24
+          },
+          {
+            "name": "round_pull_metal_approx",
+            "triangles": 384
+          }
+        ]
+      },
+      {
+        "lod": "mid",
+        "sha256": "e77f569220836134697ef4d7e786c6bb969f8de7a3beb03c1fe5d99dc7535a34",
+        "bytes": 29164,
+        "triangles": 500,
+        "draws": 5,
+        "roles": [
+          {
+            "name": "top_light_approx",
+            "triangles": 76
+          },
+          {
+            "name": "top_dark_edge_approx",
+            "triangles": 76
+          },
+          {
+            "name": "white_case_approx",
+            "triangles": 132
+          },
+          {
+            "name": "white_sliding_leaf_approx",
+            "triangles": 24
+          },
+          {
+            "name": "round_pull_metal_approx",
+            "triangles": 192
+          }
+        ]
+      },
+      {
+        "lod": "far",
+        "sha256": "934116865f0aa6fc595714a5fe2f589215698bad7c580103bce3066767b6c41b",
+        "bytes": 23164,
+        "triangles": 372,
+        "draws": 5,
+        "roles": [
+          {
+            "name": "top_light_approx",
+            "triangles": 44
+          },
+          {
+            "name": "top_dark_edge_approx",
+            "triangles": 44
+          },
+          {
+            "name": "white_case_approx",
+            "triangles": 132
+          },
+          {
+            "name": "white_sliding_leaf_approx",
+            "triangles": 24
+          },
+          {
+            "name": "round_pull_metal_approx",
+            "triangles": 128
+          }
+        ]
+      }
+    ],
+    "actualRoleRays": 48
+  },
+  "visual": {
+    "status": "HOLD",
+    "archiveManifest": "0e384651b8c50de19e4af8c0ce05606a2aeeb9c7",
+    "reason": "family photo partly open, exact closed pose/rear/material finish/handle geometry unverified"
+  },
+  "support": null,
+  "operation": "not-modeled",
+  "installation": "unverified",
+  "adoption": "not-registered",
+  "nativePlacement": false,
+  "fulfillsDemand": false,
+  "contributesToBudget": false,
+  "defaultExport": false,
+  "coverage": [
+    [
+      "cafe-compact",
+      2,
+      600,
+      590,
+      200
+    ],
+    [
+      "ramen-quick",
+      2,
+      300,
+      290,
+      150
+    ],
+    [
+      "bakery",
+      2,
+      500,
+      490,
+      200
+    ],
+    [
+      "convenience",
+      1,
+      200,
+      200,
+      200
+    ],
+    [
+      "apparel",
+      1,
+      300,
+      300,
+      150
+    ]
+  ],
+  "coverageScope": "Arithmetic only for separate hypothetical sidecar comparison; no quantity/fulfillment or auto placement. Two independent units assumed optional 10mm gap, not manufacturer."
+}
