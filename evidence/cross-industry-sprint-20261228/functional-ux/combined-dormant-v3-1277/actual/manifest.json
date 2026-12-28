@@ -1,0 +1,119 @@
+{
+  "schema": "combined-dormant-placement-catalog-1277-actual",
+  "terminal": "COMBINED_DORMANT_FULL_DEFAULT8_AND_PRIVATE_BOTH_GRAPH_PASS_ONLY",
+  "source": [
+    1277,
+    "676d26217b3426fb99c1e8e075c8f45ef69f3a5609d8a8d7d63ecd6de99744dc"
+  ],
+  "sourceManifestGit": "623c8b80f7e5bfdb127e90849db8727019e5b434",
+  "actual": {
+    "target": {
+      "files": 15,
+      "tests": 486,
+      "wallSeconds": 35.1
+    },
+    "full": {
+      "files": 480,
+      "tests": 4933,
+      "wallSeconds": 561.85
+    },
+    "appTsc": true,
+    "nodeTsc": true,
+    "docs": true,
+    "default8ByteExact": true,
+    "defaultIndex": {
+      "bytes": 37367279,
+      "sha256": "3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e"
+    },
+    "bothPrivateBuild": true,
+    "bothEnabledMarkers": true,
+    "bothIndex": {
+      "bytes": 37914646,
+      "sha256": "84f11ccf82fb7420a664a5b756136d131cfacfab1af1926722218aac04bc94de"
+    },
+    "bothPrivateNonIndex7Exact": true
+  },
+  "intermediateHolds": [
+    {
+      "kind": "resource-gate",
+      "stage": "after target/TSC/docs, before full",
+      "status": "root reported MemAvailable below unchanged gate, no full execution in initial command; resumed after same gate passed",
+      "rawCommandLogGit": "cdeaaac5d892e44a93a47dc4a2d7986caeacbd0b"
+    },
+    {
+      "kind": "source-isolation",
+      "stage": "post full",
+      "status": "root reported thirteen new source paths were hardlinked when conditional1280 staged; nlink==1 guard correctly refused despite exact source bytes. Root detached those13 with before/after SHA; independent post-detach current evidence all13 nlink1, distinct inode identity and exact SHA/size, 1277/1280 exact current inventories. Child did not observe initial nlink violation; root reported.",
+      "independentCurrentProofGit": "5b42ee0feea9b334ec73d997b5181324c6a1ff73",
+      "noThresholdRelaxation": true
+    }
+  ],
+  "raw4Pending": true,
+  "browserActual": false,
+  "runtimeAdmission": false,
+  "files": [
+    {
+      "path": "command.log",
+      "bytes": 1964,
+      "sha256": "84d6c4c957a91775a95a6716f2698712405b5e4538e64c3ef79d84ba189ccc56",
+      "gitSHA": "cdeaaac5d892e44a93a47dc4a2d7986caeacbd0b",
+      "uploadExact": true
+    },
+    {
+      "path": "target.log",
+      "bytes": 267,
+      "sha256": "10a60734afec6ee999b17832f2ad912cac3ef6e1683d7c629c3b7bdc7451c05f",
+      "gitSHA": "8b4c5759642e32cfd51c2895866a2d7f6cefc9b9",
+      "uploadExact": true
+    },
+    {
+      "path": "app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "uploadExact": true
+    },
+    {
+      "path": "node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "uploadExact": true
+    },
+    {
+      "path": "docs.log",
+      "bytes": 52,
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "gitSHA": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+      "uploadExact": true
+    },
+    {
+      "path": "full.log",
+      "bytes": 276,
+      "sha256": "19645394879666c25a8fbf7bb4378a23380b2e3425a8bebc536970d31758dda6",
+      "gitSHA": "c150004eafc339a1645ff2891b82d5c9ae199d86",
+      "uploadExact": true
+    },
+    {
+      "path": "default-build.log",
+      "bytes": 532,
+      "sha256": "7c1052bc48701eab025ed66e59c91ba21ae7639da0ca8afdfa8448b6f4f5bbd6",
+      "gitSHA": "6543edfd816e25fa4033c69bbfbaf25d200a59f2",
+      "uploadExact": true
+    },
+    {
+      "path": "both-build.log",
+      "bytes": 610,
+      "sha256": "5d99e87896f9a91fc69e791bb1e0c73984787d78e763b9c917458c704ec79fcc",
+      "gitSHA": "82663898b06f8a7c36ca544b97533e27a62cb437",
+      "uploadExact": true
+    },
+    {
+      "path": "runtime-proof.json",
+      "bytes": 4483,
+      "sha256": "b61f017658466f2dee3e8212a66d51462481402e12840088ca6208abffca5572",
+      "gitSHA": "84a897e9491dec1554c110e6a7516656152ef658",
+      "uploadExact": true
+    }
+  ]
+}
