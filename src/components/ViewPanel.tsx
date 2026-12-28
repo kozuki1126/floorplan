@@ -3,6 +3,7 @@ import './ViewPanelLevelAttributes.css';
 import './ViewPanelFacadeKpiCompact.css';
 import './ViewPanelSingleFloorVertical.css';
 import './ViewPanelLayerGrid.css';
+import './ViewPanelSavedGlbGroup.css';
 import {ViewSectionBoxControls} from './ViewSectionBoxControls';
 import {ModelAssetLibraryRow} from './ModelAssetLibraryRow';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -219,6 +220,34 @@ export function ViewPanel({
   };
   // Only 2D plan viewing is task-first. Three/split and editing keep the legacy order.
   const planViewing = readOnly && viewMode === 'plan';
+  // Viewing-only, multiple models. Editable/direct actions and Three/split
+  // retain exactly the original library node, without a wrapping disclosure.
+  const compactSavedGlb = planViewing && modelAssets.length>1;
+  const builtinGlbCount=compactSavedGlb?modelAssets.filter(asset=>isBuiltinAssetStorageKey(asset.storageKey)).length:0;
+  const protectedGlbCount=compactSavedGlb?modelAssets.filter(asset=>{const usage=assetUsage[asset.id];return !!usage&&usage.currentReferences+usage.recoveryReferences>0;}).length:0;
+  const selectedModelAsset=compactSavedGlb?modelAssets.find(asset=>asset.id===selectedFixtureAssetId):undefined;
+  const savedModelLibrary=(
+    <div className="model-asset-library" aria-label="保存済みGLBライブラリ">
+      <div className="block-header">
+        <strong>保存済みGLB（{modelAssets.length}）</strong>
+        <span className="unit">{selectedFixtureName ? `割当先: ${selectedFixtureName}` : '什器を選択して再利用'}</span>
+      </div>
+      {modelAssets.length === 0 && <p className="empty">GLBを読み込むと、ここから別の什器にも再利用できます。</p>}
+      <ul className="model-asset-list">
+        {modelAssets.map((asset) => (
+          <ModelAssetLibraryRow key={asset.id} asset={asset}
+            sizeLabel={formatAssetSize(asset.byteLength)}
+            usage={assetUsage[asset.id] ?? { currentReferences: 0, recoveryReferences: 0 }}
+            readOnly={readOnly} busy={assetActionId !== null || importPending}
+            selectedFixtureName={selectedFixtureName} modelImportDisabled={modelImportDisabled}
+            assigned={selectedFixtureAssetId === asset.id}
+            onAssign={() => void runAssetAssignment(asset)}
+            onDelete={() => void runAssetDeletion(asset)}
+          />
+        ))}
+      </ul>
+    </div>
+  );
   const displayTemplateControls = (
       <section key="display-template-controls" className="panel-block">
         <h2><Layers3 size={14} /> 表示テンプレート</h2>
@@ -575,26 +604,17 @@ export function ViewPanel({
             {assetImport.message}
           </p>
         )}
-        <div className="model-asset-library" aria-label="保存済みGLBライブラリ">
-          <div className="block-header">
-            <strong>保存済みGLB（{modelAssets.length}）</strong>
-            <span className="unit">{selectedFixtureName ? `割当先: ${selectedFixtureName}` : '什器を選択して再利用'}</span>
-          </div>
-          {modelAssets.length === 0 && <p className="empty">GLBを読み込むと、ここから別の什器にも再利用できます。</p>}
-          <ul className="model-asset-list">
-            {modelAssets.map((asset) => (
-              <ModelAssetLibraryRow key={asset.id} asset={asset}
-                sizeLabel={formatAssetSize(asset.byteLength)}
-                usage={assetUsage[asset.id] ?? { currentReferences: 0, recoveryReferences: 0 }}
-                readOnly={readOnly} busy={assetActionId !== null || importPending}
-                selectedFixtureName={selectedFixtureName} modelImportDisabled={modelImportDisabled}
-                assigned={selectedFixtureAssetId === asset.id}
-                onAssign={() => void runAssetAssignment(asset)}
-                onDelete={() => void runAssetDeletion(asset)}
-              />
-            ))}
-          </ul>
-        </div>
+        {compactSavedGlb ? <details className="panel-disclosure view-saved-glb-group" data-role="view-saved-glb-group" aria-busy={assetActionId!==null||importPending||undefined}>
+          <summary onKeyDown={event=>{if(event.code==='Space'||event.key===' '||event.key==='Enter')event.stopPropagation();}}>
+            <span className="view-saved-glb-summary">
+              <strong>保存済みGLB（{modelAssets.length}）</strong>
+              <small>閲覧・割当／削除不可{builtinGlbCount>0&&' ／ 内蔵 '+builtinGlbCount+'件・外観未認証'}</small>
+              <small>参照保護 {protectedGlbCount}件（現在・履歴／保存）</small>
+              <small>{selectedFixtureName?'割当先: '+selectedFixtureName:'割当先未選択'}{selectedFixtureName&&<span>{selectedModelAsset?' ／ 割当中: '+selectedModelAsset.name:selectedFixtureAssetId?' ／ 割当GLB未確認':' ／ 割当なし'}</span>}</small>
+            </span>
+          </summary>
+          {savedModelLibrary}
+        </details> : savedModelLibrary}
         {underlays.map((underlay) => (
           <div className="underlay-card" key={underlay.id}>
             <div className="block-header"><strong>{underlay.name}</strong><button disabled={readOnly || activeLevel?.locked} type="button" className="text-danger" onClick={() => onDeleteUnderlay(underlay.id)}>削除</button></div>
