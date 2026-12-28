@@ -1,0 +1,368 @@
+{
+  "scope": "Actual private CEIL1 discovery and raw structural/material source-reference PASS only; no admitted CLI, physical, camera, renderer/package/video admission",
+  "sourceInventory": {
+    "files": 1210,
+    "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709"
+  },
+  "sourceMap": {
+    "p0Ceil1DiscoveryContract.mjs": {
+      "sha256": "6177ebf6e138f4512eafe4d1e06ca43a558be760111eafaaac00737a2cabaea4",
+      "size": 7399,
+      "git": "62295da8f7713992a065d7220625fd93968e975e"
+    },
+    "p0Ceil1Discovery.worker.ts": {
+      "sha256": "4d2b3cb85c641c74774bcb7b7ffcd14c58d308d9aef1d3642af7ffdab943e08f",
+      "size": 21562,
+      "git": "72d4ef072afe3fd815788243c7ed209985869683"
+    },
+    "p0Ceil1Discovery.config.ts": {
+      "sha256": "09e87b58bef1eebf71328dcfc26f88861e557f74295447f9ca747d235e4ebf7e",
+      "size": 259,
+      "git": "e43c824bb738a2d6d6e6fd7e8b508b8aacce9927"
+    },
+    "p0Ceil1DiscoverySupervisor.mjs": {
+      "sha256": "d2e390abf933dc0f54fdabb463f15d95bf1710fff7672edb1797617c29952547",
+      "size": 6124,
+      "git": "270f233f11c0191400abace2504c378320a37673"
+    }
+  },
+  "actualCases": [
+    {
+      "mode": "active",
+      "terminal": "CEIL1_RAW_DISCOVERY_ONLY_NOT_ADMITTED",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourceInventory": {
+        "files": 1210,
+        "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1210,
+        "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "includedCeilingIds": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ]
+      },
+      "output": {
+        "fileSha": "a49110d83ac9d75e8518a2cb39dfee09c2347826ee4e8504891851b33a136a6d",
+        "size": 10288600,
+        "nodes": 1224,
+        "meshes": 1023,
+        "accessors": 3911,
+        "materialCount": 239,
+        "imageCount": 341
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "files": {
+        "manifest.json": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/manifest.json",
+          "size": 570,
+          "sha256": "6d8f2c523f47b70f51ae4769930acbf9d91b5ad72b1a5fa2f1b34493b368385b"
+        },
+        "supervisor.json": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/supervisor.json",
+          "size": 1576,
+          "sha256": "119ff83395e07e08dc787112fc0be4ec1a181e40a479588c8846d4ee7b079ad7"
+        },
+        "worker.log": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/worker.log",
+          "size": 220,
+          "sha256": "4ee2575f31f9294417a2183a18dbe5ffa55c6238eb647d4fceee78e7aa853266"
+        },
+        "worker/receipt.json": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/worker/receipt.json",
+          "size": 4157679,
+          "sha256": "ea1be9b6d1c801ee3728c135834d941a9783e9b0349ab9ba9070308e1fb9668b"
+        },
+        "worker/trace.jsonl": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/worker/trace.jsonl",
+          "size": 2598544,
+          "sha256": "2b622056ae7319645cad4c0bc844baf1ce99323259764b70c09cddfbfaeec84a"
+        },
+        "worker/offline-diagnostic.glb": {
+          "path": "/tmp/offline-cg-result-ceil1-active-v1/worker/offline-diagnostic.glb",
+          "size": 10288600,
+          "sha256": "a49110d83ac9d75e8518a2cb39dfee09c2347826ee4e8504891851b33a136a6d"
+        }
+      },
+      "nativeSha": "4d0dd1d6a934772bc3e12a0e1ceab3adfb6924cdf2db97d2d3107f1dbe6d52cd",
+      "canonicalSha": "09ae84f3a1dafbdd5b93b13b7fb0739754805385fa7f62d481d30615c2f8a24d",
+      "discovery": {
+        "mode": "active",
+        "oldP0ReceiptSha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+        "rawExpectation": null,
+        "sourceOnlyNoAdmission": true
+      }
+    },
+    {
+      "mode": "passive",
+      "terminal": "CEIL1_RAW_DISCOVERY_ONLY_NOT_ADMITTED",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "sourceInventory": {
+        "files": 1210,
+        "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "sourceAfter": {
+        "files": 1210,
+        "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "includedCeilingIds": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ],
+        "passiveCeiling": {
+          "policy": "passive-registered-white",
+          "changedCeilingIds": [
+            "ceiling-fictional-cafe-P0-service-reference-v1"
+          ],
+          "untouchedCeilingIds": []
+        }
+      },
+      "output": {
+        "fileSha": "1ba6f541eaaf45934f048159f2e200b82815e351b2e9aade6b12bc3ff09a28d4",
+        "size": 10288676,
+        "nodes": 1224,
+        "meshes": 1023,
+        "accessors": 3911,
+        "materialCount": 239,
+        "imageCount": 341
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "files": {
+        "manifest.json": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/manifest.json",
+          "size": 572,
+          "sha256": "df759fbbf70be314839e57e370fe430253ef99d24a550dbc9810bcf659ed6495"
+        },
+        "supervisor.json": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/supervisor.json",
+          "size": 1577,
+          "sha256": "3f44f2f1e7e6a02041a8f84f5f108c5c2d53cb4c446308f96c67abb2cbb98a38"
+        },
+        "worker.log": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/worker.log",
+          "size": 220,
+          "sha256": "dc329e1e79c7d8287c917d1565ad8d07012163bbeb8450e49670002cb5a0c65f"
+        },
+        "worker/receipt.json": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/worker/receipt.json",
+          "size": 4158233,
+          "sha256": "05527d3af487307b64d25d01b54b59d793b7b7ecf29b6d07efce387185823765"
+        },
+        "worker/trace.jsonl": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/worker/trace.jsonl",
+          "size": 2596193,
+          "sha256": "c60757dbe1d95ac202596f3838cee5130e37c7621937e986b2dee8cc4b6e096d"
+        },
+        "worker/offline-diagnostic.glb": {
+          "path": "/tmp/offline-cg-result-ceil1-passive-v1/worker/offline-diagnostic.glb",
+          "size": 10288676,
+          "sha256": "1ba6f541eaaf45934f048159f2e200b82815e351b2e9aade6b12bc3ff09a28d4"
+        }
+      },
+      "nativeSha": "4d0dd1d6a934772bc3e12a0e1ceab3adfb6924cdf2db97d2d3107f1dbe6d52cd",
+      "canonicalSha": "09ae84f3a1dafbdd5b93b13b7fb0739754805385fa7f62d481d30615c2f8a24d",
+      "discovery": {
+        "mode": "passive",
+        "oldP0ReceiptSha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+        "rawExpectation": null,
+        "sourceOnlyNoAdmission": true
+      }
+    }
+  ],
+  "smallFiles": [
+    {
+      "mode": "active",
+      "file": "manifest.json",
+      "path": "/tmp/offline-cg-result-ceil1-active-v1/manifest.json",
+      "size": 570,
+      "sha256": "6d8f2c523f47b70f51ae4769930acbf9d91b5ad72b1a5fa2f1b34493b368385b",
+      "git": "9608675e9d616262c29447e43b11b9389da47746"
+    },
+    {
+      "mode": "active",
+      "file": "supervisor.json",
+      "path": "/tmp/offline-cg-result-ceil1-active-v1/supervisor.json",
+      "size": 1576,
+      "sha256": "119ff83395e07e08dc787112fc0be4ec1a181e40a479588c8846d4ee7b079ad7",
+      "git": "070fc7532749d73438d67fbb8ee0a869a7c1d1b6"
+    },
+    {
+      "mode": "active",
+      "file": "worker.log",
+      "path": "/tmp/offline-cg-result-ceil1-active-v1/worker.log",
+      "size": 220,
+      "sha256": "4ee2575f31f9294417a2183a18dbe5ffa55c6238eb647d4fceee78e7aa853266",
+      "git": "e73c9081536b5008934ef8ddd937070a24b4e14e"
+    },
+    {
+      "mode": "passive",
+      "file": "manifest.json",
+      "path": "/tmp/offline-cg-result-ceil1-passive-v1/manifest.json",
+      "size": 572,
+      "sha256": "df759fbbf70be314839e57e370fe430253ef99d24a550dbc9810bcf659ed6495",
+      "git": "bd79cd734ceffe632985d6b75121404d873e6675"
+    },
+    {
+      "mode": "passive",
+      "file": "supervisor.json",
+      "path": "/tmp/offline-cg-result-ceil1-passive-v1/supervisor.json",
+      "size": 1577,
+      "sha256": "3f44f2f1e7e6a02041a8f84f5f108c5c2d53cb4c446308f96c67abb2cbb98a38",
+      "git": "f429f2c58712ce513488f021d6a3482f89428ea1"
+    },
+    {
+      "mode": "passive",
+      "file": "worker.log",
+      "path": "/tmp/offline-cg-result-ceil1-passive-v1/worker.log",
+      "size": 220,
+      "sha256": "dc329e1e79c7d8287c917d1565ad8d07012163bbeb8450e49670002cb5a0c65f",
+      "git": "f66fadbb41749a308242a0a017de7d3b960b5aec"
+    }
+  ],
+  "rawComparator": {
+    "git": "b09d4bd2db1e4d8e73d141bf840d5d257af64890",
+    "sha256": "731926ff57d4a5064c0865986c11ef233820059369a275fd861fa5d1251f8432",
+    "actualReceipt": {
+      "path": "/tmp/p0-ceil1-raw-compare-actual.json",
+      "size": 1383,
+      "sha256": "173d8839240e751776d1b121c96e25923455a0592615ef1f0082e6784bb35892",
+      "git": "8fa6c8becb946e93cea55356104231bc4405f834"
+    }
+  },
+  "fullArchivePending": true,
+  "oldP0RawUnchanged": true,
+  "originalAdmissionsUnchanged": true,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
