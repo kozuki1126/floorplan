@@ -1,0 +1,29 @@
+{
+  "terminal": "PASS_ALL_THREE_INPUT_PFM_LOSSLESS_RECONSTRUCTION_IN_MEMORY",
+  "parserSHA": "8f54653e519204a24ef7115f8eac0ab92af944b47b464b1edad14429082b0fd1",
+  "pfmRecipe": "PF newline 640 360 newline -1.0 newline; source float32 little-endian channels RGB or XYZ for normal; reverse row order; contiguous, no clamp",
+  "rows": [
+    {
+      "kind": "beauty",
+      "EXRsha": "097441f2ed6102921cac1bb0a239154b24d6fef9fe4dc2080093c6ade0e35ba6",
+      "PFMsha": "0b672205a01cf265a6428d334ea196665699fa0161f13696db3c60fa6daf84cc",
+      "bytes": 2764816,
+      "byteExact": true
+    },
+    {
+      "kind": "albedo",
+      "EXRsha": "9113a16a5adf1d59ae5b2d1978675785613be074fb83d3a621abf86473bb9523",
+      "PFMsha": "579c9af02435f002e03a147c822d651b1ee4307c63b5ee426f31cc426f0d1f34",
+      "bytes": 2764816,
+      "byteExact": true
+    },
+    {
+      "kind": "normal",
+      "EXRsha": "c9339b4ad46d8a847d2601d7b912a3a96cb4fa5812dbf80497443e44f1327e74",
+      "PFMsha": "8adcc1439e5df8e2a50cae4257d9c45b89e11da232538fd61e63ea47d2c8aab4",
+      "bytes": 2764816,
+      "byteExact": true
+    }
+  ],
+  "originalFilesUnchanged": true
+}
