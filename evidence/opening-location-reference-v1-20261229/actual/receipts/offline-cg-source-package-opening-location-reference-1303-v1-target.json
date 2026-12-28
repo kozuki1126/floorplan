@@ -1,0 +1,32 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1303,
+    "ecec28f0e2c1d64754c45681f9ecbd621df65d0e9b81089af3ce5205056c9635"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "3db027170221225bb38054dfdbd43b0635b935beb6c0ec42f4829ca57e0de917",
+  "logBytes": 250,
+  "MemAvailableKiBBefore": 4232056,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    3
+  ],
+  "expectedCounts": [
+    1,
+    3
+  ],
+  "exactCounts": true,
+  "adoption": false,
+  "ordinaryAdmission": false,
+  "primaryPlanRendered": false
+}

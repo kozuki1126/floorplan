@@ -1,0 +1,195 @@
+{
+  "profile": "opening-location-reference-v1",
+  "source": {
+    "projectId": "fiction-localmart",
+    "levelId": "level_ground",
+    "revision": "2026-12-27T09:40:00.000Z",
+    "documentSHA256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+  },
+  "sheetNumber": "FP-01-O01",
+  "parentDrawingNumber": "FP-01",
+  "scale": "1:50",
+  "layers": {
+    "spaces": false,
+    "walls": true,
+    "openings": true,
+    "ceilings": false,
+    "fixtures": false,
+    "obstacles": false,
+    "annotations": true,
+    "underlays": false
+  },
+  "rows": [
+    {
+      "openingId": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "mark": "D01",
+      "origin": "registered",
+      "derivedZoneId": null,
+      "derivedBoundaryEdgeId": null,
+      "derivedRole": null,
+      "kind": "door",
+      "widthM": 1.1,
+      "heightM": 2.2,
+      "offsetM": 1.65,
+      "sillM": 0,
+      "placedWidthM": 1.1,
+      "placedCenterOffsetM": 1.65,
+      "wallLengthM": 10.8,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1,
+      "sourceText": "D01 搬入口（仮計画）・扉 1100×2200 @1650 片引き",
+      "x": 884,
+      "y": 468,
+      "safeRight": 1288,
+      "rowBottom": 473,
+      "visibleLines": [
+        {
+          "text": "D01 搬入口（仮計画）・扉 1100×2200 @1650 片引き",
+          "estimatedWidth": 358.9599999999999
+        }
+      ]
+    },
+    {
+      "openingId": "opening-mart-entry",
+      "hostWallId": "wall-mart-front",
+      "mark": "D02",
+      "origin": "registered",
+      "derivedZoneId": null,
+      "derivedBoundaryEdgeId": null,
+      "derivedRole": null,
+      "kind": "door",
+      "widthM": 2.4,
+      "heightM": 2.25,
+      "offsetM": 5.4,
+      "sillM": 0,
+      "placedWidthM": 2.4,
+      "placedCenterOffsetM": 5.4,
+      "wallLengthM": 10.8,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 2,
+      "sourceText": "D02 主入口（仮計画）・扉 2400×2250 @5400 引違い",
+      "x": 884,
+      "y": 486,
+      "safeRight": 1288,
+      "rowBottom": 491,
+      "visibleLines": [
+        {
+          "text": "D02 主入口（仮計画）・扉 2400×2250 @5400 引違い",
+          "estimatedWidth": 358.9599999999999
+        }
+      ]
+    },
+    {
+      "openingId": "opening-mart-glass-left",
+      "hostWallId": "wall-mart-front",
+      "mark": "W01",
+      "origin": "registered",
+      "derivedZoneId": null,
+      "derivedBoundaryEdgeId": null,
+      "derivedRole": null,
+      "kind": "window",
+      "widthM": 1.8,
+      "heightM": 1.8,
+      "offsetM": 2.1,
+      "sillM": 0.35,
+      "placedWidthM": 1.8,
+      "placedCenterOffsetM": 2.1,
+      "wallLengthM": 10.8,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0,
+      "sourceText": "W01 街路側ガラス左・窓 1800×1800 @2100 / SL350 FIX",
+      "x": 884,
+      "y": 504,
+      "safeRight": 1288,
+      "rowBottom": 509,
+      "visibleLines": [
+        {
+          "text": "W01 街路側ガラス左・窓 1800×1800 @2100 / SL350 FIX",
+          "estimatedWidth": 389.47999999999973
+        }
+      ]
+    },
+    {
+      "openingId": "opening-mart-glass-right",
+      "hostWallId": "wall-mart-front",
+      "mark": "W02",
+      "origin": "registered",
+      "derivedZoneId": null,
+      "derivedBoundaryEdgeId": null,
+      "derivedRole": null,
+      "kind": "window",
+      "widthM": 2.2,
+      "heightM": 1.8,
+      "offsetM": 8.7,
+      "sillM": 0.35,
+      "placedWidthM": 2.2,
+      "placedCenterOffsetM": 8.7,
+      "wallLengthM": 10.8,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0,
+      "sourceText": "W02 街路側ガラス右・窓 2200×1800 @8700 / SL350 FIX",
+      "x": 884,
+      "y": 522,
+      "safeRight": 1288,
+      "rowBottom": 527,
+      "visibleLines": [
+        {
+          "text": "W02 街路側ガラス右・窓 2200×1800 @8700 / SL350 FIX",
+          "estimatedWidth": 389.47999999999973
+        }
+      ]
+    },
+    {
+      "openingId": "opening-mart-stock",
+      "hostWallId": "wall-mart-stock-front",
+      "mark": "D03",
+      "origin": "registered",
+      "derivedZoneId": null,
+      "derivedBoundaryEdgeId": null,
+      "derivedRole": null,
+      "kind": "door",
+      "widthM": 1.1,
+      "heightM": 2.1,
+      "offsetM": 1.6,
+      "sillM": 0,
+      "placedWidthM": 1.1,
+      "placedCenterOffsetM": 1.6,
+      "wallLengthM": 3.3,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1,
+      "sourceText": "D03 補充口・扉 1100×2100 @1600 片引き",
+      "x": 884,
+      "y": 540,
+      "safeRight": 1288,
+      "rowBottom": 545,
+      "visibleLines": [
+        {
+          "text": "D03 補充口・扉 1100×2100 @1600 片引き",
+          "estimatedWidth": 288.9600000000001
+        }
+      ]
+    }
+  ],
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "physicalAdmission": false,
+  "jisCertification": false,
+  "outputSHA256": "ea697598a11742724414a1501fefa11eaf57ecd4c2d572c3207ceda4f658dacf",
+  "bytes": 56976
+}
