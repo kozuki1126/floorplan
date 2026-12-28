@@ -1,0 +1,408 @@
+{
+  "scope": "Private source-only raw discovery; no admission until independent raw compare, no physical/electrical/light/camera/render/video",
+  "sourceNativeGit": "70bf06ec00ceb8729bcb9a85c66cb42437d0c964",
+  "sourceReceiptGit": "b251c990caa2cb730830ffc925e603ae4b1ab9c5",
+  "source": {
+    "p0Ceil1Xfx3DiscoveryContract.mjs": {
+      "sha256": "3efd7af49e8d771c4c4da4ab632d5447a000a400de77b8bbf73b776b1f9ed371",
+      "size": 10516,
+      "git": "4495a3ffbfd324b7d6cae158039c37a89aa8b495"
+    },
+    "p0Ceil1Xfx3Discovery.worker.ts": {
+      "sha256": "4e1b32f3e3028ccc5f54dd7ab446197b5404672f8cd188916e0fe691031f25f3",
+      "size": 22314,
+      "git": "ccd03c216b3169ee1ec6e6de931838b0cc07785a"
+    },
+    "p0Ceil1Xfx3Discovery.config.ts": {
+      "sha256": "ac421d2a7892f43c9f2c924eba9a8bcb1d058404cd275a655926d48eae49fdc7",
+      "size": 263,
+      "git": "47ac6906fb71e8da604a446a8d896109f11251ad"
+    },
+    "p0Ceil1Xfx3DiscoverySupervisor.mjs": {
+      "sha256": "1c2d4e63846588f49bcd4ca148fdea1eb9bfc87a65a1b01258987f20878eaf9f",
+      "size": 6353,
+      "git": "1083ec6bbf95207c0e90ea805540bd541aeab428"
+    }
+  },
+  "comparator": {
+    "git": "1bcc7bdc08e0c97233c1ceba2d141a4ddcebe45e",
+    "sha256": "3601f3a218dc3f52d45d2656eb1442b4dd2ba195f2c95faa352cc3d5c572927e",
+    "oldResolved": "65b6209629b44d8683b98c8e0bd7e527e9fd1b0dcc481eec6c4b4a99f593247d",
+    "historicalXfx9Normalized": "287659e5057f5d7bbfd4deeed2235aa11d86b2d1d11ca3b46887520856cbf513"
+  },
+  "actual": {
+    "terminal": "CEIL1_XFX3_OFF_RAW_DISCOVERY_ONLY_NOT_ADMITTED",
+    "workerExit": {
+      "code": 0,
+      "signal": null,
+      "interrupted": null
+    },
+    "sourceInventory": {
+      "files": 1210,
+      "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "sourceAfter": {
+      "files": 1210,
+      "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "nativeSha": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "canonicalSha": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+    "xfxHostWitness": [
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+        "hostVerified": true,
+        "baseMm": 2690,
+        "topMm": 2740,
+        "state": "off"
+      },
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+        "hostVerified": true,
+        "baseMm": 2690,
+        "topMm": 2740,
+        "state": "off"
+      },
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+        "hostVerified": true,
+        "baseMm": 2690,
+        "topMm": 2740,
+        "state": "off"
+      }
+    ],
+    "xfxRows": [
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+        "asset": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+        "sha": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+        "levelId": "level_ground",
+        "sourceMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "targetMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "fittedMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "sourceBoundsMm": {
+          "minX": -625,
+          "minY": 0,
+          "minZ": -115,
+          "maxX": 625,
+          "maxY": 50,
+          "maxZ": 115
+        },
+        "worldAabbM": {
+          "min": [
+            -3.625,
+            2.6900000000000004,
+            -4.240000002086163
+          ],
+          "max": [
+            -2.375,
+            2.7400000007450585,
+            -4.009999997913837
+          ]
+        },
+        "worldAabbSizeM": [
+          1.25,
+          0.05000000074505806,
+          0.23000000417232513
+        ],
+        "position": [
+          -3,
+          2.6900000000000004,
+          -4.125
+        ],
+        "rotationY": 0,
+        "authored": {
+          "x": 0.875,
+          "y": 1.51,
+          "width": 1.25,
+          "depth": 0.23,
+          "height": 0.05,
+          "rotation": 0
+        },
+        "triangleCount": 1392
+      },
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+        "asset": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+        "sha": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+        "levelId": "level_ground",
+        "sourceMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "targetMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "fittedMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "sourceBoundsMm": {
+          "minX": -625,
+          "minY": 0,
+          "minZ": -115,
+          "maxX": 625,
+          "maxY": 50,
+          "maxZ": 115
+        },
+        "worldAabbM": {
+          "min": [
+            -0.625,
+            2.6900000000000004,
+            -4.240000002086163
+          ],
+          "max": [
+            0.625,
+            2.7400000007450585,
+            -4.009999997913837
+          ]
+        },
+        "worldAabbSizeM": [
+          1.25,
+          0.05000000074505806,
+          0.23000000417232513
+        ],
+        "position": [
+          0,
+          2.6900000000000004,
+          -4.125
+        ],
+        "rotationY": 0,
+        "authored": {
+          "x": 3.875,
+          "y": 1.51,
+          "width": 1.25,
+          "depth": 0.23,
+          "height": 0.05,
+          "rotation": 0
+        },
+        "triangleCount": 1392
+      },
+      {
+        "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+        "asset": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+        "sha": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+        "levelId": "level_ground",
+        "sourceMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "targetMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "fittedMm": {
+          "width": 1250,
+          "height": 50,
+          "depth": 230
+        },
+        "sourceBoundsMm": {
+          "minX": -625,
+          "minY": 0,
+          "minZ": -115,
+          "maxX": 625,
+          "maxY": 50,
+          "maxZ": 115
+        },
+        "worldAabbM": {
+          "min": [
+            2.375,
+            2.6900000000000004,
+            -4.240000002086163
+          ],
+          "max": [
+            3.625,
+            2.7400000007450585,
+            -4.009999997913837
+          ]
+        },
+        "worldAabbSizeM": [
+          1.25,
+          0.05000000074505806,
+          0.23000000417232513
+        ],
+        "position": [
+          3,
+          2.6900000000000004,
+          -4.125
+        ],
+        "rotationY": 0,
+        "authored": {
+          "x": 6.875,
+          "y": 1.51,
+          "width": 1.25,
+          "depth": 0.23,
+          "height": 0.05,
+          "rotation": 0
+        },
+        "triangleCount": 1392
+      }
+    ],
+    "oldFixtureCount": 31,
+    "assets": 14,
+    "output": {
+      "fileSha": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+      "size": 10369504,
+      "nodes": 1245,
+      "meshes": 1026,
+      "accessors": 3922,
+      "materialCount": 242,
+      "imageCount": 341
+    },
+    "queue": {
+      "maxActive": 1,
+      "active": 0,
+      "enqueued": 341,
+      "resolved": 341,
+      "rejected": 0,
+      "encodedRgbaBudget": 91750400
+    },
+    "files": {
+      "manifest.json": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/manifest.json",
+        "size": 587,
+        "sha256": "6c00b634f5fd18d4615fc941ba103285d0785a631c4f163a1c134fe6dc86b61a"
+      },
+      "supervisor.json": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/supervisor.json",
+        "size": 1590,
+        "sha256": "7e32cd8dec6d8879fdda58a70c46e95d37ff0de2753ebd1114944a6ee6f23bd7"
+      },
+      "worker.log": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/worker.log",
+        "size": 219,
+        "sha256": "0a917c28b8b2af9361e4a1ca7b8fa0d5729aebca816e3533ffc2cfff5ad27921"
+      },
+      "worker/receipt.json": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/receipt.json",
+        "size": 4180009,
+        "sha256": "167c66a2bf38c6f3beb5cdaacd6a4c92dc7ceba19e9429643035625a9bcb5133"
+      },
+      "worker/trace.jsonl": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/trace.jsonl",
+        "size": 2598555,
+        "sha256": "58838ffb50a5d0642673279700d5baecbe2d8c31f6db7b3435a08c32e8cd0268"
+      },
+      "worker/offline-diagnostic.glb": {
+        "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/offline-diagnostic.glb",
+        "size": 10369504,
+        "sha256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0"
+      }
+    },
+    "discovery": {
+      "mode": "off-passive",
+      "oldCeil1PassiveReceiptSha": "05527d3af487307b64d25d01b54b59d793b7b7ecf29b6d07efce387185823765",
+      "rawExpectation": null,
+      "sourceOnlyNoAdmission": true
+    },
+    "cgEvidence": {
+      "version": 1,
+      "ceilingPolicy": "include-registered",
+      "registeredCeilingIds": [
+        "ceiling-fictional-cafe-P0-service-reference-v1"
+      ],
+      "includedCeilingIds": [
+        "ceiling-fictional-cafe-P0-service-reference-v1"
+      ],
+      "removedPlanningRows": [
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-order",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-queue",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-entrance",
+          "role": "tint"
+        }
+      ],
+      "passiveCeiling": {
+        "policy": "passive-registered-white",
+        "changedCeilingIds": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "untouchedCeilingIds": []
+      }
+    }
+  },
+  "smallFiles": [
+    {
+      "file": "manifest.json",
+      "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/manifest.json",
+      "size": 587,
+      "sha256": "6c00b634f5fd18d4615fc941ba103285d0785a631c4f163a1c134fe6dc86b61a",
+      "git": "bf82b4bb9fed0fa969dd5f970fb6764099684e4d"
+    },
+    {
+      "file": "supervisor.json",
+      "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/supervisor.json",
+      "size": 1590,
+      "sha256": "7e32cd8dec6d8879fdda58a70c46e95d37ff0de2753ebd1114944a6ee6f23bd7",
+      "git": "64746e49f8101bf148a7a570a7f6e97c0fe6c277"
+    },
+    {
+      "file": "worker.log",
+      "path": "/tmp/offline-cg-result-xfx3-off-passive-v1/worker.log",
+      "size": 219,
+      "sha256": "0a917c28b8b2af9361e4a1ca7b8fa0d5729aebca816e3533ffc2cfff5ad27921",
+      "git": "496b939680b440f016b2ad6d5450cab22ed63af1"
+    }
+  ],
+  "rawFullArchivePending": true,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "assetCandidateId": "panasonic-slb15081w-static-off-source-reference-v0.1.0",
+  "manufacturer": "パナソニック エレクトリックワークス",
+  "model": "SLB15081W",
+  "status": "UNREGISTERED_SOURCE_ONLY_GENERATOR_MATH_PASS_NO_BLENDER",
+  "officialSources": {
+    "listing": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=SLB15081W&id=S00412134",
+    "individualDrawing": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/06/12/2026061200200238.PDF",
+    "drawingTitle": "SLB15081W-K C02",
+    "manual": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/06/06/2026060600200028.PDF",
+    "mainImage": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/img_ga/2SLB15081WMP.jpg",
+    "flangeImage": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/thumbnail/img_ga/2HGD1061WEP.jpg",
+    "sourceUse": "Visual reference and dimensions only. No image or proprietary CAD embedded or reproduced.",
+    "officialSuccessor": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&id=S00430897&hinban=SLB15081WK",
+    "lifecycle": "W planned production end 2027-10, WK planned release 2027-04 at source listing; do not treat as same product or purchasing recommendation."
+  },
+  "sourceFacts": {
+    "globeDiameterMm": 250,
+    "globeHeightMm": 250,
+    "overallAdjustableDropMm": [
+      480,
+      1880
+    ],
+    "cordOuterDiameterMm": 6,
+    "flangeHeightMm": 95,
+    "wireColor": "white",
+    "flangeColor": "white",
+    "cover": "gloss milky acrylic, bottom closed",
+    "mount": "hanging ceiling-hook type; direct flat centered reference from manual drawing, no optional offset hanger",
+    "rosetteSourcePart5": {
+      "outerDiameterMm": 74,
+      "innerDiameterMm": 63,
+      "interpretation": "part5 hook ceiling, not visible flange diameter"
+    },
+    "catalogSeparate": {
+      "CCTK": 2700,
+      "manufacturerLumens": 729,
+      "electricW": 7.4,
+      "inputV": 100,
+      "ra": 90,
+      "massKg": 0.8,
+      "taxExcludedPriceYen": 69000,
+      "dimming": false,
+      "manualScope": "residential indoor dry ceiling only. Commercial suitability, actual mount/structure, electrical circuit, accessible service, glare, heat and safety unknown."
+    }
+  },
+  "modelGeometry": {
+    "globeFixedEnvelopeMm": [
+      250,
+      250,
+      250
+    ],
+    "globeUpperLidContour": "illustrative last3mm top closure, radius18mm, no exact manufacturer measurement",
+    "flangeApproximateVisibleODMm": {
+      "top": 76,
+      "bottom": 70,
+      "edge": 1.5
+    },
+    "flangeHeightMm": 95,
+    "cordODMm": 6,
+    "overallDropPresetsMm": [
+      480,
+      1000,
+      1880
+    ],
+    "cordVisibleLengthFormula": "D−250−95",
+    "anchor": "bottom-plan center native mm/m; top at D; no floor placement",
+    "nativeAxisBlender": "X/Y plan; +Z up; GLB Y up",
+    "geometryRoles": [
+      "Globe_Opal_Closed_OFF",
+      "Flange_White_95mm_Reference",
+      "Cord_White_OD6_Reference"
+    ],
+    "internalSocketLampHanger": "not modeled; opaque closed cover and direct coaxial route only. Manufacturer included hook hardware not exposed geometry.",
+    "materialScope": "Illustrative neutral-white glossy opaque OFF acrylic, white flange/cord; no glow/emission/transmission, no physical accuracy claim.",
+    "renderSourceImageNote": "Main official image appears illuminated; cannot use its warm glow as OFF material."
+  },
+  "sourceDesign": {
+    "baseNativeSha256": "4d0dd1d6a934772bc3e12a0e1ceab3adfb6924cdf2db97d2d3107f1dbe6d52cd",
+    "baseCanonicalSha256": "09ae84f3a1dafbdd5b93b13b7fb0739754805385fa7f62d481d30615c2f8a24d",
+    "ceilingCandidateId": "ceiling-fictional-cafe-P0-service-reference-v1",
+    "ceilingUnderFLMm": 2740,
+    "ceilingTopFLMm": 2800,
+    "actualRawOrMountClaim": false,
+    "existingFixtures31": true,
+    "tableFLMm": 750,
+    "preferredDropReferenceMm": 1000,
+    "dropCases": [
+      {
+        "dropMm": 480,
+        "bottomFLMm": 2260,
+        "gapAboveTableMm": 1510,
+        "scope": "manufacturer range endpoint; high hanging reference, not optical claim"
+      },
+      {
+        "dropMm": 1000,
+        "bottomFLMm": 1740,
+        "gapAboveTableMm": 990,
+        "scope": "fictional table center reservation only; standing head collision/optical/installation unknown"
+      },
+      {
+        "dropMm": 1880,
+        "bottomFLMm": 860,
+        "gapAboveTableMm": 110,
+        "scope": "manufacturer range endpoint but poor source table gap; do NOT auto select or treat as dining fit"
+      }
+    ],
+    "tableReservations": [
+      {
+        "tableId": "fixture-fictional-cafe-morning-light-seat0-t",
+        "centerPlanMm": [
+          2900,
+          7235
+        ],
+        "tableProjectionMarginsMm": [
+          425,
+          210
+        ],
+        "routeProjectedCircleEdgeMinContinuousMm": 1739.1395487531058,
+        "assumedOverallDropMm": 1000,
+        "manufacturerDropRangeMm": [
+          480,
+          1880
+        ],
+        "hostElevation": "C unknown until authored ceiling approved",
+        "bottomFL": "C - 1000",
+        "gapFromTableFL750": "C - 1750",
+        "ceilingFLMm": 2740,
+        "preferredBottomFLMm": 1740,
+        "preferredGapAboveTableMm": 990
+      },
+      {
+        "tableId": "fixture-fictional-cafe-morning-light-seat1-t",
+        "centerPlanMm": [
+          7100,
+          6535
+        ],
+        "tableProjectionMarginsMm": [
+          425,
+          210
+        ],
+        "routeProjectedCircleEdgeMinContinuousMm": 1925,
+        "assumedOverallDropMm": 1000,
+        "manufacturerDropRangeMm": [
+          480,
+          1880
+        ],
+        "hostElevation": "C unknown until authored ceiling approved",
+        "bottomFL": "C - 1000",
+        "gapFromTableFL750": "C - 1750",
+        "ceilingFLMm": 2740,
+        "preferredBottomFLMm": 1740,
+        "preferredGapAboveTableMm": 990
+      },
+      {
+        "tableId": "fixture-fictional-cafe-morning-light-seat2-t",
+        "centerPlanMm": [
+          2900,
+          10035
+        ],
+        "tableProjectionMarginsMm": [
+          425,
+          210
+        ],
+        "routeProjectedCircleEdgeMinContinuousMm": 2025,
+        "assumedOverallDropMm": 1000,
+        "manufacturerDropRangeMm": [
+          480,
+          1880
+        ],
+        "hostElevation": "C unknown until authored ceiling approved",
+        "bottomFL": "C - 1000",
+        "gapFromTableFL750": "C - 1750",
+        "ceilingFLMm": 2740,
+        "preferredBottomFLMm": 1740,
+        "preferredGapAboveTableMm": 990
+      },
+      {
+        "tableId": "fixture-fictional-cafe-morning-light-seat3-t",
+        "centerPlanMm": [
+          7100,
+          9135
+        ],
+        "tableProjectionMarginsMm": [
+          425,
+          210
+        ],
+        "routeProjectedCircleEdgeMinContinuousMm": 1925,
+        "assumedOverallDropMm": 1000,
+        "manufacturerDropRangeMm": [
+          480,
+          1880
+        ],
+        "hostElevation": "C unknown until authored ceiling approved",
+        "bottomFL": "C - 1000",
+        "gapFromTableFL750": "C - 1750",
+        "ceilingFLMm": 2740,
+        "preferredBottomFLMm": 1740,
+        "preferredGapAboveTableMm": 990
+      }
+    ],
+    "reservationCount4": true,
+    "unregisteredNoPlacement": true,
+    "sourceGeometryAuthority": "new pendant fixture mounting/drop contract needed, no resizing stock model, exact selected drop plus body envelope, source ceiling full-coverage and observer geometry separate. Current direct host only registered XFX etc; don't spoof.",
+    "manufacturerReferenceFourUnitsYenTaxExcluded": 276000
+  },
+  "geometryMath": {
+    "nearTriangles": 2624,
+    "midTriangles": 1264,
+    "farTriangles": 384,
+    "drawUpperBound4": true,
+    "sourceOnlyNineRows": true
+  },
+  "admission": {
+    "blenderExecuted": false,
+    "rawPassed": false,
+    "registered": false,
+    "installed": false,
+    "actualIllumination": false,
+    "demandFulfilled": false,
+    "budgetChanged": false
+  }
+}
