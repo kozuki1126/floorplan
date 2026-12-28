@@ -1,0 +1,87 @@
+{
+  "scope": "Phase B source-only minimal App/Inspector reference mount candidate; no runtime execution or browser/adoption",
+  "baseSourceCount": 1210,
+  "candidateSourceCount": 1216,
+  "paths": {
+    "src/App.tsx": {
+      "before": {
+        "bytes": 255128,
+        "sha256": "18b71beb993556bf80a664120c740f4ea46f8b7eb59d9350216f5385a2a3e3f3",
+        "git": "15d264e7f52814d0858fa57c11f2fc95aeef355e"
+      },
+      "after": {
+        "bytes": 256339,
+        "sha256": "41b26b72f694d54ae2ebdc170c524f8a250c40dec11e660acb61375f1e164cef",
+        "git": "483b9192cb65e2fec6c6ca99fb30e1a7f2a327b9"
+      }
+    },
+    "src/components/Inspector.tsx": {
+      "before": {
+        "bytes": 211978,
+        "sha256": "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f",
+        "git": "9bdbb828b54b6209fc1d9869af1412920977e1a1"
+      },
+      "after": {
+        "bytes": 212123,
+        "sha256": "122cc8e109fbec597392f087f56bcd9f441104fdb9c4267eed9fb027aa82198f",
+        "git": "3decd68aab543afc228704bb8842e7377b497970"
+      }
+    },
+    "src/components/CheckoutSupportReferenceSession.tsx": {
+      "before": null,
+      "after": {
+        "bytes": 9748,
+        "sha256": "9ac16f5cfccb8a6a6a88b716d3fbcbc6df039b7a4006684972b7b3ea02682537",
+        "git": "acb18e93108d7954a6adb98eac2f0289e51b8ea3"
+      }
+    },
+    "src/components/CheckoutSupportReferenceSession.test.tsx": {
+      "before": null,
+      "after": {
+        "bytes": 8278,
+        "sha256": "43d08c04d7b6a8d40ab75b690755d649ab9e98dea6e792b820132677133ea20a",
+        "git": "6074877bf9b1f896e51466298c6f5e356d431e6d"
+      }
+    },
+    "src/components/CheckoutSupportPlanningReferencePanel.tsx": {
+      "before": null,
+      "after": {
+        "bytes": 6358,
+        "sha256": "1941fb0a3c773fbf0b3bbcd1d7e00ef1cb6bd590e00245c1373593df96a279fb",
+        "git": "bd4ec237c4e4e78fca47a749bcb0dfca7b43c6b2"
+      }
+    },
+    "src/components/CheckoutSupportPlanningReferencePanel.test.tsx": {
+      "before": null,
+      "after": {
+        "bytes": 7323,
+        "sha256": "652bc98a525cdc53b4dd9b135a738393c831ed2257a382a2be04449a1b3ddb32",
+        "git": "14d6739cefe1fc5a8b2f059f983de3ba3dc2c61e"
+      }
+    },
+    "src/lib/checkoutSupportSnapshotAdapterV1.ts": {
+      "before": null,
+      "after": {
+        "bytes": 11171,
+        "sha256": "adc39b3fc7087a0f8aac7411a06b6e0eb55dca141105669cdefca3f571d2d1b7",
+        "git": "8c9e8be17305b83abbd6d65fe0e6acc4b21d5c3c"
+      }
+    },
+    "src/lib/checkoutSupportSnapshotAdapterV1.test.ts": {
+      "before": null,
+      "after": {
+        "bytes": 9119,
+        "sha256": "b0f7156f9a8edd0598a03018b37450b49eaa0d86dba5d032e683c94e89e37d45",
+        "git": "03dfc427df543e8cafb3ec9ab586b58825c27101"
+      }
+    }
+  },
+  "gates": [
+    "root current source exact before staging; App CRLF/Inspector LF unchanged outside scoped slots",
+    "target session18 proposed + panel12 + adapter27 + existing validator + App/Inspector regression, app/node TSC",
+    "no heavy full until grant and actual 320/390/1440 per saved phase-B plan; no browser claim"
+  ],
+  "actualProductionEntryPhaseAReceipt": "0f3e656e12623d447e5a9792acbce8553cdfa564",
+  "phaseBPlan": "93ca857021f25930d4315fbb08d147facc2deeba",
+  "actualBrowser": "HOLD_UNAVAILABLE"
+}

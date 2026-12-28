@@ -1,0 +1,88 @@
+{
+  "scope": "CEIL1_XFX3_OFF_RAW_REFERENCE_PASS_ONLY, not physical/renderer/video/package admission",
+  "format": "USTAR sorted fixed mode0644 uid/gid/mtime0 zstd -T1 -10 --long=26",
+  "archiveBytes": 1784292,
+  "archiveSHA256": "11b3e37fd068b653d3da4e7214ce0ef068e6b1da70fcdaf1d7f688305c393713",
+  "tarSHA256": "e8865ce28f03599e0a3e9507754e6d3b6eafec1b0d192f01cf081099b8f70a2d",
+  "files": [
+    {
+      "path": "independent-raw-compare.json",
+      "bytes": 3162,
+      "sha256": "467999b698feca3f0c68215030fbd0fa7181e2929053f79cccbc2411332dc4e8"
+    },
+    {
+      "path": "off-passive/manifest.json",
+      "bytes": 587,
+      "sha256": "6c00b634f5fd18d4615fc941ba103285d0785a631c4f163a1c134fe6dc86b61a"
+    },
+    {
+      "path": "off-passive/supervisor.json",
+      "bytes": 1590,
+      "sha256": "7e32cd8dec6d8879fdda58a70c46e95d37ff0de2753ebd1114944a6ee6f23bd7"
+    },
+    {
+      "path": "off-passive/terminal.log",
+      "bytes": 1413,
+      "sha256": "e471926e05b1129ac03ddabce2a6734b6e26d0fea2e02d270210952d87558c9e"
+    },
+    {
+      "path": "off-passive/worker.log",
+      "bytes": 219,
+      "sha256": "0a917c28b8b2af9361e4a1ca7b8fa0d5729aebca816e3533ffc2cfff5ad27921"
+    },
+    {
+      "path": "off-passive/worker/offline-diagnostic.glb",
+      "bytes": 10369504,
+      "sha256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0"
+    },
+    {
+      "path": "off-passive/worker/receipt.json",
+      "bytes": 4180009,
+      "sha256": "167c66a2bf38c6f3beb5cdaacd6a4c92dc7ceba19e9429643035625a9bcb5133"
+    },
+    {
+      "path": "off-passive/worker/trace.jsonl",
+      "bytes": 2598555,
+      "sha256": "58838ffb50a5d0642673279700d5baecbe2d8c31f6db7b3435a08c32e8cd0268"
+    }
+  ],
+  "parts": [
+    {
+      "file": "part-000.bin",
+      "bytes": 480000,
+      "sha256": "0ebe6d78a206f28ae87df56feda9025fe43f34dea04cf763c783c5e7e8f7ff99",
+      "git": "0dd43af7ace7642becc46d7910e5687b5d1a4bb4"
+    },
+    {
+      "file": "part-001.bin",
+      "bytes": 480000,
+      "sha256": "abb71db13a46f8d8e018af48d4835e4a6be9df14484b99c02d59c078d3de9c68",
+      "git": "34a559537a54499ef248db56a53797645c05970d"
+    },
+    {
+      "file": "part-002.bin",
+      "bytes": 480000,
+      "sha256": "64e7ee966e56938bb7157a51fe8da9eacea186f43c5c373e56fff9629d981a47",
+      "git": "556fe9b59660ab2bc6b2ec741fb981cb0d1d396a"
+    },
+    {
+      "file": "part-003.bin",
+      "bytes": 344292,
+      "sha256": "6afd92f9b6cc45874fc167c1a8f560c7d6545ef02720cc6d5f5c2749a7b8bea7",
+      "git": "0a3f55dfafba187b1c21fce72400d175168db9b2"
+    }
+  ],
+  "archiveRestore": {
+    "order": "concatenate part-000.bin through part-003.bin in ascending order, verify SHA256, zstd decompress, verify tar SHA and all 8 member byte counts/SHA256",
+    "allOriginalsCompared": true,
+    "allTarMembersExact": true,
+    "partsConcatExact": true,
+    "remoteGitBlobIdsVerifiedAgainstLocalGitObjectHash": true
+  },
+  "sourceEvidenceGit": "2e5818880af31f5af9de8d82f16053bd591f06b2",
+  "comparatorSourceGit": "1bcc7bdc08e0c97233c1ceba2d141a4ddcebe45e",
+  "comparatorActualGit": "c5fa0dfe6bc6862cc1b7d366c79613dd1eb953ae",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
