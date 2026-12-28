@@ -1,0 +1,44 @@
+{
+  "scope": "first actual render HOLD, only actual A0 fresh decoded exact; actorProof JSON exact, Python tuple/list mismatch; no B/A1",
+  "archiveBytes": 594817,
+  "archiveSHA256": "689d0c4a2e5eea17e8b443a28bc573f6b40e42cb9e44475e85c78206447468c2",
+  "files": {
+    "A0.png": {
+      "original": "/tmp/mugi-qt300-overlay-render-2035/A0.png",
+      "bytes": 574756,
+      "sha256": "90528d06ae9d9ebfb6dd26a8972562cecd65d9243a05b992f688c12b87b626dc"
+    },
+    "masks.npz": {
+      "original": "/tmp/mugi-qt300-overlay-render-2035/masks.npz",
+      "bytes": 4580,
+      "sha256": "e2999d1278bc743d3c751c7d914813c3241a80c0f51ed4cc1da408fccb681706"
+    },
+    "receipt.json": {
+      "original": "/tmp/mugi-qt300-overlay-render-2035/receipt.json",
+      "bytes": 11598,
+      "sha256": "a97f78cbbb5ab33580f6a03bc0a6f7700fe85fe6411d6ff188575a9532827f35"
+    },
+    "mugi-qt300-overlay-render-2035.log": {
+      "original": "/tmp/mugi-qt300-overlay-render-2035.log",
+      "bytes": 268606,
+      "sha256": "9405ddb9ea4aa29dcb62ea37be0a1012a1cd3f80cacdc604650b9e615044b277"
+    }
+  },
+  "parts": [
+    {
+      "path": "part000.bin",
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "7366ee5df406b6343854c964393e9801cf94542c7682c7e48000cfd128ca0ee5",
+      "git": "1057bc6a30fa4082dc28c2ed0d7b7dc76609793c"
+    },
+    {
+      "path": "part001.bin",
+      "offset": 480000,
+      "bytes": 114817,
+      "sha256": "57bddd9cbcf19dfc1de38f04b720845c10428d3dd61fad5270a7c2d415bce5a8",
+      "git": "7b282d0036edf9c45c0b2d88c6e65ab99d278d5a"
+    }
+  ],
+  "exactReconstructed": true
+}
