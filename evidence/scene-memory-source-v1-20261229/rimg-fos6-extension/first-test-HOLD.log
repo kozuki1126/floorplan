@@ -1,0 +1,47 @@
+test_disabled_default_no_fos6_output_or_candidate_call (__main__.FOS6PrivateAlias.test_disabled_default_no_fos6_output_or_candidate_call) ... ok
+test_exact_alias_and_strict_private_admission (__main__.FOS6PrivateAlias.test_exact_alias_and_strict_private_admission) ... FAIL
+test_exact_old_label_mapping (__main__.FOS6PrivateAlias.test_exact_old_label_mapping) ... ok
+test_hibiki_existing_unique_noop_exact (__main__.FOS6PrivateAlias.test_hibiki_existing_unique_noop_exact) ... ok
+test_missing_explicit_proofs_stop_before_any_output (__main__.FOS6PrivateAlias.test_missing_explicit_proofs_stop_before_any_output) ... ok
+test_output_fresh_only_and_exact_import_contract (__main__.FOS6PrivateAlias.test_output_fresh_only_and_exact_import_contract) ... FAIL
+test_proof_args_without_explicit_flag_fail_closed (__main__.FOS6PrivateAlias.test_proof_args_without_explicit_flag_fail_closed) ... ok
+test_wrong_proof_sha_and_mixed_scope_reject_before_output (__main__.FOS6PrivateAlias.test_wrong_proof_sha_and_mixed_scope_reject_before_output) ... ok
+test_wrong_source_pin_rejects (__main__.FOS6PrivateAlias.test_wrong_source_pin_rejects) ... ok
+
+======================================================================
+FAIL: test_exact_alias_and_strict_private_admission (__main__.FOS6PrivateAlias.test_exact_alias_and_strict_private_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/test-rimg-fos6-source-v1.py", line 49, in test_exact_alias_and_strict_private_admission
+    before=m.H(RAW.read_bytes());b,r,audit=m.fos6_private_candidate(*ARGS)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rimg-fos6-source-v1.py", line 114, in fos6_private_candidate
+    crc_count=fos6_png_crc(src);b,r=candidate('FOS6')
+              ^^^^^^^^^^^^^^^^^
+  File "/tmp/rimg-fos6-source-v1.py", line 100, in fos6_png_crc
+    if name==b'IEND':assert size==0 and off==len(d);break
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_output_fresh_only_and_exact_import_contract (__main__.FOS6PrivateAlias.test_output_fresh_only_and_exact_import_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/test-rimg-fos6-source-v1.py", line 57, in test_output_fresh_only_and_exact_import_contract
+    out=P(d)/'new';r=m.write_fos6_only(out,*ARGS)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rimg-fos6-source-v1.py", line 122, in write_fos6_only
+    b,r,audit=fos6_private_candidate(raw_receipt,static_proof,memory_proof,prior_hold)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rimg-fos6-source-v1.py", line 114, in fos6_private_candidate
+    crc_count=fos6_png_crc(src);b,r=candidate('FOS6')
+              ^^^^^^^^^^^^^^^^^
+  File "/tmp/rimg-fos6-source-v1.py", line 100, in fos6_png_crc
+    if name==b'IEND':assert size==0 and off==len(d);break
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.758s
+
+FAILED (failures=2)
