@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-dense-schedule-1242",
+  "candidateRoot": "/tmp/offline-cg-source-package-sar350-preview-1244",
+  "priorInventory": {
+    "files": 1242,
+    "sha256": "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/App.tsx",
+      "change": "modify",
+      "before": {
+        "size": 260856,
+        "sha256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d"
+      },
+      "after": {
+        "size": 264116,
+        "sha256": "ad76a474c3cb3ebbc249398a3cde4162d785a7a7e7b957180cbfb1101c0e6b45"
+      }
+    },
+    {
+      "path": "src/components/Bl008ChilledReservationComparisonPanel.tsx",
+      "change": "modify",
+      "before": {
+        "size": 3440,
+        "sha256": "7e538f683fd02b5701bf324b3a11165fb9410c61f1ae91114be98869b057773b"
+      },
+      "after": {
+        "size": 3781,
+        "sha256": "5ad715540b3d5cae1d5cc2f3c81aeb43b768a9eb29b761cc23d46e2735e05331"
+      }
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "change": "modify",
+      "before": {
+        "size": 18778,
+        "sha256": "bcf981fb607b1158739de53d5bc9242c85acf59e97fb06eff1978e78bf792430"
+      },
+      "after": {
+        "size": 20792,
+        "sha256": "8a25dafdef271682aa5c6efae9b2abdd6ba1abd13662822c74b6aac20a522c99"
+      }
+    },
+    {
+      "path": "src/components/Sar350PlacementPreviewPanel.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 6404,
+        "sha256": "26c04eb852f3240fa5513bc1996a60cb9fc358af001673ce678bb076514e9678"
+      }
+    },
+    {
+      "path": "src/components/Sar350PlacementPreviewPanel.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 4883,
+        "sha256": "7768e8fc143c0a3730756a1fdb6d0c1d24dde8f9eee8bd18abdd65af0f66dbf6"
+      }
+    }
+  ]
+}
