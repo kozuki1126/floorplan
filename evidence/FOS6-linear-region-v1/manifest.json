@@ -1,0 +1,97 @@
+{
+  "status": "SOURCE_ONLY_NEW_SCOPE_NOT_RUN_PRIOR_ADAPTIVE_HOLD_PRESERVED",
+  "purpose": "Resolve mean display convergence question without reclassifying original adaptive 7/10 HOLD. Genuine scene-linear Combined source and same-render display separate; no global quality, photometry or actual efficiency claim.",
+  "source": {
+    "priorArchive": "13e18bc3034ce9def75a565405c884472e997f2d",
+    "priorAuditSha": "515e8905cd78babfa37d853459d327147b1545a5daa7a168b930e45c35d0f720",
+    "originalDriverSha": "7987daac13deb5caf08f4a6aff2ebd27ad510ebfd543e7c95ffa13ff32776ad8",
+    "frozenWrapperSha": "84dc2d5e36529cba4c12fff1e6a698ac30ef0998fd19c81186c6eef3cbba05d6",
+    "sourcePlanSha": "2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965",
+    "exactEXRDecoderSha": "8f54653e519204a24ef7115f8eac0ab92af944b47b464b1edad14429082b0fd1",
+    "officialDocs": [
+      "https://docs.blender.org/manual/en/4.3/files/media/image_formats.html",
+      "https://docs.blender.org/manual/ja/4.3/render/color_management.html"
+    ],
+    "noChange": [
+      "native fixture/geometry/lighting/source",
+      "camera transform/lens/sensor and full resolution 640×360",
+      "AgX None exposure0 gamma1",
+      "CPU1 fixed, no adaptive, denoise, compositor, hidden geometry, filtering or guide"
+    ]
+  },
+  "schedule": {
+    "regionTopLeftHalfOpen": [
+      200,
+      0,
+      420,
+      315
+    ],
+    "regionPx": 69300,
+    "fullPx": 230400,
+    "fraction": 0.30078125,
+    "borderNormalized": [
+      0.3125,
+      0.125,
+      0.65625,
+      1
+    ],
+    "cropToBorder": false,
+    "description": "Renders within fixed region; PNG and EXR retain full image frame, outside not presentation data. Mapping proof before expensive reference: compare native PNG every pixel within entire fixed region to same historical full-frame corresponding 96/32 samples and seed17, exact only; genuine EXR full dataWindow and zero outside. Failure means region method HOLD, no ref arm. Estimate based on previous fixed96 only: ~90 s map96, ~30s map32 plus import/sync, ~240 s each ref256, total ~15min rough and not ETA guaranteed."
+  },
+  "profiles": [
+    {
+      "arm": "map96",
+      "spp": 96,
+      "seed": 17
+    },
+    {
+      "arm": "map32",
+      "spp": 32,
+      "seed": 17
+    },
+    {
+      "arm": "ref17",
+      "spp": 256,
+      "seed": 17
+    },
+    {
+      "arm": "ref31",
+      "spp": 256,
+      "seed": 31
+    },
+    {
+      "arm": "ref43",
+      "spp": 256,
+      "seed": 43
+    }
+  ],
+  "gates": {
+    "preReference": "map96 must pass first, map32 requires pinned map96 output. Both full-resolution active-region decoded PNG exact against respective historical counterparts. Every source field exact against original source receipt, strict EXR FLOAT32 RGB ZIP and full image data window; no EXR inversion. No threshold changes, first actual HOLD stops.",
+    "reference": "3 independent fixed seeds; two independent challenger seeds ref31/43 against ref17, each frozen flat ROI mean linear RGB relative error ≤5% per channel and display luma mean shift ≤2DN; each frozen edge ratio .9..1.1 and peak drift≤1px; all seeds each flat ROI high-pass noise ≤0.8× mapped96. Any failure retains reference HOLD, no seed or ROI retune.",
+    "diagnostic": "Compare low32/96 linear vs display mean deltas to numeric average of three independently stable refs; no synthetic image, no claim ground truth or nonlinear transform causality. If reference gate fails do not assert low sample quality. No old strict gate waiver."
+  },
+  "files": [
+    {
+      "path": "fos6-linear-region-v1.py",
+      "git": "679a8ac0602017cadf0683bd0f6b6075abe685f1",
+      "sha256": "b316f86946e09017046c29393dc9caced8f7f6461b582dca45ed21f207cf941e"
+    },
+    {
+      "path": "fos6-linear-region-v1-audit.py",
+      "git": "ca0f21c519df5d029ef5d81b1e34d75cfc50c581",
+      "sha256": "d4c1b9683d0b00a4371eb0a32b22704db7e0359f20ae6e1e150af14d3303fe25"
+    }
+  ],
+  "verification": "AST for both, outer+inner actual source patch counts exact and assembled inner sha583c66e4e51557f051101c00cfde054567099a0a71c63bc2cc40c22805b62b23; no actual Blender/API proof yet.",
+  "commands": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/fos6-linear-region-v1.py -- map96 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-linear-region-v1-map96",
+    "python /tmp/fos6-linear-region-v1-audit.py map96",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/fos6-linear-region-v1.py -- map32 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-linear-region-v1-map32",
+    "python /tmp/fos6-linear-region-v1-audit.py map32",
+    "python /tmp/fos6-linear-region-v1-audit.py mapping",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/fos6-linear-region-v1.py -- ref17 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-linear-region-v1-ref17",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/fos6-linear-region-v1.py -- ref31 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-linear-region-v1-ref31",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/fos6-linear-region-v1.py -- ref43 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-linear-region-v1-ref43",
+    "python /tmp/fos6-linear-region-v1-audit.py final"
+  ]
+}
