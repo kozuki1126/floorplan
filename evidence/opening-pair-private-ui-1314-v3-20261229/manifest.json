@@ -1,0 +1,156 @@
+{
+  "terminal": "OPENING_PAIR_1314_V3_SHARED_APPLICATION_DIALOG_SOURCE_ONLY",
+  "priorActualFullHold": {
+    "receiptGit": "e9126810437bbfe2073981499788bf0b016b53d7",
+    "logGit": "9b9944c645148a59fa65592940d6bbdc034c0a33",
+    "counts": {
+      "filesPassed": 498,
+      "filesTotal": 499,
+      "testsPassed": 5026,
+      "testsTotal": 5027
+    },
+    "soleFailure": "AppDialog native-call source contract, two actual calls",
+    "seconds": 676.81,
+    "notReclassified": true
+  },
+  "adopted1309": "f09af787e580883ed0a3805552b20eaba297c405",
+  "oldCandidate": [
+    1314,
+    "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+  ],
+  "candidate": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "payload": {
+    "src/components/OpeningPairPrivateDownload.tsx": {
+      "post": [
+        4261,
+        "356ae0cc322c6a5e60cd346da92890bd72382df84426cac3da07bafeff207478"
+      ],
+      "git": "cf65c0e414b3235980bad59d2e104c98aced9dd3",
+      "preV2": [
+        3620,
+        "9cd2a36bf99bf116eb8f0e1218c418f33d16f7f3b1a29ae7f69d4563838927a0"
+      ]
+    },
+    "src/lib/openingPairPrivateZipV2.ts": {
+      "post": [
+        5471,
+        "4d8fc0f51eb8612b6a9593add7d70f35f4556e0cd3a8cc9946c876d25bdda222"
+      ],
+      "git": "4c174fa8301f1b32a9d604c9b72079a28576a434",
+      "preV2": [
+        5368,
+        "42a292c47813935fe09dbe9200f2f257dc191649ea3b70ceab4a623277a1d9f6"
+      ]
+    },
+    "src/lib/openingPairPrivateZipV2.test.tsx": {
+      "post": [
+        5783,
+        "3deb3eba0989e03524d5f1357e55fed1a5251fe0a463d1f3ba032ab473d1d49b"
+      ],
+      "git": "12a5f684a059137291db7f963789fc17787c3346",
+      "preV2": [
+        4947,
+        "be0171d8b54244d0adac13e2d3d50811d428e2b865441e8fa21e8ecec4c00726"
+      ]
+    },
+    "src/lib/openingPairPrivateBuildTransformV1.ts": {
+      "post": [
+        4504,
+        "a11f7c470d6d8c21310108d6fc2ace8f0ad1802a555645d16dc0b9d98a3f4ddf"
+      ],
+      "git": "42048e8e6c2789419290625c16c514f5cb4e50ef",
+      "preV2": [
+        3210,
+        "e143563372d1b929c23ed3416aa07ebaa2b5e7a262dcb8252283d64175aa6aad"
+      ]
+    },
+    "src/lib/openingPairPrivateBuildTransformV1.test.ts": {
+      "post": [
+        2947,
+        "80baeed29a2290f69d9044628c1356cac15875e1eada0486cc1554aa55e75553"
+      ],
+      "git": "9b7bc06c3ce0066178d5149915afceca54ff7a1b",
+      "preV2": [
+        2169,
+        "5d7319a5379591c0aac80a143dcc1bb58c767dc4e05f7f1ad79f935915a48628"
+      ]
+    },
+    "vite.config.ts": {
+      "post": [
+        2296,
+        "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354"
+      ],
+      "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+      "preV2": [
+        1998,
+        "31d7906a13c69e2d25786fd27664b3b2bd9b7e16a1c0d8aca8e76795d87331f8"
+      ]
+    }
+  },
+  "rootPaths": {
+    "payload": "/tmp/opening-pair-private-ui-1314-v3-payload",
+    "stage": "/tmp/opening-pair-private-ui-1314-v3-private",
+    "runner": [
+      "/tmp/opening-pair-private-ui-1314-v3-clean-v2.py",
+      "962c38c79b38c64f6bf44df4c6e52c2c7334a395"
+    ],
+    "worker": [
+      "/tmp/opening-pair-private-zip-1314-v3.worker.ts",
+      "d8627474c20c6d9b131580f821a55b27a1d345a9"
+    ],
+    "compare": [
+      "/tmp/opening-pair-private-zip-1314-v3-compare.py",
+      "233e907c4e6e8bf9859524682ba85da057423a9d"
+    ],
+    "actualRunner": [
+      "/tmp/opening-pair-private-zip-1314-v3-actual-clean-v2.py",
+      "583181c14fb0a8fcc8b732234f80c41c9299e120"
+    ],
+    "actualStage": "/tmp/opening-pair-private-ui-1314-v3-actual-private",
+    "actualOutput": "/tmp/opening-pair-private-zip-actual-1314-v3"
+  },
+  "required": {
+    "target": [
+      6,
+      21
+    ],
+    "appTsc": true,
+    "nodeTsc": true,
+    "full": [
+      499,
+      5028
+    ],
+    "off8ByteExact": true,
+    "on7ByteExactOneMarker": true,
+    "flagConflictReject": true,
+    "actualOfflineZipCases": 2,
+    "negativeNoFiles": 24,
+    "priorZipByteExact": true,
+    "noNormalActualWorker": true,
+    "raw4RepinAfterFull": true,
+    "browserAdmission": false,
+    "publicActivation": false,
+    "adoption": false
+  },
+  "policy": "Existing App's one useAppDialog controller via inverse exact flag-only App and ExportPanel transforms. No separate modal, no window.confirm, real async requestConsent callback. Existing portal/inert/focus/queue and CSS retained. Awaited consent stale/cancel/throw hold; local same-tick lock before consent; no ZIP code changes. Real worker and independent comparator check V2 ZIP bytes and prior two-sheets/ordinary five plus input exact.",
+  "priorActualArchiveGit": "d419bf31aafa29ee93316887845301107606ba63",
+  "priorZipSha": {
+    "fos6": "b15601ace36c27958c789aba073807b782cb4b9da4a187fee352b9dbf4e22452",
+    "wallpair": "8c5ebf10137efff4f5660b02fdf68ea6d7fa0883567ede57c2088f9b35d36230"
+  },
+  "gitPathMap": {
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/src/components/OpeningPairPrivateDownload.tsx": "cf65c0e414b3235980bad59d2e104c98aced9dd3",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/src/lib/openingPairPrivateZipV2.ts": "4c174fa8301f1b32a9d604c9b72079a28576a434",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/src/lib/openingPairPrivateZipV2.test.tsx": "12a5f684a059137291db7f963789fc17787c3346",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/src/lib/openingPairPrivateBuildTransformV1.ts": "42048e8e6c2789419290625c16c514f5cb4e50ef",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/src/lib/openingPairPrivateBuildTransformV1.test.ts": "9b7bc06c3ce0066178d5149915afceca54ff7a1b",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/payload/vite.config.ts": "b670aee987cbf29e90bbad1c366224c227c2870a",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/opening-pair-private-ui-1314-v3-clean-v2.py": "962c38c79b38c64f6bf44df4c6e52c2c7334a395",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/opening-pair-private-zip-1314-v3.worker.ts": "d8627474c20c6d9b131580f821a55b27a1d345a9",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/opening-pair-private-zip-1314-v3-compare.py": "233e907c4e6e8bf9859524682ba85da057423a9d",
+    "evidence/opening-pair-private-ui-1314-v3-20261229/opening-pair-private-zip-1314-v3-actual-clean-v2.py": "583181c14fb0a8fcc8b732234f80c41c9299e120"
+  }
+}
