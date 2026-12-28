@@ -1,0 +1,48 @@
+{
+  "kind": "sar350-preview-ui-1244-private-pair-stage-preparation",
+  "status": "virtual-preflight exact; child read-only; physical stage root restoration pending; no raw4/runtime8 execution",
+  "native": "/workspace/scratch/ccdb7c42ce26/sar350-preview-ui-drawing-adopted1244",
+  "from": "/tmp/offline-cg-source-package-dense-schedule-1242",
+  "to": "/tmp/offline-cg-source-package-sar350-preview-1244",
+  "source": {
+    "fromCount": 1242,
+    "toCount": 1244,
+    "hash": "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2",
+    "nativeIndex": "9ec8de18cd26e3069058f0cc405c52cdc9fb5e7957ee85ce0764561ebaeeb688",
+    "changes": [
+      "src/App.tsx",
+      "src/components/Bl008ChilledReservationComparisonPanel.tsx",
+      "src/components/PlanningReservationReference.tsx",
+      "src/components/Sar350PlacementPreviewPanel.tsx",
+      "src/components/Sar350PlacementPreviewPanel.test.tsx"
+    ]
+  },
+  "pair": {
+    "contract": "13c50ed364966b09c8a3d4ad05c928a97dfb6677",
+    "readme": "b75a9e99613741c6eaa4ae7374df5476a6fe201a",
+    "intent": "cee0f92034fad060112a42bd31429f7302fd95d9",
+    "verify": "20ab3e3eec4d07a7af641f61fa255e5a7472e0f5",
+    "raw4Runner": "7a294805fceb2eeba604230d48a36c49e0bc93db",
+    "runtime8Runner": "8b009c950c9969ea9c6098298b12ef9a4b23b17e"
+  },
+  "logs": {
+    "full": "af676dd01e60bc835350fdd9ba5b5a96ace8eac2",
+    "docs": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+    "build": "f7dfdb982e3e39b77dbc5241340e752311d3c22d",
+    "target": "0e13271dae6a0d1f90fb2d6e55a5b5989e896e05",
+    "tsc": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "resource": {
+    "tmpAvailableMiB": 881,
+    "workspaceAvailableGiB": 5.3,
+    "memAvailableKb": 4572212,
+    "priorStageMiB": 35
+  },
+  "assertions": [
+    "exact five source differences only verified from actual filesystem SHA",
+    "existing symlink dependencies preserved read-only; cp -a whole stage private regular source/scripts",
+    "pair stage mkdir blocked by read-only filesystem; no actual stage claimed",
+    "native full468/4843 exit0, docs610/0, native build exit0",
+    "browser actual UI unverified"
+  ]
+}
