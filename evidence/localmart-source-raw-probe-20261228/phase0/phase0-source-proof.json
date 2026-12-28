@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART phase0 private source candidate only, no actual worker run or native canonical admission",
+  "sourceCommit": "64ab7e078c45c124f8f34dff5de21e2d7bc766d1",
+  "sourceInventory": {
+    "files": 1226,
+    "sha256": "7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07"
+  },
+  "native": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "bytes": 40326,
+    "canonicalSha": null
+  },
+  "rawRosterGit": "54b067a9da8bc5c742994115335bf0cb7048e538",
+  "preregGit": "afbae00a13f1a116092789173e763a866c489cbb",
+  "code": [
+    {
+      "path": "scripts/offline-cg/localmartPhase0Import.worker.ts",
+      "bytes": 36479,
+      "sha256": "bb6dce178062060785ebc607b6bc5274ce6738a193cbabb272881497790dd162",
+      "git": "e8181eaeb3c468ac8ed02bd33152a7f0f2896a79",
+      "staticSyntax": "unlinked",
+      "remoteGit": "e8181eaeb3c468ac8ed02bd33152a7f0f2896a79",
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/vitest.localmart-phase0.config.ts",
+      "bytes": 264,
+      "sha256": "3e2db8c328b31e04e37a80d1046b99e8621a3716cc1c1a703fa95272b09d398a",
+      "git": "3d900f6af67c3178695a6414196ceb354237392e",
+      "staticSyntax": "unlinked",
+      "remoteGit": "3d900f6af67c3178695a6414196ceb354237392e",
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/localmartPhase0Supervisor.mjs",
+      "bytes": 7037,
+      "sha256": "c37734840c053c089993aabf1efb77f15e34a97ea20cd034060d4334edff728d",
+      "git": "659f3ca70e778685f4a5b8eefc8000b92de5918d",
+      "staticSyntax": "unlinked",
+      "remoteGit": "659f3ca70e778685f4a5b8eefc8000b92de5918d",
+      "ok": true
+    }
+  ],
+  "adapterOriginalPrefix": {
+    "path": "/tmp/offline-cg-source-atelier-authority-1226-v3/scripts/offline-cg/atelierNativeImportProbe.worker.ts",
+    "sha256": "9670116a7621233b1c2fc3af396d70759d50edbfb9087406e8f5ff83f9f3c44b",
+    "bytes": 11217,
+    "onlyImportExtension": "verifySource/verifyBackend; new downstream fixture-only body; actual adapter unchanged"
+  },
+  "syntax": {
+    "method": "Node v24.24.0 stripTypeScriptTypes+unlinked vm.SourceTextModule; no imports evaluated, no runtime",
+    "allThree": "unlinked",
+    "earlierTooling": "typescript default package API absent and stdin --check module-typescript loader mismatch, not actual worker failures; separate compile-only proof retained in tool output"
+  },
+  "execution": {
+    "cwd": "/tmp/offline-cg-source-localmart-1226-compact",
+    "command": "node scripts/offline-cg/localmartPhase0Supervisor.mjs /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json /tmp/offline-cg-result-localmart-phase0-v1",
+    "freshPrivateStage": true,
+    "allThreePrivateFilesOnly": true,
+    "exactCompactContractRequired": true
+  },
+  "expected": {
+    "raw10": 1748748,
+    "fixtures": 21,
+    "rawFixtureTriangles": 46066,
+    "allSourceImages": 0,
+    "worldAabbToleranceMm": 0.1,
+    "uniformScaleMicrounits": 1000000,
+    "sourceCanonicalObservedNotApproved": true,
+    "all21Required": true
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
