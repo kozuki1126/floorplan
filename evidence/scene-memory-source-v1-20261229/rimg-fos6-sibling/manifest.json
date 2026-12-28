@@ -1,0 +1,69 @@
+{
+  "terminal": "DORMANT_DEV_FOS6_APPEND_ONLY_SIBLING_SOURCE_READY_AST_PASS",
+  "branch": "work/aaa-foundation-20261223",
+  "existingExactUnchanged": [
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_v1.py",
+      "git": "eb773fe0e17a88013289fac0442d54c429ddf7ea",
+      "sha256": "c6542bbd38dc2427d8dd1e9fe31b69e7f45c45c2ec79fb04235b6faf4b470239",
+      "bytes": 11010
+    },
+    {
+      "path": "scripts/test_walkthrough_renderer_image_alias_v1.py",
+      "git": "b207504377e5420f1bb6efb15ef17b83fb6145a6",
+      "existingTests": 13
+    }
+  ],
+  "addOnly": [
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_fos6_v1.py",
+      "git": "f18335305fdb4a16f37f1474359e5a0a6ba6d502",
+      "sha256": "28e2bd67d6825dc0c8e29bf451af2e41afe4741245be06105dc0861257471879",
+      "bytes": 7382,
+      "preimageAbsent": true
+    },
+    {
+      "path": "scripts/test_walkthrough_renderer_image_alias_fos6_v1.py",
+      "git": "69f987478a9e153c08dd6de2c1c1f2f909d551ee",
+      "sha256": "7e5d4eeadd49f8c605b1985d12f853161bf4a95fccfff6bbfc9140f1fbcfba07",
+      "bytes": 6548,
+      "preimageAbsent": true,
+      "tests": 14
+    }
+  ],
+  "priorPrivateV1HoldGit": "deccf95dae65ab14217b47b090d35c262125cde1",
+  "priorPrivateV2ActualPassGit": "d6e06a3b762b0b7f428e17128d990c107f3e5bcc",
+  "originalPrivateProofGit": "38dcfc78dc9a795bb58d8ff8e3249764e5a6f891",
+  "alignmentProofGit": "3cc81d85ec68da60865c90f80ced67dcbf3434cd",
+  "actualReadOnlyDevAnalyzerCross": {
+    "sourceRawSha256": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "existingDevAnalyzerExactBytesToPriorAlias": true,
+    "derivativeSha256": "3e54001211a2c0619f4c8a7239581e9a116f186cfb05dff602ba5e2d1367a125",
+    "images": [
+      345,
+      16
+    ],
+    "wrappers351": 351,
+    "materials": 243,
+    "disabledExactRawIdentity": true
+  },
+  "verification": {
+    "beforeStage": "verify both exact old file Git SHA and SHA256; verify 2 paths absent; only add paths; no change to App/docs/normal source/ADMISSIONS/import defaults/public",
+    "targetOld": "PYTHONDONTWRITEBYTECODE=1 python scripts/test_walkthrough_renderer_image_alias_v1.py -v",
+    "targetNew": "PYTHONDONTWRITEBYTECODE=1 python scripts/test_walkthrough_renderer_image_alias_fos6_v1.py -v",
+    "expected": "13 existing +14 new. New tests need exact original FOS raw+private alias+raw receipt/static/memory V2/prior HOLD files and original HIBIKI raw; restore via existing manifests; no renderer or ordinary export.",
+    "actualExecuted": false
+  },
+  "boundProofs": {
+    "rawReceipt": "/tmp/localmart-fos6-raw-v1/B/receipt.json",
+    "staticProof": "/tmp/fos6-image-alias-v1/alias-independent.json",
+    "memoryV2": "/tmp/fos6-memory-audit-v2.json",
+    "priorHold": "/tmp/fos6-memory-audit-v1.json"
+  },
+  "explicitPrivateOnly": "python scripts/walkthrough_renderer_image_alias_fos6_v1.py --write-fos6-dir /tmp/rimg-dev-fos6-explicit-v1 --fos6-raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --fos6-static-proof /tmp/fos6-image-alias-v1/alias-independent.json --fos6-memory-proof /tmp/fos6-memory-audit-v2.json --fos6-prior-hold /tmp/fos6-memory-audit-v1.json",
+  "defaultDisabled": true,
+  "oldGeneralAdmissionUnchanged": true,
+  "sourceMutation": false,
+  "productionAdmission": false,
+  "branchMutationByChild": false
+}
