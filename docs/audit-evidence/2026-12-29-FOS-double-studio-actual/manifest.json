@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "fos-double-studio-v1/double-face-side-oblique.png",
+      "bytes": 444896,
+      "sha256": "01fc05b16de69211ffe16658ead985fba082fc43aeddfe7326dc83636456408f"
+    },
+    {
+      "path": "fos-double-studio-v1/front-three-quarter.png",
+      "bytes": 447274,
+      "sha256": "c12676d1c5c1e1b4777f2a57057dce73060c8ab58065e1dc143550ec8c0e44c4"
+    },
+    {
+      "path": "fos-double-studio-v1/studio-independent-receipt.json",
+      "bytes": 1393,
+      "sha256": "6eca1dc81b59d5a1755ee2008858ea15a2fddaaf336dc4d3509773915629961f"
+    },
+    {
+      "path": "fos-double-studio-v1/studio-receipt.json",
+      "bytes": 2058,
+      "sha256": "eb03943e112faef81f62cd22c6c6500bcd2d6c4e5c84dd46376432b9a85df1e5"
+    },
+    {
+      "path": "fos-double-studio-v1-render.log",
+      "bytes": 11675,
+      "sha256": "24a2e23f75aad959e37f23b557cfea370f8c8d65a76b28b4d007af3adcb09fc8"
+    },
+    {
+      "path": "fos-double-studio-v1-audit.log",
+      "bytes": 48,
+      "sha256": "2e3e0c33dfed21527d8eea39df78cc5a454fa986dcd38e1f9c5c43cf95ac4421"
+    }
+  ],
+  "bytes": 896395,
+  "sha256": "dc4ef68695f5c371f3133028b3186ce42909163aa3b399be148b252e9b52fe15",
+  "parts": [
+    {
+      "n": 1,
+      "bytes": 180000,
+      "sha256": "8969abc38b742a82e685f61d1a9cb2883b608d69227605adcef314d8837ecf3d",
+      "git": "401930f98aed99cb275e7f2f45e9e01d79cc5b59"
+    },
+    {
+      "n": 2,
+      "bytes": 180000,
+      "sha256": "157aff198f084855d9e9102b7a4c7f4010c41d7279259429c82f71c1732369eb",
+      "git": "a1d3f2640a3e8ef34b52d6a5dba4dbc5c7b2c527"
+    },
+    {
+      "n": 3,
+      "bytes": 180000,
+      "sha256": "a5fa61f857743bc84a067a1e4804b24e25a29f679d03c9f1ea991d3a2cbc45ef",
+      "git": "c57ef2cf31bfc3b274b59fd5574f8f07c97e7988"
+    },
+    {
+      "n": 4,
+      "bytes": 180000,
+      "sha256": "5c8dee2f5898b8cfbd8c0e327c89e675afc8bd4d983d367c4b0e6af281518f18",
+      "git": "c8b34c40ec9b959265f8be14459ec59eca5e3930"
+    },
+    {
+      "n": 5,
+      "bytes": 176395,
+      "sha256": "4d23b08098dd5dfc59a185f6b47b75ff855bef95b834247686ae41aaf0b00f81",
+      "git": "b9ad56e9b755b104dd17a55d98221a5ead16cf74"
+    }
+  ],
+  "terminal": "FOS_DOUBLE_STUDIO_TECHNICAL_PASS_WHOLE_VISUAL_HOLD",
+  "restore": "concatenate parts in ascending n; verify archive sha then extract paths relative to /tmp"
+}
