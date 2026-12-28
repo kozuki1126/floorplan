@@ -1,0 +1,78 @@
+{
+  "terminal": "SCOPED_VIEW1246_TARGET_AND_SEPARATE_TSC_PASS_NO_RUNTIME",
+  "source": [
+    1246,
+    "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01"
+  ],
+  "base": [
+    1244,
+    "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2"
+  ],
+  "actualTarget": {
+    "session": 80166,
+    "testFiles": 15,
+    "tests": 168,
+    "durationSec": 40,
+    "firstMemAvailableKiB": 4374176,
+    "secondMemAvailableKiB": 4133780,
+    "requiredKiB": 4194304,
+    "driverExit": 1,
+    "tscStarted": false,
+    "reason": "resource gate only after target PASS"
+  },
+  "separateTsc": {
+    "session": 31847,
+    "memAvailableKiB": 4385848,
+    "exit": 0,
+    "postSourceVerification": "SOURCE_VIEW1246_EXACT"
+  },
+  "expectedFull": {
+    "priorActualFiles": 468,
+    "priorActualTests": 4843,
+    "newTestFileCount": 1,
+    "newTestCount": 11,
+    "expectedFiles": 469,
+    "expectedTests": 4854,
+    "executed": false
+  },
+  "offlineRepin": "only after full actual pass",
+  "browserRun": false,
+  "runtimeBuilt": false,
+  "files": [
+    {
+      "original": "/tmp/view-saved-glb-group-sar-ui-1246-stage.json",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/target/stage.json",
+      "bytes": 1383,
+      "sha256": "bc960ad359f54dcb89e69ae7557432dff25fcefcb40a60e1ce73ad998c6167b7",
+      "git": "a91a113bc541f31e79b69c2b4fb5d366373178d3"
+    },
+    {
+      "original": "/tmp/view-saved-glb-group-sar-ui-1246-target.log",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/target/target.log",
+      "bytes": 268,
+      "sha256": "45d8c919c6e7ea30ba2dc8b868852da304354b8bca72f74f44dd63db3eebb57b",
+      "git": "3eb0c993d8188b7bcc9d03cc0872728cf0e0f089"
+    },
+    {
+      "original": "/tmp/view-saved-glb-group-sar-ui-1246-target-driver.log",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/target/target-driver.log",
+      "bytes": 1213,
+      "sha256": "fa65375ec9b38f9d7daa2478b61bc55cf5a18ae38972d2590f15f3a167c071b1",
+      "git": "0f0b915e42d7d36ccb275d7f90b4223e0239b1fa"
+    },
+    {
+      "original": "/tmp/view-saved-glb-group-sar-ui-1246-tsc.log",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/target/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "original": "/tmp/view-saved-glb-group-sar-ui-1246-post-tsc.json",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/target/post-tsc.json",
+      "bytes": 1197,
+      "sha256": "7281c47ac53ecd8886f7ce952d144eeb394192a30e38e1339c202e0e5ed60977",
+      "git": "b2d1541822d8692e6905d5d271654d1950a87ca4"
+    }
+  ]
+}
