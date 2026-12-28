@@ -1,0 +1,57 @@
+{
+  "terminal": "PASS_COMBINED_STORAGE_REPIN_RUNTIME_ALL8_BYTE_EXACT",
+  "independentByteExactAll8": true,
+  "source": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "lineage": {
+    "8755": "bounded wait, actual final runtime proof all8",
+    "16018": "exit1 same prebuild stage, no output",
+    "37083": "exit1 stage copy/verify, pre-build no output; memory gate"
+  },
+  "files": [
+    {
+      "path": "combined-storage-1255-pair-runtime-build.log",
+      "bytes": 579,
+      "sha256": "63029d7974df35fb0e58751a8daf8fd4855b68a45fdfaf016af5b7bff5cdc6ae"
+    },
+    {
+      "path": "combined-storage-1255-pair-runtime-continuation-wait.log",
+      "bytes": 2608,
+      "sha256": "cfaae6adf091ed99b47a0f5ab7e37088abbe3868b6ebae641ad9aeda3be232d5"
+    },
+    {
+      "path": "combined-storage-1255-pair-runtime-continuation.log",
+      "bytes": 2448,
+      "sha256": "05f09652750bf2a7b793479497533c0292d73627ef0a7382598889d8a5b7679d"
+    },
+    {
+      "path": "combined-storage-1255-pair-runtime-driver.log",
+      "bytes": 2448,
+      "sha256": "05f09652750bf2a7b793479497533c0292d73627ef0a7382598889d8a5b7679d"
+    },
+    {
+      "path": "combined-storage-1255-pair-runtime-proof.json",
+      "bytes": 3267,
+      "sha256": "3678d5819d643437c723a83f31b9aad2d5b39e166335322947b59962d462bf1b"
+    },
+    {
+      "path": "combined-storage-1255-requalification-source/RUN-PAIR-RUNTIME-AFTER-GRANT.sh",
+      "bytes": 4627,
+      "sha256": "d3e9437fb75a33940718b2e7722d2230e94b549950aaaa00cda4f78191a36f82"
+    },
+    {
+      "path": "combined-storage-1255-requalification-source/RUN-PAIR-RUNTIME-CONTINUATION-WAIT.sh",
+      "bytes": 4125,
+      "sha256": "8412ed9457c7db635cb0f42a525b866327c7be43d9f8c2f9227a0c34e6800b88"
+    },
+    {
+      "path": "combined-storage-1255-requalification-source/RUN-PAIR-RUNTIME-CONTINUATION.sh",
+      "bytes": 3895,
+      "sha256": "d347be3fb63d686fc10a09de69cd2fdc4dd5ba34939d7cf9320fb0b1545ccc3c"
+    }
+  ],
+  "archive": {
+    "bytes": 11987,
+    "sha256": "0ce623d0d73bf64b57bd77ead85657851fe300260d930876de88bcba5a26cbba",
+    "git": "6c50b75ee3b94b1c1eeada21d634009296d95894"
+  }
+}
