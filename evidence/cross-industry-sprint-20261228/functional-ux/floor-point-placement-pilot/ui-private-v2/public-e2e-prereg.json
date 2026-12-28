@@ -1,0 +1,94 @@
+{
+  "schema": "floor-point-ui-v2-actual-public-e2e-prereg",
+  "terminal": "SOURCE_ONLY_RUNNER_READY_NOT_EXECUTED",
+  "source": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "sourceActualManifestGit": "5835c765aad2131e993997cd54b36238a59371ef",
+  "runner": {
+    "gitSHA": "e5c2b12a789d20a6a3582d8d0af0332d7791289c",
+    "sha256": "9872c09ce6808c91e71b7cdfe193920ac17ea65ad88a73e9c36490cf5c7c7337",
+    "bytes": 19853,
+    "syntaxCompile": true,
+    "remoteExact": true
+  },
+  "sourceInputs": {
+    "hibiki": {
+      "path": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtureCount": 28,
+      "assetCount": 14,
+      "positive": {
+        "preset": "tanico-tre-wt150nb",
+        "centerMm": [
+          5000.1,
+          13500.2
+        ],
+        "cornerMm": [
+          4250.1,
+          13200.2
+        ],
+        "stockMm": [
+          1500,
+          600,
+          850
+        ],
+        "existingAssetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+        "staticNearestClosedRotatedBoxGapM": 1.1010858504222087,
+        "scope": "Static AABB reference, no operation/physical compliance."
+      }
+    },
+    "yoru": {
+      "path": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtureCount": 24,
+      "assetCount": 12,
+      "negative": {
+        "preset": "hoshizaki-hr120bt-handle683",
+        "centerMm": [
+          1100,
+          3291.5
+        ],
+        "fixtureId": "fixture-fictional-ramen-yoru-fridge",
+        "reason": "closed fixture collision, not physical certification"
+      }
+    }
+  },
+  "runtime": {
+    "proofSHA": "3f79b6b0a6c0272889f9b96ca5b02edcfa9bc95f15504a5bc1f7f1584183e077",
+    "chromiumSHA": "10bb21e0ba1d773b58058a8e208e959bbc8790cc7b446458265c054b65c98d43",
+    "default8Exact": true,
+    "enabledIndex": "d8791c1159323e8b63e31c989542eadccabc0ba1d16ecb2009b039f441569b83",
+    "scope": "same local loopback ordinary Playwright, plan-renderer flags only; no extra sandbox bypass, no retries, no hidden executable/fallback"
+  },
+  "sequence": {
+    "first": "YORU 1440 A0; stop at literal first HOLD, no automatic retry",
+    "matrix": [
+      1440,
+      390,
+      320
+    ],
+    "cases": [
+      "yoru",
+      "hibiki"
+    ],
+    "arms": [
+      "A0 default",
+      "B enabled",
+      "A1 default"
+    ],
+    "scope": "Each case+width fresh context, pinned A0 for B/A1, B terminal receipt required before A1; only actual completed scopes reported."
+  },
+  "acceptance": [
+    "Actual native import exact barring updatedAt and ordinary 6 public bytes. Browser actual screenshot of baseline/pilot/ghost/error/restored states, no fake visual.",
+    "Real keyboard existing catalog search ArrowDown and Enter; actual pilot 3 admitted models in scope, 44px controls and no horizontal overflow; touch taps on mobile.",
+    "YORU actual SVG projected pointer on current fridge must be reachable without synthetic fallback; blocked ghost and no nearest placement. Numeric invalid text can't commit stale ghost, Escape/mode transition/explicit cancel no storage or undo/redo change.",
+    "HIBIKI actual numeric0.1mm point, native exact source linkage/one fixture and one new type, existing asset array exact and non-target all fields preserved; no ghost/autosave/undo until confirm. Desktop confirm Enter, mobile tap. New ghost then actual Undo invalidates current history lease and restores exact old doc, Redo exact committed, reload exact persisted native; reimport original and ordinary six exact. No physical/route compliance or renderer claim."
+  ],
+  "notAdmission": [
+    "No browser actual yet; previous CUA cloud/local localhost connectivity HOLD separate.",
+    "No pointercancel/touch drag event synthetic claim; actual runner pointer click/tap and explicit Escape/cancel/mode/Undo. Pointercancel is source-only until separate actual event proof.",
+    "No GLB/video/PDF certification; ordinary6 only."
+  ]
+}

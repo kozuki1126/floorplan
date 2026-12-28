@@ -1,0 +1,394 @@
+{
+  "terminal": "MUGI_BL024_ENLARGED_RESERVATION_ARITHMETIC_REFERENCE_PASS_ONLY",
+  "nativeSha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+  "canonicalSha256": "33d820d1c4b36588f0524bd23adbcd36a45c2426347c28115373bd1b5db6dd54",
+  "rawSHA": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a",
+  "oldReservationMm": [
+    4950,
+    300,
+    1200,
+    1200
+  ],
+  "newReservationMm": [
+    4950,
+    300,
+    1270,
+    1300
+  ],
+  "sourceCaseMm": [
+    5150,
+    450,
+    770,
+    645
+  ],
+  "sourceClosedMm": [
+    5150,
+    420,
+    805,
+    740
+  ],
+  "staticResidualOldMm": [
+    395,
+    460
+  ],
+  "sourceArithmeticShortfallOldMm": [
+    70,
+    100
+  ],
+  "newRoutePlanGapMm": 200,
+  "overlaps": {
+    "A0_original": {
+      "floorFixtures": {
+        "count": 17,
+        "positiveOverlapIds": []
+      },
+      "walls": {
+        "count": 5,
+        "positiveOverlapIds": []
+      },
+      "designRoutes": {
+        "count": 6,
+        "positiveOverlapIds": []
+      }
+    },
+    "B_enlarged": {
+      "floorFixtures": {
+        "count": 17,
+        "positiveOverlapIds": []
+      },
+      "walls": {
+        "count": 5,
+        "positiveOverlapIds": []
+      },
+      "designRoutes": {
+        "count": 6,
+        "positiveOverlapIds": []
+      }
+    },
+    "nominalBody": {
+      "floorFixtures": {
+        "count": 17,
+        "positiveOverlapIds": []
+      },
+      "walls": {
+        "count": 5,
+        "positiveOverlapIds": []
+      },
+      "designRoutes": {
+        "count": 6,
+        "positiveOverlapIds": []
+      }
+    },
+    "closedFixed": {
+      "floorFixtures": {
+        "count": 17,
+        "positiveOverlapIds": []
+      },
+      "walls": {
+        "count": 5,
+        "positiveOverlapIds": []
+      },
+      "designRoutes": {
+        "count": 6,
+        "positiveOverlapIds": []
+      }
+    }
+  },
+  "actualFloorFixtureRows": [
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-blast",
+      "model": "FRBC121EB",
+      "rectMm": [
+        400.0,
+        350.0,
+        1240.0,
+        1230.0
+      ],
+      "actualRawMm": [
+        400.0,
+        350.0,
+        1240.0,
+        1230.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "model": "HR-120BT",
+      "rectMm": [
+        1500.0,
+        350.0,
+        2700.0,
+        1033.0
+      ],
+      "actualRawMm": [
+        1500.0,
+        350.0,
+        2700.0,
+        1033.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-mixer",
+      "model": "AS25C",
+      "rectMm": [
+        2950.0,
+        350.0,
+        3516.0,
+        1197.0
+      ],
+      "actualRawMm": [
+        2950.0,
+        350.0,
+        3516.0,
+        1197.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "model": "MBKH-4E",
+      "rectMm": [
+        3800.0,
+        350.0,
+        4570.0,
+        1030.0
+      ],
+      "actualRawMm": [
+        3800.0,
+        350.0,
+        4570.0,
+        1030.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-sink",
+      "model": "BS2-126N",
+      "rectMm": [
+        6450.0,
+        350.0,
+        7650.0,
+        950.0
+      ],
+      "actualRawMm": [
+        6450.0,
+        350.0,
+        7650.0,
+        950.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+      "model": "TRE-PR-150",
+      "rectMm": [
+        7950.0,
+        350.0,
+        9450.0,
+        950.0
+      ],
+      "actualRawMm": [
+        7950.0,
+        350.0,
+        9450.0,
+        950.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "model": "MBRC-620",
+      "rectMm": [
+        400.0,
+        3650.0,
+        895.0,
+        4270.0
+      ],
+      "actualRawMm": [
+        400.0,
+        3650.0,
+        895.0,
+        4270.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "model": "MBRC-620",
+      "rectMm": [
+        400.0,
+        4350.0,
+        895.0,
+        4970.0
+      ],
+      "actualRawMm": [
+        400.0,
+        4350.0,
+        895.0,
+        4970.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "model": "TRE-WT-180NB",
+      "rectMm": [
+        1650.0,
+        3650.0,
+        3450.0,
+        4250.0
+      ],
+      "actualRawMm": [
+        1650.0,
+        3650.0,
+        3450.0,
+        4250.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "model": "TRE-WT-150NB",
+      "rectMm": [
+        4000.0,
+        3650.0,
+        5500.0,
+        4250.0
+      ],
+      "actualRawMm": [
+        4000.0,
+        3650.0,
+        5500.0,
+        4250.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "model": "TRE-WT-90NB",
+      "rectMm": [
+        6050.0,
+        3650.0,
+        6950.0,
+        4250.0
+      ],
+      "actualRawMm": [
+        6050.0,
+        3650.0,
+        6950.0,
+        4250.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-a",
+      "model": "NKB-120",
+      "rectMm": [
+        500.0,
+        7000.0,
+        1700.0,
+        7600.0
+      ],
+      "actualRawMm": [
+        500.0,
+        7000.0,
+        1700.0,
+        7600.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "model": "NKB-120",
+      "rectMm": [
+        3000.0,
+        7000.0,
+        4200.0,
+        7600.0
+      ],
+      "actualRawMm": [
+        3000.0,
+        7000.0,
+        4200.0,
+        7600.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "model": "NKB-120",
+      "rectMm": [
+        5500.0,
+        7000.0,
+        6700.0,
+        7600.0
+      ],
+      "actualRawMm": [
+        5500.0,
+        7000.0,
+        6700.0,
+        7600.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cold",
+      "model": "RTS-120STD",
+      "rectMm": [
+        500.0,
+        9400.0,
+        1700.0,
+        9850.0
+      ],
+      "actualRawMm": [
+        500.0,
+        9400.0,
+        1700.0,
+        9850.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cash",
+      "model": "61-830-18-1",
+      "rectMm": [
+        7050.0,
+        10700.0,
+        8250.0,
+        11300.0
+      ],
+      "actualRawMm": [
+        7050.0,
+        10700.0,
+        8250.0,
+        11300.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-pack-aux",
+      "model": "61-809-53-2",
+      "rectMm": [
+        8500.0,
+        10700.0,
+        9400.0,
+        11150.0
+      ],
+      "actualRawMm": [
+        8500.0,
+        10700.0,
+        9400.0,
+        11150.0
+      ]
+    }
+  ],
+  "frozenBaseSvgSHA": "7dc54635a64071589005c228e0943e6bc01a799fe6d2f18093fad9661a03ba7d",
+  "output": {
+    "A0-planning-reference.svg": "24645b50791324ee266e946d289f7947db1cd407e12f1adac7a45bdc7284117b",
+    "B-planning-reference.svg": "5ed5647c3e1477ba77c18370c3d192407e8e3dfe998641dcebba573e2d96f4cc"
+  },
+  "originalNativeUnchanged": true,
+  "allAdmissions": {
+    "nativeFixture": false,
+    "nativeDesignWrite": false,
+    "assetRegistration": false,
+    "sourceFulfilled": false,
+    "budgetEffectYen": 0,
+    "quantityCommitted": 0,
+    "installation": false,
+    "physicalSupport": false,
+    "electrical": false,
+    "ventilation": false,
+    "thermalSafety": false,
+    "actualOperation": false,
+    "rendererAdmission": false,
+    "videoAdmission": false
+  },
+  "scope": "separate planning-only native-source reference. No native write or product generated. No JIS or actual installation/operational claim."
+}

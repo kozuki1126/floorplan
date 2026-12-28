@@ -1,0 +1,60 @@
+{
+  "schema": "mugi-bl024-reference-actual-v1",
+  "terminal": "MUGI_BL024_ENLARGED_RESERVATION_ARITHMETIC_REFERENCE_PASS_ONLY",
+  "pathPrefix": "evidence/mugi-BL024-oven-reservation-reference-20261229/",
+  "files": [
+    {
+      "path": "overlay-reference.json",
+      "git": "207a5c2b448c57603d5d67a5ba8f85e303216dd5",
+      "sha256": "8e3a588d776919dad4d2680c331a2ca098f806484d68e68193bc483fb28c6a54",
+      "size": 4551
+    },
+    {
+      "path": "verify-reference.py",
+      "git": "b741e0e60a6462f2813e46038b8cf7b342d53038",
+      "sha256": "085373bbdfdea400720eeba63e85b4358a1bd6abebafee52d87f2238be8c7339",
+      "size": 10401
+    },
+    {
+      "path": "actual/A0-planning-reference.svg",
+      "git": "faba8c3ddac55fb4c0b71a805534112a5cb5c763",
+      "size": 8111,
+      "sha256": "24645b50791324ee266e946d289f7947db1cd407e12f1adac7a45bdc7284117b"
+    },
+    {
+      "path": "actual/B-planning-reference.svg",
+      "git": "c4c6a72f6a3bd1325d84b060476630e0f1b86856",
+      "size": 8109,
+      "sha256": "5ed5647c3e1477ba77c18370c3d192407e8e3dfe998641dcebba573e2d96f4cc"
+    },
+    {
+      "path": "actual/receipt.json",
+      "git": "0fc6dd294ccb56fb4d6d7baebae40aa525ba253e",
+      "size": 7681,
+      "sha256": "64affd86f3f65e052ec1e72eabdf10a60969a0088bd42298f28d63952524d536"
+    },
+    {
+      "path": "actual/B-planning-reference.png",
+      "git": "7a10a5119359472723a5d07270b1b5b85a43308c",
+      "sha256": "122246dc454e16c268925f59b47b3248f408663125b12d8d6ca68cf748ae4163",
+      "size": 232354
+    }
+  ],
+  "raster": {
+    "tool": "Inkscape",
+    "exit": 0,
+    "command": "inkscape B-planning-reference.svg --export-width=1680 --export-filename=B-planning-reference.png",
+    "warnings": "PangoFT2FontMap / GtkRecentManager extension log write unavailable; parent observed warnings. Actual raster inspected independently, no visible glyph corruption. All technical prose legible at full size, no obvious adjacent text collisions; one small MBRC label extends its own rectangle."
+  },
+  "source": {
+    "nativeSha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+    "canonicalSha256": "33d820d1c4b36588f0524bd23adbcd36a45c2426347c28115373bd1b5db6dd54",
+    "rawSha256": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a",
+    "candidateArchiveGit": "3e6fb9d031f8f76dd92620697b0d6b5d1f763042",
+    "candidateArchiveSha256": "61e5bee10f765d44839bb168e5c23d96013f5e74bbc7ced5aad4d44b72fc23ab",
+    "manufacturer": "https://www.maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_050/",
+    "drawing": "https://www.epoch88.com/wp-content/item_spec/MBCO-4E%28L%29.pdf#page=1"
+  },
+  "audit": "A0 closed model leaves positive nominal space but source maintenance/door-endpoint arithmetic deficits 70/100 mm; B 1270×1300 mm arithmetic rectangle has 200 mm gap to drawn planning route, not operating clearance. 17 actual floor fixtures and five walls/six routes overlap zero in rectangle-only check. D unchanged. Existing MBCO-4E modeled unregistered, visual/host/thermal/installation/utility HOLD. No stock/cost/native mutation/JIS, no new model or physical fulfillment.",
+  "future": "Drawing 06916 identifies tempered double glazing, SUS304 chamber, SUS430 No.4 door, resin handle; existing raw proxy single translucent pane. A separate qualitative CG-only two-pane hypothesis may be tested with exact design envelope and non-target unchanged, but unknown pane thickness/air gap/optics must remain labeled, not source-certified. Prior whole visual HOLD retained."
+}
