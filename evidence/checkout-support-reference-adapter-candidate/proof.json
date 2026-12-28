@@ -1,0 +1,66 @@
+{
+  "scope": "Phase A independent source-only adapter; no App/Inspector wiring; tests proposed not executed",
+  "source": {
+    "src/lib/checkoutSupportSnapshotAdapterV1.test.ts": {
+      "bytes": 9119,
+      "sha256": "b0f7156f9a8edd0598a03018b37450b49eaa0d86dba5d032e683c94e89e37d45",
+      "git": "03dfc427df543e8cafb3ec9ab586b58825c27101"
+    },
+    "src/lib/checkoutSupportSnapshotAdapterV1.ts": {
+      "bytes": 11171,
+      "sha256": "adc39b3fc7087a0f8aac7411a06b6e0eb55dca141105669cdefca3f571d2d1b7",
+      "git": "8c9e8be17305b83abbd6d65fe0e6acc4b21d5c3c"
+    }
+  },
+  "dependencies": {
+    "src/lib/checkoutSupportPlanningRefV1.ts": {
+      "bytes": 11708,
+      "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc",
+      "git": "8bf95d4f4cbc3793c144700dda0db1d5fafe59be"
+    },
+    "src/lib/builtinAssets.ts": {
+      "bytes": 58714,
+      "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "git": "244d970ad3834b26156d4eea5c182b621a05fb18"
+    },
+    "src/lib/storage.ts": {
+      "bytes": 56752,
+      "sha256": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "git": "2b991d64b02d8e4397a7549e478e09621dd3e6f8"
+    },
+    "src/lib/a3RecoveryCanonicalSource.ts": {
+      "bytes": 3973,
+      "sha256": "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389",
+      "git": "0d23b5936191044be3b20e0af0105667897a6d35"
+    },
+    "src/lib/walkthroughPlanV1.ts": {
+      "bytes": 13663,
+      "sha256": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+      "git": "d09891ed41fa8cf50198ae63a08cde19ebc8b9da"
+    },
+    "src/lib/exporters.ts": {
+      "bytes": 136420,
+      "sha256": "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b",
+      "git": "aa2ee334c4baa7af388e1b8d3c8118d9c6aef516"
+    },
+    "assets/catalog/storeexpress-61-830-18-1-white-smalltop-open-h1100.json": {
+      "bytes": 15552,
+      "sha256": "1ced967b2bd9c422ff3a211cef5ce7a3a47de4b89379d34b77528d5d6a32f630",
+      "git": "9bae61707a1eb351f90a43b24793eb9deb6bf4ef"
+    },
+    "assets/catalog/toshibatec-qt300-15-white-max419.json": {
+      "bytes": 12890,
+      "sha256": "d8296ffa5fb91580c86f338f1786bb4d351765ff8ca84b36789d332e21490802",
+      "git": "9505b86c553e616f419dd574ab9791a0bd95393a"
+    }
+  },
+  "sourceIdentity": "current in-memory canonical JSON export-format bytes, exact parser comparison, not original imported raw; no file save/dl",
+  "acceptance": {
+    "target": "27 focused proposed tests, existing pure validator + panel remain separate; app TSC",
+    "historical": "optional root independent exact P0 native source SHA6d79768d\u2026; strict parse canonical current snapshot vs original historical raw, current snapshot result must explicitly label both distinctions and assigned type/asset exact",
+    "productionRawBytes": "a new isolated explicit Vite entry must import adapter (default unmounted app build tree-shakes module and is not proof), compare exact emitted/loaded catalog UTF8 byte digest and only existing data: GLB loader. Until actual entry verification, production raw parity HOLD; do not mount",
+    "noSourceWrites": "ordinary JSON and fixtures CSV test exact on synthetic native; full A0/B/A1 all exports after integration, no actual App claims",
+    "stale": "one active lease, no external URLs, owner callback and captured source canonical/full snapshot checked after each await, no computed values on stale. UI caller must provide real scope and replacement ownership; this module alone cannot infer UI lifecycle."
+  },
+  "browser": "HOLD_UNAVAILABLE"
+}

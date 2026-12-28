@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-dimensions-only-no-placement-or-operation",
+  "product": {
+    "manufacturer": "スター精密",
+    "sku": "MCP31CI BK JP",
+    "family": "mC-Print3",
+    "generation": 2,
+    "bluetooth": false,
+    "bodyColor": "black",
+    "region": "JP"
+  },
+  "source": {
+    "regionalOfficialManual": "https://www.starasia.com.hk/Download/Manual/mc-print3-2_spc_en.pdf#page=15",
+    "document": "mC-Print3 2nd General Specification",
+    "revision": "1.90",
+    "page": 15,
+    "section": "2.1 General specifications",
+    "applicableModels": [
+      "MCP31CI",
+      "MCP31CBI"
+    ],
+    "identityPages": [
+      1,
+      10
+    ],
+    "japanPublisherListing": "https://sp-support.star-m.jp/download/mcprint3_2nd-general-specification/",
+    "japanListingUpdate": "2026-07-17",
+    "japanCurrentSource": "https://www.star-m.jp/products/s_print/oml/mcprint3_gen2/manual/ja/basicOperations/installingPaper.htm",
+    "japanOpenIllustration": "https://www.star-m.jp/products/s_print/oml/mcprint3_gen2/manual/illust/MCP30_CoverOpen1.png",
+    "sourceInspected": "2026-12-28 JST",
+    "sourceImageRedistributed": false
+  },
+  "closedNominalMm": [
+    132,
+    140,
+    125
+  ],
+  "coverOpenNominalMm": [
+    132,
+    232,
+    125
+  ],
+  "reportedDepthDifferenceMm": 92,
+  "openingDirectionReference": "front downward cover in manufacturer manual illustration",
+  "actualForwardProjectionMm": null,
+  "exactPivot": null,
+  "actualSweep": null,
+  "actualServiceClearance": null,
+  "paperRetrievalZone": null,
+  "rearCableAllowance": null,
+  "actualInstalledEnvelope": null,
+  "actualTopLoadVerified": false,
+  "actualOperation": false,
+  "actualPosition": null,
+  "requirementFulfillment": false,
+  "budgetContribution": false,
+  "materialRoleV2": {
+    "nearSHA": "2e6ed5a7c611e31d23a97225dc73a866ed7fe220f7ad4d2402ff443381eeb9a5",
+    "rawManifestGit": "73102357a4e775349c3d43eda137f8ab434ebdb3",
+    "visualManifestGit": "ff0930e8862449655ab56e0ff817af3d765892bb",
+    "closedModelOnly": true,
+    "localVisual": "PASS_LOCAL_REAR_MATERIAL_BAND_ONLY_NOT_VISUAL_ADOPTION",
+    "wholeVisual": "HOLD",
+    "adoption": "not-registered"
+  },
+  "arithmeticExamples": [
+    {
+      "hypotheticalReferenceDepthMm": 200,
+      "closedDepthResidualMm": 60,
+      "coverOpenDepthResidualMm": -32,
+      "scope": "dimension comparison only; no actual host, path or clearance"
+    },
+    {
+      "hypotheticalReferenceDepthMm": 175,
+      "closedDepthResidualMm": 35,
+      "coverOpenDepthResidualMm": -57,
+      "scope": "dimension comparison only; no actual host, path or clearance"
+    },
+    {
+      "hypotheticalReferenceDepthMm": 375,
+      "closedDepthResidualMm": 235,
+      "coverOpenDepthResidualMm": 143,
+      "scope": "dimension comparison only; no actual host, path or clearance"
+    },
+    {
+      "hypotheticalReferenceDepthMm": 400,
+      "closedDepthResidualMm": 260,
+      "coverOpenDepthResidualMm": 168,
+      "scope": "dimension comparison only; no actual host, path or clearance"
+    }
+  ],
+  "rolePolicy": {
+    "externalPrinterRequiresExplicitNeed": true,
+    "integratedPrinterAlternatives": [
+      "QT300",
+      "Square Terminal S145",
+      "mPOP POP10CBI"
+    ],
+    "integratedPrinterAutoAddExternal": false,
+    "s252s254Register": "Printer sold separately; exact compatibility and need not asserted",
+    "kitchenTicket": "Separate explicit role, not implicitly included in checkout requirement"
+  }
+}
