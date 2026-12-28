@@ -1,0 +1,23 @@
+{
+  "terminal": "YORU_NATIVE_S64_LOCAL_PREVIEW_WHOLE_VISUAL_HOLD",
+  "receiptSHA256": "e2041602cebacc1eca9b02efca75706a0834c4b3a22f0e40af0c00534fcb2862",
+  "historicalA0PNGSHA256": "eab7b3b6662565cfb00eb0f170a72dcbed82579bf253269d7b066f50ed61738f",
+  "actualBPNGSHA256": "c3d4a57e311d3f963c992e0e4fde0bdd9f3f247a35fa33d0581b126a1a39b339",
+  "freshA1DecodedExactHistoricalA0": true,
+  "formalMaskEligible": 5,
+  "formalMaskTotal": 7,
+  "formalMaskFailures": ["portal-edge: 80/120 < 70% actual declared owner", "stool-edge: 68/180 < 70%; actual stool4, not stipulated stool2"],
+  "supplementaryAfterCaptureMetric": {
+    "scope": "Same fixed existing ROI, high-pass RMS of encoded Rec709 weighted RGB; includes source geometry/texture, not an independent noise estimator. Same seed 17 shared path. No admission or paired-seed result.",
+    "method": "luma=RGB dot [.2126,.7152,.0722]; highpass=center-mean(4 cardinal neighbors); RMS(B64)/RMS(A32)",
+    "whole": {"A0MeanDN":54.32363225694445,"BMeanDN":54.452874161458325,"highpassRatio":0.7409898938319432},
+    "ceiling": {"A0MeanDN":57.89493789473684,"BMeanDN":58.24047798245614,"highpassRatio":0.701540595290754},
+    "partition": {"A0MeanDN":53.89755717105263,"BMeanDN":53.87789144736841,"highpassRatio":0.6883599483576381},
+    "floor-tile": {"A0MeanDN":66.19648849129594,"BMeanDN":66.2621107027724,"highpassRatio":0.7541123041402793},
+    "window-bright": {"A0MeanDN":120.71016184486375,"BMeanDN":120.79919706498953,"highpassRatio":0.5719710008535572}
+  },
+  "visual": "Actual raw 64spp visibly less grain; floor tile lines and chair geometry remain. Mean brightness essentially unchanged (still dark), repeated blank partition and missing sign/merchandising/workflow visual cues remain. No optical, lighting calibration, operation, JIS, or quality approval.",
+  "qualityAdmission": false,
+  "noiseAdmission": false,
+  "rendererAdmission": false
+}
