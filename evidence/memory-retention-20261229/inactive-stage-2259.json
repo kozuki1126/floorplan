@@ -1,0 +1,43 @@
+{
+  "terminal": "COMPRESSED_INACTIVE_STAGE_ROUNDTRIP_EXACT_ONLY",
+  "items": [
+    {
+      "original": "/tmp/offline-cg-source-package-ceiling-mark-recovery-1302",
+      "archive": "/tmp/retained-compressed-inactive-2259/offline-cg-source-package-ceiling-mark-recovery-1302.tar.zst",
+      "archiveSHA256": "97b4465afa198a6ef3d40635a18c335b84c6e72bac1fdc110ebcd59da22ccc8b",
+      "archiveBytes": 6953049,
+      "originalBytes": 34807154,
+      "entries": 1688,
+      "inventorySHA256": "510fddf04fbd036e1bdea79e71de771b5f7025b3a57728a1241ee2cc50a092d5",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2259/offline-cg-source-package-ceiling-mark-recovery-1302.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    },
+    {
+      "original": "/tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2",
+      "archive": "/tmp/retained-compressed-inactive-2259/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2.tar.zst",
+      "archiveSHA256": "21f4cc7adfd26328920ada1ec27dace46cf494c0db671b18b7c80f7877430ef8",
+      "archiveBytes": 7038079,
+      "originalBytes": 35013632,
+      "entries": 1692,
+      "inventorySHA256": "dec3987d60fe5b3fcf806b8f272e198fb68f6ea505af411a3b7e12091c7d02a6",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2259/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    }
+  ],
+  "onlyHistoricalPrivateStages": true,
+  "noCurrentV3OrNativeWorkerMutation": true
+}
