@@ -1,0 +1,347 @@
+{
+  "terminal": "HOLD",
+  "scope": "two exact actual OFF studio reference captures; no ceiling/installation/emission, appearance not certified",
+  "sourceGlbSha": "211cac4dc0e847a874dd09e4b41d21709ef18e5cf3509818bc873312fa8ae808",
+  "sourceRawProofSha": "9616e0fced87b22155bd00ff8f1e954c41219028ab2d82d3645b39e61aae1aeb",
+  "sourceGeneratorSha": "666544a38fa51d108415c3ca7189e42582331a4ae17504d02ec67b3ed141dd5f",
+  "importProof": {
+    "Globe_Opal_Closed_OFF": {
+      "triangles": 2304,
+      "maxVertexErrorMm": 1.825012141409843e-05,
+      "bboxMm": {
+        "min": [
+          -125.0,
+          -125.0,
+          0.0
+        ],
+        "max": [
+          125.0,
+          125.0,
+          250.0
+        ]
+      },
+      "orientedTrianglesMaterialsExact": true,
+      "materialNames": [
+        "opal_acrylic_gloss_off",
+        "white_flange_lid_off"
+      ]
+    },
+    "Flange_White_95mm_Reference": {
+      "triangles": 256,
+      "maxVertexErrorMm": 5.9749986291990353e-05,
+      "bboxMm": {
+        "min": [
+          -38.0,
+          -38.0,
+          905.0
+        ],
+        "max": [
+          38.0,
+          38.0,
+          1000.0
+        ]
+      },
+      "orientedTrianglesMaterialsExact": true,
+      "materialNames": [
+        "white_flange_lid_off"
+      ]
+    },
+    "Cord_White_OD6_Reference": {
+      "triangles": 64,
+      "maxVertexErrorMm": 5.96055542700924e-05,
+      "bboxMm": {
+        "min": [
+          -3.0,
+          -3.0,
+          250.0
+        ],
+        "max": [
+          3.0,
+          3.0,
+          905.0
+        ]
+      },
+      "orientedTrianglesMaterialsExact": true,
+      "materialNames": [
+        "white_vinyl_cord_off"
+      ]
+    }
+  },
+  "lighting": [
+    {
+      "name": "Studio white key",
+      "location": [
+        1.2000000476837158,
+        -1.399999976158142,
+        1.7999999523162842
+      ],
+      "powerW_referenceOnly": 70.0,
+      "size": 1.2000000476837158,
+      "rotation": [
+        0.9388238787651062,
+        4.232583350471941e-08,
+        0.7086262702941895
+      ]
+    },
+    {
+      "name": "Studio white fill",
+      "location": [
+        -1.0,
+        -0.6000000238418579,
+        0.699999988079071
+      ],
+      "powerW_referenceOnly": 30.0,
+      "size": 1.0,
+      "rotation": [
+        1.3596194982528687,
+        -3.1062924676916737e-08,
+        -1.0303771495819092
+      ]
+    },
+    {
+      "name": "Studio white rim",
+      "location": [
+        0.0,
+        0.8999999761581421,
+        1.100000023841858
+      ],
+      "powerW_referenceOnly": 50.0,
+      "size": 0.800000011920929,
+      "rotation": [
+        0.9453112483024597,
+        7.087183462317626e-08,
+        3.141592502593994
+      ]
+    }
+  ],
+  "worldStrength": 0.5,
+  "worldColor": [
+    0.18,
+    0.18,
+    0.18
+  ],
+  "settings": {
+    "engine": "Cycles",
+    "samples": 32,
+    "denoise": true,
+    "seed": 19,
+    "threads": 1,
+    "view": "AgX",
+    "clipStart": 0.01,
+    "exposure": 0,
+    "gamma": 1
+  },
+  "frames": [],
+  "registration": false,
+  "materialAppearanceAdmission": false,
+  "installed": false,
+  "opticalElectricalApproval": false,
+  "pendingPreregisteredProjection": {
+    "tag": "full",
+    "resolution": [
+      640,
+      896
+    ],
+    "location": [
+      1.0,
+      -3.200000047683716,
+      0.550000011920929
+    ],
+    "aim": [
+      0,
+      0,
+      0.5
+    ],
+    "rotationQuat": [
+      0.7042061686515808,
+      0.6937821507453918,
+      0.10587874799966812,
+      0.10746954381465912
+    ],
+    "orthoScale": 1.18,
+    "roleBoxes": {
+      "Globe_Opal_Closed_OFF": {
+        "normalized": [
+          [
+            0.35182008147239685,
+            0.07631814479827881
+          ],
+          [
+            0.6481799483299255,
+            0.2883862853050232
+          ]
+        ],
+        "pixelRect": [
+          225,
+          637,
+          415,
+          828
+        ]
+      },
+      "Flange_White_95mm_Reference": {
+        "normalized": [
+          [
+            0.455096960067749,
+            0.8427603840827942
+          ],
+          [
+            0.544903039932251,
+            0.924140989780426
+          ]
+        ],
+        "pixelRect": [
+          291,
+          67,
+          349,
+          141
+        ]
+      },
+      "Cord_White_OD6_Reference": {
+        "normalized": [
+          [
+            0.49645501375198364,
+            0.28812122344970703
+          ],
+          [
+            0.5035449862480164,
+            0.8432198166847229
+          ]
+        ],
+        "pixelRect": [
+          317,
+          140,
+          323,
+          638
+        ]
+      }
+    },
+    "roleRayProbes": [
+      {
+        "role": "Globe_Opal_Closed_OFF",
+        "targetM": [
+          0,
+          0,
+          0.125
+        ],
+        "actualHitM": [
+          0.03717923164367676,
+          -0.1189737319946289,
+          0.12685894966125488
+        ],
+        "pixelCenter": [
+          320,
+          732
+        ]
+      },
+      {
+        "role": "Flange_White_95mm_Reference",
+        "targetM": [
+          0,
+          0,
+          0.95
+        ],
+        "actualHitM": [
+          0.010815978050231934,
+          -0.03461122512817383,
+          0.9505407214164734
+        ],
+        "pixelCenter": [
+          319,
+          106
+        ]
+      },
+      {
+        "role": "Cord_White_OD6_Reference",
+        "targetM": [
+          0,
+          0,
+          0.32
+        ],
+        "actualHitM": [
+          0.0008827447891235352,
+          -0.0028247833251953125,
+          0.3200441300868988
+        ],
+        "pixelCenter": [
+          320,
+          584
+        ]
+      },
+      {
+        "role": "Cord_White_OD6_Reference",
+        "targetM": [
+          0,
+          0,
+          0.45
+        ],
+        "actualHitM": [
+          0.0008826255798339844,
+          -0.0028243064880371094,
+          0.4500441253185272
+        ],
+        "pixelCenter": [
+          320,
+          485
+        ]
+      },
+      {
+        "role": "Cord_White_OD6_Reference",
+        "targetM": [
+          0,
+          0,
+          0.58
+        ],
+        "actualHitM": [
+          0.0008826255798339844,
+          -0.0028243064880371094,
+          0.5800440907478333
+        ],
+        "pixelCenter": [
+          320,
+          387
+        ]
+      },
+      {
+        "role": "Cord_White_OD6_Reference",
+        "targetM": [
+          0,
+          0,
+          0.71
+        ],
+        "actualHitM": [
+          0.0008827447891235352,
+          -0.0028247833251953125,
+          0.7100441455841064
+        ],
+        "pixelCenter": [
+          320,
+          288
+        ]
+      },
+      {
+        "role": "Cord_White_OD6_Reference",
+        "targetM": [
+          0,
+          0,
+          0.84
+        ],
+        "actualHitM": [
+          0.0008826255798339844,
+          -0.0028243064880371094,
+          0.8400440812110901
+        ],
+        "pixelCenter": [
+          320,
+          189
+        ]
+      }
+    ],
+    "backgroundControlRect": [
+      12,
+      12,
+      60,
+      60
+    ]
+  },
+  "failure": "Error: Failed to denoise, build has no OpenImageDenoise support\nError: Failed to denoise, build has no OpenImageDenoise support\n"
+}

@@ -1,0 +1,35 @@
+10:09:58 | INFO: Data are loaded, start creating Blender stuff
+10:09:58 | INFO: Blender create Mesh node Globe_Opal_Closed_OFF
+10:09:58 | INFO: Blender create Mesh node Flange_White_95mm_Reference
+10:09:58 | INFO: Blender create Mesh node Cord_White_OD6_Reference
+10:09:58 | INFO: glTF import finished in 0.01s
+Blender 4.3.2
+Fra:1 Mem:11.25M (Peak 11.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cord_White_OD6_Reference
+Fra:1 Mem:13.26M (Peak 13.26M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flange_White_95mm_Reference
+Fra:1 Mem:13.28M (Peak 13.28M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Globe_Opal_Closed_OFF
+Fra:1 Mem:13.44M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:13.08M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Failed to denoise, build has no OpenImageDenoise support
+Fra:1 Mem:13.09M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:13.09M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:13.09M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:13.17M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:13.17M (Peak 13.44M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Failed to denoise, build has no OpenImageDenoise support
+Traceback (most recent call last):
+  File "/tmp/slb15081w-static-off-v010-studio-prereg/render-pendant-studio.py", line 93, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/tmp/slb15081w-static-off-v010-studio-prereg/render-pendant-studio.py", line 87, in main
+    f=a.out/(tag+".png");need(not f.exists(),"fresh image");scene.render.filepath=str(f);t=time.monotonic();bpy.ops.render.render(write_still=True)
+                                                                                                            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+RuntimeError: Error: Failed to denoise, build has no OpenImageDenoise support
+Error: Failed to denoise, build has no OpenImageDenoise support
+
+
+Error: script failed, file: 'render-pendant-studio.py', exiting.
+Error: Failed to denoise, build has no OpenImageDenoise support
+Error: Failed to denoise, build has no OpenImageDenoise support
+
+Blender quit
