@@ -1,0 +1,128 @@
+{
+  "terminal": "CONDITIONAL_V3_SOURCE_ONLY_VIRTUAL_COMPOSITION_NOT_RUN_NOT_ADOPTED",
+  "previousConditionalV2": {
+    "source": [
+      1314,
+      "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+    ],
+    "projection": [
+      1315,
+      "8191ee5c3dbd2f05846cbd9a9e0af42874b2af98838a1435cf01f6ffbe35cd74"
+    ],
+    "manifest": "533d3de5398c1a8ef5f8046e91ee5d8350e2f278",
+    "status": "parent actual base full HOLD 5026/5027, projection not run; retain original proof, V2 conditional runner must not be run"
+  },
+  "independentAdopted1309": {
+    "source": [
+      1309,
+      "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+    ],
+    "candidate": [
+      1310,
+      "c01a823dd2ce919b4d9952d873a33317d2dc8468f0d672698ce79c2801d83e84"
+    ],
+    "status": "unchanged prior valid source-only route"
+  },
+  "v3": {
+    "virtualBase": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "virtualCandidate": [
+      1315,
+      "9fdc91709de699e6046da402bb586a35e2ff4eb5dee11e7bfa591302ca735b44"
+    ],
+    "sourceConfigSHA": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+    "configGit": "b670aee987cbf29e90bbad1c366224c227c2870a",
+    "baseStageExpected": "/tmp/opening-pair-private-ui-1314-v3-private",
+    "basePayload": "/tmp/opening-pair-private-ui-1314-v3-payload",
+    "virtualVerifiedFrom1309AndV3Payload": true,
+    "exactDisjointPaths": [
+      "src/components/OpeningPairPrivateDownload.tsx",
+      "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "src/lib/openingPairPrivateBuildTransformV1.ts",
+      "src/lib/openingPairPrivateZipV2.test.tsx",
+      "src/lib/openingPairPrivateZipV2.ts"
+    ],
+    "projectionPaths": [
+      "src/components/FloorPointPlacementPilotControls.tsx",
+      "src/components/FloorPointProjectedEnvelope.test.tsx"
+    ],
+    "preimage": "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+    "newTestAbsent": true,
+    "targetExpected": [
+      3,
+      19
+    ],
+    "baseFullExpected": [
+      499,
+      5028
+    ],
+    "candidateFullExpected": [
+      500,
+      5031
+    ],
+    "baseAdoptionRequired": true
+  },
+  "normalNativeRunner": {
+    "git": "1e66620f6c57959e5cf9faa7f1a0036e06b3bc33",
+    "sha": "fc0a1eb8d913649a8b798108bc26fa44d24c2becb2a14a4d38f7045d340a4694",
+    "path": "/tmp/floorpoint-projected-candidate-driver-v3.py",
+    "prefix": "/tmp/floorpoint-projected-1315-v3",
+    "steps": [
+      "verify",
+      "stage",
+      "target",
+      "app-tsc",
+      "node-tsc",
+      "docs",
+      "full",
+      "off",
+      "floor-on",
+      "native"
+    ],
+    "oldSourceUnchanged": "78c58cc16710a39d93b6929b2c103a49bd96b84e"
+  },
+  "raw4Wrapper": {
+    "git": "3e130c407b003e09a76331957f491c79c0c57ea2",
+    "sha": "2edc8485ed735ae327ca4e1bc039b34284ec6dd4cec47f7c53a5b035c034df62",
+    "path": "/tmp/floorpoint-projected-raw4-v3.py",
+    "exactOriginalGit": "4f1edaeb0cba63194747c109eb80a5d19724d896",
+    "exactOriginalPath": "/tmp/floorpoint-projected-raw4.py",
+    "oldSourceSHA": "ea4f35c003490c22280c53eb9aa5cfc2e6caae73c7d095e976780d50df35830b",
+    "contract": [
+      17072,
+      "2890fe6388a33285f2410270e7c7c74a5468c5d95d24967747f922139b64d435",
+      "d958f60a86a790b4c8276eaa7df3f17a3e7eb64a"
+    ],
+    "steps": [
+      "verify",
+      "stage",
+      "historical",
+      "p0",
+      "active",
+      "passive"
+    ],
+    "oneVariablePinsOnly": true
+  },
+  "unchangedPayload": {
+    "dir": "/tmp/floorpoint-projected-candidate-payload",
+    "controls": "3b9b90893ae7bf4e88ae6297426182dc1a58afd0",
+    "test": "e154ef647cf3d3d6b76c7c903ba442f301515619",
+    "nativeWorker": "e5b0ba0efa503e54e785f12252cfed84e4631037",
+    "nativeConfig": "1a312abe1371899879df3c1dc8a3d0af877970a2"
+  },
+  "gates": {
+    "rootAdoptionProof": "same schema prior manifest but source exact 1314 V3, actual base full 499/5028, current actual V3 raw4Paths, default OFF8 and actual raw4 verified before stage",
+    "memoryKiB": 4194304,
+    "cpu": 1,
+    "normalStageClean57Scripts": true,
+    "actualWorkerIsolated": true,
+    "raw4PrivateIsolated": true,
+    "flagsAllOffExceptFloorOn": true,
+    "actualBrowser": "separate supported actual browser HOLD, no claim",
+    "productNativeOrPhysicalAdmission": false
+  },
+  "executed": false,
+  "astOnly": true
+}
