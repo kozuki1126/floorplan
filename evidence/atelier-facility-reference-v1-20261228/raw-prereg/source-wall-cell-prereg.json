@@ -1,0 +1,313 @@
+{
+  "scope": "source-only prereg; no actual execution/render",
+  "source": {
+    "nativeSha": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+    "canonicalSha": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+    "sourceInventory": {
+      "files": 1226,
+      "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0"
+    }
+  },
+  "prior": {
+    "explicitReferenceRawSha": "c07742095ba1539a58b85712ef97e92606bb48203386c43e628712ff3eccc22b",
+    "receiptSha": "c70960efd966a27e56f86a990a2e5f336d8105cad99349bdad400d7e1cd18a8c",
+    "imageImportReceiptSha": "97cb4f16c425e7b1a74b374122338c73fd9933fe4e2a794bfedd8fe853a7012a"
+  },
+  "wallSourceFunction": "resolveWallJoints + trimSolidInterval actual pure geometry",
+  "wallMath": {
+    "trims": [
+      [
+        "wall-atelier-facility-east-reference",
+        {
+          "startM": 0.06,
+          "endM": 0.06
+        }
+      ],
+      [
+        "wall-atelier-facility-rear-reference",
+        {
+          "startM": 0.06,
+          "endM": -0.06
+        }
+      ],
+      [
+        "wall-atelier-facility-west-reference",
+        {
+          "startM": 0.06,
+          "endM": -0.06
+        }
+      ],
+      [
+        "wall-atelier-front",
+        {
+          "startM": -0.06,
+          "endM": -0.06
+        }
+      ],
+      [
+        "wall-atelier-stock-front",
+        {
+          "startM": -0.06,
+          "endM": 0.06
+        }
+      ],
+      [
+        "wall-atelier-stock-side",
+        {
+          "startM": -0.06,
+          "endM": -0.06
+        }
+      ]
+    ],
+    "joints": [
+      {
+        "wallId": "wall-atelier-facility-east-reference",
+        "end": "end",
+        "otherWallId": "wall-atelier-front",
+        "kind": "corner-through",
+        "trimM": 0.06
+      },
+      {
+        "wallId": "wall-atelier-facility-east-reference",
+        "end": "start",
+        "otherWallId": "wall-atelier-facility-rear-reference",
+        "kind": "corner-through",
+        "trimM": 0.06
+      },
+      {
+        "wallId": "wall-atelier-facility-rear-reference",
+        "end": "end",
+        "otherWallId": "wall-atelier-facility-east-reference",
+        "kind": "corner-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-facility-rear-reference",
+        "end": "start",
+        "otherWallId": "wall-atelier-facility-west-reference",
+        "kind": "corner-through",
+        "trimM": 0.06
+      },
+      {
+        "wallId": "wall-atelier-facility-west-reference",
+        "end": "end",
+        "otherWallId": "wall-atelier-facility-rear-reference",
+        "kind": "corner-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-facility-west-reference",
+        "end": "start",
+        "otherWallId": "wall-atelier-front",
+        "kind": "corner-through",
+        "trimM": 0.06
+      },
+      {
+        "wallId": "wall-atelier-front",
+        "end": "end",
+        "otherWallId": "wall-atelier-facility-east-reference",
+        "kind": "corner-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-front",
+        "end": "start",
+        "otherWallId": "wall-atelier-facility-west-reference",
+        "kind": "corner-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-stock-front",
+        "end": "end",
+        "otherWallId": "wall-atelier-stock-side",
+        "kind": "corner-through",
+        "trimM": 0.06
+      },
+      {
+        "wallId": "wall-atelier-stock-front",
+        "end": "start",
+        "otherWallId": "wall-atelier-facility-west-reference",
+        "kind": "tee-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-stock-side",
+        "end": "end",
+        "otherWallId": "wall-atelier-stock-front",
+        "kind": "corner-butt",
+        "trimM": -0.06
+      },
+      {
+        "wallId": "wall-atelier-stock-side",
+        "end": "start",
+        "otherWallId": "wall-atelier-facility-rear-reference",
+        "kind": "tee-butt",
+        "trimM": -0.06
+      }
+    ],
+    "worldBoxesMm": {
+      "wall-atelier-stock-front": [
+        [
+          1100,
+          2100,
+          2440,
+          2200,
+          2800,
+          2560
+        ],
+        [
+          2200,
+          0,
+          2440,
+          2860,
+          2800,
+          2560
+        ],
+        [
+          60,
+          0,
+          2440,
+          1100,
+          2800,
+          2560
+        ]
+      ],
+      "wall-atelier-stock-side": [
+        [
+          2740,
+          0,
+          60,
+          2860,
+          2800,
+          2440
+        ]
+      ],
+      "wall-atelier-front": [
+        [
+          2700,
+          0,
+          10740,
+          3000,
+          2800,
+          10860
+        ],
+        [
+          300,
+          0,
+          10740,
+          2700,
+          200,
+          10860
+        ],
+        [
+          300,
+          2250,
+          10740,
+          2700,
+          2800,
+          10860
+        ],
+        [
+          3000,
+          2250,
+          10740,
+          5400,
+          2800,
+          10860
+        ],
+        [
+          5400,
+          0,
+          10740,
+          5700,
+          2800,
+          10860
+        ],
+        [
+          5700,
+          0,
+          10740,
+          8100,
+          200,
+          10860
+        ],
+        [
+          5700,
+          2250,
+          10740,
+          8100,
+          2800,
+          10860
+        ],
+        [
+          60,
+          0,
+          10740,
+          300,
+          2800,
+          10860
+        ],
+        [
+          8100,
+          0,
+          10740,
+          8340,
+          2800,
+          10860
+        ]
+      ],
+      "wall-atelier-facility-rear-reference": [
+        [
+          -60,
+          0,
+          -60,
+          8340,
+          2800,
+          60
+        ]
+      ],
+      "wall-atelier-facility-east-reference": [
+        [
+          8340,
+          0,
+          -60,
+          8460,
+          2800,
+          10860
+        ]
+      ],
+      "wall-atelier-facility-west-reference": [
+        [
+          -60,
+          0,
+          60,
+          60,
+          2800,
+          10860
+        ]
+      ]
+    }
+  },
+  "ceilingPolicy": "include-registered + passive-registered-white",
+  "expectedLegacyGenericRoleCount": {
+    "north": 6,
+    "east": 7,
+    "south": 4,
+    "west": 7,
+    "canopy": 8
+  },
+  "files": {
+    "worker": "05bf9ac42792ba2cf0df00322e299b55257806e6",
+    "config": "41a265fd5b570fccd338ec6d1c65ebe21a263400",
+    "compare": "e2197bdcd467cea5dc8a9b7359f04425c6f67ebc"
+  },
+  "expectedRaw": "mirror original root x3.78m→3.66m; others12 exact, all13 candidate ordinary/ref exact; front new ±60 deterministic L/T joins; six walls16 opaque cell boxes by source math, physical 120 thickness and no positive wall overlap, ceiling exact FL2740..2800/90.72m²/no auxiliary emission, 4 opening groups exact, physical floor exact, no auto exterior shell/awnings/window in REF, ORD remains legacy and native hidden ceiling setting",
+  "noUnknownAdmission": [
+    "actual facility ownership/height",
+    "MEP handoff/location/capacity",
+    "corridor physics",
+    "installation",
+    "visual quality",
+    "walkthrough"
+  ]
+}
