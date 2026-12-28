@@ -1,0 +1,83 @@
+{
+  "archive": "bb4025bk-area-light-isolation-20261228.zip",
+  "bytes": 621713,
+  "sha256": "91f374203ffb92cb43b94733f7165fc015039544816d7419b47eccd34eb7d97f",
+  "files": {
+    "actual/A1.json": {
+      "bytes": 1001,
+      "sha256": "c4a796c5e103fd52d256f40abf52b3adcb902f0277372431c24b2afac35a0e50"
+    },
+    "actual/A1.log": {
+      "bytes": 5643,
+      "sha256": "ff514ffed9a904f218a95dfd83014629a3db1eaf87c8c5233b2e05a57ab221c4"
+    },
+    "actual/A1.png": {
+      "bytes": 268928,
+      "sha256": "99d1b5a448ceda559a8a22863f2799ce868d0ca4e85591c7f645b7b979230101"
+    },
+    "actual/B.json": {
+      "bytes": 1105,
+      "sha256": "cc92b5ca890c9feeada6d239cb3b908a7096be01358b5d086d2de8a0dbad0ce9"
+    },
+    "actual/B.log": {
+      "bytes": 5642,
+      "sha256": "4a28614bcaed51b2a88a19f412500c3e3c2b497c9fc89230ab5f81d8c24a8607"
+    },
+    "actual/B.png": {
+      "bytes": 347015,
+      "sha256": "d52d71a59d5ac60c643025d781addca84e4b528bb4085bfe650666295ebedc4c"
+    },
+    "actual/comparison.json": {
+      "bytes": 3109,
+      "sha256": "2d6fdd6ce74bc54a4230b3272b6ae8418a944bcdc77402db6202be468fa1b46a"
+    },
+    "actual/shader-audit-actual.log": {
+      "bytes": 7172,
+      "sha256": "3b51c13aa811b2d41cdf1aa1ba67dcf0d83ba5052ca2134cc0d493db7b2108e5"
+    },
+    "source/PREREG.md": {
+      "bytes": 5151,
+      "sha256": "994ab35313b987f30f6952fab68c7191b573088ae3311915a20425601c0df2b2"
+    },
+    "source/audit_shader.py": {
+      "bytes": 5340,
+      "sha256": "7b5129f0845bf2f51d71ca6991052c6685765775959af442b107e9fb7562daee"
+    },
+    "source/compare_light.py": {
+      "bytes": 4914,
+      "sha256": "d8e31043361f479019da02aeb027e202f90a4edad4bec98cd33f6d30b33c32ad"
+    },
+    "source/studio_B.py": {
+      "bytes": 4737,
+      "sha256": "76bfa049801e5cf644de19eeb8268768d0c7cf4834fb446b6acf02cb853bc4d7"
+    }
+  },
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "6bd4d1cbba81e4b8ea74b3b66dc929eae43bc2bcf5bded72bb019b84556b3a63",
+      "git": "6ecc7d2a4e559d872abe77c765c9549536d4ebf7"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "fafff1dd09ba80eec62918957059b16bff0c11be9debb138cf53b933bcbeb542",
+      "git": "0a2ce9dbaff5b19ececf95778c40ea17825010df"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 480000,
+      "bytes": 141713,
+      "sha256": "d9329ad84758d5ee59d9c5100e11a7a5b19cfc47105ee4ccaf17a30f495f15a9",
+      "git": "289066105cbca639d7f6d3a17659decbb98c07d3"
+    }
+  ],
+  "sourceRawManifestGit": "a14ab9b36a9f8624f4a6b5d6c3a44f88c361b65c",
+  "historicStudioManifestGit": "2527b44bb05caf2eb529c7a2cb37675b70877c52",
+  "historicA0SHA": "9e0b6a57316cc60b5f875ff7a4d4b9a1b04b28c3c5e53899d87182d9e24f85a4",
+  "sourceGLBSHA": "99382f68c9e5296be0cbc3b1640111c010b43cae3698ed47795461ff10c487f2",
+  "scope": "shader import no render PASS and local1/8 area energy study9/9 PASS; historic A0 image content exact fresh A1, alpha exact. Whole visual weave/physical/color calibration and placement HOLD."
+}
