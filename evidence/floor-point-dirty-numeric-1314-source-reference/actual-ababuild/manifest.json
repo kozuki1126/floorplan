@@ -1,0 +1,88 @@
+{
+  "terminal": "DIRTY_FLOORPOINT_1314_BUILD_ABA_ACTUAL_ARCHIVE_ONLY",
+  "priorActualManifest": "ee69ae2b693ee55fbe8a0c8955cf00794ca17cff",
+  "scope": {
+    "base": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "candidate": [
+      1314,
+      "1f33cf367d409f0be273e1fcf2c5d46b073581bdb5862663ca7d6485b668f083"
+    ],
+    "OFF8": true,
+    "floorA0A1All8": true,
+    "floorBNonIndex7": true,
+    "newMarkerPrivateOnly": true,
+    "firstResourceHold": {
+      "actualAvailableKiB": 4183548,
+      "minimumKiB": 4194304,
+      "noBLaunch": true
+    },
+    "browserActual": false,
+    "publicActivation": false,
+    "nativeRaw4Admission": false
+  },
+  "originals": [
+    {
+      "path": "/tmp/floorpoint-dirty-1314-build-aba-proof.json",
+      "bytes": 9411,
+      "sha256": "6cc956cec2ba661005eb90fd5eee8b6f3e04d0eb6b7a820b563b5cacb7403e07",
+      "git": "5d317a9e3ff26219539bf3bc164f9ffb98807b26"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-build-floor-a0.log",
+      "bytes": 747,
+      "sha256": "2b7769364a89d3b00696104e2b3bd1bd4379c7a5f7a1233c122f1549bc78bb74",
+      "git": "d578e180f6af90123590332358e9c4cd30fa1710"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-build-floor-a1.log",
+      "bytes": 1263,
+      "sha256": "6113c85cc42963bf4f494591912b7dfbabd49dbed1805c6b69b4193b6e31bf24",
+      "git": "3cc577122272fccba9ce069cc40c91688f08233d"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-build-floor-b.log",
+      "bytes": 769,
+      "sha256": "87a35275bc4e917db3d3ea4990c336c0000c439639b475643c748fac5e42e27d",
+      "git": "947a48678a60308834e6f32bcbde79d93f2ccbef"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-floor-b-resource-first-hold.json",
+      "bytes": 208,
+      "sha256": "285a727e44e50dbf54f0e22514973533ea4011515e407f6e2acbb980cacdeace",
+      "git": "61e50f22778dfb32436a4821474e69a9475ef832"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-floor-a1-exact-alias-retention.json",
+      "bytes": 1754,
+      "sha256": "e293428fd72a3cddf65f92efa95ea164b9b45c94ec0ec99d61a547bffca09ecf",
+      "git": "880e16fdd34c2a3553dc8f4917fa3f16d31be9d3"
+    },
+    {
+      "path": "/tmp/floorpoint-dirty-1314-dist-off-exact-alias-retention.json",
+      "bytes": 1803,
+      "sha256": "7077d2f9835bf39078d38d55dd2ffe39149745d5c7059150e8c664d923071e13",
+      "git": "1256d824569d68a6793fc2b026ce453f57ed4ccd"
+    }
+  ],
+  "compiledOutputs": "Not duplicated in this archive; exact file sizes/SHA and byte proof in build-aba-proof, A1/OFF alias retention receipts. Inactive output dirs may be separately compressed after exact roundtrip by root.",
+  "combinedRunnerPredecessor": {
+    "git": "f6ca94fd65b623e1daf5d0c6f867d82a36e991ad",
+    "verifyActualExit": 0,
+    "combinedSource": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "oldDirtyOnDirsRequired": false,
+    "retainedDependencies": [
+      "/tmp/floorpoint-dirty-1314-private",
+      "/tmp/floorpoint-dirty-1314-stage.json",
+      "/tmp/floorpoint-dirty-1314-target.log",
+      "/tmp/floorpoint-dirty-1314-app-tsc.log",
+      "/tmp/floorpoint-dirty-1314-node-tsc.log",
+      "/tmp/floorpoint-dirty-1314-build-off-proof.json"
+    ]
+  }
+}
