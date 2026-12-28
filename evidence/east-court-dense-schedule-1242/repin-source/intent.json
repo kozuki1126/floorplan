@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-sar350-1241",
+  "candidateRoot": "/tmp/offline-cg-source-package-dense-schedule-1242",
+  "priorInventory": {
+    "files": 1241,
+    "sha256": "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/planSvg.ts",
+      "change": "modify",
+      "before": {
+        "size": 280716,
+        "sha256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+      },
+      "after": {
+        "size": 285471,
+        "sha256": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+      }
+    },
+    {
+      "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 15775,
+        "sha256": "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4"
+      }
+    }
+  ]
+}

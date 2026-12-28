@@ -1,0 +1,86 @@
+{
+  "terminal": "CEILING_MOUNT_DESCRIPTOR_SOURCE_AUDIT_ONLY",
+  "sourceFiles": [
+    {
+      "path": "src/types.ts",
+      "sha256": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+      "witness": "Fixture lines502–545: placementMode, surface supportFixtureId, wall host+side+wallMountBaseElevation; no ceiling host/drop or mount bottom."
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "sha256": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "witness": "parseDocument244, sanitizeFixture602–648 retains wall/support fields; no ceiling mount descriptor. Pre-sanitize strict presence check required to avoid silent discard/default."
+    },
+    {
+      "path": "src/lib/fixturePlacement.ts",
+      "sha256": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "witness": "directCeilingReferenceHostElevation1361–1386 only XFX/BYFP/panel; fixturePlacementBaseElevation1409–1443 generic mountHeight−bodyHeight−50mm, direct top−height. fixtureMountingHeight1576–1587 lowest overlapping ceiling. applyFixturePatch1878–1914 reconciles surface supports; authored envelope2063–2073 ceiling FL only direct refs."
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "sha256": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "witness": "11172,12181,12391,12454,14106,17770,17942,19308,19973 placement FL consumers; 19908 generic verified ceiling import requires panel host except XFX/BYFP; verifiedImportedFixtureScale rejects different physical size and mode, arbitrary imports free fit; exportGlb6465 uses createDetailedExportScene and failed imports gate6495, staging22238."
+    },
+    {
+      "path": "src/lib/fixtureDrawingMount.ts",
+      "sha256": "ee093e0c394dee09399b7221d9316b509e1f336ae3eb405456a6eb3534b89a51",
+      "witness": "mode handling returns wall/surface support and FL, no general ceiling descriptor."
+    },
+    {
+      "path": "src/lib/planSvg.ts",
+      "sha256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a",
+      "witness": "1349 fixtureMounts; 3190 display source-specific ceiling special BYFP etc."
+    },
+    {
+      "path": "src/lib/exporters.ts",
+      "sha256": "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b",
+      "witness": "1037/1040 DXF fixture mount comments wall/surface; special ceiling XFX/BYFP metadata already exists, no general explicit suspension."
+    },
+    {
+      "path": "src/lib/equipmentSchedule.ts",
+      "sha256": "e1ef3a83850af357248f25b9664c33cab3b0ef122c3fb54fe9f9a404e3070719",
+      "witness": "50 fixtureDrawingMount; 97 placement text and special direct ceiling notes."
+    },
+    {
+      "path": "src/lib/wallElevationSvg.ts",
+      "sha256": "564388fb15ba79f2787f98abf20c8f8f6e70876c991465d70a2c9b67ce2bd7dd",
+      "witness": "33 uses numeric fixturePlacementBaseElevation, must not project stale authored FL."
+    },
+    {
+      "path": "src/lib/validate.ts",
+      "sha256": "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7",
+      "witness": "413–414 vertical fixture intervals numeric base, 520–545 ceiling/storey collision; source BYFP direct host464; must not use proxy FL as authored vertical interval for unresolved."
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d",
+      "witness": "1519 updateFixtureCommit applies fixture patch,1714 ceiling commit clamps/elevates,2078 transient dispatch applies geometry directly; new source-authority atomic validation before mutation/autosave needed, existing lock paths preserved."
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "sha256": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd",
+      "witness": "1747–1807 explicit wall host/FL UI & guards, precedent compact LengthInput commit."
+    }
+  ],
+  "sourceQ1": {
+    "canonicalOriginalNative": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "proposedNotesOnly": "4c45951096933853512d3a27f0b1160ebfe12f43046d205b50895a58212fc30f",
+    "actualRawBodySourceProof": "d844f8a6d902298e9d34d6c5fc5c7a8ef24d63bf2388e29550684d46e01ad6ab",
+    "actualFyyBodyStudioOnly": "2ddc7f81b660de65ff64fb46e2fee2a7a2e8b7fad4899368d66046eb84622ba1",
+    "fixtureBodyMm": [
+      1156,
+      268,
+      61
+    ],
+    "ceilingUnderFlMm": 2740,
+    "desiredBottomFlMm": 2240,
+    "desiredTopFlMm": 2301,
+    "dropToBottomMm": 500,
+    "legacyGenericBaseFlMm": 2629,
+    "legacyDirectBaseFlMm": 2679,
+    "hangerRecessMm": 70,
+    "ceilingThicknessMm": 60,
+    "unknownPlenumMm": 10
+  },
+  "scope": "read-only current source inspection, no production implementation or runtime tests"
+}

@@ -1,0 +1,105 @@
+{
+  "terminal": "DENSE_SCHEDULE_1242_OFFLINE_REPIN_PROPOSAL_ONLY",
+  "source": {
+    "prior": {
+      "files": 1241,
+      "sha256": "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "candidate": {
+      "files": 1242,
+      "sha256": "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "delta": [
+      {
+        "path": "src/lib/planSvg.ts",
+        "change": "modify",
+        "before": {
+          "size": 280716,
+          "sha256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+        },
+        "after": {
+          "size": 285471,
+          "sha256": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+        }
+      },
+      {
+        "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 15775,
+          "sha256": "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4"
+        }
+      }
+    ],
+    "pins": {
+      "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+      "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+      "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+      "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+      "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
+    }
+  },
+  "actualReadOnly": "PASS_SOURCE_1242_EXACT_DENSE_SCHEDULE_TWO_PATHS",
+  "nativeVisualActualArchive": "a49398346e7d8589aa3ee265fd114fd507465c18",
+  "priorActualArchive": "25838a840c4353e214297edbc340cefe4d3cf7e7",
+  "sourceArtifacts": {
+    "contract": {
+      "git": "4da1c05dbc8a8eec47dbb23bb575896120a4853d",
+      "sha": "ef152dcd6641d2a1e5f752899378dc12c5949ec92e42382f9584523b877d4dce",
+      "bytes": 16965
+    },
+    "readme": {
+      "git": "098d7f90cb8ae398afc527825d99609759bbb9e5",
+      "sha": "69b1d2f09746ec0ae554130f7782e7c0f98b0877e5fc305eec5c45f8cac85705",
+      "bytes": 11227
+    },
+    "intent": {
+      "git": "90f108734825aa52adef25e253d9f66f03a3b839",
+      "sha": "fb39f15387c04a2308be18f74642557b301c2b66b15a4db84a32666d6588eb16",
+      "bytes": 1025
+    },
+    "verify": {
+      "git": "f98d5c6eb87f3a2254d4f268c06180a7b4f0fd95",
+      "sha": "202d64e92287b600c6aea10e92f9bbae53ae32ed1411ee43ba88b3b4ccf1829c",
+      "bytes": 1418
+    },
+    "raw": {
+      "sha": "075f7fa308cff7973f4ddcbc651241ac9e2c172c34b9de3d2405da9e4f1250e1",
+      "git": "a5aaeab7a56377693cb6523294d52eaca9378d2e"
+    },
+    "runtime": {
+      "sha": "b2c1b9c395fca6a07365e1f52f3e1fa52bd893f72a3b84505e98dcfffb2bee0c",
+      "git": "f6e1526d20b9578d0327f437d749177d0ac83b23"
+    }
+  },
+  "stage": {
+    "priorRegular": "/tmp/offline-cg-source-package-sar350-1241",
+    "candidateRegular": "/tmp/offline-cg-source-package-dense-schedule-1242",
+    "candidateNative": "/workspace/scratch/ccdb7c42ce26/plan-svg-dense-schedule-candidate-1242",
+    "candidatePaired": "/workspace/scratch/ccdb7c42ce26/dense-schedule-pair-runtime-1242"
+  },
+  "prereg": {
+    "fullFiles": 467,
+    "fullTests": 4836,
+    "pure27": true,
+    "defaultDiscovery": 467,
+    "optIn": 1,
+    "raw4": "exact prior SAR1241",
+    "sameLayoutRuntime": "native1242 vs paired1242 all8 raw; no prior index equality claim"
+  },
+  "execution": "root session33254 full running, child no tests/build",
+  "browserAdmission": false,
+  "productionAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "legalCertification": false
+}
