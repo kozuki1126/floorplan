@@ -337,6 +337,7 @@ interface InspectorProps {
   selectedWallReferenceAction?: ReactNode;
   selectedShellDimensionAction?: ReactNode;
   selectedCheckoutReferenceAction?: ReactNode;
+  selectedKzShelfReferenceAction?: ReactNode;
   onSelectSupportFixture?: (childId: string, supportId: string) => void;
   onSurfaceFixtureCenterTransfer?: (childId:string,targetId:string)=>void;
   onApplyPreciseSurfaceHeading?: (fixtureId:string,rotation:number)=>void;
@@ -406,6 +407,7 @@ export function Inspector({
   selectedWallReferenceAction,
   selectedShellDimensionAction,
   selectedCheckoutReferenceAction,
+  selectedKzShelfReferenceAction,
   onSelectSupportFixture,
   onChangeFixtureSupport: commitChangeFixtureSupport,
   onSurfaceFixtureEdgeAlign: commitSurfaceFixtureEdgeAlign,
@@ -1032,6 +1034,7 @@ export function Inspector({
             lateral={fixture.assetPresetId===LATERAL_SHOWCASE_PRESET}
             legacyUpgradeBlockReason={fixture.shapeKey==='shelf-glass'&&showcaseUpgradeStatus?.status==='blocked'?showcaseUpgradeStatus.detail:fixture.shapeKey==='aircon-wall'&&nocriaUpgradeStatus?.status==='blocked'?nocriaUpgradeStatus.detail:undefined}/>}
           {selectedCount===1&&selectedCheckoutReferenceAction}
+          {selectedCount===1&&selectedKzShelfReferenceAction}
           <FixtureSpecificationCard fixture={fixture} fixtureTypes={fixtureTypes} disabled={readOnly||fixture.locked} onUpdate={patch=>onUpdateFixture(fixture.id,patch)}/>
           {showcaseUpgradeStatus?.status==='eligible'&&commitUpgradeLateralShowcase&&<div className="property-fields model-upgrade-cta" role="group" aria-label="ラテラルショーケース専用モデル">
             <strong>旧汎用形状から専用モデルへ</strong>
