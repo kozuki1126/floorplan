@@ -1,0 +1,233 @@
+{
+  "schema": "floorplan-private-fictional-ceiling-light-reservations-Q1-v1",
+  "state": "RESERVATION_ONLY_NOT_NATIVE_FIXTURE_NOT_PLACED",
+  "authority": {
+    "owner": "explicit fictional concept proposal authored by design worker, not manufacturer installation approval or tenant/landlord authority",
+    "sourceProjectId": "business-sample-fictional-cafe-morning-light",
+    "sourceNativeSHA256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "sourceCanonicalSHA256": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+    "notesOnlyVariantSHA256": "4c45951096933853512d3a27f0b1160ebfe12f43046d205b50895a58212fc30f",
+    "variantCanonicalSHA256": null,
+    "variantPublicParserValidation": "pending; source JSON/inverse proof only",
+    "sourceRawSceneSHA256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+    "sourceLevelId": "level_ground",
+    "sourceCeilingId": "ceiling-fictional-cafe-P0-service-reference-v1",
+    "priorSourceBodyReservationProofSHA256": "d844f8a6d902298e9d34d6c5fc5c7a8ef24d63bf2388e29550684d46e01ad6ab"
+  },
+  "stockReference": {
+    "manufacturer": "Panasonic",
+    "model": "FYY56024K LT9",
+    "officialExactCatalogURL": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/doc/FYY56024KLT9.pdf",
+    "sourceEnvelopeLWHmm": [
+      1156,
+      268,
+      61
+    ],
+    "referenceHangerPitchMm": 1000,
+    "sourceStockFactsOnly": {
+      "massKg": 7,
+      "nominalCCTK": 4000,
+      "aggregateLumens": 4910,
+      "listedElectricalW": 49,
+      "listedPriceYenExTax": 179000
+    },
+    "asset": {
+      "state": "SOURCE_LIMITED_OFF_REFERENCE_UNREGISTERED",
+      "nearGLBSHA256": "a7d60973a55b79cf54db07d99198f7ce72eb7196915112f8d6e8a135718f2e30",
+      "rawReceiptSHA256": "4a06c40d8e0cfeeb8a302b2776325207933ee550ad1fce3b4a182c0ed39c15e4",
+      "studioReceiptSHA256": "2ddc7f81b660de65ff64fb46e2fee2a7a2e8b7fad4899368d66046eb84622ba1",
+      "studioLocalAuditSHA256": "6c26bff7f5aa5c839c16e345d49c1b579bb2b1624611d08cd9bbe58988b9ac37",
+      "actualBodySizeExact": true,
+      "fullStockAppearance": "HOLD_EXACT_APPROVED_DRAWING_MISSING"
+    }
+  },
+  "host": {
+    "sourceActualCeilingFLmm": 2740,
+    "sourceCeilingThicknessMm": 60,
+    "sourceCeilingTopFLmm": 2800,
+    "sourceStoreyHeightMm": 2800,
+    "hostFootprintMm": [
+      0,
+      0,
+      9000,
+      11500
+    ],
+    "sourceHangerModel": "FYY80035 (separate source part; other required hanger not substituted)",
+    "holeDiaMm": 85,
+    "recessHeightMm": 70,
+    "recessTopProjectedFLmm": 2810,
+    "unknownPlenumBeyondCeilingMm": 10,
+    "sourceHangerDropRangeMm": [
+      400,
+      1000
+    ],
+    "selectedHypotheticalDropMm": 500,
+    "structuralHost": "UNKNOWN",
+    "mountingHardware": "NOT_AUTHORED",
+    "electrical": "UNKNOWN",
+    "physicalClearance": "UNKNOWN",
+    "ceilingCutout": "NOT_AUTHORED",
+    "installationVerified": false
+  },
+  "reservations": [
+    {
+      "reservationId": "cafe-Q1-fyy-body-reservation-1",
+      "nativeFixtureId": null,
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "planRectMm": [
+        3922,
+        6866,
+        1156,
+        268
+      ],
+      "planRectM": [
+        3.922,
+        6.866,
+        1.156,
+        0.268
+      ],
+      "bodyCenterMmFL": [
+        4500,
+        7000,
+        2270.5
+      ],
+      "bodyBoundsMmFL": [
+        [
+          3922,
+          6866,
+          2240
+        ],
+        [
+          5078,
+          7134,
+          2301
+        ]
+      ],
+      "rotationDeg": 0,
+      "nominalBodyHeightMm": 61,
+      "scale": 1,
+      "projectedSuspensionAxisReferenceMm": [
+        [
+          4000,
+          7000
+        ],
+        [
+          5000,
+          7000
+        ]
+      ],
+      "bodyUndersideToCeilingMm": 500,
+      "bodyTopToCeilingMm": 439,
+      "sourceRawBodyAabbCandidates": 0,
+      "priorSourceCameraRaysClear": true,
+      "priorSourceNdcBounds": [
+        [
+          -0.4359549977113628,
+          0.3811731575735831
+        ],
+        [
+          -0.1460368344891733,
+          0.48656726283517937
+        ]
+      ],
+      "definedAs": "design reservation envelope only; not actual stock asset placement, obstacle, mounting, clearances, price or demand fulfillment"
+    },
+    {
+      "reservationId": "cafe-Q1-fyy-body-reservation-2",
+      "nativeFixtureId": null,
+      "levelId": "level_ground",
+      "hostCeilingId": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "planRectMm": [
+        3922,
+        9366,
+        1156,
+        268
+      ],
+      "planRectM": [
+        3.922,
+        9.366,
+        1.156,
+        0.268
+      ],
+      "bodyCenterMmFL": [
+        4500,
+        9500,
+        2270.5
+      ],
+      "bodyBoundsMmFL": [
+        [
+          3922,
+          9366,
+          2240
+        ],
+        [
+          5078,
+          9634,
+          2301
+        ]
+      ],
+      "rotationDeg": 0,
+      "nominalBodyHeightMm": 61,
+      "scale": 1,
+      "projectedSuspensionAxisReferenceMm": [
+        [
+          4000,
+          9500
+        ],
+        [
+          5000,
+          9500
+        ]
+      ],
+      "bodyUndersideToCeilingMm": 500,
+      "bodyTopToCeilingMm": 439,
+      "sourceRawBodyAabbCandidates": 0,
+      "priorSourceCameraRaysClear": true,
+      "priorSourceNdcBounds": [
+        [
+          0.2785938517742874,
+          0.4778788123540262
+        ],
+        [
+          0.5239513992407943,
+          0.6724167232207213
+        ]
+      ],
+      "definedAs": "design reservation envelope only; not actual stock asset placement, obstacle, mounting, clearances, price or demand fulfillment"
+    }
+  ],
+  "nativeSemanticMismatch": {
+    "ordinaryCeilingFixtureBaseFLmm": 2629,
+    "desiredBaseFLmm": 2240,
+    "ordinaryWrongDeltaMm": 389,
+    "directContactSpecialCaseBaseFLmm": 2679,
+    "directContactWrongDeltaMm": 439,
+    "reason": "Fixture current schema lacks explicit ceiling host and suspension drop; ceiling placement generic height uses mountingHeight−height−50mm, direct reference uses host−height; do not stretch 61mm stock body or set wall mount elevation."
+  },
+  "preservation": {
+    "nativeExistingFixtures": 34,
+    "assets": 14,
+    "ceilings": 1,
+    "originalPlanningGapCount": 4,
+    "planningOriginAndBaselineKeyUnchanged": true,
+    "stockPriceNotAdded": true,
+    "sourcePlacementAndRawGeometryUntestedForNotesVariant": true,
+    "physicalFixtureCountDelta": 0,
+    "sourceFileOverwritten": false,
+    "appendNoteOnlyJsonPointer": "/project/notes",
+    "exactInverseByteVerified": true,
+    "normalGlbExportParity": "NOT_EXECUTED",
+    "normalCadExportParity": "NOT_EXECUTED"
+  },
+  "admissions": {
+    "nativeRegistration": false,
+    "fixturePlacement": false,
+    "hostInstallation": false,
+    "renderer": false,
+    "emission": false,
+    "photometry": false,
+    "video": false,
+    "quality": false
+  }
+}

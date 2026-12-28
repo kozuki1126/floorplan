@@ -1,0 +1,78 @@
+{
+  "src/App.tsx": [
+    {
+      "old": "import {checkoutReservationComparison} from './lib/checkoutReservationComparison';",
+      "new": "import {checkoutReservationComparison} from './lib/checkoutReservationComparison';\nimport type {Sar350PlacementPreviewControls} from './components/Sar350PlacementPreviewPanel';\nimport {sar350PlacementTrial,SAR350_TRIAL_ROTATIONS,type Sar350PlacementTrial,type Sar350TrialRotation,type Sar350TrialRequest} from './lib/sar350PlacementTrial';\nimport {bl008ChilledReservationComparison} from './lib/bl008ChilledReservationComparison';",
+      "count": 1
+    },
+    {
+      "old": "  // Checkout preview owns only ephemeral view state. No history action or fixture write.",
+      "new": "  // One SAR350 case preview: ephemeral view state, independent from checkout/NKB and history.\n  const [sar350Rotation,setSar350Rotation]=useState<Sar350TrialRotation>(180);\n  const [sar350Draft,setSar350Draft]=useState<{owner:AppHistory;document:typeof documentValue;request:Sar350TrialRequest;preview:Sar350PlacementTrial}|null>(null);\n  const sar350Selected=planningVisible&&rightTab==='view'&&viewMode==='plan'?reference?.gaps.find(g=>g.key===planningUI.selectedKey):undefined;\n  const sar350Readout=sar350Selected&&reference&&referenceStatus?bl008ChilledReservationComparison(reference,sar350Selected,project,referenceStatus,resolvedActiveLevelId):null;\n  const sar350Scope=!!(sar350Selected?.key==='chilled'&&sar350Readout?.state==='source-arithmetic-only'&&sar350Readout.scope==='open-front-multistage-reference'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left');\n  const sar350ReadOnly=workspaceReadOnly||appDialog.open||!!dimensionReferenceSession||tenantConceptActive||!!tenantConceptIntent||pendingThreeExports!==0;\n  const sar350LiveRef=useRef({history,document:documentValue,scope:sar350Scope,readOnly:sar350ReadOnly,rotation:sar350Rotation,activeLevelId:resolvedActiveLevelId});\n  sar350LiveRef.current={history,document:documentValue,scope:sar350Scope,readOnly:sar350ReadOnly,rotation:sar350Rotation,activeLevelId:resolvedActiveLevelId};\n  const sar350ActiveDraft=sar350Scope&&!sar350ReadOnly&&sar350Draft?.owner===history&&sar350Draft.document===documentValue&&sar350Draft.request.rotationDeg===sar350Rotation&&sar350Draft.request.activeLevelId===resolvedActiveLevelId?sar350Draft:null;\n  useEffect(()=>{if(sar350Draft&&!sar350ActiveDraft)setSar350Draft(null);if(!sar350Scope)setSar350Rotation(180);},[sar350Scope,sar350Draft,sar350ActiveDraft]);\n  const sar350PreviewControls:Sar350PlacementPreviewControls|undefined=sar350Scope?{\n    readOnly:sar350ReadOnly,rotation:sar350Rotation,trial:sar350ActiveDraft?.preview??null,\n    onRotation:angle=>{const live=sar350LiveRef.current;if(!live.scope||live.readOnly||!SAR350_TRIAL_ROTATIONS.includes(angle))return;setSar350Rotation(angle);setSar350Draft(null);},\n    onPreview:()=>{\n      const live=sar350LiveRef.current;\n      if(!appMountedRef.current||!live.scope||live.readOnly||interactionModeRef.current!=='editing'||live.history.present!==presentRef.current||activeLevelIdRef.current!==live.activeLevelId)return;\n      const request:Sar350TrialRequest={activeLevelId:live.activeLevelId,gapKey:'chilled',rotationDeg:live.rotation,readOnly:false};\n      const preview=sar350PlacementTrial(live.document,request);\n      setSar350Draft({owner:live.history,document:live.document,request,preview});\n    },\n    onCancel:()=>setSar350Draft(null),\n  }:undefined;\n  // Checkout preview owns only ephemeral view state. No history action or fixture write.",
+      "count": 1
+    },
+    {
+      "old": "planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview}:undefined}",
+      "new": "planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview,sar350Trial:sar350ActiveDraft?.preview}:undefined}",
+      "count": 1
+    },
+    {
+      "old": "              checkoutPreviewControls={checkoutPreviewControls}\n              mbcoDocument={documentValue}",
+      "new": "              checkoutPreviewControls={checkoutPreviewControls}\n              sar350PreviewControls={sar350PreviewControls}\n              mbcoDocument={documentValue}",
+      "count": 2
+    }
+  ],
+  "src/components/Bl008ChilledReservationComparisonPanel.tsx": [
+    {
+      "old": "import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';",
+      "new": "import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';\nimport {Sar350PlacementPreviewPanel,type Sar350PlacementPreviewControls} from './Sar350PlacementPreviewPanel';",
+      "count": 1
+    },
+    {
+      "old": "export function Bl008ChilledReservationComparisonPanel({readout:r}:{readout:Readout}){\n return <details",
+      "new": "export function Bl008ChilledReservationComparisonPanel({readout:r,previewControls}:{readout:Readout;previewControls?:Sar350PlacementPreviewControls}){\n return <><details",
+      "count": 1
+    },
+    {
+      "old": " </details>;\n}",
+      "new": " </details>\n {r.state==='source-arithmetic-only'&&r.scope==='open-front-multistage-reference'&&previewControls&&<Sar350PlacementPreviewPanel controls={previewControls}/>}\n </>;\n}",
+      "count": 1
+    }
+  ],
+  "src/components/PlanningReservationReference.tsx": [
+    {
+      "old": "import {Bl008ChilledReservationComparisonPanel} from './Bl008ChilledReservationComparisonPanel';",
+      "new": "import {Bl008ChilledReservationComparisonPanel} from './Bl008ChilledReservationComparisonPanel';\nimport {sar350PreviewRoute1,type Sar350PlacementPreviewControls} from './Sar350PlacementPreviewPanel';\nimport type {Sar350PlacementTrial} from '../lib/sar350PlacementTrial';",
+      "count": 1
+    },
+    {
+      "old": " checkoutTrial?:CheckoutPlacementTrial;",
+      "new": " checkoutTrial?:CheckoutPlacementTrial;\n sar350Trial?:Sar350PlacementTrial;",
+      "count": 1
+    },
+    {
+      "old": " const checkoutTrial=display.checkoutTrial,checkoutCandidate=checkoutTrial?.candidate;",
+      "new": " const checkoutTrial=display.checkoutTrial,checkoutCandidate=checkoutTrial?.candidate;\n const sar350Trial=display.sar350Trial,sar350Candidate=sar350Trial?.candidate;",
+      "count": 1
+    },
+    {
+      "old": "  {checkoutTrial&&checkoutCandidate&&status==='original-layout'",
+      "new": "  {sar350Trial&&sar350Candidate&&status==='original-layout'&&sar350Candidate.levelId===activeLevelId&&sar350Candidate.gapKey===selectedKey&&sar350Candidate.sourceVersion===reference.origin.sourceVersion&&(()=>{\n   const c=sar350Candidate,ready=sar350Trial.state==='preview-only',route=sar350PreviewRoute1(reference,sar350Trial);\n   const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.frontNormal[0],ny=c.frontNormal[1],color=ready?'#087ea0':'#b45309';\n   return <g data-role=\"sar350-preview-ghost\" data-state={sar350Trial.state} aria-hidden=\"true\" pointerEvents=\"none\">\n    {route&&<rect data-role=\"sar350-preview-source-route1\" data-rect-mm={route.join(',')} x={route[0]/1000} y={route[1]/1000} width={route[2]/1000} height={route[3]/1000} fill=\"none\" stroke=\"#68776f\" strokeDasharray=\"3 5\" strokeWidth={1.5} vectorEffect=\"non-scaling-stroke\"/>}\n    <polygon data-role=\"sar350-preview-outline\" points={c.outline.map(p=>p.x+','+p.y).join(' ')} fill={color} fillOpacity={0.12} stroke={color} strokeDasharray=\"6 3\" strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n    <line data-role=\"sar350-preview-front-arrow\" x1={cx} y1={cy} x2={cx+nx*.24} y2={cy+ny*.24} stroke={color} strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n    <polyline points={[[cx+nx*.17-ny*.045,cy+ny*.17+nx*.045],[cx+nx*.24,cy+ny*.24],[cx+nx*.17+ny*.045,cy+ny*.17-nx*.045]].map(p=>p.join(',')).join(' ')} fill=\"none\" stroke={color} strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n   </g>;\n  })()}\n  {checkoutTrial&&checkoutCandidate&&status==='original-layout'",
+      "count": 1
+    },
+    {
+      "old": "nkbTrialControls,checkoutPreviewControls,mbcoDocument}:{",
+      "new": "nkbTrialControls,checkoutPreviewControls,sar350PreviewControls,mbcoDocument}:{",
+      "count": 1
+    },
+    {
+      "old": "checkoutPreviewControls?:CheckoutPlacementPreviewControls;mbcoDocument?:FloorplanDocument",
+      "new": "checkoutPreviewControls?:CheckoutPlacementPreviewControls;sar350PreviewControls?:Sar350PlacementPreviewControls;mbcoDocument?:FloorplanDocument",
+      "count": 1
+    },
+    {
+      "old": "{bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}",
+      "new": "{bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference} previewControls={bl008ChilledReference.state==='source-arithmetic-only'&&bl008ChilledReference.scope==='open-front-multistage-reference'?sar350PreviewControls:undefined}/>}",
+      "count": 1
+    }
+  ]
+}

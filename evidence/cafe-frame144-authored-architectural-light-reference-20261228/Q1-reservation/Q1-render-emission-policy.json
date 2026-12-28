@@ -1,0 +1,87 @@
+{
+  "schema": "floorplan-private-render-only-luminaire-authority-policy-draft-v1",
+  "state": "DISABLED_NO_AUTHORED_NATIVE_FIXTURE_OR_EXACT_PHOTOMETRY",
+  "boundReservationVariantSHA256": "4c45951096933853512d3a27f0b1160ebfe12f43046d205b50895a58212fc30f",
+  "sourceNativeSHA256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+  "sourceRawSceneSHA256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "sourceAcceptedColorReceiptSHA256": "f71ae25e66a7cbc917b1dd7ff551138f3374a8ec502800310098e919b6ab7817",
+  "priorBounceWidthHOLDReceiptSHA256": "0a91c2a6355848ad1a64662be64bb2a9cbd905318c7eaa8640fc2a6bbf965945",
+  "allowedOutputScope": "explicit CG presentation only; normal GLB, design model, CAD and quantity/budget never changed by render state",
+  "reservedRoles": [
+    {
+      "reservationId": "cafe-Q1-fyy-body-reservation-1",
+      "nativeFixtureId": null,
+      "fixtureBodyState": "OFF_REFERENCE_NOT_PLACED",
+      "emissionAdmission": false,
+      "upReference": {
+        "enabled": false,
+        "distributionEvidence": null,
+        "rendererPower": null,
+        "nominalSourceCCTK": 4000
+      },
+      "downReference": {
+        "enabled": false,
+        "distributionEvidence": null,
+        "rendererPower": null,
+        "nominalSourceCCTK": 4000
+      },
+      "replaceArtisticBounceReferenceId": "virtual-ceiling-bounce-1",
+      "replaceNotStackOnlyAfterEvidence": true
+    },
+    {
+      "reservationId": "cafe-Q1-fyy-body-reservation-2",
+      "nativeFixtureId": null,
+      "fixtureBodyState": "OFF_REFERENCE_NOT_PLACED",
+      "emissionAdmission": false,
+      "upReference": {
+        "enabled": false,
+        "distributionEvidence": null,
+        "rendererPower": null,
+        "nominalSourceCCTK": 4000
+      },
+      "downReference": {
+        "enabled": false,
+        "distributionEvidence": null,
+        "rendererPower": null,
+        "nominalSourceCCTK": 4000
+      },
+      "replaceArtisticBounceReferenceId": "virtual-ceiling-bounce-2",
+      "replaceNotStackOnlyAfterEvidence": true
+    }
+  ],
+  "evidenceRequiredForEnable": [
+    "exact FYY56024K approved drawing and target SKU optics source rather than FYY56020K family approximation",
+    "actual admitted native fixture ID, level, explicit ceiling host, body 61mm and independent suspension drop 500mm, source snapshot/canonical digest and matching source/raw geometry",
+    "explicit validated author host authority and plenum/support status; physical installation unknown never hidden",
+    "official source exact fixture photometry with bytes, file type LM-63/IES/LDT or equivalent documented C-gamma grid, source SKU and test condition; upper/down distributions separately verified before individual emission",
+    "documented coordinate orientation/units/base flux and independent numerical flux integration; renderer energy calibration explicitly separate from electrical watts; no inferred split from total4910lm",
+    "fresh explicit render-only opt-in state; no native material emission edits; actual generation and A0/B/A1 restore gates"
+  ],
+  "sourcePhotometry": {
+    "officialAggregateLumens": 4910,
+    "nominalElectricalW": 49,
+    "nominalCCTK": 4000,
+    "upDownFluxSplit": null,
+    "iesActualBytesSHA256": null,
+    "sourcePhotometryListing": "FYY56024K + LED4000_85_4910 PDF配光データ and CSV listing in official catalog; live access not verified",
+    "noWattsToLumensOrBlenderWConversion": true
+  },
+  "fallback": {
+    "missingOrStaleAuthority": "HOLD; do not energize, place or render approximate fixture as installed",
+    "currentAcceptedArtisticLighting": "preserve old accepted source C 4500K artistic light rig until separate approved change",
+    "sourceActorOFFOnly": "isolated model source/studio only, no floating body in user scene absent host"
+  },
+  "futureModes": [
+    "OFF_SOURCE_REFERENCE_ONLY",
+    "ARTISTIC_RENDER_REFERENCE_EXPLICITLY_UNCALIBRATED",
+    "SOURCE_PHOTOMETRIC_REFERENCE_VERIFIED_FILE"
+  ],
+  "currentMode": "OFF_SOURCE_REFERENCE_ONLY",
+  "admissions": {
+    "native": false,
+    "render": false,
+    "emission": false,
+    "photometry": false,
+    "quality": false
+  }
+}

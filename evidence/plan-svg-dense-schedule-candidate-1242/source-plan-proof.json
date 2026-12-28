@@ -1,0 +1,176 @@
+{
+  "terminal": "EAST_COURT_A3_SCHEDULE_LEGIBILITY_SOURCE_DIAGNOSIS_AND_PREREG_ONLY",
+  "scope": "Actual old SVG and PNG show visual conflicts; source-only bounded fallback proposal, no new build/render, no JIS certification",
+  "source": {
+    "native": "/tmp/cafe-east-court-native-proof-v1/canonical-native.json",
+    "nativeSha256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+    "svg": "/tmp/cafe-east-court-native-proof-v1/B.svg",
+    "svgSha256": "8b10c2835c344f67a36072b2615e4584c4e3fcd35e0e0bb2395dec93d3dea75a",
+    "actualPng": "/tmp/cafe-east-court-v1-drawing.png",
+    "pngSha256": "5bbcefa0d0e6a72a81f132e3ace93c9111f2dad824805c37a3c17e110676ee8e",
+    "planSvg": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a",
+    "test": "d494b5a49c7a4ebf7b15d165471e59a9ccbc6b8bf046817b09ed291138468595",
+    "openingScheduleVectorObserver": "8e54e9a1d4a6ab8e6ee9e6538277edae27934ede0e4d19022fbec88bf341b745"
+  },
+  "old": {
+    "physical": {
+      "sheet": "A3 landscape 420×297mm",
+      "viewBox": [
+        0,
+        0,
+        1400,
+        990
+      ],
+      "scale": "1:100",
+      "mmPerSvgUnit": 0.3
+    },
+    "panel": {
+      "x": 854,
+      "y": 70,
+      "w": 476,
+      "h": 706,
+      "right": 1330,
+      "bottom": 776,
+      "detailTop": 310,
+      "detailBottom": 700,
+      "phaseLegendSeparatorY": 712,
+      "phaseLabelBaseline": 738,
+      "scaleBaseline": 762
+    },
+    "zone3": {
+      "layout": "unresolved-width",
+      "name": "3. サービスカウンター pickup",
+      "area": "1.7㎡",
+      "dimension": "サービスカウンター · 1.9×0.9m",
+      "nameX": 893,
+      "nameY": 218,
+      "nameEstimatedWidth": 196.84,
+      "areaEndX": 1078,
+      "areaBeginEstimatedX": 1040.76,
+      "areaEstimatedWidth": 37.24,
+      "overlapEstimatedUnits": 49.08,
+      "overlapEstimatedMm": 14.724,
+      "dimensionX": 893,
+      "dimensionY": 234,
+      "dimensionEstimatedWidth": 217.84,
+      "dimensionRightEstimatedX": 1110.84,
+      "columnBoundaryX": 1092,
+      "dimensionCrossEstimatedUnits": 18.84,
+      "dimensionCrossEstimatedMm": 5.652
+    },
+    "arch": {
+      "rowStep": 15,
+      "openingColumns": 1,
+      "openingRows": 10,
+      "openingFirstY": 390,
+      "openingLastLineY": 661,
+      "openingLastBottom": 666,
+      "verticalHeaderY": 698,
+      "verticalEmptyBaseline": 721,
+      "ceilingHeaderY": 758,
+      "ceilingRowY": 781,
+      "ceilingRowBottom": 786,
+      "unsafeOverflowUnits": 86,
+      "unsafeOverflowMm": 25.8
+    },
+    "measurementClass": "Actual XML coordinates and source deterministic font-width estimator; estimated glyph overlap not measured font ink. Actual PNG independently visually inspected by parent. No screenshot-derived glyph-bound claim."
+  },
+  "rootCause": [
+    "zone name and category/dimension exceed 185 usable width. Existing repack rejects when dimensionWidth+4>usableWidth; renders unresolved-width without safe fallback even though row can wrap both fields and shift split 3/4.",
+    "Architectural table maxTableColumns=floor(416/280)=1; all candidates cannot fit detailHeight390, fallback uses same max1 + rowStep15 then unconditionally emits overflowing blocks.",
+    "Empty vertical movement reserves full header and row despite zero source, so compact absence status can reduce packing without dropping meaningful data."
+  ],
+  "proposed": {
+    "when": "Only if legacy safe result fails and candidate solver proves all bounds, complete source and no collisions. Preserve other outputs byte-for-byte when old safe layout. No font shrink or geometry changes.",
+    "zones": {
+      "strategy": "2-col ordered split 3+4, typed per-row full name and kind/dim lines, area on last numeric line when 8-unit separated. Preserve name and kind/dims exact characters; separator remains.",
+      "row3": {
+        "nameLines": [
+          "3. サービスカウンター",
+          "pickup"
+        ],
+        "dimensionLines": [
+          "サービスカウンター",
+          "· 1.9×0.9m"
+        ],
+        "area": "1.7㎡",
+        "lineY": [
+          218,
+          235,
+          251,
+          268
+        ],
+        "nameWidths": [
+          145.04,
+          47.04
+        ],
+        "dimensionWidths": [
+          126,
+          87.08
+        ],
+        "areaLastLineGap": 60.68
+      },
+      "estimatedColumnHeights": [
+        148,
+        152
+      ],
+      "allowedHeight": 152,
+      "detailTopUnchanged": 310
+    },
+    "arch": {
+      "strategy": "Only if legacy tableConfig null and verticalEntries.length===0. Two full-text opening columns (5+5, original stable order), 196 wrap width (208 width minus12), use same 14px font and rowStep15/17 multiline. Empty vertical group retains explicit text `垂直動線なし`, visually right-aligned at1288 on ceiling header Y657, keeps no-row source status and accessible name; nonempty vertical never collapsed. Full ceiling row C01 original source visible. Actual fallback only if all bounds pass.",
+      "openingColumns": 2,
+      "rowCounts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "columnAdvances": [
+        245,
+        245
+      ],
+      "firstBaseline": 390,
+      "lastBaseline": 620,
+      "lastBottom": 625,
+      "ceilingHeaderY": 657,
+      "emptyVerticalStatusY": 657,
+      "ceilingBaseline": 680,
+      "ceilingBottom": 685,
+      "detailBottom": 700,
+      "bottomClearanceUnits": 15,
+      "headerStatusEstimatedGap": 85.64,
+      "maximumEstimatedLineWidth": 195.44,
+      "wrapWidth": 196,
+      "guardBetweenColumns": 12,
+      "inkRisk": true
+    },
+    "fallback": "If compact candidate cannot fit exactly, mark sheet visual HOLD and show explicit continuation required; no dropping opening/ceiling/vertical rows or silently drawing overlap. Separate multi-sheet/continuation export API design, do not abuse single SVG/PDF geometry or claim JIS compliance. Existing optional opening vector route requires step21, one col, exact source line; preserve strict HOLD for dense compact mode, no observer relaxation."
+  },
+  "tests": {
+    "new": [
+      "exact recovered native east-court fixture read-only, old B original raw retained; test full 7 zones,10 marks/IDs incl W03–08, all exact source text and data-source-text, operation/offset/sill/width/height/host IDs from native and original B; 0 vertical count and C01 FL2740/t60 exact.",
+      "assert no unresolved-width in candidate; all row name, area, dim written; glyph estimates within lanes and gap≥8, final row bottoms≤700 with physical margins; blank movement status retained, no overlap legend/scale.",
+      "safe legacy A0 and representative short/long name already safe output bytes exact; existing worker/observer tests same. Nonempty vertical fixture either unchanged safe or explicit overflow HOLD; all source construction/unknown specs and no hidden omission.",
+      "opening/fixture/zone annotations outside target `zone-schedule` exact SVG subtree bytes and stable source/revision/A3/mm/scale/line coordinates; native JSON, DXF, CSV and ordinary outputs outside intended SVG/PDF unchanged. Existing vector dense fails closed.",
+      "Pathological names/count insufficient capacity must not yield falsely certified layout; no clipping/ellipsis safety data; candidate should expose explicit HOLD/continuation requirement."
+    ],
+    "focused": [
+      "src/lib/planSvg.test.ts",
+      "src/lib/planSvgAsync.test.ts",
+      "src/lib/planSvgFacadeRailCollisionOnly.test.ts",
+      "src/lib/planSvgOwnTimeoutProvenance.test.ts",
+      "existing opening schedule vector tests"
+    ],
+    "actual": "Fresh A/B/A with exact native only after source tests; render A3 at300dpi (prefer earlier exact Inkscape version/fonts), instrument only element IDs to query actual glyph bounding boxes (source SVG/PNG unaffected; raster decoded compare ID-only same), verify full actual glyph-bounds all text, no adjacent row/column/header/legend overlap, bottom margin, readable source labels incl construction-unverified. Preserve original PNG and compare no non-target pixels; no threshold reduction. Inspect visually. If real glyphs overflow due font fallback, HOLD, no retries without new source-root rationale."
+  },
+  "publicAdmission": false,
+  "renderExecutedByChild": false,
+  "legalCertification": false
+}

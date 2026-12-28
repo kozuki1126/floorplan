@@ -1,0 +1,178 @@
+{
+  "app": "floorplan-walkthrough-plan",
+  "version": 1,
+  "id": "cafe-east-court-v1-cinematic-11s-reference",
+  "title": "架空朝灯珈琲 東面固定窓・外庭 11秒 検証前カメラ参考",
+  "coordinateUnit": "mm",
+  "timeUnit": "seconds",
+  "axis": "plan-x-right-y-down-local-fl",
+  "source": {
+    "projectId": "fictional-cafe-morning-light-east-court-v1",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a"
+  },
+  "aspect": {
+    "width": 16,
+    "height": 9
+  },
+  "frameRate": 24,
+  "shots": [
+    {
+      "id": "whole-facade",
+      "title": "外観・店舗入口",
+      "levelId": "level_ground",
+      "domain": "exterior",
+      "durationSeconds": 4,
+      "transition": {
+        "kind": "start"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 40,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4100,
+            "yMm": 25000
+          },
+          {
+            "timeSeconds": 4,
+            "xMm": 4900,
+            "yMm": 24500
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "smoothstep",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 4500,
+              "yMm": 11500,
+              "flMm": 1400
+            },
+            {
+              "timeSeconds": 4,
+              "xMm": 4500,
+              "yMm": 11500,
+              "flMm": 1400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dining-establish",
+      "title": "客席・入口側からの室内全体",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 4,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "closed-door-reference",
+        "openingId": "opening-fictional-cafe-morning-light-entry"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 24,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 900,
+            "yMm": 10700
+          },
+          {
+            "timeSeconds": 4,
+            "xMm": 1200,
+            "yMm": 10400
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "smoothstep",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 6000,
+              "yMm": 7200,
+              "flMm": 1350
+            },
+            {
+              "timeSeconds": 4,
+              "xMm": 6000,
+              "yMm": 7200,
+              "flMm": 1350
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "checkout-medium",
+      "title": "注文カウンター・厨房の関係",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 3,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 30,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "smoothstep",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 5050,
+            "yMm": 8500
+          },
+          {
+            "timeSeconds": 3,
+            "xMm": 4850,
+            "yMm": 8200
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "smoothstep",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 5100,
+              "yMm": 3820,
+              "flMm": 1350
+            },
+            {
+              "timeSeconds": 3,
+              "xMm": 5100,
+              "yMm": 3820,
+              "flMm": 1350
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
