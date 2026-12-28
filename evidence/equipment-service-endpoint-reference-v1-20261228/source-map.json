@@ -1,0 +1,96 @@
+{
+  "scope": "Source-only candidate, not tested or adopted; static manufacturer endpoint total extent arithmetic, no physical/native/service/animation claim",
+  "sourceLineage": {
+    "base": {
+      "files": 1216,
+      "sha256": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0"
+    },
+    "candidate": {
+      "files": 1219,
+      "sha256": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779"
+    },
+    "added": {
+      "src/lib/equipmentServiceEndpointReferenceV1.ts": {
+        "size": 8646,
+        "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5",
+        "gitLocal": "024f3079f1b7d58c979bb282373133cf03e14a8c",
+        "git": "024f3079f1b7d58c979bb282373133cf03e14a8c"
+      },
+      "src/lib/equipmentServiceEndpointReferenceV1.test.ts": {
+        "size": 7723,
+        "sha256": "c9a6f1dc4b39590dab9cd50fb23be45cc7be66120156fe46d43f96e55d7b541d",
+        "gitLocal": "08e7c9f262482e90b7102729ecdca23a13fbb743",
+        "git": "08e7c9f262482e90b7102729ecdca23a13fbb743"
+      },
+      "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json": {
+        "size": 3453,
+        "sha256": "e1e7be686af6f2fca8f705db72aa030df25d26949e067b7d5ac1795e240be60e",
+        "gitLocal": "ab1b186b0e244304332b3283fa69e6b51f3f733f",
+        "git": "ab1b186b0e244304332b3283fa69e6b51f3f733f"
+      }
+    }
+  },
+  "sourceEvidence": {
+    "git": "ab1b186b0e244304332b3283fa69e6b51f3f733f",
+    "sha256": "e1e7be686af6f2fca8f705db72aa030df25d26949e067b7d5ac1795e240be60e",
+    "docGit": "35d90d4c3585dabe649eabd43bed5202136e072d",
+    "docSha256": "2101fd5ce42cbcc643e2cd694a47334548e82538d0c2bc400e37406d8cd2bafd",
+    "official": "https://www.starasia.com.hk/Download/Manual/mc-print3-2_spc_en.pdf#page=15",
+    "revision": "1.90",
+    "model": "MCP31CI BK JP Gen2"
+  },
+  "existingDisjoint": [
+    "operationalReferenceAuditV1: authored closed floor rectangles/front bands/project snapshot, not source open endpoints",
+    "openingSwingClearance: wall opening swept sectors, not equipment motion",
+    "strictRefrigerationDrawingReference & hr120bt/as25c drawing: particular registered model dimension note, not unregistered source generic comparison",
+    "dimensionReferenceSidecar: model-bound closed placement/optional source drawing dimensions, not source-only hypothetical axis endpoint compare",
+    "checkoutSupportPlanningRefV1: exact host plane reference/no native support, not open endpoint/sweep"
+  ],
+  "knownEndpoints": {
+    "closed": [
+      132,
+      140,
+      125
+    ],
+    "open": [
+      132,
+      232,
+      125
+    ],
+    "delta": [
+      0,
+      92,
+      0
+    ]
+  },
+  "hypotheticalOnly": [
+    {
+      "D": 200,
+      "closed": 60,
+      "open": -32
+    },
+    {
+      "D": 175,
+      "closed": 35,
+      "open": -57
+    },
+    {
+      "D": 375,
+      "closed": 235,
+      "open": 143
+    },
+    {
+      "D": 400,
+      "closed": 260,
+      "open": 168
+    }
+  ],
+  "gates": [
+    "pure exact source fixture hash and reference identity, signed 0.01mm residual and nullable axes",
+    "strict unknown/wrong source/host/rotation/duplicate JSON/offgrid rejection",
+    "no native/source/price/renderer write",
+    "app TSC and full regression, ordinary dist exact because no runtime wiring",
+    "later UI separate compact read-only source reference: no actual host/placement/sweep; 1440/390/320 AX, ordinary outputs identical, explicit role selection only"
+  ],
+  "sourceOnly": true
+}
