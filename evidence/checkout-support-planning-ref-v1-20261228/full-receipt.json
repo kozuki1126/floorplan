@@ -1,0 +1,167 @@
+{
+  "scope": "Private source-only planning-reference candidate full gate PASS; no UI/native support/physical/CG/video/admission/browser claim",
+  "stage": "/tmp/checkout-support-planning-ref-v1-c292bbae",
+  "rootExit0ConfirmedByParent": true,
+  "full": {
+    "files": 453,
+    "tests": 4647,
+    "durationSeconds": 519.54,
+    "log": {
+      "path": "/tmp/checkout-support-planning-ref-v1-full.log",
+      "sha256": "4cb39f90c7a2ce1765bca2a47cac33e57dbdddaccdbb99b2e2ca08e71b595e06",
+      "size": 9544,
+      "git": "9c3019a3e6aab635248a91bfcbba5efb2e31666b"
+    }
+  },
+  "previousExactSourceMap": "cf6a7e7b122232943ff9806ff2d5cac9b67b0cc8",
+  "priorTargetAndActual": "a13c8ed1d9feaa2a91209d82451b5a12e18f583d",
+  "logs": [
+    {
+      "name": "full-doclinks",
+      "path": "/tmp/checkout-support-planning-ref-v1-full-doclinks.log",
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "size": 52,
+      "git": "0abf5e68db58ec50dd6712d01b8c79dcad56213c"
+    },
+    {
+      "name": "full-tsc-app",
+      "path": "/tmp/checkout-support-planning-ref-v1-full-tsc-app.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "name": "full-tsc-node",
+      "path": "/tmp/checkout-support-planning-ref-v1-full-tsc-node.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "name": "full-vite",
+      "path": "/tmp/checkout-support-planning-ref-v1-full-vite.log",
+      "sha256": "4c61ab42312e99d6ab68c8e455c105cea63668d75099635dfd0e98e6da675892",
+      "size": 528,
+      "git": "1b0dc30090674c995684dd5655288a2349a479ef"
+    }
+  ],
+  "readback": {
+    "src": {
+      "rootCount": 1208,
+      "rootDigest": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6",
+      "stageCount": 1210,
+      "stageDigest": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+      "modified": [],
+      "removed": [],
+      "added": {
+        "src/lib/checkoutSupportPlanningRefV1.test.ts": {
+          "size": 9775,
+          "sha256": "3824755d46888e25abe541bf498be9374e7b00aa4dcb74ea975d292912abc6ff"
+        },
+        "src/lib/checkoutSupportPlanningRefV1.ts": {
+          "size": 11708,
+          "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc"
+        }
+      }
+    },
+    "dist": {
+      "rootCount": 8,
+      "rootDigest": "75456e7d6d8da743f1dc5acf45b1dcb052cf65f894305c19828061e002d0e5e0",
+      "stageCount": 8,
+      "stageDigest": "75456e7d6d8da743f1dc5acf45b1dcb052cf65f894305c19828061e002d0e5e0",
+      "modified": [],
+      "removed": [],
+      "added": {},
+      "allFiles": {
+        "dist/catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+          "root": {
+            "size": 6706,
+            "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          },
+          "stage": {
+            "size": 6706,
+            "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          }
+        },
+        "dist/catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+          "root": {
+            "size": 9142,
+            "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          },
+          "stage": {
+            "size": 9142,
+            "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          }
+        },
+        "dist/catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+          "root": {
+            "size": 6054,
+            "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          },
+          "stage": {
+            "size": 6054,
+            "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          }
+        },
+        "dist/equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+          "root": {
+            "size": 326977,
+            "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          },
+          "stage": {
+            "size": 326977,
+            "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          }
+        },
+        "dist/index.html": {
+          "root": {
+            "size": 37262397,
+            "sha256": "070d40d6c3892b17d042d6a4af80d327b2d3e52aa4489b7644796df823ba1843"
+          },
+          "stage": {
+            "size": 37262397,
+            "sha256": "070d40d6c3892b17d042d6a4af80d327b2d3e52aa4489b7644796df823ba1843"
+          }
+        },
+        "dist/opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+          "root": {
+            "size": 69955,
+            "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          },
+          "stage": {
+            "size": 69955,
+            "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          }
+        },
+        "dist/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+          "root": {
+            "size": 314062,
+            "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          },
+          "stage": {
+            "size": 314062,
+            "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          }
+        },
+        "dist/tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+          "root": {
+            "size": 317506,
+            "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          },
+          "stage": {
+            "size": 317506,
+            "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          }
+        }
+      }
+    }
+  },
+  "nativeP0Untouched": true,
+  "privateActualDriverPreserved": {
+    "git": "b76b805d4e9cfac36f79a04cc4ad724c4ecc67d4",
+    "sha256": "24b4a96d575be112571e243e7ad5c81ef96581060eaa104877eddb8750375f19",
+    "path": "/tmp/checkoutSupportPlanningRefV1.actual-test-preserved.ts",
+    "notAdoptionDelta": true
+  },
+  "defaultSourceDeltaOnly": true
+}
