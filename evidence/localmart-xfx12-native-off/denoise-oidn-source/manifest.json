@@ -1,0 +1,77 @@
+{
+  "terminal": "LOCALMART_XFX12_OFFICIAL_GUIDED_RENDER_ONLY_PREREG_SOURCE_ONLY",
+  "priorActual": "4f2677122f8138bb54c423f8884c683170fccd74b6dfc73c673471f067f65d08",
+  "sourceRaw": "0d75ab973016cc892fe5bdfe5f55c029b017653ebd27f01dfaf15ef90f56808b",
+  "actorPlan": "f51b341a57096f7065be31a6d2a7fad782aa27b0755f4dab1c5dd36e54a0f094",
+  "camera": "505dde2f04a220e9c30122f74df71581faa3fcea8b30e0c51861a0759f6d633f",
+  "historicalBPNG": "fe42e1f63cddcc516ce4c5c9cc52487efe2ee855f67d61783ad0ebd041c774ac",
+  "historicalBDecoded": "3b533057e062f5739949c6a7b984dbe6defb0fb9179db4636ff30e99242defd9",
+  "nativeCapability": "HOLD_NATIVE_CYCLES_OIDN_UNAVAILABLE",
+  "nativeCapabilitySHA": "17b05d25dc829aa8970bf4d8493041abb2f0aad4a0721fa07660d3614d874085",
+  "captureGit": "75fd078254535a8368b030e389bd0d36b1ad684e",
+  "filterGit": "fff2541f68796f42eda2fee005e2bc6415701793",
+  "displayGit": "c9fcccd34c2e5c83606c900522fdd691e902df03",
+  "auditGit": "c8d839ee340be58c7008cad539e4943eddbee6aa",
+  "scope": "One true guide capture 32spp CPU1, A0/B/A1 same input float display filter only; unchanged source native geometry, actors, camera, exposure and old raw actual OFF/ON proofs. Not native OIDN or three full re-renders; no product appearance/photometry/installation admission.",
+  "gate": {
+    "linearGuides": "finite HDR beauty >=0, albedo [0,1], normal [-1,1], independent EXR parser; no clamp",
+    "rawReproduction": "prior B decoded exact; A0/A1 decoded exact",
+    "flatROI": {
+      "ceiling": {
+        "box": [
+          280,
+          15,
+          390,
+          54
+        ],
+        "priorNoiseDN": 38.65
+      },
+      "rearWall": {
+        "box": [
+          270,
+          100,
+          380,
+          140
+        ],
+        "priorNoiseDN": 27.9
+      },
+      "floor": {
+        "box": [
+          280,
+          295,
+          375,
+          345
+        ],
+        "priorNoiseDN": 12.07
+      },
+      "gondola": {
+        "box": [
+          520,
+          240,
+          595,
+          285
+        ],
+        "priorNoiseDN": 19.07
+      }
+    },
+    "noiseMinimumEach": 0.3,
+    "noiseMinimumThree": 0.5,
+    "maxMedianDNShift": 10,
+    "edgeSource": {
+      "topFridgeOuter": {
+        "priorContrastDN": 34.349,
+        "priorWidthPx": 1.1116
+      },
+      "topToOpening": {
+        "priorContrastDN": 85.836,
+        "priorWidthPx": 1.5276
+      }
+    },
+    "minEdgeContrastRatio": 0.75,
+    "minEdgeContrastDN": 15,
+    "maxEdgeShiftPx": 2,
+    "maxEdgeWidthGrowthPx": 2
+  },
+  "wholeVisual": "HOLD; prior empty shelves, coarse lighting noise, no realistic site and stock not addressed",
+  "resource": "one 32spp guide render ~80s historic plus true EXR and official OIDN CPU1, not estimate promise; root may allocate. No current actual."
+}
