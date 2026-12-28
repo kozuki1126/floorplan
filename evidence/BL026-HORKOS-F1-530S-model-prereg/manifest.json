@@ -1,0 +1,67 @@
+{
+  "terminal": "HORKOS_F1_530S_SOURCE_ONLY_GENERATOR_PREREG",
+  "scope": "No actual Blender execution, output/visual/registry/placement/installation admission. Only source-only geometry and independent pure static synthetic oracle.",
+  "sourceEvidence": "d91b53d93f8ea2888eb2dad7b09d78be065c416b",
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "30a6fcb58fc346d29d570cb9004e0d6f9421adad",
+      "sha256": "94b89bb5de0d80c9bf4063e76d896c66f20dcf1b270cf2997d84dfbffaa9364e",
+      "bytes": 11263
+    },
+    {
+      "path": "verify_raw.py",
+      "git": "1310716be95e72aa1db1ad2312c08c1d7c2d922a",
+      "sha256": "705cf2da2928ea904602668b9088416909ba1f09bb4efd8154d79ddc79702c86",
+      "bytes": 10289
+    }
+  ],
+  "identity": "horkos-f1-530s-unmounted-rigid-reference",
+  "sourceDatums": {
+    "outer": "505×270×355.1 rigid reference from 503 upper/505 lower, A270, C337.1 and 18 below lowest datum; right pan bottom18, left29.6, B325.5, 11.6 slope, top355.1; lower pan depth103",
+    "topAperture": [
+      423,
+      185
+    ],
+    "rearAperture": [
+      423,
+      207
+    ],
+    "sourceCartridgeNominal": [
+      500,
+      300,
+      30
+    ],
+    "actualCartridge": [
+      498,
+      298,
+      30
+    ],
+    "mountHoleDimRecordedButGeometryOmitted": "6φ6 per face; mounting/holes not visually invented; no blind panel, hose/cup/fire shutter or fittings. Complete installation not represented.",
+    "referenceGeometry": "60° face inclination unmeasured (source family A-P trend); actual source bend radii/installed geometry unknown. Front 328 slope length and profile extension, cassette centered along 328 with 0.4mm clearance EACH edge from visual aperture, not physical fit. Pan lip, connector center y238, OD21/bore13 G1/2 nominal appearance proxy, no actual bore/thread/function. x227.5 from right-side25. Rigid max per LOD same. Frame thickness .4 L-fold, blade thickness .4, exact 50 pitch/9+10 counts, 44.5/5.5,42/8 and 45°/70° folds where source supported, exact separation/heights/layer spacing, return radius unmeasured. Stage blade length260 reference. Near bent-return profile, Mid simplified 45° section, Far flat plate profile retaining all19 blade roles and footprint/cassette source envelope. Far not operational model."
+  },
+  "LOD": [
+    {
+      "lod": "near",
+      "triangles": 1532,
+      "draws": 12
+    },
+    {
+      "lod": "mid",
+      "triangles": 1100,
+      "draws": 12
+    },
+    {
+      "lod": "far",
+      "triangles": 668,
+      "draws": 12
+    }
+  ],
+  "draws": "12 exact role batches for independent source verification; all same SUS430 visual coefficient not physical BRDF; part topology gate per owner, source sheet interfaces may touch, no global clearance claim.",
+  "staticChecks": "AST both pass. Pure generated analytic arrays fed to independent verifier synthetic bounds/winding/closed component volume/direct triangle duplicate and finite role rays: each LOD 30 isolated aperture/drain +36 stage blade slot/hit +9 local visual mounting-frame opening rays. No actual GLB parsed; actual parser must independently check raw binary, normals and source metadata. Source camera/actual studio not included as parent requested raw only; strict whole visual HOLD exact single photo unavailable.",
+  "commands": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/horkos-f1-530s-source-v1/generate.py -- /tmp/horkos-f1-530s-v1",
+    "python /tmp/horkos-f1-530s-source-v1/verify_raw.py /tmp/horkos-f1-530s-v1 > /tmp/horkos-f1-530s-v1/raw-proof.json"
+  ],
+  "expectedActual": "HORKOS_F1_530S_RAW_RIGID_REFERENCE_ONLY_PASS (after actual raw GLB checks only); if HOLD retain first failure and no threshold relaxation. No Blender by child."
+}

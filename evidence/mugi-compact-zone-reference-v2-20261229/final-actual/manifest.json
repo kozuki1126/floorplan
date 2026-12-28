@@ -1,0 +1,1031 @@
+{
+  "terminal": "MUGI_COMPACT_ZONE_REFERENCE_LOCAL_RASTER_METRICS_PASS_ORIGINALS_ARCHIVED",
+  "source": [
+    1315,
+    "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+  ],
+  "baseAdoptedCommit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+  "sourceStaticManifestGit": "111f086e775a1256223cb707abedec14cb83ebab",
+  "actualPreregGit": "95692c4bf49316eba6cdc342ec66af3828550d00",
+  "priorHatchActualManifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+  "firstHorizontalRealStaticHoldStillPreserved": true,
+  "firstActualResourceHold": {
+    "git": "73dbf1513b71ceebe5d7251fd87e928205c366b9",
+    "exact": {
+      "terminal": "HOLD_BEFORE_EXECUTION",
+      "task": "actual",
+      "MemAvailableKiB": 4088872,
+      "minimumKiB": 4194304
+    }
+  },
+  "originalCount": 38,
+  "newTextOriginals": 23,
+  "newUniquePNG": 3,
+  "binaryChunks": 5,
+  "priorExactAliases": 10,
+  "localRestore": {
+    "chunkRestore": [
+      {
+        "path": "/tmp/floorplan-mugi-zone-reference-0809.png",
+        "bytes": 158639,
+        "sha256": "a7480274976cbd5676e15b61bdc8a2f964abec334604b7916929a497f3092bba",
+        "git": "97efd362b87293212c0079032581f560cdf9f683",
+        "parts": 1,
+        "restoredExact": true
+      },
+      {
+        "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/B.png",
+        "bytes": 439321,
+        "sha256": "75c554dbbb3b75495e1909b72d28b89d0d9e8b53da79160c671a06c579eca797",
+        "git": "c5efcf8f5efa3fe92ebcf8dc513ee7d34a6c6f49",
+        "parts": 2,
+        "restoredExact": true
+      },
+      {
+        "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/C-diagnostic.png",
+        "bytes": 435971,
+        "sha256": "805e498116e5310b21f1f59a1d17c6981aeaf895ee586093a71da1fe03bac681",
+        "git": "18eb9b01a1afa9dbcff5e7c59d854883e9195c81",
+        "parts": 2,
+        "restoredExact": true
+      }
+    ],
+    "priorAliases10Exact": true,
+    "compareLogJsonExact": true,
+    "emptyLogsBothExact": true
+  },
+  "originals": [
+    {
+      "path": "/tmp/floorplan-mugi-zone-reference-0809.png",
+      "bytes": 158639,
+      "sha256": "a7480274976cbd5676e15b61bdc8a2f964abec334604b7916929a497f3092bba",
+      "git": "97efd362b87293212c0079032581f560cdf9f683",
+      "type": "png",
+      "relativeArchivePath": "reports/floorplan-mugi-zone-reference-0809.png",
+      "storage": {
+        "kind": "base64-text-chunks",
+        "parts": [
+          {
+            "bytes": 158639,
+            "sha256": "a7480274976cbd5676e15b61bdc8a2f964abec334604b7916929a497f3092bba",
+            "git": "2252bee0327b90c2c22202d928ea020055eb854b",
+            "index": 0,
+            "offset": 0,
+            "remoteExact": true,
+            "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/floorplan-mugi-zone-reference-0809.png.part-000.b64"
+          }
+        ],
+        "restore": "Decode each Base64 text part, concatenate by index/offset; check full original bytes/SHA256/raw Git SHA1.",
+        "localPartsRestoredExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-actual-resource-first-hold.json",
+      "bytes": 117,
+      "sha256": "e254f8054a8ac2c5af2e4387b28e4277d130fbc332e4eb69d26bdfe532d510d9",
+      "git": "73dbf1513b71ceebe5d7251fd87e928205c366b9",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-actual-resource-first-hold.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "73dbf1513b71ceebe5d7251fd87e928205c366b9",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual-resource-first-hold.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-actual.json",
+      "bytes": 765,
+      "sha256": "53766d1bc4b01a1404be4395adc070802da8940f054d7f0fd606621d10c7def1",
+      "git": "74499e30e9367363f229426b5f10bac4bcfbb90d",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-actual.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "74499e30e9367363f229426b5f10bac4bcfbb90d",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-actual.log",
+      "bytes": 237,
+      "sha256": "75d93144e9103f7666fcf33effbf3c02a322bda33a886d3ad31642258430361f",
+      "git": "9b2642794c2c6dd88e250af2c7d263475f7a1f4c",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-actual.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "9b2642794c2c6dd88e250af2c7d263475f7a1f4c",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-compare.json",
+      "bytes": 773,
+      "sha256": "43306c77ade62a988dc9cf4347335de830a3ea13db6f38569c1e4df102c9d24a",
+      "git": "84dda40440a97839a6533291cda774f4fbc7f606",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-compare.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "84dda40440a97839a6533291cda774f4fbc7f606",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-compare.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-compare.log",
+      "bytes": 2004,
+      "sha256": "b88d2e588caa03f7c59daa1dd3c7dd01396ebec0e2bd9369a7008f02ea8485c5",
+      "git": "2ee9f6ece0f8393848704133d22aa00295980aab",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-compare.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "2ee9f6ece0f8393848704133d22aa00295980aab",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-compare.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/A0.log",
+      "bytes": 492,
+      "sha256": "27be68dcccf6b09ef5030283d36fbfeecb8931a2df8c7402315e91430f6b9a1d",
+      "git": "9fa983fe9daef1a2dc3fc03685b0c60214d997cc",
+      "type": "text",
+      "relativeArchivePath": "raster/fos6/A0.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "9fa983fe9daef1a2dc3fc03685b0c60214d997cc",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/A0.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/A0.png",
+      "bytes": 601808,
+      "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+      "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+      "type": "png",
+      "relativeArchivePath": "raster/fos6/A0.png",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-raster-actual-resume-v2/fos6/B.png",
+          "bytes": 601808,
+          "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+          "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+          "type": "png",
+          "relativeArchivePath": "raster/fos6/B.png",
+          "storage": {
+            "kind": "base64-text-chunks",
+            "parts": [
+              {
+                "bytes": 240000,
+                "sha256": "7709d7c8abc24b104022c73d27cf7870bac84842a2c6308dd6e5eee1eb7bf98c",
+                "git": "0924087516ee8864c9abaf395694038421f46eb2",
+                "index": 0,
+                "offset": 0,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-000.b64"
+              },
+              {
+                "bytes": 240000,
+                "sha256": "656865d25c106317fff30519d2d519d39f16ae9b24ad504efe9d450f888edb6d",
+                "git": "88b830813e682e648c4528dce897d69938ec3eef",
+                "index": 1,
+                "offset": 240000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-001.b64"
+              },
+              {
+                "bytes": 121808,
+                "sha256": "0281228899d264aadb8ab99457f4cc9e0c04426131070551e5ecd6f32edbdf19",
+                "git": "861bf7af422c3a6bbab5dc2b7ecff9e7b0d04f8f",
+                "index": 2,
+                "offset": 480000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-002.b64"
+              }
+            ],
+            "restore": "Decode each base64 text part independently; concatenate in index/offset order; exact original SHA256, bytes and Git SHA1.",
+            "localPartsRestoredExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/A1.log",
+      "bytes": 492,
+      "sha256": "59c8932c394760943b53a47d94ce453580291a17f680de709c5fcad946f29b7f",
+      "git": "07ab7e2dd8c88b6c1110eea78b77212f35e3ecb4",
+      "type": "text",
+      "relativeArchivePath": "raster/fos6/A1.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "07ab7e2dd8c88b6c1110eea78b77212f35e3ecb4",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/A1.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/A1.png",
+      "bytes": 601808,
+      "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+      "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+      "type": "png",
+      "relativeArchivePath": "raster/fos6/A1.png",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-raster-actual-resume-v2/fos6/B.png",
+          "bytes": 601808,
+          "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+          "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+          "type": "png",
+          "relativeArchivePath": "raster/fos6/B.png",
+          "storage": {
+            "kind": "base64-text-chunks",
+            "parts": [
+              {
+                "bytes": 240000,
+                "sha256": "7709d7c8abc24b104022c73d27cf7870bac84842a2c6308dd6e5eee1eb7bf98c",
+                "git": "0924087516ee8864c9abaf395694038421f46eb2",
+                "index": 0,
+                "offset": 0,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-000.b64"
+              },
+              {
+                "bytes": 240000,
+                "sha256": "656865d25c106317fff30519d2d519d39f16ae9b24ad504efe9d450f888edb6d",
+                "git": "88b830813e682e648c4528dce897d69938ec3eef",
+                "index": 1,
+                "offset": 240000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-001.b64"
+              },
+              {
+                "bytes": 121808,
+                "sha256": "0281228899d264aadb8ab99457f4cc9e0c04426131070551e5ecd6f32edbdf19",
+                "git": "861bf7af422c3a6bbab5dc2b7ecff9e7b0d04f8f",
+                "index": 2,
+                "offset": 480000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-002.b64"
+              }
+            ],
+            "restore": "Decode each base64 text part independently; concatenate in index/offset order; exact original SHA256, bytes and Git SHA1.",
+            "localPartsRestoredExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/B.log",
+      "bytes": 492,
+      "sha256": "e40f2a2594e0b8419d07fa00102eab033174911582b2bc25f4a32df57253d6ba",
+      "git": "18a25f279fae311d5cb59c8fdde40d3f0d4eb901",
+      "type": "text",
+      "relativeArchivePath": "raster/fos6/B.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "18a25f279fae311d5cb59c8fdde40d3f0d4eb901",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/B.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/fos6/B.png",
+      "bytes": 601808,
+      "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+      "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+      "type": "png",
+      "relativeArchivePath": "raster/fos6/B.png",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-raster-actual-resume-v2/fos6/B.png",
+          "bytes": 601808,
+          "sha256": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+          "git": "572086e4384f3b35e03f5e4c1ffc7ad53e9d6c70",
+          "type": "png",
+          "relativeArchivePath": "raster/fos6/B.png",
+          "storage": {
+            "kind": "base64-text-chunks",
+            "parts": [
+              {
+                "bytes": 240000,
+                "sha256": "7709d7c8abc24b104022c73d27cf7870bac84842a2c6308dd6e5eee1eb7bf98c",
+                "git": "0924087516ee8864c9abaf395694038421f46eb2",
+                "index": 0,
+                "offset": 0,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-000.b64"
+              },
+              {
+                "bytes": 240000,
+                "sha256": "656865d25c106317fff30519d2d519d39f16ae9b24ad504efe9d450f888edb6d",
+                "git": "88b830813e682e648c4528dce897d69938ec3eef",
+                "index": 1,
+                "offset": 240000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-001.b64"
+              },
+              {
+                "bytes": 121808,
+                "sha256": "0281228899d264aadb8ab99457f4cc9e0c04426131070551e5ecd6f32edbdf19",
+                "git": "861bf7af422c3a6bbab5dc2b7ecff9e7b0d04f8f",
+                "index": 2,
+                "offset": 480000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/fos6/B.png.part-002.b64"
+              }
+            ],
+            "restore": "Decode each base64 text part independently; concatenate in index/offset order; exact original SHA256, bytes and Git SHA1.",
+            "localPartsRestoredExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/glyph-query-diagnostic.svg",
+      "bytes": 106321,
+      "sha256": "49245e8b4186f601d5271c7da6289c5bb40ebe92618acf85dd0c2c84b1eac120",
+      "git": "b30ca7f2b5582651dd6d91e9f066e5233c7b1aa5",
+      "type": "text",
+      "relativeArchivePath": "raster/glyph-query-diagnostic.svg",
+      "storage": {
+        "kind": "git-blob",
+        "git": "b30ca7f2b5582651dd6d91e9f066e5233c7b1aa5",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query-diagnostic.svg",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/glyph-query.stderr",
+      "bytes": 492,
+      "sha256": "f45cbddaadf1735e1c1f2de41af1f8c2b6dfb0859593ba85918712c91b5be268",
+      "git": "0cd322cce646c08597bdce54ec1b0b43b41d9bc2",
+      "type": "text",
+      "relativeArchivePath": "raster/glyph-query.stderr",
+      "storage": {
+        "kind": "git-blob",
+        "git": "0cd322cce646c08597bdce54ec1b0b43b41d9bc2",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query.stderr",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/glyph-query.stdout",
+      "bytes": 19060,
+      "sha256": "10fbd70b13c37a43ddbc69d89645c7f6e1f692e595621418d208fefe5b1e41d3",
+      "git": "03bf4fab67aa456f854c51d1230eed9b4eaa4252",
+      "type": "text",
+      "relativeArchivePath": "raster/glyph-query.stdout",
+      "storage": {
+        "kind": "git-blob",
+        "git": "03bf4fab67aa456f854c51d1230eed9b4eaa4252",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query.stdout",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/independent-compare.json",
+      "bytes": 2004,
+      "sha256": "b88d2e588caa03f7c59daa1dd3c7dd01396ebec0e2bd9369a7008f02ea8485c5",
+      "git": "2ee9f6ece0f8393848704133d22aa00295980aab",
+      "type": "text",
+      "relativeArchivePath": "raster/independent-compare.json",
+      "storage": {
+        "kind": "same-archive-exact-alias",
+        "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-compare.log",
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/A0.log",
+      "bytes": 492,
+      "sha256": "e7f116dc6c0e7d292271dbd859d59a6ab93858494e7750ac7cc94b8c0473c7da",
+      "git": "38e4f22cac28fdd8d03e26ce205099e5db2c2f1f",
+      "type": "text",
+      "relativeArchivePath": "raster/mugi/A0.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "38e4f22cac28fdd8d03e26ce205099e5db2c2f1f",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/A0.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/A0.png",
+      "bytes": 442942,
+      "sha256": "53620ee026f2d864b9a21e2002b964b015f3b54a6e105cb87b5551d9fd884360",
+      "git": "a5ff843c26b6727c6dcc736ba6a79b56dd8f24a8",
+      "type": "png",
+      "relativeArchivePath": "raster/mugi/A0.png",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-raster-actual-resume-v2/mugi/B.png",
+          "bytes": 442942,
+          "sha256": "53620ee026f2d864b9a21e2002b964b015f3b54a6e105cb87b5551d9fd884360",
+          "git": "a5ff843c26b6727c6dcc736ba6a79b56dd8f24a8",
+          "type": "png",
+          "relativeArchivePath": "raster/mugi/B.png",
+          "storage": {
+            "kind": "base64-text-chunks",
+            "parts": [
+              {
+                "bytes": 240000,
+                "sha256": "dfd6cd0377dec1594525c0e6ed699e5b91b119e43066666d04f562ef379aec54",
+                "git": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+                "index": 0,
+                "offset": 0,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/mugi/B.png.part-000.b64"
+              },
+              {
+                "bytes": 202942,
+                "sha256": "34ce6a47fdca4231d578be5c671df6f1fd2530b33425d860984245b5f2ad8467",
+                "git": "234d856f4e41478d0e6b93225907683d6f93692c",
+                "index": 1,
+                "offset": 240000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/mugi/B.png.part-001.b64"
+              }
+            ],
+            "restore": "Decode each base64 text part independently; concatenate in index/offset order; exact original SHA256, bytes and Git SHA1.",
+            "localPartsRestoredExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/A1.log",
+      "bytes": 492,
+      "sha256": "deb35f50532ba38b5c5fd8b7171bf27d39df5c740127cd988d418ce1e0964226",
+      "git": "3ffeba93ff26396b4b86d8893e67dfb0ef246f4f",
+      "type": "text",
+      "relativeArchivePath": "raster/mugi/A1.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "3ffeba93ff26396b4b86d8893e67dfb0ef246f4f",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/A1.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/A1.png",
+      "bytes": 442942,
+      "sha256": "53620ee026f2d864b9a21e2002b964b015f3b54a6e105cb87b5551d9fd884360",
+      "git": "a5ff843c26b6727c6dcc736ba6a79b56dd8f24a8",
+      "type": "png",
+      "relativeArchivePath": "raster/mugi/A1.png",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-raster-actual-resume-v2/mugi/B.png",
+          "bytes": 442942,
+          "sha256": "53620ee026f2d864b9a21e2002b964b015f3b54a6e105cb87b5551d9fd884360",
+          "git": "a5ff843c26b6727c6dcc736ba6a79b56dd8f24a8",
+          "type": "png",
+          "relativeArchivePath": "raster/mugi/B.png",
+          "storage": {
+            "kind": "base64-text-chunks",
+            "parts": [
+              {
+                "bytes": 240000,
+                "sha256": "dfd6cd0377dec1594525c0e6ed699e5b91b119e43066666d04f562ef379aec54",
+                "git": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+                "index": 0,
+                "offset": 0,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/mugi/B.png.part-000.b64"
+              },
+              {
+                "bytes": 202942,
+                "sha256": "34ce6a47fdca4231d578be5c671df6f1fd2530b33425d860984245b5f2ad8467",
+                "git": "234d856f4e41478d0e6b93225907683d6f93692c",
+                "index": 1,
+                "offset": 240000,
+                "remoteExact": true,
+                "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/raster/mugi/B.png.part-001.b64"
+              }
+            ],
+            "restore": "Decode each base64 text part independently; concatenate in index/offset order; exact original SHA256, bytes and Git SHA1.",
+            "localPartsRestoredExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/B.log",
+      "bytes": 492,
+      "sha256": "ce9f09c01530c144f8ae3e4233de03845f15ec41576fd24b34dd4461a9bd2b2b",
+      "git": "7689ffab2d2c46c8830840c1a203b5fec1d04607",
+      "type": "text",
+      "relativeArchivePath": "raster/mugi/B.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "7689ffab2d2c46c8830840c1a203b5fec1d04607",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/B.png",
+      "bytes": 439321,
+      "sha256": "75c554dbbb3b75495e1909b72d28b89d0d9e8b53da79160c671a06c579eca797",
+      "git": "c5efcf8f5efa3fe92ebcf8dc513ee7d34a6c6f49",
+      "type": "png",
+      "relativeArchivePath": "raster/mugi/B.png",
+      "storage": {
+        "kind": "base64-text-chunks",
+        "parts": [
+          {
+            "bytes": 240000,
+            "sha256": "dfd6cd0377dec1594525c0e6ed699e5b91b119e43066666d04f562ef379aec54",
+            "git": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+            "index": 0,
+            "offset": 0,
+            "remoteExact": true,
+            "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.png.part-000.b64"
+          },
+          {
+            "bytes": 199321,
+            "sha256": "e6c842d4e3ecde5ea6e47e0c1fc6b60493f15369c325de0a148cfac7a0b88440",
+            "git": "7519c00a2c04bfbf9bec0619fbf84e208002c521",
+            "index": 1,
+            "offset": 240000,
+            "remoteExact": true,
+            "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.png.part-001.b64"
+          }
+        ],
+        "restore": "Decode each Base64 text part, concatenate by index/offset; check full original bytes/SHA256/raw Git SHA1.",
+        "localPartsRestoredExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/C-diagnostic.log",
+      "bytes": 492,
+      "sha256": "485a984e146a4490d8c2d0377fbb1d75ea8256e3519d21cdd48051e9d1c3182b",
+      "git": "09f1f838f04cf20a464f107e79f9191f4e2c04ee",
+      "type": "text",
+      "relativeArchivePath": "raster/mugi/C-diagnostic.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "09f1f838f04cf20a464f107e79f9191f4e2c04ee",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/C-diagnostic.png",
+      "bytes": 435971,
+      "sha256": "805e498116e5310b21f1f59a1d17c6981aeaf895ee586093a71da1fe03bac681",
+      "git": "18eb9b01a1afa9dbcff5e7c59d854883e9195c81",
+      "type": "png",
+      "relativeArchivePath": "raster/mugi/C-diagnostic.png",
+      "storage": {
+        "kind": "base64-text-chunks",
+        "parts": [
+          {
+            "bytes": 240000,
+            "sha256": "dfd6cd0377dec1594525c0e6ed699e5b91b119e43066666d04f562ef379aec54",
+            "git": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+            "index": 0,
+            "offset": 0,
+            "remoteExact": true,
+            "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.png.part-000.b64"
+          },
+          {
+            "bytes": 195971,
+            "sha256": "d78474bdd8c3acbacd24a7b28544cdba9c735f4bd9f3c32bb13edc361f08fba3",
+            "git": "39303ae9fc0e17646096ae5f3d3c035d33d1dbe7",
+            "index": 1,
+            "offset": 240000,
+            "remoteExact": true,
+            "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.png.part-001.b64"
+          }
+        ],
+        "restore": "Decode each Base64 text part, concatenate by index/offset; check full original bytes/SHA256/raw Git SHA1.",
+        "localPartsRestoredExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster-actual/render-receipt.json",
+      "bytes": 6518,
+      "sha256": "d6117e17a5d562e97a65d405dd125e2e17366c7245483af1959c4913234c86cb",
+      "git": "cbcb8728ff04d9cce27eb12075f474852e51a8fe",
+      "type": "text",
+      "relativeArchivePath": "raster/render-receipt.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "cbcb8728ff04d9cce27eb12075f474852e51a8fe",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/render-receipt.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster.json",
+      "bytes": 691,
+      "sha256": "f30738e013fe307f779c0527f6fc1315ba32d7c4acb1eb987c55a842c71bbab9",
+      "git": "7582685f0c7875bb90e0ed00f0a33a31fbcbafdb",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-raster.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "7582685f0c7875bb90e0ed00f0a33a31fbcbafdb",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-raster.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-raster.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-raster.log",
+      "storage": {
+        "kind": "git-blob",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-raster.log",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/fos6/A0.svg",
+      "bytes": 122889,
+      "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+      "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+      "type": "text",
+      "relativeArchivePath": "source/cases/fos6/A0.svg",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/fos6/B.svg",
+          "bytes": 122889,
+          "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+          "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+          "type": "text",
+          "relativeArchivePath": "source/cases/fos6/B.svg",
+          "storage": {
+            "kind": "git-blob",
+            "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+            "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/source/cases/fos6/B.svg",
+            "remoteExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/fos6/A1.svg",
+      "bytes": 122889,
+      "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+      "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+      "type": "text",
+      "relativeArchivePath": "source/cases/fos6/A1.svg",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/fos6/B.svg",
+          "bytes": 122889,
+          "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+          "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+          "type": "text",
+          "relativeArchivePath": "source/cases/fos6/B.svg",
+          "storage": {
+            "kind": "git-blob",
+            "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+            "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/source/cases/fos6/B.svg",
+            "remoteExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/fos6/B.svg",
+      "bytes": 122889,
+      "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+      "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+      "type": "text",
+      "relativeArchivePath": "source/cases/fos6/B.svg",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/fos6/B.svg",
+          "bytes": 122889,
+          "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+          "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+          "type": "text",
+          "relativeArchivePath": "source/cases/fos6/B.svg",
+          "storage": {
+            "kind": "git-blob",
+            "git": "1ebedb999c4ef0aa129c692cfbf09b88e0af1735",
+            "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/source/cases/fos6/B.svg",
+            "remoteExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/mugi/A0.svg",
+      "bytes": 106734,
+      "sha256": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+      "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+      "type": "text",
+      "relativeArchivePath": "source/cases/mugi/A0.svg",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/mugi/B.svg",
+          "bytes": 106734,
+          "sha256": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+          "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+          "type": "text",
+          "relativeArchivePath": "source/cases/mugi/B.svg",
+          "storage": {
+            "kind": "git-blob",
+            "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+            "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/source/cases/mugi/B.svg",
+            "remoteExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/mugi/A1.svg",
+      "bytes": 106734,
+      "sha256": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+      "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+      "type": "text",
+      "relativeArchivePath": "source/cases/mugi/A1.svg",
+      "storage": {
+        "kind": "prior-manifest-exact-alias",
+        "manifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+        "priorOriginal": {
+          "path": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/mugi/B.svg",
+          "bytes": 106734,
+          "sha256": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+          "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+          "type": "text",
+          "relativeArchivePath": "source/cases/mugi/B.svg",
+          "storage": {
+            "kind": "git-blob",
+            "git": "e8e2e2c10db0215ba7e8d4b902186af55f60bf88",
+            "path": "evidence/ceiling-hatch-reference-1315-20261229/final-actual/source/cases/mugi/B.svg",
+            "remoteExact": true
+          }
+        },
+        "localDirectExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/mugi/B.svg",
+      "bytes": 106269,
+      "sha256": "c70807d89e3b3dfbcf543d3942457c2611a9f65382d5a0cd546587ae052a6a50",
+      "git": "d8631febbd27a35f62d3f1e9194236359dd08a67",
+      "type": "text",
+      "relativeArchivePath": "source/cases/mugi/B.svg",
+      "storage": {
+        "kind": "git-blob",
+        "git": "d8631febbd27a35f62d3f1e9194236359dd08a67",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/cases/mugi/B.svg",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/cases/mugi/C-diagnostic.svg",
+      "bytes": 104227,
+      "sha256": "f61d12d3950b34db87d7f950a355d43b1b95f38944e45f494b8f8ae28c882461",
+      "git": "3925cfabcbed38049e345663f1f41cc258fcac6e",
+      "type": "text",
+      "relativeArchivePath": "source/cases/mugi/C-diagnostic.svg",
+      "storage": {
+        "kind": "git-blob",
+        "git": "3925cfabcbed38049e345663f1f41cc258fcac6e",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/cases/mugi/C-diagnostic.svg",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-source-actual/receipt.json",
+      "bytes": 8375,
+      "sha256": "a401c71d1bb5ad91fa60b7b0a0051c52e078d2b958b240dc51d6d8f4b6a5b904",
+      "git": "889559a26ecebca3f2521b8edc5303e09cc13520",
+      "type": "text",
+      "relativeArchivePath": "source/receipt.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "889559a26ecebca3f2521b8edc5303e09cc13520",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/receipt.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-stage.json",
+      "bytes": 340,
+      "sha256": "cbdd11e4f35a39c9dbdd156be5e7f2d76085efdb5b3879ecec15c9d4940ee9f3",
+      "git": "bbf8c13558fe46f45f11acb0be5105c23d9f3b99",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-stage.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "bbf8c13558fe46f45f11acb0be5105c23d9f3b99",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-stage.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-tsc.json",
+      "bytes": 518,
+      "sha256": "59bccd1fb7c8d7cde6568d2e92654c127759ed1eb23c36bd456ca6c0dfb755b9",
+      "git": "3e5d6839a5d97931b712e09a37aa4dd7dd00805c",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-tsc.json",
+      "storage": {
+        "kind": "git-blob",
+        "git": "3e5d6839a5d97931b712e09a37aa4dd7dd00805c",
+        "path": "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-tsc.json",
+        "remoteExact": true
+      }
+    },
+    {
+      "path": "/tmp/mugi-compact-zone-reference-1315-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "text",
+      "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-tsc.log",
+      "storage": {
+        "kind": "same-archive-exact-alias",
+        "relativeArchivePath": "reports/mugi-compact-zone-reference-1315-raster.log",
+        "localDirectExact": true
+      }
+    }
+  ],
+  "gitPathMap": {
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/floorplan-mugi-zone-reference-0809.png.part-000.b64": "2252bee0327b90c2c22202d928ea020055eb854b",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual-resource-first-hold.json": "73dbf1513b71ceebe5d7251fd87e928205c366b9",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual.json": "74499e30e9367363f229426b5f10bac4bcfbb90d",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-actual.log": "9b2642794c2c6dd88e250af2c7d263475f7a1f4c",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-compare.json": "84dda40440a97839a6533291cda774f4fbc7f606",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-compare.log": "2ee9f6ece0f8393848704133d22aa00295980aab",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/A0.log": "9fa983fe9daef1a2dc3fc03685b0c60214d997cc",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/A1.log": "07ab7e2dd8c88b6c1110eea78b77212f35e3ecb4",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/fos6/B.log": "18a25f279fae311d5cb59c8fdde40d3f0d4eb901",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query-diagnostic.svg": "b30ca7f2b5582651dd6d91e9f066e5233c7b1aa5",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query.stderr": "0cd322cce646c08597bdce54ec1b0b43b41d9bc2",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/glyph-query.stdout": "03bf4fab67aa456f854c51d1230eed9b4eaa4252",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/A0.log": "38e4f22cac28fdd8d03e26ce205099e5db2c2f1f",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/A1.log": "3ffeba93ff26396b4b86d8893e67dfb0ef246f4f",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.log": "7689ffab2d2c46c8830840c1a203b5fec1d04607",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.png.part-000.b64": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/B.png.part-001.b64": "7519c00a2c04bfbf9bec0619fbf84e208002c521",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.log": "09f1f838f04cf20a464f107e79f9191f4e2c04ee",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.png.part-000.b64": "987b25abd062c8d6ca6cc93f8dedced8d53779d2",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/mugi/C-diagnostic.png.part-001.b64": "39303ae9fc0e17646096ae5f3d3c035d33d1dbe7",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/raster/render-receipt.json": "cbcb8728ff04d9cce27eb12075f474852e51a8fe",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-raster.json": "7582685f0c7875bb90e0ed00f0a33a31fbcbafdb",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-raster.log": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/cases/mugi/B.svg": "d8631febbd27a35f62d3f1e9194236359dd08a67",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/cases/mugi/C-diagnostic.svg": "3925cfabcbed38049e345663f1f41cc258fcac6e",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/source/receipt.json": "889559a26ecebca3f2521b8edc5303e09cc13520",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-stage.json": "bbf8c13558fe46f45f11acb0be5105c23d9f3b99",
+    "evidence/mugi-compact-zone-reference-v2-20261229/final-actual/reports/mugi-compact-zone-reference-1315-tsc.json": "3e5d6839a5d97931b712e09a37aa4dd7dd00805c"
+  },
+  "actualSourceReceiptGit": "889559a26ecebca3f2521b8edc5303e09cc13520",
+  "actualCompareGit": "2ee9f6ece0f8393848704133d22aa00295980aab",
+  "actualCompare": {
+    "terminal": "MUGI_COMPACT_ZONE_REFERENCE_LOCAL_RASTER_METRICS_PASS_ONLY",
+    "source": [
+      1315,
+      "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+    ],
+    "cases": [
+      {
+        "case": "fos6",
+        "checks": {
+          "A0A1DecodedExact": true,
+          "A0PriorHatchBDecodedExact": true,
+          "FOS6NoOpWholeRasterExact": true
+        }
+      },
+      {
+        "case": "mugi",
+        "outsideChangedPixels": 0,
+        "oldFacadeRailBeforeChangedPixels": 5936,
+        "restoredOldRailVsControlChangedPixels": 0,
+        "newCardVisiblePixels": 4315,
+        "maskPixels": 20366,
+        "checks": {
+          "A0A1DecodedExact": true,
+          "A0PriorHatchBDecodedExact": true,
+          "outsideSourceAnnotationUnionExact": true,
+          "oldFacadeRailRegionMatchesNoOldCardControl": true,
+          "oldCardPreviouslyVisible": true,
+          "newSourceInternalCardsVisible": true
+        }
+      }
+    ],
+    "glyphs": [
+      {
+        "zone": 3,
+        "glyphBoundsSvg": [
+          356.6742083333333,
+          553.0973472222221,
+          397.4432368055555,
+          566.9918527777777
+        ],
+        "cardBoundsSvg": [
+          348,
+          548,
+          406,
+          570
+        ],
+        "marginsSvg": [
+          8.674208333333297,
+          5.0973472222220835,
+          8.5567631944445,
+          3.0081472222223056
+        ],
+        "allMarginsAtLeast1_5Svg": true
+      },
+      {
+        "zone": 6,
+        "glyphBoundsSvg": [
+          419.16614583333325,
+          581.5735694444444,
+          470.868198611111,
+          594.5796041666666
+        ],
+        "cardBoundsSvg": [
+          412,
+          576,
+          479,
+          598
+        ],
+        "marginsSvg": [
+          7.166145833333246,
+          5.573569444444388,
+          8.131801388889016,
+          3.420395833333373
+        ],
+        "allMarginsAtLeast1_5Svg": true
+      }
+    ],
+    "humanReadabilityReviewPending": true,
+    "wholeQualityAdmitted": false,
+    "openingLeadersUnchangedSeparateIssue": true,
+    "ordinaryExportChanged": false,
+    "publicActivation": false,
+    "jisCertification": false
+  },
+  "humanReview": {
+    "actualFiles": [
+      "/tmp/mugi-compact-zone-reference-1315-raster-actual/mugi/B.png",
+      "/tmp/floorplan-mugi-zone-reference-0809.png"
+    ],
+    "scope": "Viewed actual full-sheet and cropped derivative, not browser screenshot or new render. Compact source-bound Japanese keys 3 and 6 placed inside respective regions, original label3 dimensions retained in title and source schedule; title/footer warnings, scale, C01 source FL and full zone dimensions remain readable. The two cards are visually distinct, no new overlap, old zone6 exterior callout removed and restored affected facade/road annotation pixels. However W01/D01 long vertical opening leaders still cross facade/road text, W03 horizontality crosses depth-dimension area; inherited dense bilingual labels and small1:100 main scale remain. Not a claim all facade collisions fixed, no full drawing-set quality approval."
+  },
+  "scope": {
+    "target": [
+      1,
+      1
+    ],
+    "negativeNoOutput": 8,
+    "tsc": true,
+    "localRaster7": true,
+    "actualCropDerivedFromRealRasters": true,
+    "ordinaryOutputChanged": false,
+    "sealedSourceChanged": false,
+    "physicalAdmission": false,
+    "wholeQualityHold": true,
+    "browser": false,
+    "publicActivation": false,
+    "adoption": false,
+    "JISCertification": false
+  }
+}

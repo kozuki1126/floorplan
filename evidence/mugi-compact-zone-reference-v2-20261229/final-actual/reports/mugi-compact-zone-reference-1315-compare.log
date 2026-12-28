@@ -1,0 +1,85 @@
+{
+  "terminal": "MUGI_COMPACT_ZONE_REFERENCE_LOCAL_RASTER_METRICS_PASS_ONLY",
+  "source": [
+    1315,
+    "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+  ],
+  "cases": [
+    {
+      "case": "fos6",
+      "checks": {
+        "A0A1DecodedExact": true,
+        "A0PriorHatchBDecodedExact": true,
+        "FOS6NoOpWholeRasterExact": true
+      }
+    },
+    {
+      "case": "mugi",
+      "outsideChangedPixels": 0,
+      "oldFacadeRailBeforeChangedPixels": 5936,
+      "restoredOldRailVsControlChangedPixels": 0,
+      "newCardVisiblePixels": 4315,
+      "maskPixels": 20366,
+      "checks": {
+        "A0A1DecodedExact": true,
+        "A0PriorHatchBDecodedExact": true,
+        "outsideSourceAnnotationUnionExact": true,
+        "oldFacadeRailRegionMatchesNoOldCardControl": true,
+        "oldCardPreviouslyVisible": true,
+        "newSourceInternalCardsVisible": true
+      }
+    }
+  ],
+  "glyphs": [
+    {
+      "zone": 3,
+      "glyphBoundsSvg": [
+        356.6742083333333,
+        553.0973472222221,
+        397.4432368055555,
+        566.9918527777777
+      ],
+      "cardBoundsSvg": [
+        348,
+        548,
+        406,
+        570
+      ],
+      "marginsSvg": [
+        8.674208333333297,
+        5.0973472222220835,
+        8.5567631944445,
+        3.0081472222223056
+      ],
+      "allMarginsAtLeast1_5Svg": true
+    },
+    {
+      "zone": 6,
+      "glyphBoundsSvg": [
+        419.16614583333325,
+        581.5735694444444,
+        470.868198611111,
+        594.5796041666666
+      ],
+      "cardBoundsSvg": [
+        412,
+        576,
+        479,
+        598
+      ],
+      "marginsSvg": [
+        7.166145833333246,
+        5.573569444444388,
+        8.131801388889016,
+        3.420395833333373
+      ],
+      "allMarginsAtLeast1_5Svg": true
+    }
+  ],
+  "humanReadabilityReviewPending": true,
+  "wholeQualityAdmitted": false,
+  "openingLeadersUnchangedSeparateIssue": true,
+  "ordinaryExportChanged": false,
+  "publicActivation": false,
+  "jisCertification": false
+}
