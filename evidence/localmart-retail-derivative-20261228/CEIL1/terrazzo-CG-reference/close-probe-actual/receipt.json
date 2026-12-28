@@ -1,0 +1,2033 @@
+{
+  "terminal": "LOCALMART_TERRAZZO_CLOSE_ACTUAL_GRAPH_AND_CAMERA_PROBE_PASS_ONLY",
+  "scope": "CG-only one-material top-face fine aggregate; fictional material reference, no actual product/physical finish/installation/AAA adoption",
+  "frames": [],
+  "preRender": {
+    "sourceFp": "cec62b0135888ed2d6ce67dc57b4e8db20bf8b6c268472a0589228815555f7c5",
+    "actorFp": "95bb8f093daf7c9a540a63cd1478133c6c5293e6b9f2f43e3d38435f0e00790f",
+    "nonTargetFp": "e65af6326d99117000d80dff7a63110b10fb1cce85f771a7014373b05bb6a85f",
+    "sourceFloorGeometry": {
+      "sha": "e4b6954679aafefbcc10545bd56087128ee9c05726a1df0e74d3478ff1ccf197",
+      "vertices": 24,
+      "polys": 12,
+      "tris": 12,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "dataName": "Mesh_0"
+    },
+    "sourceFloorMaterial": {
+      "name": "Material_0",
+      "diffuse": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "useNodes": true,
+      "nodes": [
+        {
+          "name": "Image Texture",
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "attrs": {
+            "extension": "REPEAT",
+            "interpolation": "Linear",
+            "projection": "FLAT",
+            "projection_blend": 0.0
+          },
+          "image": {
+            "name": "Image_1",
+            "size": [
+              512,
+              512
+            ],
+            "colorspace": "sRGB",
+            "alphaMode": "CHANNEL_PACKED",
+            "packedSha": "598daf2ff8940118aa9acf36079a61b26f7becbbb69336aa3148b0a9762a4ec6"
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "attrs": {
+            "extension": "REPEAT",
+            "interpolation": "Linear",
+            "projection": "FLAT",
+            "projection_blend": 0.0
+          },
+          "image": {
+            "name": "Image_0",
+            "size": [
+              512,
+              512
+            ],
+            "colorspace": "Non-Color",
+            "alphaMode": "CHANNEL_PACKED",
+            "packedSha": "4a249e33fe7c3497915be9f20255bdb24a8131a07d5f7b370fea0ae58c21cea9"
+          }
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "attrs": {
+            "extension": "REPEAT",
+            "interpolation": "Linear",
+            "projection": "FLAT",
+            "projection_blend": 0.0
+          },
+          "image": {
+            "name": "Image_2",
+            "size": [
+              512,
+              512
+            ],
+            "colorspace": "Non-Color",
+            "alphaMode": "CHANNEL_PACKED",
+            "packedSha": "710c2e0bcb4560df5c2487d9198ac239b5bc53fcf0b6578a533790619ca7c71c"
+          }
+        },
+        {
+          "name": "Mapping",
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              "<Vector (0.0000, -5.4000, 0.0000)>"
+            ],
+            [
+              "Rotation",
+              "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+            ],
+            [
+              "Scale",
+              "<Vector (7.2000, 6.4000, 1.0000)>"
+            ]
+          ],
+          "attrs": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        {
+          "name": "Mapping.001",
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              "<Vector (0.0000, -5.4000, 0.0000)>"
+            ],
+            [
+              "Rotation",
+              "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+            ],
+            [
+              "Scale",
+              "<Vector (7.2000, 6.4000, 1.0000)>"
+            ]
+          ],
+          "attrs": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        {
+          "name": "Mapping.002",
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              "<Vector (0.0000, -5.4000, 0.0000)>"
+            ],
+            [
+              "Rotation",
+              "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+            ],
+            [
+              "Scale",
+              "<Vector (7.2000, 6.4000, 1.0000)>"
+            ]
+          ],
+          "attrs": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "sockets": [
+            [
+              "Displacement",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              0.0
+            ]
+          ],
+          "attrs": {},
+          "image": null
+        },
+        {
+          "name": "Math",
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              0.5
+            ],
+            [
+              "Value_001",
+              0.014999999664723873
+            ],
+            [
+              "Value_002",
+              0.5
+            ]
+          ],
+          "attrs": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        {
+          "name": "Mix",
+          "type": "ShaderNodeMix",
+          "sockets": [
+            [
+              "Factor_Float",
+              1.0
+            ],
+            [
+              "Factor_Vector",
+              [
+                0.5,
+                0.5,
+                0.5
+              ]
+            ],
+            [
+              "A_Float",
+              0.0
+            ],
+            [
+              "B_Float",
+              0.0
+            ],
+            [
+              "A_Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B_Vector",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "A_Color",
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "B_Color",
+              [
+                0.7304607629776001,
+                0.68668532371521,
+                0.6104955673217773,
+                1.0
+              ]
+            ],
+            [
+              "A_Rotation",
+              "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+            ],
+            [
+              "B_Rotation",
+              "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+            ]
+          ],
+          "attrs": {
+            "blend_type": "MULTIPLY"
+          },
+          "image": null
+        },
+        {
+          "name": "Normal Map",
+          "type": "ShaderNodeNormalMap",
+          "sockets": [
+            [
+              "Strength",
+              0.09000000357627869
+            ],
+            [
+              "Color",
+              [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            ]
+          ],
+          "attrs": {
+            "uv_map": "UVMap",
+            "space": "TANGENT"
+          },
+          "image": null
+        },
+        {
+          "name": "Principled BSDF",
+          "type": "ShaderNodeBsdfPrincipled",
+          "sockets": [
+            [
+              "Base Color",
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              0.0
+            ],
+            [
+              "Roughness",
+              0.5
+            ],
+            [
+              "IOR",
+              1.5
+            ],
+            [
+              "Alpha",
+              1.0
+            ],
+            [
+              "Normal",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              0.5
+            ],
+            [
+              "Specular Tint",
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              0.0
+            ],
+            [
+              "Tangent",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              0.0
+            ],
+            [
+              "Coat Weight",
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              1.5
+            ],
+            [
+              "Coat Tint",
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              1.3300000429153442
+            ]
+          ],
+          "attrs": {},
+          "image": null
+        },
+        {
+          "name": "Separate Color",
+          "type": "ShaderNodeSeparateColor",
+          "sockets": [
+            [
+              "Color",
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ]
+          ],
+          "attrs": {},
+          "image": null
+        },
+        {
+          "name": "UV Map",
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "attrs": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        {
+          "name": "UV Map.001",
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "attrs": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        {
+          "name": "UV Map.002",
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "attrs": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        }
+      ],
+      "links": [
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A_Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result_Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ],
+      "surfaceRenderMethod": "DITHERED",
+      "props": {
+        "architecturalFloorChipCoverage": 0.001868865391906434,
+        "architecturalFloorNormalScale": 0.09,
+        "architecturalFloorPbrPreserved": true,
+        "architecturalFloorRoughnessRange": "<bpy id property array [2]>",
+        "architecturalMacroResponse": {
+          "albedoAmplitude": 0.052,
+          "phase": 1.17,
+          "primaryCyclesPerMeter": "<bpy id property array [3]>",
+          "roughnessAmplitude": 0.085,
+          "secondaryCyclesPerMeter": "<bpy id property array [3]>"
+        },
+        "architecturalMacroResponseProfile": "floor-mineral",
+        "architecturalMacroResponseTextureCost": 0,
+        "architecturalTextureResolution": 512,
+        "normalOnlyMicroRelief": true
+      }
+    },
+    "topGeometryFaces": [
+      {
+        "normalZ": 0.0,
+        "zM": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.7680000135824083,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.7680000135824083,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": -0.0,
+        "zM": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.7680000135824083,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.7680000135824083,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.9999999403953552,
+        "zM": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "areaM2": 51.84000372615848,
+        "maskTopEligible": true
+      },
+      {
+        "normalZ": 0.9999999403953552,
+        "zM": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "areaM2": 51.84000372615848,
+        "maskTopEligible": true
+      },
+      {
+        "normalZ": -0.9999999403953552,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          -0.1599999964237213
+        ],
+        "areaM2": 51.84000372615848,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": -0.9999999403953552,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          -0.1599999964237213
+        ],
+        "areaM2": 51.84000372615848,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.8640000125854103,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.8640000125854103,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.8640000125854103,
+        "maskTopEligible": false
+      },
+      {
+        "normalZ": 0.0,
+        "zM": [
+          -0.1599999964237213,
+          -0.1599999964237213,
+          0.0
+        ],
+        "areaM2": 0.8640000125854103,
+        "maskTopEligible": false
+      }
+    ],
+    "graphWitness": {
+      "createdNodes": [
+        "CG_TERRAZZO_world_surface",
+        "CG_TERRAZZO_position_xy",
+        "CG_TERRAZZO_metres_xy",
+        "CG_TERRAZZO_domain_warp",
+        "CG_TERRAZZO_warp_center",
+        "CG_TERRAZZO_warp_metres",
+        "CG_TERRAZZO_warped_world_xy",
+        "CG_TERRAZZO_aggregate_cell_31_25mm",
+        "CG_TERRAZZO_deterministic_cell_id",
+        "CG_TERRAZZO_radius_fraction_12_to_24",
+        "CG_TERRAZZO_distance_minus_radius",
+        "CG_TERRAZZO_smooth_half_mm_edge",
+        "CG_TERRAZZO_geometric_normal_z",
+        "CG_TERRAZZO_strict_top_face",
+        "CG_TERRAZZO_position_fl_zero_abs",
+        "CG_TERRAZZO_strict_source_top_fl_0",
+        "CG_TERRAZZO_geometric_top_and_exact_fl",
+        "CG_TERRAZZO_top_only_chip_mask",
+        "CG_TERRAZZO_existing_source_chip_palette",
+        "CG_TERRAZZO_one_basecolor_socket"
+      ],
+      "sourceBaseColorLinkRemovedOnly": [
+        "Mix",
+        "Result_Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      "oldShaderOtherwiseExact": true,
+      "originalMaterialUntouched": true,
+      "oneTargetOwner": true,
+      "actualTopMaskWiringExact": true,
+      "paletteSrgb8": [
+        [
+          220,
+          219,
+          214
+        ],
+        [
+          229,
+          226,
+          219
+        ],
+        [
+          211,
+          212,
+          209
+        ],
+        [
+          225,
+          220,
+          213
+        ]
+      ],
+      "paletteLinearAfterExactOriginalFactor": [
+        [
+          0.5227860040537848,
+          0.486431243731979,
+          0.4105235689375528,
+          1.0
+        ],
+        [
+          0.5723435950825672,
+          0.5222410071027773,
+          0.432460276085992,
+          1.0
+        ],
+        [
+          0.4758262440050408,
+          0.45209631709884907,
+          0.389250067529392,
+          1.0
+        ],
+        [
+          0.5499947289072804,
+          0.4914562149986161,
+          0.4062159984680197,
+          1.0
+        ]
+      ],
+      "variantLinks": [
+        [
+          "CG_TERRAZZO_aggregate_cell_31_25mm",
+          "Color",
+          "CG_TERRAZZO_deterministic_cell_id",
+          "Color"
+        ],
+        [
+          "CG_TERRAZZO_aggregate_cell_31_25mm",
+          "Distance",
+          "CG_TERRAZZO_distance_minus_radius",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_deterministic_cell_id",
+          "Green",
+          "CG_TERRAZZO_existing_source_chip_palette",
+          "Fac"
+        ],
+        [
+          "CG_TERRAZZO_deterministic_cell_id",
+          "Red",
+          "CG_TERRAZZO_radius_fraction_12_to_24",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_distance_minus_radius",
+          "Value",
+          "CG_TERRAZZO_smooth_half_mm_edge",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_domain_warp",
+          "Color",
+          "CG_TERRAZZO_warp_center",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_existing_source_chip_palette",
+          "Color",
+          "CG_TERRAZZO_one_basecolor_socket",
+          "Color2"
+        ],
+        [
+          "CG_TERRAZZO_geometric_normal_z",
+          "Z",
+          "CG_TERRAZZO_strict_top_face",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_geometric_top_and_exact_fl",
+          "Value",
+          "CG_TERRAZZO_top_only_chip_mask",
+          "Value_001"
+        ],
+        [
+          "CG_TERRAZZO_metres_xy",
+          "Vector",
+          "CG_TERRAZZO_domain_warp",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_metres_xy",
+          "Vector",
+          "CG_TERRAZZO_warped_world_xy",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_one_basecolor_socket",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "CG_TERRAZZO_position_fl_zero_abs",
+          "Value",
+          "CG_TERRAZZO_strict_source_top_fl_0",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_position_xy",
+          "X",
+          "CG_TERRAZZO_metres_xy",
+          "X"
+        ],
+        [
+          "CG_TERRAZZO_position_xy",
+          "Y",
+          "CG_TERRAZZO_metres_xy",
+          "Y"
+        ],
+        [
+          "CG_TERRAZZO_position_xy",
+          "Z",
+          "CG_TERRAZZO_position_fl_zero_abs",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_radius_fraction_12_to_24",
+          "Result",
+          "CG_TERRAZZO_distance_minus_radius",
+          "Value_001"
+        ],
+        [
+          "CG_TERRAZZO_smooth_half_mm_edge",
+          "Result",
+          "CG_TERRAZZO_top_only_chip_mask",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_strict_source_top_fl_0",
+          "Value",
+          "CG_TERRAZZO_geometric_top_and_exact_fl",
+          "Value_001"
+        ],
+        [
+          "CG_TERRAZZO_strict_top_face",
+          "Value",
+          "CG_TERRAZZO_geometric_top_and_exact_fl",
+          "Value"
+        ],
+        [
+          "CG_TERRAZZO_top_only_chip_mask",
+          "Value",
+          "CG_TERRAZZO_one_basecolor_socket",
+          "Fac"
+        ],
+        [
+          "CG_TERRAZZO_warp_center",
+          "Vector",
+          "CG_TERRAZZO_warp_metres",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_warp_metres",
+          "Vector",
+          "CG_TERRAZZO_warped_world_xy",
+          "Vector_001"
+        ],
+        [
+          "CG_TERRAZZO_warped_world_xy",
+          "Vector",
+          "CG_TERRAZZO_aggregate_cell_31_25mm",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_world_surface",
+          "Position",
+          "CG_TERRAZZO_position_xy",
+          "Vector"
+        ],
+        [
+          "CG_TERRAZZO_world_surface",
+          "True Normal",
+          "CG_TERRAZZO_geometric_normal_z",
+          "Vector"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A_Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result_Color",
+          "CG_TERRAZZO_one_basecolor_socket",
+          "Color1"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ],
+      "variantName": "CG_REFERENCE_LOCALMART_TERRAZZO_FINE_AGGREGATE_V1"
+    },
+    "actualCloseFloorRays": [
+      {
+        "pixelXY": [
+          120,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4736.451292037964,
+            4247.682023048401,
+            0.00017881393432617188
+          ],
+          "distanceMm": 2070.143699645996
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4788.245582580566,
+            4555.210638046265,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1804.7043085098267
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4828.911626338959,
+            4796.665000915527,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1608.017921447754
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4862.8612995147705,
+            4998.240756988525,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1455.0546407699585
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4891.119682788849,
+            5166.024911403656,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1338.253140449524
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4914.582812786102,
+            5305.337178707123,
+            0.0
+          ],
+          "distanceMm": 1250.6076097488403
+        }
+      },
+      {
+        "pixelXY": [
+          120,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4935.099744796753,
+            5427.15619802475,
+            0.0
+          ],
+          "distanceMm": 1182.5066804885864
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4890.397274494171,
+            4247.681665420532,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 2041.194200515747
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4924.990618228912,
+            4555.210876464844,
+            0.0
+          ],
+          "distanceMm": 1778.495192527771
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4952.151262760162,
+            4796.664762496948,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1584.122657775879
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4974.826121330261,
+            4998.240518569946,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1433.2568645477295
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4993.699812889099,
+            5166.0247921943665,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1318.3605670928955
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5009.370827674866,
+            5305.337238311768,
+            0.0
+          ],
+          "distanceMm": 1232.434868812561
+        }
+      },
+      {
+        "pixelXY": [
+          165,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5023.073995113373,
+            5427.156138420105,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1165.9557819366455
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5047.764414548874,
+            4247.681784629822,
+            0.0
+          ],
+          "distanceMm": 2023.3128070831299
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5064.774388074875,
+            4555.210757255554,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1762.3001337051392
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5078.129613399506,
+            4796.664524078369,
+            -0.0002384185791015625
+          ],
+          "distanceMm": 1569.3529844284058
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5089.279139041901,
+            4998.240756988525,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1419.7819232940674
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5098.559582233429,
+            5166.024911403656,
+            0.0
+          ],
+          "distanceMm": 1306.064486503601
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5106.265211105347,
+            5305.337178707123,
+            0.0
+          ],
+          "distanceMm": 1221.2053537368774
+        }
+      },
+      {
+        "pixelXY": [
+          211,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5113.003218173981,
+            5427.156138420105,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1155.7327508926392
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.710516214371,
+            4247.681665420532,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 2017.578363418579
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.519379019737,
+            4555.210876464844,
+            0.0
+          ],
+          "distanceMm": 1757.104992866516
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.369324326515,
+            4796.665120124817,
+            0.0002384185791015625
+          ],
+          "distanceMm": 1564.613699913025
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.2440502643585,
+            4998.240756988525,
+            0.00011920928955078125
+          ],
+          "distanceMm": 1415.4585599899292
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.139771938324,
+            5166.025030612946,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1302.119493484497
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.053196191788,
+            5305.337238311768,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1217.603087425232
+        }
+      },
+      {
+        "pixelXY": [
+          256,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5200.977483391762,
+            5427.15607881546,
+            0.0
+          ],
+          "distanceMm": 1152.4543762207031
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5355.656617879868,
+            4247.681665420532,
+            0.0
+          ],
+          "distanceMm": 2023.5731601715088
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5338.264384865761,
+            4555.210638046265,
+            -0.00011920928955078125
+          ],
+          "distanceMm": 1762.5359296798706
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5324.608998000622,
+            4796.665000915527,
+            0.00011920928955078125
+          ],
+          "distanceMm": 1569.5675611495972
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5313.208954036236,
+            4998.240637779236,
+            0.0
+          ],
+          "distanceMm": 1419.9782609939575
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5303.719954192638,
+            5166.024911403656,
+            0.00011920928955078125
+          ],
+          "distanceMm": 1306.2435388565063
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5295.841188728809,
+            5305.337178707123,
+            0.0
+          ],
+          "distanceMm": 1221.3687896728516
+        }
+      },
+      {
+        "pixelXY": [
+          301,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5288.951756060123,
+            5427.156138420105,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1155.881643295288
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5513.023713231087,
+            4247.681784629822,
+            0.0
+          ],
+          "distanceMm": 2041.7156219482422
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5478.048124909401,
+            4555.210995674133,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1778.9677381515503
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5450.587311387062,
+            4796.665120124817,
+            0.0002384185791015625
+          ],
+          "distanceMm": 1584.5530033111572
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5427.661964297295,
+            4998.240637779236,
+            0.0
+          ],
+          "distanceMm": 1433.6497783660889
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5408.579686284065,
+            5166.024971008301,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1318.7189102172852
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5392.735579609871,
+            5305.337178707123,
+            0.0
+          ],
+          "distanceMm": 1232.7625751495361
+        }
+      },
+      {
+        "pixelXY": [
+          347,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5378.881001472473,
+            5427.156138420105,
+            0.0
+          ],
+          "distanceMm": 1166.2540435791016
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          100
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5666.969859600067,
+            4247.681665420532,
+            0.0
+          ],
+          "distanceMm": 2070.9128379821777
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          152
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5614.7931307554245,
+            4555.210876464844,
+            0.0
+          ],
+          "distanceMm": 1805.3998947143555
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          203
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5573.8271266222,
+            4796.664643287659,
+            -0.0002384185791015625
+          ],
+          "distanceMm": 1608.6525917053223
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          255
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5539.62684571743,
+            4998.240637779236,
+            0.0
+          ],
+          "distanceMm": 1455.633282661438
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          307
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5511.159846186638,
+            5166.024911403656,
+            5.9604644775390625e-05
+          ],
+          "distanceMm": 1338.7811183929443
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          358
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5487.523594498634,
+            5305.337178707123,
+            0.0
+          ],
+          "distanceMm": 1251.0900497436523
+        }
+      },
+      {
+        "pixelXY": [
+          392,
+          410
+        ],
+        "hit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5466.855266690254,
+            5427.156138420105,
+            0.0
+          ],
+          "distanceMm": 1182.9462051391602
+        }
+      }
+    ],
+    "actualNearFrustumRays": [
+      {
+        "pixelXY": [
+          256,
+          256
+        ],
+        "firstHit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5201.241859793663,
+            5001.756298542023,
+            0.0
+          ],
+          "distanceMm": 1412.9728078842163
+        }
+      },
+      {
+        "pixelXY": [
+          0,
+          0
+        ],
+        "firstHit": {
+          "object": "Batch_Stage_edge_and_panel_retainer",
+          "normalZ": 0.0,
+          "pointMmFL": [
+            4075.600171089173,
+            3434.647846221924,
+            24.78933334350586
+          ],
+          "distanceMm": 2965.86275100708
+        }
+      },
+      {
+        "pixelXY": [
+          0,
+          511
+        ],
+        "firstHit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            4761.697673797607,
+            5619.853186607361,
+            0.0
+          ],
+          "distanceMm": 1156.1230421066284
+        }
+      },
+      {
+        "pixelXY": [
+          511,
+          0
+        ],
+        "firstHit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            6352.981412410736,
+            3369.4377422332764,
+            0.0
+          ],
+          "distanceMm": 3041.2535667419434
+        }
+      },
+      {
+        "pixelXY": [
+          511,
+          511
+        ],
+        "firstHit": {
+          "object": "Shell_Floor",
+          "normalZ": 0.9999999403953552,
+          "pointMmFL": [
+            5638.302305340767,
+            5619.853186607361,
+            0.0
+          ],
+          "distanceMm": 1156.1230421066284
+        }
+      }
+    ],
+    "eyeNearest": {
+      "object": "Shell_Floor",
+      "distanceMm": 1000.0,
+      "pointMmFL": [
+        5200.000190734863,
+        6000.000286102295,
+        0.0
+      ]
+    },
+    "camera": {
+      "id": "close-material-inspection",
+      "eyeMm": [
+        5200,
+        6000,
+        1000
+      ],
+      "targetMm": [
+        5200,
+        5000,
+        0
+      ],
+      "lensMm": 40,
+      "width": 512,
+      "height": 512,
+      "floorRoi": [
+        120,
+        100,
+        392,
+        410
+      ],
+      "nonTargetRois": {}
+    },
+    "allSourceRestoredAfterGraphProbe": true,
+    "noNewImages": true,
+    "closeVisualNonTargetRois": "none, full close frame floor; all non-target geometry/material source fingerprint verified. Medium independent controls deferred."
+  }
+}
