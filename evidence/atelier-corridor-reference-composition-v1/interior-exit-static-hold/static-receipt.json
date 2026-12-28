@@ -1,0 +1,155 @@
+{
+  "terminal": "HOLD_ATELIER_INTERIOR_EXIT_VIEW_STATIC_SOURCE",
+  "sourceNativeSHA": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "sourceRawSHA": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+  "triangleCount": 47624,
+  "camera": {
+    "eyePlanMmFL": [
+      4200,
+      2800,
+      1620
+    ],
+    "aimPlanMmFL": [
+      4200,
+      10800,
+      1350
+    ],
+    "eyeM": [
+      0.0,
+      2.6000000000000005,
+      5.82
+    ],
+    "aimM": [
+      0.0,
+      -5.4,
+      5.550000000000001
+    ],
+    "lensMm": 24,
+    "sensorWidthMm": 36,
+    "nearM": 0.05
+  },
+  "projection": {
+    "fx-atelier-left3": [
+      [
+        0.731256060135925,
+        0.16709831370983946
+      ],
+      [
+        0.9172686062175895,
+        0.442282019194573
+      ]
+    ],
+    "fx-atelier-windowdisplay": [
+      [
+        0.7750363492087529,
+        0.2489656947593475
+      ],
+      [
+        0.8924446027632285,
+        0.5726373572857021
+      ]
+    ],
+    "fx-atelier-checkout": [
+      [
+        0.11915877236563821,
+        0.2144635388263203
+      ],
+      [
+        0.27952020499156405,
+        0.4446009281804374
+      ]
+    ],
+    "fx-atelier-sign": [
+      [
+        0.6882545205500289,
+        0.26361224653329723
+      ],
+      [
+        0.731187204667766,
+        0.42093615774180193
+      ]
+    ]
+  },
+  "sourceFirstHitCounts": {
+    "ceiling-atelier-facility-fitout-reference": 270,
+    "wall-atelier-facility-east-reference": 68,
+    "wall-atelier-facility-west-reference": 57,
+    "wall-atelier-front": 86,
+    "opening-atelier-right-glass": 44,
+    "world": 64,
+    "opening-atelier-left-glass": 42,
+    "fx-atelier-windowdisplay": 36,
+    "fx-atelier-checkout": 36,
+    "fx-atelier-sign": 4,
+    "Shell_Floor": 247,
+    "fx-atelier-right2": 3,
+    "fx-atelier-left2": 3
+  },
+  "apertureRays": 64,
+  "straightThroughRays": 64,
+  "apertureObstructions": [],
+  "near5": [
+    null,
+    {
+      "owner": "Shell_Floor",
+      "distanceM": 4.693415532318333,
+      "pointM": [
+        2.6681849873701293,
+        -0.9049305594242618,
+        4.199999998211861
+      ]
+    },
+    {
+      "owner": "ceiling-atelier-facility-fitout-reference",
+      "distanceM": 3.80914883589964,
+      "pointM": [
+        2.1654834669167924,
+        -0.3267552352466332,
+        6.940000000670553
+      ]
+    },
+    {
+      "owner": "Shell_Floor",
+      "distanceM": 4.693415532318333,
+      "pointM": [
+        -2.6681849873701293,
+        -0.9049305594242618,
+        4.199999998211861
+      ]
+    },
+    {
+      "owner": "ceiling-atelier-facility-fitout-reference",
+      "distanceM": 3.80914883589964,
+      "pointM": [
+        -2.1654834669167924,
+        -0.3267552352466332,
+        6.940000000670553
+      ]
+    }
+  ],
+  "foot": {
+    "owner": "Shell_Floor",
+    "distanceM": 1.6200000017881395,
+    "pointM": [
+      0.0,
+      2.6000000000000005,
+      4.199999998211861
+    ]
+  },
+  "gates": {
+    "nearFive": true,
+    "sourceFloorUnderEye": true,
+    "sourceTargetMargin5Pct": true,
+    "windowDisplayFirstHitAtLeast10": true,
+    "checkoutFirstHitAtLeast10": true,
+    "offSignFirstHitAtLeast2": true,
+    "farRackFirstHitAtLeast1": false,
+    "bothGlazingOwnersVisible": true,
+    "apertureThroughAtLeast50": true
+  },
+  "scope": "new distinct visitor exit view within existing authored fictional facility; no floor/sign context, no new objects; actual facility outside entrance unknown, no physical passage or visual claim",
+  "sourceMutation": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false
+}

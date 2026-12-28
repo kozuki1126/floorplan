@@ -1,0 +1,137 @@
+{
+  "terminal": "ACTUAL_PRECISION_BOUNDARY_TARGET_PASS_ONLY",
+  "source": {
+    "terminal": "SOURCE_ONLY_PRECISION_BOUNDARY_GUARD_VIRTUAL",
+    "base": [
+      1266,
+      "3e32f44a9a293280751acb9b2706e2743fb64a7e7d6147646696bb5f1f834be3"
+    ],
+    "candidate": [
+      1267,
+      "01b625e3276b3df6e65afe1755a91ca11efee54184ffba2989496b65334ea0b9"
+    ],
+    "paths": [
+      {
+        "path": "src/lib/exporters.ts",
+        "pre": [
+          136733,
+          "d308d5da7ec812233e2a51791ee9804bc4f1fc0d4dbe8ed1e9adad787d98e8c0"
+        ],
+        "post": [
+          137025,
+          "62ee292e9acf79429ff202af4dfd98e4ebde30bf8df4d444a5edb27c32c2047d"
+        ],
+        "gitSHA": "aaac5207d274090e222ab175dd930d95cd849522"
+      },
+      {
+        "path": "src/lib/fixtureProjectionMetadataV2.boundary.test.ts",
+        "pre": null,
+        "post": [
+          4107,
+          "77dde95f5106997b90350c5a0996000482285430ae9ea4e42c2acc483528402b"
+        ],
+        "gitSHA": "1c69baf41f54f8c26e6294b5af856f76e8a6d1f6"
+      },
+      {
+        "path": "src/lib/fixtureProjectionMetadataV2.ts",
+        "pre": [
+          2535,
+          "30462870e57859c4d605ef74ac20426a2ced629c18cb8322e9cb5ee2555b7a2a"
+        ],
+        "post": [
+          3071,
+          "f1ee67877ce0c75f165409b65bf9e9827b65387540636e0b43f5e1c7272a2178"
+        ],
+        "gitSHA": "25822d0c5e0fca137841beba64b1666fdff0dd93"
+      },
+      {
+        "path": "src/lib/planSvg.worker.ts",
+        "pre": [
+          12238,
+          "3c8ab65fc37416727d131bc42345f5be028629535a44f93076dfc6ac32c9fb30"
+        ],
+        "post": [
+          12375,
+          "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83"
+        ],
+        "gitSHA": "bd637e1f7f96f09b2b5add95ce22c5483d662d30"
+      },
+      {
+        "path": "src/lib/planSvgAsync.ts",
+        "pre": [
+          18811,
+          "b5bf7bbf6354ce036bb5a12534fa221d32d345ab2b372e289b92d61ccb16a6b8"
+        ],
+        "post": [
+          19013,
+          "a3bf588febbce6b97d2f14d3d3f1a615587d986f3d64de47db4e4c600a31319a"
+        ],
+        "gitSHA": "5bf95fff1f26bdcb6205d50f51b3329dcd28725d"
+      }
+    ],
+    "actualTests": false
+  },
+  "generator": {
+    "git": "3d3411bc8e2ae0a49bcf8c3e4d9d3f283e378f35",
+    "sha256": "5e41d1b8b4d22bc32e936d865cafbcd995901af05424af594c548be159de975d"
+  },
+  "composition": [
+    {
+      "base": "adopted1277",
+      "source": [
+        1277,
+        "676d26217b3426fb99c1e8e075c8f45ef69f3a5609d8a8d7d63ecd6de99744dc"
+      ],
+      "precisionGuardOnly": [
+        1280,
+        "2e2b0226676ed7ff2e5f9c6105bac83d6cff71ed7a350e6ff952a39760b7dffd"
+      ],
+      "precisionGuardAndContinuationRenderer": [
+        1284,
+        "53a0ad599f4a32184c2e586712117c85e3141b3aa6f66608795545a79beafa6a"
+      ]
+    },
+    {
+      "base": "conditional1280",
+      "source": [
+        1280,
+        "7372e102917bd2861de1ba2c33d009aeb81caff7264a49e64ef441c6a57a9585"
+      ],
+      "precisionGuardOnly": [
+        1283,
+        "8c09bafef1d6edf67ac182a825e1c31ec23a6830877c30d2d99c20281282fe61"
+      ],
+      "precisionGuardAndContinuationRenderer": [
+        1287,
+        "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012"
+      ]
+    }
+  ],
+  "actual": {
+    "target": {
+      "git": "7e95b94ddbd7d3122fdf6ffd3f8c5fbda40a0b01",
+      "sha256": "072846146958d5bfb2f1bbce9f15b927aeb94ecb28c5bd4b35dc15807c11f58f",
+      "bytes": 246,
+      "tests": 89,
+      "files": 6,
+      "remoteTextExact": true
+    },
+    "appTsc": {
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exit": 0,
+      "rootReported": true
+    },
+    "priorActualPrecisionManifest": "a57317d2a0ce42b670233139c75f2d5945d38a55",
+    "preview": {
+      "git": "6d3b5508290f0f82532b2d3a017aac0489e281f4",
+      "sha256": "fd2ed4cbb667599136466cb33b9ca7cf49c0a9eec0fa221e46e1fb67dc58e6c6",
+      "bytes": 301055,
+      "libraryFileId": "libfile_fde3_f-a56909998bec8191895b9683be2e2746_82339af13d2c81919adf618810d35f9d",
+      "gitHashLocalAndUploadEqual": true,
+      "remoteBinaryReadbackPendingPathAttachment": true
+    }
+  },
+  "scope": "Explicit SVG/DXF V2 metadata only; PDF/PNG/ZIP nonundefined option fail closed. No public activation. No browser; no native CAD import or JIS certification. Preview from earlier actual B SVG, not boundary candidate."
+}
