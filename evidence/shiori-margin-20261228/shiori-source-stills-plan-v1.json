@@ -1,0 +1,267 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fictional-retail-shiori-margin-20261228",
+  "fixtureCount": 15,
+  "expectedRawTriangleCount": 102384,
+  "source": {
+    "nativeSha256": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+    "canonicalSha256": "5ae0bcdb34c90bf6f8bd5ff3dd0569ef9b6cf0ec1065cb0c4443427a044df80f",
+    "glbSha256": "490f2e51d8baba49d4bc35397fa97b86ebbc8a6c143481dff94bb4324d021176",
+    "rawReceiptSha256": "6799d2a9af883d165d1d848c9d9c84e967e521fe4b0d94b02df593fbcab706fb",
+    "expectedRawTerminal": "SHIORI_RETAIL_A_RAW_DIAGNOSTIC_ONLY",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "5d190c4b7f823e91d0b30f4b647f29f680b2474a81ae858dbda5b478c0aa6bfc",
+      "terminal": "SHIORI_RAW_INDEPENDENT_GEOMETRY_SOURCE_ID_PASS_VISUAL_NOT_ASSESSED",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "b73e67b61d211e1392a0127bddb19ea2d33b345fca367100ec23754e0efba4a4",
+      "terminal": "SHIORI_FIXED_SOURCE_CAMERA_RAW_WITNESSES_ONLY",
+      "allShotsExact": true
+    }
+  },
+  "shots": [
+    {
+      "id": "SHIORI-sales-whole",
+      "label": "Source customer view, bookshelf and table; no merch/anchor/ceiling",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5500,
+        8750,
+        1620
+      ],
+      "aimPlanMmFL": [
+        3300,
+        4600,
+        1200
+      ],
+      "lensMm": 28,
+      "sourceCameraContext": "Source customer view, bookshelf and table; no merch/anchor/ceiling",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-3",
+          "pointPlanMmFL": [
+            140.00000476837204,
+            5029.970714135584,
+            1101.6248820008748
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-1",
+          "pointPlanMmFL": [
+            266.8969685279663,
+            3020.000004768372,
+            948.1460762484356
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-stationery-table",
+          "pointPlanMmFL": [
+            3739.9999928474426,
+            5429.999986507676,
+            360.3121899470909
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIORI-book-detail",
+      "label": "Bookcase close view, mandatory anchoring unverified",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        1500,
+        4700,
+        1620
+      ],
+      "aimPlanMmFL": [
+        200,
+        4900,
+        1200
+      ],
+      "lensMm": 35,
+      "sourceCameraContext": "Bookcase close view, mandatory anchoring unverified",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-3",
+          "pointPlanMmFL": [
+            140.0000047683716,
+            4909.230768497175,
+            1180.6153861559353
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-2",
+          "pointPlanMmFL": [
+            140.0000047683716,
+            4345.413877351774,
+            1207.9914664196426
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIORI-checkout",
+      "label": "Checkout and front glass, no POS/packing support",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        2500,
+        6900,
+        1620
+      ],
+      "aimPlanMmFL": [
+        2200,
+        8100,
+        900
+      ],
+      "lensMm": 35,
+      "sourceCameraContext": "Checkout and front glass, no POS/packing support",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-checkout",
+          "pointPlanMmFL": [
+            2199.9999900658922,
+            8100.000039736429,
+            899.9999761581421
+          ]
+        },
+        {
+          "ownerId": "opening-fictional-retail-shiori-margin-20261228-glass-left",
+          "pointPlanMmFL": [
+            2932.8520967486015,
+            9585.60000024736,
+            739.7649154951738
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIORI-storefront",
+      "label": "Whole source envelope, no invented site/road",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        3600,
+        20500,
+        1620
+      ],
+      "aimPlanMmFL": [
+        3600,
+        9600,
+        1350
+      ],
+      "lensMm": 40,
+      "sourceCameraContext": "Whole source envelope, no invented site/road",
+      "targets": [
+        {
+          "ownerId": "opening-fictional-retail-shiori-margin-20261228-glass-left",
+          "pointPlanMmFL": [
+            1639.9909607387287,
+            9614.399999752643,
+            1350.3566972415792
+          ]
+        },
+        {
+          "ownerId": "opening-fictional-retail-shiori-margin-20261228-main-entry",
+          "pointPlanMmFL": [
+            5552.842841803328,
+            9654.199999389053,
+            1351.342568792206
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "CG-neutral-open-top-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          -2,
+          1,
+          5
+        ],
+        "targetWorldM": [
+          -1,
+          0,
+          0.9
+        ],
+        "illustrativeEnergyW": 1100,
+        "sizeM": 5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-open-top-fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          2,
+          -1,
+          4.5
+        ],
+        "targetWorldM": [
+          1,
+          -0.5,
+          1
+        ],
+        "illustrativeEnergyW": 900,
+        "sizeM": 4.5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-storefront-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          0,
+          -8,
+          5
+        ],
+        "targetWorldM": [
+          0,
+          -4.8,
+          1.5
+        ],
+        "illustrativeEnergyW": 1500,
+        "sizeM": 5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "limitations": [
+    "No authored registered ceiling; source open top deliberately unchanged, no actual site/roof/lighting claim.",
+    "15 source-confirmed static fixtures/7 assets; wall anchoring mandatory for seven fixtures and actually unverified; no load/operation or commercial installation.",
+    "No books, stationery, POS, product support, stock, prices, physical clearance or fire/egress certification; empty products not idealized.",
+    "Raw 102384 triangles + 3 line primitives. Inverse-facing coincident pairs 32 from two existing 6H75LG racks (16 each in source); retain source. If Blender importer changes triangle count, HOLD; no implicit face correction or source mutation.",
+    "No ordinary WebGL/GLB equivalence or public renderer/video admission."
+  ]
+}
