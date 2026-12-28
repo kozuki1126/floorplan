@@ -1,0 +1,84 @@
+{
+  "scope": "actual 128spp-only C/B/C1 local lighting gate PASS; original 32spp HOLD preserved, whole visual HOLD, native OFF and no renderer/video/package/quality admission",
+  "archive": "actual.tar.gz",
+  "archiveSha256": "908eb5b53d463d044af1599b8d798ba0e8c3399c8a91d69353d0332dd1c08aa4",
+  "bytes": 1644748,
+  "parts": [
+    {
+      "name": "part-000",
+      "git": "fce36f01eff812e2aa6f8909ad928fb69397a91f",
+      "sha256": "a343bf027932c16586c7baaf40e00774488ca7ea021cea6400a568147644542f",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-001",
+      "git": "4a689efc8a13160c095488776fbdffe0267d9539",
+      "sha256": "bc8fe65aa41c7cdfc4f92d372659e472871043c17500d584551f92236029d1e6",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-002",
+      "git": "144cde2405a67beb4951dc63f551a1c4188d9df1",
+      "sha256": "2342b946803b48b3226362d3468b2424053293992966953cb561bc4599463769",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-003",
+      "git": "22b47ff8645d78142c4cda950deb8cc0c760b3c0",
+      "sha256": "cb48cd7b81a072e32a7b5bba827e03c47879f27ce8f2c70dde7326c55be0f192",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-004",
+      "git": "22a5d3e96912728b12b1ce935bdab6223ea55251",
+      "sha256": "6d1c320cd1487459dcaaca62a0caa7a8bd34c7ffe0c3a8b7709d53d3f2937ef3",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-005",
+      "git": "ff5034b1a74c4ccb92e52855b92a3068de594f90",
+      "sha256": "303d7006b0310919271511d71e8316771bf8e14575d0427654fcd665db6a4e8c",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-006",
+      "git": "0c21138cf675004ee9d6a82861ff1d7ce1570893",
+      "sha256": "f709192a3240916ee0f0b27e431c3494253551ceeb0064a411e6d59cf45ca715",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-007",
+      "git": "66ba8277b640d07f31051b17ba502c6f7d148656",
+      "sha256": "47bd73063cc18fd7a6044b5c19251a172f10cf362ddedfc0de5a846f567ea5ff",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-008",
+      "git": "9a8c058802fda9e13d5c5c9ae9c0e0b8c9d59af7",
+      "sha256": "932b23040e496247c4261b779fb183aa52094fc6702bc9e6abc6a6487106d15a",
+      "bytes": 44748,
+      "create": true,
+      "fetch": true
+    }
+  ],
+  "CSha256": "ba424c1c9080ff94395d569b13b497bd425b8de8f0e9b55e177dc4911d218674",
+  "BSha256": "f885496fd555b9915891a328b1608de9b6c494000c85a929a03ec7976186a4ba",
+  "C1Sha256": "abeb060f3f314a11e0e7436090b8c70e8499591490a4f6b2f80e7f10c666b43f",
+  "restore": "Concatenate exact part bytes in listed order, verify archive SHA, extract and verify per-file file-manifest.json"
+}
