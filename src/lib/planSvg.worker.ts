@@ -4,6 +4,7 @@ import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE, PLAN_SVG_PHYSICAL_SI
 import { buildA3DrawingPdfBuffer, rgbaToRgb, canEmbedDraftJpPlanFont, canEmbedDraftJpTitlePlanFont } from './planPdfWorker';
 import { grayscalePlanPreview } from './planGrayPreview';
 import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
+import {prepareTitleInkProbeV1,applyTitleInkProbeV1,TITLE_PROBE_CROP} from './planPdfTitleInkProbeV1';
 import {prepareTenantVectorStreetLabel} from './tenantPlanVectorPreviewStreetV1';
 import { splitNonrectOverallDimensionsForPdf,nonrectVectorStrokeBands,nonrectVectorBandsAreClear } from './planPdfNonrectDimensions';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
@@ -101,7 +102,23 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
     const parsed=parseSvg(previewSvg);
     const tenantStreet=request.vectorDimensionsPreview?prepareTenantVectorStreetLabel(parsed,document,options.levelId??document.levels[0]?.id??''):null;
     const parsedRoot=tenantStreet?.root??parsed;
-    const rectangular=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot,canEmbedDraftJpPlanFont(),canEmbedDraftJpTitlePlanFont(),tenantStreet?.state==='tenant-corridor-entry'):null;
+    const titleFontReady=request.vectorDimensionsPreview&&canEmbedDraftJpTitlePlanFont();
+    let rectangular=request.vectorDimensionsPreview?splitOverallDimensionsForPdf(parsedRoot,canEmbedDraftJpPlanFont(),titleFontReady,tenantStreet?.state==='tenant-corridor-entry'):null;
+    // Optional additional title only; retain the original rectangular split
+    // with raster title on any mismatch, unknown paint or unavailable probe.
+    if(rectangular&&titleFontReady){
+      try{
+        const probe=prepareTitleInkProbeV1(rectangular,titleFontReady);
+        if(probe){
+          const crop=new OffscreenCanvas(TITLE_PROBE_CROP.pixelWidth,TITLE_PROBE_CROP.pixelHeight);
+          const ctx=crop.getContext('2d',{alpha:true,willReadFrequently:true});
+          if(ctx){
+            renderSvgToContext(ctx,probe.probeRoot,{width:crop.width,height:crop.height,createCanvas:(width,height)=>new OffscreenCanvas(width,height)});
+            rectangular=applyTitleInkProbeV1(probe,ctx.getImageData(0,0,crop.width,crop.height).data);
+          }
+        }
+      }catch{/* original exact rectangular raster-title fallback */}
+    }
     const nonrect=request.vectorDimensionsPreview&&!rectangular?splitNonrectOverallDimensionsForPdf(parsedRoot,document,options.levelId??document.levels[0]?.id??''):null;
     const split=rectangular??nonrect;
     if(request.vectorDimensionsPreview && !split)throw new Error('外形の直線寸法を検証できません。通常のA3 PDFをご利用ください。');
