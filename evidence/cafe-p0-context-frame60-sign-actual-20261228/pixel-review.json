@@ -1,0 +1,108 @@
+{
+  "terminal": "PRESENTATION_PLAQUE_LOCAL_PIXEL_REFERENCE_PASS_ONLY",
+  "A0A1DecodedRgbByteExact": true,
+  "boardRegion": {
+    "rect": [
+      582,
+      172,
+      875,
+      247
+    ],
+    "meanAbsRgb": 73.37424345847555,
+    "p95AbsRgb": 115.0,
+    "fractionPixelsAnyChannelDeltaGt8": 0.7944027303754266,
+    "pass": true
+  },
+  "boardDarkReference": {
+    "rect": [
+      589,
+      198,
+      600,
+      237
+    ],
+    "A0MedianLumaCode": 207.27679999999998,
+    "BMedianLumaCode": 100.5772,
+    "lumaDrop": 106.69959999999998,
+    "pass": true
+  },
+  "fixedControls": [
+    {
+      "rect": [
+        40,
+        100,
+        160,
+        200
+      ],
+      "meanAbsRgb": 0.051222222222222225,
+      "p95AbsRgb": 0.0,
+      "fractionPixelsAnyChannelDeltaGt8": 0.0,
+      "pass": true
+    },
+    {
+      "rect": [
+        1100,
+        100,
+        1220,
+        200
+      ],
+      "meanAbsRgb": 0.008916666666666666,
+      "p95AbsRgb": 0.0,
+      "fractionPixelsAnyChannelDeltaGt8": 0.0,
+      "pass": true
+    },
+    {
+      "rect": [
+        520,
+        560,
+        740,
+        660
+      ],
+      "meanAbsRgb": 0.012348484848484848,
+      "p95AbsRgb": 0.0,
+      "fractionPixelsAnyChannelDeltaGt8": 0.0,
+      "pass": true
+    }
+  ],
+  "lineVisibilityReferences": [
+    {
+      "body": "MORNING LIGHT",
+      "rect": [
+        615,
+        183,
+        835,
+        216
+      ],
+      "lineInkPixelHeight": 33,
+      "lineP90LumaCode": 202.7702,
+      "boardMedianLumaCode": 100.5772,
+      "fractionPixelsLumaAboveBg40": 0.31019283746556475,
+      "pass": true
+    },
+    {
+      "body": "ORDER • COFFEE",
+      "rect": [
+        662,
+        220,
+        780,
+        237
+      ],
+      "lineInkPixelHeight": 17,
+      "lineP90LumaCode": 196.9106,
+      "boardMedianLumaCode": 100.5772,
+      "fractionPixelsLumaAboveBg40": 0.34496510468594216,
+      "pass": true
+    }
+  ],
+  "pixelThresholds": {
+    "boardFractionChangedGt8Min": 0.55,
+    "controlMeanAbsRgbMax": 3,
+    "controlP95AbsRgbMax": 8,
+    "boardLumaDropMin": 20,
+    "inkP90AboveBoardMin": 40,
+    "inkFractionAboveBoard40Min": 0.08
+  },
+  "manualReviewRequired": "Read actual MORNING LIGHT and ORDER • COFFEE at native 1280 frame, inspect clipping, physical-looking attachment, composition and whole CG. Automated contrast is not OCR/display calibration, construction or quality certification.",
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "nativeAdmission": false
+}
