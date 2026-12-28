@@ -1,0 +1,65 @@
+{
+  "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+  "scope": "private source diagnostic, no app/browser/package/render/video admission",
+  "manifestSha": "bd70037eebd57d7a3166ac8b954c7264e0aaab6bcda6d0674ce342fb110974ca",
+  "admissionId": "historical-30-control",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "startedAt": "2026-12-28T00:24:13.710Z",
+  "preflight": {
+    "admissionId": "historical-30-control",
+    "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "sourceInventory": {
+      "files": 1208,
+      "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "backend": {
+      "node": "24.24.0",
+      "three": "0.185.1",
+      "vitest": "4.1.10",
+      "canvas": "0.1.100",
+      "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+    },
+    "nativeRoster": {
+      "projectId": "business-sample-fictional-cafe-morning-light",
+      "version": 4,
+      "fixtureCount": 30,
+      "assetCount": 12,
+      "ceilingIds": [],
+      "assetBytes": 1893300
+    },
+    "controlHashes": {
+      "historicalBrowser": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+      "sameBackendV2": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89"
+    },
+    "scope": "preflight-only; native parser/canonical and real exported evidence pending"
+  },
+  "workerExit": {
+    "code": 0,
+    "signal": null,
+    "interrupted": null
+  },
+  "workerReceiptSha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+  "verified": {
+    "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+    "admissionId": "historical-30-control",
+    "sourceSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+    "outputSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "outputBytes": 10356780,
+    "fixtureCount": 30,
+    "assetCount": 12,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "sourceAfter": {
+    "files": 1208,
+    "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "finishedAt": "2026-12-28T00:24:36.150Z"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-diagnostic-only",
+  "admissionId": "p0-service-31-active",
+  "sourceRoot": "/tmp/offline-cg-source-package-c292bbae",
+  "sourceInventory": {
+    "files": 1208,
+    "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "toolPins": {
+    "runnerSha256": "f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79",
+    "admissionsSha256": "1283f451a4d9230520820bb857866733905ac9f4914bb107c4a3d36826828e7c",
+    "offlineVitestConfigSha256": "077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa",
+    "baseViteConfigSha256": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+  },
+  "backend": {
+    "node": "24.24.0",
+    "three": "0.185.1",
+    "vitest": "4.1.10",
+    "canvas": "0.1.100",
+    "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+  },
+  "native": {
+    "path": "/tmp/cafe-P0-service-redesign-source.floorplan.json",
+    "sha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "version": 4
+  },
+  "policy": {
+    "levelId": "level_ground",
+    "ceilingPolicy": "include-registered",
+    "ceilingSurfacePolicy": "none"
+  },
+  "controls": {
+    "historicalBrowser": {
+      "path": "/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B/direct-include-registered.glb",
+      "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87"
+    },
+    "serialHistoricalReceipt": {
+      "path": "/tmp/offline-skia-cafe-historical-v3-serial/receipt.json",
+      "sha256": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6"
+    }
+  },
+  "budget": {
+    "timeoutMs": 120000,
+    "killGraceMs": 5000,
+    "maxNativeBytes": 2097152,
+    "maxControlBytes": 33554432,
+    "maxAssetBytes": 1048576,
+    "maxAssetTotalBytes": 8388608,
+    "maxImageCount": 512,
+    "maxImageSide": 2048,
+    "maxEncodedRgbaBytes": 134217728,
+    "maxGlbBytes": 33554432,
+    "maxReceiptBytes": 16777216
+  },
+  "outputDir": "/tmp/offline-cg-result-pack-c292bbae-p0"
+}
