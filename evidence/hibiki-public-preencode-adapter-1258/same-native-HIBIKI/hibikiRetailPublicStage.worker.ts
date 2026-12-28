@@ -1,0 +1,565 @@
+/**
+ * Private diagnostic test runner only. Never add to application runtime.
+ * Real Node/Skia Canvas2D, official source scene/import/staging/export.
+ * Run in isolated exact-source copy, no browser/WebGL and no production admission.
+ */
+import {test,expect} from 'vitest';
+import {readPinned,inventory,verifySource,verifyBackend,checkNativeRoster} from './contract.mjs';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {existsSync,mkdirSync,readFileSync,writeFileSync,appendFileSync,lstatSync,realpathSync} from 'node:fs';
+import {join,isAbsolute,dirname} from 'node:path';
+import * as THREE from 'three';
+import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js';
+import {parseDocument} from '../../src/lib/storage';
+import {walkthroughSourceCanonicalV1} from '../../src/lib/walkthroughPlanV1';
+import {getBuiltinAssetBlob} from '../../src/lib/builtinAssets';
+import {authenticateVerifiedNativeAsset} from '../../src/lib/verifiedImportRegistry';
+import {createDetailedExportScene,createGlbExportStaging,createLevelPresentationState,exportGlbFromStaging,parseImportedGltfBuffer,fixtureImportRequestsForLod} from '../../src/components/ThreePreview';
+
+const req=createRequire(import.meta.url);
+let C:any; // Do not load the external native Canvas backend until the private supervisor handshake is verified.
+const sha=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex');
+const env=(k:string)=>{const v=process.env[k];if(!v)throw Error('missing '+k);return v;};
+const check=(ok:unknown,m:string)=>{if(!ok)throw Error(m);};
+const NATIVE_BINARY_SHA='059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0';
+let tracePath:string|null=null,traceSeq=0,canvasSeq=0;
+const trackedContexts=new WeakSet<object>(),ownedCanvases=new WeakSet<object>();
+let encodeTail:Promise<unknown>=Promise.resolve(),encoderActive=0,encoderMaxActive=0,encoderEnqueued=0,encoderResolved=0,encoderRejected=0,encodedRgbaBudget=0;
+const MAX_ENCODE_COUNT=512, MAX_IMAGE_SIDE=2048, MAX_ENCODE_RGBA=128*1024*1024,MAX_GLB_BYTES=32*1024*1024;
+function queueReceipt(){return {maxActive:encoderMaxActive,active:encoderActive,enqueued:encoderEnqueued,resolved:encoderResolved,rejected:encoderRejected};}
+function enqueueRealEncode(target:any,original:Function,args:any[],id:number){
+ const width=target.width,height=target.height;
+ check(Number.isSafeInteger(width)&&Number.isSafeInteger(height)&&width>0&&height>0&&width<=MAX_IMAGE_SIDE&&height<=MAX_IMAGE_SIDE,'encode canvas dimension budget');
+ check(encoderEnqueued<MAX_ENCODE_COUNT&&encodedRgbaBudget+width*height*4<=MAX_ENCODE_RGBA,'native encoder count/RGBA budget');
+ encodedRgbaBudget+=width*height*4;
+ const request=++encoderEnqueued;
+ trace('native:convertToBlob:queued',{canvas:id,request,...queueReceipt()});
+ const job=encodeTail.then(async()=>{
+  encoderActive++;encoderMaxActive=Math.max(encoderMaxActive,encoderActive);
+  check(encoderActive===1,'native encoder concurrency');
+  trace('native:convertToBlob:before',{canvas:id,request,...queueReceipt()});
+  try{
+   const b=await Reflect.apply(original,target,args) as Blob;
+   check(b instanceof Blob&&b.size>0,'native encoder Blob');
+   encoderResolved++;trace('native:convertToBlob:resolved',{canvas:id,request,bytes:b.size,mime:b.type});
+   return b;
+  }catch(error){encoderRejected++;trace('native:convertToBlob:rejected',{canvas:id,request,error:String(error)});throw error;}
+  finally{encoderActive--;trace('native:convertToBlob:finished',{canvas:id,request,...queueReceipt()});}
+ });
+ encodeTail=job.then(()=>undefined,()=>undefined);
+ return job;
+}
+function trace(stage:string,details:Record<string,unknown>={}){
+ if(!tracePath)return;
+ // Diagnostic timing is not a performance test. Durable bounded markers before/after native operations.
+ if(traceSeq>=20000)return;
+ appendFileSync(tracePath,JSON.stringify({seq:++traceSeq,stage,timeMs:performance.now(),memory:process.memoryUsage(),...details})+'\n');
+}
+function observeNative(target:any,name:string,id:number){
+ const original=target[name];if(typeof original!=='function')throw Error('native canvas API '+name);
+ Object.defineProperty(target,name,{configurable:true,value:function(this:any,...args:any[]){
+  if(name==='convertToBlob')return enqueueRealEncode(this,original,args,id);
+  const shapes=args.map(a=>typeof a==='object'&&a!==null?{type:a.constructor?.name,width:a.width,height:a.height,dataBytes:a.data instanceof Uint8ClampedArray?a.data.byteLength:undefined}:typeof a==='number'||typeof a==='string'||typeof a==='boolean'?a:typeof a);
+  trace('native:'+name+':before',{canvas:id,args:shapes});
+  const result=Reflect.apply(original,this,args);
+  trace('native:'+name+':returned',{canvas:id,resultType:result?.constructor?.name});
+  return result;
+ }});
+}
+function actualCanvas(w=1,h=1){
+  check(Number.isSafeInteger(w)&&Number.isSafeInteger(h)&&w>0&&h>0&&w*h<=16777216,'canvas limits');
+  const id=++canvasSeq;trace('canvas:create:before',{canvas:id,width:w,height:h});
+  const canvas=C.createCanvas(w,h);ownedCanvases.add(canvas);trace('canvas:create:after',{canvas:id,width:w,height:h});
+  // Native method .data() is not an HTMLCanvas API. Three r185 otherwise
+  // branches to DataTexture and serializes undefined channels as transparent 0.
+  Object.defineProperty(canvas,'data',{value:undefined,configurable:false});
+  const getContext=canvas.getContext;
+  Object.defineProperty(canvas,'getContext',{configurable:true,value:function(this:any,...args:any[]){
+   check(Number.isSafeInteger(this.width)&&Number.isSafeInteger(this.height)&&this.width>0&&this.height>0&&this.width<=MAX_IMAGE_SIDE&&this.height<=MAX_IMAGE_SIDE,'actual canvas dimension budget');
+   trace('native:getContext:before',{canvas:id,width:this.width,height:this.height,kind:args[0]});
+   const ctx=Reflect.apply(getContext,this,args);trace('native:getContext:after',{canvas:id,context:ctx?.constructor?.name});
+   if(ctx&&!trackedContexts.has(ctx)){trackedContexts.add(ctx);
+    for(const n of ['createImageData','putImageData','getImageData','drawImage','fillRect','translate','scale'])observeNative(ctx,n,id);
+   }return ctx;
+  }});
+  observeNative(canvas,'convertToBlob',id);
+  return canvas;
+}
+class BlobFileReader {
+  result:ArrayBuffer|null=null;
+  onloadend:(()=>void)|null=null;
+  readAsArrayBuffer(blob:Blob){check(blob instanceof Blob,'FileReader expects Blob');trace('FileReader:before',{bytes:blob.size});void blob.arrayBuffer().then(b=>{trace('FileReader:resolved',{bytes:b.byteLength});this.result=b;this.onloadend?.();trace('FileReader:loadend-returned',{bytes:b.byteLength});});}
+}
+function install(){
+  const old=new Map<string,PropertyDescriptor|undefined>();
+  const values:Record<string,unknown>={document:{createElement(tag:string){if(tag!=='canvas')throw Error('unsupported DOM '+tag);return actualCanvas();}},
+  HTMLCanvasElement:C.CanvasElement,OffscreenCanvas:C.CanvasElement,ImageData:C.ImageData,FileReader:BlobFileReader};
+  for(const [name,value] of Object.entries(values)){old.set(name,Object.getOwnPropertyDescriptor(globalThis,name));Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});}
+  return ()=>{for(const [name,desc] of old){if(desc)Object.defineProperty(globalThis,name,desc);else delete (globalThis as any)[name];}};
+}
+function structural(raw:Buffer){
+  check(raw.length>=28&&raw.readUInt32LE(0)===0x46546c67&&raw.readUInt32LE(4)===2&&raw.readUInt32LE(8)===raw.length,'GLB header');
+  const len=raw.readUInt32LE(12);check(len%4===0&&raw.readUInt32LE(16)===0x4e4f534a&&20+len+8<=raw.length,'JSON chunk');
+  const j=JSON.parse(raw.subarray(20,20+len).toString('utf8')),binStart=28+len;
+  const binLen=raw.readUInt32LE(20+len);check(raw.readUInt32LE(24+len)===0x004e4942&&binStart+binLen===raw.length,'BIN chunk');
+  const bin=raw.subarray(binStart);
+  const view=(i:number)=>{const v=j.bufferViews[i];check(v&&v.buffer===0&&Number.isInteger(v.byteOffset??0)&&Number.isInteger(v.byteLength)&&v.byteLength>0&&(v.byteOffset??0)>=0&&(v.byteOffset??0)+v.byteLength<=bin.length,'bufferView bounds');return bin.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength);};
+  return {j,view};
+}
+async function imageAudit(raw:Buffer){
+  const {j,view}=structural(raw);
+  const images=[];
+  for(const [i,im] of (j.images??[]).entries()){
+    check(im.mimeType==='image/png'&&Number.isInteger(im.bufferView)&&im.uri===undefined,'embedded PNG only');
+    const b=view(im.bufferView);check(b.subarray(0,8).toString('hex')==='89504e470d0a1a0a','PNG exact signature');
+    const decoded=await C.loadImage(b);check(decoded.width>0&&decoded.height>0&&decoded.width*decoded.height<=16777216,'decoded size');
+    const c=actualCanvas(decoded.width,decoded.height),ctx=c.getContext('2d');ctx.drawImage(decoded,0,0);
+    const p=ctx.getImageData(0,0,decoded.width,decoded.height).data;
+    let visible=0;for(let k=3;k<p.length;k+=4)if(p[k]!==0)visible++;
+    check(visible>0,'blank image '+i);
+    images.push({i,byteSha:sha(b),decodedRgbaSha:sha(p),width:decoded.width,height:decoded.height,visiblePixels:visible,firstPixel:Array.from(p.slice(0,4))});
+  }return {j,view,images};
+}
+async function backendWitness(){
+ const make=(color:string)=>{const c=actualCanvas(16,16),x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,16,16);return new THREE.CanvasTexture(c);};
+ const g=new THREE.BoxGeometry(1,1,1),m=new THREE.MeshStandardMaterial({map:make('#aa3333'),roughnessMap:make('#cccccc'),metalnessMap:make('#555555'),normalMap:make('#8080ff')});
+ try{
+  const scene=new THREE.Group();scene.add(new THREE.Mesh(g,m));
+  const raw=Buffer.from(await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:true,truncateDrawRange:true}) as ArrayBuffer);
+  const {j,images}=await imageAudit(raw);const material=j.materials[0],pick=(t:any)=>images[j.textures[t.index].source];
+  const base=pick(material.pbrMetallicRoughness.baseColorTexture),mr=pick(material.pbrMetallicRoughness.metallicRoughnessTexture),normal=pick(material.normalTexture);
+  // Exact r185 source: composite initialized #00ffff; normal Y flipped 255-G for no tangent.
+  expect(base.firstPixel).toEqual([170,51,51,255]);expect(mr.firstPixel).toEqual([0,204,85,255]);expect(normal.firstPixel).toEqual([128,127,255,255]);expect(new Set(images.map(i=>i.decodedRgbaSha)).size).toBe(3);
+  expect(queueReceipt().enqueued).toBe(3);expect(queueReceipt().resolved).toBe(3);expect(queueReceipt().maxActive).toBe(1);expect(queueReceipt().rejected).toBe(0);
+  expect(base.decodedRgbaSha).toBe('b210b4f0264e4bce205a43b5cf6b814d5c91ab3f31fe42c6cb28265e8ba42300');expect(mr.decodedRgbaSha).toBe('7f92999f328659eb1301c9659d50056cee4e8ec099236c0b81840db178d16c81');expect(normal.decodedRgbaSha).toBe('b7a8af2963a41ba863fa9251381f3114edb28e02f1a23ce01232ca59e5ba0604');
+  return {scope:'synthetic real texture witness only',sha:sha(raw),images,queue:queueReceipt()};
+ }finally{g.dispose();for(const map of [m.map,m.roughnessMap,m.metalnessMap,m.normalMap])map?.dispose();m.dispose();}
+}
+function fixtureRows(root:THREE.Group,doc:any,assets:Map<string,any>){
+ const imported=root.children.filter(n=>n.name.startsWith('Imported_')&&n.visible);
+ check(imported.length===doc.fixtures.length,'fixture native root count');
+ const seen=new Set<string>();
+ return imported.map(n=>{
+  const u=n.userData,id=u.selectableId,f=doc.fixtures.find((v:any)=>v.id===id),type=doc.fixtureTypes.find((v:any)=>v.id===f?.fixtureTypeId),a=assets.get(type?.assetModelId);
+  check(f&&a&&!seen.has(id)&&u.importedAssetVerifiedSha256===a.sha&&u.importedAssetId===a.id&&u.importedAssetVerifiedLod==='near'&&u.importedAssetUniformScaleMicrounits===1000000&&u.levelId===f.levelId,'fixture exact import evidence '+id);seen.add(id);
+  const bb=new THREE.Box3().setFromObject(n),dims=bb.getSize(new THREE.Vector3()).toArray();
+  check(dims.every(v=>Number.isFinite(v)&&v>0),'fixture visible bounds '+id);
+  return {id,asset:a.id,sha:a.sha,levelId:f.levelId,sourceMm:u.importedAssetSourceSizeMm,targetMm:u.importedAssetTargetEnvelopeMm,fittedMm:u.importedAssetFittedSizeMm,sourceBoundsMm:u.importedAssetSourceBoundsMm,worldAabbM:{min:bb.min.toArray(),max:bb.max.toArray()},worldAabbSizeM:dims,position:n.position.toArray(),rotationY:n.rotation.y,authored:{x:f.x,y:f.y,width:f.width,depth:f.depth,height:f.height,rotation:f.rotation},triangleCount:u.importedAssetRenderedTriangleCount};
+ }).sort((a,b)=>a.id.localeCompare(b.id));
+}
+async function summary(raw:Buffer){
+ const {j,view,images}=await imageAudit(raw);
+ const primitiveData=j.meshes?.flatMap((m:any)=>m.primitives)??[];
+ const accessors=(j.accessors??[]).map((a:any)=>({type:a.type,componentType:a.componentType,count:a.count,min:a.min,max:a.max,byteOffset:a.byteOffset??0,viewSha:a.bufferView!==undefined?sha(view(a.bufferView)):null,sparse:a.sparse??null}));
+ const nodes=(j.nodes??[]).map((n:any)=>({name:n.name,children:n.children,translation:n.translation,rotation:n.rotation,scale:n.scale,matrix:n.matrix,mesh:n.mesh,extras:n.extras}));
+ const materialRows=(j.materials??[]).map((m:any)=>({sha:sha(JSON.stringify(m)),material:m}));
+ return {fileSha:sha(raw),size:raw.length,nodes:nodes.length,meshes:j.meshes?.length??0,primitives:primitiveData.length,accessors:accessors.length,materialCount:materialRows.length,imageCount:images.length,accessorFingerprint:sha(JSON.stringify(accessors)),nodeFingerprint:sha(JSON.stringify(nodes)),materialFingerprint:sha(JSON.stringify(materialRows)),images,materials:materialRows,nodeRows:nodes,asset:j.asset,rawMetadata:nodes.find((n:any)=>n.name==='Floorplan_DetailedExportModel')?.extras??null};
+}
+
+// HIBIKI independent first raw discovery; no change to existing admissions.
+import {stageOpaqueExportImages,type ExportOpaqueCanvasBackend} from '../../src/lib/exportOpaqueImageStagingAdapter';
+const HIBIKI={
+  "projectId": "fictional-mini-super-hibiki-20261227",
+  "version": 4,
+  "registeredCeilingIds": [],
+  "assets": [
+    {
+      "id": "builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+      "sha": "f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc",
+      "size": 216688,
+      "triangles": 3976,
+      "file": "src/assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb"
+    },
+    {
+      "id": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "sha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "size": 338364,
+      "triangles": 5232,
+      "file": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f",
+      "sha": "2cfcdfe81d7f8b571b326c638d2cc7a5905cb5f8b4fa4ce82b4b3e7a3f0def32",
+      "size": 71868,
+      "triangles": 1368,
+      "file": "src/assets/builtin/jcm-jcmc310-closed-v0.1.2-near.glb"
+    },
+    {
+      "id": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+      "sha": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+      "size": 118700,
+      "triangles": 1824,
+      "file": "src/assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "sha": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "size": 70140,
+      "triangles": 1428,
+      "file": "src/assets/builtin/tanico-tre-wt150nb-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "sha": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "size": 173480,
+      "triangles": 3376,
+      "file": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb"
+    },
+    {
+      "id": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "sha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "size": 61876,
+      "triangles": 1108,
+      "file": "src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+      "sha": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+      "size": 81440,
+      "triangles": 1628,
+      "file": "src/assets/builtin/storeexpress-61-651-3-4-black-net-double-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "sha": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "size": 63396,
+      "triangles": 1132,
+      "file": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb"
+    },
+    {
+      "id": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+      "sha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+      "size": 41032,
+      "triangles": 712,
+      "file": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "sha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "size": 66852,
+      "triangles": 1242,
+      "file": "src/assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb"
+    },
+    {
+      "id": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "sha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "size": 155608,
+      "triangles": 2854,
+      "file": "src/assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-near.glb"
+    },
+    {
+      "id": "builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+      "sha": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+      "size": 43716,
+      "triangles": 956,
+      "file": "src/assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb"
+    },
+    {
+      "id": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+      "sha": "0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e",
+      "size": 147636,
+      "triangles": 2496,
+      "file": "src/assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-near.glb"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+      "assetId": "builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+      "assetSha": "f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc",
+      "levelId": "level_ground",
+      "rawTriangles": 3976
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "assetSha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "levelId": "level_ground",
+      "rawTriangles": 5232
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "assetSha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "levelId": "level_ground",
+      "rawTriangles": 5232
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+      "assetId": "builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f",
+      "assetSha": "2cfcdfe81d7f8b571b326c638d2cc7a5905cb5f8b4fa4ce82b4b3e7a3f0def32",
+      "levelId": "level_ground",
+      "rawTriangles": 1368
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+      "assetId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+      "assetSha": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+      "levelId": "level_ground",
+      "rawTriangles": 1824
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+      "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "assetSha": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "levelId": "level_ground",
+      "rawTriangles": 1428
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-sink",
+      "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "assetSha": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "levelId": "level_ground",
+      "rawTriangles": 3376
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cage-b",
+      "assetId": "builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+      "assetSha": "f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc",
+      "levelId": "level_ground",
+      "rawTriangles": 3976
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-low-1",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "rawTriangles": 1108
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-low-2",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "rawTriangles": 1108
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-low-3",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "rawTriangles": 1108
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-low-4",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "rawTriangles": 1108
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-high-1",
+      "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+      "assetSha": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+      "levelId": "level_ground",
+      "rawTriangles": 1628
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-high-2",
+      "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+      "assetSha": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+      "levelId": "level_ground",
+      "rawTriangles": 1628
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-high-3",
+      "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+      "assetSha": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+      "levelId": "level_ground",
+      "rawTriangles": 1628
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-high-4",
+      "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+      "assetSha": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+      "levelId": "level_ground",
+      "rawTriangles": 1628
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "assetSha": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "levelId": "level_ground",
+      "rawTriangles": 1132
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "assetSha": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "levelId": "level_ground",
+      "rawTriangles": 1132
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-wood-3",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "assetSha": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "levelId": "level_ground",
+      "rawTriangles": 1132
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+      "assetId": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+      "assetSha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+      "levelId": "level_ground",
+      "rawTriangles": 712
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "rawTriangles": 1242
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "rawTriangles": 1242
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-island-1",
+      "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "assetSha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "levelId": "level_ground",
+      "rawTriangles": 2854
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-island-2",
+      "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "assetSha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "levelId": "level_ground",
+      "rawTriangles": 2854
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+      "assetId": "builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+      "assetSha": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+      "levelId": "level_ground",
+      "rawTriangles": 956
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+      "assetId": "builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+      "assetSha": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+      "levelId": "level_ground",
+      "rawTriangles": 956
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+      "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+      "assetSha": "0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e",
+      "levelId": "level_ground",
+      "rawTriangles": 2496
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+      "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+      "assetSha": "0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e",
+      "levelId": "level_ground",
+      "rawTriangles": 2496
+    }
+  ],
+  "openingIds": [
+    "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+    "opening-fictional-mini-super-hibiki-20261227-entry",
+    "opening-fictional-mini-super-hibiki-20261227-exit",
+    "opening-fictional-mini-super-hibiki-20261227-receiving",
+    "opening-fictional-mini-super-hibiki-20261227-refill",
+    "opening-fictional-mini-super-hibiki-20261227-show-center",
+    "opening-fictional-mini-super-hibiki-20261227-show-left"
+  ],
+  "rawTriangles": 56560
+};
+const ROOT='/tmp/offline-cg-source-package-hibiki-public-adapter-1258';
+const NATIVE_SHA='1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd';
+const SOURCE_SHA='2cb0c3f224ec3fea4d09ed267fbf2b91c47201e0379f663dfdb80b4b60e74681';
+const exact=(a:any,b:any)=>JSON.stringify(a)===JSON.stringify(b);
+const close=(a:number,b:number,t=0.0001)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
+test('HIBIKI MARKET identical source preencode normalization diagnostic only',async()=>{
+ const mp=env('FP_HIBIKI_MANIFEST'),mh=env('FP_HIBIKI_MANIFEST_SHA'),out=env('FP_HIBIKI_OUT');
+ check(process.cwd()===ROOT&&realpathSync(ROOT)===ROOT,'private exact root');
+ const rawM=readPinned(mp,mh,65536),m=JSON.parse(rawM.toString('utf8'));
+ check(rawM.equals(Buffer.from(JSON.stringify(m,null,2)+'\n'))&&m.schemaVersion===1&&m.scope==='hibiki-original-public-staging-opaque-adapter-only'&&m.sourceRoot===ROOT&&m.sourceSha===SOURCE_SHA&&m.nativeSha===NATIVE_SHA,'manifest identity');
+ check(m.outputDir===out&&dirname(out)==='/tmp'&&out==='/tmp/hibiki-retail-1258-public-stage-B-raw'&&!existsSync(out),'fresh exact output');
+ const receipt:any={terminal:'HOLD',scope:'HIBIKI same-native current source1258 explicit public staging adapter only; no browser/renderer/video/package admission',rendererAdmission:false,videoAdmission:false,packageAdmission:false};
+ mkdirSync(out);const rec=()=>writeFileSync(join(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');rec();
+ let restore:undefined|(()=>void),scene:Awaited<ReturnType<typeof createDetailedExportScene>>|undefined,staged:ReturnType<typeof createGlbExportStaging>|undefined;
+ try{
+  receipt.sourceInventory=inventory(ROOT);check(receipt.sourceInventory.files===1258&&receipt.sourceInventory.sha256===SOURCE_SHA,'source inventory exact');
+  receipt.backend=verifyBackend(ROOT);readPinned(join(ROOT,'scripts/offline-cg/hibikiRetailPublicStage.worker.ts'),m.workerSha,65536);readPinned(join(ROOT,'scripts/offline-cg/vitest.hibiki-retail-public-stage.config.ts'),m.configSha,65536);
+  check(sha(readFileSync(req.resolve('three/examples/jsm/exporters/GLTFExporter.js')))==='318c588c527d03528a60610a4fc420018375a5c1bcf520e48f3666c5bc28d90d','exact r185 writer source');
+  readPinned(join(ROOT,'src/lib/exportOpaqueImageStagingAdapter.ts'),m.adapterSha,65536);readPinned(join(ROOT,'src/lib/exportOpaqueImagePlanning.ts'),m.plannerSha,65536);
+  const prior=JSON.parse(readPinned('/tmp/hibiki-retail-1255-A-raw/receipt.json','b0fffee21e5c09810b603d8e0b0fda1ed5e5f3616bcad44ac4ca1bee40300deb',65536).toString('utf8'));
+  check(prior.terminal==='HOLD'&&prior.error==='Error: native encoder count/RGBA budget'&&prior.nativeSha===NATIVE_SHA&&prior.canonicalSha==='ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217','exact A HOLD original');
+  const witness=JSON.parse(readPinned(m.syntheticProof,m.syntheticProofSha,65536).toString('utf8'));
+  check(witness.terminal==='PUBLIC_STAGING_ADAPTER_SYNTHETIC_LOGICAL_EXACT_ONLY'&&witness.logicalExact===true&&witness.legacyA0A1RawExact===true&&witness.sourceUntouchedBeforeExport===true&&witness.normalChanges===false&&witness.sourceInventory.sha256===SOURCE_SHA&&witness.arms[1].images<witness.arms[0].images&&witness.arms[1].queue.enqueued<witness.arms[0].queue.enqueued&&witness.arms[1].queue.rejected===0&&witness.rendererAdmission===false,'actual synthetic independent gate');
+  receipt.oldHoldReceiptSha='b0fffee21e5c09810b603d8e0b0fda1ed5e5f3616bcad44ac4ca1bee40300deb';receipt.syntheticProofSha=m.syntheticProofSha;
+  const raw=readPinned(m.native,NATIVE_SHA,2*1024*1024);receipt.nativeSha=sha(raw);receipt.rawRoster=checkNativeRoster(raw,HIBIKI);
+  const doc=parseDocument(raw.toString('utf8'));check(doc&&doc.version===4,'actual native parse');if(!doc)throw Error('native parse');
+  check(exact(parseDocument(JSON.stringify(doc)),doc),'parse twice exact');
+  check(doc.project.id===HIBIKI.projectId&&doc.project.frontage===12.8&&doc.project.depth===16.4&&doc.project.ceilingHeight===3.3&&doc.fixtures.length===28&&doc.assets.length===14&&doc.walls.length===5&&doc.openings.length===7&&doc.zones.length===9&&doc.ceilings.length===0&&doc.levels.length===1&&!doc.project.planningReference&&!doc.project.tenantContext,'exact original imported roster');
+  const canonical=walkthroughSourceCanonicalV1(doc);check(canonical!==null,'canonical source');
+  receipt.canonicalSha=sha(canonical!);writeFileSync(join(out,'canonical-source.json'),canonical!,{flag:'wx'});writeFileSync(join(out,'parsed-source.json'),JSON.stringify(doc),{flag:'wx'});
+  const before=JSON.stringify(doc),requests=fixtureImportRequestsForLod('detailed',doc.fixtures,doc.fixtureTypes,doc.assets);check(requests.length===28&&requests.every(r=>r.asset?.storageKey.startsWith('builtin:')),'all28 native requests');
+  C=req('@napi-rs/canvas');restore=install();receipt.syntheticTextureWitness=await backendWitness();await encodeTail;check(encoderActive===0&&encoderRejected===0,'synthetic queue drain');encoderMaxActive=encoderEnqueued=encoderResolved=encoderRejected=encodedRgbaBudget=0;encodeTail=Promise.resolve();rec();
+  const assets=new Map<string,any>();
+  for(const request of requests){const a=request.asset!;if(assets.has(a.id))continue;const e=HIBIKI.assets.find(x=>x.id===a.id);check(e,'exact independent raw asset');if(!e)throw Error('unknown asset');const b=await getBuiltinAssetBlob(a.storageKey);check(b&&b.size===e.size&&b.size===a.byteLength,'builtin size');const bytes=await b!.arrayBuffer(),v=await authenticateVerifiedNativeAsset(bytes);check(v&&v.sha256===e.sha&&v.sha256===sha(new Uint8Array(bytes))&&v.lod==='near'&&a.storageKey.endsWith(v.sha256.slice(0,12)),'builtin certified near exact');const j=structural(Buffer.from(bytes)).j;check((j.images??[]).length===0&&(j.textures??[]).length===0,'source asset texture-free prior audit');assets.set(a.id,{id:a.id,sha:e.sha,bytes,size:e.size});}
+  check(assets.size===14,'all14 source assets');receipt.assetRoster=[...assets.values()].map(({bytes,...a})=>a);rec();
+  tracePath=join(out,'trace.jsonl');receipt.stage='before-detailed-scene';rec();trace('hibiki:scene:before');
+  scene=await createDetailedExportScene({project:doc.project,levels:doc.levels,verticalConnections:doc.verticalConnections,activeLevelId:'level_ground',zones:doc.zones,fixtures:doc.fixtures,fixtureTypes:doc.fixtureTypes,obstacles:doc.obstacles,walls:doc.walls,openings:doc.openings,ceilings:doc.ceilings,materials:doc.materials,assets:doc.assets,viewSettings:doc.viewSettings,cgOptions:{ceilingPolicy:'include-registered'},maxAnisotropy:1,loadGltfScene:async a=>{const entry=assets.get(a.id);check(entry,'unadmitted asset');return parseImportedGltfBuffer(entry.bytes.slice(0));}});
+  check(scene.importedCount===28&&!scene.failedImports&&!scene.cancelled&&scene.cgEvidence,'all28 detailed source imported');
+  const rows=fixtureRows(scene.root,doc,assets);receipt.fixtureRows=rows;
+  check(rows.reduce((n,r)=>n+r.triangleCount,0)===HIBIKI.rawTriangles,'actual source triangles 56560');
+  for(const row of rows){const f=doc.fixtures.find(x=>x.id===row.id),e=HIBIKI.fixtures.find(x=>x.id===row.id);check(f&&e&&row.triangleCount===e.rawTriangles&&row.sha===e.assetSha,'fixture identity/triangles');if(!f)throw Error('missing fixture');const swap=f.rotation%180!==0,rw=swap?f.depth:f.width,rd=swap?f.width:f.depth,cx=f.x+f.width/2,cy=f.y+f.depth/2;const plan=[row.worldAabbM.min[0]+6.4,row.worldAabbM.min[2]+8.2,row.worldAabbM.max[0]+6.4,row.worldAabbM.max[2]+8.2];check(plan.every((v,i)=>close(v,[cx-rw/2,cy-rd/2,cx+rw/2,cy+rd/2][i]))&&close(row.worldAabbM.min[1],0)&&close(row.worldAabbM.max[1],f.height)&&close(row.rotationY,-f.rotation*Math.PI/180,1e-9),'0.1mm native fixture AABB '+row.id);}
+  receipt.cgEvidence=scene.cgEvidence;check(exact(receipt.fixtureRows,prior.fixtureRows)&&exact(receipt.assetRoster,prior.assetRoster)&&exact(receipt.cgEvidence,prior.cgEvidence)&&receipt.canonicalSha===prior.canonicalSha,'A source prior pre-staging exact');check(scene.cgEvidence!.passiveCeiling===undefined,'zero registered ceiling source');receipt.stage='before-staging';rec();
+  const staging=createGlbExportStaging(scene.root,createLevelPresentationState(),{generator:'floorplan v3.0',units:'meters',projectName:doc.project.name,storeType:doc.project.storeType,exportQuality:'detailed',importedFixtureCount:scene.importedCount,cgExport:scene.cgEvidence});
+  staged=staging;
+  const backend:ExportOpaqueCanvasBackend={
+   isVerifiedCanvas:(v:unknown):v is HTMLCanvasElement|OffscreenCanvas=>v!==null&&typeof v==='object'&&v instanceof C.CanvasElement&&ownedCanvases.has(v),
+   readRgba:(canvas)=>{const p=(canvas as any).getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;return p instanceof Uint8ClampedArray?p:null;},
+   createRgba:(w,h,bytes)=>{const c=actualCanvas(w,h),x=c.getContext('2d'),p=x.createImageData(w,h);p.data.set(bytes);x.putImageData(p,0,0);return c;},
+  };
+  const allow=(t:THREE.Texture)=> {
+    const u=t.userData;
+    if(t instanceof THREE.DataTexture)return u.deterministic===true&&Boolean(u.proceduralPbrProfile||u.architecturalAlbedoSurface||u.architecturalMicroSurface||u.architecturalRoughnessSurface||u.architecturalNormalSurface||u.architecturalFloorPresentation||u.architecturalCanonicalSource);
+    return backend.isVerifiedCanvas(t.image); // all14 verified texture-free native assets; current-scene actual owned Canvas only
+  };
+  const beforeSlots=[] as any[];const mats=new Map<THREE.Material,Set<boolean>>();
+  staging.root.traverseVisible(o=>{const m=(o as THREE.Mesh).material,g=(o as THREE.Mesh).geometry;if(!m||!g)return;for(const a of Array.isArray(m)?m:[m]){const signs=mats.get(a)??new Set<boolean>();signs.add(g.hasAttribute('tangent'));mats.set(a,signs);}});
+  const census={materials:staging.materials.size,visibleMaterialKeys:0,directSlots:0,packedMr:0,separateMr:0,oneMr:0,normalSlots:0,normalDerivedKeys:0,textureFreeMaterialCount:0,ownedCanvasSlots:0,deterministicDataSlots:0,explicitMipSlots:0,unadmittedSlots:0};
+  for(const material of staging.materials){
+    const p=material as THREE.MeshStandardMaterial,keys=mats.get(material)??new Set([false]);census.visibleMaterialKeys+=p.normalMap?keys.size:1;
+    if(p.metalnessMap&&p.roughnessMap){if(p.metalnessMap===p.roughnessMap)census.packedMr++;else census.separateMr++;}
+    else if(p.metalnessMap||p.roughnessMap)census.oneMr++;
+    if(p.normalMap){census.normalSlots++;for(const tangent of keys)if(p.normalScale.x<0||(tangent?p.normalScale.y<0:p.normalScale.y>0))census.normalDerivedKeys++;}
+    const textures=Object.entries(material).filter(([,v])=>v instanceof THREE.Texture) as [string,THREE.Texture][];
+    if(!textures.length)census.textureFreeMaterialCount++;
+    for(const [key,t]of textures){if(['map','emissiveMap','aoMap'].includes(key))census.directSlots++;if(t.mipmaps.length)census.explicitMipSlots++;if(backend.isVerifiedCanvas(t.image))census.ownedCanvasSlots++;else if(t instanceof THREE.DataTexture&&allow(t))census.deterministicDataSlots++;else census.unadmittedSlots++;
+      beforeSlots.push({material,key,t,source:t.source,version:t.source.version,normal:p.normalMap,normalScale:p.normalScale?.toArray()});
+    }
+  }
+  receipt.preAdapterCensus=census;receipt.stage='before-public-adapter';rec();
+  let adapted:ReturnType<typeof stageOpaqueExportImages>;
+  try{adapted=stageOpaqueExportImages(staging,backend,allow);}catch(e){staging.dispose();throw e;}
+  staged=adapted.staging;receipt.adapter=adapted.report;receipt.stage='public-adapter-before-encode';rec();
+  for(const row of beforeSlots){check(row.t.source===row.source&&row.t.source.version===row.version,'source texture version untouched');const p=row.material as THREE.MeshStandardMaterial;check(p.normalMap===row.normal&&exact(p.normalScale?.toArray(),row.normalScale),'normal source/scale untouched');}
+  check(adapted.report.directReplacements+adapted.report.packedMaterials>0,'public stage actual positive eligible usage');
+  const result=await exportGlbFromStaging(adapted.staging);check(result.type==='model/gltf-binary'&&result.size<=MAX_GLB_BYTES,'GLB cap unchanged');const output=Buffer.from(await result.arrayBuffer());writeFileSync(join(out,'offline-diagnostic.glb'),output,{flag:'wx'});receipt.stage='raw-written-before-audit';rec();
+  receipt.output=await summary(output);const {j}=structural(output),nodes=j.nodes??[],roots=nodes.filter((n:any)=>n.name==='Floorplan_DetailedExportModel');
+  check(roots.length===1&&roots[0].extras?.importedFixtureCount===28&&roots[0].extras?.cgExport?.ceilingPolicy==='include-registered'&&exact(roots[0].extras.cgExport.includedCeilingIds,[]),'raw root exact');
+  const rawFixtures=nodes.filter((n:any)=>n.extras?.importedAssetVerifiedSha256!==undefined);
+  check(rawFixtures.length===28&&new Set(rawFixtures.map((n:any)=>n.extras.selectableId)).size===28,'raw imported roster exact');
+  for(const n of rawFixtures){const u=n.extras,r=rows.find(r=>r.id===u.selectableId);check(r&&u.importedAssetId===r.asset&&u.importedAssetVerifiedSha256===r.sha&&u.importedAssetVerifiedLod==='near'&&u.importedAssetUniformScaleMicrounits===1000000&&u.levelId==='level_ground'&&u.importedAssetRenderedTriangleCount===r.triangleCount,'raw source identity');check(Array.isArray(n.matrix)&&n.matrix.length===16&&n.matrix.every(Number.isFinite),'raw matrix');if(!r)throw Error('missing raw fixture');const t=new THREE.Matrix4().compose(new THREE.Vector3(...r.position),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),r.rotationY),new THREE.Vector3(1,1,1));check(n.matrix.every((v:number,i:number)=>close(v,t.elements[i],1e-7)),'raw transform');}
+  const openings=nodes.filter((n:any)=>n.extras?.selectableType==='opening'&&n.mesh===undefined).map((n:any)=>n.extras.selectableId).sort();
+  check(exact(openings,HIBIKI.openingIds),'all seven authored opening groups once');
+  const proxies=nodes.filter((n:any)=>n.name?.startsWith('Fixture_')&&!n.name.startsWith('Fixture_ContactShadow')&&n.extras?.selectableType==='fixture'&&!n.extras?.importedAssetVerifiedSha256);check(proxies.length===0,'no fixture proxy');
+  check(nodes.filter((n:any)=>n.extras?.selectableType==='ceiling').length===0,'no invented authored ceiling');
+  receipt.rawRoles={fixtureRoots:rawFixtures.length,openingGroups:openings,proxyCount:proxies.length,ceilingCount:0};await encodeTail;receipt.serializedEncoder={...queueReceipt(),encodedRgbaBudget};rec();
+  check(receipt.output.imageCount>0&&receipt.serializedEncoder.maxActive===1&&receipt.serializedEncoder.active===0&&receipt.serializedEncoder.rejected===0&&receipt.serializedEncoder.enqueued===receipt.serializedEncoder.resolved,'real nonempty images serialized');
+  check(JSON.stringify(doc)===before&&sha(readFileSync(m.native))===NATIVE_SHA&&inventory(ROOT).sha256===SOURCE_SHA,'source unchanged');
+  check(receipt.adapter.stats.highWaterBytes<=8*1024*1024&&receipt.adapter.stats.entries<=128&&receipt.adapter.rawReadBytes<=128*1024*1024,'bounded staged public source sharing used');
+  receipt.terminal='HIBIKI_RETAIL_PUBLIC_STAGE_RAW_DIAGNOSTIC_ONLY';receipt.stage='raw-discovery-complete';rec();
+ }catch(e){receipt.error=String(e);rec();throw e;}finally{staged?.dispose();scene?.dispose();restore?.();tracePath=null;}
+},120000);

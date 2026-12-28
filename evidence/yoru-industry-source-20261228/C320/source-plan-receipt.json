@@ -1,0 +1,243 @@
+{
+  "terminal": "PASS_B1_C320_NATIVE_BYTES_AND_NOMINAL_ROUTE_ONLY",
+  "baseSHA256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+  "candidateSHA256": "6513c22bd4ff3eac6bb87d93bc5a3c7fd03a77245c00ee6f857d2e8bd21c5cdb",
+  "candidateBytes": 38954,
+  "sourceFixtureCount": 24,
+  "sourceAssetCount": 12,
+  "deltaFiveStools": [
+    {
+      "id": "fixture-fictional-ramen-yoru-stool0",
+      "deltaPlanMm": [
+        0,
+        320
+      ],
+      "fromMm": [
+        450.0,
+        5500.0
+      ],
+      "toMm": [
+        450.0,
+        5820.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-ramen-yoru-stool1",
+      "deltaPlanMm": [
+        0,
+        320
+      ],
+      "fromMm": [
+        1090.0,
+        5500.0
+      ],
+      "toMm": [
+        1090.0,
+        5820.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-ramen-yoru-stool2",
+      "deltaPlanMm": [
+        0,
+        320
+      ],
+      "fromMm": [
+        1730.0,
+        5500.0
+      ],
+      "toMm": [
+        1730.0,
+        5820.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-ramen-yoru-stool3",
+      "deltaPlanMm": [
+        0,
+        320
+      ],
+      "fromMm": [
+        2370.0,
+        5500.0
+      ],
+      "toMm": [
+        2370.0,
+        5820.0
+      ]
+    },
+    {
+      "id": "fixture-fictional-ramen-yoru-stool4",
+      "deltaPlanMm": [
+        0,
+        320
+      ],
+      "fromMm": [
+        3010.0,
+        5500.0
+      ],
+      "toMm": [
+        3010.0,
+        5820.0
+      ]
+    }
+  ],
+  "plan": {
+    "counterExternalPlanMm": [
+      300,
+      5120,
+      3600,
+      5720
+    ],
+    "counterOriginalReservationStillNativeMm": [
+      300,
+      4800,
+      3300,
+      600
+    ],
+    "counterExternalTranslationMm": [
+      0,
+      320
+    ],
+    "counterPlaced": false,
+    "staffGoalMm": 1250,
+    "customerGoalMm": 1400,
+    "nominalB1WallSouthmostMm": 3845,
+    "oldAActualJambSouthmostMm": 3860.75,
+    "minimumTranslationNominalMm": 295.0,
+    "minimumTranslationOldJambMm": 310.8,
+    "candidateTranslationMm": 320.0,
+    "nominalRearGapMm": 1275.0,
+    "oldJambRearGapMm": 1259.25,
+    "stoolIdleGapMm": 100.0,
+    "stoolEndYmm": 6240.0,
+    "serviceZoneEndYmm": 5900.0,
+    "serviceZoneOverrunMm": 340.0,
+    "queueStartYmm": 8200.0,
+    "stoolToQueueZoneMm": 1960.0,
+    "stoolGenericFrontClearanceMm": 900,
+    "counterToFixtureMinMm": {
+      "fixture-fictional-ramen-yoru-range": 4270.0,
+      "fixture-fictional-ramen-yoru-prep": 4270.0,
+      "fixture-fictional-ramen-yoru-sink": 4385.5,
+      "fixture-fictional-ramen-yoru-wash": 5029.6,
+      "fixture-fictional-ramen-yoru-ice": 5456.8,
+      "fixture-fictional-ramen-yoru-fridge": 1487.0,
+      "fixture-fictional-ramen-yoru-noodle-fixed-trial": 1470.0,
+      "fixture-fictional-ramen-yoru-fryer": 1570.0,
+      "fixture-fictional-ramen-yoru-stool0": 100.0,
+      "fixture-fictional-ramen-yoru-stool1": 100.0,
+      "fixture-fictional-ramen-yoru-stool2": 100.0,
+      "fixture-fictional-ramen-yoru-stool3": 100.0,
+      "fixture-fictional-ramen-yoru-stool4": 100.0,
+      "fixture-fictional-ramen-yoru-seat0-t": 2501.3,
+      "fixture-fictional-ramen-yoru-seat0-c0n": 2600.0,
+      "fixture-fictional-ramen-yoru-seat0-c0s": 2720.3,
+      "fixture-fictional-ramen-yoru-seat0-c1n": 3110.0,
+      "fixture-fictional-ramen-yoru-seat0-c1s": 3211.2,
+      "fixture-fictional-ramen-yoru-seat1-t": 3889.8,
+      "fixture-fictional-ramen-yoru-seat1-c0n": 3579.3,
+      "fixture-fictional-ramen-yoru-seat1-c0s": 4522.2,
+      "fixture-fictional-ramen-yoru-seat1-c1n": 3965.3,
+      "fixture-fictional-ramen-yoru-seat1-c1s": 4833.4,
+      "fixture-fictional-ramen-yoru-vtb20-static-ticket-trial": 4180.0
+    },
+    "nominalRouteSweeps": {
+      "staff_vertical": {
+        "centerlineMm": [
+          [
+            4650,
+            2250
+          ],
+          [
+            4650,
+            4490.4
+          ]
+        ],
+        "widthMm": 1250,
+        "sweptAabbMm": [
+          4025,
+          1625,
+          5275,
+          5115.4
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalMm": 95.0
+      },
+      "staff_horizontal": {
+        "centerlineMm": [
+          [
+            4650,
+            4490.4
+          ],
+          [
+            950,
+            4490.4
+          ]
+        ],
+        "widthMm": 1250,
+        "sweptAabbMm": [
+          325,
+          3865.4,
+          5275,
+          5115.4
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalMm": 4.6
+      },
+      "customer_main": {
+        "centerlineMm": [
+          [
+            4500,
+            10710
+          ],
+          [
+            4500,
+            6970
+          ]
+        ],
+        "widthMm": 1400,
+        "sweptAabbMm": [
+          3800,
+          6270,
+          5200,
+          11410
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalMm": 100.5
+      },
+      "customer_branch": {
+        "centerlineMm": [
+          [
+            4500,
+            6970
+          ],
+          [
+            1000,
+            6970
+          ]
+        ],
+        "widthMm": 1400,
+        "sweptAabbMm": [
+          300,
+          6270,
+          5200,
+          7670
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalMm": 30.0
+      }
+    },
+    "routeVerticalWitnessMmFL": [
+      0.1,
+      1800
+    ],
+    "customerDoorClosedOrOperationUnverified": true,
+    "nativeCounterGapUnfulfilled": true,
+    "limitations": [
+      "AABB/rectangular geometry only; not person movement, structure, actual opening effective width, egress, accessibility, staff process, equipment servicing or commercial stool approval.",
+      "Counter concept external only, no native fixture registration/placement/prices/quantity. Original planning gap and zone unchanged; semantic overrun and generic frontClearance remain HOLD.",
+      "Current B1 authority native scenario, actual B1+C320 GLB not produced; compare actual source A raw only in separate audit."
+    ]
+  }
+}

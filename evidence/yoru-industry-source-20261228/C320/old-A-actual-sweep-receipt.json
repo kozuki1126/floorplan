@@ -1,0 +1,93 @@
+{
+  "terminal": "PASS_OLD_A_ACTUAL_RAW_VIRTUAL_C320_GEOMETRIC_SWEEPS_ONLY",
+  "actualOldRawSHA256": "c90854a77ed1aecea150de9edd110ce649a58f59b0b1b56e711099f4bc0f3d5f",
+  "actualOldRawReceiptSHA256": "bf527e510bc86a61ffa8cf4fa97bdca5481ad78bf50179836a203bba5b35fdf9",
+  "sourcePlanReceiptSHA256": "8216072f6f1b552c12f812b7f45c2890b8b28ed9b7241c5100509e3f5dab31d2",
+  "actualOldTriangles": 130536,
+  "actualOldFixtureCount": 24,
+  "virtuallyTranslatedFiveStoolTriangleCounts": {
+    "fixture-fictional-ramen-yoru-stool0": 1864,
+    "fixture-fictional-ramen-yoru-stool1": 1864,
+    "fixture-fictional-ramen-yoru-stool2": 1864,
+    "fixture-fictional-ramen-yoru-stool3": 1864,
+    "fixture-fictional-ramen-yoru-stool4": 1864
+  },
+  "sourceOldGeneratedJambBounds": [
+    {
+      "node": 748,
+      "name": "厨房_kitchen_PortalJamb",
+      "bboxPlanMmFL": [
+        [
+          2560.0000001490116,
+          3739.249999821186,
+          5.7220459037665705e-05
+        ],
+        [
+          2614.9999998509884,
+          3860.750000178814,
+          2119.999942779541
+        ]
+      ]
+    },
+    {
+      "node": 749,
+      "name": "厨房_kitchen_PortalJamb",
+      "bboxPlanMmFL": [
+        [
+          5385.000000149012,
+          3739.249999821186,
+          5.7220459037665705e-05
+        ],
+        [
+          5439.999999850988,
+          3860.750000178814,
+          2119.999942779541
+        ]
+      ]
+    }
+  ],
+  "sweeps": {
+    "staff_vertical": {
+      "triAabbCandidates": [],
+      "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+      "externalCounter": {
+        "inclusiveAabbIntersection": false,
+        "minHorizontalGapMm": 425.02489338861085
+      }
+    },
+    "staff_horizontal": {
+      "triAabbCandidates": [],
+      "nearestActualTriangleAabbHorizontalMm": 4.649999821186157,
+      "externalCounter": {
+        "inclusiveAabbIntersection": false,
+        "minHorizontalGapMm": 4.600000000000364
+      }
+    },
+    "customer_main": {
+      "triAabbCandidates": [],
+      "nearestActualTriangleAabbHorizontalMm": 35.80000061094688,
+      "externalCounter": {
+        "inclusiveAabbIntersection": false,
+        "minHorizontalGapMm": 585.2349955359813
+      }
+    },
+    "customer_branch": {
+      "triAabbCandidates": [],
+      "nearestActualTriangleAabbHorizontalMm": 30.000006556510925,
+      "externalCounter": {
+        "inclusiveAabbIntersection": false,
+        "minHorizontalGapMm": 550.0
+      }
+    }
+  },
+  "candidateNativeB1ActualProduced": false,
+  "counterNativePlaced": false,
+  "floorWitnessMmFL": [
+    0.1,
+    1800
+  ],
+  "limitations": [
+    "Actual old fallback A raw geometry with virtual stool offsets and independent conservative external counter AABB, no new physical actual GLB or source modification. Actual B1 gate still required.",
+    "No human movement/door or actual opening/servicing/egress/accessibility/safety/installation/operation proof. Customer route begins inside closed door envelope; route ends before stools. Zone and frontClearance unresolved."
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "hibiki-fictional-exterior-site-context-v1",
+  "classification": "explicit fictional CG-only opt-in; not actual site, parcel, civil design, route, accessibility or construction",
+  "source": {
+    "nativeSha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "canonicalSha256": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217",
+    "glbSha256": "1620cde65d016947df9df24cb8c11fae547c5c11cbd777ebe5ffe9c1a1784758",
+    "renderReceiptSha256": "f750f1d9518582944a8462163772b8905b9be56fa0270a6abd2911bfad3d8904",
+    "planSha256": "39e168e8f4714f1d45b62c31645fa26c8578f416fa8a53e787d1de48bbc9b565",
+    "rendererSha256": "7987daac13deb5caf08f4a6aff2ebd27ad510ebfd543e7c95ffa13ff32776ad8",
+    "roleMethodSha256": "bd161974e1febcf3b7b91aa730bd5c65bfe8e2c54ea48b6d456027648accb66d",
+    "coordinates": "Blender world mm X right, Y negative storefront, Z up; all boxes lo/hi in mm",
+    "sourceFloorMm": [
+      [
+        -6400,
+        -8200,
+        -160
+      ],
+      [
+        6400,
+        8200,
+        0
+      ]
+    ],
+    "sourceMainDoor": {
+      "id": "opening-fictional-mini-super-hibiki-20261227-entry",
+      "planCenterMm": [
+        11550,
+        16400
+      ],
+      "worldXCenterMm": 5150,
+      "nominalWidthMm": 2000,
+      "nominalSillFlMm": 0,
+      "nominalHeightMm": 2400,
+      "unchanged": true
+    }
+  },
+  "camera": {
+    "id": "HIBIKI-storefront",
+    "eyePlanMmFL": [
+      6400,
+      32800,
+      1620
+    ],
+    "aimPlanMmFL": [
+      6400,
+      16400,
+      1500
+    ],
+    "lensMm": 40,
+    "profile": {
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 32
+    },
+    "sameCameraAllArms": true
+  },
+  "roles": [
+    {
+      "id": "shadow-receiving-ground",
+      "shape": "plane",
+      "boundsMm": [
+        [
+          [
+            -30000,
+            -30000,
+            -250
+          ],
+          [
+            30000,
+            30000,
+            -250
+          ]
+        ]
+      ],
+      "color": "#605F59",
+      "roughness": 1
+    },
+    {
+      "id": "site-apron",
+      "shape": "box",
+      "boundsMm": [
+        [
+          [
+            -10000,
+            -8200,
+            -250
+          ],
+          [
+            10000,
+            10000,
+            -160
+          ]
+        ]
+      ],
+      "color": "#999790",
+      "roughness": 0.96
+    },
+    {
+      "id": "sidewalk",
+      "shape": "box",
+      "boundsMm": [
+        [
+          [
+            -10000,
+            -10800,
+            -250
+          ],
+          [
+            4050,
+            -8200,
+            -20
+          ]
+        ],
+        [
+          [
+            6250,
+            -10800,
+            -250
+          ],
+          [
+            10000,
+            -8200,
+            -20
+          ]
+        ]
+      ],
+      "color": "#B6B1A6",
+      "roughness": 0.91
+    },
+    {
+      "id": "entrance-approach",
+      "shape": "box",
+      "boundsMm": [
+        [
+          [
+            4050,
+            -10800,
+            -250
+          ],
+          [
+            6250,
+            -8200,
+            -20
+          ]
+        ]
+      ],
+      "color": "#C8BFB0",
+      "roughness": 0.91
+    },
+    {
+      "id": "curb",
+      "shape": "box",
+      "boundsMm": [
+        [
+          [
+            -10000,
+            -11100,
+            -250
+          ],
+          [
+            10000,
+            -10800,
+            -40
+          ]
+        ]
+      ],
+      "color": "#8B8A83",
+      "roughness": 0.94
+    },
+    {
+      "id": "road",
+      "shape": "box",
+      "boundsMm": [
+        [
+          [
+            -15000,
+            -18100,
+            -250
+          ],
+          [
+            15000,
+            -11100,
+            -100
+          ]
+        ]
+      ],
+      "color": "#434647",
+      "roughness": 0.99
+    }
+  ],
+  "budget": {
+    "roleObjects": 6,
+    "boxParts": 6,
+    "triangles": 74,
+    "materials": 6
+  },
+  "scope": {
+    "nativeMutation": false,
+    "ordinaryExports": false,
+    "physicalSite": false,
+    "photometry": false,
+    "video": false,
+    "quality": false,
+    "extraGeometryOutsideSixRoles": false,
+    "existingLightRigUnchanged": true,
+    "existingMaterialUnchanged": true,
+    "allowedSourceOcclusion": "Shell_Floor strictly below FL0 only; zero source wall/glass/door/sign/fixture occlusion",
+    "pixelGate": "A0/A1 exact decoded RGB; B non-target no false pixel exact claim for legitimate bounce/reflection; source role ray checks strict, primary visual controls reported."
+  }
+}
