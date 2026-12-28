@@ -1,0 +1,43 @@
+{
+  "scope": "standalone source panel only, no App mount; SSR targeted 12, no browser/full/build",
+  "base": {
+    "files": 1210,
+    "sha256": "ea84573e348b18b7b1824f0b1ecfa693dc1b8156cec896d580727984e4a1f3c0"
+  },
+  "candidate": {
+    "files": 1212,
+    "sha256": "c3a4c14b054ad32c309190852fc78efa9fa384bed74e39bc3c892fb0538ac530"
+  },
+  "algorithm": "sorted relative src paths; hex SHA256 + two spaces + relative path + LF, logical source bytes with 2 exact checked intentional source directory symlinks",
+  "stageSourceDirectoryLinks": {
+    "src/data": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/data",
+    "src/assets": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/assets"
+  },
+  "firstInventoryAttempt": "non-following rglob omitted 266 shared data/assets logical files; corrected explicitly checked symlink destinations and followed exactly those links, not a source failure",
+  "changes": {
+    "src/components/CheckoutSupportPlanningReferencePanel.test.tsx": {
+      "before": null,
+      "after": "652bc98a525cdc53b4dd9b135a738393c831ed2257a382a2be04449a1b3ddb32"
+    },
+    "src/components/CheckoutSupportPlanningReferencePanel.tsx": {
+      "before": null,
+      "after": "1941fb0a3c773fbf0b3bbcd1d7e00ef1cb6bd590e00245c1373593df96a279fb"
+    }
+  },
+  "validatorExact": {
+    "bytes": 11708,
+    "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc",
+    "git": "8bf95d4f4cbc3793c144700dda0db1d5fafe59be"
+  },
+  "target": {
+    "bytes": 232,
+    "sha256": "506892d6be6b57af29d7281c7993a74141d40d5a8bf8b2497bd4a5767dab3823",
+    "git": "6ecfa90c6424bebf5300b0bf8ccb69df52a6a624"
+  },
+  "tsc": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "actualBrowser": "HOLD_UNAVAILABLE"
+}
