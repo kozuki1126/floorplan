@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-c292bbae",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1208,
+    "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 9775,
+        "sha256": "3824755d46888e25abe541bf498be9374e7b00aa4dcb74ea975d292912abc6ff"
+      }
+    },
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 11708,
+        "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc"
+      }
+    }
+  ]
+}
