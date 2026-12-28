@@ -32,6 +32,9 @@ import type {NkbPlacementTrialControls} from './components/NkbPlacementTrialPane
 import type {CheckoutPlacementPreviewControls} from './components/CheckoutPlacementPreviewPanel';
 import {checkoutPlacementTrial,CHECKOUT_TRIAL_ROTATIONS,type CheckoutPlacementTrial,type CheckoutTrialRotation,type CheckoutTrialRequest} from './lib/checkoutPlacementTrial';
 import {checkoutReservationComparison} from './lib/checkoutReservationComparison';
+import type {Sar350PlacementPreviewControls} from './components/Sar350PlacementPreviewPanel';
+import {sar350PlacementTrial,SAR350_TRIAL_ROTATIONS,type Sar350PlacementTrial,type Sar350TrialRotation,type Sar350TrialRequest} from './lib/sar350PlacementTrial';
+import {bl008ChilledReservationComparison} from './lib/bl008ChilledReservationComparison';
 import {nkb120PlacementTrial,NKB_TRIAL_ROTATIONS,type Nkb120PlacementTrial,type NkbTrialRotation,type NkbTrialRequest} from './lib/nkb120PlacementTrial';
 import {nkbTrialAuthoringDocument,prepareNkbTrialCommit} from './lib/nkb120PlacementTransaction';
 import { planningReferenceStatus } from './lib/planningReservationReference';
@@ -3355,6 +3358,29 @@ export default function App() {
     panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
     appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
   });
+  // One SAR350 case preview: ephemeral view state, independent from checkout/NKB and history.
+  const [sar350Rotation,setSar350Rotation]=useState<Sar350TrialRotation>(180);
+  const [sar350Draft,setSar350Draft]=useState<{owner:AppHistory;document:typeof documentValue;request:Sar350TrialRequest;preview:Sar350PlacementTrial}|null>(null);
+  const sar350Selected=planningVisible&&rightTab==='view'&&viewMode==='plan'?reference?.gaps.find(g=>g.key===planningUI.selectedKey):undefined;
+  const sar350Readout=sar350Selected&&reference&&referenceStatus?bl008ChilledReservationComparison(reference,sar350Selected,project,referenceStatus,resolvedActiveLevelId):null;
+  const sar350Scope=!!(sar350Selected?.key==='chilled'&&sar350Readout?.state==='source-arithmetic-only'&&sar350Readout.scope==='open-front-multistage-reference'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left');
+  const sar350ReadOnly=workspaceReadOnly||appDialog.open||!!dimensionReferenceSession||tenantConceptActive||!!tenantConceptIntent||pendingThreeExports!==0;
+  const sar350LiveRef=useRef({history,document:documentValue,scope:sar350Scope,readOnly:sar350ReadOnly,rotation:sar350Rotation,activeLevelId:resolvedActiveLevelId});
+  sar350LiveRef.current={history,document:documentValue,scope:sar350Scope,readOnly:sar350ReadOnly,rotation:sar350Rotation,activeLevelId:resolvedActiveLevelId};
+  const sar350ActiveDraft=sar350Scope&&!sar350ReadOnly&&sar350Draft?.owner===history&&sar350Draft.document===documentValue&&sar350Draft.request.rotationDeg===sar350Rotation&&sar350Draft.request.activeLevelId===resolvedActiveLevelId?sar350Draft:null;
+  useEffect(()=>{if(sar350Draft&&!sar350ActiveDraft)setSar350Draft(null);if(!sar350Scope)setSar350Rotation(180);},[sar350Scope,sar350Draft,sar350ActiveDraft]);
+  const sar350PreviewControls:Sar350PlacementPreviewControls|undefined=sar350Scope?{
+    readOnly:sar350ReadOnly,rotation:sar350Rotation,trial:sar350ActiveDraft?.preview??null,
+    onRotation:angle=>{const live=sar350LiveRef.current;if(!live.scope||live.readOnly||!SAR350_TRIAL_ROTATIONS.includes(angle))return;setSar350Rotation(angle);setSar350Draft(null);},
+    onPreview:()=>{
+      const live=sar350LiveRef.current;
+      if(!appMountedRef.current||!live.scope||live.readOnly||interactionModeRef.current!=='editing'||live.history.present!==presentRef.current||activeLevelIdRef.current!==live.activeLevelId)return;
+      const request:Sar350TrialRequest={activeLevelId:live.activeLevelId,gapKey:'chilled',rotationDeg:live.rotation,readOnly:false};
+      const preview=sar350PlacementTrial(live.document,request);
+      setSar350Draft({owner:live.history,document:live.document,request,preview});
+    },
+    onCancel:()=>setSar350Draft(null),
+  }:undefined;
   // Checkout preview owns only ephemeral view state. No history action or fixture write.
   const [checkoutRotation,setCheckoutRotation]=useState<CheckoutTrialRotation>(0);
   const [checkoutDraft,setCheckoutDraft]=useState<{owner:AppHistory;document:typeof documentValue;request:CheckoutTrialRequest;preview:CheckoutPlacementTrial}|null>(null);
@@ -3582,7 +3608,7 @@ export default function App() {
               levels={levels}
               verticalConnections={verticalConnections}
               project={project}
-              planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview}:undefined}
+              planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview,sar350Trial:sar350ActiveDraft?.preview}:undefined}
               tenantContextDisplay={tenantDisplay}
               zones={activeZones}
               fixtures={activeFixtures}
@@ -3823,6 +3849,7 @@ export default function App() {
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
               checkoutPreviewControls={checkoutPreviewControls}
+              sar350PreviewControls={sar350PreviewControls}
               mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
@@ -3871,6 +3898,7 @@ export default function App() {
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
               checkoutPreviewControls={checkoutPreviewControls}
+              sar350PreviewControls={sar350PreviewControls}
               mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}

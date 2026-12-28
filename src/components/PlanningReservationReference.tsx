@@ -34,6 +34,8 @@ import {kzLinkedReservationComparison} from '../lib/kzLinkedReservationCompariso
 import {KzLinkedReservationComparisonPanel} from './KzLinkedReservationComparisonPanel';
 import {bl008ChilledReservationComparison} from '../lib/bl008ChilledReservationComparison';
 import {Bl008ChilledReservationComparisonPanel} from './Bl008ChilledReservationComparisonPanel';
+import {sar350PreviewRoute1,type Sar350PlacementPreviewControls} from './Sar350PlacementPreviewPanel';
+import type {Sar350PlacementTrial} from '../lib/sar350PlacementTrial';
 import {Sar450PlanningReferencePanel} from './Sar450PlanningReferencePanel';
 
 export interface PlanningReservationDisplay {
@@ -42,6 +44,7 @@ export interface PlanningReservationDisplay {
  selectedKey: string|null;
  nkbTrial?:Nkb120PlacementTrial;
  checkoutTrial?:CheckoutPlacementTrial;
+ sar350Trial?:Sar350PlacementTrial;
 }
 export function planningGapLabel(g:SamplePlanningGap):string{
  const ids=g.backlogIds.join(' / ');
@@ -53,6 +56,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
  const {reference,status,selectedKey}=display;
  const nkbTrial=display.nkbTrial,nkbCandidate=nkbTrial?.candidate;
  const checkoutTrial=display.checkoutTrial,checkoutCandidate=checkoutTrial?.candidate;
+ const sar350Trial=display.sar350Trial,sar350Candidate=sar350Trial?.candidate;
  const color=status==='original-layout'?'#087ea0':'#68776f';
  return <g data-role="planning-reservation-overlay" data-reference-status={status} pointerEvents="none" aria-hidden="true">
   {reference.gaps.map(g=>{
@@ -66,6 +70,16 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
     {showLabel&&<text x={r.x+r.width/2} y={r.y+r.depth/2} dominantBaseline="central" textAnchor="middle" fontSize={10/scale} fontWeight={700} fill={color} style={{paintOrder:'stroke fill',stroke:'#f9fbf7',strokeWidth:3/scale}}>{label}</text>}
    </g>;
   })}
+  {sar350Trial&&sar350Candidate&&status==='original-layout'&&sar350Candidate.levelId===activeLevelId&&sar350Candidate.gapKey===selectedKey&&sar350Candidate.sourceVersion===reference.origin.sourceVersion&&(()=>{
+   const c=sar350Candidate,ready=sar350Trial.state==='preview-only',route=sar350PreviewRoute1(reference,sar350Trial);
+   const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.frontNormal[0],ny=c.frontNormal[1],color=ready?'#087ea0':'#b45309';
+   return <g data-role="sar350-preview-ghost" data-state={sar350Trial.state} aria-hidden="true" pointerEvents="none">
+    {route&&<rect data-role="sar350-preview-source-route1" data-rect-mm={route.join(',')} x={route[0]/1000} y={route[1]/1000} width={route[2]/1000} height={route[3]/1000} fill="none" stroke="#68776f" strokeDasharray="3 5" strokeWidth={1.5} vectorEffect="non-scaling-stroke"/>}
+    <polygon data-role="sar350-preview-outline" points={c.outline.map(p=>p.x+','+p.y).join(' ')} fill={color} fillOpacity={0.12} stroke={color} strokeDasharray="6 3" strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <line data-role="sar350-preview-front-arrow" x1={cx} y1={cy} x2={cx+nx*.24} y2={cy+ny*.24} stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <polyline points={[[cx+nx*.17-ny*.045,cy+ny*.17+nx*.045],[cx+nx*.24,cy+ny*.24],[cx+nx*.17+ny*.045,cy+ny*.17-nx*.045]].map(p=>p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+   </g>;
+  })()}
   {checkoutTrial&&checkoutCandidate&&status==='original-layout'&&checkoutCandidate.levelId===activeLevelId&&checkoutCandidate.gapKey===selectedKey&&(()=>{
    const c=checkoutCandidate,ready=checkoutTrial.state==='preview-only';
    const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.staffSideNormal[0],ny=c.staffSideNormal[1],color=ready?'#087ea0':'#b45309';
@@ -87,7 +101,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
   })()}
  </g>;
 }
-export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,checkoutPreviewControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;checkoutPreviewControls?:CheckoutPlacementPreviewControls;mbcoDocument?:FloorplanDocument}){
+export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,checkoutPreviewControls,sar350PreviewControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;checkoutPreviewControls?:CheckoutPlacementPreviewControls;sar350PreviewControls?:Sar350PlacementPreviewControls;mbcoDocument?:FloorplanDocument}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
@@ -142,7 +156,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {nkbWidthReference&&<NkbWidthReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+nkbWidthReference.state} readout={nkbWidthReference}/>}
     {nkbTrialControls&&nkbWidthReference&&<NkbPlacementTrialPanel controls={nkbTrialControls}/>}
     {kzLinkedReference&&<KzLinkedReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+kzLinkedReference.state} readout={kzLinkedReference}/>}
-    {bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
+    {bl008ChilledReference&&<Bl008ChilledReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference} previewControls={bl008ChilledReference.state==='source-arithmetic-only'&&bl008ChilledReference.scope==='open-front-multistage-reference'?sar350PreviewControls:undefined}/>}
     {bl008ChilledReference&&<Sar450PlanningReferencePanel key={'sar450:'+reference.origin.sourceVersion+':'+selected.key+':'+bl008ChilledReference.state} readout={bl008ChilledReference}/>}
     <details data-role="planning-reservation-selected-source">
      <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>元予約の座標・資料</summary>
