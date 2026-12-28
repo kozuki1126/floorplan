@@ -26,7 +26,7 @@ export const SOURCE_PINS={
   "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
 };
 // Exact 9e6fa8affb0d4801c0b75251d6d46871436f00e4 source snapshot; previous private receipts (including prior compact 1226 inventory) remain independent.
-export const SOURCE_INVENTORY={files:1235,sha256:'964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
+export const SOURCE_INVENTORY={files:1237,sha256:'65a1f559313b14474f65a171112055b88098c7fc4e258926b1be9a41dcdb1574',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
 export const TOOL_PINS={runnerSha256:'f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79',admissionsSha256:'72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0',offlineVitestConfigSha256:'077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa',baseViteConfigSha256:'d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98'};
 export const BACKEND={node:'24.24.0',three:'0.185.1',vitest:'4.1.10',canvas:'0.1.100',nativeBinarySha256:'059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0'};
 export const BUDGET={timeoutMs:120000,killGraceMs:5000,maxNativeBytes:2097152,maxControlBytes:33554432,maxAssetBytes:1048576,maxAssetTotalBytes:8388608,maxImageCount:512,maxImageSide:2048,maxEncodedRgbaBytes:134217728,maxGlbBytes:33554432,maxReceiptBytes:16777216};
