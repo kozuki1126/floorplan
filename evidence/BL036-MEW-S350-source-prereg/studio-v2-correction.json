@@ -1,0 +1,23 @@
+{
+  "scope": "append-only studio world initialization source repair only; previous V1 render failure retained, not a geometry or visual threshold revision",
+  "old": {
+    "git": "fdc6c15e07966b4737374e27df3ad6cae323a678",
+    "sha256": "53d155b00fd1458aeddf93142b9102ba0a8f5e76fcf065c5697a1adb1693304b",
+    "bytes": 4859
+  },
+  "new": {
+    "git": "521ed5accb117d905950256500dede1d8cc723c3",
+    "sha256": "4575e5454cb3fa8946342575288747d9f463a50529a76ccc032ac6d299926636",
+    "bytes": 4938
+  },
+  "insertBefore": "s.world.use_nodes=True;",
+  "inserted": "if s.world is None:s.world=bpy.data.worlds.new('CG_ONLY_neutral_studio_world')\n",
+  "firstActualHold": "AttributeError: 'NoneType' object has no attribute 'use_nodes' and no __dict__ for setting new attributes",
+  "actualRawArchive": "698ccb8cc7cb036a45ad9cc199c2bdf01115dfdf",
+  "rawProofSha": "1c350648b81be46ccace822a1d24c1d56b1356d68f6bff790eb2a3e2ef49c274",
+  "commands": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-source-v1/studio-v2.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json front-top",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-source-v1/studio-v2.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json rear-top"
+  ],
+  "unchanged": "all camera dimensions material settings lighting Cycles seed samples device thread count raw source gate and PNG checks; V2 actual separate"
+}
