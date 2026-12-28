@@ -1,0 +1,1105 @@
+{
+  "scope": "read-only exact raw JSON and registered GLB header/registry mapping only; official native parser/import not run; no scene or renderer admission",
+  "native": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "bytes": 40326,
+    "projectId": "fiction-localmart",
+    "version": 4,
+    "levelId": "level_ground",
+    "footprintMm": [
+      10800,
+      9600
+    ],
+    "heightMm": 2700
+  },
+  "assets": [
+    {
+      "id": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+      "storageKey": "builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+      "path": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb",
+      "sha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+      "size": 41032,
+      "rawTriangles": 712,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 5,
+      "registryMatch": "Object.freeze({ ...common, ...mrs060, lod: 'near' as const, byteLength: 41032, sha256: 'c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff' }),"
+    },
+    {
+      "id": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "storageKey": "builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "path": "src/assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb",
+      "sha": "563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8",
+      "size": 224940,
+      "rawTriangles": 3896,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 2,
+      "registryMatch": "Object.freeze({ ...common, ...okamura63, lod: 'near' as const, byteLength: 224940, sha256: '563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8' }),"
+    },
+    {
+      "id": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "storageKey": "builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "path": "src/assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-near.glb",
+      "sha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "size": 155608,
+      "rawTriangles": 2854,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...sarOpenGlass, lod: 'near' as const, byteLength: 155608, sha256: 'f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2' }),"
+    },
+    {
+      "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "storageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "path": "src/assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb",
+      "sha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "size": 66852,
+      "rawTriangles": 1242,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...sar350tvc, lod: 'near' as const, byteLength: 66852, sha256: '69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f' }),"
+    },
+    {
+      "id": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+      "storageKey": "builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+      "path": "src/assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-near.glb",
+      "sha": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+      "size": 42424,
+      "rawTriangles": 748,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...kzBoardSingle, lod: 'near' as const, byteLength: 42424, sha256: '02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b' }),"
+    },
+    {
+      "id": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "storageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "path": "src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb",
+      "sha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "size": 61876,
+      "rawTriangles": 1108,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...kzBoardDouble, lod: 'near' as const, byteLength: 61876, sha256: 'e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf' }),"
+    },
+    {
+      "id": "builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+      "storageKey": "builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+      "path": "src/assets/builtin/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-near.glb",
+      "sha": "a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96",
+      "size": 484000,
+      "rawTriangles": 10568,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...basketStand, lod: 'near' as const, byteLength: 484000, sha256: 'a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96' }),"
+    },
+    {
+      "id": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "storageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "path": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb",
+      "sha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "size": 338364,
+      "rawTriangles": 5232,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 2,
+      "registryMatch": "Object.freeze({ ...common, ...rack, lod: 'near' as const, byteLength: 338364, sha256: 'cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35' }),"
+    },
+    {
+      "id": "builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+      "storageKey": "builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+      "path": "src/assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-near.glb",
+      "sha": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+      "size": 218204,
+      "rawTriangles": 4080,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...webSpeezaS, lod: 'near' as const, byteLength: 218204, sha256: '67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77' }),"
+    },
+    {
+      "id": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "storageKey": "builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "path": "src/assets/builtin/yamato-pvn901ec100-v0.1.2-near.glb",
+      "sha": "38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe",
+      "size": 115448,
+      "rawTriangles": 3128,
+      "embeddedImages": 0,
+      "textures": 0,
+      "materials": 4,
+      "registryMatch": "Object.freeze({ ...common, ...shoppingCart, lod: 'near' as const, byteLength: 115448, sha256: '38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe' }),"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx-mart-basket",
+      "assetId": "builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+      "assetSha": "a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96",
+      "levelId": "level_ground",
+      "nominalMm": [
+        320,
+        345,
+        900
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        3250,
+        8600
+      ],
+      "centerPlanMm": [
+        3410,
+        8772.5
+      ],
+      "rotatedAabbPlanMm": [
+        3250,
+        8600,
+        3570,
+        8945
+      ],
+      "rawTriangles": 10568,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-cart",
+      "assetId": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+      "assetSha": "38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe",
+      "levelId": "level_ground",
+      "nominalMm": [
+        521,
+        571,
+        951
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        2350,
+        3000
+      ],
+      "centerPlanMm": [
+        2610.5,
+        3285.5
+      ],
+      "rotatedAabbPlanMm": [
+        2350,
+        3000,
+        2871,
+        3571
+      ],
+      "rawTriangles": 3128,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled1",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        3500,
+        250
+      ],
+      "centerPlanMm": [
+        3945,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        3500,
+        250,
+        4390,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled2",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        4410,
+        250
+      ],
+      "centerPlanMm": [
+        4855,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        4410,
+        250,
+        5300,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled3",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        5320,
+        250
+      ],
+      "centerPlanMm": [
+        5765,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        5320,
+        250,
+        6210,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled4",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        6230,
+        250
+      ],
+      "centerPlanMm": [
+        6675,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        6230,
+        250,
+        7120,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled5",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        7140,
+        250
+      ],
+      "centerPlanMm": [
+        7585,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        7140,
+        250,
+        8030,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-chilled6",
+      "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+      "assetSha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "levelId": "level_ground",
+      "nominalMm": [
+        890,
+        600,
+        1500
+      ],
+      "rotationDeg": 180,
+      "originPlanMm": [
+        8050,
+        250
+      ],
+      "centerPlanMm": [
+        8495,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        8050,
+        250,
+        8940,
+        850
+      ],
+      "rawTriangles": 1242,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-freezer",
+      "assetId": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+      "assetSha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+      "levelId": "level_ground",
+      "nominalMm": [
+        602,
+        743.5,
+        1500
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        9520.75,
+        5729.25
+      ],
+      "centerPlanMm": [
+        9821.75,
+        6101
+      ],
+      "rotatedAabbPlanMm": [
+        9450,
+        5800,
+        10193.5,
+        6402
+      ],
+      "rawTriangles": 712,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola1-1",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        3025,
+        3175
+      ],
+      "centerPlanMm": [
+        3638,
+        3613
+      ],
+      "rotatedAabbPlanMm": [
+        3200,
+        3000,
+        4076,
+        4226
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola1-2",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        3025,
+        4475
+      ],
+      "centerPlanMm": [
+        3638,
+        4913
+      ],
+      "rotatedAabbPlanMm": [
+        3200,
+        4300,
+        4076,
+        5526
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola1-3",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        3025,
+        5775
+      ],
+      "centerPlanMm": [
+        3638,
+        6213
+      ],
+      "rotatedAabbPlanMm": [
+        3200,
+        5600,
+        4076,
+        6826
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola2-1",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        6175,
+        3175
+      ],
+      "centerPlanMm": [
+        6788,
+        3613
+      ],
+      "rotatedAabbPlanMm": [
+        6350,
+        3000,
+        7226,
+        4226
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola2-2",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        6175,
+        4475
+      ],
+      "centerPlanMm": [
+        6788,
+        4913
+      ],
+      "rotatedAabbPlanMm": [
+        6350,
+        4300,
+        7226,
+        5526
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-gondola2-3",
+      "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "assetSha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1226,
+        876,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        6175,
+        5775
+      ],
+      "centerPlanMm": [
+        6788,
+        6213
+      ],
+      "rotatedAabbPlanMm": [
+        6350,
+        5600,
+        7226,
+        6826
+      ],
+      "rawTriangles": 1108,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-island",
+      "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+      "assetSha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1170,
+        870,
+        830
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        8300,
+        7350
+      ],
+      "centerPlanMm": [
+        8885,
+        7785
+      ],
+      "rotatedAabbPlanMm": [
+        8300,
+        7350,
+        9470,
+        8220
+      ],
+      "rawTriangles": 2854,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-pos",
+      "assetId": "builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+      "assetSha": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1700,
+        450,
+        1380
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        350,
+        7400
+      ],
+      "centerPlanMm": [
+        1200,
+        7625
+      ],
+      "rotatedAabbPlanMm": [
+        350,
+        7400,
+        2050,
+        7850
+      ],
+      "rawTriangles": 4080,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-receiving-rack",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "assetSha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1500,
+        600,
+        1850
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        1650,
+        250
+      ],
+      "centerPlanMm": [
+        2400,
+        550
+      ],
+      "rotatedAabbPlanMm": [
+        1650,
+        250,
+        3150,
+        850
+      ],
+      "rawTriangles": 5232,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-stock",
+      "assetId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+      "assetSha": "563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8",
+      "levelId": "level_ground",
+      "nominalMm": [
+        1200,
+        450,
+        2100
+      ],
+      "rotationDeg": 0,
+      "originPlanMm": [
+        250,
+        250
+      ],
+      "centerPlanMm": [
+        850,
+        475
+      ],
+      "rotatedAabbPlanMm": [
+        250,
+        250,
+        1450,
+        700
+      ],
+      "rawTriangles": 3896,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-wall-single1",
+      "assetId": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+      "assetSha": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+      "levelId": "level_ground",
+      "nominalMm": [
+        926,
+        478,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        9596,
+        3224
+      ],
+      "centerPlanMm": [
+        10059,
+        3463
+      ],
+      "rotatedAabbPlanMm": [
+        9820,
+        3000,
+        10298,
+        3926
+      ],
+      "rawTriangles": 748,
+      "placementMode": "floor"
+    },
+    {
+      "id": "fx-mart-wall-single2",
+      "assetId": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+      "assetSha": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+      "levelId": "level_ground",
+      "nominalMm": [
+        926,
+        478,
+        1200
+      ],
+      "rotationDeg": 90,
+      "originPlanMm": [
+        9596,
+        4324
+      ],
+      "centerPlanMm": [
+        10059,
+        4563
+      ],
+      "rotatedAabbPlanMm": [
+        9820,
+        4100,
+        10298,
+        5026
+      ],
+      "rawTriangles": 748,
+      "placementMode": "floor"
+    }
+  ],
+  "totals": {
+    "assets": 10,
+    "assetBytes": 1748748,
+    "fixtureCount": 21,
+    "fixtureRawTriangles": 46066,
+    "embeddedImages": 0,
+    "materialImages": 0
+  },
+  "levels": [
+    {
+      "elevation": 0,
+      "height": 2.7,
+      "id": "level_ground",
+      "locked": false,
+      "name": "1F"
+    }
+  ],
+  "walls": [
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 10.8,
+        "y": 0
+      },
+      "height": 2.7,
+      "id": "wall-mart-back",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "外周計画 back",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "thickness": 0.15
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 0,
+        "y": 9.6
+      },
+      "height": 2.7,
+      "id": "wall-mart-left",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "外周計画 left",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "thickness": 0.15
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 10.8,
+        "y": 9.6
+      },
+      "height": 2.7,
+      "id": "wall-mart-right",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "外周計画 right",
+      "phase": "new",
+      "start": {
+        "x": 10.8,
+        "y": 0
+      },
+      "thickness": 0.15
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 10.8,
+        "y": 9.6
+      },
+      "height": 2.7,
+      "id": "wall-mart-front",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "外周計画 front",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 9.6
+      },
+      "thickness": 0.15
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 3.3,
+        "y": 2.2
+      },
+      "height": 2.7,
+      "id": "wall-mart-stock-front",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "在庫間仕切り（仮計画）",
+      "phase": "new",
+      "start": {
+        "x": 0,
+        "y": 2.2
+      },
+      "thickness": 0.12
+    },
+    {
+      "baseOffset": 0,
+      "end": {
+        "x": 3.3,
+        "y": 2.2
+      },
+      "height": 2.7,
+      "id": "wall-mart-stock-side",
+      "levelId": "level_ground",
+      "locked": false,
+      "materialId": "mat_wall_white",
+      "name": "在庫側間仕切り（仮計画）",
+      "phase": "new",
+      "start": {
+        "x": 3.3,
+        "y": 0
+      },
+      "thickness": 0.12
+    }
+  ],
+  "openings": [
+    {
+      "handing": "left",
+      "height": 2.2,
+      "hostWallId": "wall-mart-back",
+      "id": "opening-mart-receiving",
+      "kind": "door",
+      "leafCount": 1,
+      "locked": false,
+      "name": "搬入口（仮計画）",
+      "offset": 1.65,
+      "operation": "sliding",
+      "sillHeight": 0,
+      "width": 1.1
+    },
+    {
+      "handing": "left",
+      "height": 2.25,
+      "hostWallId": "wall-mart-front",
+      "id": "opening-mart-entry",
+      "kind": "door",
+      "leafCount": 2,
+      "locked": false,
+      "name": "主入口（仮計画）",
+      "offset": 5.4,
+      "operation": "sliding",
+      "sillHeight": 0,
+      "width": 2.4
+    },
+    {
+      "handing": "left",
+      "height": 1.8,
+      "hostWallId": "wall-mart-front",
+      "id": "opening-mart-glass-left",
+      "kind": "window",
+      "leafCount": 1,
+      "locked": false,
+      "name": "街路側ガラス左",
+      "offset": 2.1,
+      "operation": "fixed",
+      "sillHeight": 0.35,
+      "width": 1.8
+    },
+    {
+      "handing": "left",
+      "height": 1.8,
+      "hostWallId": "wall-mart-front",
+      "id": "opening-mart-glass-right",
+      "kind": "window",
+      "leafCount": 1,
+      "locked": false,
+      "name": "街路側ガラス右",
+      "offset": 8.7,
+      "operation": "fixed",
+      "sillHeight": 0.35,
+      "width": 2.2
+    },
+    {
+      "handing": "left",
+      "height": 2.1,
+      "hostWallId": "wall-mart-stock-front",
+      "id": "opening-mart-stock",
+      "kind": "door",
+      "leafCount": 1,
+      "locked": false,
+      "name": "補充口",
+      "offset": 1.6,
+      "operation": "sliding",
+      "sillHeight": 0,
+      "width": 1.1
+    }
+  ],
+  "zones": [
+    {
+      "color": "#a8a29a",
+      "depth": 2.2,
+      "id": "zone-fiction-localmart-1",
+      "kind": "storage",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "搬入・バックヤード",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 3.3,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "color": "#a9cede",
+      "depth": 2.6,
+      "id": "zone-fiction-localmart-2",
+      "kind": "dairy",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "冷蔵チルド",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 7.1,
+      "x": 3.35,
+      "y": 0
+    },
+    {
+      "color": "#e9c46a",
+      "depth": 4.2,
+      "id": "zone-fiction-localmart-3",
+      "kind": "sales",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "日用品・常温棚",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 4.7,
+      "x": 2.9,
+      "y": 2.7
+    },
+    {
+      "color": "#8db7d9",
+      "depth": 2.7,
+      "id": "zone-fiction-localmart-4",
+      "kind": "frozen",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "冷凍・特売",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.5,
+      "x": 8.1,
+      "y": 5.65
+    },
+    {
+      "color": "#8fa9d8",
+      "depth": 2.2,
+      "id": "zone-fiction-localmart-5",
+      "kind": "checkout",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "POS・会計仮配置",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.35,
+      "x": 0,
+      "y": 7.2
+    },
+    {
+      "color": "#d5d8d4",
+      "depth": 1.25,
+      "id": "zone-fiction-localmart-6",
+      "kind": "queue",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "レジ待ち",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 1.6,
+      "x": 2.4,
+      "y": 7.15
+    },
+    {
+      "color": "#7fb7a8",
+      "depth": 1.4,
+      "id": "zone-fiction-localmart-7",
+      "kind": "entrance",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "街路側主入口",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.4,
+      "x": 4.2,
+      "y": 8.2
+    },
+    {
+      "color": "#b5b8ac",
+      "depth": 4.8,
+      "id": "zone-fiction-localmart-8",
+      "kind": "staff",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "在庫補充通路",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 1,
+      "x": 1.1,
+      "y": 2.3
+    }
+  ],
+  "ceilings": [],
+  "materials": [
+    {
+      "baseColor": "#eee9dd",
+      "category": "wall",
+      "id": "mat_wall_white",
+      "metalness": 0,
+      "name": "壁・白塗装",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1,
+      "unitCostYen": 5600
+    },
+    {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    {
+      "baseColor": "#bfe8ee",
+      "category": "glass",
+      "id": "mat_glass_clear",
+      "metalness": 0,
+      "name": "透明ガラス",
+      "opacity": 0.28,
+      "roughness": 0.12,
+      "textureScale": 1
+    },
+    {
+      "baseColor": "#b8c2c1",
+      "category": "metal",
+      "id": "mat_metal_steel",
+      "metalness": 0.72,
+      "name": "ステンレス",
+      "opacity": 1,
+      "roughness": 0.28,
+      "textureScale": 1
+    }
+  ],
+  "obstacles": [],
+  "cameraPlanSourceCoordinatesOnly": true
+}

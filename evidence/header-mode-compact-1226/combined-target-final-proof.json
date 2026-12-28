@@ -1,0 +1,62 @@
+{
+  "terminal": "TARGET_AND_APP_TSC_PASS",
+  "scope": "Separate Header CSS-only + SAR sidecar combined source test; no browser or runtime adoption claim",
+  "baselineCount": 1226,
+  "candidateCount": 1227,
+  "sameLogicalCount": 1220,
+  "exactChanges": {
+    "src/components/DimensionReferenceWorkspace.test.tsx": {
+      "beforeSHA256": "8a6bd43a21c00f0964e5d91387ae8e048bc30514968bbe32809cee5421a44c4f",
+      "afterSHA256": "caaf9ac0dce8fe3b77add036d9a5bbc2f040f89b715a981731a97151a2c7fae8",
+      "afterGit": "9b4825e7bf4c479004d005506e83272259d38674"
+    },
+    "src/components/DimensionReferenceWorkspace.tsx": {
+      "beforeSHA256": "35f9d4ea2328e38229ab900857e3e580020397becaee5de413667b75aff5d2cc",
+      "afterSHA256": "453a8ae7383cc34628685f88027c0b887dff7bf5f52b02a40a2435a87ecbfebb",
+      "afterGit": "2ea18f3be14d984bb1d6a325c73e97d265c0c350"
+    },
+    "src/components/Header.responsive.test.tsx": {
+      "beforeSHA256": "0d09589482d8386d3652ab7529d0c68e0896df2e533cb8d9ad92e0103eef7d75",
+      "afterSHA256": "2e26790c1692a4f11088ce335be55f58d5bcb96dad81970b5d357d8f6022b300",
+      "afterGit": "897fcde9d4992b3a8dd2e89a707a46851ab992c9"
+    },
+    "src/components/Header.tsx": {
+      "beforeSHA256": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+      "afterSHA256": "472bda35c561d193160987619ac3f7602e3526ffea3004ab06dd1c38c166c2e8",
+      "afterGit": "e6c491ce5a248d050e5c6a842c766baceabfba52"
+    },
+    "src/components/HeaderInteractionModeCompact.css": {
+      "beforeSHA256": null,
+      "afterSHA256": "07a3bd39a760ec1d9495993fe7832b76d48a490cd9604faed8d70af948702409",
+      "afterGit": "1ff426cbd88ec72eb5bf51503a52c36ed9f7c720"
+    },
+    "src/lib/dimensionReferenceSidecar.test.ts": {
+      "beforeSHA256": "e9ead8020574dcb1c19214ba703ffa9ceb5de0104318489c7b74b62e1428b488",
+      "afterSHA256": "05e3f11d0426672ef220b6c16a53653e195ccee7063b657f9bd215ee1a1842b2",
+      "afterGit": "054d10a079b9de18d9a7076383f9fe971f155120"
+    },
+    "src/lib/dimensionReferenceSidecar.ts": {
+      "beforeSHA256": "563b200e8aab41d67bfb2ce2b633a27cbe5cfad25f2197cde844166cc47bfba1",
+      "afterSHA256": "c4326f2ead0433d05cd02336d19682d2674f034ed521595cf56c40b56cc12ed0",
+      "afterGit": "6e9bd244a49f1f4fb5e2787b57075ffa6416b116"
+    }
+  },
+  "target": {
+    "suites": 8,
+    "tests": 78,
+    "durationSeconds": 20.56,
+    "logSHA256": "72aaa97c1bb6dd88999475a9cd7ede8b4a38076e97232155ac35ca05f409c176"
+  },
+  "headerOriginalProofGit": "127ee19c03490d567b2cda8e9e7f030e9c915ea3",
+  "headerReversibility": "Exact one import removal recovers original Header.tsx bytes; all three header paths equal candidate. No shared stylesheet edits.",
+  "browser": "HOLD browser blocked. No actual new visual or accessibility certification.",
+  "appTsc": {
+    "session": 63532,
+    "exit": 0,
+    "logBytes": 0,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "targetLogGit": "54df543c7a01450242d4c96d949085a37ff0dc1a",
+  "priorObservationGit": "7baa8d5ca1a30798d2ae88fb723de32a75468a70",
+  "full": "parent session26869 pending; no claim"
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Combined SAR provisional sidecar and header target proof; no actual UI/source/runtime adoption claim yet. Root full pending.",
+  "sourceCandidateDigestPrefix": "90cf01fa",
+  "sarPaths": [
+    [
+      "src/lib/dimensionReferenceSidecar.ts",
+      "6e9bd244a49f1f4fb5e2787b57075ffa6416b116"
+    ],
+    [
+      "src/components/DimensionReferenceWorkspace.tsx",
+      "2ea18f3be14d984bb1d6a325c73e97d265c0c350"
+    ],
+    [
+      "src/lib/dimensionReferenceSidecar.test.ts",
+      "054d10a079b9de18d9a7076383f9fe971f155120"
+    ],
+    [
+      "src/components/DimensionReferenceWorkspace.test.tsx",
+      "9b4825e7bf4c479004d005506e83272259d38674"
+    ]
+  ],
+  "target": {
+    "files": 8,
+    "tests": 78,
+    "exit": 0,
+    "seconds": 20.56
+  },
+  "tsc": {
+    "exit": 0
+  },
+  "priorDescriptorSha256": "4dc9471aa59df9cb6846c747d730ae21597149cfa81d8e9a47ecce5bc2edb75d",
+  "files": [
+    {
+      "name": "sar-header-combined-target.log",
+      "bytes": 407,
+      "sha256": "72aaa97c1bb6dd88999475a9cd7ede8b4a38076e97232155ac35ca05f409c176",
+      "git": "54df543c7a01450242d4c96d949085a37ff0dc1a"
+    },
+    {
+      "name": "sar-header-combined-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "limitations": "Front-open empty reference D670 canopy versus nominal D650, price unknown, visual HOLD; no registry, placement, operation, fulfillment, cost or normal export. Browser unavailable/not executed."
+}

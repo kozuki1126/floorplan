@@ -1,0 +1,96 @@
+{
+  "terminal": "SOURCE_ONLY_CANDIDATE_NOT_TESTED",
+  "currentBase": "adopted compact placement/catalog current1226 (exact Header and stylesheet pins)",
+  "paths": {
+    "src/components/Header.responsive.test.tsx": {
+      "before": {
+        "size": 4156,
+        "sha256": "0d09589482d8386d3652ab7529d0c68e0896df2e533cb8d9ad92e0103eef7d75",
+        "git": "0056287865e8482b2ad6816bed9ac7ab7ae38b54"
+      },
+      "after": {
+        "size": 5932,
+        "sha256": "2e26790c1692a4f11088ce335be55f58d5bcb96dad81970b5d357d8f6022b300",
+        "git": "897fcde9d4992b3a8dd2e89a707a46851ab992c9"
+      }
+    },
+    "src/components/Header.tsx": {
+      "before": {
+        "size": 15771,
+        "sha256": "2bdb97f73022c0a7103f2af3fbc1197e0c9f0e102c626ce33fff4ff65c5f0df9",
+        "git": "47c25a144e8217b8ba8f740c4f5e1dc05f69f5db"
+      },
+      "after": {
+        "size": 15816,
+        "sha256": "472bda35c561d193160987619ac3f7602e3526ffea3004ab06dd1c38c166c2e8",
+        "git": "e6c491ce5a248d050e5c6a842c766baceabfba52"
+      }
+    },
+    "src/components/HeaderInteractionModeCompact.css": {
+      "before": null,
+      "after": {
+        "size": 950,
+        "sha256": "07a3bd39a760ec1d9495993fe7832b76d48a490cd9604faed8d70af948702409",
+        "git": "1ff426cbd88ec72eb5bf51503a52c36ed9f7c720"
+      }
+    }
+  },
+  "unchangedSharedCss": {
+    "size": 99476,
+    "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+    "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849"
+  },
+  "sourceReversibility": "Only Header code change is stylesheet import; deleting exact one import reproduces complete before byte-text. Existing Markup, AX content, event handlers, button order, focus and status all identical.",
+  "historicalActual": {
+    "320": {
+      "manifest": "evidence/selected-placement-W1/manifests/cafe320-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "dd9744adc869d856272c1954e244965e5de60d0f679418a65ae6042eb5c8f323",
+      "captureUTC": "2026-12-27T11:21:23.194738+00:00",
+      "scope": "Historical actual older adopted W1 B capture; not current or new CSS."
+    },
+    "390": {
+      "manifest": "evidence/selected-placement-W1/manifests/cafe390-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "9439a9c9661947a18044d70b53128c4a45372d44b31c858ee5bbc38a41a907ee",
+      "captureUTC": "2026-12-27T11:22:08.065115+00:00",
+      "scope": "Historical actual older adopted W1 B capture; not current or new CSS."
+    },
+    "1440": {
+      "manifest": "evidence/selected-placement-W1/manifests/cafe1440-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "de55bef257d17d124f504b3e1dacf5838962a6e80153731fbf10a67dd6f6d97c",
+      "captureUTC": "2026-12-27T11:20:38.811056+00:00",
+      "scope": "Historical actual older adopted W1 B capture; not current or new CSS."
+    }
+  },
+  "priorIssue": "1440 desktop both buttons carry duplicate tiny secondary labels adjacent to live status and separate unconfirmed quality warning. 320/390 phones already hide these sublabels per original CSS, not an additional mobile compact change.",
+  "desktopExpected": {
+    "priorVisibleButtonLabelChars": 13,
+    "newVisibleButtonLabelChars": 4,
+    "primaryFontBeforePx": 11.5,
+    "primaryFontAfterPx": 12.5,
+    "minButtonWidthBeforePx": 70,
+    "minButtonWidthAfterPx": 64,
+    "scope": "Static CSS/strings only. Actual computed widths, font/line heights, screenshot and AX tree require browser. Status and original AX names not counted as removed."
+  },
+  "testCommandTargets": [
+    "src/components/Header.responsive.test.tsx",
+    "src/components/PresentationQualityCopy.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx"
+  ],
+  "futureActualGate": {
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "criteria": [
+      "A0/B/A1 same exact native source and interaction mode; default and long project name; editing/viewing actual toggles; desktop 1440 primary labels visible (one line) and truthful protection status+品質は3Dで確認 persist, both secondary labels clipped visually only (same accessible names and title exact, no display:none), no new keyboard stop",
+      "desktop header interaction switch width not greater than A0, visual labels font >=12px; no clip/overlap/header overflow, no loss of brand/menu/history/workspace/view controls; coarse pointer desktop/mobile existing controls >=44px and no action hidden",
+      "320/390 same before/after DOM+style+AX and actual screenshot controls/positions under same route, no new desktop media activation; native keyboard Tab, group arrows/Home/End, Enter/Space, inert drawer and status live unchanged, exact selection and no native/data/export writes",
+      "view mode 2D/分割/3D, focus panels, and lock/presentation scopes remain previous behavior; ordinary outputs exact, no rendering quality claim",
+      "actual browser remains blocked; do not claim actual new screenshot or pixel result"
+    ]
+  }
+}
