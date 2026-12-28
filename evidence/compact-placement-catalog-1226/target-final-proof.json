@@ -1,0 +1,49 @@
+{
+  "terminal": "TARGET_AND_APP_TSC_PASS",
+  "scope": "Source-only combined placement input help and search-first catalog; no actual browser or runtime adoption",
+  "baselineCount": 1226,
+  "candidateCount": 1226,
+  "sameLogicalCount": 1222,
+  "exactChanges": {
+    "src/components/FixturePlacementModeControls.test.tsx": {
+      "beforeSHA256": "5fbef811874ab63e633eaa1f95df2cdae7062f305dd016ccdb53411618a9f0fb",
+      "afterSHA256": "c9b1af3ba6ed9343e904aa9406c7a04d3915034e7a30ebfec99cecfd246eb081",
+      "afterGit": "c767ccb8edc6a4678dac2d76b09f1094e6a19f43"
+    },
+    "src/components/FixturePlacementModeControls.tsx": {
+      "beforeSHA256": "2066fa5512d69f9e2db151b3cfe359341f0bd01fd8378c24d64130b0f2adcf0f",
+      "afterSHA256": "bc8639b8bcc246ddad79254babc669df00fee6bf404acf5b5706f6e7c125dcac",
+      "afterGit": "39c889e745407af8b0c2f09e503495606ce7986f"
+    },
+    "src/components/Inspector.test.tsx": {
+      "beforeSHA256": "37c735f8f39248ad01b4b312c6bf9a60f4abc9066d3a19f03450df88563be185",
+      "afterSHA256": "e2cf48efc0fac371c2e11541ef70afa52516d6ea6db24cbbd1e26b82260cd1e8",
+      "afterGit": "58459d7455ef2830ee55353b5e026049895c4459"
+    },
+    "src/components/Inspector.tsx": {
+      "beforeSHA256": "122cc8e109fbec597392f087f56bcd9f441104fdb9c4267eed9fb027aa82198f",
+      "afterSHA256": "acd17b8f1cee9025cf1defa476e615a925828d9d34f8a959748908c8916492a0",
+      "afterGit": "4c6c4a0ef98186a1fc76c18dbb0b19ee61d0082e"
+    }
+  },
+  "target": {
+    "suites": 7,
+    "tests": 136,
+    "durationSeconds": 14.71,
+    "logSHA256": "905a8189f9c8ad553e90c0d28db04388595af4dd3333c6af0b39a957161e2332"
+  },
+  "initialProposalProofs": [
+    "c5b817d9f0c12cb42a73da70c2f8720a4196517c",
+    "30d405ed3482b3fe9735cc6315bb20b71e8e2756"
+  ],
+  "appTsc": {
+    "exit": 0,
+    "parentSession": 78525,
+    "logBytes": 0,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "targetLogGit": "abf86fc6ff289847b49f4cd2328b8bec350c6809",
+  "priorObservationGit": "19d406246a55586ac2fcc1fbfe307cad251776f3",
+  "full": "parent session11194 pending, no claim",
+  "browser": "HOLD cloud browser policy blocks native/file route; no fake screen"
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1226-phase2",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1226,
+    "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "change": "modify",
+      "before": {
+        "size": 9798,
+        "sha256": "f6b0e506f5a779f9c8856cfc9ae2e5555d71cf0030430670be2b9cebfe59c861"
+      },
+      "after": {
+        "size": 11810,
+        "sha256": "8a6bd43a21c00f0964e5d91387ae8e048bc30514968bbe32809cee5421a44c4f"
+      }
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "change": "modify",
+      "before": {
+        "size": 23955,
+        "sha256": "1b1503fca198be24a23ee272648cb09bc08d8ff8f635d2fc65b8fd3c431b2fd7"
+      },
+      "after": {
+        "size": 25088,
+        "sha256": "35f9d4ea2328e38229ab900857e3e580020397becaee5de413667b75aff5d2cc"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "change": "modify",
+      "before": {
+        "size": 14838,
+        "sha256": "15e109ecc9c885fb22906d4ec01828b918361cd840b46163cdc73cc23078c0ee"
+      },
+      "after": {
+        "size": 18765,
+        "sha256": "e9ead8020574dcb1c19214ba703ffa9ceb5de0104318489c7b74b62e1428b488"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "change": "modify",
+      "before": {
+        "size": 22634,
+        "sha256": "e4d95fc560483fa8dc9139b57f30ab92810ad844af9296b6fbd0220cace79ff1"
+      },
+      "after": {
+        "size": 24411,
+        "sha256": "563b200e8aab41d67bfb2ce2b633a27cbe5cfad25f2197cde844166cc47bfba1"
+      }
+    }
+  ]
+}

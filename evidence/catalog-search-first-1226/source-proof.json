@@ -1,0 +1,122 @@
+{
+  "terminal": "SOURCE_ONLY_CANDIDATE_NOT_TESTED",
+  "base": "current adopted1226 exact component preimages, no branch or runtime mutation",
+  "paths": {
+    "src/components/Inspector.test.tsx": {
+      "before": {
+        "size": 39399,
+        "sha256": "37c735f8f39248ad01b4b312c6bf9a60f4abc9066d3a19f03450df88563be185",
+        "git": "2faa57d5a8f6e30c26f2a98b50fbec6b04cc7149"
+      },
+      "after": {
+        "size": 42589,
+        "sha256": "e2cf48efc0fac371c2e11541ef70afa52516d6ea6db24cbbd1e26b82260cd1e8",
+        "git": "58459d7455ef2830ee55353b5e026049895c4459"
+      }
+    },
+    "src/components/Inspector.tsx": {
+      "before": {
+        "size": 212123,
+        "sha256": "122cc8e109fbec597392f087f56bcd9f441104fdb9c4267eed9fb027aa82198f",
+        "git": "3decd68aab543afc228704bb8842e7377b497970"
+      },
+      "after": {
+        "size": 212307,
+        "sha256": "acd17b8f1cee9025cf1defa476e615a925828d9d34f8a959748908c8916492a0",
+        "git": "4c6c4a0ef98186a1fc76c18dbb0b19ee61d0082e"
+      }
+    }
+  },
+  "unchangedDependencies": {
+    "src/styles.css": {
+      "size": 99476,
+      "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+      "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849"
+    },
+    "src/lib/catalogSearch.ts": {
+      "size": 5196,
+      "sha256": "780485c78ef5422359060fa6eb6ee0ab2f2d6a93be43f2c9d9e66d58163506e4",
+      "git": "7eafdec81d343d1baaa5d909571d059e34e79984"
+    },
+    "src/components/CatalogPresetIdentity.tsx": {
+      "size": 1355,
+      "sha256": "6870c90907a7b9064df5e1b13820af7f2f947878e3a8ea0cd41c91ec3999a911",
+      "git": "676c70765a64f8a61d5e0b8620f9a22d80bcfd9f"
+    },
+    "src/App.tsx": {
+      "size": 256339,
+      "sha256": "41b26b72f694d54ae2ebdc170c524f8a250c40dec11e660acb61375f1e164cef",
+      "git": "483b9192cb65e2fec6c6ca99fb30e1a7f2a327b9"
+    }
+  },
+  "sourceReversibilityProof": "Move exact 8-line original label, select options, warning block from before asset-filter to directly before results; strip only added 3 styles, aria-describedby and id and restore original literal location; full source equals before byte-text exactly. No search/placement/admission/callback changes. All existing copy and IDs unchanged except new support description ID.",
+  "historicalActual": {
+    "320": {
+      "archive": "evidence/2026-12-26/catalog-identity-actual/B-320.zip",
+      "member": "B/320/00-query.png",
+      "archiveLocalDate": [
+        2026,
+        12,
+        26,
+        2,
+        58,
+        18
+      ],
+      "rawSHA256": "6ddce0d5595b77e1a9d02be59c78968e51bfbd9d7d54d3285ce2737bbdcca183",
+      "bytes": 64563
+    },
+    "390": {
+      "archive": "evidence/2026-12-26/catalog-identity-actual/B-390.zip",
+      "member": "B/390/00-query.png",
+      "archiveLocalDate": [
+        2026,
+        12,
+        26,
+        2,
+        58,
+        8
+      ],
+      "rawSHA256": "9835e3758fb97307ba2c98f2b5776ba7fa03c0c76d123371fb4e5df3a35467ce",
+      "bytes": 75597
+    },
+    "1440": {
+      "archive": "evidence/2026-12-26/catalog-identity-actual/B-1440.zip",
+      "member": "B/1440/00-query.png",
+      "archiveLocalDate": [
+        2026,
+        12,
+        26,
+        2,
+        58,
+        0
+      ],
+      "rawSHA256": "ea44c5747438b140c7c115f485b6db081b0d042170969f8e268d816ac10225bf",
+      "bytes": 290778
+    }
+  },
+  "historicalScope": "Catalog identity independent older actual 2026-12-26; images verified raw, not current 1226 actual. MIH-02C search row and support warning above search. At 390 old screenshot visible search top ~428px vs opened summary y~297; approximate visually 131px below, at1440 ~455 versus summary328. At320 top of catalog clipped because focus scroll, no exact current scroll claim.",
+  "design": "Search first in DOM and rendering immediately after summary; no autofocus or auto-opening changes. Search, live result count and existing filters visible first; explicit support selector plus original full warning placed just before results, always visible in open catalog (not nested disclosure), exact source metadata still present. Native 44px minimum search and support plus clear44×44 all widths; other CSS/target semantics unchanged. No text deleted.",
+  "targetTests": [
+    "src/components/Inspector.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/components/CatalogPresetIdentity.test.tsx",
+    "src/lib/catalogSearch.test.ts",
+    "src/components/InspectorBasicPlacementOrder.test.tsx"
+  ],
+  "futureActualGate": {
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "cases": [
+      "A0/B/A1 fresh exact same native sample and source fixture",
+      "manual summary open, Tab focuses search as first focusable; explicit / from noninput scope same opening/focus no surprise automatic keyboard; ShiftTab to summary; IME/composition and Escape/reset unchanged",
+      "keyboard ArrowDown search→first exact result, roving category/result one Tab, Home/End/PageUp/PageDown, no undesired editor key movement; pointer/touch search and clear, focus restoration and no horizontal overflow",
+      "search MIH-02C plus exact floor-supported and generic presets, zero and multi results; filter counts/result ID/order + full ARIA/title/dims/provenance/status exact A0/B/A1. No safety warning truncation. Search first visible before support label/control on manual open, target y relative summary materially earlier without automatic scroll; results still immediately follow support warning. Search, clear and select min44px, explicit coarse controls retain existing44px; category strip may scroll locally only",
+      "unselected supports default same, selected auto name exact; duplicate named host options distinct IDs; explicit host stays after filter/query/reset, stale host clears as before on deletion or level/context change. Floor product does not receive unsupported host; tabletop valid placement same native coordinates/support/FL; full/invalid host no add/fallback and same status. Existing guard is not new certification",
+      "read-only search/filters available, support selector and all add controls disabled, zero writes; exact ordinary exports no-op and same accepted placements A0/B/A1; Undo/Redo same, no catalog/history writes on browse",
+      "distinct screenshot at each width before and after opening/searching, support warning visible prior to touching result, actual 44px bounds/focus checks. No browser currently, not claimed."
+    ]
+  }
+}
