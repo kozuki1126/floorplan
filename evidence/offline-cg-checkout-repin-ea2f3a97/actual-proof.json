@@ -1,0 +1,219 @@
+{
+  "scope": "private CG diagnostic source re-pin only; not renderer/browser/video/package admission",
+  "commit": "ea2f3a97c7055301cb7e3ad4602af8d35a2da681",
+  "inventory": "23873c7afc13fa5aabf826daabb21a20745bbb7ab5d376de2021891f78342c36",
+  "cases": {
+    "historical": {
+      "supervisor": {
+        "bytes": 2522,
+        "sha256": "a3c1c0077ab34a7fb3aa63408b25659dfef04379671deb559077fb58f043b1d0",
+        "git": "869a1a66abedc788f450c499afcb43e43448c308"
+      },
+      "manifest": {
+        "bytes": 2258,
+        "sha256": "1b13f5c303fc31eb8cb8496c6e76a1985ae30273b2c1a58529096f6beab20cf2",
+        "git": "907be06e4dae6ce363f1386823604792c88b8751"
+      },
+      "workerLog": {
+        "bytes": 222,
+        "sha256": "388dd0f04d914db249e27baf8e3b32ae3086ec4e49b7daf007cd332fb032fc49",
+        "git": "190c418cf912e3274c2b22ef3b434cc4562263b3"
+      },
+      "trace": {
+        "bytes": 3747380,
+        "sha256": "9049332958367680257e09e28cc40186e9bdff3fc2d11abe4dbf0ead78f2a040",
+        "git": "a0e89a7484f1f6b1f23941234bb052ce24798d82"
+      },
+      "same1206and1210": {
+        "worker/offline-diagnostic.glb": {
+          "bytes": 10356780,
+          "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "git": "3c1229a7a4b8947780d0a89a90f495aa3759ff86"
+        },
+        "worker/receipt.json": {
+          "bytes": 8211033,
+          "sha256": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+          "git": "0dd66daae3572eda9ca3499e1e721e3dfd7b5f97"
+        }
+      },
+      "old1210Paths": {
+        "worker/offline-diagnostic.glb": "/tmp/offline-cg-result-pack-1210-historical/worker/offline-diagnostic.glb",
+        "worker/receipt.json": "/tmp/offline-cg-result-pack-1210-historical/worker/receipt.json"
+      }
+    },
+    "p0": {
+      "supervisor": {
+        "bytes": 2529,
+        "sha256": "7c77c143285a216a4744fbbbf584781f701c6bb70dadac63f38d09a6dd11334c",
+        "git": "f48602a3d7cce747533a04bc5acd6a290b6fc007"
+      },
+      "manifest": {
+        "bytes": 2256,
+        "sha256": "356b2b965dc8a46100c0537e36a5c25b176624088b19511fdd07877ad105a012",
+        "git": "3c22b72ff57d1365de182ad9014fc25b0c53c68c"
+      },
+      "workerLog": {
+        "bytes": 222,
+        "sha256": "be6ff9c3b7ec7aa91300c439a57591ca1691457c29b7d5bd705defb5af91bd0f",
+        "git": "8a8267eeb1dbac81d62b626f2bf229518760d53e"
+      },
+      "trace": {
+        "bytes": 3183983,
+        "sha256": "3ef72af54a39f5320a1673b0d15f1da6a956e59cddd017479b1d1ffdd01f1d67",
+        "git": "cc3ba2118f523a343f25e52e7f4280b19405e7a6"
+      },
+      "same1206and1210": {
+        "worker/offline-diagnostic.glb": {
+          "bytes": 10284932,
+          "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "git": "1b076cb54bffe900e74017b805b64a8bce0e4225"
+        },
+        "worker/receipt.json": {
+          "bytes": 8234566,
+          "sha256": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "git": "93e1d94e1941c7105ab2be037f49c97396d21479"
+        }
+      },
+      "old1210Paths": {
+        "worker/offline-diagnostic.glb": "/tmp/offline-cg-result-pack-1210-p0/worker/offline-diagnostic.glb",
+        "worker/receipt.json": "/tmp/offline-cg-result-pack-1210-p0/worker/receipt.json"
+      }
+    },
+    "active": {
+      "supervisor": {
+        "bytes": 2593,
+        "sha256": "222401ccc1c79d8feac760ae3aff9e2bae7a4196e35756bc7c98246428d95314",
+        "git": "34597b7af412311515e46378533b42a55c9b1cf5"
+      },
+      "manifest": {
+        "bytes": 2299,
+        "sha256": "5704c8f6a998ca0ca00b866f6fa4db025b6c4f5072f143b6965fce08b95bc56b",
+        "git": "b5369ce6ef01e233f9ee997897a26df17772628c"
+      },
+      "workerLog": {
+        "bytes": 222,
+        "sha256": "ae6a3bf911a70458991caf0c68828be3145e464f559d950fb45de5ec374bd81d",
+        "git": "571a7d5b8fc07858cef3d3c10ed10d3a0e08c139"
+      },
+      "trace": {
+        "bytes": 3204598,
+        "sha256": "e0e5215bed33c63fcb84a0f6157d5748813a5d9736a01d0e8fc018d70cc6186b",
+        "git": "07e73a29bc40e5089cb116640316047d6487d5f3"
+      },
+      "same1206and1210": {
+        "worker/offline-diagnostic.glb": {
+          "bytes": 10389808,
+          "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "git": "3d4780d52f192a30d6410847a2b2d4ee34f80d3b"
+        },
+        "worker/receipt.json": {
+          "bytes": 8299382,
+          "sha256": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "git": "62a381518f12129bf6b8d3ada1e4f41f4546a7b7"
+        }
+      },
+      "old1210Paths": {
+        "worker/offline-diagnostic.glb": "/tmp/offline-cg-result-pack-1210-active/worker/offline-diagnostic.glb",
+        "worker/receipt.json": "/tmp/offline-cg-result-pack-1210-active/worker/receipt.json"
+      }
+    },
+    "passive": {
+      "supervisor": {
+        "bytes": 2792,
+        "sha256": "07a92048d2e56092098b37daaaa01c79cfc63a8f1e364264cbc1e7eac6cafb0d",
+        "git": "283dd27667072da94cff406b98df81e41ffa7917"
+      },
+      "manifest": {
+        "bytes": 2719,
+        "sha256": "2ae6fcc430a3258ed06093e13e1941ba702dd4f6fa6fa678c650cbbd8ba307cb",
+        "git": "416aa5fb1dd3011ed3df044300be3639c59b763d"
+      },
+      "workerLog": {
+        "bytes": 222,
+        "sha256": "8dada4a48fff61fd1272b7d5d848c82a020faf4401bfe3745b0d410785e5bc4c",
+        "git": "c9ccd6c33bb697bf51efafdfebc47fe483a96b10"
+      },
+      "trace": {
+        "bytes": 3205274,
+        "sha256": "3aafb4d0c6ce910c69d5a01ea3d53906861d7236dc91e4c4d5dd8500258ae55b",
+        "git": "8bc458f4a45f75bc3191eaec54b37962e4cb5f85"
+      },
+      "same1206and1210": {
+        "worker/offline-diagnostic.glb": {
+          "bytes": 10389884,
+          "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "git": "a9aa9c92066ed4ff0308cdc611432d2864d83ddb"
+        },
+        "worker/receipt.json": {
+          "bytes": 8300763,
+          "sha256": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "git": "ec09da0f25113b5681c3b1e8472c57cd56e1ad39"
+        }
+      },
+      "old1210Paths": {
+        "worker/offline-diagnostic.glb": "/tmp/offline-cg-result-pack-1210-passive/worker/offline-diagnostic.glb",
+        "worker/receipt.json": "/tmp/offline-cg-result-pack-1210-passive/worker/receipt.json"
+      }
+    }
+  },
+  "units": {
+    "passed": 27,
+    "defaultDiscovered": 553,
+    "unit": {
+      "bytes": 2510,
+      "sha256": "8a36fd4a5856c459549b86109ebbd83b9721b6c62d205d1cff1ad1604e2a4ee3",
+      "git": "c0a3c83c18ff0936628e1ce6b329798e8290113e"
+    },
+    "default": {
+      "bytes": 26533,
+      "sha256": "2b5ab30e8e1de698e9d80a7873c8ee98c7673506e41fb28d88c4642eca69694f",
+      "git": "6a4d5092ce52d6f53fb6e9d61a27453db5a81695"
+    },
+    "optIn": {
+      "bytes": 54,
+      "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee",
+      "git": "367f26f653e60f8cd2b1cb3dc81a379c797352ed"
+    }
+  },
+  "runtime": {
+    "buildPass": {
+      "bytes": 576,
+      "sha256": "0c63fc782adf2ba23a20c9cfe1e3dcfa72f51de7ac6f1fcc8ee99b2fb4d8d0c3",
+      "git": "05403cfaf5c2a2f674600e5ab478b699e1f21da3"
+    },
+    "exact8": {
+      "index.html": "fa9721a2272562b4b1dcda388147371d9c2ca447b58b600524c59307afb0face",
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c",
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa",
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67",
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+    },
+    "distReceipt": {
+      "bytes": 2351,
+      "sha256": "8ee162bd59f9a90a92f3949442de8ba3dbd1dec6e45774d673c084fc52952502",
+      "git": "3debf973f5665f89c6c26100a74942a724f86b4b"
+    }
+  },
+  "archive": {
+    "contract": {
+      "bytes": 16957,
+      "sha256": "162c06468e329a263d2cf5b9c008248413ff555f0033752d8101b4161a45cb12",
+      "git": "031c02795215c9a2922545be52e351a55da87814"
+    },
+    "README": {
+      "bytes": 7546,
+      "sha256": "5af887a0714c696540ddceac4d7e59a7b64f55d92a1707ff5418c42204705eaa",
+      "git": "01a64f6bdc0bf44555c2cbe73f523cabc0ff7c15"
+    },
+    "old1210": "direct pre-cleanup triple SHA comparison all8 observed by independent subagent, retained1206+1216 exact; root retention receipt separate if duplicate cleanup occurs",
+    "hardlinkRetention": {
+      "bytes": 8675,
+      "sha256": "77596829c46ba7eabcef50990d5f39fe3cf030963f85f348f943fc032ce2cdf7",
+      "git": "9148646796a9312637b7368857f39de21f25db36"
+    },
+    "hardlinkVerification": "all24 old 1208/c292bbae/1210 paths exist as regular files, same dev/inode and bytes with current1216 corresponding raw; retained1206 independent, no raw writes"
+  }
+}
