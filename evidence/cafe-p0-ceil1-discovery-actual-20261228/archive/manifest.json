@@ -1,0 +1,129 @@
+{
+  "scope": "CEIL1_RAW_GEOMETRY_MATERIAL_REFERENCE_PASS_ONLY, not physical/renderer/video/package admission",
+  "format": "USTAR sorted fixed mode0644 uid/gid/mtime0 zstd -T1 -10 --long=26",
+  "archiveBytes": 2001593,
+  "archiveSHA256": "183c672bd7908263f3239a225158757bbc903e82343434ce478f26bbbd4d5d56",
+  "tarSHA256": "1b250450deedd85c9af56358477475948e09e6cc29c03784efad332b8612411c",
+  "files": [
+    {
+      "path": "active/manifest.json",
+      "bytes": 570,
+      "sha256": "6d8f2c523f47b70f51ae4769930acbf9d91b5ad72b1a5fa2f1b34493b368385b"
+    },
+    {
+      "path": "active/supervisor.json",
+      "bytes": 1576,
+      "sha256": "119ff83395e07e08dc787112fc0be4ec1a181e40a479588c8846d4ee7b079ad7"
+    },
+    {
+      "path": "active/terminal.log",
+      "bytes": 1399,
+      "sha256": "44aaa0932bcf3fa045d87d970045bcf642ef502b460491c7b61308e40567a1fb"
+    },
+    {
+      "path": "active/worker.log",
+      "bytes": 220,
+      "sha256": "4ee2575f31f9294417a2183a18dbe5ffa55c6238eb647d4fceee78e7aa853266"
+    },
+    {
+      "path": "active/worker/offline-diagnostic.glb",
+      "bytes": 10288600,
+      "sha256": "a49110d83ac9d75e8518a2cb39dfee09c2347826ee4e8504891851b33a136a6d"
+    },
+    {
+      "path": "active/worker/receipt.json",
+      "bytes": 4157679,
+      "sha256": "ea1be9b6d1c801ee3728c135834d941a9783e9b0349ab9ba9070308e1fb9668b"
+    },
+    {
+      "path": "active/worker/trace.jsonl",
+      "bytes": 2598544,
+      "sha256": "2b622056ae7319645cad4c0bc844baf1ce99323259764b70c09cddfbfaeec84a"
+    },
+    {
+      "path": "independent-raw-compare.json",
+      "bytes": 1383,
+      "sha256": "173d8839240e751776d1b121c96e25923455a0592615ef1f0082e6784bb35892"
+    },
+    {
+      "path": "passive/manifest.json",
+      "bytes": 572,
+      "sha256": "df759fbbf70be314839e57e370fe430253ef99d24a550dbc9810bcf659ed6495"
+    },
+    {
+      "path": "passive/supervisor.json",
+      "bytes": 1577,
+      "sha256": "3f44f2f1e7e6a02041a8f84f5f108c5c2d53cb4c446308f96c67abb2cbb98a38"
+    },
+    {
+      "path": "passive/terminal.log",
+      "bytes": 1400,
+      "sha256": "8c7ebf6af2b25b8b3ea322a444f4554580f2edbdde7b4477e0bb9ce18f2d96d1"
+    },
+    {
+      "path": "passive/worker.log",
+      "bytes": 220,
+      "sha256": "dc329e1e79c7d8287c917d1565ad8d07012163bbeb8450e49670002cb5a0c65f"
+    },
+    {
+      "path": "passive/worker/offline-diagnostic.glb",
+      "bytes": 10288676,
+      "sha256": "1ba6f541eaaf45934f048159f2e200b82815e351b2e9aade6b12bc3ff09a28d4"
+    },
+    {
+      "path": "passive/worker/receipt.json",
+      "bytes": 4158233,
+      "sha256": "05527d3af487307b64d25d01b54b59d793b7b7ecf29b6d07efce387185823765"
+    },
+    {
+      "path": "passive/worker/trace.jsonl",
+      "bytes": 2596193,
+      "sha256": "c60757dbe1d95ac202596f3838cee5130e37c7621937e986b2dee8cc4b6e096d"
+    }
+  ],
+  "parts": [
+    {
+      "file": "part-000.bin",
+      "bytes": 480000,
+      "sha256": "f72edcc1ec3c661b3df709899b947f4409577f5184a754750251eb7c6d21b765",
+      "git": "2d6ab78ae7e1cda58db3aa83c03294269dca21e6"
+    },
+    {
+      "file": "part-001.bin",
+      "bytes": 480000,
+      "sha256": "b9a7d0702a6b2f6aa00223e9f24ad793621c7d1686d1963dab9cb0fe651ef0c5",
+      "git": "fb424613695f05a5c854d504bf58977604dae97c"
+    },
+    {
+      "file": "part-002.bin",
+      "bytes": 480000,
+      "sha256": "fab22e557d2553c5586cd598c40089b02c6937b4b10776e53a983f894a2a9870",
+      "git": "9f8a6ff22a3e95e35884b7e2cc235071637f1952"
+    },
+    {
+      "file": "part-003.bin",
+      "bytes": 480000,
+      "sha256": "fff27f62e622fff2c1b9b0e9ba60682829ce5cc6b79622d0d9848d3dfe2c34ac",
+      "git": "58e7e4a0092f1d0e2e4a7a62b1f363f6f5305133"
+    },
+    {
+      "file": "part-004.bin",
+      "bytes": 81593,
+      "sha256": "df0edd9b157dc2cd00d82703490138a50ee1ce32d931a384c0f9ae23c0b59e9b",
+      "git": "33e5d71bceb9c0bb61c960fec3512f69dc422954"
+    }
+  ],
+  "archiveRestore": {
+    "order": "concatenate part-000.bin through part-004.bin in ascending order; verify SHA256 before zstd-decompress; verify tar SHA, all 15 member byte counts and SHA256 after extraction",
+    "allOriginalsCompared": true,
+    "allTarMembersExact": true,
+    "partsConcatExact": true,
+    "remoteGitBlobIdsVerifiedAgainstLocalGitObjectHash": true
+  },
+  "sourceEvidenceGit": "c0c82b307337853c74c6ec5ca88e2bb6d48709f1",
+  "comparatorSourceGit": "b09d4bd2db1e4d8e73d141bf840d5d257af64890",
+  "comparatorActualGit": "8fa6c8becb946e93cea55356104231bc4405f834",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
