@@ -1,0 +1,216 @@
+{
+  "terminal": "PREREG_COVER1_V2_EXACT_OWNER_POINTER_NO_THRESHOLD_CHANGE",
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "rawMaterialIndex": 200,
+  "rawMaterial": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.5209955731953768,
+        0.8069522576650873,
+        0.85499260812105,
+        0.28
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.12
+    },
+    "alphaMode": "BLEND",
+    "name": "透明ガラス",
+    "extras": {
+      "materialDefinitionId": "mat_glass_clear"
+    },
+    "extensions": {
+      "KHR_materials_transmission": {
+        "transmissionFactor": 0.9047999999999999
+      },
+      "KHR_materials_volume": {
+        "thicknessFactor": 0.025,
+        "attenuationDistance": 3.2,
+        "attenuationColor": [
+          0.48514994004665124,
+          0.7304607400847158,
+          0.6938717612856897
+        ]
+      }
+    }
+  },
+  "rawNode": 837,
+  "rawMesh": 815,
+  "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+  "wall": "wall-fictional-bakery-mugi-20261227-partition",
+  "rawPositionDimensionsM": [
+    3.0,
+    1.399999976158142,
+    0.025200000032782555
+  ],
+  "rawVertexCount": 24,
+  "uniqueVertices": 8,
+  "triangles": 12,
+  "undirectedEdgeUseCount": 2,
+  "signedVolumeM3": 0.10583999833524227,
+  "materialUsers": [
+    837
+  ],
+  "actualOwnerName": "Mesh_815",
+  "actualOwnerLabel": 781,
+  "allSourceFirstHitPixels": 18005,
+  "pureGlassROI": [
+    65,
+    130,
+    240,
+    160
+  ],
+  "pureGlassPixels": 5250,
+  "oldGlassROI": [
+    173,
+    109,
+    223,
+    118
+  ],
+  "oldGlassMixedOwnerCounts": {
+    "Mesh_815": 350,
+    "Mesh_819": 100
+  },
+  "H1B64ReceiptSHA": "381ba35b7f4d2c72b42e118406098aec805e60f8a8ffbe766a29eda87903ccd6",
+  "H1B64ComparisonSHA": "798db996eb00fb016d1988f6d850a208a5fb8679cdb423a03d75b2ff7501613f",
+  "H1B64": {
+    "pngSHA": "000cfddbb51998d9573db293d68e9c2230bd9836afa47a0feafed4db99a2e4e4",
+    "exrSHA": "0ccf282c00453bfb9c9488b2d13f7c2d44c4cdb07f27d06f3101344b1663821b",
+    "nativeDigest": "c04961999a51bc1c8de5e923da83628d63a99d545d4d8b5b1e43afc75d8f1954"
+  },
+  "analyticA64ReceiptSHA": "840c469dab300f7ec02ec0fe63b8ebec8a362d71a4a3e31cb9c02dc6d5036c82",
+  "analyticA64ComparisonSHA": "2051c411e7563002b824bb6719d4376485a8dc855f40075772bbdcc676d63769",
+  "analyticA64PNG": "1584ea449cbcf7926f6ab870fade15dcf129159b8e8e8b85d7f141599cf922e3",
+  "analyticA64EXR": "4c6f0d7463ffc1410fe51fa89576f60340939749525f8de529dae1b8ba2671da",
+  "sourceMasksSHA": {
+    "owners": "00b6b08d1a4916cb730e01b965a106c9e4151c42490fe34f93ec833f313f12bb",
+    "emitters": "423ffda9df2e878b3181eb045c7d530c84b79e78a1b92ccb734f79b6ce44e2ac",
+    "housing": "0d9b1c6ddfe010e4e2ac8987033424aeaca7ee66b4ce6e84087cc40fc98450f4"
+  },
+  "config": {
+    "camera": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806
+      ],
+      [
+        0.0,
+        0.04117261990904808,
+        -0.9991520643234253,
+        -5.325454235076904
+      ],
+      [
+        0.0,
+        0.9991520643234253,
+        0.04117261990904808,
+        1.6200000047683716
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 26.0,
+    "sensorWidth": 36.0,
+    "resolution": [
+      640,
+      360,
+      100
+    ],
+    "samples": 64,
+    "seed": 17,
+    "cpu": "CPU",
+    "threads": 1,
+    "denoise": false,
+    "adaptive": false,
+    "guiding": false,
+    "minBounces": 0,
+    "maxBounces": 6,
+    "diffuse": 3,
+    "glossy": 3,
+    "transmission": 4,
+    "AgX": [
+      "sRGB",
+      "AgX",
+      "None",
+      0.0,
+      1.0,
+      false
+    ],
+    "PNG": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "world": [
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      0.44999998807907104
+    ]
+  },
+  "oneScalar": {
+    "socket": "Principled BSDF Alpha",
+    "oldSourceCoverage": 0.28,
+    "newCoverage": 1.0,
+    "allOtherSocketsNodesLinksExact": true,
+    "sourceNativeGLBUnchanged": true
+  },
+  "sourceImporterSHA": "424d0dbb82c23cb09c8296e08302c499a63fc3932ee2b1e1df01fe128a9d465f",
+  "technicalReferences": [
+    {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md",
+      "finding": "alpha coverage models presence of a surface, optical transmission models refraction/reflection/absorption. Continuous transmissive pane uses complete coverage (OPAQUE alpha mode); alpha coverage partial is for holes/missing surface."
+    },
+    {
+      "url": "https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf",
+      "finding": "manufacturer technical bulletin ATS-129 September 2026 p2 n1.523 at 0.5893um; supports real refractive interface, not a 28% physically present pane or product identity. Existing source IOR remains untouched, no manufacturer glazing claim."
+    }
+  ],
+  "fixedLocalGates": {
+    "allSourceMasksExact": true,
+    "targetPureROIMeanAbsChangeMinDN": 3,
+    "targetPureROIClipMax": 0.01,
+    "targetPureROILinearFiniteNonnegative": true,
+    "nonTargetRoomMeanAbsMaxDN": 3,
+    "nonTargetRoomLinearMeanRatioMin": 0.8,
+    "nonTargetRoomLinearMeanRatioMax": 1.25,
+    "nonTargetRoomMADRatioMax": 1.2,
+    "nonTargetRoomClipMax": 0.01,
+    "edgeRatioMin": 0.8,
+    "edgeShiftMaxPx": 1,
+    "emitterMedianLinearRatioMin": 0.99,
+    "emitterMedianLinearRatioMax": 1.01,
+    "housingClipMax": 0.01
+  },
+  "scope": "Candidate only changes full surface coverage, not transmittance, tint, volume, roughness, IOR, dimensions, design data or ordinary GLB. A0/A1 exact H1 B64 raw controls, source geometry/owner masks exact; pure glass local effect and manual review for background clarity/reflection/ghosting; old mixed glass ROI remains separately reported against matched analytic A64 (original old nine gates unchanged), never claim image improvement from magnitude alone. Strict source and output control fail if any gate fails. Before renderer, root nonrender socket probe plus native source BVH through-pane rays and background role check required. Prior H1/S64/matched64 HOLDs retained; fictional design, no thickness/product/installation certification.",
+  "priorProbeHOLD": {
+    "probeSHA": "0be8e9e67ef3ed1723da71e4996d742dc7e9eb6d5e2c986cb7d9348160b634fa",
+    "logSHA": "14b83ac3aed26f0b941673a5af8df267eb2485d6e429f92149600a83ba07fc15",
+    "reason": "raw GLB 3 identical material names distinct index180/182/200; name lookup picked front-left instead of target production pane",
+    "rawSourceRoles": [
+      {
+        "rawMaterial": 180,
+        "object": "Mesh_186",
+        "owner": "opening-fictional-bakery-mugi-20261227-show-left"
+      },
+      {
+        "rawMaterial": 182,
+        "object": "Mesh_191",
+        "owner": "opening-fictional-bakery-mugi-20261227-show-right"
+      },
+      {
+        "rawMaterial": 200,
+        "object": "Mesh_815",
+        "owner": "opening-fictional-bakery-mugi-20261227-production-view"
+      }
+    ],
+    "correction": "resolve exact native object + semantic owner then unique slot material pointer; preserve all previous socket/ray/volume/threshold conditions and source untouched"
+  }
+}
