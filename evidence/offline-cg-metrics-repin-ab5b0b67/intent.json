@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1216",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1216,
+    "sha256": "23873c7afc13fa5aabf826daabb21a20745bbb7ab5d376de2021891f78342c36",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/MetricsPanel.test.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6712,
+        "sha256": "993924dbb95214673fa334b63b0a6a4787f20cf5c195e20f3597c8a8bb44083e"
+      },
+      "after": {
+        "size": 9280,
+        "sha256": "7f6b883283945f9212d234e73eb2084bf3a2929efa97689817a761be7ef6a57a"
+      }
+    },
+    {
+      "path": "src/components/MetricsPanel.tsx",
+      "change": "modify",
+      "before": {
+        "size": 14441,
+        "sha256": "36ffae8ba9d0783cb9856bdf72acd3e23c79dce58e2e72582e120efbd4c75078"
+      },
+      "after": {
+        "size": 15057,
+        "sha256": "8fd44c5b8598c038d0ad8bfac6902a74e1506c2fc976f4ca9a81c5ceac82a0f5"
+      }
+    }
+  ]
+}
