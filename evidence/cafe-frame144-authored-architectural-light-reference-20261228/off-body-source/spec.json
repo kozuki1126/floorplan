@@ -1,0 +1,80 @@
+{
+  "schema": "floorplan-fyy56024k-off-body-source-limited-v1",
+  "product": "FYY56024K LT9",
+  "manufacturer": "Panasonic",
+  "sourceStatus": "EXACT_SKU_CATALOG_ENVELOPE_AND_APPEARANCE_PLUS_ADJACENT_FYY56020K_DRAWING_FAMILY_APPROX_ONLY",
+  "sources": {
+    "exactSku": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=hinmei&ct=zentai&hinban=FYY56024K&id=S00318676",
+    "exactSheet": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/doc/FYY56024KLT9.pdf",
+    "familyDrawing": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/04/18/2026041800200173.PDF",
+    "familyDrawingId": "FYY56020K-K1 (5000K adjacent SKU, 2022-02-01; not exact FYY56024K approved drawing)",
+    "mount": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=hinmei&ct=zentai&hinban=FYY80035&id=S00074087",
+    "sourceAcquisition": "Exact catalog PDF observed including curved body image/outline, exact approved drawing inaccessible in current search/maintenance. Adjacent family geometry not proof of exact variant."
+  },
+  "stockFacts": {
+    "lengthMm": 1156,
+    "widthMm": 268,
+    "heightMm": 61,
+    "massKg": 7,
+    "colorTemperatureK": 4000,
+    "lumensAggregate": 4910,
+    "electricalPowerW": 49,
+    "voltageV": [
+      100,
+      242
+    ],
+    "referencePriceYenExTax": 179000,
+    "hangerPitchMm": 1000,
+    "upperLowerSwitchable": true
+  },
+  "provisionalGeometry": {
+    "endCapThicknessMm": 6,
+    "centralChannelHalfWidthMm": 16,
+    "illustrativeLowerLouverPitchMm": 31.6,
+    "illustrativeLouverThicknessMm": 0.6,
+    "illustrativeLouverCountNearMid": 35,
+    "wingProfile": "original normalized curved trough profile; outer envelope only exact",
+    "lowerOptic": "adjacent family opal role; simplified opaque OFF, geometry approximate",
+    "upperOptic": "adjacent family prism role; two simple OFF opaque approximate panels",
+    "upperLowerOpticalSplit": "UNKNOWN",
+    "allSubdimensionsAreReferenceOnly": true
+  },
+  "hostRisk": {
+    "ceilingFlMm": 2740,
+    "ceilingThicknessMm": 60,
+    "hangerRecessDepthMm": 70,
+    "hangerHoleDiaMm": 85,
+    "extraUnknownPlenumMm": 10,
+    "referenceDropMm": 500,
+    "fixtureBottomFlMm": 2240,
+    "fixtureTopFlMm": 2301,
+    "hostId": "ceiling-fictional-cafe-P0-service-reference-v1",
+    "pitchReferenceMm": 1000,
+    "physicalInstallationVerified": false,
+    "structureAndMepUnknown": true,
+    "mountGeometryExcluded": true
+  },
+  "materials": [
+    "silver_aluminum_body_off",
+    "silver_abs_ends_off",
+    "silver_steel_louver_off",
+    "opal_lower_off_reference",
+    "prism_upper_off_reference"
+  ],
+  "assetScope": "independent OFF body source-reference only; no hanger/cable/ceiling geometry, no emitter, no registration, no actual cost/install source claim",
+  "gates": {
+    "nearTrisMax": 12000,
+    "midTrisMax": 3000,
+    "farTrisMax": 500,
+    "drawMax": 5,
+    "bytesMax": 1048576,
+    "exactBodyBoundsMm": [
+      1156,
+      268,
+      61
+    ],
+    "emissionZero": true,
+    "registration": false,
+    "wholeAppearance": "HOLD_EXACT_APPROVED_DRAWING_MISSING"
+  }
+}
