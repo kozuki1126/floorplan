@@ -1,0 +1,612 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990" font-family="'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif" data-sheet-size="A3-landscape" data-drafting-profile="reference-only" data-drawing-profile="opening-location-paired-primary-v1" data-source-document-sha256="8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc" data-opening-location-pair-complete="true" data-drawing-set-complete="false" data-project-id="fiction-localmart" data-level-id="level_ground" data-drawing-number="FP-01" data-schema-version="4" data-document-revision="2026-12-27T09:40:00.000Z" data-drawing-identity="floorplan:fiction-localmart:level:level_ground:profile:a3-jis-plan:opening-location-paired-primary-v1" data-scale-mode="jis" data-scale-denominator="50" data-scale-label="1:50" data-scale-svg-units-per-meter="66.666667" data-physical-mm-per-meter="20.000000" data-dimension-unit="mm" data-layout="wide-with-schedule" data-vertical-diagnostic-count="0">
+<title>LOCAL MART 10.8 ／ 架空路面コンビニ 2D平面図</title>
+<desc>縮尺付きの店舗平面図。対象階1F。ゾーン8件、什器33件、壁6件、開口5件、天井1件、垂直動線0件、無効垂直動線0件、障害物0件。</desc>
+<metadata data-role="ordinary-drawing-output-contract-reference">{&quot;profile&quot;:&quot;JIS-aligned architectural concept drawing&quot;,&quot;drawingProfile&quot;:&quot;a3-jis-plan&quot;,&quot;projectId&quot;:&quot;fiction-localmart&quot;,&quot;levelId&quot;:&quot;level_ground&quot;,&quot;drawingNumber&quot;:&quot;FP-01&quot;,&quot;schemaVersion&quot;:4,&quot;revision&quot;:&quot;2026-12-27T09:40:00.000Z&quot;,&quot;stableIdentity&quot;:&quot;floorplan:fiction-localmart:level:level_ground:profile:a3-jis-plan&quot;,&quot;primaryReference&quot;:&quot;JIS A 0150:1999&quot;,&quot;crossReferences&quot;:[&quot;JIS Z 8310:2010&quot;,&quot;JIS Z 8311:1998&quot;,&quot;JIS Z 8317-1:2008&quot;],&quot;supplementaryReference&quot;:&quot;JIS B 0001:2019 (mechanical drafting scope only)&quot;,&quot;conformityClaim&quot;:&quot;not-certified&quot;,&quot;sheet&quot;:&quot;A3 landscape&quot;,&quot;widthMm&quot;:420,&quot;heightMm&quot;:297,&quot;scale&quot;:&quot;1:50&quot;,&quot;dimensionUnit&quot;:&quot;mm&quot;,&quot;printCondition&quot;:&quot;A3 100%&quot;}</metadata>
+<metadata data-role="opening-location-paired-contract">{&quot;profile&quot;:&quot;opening-location-paired-drawing-v1&quot;,&quot;source&quot;:{&quot;projectId&quot;:&quot;fiction-localmart&quot;,&quot;levelId&quot;:&quot;level_ground&quot;,&quot;revision&quot;:&quot;2026-12-27T09:40:00.000Z&quot;,&quot;documentSHA256&quot;:&quot;8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc&quot;},&quot;primaryNumber&quot;:&quot;FP-01&quot;,&quot;detailNumber&quot;:&quot;FP-01-O01&quot;,&quot;scale&quot;:&quot;1:50&quot;,&quot;openings&quot;:[{&quot;openingId&quot;:&quot;opening-mart-receiving&quot;,&quot;hostWallId&quot;:&quot;wall-mart-back&quot;,&quot;mark&quot;:&quot;D01&quot;,&quot;widthM&quot;:1.1,&quot;heightM&quot;:2.2,&quot;offsetM&quot;:1.65,&quot;sillM&quot;:0,&quot;operation&quot;:&quot;sliding&quot;,&quot;variant&quot;:&quot;sliding&quot;,&quot;handing&quot;:&quot;left&quot;,&quot;opensToward&quot;:&quot;positive-normal&quot;,&quot;leafCount&quot;:1},{&quot;openingId&quot;:&quot;opening-mart-entry&quot;,&quot;hostWallId&quot;:&quot;wall-mart-front&quot;,&quot;mark&quot;:&quot;D02&quot;,&quot;widthM&quot;:2.4,&quot;heightM&quot;:2.25,&quot;offsetM&quot;:5.4,&quot;sillM&quot;:0,&quot;operation&quot;:&quot;sliding&quot;,&quot;variant&quot;:&quot;sliding&quot;,&quot;handing&quot;:&quot;left&quot;,&quot;opensToward&quot;:&quot;positive-normal&quot;,&quot;leafCount&quot;:2},{&quot;openingId&quot;:&quot;opening-mart-glass-left&quot;,&quot;hostWallId&quot;:&quot;wall-mart-front&quot;,&quot;mark&quot;:&quot;W01&quot;,&quot;widthM&quot;:1.8,&quot;heightM&quot;:1.8,&quot;offsetM&quot;:2.1,&quot;sillM&quot;:0.35,&quot;operation&quot;:&quot;fixed&quot;,&quot;variant&quot;:&quot;window&quot;,&quot;handing&quot;:&quot;left&quot;,&quot;opensToward&quot;:&quot;positive-normal&quot;,&quot;leafCount&quot;:0},{&quot;openingId&quot;:&quot;opening-mart-glass-right&quot;,&quot;hostWallId&quot;:&quot;wall-mart-front&quot;,&quot;mark&quot;:&quot;W02&quot;,&quot;widthM&quot;:2.2,&quot;heightM&quot;:1.8,&quot;offsetM&quot;:8.7,&quot;sillM&quot;:0.35,&quot;operation&quot;:&quot;fixed&quot;,&quot;variant&quot;:&quot;window&quot;,&quot;handing&quot;:&quot;left&quot;,&quot;opensToward&quot;:&quot;positive-normal&quot;,&quot;leafCount&quot;:0},{&quot;openingId&quot;:&quot;opening-mart-stock&quot;,&quot;hostWallId&quot;:&quot;wall-mart-stock-front&quot;,&quot;mark&quot;:&quot;D03&quot;,&quot;widthM&quot;:1.1,&quot;heightM&quot;:2.1,&quot;offsetM&quot;:1.6,&quot;sillM&quot;:0,&quot;operation&quot;:&quot;sliding&quot;,&quot;variant&quot;:&quot;sliding&quot;,&quot;handing&quot;:&quot;left&quot;,&quot;opensToward&quot;:&quot;positive-normal&quot;,&quot;leafCount&quot;:1}],&quot;pairComplete&quot;:true,&quot;drawingSetComplete&quot;:false,&quot;jisCertification&quot;:false,&quot;physicalAdmission&quot;:false,&quot;sheetRole&quot;:&quot;primary&quot;,&quot;openingMarkLocation&quot;:&quot;detail-only&quot;,&quot;ordinaryContractReferencePreserved&quot;:true}</metadata>
+<defs>
+<clipPath id="plan-shell-clip"><path d="M 83.99999999999994 74.5 L 804 74.5 L 804 714.5 L 83.99999999999994 714.5 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+<pattern id="plan-blocked-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#7d8385" fill-opacity="0.42"/><line x1="0" y1="0" x2="0" y2="12" stroke="#353b3d" stroke-width="3"/></pattern>
+<pattern id="plan-ceiling-hatch" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M -3 3 L 3 -3 M 0 14 L 14 0 M 11 17 L 17 11" stroke="#526b79" stroke-opacity="0.38" stroke-width="1.35"/><circle cx="7" cy="7" r="1.15" fill="#526b79" fill-opacity="0.28"/></pattern>
+<pattern id="plan-void-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f7f9f8"/><line x1="0" y1="0" x2="0" y2="10" stroke="#9ca9a4" stroke-opacity="0.5" stroke-width="1.2"/></pattern>
+<pattern id="plan-retired-footprint-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef1ef" fill-opacity="0.72"/><path d="M 0 6 H 12 M 6 0 V 12" stroke="#758680" stroke-opacity="0.32" stroke-width="0.8"/><circle cx="6" cy="6" r="1.35" fill="#758680" fill-opacity="0.62"/></pattern>
+<marker id="plan-dim-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M 7 0 L 0 3.5 L 7 7 z" fill="#5c746b"/></marker>
+</defs>
+<rect width="1400" height="990" fill="#fcfbf7"/>
+<path data-role="footprint-floor" d="M 83.99999999999994 74.5 L 804 74.5 L 804 714.5 L 83.99999999999994 714.5 Z" fill="#f6f3ea" fill-rule="evenodd" stroke="none"/>
+<g id="underlays" clip-path="url(#plan-shell-clip)">
+</g>
+<g stroke="#d8d5c9" stroke-width="0.7" clip-path="url(#plan-shell-clip)">
+<line x1="83.99999999999994" y1="74.5" x2="83.99999999999994" y2="714.5"/>
+<line x1="150.66666666666663" y1="74.5" x2="150.66666666666663" y2="714.5"/>
+<line x1="217.3333333333333" y1="74.5" x2="217.3333333333333" y2="714.5"/>
+<line x1="283.99999999999994" y1="74.5" x2="283.99999999999994" y2="714.5"/>
+<line x1="350.66666666666663" y1="74.5" x2="350.66666666666663" y2="714.5"/>
+<line x1="417.3333333333333" y1="74.5" x2="417.3333333333333" y2="714.5"/>
+<line x1="483.99999999999994" y1="74.5" x2="483.99999999999994" y2="714.5"/>
+<line x1="550.6666666666666" y1="74.5" x2="550.6666666666666" y2="714.5"/>
+<line x1="617.3333333333333" y1="74.5" x2="617.3333333333333" y2="714.5"/>
+<line x1="684" y1="74.5" x2="684" y2="714.5"/>
+<line x1="750.6666666666667" y1="74.5" x2="750.6666666666667" y2="714.5"/>
+<line x1="83.99999999999994" y1="74.5" x2="804" y2="74.5"/>
+<line x1="83.99999999999994" y1="141.16666666666669" x2="804" y2="141.16666666666669"/>
+<line x1="83.99999999999994" y1="207.83333333333334" x2="804" y2="207.83333333333334"/>
+<line x1="83.99999999999994" y1="274.5" x2="804" y2="274.5"/>
+<line x1="83.99999999999994" y1="341.1666666666667" x2="804" y2="341.1666666666667"/>
+<line x1="83.99999999999994" y1="407.83333333333337" x2="804" y2="407.83333333333337"/>
+<line x1="83.99999999999994" y1="474.5" x2="804" y2="474.5"/>
+<line x1="83.99999999999994" y1="541.1666666666667" x2="804" y2="541.1666666666667"/>
+<line x1="83.99999999999994" y1="607.8333333333334" x2="804" y2="607.8333333333334"/>
+<line x1="83.99999999999994" y1="674.5" x2="804" y2="674.5"/>
+</g>
+<polygon data-print-zone-kind="storage" points="83.99999999999994,74.5 303.99999999999994,74.5 303.99999999999994,221.16666666666669 83.99999999999994,221.16666666666669" fill="#a8a29a" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="dairy" points="307.33333333333326,74.5 780.6666666666665,74.5 780.6666666666665,247.83333333333334 307.33333333333326,247.83333333333334" fill="#a9cede" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="sales" points="277.33333333333326,254.50000000000003 590.6666666666666,254.50000000000003 590.6666666666666,534.5 277.33333333333326,534.5" fill="#e9c46a" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="frozen" points="624,451.16666666666674 790.6666666666667,451.16666666666674 790.6666666666667,631.1666666666669 624,631.1666666666669" fill="#8db7d9" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="checkout" points="83.99999999999994,554.5 240.66666666666663,554.5 240.66666666666663,701.1666666666667 83.99999999999994,701.1666666666667" fill="#8fa9d8" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="queue" points="243.99999999999994,551.1666666666667 350.66666666666663,551.1666666666667 350.66666666666663,634.5000000000001 243.99999999999994,634.5000000000001" fill="#d5d8d4" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="entrance" points="364,621.1666666666666 524,621.1666666666666 524,714.5 364,714.5" fill="#7fb7a8" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon data-print-zone-kind="staff" points="157.3333333333333,227.83333333333334 223.99999999999997,227.83333333333334 223.99999999999997,547.8333333333334 157.3333333333333,547.8333333333334" fill="#b5b8ac" fill-opacity="0.55" stroke="#4c5a52" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="ceilings" data-role="ceiling-reference-overlay" fill="url(#plan-ceiling-hatch)" stroke="#526b79" stroke-opacity="0.88" stroke-width="1.45" stroke-dasharray="12 6 2 6" stroke-linejoin="round">
+<polygon data-ceiling-id="ceiling-mart-fitout-reference-ceil1" data-ceiling-mark="C01" points="83.99999999999994,74.5 804,74.5 804,714.5 83.99999999999994,714.5"><title>天井 架空店舗内装天井 FL2640（設計仮定） · FL+2.64m</title></polygon>
+</g>
+<g id="fixtures" stroke="#4a443a" stroke-width="1.2" stroke-linejoin="round">
+<polygon points="100.66666666666661,91.16666666666666 180.66666666666663,91.16666666666666 180.66666666666663,121.16666666666666 100.66666666666661,121.16666666666666" fill="#d6d8d2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-stock" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="450" data-plan-x-min-mm="250" data-plan-y-min-mm="250" data-plan-x-width-mm="1200" data-plan-y-width-mm="450"/>
+<line x1="123.0666666666666" y1="95.16666666666666" x2="158.2666666666666" y2="95.16666666666666" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 140.66666666666663 106.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="104.86666666666662" y1="101.36666666666667" x2="176.46666666666664" y2="101.36666666666667"/>
+<line x1="104.86666666666662" y1="110.96666666666667" x2="176.46666666666664" y2="110.96666666666667"/>
+<line x1="110.26666666666661" y1="95.36666666666667" x2="110.26666666666661" y2="116.96666666666667"/>
+<line x1="171.0666666666666" y1="95.36666666666667" x2="171.0666666666666" y2="116.96666666666667"/>
+</g>
+<polygon points="193.99999999999994,91.16666666666667 293.99999999999994,91.16666666666667 293.99999999999994,131.16666666666669 193.99999999999994,131.16666666666669" fill="#9ca4a6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-receiving-rack" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1500" data-registered-depth-mm="600" data-plan-x-min-mm="1650" data-plan-y-min-mm="250" data-plan-x-width-mm="1500" data-plan-y-width-mm="600"/>
+<line x1="221.99999999999994" y1="95.16666666666667" x2="265.99999999999994" y2="95.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 243.99999999999994 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="199.59999999999994" y1="104.76666666666668" x2="288.3999999999999" y2="104.76666666666668"/>
+<line x1="199.59999999999994" y1="117.56666666666668" x2="288.3999999999999" y2="117.56666666666668"/>
+<line x1="205.99999999999994" y1="96.76666666666667" x2="205.99999999999994" y2="125.56666666666669"/>
+<line x1="281.99999999999994" y1="96.76666666666667" x2="281.99999999999994" y2="125.56666666666669"/>
+</g>
+<polygon points="376.66666666666663,131.16666666666669 317.33333333333326,131.16666666666669 317.33333333333326,91.16666666666667 376.66666666666663,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled1" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="3500" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="360.0533333333333" y1="127.16666666666667" x2="333.9466666666666" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 346.99999999999994 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="318.83333333333326" y1="91.84666666666666" x2="318.83333333333326" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="375.16666666666663" y1="91.84666666666666" x2="375.16666666666663" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="318.83333333333326" y1="121.56666666666668" x2="375.16666666666663" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="318.99999999999994" y1="101.2" x2="374.99999999999994" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="437.33333333333337,131.16666666666669 378,131.16666666666669 378,91.16666666666667 437.33333333333337,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled2" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="4410" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="420.72" y1="127.16666666666667" x2="394.6133333333333" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 407.6666666666667 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="379.5" y1="91.84666666666666" x2="379.5" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="435.83333333333337" y1="91.84666666666666" x2="435.83333333333337" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="379.5" y1="121.56666666666668" x2="435.83333333333337" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="379.6666666666667" y1="101.2" x2="435.6666666666667" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="498.00000000000006,131.16666666666669 438.66666666666663,131.16666666666669 438.66666666666663,91.16666666666667 498.00000000000006,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled3" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="5320" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="481.3866666666667" y1="127.16666666666667" x2="455.28" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 468.3333333333333 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="440.16666666666663" y1="91.84666666666666" x2="440.16666666666663" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="496.5" y1="91.84666666666666" x2="496.5" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="440.16666666666663" y1="121.56666666666668" x2="496.5" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="440.3333333333333" y1="101.2" x2="496.3333333333333" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="558.6666666666667,131.16666666666669 499.3333333333333,131.16666666666669 499.3333333333333,91.16666666666667 558.6666666666667,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled4" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="6230" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="542.0533333333333" y1="127.16666666666667" x2="515.9466666666667" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 529 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="500.8333333333333" y1="91.84666666666666" x2="500.8333333333333" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="557.1666666666666" y1="91.84666666666666" x2="557.1666666666666" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="500.8333333333333" y1="121.56666666666668" x2="557.1666666666666" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="501" y1="101.2" x2="557" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="619.3333333333333,131.16666666666669 560,131.16666666666669 560,91.16666666666667 619.3333333333333,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled5" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="7140" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="602.72" y1="127.16666666666667" x2="576.6133333333332" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 589.6666666666666 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="561.5" y1="91.84666666666666" x2="561.5" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="617.8333333333333" y1="91.84666666666666" x2="617.8333333333333" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="561.5" y1="121.56666666666668" x2="617.8333333333333" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="561.6666666666666" y1="101.2" x2="617.6666666666666" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="680,131.16666666666669 620.6666666666667,131.16666666666669 620.6666666666667,91.16666666666667 680,91.16666666666667" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-chilled6" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="890" data-registered-depth-mm="600" data-plan-x-min-mm="8050" data-plan-y-min-mm="250" data-plan-x-width-mm="890" data-plan-y-width-mm="600" data-sar350tvc-reference-status="VALID" data-sar350tvc-support="UNVERIFIED" data-sar350tvc-installation="UNVERIFIED" data-sar350tvc-cooling="UNVERIFIED" data-sar350tvc-temperature="UNVERIFIED" data-sar350tvc-load="UNVERIFIED" data-sar350tvc-connection="UNVERIFIED" data-sar350tvc-complete-occupancy="UNVERIFIED" data-sar350tvc-nominal-w-mm="890" data-sar350tvc-nominal-d-mm="600" data-sar350tvc-nominal-h-mm="1500" data-sar350tvc-inner-w-mm="845" data-sar350tvc-inner-d-mm="300" data-sar350tvc-inner-h-mm="898" data-sar350tvc-shelf-count="3" data-sar350tvc-shelf-reference-fl-mm="710/920/1130" data-sar350tvc-shelf-projection-mm="305" data-sar350tvc-front-thickness-mm="25" data-sar350tvc-shelf-adjust-pitch-mm="15" data-sar350tvc-shelf-adjust-stations="43" data-sar350tvc-shelf-adjust-span-mm="645" data-sar350tvc-shelf-adjust-status="SOURCE_ONLY" data-sar350tvc-bottom-deck-d-mm="395" data-sar350tvc-bottom-deck-fl-mm="485" data-sar350tvc-front-lip-fl-mm="500" data-sar350tvc-shade-w-mm="850" data-sar350tvc-shade-state="STOWED_STATIC" data-sar350tvc-front-state="OPEN_EMPTY_STATIC" data-sar350tvc-side-glass="ILLUSTRATIVE_BOTH_SIDES" data-sar350tvc-side-panel-removal="UNVERIFIED" data-sar350tvc-caster-pitch-x-mm="750" data-sar350tvc-caster-pitch-y-mm="338" data-sar350tvc-adjuster-pitch-x-mm="804" data-sar350tvc-led-state="OFF_STATIC"/>
+<line x1="663.3866666666668" y1="127.16666666666667" x2="637.28" y2="127.16666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(180 650.3333333333334 111.16666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="622.1666666666667" y1="91.84666666666666" x2="622.1666666666667" y2="120.88666666666667" />
+<line data-role="fixture-sar350-side-glass-reference" data-reference-kind="independent-static-approximation" x1="678.5" y1="91.84666666666666" x2="678.5" y2="120.88666666666667" />
+<line data-role="fixture-sar350-rear-band-reference" data-reference-kind="independent-static-approximation" x1="622.1666666666667" y1="121.56666666666668" x2="678.5" y2="121.56666666666668" />
+<line data-role="fixture-sar350-shelf-projection-reference" data-reference-kind="independent-static-approximation" x1="622.3333333333334" y1="101.2" x2="678.3333333333334" y2="101.2"  data-reference-shelf-count="3" stroke-dasharray="2 1"/>
+</g>
+<polygon points="355.8666666666667,275.3666666666667 355.8666666666667,355.3666666666667 297.19999999999993,355.3666666666667 297.19999999999993,275.3666666666667" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola1-1" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="3198" data-plan-y-min-mm="3013" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="351.8666666666666" y1="297.7666666666667" x2="351.8666666666666" y2="332.9666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 326.5333333333333 315.3666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="293.5333333333333" y1="305.98" x2="359.5333333333333" y2="305.98"/>
+<line x1="293.5333333333333" y1="324.7533333333334" x2="359.5333333333333" y2="324.7533333333334"/>
+<line x1="296.1333333333333" y1="293.03333333333336" x2="296.1333333333333" y2="337.70000000000005"/>
+<line x1="356.9333333333333" y1="293.03333333333336" x2="356.9333333333333" y2="337.70000000000005"/>
+</g>
+<polygon points="355.8666666666667,362.0333333333334 355.8666666666667,442.03333333333336 297.19999999999993,442.03333333333336 297.19999999999993,362.0333333333334" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola1-2" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="3198" data-plan-y-min-mm="4313" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="351.8666666666666" y1="384.43333333333334" x2="351.8666666666666" y2="419.6333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 326.5333333333333 402.0333333333333)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="293.5333333333333" y1="392.64666666666665" x2="359.5333333333333" y2="392.64666666666665"/>
+<line x1="293.5333333333333" y1="411.42" x2="359.5333333333333" y2="411.42"/>
+<line x1="296.1333333333333" y1="379.7" x2="296.1333333333333" y2="424.3666666666667"/>
+<line x1="356.9333333333333" y1="379.7" x2="356.9333333333333" y2="424.3666666666667"/>
+</g>
+<polygon points="355.8666666666667,448.70000000000005 355.8666666666667,528.7 297.19999999999993,528.7 297.19999999999993,448.70000000000005" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola1-3" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="3198" data-plan-y-min-mm="5613" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="351.8666666666666" y1="471.1" x2="351.8666666666666" y2="506.30000000000007" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 326.5333333333333 488.7)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="293.5333333333333" y1="479.31333333333333" x2="359.5333333333333" y2="479.31333333333333"/>
+<line x1="293.5333333333333" y1="498.0866666666667" x2="359.5333333333333" y2="498.0866666666667"/>
+<line x1="296.1333333333333" y1="466.3666666666667" x2="296.1333333333333" y2="511.0333333333333"/>
+<line x1="356.9333333333333" y1="466.3666666666667" x2="356.9333333333333" y2="511.0333333333333"/>
+</g>
+<polygon points="565.8666666666666,275.3666666666667 565.8666666666666,355.3666666666667 507.19999999999993,355.3666666666667 507.19999999999993,275.3666666666667" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola2-1" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="6348" data-plan-y-min-mm="3013" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="561.8666666666666" y1="297.7666666666667" x2="561.8666666666666" y2="332.9666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 536.5333333333333 315.3666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="503.5333333333333" y1="305.98" x2="569.5333333333333" y2="305.98"/>
+<line x1="503.5333333333333" y1="324.7533333333334" x2="569.5333333333333" y2="324.7533333333334"/>
+<line x1="506.1333333333333" y1="293.03333333333336" x2="506.1333333333333" y2="337.70000000000005"/>
+<line x1="566.9333333333333" y1="293.03333333333336" x2="566.9333333333333" y2="337.70000000000005"/>
+</g>
+<polygon points="565.8666666666666,362.0333333333334 565.8666666666666,442.03333333333336 507.19999999999993,442.03333333333336 507.19999999999993,362.0333333333334" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola2-2" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="6348" data-plan-y-min-mm="4313" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="561.8666666666666" y1="384.43333333333334" x2="561.8666666666666" y2="419.6333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 536.5333333333333 402.0333333333333)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="503.5333333333333" y1="392.64666666666665" x2="569.5333333333333" y2="392.64666666666665"/>
+<line x1="503.5333333333333" y1="411.42" x2="569.5333333333333" y2="411.42"/>
+<line x1="506.1333333333333" y1="379.7" x2="506.1333333333333" y2="424.3666666666667"/>
+<line x1="566.9333333333333" y1="379.7" x2="566.9333333333333" y2="424.3666666666667"/>
+</g>
+<polygon points="565.8666666666666,448.70000000000005 565.8666666666666,528.7 507.19999999999993,528.7 507.19999999999993,448.70000000000005" fill="#e5e5e2" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-gondola2-3" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1200" data-registered-depth-mm="880" data-plan-x-min-mm="6348" data-plan-y-min-mm="5613" data-plan-x-width-mm="880" data-plan-y-width-mm="1200"/>
+<line x1="561.8666666666666" y1="471.1" x2="561.8666666666666" y2="506.30000000000007" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 536.5333333333333 488.7)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<line x1="503.5333333333333" y1="479.31333333333333" x2="569.5333333333333" y2="479.31333333333333"/>
+<line x1="503.5333333333333" y1="498.0866666666667" x2="569.5333333333333" y2="498.0866666666667"/>
+<line x1="506.1333333333333" y1="466.3666666666667" x2="506.1333333333333" y2="511.0333333333333"/>
+<line x1="566.9333333333333" y1="466.3666666666667" x2="566.9333333333333" y2="511.0333333333333"/>
+</g>
+<polygon points="770.5333333333333,274.5 770.5333333333333,336.23333333333335 738.6666666666665,336.23333333333335 738.6666666666665,274.5" fill="#e8e9e7" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-wall-single1" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="926" data-registered-depth-mm="478" data-plan-x-min-mm="9820" data-plan-y-min-mm="3000" data-plan-x-width-mm="478" data-plan-y-width-mm="926" data-kz-board-reference-status="VALID" data-kz-board-support="UNVERIFIED" data-kz-board-connection="UNVERIFIED" data-kz-board-load="UNVERIFIED" data-kz-board-installation="UNVERIFIED" data-kz-board-sku="61-26-5-1" data-kz-board-envelope-w-mm="926" data-kz-board-envelope-d-mm="478" data-kz-board-envelope-h-mm="1200" data-kz-board-class-w-mm="900" data-kz-board-inner-w-mm="874" data-kz-board-inner-d-mm-per-side="423" data-kz-board-stage-count="1" data-kz-board-stage-d-mm="400" data-kz-board-stage-fl-mm="110" data-kz-board-stage-fl-status="SOURCE" data-kz-board-panel="SOLID_OPAQUE" data-kz-board-slit-center-mm="888" data-kz-board-slit-pitch-mm="25" data-kz-board-slit-state="STATIC_SURFACE_MARKS" data-kz-board-post-w-mm="26" data-kz-board-post-d-mm="80" data-kz-board-upper-shelves="0" data-kz-board-standalone="TRUE"/>
+<line x1="766.5333333333333" y1="291.78533333333337" x2="766.5333333333333" y2="318.94800000000004" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 754.6 305.36666666666673)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-kz-board-stage-reference" data-reference-kind="independent-static-approximation" x="725.4866666666667" y="289.4333333333334" width="58.226666666666674" height="26.666666666666664"/>
+<rect data-role="fixture-kz-board-post-reference" data-reference-kind="independent-static-approximation" x="723.7333333333333" y="315.96666666666675" width="1.7333333333333336" height="5.333333333333334"/>
+<rect data-role="fixture-kz-board-post-reference" data-reference-kind="independent-static-approximation" x="783.7333333333333" y="315.96666666666675" width="1.7333333333333336" height="5.333333333333334"/>
+<rect data-role="fixture-kz-board-solid-panel-reference" data-reference-kind="independent-static-approximation" x="725.8133333333334" y="318.36666666666673" width="57.573333333333345" height="0.5333333333333333"/>
+</g>
+<polygon points="770.5333333333333,347.8333333333333 770.5333333333333,409.56666666666666 738.6666666666665,409.56666666666666 738.6666666666665,347.8333333333333" fill="#e8e9e7" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-wall-single2" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="926" data-registered-depth-mm="478" data-plan-x-min-mm="9820" data-plan-y-min-mm="4100" data-plan-x-width-mm="478" data-plan-y-width-mm="926" data-kz-board-reference-status="VALID" data-kz-board-support="UNVERIFIED" data-kz-board-connection="UNVERIFIED" data-kz-board-load="UNVERIFIED" data-kz-board-installation="UNVERIFIED" data-kz-board-sku="61-26-5-1" data-kz-board-envelope-w-mm="926" data-kz-board-envelope-d-mm="478" data-kz-board-envelope-h-mm="1200" data-kz-board-class-w-mm="900" data-kz-board-inner-w-mm="874" data-kz-board-inner-d-mm-per-side="423" data-kz-board-stage-count="1" data-kz-board-stage-d-mm="400" data-kz-board-stage-fl-mm="110" data-kz-board-stage-fl-status="SOURCE" data-kz-board-panel="SOLID_OPAQUE" data-kz-board-slit-center-mm="888" data-kz-board-slit-pitch-mm="25" data-kz-board-slit-state="STATIC_SURFACE_MARKS" data-kz-board-post-w-mm="26" data-kz-board-post-d-mm="80" data-kz-board-upper-shelves="0" data-kz-board-standalone="TRUE"/>
+<line x1="766.5333333333333" y1="365.1186666666667" x2="766.5333333333333" y2="392.2813333333333" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 754.6 378.7)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-kz-board-stage-reference" data-reference-kind="independent-static-approximation" x="725.4866666666667" y="362.76666666666665" width="58.226666666666674" height="26.666666666666664"/>
+<rect data-role="fixture-kz-board-post-reference" data-reference-kind="independent-static-approximation" x="723.7333333333333" y="389.3" width="1.7333333333333336" height="5.333333333333334"/>
+<rect data-role="fixture-kz-board-post-reference" data-reference-kind="independent-static-approximation" x="783.7333333333333" y="389.3" width="1.7333333333333336" height="5.333333333333334"/>
+<rect data-role="fixture-kz-board-solid-panel-reference" data-reference-kind="independent-static-approximation" x="725.8133333333334" y="391.7" width="57.573333333333345" height="0.5333333333333333"/>
+</g>
+<polygon points="763.5666666666666,461.16666666666674 763.5666666666666,501.3000000000001 714,501.3000000000001 714,461.16666666666674" fill="#e4e6e5" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-freezer" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="602" data-registered-depth-mm="743.5" data-plan-x-min-mm="9450" data-plan-y-min-mm="5800" data-plan-x-width-mm="744" data-plan-y-width-mm="602" data-mrs060-reference-status="VALID" data-mrs060-support="UNVERIFIED" data-mrs060-installation="UNVERIFIED" data-mrs060-freezing="UNVERIFIED" data-mrs060-electrical="UNVERIFIED" data-mrs060-load="UNVERIFIED" data-mrs060-operation="UNVERIFIED" data-mrs060-actual-occupancy="UNVERIFIED" data-mrs060-nominal-w-mm="600" data-mrs060-front-w-mm="602" data-mrs060-nominal-d-mm="650" data-mrs060-nominal-h-mm="1500" data-mrs060-closed-d-mm="743.5" data-mrs060-carcass-d-mm="600" data-mrs060-rear-projection-mm="50" data-mrs060-front-projection-mm="93.5" data-mrs060-shelf-count="6" data-mrs060-shelf-w-mm="490" data-mrs060-shelf-d-mm="400" data-mrs060-shelf-pitch-mm="155/155/130/130/130" data-mrs060-shelf-fl-mm="450/605/760/890/1020/1150" data-mrs060-shelf-fl-status="ESTIMATED" data-mrs060-foot-pitch-w-mm="540" data-mrs060-foot-pitch-d-mm="508" data-mrs060-glass-source="TRIPLE" data-mrs060-glass-model="SINGLE_VISUAL_PROXY" data-mrs060-open-angle-deg="110" data-mrs060-open-d-mm="1262" data-mrs060-open-side-mm="227" data-mrs060-adjusted-h-mm="1510" data-mrs060-open-adjusted-status="SOURCE_ONLY" data-mrs060-state="CLOSED_STATIC_EMPTY"/>
+<line x1="759.5666666666666" y1="472.4040000000001" x2="759.5666666666666" y2="490.06266666666676" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 738.7833333333334 481.2333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-mrs060-nominal-body-reference" x="718.7833333333334" y="462.68333333333345" width="40" height="40.00000000000001"/>
+<rect data-role="fixture-mrs060-rear-strip-reference" x="718.7166666666667" y="502.68333333333345" width="40.13333333333333" height="3.3333333333333335" stroke-dasharray="2 1" data-reference-kind="projection-envelope-only"/>
+<rect data-role="fixture-mrs060-front-strip-reference" x="718.7166666666667" y="456.4500000000001" width="40.13333333333333" height="6.233333333333334" stroke-dasharray="2 1" data-reference-kind="projection-envelope-only"/>
+<line data-role="fixture-mrs060-door-reference" data-reference-kind="closed-reference" x1="718.7833333333334" y1="459.51666666666677" x2="758.7833333333334" y2="459.51666666666677"/>
+</g>
+<polygon points="637.3333333333333,564.5 715.3333333333335,564.5 715.3333333333335,622.5 637.3333333333333,622.5" fill="#e5e7e6" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-island" data-fixture-kind="fridge" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1170" data-registered-depth-mm="870" data-plan-x-min-mm="8300" data-plan-y-min-mm="7350" data-plan-x-width-mm="1170" data-plan-y-width-mm="870" data-sar-open-top-reference="valid" data-sar-top-support="none" data-sar-nominal-inner-w-mm="1090" data-sar-nominal-inner-d-mm="697" data-sar-tray-floor-local-reference-mm="484"/>
+<line x1="659.1733333333334" y1="568.5" x2="693.4933333333336" y2="568.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 676.3333333333333 593.5)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-sar-inner-tray" data-reference-width-mm="1090" data-reference-depth-mm="697" data-reference-kind="nominal-inner-tray-not-support" x="639.9999999999999" y="570.2666666666667" width="72.66666666666667" height="46.466666666666676"/>
+<line data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" x1="638.9999999999999" y1="565.7666666666667" x2="713.6666666666666" y2="565.7666666666667"/>
+<line data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" x1="638.9999999999999" y1="621.2333333333333" x2="713.6666666666666" y2="621.2333333333333"/>
+<line data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" x1="638.8333333333333" y1="565.9333333333333" x2="638.8333333333333" y2="621.0666666666667"/>
+<line data-role="fixture-sar-glass-reference" data-reference-kind="independent-glass-centerline" x1="713.8333333333333" y1="565.9333333333333" x2="713.8333333333333" y2="621.0666666666667"/>
+<ellipse data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" cx="646.5999999999999" cy="577.0333333333333" rx="0.8" ry="0.8000000000000002" stroke-dasharray="3 2" fill="none"/>
+<ellipse data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" cx="646.5999999999999" cy="610.7666666666667" rx="0.8" ry="0.8000000000000002" stroke-dasharray="3 2" fill="none"/>
+<ellipse data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" cx="706.0666666666666" cy="577.0333333333333" rx="0.8" ry="0.8000000000000002" stroke-dasharray="3 2" fill="none"/>
+<ellipse data-role="fixture-sar-caster-center-reference" data-reference-kind="nominal-center-schematic" cx="706.0666666666666" cy="610.7666666666667" rx="0.8" ry="0.8000000000000002" stroke-dasharray="3 2" fill="none"/>
+</g>
+<polygon points="107.33333333333327,567.8333333333334 220.6666666666666,567.8333333333334 220.6666666666666,597.8333333333334 107.33333333333327,597.8333333333334" fill="#d3d5d5" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-pos" data-fixture-kind="register" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1700" data-registered-depth-mm="450" data-plan-x-min-mm="350" data-plan-y-min-mm="7400" data-plan-x-width-mm="1700" data-plan-y-width-mm="450"/>
+<line x1="139.0666666666666" y1="571.8333333333334" x2="188.93333333333328" y2="571.8333333333334" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 163.99999999999994 582.8333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-checkout-tower" data-reference-counter-top-mm="630" data-reference-tower-height-mm="750" data-reference-local="proportional-static-schematic" x="147.99999999999994" y="577.1666666666667" width="32.00000000000001" height="11.333333333333336" stroke-dasharray="3 2"/>
+<line data-role="fixture-checkout-monitor-front" x1="147.99999999999994" y1="577.1666666666667" x2="179.99999999999994" y2="577.1666666666667"/>
+</g>
+<polygon points="300.66666666666663,647.8333333333334 322,647.8333333333334 322,670.8333333333333 300.66666666666663,670.8333333333333" fill="#24282a" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-basket" data-fixture-kind="shelf" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="320" data-registered-depth-mm="345" data-plan-x-min-mm="3250" data-plan-y-min-mm="8600" data-plan-x-width-mm="320" data-plan-y-width-mm="345" data-basketstand-reference-status="valid" data-basketstand-count="3" data-basketstand-basket-mm="290 330 200" data-basketstand-bottom-fl-reference-mm="90 350 610" data-basketstand-elevation-status="approximate" data-basketstand-mesh-drawing="schematic" data-basketstand-top-support="none"/>
+<line x1="306.64" y1="651.8333333333333" x2="316.02666666666664" y2="651.8333333333333" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 311.3333333333333 659.3333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-netbasket-projection-reference" data-reference-kind="schematic-overlapping-three-baskets" data-basket-count="3" x="301.66666666666663" y="648.3333333333334" width="19.333333333333336" height="22"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="305.5333333333333" y1="648.3333333333334" x2="305.5333333333333" y2="670.3333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="309.4" y1="648.3333333333334" x2="309.4" y2="670.3333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="313.26666666666665" y1="648.3333333333334" x2="313.26666666666665" y2="670.3333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="317.1333333333333" y1="648.3333333333334" x2="317.1333333333333" y2="670.3333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="301.66666666666663" y1="653.8333333333334" x2="321" y2="653.8333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="301.66666666666663" y1="659.3333333333334" x2="321" y2="659.3333333333334"/>
+<line data-role="fixture-netbasket-schematic-wire" x1="301.66666666666663" y1="664.8333333333334" x2="321" y2="664.8333333333334"/>
+<rect data-role="fixture-netbasket-foot-reference" data-reference-kind="stationary-approximate" x="300.66666666666663" y="647.8333333333334" width="0.8" height="1.1333333333333333"/>
+<rect data-role="fixture-netbasket-foot-reference" data-reference-kind="stationary-approximate" x="300.66666666666663" y="669.7" width="0.8" height="1.1333333333333333"/>
+<rect data-role="fixture-netbasket-foot-reference" data-reference-kind="stationary-approximate" x="321.2" y="647.8333333333334" width="0.8" height="1.1333333333333333"/>
+<rect data-role="fixture-netbasket-foot-reference" data-reference-kind="stationary-approximate" x="321.2" y="669.7" width="0.8" height="1.1333333333333333"/>
+</g>
+<polygon points="240.66666666666663,274.5 275.4,274.5 275.4,312.56666666666666 240.66666666666663,312.56666666666666" fill="#a9b0b1" fill-opacity="0.88" stroke="#4a443a" data-fixture-id="fx-mart-cart" data-fixture-kind="custom" data-fixture-placement="floor" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="521" data-registered-depth-mm="571" data-plan-x-min-mm="2350" data-plan-y-min-mm="3000" data-plan-x-width-mm="521" data-plan-y-width-mm="571"/>
+<line x1="250.39199999999997" y1="278.5" x2="265.6746666666666" y2="278.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 258.0333333333333 293.5333333333333)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-pvn901-upper-frame" x="243.4453333333333" y="281.352" width="29.176" height="25.88533333333333" rx="1.7366666666666668"/>
+<line data-role="fixture-pvn901-handle" x1="243.4453333333333" y1="276.784" x2="272.62133333333327" y2="276.784"/>
+</g>
+<polygon points="152.33333333333326,140.16666666666669 235.66666666666663,140.16666666666669 235.66666666666663,155.5 152.33333333333326,155.5" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-stock" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="1025" data-plan-y-min-mm="985" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="175.66666666666663" y1="142.92666666666668" x2="212.3333333333333" y2="142.92666666666668" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 193.99999999999994 147.83333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="153.6666666666666" y="145.3" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="389,163.5 472.3333333333333,163.5 472.3333333333333,178.83333333333334 389,178.83333333333334" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-chilled-west" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="4575" data-plan-y-min-mm="1335" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="412.3333333333333" y1="166.26" x2="449" y2="166.26" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 430.6666666666667 171.16666666666666)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="390.33333333333337" y="168.63333333333333" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="635.6666666666667,163.5 719,163.5 719,178.83333333333334 635.6666666666667,178.83333333333334" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-chilled-east" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="8275" data-plan-y-min-mm="1335" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="659" y1="166.26" x2="695.6666666666667" y2="166.26" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 677.3333333333334 171.16666666666666)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="637" y="168.63333333333333" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="201.66666666666663,276.16666666666674 201.66666666666663,359.50000000000006 186.33333333333326,359.50000000000006 186.33333333333326,276.16666666666674" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-staff-north" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="1535" data-plan-y-min-mm="3025" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="198.9066666666666" y1="299.50000000000006" x2="198.9066666666666" y2="336.1666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 193.99999999999994 317.83333333333337)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="153.6666666666666" y="315.3" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="438.3333333333333,276.16666666666674 438.3333333333333,359.50000000000006 422.99999999999994,359.50000000000006 422.99999999999994,276.16666666666674" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-central-north" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="5085" data-plan-y-min-mm="3025" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="435.5733333333333" y1="299.50000000000006" x2="435.5733333333333" y2="336.1666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 430.6666666666667 317.83333333333337)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="390.33333333333337" y="315.3" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="685,276.16666666666674 685,359.50000000000006 669.6666666666667,359.50000000000006 669.6666666666667,276.16666666666674" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-east-north" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="8785" data-plan-y-min-mm="3025" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="682.24" y1="299.50000000000006" x2="682.24" y2="336.1666666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 677.3333333333334 317.83333333333337)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="637" y="315.3" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="201.66666666666663,429.50000000000006 201.66666666666663,512.8333333333334 186.33333333333326,512.8333333333334 186.33333333333326,429.50000000000006" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-staff-south" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="1535" data-plan-y-min-mm="5325" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="198.9066666666666" y1="452.83333333333337" x2="198.9066666666666" y2="489.50000000000006" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 193.99999999999994 471.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="153.6666666666666" y="468.6333333333333" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="438.3333333333333,429.50000000000006 438.3333333333333,512.8333333333334 422.99999999999994,512.8333333333334 422.99999999999994,429.50000000000006" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-central-south" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="5085" data-plan-y-min-mm="5325" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="435.5733333333333" y1="452.83333333333337" x2="435.5733333333333" y2="489.50000000000006" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 430.6666666666667 471.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="390.33333333333337" y="468.6333333333333" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="685,429.50000000000006 685,512.8333333333334 669.6666666666667,512.8333333333334 669.6666666666667,429.50000000000006" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-east-south" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="8785" data-plan-y-min-mm="5325" data-plan-x-width-mm="230" data-plan-y-width-mm="1250" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="682.24" y1="452.83333333333337" x2="682.24" y2="489.50000000000006" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(90 677.3333333333334 471.1666666666667)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="637" y="468.6333333333333" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="152.33333333333326,610.1666666666667 235.66666666666663,610.1666666666667 235.66666666666663,625.5000000000001 152.33333333333326,625.5000000000001" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-checkout" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="1025" data-plan-y-min-mm="8035" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="175.66666666666663" y1="612.9266666666667" x2="212.3333333333333" y2="612.9266666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 193.99999999999994 617.8333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="153.6666666666666" y="615.3000000000001" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="389,610.1666666666667 472.3333333333333,610.1666666666667 472.3333333333333,625.5000000000001 389,625.5000000000001" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-entry" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="4575" data-plan-y-min-mm="8035" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="412.3333333333333" y1="612.9266666666667" x2="449" y2="612.9266666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 430.6666666666667 617.8333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="390.33333333333337" y="615.3000000000001" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+<polygon points="635.6666666666667,610.1666666666667 719,610.1666666666667 719,625.5000000000001 635.6666666666667,625.5000000000001" fill="#e8e7e2" fill-opacity="0.18" stroke="#526b79" stroke-dasharray="5 3" data-fixture-id="fixture-fictional-localmart-xfx-frozen" data-fixture-kind="custom" data-fixture-placement="ceiling" data-xy-anchor="unrotated-top-left" data-plan-axes="x-right-y-down" data-registered-width-mm="1250" data-registered-depth-mm="230" data-plan-x-min-mm="8275" data-plan-y-min-mm="8035" data-plan-x-width-mm="1250" data-plan-y-width-mm="230" data-projection-purpose="ceiling-light" data-ceiling-host-status="valid" data-reference-fl-base-mm="2590"/>
+<line x1="659" y1="612.9266666666667" x2="695.6666666666667" y2="612.9266666666667" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.5"/>
+<g transform="rotate(0 677.3333333333334 617.8333333333334)" fill="none" stroke="#26312d" stroke-opacity="0.68" stroke-width="0.8">
+<rect data-role="fixture-xfx-cover-reference" data-reference-kind="independent-static-approximation" x="637" y="615.3000000000001" width="80.66666666666667" height="5.066666666666667"/>
+</g>
+</g>
+<g id="obstacles" stroke="#20262a" stroke-width="1.4">
+</g>
+<g id="walls" stroke-linecap="square" stroke-linejoin="miter">
+<polygon data-wall-id="wall-mart-back" data-wall-segment="0" data-phase="new" points="78.99999999999994,79.5 157.33333333333326,79.5 157.33333333333326,69.5 78.99999999999994,69.5" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 back · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="78.99999999999994" y1="74.5" x2="157.33333333333326" y2="74.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-back" data-wall-segment="1" data-phase="new" points="230.66666666666663,79.5 809,79.5 809,69.5 230.66666666666663,69.5" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 back · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="230.66666666666663" y1="74.5" x2="809" y2="74.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-left" data-wall-segment="0" data-phase="new" points="78.99999999999994,79.5 78.99999999999994,709.5000000000001 88.99999999999994,709.5000000000001 88.99999999999994,79.5" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 left · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="83.99999999999994" y1="79.5" x2="83.99999999999994" y2="709.5000000000001" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-right" data-wall-segment="0" data-phase="new" points="799,79.5 799,709.5000000000001 809,709.5000000000001 809,79.5" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 right · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="804" y1="79.5" x2="804" y2="709.5000000000001" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-front" data-wall-segment="0" data-phase="new" points="78.99999999999994,719.5 163.99999999999994,719.5 163.99999999999994,709.5000000000001 78.99999999999994,709.5000000000001" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 front · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="78.99999999999994" y1="714.5" x2="163.99999999999994" y2="714.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-front" data-wall-segment="1" data-phase="new" points="283.99999999999994,719.5 364,719.5 364,709.5000000000001 283.99999999999994,709.5000000000001" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 front · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="283.99999999999994" y1="714.5" x2="364" y2="714.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-front" data-wall-segment="2" data-phase="new" points="524,719.5 590.6666666666666,719.5 590.6666666666666,709.5000000000001 524,709.5000000000001" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 front · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="524" y1="714.5" x2="590.6666666666666" y2="714.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-front" data-wall-segment="3" data-phase="new" points="737.3333333333333,719.5 809,719.5 809,709.5000000000001 737.3333333333333,709.5000000000001" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>外周計画 front · 新設 · t=150mm</title></polygon>
+<line data-role="wall-centerline" x1="737.3333333333333" y1="714.5" x2="809" y2="714.5" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-stock-front" data-wall-segment="0" data-phase="new" points="88.99999999999994,225.16666666666669 153.99999999999994,225.16666666666669 153.99999999999994,217.16666666666669 88.99999999999994,217.16666666666669" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>在庫間仕切り（仮計画） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="88.99999999999994" y1="221.16666666666669" x2="153.99999999999994" y2="221.16666666666669" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-stock-front" data-wall-segment="1" data-phase="new" points="227.33333333333331,225.16666666666669 307.99999999999994,225.16666666666669 307.99999999999994,217.16666666666669 227.33333333333331,217.16666666666669" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>在庫間仕切り（仮計画） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="227.33333333333331" y1="221.16666666666669" x2="307.99999999999994" y2="221.16666666666669" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+<polygon data-wall-id="wall-mart-stock-side" data-wall-segment="0" data-phase="new" points="299.99999999999994,79.5 299.99999999999994,217.16666666666669 307.99999999999994,217.16666666666669 307.99999999999994,79.5" fill="#dfe6e1" fill-opacity="0.94" stroke="#31433d" stroke-width="1.65"><title>在庫側間仕切り（仮計画） · 新設 · t=120mm</title></polygon>
+<line data-role="wall-centerline" x1="303.99999999999994" y1="79.5" x2="303.99999999999994" y2="217.16666666666669" stroke="#31433d" stroke-opacity="0.42" stroke-width="0.85" stroke-dasharray="5 4"/>
+</g>
+<g id="openings" fill="none" stroke="#244a43" stroke-linecap="square" stroke-linejoin="round">
+<g data-opening-id="opening-mart-receiving" data-opening-kind="door" data-opening-mark="D01" data-operation="sliding" data-opening-variant="sliding" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="1">
+<title>D01 · 搬入口（仮計画）・扉 · 1.10m</title>
+<line data-role="opening-gap" x1="157.33333333333326" y1="74.5" x2="230.66666666666663" y2="74.5" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="157.33333333333326" y1="68.7" x2="157.33333333333326" y2="80.3" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="230.66666666666663" y1="68.7" x2="230.66666666666663" y2="80.3" stroke-width="1.8"/>
+<line data-role="sliding-track" data-track-index="0" x1="157.33333333333326" y1="76.16666666666667" x2="230.66666666666663" y2="76.16666666666667" stroke-width="1.116" stroke-opacity="0.62"/>
+<line data-role="sliding-track" data-track-index="1" x1="157.33333333333326" y1="72.83333333333333" x2="230.66666666666663" y2="72.83333333333333" stroke-width="1.116" stroke-opacity="0.62"/>
+<polygon data-role="sliding-panel" data-panel-index="0" points="157.33333333333326,77.36666666666666 230.66666666666663,77.36666666666666 230.66666666666663,74.96666666666667 157.33333333333326,74.96666666666667 157.33333333333326,77.36666666666666" fill="#fcfbf7" stroke="#244a43" stroke-width="1.8"/>
+<line data-role="sliding-motion" data-motion-index="0" x1="205.7333333333333" y1="76.16666666666667" x2="173.4666666666666" y2="76.16666666666667" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="1" x1="173.4666666666666" y1="76.16666666666667" x2="181.46666666666658" y2="72.32666666666667" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="2" x1="173.4666666666666" y1="76.16666666666667" x2="181.46666666666658" y2="80.00666666666666" stroke-width="1.1520000000000001"/>
+</g>
+<g data-opening-id="opening-mart-entry" data-opening-kind="door" data-opening-mark="D02" data-operation="sliding" data-opening-variant="sliding" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="2">
+<title>D02 · 主入口（仮計画）・扉 · 2.40m</title>
+<line data-role="opening-gap" x1="364" y1="714.5" x2="524" y2="714.5" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="364" y1="708.7" x2="364" y2="720.3" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="524" y1="708.7" x2="524" y2="720.3" stroke-width="1.8"/>
+<line data-role="sliding-track" data-track-index="0" x1="364" y1="716.1666666666667" x2="524" y2="716.1666666666667" stroke-width="1.116" stroke-opacity="0.62"/>
+<line data-role="sliding-track" data-track-index="1" x1="364" y1="712.8333333333334" x2="524" y2="712.8333333333334" stroke-width="1.116" stroke-opacity="0.62"/>
+<polygon data-role="sliding-panel" data-panel-index="0" points="364,717.3666666666668 446.6666666666667,717.3666666666668 446.6666666666667,714.9666666666667 364,714.9666666666667 364,717.3666666666668" fill="#fcfbf7" stroke="#244a43" stroke-width="1.8"/>
+<polygon data-role="sliding-panel" data-panel-index="1" points="441.3333333333333,714.0333333333334 524,714.0333333333334 524,711.6333333333333 441.3333333333333,711.6333333333333 441.3333333333333,714.0333333333334" fill="#fcfbf7" stroke="#244a43" stroke-width="1.8"/>
+<line data-role="sliding-motion" data-motion-index="0" x1="431.2" y1="716.1666666666667" x2="389.6" y2="716.1666666666667" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="1" x1="389.6" y1="716.1666666666667" x2="396.26666666666665" y2="712.9666666666667" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="2" x1="389.6" y1="716.1666666666667" x2="396.26666666666665" y2="719.3666666666667" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="3" x1="456.8" y1="712.8333333333334" x2="498.4" y2="712.8333333333334" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="4" x1="498.4" y1="712.8333333333334" x2="491.73333333333335" y2="716.0333333333333" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="5" x1="498.4" y1="712.8333333333334" x2="491.73333333333335" y2="709.6333333333333" stroke-width="1.1520000000000001"/>
+</g>
+<g data-opening-id="opening-mart-glass-left" data-opening-kind="window" data-opening-mark="W01" data-operation="fixed" data-opening-variant="window" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="0">
+<title>W01 · 街路側ガラス左・窓 · 1.80m</title>
+<line data-role="opening-gap" x1="163.99999999999994" y1="714.5" x2="283.99999999999994" y2="714.5" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="163.99999999999994" y1="708.7" x2="163.99999999999994" y2="720.3" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="283.99999999999994" y1="708.7" x2="283.99999999999994" y2="720.3" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="0" x1="163.99999999999994" y1="712.8333333333334" x2="283.99999999999994" y2="712.8333333333334" stroke="#337d91" stroke-width="1.2"/>
+<line data-role="window-glazing" data-glazing-index="1" x1="163.99999999999994" y1="714.5" x2="283.99999999999994" y2="714.5" stroke="#337d91" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="2" x1="163.99999999999994" y1="716.1666666666667" x2="283.99999999999994" y2="716.1666666666667" stroke="#337d91" stroke-width="1.2"/>
+</g>
+<g data-opening-id="opening-mart-glass-right" data-opening-kind="window" data-opening-mark="W02" data-operation="fixed" data-opening-variant="window" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="0">
+<title>W02 · 街路側ガラス右・窓 · 2.20m</title>
+<line data-role="opening-gap" x1="590.6666666666666" y1="714.5" x2="737.3333333333333" y2="714.5" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="590.6666666666666" y1="708.7" x2="590.6666666666666" y2="720.3" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="737.3333333333333" y1="708.7" x2="737.3333333333333" y2="720.3" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="0" x1="590.6666666666666" y1="712.8333333333334" x2="737.3333333333333" y2="712.8333333333334" stroke="#337d91" stroke-width="1.2"/>
+<line data-role="window-glazing" data-glazing-index="1" x1="590.6666666666666" y1="714.5" x2="737.3333333333333" y2="714.5" stroke="#337d91" stroke-width="1.8"/>
+<line data-role="window-glazing" data-glazing-index="2" x1="590.6666666666666" y1="716.1666666666667" x2="737.3333333333333" y2="716.1666666666667" stroke="#337d91" stroke-width="1.2"/>
+</g>
+<g data-opening-id="opening-mart-stock" data-opening-kind="door" data-opening-mark="D03" data-operation="sliding" data-opening-variant="sliding" data-handing="left" data-opens-toward="positive-normal" data-leaf-count="1">
+<title>D03 · 補充口・扉 · 1.10m</title>
+<line data-role="opening-gap" x1="153.99999999999994" y1="221.16666666666669" x2="227.33333333333331" y2="221.16666666666669" stroke="none"/>
+<line data-role="opening-jamb" data-jamb-index="0" x1="153.99999999999994" y1="216.36666666666667" x2="153.99999999999994" y2="225.9666666666667" stroke-width="1.8"/>
+<line data-role="opening-jamb" data-jamb-index="1" x1="227.33333333333331" y1="216.36666666666667" x2="227.33333333333331" y2="225.9666666666667" stroke-width="1.8"/>
+<line data-role="sliding-track" data-track-index="0" x1="153.99999999999994" y1="222.83333333333334" x2="227.33333333333331" y2="222.83333333333334" stroke-width="1.116" stroke-opacity="0.62"/>
+<line data-role="sliding-track" data-track-index="1" x1="153.99999999999994" y1="219.50000000000003" x2="227.33333333333331" y2="219.50000000000003" stroke-width="1.116" stroke-opacity="0.62"/>
+<polygon data-role="sliding-panel" data-panel-index="0" points="153.99999999999994,224.03333333333333 227.33333333333331,224.03333333333333 227.33333333333331,221.63333333333335 153.99999999999994,221.63333333333335 153.99999999999994,224.03333333333333" fill="#fcfbf7" stroke="#244a43" stroke-width="1.8"/>
+<line data-role="sliding-motion" data-motion-index="0" x1="202.39999999999998" y1="222.83333333333334" x2="170.13333333333327" y2="222.83333333333334" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="1" x1="170.13333333333327" y1="222.83333333333334" x2="178.13333333333327" y2="218.99333333333337" stroke-width="1.1520000000000001"/>
+<line data-role="sliding-motion" data-motion-index="2" x1="170.13333333333327" y1="222.83333333333334" x2="178.13333333333327" y2="226.67333333333335" stroke-width="1.1520000000000001"/>
+</g>
+</g>
+<g data-role="storefront-shell-outline" fill="none" stroke="#2d3936" stroke-width="3">
+<line data-role="shell-outline-solid" data-shell-segment-index="0" data-boundary-edge-id="facade-edge-1f56lp60s97gg4" data-footprint-set-id="shell-localmart" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" data-footprint-ring-edge-index="0" x1="83.99999999999994" y1="74.5" x2="804" y2="74.5"/>
+<line data-role="shell-outline-solid" data-shell-segment-index="1" data-boundary-edge-id="facade-edge-0y6qvmo0v445ot" data-footprint-set-id="shell-localmart" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" data-footprint-ring-edge-index="1" x1="804" y1="74.5" x2="804" y2="714.5"/>
+<line data-role="storefront-shell-solid" data-shell-segment-index="2" data-boundary-edge-id="facade-edge-0rolwow02qncr7" data-footprint-set-id="shell-localmart" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" data-footprint-ring-edge-index="2" x1="804" y1="714.5" x2="524" y2="714.5"/>
+<line data-role="storefront-shell-solid" data-shell-segment-index="3" data-boundary-edge-id="facade-edge-0rolwow02qncr7" data-footprint-set-id="shell-localmart" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" data-footprint-ring-edge-index="2" x1="364" y1="714.5" x2="83.99999999999994" y2="714.5"/>
+<line data-role="shell-outline-solid" data-shell-segment-index="4" data-boundary-edge-id="facade-edge-1yckxpo0mm33td" data-footprint-set-id="shell-localmart" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" data-footprint-ring-edge-index="3" x1="83.99999999999994" y1="714.5" x2="83.99999999999994" y2="74.5"/>
+<line data-role="storefront-opening-gap" data-exterior-opening-mark="E01" data-exterior-zone-id="zone-fiction-localmart-7" data-boundary-edge-id="facade-edge-0rolwow02qncr7" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" x1="364" y1="714.5" x2="524" y2="714.5" stroke="none"/>
+</g>
+<g id="facade-design-plan" data-role="facade-design-plan" data-facade-design-id="facade-design-10ewbrv12ceots" data-facade-revision="facade-revision-11ewxlz07omcc6" data-facade-assembly-id="facade-assembly:facade-design-10ewbrv12ceots:base" data-facade-storey-role="base" data-facade-canopy-count="1" data-facade-edge-id="facade-edge-0rolwow02qncr7" data-facade-footprint-set-id="shell-localmart" data-facade-boundary-count="4" data-facade-courtyard-boundary-count="0" data-facade-material-preset="warm-stone" data-facade-glass-type="clear-low-e" data-facade-material-schedule-id="facade-material-schedule-1xcaqly0h87g3f" data-facade-material-profile-ids="facade-pbr-v1:warm-stone:panel,facade-pbr-v1:warm-stone:frame,facade-pbr-v1:warm-stone:accent,facade-pbr-v1:warm-stone:glass:clear-low-e,facade-pbr-v1:warm-stone:gasket,facade-pbr-v1:warm-stone:metal,facade-pbr-v1:warm-stone:soffit" data-facade-sign-enabled="true" data-facade-sign-text="LOCAL MART" data-facade-sign-illumination="halo" data-facade-sign-overflow="true" fill="none" stroke-linejoin="round">
+<metadata data-role="facade-material-signage-schedule">MATERIAL warm-stone · GLASS clear-low-e · SIGN LOCAL MART · halo · H420mm</metadata>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1cac7l31u5t1vc" data-facade-edge-id="facade-edge-0rolwow02qncr7" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" x1="804" y1="714.5" x2="83.99999999999994" y2="714.5" stroke="#303932" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-1p3b0n40yrt5yz" data-facade-edge-id="facade-edge-0y6qvmo0v445ot" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" x1="804" y1="74.5" x2="804" y2="714.5" stroke="#303932" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-12366ed0829nq6" data-facade-edge-id="facade-edge-1f56lp60s97gg4" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" x1="83.99999999999994" y1="74.5" x2="804" y2="74.5" stroke="#303932" stroke-width="1.15"/>
+<line data-role="facade-envelope-edge" data-facade-elevation-id="facade-elevation-17ux4bd0c27or2" data-facade-edge-id="facade-edge-1yckxpo0mm33td" data-footprint-region-id="region-localmart" data-footprint-ring-id="ring-localmart" data-footprint-ring-role="outer" x1="83.99999999999994" y1="714.5" x2="83.99999999999994" y2="74.5" stroke="#303932" stroke-width="1.15"/>
+<polygon data-role="facade-entrance-canopy-footprint" data-facade-canopy-kind="entrance" data-facade-element-id="facade-element:facade-elevation-1cac7l31u5t1vc:entrance:opening-mart-entry:4200-6600:canopy-top:sloped-top" data-facade-elevation-id="facade-elevation-1cac7l31u5t1vc" data-source-opening-id="opening-mart-entry" data-projection-mm="900" points="540.6666666666667,714.5 347.33333333333337,714.5 347.33333333333337,774.5 540.6666666666667,774.5" fill="#6c8c85" fill-opacity="0.15" stroke="#6c8c85" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line data-role="facade-primary-edge" x1="804" y1="714.5" x2="83.99999999999994" y2="714.5" stroke="#6c8c85" stroke-width="4"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0ale4ko1iad0ub" x1="737.3333333333333" y1="706.5000000000001" x2="737.3333333333333" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0q9ahxs0fxm5tb" x1="664" y1="706.5000000000001" x2="664" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-1nvh9gz0o4ygbf" x1="590.6666666666667" y1="706.5000000000001" x2="590.6666666666667" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-12rgtw013wx2dp" x1="524" y1="706.5000000000001" x2="524" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0y66wsw1msyl0v" x1="444" y1="706.5000000000001" x2="444" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-08lgw3p1plcbtb" x1="364.00000000000006" y1="706.5000000000001" x2="364.00000000000006" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0gu4kz50gkzeuy" x1="284" y1="706.5000000000001" x2="284" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<line data-role="facade-bay-axis" data-facade-bay-id="facade-bay-0ucpmrc04fg02b" x1="164" y1="706.5000000000001" x2="164" y2="724.5" stroke="#6e5940" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text data-role="facade-design-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="78.00" x="444" y="792.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">FACADE 9 BAY · GL 60% · 10800mm</text>
+<text data-role="facade-material-signage-schedule" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="100.00" x="444" y="814.5" text-anchor="middle" font-size="14" fill="#5b452d" stroke="#fffef9" stroke-width="3" paint-order="stroke fill">MATERIAL warm-stone · GLASS clear-low-e · SIGN LOCAL MART · halo · H420mm</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 193.99999999999994 177.16666666666669 L 193.99999999999994 169.95833333333331" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="1" data-route-mode="orthogonal" data-route-clear="true" data-route-length="7.21" data-route-bends="0" data-route-clearance="14.46" data-anchor-world-x="1.6500" data-anchor-world-y="1.5400" data-anchor-screen-x="194.00" data-anchor-screen-y="177.17" data-end-screen-x="194.00" data-end-screen-y="169.96" data-label-radius="15.00" d="M 193.99999999999994 177.16666666666669 L 193.99999999999994 169.95833333333331" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="193.99999999999994" cy="177.16666666666669" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="1" data-label-mode="reference" data-label-x="0.4272" data-label-y="1.4319" data-label-width="2.4456" data-label-depth="0.4500" data-label-screen-x="112.48" data-label-screen-y="169.96" data-label-screen-width="163.04" data-label-screen-height="30.00">
+<rect data-role="zone-label-knockout" x="112.47999999999993" y="169.95833333333331" width="163.04000000000002" height="30" rx="15" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="193.99999999999994" y="185.95833333333331" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#26332d" font-weight="bold">1. 搬入・バックヤード</text>
+</g>
+<g data-zone-label="2" data-label-mode="internal" data-label-x="5.6839" data-label-y="1.6780" data-label-width="2.4322" data-label-depth="0.8040" data-label-screen-x="462.93" data-label-screen-y="186.37" data-label-screen-width="162.14" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="462.928" y="186.36666666666667" width="162.14400000000003" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#ffffff" stroke-opacity="0.78" stroke-width="0.8"/>
+<text x="544" y="207.5666666666667" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">2. 冷蔵チルド</text>
+<text x="544" y="231.16666666666669" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">18.5㎡ / 7.1×2.6m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 433.99999999999994 529.8333333333334 L 433.99999999999994 542.5" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="3" data-route-mode="orthogonal" data-route-clear="true" data-route-length="12.67" data-route-bends="0" data-route-clearance="17.00" data-anchor-world-x="5.2500" data-anchor-world-y="6.8300" data-anchor-screen-x="434.00" data-anchor-screen-y="529.83" data-end-screen-x="434.00" data-end-screen-y="542.50" data-label-radius="5.00" d="M 433.99999999999994 529.8333333333334 L 433.99999999999994 542.5" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433.99999999999994" cy="529.8333333333334" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="3" data-label-mode="callout" data-label-x="3.8610" data-label-y="7.0200" data-label-width="2.7780" data-label-depth="0.8040" data-label-screen-x="341.40" data-label-screen-y="542.50" data-label-screen-width="185.20" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="341.4" y="542.5" width="185.2" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="433.99999999999994" y="563.7" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">3. 日用品・常温棚</text>
+<text x="433.99999999999994" y="587.3000000000001" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">19.7㎡ / 4.7×4.2m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 707.3333333333333 626.5000000000001 L 707.3333333333333 639.1666666666667" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="4" data-route-mode="orthogonal" data-route-clear="false" data-route-length="12.67" data-route-bends="0" data-route-clearance="1.00" data-anchor-world-x="9.3500" data-anchor-world-y="8.2800" data-anchor-screen-x="707.33" data-anchor-screen-y="626.50" data-end-screen-x="707.33" data-end-screen-y="639.17" data-label-radius="5.00" d="M 707.3333333333333 626.5000000000001 L 707.3333333333333 639.1666666666667" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="707.3333333333333" cy="626.5000000000001" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="4" data-label-mode="callout" data-label-x="8.2088" data-label-y="8.4700" data-label-width="2.2824" data-label-depth="0.8040" data-label-screen-x="631.25" data-label-screen-y="639.17" data-label-screen-width="152.16" data-label-screen-height="53.60">
+<rect data-role="zone-label-knockout" x="631.2533333333333" y="639.1666666666667" width="152.16000000000005" height="53.6" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="707.3333333333333" y="660.3666666666667" text-anchor="middle" font-size="20" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">4. 冷凍・特売</text>
+<text x="707.3333333333333" y="683.9666666666667" text-anchor="middle" font-size="15.600000000000001" fill="#3f4c45" paint-order="stroke fill" stroke="#fffef9" stroke-width="2.5">6.8㎡ / 2.5×2.7m</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 162.3333333333333 657.1666666666667 L 162.3333333333333 658.8115942028986" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="5" data-route-mode="direct" data-route-clear="true" data-route-length="1.64" data-route-bends="0" data-route-clearance="31.67" data-anchor-world-x="1.1750" data-anchor-world-y="8.7400" data-anchor-screen-x="162.33" data-anchor-screen-y="657.17" data-end-screen-x="162.33" data-end-screen-y="658.81" data-label-radius="15.00" d="M 162.3333333333333 657.1666666666667 L 162.3333333333333 658.8115942028986" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="162.3333333333333" cy="657.1666666666667" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="5" data-label-mode="reference" data-label-x="0.2035" data-label-y="8.7647" data-label-width="2.2188" data-label-depth="0.4500" data-label-screen-x="97.57" data-label-screen-y="658.81" data-label-screen-width="147.92" data-label-screen-height="30.00">
+<rect data-role="zone-label-knockout" x="97.56898550724632" y="658.8115942028986" width="147.92000000000002" height="30" rx="15" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="171.52898550724632" y="674.8115942028986" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#26332d" font-weight="bold">5. POS・会計仮配置</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 297.3333333333333 584.5 L 297.3333333333333 584.9761904761905" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="6" data-route-mode="direct" data-route-clear="true" data-route-length="0.48" data-route-bends="0" data-route-clearance="44.07" data-anchor-world-x="3.2000" data-anchor-world-y="7.6500" data-anchor-screen-x="297.33" data-anchor-screen-y="584.50" data-end-screen-x="297.33" data-end-screen-y="584.98" data-label-radius="15.00" d="M 297.3333333333333 584.5 L 297.3333333333333 584.9761904761905" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="297.3333333333333" cy="584.5" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="6" data-label-mode="reference" data-label-x="2.2965" data-label-y="7.2071" data-label-width="1.3956" data-label-depth="0.4500" data-label-screen-x="237.10" data-label-screen-y="554.98" data-label-screen-width="93.04" data-label-screen-height="30.00">
+<rect data-role="zone-label-knockout" x="237.0990476190476" y="554.9761904761906" width="93.04" height="30" rx="15" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="283.6190476190476" y="570.9761904761905" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#26332d" font-weight="bold">6. レジ待ち</text>
+</g>
+<g data-zone-label="7" data-label-mode="internal" data-label-x="4.4922" data-label-y="8.6930" data-label-width="1.8156" data-label-depth="0.4140" data-label-screen-x="383.48" data-label-screen-y="654.03" data-label-screen-width="121.04" data-label-screen-height="27.60">
+<rect data-role="zone-label-knockout" x="383.4800000000001" y="654.0333333333331" width="121.04" height="27.599999999999998" rx="5" fill="#fffef9" fill-opacity="0.97" stroke="#ffffff" stroke-opacity="0.78" stroke-width="0.8"/>
+<text x="444.00000000000006" y="672.5933333333331" text-anchor="middle" font-size="14" fill="#26332d" font-weight="bold" paint-order="stroke fill" stroke="#fffef9" stroke-width="3" stroke-linejoin="round">7. 街路側主入口</text>
+</g>
+<path data-role="zone-leader-knockout" d="M 190.66666666666663 387.8333333333333 L 190.66666666666663 386.76881720430106" fill="none" stroke="#fffef9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-role="zone-leader" data-zone-leader="8" data-route-mode="direct" data-route-clear="true" data-route-length="1.06" data-route-bends="0" data-route-clearance="27.27" data-anchor-world-x="1.6000" data-anchor-world-y="4.7000" data-anchor-screen-x="190.67" data-anchor-screen-y="387.83" data-end-screen-x="190.67" data-end-screen-y="386.77" data-label-radius="15.00" d="M 190.66666666666663 387.8333333333333 L 190.66666666666663 386.76881720430106" fill="none" stroke="#52675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190.66666666666663" cy="387.8333333333333" r="2.6" fill="#52675f" stroke="#fffef9" stroke-width="1.2"/>
+<g data-zone-label="8" data-label-mode="reference" data-label-x="0.6225" data-label-y="4.6840" data-label-width="1.8156" data-label-depth="0.4500" data-label-screen-x="125.50" data-label-screen-y="386.77" data-label-screen-width="121.04" data-label-screen-height="30.00">
+<rect data-role="zone-label-knockout" x="125.50150537634403" y="386.76881720430106" width="121.04" height="30" rx="15" fill="#fffef9" fill-opacity="0.97" stroke="#75877f" stroke-opacity="0.92" stroke-width="1.2"/>
+<text x="186.02150537634404" y="402.76881720430106" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#26332d" font-weight="bold">8. 在庫補充通路</text>
+</g>
+<g id="ceiling-annotations">
+<g data-role="ceiling-callout" data-ceiling-annotation="ceiling-mart-fitout-reference-ceil1" data-callout-screen-x="92.00" data-callout-screen-y="83.83" data-callout-screen-width="423.72" data-callout-screen-height="30.00" data-ceiling-label-mode="full" data-source-text="C01 天井 架空店舗内装天井 FL2640（設計仮定） · FL+2.64m">
+<title>C01 天井 架空店舗内装天井 FL2640（設計仮定） · FL+2.64m</title>
+<rect x="91.99999999999994" y="83.83333333333334" width="423.7199999999999" height="30" rx="4" fill="#f4f8fa" fill-opacity="0.96" stroke="#526f80" stroke-width="1.2" stroke-dasharray="8 4 2 4"/>
+<text x="100.99999999999994" y="98.83333333333334" dominant-baseline="central" font-size="14" font-weight="bold" fill="#405f70">C01 天井 架空店舗内装天井 FL2640（設計仮定） · FL+2.64m</text>
+</g>
+</g>
+<g data-role="opening-location-paired-cross-reference" data-detail-sheet="FP-01-O01" data-mark-count="5"><title>建具位置は FP-01-O01 を参照</title></g>
+<g data-role="overall-dimensions" data-dimension-unit="mm" stroke="#57636a" stroke-width="1.2" fill="none">
+<line data-role="frontage-dimension-line" x1="83.99999999999994" y1="732.5" x2="804" y2="732.5"/>
+<line data-role="frontage-dimension-witness" x1="83.99999999999994" y1="718.5" x2="83.99999999999994" y2="738.5" stroke-width="0.8"/>
+<line data-role="frontage-dimension-tick" x1="79.99999999999994" y1="736.5" x2="87.99999999999994" y2="728.5" stroke-width="1.4"/>
+<line data-role="frontage-dimension-witness" x1="804" y1="718.5" x2="804" y2="738.5" stroke-width="0.8"/>
+<line data-role="frontage-dimension-tick" x1="800" y1="736.5" x2="808" y2="728.5" stroke-width="1.4"/>
+<line data-role="depth-dimension-line" x1="53.99999999999994" y1="74.5" x2="53.99999999999994" y2="714.5"/>
+<line data-role="depth-dimension-witness" x1="79.99999999999994" y1="74.5" x2="47.99999999999994" y2="74.5" stroke-width="0.8"/>
+<line data-role="depth-dimension-tick" x1="49.99999999999994" y1="78.5" x2="57.99999999999994" y2="70.5" stroke-width="1.4"/>
+<line data-role="depth-dimension-witness" x1="79.99999999999994" y1="714.5" x2="47.99999999999994" y2="714.5" stroke-width="0.8"/>
+<line data-role="depth-dimension-tick" x1="49.99999999999994" y1="718.5" x2="57.99999999999994" y2="710.5" stroke-width="1.4"/>
+</g>
+<rect data-role="frontage-dimension-knockout" data-render-purpose="annotation-only" x="387.68" y="733.5" width="112.63999999999999" height="23" fill="#fcfbf7" stroke="none"/>
+<text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="10800" x="444" y="751.5" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 10800</text>
+<text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="9600" x="39.99999999999994" y="394.5" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 39.99999999999994 394.5)">外形奥行 9600</text>
+<text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="122.00" x="444" y="836.5" text-anchor="middle" font-size="14" fill="#66747a">▼ 道路・入口側</text>
+<g data-role="scale-bar" data-annotation-rail="top-sheet-margin" aria-label="縮尺バー 5メートル">
+<text data-role="scale-bar-title" x="470.66666666666663" y="25" font-size="14" font-weight="bold" fill="#354249">縮尺バー</text>
+<rect data-role="scale-bar-segment" data-segment-index="0" x="470.66666666666663" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="1" x="537.3333333333333" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="2" x="604" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="3" x="670.6666666666666" y="34" width="66.66666666666667" height="9" fill="#ffffff" stroke="#26342f" stroke-width="1.2"/>
+<rect data-role="scale-bar-segment" data-segment-index="4" x="737.3333333333333" y="34" width="66.66666666666667" height="9" fill="#26342f" stroke="#26342f" stroke-width="1.2"/>
+<text data-role="scale-bar-start-label" x="470.66666666666663" y="59" text-anchor="middle" font-size="14" fill="#354249">0</text>
+<text data-role="scale-bar-end-label" x="804" y="59" text-anchor="middle" font-size="14" fill="#354249">5m</text>
+<text data-role="scale-bar-intermediate-label" data-meter-mark="1" x="537.3333333333333" y="59" text-anchor="middle" font-size="14" fill="#354249">1</text>
+<text data-role="scale-bar-intermediate-label" data-meter-mark="2" x="604" y="59" text-anchor="middle" font-size="14" fill="#354249">2</text>
+<text data-role="scale-bar-intermediate-label" data-meter-mark="3" x="670.6666666666666" y="59" text-anchor="middle" font-size="14" fill="#354249">3</text>
+<text data-role="scale-bar-intermediate-label" data-meter-mark="4" x="737.3333333333333" y="59" text-anchor="middle" font-size="14" fill="#354249">4</text>
+</g>
+<g id="zone-schedule" data-schedule-columns="2">
+<rect x="854" y="70" width="476" height="706" rx="8" fill="#ffffff" stroke="#aeb7b4" stroke-width="1.2"/>
+<text x="1314" y="101" text-anchor="end" font-size="14" fill="#74817c">8 ZONES</text>
+<g data-schedule-column="1">
+<text x="870" y="102" font-size="18" font-weight="bold" fill="#24312d">ゾーン表</text>
+<line x1="868" y1="118" x2="1078" y2="118" stroke="#d4dad7"/>
+<g data-schedule-zone="1" data-area-layout="repacked-separate" data-source-name="搬入・バックヤード" data-name-line-count="1" data-extra-height="17">
+<rect data-print-zone-kind="storage" data-print-zone-swatch="schedule" x="867" y="126" width="22" height="20" rx="2" fill="#a8a29a" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="893" y="142" font-size="14" font-weight="bold" fill="#26332d">1. 搬入・バックヤード</text>
+<text data-role="zone-schedule-area" x="1078" y="175" text-anchor="end" font-size="14" fill="#53615b">7.3㎡</text>
+<text data-role="zone-schedule-dimensions" x="893" y="158" font-size="14" fill="#6e7b75">バックヤード · 3.3×2.2m</text>
+</g>
+<g data-schedule-zone="2" data-area-layout="repacked-name" data-source-name="冷蔵チルド" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="dairy" data-print-zone-swatch="schedule" x="867" y="181" width="22" height="20" rx="2" fill="#a9cede" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="893" y="197" font-size="14" font-weight="bold" fill="#26332d">2. 冷蔵チルド</text>
+<text data-role="zone-schedule-area" x="1078" y="197" text-anchor="end" font-size="14" fill="#53615b">18.5㎡</text>
+<text data-role="zone-schedule-dimensions" x="893" y="213" font-size="14" fill="#6e7b75">日配・チルド · 7.1×2.6m</text>
+</g>
+<g data-schedule-zone="3" data-area-layout="repacked-name" data-source-name="日用品・常温棚" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="sales" data-print-zone-swatch="schedule" x="867" y="219" width="22" height="20" rx="2" fill="#e9c46a" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="893" y="235" font-size="14" font-weight="bold" fill="#26332d">3. 日用品・常温棚</text>
+<text data-role="zone-schedule-area" x="1078" y="235" text-anchor="end" font-size="14" fill="#53615b">19.7㎡</text>
+<text data-role="zone-schedule-dimensions" x="893" y="251" font-size="14" fill="#6e7b75">売場 · 4.7×4.2m</text>
+</g>
+<g data-schedule-zone="4" data-area-layout="repacked-name" data-source-name="冷凍・特売" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="frozen" data-print-zone-swatch="schedule" x="867" y="257" width="22" height="20" rx="2" fill="#8db7d9" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="893" y="273" font-size="14" font-weight="bold" fill="#26332d">4. 冷凍・特売</text>
+<text data-role="zone-schedule-area" x="1078" y="273" text-anchor="end" font-size="14" fill="#53615b">6.8㎡</text>
+<text data-role="zone-schedule-dimensions" x="893" y="289" font-size="14" fill="#6e7b75">冷凍 · 2.5×2.7m</text>
+</g>
+<g data-schedule-zone="5" data-area-layout="repacked-name" data-source-name="POS・会計仮配置" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="checkout" data-print-zone-swatch="schedule" x="867" y="295" width="22" height="20" rx="2" fill="#8fa9d8" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="893" y="311" font-size="14" font-weight="bold" fill="#26332d">5. POS・会計仮配置</text>
+<text data-role="zone-schedule-area" x="1078" y="311" text-anchor="end" font-size="14" fill="#53615b">5.2㎡</text>
+<text data-role="zone-schedule-dimensions" x="893" y="327" font-size="14" fill="#6e7b75">レジ · 2.35×2.2m</text>
+</g>
+</g>
+<g data-schedule-column="2">
+<line x1="1092" y1="84" x2="1092" y2="722" stroke="#d4dad7"/>
+<text x="1108" y="102" font-size="18" font-weight="bold" fill="#24312d">ゾーン表（続き 2）</text>
+<line x1="1106" y1="118" x2="1316" y2="118" stroke="#d4dad7"/>
+<g data-schedule-zone="6" data-area-layout="repacked-name" data-source-name="レジ待ち" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="queue" data-print-zone-swatch="schedule" x="1105" y="126" width="22" height="20" rx="2" fill="#d5d8d4" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="1131" y="142" font-size="14" font-weight="bold" fill="#26332d">6. レジ待ち</text>
+<text data-role="zone-schedule-area" x="1316" y="142" text-anchor="end" font-size="14" fill="#53615b">2.0㎡</text>
+<text data-role="zone-schedule-dimensions" x="1131" y="158" font-size="14" fill="#6e7b75">レジ待ち · 1.6×1.25m</text>
+</g>
+<g data-schedule-zone="7" data-area-layout="repacked-name" data-source-name="街路側主入口" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="entrance" data-print-zone-swatch="schedule" x="1105" y="164" width="22" height="20" rx="2" fill="#7fb7a8" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="1131" y="180" font-size="14" font-weight="bold" fill="#26332d">7. 街路側主入口</text>
+<text data-role="zone-schedule-area" x="1316" y="180" text-anchor="end" font-size="14" fill="#53615b">3.4㎡</text>
+<text data-role="zone-schedule-dimensions" x="1131" y="196" font-size="14" fill="#6e7b75">出入口 · 2.4×1.4m</text>
+</g>
+<g data-schedule-zone="8" data-area-layout="repacked-name" data-source-name="在庫補充通路" data-name-line-count="1" data-extra-height="0">
+<rect data-print-zone-kind="staff" data-print-zone-swatch="schedule" x="1105" y="202" width="22" height="20" rx="2" fill="#b5b8ac" stroke="#59645f" stroke-width="1"/>
+<text data-role="zone-schedule-name" x="1131" y="218" font-size="14" font-weight="bold" fill="#26332d">8. 在庫補充通路</text>
+<text data-role="zone-schedule-area" x="1316" y="218" text-anchor="end" font-size="14" fill="#53615b">4.8㎡</text>
+<text data-role="zone-schedule-dimensions" x="1131" y="234" font-size="14" fill="#6e7b75">スタッフルーム · 1×4.8m</text>
+</g>
+</g>
+<g id="architectural-schedules" data-detail-top="386" data-detail-bottom="700" data-row-step="18" data-opening-columns="1" data-vertical-columns="1" data-ceiling-columns="1">
+<rect x="870" y="386" width="444" height="314" rx="6" fill="#f8faf9" stroke="#cbd4d0"/>
+<text x="884" y="411" font-size="16" font-weight="bold" fill="#34413c">建築・設備表</text>
+<text x="1300" y="411" text-anchor="end" font-size="14" fill="#65726c">壁 新46.3m / 既0.0m / 撤0.0m</text>
+<line x1="882" y1="422" x2="1302" y2="422" stroke="#d4dad7"/>
+<g id="opening-schedule">
+<text x="884" y="443" font-size="14" font-weight="bold" fill="#29473f">建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様</text>
+<text data-opening-schedule-row="D01" data-source-text="D01 搬入口（仮計画）・扉 1100×2200 @1650 片引き" data-line-count="1" data-safe-right="1288" data-row-bottom="473" x="884" y="468" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="D01 搬入口（仮計画）・扉 1100×2200 @1650 片引き" data-estimated-width="358.96" x="884" y="468"><tspan font-weight="bold" fill="#29473f">D01</tspan> 搬入口（仮計画）・扉 1100×2200 @1650 片引き</tspan></text>
+<text data-opening-schedule-row="D02" data-source-text="D02 主入口（仮計画）・扉 2400×2250 @5400 引違い" data-line-count="1" data-safe-right="1288" data-row-bottom="491" x="884" y="486" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="D02 主入口（仮計画）・扉 2400×2250 @5400 引違い" data-estimated-width="358.96" x="884" y="486"><tspan font-weight="bold" fill="#29473f">D02</tspan> 主入口（仮計画）・扉 2400×2250 @5400 引違い</tspan></text>
+<text data-opening-schedule-row="W01" data-source-text="W01 街路側ガラス左・窓 1800×1800 @2100 / SL350 FIX" data-line-count="1" data-safe-right="1288" data-row-bottom="509" x="884" y="504" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="W01 街路側ガラス左・窓 1800×1800 @2100 / SL350 FIX" data-estimated-width="389.48" x="884" y="504"><tspan font-weight="bold" fill="#29473f">W01</tspan> 街路側ガラス左・窓 1800×1800 @2100 / SL350 FIX</tspan></text>
+<text data-opening-schedule-row="W02" data-source-text="W02 街路側ガラス右・窓 2200×1800 @8700 / SL350 FIX" data-line-count="1" data-safe-right="1288" data-row-bottom="527" x="884" y="522" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="W02 街路側ガラス右・窓 2200×1800 @8700 / SL350 FIX" data-estimated-width="389.48" x="884" y="522"><tspan font-weight="bold" fill="#29473f">W02</tspan> 街路側ガラス右・窓 2200×1800 @8700 / SL350 FIX</tspan></text>
+<text data-opening-schedule-row="D03" data-source-text="D03 補充口・扉 1100×2100 @1600 片引き" data-line-count="1" data-safe-right="1288" data-row-bottom="545" x="884" y="540" font-size="14" fill="#4c5c55"><tspan data-role="opening-schedule-line" data-line-text="D03 補充口・扉 1100×2100 @1600 片引き" data-estimated-width="288.96" x="884" y="540"><tspan font-weight="bold" fill="#29473f">D03</tspan> 補充口・扉 1100×2100 @1600 片引き</tspan></text>
+</g>
+<line x1="882" y1="566" x2="1302" y2="566" stroke="#d4dad7"/>
+<g id="vertical-connection-schedule" aria-label="垂直動線表">
+<text x="884" y="580" font-size="14" font-weight="bold" fill="#315b53">垂直動線表 MARK/種別・名称/外形W×D/施工仕様</text>
+<text x="884" y="605" font-size="14" fill="#78847f">垂直動線なし</text>
+</g>
+<line x1="882" y1="631" x2="1302" y2="631" stroke="#d4dad7"/>
+<g id="ceiling-schedule">
+<text x="884" y="645" font-size="14" font-weight="bold" fill="#405f70">天井表　MARK / 名称 / レベル / 厚さ</text>
+<text data-ceiling-schedule-row="C01" data-source-text="C01 架空店舗内装天井 FL2640（設計仮定） FL+2.64m t=60mm" data-line-count="2" data-safe-right="1288" data-row-bottom="692" x="884" y="670" font-size="14" fill="#506875"><tspan data-role="ceiling-schedule-line" data-line-text="C01 架空店舗内装天井 FL2640（設計仮定） FL+2.64m" data-estimated-width="354.20" x="884" y="670"><tspan font-weight="bold" fill="#405f70">C01</tspan> 架空店舗内装天井 FL2640（設計仮定） FL+2.64m</tspan><tspan data-role="ceiling-schedule-line" data-line-text="t=60mm" data-estimated-width="46.76" x="884" y="687">t=60mm</tspan></text>
+</g>
+</g>
+<line x1="870" y1="712" x2="1314" y2="712" stroke="#d4dad7"/>
+<g data-role="phase-legend" font-size="14" fill="#59655f" stroke-width="2">
+<rect x="874" y="725" width="28" height="11" fill="#dfe6e1" stroke="#31433d"/><text x="909" y="738" stroke="none">新設</text>
+<rect x="966" y="725" width="28" height="11" fill="#e8ebe8" stroke="#697570" stroke-dasharray="10 5 2 5"/><text x="1001" y="738" stroke="none">既存</text>
+<rect x="1058" y="725" width="28" height="11" fill="#f5ddda" stroke="#b34943" stroke-dasharray="14 8"/><text x="1093" y="738" stroke="none">撤去</text>
+</g>
+<text x="874" y="762" font-size="14" fill="#697670">尺度 1:50（A3 100%） · 入口側を下 · 対象階 1F · 2列継続</text>
+</g>
+<rect data-role="title-block" x="70" y="858" width="1260" height="122" fill="#ffffff" stroke="#39434a" stroke-width="1.6"/>
+<text x="90" y="892" font-size="24" font-weight="bold" fill="#1e262b">LOCAL MART 10.8 ／ 架空路面コンビニ</text>
+<text x="90" y="920" font-size="15" fill="#414c53">対象階: 1F（FL +0.00m）　業態: コンビニ　計画範囲: 10.8m × 9.6m（正味 104㎡）</text>
+<text x="90" y="944" font-size="15" fill="#414c53">主通路: 1.3m　ゾーン: 8　什器: 33　壁: 6　開口: 5　天井: 1　登録寸法: 什器CSV　天井投影:破線・!要確認</text>
+<text data-role="title-block-drawing-contract" x="1310" y="892" text-anchor="end" font-size="14" fill="#4f5d57"><tspan data-role="drawing-title">図名 平面図 建具位置 FP-01-O01</tspan><tspan> · </tspan><tspan data-role="drawing-number">図番 FP-01</tspan><tspan> · </tspan><tspan data-role="drawing-scale">尺度 1:50</tspan><tspan> · </tspan><tspan data-role="drawing-unit">単位 mm</tspan></text>
+<text x="1310" y="915" text-anchor="end" font-size="14" fill="#67727a">floorplan · schema v4 · 2026/12/27 18:40:00 JST</text>
+<text x="1310" y="944" text-anchor="end" font-size="14" fill="#7d878d">初期検討用図面（施工・申請用途不可）</text>
+<g font-size="14" fill="#414c53">
+<rect data-print-zone-kind="storage" data-print-zone-swatch="footer" x="84" y="951" width="18" height="18" fill="#a8a29a" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="107" y="965">バックヤード</text>
+<rect data-print-zone-kind="dairy" data-print-zone-swatch="footer" x="202" y="951" width="18" height="18" fill="#a9cede" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="225" y="965">日配・チルド</text>
+<rect data-print-zone-kind="sales" data-print-zone-swatch="footer" x="320" y="951" width="18" height="18" fill="#e9c46a" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="343" y="965">売場</text>
+<rect data-print-zone-kind="frozen" data-print-zone-swatch="footer" x="438" y="951" width="18" height="18" fill="#8db7d9" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="461" y="965">冷凍</text>
+<rect data-print-zone-kind="checkout" data-print-zone-swatch="footer" x="556" y="951" width="18" height="18" fill="#8fa9d8" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="579" y="965">レジ</text>
+<rect data-print-zone-kind="queue" data-print-zone-swatch="footer" x="674" y="951" width="18" height="18" fill="#d5d8d4" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="697" y="965">レジ待ち</text>
+<rect data-print-zone-kind="entrance" data-print-zone-swatch="footer" x="792" y="951" width="18" height="18" fill="#7fb7a8" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="815" y="965">出入口</text>
+<rect data-print-zone-kind="staff" data-print-zone-swatch="footer" x="910" y="951" width="18" height="18" fill="#b5b8ac" fill-opacity="0.7" stroke="#4c5a52"/>
+<text x="933" y="965">スタッフルーム</text>
+</g>
+</svg>

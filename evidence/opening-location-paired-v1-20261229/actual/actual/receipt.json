@@ -1,0 +1,236 @@
+{
+  "terminal": "OPENING_LOCATION_PAIRED_SVG_ACTUAL_WRITTEN_ONLY",
+  "source": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "priorSource": [
+    1303,
+    "ecec28f0e2c1d64754c45681f9ecbd621df65d0e9b81089af3ce5205056c9635"
+  ],
+  "priorReceiptSHA": "d8e8f137bcb1626d6e89043a3b84f745bd2ec16db670c9530ff4b946f157ff30",
+  "priorCompareSHA": "b1b22971f612873f0e93ddfa904f51b7b2ad1cb4f397ea3ff772ff8729a454e9",
+  "cases": [
+    {
+      "id": "fos6",
+      "nativeSHA": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+      "files": {
+        "input.floorplan.json": {
+          "bytes": 51228,
+          "sha256": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25"
+        },
+        "FP-01.svg": {
+          "bytes": 122446,
+          "sha256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb"
+        },
+        "FP-01-O01.svg": {
+          "bytes": 60011,
+          "sha256": "0719d46923993c210c361a78c47ce625487843537247837e8df66d026f6246a3"
+        },
+        "manifest.json": {
+          "bytes": 3754,
+          "sha256": "f40f17b30ab3d856186206161b546239edefc86a6cd48c211f6b37db109be5d5"
+        },
+        "ordinary-A0/ordinary-plan.svg": {
+          "bytes": 123870,
+          "sha256": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff"
+        },
+        "ordinary-A1/ordinary-plan.svg": {
+          "bytes": 123870,
+          "sha256": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff"
+        },
+        "ordinary-A0/plan.dxf": {
+          "bytes": 81384,
+          "sha256": "9e18c159d1b8b1c86f301912fd390812b15e9a52f95cb3a1b568ddd251213885"
+        },
+        "ordinary-A1/plan.dxf": {
+          "bytes": 81384,
+          "sha256": "9e18c159d1b8b1c86f301912fd390812b15e9a52f95cb3a1b568ddd251213885"
+        },
+        "ordinary-A0/fixtures.csv": {
+          "bytes": 16095,
+          "sha256": "4981af5f1634c4c0a04d27d50337cae8fb76414d56e44fff3f9c449fbb7ca418"
+        },
+        "ordinary-A1/fixtures.csv": {
+          "bytes": 16095,
+          "sha256": "4981af5f1634c4c0a04d27d50337cae8fb76414d56e44fff3f9c449fbb7ca418"
+        },
+        "ordinary-A0/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A1/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A0/native.json": {
+          "bytes": 51223,
+          "sha256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+        },
+        "ordinary-A1/native.json": {
+          "bytes": 51223,
+          "sha256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+        }
+      },
+      "pairDeterministic": true,
+      "ordinaryA0A1Exact": true,
+      "negativeCount": 7
+    },
+    {
+      "id": "wallpair",
+      "nativeSHA": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df",
+      "files": {
+        "input.floorplan.json": {
+          "bytes": 52415,
+          "sha256": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df"
+        },
+        "FP-01.svg": {
+          "bytes": 130344,
+          "sha256": "6c7d043331ff381f07e67ee3052dab446add096c82cd8e6adbb9835d3e3de4bc"
+        },
+        "FP-01-O01.svg": {
+          "bytes": 60011,
+          "sha256": "b13d8ccf7f4a1a0636b6a294fafab83c936a9a72fad30c14c97305f44ebbbf1b"
+        },
+        "manifest.json": {
+          "bytes": 3754,
+          "sha256": "e4fa768b49308ac11980d5746d2c190ef5ec9d34dd536ad490adc124a24158f0"
+        },
+        "ordinary-A0/ordinary-plan.svg": {
+          "bytes": 131768,
+          "sha256": "6c9534c8282ca114f91b695a618bad911939f60df4cd9afbb1527562ddfce0f2"
+        },
+        "ordinary-A1/ordinary-plan.svg": {
+          "bytes": 131768,
+          "sha256": "6c9534c8282ca114f91b695a618bad911939f60df4cd9afbb1527562ddfce0f2"
+        },
+        "ordinary-A0/plan.dxf": {
+          "bytes": 85110,
+          "sha256": "9829a2d140a7cc5bdbe8381accef19af2154a4060786ea70cbe366f2981dc392"
+        },
+        "ordinary-A1/plan.dxf": {
+          "bytes": 85110,
+          "sha256": "9829a2d140a7cc5bdbe8381accef19af2154a4060786ea70cbe366f2981dc392"
+        },
+        "ordinary-A0/fixtures.csv": {
+          "bytes": 17119,
+          "sha256": "dfce225113524563566ab33198dff2d2b4ae906e44562e8481dfa6ad79832093"
+        },
+        "ordinary-A1/fixtures.csv": {
+          "bytes": 17119,
+          "sha256": "dfce225113524563566ab33198dff2d2b4ae906e44562e8481dfa6ad79832093"
+        },
+        "ordinary-A0/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A1/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A0/native.json": {
+          "bytes": 52410,
+          "sha256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+        },
+        "ordinary-A1/native.json": {
+          "bytes": 52410,
+          "sha256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+        }
+      },
+      "pairDeterministic": true,
+      "ordinaryA0A1Exact": true,
+      "negativeCount": 7
+    }
+  ],
+  "negative": [
+    {
+      "case": "fos6",
+      "id": "missing-host",
+      "issue": "primary-authored-mark-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "duplicate-id",
+      "issue": "detail:opening-identities-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "clamped-offset",
+      "issue": "detail:opening-source-or-geometry-mismatch",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "passage",
+      "issue": "unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "missing-fifth",
+      "issue": "unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "width-unsafe-title",
+      "issue": "single-line-project-title-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "changed-source-await",
+      "issue": "source-changed-after-digest",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "missing-host",
+      "issue": "primary-authored-mark-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "duplicate-id",
+      "issue": "detail:opening-identities-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "clamped-offset",
+      "issue": "detail:opening-source-or-geometry-mismatch",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "passage",
+      "issue": "unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "missing-fifth",
+      "issue": "unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "width-unsafe-title",
+      "issue": "single-line-project-title-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "changed-source-await",
+      "issue": "source-changed-after-digest",
+      "outputFiles": 0
+    }
+  ],
+  "pairComplete": true,
+  "drawingSetComplete": false,
+  "physicalAdmission": false,
+  "ordinaryAdmission": false,
+  "atomicBatchRename": true
+}

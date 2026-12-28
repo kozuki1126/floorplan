@@ -1,0 +1,27 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/opening-location-paired.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "95e03ff385a16795446eb3e0b584077718647ff3792b33204324a8e56c2ab5a3",
+  "logBytes": 248,
+  "MemAvailableKiBBefore": 4272524,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    1
+  ],
+  "workerReceiptSHA256": "364872c95cc279f5e7159df83c0a343e95b71d1ba3b4b6710622a7e2c8285196",
+  "adoption": false,
+  "ordinaryPublicAdmission": false
+}

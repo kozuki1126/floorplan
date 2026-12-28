@@ -1,0 +1,56 @@
+MemAvailable:    4286804 kB
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "50ec9cb6bf53b614513b1b8893708a39f95b81e551d6f3a862a5adda8249f850",
+  "logBytes": 247,
+  "MemAvailableKiBBefore": 4275860,
+  "sourceExact": true,
+  "actualCounts": [
+    2,
+    7
+  ],
+  "expectedCounts": [
+    2,
+    7
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false
+}
+
+MemAvailable:    4197872 kB
+{
+  "terminal": "APP-TSC_PASS_ONLY",
+  "source": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "argv": [
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "returncode": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logBytes": 0,
+  "MemAvailableKiBBefore": 4208936,
+  "sourceExact": true,
+  "publicActivation": false,
+  "adoption": false
+}
+

@@ -1,0 +1,157 @@
+{
+  "profile": "opening-location-paired-drawing-v1",
+  "source": {
+    "projectId": "fiction-localmart",
+    "levelId": "level_ground",
+    "revision": "2026-12-27T09:40:00.000Z",
+    "documentSHA256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+  },
+  "primaryNumber": "FP-01",
+  "detailNumber": "FP-01-O01",
+  "scale": "1:50",
+  "openings": [
+    {
+      "openingId": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "mark": "D01",
+      "widthM": 1.1,
+      "heightM": 2.2,
+      "offsetM": 1.65,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1
+    },
+    {
+      "openingId": "opening-mart-entry",
+      "hostWallId": "wall-mart-front",
+      "mark": "D02",
+      "widthM": 2.4,
+      "heightM": 2.25,
+      "offsetM": 5.4,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 2
+    },
+    {
+      "openingId": "opening-mart-glass-left",
+      "hostWallId": "wall-mart-front",
+      "mark": "W01",
+      "widthM": 1.8,
+      "heightM": 1.8,
+      "offsetM": 2.1,
+      "sillM": 0.35,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0
+    },
+    {
+      "openingId": "opening-mart-glass-right",
+      "hostWallId": "wall-mart-front",
+      "mark": "W02",
+      "widthM": 2.2,
+      "heightM": 1.8,
+      "offsetM": 8.7,
+      "sillM": 0.35,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0
+    },
+    {
+      "openingId": "opening-mart-stock",
+      "hostWallId": "wall-mart-stock-front",
+      "mark": "D03",
+      "widthM": 1.1,
+      "heightM": 2.1,
+      "offsetM": 1.6,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1
+    }
+  ],
+  "pairComplete": true,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "files": [
+    {
+      "name": "FP-01.svg",
+      "sha256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb",
+      "bytes": 122446
+    },
+    {
+      "name": "FP-01-O01.svg",
+      "sha256": "0719d46923993c210c361a78c47ce625487843537247837e8df66d026f6246a3",
+      "bytes": 60011
+    }
+  ],
+  "ordinaryPrimarySHA256": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff",
+  "standaloneDetailSHA256": "ea697598a11742724414a1501fefa11eaf57ecd4c2d572c3207ceda4f658dacf",
+  "removedLegacyOverlaySHA256": "eb88901d53701b619e4958f35265abd21643f3aa532e8198c37553f218456b6c",
+  "legacyFiveStackedBoxes": [
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ]
+  ],
+  "primaryExactInverse": true,
+  "detailExactInverse": true,
+  "primaryChangedRoles": [
+    "primary-profile",
+    "primary-identity",
+    "primary-contract",
+    "primary-invalid-mark-overlay",
+    "primary-visible-cross-reference"
+  ],
+  "detailChangedRoles": [
+    "detail-profile",
+    "detail-primary-link",
+    "detail-identity",
+    "detail-contract",
+    "detail-desc",
+    "detail-visible-cross-reference"
+  ],
+  "conservativeTitleGapsSVGUnits": {
+    "primaryTitleGap": 28,
+    "detailTitleGap": 112,
+    "detailNoteGap": 184.5
+  }
+}
