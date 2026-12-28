@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/mugi-six-opening-reference-1315-v3-raster.py", line 197, in <module>
+    if a=='pre':verify_source();print('MUGI_SIX_OPENING_REFERENCE_SOURCE_PRECHECK_EXACT')
+                ^^^^^^^^^^^^^^^
+  File "/tmp/mugi-six-opening-reference-1315-v3-raster.py", line 57, in verify_source
+    assert H(sig(aa))=='a2f1f8f3871c47c77e0c178342ad173ae7dcf822fec51069b5b18e39aec6cab4'and H(sig(cc))=='6463876582680b0ae42f56c29533bfadf228bc0006818acc4a3f1a37e5cb75fa'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

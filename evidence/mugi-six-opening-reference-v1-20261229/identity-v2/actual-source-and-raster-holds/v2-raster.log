@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/mugi-six-opening-reference-1315-v2-raster.py", line 183, in <module>
+    elif a=='render':render()
+                     ^^^^^^^^
+  File "/tmp/mugi-six-opening-reference-1315-v2-raster.py", line 92, in render
+    verify_source();assert H(INK.read_bytes())=='a1db427b1666d73e477a841b925f2bc44185623cd178cd007f6da3ca8ab4c873'
+    ^^^^^^^^^^^^^^^
+  File "/tmp/mugi-six-opening-reference-1315-v2-raster.py", line 44, in verify_source
+    for k,v in KEYS:assert sig(obj(a,k,v))==sig(obj(b,k,v))==sig(obj(c,k,v)),(k,v)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('id', 'ceiling-annotations')

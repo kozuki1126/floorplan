@@ -1,0 +1,25 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1315,
+    "4db4fc170a257549aae7d72bcd4e991b00876510010f1fd5fe8c70450b758e83"
+  ],
+  "returncode": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/tmp/mugi-six-opening-reference-1315-v2-raster.py",
+    "render"
+  ],
+  "MemAvailableKiB": 4198900,
+  "logSha256": "f3cf4da458c0d6d764879fc5eb52e3f5d639db7d00bdf7ee7c0c001eb6464e43",
+  "logBytes": 683,
+  "sourceExact": true,
+  "gateError": "[Errno 2] No such file or directory: '/tmp/mugi-six-opening-reference-1315-v2-raster-actual/render-receipt.json'",
+  "humanReviewPending": true,
+  "publicActivation": false,
+  "adoption": false
+}

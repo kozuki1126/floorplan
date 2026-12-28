@@ -1,0 +1,88 @@
+{
+  "terminal": "INACTIVE_PRIVATE_STAGE_HARDLINK_EXACT_RETENTION_ONLY",
+  "originalSHA256": "d8b6d87235b0717e08c93d74e1784c62f464cb1053410eaa327b80a17ef55b4e",
+  "originalBytes": 1329552,
+  "gzipSHA256": "86db678821fc97634ebb272dc476697bd36486a9b60101191b2216f25e34a856",
+  "gzipBytes": 101164,
+  "roundtripExact": true,
+  "stages": [
+    {
+      "stage": "/tmp/mugi-six-opening-reference-1315-actual-private",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "6fe59d54df39f9766c88516605726541a1e14c3ad635ec1ab973efd1be6c4dce"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "7f1e3dfaf45dfbba2f071b66ac842c252f85e56882db31db85549cf2c23054e8"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/mugi-six-opening-reference-1315-v2-actual-private",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "4db4fc170a257549aae7d72bcd4e991b00876510010f1fd5fe8c70450b758e83"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "475833a9e945c4ffdf655be9bbe2f745694b0e275657000917cbd550875c40de"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2-raw4",
+      "files": 1344,
+      "bytes": 602012,
+      "inventoryExact": {
+        "src": [
+          1301,
+          "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+        ],
+        "assets": [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "scripts": [
+          54,
+          "422bd5a60a1aee6a9f58a77d3cafef15b6ba39f7ad1b3064a7ff0d2f3b48b873"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/offline-cg-source-quarterturn-1303-native-raw4",
+      "files": 1356,
+      "bytes": 34192665,
+      "inventoryExact": {
+        "src": [
+          1303,
+          "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+        ],
+        "assets": [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "scripts": [
+          54,
+          "295e27dd334b1c691ebca44d2a141bc0d5153557f42af5d5815cff157e0b18ee"
+        ]
+      }
+    }
+  ],
+  "totalPotentialUniqueBytesFreed": 104658489,
+  "scope": "immutable private scratch stage storage retention, not app runtime"
+}

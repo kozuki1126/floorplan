@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/mugi-six-opening-reference-1315-v4-raster.py", line 198, in <module>
+    if a=='pre':verify_source();print('MUGI_SIX_OPENING_REFERENCE_SOURCE_PRECHECK_EXACT')
+                ^^^^^^^^^^^^^^^
+  File "/tmp/mugi-six-opening-reference-1315-v4-raster.py", line 76, in verify_source
+    assert [e.get('data-mark')for e in marks]==[e.get('data-mark')for e in newleaders]==[e.get('data-opening-detail-row')for e in panel]==MARKS
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

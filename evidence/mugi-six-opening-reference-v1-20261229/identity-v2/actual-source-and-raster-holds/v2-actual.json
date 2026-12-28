@@ -1,0 +1,33 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1315,
+    "4db4fc170a257549aae7d72bcd4e991b00876510010f1fd5fe8c70450b758e83"
+  ],
+  "returncode": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/mugi-six-opening-reference-1315-v2.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "MemAvailableKiB": 4200072,
+  "logSha256": "a520289ee3941edc3f16cd96c8f0bb85a82de3226a4be0c7c24bb134ba0e357f",
+  "logBytes": 239,
+  "sourceExact": true,
+  "identityReadbackReceiptSHA256": "096fba1a190331cce1823dc2c9a0afc5ad1cc6fc8c0162f87018e116d27b243c",
+  "actualCounts": [
+    1,
+    1
+  ],
+  "negativeNoArtifact": 7,
+  "workerReceiptSHA256": "d8c497eb63bde6b376c2a68aa716bcda800130ec7fb7ebbc00ee4e77e449f7f7",
+  "humanReviewPending": true,
+  "publicActivation": false,
+  "adoption": false
+}

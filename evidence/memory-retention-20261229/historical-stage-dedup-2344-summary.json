@@ -1,0 +1,50 @@
+{
+  "terminal": "INACTIVE_PRIVATE_STAGE_HARDLINK_EXACT_RETENTION_ONLY",
+  "originalSHA256": "2cc0c3b7dadeeb3722c87ea5abe19ab6615a1317193bb104cf2a9aa8d5802d0a",
+  "originalBytes": 652545,
+  "gzipSHA256": "98531907c66c49758a2ecb88763a3c4cd96ddcd6b6984fcae081bf8bfcb1369a",
+  "gzipBytes": 49767,
+  "roundtripExact": true,
+  "stages": [
+    {
+      "stage": "/tmp/floorpoint-quarterturn-1303-private",
+      "files": 1303,
+      "bytes": 33590653,
+      "inventoryExact": {
+        "src": [
+          1303,
+          "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+        ],
+        "assets": [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "scripts": [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/opening-drawing-six-quarterturn-1309-full-v2-private",
+      "files": 1378,
+      "bytes": 34908940,
+      "inventoryExact": {
+        "src": [
+          1309,
+          "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    }
+  ],
+  "totalPotentialUniqueBytesFreed": 68499593,
+  "scope": "immutable private scratch stage storage retention, not app runtime"
+}

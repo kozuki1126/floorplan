@@ -1,0 +1,65 @@
+{
+  "schema": "floorpoint-1315-private-same-build-supported-browser-first-actual-v1",
+  "terminal": "HOLD_NATIVE_CLOUD_BROWSER_LOCALHOST_CONNECTION_REFUSED_BEFORE_APP_PAGE",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "build": {
+    "local": "/tmp/combined-dirty-idb-1315-dist-floor-b",
+    "indexBytes": 37401009,
+    "indexSHA256": "cfa91f49c6d64f99ae7b4329606fff072e777d68dba80cf4eb9de821569cce9c",
+    "privateFloorOnly": true
+  },
+  "resource": {
+    "gateKiB": 4194304,
+    "beforeServerKiB": 4215888,
+    "beforeBrowserKiB": 4210232
+  },
+  "server": {
+    "argv": [
+      "python",
+      "-u",
+      "-m",
+      "http.server",
+      "41873",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "/tmp/combined-dirty-idb-1315-dist-floor-b"
+    ],
+    "session": 15649,
+    "stdout": "Serving HTTP on 127.0.0.1 port 41873 (http://127.0.0.1:41873/) ...",
+    "cleanupExit": 130
+  },
+  "independentHEAD": {
+    "url": "http://127.0.0.1:41873/",
+    "proxy": "none; loopback",
+    "result": "urllib.error.URLError: <urlopen error [Errno 111] Connection refused>",
+    "netlink": "Cannot open netlink socket: Operation not permitted"
+  },
+  "browser": {
+    "supportedCUA": true,
+    "api": "cua.createBrowserTab",
+    "browser": "cdp",
+    "url": "http://127.0.0.1:41873/",
+    "verbatim": "Browser Use cannot open http://127.0.0.1:41873 in tab 1312373134. Browser reported: net::ERR_CONNECTION_REFUSED",
+    "nativeBrowserReachedNavigation": true,
+    "appPageLoaded": false,
+    "actualControls": false,
+    "actualScreenshot": false,
+    "projectMutation": false,
+    "activityRefReturned": false
+  },
+  "scope": {
+    "noBrowserBypass": true,
+    "noNetworkChange": true,
+    "noExternalPublication": true,
+    "noUserProjectAccess": true,
+    "noProductionActivation": true,
+    "noAppSourceChange": true,
+    "priorDirectBrowserStartupHOLDRetained": true,
+    "serverExited": true,
+    "controlPlanNotExecuted": true
+  }
+}
