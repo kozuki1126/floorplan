@@ -1,0 +1,33 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "3447c9d234f303dfad516aa30826b483a36c039ff98ab6769f9ac33bc7f4eb5d",
+  "logBytes": 248,
+  "MemAvailableKiBBefore": 4307556,
+  "sourceExact": true,
+  "actualCounts": [
+    3,
+    10
+  ],
+  "expectedCounts": [
+    3,
+    10
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false
+}

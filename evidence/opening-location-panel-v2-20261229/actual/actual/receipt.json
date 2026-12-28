@@ -1,0 +1,250 @@
+{
+  "terminal": "OPENING_LOCATION_PANEL_V2_ACTUAL_WRITTEN_ONLY",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "priorSource": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "priorReceiptSHA": "364872c95cc279f5e7159df83c0a343e95b71d1ba3b4b6710622a7e2c8285196",
+  "priorCompareSHA": "b16c637bcae6c8e0e7e679ef692511ff8ac82156c91f7c66582a31dc3e4ab4ce",
+  "cases": [
+    {
+      "id": "fos6",
+      "nativeSHA": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+      "files": {
+        "input.floorplan.json": {
+          "bytes": 51228,
+          "sha256": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25"
+        },
+        "FP-01.svg": {
+          "bytes": 122446,
+          "sha256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb"
+        },
+        "FP-01-O01.svg": {
+          "bytes": 62071,
+          "sha256": "d896adc8445bec4952b6c2d1131a8f92d5caf44ba6f19e2023c7c5533b077cb9"
+        },
+        "manifest.json": {
+          "bytes": 12092,
+          "sha256": "62a5164d66ea62df5e5564460fceeb8f3ef09a99a2c6be3d077e77d76a3b7864"
+        },
+        "ordinary-A0/ordinary-plan.svg": {
+          "bytes": 123870,
+          "sha256": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff"
+        },
+        "ordinary-A1/ordinary-plan.svg": {
+          "bytes": 123870,
+          "sha256": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff"
+        },
+        "ordinary-A0/plan.dxf": {
+          "bytes": 81384,
+          "sha256": "9e18c159d1b8b1c86f301912fd390812b15e9a52f95cb3a1b568ddd251213885"
+        },
+        "ordinary-A1/plan.dxf": {
+          "bytes": 81384,
+          "sha256": "9e18c159d1b8b1c86f301912fd390812b15e9a52f95cb3a1b568ddd251213885"
+        },
+        "ordinary-A0/fixtures.csv": {
+          "bytes": 16095,
+          "sha256": "4981af5f1634c4c0a04d27d50337cae8fb76414d56e44fff3f9c449fbb7ca418"
+        },
+        "ordinary-A1/fixtures.csv": {
+          "bytes": 16095,
+          "sha256": "4981af5f1634c4c0a04d27d50337cae8fb76414d56e44fff3f9c449fbb7ca418"
+        },
+        "ordinary-A0/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A1/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A0/native.json": {
+          "bytes": 51223,
+          "sha256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+        },
+        "ordinary-A1/native.json": {
+          "bytes": 51223,
+          "sha256": "8713ae9bcbf30950804ecbb5b38c83462e7df631c28eba46f993578e912881cc"
+        }
+      },
+      "pairDeterministic": true,
+      "ordinaryA0A1Exact": true,
+      "negativeCount": 8,
+      "primaryByteExactV1": true
+    },
+    {
+      "id": "wallpair",
+      "nativeSHA": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df",
+      "files": {
+        "input.floorplan.json": {
+          "bytes": 52415,
+          "sha256": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df"
+        },
+        "FP-01.svg": {
+          "bytes": 130344,
+          "sha256": "6c7d043331ff381f07e67ee3052dab446add096c82cd8e6adbb9835d3e3de4bc"
+        },
+        "FP-01-O01.svg": {
+          "bytes": 62071,
+          "sha256": "f64c5c84b64cc15fd6c3682147147867730bbd822848c1601ffded3cc5644a03"
+        },
+        "manifest.json": {
+          "bytes": 12092,
+          "sha256": "eb691d8ccef6d161685b014d4acc3958464ee898506970e7a140b560276746c5"
+        },
+        "ordinary-A0/ordinary-plan.svg": {
+          "bytes": 131768,
+          "sha256": "6c9534c8282ca114f91b695a618bad911939f60df4cd9afbb1527562ddfce0f2"
+        },
+        "ordinary-A1/ordinary-plan.svg": {
+          "bytes": 131768,
+          "sha256": "6c9534c8282ca114f91b695a618bad911939f60df4cd9afbb1527562ddfce0f2"
+        },
+        "ordinary-A0/plan.dxf": {
+          "bytes": 85110,
+          "sha256": "9829a2d140a7cc5bdbe8381accef19af2154a4060786ea70cbe366f2981dc392"
+        },
+        "ordinary-A1/plan.dxf": {
+          "bytes": 85110,
+          "sha256": "9829a2d140a7cc5bdbe8381accef19af2154a4060786ea70cbe366f2981dc392"
+        },
+        "ordinary-A0/fixtures.csv": {
+          "bytes": 17119,
+          "sha256": "dfce225113524563566ab33198dff2d2b4ae906e44562e8481dfa6ad79832093"
+        },
+        "ordinary-A1/fixtures.csv": {
+          "bytes": 17119,
+          "sha256": "dfce225113524563566ab33198dff2d2b4ae906e44562e8481dfa6ad79832093"
+        },
+        "ordinary-A0/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A1/zones.csv": {
+          "bytes": 1420,
+          "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+        },
+        "ordinary-A0/native.json": {
+          "bytes": 52410,
+          "sha256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+        },
+        "ordinary-A1/native.json": {
+          "bytes": 52410,
+          "sha256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+        }
+      },
+      "pairDeterministic": true,
+      "ordinaryA0A1Exact": true,
+      "negativeCount": 8,
+      "primaryByteExactV1": true
+    }
+  ],
+  "negative": [
+    {
+      "case": "fos6",
+      "id": "missing-host",
+      "issue": "base-pair:primary-authored-mark-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "duplicate-id",
+      "issue": "base-pair:detail:opening-identities-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "clamped-offset",
+      "issue": "base-pair:detail:opening-source-or-geometry-mismatch",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "passage",
+      "issue": "base-pair:unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "missing-fifth",
+      "issue": "base-pair:unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "width-unsafe-title",
+      "issue": "base-pair:single-line-project-title-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "width-unsafe-host-label",
+      "issue": "detail-panel-source-text-width-hold",
+      "outputFiles": 0
+    },
+    {
+      "case": "fos6",
+      "id": "changed-source-await",
+      "issue": "base-pair:source-changed-after-digest",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "missing-host",
+      "issue": "base-pair:primary-authored-mark-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "duplicate-id",
+      "issue": "base-pair:detail:opening-identities-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "clamped-offset",
+      "issue": "base-pair:detail:opening-source-or-geometry-mismatch",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "passage",
+      "issue": "base-pair:unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "missing-fifth",
+      "issue": "base-pair:unsupported-first-pair-scope",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "width-unsafe-title",
+      "issue": "base-pair:single-line-project-title-unconfirmed",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "width-unsafe-host-label",
+      "issue": "detail-panel-source-text-width-hold",
+      "outputFiles": 0
+    },
+    {
+      "case": "wallpair",
+      "id": "changed-source-await",
+      "issue": "base-pair:source-changed-after-digest",
+      "outputFiles": 0
+    }
+  ],
+  "pairComplete": true,
+  "drawingSetComplete": false,
+  "physicalAdmission": false,
+  "ordinaryAdmission": false,
+  "atomicBatchRename": true
+}

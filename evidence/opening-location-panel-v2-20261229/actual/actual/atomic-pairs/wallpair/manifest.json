@@ -1,0 +1,453 @@
+{
+  "profile": "opening-location-paired-drawing-v1",
+  "source": {
+    "projectId": "fiction-localmart",
+    "levelId": "level_ground",
+    "revision": "2026-12-27T09:40:00.000Z",
+    "documentSHA256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+  },
+  "primaryNumber": "FP-01",
+  "detailNumber": "FP-01-O01",
+  "scale": "1:50",
+  "openings": [
+    {
+      "openingId": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "mark": "D01",
+      "widthM": 1.1,
+      "heightM": 2.2,
+      "offsetM": 1.65,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1
+    },
+    {
+      "openingId": "opening-mart-entry",
+      "hostWallId": "wall-mart-front",
+      "mark": "D02",
+      "widthM": 2.4,
+      "heightM": 2.25,
+      "offsetM": 5.4,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 2
+    },
+    {
+      "openingId": "opening-mart-glass-left",
+      "hostWallId": "wall-mart-front",
+      "mark": "W01",
+      "widthM": 1.8,
+      "heightM": 1.8,
+      "offsetM": 2.1,
+      "sillM": 0.35,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0
+    },
+    {
+      "openingId": "opening-mart-glass-right",
+      "hostWallId": "wall-mart-front",
+      "mark": "W02",
+      "widthM": 2.2,
+      "heightM": 1.8,
+      "offsetM": 8.7,
+      "sillM": 0.35,
+      "operation": "fixed",
+      "variant": "window",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 0
+    },
+    {
+      "openingId": "opening-mart-stock",
+      "hostWallId": "wall-mart-stock-front",
+      "mark": "D03",
+      "widthM": 1.1,
+      "heightM": 2.1,
+      "offsetM": 1.6,
+      "sillM": 0,
+      "operation": "sliding",
+      "variant": "sliding",
+      "handing": "left",
+      "opensToward": "positive-normal",
+      "leafCount": 1
+    }
+  ],
+  "pairComplete": true,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "files": [
+    {
+      "name": "FP-01.svg",
+      "sha256": "6c7d043331ff381f07e67ee3052dab446add096c82cd8e6adbb9835d3e3de4bc",
+      "bytes": 130344
+    },
+    {
+      "name": "FP-01-O01.svg",
+      "sha256": "f64c5c84b64cc15fd6c3682147147867730bbd822848c1601ffded3cc5644a03",
+      "bytes": 62071
+    }
+  ],
+  "ordinaryPrimarySHA256": "6c9534c8282ca114f91b695a618bad911939f60df4cd9afbb1527562ddfce0f2",
+  "standaloneDetailSHA256": "280fca4fbb7cbb4f350fd12aa89cae9f65fe03dbc2dd070e3115a39f2fb0a0d8",
+  "removedLegacyOverlaySHA256": "eb88901d53701b619e4958f35265abd21643f3aa532e8198c37553f218456b6c",
+  "legacyFiveStackedBoxes": [
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ],
+    [
+      "76.00",
+      "76.00",
+      "48.00",
+      "25.00"
+    ]
+  ],
+  "primaryExactInverse": true,
+  "detailExactInverse": true,
+  "primaryChangedRoles": [
+    "primary-profile",
+    "primary-identity",
+    "primary-contract",
+    "primary-invalid-mark-overlay",
+    "primary-visible-cross-reference"
+  ],
+  "detailChangedRoles": [
+    "detail-profile",
+    "detail-primary-link",
+    "detail-identity",
+    "detail-contract",
+    "detail-desc",
+    "detail-visible-cross-reference"
+  ],
+  "conservativeTitleGapsSVGUnits": {
+    "primaryTitleGap": 28,
+    "detailTitleGap": 112,
+    "detailNoteGap": 184.5
+  },
+  "detailPanel": {
+    "profile": "opening-location-detail-panel-v2",
+    "source": {
+      "projectId": "fiction-localmart",
+      "levelId": "level_ground",
+      "revision": "2026-12-27T09:40:00.000Z",
+      "documentSHA256": "b51c395a83f1c2c18a637d845a2e21d439016cefe499dc2235f36dd18403e661"
+    },
+    "primaryNumber": "FP-01",
+    "detailNumber": "FP-01-O01",
+    "rows": [
+      {
+        "openingId": "opening-mart-receiving",
+        "hostWallId": "wall-mart-back",
+        "mark": "D01",
+        "widthM": 1.1,
+        "heightM": 2.2,
+        "offsetM": 1.65,
+        "sillM": 0,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 1,
+        "kind": "door",
+        "sourceName": "搬入口（仮計画）",
+        "sourceWallName": "外周計画 back",
+        "sourceWallStart": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceWallEnd": {
+          "x": 10.8,
+          "y": 0
+        },
+        "authoredLeafCount": 1,
+        "authoredHanding": "left",
+        "authoredOpensToward": null,
+        "normalizedOperation": "sliding",
+        "normalizedLeafCount": 1,
+        "displayedWallName": "外周計画・背面",
+        "mm": {
+          "width": "1100",
+          "height": "2200",
+          "wallStartToOpeningCenter": "1650",
+          "sill": "0",
+          "hostStartX": "0",
+          "hostStartY": "0"
+        },
+        "printed": [
+          "搬入口（仮計画）",
+          "扉・片引き　開口 1100×2200",
+          "壁始点→中心 1650　下端SL 0",
+          "壁：外周計画・背面　始点 0, 0"
+        ],
+        "widths": [
+          128,
+          280,
+          272,
+          256
+        ]
+      },
+      {
+        "openingId": "opening-mart-entry",
+        "hostWallId": "wall-mart-front",
+        "mark": "D02",
+        "widthM": 2.4,
+        "heightM": 2.25,
+        "offsetM": 5.4,
+        "sillM": 0,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 2,
+        "kind": "door",
+        "sourceName": "主入口（仮計画）",
+        "sourceWallName": "外周計画 front",
+        "sourceWallStart": {
+          "x": 0,
+          "y": 9.6
+        },
+        "sourceWallEnd": {
+          "x": 10.8,
+          "y": 9.6
+        },
+        "authoredLeafCount": 2,
+        "authoredHanding": "left",
+        "authoredOpensToward": null,
+        "normalizedOperation": "sliding",
+        "normalizedLeafCount": 2,
+        "displayedWallName": "外周計画・正面",
+        "mm": {
+          "width": "2400",
+          "height": "2250",
+          "wallStartToOpeningCenter": "5400",
+          "sill": "0",
+          "hostStartX": "0",
+          "hostStartY": "9600"
+        },
+        "printed": [
+          "主入口（仮計画）",
+          "扉・引違い　開口 2400×2250",
+          "壁始点→中心 5400　下端SL 0",
+          "壁：外周計画・正面　始点 0, 9600"
+        ],
+        "widths": [
+          128,
+          280,
+          272,
+          304
+        ]
+      },
+      {
+        "openingId": "opening-mart-glass-left",
+        "hostWallId": "wall-mart-front",
+        "mark": "W01",
+        "widthM": 1.8,
+        "heightM": 1.8,
+        "offsetM": 2.1,
+        "sillM": 0.35,
+        "operation": "fixed",
+        "variant": "window",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "kind": "window",
+        "sourceName": "街路側ガラス左",
+        "sourceWallName": "外周計画 front",
+        "sourceWallStart": {
+          "x": 0,
+          "y": 9.6
+        },
+        "sourceWallEnd": {
+          "x": 10.8,
+          "y": 9.6
+        },
+        "authoredLeafCount": 1,
+        "authoredHanding": "left",
+        "authoredOpensToward": null,
+        "normalizedOperation": "fixed",
+        "normalizedLeafCount": 0,
+        "displayedWallName": "外周計画・正面",
+        "mm": {
+          "width": "1800",
+          "height": "1800",
+          "wallStartToOpeningCenter": "2100",
+          "sill": "350",
+          "hostStartX": "0",
+          "hostStartY": "9600"
+        },
+        "printed": [
+          "街路側ガラス左",
+          "窓・固定　開口 1800×1800",
+          "壁始点→中心 2100　下端SL 350",
+          "壁：外周計画・正面　始点 0, 9600"
+        ],
+        "widths": [
+          112,
+          264,
+          304,
+          304
+        ]
+      },
+      {
+        "openingId": "opening-mart-glass-right",
+        "hostWallId": "wall-mart-front",
+        "mark": "W02",
+        "widthM": 2.2,
+        "heightM": 1.8,
+        "offsetM": 8.7,
+        "sillM": 0.35,
+        "operation": "fixed",
+        "variant": "window",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "kind": "window",
+        "sourceName": "街路側ガラス右",
+        "sourceWallName": "外周計画 front",
+        "sourceWallStart": {
+          "x": 0,
+          "y": 9.6
+        },
+        "sourceWallEnd": {
+          "x": 10.8,
+          "y": 9.6
+        },
+        "authoredLeafCount": 1,
+        "authoredHanding": "left",
+        "authoredOpensToward": null,
+        "normalizedOperation": "fixed",
+        "normalizedLeafCount": 0,
+        "displayedWallName": "外周計画・正面",
+        "mm": {
+          "width": "2200",
+          "height": "1800",
+          "wallStartToOpeningCenter": "8700",
+          "sill": "350",
+          "hostStartX": "0",
+          "hostStartY": "9600"
+        },
+        "printed": [
+          "街路側ガラス右",
+          "窓・固定　開口 2200×1800",
+          "壁始点→中心 8700　下端SL 350",
+          "壁：外周計画・正面　始点 0, 9600"
+        ],
+        "widths": [
+          112,
+          264,
+          304,
+          304
+        ]
+      },
+      {
+        "openingId": "opening-mart-stock",
+        "hostWallId": "wall-mart-stock-front",
+        "mark": "D03",
+        "widthM": 1.1,
+        "heightM": 2.1,
+        "offsetM": 1.6,
+        "sillM": 0,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 1,
+        "kind": "door",
+        "sourceName": "補充口",
+        "sourceWallName": "在庫間仕切り（仮計画）",
+        "sourceWallStart": {
+          "x": 0,
+          "y": 2.2
+        },
+        "sourceWallEnd": {
+          "x": 3.3,
+          "y": 2.2
+        },
+        "authoredLeafCount": 1,
+        "authoredHanding": "left",
+        "authoredOpensToward": null,
+        "normalizedOperation": "sliding",
+        "normalizedLeafCount": 1,
+        "displayedWallName": "在庫間仕切り（仮計画）",
+        "mm": {
+          "width": "1100",
+          "height": "2100",
+          "wallStartToOpeningCenter": "1600",
+          "sill": "0",
+          "hostStartX": "0",
+          "hostStartY": "2200"
+        },
+        "printed": [
+          "補充口",
+          "扉・片引き　開口 1100×2100",
+          "壁始点→中心 1600　下端SL 0",
+          "壁：在庫間仕切り（仮計画）　始点 0, 2200"
+        ],
+        "widths": [
+          48,
+          280,
+          272,
+          368
+        ]
+      }
+    ],
+    "panelBounds": [
+      854,
+      70,
+      476,
+      706
+    ],
+    "rowTop": 145,
+    "rowStep": 116,
+    "rowHeight": 108,
+    "minimumFontPx": 14,
+    "bodyFontPx": 16,
+    "primaryRedundantTablesRetainedExact": true,
+    "legacyDetailZoneRows": 8,
+    "legacyDetailCeilingRows": 1,
+    "legacyFooterZoneSwatches": 8,
+    "oldPanelSHA256": "ed4a33b1f9147face421c8f28b8a3e94c9f41cf9889196676ce0da1c473c1fa9",
+    "oldLegendSHA256": "1a8ea6439011aa294620f900fc74c01e1e84d8d8b730baa562551edb106df2c9",
+    "wholeDrawingSetComplete": false
+  },
+  "previousPairedDetailSHA256": "b13d8ccf7f4a1a0636b6a294fafab83c936a9a72fad30c14c97305f44ebbbf1b",
+  "detailPanelExactInverse": true,
+  "detailPanelChangedRoles": [
+    "detail-panel-profile",
+    "detail-panel-identity",
+    "detail-panel-contract",
+    "detail-dedicated-panel",
+    "detail-redundant-footer-zone-legend"
+  ],
+  "primaryByteExactV1": true
+}
