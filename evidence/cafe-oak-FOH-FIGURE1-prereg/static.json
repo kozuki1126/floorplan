@@ -1,0 +1,263 @@
+{
+  "terminal": "PASS_STATIC_OAK_FIGURE1_SOURCE_SIGNAL_ONLY",
+  "sourceGLBSHA": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+  "rowphasePreregSHA": "0579ced70f1d704155ef1133115baf1fab09b6b921a62c5dea020fe9c773c69e",
+  "rowphaseActualComparisonSHA": "6df07ab3ecb52d3b4a723132d890a0bf0309b2c94b220f97ac36abc5f2bd0b2b",
+  "priorRawBPNG": "3919073609ed3bd2b053aab73d130dc772affb962ed8dcfaf771a66c7f220fc6",
+  "priorRawBEXR": "5f193e828f936870503a3b29886abe252f14c0044ad7ec3ac31b1b7d7f4f639d",
+  "priorRowphaseReceiptSHA": "2a5b39c6ef0817aee3841c057c5c09ba530e4425885e6bc45d12ca67a7600beb",
+  "priorSourceMaskSHA": "13856210146c29c1a1fa960e6c716997cd09f930ca7c6f8c9ed9ba3bfce8dc9a",
+  "sourceAlbedoMapSHA": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f",
+  "sourceMRNormalUnchanged": [
+    "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372",
+    "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+  ],
+  "actualAuthoredTile": {
+    "worldM": 1.8,
+    "boardWidthM": 0.15,
+    "sourceRoughnessPercentiles": [
+      0.5882352941176471,
+      0.6078431372549019,
+      0.6509803921568628,
+      0.6862745098039216,
+      0.7294117647058823
+    ],
+    "normalScale": 0.14
+  },
+  "commissioningGrid": {
+    "worldStepM": 0.005,
+    "width": 1800,
+    "height": 1650,
+    "targetRows": 55,
+    "pixels": 2970000,
+    "sourceMeanRGBLinear": [
+      0.36782279514626737,
+      0.19351489130269636,
+      0.07045343257975134
+    ],
+    "candidateMeanRGBLinear": [
+      0.36782279514626853,
+      0.19351489130269672,
+      0.07045343257975134
+    ],
+    "normalizationGainRGB": [
+      1.0027070612398061,
+      1.0023312712452561,
+      1.001892695257354
+    ],
+    "sourceMeanSrgbEquivalent255": [
+      163.3158314166491,
+      121.67826683322026,
+      75.04918805660061
+    ],
+    "sourceLumaCV": 0.06722468865687718,
+    "candidateLumaCV": 0.10076827664030392,
+    "candidateVsSourceCV": 1.4989772158653976,
+    "sourceLumaPercentiles": [
+      0.1962616632362979,
+      0.22400625774689356,
+      0.24529102845189746
+    ],
+    "candidateLumaPercentiles": [
+      0.18603478539116014,
+      0.22315718199570472,
+      0.2596536916036727
+    ],
+    "multiplierRange": [
+      0.7837907613192149,
+      1.2292794304071253
+    ],
+    "effectiveLinearRange": [
+      0.037555413092705665,
+      0.5112888411103965
+    ],
+    "directionalCrossAlongRatio": 27.150384784936463,
+    "boardToneStd": 0.05921534799291138
+  },
+  "contextPixelFootprintMMP05P50P95": {
+    "horizontal": [
+      4.667964399401869,
+      5.2658282827525715,
+      6.589284036250365
+    ],
+    "vertical": [
+      6.003078510674087,
+      8.10136529227201,
+      12.679027992096186
+    ]
+  },
+  "contextSourceProjectedBands": {
+    "brightMinMultiplier": 1.06,
+    "darkMaxMultiplier": 0.94,
+    "brightPixels": 12541,
+    "darkPixels": 16490,
+    "brightMaskSHA": "ebacb104ecda11b07a38439dd8b240b6187a00cf2aed8f7c0a6277144a4d92b9",
+    "darkMaskSHA": "e0590b3e22b63861e46ace68b892f99a389cb37e9ef15adf45665fb5e3db88ea",
+    "sampling": "exact planned 5mm atlas bilinear EXTEND at source native ray plane points",
+    "withinBoardGroups": [
+      {
+        "row": 48,
+        "board": 0,
+        "highPixels": 659,
+        "lowPixels": 872,
+        "highMaskSHA": "648458f7647d5299ca17179d4a791b44b0ffd1ffd18711a8ae035c4baa498e62",
+        "lowMaskSHA": "dc686215b801e0d16d9790c2efe6497d5ab9df49d68651ecc547450b4b841bc8"
+      },
+      {
+        "row": 48,
+        "board": 1,
+        "highPixels": 1836,
+        "lowPixels": 1181,
+        "highMaskSHA": "ddf7aa63bcbc866a2538a27c75281533561e401e6c6199ea3ba02fddfde9f19e",
+        "lowMaskSHA": "1e94f5145042982df4893c53341359197cd4b08525ac6ff4e544b66028b2db0f"
+      },
+      {
+        "row": 48,
+        "board": 2,
+        "highPixels": 403,
+        "lowPixels": 422,
+        "highMaskSHA": "f46ab2c4a5ed1ee263e577cf5892f629984587a2c116bc82b131477a384d494a",
+        "lowMaskSHA": "86a96bc72c57316cc7c7518518e8e2e4489ab4ae25e7a749910613dc8be8abe4"
+      },
+      {
+        "row": 49,
+        "board": 0,
+        "highPixels": 816,
+        "lowPixels": 831,
+        "highMaskSHA": "820b7d05b3fa9763de5a09d0ffc787c9dd0ebe88d4abc0bb5e6b47f6ffdca395",
+        "lowMaskSHA": "fb34d58391f6e90aa230253bac3657a7245c18127977ee85e2b32ca2a0b673fe"
+      },
+      {
+        "row": 49,
+        "board": 1,
+        "highPixels": 1139,
+        "lowPixels": 1180,
+        "highMaskSHA": "a5b9a93e56dfe7e4ae193e42d1b280921bf3144456211d7b4a694cae2c7709de",
+        "lowMaskSHA": "c25165ecea13cdca7607c824e86b23afc246a6b4f7f01c3d1e9e8899e2741a3e"
+      },
+      {
+        "row": 50,
+        "board": 0,
+        "highPixels": 359,
+        "lowPixels": 299,
+        "highMaskSHA": "a6e3c5d634d4fa0056f8f5f7847ab8cff2165949730c984dadd4cd065203df47",
+        "lowMaskSHA": "3eb57bc9608199048354d26eafd77cb3880996f31fcd4567a3c9219f63cae828"
+      },
+      {
+        "row": 50,
+        "board": 1,
+        "highPixels": 276,
+        "lowPixels": 349,
+        "highMaskSHA": "b2bd498f4eecc77051dade93a84968292f94f6be719dec72febe4fd38cdd82c9",
+        "lowMaskSHA": "9e88c4bc12f13fd3d69aafb45f5b4d8eb2d799c08f11b659fbdec1ef73fc69c3"
+      },
+      {
+        "row": 50,
+        "board": 2,
+        "highPixels": 421,
+        "lowPixels": 704,
+        "highMaskSHA": "0c8e63eaf82a1ec21c2398d474177e6f939915d75c7183ad11bbb0e76a81e5f5",
+        "lowMaskSHA": "de84531e944c4d91ef21cb307ff3497bd600f418124c9a7265ddc222dd850843"
+      },
+      {
+        "row": 51,
+        "board": 0,
+        "highPixels": 886,
+        "lowPixels": 578,
+        "highMaskSHA": "b36d8bdcd3df41077e4d941e8dc93b78e74d8528716f45a961e1fac73d8bb56d",
+        "lowMaskSHA": "d8fb72b2ef730e293e120a95272ca4508227c63d95146085ddfc4df0dafc7bf0"
+      },
+      {
+        "row": 51,
+        "board": 1,
+        "highPixels": 224,
+        "lowPixels": 307,
+        "highMaskSHA": "091a9d657bfa8c886cc7d6649e52deed2f27620d132a1648dbfa648028fe192d",
+        "lowMaskSHA": "17707b626268d84d872438902a5fbf5ba936fdeffbb796f0c8851b0b9739c29c"
+      },
+      {
+        "row": 51,
+        "board": 2,
+        "highPixels": 166,
+        "lowPixels": 232,
+        "highMaskSHA": "debd61e09147e443e73e1d1317e004a15a024d02f2445ca14c25fadd035c64e4",
+        "lowMaskSHA": "40ce4bc30b5ed036f3c139519e8c9bfee475ae70b9e9672120cfd5778d46a387"
+      },
+      {
+        "row": 52,
+        "board": 0,
+        "highPixels": 484,
+        "lowPixels": 331,
+        "highMaskSHA": "bccd945791decb8ad095fc7cb766610e1c56d97fb0bdc230302111f395982294",
+        "lowMaskSHA": "0279a5bb6ba10c9f741549f853b3e28cc50aa4f71ce70b736eecabde8dcc7995"
+      },
+      {
+        "row": 52,
+        "board": 1,
+        "highPixels": 443,
+        "lowPixels": 486,
+        "highMaskSHA": "239b39c58fe1ea83bb75a8828e09d385d1574a7a1ef3263758c0e7c60688b764",
+        "lowMaskSHA": "9cad9e9014d3b85a79a47c48a8cce4d6acd8cbe7c4ae893897aadcf3554e2932"
+      },
+      {
+        "row": 52,
+        "board": 2,
+        "highPixels": 77,
+        "lowPixels": 40,
+        "highMaskSHA": "db706ae611c8acc3fcc514290d27f5622bbffef5886939404b135f66aeee5082",
+        "lowMaskSHA": "bde5c748d7e5cd94518a3d720108e459e5cd9658e5a59cf596ac9aadd72654e2"
+      },
+      {
+        "row": 53,
+        "board": 0,
+        "highPixels": 503,
+        "lowPixels": 388,
+        "highMaskSHA": "8fc39a5003be202bf6a43c8166454b6e97eae99a44862a2f6c15fa6ca5c90fcb",
+        "lowMaskSHA": "7234726f6f34888873a59f4bb2e2af2875eb24a77493aece33fc95aec298d555"
+      },
+      {
+        "row": 53,
+        "board": 2,
+        "highPixels": 296,
+        "lowPixels": 286,
+        "highMaskSHA": "64a63b460dba55dca188a71c1898706c1711ade735b181eb6f68ffb488e113b2",
+        "lowMaskSHA": "319abf47bc65e87f737380377127d2a3c2d107d418b2760a451dc6fe86fd34f5"
+      },
+      {
+        "row": 54,
+        "board": 0,
+        "highPixels": 84,
+        "lowPixels": 177,
+        "highMaskSHA": "675339164e39bc0f685e04d97a1424b43fd2e59a76faadd84ffbbbba9b9d6bd3",
+        "lowMaskSHA": "7230cd8b16303a484dc486a160a63229b8edf6edbe05dd204b7d64fc75f56d6b"
+      },
+      {
+        "row": 54,
+        "board": 1,
+        "highPixels": 139,
+        "lowPixels": 140,
+        "highMaskSHA": "7b2d9a09dc54202f62caf1778c13447457a1b136e94b5975ce002cea74c264d7",
+        "lowMaskSHA": "216a8e665aa483abbd3c79981468906df56b8ea61270d9b48983232ef1f2c9fc"
+      },
+      {
+        "row": 54,
+        "board": 2,
+        "highPixels": 314,
+        "lowPixels": 254,
+        "highMaskSHA": "8dc340aaf8012361b825e72db84f9ac36a533ba506b1888840f0e394c062ffaf",
+        "lowMaskSHA": "8ac907f1090cacce6004b16120f066c83235b03794b7cdcbaed2e254d1e7043a"
+      }
+    ],
+    "withinBoardGroupsCount": 19
+  },
+  "gates": {
+    "sameOverallLinearReflectance": true,
+    "boundedNoClipOrArbitraryDarkening": true,
+    "visibleBroadLumaVariation": true,
+    "longitudinalFigureAnisotropy": true,
+    "boardToneVariation": true,
+    "withinBoardProjectedFigureSupport": true,
+    "projectedContextSignalSupport": true
+  },
+  "scope": "source-authored albedo factor only; no actual native render or copied manufacturer textures, no calibrated reflectance claim. Mean reflectance preserved over authored FOH region, raw MR/normal and stagger source stay exact. Broad grain authored illustrative bands not measured real oak ring dimensions."
+}
