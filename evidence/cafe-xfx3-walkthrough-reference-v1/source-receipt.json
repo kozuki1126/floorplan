@@ -1,0 +1,81 @@
+{
+  "terminal": "SOURCE_ONLY_XFX3_OFF_REDERIVED_PLAN_CURRENT_NOT_ADMITTED",
+  "profile": "private-offline-ceil1-xfx3-off-frozen1210-reference-plan-v1",
+  "scope": "48 planned frames; formerly researched position/aim intentionally reused, exact new source linkage, no new camera collision or actual rendering, not old v3 frozen1227/live package",
+  "pins": {
+    "native": [
+      "/tmp/cafe-p0-ceil1-xfx3-native-source/cafe-P0-CEIL1-XFX3-off-reference.floorplan.json",
+      "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8"
+    ],
+    "oldNative": [
+      "/tmp/cafe-p0-ceil1-native-source/cafe-P0-CEIL1-reference.floorplan.json",
+      "4d0dd1d6a934772bc3e12a0e1ceab3adfb6924cdf2db97d2d3107f1dbe6d52cd"
+    ],
+    "oldPlan": [
+      "/tmp/cafe-p0-ceil1-native-source/straight-2s-ceil1-reference.floorplan-walkthrough.json",
+      "351943d51a9811de57abb802c668a8f3bb4527dd12929e0931489b8aeb9a2e38"
+    ],
+    "oldFrozenPlan": [
+      "/tmp/W5b-recovered-inputs/cafe-walkthrough-plan-v1.json",
+      "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5"
+    ],
+    "scene": [
+      "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/offline-diagnostic.glb",
+      "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0"
+    ],
+    "manifest": [
+      "/tmp/offline-cg-result-xfx3-off-passive-v1/manifest.json",
+      "6c00b634f5fd18d4615fc941ba103285d0785a631c4f163a1c134fe6dc86b61a"
+    ],
+    "supervisor": [
+      "/tmp/offline-cg-result-xfx3-off-passive-v1/supervisor.json",
+      "7e32cd8dec6d8879fdda58a70c46e95d37ff0de2753ebd1114944a6ee6f23bd7"
+    ],
+    "worker": [
+      "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/receipt.json",
+      "167c66a2bf38c6f3beb5cdaacd6a4c92dc7ceba19e9429643035625a9bcb5133"
+    ],
+    "rawCompare": [
+      "/tmp/p0-ceil1-xfx3-raw-compare-actual.json",
+      "467999b698feca3f0c68215030fbd0fa7181e2929053f79cccbc2411332dc4e8"
+    ],
+    "importReference": [
+      "/tmp/cafe-p0-xfx3-import-actual.json",
+      "0f0fc47df9a4f3a6f46b17958f86da8d458cc859ea51f9f2877779baab130de0"
+    ],
+    "localLightReview": [
+      "/tmp/cafe-p0-xfx3-light-actual-review.json",
+      "0694306c3e2d3c60e251d8198cd898c3b8b630fe4191c7ff7345c85c822a7cfa"
+    ]
+  },
+  "sourcePins": {
+    "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+    "src/lib/a3RecoveryCanonicalSource.ts": "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389"
+  },
+  "canonicalSha": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+  "sidecarSha": "823e63af68eb8760a652f4aca3611d2f010bfa8cfbf7de16e73cf0ff532a48a0",
+  "oldCeil1PlanStateOnNew": "stale",
+  "oldFrozen312PlanStateOnNew": "stale",
+  "newPlanStateOnOld": "stale",
+  "newPlanState": "current",
+  "frameRate": 24,
+  "frameCount": 48,
+  "oldRouteCoordinatesExact": true,
+  "continuityProbeFrameIndices": [
+    23,
+    24,
+    25
+  ],
+  "priorReferenceOnly": {
+    "rawTerminal": "CEIL1_XFX3_OFF_RAW_REFERENCE_PASS_ONLY",
+    "importTerminal": "PASS_XFX3_OFF_ACTUAL_IMPORT_CAMERA_REFERENCE_ONLY",
+    "lightTerminal": "PASS_LOCAL_CG_KITCHEN_LIGHT_REFERENCE_ONLY_VISUAL_REVIEW_REQUIRED",
+    "wholeVisualQuality": "HOLD",
+    "nativeFixtureCount": 34,
+    "nativeAssetCount": 14
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
