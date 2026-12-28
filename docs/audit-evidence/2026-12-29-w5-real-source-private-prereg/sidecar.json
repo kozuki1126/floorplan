@@ -1,0 +1,177 @@
+{
+  "app": "floorplan-walkthrough-plan",
+  "version": 1,
+  "id": "mugi-bl039-w5-private-3shot-v1",
+  "title": "麦ノ庭 BAKERY・3視点の参考撮影計画",
+  "coordinateUnit": "mm",
+  "timeUnit": "seconds",
+  "axis": "plan-x-right-y-down-local-fl",
+  "source": {
+    "projectId": "fictional-bakery-mugi-20261227",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7"
+  },
+  "aspect": {
+    "width": 16,
+    "height": 9
+  },
+  "frameRate": 24,
+  "shots": [
+    {
+      "id": "entry",
+      "title": "入口内側・陳列棚と製造窓",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 2,
+      "transition": {
+        "kind": "start"
+      },
+      "eyeHeightMm": 1620.0,
+      "lens": {
+        "focalLengthMm": 24.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4850.0,
+            "yMm": 11850.0
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 4850.0,
+            "yMm": 11850.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 4900.0,
+              "yMm": 7500.0,
+              "flMm": 1320.0
+            },
+            {
+              "timeSeconds": 2,
+              "xMm": 4900.0,
+              "yMm": 7500.0,
+              "flMm": 1320.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sales",
+      "title": "売場対角・陳列棚と会計",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 2,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      },
+      "eyeHeightMm": 1620.0,
+      "lens": {
+        "focalLengthMm": 24.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 1200.0,
+            "yMm": 12100.0
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 1200.0,
+            "yMm": 12100.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 5200.0,
+              "yMm": 9100.0,
+              "flMm": 1150.0
+            },
+            {
+              "timeSeconds": 2,
+              "xMm": 5200.0,
+              "yMm": 9100.0,
+              "flMm": 1150.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "checkout-return",
+      "title": "会計と入口の返し",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 2,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      },
+      "eyeHeightMm": 1620.0,
+      "lens": {
+        "focalLengthMm": 24.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4650.0,
+            "yMm": 8000.0
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 4650.0,
+            "yMm": 8000.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 6000.0,
+              "yMm": 11600.0,
+              "flMm": 1100.0
+            },
+            {
+              "timeSeconds": 2,
+              "xMm": 6000.0,
+              "yMm": 11600.0,
+              "flMm": 1100.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
