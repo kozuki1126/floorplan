@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/audit_east_aperture_rays.py", line 78, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/audit_east_aperture_rays.py", line 71, in main
+    h=rays(c+13,fl);require(h and h[0]['eastShellSolid'] and not any(x['actualPaneMaterial']for x in h),'wall sill/head control '+str((id,fl,h)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/audit_east_aperture_rays.py", line 9, in require
+    if not v:raise ValueError(m)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: wall sill/head control ('opening-fictional-cafe-east-court-v1-fixed-01', 392, [{'xM': 4.420000001788139, 'node': 131, 'sourceOpeningId': None, 'actualPaneMaterial': False, 'eastShellSolid': False}, {'xM': 4.579999998211861, 'node': 131, 'sourceOpeningId': None, 'actualPaneMaterial': False, 'eastShellSolid': False}, {'xM': 4.585999998211861, 'node': 438, 'sourceOpeningId': None, 'actualPaneMaterial': False, 'eastShellSolid': False}, {'xM': 4.67600000178814, 'node': 438, 'sourceOpeningId': None, 'actualPaneMaterial': False, 'eastShellSolid': False}])
