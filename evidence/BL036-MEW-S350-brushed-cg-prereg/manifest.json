@@ -1,0 +1,49 @@
+{
+  "scope": "Source-only preregistered single CG shader treatment; no model/catalog/placement/price/operability changes. Actual V2 whole visual HOLD retained. No execution or physical BRDF assertion.",
+  "sources": {
+    "product": "https://www.maruzen-kitchen.co.jp/product/warmer-all/warmer-warmer/item-warmer_020-htm/",
+    "drawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEW-S350.pdf",
+    "drawingEdition": "07088 2017.12; source SUS430 #4 cabinet, SUS304 bath; rear unknown",
+    "blender": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/shader/principled.html",
+    "sourcePrereg": "a2b4dfc867f8160e60c2d14c78b80399fa53c09b",
+    "rawActual": "698ccb8cc7cb036a45ad9cc199c2bdf01115dfdf",
+    "v2StillsActual": "97a792230e159bf9b829f17d5a274ec3c98deba6",
+    "originalStudio": "521ed5accb117d905950256500dede1d8cc723c3"
+  },
+  "files": [
+    {
+      "path": "studio-brushed.py",
+      "git": "45d24905d1e75bf9ca51c795a847f9b2276942f8",
+      "sha256": "d29ef27a05014c8abbef6f97e7971f85119cdf67290580624a4e390ee6b2b304",
+      "bytes": 10267
+    },
+    {
+      "path": "audit-brushed.py",
+      "git": "b77db9b2d49fb3b7904314512a21d94274c2762e",
+      "sha256": "34b6d862430d5e240107e84b884d3f4e4b2433e388b9b4ebf68b00ca935a4716",
+      "bytes": 5198
+    }
+  ],
+  "oldHold": "V2 images both actual, cabinet white-grey plastic-like; weak contrast/detail/contact; rear photo unknown; no registration. Earlier world None V1 failure retained.",
+  "treatment": {
+    "material": "SUS430_body_number4_proxy only",
+    "amount": 0.55,
+    "direction": "normalized world normal cross world Z; fallback world X on horizontal faces; source finish category only, direction and numeric amount hypothesis",
+    "frozen": "RGB .52/.54/.55, metallic .72, roughness .38, all other BSDF inputs, SUS304/other materials, geometry, exact Near raw SHA c78ef973..., camera/lights/seed17/48spp/640² CPU1, no denoise/adaptive",
+    "physical": "No measured manufacturer BRDF; no source photo pixels, logo, actual finish angle, installation or physical claim"
+  },
+  "gates": {
+    "A0": "two fresh baseline PNG decoded exact to historical V2; direct source ray rectangular cabinet ROI all hits exactly target; other controls role core erosion2 pixels ≥60; silhouette contrast≥3; prefreeze before B",
+    "B": "only cabinet anisotropy/tangent branch; exact source geometry/materialReadback, camera/profile and actual ray ROIs; graph source exact; target at least2/4 broad panels block luma spread+2DN, mean abs delta≥1DN and noise≤115%; all cabinet mean ≤12DN, white≤+2% and noise≤115%; non-target SUS304/orange control |mean|≤3DN and abs p95≤12DN; silhouette edge shift≤1px, contrast≥80%; indirect changes allowed only as separately bounded—not outside-pixel exact",
+    "A1": "entire decoded image exact fresh A0 both views, graph exact",
+    "visual": "independent actual human review of stain/metal directional reflection, reading both lid edges/grips, controls, feet and whole shape; candidate only local screen even if numeric pass, whole previous HOLD stays. Stop if first meaningful HOLD, no amount/ROI tuning."
+  },
+  "commands": [
+    "mkdir /tmp/mew-s350-brushed-v1",
+    "for view in front-top rear-top; do blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-brushed-source/studio-brushed.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json \"$view\" A0 /tmp/mew-s350-brushed-v1 || exit $?; done",
+    "python /tmp/mew-s350-brushed-source/audit-brushed.py /tmp/mew-s350-brushed-v1 /tmp/mew-s350-v1 --a0-only > /tmp/mew-s350-brushed-v1/prefreeze.json",
+    "for arm in B A1; do for view in front-top rear-top; do blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-brushed-source/studio-brushed.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json \"$view\" \"$arm\" /tmp/mew-s350-brushed-v1 || exit $?; done; done",
+    "python /tmp/mew-s350-brushed-source/audit-brushed.py /tmp/mew-s350-brushed-v1 /tmp/mew-s350-v1 > /tmp/mew-s350-brushed-v1/actual-audit.json"
+  ],
+  "budget": "six actual renders fixed48, previous ~53s each; ~6m serial excluding preflight. Root only after full cleared; no child execution. Static AST only. Preliminary unpublished drafts not runtime proofs."
+}
