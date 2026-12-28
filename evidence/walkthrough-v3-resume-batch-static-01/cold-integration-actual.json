@@ -1,0 +1,63 @@
+{
+  "journalUnchanged": true,
+  "negativeControls": 3,
+  "priorCPU": {
+    "calibrationAdmitted": false,
+    "currentRuntimeAvailabilityNotProbed": true,
+    "durationSecondsObserved": 131.10722618399814,
+    "historicalReceiptSha256": "cc1792e537e4798bd69d8e5d90a4184e58fa3d6f9649db2e95583edf167c33cd",
+    "matchingInstalledBinarySha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "version": "4.3.2",
+    "visualFidelity": "HOLD_INVERSE_WINDING_SOURCE_FACE_REMOVAL"
+  },
+  "result": {
+    "archiveSha256": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+    "audio": "none",
+    "batchSha256": "89ff3496f88b3af4423f8b9f90cb4b745baf7029e4ff01a2b24593648073bc61",
+    "benchmarkCandidateIndices": [
+      0,
+      59,
+      119,
+      120,
+      215,
+      311
+    ],
+    "calibrationSha256": null,
+    "counts": {
+      "failed": 0,
+      "missing": 0,
+      "pending": 312,
+      "verified": 0
+    },
+    "deviceObservation": null,
+    "deviceObservationSha256": null,
+    "estimate": null,
+    "frames": [],
+    "jobFingerprintSha256": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+    "journalRevision": 0,
+    "journalSha256": "4a73ad63deed3922933f54b184df44a5b859da301cfb47cb71b98f380071e045",
+    "packageAdmission": false,
+    "policy": {
+      "budgetBytes": 67108864,
+      "budgetMs": 300000,
+      "maxFramesPerBatch": 8
+    },
+    "poseSetSha256": "c5a476416dea7b7e18318b65b546c2c7ee976ff10abfa284a9075cae75c7a982",
+    "preflightReceiptSha256": "5a36c7c658f6239b95a23f9a96562e9a86268f0874bd2c625d58ff518c491661",
+    "rendererAdmission": false,
+    "sceneSha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "schema": "floorplan-offline-v3-next-serial-batch-v1",
+    "scope": "serial read-only descriptor, not render authorization, producer authentication, physical quality, or video admission",
+    "settings": {
+      "height": 720,
+      "profile": "planned-blender-cycles-offline-v3-not-admitted",
+      "samples": 32,
+      "width": 1280
+    },
+    "sidecarSha256": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+    "state": "COLD_BENCHMARK_ONLY",
+    "video": "none",
+    "videoAdmission": false
+  },
+  "terminal": "COLD_READ_ONLY_INTEGRATION_PASS_NO_RENDER"
+}

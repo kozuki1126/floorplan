@@ -1,0 +1,1296 @@
+{
+  "terminal": "HOLD_FRAME144_LOCAL_NOISE_EDGE_ONLY_STRICT",
+  "gates": {
+    "wallNoise": true,
+    "ceilingNoise": true,
+    "floorNoise": true,
+    "wallSourcePooledNoise": true,
+    "ceilingSourcePooledNoise": true,
+    "floorSourcePooledNoise": true,
+    "wallMeanClip": true,
+    "ceilingMeanClip": true,
+    "floorMeanClip": true,
+    "table1MeanClip": true,
+    "table3MeanClip": true,
+    "windowMeanClip": true,
+    "kitchenMeanClip": true,
+    "foregroundTableMeanClip": true,
+    "windowJamb1Edge": true,
+    "windowJamb1NoNewSecondaryEdge": true,
+    "windowJamb2Edge": true,
+    "windowJamb2NoNewSecondaryEdge": true,
+    "table1TopEdge": true,
+    "table1TopNoNewSecondaryEdge": true,
+    "table3TopEdge": true,
+    "table3TopNoNewSecondaryEdge": true,
+    "chairLegEdge": true,
+    "chairLegNoNewSecondaryEdge": true,
+    "ceilingWallEdge": false,
+    "ceilingWallNoNewSecondaryEdge": true,
+    "wholeClip": true,
+    "table1SourceMask": true,
+    "table1LinearControl": true,
+    "table3SourceMask": true,
+    "table3LinearControl": true,
+    "wallSourceMask": true,
+    "wallLinearControl": true,
+    "ceilingSourceMask": false,
+    "ceilingLinearControl": true,
+    "floorSourceMask": false,
+    "floorLinearControl": true,
+    "kitchen-controlSourceMask": true,
+    "kitchen-controlLinearControl": true,
+    "window-controlSourceMask": true,
+    "window-controlLinearControl": true,
+    "Wall_Right_Cell_17PhysicalSeam": false,
+    "Wall_Right_Cell_22PhysicalSeam": true,
+    "Wall_Right_Cell_27PhysicalSeam": false,
+    "Wall_Right_Cell_32PhysicalSeam": false,
+    "Wall_Right_Cell_37PhysicalSeam": false,
+    "pooledPhysicalSeam": false,
+    "sourceTabletop5": true,
+    "sourceTabletop6": true,
+    "sourceTabletop7": true,
+    "sourceTabletop8": true,
+    "OriginalLightingTenGates": true
+  },
+  "priorWholeCriterion": {
+    "ContactSourceSupported": false,
+    "ForegroundToneSourceSupported": false,
+    "AllOriginalSixSourceEdgesSupported": false,
+    "OldContactImageProxy": true,
+    "OldForegroundToneImageProxy": true
+  },
+  "fullQualityAdmission": false,
+  "physicalContactAdmission": false,
+  "fullV3HOLDUnchanged": true,
+  "supplementHOLDUnchanged": true,
+  "rows": {
+    "wallNoiseRatio": 0.03672070781977409,
+    "ceilingNoiseRatio": 0.033265160380919104,
+    "floorNoiseRatio": 0.014055501380097467,
+    "wallSourcePooledNoise": {
+      "n": 10,
+      "rawMAD": 4.379249999999999,
+      "filteredMAD": 0.1787999999999954,
+      "ratio": 0.04082890905976947
+    },
+    "ceilingSourcePooledNoise": {
+      "n": 10,
+      "rawMAD": 4.878524999999996,
+      "filteredMAD": 0.21489999999997167,
+      "ratio": 0.04405019959925835
+    },
+    "floorSourcePooledNoise": {
+      "n": 13,
+      "rawMAD": 6.88154999999999,
+      "filteredMAD": 0.14269999999999072,
+      "ratio": 0.02073660730503897
+    },
+    "wallMean": {
+      "deltaDN": 0.5019374384236244,
+      "rgbDelta": [
+        0.6009852216748754,
+        0.4433497536945765,
+        0.7906403940886833
+      ]
+    },
+    "ceilingMean": {
+      "deltaDN": 0.6607284090909218,
+      "rgbDelta": [
+        1.823863636363626,
+        0.31628787878787534,
+        0.6477272727272805
+      ]
+    },
+    "floorMean": {
+      "deltaDN": 1.1468404040403755,
+      "rgbDelta": [
+        1.881313131313135,
+        0.900252525252526,
+        1.4267676767676818
+      ]
+    },
+    "table1Mean": {
+      "deltaDN": 0.8864557894736862,
+      "rgbDelta": [
+        1.068421052631578,
+        0.8368421052631589,
+        0.8421052631578902
+      ]
+    },
+    "table3Mean": {
+      "deltaDN": 0.823851428571416,
+      "rgbDelta": [
+        1.7095238095238017,
+        0.5999999999999943,
+        0.4333333333333371
+      ]
+    },
+    "windowMean": {
+      "deltaDN": 0.3650762499999871,
+      "rgbDelta": [
+        0.4703125000000057,
+        0.3515625,
+        0.18906250000000568
+      ]
+    },
+    "kitchenMean": {
+      "deltaDN": 2.069216521739122,
+      "rgbDelta": [
+        2.0695652173913004,
+        2.1362318840579633,
+        1.404347826086962
+      ]
+    },
+    "foregroundTableMean": {
+      "deltaDN": 1.0002373809523846,
+      "rgbDelta": [
+        1.6261904761904589,
+        0.836904761904762,
+        0.7749999999999915
+      ]
+    },
+    "windowJamb1": {
+      "ratio": 0.9067479276496491,
+      "shiftPx": 0,
+      "secondary": 3.6798222222222137,
+      "secondaryBound": 30.85158844444443
+    },
+    "windowJamb2": {
+      "ratio": 0.900426062943081,
+      "shiftPx": 0,
+      "secondary": 27.90337199999999,
+      "secondaryBound": 34.28227139999999
+    },
+    "table1Top": {
+      "ratio": 1.0293064789489634,
+      "shiftPx": 0,
+      "secondary": 22.078789473684203,
+      "secondaryBound": 24.573368421052606
+    },
+    "table3Top": {
+      "ratio": 0.9568044367252059,
+      "shiftPx": 0,
+      "secondary": 5.714471428571443,
+      "secondaryBound": 13.58827166666664
+    },
+    "chairLeg": {
+      "ratio": 0.931389006469734,
+      "shiftPx": 0,
+      "secondary": 37.60885000000001,
+      "secondaryBound": 39.107890000000005
+    },
+    "ceilingWall": {
+      "ratio": 0.713069026956311,
+      "shiftPx": 1,
+      "secondary": 8.89494666666667,
+      "secondaryBound": 12.516035555555476
+    },
+    "contactRatio": 0.9996170793333614,
+    "foregroundToneRatio": 0.992353621089957,
+    "contactAndToneSourceScope": "original V3 whole criterion HOLD: physically unresolved, old mixed image proxies recorded but not local gate; source-specific tabletop control below",
+    "oldCeilingLine": "same ceiling source both sides: fixed spatial tonal control retained, not geometric seam",
+    "table1SourceMask": {
+      "n": 6,
+      "medianDeltaDN": 1.9318000000000097,
+      "p95AbsDeltaDN": 7.5521499999999975
+    },
+    "table1LinearControl": {
+      "ratio": 1.0064100984872708,
+      "newTargetClip": 0
+    },
+    "table3SourceMask": {
+      "n": 7,
+      "medianDeltaDN": 1.2979999999999876,
+      "p95AbsDeltaDN": 6.269639999999994
+    },
+    "table3LinearControl": {
+      "ratio": 0.9901870647411664,
+      "newTargetClip": 0
+    },
+    "wallSourceMask": {
+      "n": 10,
+      "medianDeltaDN": 0.7894000000000005,
+      "p95AbsDeltaDN": 4.6773799999999985
+    },
+    "wallLinearControl": {
+      "ratio": 1.0068560694813116,
+      "newTargetClip": 0
+    },
+    "ceilingSourceMask": {
+      "n": 10,
+      "medianDeltaDN": 2.610900000000001,
+      "p95AbsDeltaDN": 13.669930000000015
+    },
+    "ceilingLinearControl": {
+      "ratio": 1.00159662109889,
+      "newTargetClip": 0
+    },
+    "floorSourceMask": {
+      "n": 13,
+      "medianDeltaDN": 3.7192000000000007,
+      "p95AbsDeltaDN": 7.384519999999986
+    },
+    "floorLinearControl": {
+      "ratio": 1.0234270783853274,
+      "newTargetClip": 0
+    },
+    "kitchen-controlSourceMask": {
+      "n": 8,
+      "medianDeltaDN": -0.2506999999999948,
+      "p95AbsDeltaDN": 8.913949999999973
+    },
+    "kitchen-controlLinearControl": {
+      "ratio": 0.9930618095542055,
+      "newTargetClip": 0
+    },
+    "window-controlSourceMask": {
+      "n": 12,
+      "medianDeltaDN": 0.6450000000000102,
+      "p95AbsDeltaDN": 3.007910000000007
+    },
+    "window-controlLinearControl": {
+      "ratio": 0.9965776126530631,
+      "newTargetClip": 0
+    },
+    "Wall_Right_Cell_17PhysicalSeam": {
+      "n": 3,
+      "rawSigned": -39.3816,
+      "filteredSigned": -22.058999999999997,
+      "ratio": 0.5601346821866049
+    },
+    "Wall_Right_Cell_22PhysicalSeam": {
+      "n": 3,
+      "rawSigned": -21.02240000000002,
+      "filteredSigned": -17.58279999999999,
+      "ratio": 0.8363840474921976
+    },
+    "Wall_Right_Cell_27PhysicalSeam": {
+      "n": 3,
+      "rawSigned": -10.085399999999993,
+      "filteredSigned": -7.872799999999984,
+      "ratio": 0.7806135601959258
+    },
+    "Wall_Right_Cell_32PhysicalSeam": {
+      "n": 3,
+      "rawSigned": -19.311200000000014,
+      "filteredSigned": -15.229799999999983,
+      "ratio": 0.7886511454492715
+    },
+    "Wall_Right_Cell_37PhysicalSeam": {
+      "n": 3,
+      "rawSigned": -8.723199999999991,
+      "filteredSigned": -11.804599999999994,
+      "ratio": 1.3532419295671319
+    },
+    "pooledPhysicalSeam": {
+      "n": 15,
+      "rawSigned": -11.225799999999992,
+      "filteredSigned": -15.229799999999983,
+      "ratio": 1.3566783659071062
+    },
+    "sourceTabletop5": {
+      "bounds": [
+        426,
+        348,
+        435,
+        357
+      ],
+      "meanDeltaDN": 0.5421185185185067,
+      "linearRatio": 0.9981280982830263,
+      "rgbDelta": [
+        0.9629629629629619,
+        0.45679012345678416,
+        0.14814814814815236
+      ]
+    },
+    "sourceTabletop6": {
+      "bounds": [
+        499,
+        345,
+        508,
+        354
+      ],
+      "meanDeltaDN": 1.6457777777777949,
+      "linearRatio": 1.020994324894075,
+      "rgbDelta": [
+        2.2592592592592666,
+        1.5061728395061778,
+        1.2222222222222143
+      ]
+    },
+    "sourceTabletop7": {
+      "bounds": [
+        469,
+        338,
+        478,
+        347
+      ],
+      "meanDeltaDN": 0.9090716049383047,
+      "linearRatio": 1.010937081417356,
+      "rgbDelta": [
+        1.2962962962963047,
+        0.827160493827165,
+        0.5802469135802397
+      ]
+    },
+    "sourceTabletop8": {
+      "bounds": [
+        441,
+        332,
+        450,
+        341
+      ],
+      "meanDeltaDN": 1.4565061728395392,
+      "linearRatio": 1.0179805459980749,
+      "rgbDelta": [
+        1.8765432098765302,
+        1.3827160493827222,
+        0.9506172839506206
+      ]
+    },
+    "originalLightingAgainstFilteredB": {
+      "patchStatistic": "3x3 median of integer-weighted display luma; no source image filtering",
+      "groups": {
+        "table1": {
+          "rows": [
+            {
+              "pixelXY": [
+                297,
+                213
+              ],
+              "A0MedianDN": 13.7742,
+              "BMedianDN": 63.863,
+              "deltaDN": 50.0888
+            },
+            {
+              "pixelXY": [
+                310,
+                211
+              ],
+              "A0MedianDN": 34.2716,
+              "BMedianDN": 78.3644,
+              "deltaDN": 44.092800000000004
+            },
+            {
+              "pixelXY": [
+                310,
+                213
+              ],
+              "A0MedianDN": 34.055,
+              "BMedianDN": 80.4326,
+              "deltaDN": 46.377599999999994
+            },
+            {
+              "pixelXY": [
+                325,
+                211
+              ],
+              "A0MedianDN": 29,
+              "BMedianDN": 86.3472,
+              "deltaDN": 57.3472
+            },
+            {
+              "pixelXY": [
+                325,
+                213
+              ],
+              "A0MedianDN": 27.7152,
+              "BMedianDN": 85.569,
+              "deltaDN": 57.85380000000001
+            },
+            {
+              "pixelXY": [
+                339,
+                211
+              ],
+              "A0MedianDN": 9.4934,
+              "BMedianDN": 87.6922,
+              "deltaDN": 78.1988
+            }
+          ],
+          "n": 6,
+          "medianDeltaDN": 53.718,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianGain": true,
+            "gain70Percent": true,
+            "noAllBlackCenter": true
+          }
+        },
+        "table3": {
+          "rows": [
+            {
+              "pixelXY": [
+                466,
+                221
+              ],
+              "A0MedianDN": 24.7742,
+              "BMedianDN": 98.9048,
+              "deltaDN": 74.13059999999999
+            },
+            {
+              "pixelXY": [
+                466,
+                223
+              ],
+              "A0MedianDN": 26.4212,
+              "BMedianDN": 101.1174,
+              "deltaDN": 74.6962
+            },
+            {
+              "pixelXY": [
+                480,
+                221
+              ],
+              "A0MedianDN": 25.2768,
+              "BMedianDN": 101.33,
+              "deltaDN": 76.0532
+            },
+            {
+              "pixelXY": [
+                480,
+                223
+              ],
+              "A0MedianDN": 31.2636,
+              "BMedianDN": 102.1174,
+              "deltaDN": 70.8538
+            },
+            {
+              "pixelXY": [
+                495,
+                221
+              ],
+              "A0MedianDN": 36.467,
+              "BMedianDN": 101.8366,
+              "deltaDN": 65.3696
+            },
+            {
+              "pixelXY": [
+                495,
+                223
+              ],
+              "A0MedianDN": 34.0682,
+              "BMedianDN": 103.0492,
+              "deltaDN": 68.981
+            },
+            {
+              "pixelXY": [
+                507,
+                223
+              ],
+              "A0MedianDN": 54.1364,
+              "BMedianDN": 100.3604,
+              "deltaDN": 46.224
+            }
+          ],
+          "n": 7,
+          "medianDeltaDN": 70.8538,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianGain": true,
+            "gain70Percent": true,
+            "noAllBlackCenter": true
+          }
+        },
+        "wall": {
+          "rows": [
+            {
+              "pixelXY": [
+                280,
+                165
+              ],
+              "A0MedianDN": 25.1914,
+              "BMedianDN": 100.734,
+              "deltaDN": 75.5426
+            },
+            {
+              "pixelXY": [
+                280,
+                190
+              ],
+              "A0MedianDN": 25.9106,
+              "BMedianDN": 104.5936,
+              "deltaDN": 78.68299999999999
+            },
+            {
+              "pixelXY": [
+                390,
+                165
+              ],
+              "A0MedianDN": 32.5444,
+              "BMedianDN": 176.981,
+              "deltaDN": 144.4366
+            },
+            {
+              "pixelXY": [
+                390,
+                190
+              ],
+              "A0MedianDN": 32.3226,
+              "BMedianDN": 161.3982,
+              "deltaDN": 129.0756
+            },
+            {
+              "pixelXY": [
+                475,
+                165
+              ],
+              "A0MedianDN": 39.6848,
+              "BMedianDN": 162.4704,
+              "deltaDN": 122.78560000000002
+            },
+            {
+              "pixelXY": [
+                475,
+                190
+              ],
+              "A0MedianDN": 47.753,
+              "BMedianDN": 157.8234,
+              "deltaDN": 110.07039999999999
+            },
+            {
+              "pixelXY": [
+                560,
+                165
+              ],
+              "A0MedianDN": 67.1152,
+              "BMedianDN": 176.4836,
+              "deltaDN": 109.3684
+            },
+            {
+              "pixelXY": [
+                560,
+                190
+              ],
+              "A0MedianDN": 66.2464,
+              "BMedianDN": 164.2618,
+              "deltaDN": 98.0154
+            },
+            {
+              "pixelXY": [
+                585,
+                165
+              ],
+              "A0MedianDN": 62.1742,
+              "BMedianDN": 172.7684,
+              "deltaDN": 110.59420000000001
+            },
+            {
+              "pixelXY": [
+                585,
+                190
+              ],
+              "A0MedianDN": 72.3278,
+              "BMedianDN": 162.0492,
+              "deltaDN": 89.72140000000002
+            }
+          ],
+          "n": 10,
+          "medianDeltaDN": 109.7194,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianGain": true,
+            "gain70Percent": true,
+            "noAllBlackCenter": true
+          }
+        },
+        "ceiling": {
+          "rows": [
+            {
+              "pixelXY": [
+                100,
+                35
+              ],
+              "A0MedianDN": 51.3318,
+              "BMedianDN": 142.036,
+              "deltaDN": 90.7042
+            },
+            {
+              "pixelXY": [
+                100,
+                65
+              ],
+              "A0MedianDN": 41.757,
+              "BMedianDN": 123.5294,
+              "deltaDN": 81.7724
+            },
+            {
+              "pixelXY": [
+                220,
+                35
+              ],
+              "A0MedianDN": 53.051,
+              "BMedianDN": 179.569,
+              "deltaDN": 126.51799999999999
+            },
+            {
+              "pixelXY": [
+                220,
+                65
+              ],
+              "A0MedianDN": 44.051,
+              "BMedianDN": 217.7398,
+              "deltaDN": 173.68880000000001
+            },
+            {
+              "pixelXY": [
+                340,
+                35
+              ],
+              "A0MedianDN": 54.1954,
+              "BMedianDN": 164.9088,
+              "deltaDN": 110.71340000000001
+            },
+            {
+              "pixelXY": [
+                340,
+                65
+              ],
+              "A0MedianDN": 58.0378,
+              "BMedianDN": 149.8956,
+              "deltaDN": 91.8578
+            },
+            {
+              "pixelXY": [
+                460,
+                35
+              ],
+              "A0MedianDN": 58.11,
+              "BMedianDN": 217.812,
+              "deltaDN": 159.702
+            },
+            {
+              "pixelXY": [
+                460,
+                65
+              ],
+              "A0MedianDN": 67.1782,
+              "BMedianDN": 138.3168,
+              "deltaDN": 71.1386
+            },
+            {
+              "pixelXY": [
+                580,
+                35
+              ],
+              "A0MedianDN": 67.5404,
+              "BMedianDN": 146.4704,
+              "deltaDN": 78.93
+            },
+            {
+              "pixelXY": [
+                580,
+                65
+              ],
+              "A0MedianDN": 75.1782,
+              "BMedianDN": 136.9678,
+              "deltaDN": 61.78960000000001
+            }
+          ],
+          "n": 10,
+          "medianDeltaDN": 91.281,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianGain": true,
+            "gain70Percent": true,
+            "noAllBlackCenter": true
+          }
+        },
+        "floor": {
+          "rows": [
+            {
+              "pixelXY": [
+                240,
+                285
+              ],
+              "A0MedianDN": 37.3868,
+              "BMedianDN": 128.4176,
+              "deltaDN": 91.0308
+            },
+            {
+              "pixelXY": [
+                240,
+                315
+              ],
+              "A0MedianDN": 31.753,
+              "BMedianDN": 133.2772,
+              "deltaDN": 101.5242
+            },
+            {
+              "pixelXY": [
+                240,
+                340
+              ],
+              "A0MedianDN": 24.753,
+              "BMedianDN": 135.1368,
+              "deltaDN": 110.3838
+            },
+            {
+              "pixelXY": [
+                280,
+                285
+              ],
+              "A0MedianDN": 36.3146,
+              "BMedianDN": 132.2772,
+              "deltaDN": 95.9626
+            },
+            {
+              "pixelXY": [
+                280,
+                315
+              ],
+              "A0MedianDN": 42.0928,
+              "BMedianDN": 137.209,
+              "deltaDN": 95.1162
+            },
+            {
+              "pixelXY": [
+                280,
+                340
+              ],
+              "A0MedianDN": 44.9484,
+              "BMedianDN": 140.209,
+              "deltaDN": 95.26060000000001
+            },
+            {
+              "pixelXY": [
+                350,
+                285
+              ],
+              "A0MedianDN": 45.455,
+              "BMedianDN": 138.856,
+              "deltaDN": 93.401
+            },
+            {
+              "pixelXY": [
+                350,
+                315
+              ],
+              "A0MedianDN": 53.3788,
+              "BMedianDN": 139.6434,
+              "deltaDN": 86.26460000000002
+            },
+            {
+              "pixelXY": [
+                350,
+                340
+              ],
+              "A0MedianDN": 41.6676,
+              "BMedianDN": 139.856,
+              "deltaDN": 98.1884
+            },
+            {
+              "pixelXY": [
+                420,
+                285
+              ],
+              "A0MedianDN": 61.1478,
+              "BMedianDN": 138.0686,
+              "deltaDN": 76.92080000000001
+            },
+            {
+              "pixelXY": [
+                600,
+                285
+              ],
+              "A0MedianDN": 118.7696,
+              "BMedianDN": 151.389,
+              "deltaDN": 32.61940000000001
+            },
+            {
+              "pixelXY": [
+                600,
+                315
+              ],
+              "A0MedianDN": 116.561,
+              "BMedianDN": 152.1082,
+              "deltaDN": 35.547200000000004
+            },
+            {
+              "pixelXY": [
+                600,
+                340
+              ],
+              "A0MedianDN": 98.9312,
+              "BMedianDN": 142.2394,
+              "deltaDN": 43.308199999999985
+            }
+          ],
+          "n": 13,
+          "medianDeltaDN": 93.401,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianGain": true,
+            "gain70Percent": true,
+            "noAllBlackCenter": true
+          }
+        },
+        "kitchen-control": {
+          "rows": [
+            {
+              "pixelXY": [
+                20,
+                150
+              ],
+              "A0MedianDN": 142.808,
+              "BMedianDN": 146.2424,
+              "deltaDN": 3.4344000000000108
+            },
+            {
+              "pixelXY": [
+                20,
+                180
+              ],
+              "A0MedianDN": 116.9302,
+              "BMedianDN": 119.0024,
+              "deltaDN": 2.072199999999995
+            },
+            {
+              "pixelXY": [
+                50,
+                150
+              ],
+              "A0MedianDN": 142.8212,
+              "BMedianDN": 141.3828,
+              "deltaDN": -1.4384000000000015
+            },
+            {
+              "pixelXY": [
+                50,
+                180
+              ],
+              "A0MedianDN": 138.1874,
+              "BMedianDN": 142.2424,
+              "deltaDN": 4.055000000000007
+            },
+            {
+              "pixelXY": [
+                100,
+                150
+              ],
+              "A0MedianDN": 142.7358,
+              "BMedianDN": 144.2424,
+              "deltaDN": 1.5065999999999917
+            },
+            {
+              "pixelXY": [
+                100,
+                180
+              ],
+              "A0MedianDN": 166.349,
+              "BMedianDN": 174.055,
+              "deltaDN": 7.706000000000017
+            },
+            {
+              "pixelXY": [
+                140,
+                150
+              ],
+              "A0MedianDN": 143.4642,
+              "BMedianDN": 142.455,
+              "deltaDN": -1.0091999999999928
+            },
+            {
+              "pixelXY": [
+                140,
+                180
+              ],
+              "A0MedianDN": 130.396,
+              "BMedianDN": 136.8762,
+              "deltaDN": 6.480200000000025
+            }
+          ],
+          "n": 8,
+          "medianDeltaDN": 2.753300000000003,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianChangeBounded": true
+          }
+        },
+        "window-control": {
+          "rows": [
+            {
+              "pixelXY": [
+                265,
+                172
+              ],
+              "A0MedianDN": 128.2086,
+              "BMedianDN": 135.702,
+              "deltaDN": 7.493400000000008
+            },
+            {
+              "pixelXY": [
+                265,
+                190
+              ],
+              "A0MedianDN": 128.0682,
+              "BMedianDN": 136.4894,
+              "deltaDN": 8.421199999999999
+            },
+            {
+              "pixelXY": [
+                320,
+                172
+              ],
+              "A0MedianDN": 134.4344,
+              "BMedianDN": 140.7834,
+              "deltaDN": 6.3489999999999895
+            },
+            {
+              "pixelXY": [
+                320,
+                190
+              ],
+              "A0MedianDN": 134.3622,
+              "BMedianDN": 139.643,
+              "deltaDN": 5.280799999999999
+            },
+            {
+              "pixelXY": [
+                375,
+                172
+              ],
+              "A0MedianDN": 135.5748,
+              "BMedianDN": 144.8516,
+              "deltaDN": 9.27679999999998
+            },
+            {
+              "pixelXY": [
+                375,
+                190
+              ],
+              "A0MedianDN": 135.3622,
+              "BMedianDN": 144.1364,
+              "deltaDN": 8.774200000000008
+            },
+            {
+              "pixelXY": [
+                445,
+                172
+              ],
+              "A0MedianDN": 136.29,
+              "BMedianDN": 143.9238,
+              "deltaDN": 7.633800000000008
+            },
+            {
+              "pixelXY": [
+                445,
+                190
+              ],
+              "A0MedianDN": 134.3622,
+              "BMedianDN": 142.9238,
+              "deltaDN": 8.561599999999999
+            },
+            {
+              "pixelXY": [
+                520,
+                172
+              ],
+              "A0MedianDN": 137.1496,
+              "BMedianDN": 145.7112,
+              "deltaDN": 8.561599999999999
+            },
+            {
+              "pixelXY": [
+                520,
+                190
+              ],
+              "A0MedianDN": 137.0774,
+              "BMedianDN": 143.996,
+              "deltaDN": 6.918599999999998
+            },
+            {
+              "pixelXY": [
+                625,
+                172
+              ],
+              "A0MedianDN": 136.3622,
+              "BMedianDN": 143.7834,
+              "deltaDN": 7.421199999999999
+            },
+            {
+              "pixelXY": [
+                625,
+                190
+              ],
+              "A0MedianDN": 136.937,
+              "BMedianDN": 143.7834,
+              "deltaDN": 6.8463999999999885
+            }
+          ],
+          "n": 12,
+          "medianDeltaDN": 7.563600000000008,
+          "newClip": 0,
+          "gates": {
+            "noNewClippedWhite": true,
+            "medianAbsoluteChangeBounded": true
+          }
+        }
+      },
+      "globalMedianA0": 52.9106,
+      "globalMedianB": 138.1702,
+      "globalP95B": 191.2068,
+      "globalNewNearWhite": 0,
+      "gates": {
+        "table1": true,
+        "table3": true,
+        "wall": true,
+        "ceiling": true,
+        "floor": true,
+        "kitchen-control": true,
+        "window-control": true,
+        "globalMedianGain": true,
+        "globalP95Bounded": true,
+        "globalNewWhiteBounded": true
+      },
+      "allLocalPass": true
+    }
+  },
+  "A0": {
+    "flat": {
+      "wall": 3.4217749999999967,
+      "ceiling": 6.686425,
+      "floor": 7.562874999999991
+    },
+    "means": {
+      "wall": {
+        "luma": 168.5197975369458,
+        "rgb": [
+          203.5320197044335,
+          162.32019704433498,
+          126.83497536945812
+        ],
+        "white": 0
+      },
+      "ceiling": {
+        "luma": 144.69979015151515,
+        "rgb": [
+          181.33333333333334,
+          138.2556818181818,
+          100.66287878787878
+        ],
+        "white": 0
+      },
+      "floor": {
+        "luma": 131.61913712121213,
+        "rgb": [
+          186.93813131313132,
+          121.49368686868686,
+          69.02777777777777
+        ],
+        "white": 0
+      },
+      "table1": {
+        "luma": 80.9813547368421,
+        "rgb": [
+          107.51578947368421,
+          76.24736842105263,
+          49.742105263157896
+        ],
+        "white": 0
+      },
+      "table3": {
+        "luma": 101.57056666666668,
+        "rgb": [
+          134.6952380952381,
+          95.81428571428572,
+          61.05238095238095
+        ],
+        "white": 0
+      },
+      "window": {
+        "luma": 142.47306718750002,
+        "rgb": [
+          146.0328125,
+          142.0765625,
+          135.91875
+        ],
+        "white": 0
+      },
+      "kitchen": {
+        "luma": 137.10525449275363,
+        "rgb": [
+          149.46521739130435,
+          135.33188405797102,
+          118.2768115942029
+        ],
+        "white": 0
+      },
+      "foregroundTable": {
+        "luma": 117.9654688095238,
+        "rgb": [
+          156.17738095238096,
+          111.15,
+          72.95952380952382
+        ],
+        "white": 0
+      }
+    },
+    "edges": {
+      "windowJamb1": {
+        "coord": 359,
+        "peak": -52.34528888888889,
+        "secondary": 5.355048888888859
+      },
+      "windowJamb2": {
+        "coord": 424,
+        "peak": -58.574444000000014,
+        "secondary": 24.913288000000037
+      },
+      "table1Top": {
+        "coord": 207,
+        "peak": -27.057426315789485,
+        "secondary": 22.573368421052606
+      },
+      "table3Top": {
+        "coord": 218,
+        "peak": -21.848804761904773,
+        "secondary": 5.479476190476163
+      },
+      "chairLeg": {
+        "coord": 445,
+        "peak": -59.98237,
+        "secondary": 37.107890000000005
+      },
+      "ceilingWall": {
+        "coord": 83,
+        "peak": 16.672906666666677,
+        "secondary": 10.516035555555476
+      }
+    },
+    "contact": 64.20128799999999,
+    "foregroundTone": 5.852613756120163,
+    "wholeWhite": 0
+  },
+  "B": {
+    "flat": {
+      "wall": 0.12565000000000737,
+      "ceiling": 0.222424999999987,
+      "floor": 0.1063000000000045
+    },
+    "means": {
+      "wall": {
+        "luma": 169.0217349753694,
+        "rgb": [
+          204.13300492610838,
+          162.76354679802955,
+          127.6256157635468
+        ],
+        "white": 0
+      },
+      "ceiling": {
+        "luma": 145.36051856060607,
+        "rgb": [
+          183.15719696969697,
+          138.5719696969697,
+          101.31060606060606
+        ],
+        "white": 0
+      },
+      "floor": {
+        "luma": 132.7659775252525,
+        "rgb": [
+          188.81944444444446,
+          122.39393939393939,
+          70.45454545454545
+        ],
+        "white": 0
+      },
+      "table1": {
+        "luma": 81.8678105263158,
+        "rgb": [
+          108.58421052631579,
+          77.08421052631579,
+          50.584210526315786
+        ],
+        "white": 0
+      },
+      "table3": {
+        "luma": 102.3944180952381,
+        "rgb": [
+          136.4047619047619,
+          96.41428571428571,
+          61.48571428571429
+        ],
+        "white": 0
+      },
+      "window": {
+        "luma": 142.8381434375,
+        "rgb": [
+          146.503125,
+          142.428125,
+          136.1078125
+        ],
+        "white": 0
+      },
+      "kitchen": {
+        "luma": 139.17447101449275,
+        "rgb": [
+          151.53478260869565,
+          137.468115942029,
+          119.68115942028986
+        ],
+        "white": 0
+      },
+      "foregroundTable": {
+        "luma": 118.96570619047618,
+        "rgb": [
+          157.80357142857142,
+          111.98690476190477,
+          73.73452380952381
+        ],
+        "white": 0
+      }
+    },
+    "edges": {
+      "windowJamb1": {
+        "coord": 359,
+        "peak": -47.4639822222222,
+        "secondary": 3.6798222222222137
+      },
+      "windowJamb2": {
+        "coord": 424,
+        "peak": -52.74195599999999,
+        "secondary": 27.90337199999999
+      },
+      "table1Top": {
+        "coord": 207,
+        "peak": -27.8503842105263,
+        "secondary": 22.078789473684203
+      },
+      "table3Top": {
+        "coord": 218,
+        "peak": -20.905033333333293,
+        "secondary": 5.714471428571443
+      },
+      "chairLeg": {
+        "coord": 445,
+        "peak": -55.86691999999998,
+        "secondary": 37.60885000000001
+      },
+      "ceilingWall": {
+        "coord": 84,
+        "peak": 11.888933333333398,
+        "secondary": 8.89494666666667
+      }
+    },
+    "contact": 64.17670399999997,
+    "foregroundTone": 5.807862453726738,
+    "wholeWhite": 0
+  },
+  "A0A1DecodedRGBExact": true,
+  "sourceGeometryUnchanged": true,
+  "scope": "prospective local one still noise/edge-only; all original lighting10, fixed tonal and eligible physical seam/tabletop source controls, physical contact and full quality remain HOLD; no temporal or renderer admission",
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
