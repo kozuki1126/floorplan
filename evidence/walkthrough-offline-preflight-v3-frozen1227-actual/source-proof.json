@@ -1,0 +1,60 @@
+{
+  "terminal": "SOURCE_ONLY_AST_PARSE_PASS_TESTS_NOT_RUN",
+  "scope": "Explicit separate v3 preflight/receipt/slot identity, private frozen1227 source only, no live-v2 job compatibility, no execution or renderer/video/package admission.",
+  "paths": {
+    "scripts/test_walkthrough_offline_preflight_v3.py": {
+      "size": 3947,
+      "sha256": "cd9dccbccae1f9519d3e3077482fb99eebaaa524a0bb235442c90b382a899302",
+      "git": "d97d319f9ff29ef09b3cee8e2097050ae6bd2488"
+    },
+    "scripts/walkthrough_offline_preflight_v3.py": {
+      "size": 7457,
+      "sha256": "ba47a0c8b2b352bdea08c25b65008b1a8287a6ec37cb3c522074e0c63e9ba173",
+      "git": "9f5ef31cdbddadcb7b40ddb7873d5f30c32a0047"
+    }
+  },
+  "dependencies": {
+    "scripts/walkthrough_offline_package_v3.py": {
+      "size": 12709,
+      "sha256": "021a5c95f92a0095c87933b0a6273b7f2615aae4c989adb1d66e27a93a1edd61",
+      "git": "6fe77c5a8d1c1e8f35d602d3624552d7e720eef1"
+    },
+    "scripts/walkthrough_frame_ledger_v1.py": {
+      "size": 22591,
+      "sha256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+    },
+    "scripts/walkthrough_package_preflight_v1.py": {
+      "size": 25298,
+      "sha256": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+      "git": "a4efe57a530ad1674aca09fc26564eb74ac2e49d"
+    },
+    "scripts/walkthrough_camera_math_v1.py": {
+      "size": 18168,
+      "sha256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+    }
+  },
+  "exactActualArchive": {
+    "size": 10365688,
+    "sha256": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+    "git": "1b5c0541d6b1ec32de0e2caef662aa75d3c04901"
+  },
+  "actualArchiveManifestGit": "9f7c1b659a0967bfb46040aef2206adb5b7fdcff",
+  "independentLineageGit": "9a91733051177bd8bd4c8b7be2b0278ec62f3be6",
+  "profile": {
+    "terminal": "OFFLINE_V3_PREFLIGHT_PASS_RENDER_BLOCKED",
+    "jobSchema": "floorplan-offline-v3-blocked-job-fingerprint-v1",
+    "settingsProfile": "planned-blender-cycles-offline-v3-not-admitted",
+    "frameSchedule": "312 frames,24fps, exterior[0,120), interior[120,312), exact existing source hard-cut",
+    "v2Compatibility": false
+  },
+  "design": [
+    "Calls v3.verify with exact source/producer inputs and externally pinned archive, recomputes manifest and source-only camera validation; no fake stable marker.",
+    "Explicit bounded integer resolution/samples/aspect; separate immutable job schema + hash incl source, producer, settings, archive/scene/sidecar/manifest, camera pose identity, frame roster. Existing ledger pure slot formatting reused, not live-v2 admission.",
+    "Receipt re-verification requires exact actual raw inputs and regenerated identical receipt, explicit source/job/receipt pins; no receipt-only shortcut. No journal writes and no batch dispatch.",
+    "Future separate v3 ledger/handoff implementation must use this verifier before reading/writing ledger and before consuming batch; reject v2/v3 mix, recheck current bytes, explicit source frozen scope. Previous v2 unchanged."
+  ],
+  "rootTestCommand": "FLOORPLAN_OFFLINE_V3_PREFLIGHT_ACTUAL=1 FLOORPLAN_OFFLINE_V3_PRODUCER=/tmp/offline-cg-result-pack-sar-header-1227-historical FLOORPLAN_OFFLINE_V3_NATIVE=/tmp/W5b-recovered-inputs FLOORPLAN_OFFLINE_V3_PACKAGE=/tmp/floorplan-cafe-offline-v3-frozen1227.zip PYTHONPATH=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts:/tmp/walkthrough-offline-package-v3-candidate python -B -m unittest discover -s /tmp/walkthrough-offline-preflight-v3-candidate -p test_walkthrough_offline_preflight_v3.py -v",
+  "testScope": "2 pure reject/settings tests +1 opt-in exact actual v3 source preflight, deterministic receipt, slot roster, old v2 rejection, tampered flags/settings reject and no input writes. AST only prior, no runtime tests/receipt generated."
+}

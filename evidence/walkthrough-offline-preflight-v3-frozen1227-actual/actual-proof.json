@@ -1,0 +1,104 @@
+{
+  "terminal": "OFFLINE_V3_PREFLIGHT_ACTUAL_AND_INDEPENDENT_SLOT_READBACK_PASS_ONLY",
+  "scope": "actual frozen1227 source package, no renderer/ledger execution or live-v2 admission",
+  "archiveSha256": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+  "archiveCASManifestGit": "9f7c1b659a0967bfb46040aef2206adb5b7fdcff",
+  "sourceAndTest": {
+    "test_walkthrough_offline_preflight_v3.py": {
+      "bytes": 3947,
+      "sha256": "cd9dccbccae1f9519d3e3077482fb99eebaaa524a0bb235442c90b382a899302",
+      "git": "d97d319f9ff29ef09b3cee8e2097050ae6bd2488"
+    },
+    "walkthrough_offline_preflight_v3.py": {
+      "bytes": 7457,
+      "sha256": "ba47a0c8b2b352bdea08c25b65008b1a8287a6ec37cb3c522074e0c63e9ba173",
+      "git": "9f5ef31cdbddadcb7b40ddb7873d5f30c32a0047"
+    }
+  },
+  "sourceProposalGit": "d54afb59be0c6258774dd70bb253704599069b33",
+  "actual": {
+    "preflight": {
+      "bytes": 4684,
+      "sha256": "5a36c7c658f6239b95a23f9a96562e9a86268f0874bd2c625d58ff518c491661",
+      "git": "19df5690ecee9db1dbfa689e54d07550ab39cede"
+    },
+    "reverify": {
+      "bytes": 449,
+      "sha256": "f2df6f3b4d90539c27d9807fc0e77889cd9ff80ad113836497d167f7077338ce",
+      "git": "0f760d590deaa564f3ec07fbbddc22a660d2772f"
+    },
+    "target": {
+      "bytes": 558,
+      "sha256": "4534bab5b9e6d3667a9f2496e2dd4a882d236172ee95f54a6bcd1162ef4c22c9",
+      "git": "f7c0471cc4d4289d817396191785e7c49b587675"
+    },
+    "targetPass": 3,
+    "targetTotal": 3,
+    "durationSeconds": 2.54
+  },
+  "jobFingerprintSha256": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+  "slotSpecsSha256": "186e3bb56fe958e9a7661be5a5f4c3afd69c00ded81b89141e4c410a62f7816e",
+  "slotIndependentReadback": {
+    "count": 312,
+    "fps": 24,
+    "first": {
+      "index": 0,
+      "shotId": "exterior",
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeDenominator": 24,
+      "path": "frames/frame-000000.png",
+      "receiptPath": "receipts/frame-000000.json",
+      "width": 1280,
+      "height": 720
+    },
+    "lastExterior": {
+      "index": 119,
+      "shotId": "exterior",
+      "levelId": "level_ground",
+      "localFrame": 119,
+      "localTimeDenominator": 24,
+      "path": "frames/frame-000119.png",
+      "receiptPath": "receipts/frame-000119.json",
+      "width": 1280,
+      "height": 720
+    },
+    "firstInterior": {
+      "index": 120,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeDenominator": 24,
+      "path": "frames/frame-000120.png",
+      "receiptPath": "receipts/frame-000120.json",
+      "width": 1280,
+      "height": 720
+    },
+    "last": {
+      "index": 311,
+      "shotId": "interior",
+      "levelId": "level_ground",
+      "localFrame": 191,
+      "localTimeDenominator": 24,
+      "path": "frames/frame-000311.png",
+      "receiptPath": "receipts/frame-000311.json",
+      "width": 1280,
+      "height": 720
+    },
+    "continuousGlobalIndices": true,
+    "sameJobAndSlotHashes": true
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "samples": 32,
+    "profile": "planned-blender-cycles-offline-v3-not-admitted"
+  },
+  "admissions": {
+    "rendererAdmission": false,
+    "packageAdmission": false,
+    "videoAdmission": false,
+    "audio": "none",
+    "video": "none"
+  }
+}
