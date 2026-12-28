@@ -1,0 +1,1016 @@
+{
+  "terminal": "PASS_STATIC_NTS00207B_LE1_HORIZONTAL_OFF_SOURCE_ONLY",
+  "results": [
+    {
+      "lod": "near",
+      "triangles": 2312,
+      "draws": 5,
+      "closedComponents": 10,
+      "boundsMM": [
+        [
+          -118,
+          -37.5,
+          0.0
+        ],
+        [
+          31,
+          37.5,
+          144.5
+        ]
+      ],
+      "headLWDHmm": [
+        149,
+        75,
+        75
+      ],
+      "sourceDrawingDatumFLmm": 138.5,
+      "sourcePivotMarkerFLmm": 59.5,
+      "sourceArmConstructionXmm": 0,
+      "sourcePlugWidthMM": 32,
+      "modeledOverallHeightMM": 144.5,
+      "groups": [
+        {
+          "role": "black_pbt_rotor_approx",
+          "name": "front_rotor_ring",
+          "triangles": 384,
+          "boundsMM": [
+            [
+              -118,
+              -37.5,
+              0.0
+            ],
+            [
+              -111.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 8.745254878743388,
+          "signedVolumeMM3": 6790.755676440404
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "front_shade",
+          "triangles": 384,
+          "boundsMM": [
+            [
+              -111.5,
+              -37.5,
+              0.0
+            ],
+            [
+              -70.2,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 8.745254878743387,
+          "signedVolumeMM3": 38899.520226373555
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_shade",
+          "triangles": 384,
+          "boundsMM": [
+            [
+              -70,
+              -37.5,
+              0.0
+            ],
+            [
+              29.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 9.69156977233874,
+          "signedVolumeMM3": 98885.72954256555
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_cap",
+          "triangles": 188,
+          "boundsMM": [
+            [
+              29.5,
+              -37.5,
+              0.0
+            ],
+            [
+              31,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 1.570316721737646,
+          "signedVolumeMM3": 6607.888481140112
+        },
+        {
+          "role": "transparent_acrylic_off_proxy",
+          "name": "inactive_acrylic_panel",
+          "triangles": 188,
+          "boundsMM": [
+            [
+              -114,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -112.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 1.0870109223881195,
+          "signedVolumeMM3": 3659.3111967749946
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_lens_proxy",
+          "triangles": 188,
+          "boundsMM": [
+            [
+              -110,
+              -27.8,
+              9.7
+            ],
+            [
+              -106,
+              27.8,
+              65.3
+            ]
+          ],
+          "minimumAreaMM2": 0.8630069868285937,
+          "signedVolumeMM3": 9684.082789953089
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_reflector_annulus",
+          "triangles": 384,
+          "boundsMM": [
+            [
+              -111,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -105.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 5.189721402669208,
+          "signedVolumeMM3": 2718.419927518742
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "support_arm_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10.5,
+              -6.5,
+              75
+            ],
+            [
+              10.5,
+              6.5,
+              102.5
+            ]
+          ],
+          "minimumAreaMM2": 136.5,
+          "signedVolumeMM3": 7507.5
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_black_envelope",
+          "triangles": 188,
+          "boundsMM": [
+            [
+              -16.0,
+              -16.0,
+              102.5
+            ],
+            [
+              16.0,
+              16.0,
+              138.5
+            ]
+          ],
+          "minimumAreaMM2": 0.28586743521055025,
+          "signedVolumeMM3": 28870.30529999989
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_top_projection_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10,
+              -8,
+              138.5
+            ],
+            [
+              10,
+              8,
+              144.5
+            ]
+          ],
+          "minimumAreaMM2": 48.0,
+          "signedVolumeMM3": 1920.0
+        }
+      ],
+      "concentricNestedAabbPairs": [
+        {
+          "parts": [
+            "front_rotor_ring",
+            "inactive_acrylic_panel"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 32,
+          "sameAnglePolygonGapMM": 0.7982871385908835
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_lens_proxy"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 5.1888664008407375
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 1.7961460618294869
+        },
+        {
+          "parts": [
+            "inactive_lens_proxy",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 28.4,
+          "sameAnglePolygonGapMM": 0.59871535394316
+        }
+      ],
+      "scope": "NTS00207B LE1 source head phi75\u00d7149, axis relationship and plug width32, approximate arm/plug top/optic; not installed envelope or operational pivot",
+      "rays": [
+        {
+          "name": "inactive_panel_center",
+          "firstRole": "transparent_acrylic_off_proxy",
+          "distanceMM": 16.0
+        },
+        {
+          "name": "rotor_rim",
+          "firstRole": "black_pbt_rotor_approx",
+          "distanceMM": 12.0
+        },
+        {
+          "name": "internal_lens",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 2.4999999999999996
+        },
+        {
+          "name": "reflector_ring",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 1.5
+        },
+        {
+          "name": "front_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.5
+        },
+        {
+          "name": "front_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.500000000000002
+        },
+        {
+          "name": "rear_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999998
+        },
+        {
+          "name": "rear_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.5
+        },
+        {
+          "name": "head_top",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 14.0
+        },
+        {
+          "name": "head_bottom",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "rear_cap",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 14.0
+        },
+        {
+          "name": "arm",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 19.5
+        },
+        {
+          "name": "plug_width_L",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 9.0
+        },
+        {
+          "name": "plug_width_R",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 9.000000000000002
+        },
+        {
+          "name": "plug_top_proxy",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 10.5
+        }
+      ],
+      "clearRays": 3
+    },
+    {
+      "lod": "mid",
+      "triangles": 1160,
+      "draws": 5,
+      "closedComponents": 10,
+      "boundsMM": [
+        [
+          -118,
+          -37.5,
+          0.0
+        ],
+        [
+          31,
+          37.5,
+          144.5
+        ]
+      ],
+      "headLWDHmm": [
+        149,
+        75,
+        75
+      ],
+      "sourceDrawingDatumFLmm": 138.5,
+      "sourcePivotMarkerFLmm": 59.5,
+      "sourceArmConstructionXmm": 0,
+      "sourcePlugWidthMM": 32,
+      "modeledOverallHeightMM": 144.5,
+      "groups": [
+        {
+          "role": "black_pbt_rotor_approx",
+          "name": "front_rotor_ring",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              -118,
+              -37.5,
+              0.0
+            ],
+            [
+              -111.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 17.34087602186884,
+          "signedVolumeMM3": 6732.659820251873
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "front_shade",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              -111.5,
+              -37.5,
+              0.0
+            ],
+            [
+              -70.2,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 17.34087602186885,
+          "signedVolumeMM3": 38566.72943834466
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_shade",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              -70,
+              -37.5,
+              0.0
+            ],
+            [
+              29.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 19.217314098862108,
+          "signedVolumeMM3": 98039.748418177
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_cap",
+          "triangles": 92,
+          "boundsMM": [
+            [
+              29.5,
+              -37.5,
+              0.0
+            ],
+            [
+              31,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 7.342098312377889,
+          "signedVolumeMM3": 6551.357079157557
+        },
+        {
+          "role": "transparent_acrylic_off_proxy",
+          "name": "inactive_acrylic_panel",
+          "triangles": 92,
+          "boundsMM": [
+            [
+              -114,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -112.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 4.8869006367187335,
+          "signedVolumeMM3": 3628.005282210217
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_lens_proxy",
+          "triangles": 92,
+          "boundsMM": [
+            [
+              -110,
+              -27.8,
+              9.7
+            ],
+            [
+              -106,
+              27.8,
+              65.3
+            ]
+          ],
+          "minimumAreaMM2": 6.815710817032134,
+          "signedVolumeMM3": 9601.234119217543
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_reflector_annulus",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              -111,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -105.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 10.290645233276198,
+          "signedVolumeMM3": 2695.1634681946225
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "support_arm_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10.5,
+              -6.5,
+              75
+            ],
+            [
+              10.5,
+              6.5,
+              102.5
+            ]
+          ],
+          "minimumAreaMM2": 136.5,
+          "signedVolumeMM3": 7507.5
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_black_envelope",
+          "triangles": 92,
+          "boundsMM": [
+            [
+              -16.0,
+              -16.0,
+              102.5
+            ],
+            [
+              16.0,
+              16.0,
+              138.5
+            ]
+          ],
+          "minimumAreaMM2": 2.2576755462453186,
+          "signedVolumeMM3": 28623.315835977977
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_top_projection_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10,
+              -8,
+              138.5
+            ],
+            [
+              10,
+              8,
+              144.5
+            ]
+          ],
+          "minimumAreaMM2": 48.0,
+          "signedVolumeMM3": 1920.0
+        }
+      ],
+      "concentricNestedAabbPairs": [
+        {
+          "parts": [
+            "front_rotor_ring",
+            "inactive_acrylic_panel"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 32,
+          "sameAnglePolygonGapMM": 0.793155889099049
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_lens_proxy"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 5.155513279143813
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 1.7846007504728594
+        },
+        {
+          "parts": [
+            "inactive_lens_proxy",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 28.4,
+          "sameAnglePolygonGapMM": 0.5948669168242842
+        }
+      ],
+      "scope": "NTS00207B LE1 source head phi75\u00d7149, axis relationship and plug width32, approximate arm/plug top/optic; not installed envelope or operational pivot",
+      "rays": [
+        {
+          "name": "inactive_panel_center",
+          "firstRole": "transparent_acrylic_off_proxy",
+          "distanceMM": 15.999999999999998
+        },
+        {
+          "name": "rotor_rim",
+          "firstRole": "black_pbt_rotor_approx",
+          "distanceMM": 12.0
+        },
+        {
+          "name": "internal_lens",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 2.5
+        },
+        {
+          "name": "reflector_ring",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 1.5
+        },
+        {
+          "name": "front_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999998
+        },
+        {
+          "name": "front_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.5
+        },
+        {
+          "name": "rear_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.5
+        },
+        {
+          "name": "rear_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999998
+        },
+        {
+          "name": "head_top",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 13.999999999999998
+        },
+        {
+          "name": "head_bottom",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "rear_cap",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 13.999999999999998
+        },
+        {
+          "name": "arm",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 19.5
+        },
+        {
+          "name": "plug_width_L",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 9.0
+        },
+        {
+          "name": "plug_width_R",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 8.999999999999998
+        },
+        {
+          "name": "plug_top_proxy",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 10.5
+        }
+      ],
+      "clearRays": 3
+    },
+    {
+      "lod": "far",
+      "triangles": 392,
+      "draws": 5,
+      "closedComponents": 10,
+      "boundsMM": [
+        [
+          -118,
+          -37.5,
+          0.0
+        ],
+        [
+          31,
+          37.5,
+          144.5
+        ]
+      ],
+      "headLWDHmm": [
+        149,
+        75,
+        75
+      ],
+      "sourceDrawingDatumFLmm": 138.5,
+      "sourcePivotMarkerFLmm": 59.5,
+      "sourceArmConstructionXmm": 0,
+      "sourcePlugWidthMM": 32,
+      "modeledOverallHeightMM": 144.5,
+      "groups": [
+        {
+          "role": "black_pbt_rotor_approx",
+          "name": "front_rotor_ring",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              -118,
+              -37.5,
+              0.0
+            ],
+            [
+              -111.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 47.37615433949863,
+          "signedVolumeMM3": 6131.322899668552
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "front_shade",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              -111.5,
+              -37.5,
+              0.0
+            ],
+            [
+              -70.2,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 47.3761543394986,
+          "signedVolumeMM3": 35122.08810243997
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_shade",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              -70,
+              -37.5,
+              0.0
+            ],
+            [
+              29.5,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 52.50267850310112,
+          "signedVolumeMM3": 89283.19127991004
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "rear_cap",
+          "triangles": 28,
+          "boundsMM": [
+            [
+              29.5,
+              -37.5,
+              0.0
+            ],
+            [
+              31,
+              37.5,
+              75.0
+            ]
+          ],
+          "minimumAreaMM2": 21.525943070536297,
+          "signedVolumeMM3": 5966.213466261494
+        },
+        {
+          "role": "transparent_acrylic_off_proxy",
+          "name": "inactive_acrylic_panel",
+          "triangles": 28,
+          "boundsMM": [
+            [
+              -114,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -112.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 14.32766770774899,
+          "signedVolumeMM3": 3303.9649203755253
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_lens_proxy",
+          "triangles": 28,
+          "boundsMM": [
+            [
+              -110,
+              -27.8,
+              9.7
+            ],
+            [
+              -106,
+              27.8,
+              65.3
+            ]
+          ],
+          "minimumAreaMM2": 42.55439767899798,
+          "signedVolumeMM3": 8743.686476355382
+        },
+        {
+          "role": "inactive_lens_reflector_proxy",
+          "name": "inactive_reflector_annulus",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              -111,
+              -31.2,
+              6.300000000000001
+            ],
+            [
+              -105.8,
+              31.2,
+              68.7
+            ]
+          ],
+          "minimumAreaMM2": 28.1145656199771,
+          "signedVolumeMM3": 2454.4411766037524
+        },
+        {
+          "role": "black_diecast_shell_arm_approx",
+          "name": "support_arm_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10.5,
+              -6.5,
+              75
+            ],
+            [
+              10.5,
+              6.5,
+              102.5
+            ]
+          ],
+          "minimumAreaMM2": 136.5,
+          "signedVolumeMM3": 7507.5
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_black_envelope",
+          "triangles": 28,
+          "boundsMM": [
+            [
+              -16.0,
+              -16.0,
+              102.5
+            ],
+            [
+              16.0,
+              16.0,
+              138.5
+            ]
+          ],
+          "minimumAreaMM2": 53.01933598375615,
+          "signedVolumeMM3": 26066.784381660887
+        },
+        {
+          "role": "black_pc_plug_approx",
+          "name": "plug_top_projection_proxy",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -10,
+              -8,
+              138.5
+            ],
+            [
+              10,
+              8,
+              144.5
+            ]
+          ],
+          "minimumAreaMM2": 48.0,
+          "signedVolumeMM3": 1920.0
+        }
+      ],
+      "concentricNestedAabbPairs": [
+        {
+          "parts": [
+            "front_rotor_ring",
+            "inactive_acrylic_panel"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 32,
+          "sameAnglePolygonGapMM": 0.73910362600903
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_lens_proxy"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 4.80417356905869
+        },
+        {
+          "parts": [
+            "front_shade",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 31.2,
+          "minimumContainingInnerRadiusMM": 33,
+          "sameAnglePolygonGapMM": 1.6629831585203168
+        },
+        {
+          "parts": [
+            "inactive_lens_proxy",
+            "inactive_reflector_annulus"
+          ],
+          "outerRadiusMM": 27.8,
+          "minimumContainingInnerRadiusMM": 28.4,
+          "sameAnglePolygonGapMM": 0.5543277195067701
+        }
+      ],
+      "scope": "NTS00207B LE1 source head phi75\u00d7149, axis relationship and plug width32, approximate arm/plug top/optic; not installed envelope or operational pivot",
+      "rays": [
+        {
+          "name": "inactive_panel_center",
+          "firstRole": "transparent_acrylic_off_proxy",
+          "distanceMM": 16.0
+        },
+        {
+          "name": "rotor_rim",
+          "firstRole": "black_pbt_rotor_approx",
+          "distanceMM": 11.999999999999998
+        },
+        {
+          "name": "internal_lens",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 2.5
+        },
+        {
+          "name": "reflector_ring",
+          "firstRole": "inactive_lens_reflector_proxy",
+          "distanceMM": 1.5
+        },
+        {
+          "name": "front_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999996
+        },
+        {
+          "name": "front_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999998
+        },
+        {
+          "name": "rear_shade_L",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.499999999999998
+        },
+        {
+          "name": "rear_shade_R",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 12.5
+        },
+        {
+          "name": "head_top",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 13.999999999999998
+        },
+        {
+          "name": "head_bottom",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 9.999999999999995
+        },
+        {
+          "name": "rear_cap",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 13.999999999999998
+        },
+        {
+          "name": "arm",
+          "firstRole": "black_diecast_shell_arm_approx",
+          "distanceMM": 19.5
+        },
+        {
+          "name": "plug_width_L",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 8.999999999999998
+        },
+        {
+          "name": "plug_width_R",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 9.0
+        },
+        {
+          "name": "plug_top_proxy",
+          "firstRole": "black_pc_plug_approx",
+          "distanceMM": 10.5
+        }
+      ],
+      "clearRays": 3
+    }
+  ]
+}

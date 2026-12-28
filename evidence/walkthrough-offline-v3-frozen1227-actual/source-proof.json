@@ -1,0 +1,104 @@
+{
+  "terminal": "SOURCE_ONLY_AST_PARSE_PASS_TESTS_NOT_RUN",
+  "scope": "New private frozen-source v3 bundle, not live v2 or current live data, renderer/quality/video/package admission false",
+  "paths": {
+    "scripts/test_walkthrough_offline_package_v3.py": {
+      "size": 4584,
+      "sha256": "deadf3b16e5fd402ecb85ebcc229bdf1f6e48018b61a7719fd91b9ed0e4111ef",
+      "git": "f93be70dd836c7cc4a2d450abcc66edc1103b0d4"
+    },
+    "scripts/walkthrough_offline_package_v3.py": {
+      "size": 12709,
+      "sha256": "021a5c95f92a0095c87933b0a6273b7f2615aae4c989adb1d66e27a93a1edd61",
+      "git": "6fe77c5a8d1c1e8f35d602d3624552d7e720eef1"
+    }
+  },
+  "dependenciesUnchanged": {
+    "scripts/walkthrough_package_preflight_v1.py": {
+      "size": 25298,
+      "sha256": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+      "git": "a4efe57a530ad1674aca09fc26564eb74ac2e49d"
+    },
+    "scripts/walkthrough_camera_math_v1.py": {
+      "size": 18168,
+      "sha256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+    },
+    "scripts/walkthrough_frame_ledger_v1.py": {
+      "size": 22591,
+      "sha256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+    }
+  },
+  "actualInputPins": {
+    "native": {
+      "size": 44379,
+      "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "git": "08720fcc24e9f986c2f97dfe085a07c21daee7e1"
+    },
+    "canonical": {
+      "size": 56454,
+      "sha256": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+      "git": "26f623777b393b7fe5c738a194c1520bc7fb53a3"
+    },
+    "sidecar": {
+      "size": 3306,
+      "sha256": "5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5",
+      "git": "6bc04c097aa5a907d8fab931e9cc8fefbd5e6aec"
+    },
+    "scene": {
+      "size": 10356780,
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "git": "3c1229a7a4b8947780d0a89a90f495aa3759ff86"
+    },
+    "producer-manifest": {
+      "size": 2280,
+      "sha256": "0d13d71a5c649a9fecd15205fc28aaf4c9a7b2d62d7356861feed2099c8735f5",
+      "git": "8d304eec4c23c3d97932887fe71d2453293b979a"
+    },
+    "supervisor": {
+      "size": 2522,
+      "sha256": "d04e7c8cfaa2a7eb2b9001577fc250108d930c60de8709cc5a1deb0350415a55",
+      "git": "0311eba943688fd84db2b044d667ff8dc7720e34"
+    },
+    "worker": {
+      "size": 8211033,
+      "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "git": "9574ce3248d57810faa9f822292f3fbc4439d75b"
+    }
+  },
+  "realLegacy320": {
+    "packageSha256": "e7b6de56cfe07299eb6b89aa2671060fa2fcc147e363bc48767b80e56d4979cb",
+    "directSHA256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+    "embeddedSHA256": "81b5c57220932f88cff7e5443f7ed85b1455da98652eeac1ce1b9560520f17c5",
+    "sidecarSHA256": "aec588b47f6c03ed158607fb77dd1e27f6a4357614fe856427b5c10d80ee1359",
+    "version": 1,
+    "reason": "raw-direct-mismatch original historical HOLD retained, no source substitution"
+  },
+  "realLegacy1440": {
+    "manifestArchive": "evidence/walkthrough-production-package-20261228/W5b-v3-isolated-positive-1440/CAS-manifest.json",
+    "manifestGit": "be3c6f72bfc82198d2860c212ee04a709df39f3b",
+    "actualManifestSHA256": "083f2f883c39f0214e5e80b976565a5971179bddb0cce09519bc01f9230b8b10",
+    "actualPackageSHA256": "9d3125eeae02766bae15774eb5396ce6d2c02c7d2acae28f0792471c9652f470",
+    "version": 1,
+    "matchingDirectRecorded": true,
+    "reason": "live v2 strict profile not met, no reclassification"
+  },
+  "actualStableV9": "HOLD 0 downloads; no genuine stable v2 artifact available",
+  "design": [
+    "No stable marker added to offline raw; existing exact frozen source raw has actual canonical image suffix but no export stability claim. Actual prior different backend raw remains unequal, logical pixels/nonimage exact.",
+    "Four exact deterministic store ZIP entries, private exclusive output, live v2 parser unchanged. Producer receipts external required and digest-pinned, no internal paths inside new archive.",
+    "Candidate binds one exact approved diagnostic frozen1227 source and raw, camera math checked source-only, strict glTF/ZIP and all provenance hashes, no arbitrary allowlist/relabel.",
+    "New package can be consumed as a diagnostic copy by future Blender workflow only after separate explicit v3 preflight/ledger/handoff and collision/renderer/quality gates; no actual rendering or video. Existing handoff v2 parser intentionally rejects v3."
+  ],
+  "rootTestCommand": "FLOORPLAN_OFFLINE_V3_ACTUAL=1 FLOORPLAN_OFFLINE_V3_PRODUCER=/tmp/offline-cg-result-pack-sar-header-1227-historical FLOORPLAN_OFFLINE_V3_NATIVE=/tmp/W5b-recovered-inputs PYTHONPATH=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts python -B -m unittest discover -s /tmp/walkthrough-offline-package-v3-candidate -p test_walkthrough_offline_package_v3.py -v",
+  "rootBuildCommand": "PYTHONPATH=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts python -B /tmp/walkthrough-offline-package-v3-candidate/walkthrough_offline_package_v3.py --mode build --native /tmp/W5b-recovered-inputs/cafe.floorplan.json --canonical /tmp/W5b-recovered-inputs/cafe-canonical-source.json --sidecar /tmp/W5b-recovered-inputs/cafe-walkthrough-plan-v1.json --scene /tmp/offline-cg-result-pack-sar-header-1227-historical/worker/offline-diagnostic.glb --producer-manifest /tmp/offline-cg-result-pack-sar-header-1227-historical/manifest.json --supervisor /tmp/offline-cg-result-pack-sar-header-1227-historical/supervisor.json --worker /tmp/offline-cg-result-pack-sar-header-1227-historical/worker/receipt.json --expected-native-sha256 e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7 --expected-source-sha256 540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098 --expected-sidecar-sha256 5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5 --expected-scene-sha256 12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701 --package /tmp/floorplan-cafe-offline-v3-frozen1227.zip",
+  "rootVerifyCommand": "PYTHONPATH=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts python -B /tmp/walkthrough-offline-package-v3-candidate/walkthrough_offline_package_v3.py --mode verify --native /tmp/W5b-recovered-inputs/cafe.floorplan.json --canonical /tmp/W5b-recovered-inputs/cafe-canonical-source.json --sidecar /tmp/W5b-recovered-inputs/cafe-walkthrough-plan-v1.json --scene /tmp/offline-cg-result-pack-sar-header-1227-historical/worker/offline-diagnostic.glb --producer-manifest /tmp/offline-cg-result-pack-sar-header-1227-historical/manifest.json --supervisor /tmp/offline-cg-result-pack-sar-header-1227-historical/supervisor.json --worker /tmp/offline-cg-result-pack-sar-header-1227-historical/worker/receipt.json --expected-native-sha256 e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7 --expected-source-sha256 540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098 --expected-sidecar-sha256 5da23bda04620c8c09cd69def4f32be74ea65f95ecd66843d2ae18fa657f98a5 --expected-scene-sha256 12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701 --package /tmp/floorplan-cafe-offline-v3-frozen1227.zip",
+  "tests": "4 basic pure/small filesystem +1 opt-in exact real offline package and v2 rejection; AST parse only; no actual package created or tests executed yet.",
+  "sourceRevision": "Before any execution, harden v3 manifest type guard against non-object JSON; previous source blobs remain evidence, no thresholds changed.",
+  "supersededPreTestSource": [
+    "2af35794b7d8a8049dfae86bacb919ab70c89ad1",
+    "b93c92144309f77d2c8de0162f5a0176765caf2c",
+    "8993d7ada7c15164c122850eaadbbfd78f29943c"
+  ]
+}
