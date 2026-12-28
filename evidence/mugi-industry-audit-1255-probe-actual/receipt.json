@@ -1,0 +1,1195 @@
+{
+  "terminal": "MUGI_INDUSTRY_ACTUAL_SOURCE_PROBE_COMPLETE_NO_RENDER",
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "sourceFingerprint": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5",
+  "priorCSourceFingerprint": "dc99875db5c6b2194a5aa74da70b4b771a3e07dd130f572c1898fc2577ac6e7d",
+  "priorCControlSHA": "2c75136e1e8be52af520c8d9a14f019eaf771620f0757131715571c1b49db053",
+  "camera": {
+    "seconds": 6.5,
+    "shot": "customer-sales-aisle",
+    "planXYZm": [
+      4.85,
+      11.725454097148024,
+      1.62
+    ],
+    "planTargetXYZm": [
+      4.85,
+      7.6,
+      1.45
+    ],
+    "blenderXYZm": [
+      0.04999999999999982,
+      -5.3254540971480235,
+      1.62
+    ],
+    "blenderTargetXYZm": [
+      0.04999999999999982,
+      -1.1999999999999993,
+      1.45
+    ]
+  },
+  "cameraBvh": {
+    "terminal": "SYNTHETIC_CAMERA_BVH_PATH_PASS_ONLY",
+    "meshTriangles": 100902,
+    "segments": 100,
+    "nearFrustumProbes": 505,
+    "minEyeToMeshSurfaceM": 1.020345687866211,
+    "minForwardHitM": 3.9968883991241455,
+    "hardCutSeconds": [],
+    "narrativeSourceCutsSeconds": [
+      5.0,
+      11.0
+    ],
+    "cameraRadiusM": 0.2,
+    "sampleMarginM": 0.23,
+    "scope": "solid imported surfaces only, not real body/egress/door motion",
+    "actualFrontFacadeBBoxPlanM": [
+      [
+        -0.19599981307983416,
+        12.799999618530274,
+        -4.038885232475611e-16
+      ],
+      [
+        9.795999813079835,
+        13.65,
+        3.0240001678466797
+      ]
+    ]
+  },
+  "nativeGeometryRayTransitions": {
+    "ceiling->ceiling": 612,
+    "ceiling->source-light": 28,
+    "source-mesh->source-mesh": 2533,
+    "source-fixture->source-fixture": 427
+  },
+  "oldCCounts": {
+    "ceiling": 640,
+    "source-mesh": 2533,
+    "source-fixture": 427
+  },
+  "DCounts": {
+    "ceiling": 612,
+    "source-light": 28,
+    "source-mesh": 2533,
+    "source-fixture": 427
+  },
+  "originalFloorFixtureHits": {
+    "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 2,
+    "fixture-fictional-bakery-mugi-20261227-bread-b": 209,
+    "fixture-fictional-bakery-mugi-20261227-bread-c": 204,
+    "fixture-fictional-bakery-mugi-20261227-bread-a": 12
+  },
+  "visibleNativeLightHits": {
+    "fixture-fictional-bakery-mugi-xfx-03-01": 5,
+    "fixture-fictional-bakery-mugi-xfx-03-02": 17,
+    "fixture-fictional-bakery-mugi-xfx-03-03": 6
+  },
+  "perLightSourceAndRayProof": [
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-01",
+      "centerBlenderM": [
+        -3.2,
+        4.9,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -3.805000066757202,
+          4.861999988555908,
+          2.890000104904175
+        ],
+        [
+          -2.5950000286102295,
+          4.938000202178955,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-02",
+      "centerBlenderM": [
+        0.0,
+        4.9,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -0.6050000190734863,
+          4.861999988555908,
+          2.890000104904175
+        ],
+        [
+          0.6050000190734863,
+          4.938000202178955,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-01-03",
+      "centerBlenderM": [
+        3.2,
+        4.9,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          2.5950000286102295,
+          4.861999988555908,
+          2.890000104904175
+        ],
+        [
+          3.805000066757202,
+          4.938000202178955,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-01",
+      "centerBlenderM": [
+        -3.2,
+        2.6,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -3.805000066757202,
+          2.561999797821045,
+          2.890000104904175
+        ],
+        [
+          -2.5950000286102295,
+          2.638000011444092,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994861014187336,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994971375912428,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "centerBlenderM": [
+        0.0,
+        2.6,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -0.6050000190734863,
+          2.561999797821045,
+          2.890000104904175
+        ],
+        [
+          0.6050000190734863,
+          2.638000011444092,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994971375912428,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994971375912428,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994971375912428,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-02-03",
+      "centerBlenderM": [
+        3.2,
+        2.6,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          2.5950000286102295,
+          2.561999797821045,
+          2.890000104904175
+        ],
+        [
+          3.805000066757202,
+          2.638000011444092,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994860548526049,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-01",
+      "centerBlenderM": [
+        -3.2,
+        -0.85,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -3.805000066757202,
+          -0.8880000114440918,
+          2.890000104904175
+        ],
+        [
+          -2.5950000286102295,
+          -0.812000036239624,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-02",
+      "centerBlenderM": [
+        0.0,
+        -0.85,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -0.6050000190734863,
+          -0.8880000114440918,
+          2.890000104904175
+        ],
+        [
+          0.6050000190734863,
+          -0.812000036239624,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994930397719145,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994957406073809,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-03-03",
+      "centerBlenderM": [
+        3.2,
+        -0.85,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          2.5950000286102295,
+          -0.8880000114440918,
+          2.890000104904175
+        ],
+        [
+          3.805000066757202,
+          -0.812000036239624,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.9949299320578575,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994929000735283,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994956940412521,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-01",
+      "centerBlenderM": [
+        -3.2,
+        -4.1,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -3.805000066757202,
+          -4.138000011444092,
+          2.890000104904175
+        ],
+        [
+          -2.5950000286102295,
+          -4.061999797821045,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-02",
+      "centerBlenderM": [
+        0.0,
+        -4.1,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          -0.6050000190734863,
+          -4.138000011444092,
+          2.890000104904175
+        ],
+        [
+          0.6050000190734863,
+          -4.061999797821045,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-xfx-04-03",
+      "centerBlenderM": [
+        3.2,
+        -4.1,
+        2.889
+      ],
+      "diffuserBBoxM": [
+        [
+          2.5950000286102295,
+          -4.138000011444092,
+          2.890000104904175
+        ],
+        [
+          3.805000066757202,
+          -4.061999797821045,
+          2.9110000133514404
+        ]
+      ],
+      "sourceMeshes": 3,
+      "sourceTriangles": 1392,
+      "diffuserTriangles": 212,
+      "poseProbes": [
+        {
+          "dx": -0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970910251141,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": -0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": -0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0,
+          "upHitMm": 1.0001659393310547,
+          "downClearMm": 50
+        },
+        {
+          "dx": 0.35,
+          "dy": 0.025,
+          "upHitMm": 5.994970444589853,
+          "downClearMm": 50
+        }
+      ],
+      "proxyAreaSizeM": [
+        1.21,
+        0.076
+      ],
+      "proxyPowerW": 36,
+      "nativeState": "OFF"
+    }
+  ],
+  "priorRig": [
+    {
+      "name": "DIAGNOSTIC exterior key",
+      "loc": [
+        4.800000190734863,
+        -10.880000114440918,
+        6.300000190734863
+      ],
+      "rot": [
+        1.1515357494354248,
+        -1.1613559891543446e-08,
+        0.4154921770095825
+      ],
+      "energy": 2600.0,
+      "shape": "DISK",
+      "size": 8.0,
+      "sizeY": 0.25,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "DIAGNOSTIC overhead fill",
+      "loc": [
+        -3.359999895095825,
+        2.559999942779541,
+        9.0
+      ],
+      "rot": [
+        0.43882566690444946,
+        2.357214334836044e-08,
+        -2.2218730449676514
+      ],
+      "energy": 1800.0,
+      "shape": "DISK",
+      "size": 9.0,
+      "sizeY": 0.25,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "DIAGNOSTIC rear fill",
+      "loc": [
+        3.8399999141693115,
+        8.960000038146973,
+        6.0
+      ],
+      "rot": [
+        1.0968694686889648,
+        7.164330639852778e-08,
+        2.7367007732391357
+      ],
+      "energy": 1100.0,
+      "shape": "DISK",
+      "size": 7.0,
+      "sizeY": 0.25,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "resolution": [
+    320,
+    180
+  ],
+  "samples": 4,
+  "seed": 17,
+  "denoise": false,
+  "scope": "same native D OFF scene for A0/B/A1; B only illustrative 12 downward analytic area lights, no real fixture ON or photometric claim",
+  "arms": [],
+  "sourceScope": "independent fixed stills only, no final visual/renderer/video or operational certification",
+  "industrySourcePreflightSHA": "d7f1f11e04ee3b394f1f7ebb186481f07e68e2977b515aff80ffd0d833c9583f",
+  "readyShots": [
+    "sales",
+    "window",
+    "production"
+  ],
+  "selectedShots": [],
+  "frames": []
+}
