@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "terminal": "SOURCE_ONLY_SEED_V1_ALBEDO_FIXED_TRIAD_PREREG",
+  "sourceEvidenceGit": "0ab7d0d8ff0db18049fcfee8d5a64e836da94e2c",
+  "baselineActualManifestGit": "808e1ce9515e7574cd36ab6c696f1a7fd9329e1b",
+  "frameV2Excluded": true,
+  "sourceV1RawReceiptSha256": "ced495255b9bf940db3737479074bc516cdd24ddf238991cf15733a65deed567",
+  "sourceNearGlbSha256": "940028285960950a8e828e5e4ba37b63e3ad7fc7b7d53791643a3795c230dbf6",
+  "files": [
+    {
+      "path": "patch-cabinet-albedo.py",
+      "git": "6e36a82c626efe62267d224204b0a69e76f98dd2",
+      "sha256": "75d5544cd9c0a12508765a123b2d84cd73772fb4c399177910eeb823df7b768a",
+      "bytes": 4662,
+      "local": "/tmp/bl045-seed180s-patch-cabinet-albedo.py"
+    },
+    {
+      "path": "albedo-arm.py",
+      "git": "321f286e46cb45e9ef91d74d390bfcf0a0eacf39",
+      "sha256": "5ebaaf4a77bbfcfe9ef949457ee120d02794ee8caae152469b68d98f73189401",
+      "bytes": 7358,
+      "local": "/tmp/bl045-seed180s-albedo-arm.py"
+    },
+    {
+      "path": "albedo-audit.py",
+      "git": "40b6edf7b06004cb7f0ded9423d0f3878708599c",
+      "sha256": "2f9928597c79de5633a0ce10209c2dc85cd4a67d1b237006b4472d74ff9253c5",
+      "bytes": 5804,
+      "local": "/tmp/bl045-seed180s-albedo-audit.py"
+    },
+    {
+      "path": "run-albedo-triad.sh",
+      "git": "60a557cd63d9c512108e2f07f7f6a3341f25d877",
+      "sha256": "204cd172c4e957be148c18b71290a6fc979e5cced795a1cedba7aa4a7b5abb47",
+      "bytes": 1499,
+      "local": "/tmp/bl045-seed180s-run-albedo-triad.sh"
+    }
+  ],
+  "command": "bash /tmp/bl045-seed180s-run-albedo-triad.sh",
+  "outputDir": "/tmp/bl045-seed180s-albedo-triad-v1",
+  "order": "exact V1 A0 actual source-ray eligibility first. Render both views only if all mask points qualify. Then create B RGB-only GLB new path, revalidate source/byte compare, B source mask+two stills, independent A1 source mask+two stills, audit. Stop first HOLD; resource gate before every render arm. No retry or threshold movement. 6 stills at 640², 48spp CPU1, seed17, no denoise, historical identical camera/light/AgX/world/ground. No execution from child.",
+  "sourceMask": {
+    "method": "From fixed physical source point projection, orthographic ray from each pixel center, evaluated actual imported source and studio ground. Same-node exact source role and plane <=0.1mm with appropriate outward normal dot>0.999. Every pixel required, no overlap/out-of-frame; otherwise source-mask HOLD before any render of arm. Source masking must remain byte-equivalent across A0/B/A1.",
+    "eachView": {
+      "target": "Six cabinet face sites at x±414mm,z205/335/465, exact door planes y−390/−388; 9×9 each.",
+      "box": "Six box-floor sites at source local x−488/0/488, slope depth u−182/+182, floor h8mm; 5×5 each; actual plane verified.",
+      "ground": "Two fixed studio floor sites x/y(-1.02,-.65) and (1,-.65) metres z−.001m; 9×9 each.",
+      "totalRays": 798
+    },
+    "fixedAcrossViews": true,
+    "notImageSelected": true
+  },
+  "numericPrereg": {
+    "baseline": "A0/A1 whole decoded RGB exact per view, pixel count/max retained; if failed HOLD.",
+    "target": "Each 6 patch median display-luma delta B−A in [−45,−5]DN. Aggregate median delta in [−45,−8]DN. B median warm ordering R−G≥3 and G−B≥3, R−B delta [−15,+20]DN. No new pixel any RGB≤2 or≥253. Local luminance MAD delta≤3DN.",
+    "boxControl": "Every 5×5 patch absolute median RGB channel delta≤5DN. MAD delta≤3DN. No new hard clip.",
+    "groundControl": "Every 9×9 far side/front patch absolute median RGB channel delta≤3DN. MAD delta≤3DN. No new hard clip.",
+    "contrast": "Median box display-luma minus median cabinet display-luma B>0 and B≥A−3DN.",
+    "metricScope": "Display RGB signal only, Rec709 weighted encoded RGB; no radiometric albedo/lux/physical color. MAD measures within-role rendered display variation/noise only, not wood grain. No added texture/grain. Fixed diagnostic bounds are creative gates declared before actual, not maker measurements. If GI causes larger non-target changes it remains HOLD; no full-frame B equality claim. Overall 51 gates/view, 102 total after source preflight."
+  },
+  "review": "If numeric and source gates pass, only local color-class technical candidate; visually inspect both actual views for warmer darker cabinet without muddy/orange appearance, box visibility and edge readability. Whole product appearance, texture/wood species/finish, physical door/caster/mount, placement and registration remain HOLD. Prior framed-door geometry V2 result separate; no combined candidate.",
+  "staticSourceSyntax": "Python source AST PASS, bash -n PASS; no Blender, GLB patch, render or actual mask execution."
+}

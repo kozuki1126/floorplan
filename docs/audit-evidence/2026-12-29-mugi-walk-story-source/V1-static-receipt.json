@@ -1,0 +1,1110 @@
+{
+  "terminal": "HOLD_STATIC_MUGI_BREAD_STORY_COMPOSITION",
+  "rawSHA": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+  "breadActualReceiptSHA": "aac04d8129ca0afd26aad8bfae8ad1462aca9e553ad770ed33cad987645934cc",
+  "poses": [
+    {
+      "eyePlanM": [
+        1.2,
+        12.1,
+        1.62
+      ],
+      "aimPlanM": [
+        5.2,
+        9.1,
+        1.15
+      ],
+      "lensMm": 24.0,
+      "targets": [
+        "bread-b",
+        "bread-c",
+        "cash"
+      ],
+      "role": "customer diagonal sales/checkout",
+      "blenderEyeM": [
+        -3.5999999999999996,
+        -5.699999999999999,
+        1.62
+      ],
+      "blenderTargetM": [
+        0.40000000000000036,
+        -2.6999999999999993,
+        1.15
+      ],
+      "hFovDeg": 73.73979529168804,
+      "vFovDeg": 45.74733038125343,
+      "rawTargetProjectionBounds": {
+        "bread-b": {
+          "box": [
+            [
+              0.054712501039770656,
+              0.160140217980121
+            ],
+            [
+              0.27052062694265977,
+              0.5851833982011475
+            ]
+          ],
+          "minDepthM": 4.13306027229582
+        },
+        "bread-c": {
+          "box": [
+            [
+              0.34574334058407347,
+              0.30357540881973877
+            ],
+            [
+              0.47230089841969647,
+              0.5922033490299766
+            ]
+          ],
+          "minDepthM": 6.12428240060649
+        },
+        "cash": {
+          "box": [
+            [
+              0.7821364928748886,
+              0.2467871069784865
+            ],
+            [
+              0.8896791374468103,
+              0.516177925539215
+            ]
+          ],
+          "minDepthM": 5.186018531515203
+        }
+      }
+    },
+    {
+      "role": "entry survey (inside closed entrance; no traversal)",
+      "eyePlanM": [
+        4.85,
+        11.85,
+        1.62
+      ],
+      "aimPlanM": [
+        4.9,
+        7.5,
+        1.32
+      ],
+      "lensMm": 24.0
+    },
+    {
+      "role": "sales diagonal toward both display racks and checkout",
+      "eyePlanM": [
+        2.3,
+        10.6,
+        1.62
+      ],
+      "aimPlanM": [
+        5.25,
+        8.46,
+        1.31
+      ],
+      "lensMm": 20.0
+    },
+    {
+      "role": "checkout and entry return view",
+      "eyePlanM": [
+        4.6,
+        9.3,
+        1.62
+      ],
+      "aimPlanM": [
+        7.0,
+        11.65,
+        1.32
+      ],
+      "lensMm": 24.0
+    }
+  ],
+  "metrics": [
+    {
+      "ownerRayCounts": {
+        "bread-b": 21,
+        "bread-c": 13,
+        "cash": 13,
+        "entry": 0,
+        "production-view": 19
+      },
+      "floorRayCount": 188,
+      "sourceRays": 576,
+      "propCentroidsSourceClear": [
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_1_2_1_2",
+        "CG_ONLY_BREAD_REFERENCE_1_2_1_3",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_2_1_2",
+        "CG_ONLY_BREAD_REFERENCE_2_2_1_4",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_4"
+      ],
+      "boxes": {
+        "bread-b": {
+          "eligible": true,
+          "box": [
+            [
+              0.0547125010397706,
+              0.16014021798012096
+            ],
+            [
+              0.27052062694265977,
+              0.5851833982011475
+            ]
+          ],
+          "area": 0.0917277721513037,
+          "full2p5": true
+        },
+        "bread-c": {
+          "eligible": true,
+          "box": [
+            [
+              0.3457433405840734,
+              0.30357540881973877
+            ],
+            [
+              0.4723008984196964,
+              0.5922033490299766
+            ]
+          ],
+          "area": 0.03652804723613391,
+          "full2p5": true
+        },
+        "cash": {
+          "eligible": true,
+          "box": [
+            [
+              0.7821364928748886,
+              0.24678710697848644
+            ],
+            [
+              0.8896791374468102,
+              0.516177925539215
+            ]
+          ],
+          "area": 0.028971001051415438,
+          "full2p5": true
+        },
+        "entry": {
+          "eligible": true,
+          "box": [
+            [
+              1.1315111999927903,
+              -0.5032515218735509
+            ],
+            [
+              1.440067150889913,
+              1.145772448351153
+            ]
+          ],
+          "area": 0.0,
+          "full2p5": false
+        },
+        "production-view": {
+          "eligible": true,
+          "box": [
+            [
+              -0.4369856868136749,
+              0.41333829780998277
+            ],
+            [
+              0.11811756505634535,
+              0.8344721324723057
+            ]
+          ],
+          "area": 0.04974330311315511,
+          "full2p5": false
+        }
+      }
+    },
+    {
+      "ownerRayCounts": {
+        "bread-b": 33,
+        "bread-c": 30,
+        "cash": 0,
+        "entry": 0,
+        "production-view": 42
+      },
+      "floorRayCount": 138,
+      "sourceRays": 576,
+      "propCentroidsSourceClear": [
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_1_2_1_2",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_1",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_2_1_1",
+        "CG_ONLY_BREAD_REFERENCE_2_2_1_4",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_4"
+      ],
+      "boxes": {
+        "bread-b": {
+          "eligible": true,
+          "box": [
+            [
+              0.20051841938075038,
+              0.13724905483919742
+            ],
+            [
+              0.40480593015945565,
+              0.55227082766165
+            ]
+          ],
+          "area": 0.08478376488886416,
+          "full2p5": true
+        },
+        "bread-c": {
+          "eligible": true,
+          "box": [
+            [
+              0.5799142373051993,
+              0.14017235838023157
+            ],
+            [
+              0.7812493965017991,
+              0.5524443217412605
+            ]
+          ],
+          "area": 0.08300484137558753,
+          "full2p5": true
+        },
+        "cash": {
+          "eligible": true,
+          "box": [
+            [
+              1.6354341188516959,
+              -2.2264576711041593
+            ],
+            [
+              4.128854432633732,
+              0.07618286658725787
+            ]
+          ],
+          "area": 0.0,
+          "full2p5": false
+        },
+        "entry": {
+          "eligible": false,
+          "depthMin": -1.0645414700130302
+        },
+        "production-view": {
+          "eligible": true,
+          "box": [
+            [
+              0.10222371221828613,
+              0.4593969556226175
+            ],
+            [
+              0.41663604591079223,
+              0.7170241786684259
+            ]
+          ],
+          "area": 0.08100117642055242,
+          "full2p5": true
+        }
+      }
+    },
+    {
+      "ownerRayCounts": {
+        "bread-b": 48,
+        "bread-c": 10,
+        "cash": 16,
+        "entry": 0,
+        "production-view": 17
+      },
+      "floorRayCount": 141,
+      "sourceRays": 576,
+      "propCentroidsSourceClear": [
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_1_2_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_1_4",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_1_2_4",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_1",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_2",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_3",
+        "CG_ONLY_BREAD_REFERENCE_2_2_2_4"
+      ],
+      "boxes": {
+        "bread-b": {
+          "eligible": true,
+          "box": [
+            [
+              -0.01865944575356071,
+              -0.06951107270913137
+            ],
+            [
+              0.2870733042434598,
+              0.5514123002741171
+            ]
+          ],
+          "area": 0.15829575104017762,
+          "full2p5": false
+        },
+        "bread-c": {
+          "eligible": true,
+          "box": [
+            [
+              0.3775916155985264,
+              0.22505330292310438
+            ],
+            [
+              0.516235877171399,
+              0.5630144913573555
+            ]
+          ],
+          "area": 0.04685637941075719,
+          "full2p5": true
+        },
+        "cash": {
+          "eligible": true,
+          "box": [
+            [
+              0.907154108810829,
+              0.1327955778302825
+            ],
+            [
+              1.0379568874303704,
+              0.4762791217210509
+            ]
+          ],
+          "area": 0.031891035741353116,
+          "full2p5": false
+        },
+        "entry": {
+          "eligible": false,
+          "depthMin": -0.2090330905917025
+        },
+        "production-view": {
+          "eligible": true,
+          "box": [
+            [
+              -0.8447298758807924,
+              0.2782252628328096
+            ],
+            [
+              0.11181539792228357,
+              0.9364336237898552
+            ]
+          ],
+          "area": 0.0735978297961861,
+          "full2p5": false
+        }
+      }
+    },
+    {
+      "ownerRayCounts": {
+        "bread-b": 0,
+        "bread-c": 0,
+        "cash": 50,
+        "entry": 100,
+        "production-view": 0
+      },
+      "floorRayCount": 52,
+      "sourceRays": 576,
+      "propCentroidsSourceClear": [],
+      "boxes": {
+        "bread-b": {
+          "eligible": false,
+          "depthMin": -2.7307661088026154
+        },
+        "bread-c": {
+          "eligible": false,
+          "depthMin": -0.9515722222604569
+        },
+        "cash": {
+          "eligible": true,
+          "box": [
+            [
+              0.21389651958618033,
+              -0.06736697606110198
+            ],
+            [
+              0.4420861919825769,
+              0.4526059428613543
+            ]
+          ],
+          "area": 0.10328000182619464,
+          "full2p5": false
+        },
+        "entry": {
+          "eligible": true,
+          "box": [
+            [
+              0.7882912255534351,
+              -0.3887876526042301
+            ],
+            [
+              1.6746757933847096,
+              1.072637802668031
+            ]
+          ],
+          "area": 0.21170877444656488,
+          "full2p5": false
+        },
+        "production-view": {
+          "eligible": false,
+          "depthMin": -5.364678783118039
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "distanceM": 2.839894364232585,
+      "sampleCount": 30,
+      "samples": [
+        {
+          "eye": [
+            4.85,
+            11.85,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.267708068068463,
+          "nominalWallM": 0.870000000000001,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.7620689655172415,
+            11.806896551724138,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.3434104231902606,
+          "nominalWallM": 0.9131034482758622,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.674137931034482,
+            11.763793103448275,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.4207074356905816,
+          "nominalWallM": 0.9562068965517252,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.586206896551724,
+            11.720689655172414,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.4994511627666456,
+          "nominalWallM": 0.9993103448275864,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.498275862068965,
+            11.677586206896551,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.5795091178478824,
+          "nominalWallM": 1.0424137931034494,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.410344827586207,
+            11.63448275862069,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.6607626747273305,
+          "nominalWallM": 1.0855172413793106,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.322413793103448,
+            11.591379310344827,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.7431055906656012,
+          "nominalWallM": 1.1286206896551736,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.23448275862069,
+            11.548275862068966,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.8264426581865347,
+          "nominalWallM": 1.1717241379310348,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.146551724137931,
+            11.505172413793103,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.910688486707091,
+          "nominalWallM": 1.2148275862068978,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.058620689655172,
+            11.462068965517242,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.8568965354039046,
+          "nominalWallM": 1.257931034482759,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.9706896551724133,
+            11.418965517241379,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.7600152562672777,
+          "nominalWallM": 1.301034482758622,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.882758620689655,
+            11.375862068965517,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.663210499342924,
+          "nominalWallM": 1.3441379310344832,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.794827586206896,
+            11.332758620689654,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.5664909236055355,
+          "nominalWallM": 1.3872413793103462,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.706896551724138,
+            11.289655172413793,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.4698665361200725,
+          "nominalWallM": 1.4303448275862074,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.618965517241379,
+            11.24655172413793,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.37334896290008,
+          "nominalWallM": 1.4734482758620704,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.5310344827586206,
+            11.203448275862069,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.276951787216622,
+          "nominalWallM": 1.5165517241379316,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.4431034482758616,
+            11.160344827586206,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.180690975602917,
+          "nominalWallM": 1.5596551724137946,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.3551724137931034,
+            11.117241379310345,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.0845854189742377,
+          "nominalWallM": 1.6027586206896558,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.2672413793103443,
+            11.074137931034482,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.9886576264105749,
+          "nominalWallM": 1.6458620689655188,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.179310344827586,
+            11.03103448275862,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.8929346236251394,
+          "nominalWallM": 1.68896551724138,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.091379310344827,
+            10.987931034482758,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.7974491291031591,
+          "nominalWallM": 1.732068965517243,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.003448275862069,
+            10.944827586206896,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.7022411116717646,
+          "nominalWallM": 1.7751724137931042,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.9155172413793102,
+            10.901724137931033,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.6073598791105537,
+          "nominalWallM": 1.8182758620689672,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.8275862068965516,
+            10.858620689655172,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.5128669167643345,
+          "nominalWallM": 1.8613793103448284,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.739655172413793,
+            10.81551724137931,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.4188398016910528,
+          "nominalWallM": 1.9044827586206914,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.6517241379310343,
+            10.772413793103448,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.3253776843007232,
+          "nominalWallM": 1.9475862068965526,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.5637931034482757,
+            10.729310344827585,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.2326090935000202,
+          "nominalWallM": 1.9906896551724156,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.475862068965517,
+            10.686206896551724,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.1407032466301195,
+          "nominalWallM": 2.033793103448277,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.3879310344827585,
+            10.643103448275863,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.049886738902347,
+          "nominalWallM": 2.076896551724138,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.3,
+            10.6,
+            1.62
+          ],
+          "fixtureAabbMarginM": 0.9604686253753774,
+          "nominalWallM": 2.120000000000001,
+          "near5Clear": true
+        }
+      ],
+      "allClear": true
+    },
+    {
+      "distanceM": 2.641968962724581,
+      "sampleCount": 28,
+      "samples": [
+        {
+          "eye": [
+            2.3,
+            10.6,
+            1.62
+          ],
+          "fixtureAabbMarginM": 0.9604686253753774,
+          "nominalWallM": 2.120000000000001,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.385185185185185,
+            10.551851851851852,
+            1.62
+          ],
+          "fixtureAabbMarginM": 0.9808540847851333,
+          "nominalWallM": 2.1681481481481484,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.4703703703703703,
+            10.503703703703703,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.0103459857094275,
+          "nominalWallM": 2.2162962962962975,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.5555555555555554,
+            10.455555555555556,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.0481759422582118,
+          "nominalWallM": 2.264444444444445,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.6407407407407404,
+            10.407407407407407,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.09347890739094,
+          "nominalWallM": 2.312592592592594,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.725925925925926,
+            10.35925925925926,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.1453684803499444,
+          "nominalWallM": 2.3607407407407415,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.811111111111111,
+            10.311111111111112,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.202992647749627,
+          "nominalWallM": 2.408888888888889,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.896296296296296,
+            10.262962962962963,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.2655683249791116,
+          "nominalWallM": 2.457037037037038,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            2.981481481481481,
+            10.214814814814815,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.332398056037111,
+          "nominalWallM": 2.5051851851851854,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.0666666666666664,
+            10.166666666666666,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.402874012220189,
+          "nominalWallM": 2.5533333333333346,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.1518518518518515,
+            10.118518518518519,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.4764741543570379,
+          "nominalWallM": 2.601481481481482,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.2370370370370365,
+            10.070370370370371,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.5527542892216237,
+          "nominalWallM": 2.6496296296296293,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.322222222222222,
+            10.022222222222222,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.6313385169235204,
+          "nominalWallM": 2.6977777777777785,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.407407407407407,
+            9.974074074074075,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.7119095626786396,
+          "nominalWallM": 2.745925925925926,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.492592592592592,
+            9.925925925925926,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.7941997839352148,
+          "nominalWallM": 2.794074074074075,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.5777777777777775,
+            9.877777777777778,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.8779831997241176,
+          "nominalWallM": 2.8422222222222224,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.6629629629629625,
+            9.829629629629629,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.9629629391211045,
+          "nominalWallM": 2.8903703703703716,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.748148148148148,
+            9.781481481481482,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.04814812430629,
+          "nominalWallM": 2.938518518518519,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.833333333333333,
+            9.733333333333334,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.133333309491475,
+          "nominalWallM": 2.9866666666666664,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            3.9185185185185185,
+            9.685185185185185,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.0851851732642563,
+          "nominalWallM": 3.0348148148148155,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.003703703703703,
+            9.637037037037038,
+            1.62
+          ],
+          "fixtureAabbMarginM": 2.037037025116109,
+          "nominalWallM": 3.082962962962963,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.088888888888889,
+            9.588888888888889,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.9888888769679598,
+          "nominalWallM": 3.131111111111112,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.174074074074074,
+            9.540740740740741,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.9407407288198124,
+          "nominalWallM": 3.1792592592592595,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.259259259259259,
+            9.492592592592594,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.8935200905709155,
+          "nominalWallM": 3.227407407407407,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.344444444444444,
+            9.444444444444445,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.85009174240366,
+          "nominalWallM": 3.275555555555556,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.429629629629629,
+            9.396296296296297,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.8109141606147436,
+          "nominalWallM": 3.3237037037037034,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.514814814814814,
+            9.348148148148148,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.776268633627821,
+          "nominalWallM": 3.3718518518518525,
+          "near5Clear": true
+        },
+        {
+          "eye": [
+            4.6,
+            9.3,
+            1.62
+          ],
+          "fixtureAabbMarginM": 1.7464249025925387,
+          "nominalWallM": 3.42,
+          "near5Clear": true
+        }
+      ],
+      "allClear": true
+    }
+  ],
+  "gates": {
+    "entrySurveyBAndC": true,
+    "heroThreeOwners": true,
+    "heroAllThreeFull": false,
+    "heroFloorReduced15Percent": true,
+    "heroCentroidsNoLoss": false,
+    "returnCheckoutAndEntry": true,
+    "pathsNearAndAabbClear": true
+  },
+  "scope": "source GLB straight-ray and projected AABB only, prop centroid not actual silhouette; no physical access, native change, camera traversal through doors, or video claim. Future actual combined BVH required."
+}
