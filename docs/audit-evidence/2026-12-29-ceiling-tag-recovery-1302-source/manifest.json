@@ -1,0 +1,89 @@
+{
+  "terminal": "SOURCE_ONLY_CEILING_OPENING_TAG_RECOVERY_V1",
+  "base": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "candidate": [
+    1302,
+    "45e16d56b052aaf9b4bbd5137ea749cd3a3b06252a616117064441c1a605ad1c"
+  ],
+  "paths": [
+    {
+      "path": "src/lib/planSvg.ts",
+      "pre": [
+        285983,
+        "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04"
+      ],
+      "post": [
+        288245,
+        "34aaea3477e5d6f2ddc574652f35ed2af5793b081ac0e0f927511fccfe476c3e"
+      ],
+      "git": "bcc484ae5fe1e2aa1cc3e8c3fd29dc7c158ed6c7"
+    },
+    {
+      "path": "src/lib/planSvgCeilingOpeningTagRecovery.test.ts",
+      "pre": null,
+      "post": [
+        3971,
+        "975b32e50c40b4a4ece9d25c28a7b074e510b8fb2c626725cb8a00cf364d5fd6"
+      ],
+      "git": "8db0ae8a29950fc452df355b954b77f13672861d"
+    }
+  ],
+  "legacyStrictCandidateUnchanged": true,
+  "ceilingHatchAndPhysicalGeometryUnchanged": true,
+  "actual": false,
+  "remote": [
+    {
+      "n": "generator",
+      "git": "d55206ff4986e582c56eadf312aba3dc1962f04c",
+      "exact": true
+    },
+    {
+      "n": "test",
+      "git": "8db0ae8a29950fc452df355b954b77f13672861d",
+      "exact": true
+    }
+  ],
+  "actualPrereg": [
+    {
+      "n": "actualWorker",
+      "git": "3f26ec633f765386d4af77125c6fee1fbe331225",
+      "exact": true
+    },
+    {
+      "n": "independentComparator",
+      "git": "67fb8910e1ebfa8df28d775b32aa200ff4134383",
+      "exact": true
+    }
+  ],
+  "sourceAudit": {
+    "fos6PriorSvg": "/tmp/localmart-fos6-cad-v1/B/plan.svg",
+    "wallpairPriorSvg": "/tmp/localmart-fos-wallpair-cad-v2/B/plan.svg",
+    "nativeFos6": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+    "nativeWallpair": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df",
+    "oldAllMarks": [
+      "D01",
+      "D02",
+      "W01",
+      "W02",
+      "D03"
+    ],
+    "oldTagTransform": "translate(100 88.5) rotate(0)",
+    "oldTagRect": [
+      76,
+      76,
+      48,
+      25
+    ],
+    "cause": "planSvg openingTagBlockers uses whole ceiling projected polygon bounds as solid collision blocker; fixed top-left fallback ignores previous MARK rects and physical blockers. All five tags overlap, three southern leader lines span store. Same A0/B/A1 and wallpair B; not FOS fixture geometry nor Inkscape renderer.",
+    "scope": "Repair only strict no-candidate while ceilings/openings/annotations visible. Preserve legacy strict candidate and no-ceiling behavior, all existing hard blockers, actual ceiling annotation rect, previous MARK rects. Deterministic shortest actual leader then center, explicit output HOLD if no recovered candidate. Physical ceiling hatch, native, DXF, schedules unchanged. Zone annotation layout may reflow due new tag blockers, independent actual comparator checks IDs/schedules plus all nonannotation XML. Prior actual CAD HOLD remains, not reclassified."
+  },
+  "tests": [
+    "src/lib/planSvgCeilingOpeningTagRecovery.test.ts",
+    "src/lib/planSvg.test.ts",
+    "src/lib/planSvgDenseScheduleLegibility.test.ts",
+    "src/lib/planSvgFacadeRailCollisionOnly.test.ts"
+  ]
+}

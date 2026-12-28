@@ -1,0 +1,55 @@
+import { describe,expect,it } from 'vitest';
+import ceilingRaw from '../../assets/samples/fictional-projects/localmart-ceil1.floorplan.json?raw';
+import ordinaryRaw from '../../assets/samples/fictional-projects/localmart-original.floorplan.json?raw';
+import { parseDocument } from './storage';
+import { buildPlanSvg } from './planSvg';
+type Box={x:number;y:number;w:number;h:number};
+function overlap(a:Box,b:Box){
+ return Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+}
+function tags(svg:string){
+ return [...svg.matchAll(/data-role="opening-tag" data-opening-tag="([^"]+)"[^>]*data-tag-screen-x="([^"]+)" data-tag-screen-y="([^"]+)" data-tag-screen-width="([^"]+)" data-tag-screen-height="([^"]+)"[^>]*>/g)].map(m=>({mark:m[1],x:+m[2],y:+m[3],w:+m[4],h:+m[5],recovered:m[0].includes('data-tag-recovery="ceiling-projection-reference"')}));
+}
+function ceilingTags(svg:string){
+ return [...svg.matchAll(/data-role="ceiling-callout"[^>]*data-callout-screen-x="([^"]+)" data-callout-screen-y="([^"]+)" data-callout-screen-width="([^"]+)" data-callout-screen-height="([^"]+)"/g)].map(m=>({x:+m[1],y:+m[2],w:+m[3],h:+m[4]}));
+}
+describe('opening MARK recovery from authored ceiling projection',()=>{
+ it('actual LOCAL MART CEIL1 native keeps all five marks distinct, no ceiling label collision, and preserves physical source/schedule',()=>{
+  const doc=parseDocument(ceilingRaw)!;const original=JSON.stringify(doc);const svg=buildPlanSvg(doc);
+  const boxes=tags(svg),ceiling=ceilingTags(svg);
+  expect(boxes.map(x=>x.mark)).toEqual(['D01','D02','W01','W02','D03']);
+  expect(boxes.some(x=>x.recovered)).toBe(true);
+  expect(ceiling).toHaveLength(1);
+  for(let i=0;i<boxes.length;i++){
+   // Renderer metadata has two decimal SVG-unit coordinates; allow only its serialization envelope.
+   for(const other of boxes.slice(i+1))expect(overlap(boxes[i]!,other)).toBeLessThanOrEqual(.25);
+   for(const note of ceiling)expect(overlap(boxes[i]!,note)).toBeLessThanOrEqual(.25);
+  }
+  const leaders=[...svg.matchAll(/data-role="opening-tag-leader" data-opening-tag-leader="([^"]+)" d="M ([^ ]+) ([^ ]+) L ([^ ]+) ([^"]+)"/g)];
+  expect(leaders.map(x=>x[1])).toEqual(boxes.map(x=>x.mark));
+  for(const m of leaders)expect(Math.hypot(+m[2]-+m[4],+m[3]-+m[5])).toBeLessThan(240);
+  expect(svg.match(/data-opening-schedule-row="/g)).toHaveLength(5);
+  expect(svg).toContain('data-ceiling-schedule-row="C01"');
+  expect(svg).toContain('data-role="ceiling-reference-overlay"');
+  expect(svg).toContain('plan-ceiling-hatch');
+  expect(JSON.stringify(doc)).toBe(original);
+ });
+ it('ordinary real LOCAL MART without an authored ceiling uses no recovery branch and retains existing MARK coverage',()=>{
+  const doc=parseDocument(ordinaryRaw)!;const original=JSON.stringify(doc);const svg=buildPlanSvg(doc);
+  expect(doc.ceilings).toHaveLength(0);expect(tags(svg)).toHaveLength(5);
+  expect(svg).not.toContain('data-tag-recovery="ceiling-projection-reference"');
+  expect(JSON.stringify(doc)).toBe(original);
+ });
+ it('actual CEIL1 with layer visibility respected and ceiling OFF keeps ordinary opening path, no hidden recovery',()=>{
+  const doc=parseDocument(ceilingRaw)!;expect(doc.viewSettings.layers.ceilings).toBe(false);
+  const svg=buildPlanSvg(doc,{respectLayerVisibility:true});
+  expect(tags(svg)).toHaveLength(5);expect(svg).not.toContain('data-tag-recovery="ceiling-projection-reference"');
+  expect(svg).not.toContain('data-role="ceiling-reference-overlay"');
+ });
+ it('holds output instead of stacking MARKs when all recovered candidate positions are genuinely blocked',()=>{
+  const doc=parseDocument(ceilingRaw)!;
+  const blocker={...doc.fixtures[0]!,id:'test-cover-all-annotation-candidates',x:-100,y:-100,width:200,depth:200,rotation:0};
+  const impossible={...doc,fixtures:[...doc.fixtures,blocker]};
+  expect(()=>buildPlanSvg(impossible)).toThrow(/製図注記の収容不可：建具MARK D01/);
+ });
+});
