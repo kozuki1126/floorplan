@@ -1,0 +1,44 @@
+{
+  "scope": "actual separate staff-side still PASS exact geometry, original QT300 CG-only unplaced, no physical/whole quality/video certification",
+  "archiveBytes": 546171,
+  "archiveSHA256": "9ee52df1af84d809434160534fa660d55e6b279b9f325101b6bcd99d62752b01",
+  "files": {
+    "staff-B.png": {
+      "original": "/tmp/mugi-qt300-staff-render-2042/staff-B.png",
+      "bytes": 526050,
+      "sha256": "06e617e02db08791c53778efa22488ab56fc0f016e5b122c2d47ec5ebac7aced"
+    },
+    "staff-masks.npz": {
+      "original": "/tmp/mugi-qt300-staff-render-2042/staff-masks.npz",
+      "bytes": 3998,
+      "sha256": "c952dd8549da9d401bf83ee95242bc8bf600aefef126e768f0fb3deb23cb51d5"
+    },
+    "receipt.json": {
+      "original": "/tmp/mugi-qt300-staff-render-2042/receipt.json",
+      "bytes": 13344,
+      "sha256": "fa943e6148e31495152587782a5b51260dc99d8e4a99362aaed5c2b5b99a06f3"
+    },
+    "mugi-qt300-staff-render-2042.log": {
+      "original": "/tmp/mugi-qt300-staff-render-2042.log",
+      "bytes": 269594,
+      "sha256": "e27e48e014c243409d0db4c6295692871e298e8ba87fa4d0700efcbf275ac25d"
+    }
+  },
+  "parts": [
+    {
+      "path": "part000.bin",
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "8822888d6689a24a0decd774a4cc2aed89e87e3e60392f59d4f77e00ce9fb3aa",
+      "git": "f5c2a961f495c32c156b85b2813046aa7ceee2c9"
+    },
+    {
+      "path": "part001.bin",
+      "offset": 480000,
+      "bytes": 66171,
+      "sha256": "6783beffe5a14197ead34d0bc4e3ecf8d5a47a029cd89ec678df163a5f6d88a2",
+      "git": "a285ab714435e053b5824290da09830f01a3d243"
+    }
+  ],
+  "exactReconstructed": true
+}

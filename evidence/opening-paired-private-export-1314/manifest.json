@@ -1,0 +1,148 @@
+{
+  "terminal": "SOURCE_ONLY_PRIVATE_OPENING_PAIR_UI_EXPORT_CANDIDATE",
+  "base": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "candidate": [
+    1314,
+    "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+  ],
+  "paths": [
+    {
+      "path": "src/lib/openingPairPrivateZipV2.ts",
+      "pre": null,
+      "post": [
+        5368,
+        "42a292c47813935fe09dbe9200f2f257dc191649ea3b70ceab4a623277a1d9f6"
+      ],
+      "git": "6470c1e19bcfec3e15f43011ca1f9ee681d32b3a"
+    },
+    {
+      "path": "src/components/OpeningPairPrivateDownload.tsx",
+      "pre": null,
+      "post": [
+        3620,
+        "9cd2a36bf99bf116eb8f0e1218c418f33d16f7f3b1a29ae7f69d4563838927a0"
+      ],
+      "git": "819518b231f4e65e5df30bdadf3f3f9a8f59689f"
+    },
+    {
+      "path": "src/lib/openingPairPrivateBuildTransformV1.ts",
+      "pre": null,
+      "post": [
+        3210,
+        "e143563372d1b929c23ed3416aa07ebaa2b5e7a262dcb8252283d64175aa6aad"
+      ],
+      "git": "15006d57d3bb0fac40da7ff031f2cedd4ce6bcfd"
+    },
+    {
+      "path": "src/lib/openingPairPrivateZipV2.test.tsx",
+      "pre": null,
+      "post": [
+        4947,
+        "be0171d8b54244d0adac13e2d3d50811d428e2b865441e8fa21e8ecec4c00726"
+      ],
+      "git": "e52fb78beab165e3204544cf3134e493cd9e00a5"
+    },
+    {
+      "path": "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "pre": null,
+      "post": [
+        2169,
+        "5d7319a5379591c0aac80a143dcc1bb58c767dc4e05f7f1ad79f935915a48628"
+      ],
+      "git": "8c1dcf73b3e94b492d8ddb2b43f276c419b516a1"
+    },
+    {
+      "path": "vite.config.ts",
+      "pre": [
+        1271,
+        "0b8fc4ca9b052d16e043e15c717bfd8df955b142a812923ab1ffb59ad897d880"
+      ],
+      "post": [
+        1998,
+        "31d7906a13c69e2d25786fd27664b3b2bd9b7e16a1c0d8aca8e76795d87331f8"
+      ],
+      "git": "6763e4a95ef9c2ad4ddfdba164df02ac7608f518"
+    }
+  ],
+  "prerequisite1309": "d1402c21cdfdf21ec3977d16a9af68a1e211b0a0",
+  "provenV2Actual": "b177661a39c024f5f47cdee29aa4bd93b290bf88",
+  "sourceScope": {
+    "developerOnlyFlag": "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE",
+    "enabledOnlyLiteral1": true,
+    "combinedW5FloorCatalogRejected": true,
+    "noOrdinaryExportPanelSourceEdit": true,
+    "ordinaryExportPanelExactSHA256": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+    "ViteConfigChangedOutsideSourceInventory": true,
+    "defaultFlagOffGraphNoInjection": true,
+    "privateOnTransformSixExactAnchors": true,
+    "readOnlyStaticInverseRestoresAllOriginalBytes": true,
+    "oneEntryInExistingExportPanel": true,
+    "privateSharedRunLock": true,
+    "noPublicActivation": true
+  },
+  "ux": {
+    "label": "建具位置図付きZIP（参考）",
+    "warning": "SVG 2枚・建具5件を照合／施工・申請不可",
+    "minimumTouchHeightPx": 44,
+    "oneExplicitNativeConfirmation": true,
+    "cheapSourceScopeOnlyNotFinalAdmission": true,
+    "finalPairV2StrictProofBeforeSave": true,
+    "sourceLeaseEpochAndCanonicalBeforeAfterAsync": true,
+    "noPartialDownload": true,
+    "ordinaryExportsUnchanged": true,
+    "wholeDrawingSetComplete": false,
+    "physicalAdmission": false,
+    "jisCertification": false
+  },
+  "zip": {
+    "archive": "separate opening-pair-reference.zip, not ordinary ZIP",
+    "members": [
+      "FP-01.svg",
+      "FP-01-O01.svg",
+      "manifest.json"
+    ],
+    "generateDeterministicFixedDate": true,
+    "reopenCRCAndAllRawMemberBytesExact": true,
+    "memberBudgetSVGBytes": 524288,
+    "manifestBudgetBytes": 262144,
+    "zipBudgetBytes": 1048576,
+    "saveOnceAfterLease": true
+  },
+  "tests": {
+    "newAuthored": 6,
+    "newSuites": 2,
+    "target": [
+      "src/lib/openingPairPrivateZipV2.test.tsx",
+      "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "src/lib/openingLocationReferenceSheetV1.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV2.test.ts"
+    ],
+    "expected": [
+      5,
+      16
+    ],
+    "fullAfter1309Expected": [
+      499,
+      5027
+    ],
+    "appAndNodeTSC": true,
+    "sourceOnlyNotExecuted": true
+  },
+  "acceptance": [
+    "Only after 1309 source requalification/adoption, materialize fresh exact 1314 stage and config path, no root mutation.",
+    "Target5/16, app/node TSC, docs/full, all default-off eight runtime artifacts byte exact to actual adopted1309; old floor/W5/catalog private graphs separately unaffected default false, combined explicit flags fail closed.",
+    "Private flag ON build must have exactly one component injected, marker present and 7 non-index runtime assets byte exact; ordinary labels/exports retained. Validate exact generated Vite source transform, source SHA drift fail closed; source graph/ordinary exporter not mutated.",
+    "Private offline source ZIP actual two native cases FOS6/Wallpair: determinism and exact3 member SHA/bytes to prior1309 V2 SVG+manifest, no partial on 16 negatives, source unchanged. Actual browser 1440/390/320 supported only: one button44px/ARIA, keyboard/touch, cancel zero download, source changed while pending zero download, single complete ZIP and exact all prior ordinary exports before/after. Browser socket HOLD remains no public activation.",
+    "All raw4/ordinary source requalification still separate; no public deployment, no installation/JIS/whole drawing claim."
+  ],
+  "status": {
+    "conditional": true,
+    "notAdopted": true,
+    "notExecuted": true,
+    "noHeavyChild": true
+  }
+}
