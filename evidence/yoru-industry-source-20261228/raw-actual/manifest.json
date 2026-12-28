@@ -1,0 +1,108 @@
+{
+  "scope": "YORU actual corrected raw private discovery and independent raw + interior witness source PASS only; initial pin HOLD separately preserved, no renderer/operation/quality claim",
+  "archive": {
+    "bytes": 1360595,
+    "sha256": "f62fd2fc9971efb10180e1c0b606c9b092a553c9c8967b76d72c79e99a866de2"
+  },
+  "files": [
+    {
+      "path": "offline-cg-result-yoru-passive-v1/manifest.json",
+      "bytes": 790,
+      "sha256": "3aecd4eacb01d7fd938fd9913ad4814629f64a467ab5b296cf91878f682dcfd0"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1/supervisor.json",
+      "bytes": 1614,
+      "sha256": "a8165875950c562353da5a802359411ba2550925030c5c874733c81f692c4bf8"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1/worker/offline-diagnostic.glb",
+      "bytes": 8563388,
+      "sha256": "c90854a77ed1aecea150de9edd110ce649a58f59b0b1b56e711099f4bc0f3d5f"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1/worker/receipt.json",
+      "bytes": 3498380,
+      "sha256": "929f5d7918f239f926e16ad4f5945ed06476c466290834a0fadb97cfef2903c3"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1/worker/trace.jsonl",
+      "bytes": 2472752,
+      "sha256": "ab310976e082925b7ddadad7e06a20f6707bced635a3fe4733b48e612d9db22f"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1/worker.log",
+      "bytes": 237,
+      "sha256": "132e99146540384053388eda2ac485adf8957434c0a228061142f0f85ce6c044"
+    },
+    {
+      "path": "offline-cg-result-yoru-passive-v1-corrected-command.log",
+      "bytes": 1437,
+      "sha256": "cd0fa9838f00a856ee671fe5c58a48f5fe453fddf8962abda990bd438b8d85ef"
+    },
+    {
+      "path": "yoru-raw-verify.py",
+      "bytes": 6388,
+      "sha256": "07cbe010e5289eba08b760f04b409afef5331bcfe0c4b2c6fab57528b2c440d1"
+    },
+    {
+      "path": "yoru-raw-independent-v1.json",
+      "bytes": 29888,
+      "sha256": "bf527e510bc86a61ffa8cf4fa97bdca5481ad78bf50179836a203bba5b35fdf9"
+    },
+    {
+      "path": "yoru-camera-gate.py",
+      "bytes": 5353,
+      "sha256": "e9e2de6a1f672b04c05fb9cf641193c200c6fc33571a7b3e0db985c3f1378a73"
+    },
+    {
+      "path": "yoru-camera-interior-v1.json",
+      "bytes": 4574,
+      "sha256": "f3d8c2c77d628f332966f98673f76f57ff779ae4a8cb58daf05f8cc9cec77599"
+    }
+  ],
+  "parts": [
+    {
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "dedb94e01dcf5d3ff56fdc57e76fb96287a46b29e04230e0fb9281dfe7d3ab5d",
+      "git": "85c85df845c8ec46a1bb007d4d87ae5fccdc4e7e",
+      "name": "part00.bin"
+    },
+    {
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "3ca4a8a14e29980cc6f0a8342ea04316cd1c074e0fa75fc5cb7e40a60a5e8505",
+      "git": "b9cf0eee3af3b7b3c9468ad4a87ccc8cc4d3fd5d",
+      "name": "part01.bin"
+    },
+    {
+      "offset": 480000,
+      "bytes": 240000,
+      "sha256": "a6e5703388b7b169435a000bcc0920c585762ad082e0d694a90141930f465582",
+      "git": "ad631d3f421a6c40a0bfb897b6a8eaa0a789c7ea",
+      "name": "part02.bin"
+    },
+    {
+      "offset": 720000,
+      "bytes": 240000,
+      "sha256": "7a576f1ad642ea08dae4a440263444fdba1d923fa0a79338acb755a5a5611399",
+      "git": "ba03f9cf6aebb7c40b61f097c80a3226667b863e",
+      "name": "part03.bin"
+    },
+    {
+      "offset": 960000,
+      "bytes": 240000,
+      "sha256": "2129d2657bec6b044b788f960d11db5a9b26e8e757d5ef79146490d5f7873ae2",
+      "git": "090bf61cbe02bb68e3025b9aa64e95349e1e69dc",
+      "name": "part04.bin"
+    },
+    {
+      "offset": 1200000,
+      "bytes": 160595,
+      "sha256": "bfcb45964aaed7ef1be1e6578ec6fce00273ef1b9e34058fd9ff9e94e4329206",
+      "git": "fab496754cf38241b531e4965baec251eff90adf",
+      "name": "part05.bin"
+    }
+  ]
+}

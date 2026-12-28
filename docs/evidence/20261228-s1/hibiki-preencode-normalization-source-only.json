@@ -1,0 +1,95 @@
+{
+  "state": "source-only private diagnostic not executed",
+  "priority": "P0 HIBIKI pre-encode scalability; existing 128MiB cap preserved",
+  "oldHold": {
+    "manifest": "b1794e350081834de9de0bb2ef7c3bb42c250cac",
+    "receiptSha": "b0fffee21e5c09810b603d8e0b0fda1ed5e5f3616bcad44ac4ca1bee40300deb",
+    "nativeSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "canonicalSha": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217",
+    "actualSource": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+    "queued503": 134217728,
+    "reason": "next 256² RGBA would exceed exact 128MiB gate; 503 <512 count; no GLB; no duplicate pixel count established"
+  },
+  "sourceRoot": "/tmp/offline-cg-source-package-hibiki-retail-1255",
+  "files": [
+    {
+      "name": "exactOpaqueImageNormalization.ts",
+      "bytes": 4697,
+      "sha256": "eb05c0db5def01ec3f408542df7d72073bb8bf3f5f12cc3dace74adbeb1d8d7f",
+      "git": "1ae754e7a3d6b7063356e5147d98cc170098ed19",
+      "path": "scripts/offline-cg/exactOpaqueImageNormalization.ts",
+      "preimage": null
+    },
+    {
+      "name": "exactOpaqueImageNormalization.synthetic.worker.ts",
+      "bytes": 17188,
+      "sha256": "2abaa82c9bdd18fe25c6f7624175463ca882f8f8c1392926cc5e0e4db365aa54",
+      "git": "d9bc17ff8eecc6fa10595da7ecdc5b16bad11c2f",
+      "path": "scripts/offline-cg/exactOpaqueImageNormalization.synthetic.worker.ts",
+      "preimage": null
+    },
+    {
+      "name": "hibikiRetailPreencode.worker.ts",
+      "bytes": 39040,
+      "sha256": "5b15fa53330b0fa500e092c01b86414b91681cd574f19a07f508d0decd982a7d",
+      "git": "9eb73b204ae10d659613c546a4cfdabb677a04ab",
+      "path": "scripts/offline-cg/hibikiRetailPreencode.worker.ts",
+      "preimage": null
+    },
+    {
+      "name": "vitest.hibiki-retail-preencode.config.ts",
+      "bytes": 264,
+      "sha256": "7e55e9cdd5d626238bdebcfd749c3ac82e2b263b9dcf4dbae4dbdb8e10dfef4e",
+      "git": "ac8492fe7fd59525432f99bdec6e609c27681a83",
+      "path": "scripts/offline-cg/vitest.hibiki-retail-preencode.config.ts",
+      "preimage": null
+    },
+    {
+      "name": "vitest.exact-opaque-image-synthetic.config.ts",
+      "bytes": 282,
+      "sha256": "af3505b3bca7a46f49ce7ab58c1a46764a870ad697b2d3b5e513aedf4a5449fb",
+      "git": "0c5d6ace3d943ec913292035498ed15a6c978b02",
+      "path": "scripts/offline-cg/vitest.exact-opaque-image-synthetic.config.ts",
+      "preimage": null
+    }
+  ],
+  "exporterSourceSha": "318c588c527d03528a60610a4fc420018375a5c1bcf520e48f3666c5bc28d90d",
+  "gate": {
+    "capUnchanged": {
+      "count": 512,
+      "rgbaBytes": 134217728,
+      "imageSide": 2048,
+      "glbBytes": 33554432,
+      "workerTimeoutMs": 120000
+    },
+    "privateCache": {
+      "entries": 128,
+      "bytes": 16777216,
+      "opaqueOnly": true,
+      "fullByteEquality": true,
+      "representativeReread": true
+    },
+    "synthetic": "actual exporter A/B 7 material fixture logical signature; duplicate same input bytes vs one changed pixel, alpha, flip, DataTexture vs Canvas source type. Actual logical texture decoded pixels/dims, UV/samplers/materials/nodes/meshes/accessor bytes exact; physical images and actual encodes lower. No image quality substitution. Synthetic result JSON must be extracted verbatim from actual log and SHA pinned before HIBIKI diagnostic.",
+    "hibiki": "same original native A, exact pre-staging rows/cgEvidence/asset roster/canonical match old actual HOLD; verify all28/14/56560, 7 openings, no proxies/ceiling, no cap raise, unchanged source; final raw output only if all gates pass. Distinct raw discovery with no old full GLB for whole byte comparison, cannot claim normal output parity from it."
+  },
+  "cli": {
+    "synthetic": "./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.exact-opaque-image-synthetic.config.ts --maxWorkers=1 --reporter=dot",
+    "hibiki": "FP_HIBIKI_MANIFEST=/tmp/hibiki-retail-1255-A-preencode-B.manifest.json FP_HIBIKI_MANIFEST_SHA=<SHA> FP_HIBIKI_OUT=/tmp/hibiki-retail-1255-A-preencode-B-raw ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.hibiki-retail-preencode.config.ts --maxWorkers=1 --reporter=dot",
+    "manifestFields": {
+      "schemaVersion": 1,
+      "scope": "hibiki-original-preencode-normalization-only",
+      "sourceRoot": "/tmp/offline-cg-source-package-hibiki-retail-1255",
+      "sourceSha": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "nativeSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "native": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "outputDir": "/tmp/hibiki-retail-1255-A-preencode-B-raw",
+      "workerSha": "5b15fa53330b0fa500e092c01b86414b91681cd574f19a07f508d0decd982a7d",
+      "configSha": "7e55e9cdd5d626238bdebcfd749c3ac82e2b263b9dcf4dbae4dbdb8e10dfef4e",
+      "normalizerSha": "eb05c0db5def01ec3f408542df7d72073bb8bf3f5f12cc3dace74adbeb1d8d7f",
+      "syntheticProof": "<actual synthetic JSON path>",
+      "syntheticProofSha": "<actual synthetic JSON SHA>"
+    }
+  },
+  "fallback": "If source hook changed, native Canvas unavailable, logical invariance fails, or HIBIKI remains budget HOLD, stop. Separate independently source-owned category diagnostic views only (fixtures/architecture partition and exact source IDs), never call partial exports canonical full GLB or merge without node/asset/material/transform proofs.",
+  "warning": "No ordinary runtime mutation, no public exporter feature, no browser/render or physical admission. Actual synthetic and native HIBIKI not run."
+}

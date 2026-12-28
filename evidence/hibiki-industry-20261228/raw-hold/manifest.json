@@ -1,0 +1,86 @@
+{
+  "state": "HIBIKI source actual HOLD native encoder RGBA budget, no GLB",
+  "archive": {
+    "bytes": 242463,
+    "sha256": "ae0978d91f52d66c9d08b7ecb80bc177d21db0b0977a6abe12353c2124aba9cb",
+    "parts": [
+      {
+        "index": 0,
+        "bytes": 90000,
+        "sha256": "6cd1876f867b78452544aa55f383ca70fb46a13d52a5f544fd64757fd03df7d2",
+        "git": "a7b1ec540ff53ea1f604c8d2ee8ecb99adec6d78"
+      },
+      {
+        "index": 1,
+        "bytes": 90000,
+        "sha256": "06c376ab4b4b18455310f344692ab53ad47d52327a618815bdbb361161d260bb",
+        "git": "7a2bbdde70c8e0788e809024feefef324ec9cb01"
+      },
+      {
+        "index": 2,
+        "bytes": 62463,
+        "sha256": "8c5228310775dccfd94de59eefe7928c29b451309ad0a4c910da8a0122359ba6",
+        "git": "84dcb2829d49be79a67b7318cdc11be953115ce7"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "hibiki-retail-1255-A-discovery.log",
+      "bytes": 42,
+      "sha256": "3a2cdda271d1e52c285e03a0639cb45c9bce5092255437ed83013a851892c963"
+    },
+    {
+      "path": "hibiki-retail-1255-A-raw/canonical-source.json",
+      "bytes": 55800,
+      "sha256": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217"
+    },
+    {
+      "path": "hibiki-retail-1255-A-raw/parsed-source.json",
+      "bytes": 43585,
+      "sha256": "6ec800914c07233f7af5660c29a3acf9e006cf5f26a073d06d6bc065d4660980"
+    },
+    {
+      "path": "hibiki-retail-1255-A-raw/receipt.json",
+      "bytes": 46006,
+      "sha256": "b0fffee21e5c09810b603d8e0b0fda1ed5e5f3616bcad44ac4ca1bee40300deb"
+    },
+    {
+      "path": "hibiki-retail-1255-A-raw/trace.jsonl",
+      "bytes": 2257761,
+      "sha256": "b3d214a6c6f9be631169ad655b4547c35cbba2a38c96b1955e3767c9997093d9"
+    },
+    {
+      "path": "hibiki-retail-1255-A-raw.log",
+      "bytes": 47410,
+      "sha256": "b18d08c02d7295232fbb1021f6264268f92aeb154a83a3a0b79d8f589b1408a8"
+    },
+    {
+      "path": "hibiki-retail-1255-A.manifest.json",
+      "bytes": 662,
+      "sha256": "23e06230868b4d90b911642f3f7d62dfcc8a4dfb73366f2837f8799ad7cecd72"
+    }
+  ],
+  "worker": "2c8953208814b0d1b0c900a0c395ee7039761134",
+  "config": "a987d8825d17d45d968ce47074e42a4b7cb780cb",
+  "sourceSha": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "nativeSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+  "traceAnalysis": {
+    "rows": 9867,
+    "queued": 503,
+    "pixelSizes": {
+      "256x256": 500,
+      "512x512": 3
+    },
+    "queuedRgbaBytes": 134217728,
+    "queueCap": 512,
+    "rgbaCap": 134217728,
+    "started": 1,
+    "resolvedBeforeFailure": 0,
+    "peakRssBytes": 1033887744,
+    "sourceFixtureRows": 28,
+    "assetRoster": 14,
+    "triangleCount": 56560
+  },
+  "notes": "Join three ordered parts exactly, verify full SHA and unzip. Actual original all files included, trace unaltered."
+}
