@@ -1,0 +1,104 @@
+"""ATELIER L1 bounded virtual local light A0/B/A1, exact authored facility raw, no native source or MEP mutation."""
+import bpy,sys,json,pathlib,hashlib,importlib.util,math,collections,time,os
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+GS='044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba';NS='464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0';RS='35b9c8a3fade50a4f1ed2cd49fb47d7ff0c4b1be82c54f65cfb640d38308cb89';SS='8bc4b71edbe9b2d7214afc6edfa1f5f5ed6710cdad39b550ec0425cc7d0e39cb';TS='9178fcbf7c52e5e61c3c87d32c95e225890490512eb4de2b5ec61b568ea20310';BASE='bb4bc13b0c6a9a15b17af6deff921c43b092b49e64e9fce793c17c4097966704';EPS=2e-5
+def need(x,m):
+ if not x:raise ValueError(m)
+def read(p,h):
+ b=p.read_bytes();need(H(b)==h,'SHA '+p.name);return b
+def rec(p,r):
+ t=p.with_suffix('.tmp');t.write_text(json.dumps(r,indent=2,ensure_ascii=False,allow_nan=False)+'\n');os.replace(t,p)
+def vec(x):return list(map(float,x))
+def owner(o):
+ p={};n=o
+ while n:
+  for k in ('selectableType','selectableId','facadeElementId','facadeRole','sourceOpeningId','facadeEdgeId'):
+   if k in n and k not in p:p[k]=str(n[k])
+  n=n.parent
+ return p.get('selectableId')or p.get('facadeElementId')or p.get('facadeRole')or o.name,p
+def build(meshes):
+ vs=[];tri=[];own=[];names=[];group=collections.defaultdict(list);counts=collections.Counter()
+ for o in meshes:
+  o.data.calc_loop_triangles();a=[o.matrix_world@v.co for v in o.data.vertices];role,props=owner(o);off=len(vs);vs.extend(a);tri.extend(tuple(off+i for i in t.vertices)for t in o.data.loop_triangles);own.extend([role]*len(o.data.loop_triangles));names.extend([o.name]*len(o.data.loop_triangles))
+  if props.get('selectableType')=='fixture':group[role]+=a;counts[role]+=len(o.data.loop_triangles)
+ return BVHTree.FromPolygons(vs,tri,all_triangles=True),own,names,len(tri),group,counts
+def hit(tree,e,d,limit=100):
+ p,n,i,l=tree[0].ray_cast(e,d.normalized(),limit);return None if p is None else dict(owner=tree[1][i],object=tree[2][i],pointM=vec(p),distanceM=float(l))
+def main():
+ import argparse
+ p=argparse.ArgumentParser()
+ for k in ('glb','native','raw','static','targets','base','lightstatic','facilityreceipt','out'):p.add_argument('--'+k,type=P,required=True)
+ p.add_argument('--static-only',action='store_true');a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);need(not a.out.exists(),'fresh output');a.out.mkdir()
+ r=dict(terminal='HOLD',scope='One interior view; two virtual CG reference spotlights only; no manufactured photometric, electrical, installation, native or showroom quality claim',driverSha=H(P(__file__).read_bytes()),source={'glb':GS,'native':NS,'raw':RS,'static':SS,'targets':TS},rendererAdmission=False,videoAdmission=False,nativeAdmission=False,qualityAdmission=False,frames=[])
+ rec(a.out/'receipt.json',r)
+ try:
+  need(bpy.app.version_string=='4.3.2','Blender');read(a.glb,GS);d=json.loads(read(a.native,NS));raw=json.loads(read(a.raw,RS));s=json.loads(read(a.static,SS));targets=json.loads(read(a.targets,TS));read(a.base,BASE);spec=importlib.util.spec_from_file_location('base',a.base);base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
+  cmp=targets;prior=json.loads(read(P('/tmp/atelier-v2-authority-B-diagnostic-V2-actual/receipt.json'),'4483f1c2bacafb5e3b5ec9389c35dc2b109841261e31211eb8d21f1af477f666'));orig=json.loads(read(P('/tmp/atelier-v2-diagnostic-render-actual/receipt.json'),'e03dc11ec01432257294486113616199615303ace96cf0dcaf8a74c32659948d'));need(cmp['terminal']=='ATELIER_FICTIONAL_FACILITY_RAW_COMPARISON_PASS_ONLY' and cmp['referenceRawSha']==GS and cmp['fixturesOther12Exact'] and cmp['all4OpeningSubtreesExact'] and cmp['registeredCeilingPassiveEmission']==0 and prior['terminal']=='PASS_ATELIER_B_DIAGNOSTIC_STILLS_ONLY_UNKNOWN_BOUNDARIES_VISUAL_REVIEW_REQUIRED' and orig['terminal']=='PASS_ATELIER_DIAGNOSTIC_STILLS_ONLY_AUTHORITY_HOLD_VISUAL_REVIEW_REQUIRED','exact source comparator and previous actuals');r['unknownFacilityGeometryOmitted']=cmp['facilityUnknownsRetained'];need(raw['terminal']=='OFFLINE_ATELIER_FICTIONAL_FACILITY_RAW_ARM_PASS_ONLY'and not raw['roleAudit']['ordinaryAuthorityHold']and s['terminal']=='PASS_RAW_ATELIER_FICTIONAL_FACILITY_FIXED_CAMERA_RAYS_ONLY' and len(d['fixtures'])==13 and len(d['assets'])==8 and len(d['walls'])==6 and len(d['ceilings'])==1,'source exact')
+  bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(a.glb));bpy.context.view_layer.update();scene=bpy.context.scene;native=list(scene.objects);meshes=[o for o in native if o.type=='MESH'];need(not any(o.type in ('CAMERA','LIGHT')for o in native)and all(not o.hide_render for o in meshes),'source no hidden render or lights')
+  fp=base.digest(native);tree=build(meshes);need(tree[3]==s['triangles']==47624 and len(tree[4])==13,'actual triangle/roster exact')
+  rows=[]
+  for q in raw['fixtureRows']:
+   v=tree[4][q['id']];lo=[min(w[j]for w in v)for j in range(3)];hi=[max(w[j]for w in v)for j in range(3)];mn=q['worldAabbM']['min'];mx=q['worldAabbM']['max'];ev=[mn[0],-mx[2],mn[1],mx[0],-mn[2],mx[1]];need(max(abs(x-y)for x,y in zip(lo+hi,ev))<=EPS and tree[5][q['id']]==q['triangleCount'],'all native source fixture raw dimensions/triangles '+q['id']);rows.append(dict(id=q['id'],bounds=[lo,hi],triangles=tree[5][q['id']]))
+  roleRows=[]
+  for rid,boxes in list(cmp['wallCellsMm'].items())+[('ceiling-atelier-facility-fitout-reference',[cmp['registeredCeilingBoxMm']])]:
+   os=[o for o in meshes if owner(o)[0]==rid];vs=[o.matrix_world@v.co for o in os for v in o.data.vertices];need(vs,'physical role actual '+rid);lo=[min(v[k]for v in vs)for k in range(3)];hi=[max(v[k]for v in vs)for k in range(3)];ev=[min(v[0]for v in boxes)/1000-4.2,5.4-max(v[5]for v in boxes)/1000,4.2+min(v[1]for v in boxes)/1000,max(v[3]for v in boxes)/1000-4.2,5.4-min(v[2]for v in boxes)/1000,4.2+max(v[4]for v in boxes)/1000];triangles=sum(len(o.data.loop_triangles)for o in os);need(max(abs(x-y)for x,y in zip(lo+hi,ev))<=EPS and triangles==12*len(boxes),'authored wall/ceiling actual bounds and role triangles '+rid);roleRows.append(dict(id=rid,bounds=[lo,hi],triangles=triangles))
+  r['import']={'fingerprint':fp,'triangles':tree[3],'objects':len(native),'meshes':len(meshes),'fixtureRows':rows,'physicalRoles':roleRows};proof=[]
+  for j,sh in enumerate(s['shots']):
+   e=Vector(sh['cameraWorldM']);t=Vector(sh['aimWorldM']);f=(t-e).normalized();q=f.to_track_quat('-Z','Y');rt=q@Vector((1,0,0));up=q@Vector((0,1,0));scale=18/sh['lens'];n=tree[0].find_nearest(e);need(n[0]is not None and n[3]>=.23 and all(hit(tree,e,f+x*scale*rt+y*scale*9/16*up,.35)is None for x,y in [(0,0),(-1,-1),(-1,1),(1,-1),(1,1)]),'actual camera nearest/near')
+   foot=hit(tree,e,Vector((0,0,-1)));old=sh['floorBelow'];need((foot is None and old is None)or(foot and old and abs(foot['distanceM']-old['distanceM'])<=EPS and foot['owner'].startswith('Shell_Floor')),'actual source floor below (corridor absent)')
+   grid=[];changed={tuple(z['ndc']):z for z in sh['changedRays']}
+   for z in sh['grid']:
+    x,y=z['ndc'];g=hit(tree,e,f+x*scale*rt+y*scale*9/16*up);old=z['hit'];need((not g and not old)or(g and old and abs(g['distanceM']-old['distanceM'])<=EPS),'raw to Blender grid distance')
+    if old and old.get('props',{}).get('selectableId'):need(g['owner']==old['owner'],'actual typed source role first hit')
+    if (x,y) in changed:need(g and g['owner']==changed[(x,y)]['new'],'actual new authored wall/ceiling first-hit role')
+    grid.append(dict(ndc=z['ndc'],actual=g))
+   proof.append(dict(id=sh['id'],cameraWorldM=vec(e),aimWorldM=vec(t),lens=sh['lens'],quaternion=vec(q),nearestM=float(n[3]),floorBelow=foot,grid=grid,changedRays=sh['changedRays']))
+  need(all({k:a[k]for k in ('id','cameraWorldM','aimWorldM','lens','quaternion')}=={k:b[k]for k in ('id','cameraWorldM','aimWorldM','lens','quaternion')}for a,b in zip(proof,prior['cameraProof'])),'same actual B camera');need(len(s['changes'])==19 and sum(len(sh['changedRays'])for sh in proof)==19,'19 formerly empty rays exactly now authored wall/ceiling');need(all({k:a[k]for k in ('id','cameraWorldM','aimWorldM','lens','quaternion')}=={k:b[k]for k in ('id','cameraWorldM','aimWorldM','lens','quaternion')}for a,b in zip(proof,orig['cameraProof'])),'same original actual camera');r['cameraProof']=proof;facility=json.loads(read(a.facilityreceipt,'c58c40992785ddc2d2af7b971744f6bb8288ff870edf9f6d0d45ae0828b683a3'));need(facility['terminal']=='PASS_ATELIER_B_DIAGNOSTIC_STILLS_ONLY_UNKNOWN_BOUNDARIES_VISUAL_REVIEW_REQUIRED' and facility['import']==r['import'] and facility['cameraProof']==r['cameraProof'],'exact prior actual source import and camera evidence')
+  ls=json.loads(read(a.lightstatic,'1450db76e80c483fae27eb0fd4ebef464e9fe72478ce13067b30daef8c8ecf52'));need(ls['terminal']=='PASS_STATIC_ATELIER_TWO_SPOT_REFERENCE_GEOMETRY_ONLY'and ls['glbSha']==GS and ls['nativeSha']==NS and ls['rawReceiptSha']==RS and len(ls['lights'])==2 and len(ls['patches'])==3,'fixed two spot source')
+  r['lightStaticSha']=H(a.lightstatic.read_bytes());sh=proof[1];e=Vector(sh['cameraWorldM']);target=Vector(sh['aimWorldM']);f=(target-e).normalized();q=f.to_track_quat('-Z','Y');rt=q@Vector((1,0,0));up=q@Vector((0,1,0));scale=18/sh['lens'];lightProof=[]
+  for L in ls['lights']:
+   o=Vector(L['locationM']);t=Vector(L['aimM']);b=hit(tree,o,t-o);rawHit=L['ray'];need(b and b['owner']==rawHit['owner'] and b['object'].startswith(rawHit['name']) and abs(b['distanceM']-rawHit['distanceM'])<=EPS and (Vector(b['pointM'])-Vector(rawHit['pointM'])).length<=EPS and b['distanceM']>.3,'actual light center rack witness');lightProof.append(dict(id=L['id'],hit=b))
+  patches=[];lm={L['id']:L for L in ls['lights']}
+  for patch in ls['patches']:
+   L=lm[patch['lightId']];o=Vector(L['locationM']);direction=(Vector(L['aimM'])-o).normalized();rr=[]
+   for p0 in patch['rays']:
+    x,y=p0['pixelXY'];d=f+((x+.5)/320-1)*scale*rt+(1-(y+.5)/180)*scale*9/16*up;c=hit(tree,e,d);need(c and c['owner'].startswith('Shell_Floor') and (Vector(c['pointM'])-Vector(p0['worldPointM'])).length<=EPS and abs(c['distanceM']-p0['cameraDistanceM'])<=EPS,'actual camera floor patch witness')
+    w=Vector(c['pointM']);v=w-o;b=hit(tree,o,v);ang=math.degrees(v.normalized().angle(direction));need(b and b['owner'].startswith('Shell_Floor') and (Vector(b['pointM'])-w).length<=EPS and abs(b['distanceM']-p0['lightDistanceM'])<=EPS and ang<12 and abs(ang-p0['angleDeg'])<.01,'actual direct floor ray witness');rr.append(dict(pixelXY=[x,y],camera=c,light=b,angleDeg=ang))
+   need(len(rr)==9,'nine actual floor rays');patches.append(dict(lightId=L['id'],pixelCenterXY=patch['pixelCenterXY'],rays=rr))
+  r['localLightProof']={'centerRays':lightProof,'floorPatches':patches};need([p['pixelCenterXY']for p in patches]==[[296,257],[278,264],[159,316]],'fixed preregistered patches');rec(a.out/'receipt.json',r);need(base.digest(native)==fp,'source imported fingerprint exact')
+  if a.static_only:r['terminal']='PASS_ATELIER_FICTIONAL_FACILITY_STATIC_IMPORT_REFERENCE_ONLY';rec(a.out/'receipt.json',r);return 0
+  scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1;scene.world=bpy.data.worlds.new('DIAGNOSTIC neutral world no mall ceiling');scene.world.use_nodes=True;bg=scene.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.65,.65,.65,1);bg.inputs[1].default_value=.45
+  # Same shared neutral broad light rig in both shots. No fixture or real mall lighting assumption.
+  def light(name,loc,target,power,size):
+   da=bpy.data.lights.new(name,'AREA');da.energy=power;da.shape='DISK';da.size=size;da.color=(1,1,1);o=bpy.data.objects.new(name,da);scene.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler();return dict(name=name,location=loc,target=target,powerIllustrative=power,diameterM=size)
+  rig=[light('DIAG corridor broad soft key',(0,-9,8.5),(0,-3.5,5.4),1400,6),light('DIAG overhead broad fill',(-2,0,10),(0,0,5.2),1800,8),light('DIAG interior opposite fill',(3,3,9),(0,-1,5.3),1000,5)]
+  cd=bpy.data.cameras.new('Fixed authority-HOLD camera');cam=bpy.data.objects.new(cd.name,cd);scene.collection.objects.link(cam);scene.camera=cam;cd.type='PERSP';cd.sensor_fit='HORIZONTAL';cd.sensor_width=36;cd.sensor_height=20.25;cd.clip_start=.05;cd.clip_end=1000
+  scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=32;scene.cycles.seed=17;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=False;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=3;scene.cycles.glossy_bounces=3;scene.cycles.transmission_bounces=4;scene.render.threads_mode='FIXED';scene.render.threads=1;scene.render.resolution_x=640;scene.render.resolution_y=360;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB';scene.render.image_settings.color_depth='8';scene.render.film_transparent=False;scene.render.use_compositing=False;scene.render.use_sequencer=False;scene.view_settings.view_transform='AgX';scene.view_settings.exposure=0;scene.view_settings.gamma=1;r['settings']={'resolution':[640,360],'samples':32,'seed':17,'denoise':False,'AgX':0,'worldColor':[.65,.65,.65],'worldStrength':.45,'lights':rig};need(json.dumps(r['settings'],sort_keys=True,separators=(',',':'),allow_nan=False)==json.dumps(prior['settings'],sort_keys=True,separators=(',',':'),allow_nan=False),'same actual B render settings and lighting');need(json.dumps(r['settings'],sort_keys=True,separators=(',',':'),allow_nan=False)==json.dumps(orig['settings'],sort_keys=True,separators=(',',':'),allow_nan=False),'same actual original render settings and lighting');need(r['settings']==facility['settings'],'exact prior facility settings');rec(a.out/'receipt.json',r)
+  sh=proof[1];cam.location=sh['cameraWorldM'];cam.rotation_mode='QUATERNION';cam.rotation_quaternion=sh['quaternion'];cd.lens=sh['lens'];bpy.context.view_layer.update()
+  oldlights=[o for o in scene.objects if o.type=='LIGHT'];need(len(oldlights)==3,'exact original three AREA objects')
+  def snap(o):
+   d=o.data;return dict(name=o.name,type=d.type,loc=vec(o.location),rotation=vec(o.rotation_euler),color=vec(d.color),energy=float(d.energy),shape=d.shape,size=float(d.size))
+  oldsnap=[snap(o)for o in oldlights]
+  def check(virtualCount):
+   bpy.context.view_layer.update();need(base.digest(native)==fp and len([o for o in scene.objects if o.type=='MESH'])==len(meshes) and len([o for o in scene.objects if o.type=='LIGHT'])==3+virtualCount and [snap(o)for o in oldlights]==oldsnap,'exact unchanged source/rig and light delta');need(vec(cam.location)==sh['cameraWorldM'] and vec(cam.rotation_quaternion)==sh['quaternion'] and cd.lens==sh['lens'],'fixed actual camera');need(scene.cycles.samples==32 and scene.cycles.seed==17 and not scene.cycles.use_denoising and scene.render.resolution_x==640 and scene.render.resolution_y==360 and abs(scene.world.node_tree.nodes['Background'].inputs[1].default_value-facility['settings']['worldStrength'])<1e-6,'fixed render settings')
+  def spot(L):
+   d=bpy.data.lights.new(L['id'],'SPOT');d.energy=60;d.color=(1,.68,.42);d.spot_size=math.radians(32);d.spot_blend=.35;d.shadow_soft_size=.035
+   o=bpy.data.objects.new(L['id'],d);scene.collection.objects.link(o);o.location=L['locationM'];o.rotation_euler=(Vector(L['aimM'])-Vector(o.location)).to_track_quat('-Z','Y').to_euler();need(o.name==L['id']and d.type=='SPOT'and abs(d.energy-60)<1e-6 and abs(math.degrees(d.spot_size)-32)<1e-5 and abs(d.spot_blend-.35)<1e-6 and (Vector(L['locationM'])-o.location).length<EPS and max(abs(a-b)for a,b in zip(d.color,(1,.68,.42)))<1e-6 and ((o.rotation_euler.to_quaternion()@Vector((0,0,-1))).normalized()-(Vector(L['aimM'])-Vector(o.location)).normalized()).length<EPS,'exact virtual CG reference light')
+   return o
+  virtual=[];r['referenceSettings']=dict(beamFullDeg=32,blendIllustrative=.35,CGPowerPerEmitterIllustrativeW=60,linearRGBIllustrative=[1,.68,.42],sourceRadiusIllustrativeM=.035,referenceOnly=True);rec(a.out/'receipt.json',r)
+  for arm in ['A0','B','A1']:
+   if arm=='B':
+    virtual=[spot(L)for L in ls['lights']];r['virtualObjects']=[dict(name=o.name,position=vec(o.location),rotation=vec(o.rotation_euler),CGPower=float(o.data.energy),color=vec(o.data.color),beamDeg=math.degrees(o.data.spot_size),blend=float(o.data.spot_blend),radius=float(o.data.shadow_soft_size))for o in virtual]
+   elif arm=='A1':
+    for o in virtual:
+     d=o.data;bpy.data.objects.remove(o,do_unlink=True);bpy.data.lights.remove(d)
+    virtual=[]
+   check(len(virtual));p=a.out/(arm+'.png');scene.render.filepath=str(p);start=time.monotonic();bpy.ops.render.render(write_still=True);check(len(virtual));need(p.exists(),'actual '+arm+' image')
+   r['frames'].append(dict(id=arm,file=p.name,sha256=H(p.read_bytes()),elapsedSeconds=time.monotonic()-start,virtualCount=len(virtual),nativeFingerprint=fp,originalLights=oldsnap));rec(a.out/'receipt.json',r)
+  need(H(a.glb.read_bytes())==GS and H(a.native.read_bytes())==NS,'source immutable');r['terminal']='PASS_ATELIER_L1_THREE_ACTUAL_ARMS_AWAIT_PIXEL_GATE_ONLY'
+
+ except Exception as e:r['failure']=str(e)
+ rec(a.out/'receipt.json',r);return 0 if r['terminal'].startswith('PASS')else 2
+if __name__=='__main__':raise SystemExit(main())
