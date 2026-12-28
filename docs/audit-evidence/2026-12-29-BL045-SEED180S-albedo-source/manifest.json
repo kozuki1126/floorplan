@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "terminal": "SOURCE_ONLY_SEED180S_CABINET_ALBEDO_LOCAL_CG_HYPOTHESIS",
+  "sourceEvidence": [
+    {
+      "url": "https://www.aichi-display.co.jp/item/seed-ryoumenkatamenjaseikahanbaidai",
+      "observed": "SEED default finish natural brown; pine is a separate photographed finish. Manufacturer explicitly notes image/monitor and wood-grain differences."
+    },
+    {
+      "url": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=8",
+      "location": "printed p5, PDF p8, lower row second swatch",
+      "observed": "Natural brown has warm yellow-brown tone and visible wood variation, distinct from redder pine and lighter clear/white; page visually inspected. Not color-calibrated product reflectance."
+    },
+    {
+      "url": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=48",
+      "location": "printed p45, PDF p48, lower SEED section",
+      "observed": "Actual single-sided unit appears warmer medium-light wood; other images/variants not assumed exact finish. Source photo has framed doors; separate frame V2 remains independent."
+    },
+    {
+      "url": "https://www.aichi-display.co.jp/tottoriokayamasinbasikan",
+      "observed": "Documented natural-brown installation example; no specimen/measurement access."
+    }
+  ],
+  "baseline": {
+    "actualGit": "808e1ce9515e7574cd36ab6c696f1a7fd9329e1b",
+    "sourceRawReceiptSha": "ced495255b9bf940db3737479074bc516cdd24ddf238991cf15733a65deed567",
+    "historicalV1": "all3 raw PASS, actual two stills geometry readable but pale cardboard-like cabinet appearance HOLD, source dimensions/placement unchanged; V2 frame candidate separate"
+  },
+  "scope": {
+    "targetMaterial": "SEED_natural_brown_wood_estimate",
+    "targetNode": "SEED_closed_cabinet_and_panels",
+    "authoredOldLinear": [
+      0.41,
+      0.235,
+      0.105,
+      1
+    ],
+    "candidateLinear": [
+      0.2665,
+      0.15275,
+      0.06825,
+      1
+    ],
+    "scalar": 0.65,
+    "reason": "A modest lower reflectance-value CG comparison retaining old authored channel ratios. Numeric scalar chosen for diagnostic not extracted from photos; no calibration claim. Cabinet only, preserve BOX and caster materials and alpha, roughness, metal, normals, UV, geometry, LOD. No procedural grain, no photo texture; visually observed wood lines do not establish species, pattern scale, board grain direction, texture map, finish gloss, actual measured albedo or PBR."
+  },
+  "script": {
+    "path": "patch-cabinet-albedo.py",
+    "git": "6e36a82c626efe62267d224204b0a69e76f98dd2",
+    "sha256": "75d5544cd9c0a12508765a123b2d84cd73772fb4c399177910eeb823df7b768a",
+    "bytes": 4662,
+    "staticAstPass": true,
+    "actualExecuted": false,
+    "command": "python /tmp/bl045-seed180s-patch-cabinet-albedo.py /tmp/bl045-seed180s-reference /tmp/bl045-seed180s-albedo-local-reference"
+  },
+  "rawRequired": [
+    "historical exact V1 source raw receipt and each whole GLB SHA, role-specific target ownership",
+    "No output if any source mismatch; fresh separate path",
+    "GLB BIN chunk exact bytes all3; JSON remains literal exact except target one RGB vector and required JSON alignment/length; parse deep compare all other fields; no textures, geometry or material slot additions",
+    "All historical 14 boxes and LOD budgets inherited from exact BIN and accessor/node data; unchanged source native, no registration/placement/budget"
+  ],
+  "futureVisualPrereg": [
+    "only if actual source raw derivative terminal passes, separate V1 A0/B/A1 stills (same geometry, camera/target/light/world/AgX/exposure/seed17/48spp/640²/CPU1/no denoise, no new lighting). Old V1 actual A is historical, repeat A0/A1 required before deterministic render claim. Existing frame-V2 candidate is independent; do not combine without separate exact provenance/merge.",
+    "Predeclare source-projected interior cabinet planar regions away from silhouette/seam, box and neutral floor/background control locations BEFORE B render. Verify raw material hit on every chosen location; compare image median luminance/value and visible natural-brown hue class, no numerical physical-color-match. For local creative improvement, target visible cabinet should darken without clipping/crushing the cabinet edges; inspect front/high two fixed views. Box and floor can experience actual secondary-bounce difference; do not equate geometry invariance with pixel invariance, report changes separately. If no true role mask, baseline drift, unhelpful muddy tone or other controls degrade, local visual HOLD. No retroactive ROI selection, no threshold tuning to make PASS.",
+    "Even a local visual class improvement is not likeness/physical finish; source grain and panel/wood joinery still HOLD. No placement/installation/capacity/load/budget/production adoption."
+  ],
+  "limitations": "No maker swatch color extraction or photo texture, no evidence for calibrated illuminant/ICC, wood species, grain/board dimensions, coating chemistry, roughness/optical measurement. Source actual cabinet image is a photograph only. Whole appearance HOLD and placement HOLD preserved.",
+  "actualBlender": false,
+  "actualGLBPatch": false,
+  "actualNativeMutation": false
+}
