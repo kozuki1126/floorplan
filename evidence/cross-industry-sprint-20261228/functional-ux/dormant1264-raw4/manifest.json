@@ -1,0 +1,74 @@
+{
+  "schema": "dormant1264-raw4-exact-source-requalification-v1",
+  "status": "SOURCE_ONLY_PREDECLARED_NO_ACTUAL_RUN",
+  "sourceCandidate": {
+    "sourceFiles": 1264,
+    "sha256": "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+    "baseFiles": 1255,
+    "baseSha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+    "compositionManifestGit": "0522bd94d96c5a997072f1eeb62a39752488c67f",
+    "baseAppUnchanged": true
+  },
+  "files": [
+    {
+      "path": "contract-1264.mjs",
+      "bytes": 16965,
+      "sha256": "d4e1f51f94c1456efe61f5ca720c2545540e9417514ffd129e29f5af2c4c5cc9",
+      "gitSHA": "db3330de0f86acb5da81853a14be16a32d2a3b43",
+      "remoteExact": true,
+      "predecessor": {
+        "bytes": 16965,
+        "sha256": "4b6d7957e97b475aa330cc12f057fe070c1085d6b05873a5006f913f6cd4466d",
+        "gitSHA": "c042b12513024e6145c48c660463c4337e456fcd"
+      },
+      "onlyChange": "SOURCE_INVENTORY files1255→1264 and digest f128…→4b94…",
+      "inverseExact": true
+    },
+    {
+      "path": "verify-raw4-1264.py",
+      "bytes": 12939,
+      "sha256": "1bb73266829070d1c572af80662f5a3bb6f1a8922dbe9b2abcca8e85975211b2",
+      "gitSHA": "83c9b2f100efb8b4d4967b76da5565b6852d7a4d",
+      "remoteExact": true,
+      "astParsed": true
+    }
+  ],
+  "gates": {
+    "beforeRun": "Parent full actual 476 suites/4913 tests expected, TSC app/node and docs; exact runtime8 byte comparison; not assumed until observed. Source candidate existing target16/378 actual parent PASS.",
+    "source": "Original 1255 source identical to prior phase2 source; exact source add9; all existing src unchanged. Candidate scripts vs prior phase2 only contract inventory pin, separate new inode atomic replacement; no tool/admissions/backend/budget/data edits.",
+    "raw": "Exact historical, P0, active, passive receipt and GLB bytes; prior manifest/supervisor/receipt/GLB/trace SHA pins; new historical receipt byte exact binds next serial control. Old phase1 admissions differs current phase2 only 3 former serial predecessor pins; phase1 historical admission unchanged. Old raw and worker receipts independent preserved.",
+    "runtime": "exact default existing 8 runtime files, index3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e. No default app consumer wiring. No current browser claim.",
+    "pure": "27 Node contract/repin tests and default discovery exact membership473+3, private worker remains excluded by default and sole opt-in."
+  },
+  "commands": [
+    "python -B /tmp/dormant1264-raw4-verify.py prepatch",
+    "Root restore new contract from exact Git blob into isolated candidate temporary file and atomic replace; no shared hardlink modification",
+    "After actual full/build PASS: python -B /tmp/dormant1264-raw4-verify.py stage",
+    "Only after root explicit memory/CPU grant: python -B /tmp/dormant1264-raw4-verify.py run"
+  ],
+  "sequence": [
+    "historical-30-control",
+    "p0-service-31-active",
+    "alternate-40-active",
+    "alternate-40-passive"
+  ],
+  "previousExact": {
+    "historical": [
+      "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037",
+      "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701"
+    ],
+    "p0": [
+      "45fd66367ee9bbddb6b4435d80548641a4e5873889cba6dd869a6398da8ac342",
+      "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d"
+    ],
+    "active": [
+      "1bdd0ac858fdae7cab60a17097afae21bd1389a7f62ddf89452fe5a69bfc5a36",
+      "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5"
+    ],
+    "passive": [
+      "6b8d45d7687be4d5727b28c57f1df2630966e91665af22f2294fcf5f96131e88",
+      "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+    ]
+  },
+  "scope": "Private serial source-diagnostic-only, no app/renderer/video/package/native admission, no current browser or physical/production claim. Stop first HOLD. Full source digest and runtime exact required. No automatic retry."
+}
