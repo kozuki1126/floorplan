@@ -1,0 +1,917 @@
+{
+  "terminal": "PASS_REVAL_CROP1_SOURCE_MASKS_ONLY",
+  "scope": "independent 128spp-only C/B/C1 same 640 source/camera/light/seed diagnostic; no A0 geometry re-render; prior32spp local HOLD retained, no native register/quality/optical or production admission",
+  "source": {
+    "glb": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+    "native": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "sidecar": "45cafd845d46ebccc956009be81b8fdc87f366f3b3a14377ec0a4c2df65b21d0",
+    "staticActual": "6dc30e9acd7ea56aa6086cb986c54ec389539135c7efa2cedd3bc3b1a460815c",
+    "oldImportFingerprint": "32673ce4b56e8580a563ae0eaafa89a3cf5cf7852b99612ca4ee64afd22b12e1",
+    "combinedImportFingerprint": "d7765b433fdf0b9053381f7d6a6401cb9e213ab0c67d87d6cd9f0df904d36b46",
+    "modelGLB": "211cac4dc0e847a874dd09e4b41d21709ef18e5cf3509818bc873312fa8ae808",
+    "kitchenActual": "6a3f00ea46a660163e7e4778aff0947cc43b7003fcdfbc2cdfa3191f34af8a3b",
+    "prereg": "dee26f3d469e024d06754a8ceb391b9639248834bbb698d9b8a8f9ad6b29902a",
+    "prior32Capture": "aba4fb731403ea93d4b361130d05d009e0ef4d74d2c138d20999c5a53ff3bed5",
+    "prior32Review": "d660561f712936505c5831c43686797c95e06d18722c7e2c61e6248eecf8b697",
+    "actualDirectSupport": "51c9d8ec6dcc721b91ebf2d9848ff04ab28e23ddb706e320a55602b7346e3f71",
+    "actualDirectAnalysis": "978b2489062357b0e4bf6dcba1692edcddca96072450f47cca89afcb4cfb7c02"
+  },
+  "driverSha": "22dd77b89d54a6efd55ed481fcde43ba581e9b55e02ba68ddcc78d64329b7813",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "nativeAdmission": false,
+  "qualityAdmission": false,
+  "frames": [],
+  "fixedSourceMasks": {
+    "cg-only-p0-dining-pendant-1": [
+      {
+        "sourceTargetPlanMmFL": [
+          2700,
+          7135,
+          750
+        ],
+        "pixelXY": [
+          110,
+          274
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.8087589740753174,
+            -1.3699290752410889,
+            0.7500000596046448
+          ],
+          "distanceM": 4.707611560821533
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          2700,
+          7235,
+          750
+        ],
+        "pixelXY": [
+          104,
+          277
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.788557529449463,
+            -1.50307297706604,
+            0.7500001192092896
+          ],
+          "distanceM": 4.585258960723877
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          2700,
+          7335,
+          750
+        ],
+        "pixelXY": [
+          98,
+          279
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.7941441535949707,
+            -1.5886037349700928,
+            0.7500000596046448
+          ],
+          "distanceM": 4.516637325286865
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          2900,
+          7135,
+          750
+        ],
+        "pixelXY": [
+          130,
+          275
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.5911996364593506,
+            -1.3984968662261963,
+            0.7500000596046448
+          ],
+          "distanceM": 4.577773571014404
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          2900,
+          7235,
+          750
+        ],
+        "pixelXY": [
+          124,
+          277
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.6011712551116943,
+            -1.488135576248169,
+            0.75
+          ],
+          "distanceM": 4.505378246307373
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          2900,
+          7335,
+          750
+        ],
+        "pixelXY": [
+          118,
+          279
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.6107211112976074,
+            -1.5739827156066895,
+            0.7499999403953552
+          ],
+          "distanceM": 4.436656475067139
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          3100,
+          7135,
+          750
+        ],
+        "pixelXY": [
+          150,
+          275
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.3996753692626953,
+            -1.3832299709320068,
+            0.75
+          ],
+          "distanceM": 4.504819393157959
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          3100,
+          7235,
+          750
+        ],
+        "pixelXY": [
+          145,
+          277
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.4044151306152344,
+            -1.47245192527771,
+            0.75
+          ],
+          "distanceM": 4.4285454750061035
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          3100,
+          7335,
+          750
+        ],
+        "pixelXY": [
+          139,
+          280
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat0-t",
+          "mesh": "Material_batch_Black_melamine_tabletop",
+          "pointM": [
+            -1.39754056930542,
+            -1.598198413848877,
+            0.7500000596046448
+          ],
+          "distanceM": 4.315764904022217
+        },
+        "eligible": true
+      }
+    ],
+    "cg-only-p0-dining-pendant-2": [
+      {
+        "sourceTargetPlanMmFL": [
+          6900,
+          6435,
+          750
+        ],
+        "pixelXY": [
+          530,
+          267
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.4030418395996094,
+            -0.6816983222961426,
+            0.7499999403953552
+          ],
+          "distanceM": 5.097421169281006
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          6900,
+          6535,
+          750
+        ],
+        "pixelXY": [
+          534,
+          269
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.400222063064575,
+            -0.7885937690734863,
+            0.7499999403953552
+          ],
+          "distanceM": 4.998664379119873
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          6900,
+          6635,
+          750
+        ],
+        "pixelXY": [
+          538,
+          271
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.3975327014923096,
+            -0.8905506134033203,
+            0.7499999403953552
+          ],
+          "distanceM": 4.904789447784424
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7100,
+          6435,
+          750
+        ],
+        "pixelXY": [
+          550,
+          267
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.6131224632263184,
+            -0.6649532318115234,
+            0.7500000596046448
+          ],
+          "distanceM": 5.192594528198242
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7100,
+          6535,
+          750
+        ],
+        "pixelXY": [
+          554,
+          269
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.605334997177124,
+            -0.7722439765930176,
+            0.7499999403953552
+          ],
+          "distanceM": 5.092852592468262
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7100,
+          6635,
+          750
+        ],
+        "pixelXY": [
+          559,
+          271
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.6079251766204834,
+            -0.8737802505493164,
+            0.7500000596046448
+          ],
+          "distanceM": 5.002849102020264
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7300,
+          6435,
+          750
+        ],
+        "pixelXY": [
+          569,
+          268
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.785614252090454,
+            -0.7051773071289062,
+            0.7499999403953552
+          ],
+          "distanceM": 5.227738380432129
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7300,
+          6535,
+          750
+        ],
+        "pixelXY": [
+          574,
+          270
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.7840211391448975,
+            -0.8094673156738281,
+            0.75
+          ],
+          "distanceM": 5.13460636138916
+        },
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          7300,
+          6635,
+          750
+        ],
+        "pixelXY": [
+          580,
+          272
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-seat1-t",
+          "mesh": "Material_batch_Black_melamine_tabletop.001",
+          "pointM": [
+            2.7924060821533203,
+            -0.908203125,
+            0.7499998807907104
+          ],
+          "distanceM": 5.05122184753418
+        },
+        "eligible": true
+      }
+    ],
+    "kitchen": [
+      {
+        "sourceTargetPlanMmFL": [
+          3300,
+          3250,
+          550
+        ],
+        "pixelXY": [
+          259,
+          242
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-service-redesign-bl005-reference",
+          "mesh": "White_coated_wood",
+          "pointM": [
+            -1.027806043624878,
+            1.7000007629394531,
+            0.656488835811615
+          ],
+          "distanceM": 7.288369655609131
+        },
+        "hitPlanMmFL": [
+          3472.193956375122,
+          4049.999237060547,
+          656.488835811615
+        ],
+        "eligible": false
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          3300,
+          3250,
+          1050
+        ],
+        "pixelXY": [
+          259,
+          215
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-service-redesign-bl005-reference",
+          "mesh": "White_melamine",
+          "pointM": [
+            -1.0532267093658447,
+            1.8101787567138672,
+            1.100000023841858
+          ],
+          "distanceM": 7.355874538421631
+        },
+        "hitPlanMmFL": [
+          3446.7732906341553,
+          3939.821243286133,
+          1100.000023841858
+        ],
+        "eligible": false
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          3300,
+          3250,
+          1550
+        ],
+        "pixelXY": [
+          259,
+          188
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_12",
+          "pointM": [
+            -1.9186499118804932,
+            5.6700005531311035,
+            1.5264973640441895
+          ],
+          "distanceM": 11.293509483337402
+        },
+        "hitPlanMmFL": [
+          2581.350088119507,
+          79.99944686889648,
+          1526.4973640441895
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          4400,
+          3250,
+          550
+        ],
+        "pixelXY": [
+          318,
+          242
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_15",
+          "pointM": [
+            -0.3673418164253235,
+            5.669999599456787,
+            0.1304943561553955
+          ],
+          "distanceM": 11.157979965209961
+        },
+        "hitPlanMmFL": [
+          4132.6581835746765,
+          80.00040054321289,
+          130.4943561553955
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          4400,
+          3250,
+          1050
+        ],
+        "pixelXY": [
+          318,
+          215
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_16",
+          "pointM": [
+            -0.3673704266548157,
+            5.67000150680542,
+            0.8285006880760193
+          ],
+          "distanceM": 11.086408615112305
+        },
+        "hitPlanMmFL": [
+          4132.629573345184,
+          79.99849319458008,
+          828.5006880760193
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          4400,
+          3250,
+          1550
+        ],
+        "pixelXY": [
+          318,
+          188
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_17",
+          "pointM": [
+            -0.367398738861084,
+            5.6700005531311035,
+            1.527528166770935
+          ],
+          "distanceM": 11.05850601196289
+        },
+        "hitPlanMmFL": [
+          4132.601261138916,
+          79.99944686889648,
+          1527.528166770935
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          5500,
+          3250,
+          550
+        ],
+        "pixelXY": [
+          378,
+          243
+        ],
+        "firstHit": {
+          "role": "fixture|fixture-fictional-cafe-morning-light-cold-table-reference",
+          "mesh": "Material_batch_Satin_stainless_steel_proxy",
+          "pointM": [
+            1.1282267570495605,
+            4.873998165130615,
+            0.2296818494796753
+          ],
+          "distanceM": 10.334285736083984
+        },
+        "hitPlanMmFL": [
+          5628.226757049561,
+          876.0018348693848,
+          229.6818494796753
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          5500,
+          3250,
+          1050
+        ],
+        "pixelXY": [
+          378,
+          216
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_21",
+          "pointM": [
+            1.174330711364746,
+            5.670002460479736,
+            0.8116852045059204
+          ],
+          "distanceM": 11.067230224609375
+        },
+        "hitPlanMmFL": [
+          5674.330711364746,
+          79.99753952026367,
+          811.6852045059204
+        ],
+        "eligible": true
+      },
+      {
+        "sourceTargetPlanMmFL": [
+          5500,
+          3250,
+          1550
+        ],
+        "pixelXY": [
+          378,
+          188
+        ],
+        "firstHit": {
+          "role": "unclassified|None",
+          "mesh": "Wall_Back_Cell_22",
+          "pointM": [
+            1.1754577159881592,
+            5.669999599456787,
+            1.5285533666610718
+          ],
+          "distanceM": 11.03811264038086
+        },
+        "hitPlanMmFL": [
+          5675.457715988159,
+          80.00040054321289,
+          1528.5533666610718
+        ],
+        "eligible": true
+      }
+    ]
+  },
+  "eligibleCounts": {
+    "cg-only-p0-dining-pendant-1": 9,
+    "cg-only-p0-dining-pendant-2": 9,
+    "kitchen": 7
+  },
+  "eligibilityPolicy": "each of two intended table projected source targets 3x3 and kitchen passage 3x3; >=5 unique actual eligible centers each",
+  "settings": {
+    "resolution": [
+      640,
+      360
+    ],
+    "cyclesSamples": 128,
+    "denoise": false,
+    "seed": 17,
+    "frame": 1,
+    "cameraEyePlanMmFL": [
+      5050,
+      11100,
+      1620
+    ],
+    "aimPlanMmFL": [
+      4500,
+      4200,
+      1700
+    ],
+    "cameraQuaternionWXYZ": [
+      0.7024530172348022,
+      0.7106186747550964,
+      0.028276920318603516,
+      0.02795199304819107
+    ],
+    "lens": 24,
+    "W1": [
+      {
+        "name": "REFERENCE W1 exterior key",
+        "location": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotation": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "power": 2600.0,
+        "size": 8.0
+      },
+      {
+        "name": "REFERENCE W1 overhead fill",
+        "location": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotation": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "power": 1800.0,
+        "size": 9.0
+      },
+      {
+        "name": "REFERENCE W1 rear fill",
+        "location": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotation": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "power": 1100.0,
+        "size": 7.0
+      }
+    ],
+    "kitchen": [
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitchen-XF",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+        "location": [
+          -3.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      },
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitche",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+        "location": [
+          0.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      },
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitche.001",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+        "location": [
+          3.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      }
+    ],
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "view": "AgX",
+    "exposure": 0
+  },
+  "diningProxies": [
+    {
+      "name": "CG ONLY dining warm area cg-only-p0-dining-pendant-1",
+      "referenceId": "cg-only-p0-dining-pendant-1",
+      "location": [
+        -1.600000023841858,
+        -1.4850000143051147,
+        1.7389999628067017
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "DISK",
+      "diameterM": 0.18000000715255737,
+      "illustrativeEnergy": 5.0,
+      "blackbodyK": 2700,
+      "emissionNodeStrength": 1,
+      "scope": "CG analytic downward proxy only; native/product body OFF; no calibrated photometry"
+    },
+    {
+      "name": "CG ONLY dining warm area cg-only-p0-dining-pendant-2",
+      "referenceId": "cg-only-p0-dining-pendant-2",
+      "location": [
+        2.5999999046325684,
+        -0.7850000262260437,
+        1.7389999628067017
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "DISK",
+      "diameterM": 0.18000000715255737,
+      "illustrativeEnergy": 5.0,
+      "blackbodyK": 2700,
+      "emissionNodeStrength": 1,
+      "scope": "CG analytic downward proxy only; native/product body OFF; no calibrated photometry"
+    },
+    {
+      "name": "CG ONLY dining warm area cg-only-p0-dining-pendant-3",
+      "referenceId": "cg-only-p0-dining-pendant-3",
+      "location": [
+        -1.600000023841858,
+        -4.284999847412109,
+        1.7389999628067017
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "DISK",
+      "diameterM": 0.18000000715255737,
+      "illustrativeEnergy": 5.0,
+      "blackbodyK": 2700,
+      "emissionNodeStrength": 1,
+      "scope": "CG analytic downward proxy only; native/product body OFF; no calibrated photometry"
+    },
+    {
+      "name": "CG ONLY dining warm area cg-only-p0-dining-pendant-4",
+      "referenceId": "cg-only-p0-dining-pendant-4",
+      "location": [
+        2.5999999046325684,
+        -3.384999990463257,
+        1.7389999628067017
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": "DISK",
+      "diameterM": 0.18000000715255737,
+      "illustrativeEnergy": 5.0,
+      "blackbodyK": 2700,
+      "emissionNodeStrength": 1,
+      "scope": "CG analytic downward proxy only; native/product body OFF; no calibrated photometry"
+    }
+  ]
+}
