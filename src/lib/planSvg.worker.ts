@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 
 import { buildPlanSvg, PLAN_SVG_FONT_FAMILY, PLAN_SVG_SIZE, PLAN_SVG_PHYSICAL_SIZE } from './planSvg';
+import {assertSvgDxfPrecisionOnly} from './fixtureProjectionMetadataV2';
 import { buildA3DrawingPdfBuffer, rgbaToRgb, canEmbedDraftJpPlanFont, canEmbedDraftJpTitlePlanFont } from './planPdfWorker';
 import { grayscalePlanPreview } from './planGrayPreview';
 import { splitOverallDimensionsForPdf } from './planPdfVectorDimensions';
@@ -79,6 +80,7 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
   const { id, document, options } = request;
   let cacheTicket:ReturnType<ExactA3RepeatCache['begin']>|undefined;
   try {
+    if(request.kind!=='svg')assertSvgDxfPrecisionOnly(options);
     const svg = buildPlanSvg(document, options);
     const buildDurationMs = performance.now() - startedAt;
     if (request.kind === 'svg') {

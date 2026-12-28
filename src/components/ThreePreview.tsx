@@ -3,6 +3,7 @@ import { orderedRayFixtureCandidates, sampleRayPosition, raySampleStillCurrent, 
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
 import { guardedShaderCompile } from '../lib/guardedShaderCompile';
+import { cgUdsAuthoredSupportMetadata } from '../lib/cgUdsAuthoredSupportV1';
 import { zoneUsesExplicitFrontWallAuthorityV1 } from '../lib/zoneFrontWallAuthorityV1';
 import type {TenantFrontageGeometryMaster} from '../lib/tenantFrontageGeometry';
 import type {TenantFrontageProjectionView} from '../lib/tenantFrontageProjection';
@@ -22192,7 +22193,9 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
   const failedImports = outcome.cancelled
     ? Math.max(0, requests.length - importedIds.size)
     : outcome.results.filter((result) => result.status === 'rejected').length;
-  if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);}catch(error){disposeObject(root);root.clear();throw error;}}
+  if(cgOptions){try{if(outcome.cancelled||failedImports>0)throw new Error('CG用GLBの原本モデル確認が完了していません');assertCgFixtureRoster(root,options.fixtures);
+    for(const completed of completedImports){const fixture=options.fixtures.find(f=>f.id===completed.fixtureId);if(!fixture)throw Error('CG用GLBの什器識別が一致しません');const metadata=cgUdsAuthoredSupportMetadata(fixture,options.fixtures,completed.root.userData);if(metadata)Object.assign(completed.root.userData,metadata);}
+  }catch(error){disposeObject(root);root.clear();throw error;}}
   // W900 is an isolated Near-only trial. An ordinary artifact must never
   // silently substitute its procedural proxy when the authenticated native
   // root could not be admitted. Other ordinary GLB behavior is unchanged.

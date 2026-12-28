@@ -1,6 +1,7 @@
 import PlanSvgWorker from './planSvg.worker?worker&inline';
 import type { FloorplanDocument } from '../types';
 import { buildPlanSvg, type PlanSvgOptions } from './planSvg';
+import {assertSvgDxfPrecisionOnly} from './fixtureProjectionMetadataV2';
 import type { PlanExportWorkerRequest, PlanExportWorkerResponse } from './planSvgWorkerProtocol';
 
 export const PLAN_SVG_PERFORMANCE_EVENT = 'floorplan:plan-svg-performance';
@@ -159,6 +160,7 @@ export class PlanSvgWorkerClient {
     grayZoningPreview = false,
     onOwnTimeout?: OwnA3TimeoutObserver,
   ): Promise<ArrayBuffer> {
+    try{assertSvgDxfPrecisionOnly(options);}catch(error){return Promise.reject(error);}
     if (this.terminalError) return Promise.reject(this.terminalError);
     const id = this.nextRequestId;
     this.nextRequestId += 1;
@@ -378,6 +380,7 @@ export async function buildDrawingPdfAsync(
     grayZoningPreview = false,
     captureOwnTimeout?: OwnA3TimeoutCapture,
 ): Promise<Blob> {
+  assertSvgDxfPrecisionOnly(options);
   const startedAt = monotonicNow();
   if (typeof window === 'undefined' || typeof Worker === 'undefined') {
     const error = 'この環境ではA3 PDF書き出しWorkerを利用できません';
