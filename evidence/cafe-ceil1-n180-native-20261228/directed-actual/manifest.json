@@ -1,0 +1,95 @@
+{
+  "scope": "N180 B exact directed adapter raw and actual Blender import only, no visual/native/operation admission",
+  "archive": {
+    "bytes": 1547848,
+    "sha256": "f2b588242066180b6577706efead66f81e3723ad1fe6969254e0b02f340c5a55"
+  },
+  "files": [
+    {
+      "path": "n180-directed-source/build_private_ceil1_directed_glb.py",
+      "bytes": 7836,
+      "sha256": "345142c1f22eed5e08464737bb6915d26e2e18accb2f3809972221c9b8f13d04"
+    },
+    {
+      "path": "n180-directed-source/audit_ceil1_private_import.py",
+      "bytes": 9408,
+      "sha256": "5c5e9e115203b7501c2c6a413d3132a29f31bd1e2896b95d8aee232ca6921a5b"
+    },
+    {
+      "path": "ceil1-n180-directed-private-v1/import-receipt.json",
+      "bytes": 363218,
+      "sha256": "7e89ba4116fe77bdaeaa819ac87b4b03819aaa70f28fd15e28aefe655486022b"
+    },
+    {
+      "path": "ceil1-n180-directed-private-v1/private-import-only.glb",
+      "bytes": 10549168,
+      "sha256": "75d2d2beda5f22038811dd617cedac1bb151fb124d7a160f32852f9f18d2fa52"
+    },
+    {
+      "path": "ceil1-n180-directed-private-v1/raw-lineage.json",
+      "bytes": 209997,
+      "sha256": "82e4153fb6d6cce27776a649ec8ef98849687ada80611d496fdeba9d0fba05f9"
+    },
+    {
+      "path": "ceil1-n180-directed-private-build.log",
+      "bytes": 47,
+      "sha256": "d044ee5e4819f4b72104f795ffa5936aac03723563c3c79b893dc75928816b17"
+    },
+    {
+      "path": "ceil1-n180-directed-private-import.log",
+      "bytes": 94472,
+      "sha256": "812dd8b02b7e9f1e3f94043427bc9392272c7aa3f08c920bd64036cca85864ac"
+    }
+  ],
+  "parts": [
+    {
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "d05f9a725c842c565ec63bdf7c00526e81cd0a7169eb41f99f0915a64e049598",
+      "git": "9eebe6bb48c55221eedbd943a08997d44db7ed2a",
+      "name": "part00.bin"
+    },
+    {
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "69edcfcb0cc64e25f4ac1fe8efb81e674b2ffce6254460f852412a9856787662",
+      "git": "8e23dacf2f84e05a1b1757c9832f895f7ae4f630",
+      "name": "part01.bin"
+    },
+    {
+      "offset": 480000,
+      "bytes": 240000,
+      "sha256": "872692501bc800ed8ebb4831a7f1466d02ff43e0d9fdb5890c76cc994bdf3124",
+      "git": "9f5b3a9a52e2c99e4fae8f9cd76c486aa35e9abb",
+      "name": "part02.bin"
+    },
+    {
+      "offset": 720000,
+      "bytes": 240000,
+      "sha256": "46f4d3ebb9d47d956d666e3a8318707b6aa0970e10fa4d3189910bcb156e26e5",
+      "git": "b708212df095e766643492cba72b999d5e6425a1",
+      "name": "part03.bin"
+    },
+    {
+      "offset": 960000,
+      "bytes": 240000,
+      "sha256": "b134a7c916003b31c2fbb71ce866ba4a27731c0a844356efc847a89e69245ef4",
+      "git": "110ce0510b73cf7ddce705360fc3e9e044f5b6f7",
+      "name": "part04.bin"
+    },
+    {
+      "offset": 1200000,
+      "bytes": 240000,
+      "sha256": "00f01af61238c48c39f4d54e81c26cf6ca438af050927b21954124e85bc69c6e",
+      "git": "7a194b38f3ad0e5f1110d3741a2adc190891bdc1",
+      "name": "part05.bin"
+    },
+    {
+      "offset": 1440000,
+      "bytes": 107848,
+      "sha256": "161db38274dea2d8dcc99f9f2a9d14641c0f49dff53b24b687add5c2b5ea2251",
+      "git": "7bce93a2473d77d62acf1c07b0961577d4f256b4",
+      "name": "part06.bin"
+    }
+  ]
+}
