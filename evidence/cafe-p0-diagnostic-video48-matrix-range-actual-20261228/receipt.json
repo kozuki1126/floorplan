@@ -1,0 +1,496 @@
+{
+  "audioStreams": 0,
+  "candidate": "BT709_EXPLICIT_MATRIX_LIMITED_RANGE_ONLY_V1",
+  "command": [
+    "/usr/bin/ffmpeg",
+    "-hide_banner",
+    "-nostdin",
+    "-n",
+    "-fflags",
+    "+bitexact",
+    "-framerate",
+    "24",
+    "-start_number",
+    "0",
+    "-i",
+    "/tmp/cafe-p0-video48-encode-actual/exact-input-frames/frame-%06d.png",
+    "-map",
+    "0:v:0",
+    "-frames:v",
+    "48",
+    "-fps_mode",
+    "passthrough",
+    "-an",
+    "-sn",
+    "-dn",
+    "-vf",
+    "scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-threads:v",
+    "1",
+    "-x264-params",
+    "threads=1:lookahead_threads=1:sliced_threads=0",
+    "-flags:v",
+    "+bitexact",
+    "-map_metadata",
+    "-1",
+    "-metadata",
+    "creation_time=1970-01-01T00:00:00Z",
+    "-movflags",
+    "+faststart"
+  ],
+  "decodeCommand": [
+    "/usr/bin/ffmpeg",
+    "-v",
+    "error",
+    "-nostdin",
+    "-threads",
+    "1",
+    "-filter_threads",
+    "1",
+    "-i",
+    "/tmp/cafe-p0-video48-matrix-range-v1-actual/diagnostic-A.mp4",
+    "-map",
+    "0:v:0",
+    "-an",
+    "-sn",
+    "-dn",
+    "-fps_mode",
+    "passthrough",
+    "-pix_fmt",
+    "rgb24",
+    "-f",
+    "rawvideo",
+    "-"
+  ],
+  "displayPtsAll48Exact": true,
+  "duration": "2/1",
+  "frameCount": 48,
+  "frameRate": "24/1",
+  "packageAdmission": false,
+  "priorHoldReviewSha256": "f5a060f8e92d100bbef24af730131e6b3b16163512921dd9726dfda1b5f48480",
+  "priorHoldUnchanged": true,
+  "priorVideoSha256": "76b16fda2def20ab832e549a9f143f2542e6c222010d22eb3d1e904b36632a10",
+  "qualityAdmission": false,
+  "rendererAdmission": false,
+  "scope": "one separate encoding diagnostic; source display RGB bytes unchanged; no sRGB transfer/primaries assertion; no calibrated display equivalence",
+  "sourceColorEvidence": "AgX/exposure0/gamma1 known; no PNG sRGB/gAMA/cHRM/iCCP/cICP, display device not explicitly captured.",
+  "sourcePngsUnchanged": true,
+  "sourceRoiMetrics": [
+    {
+      "counterBaseEdge": {
+        "decodedEdgeY": 315.5,
+        "decodedNegativeGradient": 45.762,
+        "displacementPx": 0.0,
+        "pass": true,
+        "rectXYXYexclusive": [
+          260,
+          305,
+          380,
+          334
+        ],
+        "sourceEdgeY": 315.5,
+        "sourceNegativeGradient": 45.330983333333364,
+        "strengthRatio": 1.0095082134772422
+      },
+      "decodedRgbSha256": "da56d91ac622397cafb64bd29a111a1011457c9b4ef395d0d5bb6a6adb942cd3",
+      "frame": 0,
+      "pass": true,
+      "rois": {
+        "counter-front-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.76,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            250,
+            170,
+            390,
+            250
+          ],
+          "signedChannelMean": [
+            -1.255,
+            -1.9219642857142858,
+            -1.677142857142857
+          ]
+        },
+        "dark-backwall-floor-boundary-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 3.606060606060606,
+          "p95AbsRgb": 8.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            608,
+            98,
+            630,
+            102
+          ],
+          "signedChannelMean": [
+            -0.45454545454545453,
+            -1.0,
+            -0.22727272727272727
+          ]
+        },
+        "neutral-wall-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.5622222222222222,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            20,
+            80,
+            100,
+            170
+          ],
+          "signedChannelMean": [
+            -1.086111111111111,
+            -1.5911111111111111,
+            -1.175
+          ]
+        },
+        "oak-floor-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 2.0060331825037707,
+          "p95AbsRgb": 5.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            525,
+            155,
+            610,
+            220
+          ],
+          "signedChannelMean": [
+            -0.8693212669683258,
+            -1.6195475113122173,
+            -1.0275113122171946
+          ]
+        }
+      },
+      "sourceSha256": "aa3a20241a62e04bc032e7bc83d8953a3289f24e3e77d9f1305f08e06fc803fd"
+    },
+    {
+      "counterBaseEdge": {
+        "decodedEdgeY": 318.5,
+        "decodedNegativeGradient": 34.35000000000002,
+        "displacementPx": 0.0,
+        "pass": true,
+        "rectXYXYexclusive": [
+          260,
+          305,
+          380,
+          334
+        ],
+        "sourceEdgeY": 318.5,
+        "sourceNegativeGradient": 34.72008166666669,
+        "strengthRatio": 0.9893409908934067
+      },
+      "decodedRgbSha256": "f264d979f81154fddd185a423d9d18679879f779f60db1bed0be85fa74fc55f3",
+      "frame": 24,
+      "pass": true,
+      "rois": {
+        "counter-front-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.823422619047619,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            250,
+            170,
+            390,
+            250
+          ],
+          "signedChannelMean": [
+            -1.2386607142857142,
+            -1.9059821428571428,
+            -1.7988392857142856
+          ]
+        },
+        "dark-backwall-floor-boundary-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 4.6477272727272725,
+          "p95AbsRgb": 12.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            608,
+            84,
+            630,
+            88
+          ],
+          "signedChannelMean": [
+            0.48863636363636365,
+            -1.5227272727272727,
+            -2.227272727272727
+          ]
+        },
+        "neutral-wall-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.6894444444444445,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            20,
+            80,
+            100,
+            170
+          ],
+          "signedChannelMean": [
+            -1.0930555555555554,
+            -1.561388888888889,
+            -1.1044444444444443
+          ]
+        },
+        "oak-floor-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 2.353242835595777,
+          "p95AbsRgb": 6.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            525,
+            155,
+            610,
+            220
+          ],
+          "signedChannelMean": [
+            -0.5467873303167421,
+            -1.6832579185520362,
+            -0.9147511312217195
+          ]
+        }
+      },
+      "sourceSha256": "5e3ab993021047c8adaab4cc4e178eef956e48f250864fd2c43b4b1d696478ba"
+    },
+    {
+      "counterBaseEdge": {
+        "decodedEdgeY": 321.5,
+        "decodedNegativeGradient": 48.823770000000025,
+        "displacementPx": 0.0,
+        "pass": true,
+        "rectXYXYexclusive": [
+          260,
+          305,
+          380,
+          334
+        ],
+        "sourceEdgeY": 321.5,
+        "sourceNegativeGradient": 46.241231666666664,
+        "strengthRatio": 1.0558492548803582
+      },
+      "decodedRgbSha256": "5ef65c45bcb2804e89e95c7ab7ee6809258b8f7ecec6e35db279aaeb13126dea",
+      "frame": 47,
+      "pass": true,
+      "rois": {
+        "counter-front-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.818452380952381,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            250,
+            170,
+            390,
+            250
+          ],
+          "signedChannelMean": [
+            -1.2270535714285715,
+            -1.8875,
+            -1.7425892857142857
+          ]
+        },
+        "dark-backwall-floor-boundary-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 4.492424242424242,
+          "p95AbsRgb": 10.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            608,
+            66,
+            630,
+            70
+          ],
+          "signedChannelMean": [
+            0.5340909090909091,
+            -1.5113636363636365,
+            -2.272727272727273
+          ]
+        },
+        "neutral-wall-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 1.7255555555555555,
+          "p95AbsRgb": 4.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            20,
+            80,
+            100,
+            170
+          ],
+          "signedChannelMean": [
+            -0.9644444444444444,
+            -1.5247222222222223,
+            -0.9555555555555556
+          ]
+        },
+        "oak-floor-appearance": {
+          "clipHighChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clipLowChannelDeltaPercentagePoints": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meanAbsRgb": 2.533333333333333,
+          "p95AbsRgb": 6.0,
+          "pass": true,
+          "rectXYXYexclusive": [
+            525,
+            155,
+            610,
+            220
+          ],
+          "signedChannelMean": [
+            -0.9402714932126697,
+            -1.674027149321267,
+            -1.244524886877828
+          ]
+        }
+      },
+      "sourceSha256": "79b3f4544fca7fb944de2c7bccbe01499d40c2ca11839cc8426db58f3a7c537e"
+    }
+  ],
+  "sourceUntaggedPngCount": 48,
+  "streamColorTags": {
+    "chroma_location": "left",
+    "color_primaries": "unspecified",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "color_transfer": "unspecified"
+  },
+  "terminal": "BT709_MATRIX_RANGE_DISPLAY_RGB_REFERENCE_PASS_ONLY",
+  "thresholds": {
+    "absSignedChannelMean": 4.0,
+    "clipChannelDeltaPercentagePoints": 1.0,
+    "edgeMaxDisplacementPx": 1.0,
+    "edgeStrengthRatioMax": 1.3,
+    "edgeStrengthRatioMin": 0.7,
+    "meanAbsRgb": 8.0,
+    "p95AbsRgb": 20.0
+  },
+  "twoEncodesByteExact": true,
+  "videoAdmission": false,
+  "videoBytes": 317940,
+  "videoSha256": "c6fafa039774bf7c6f52ff81f123527bd203d1e49733eb52e3d823980704be90",
+  "visualQuality": "HOLD"
+}
