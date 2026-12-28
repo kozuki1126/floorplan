@@ -40,11 +40,20 @@ describe('plan viewing only task-first display templates',()=>{
   expect(render(true,'plan')).not.toContain('display-template-controls');
   expect(render(true,'three')).not.toContain('display-template-controls');
  });
- it('exact legacy markup in explicit 3D and split viewer, and all editing modes',()=>{
-  const legacy=render(true);expect(render(true,'three')).toBe(legacy);expect(render(true,'split')).toBe(legacy);
-  expect(legacy).toContain('<p class="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>');
-  expect(legacy.indexOf('aria-label="階間接続"')).toBeLessThan(legacy.indexOf('表示テンプレート'));
-  expect(legacy.indexOf('表示テンプレート')).toBeLessThan(legacy.indexOf('data-test-walkthrough-sidecar'));
-  const edit=render(false);for(const mode of ['plan','three','split'] as const)expect(render(false,mode)).toBe(edit);
+ it('shares only the existing compact protected-view notice across all viewer modes; preserves legacy non-plan control order',()=>{
+  const compact=render(true);expect(render(true,'three')).toBe(compact);expect(render(true,'split')).toBe(compact);
+  const full='閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。';
+  const visible='閲覧・編集保護｜表示・カメラ設定のみ';
+  const notice='<p class="mode-readonly-notice" role="status"><span aria-hidden="true">'+visible+'</span><span class="sr-only">'+full+'</span></p>';
+  for(const html of [render(true,'plan'),compact,render(true,'three'),render(true,'split')]){
+   expect(html.split(notice)).toHaveLength(2);
+   expect(html.split(full)).toHaveLength(2);
+   expect(html.indexOf(notice)).toBeLessThan(html.indexOf('階・基準高さ'));
+   expect(html).not.toContain('<p class="mode-readonly-notice" role="status">'+full+'</p>');
+  }
+  expect(compact.indexOf('aria-label="階間接続"')).toBeLessThan(compact.indexOf('表示テンプレート'));
+  expect(compact.indexOf('表示テンプレート')).toBeLessThan(compact.indexOf('data-test-walkthrough-sidecar'));
+  const edit=render(false);expect(edit).not.toContain('class="mode-readonly-notice"');
+  for(const mode of ['plan','three','split'] as const)expect(render(false,mode)).toBe(edit);
  });
 });

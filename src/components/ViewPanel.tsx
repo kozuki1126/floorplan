@@ -254,11 +254,10 @@ export function ViewPanel({
   );
   return (
     <div className="view-panel">
-      {planViewing && <p className="mode-readonly-notice" role="status">
+      {readOnly && <p className="mode-readonly-notice" role="status">
         <span aria-hidden="true">閲覧・編集保護｜表示・カメラ設定のみ</span>
         <span className="sr-only">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</span>
       </p>}
-      {readOnly && !planViewing && <p className="mode-readonly-notice" role="status">閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。</p>}
       {planViewing && displayTemplateControls}
       <section className="panel-block">
         <div className="block-header"><h2>階・基準高さ</h2><button type="button" className="icon-tool" title={readOnly ? '編集モードで階を追加できます' : '階を追加'} aria-label="階を追加" disabled={readOnly} onClick={onAddLevel}><Plus size={14} /></button></div>
