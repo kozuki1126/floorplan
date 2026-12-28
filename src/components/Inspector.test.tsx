@@ -164,6 +164,41 @@ describe('direct navigation to an overlapped support fixture', () => {
     expect(ui).toContain('支持台未選択');
     expect(ui).toContain('卓上機器だけに適用');
   });
+  it.each([false,true])('catalog opens search-first, retains visible support context before the same results (readOnly=%s)',(readOnly)=>{
+    const sameName={...table,id:'other-table'};
+    const before=JSON.stringify([table,sameName,stove]);
+    const html=markup(stove,[table,sameName,stove],readOnly);
+    const catalog=html.slice(html.indexOf('<details class="catalog-disclosure asset-catalog"'));
+    const search=catalog.match(/<input[^>]*data-catalog-search="true"[^>]*>/)?.[0]??'';
+    const support=catalog.match(/<select[^>]*aria-label="卓上設置先"[^>]*>[\s\S]*?<\/select>/)?.[0]??'';
+    const markers=['aria-label="実寸プリセットを検索"','id="asset-result-count"','aria-label="実寸プリセットカテゴリ絞り込み。矢印キーで移動"','aria-label="3Dモデル種別"','id="asset-catalog-scope"','aria-label="卓上設置先"','id="asset-catalog-support-scope"','id="asset-preset-results"'];
+    let last=-1;
+    for(const marker of markers){const index=catalog.indexOf(marker);expect(index).toBeGreaterThan(last);last=index;expect(catalog.split(marker)).toHaveLength(2);}
+    expect(catalog.slice(catalog.indexOf('</summary>')+10,catalog.indexOf(search))).not.toMatch(/<(input|select|button|textarea|details)\b/);
+    expect(search).toContain('aria-controls="asset-preset-results"');
+    expect(search).toContain('aria-describedby="asset-result-count"');
+    expect(search).toContain('aria-keyshortcuts="/"');
+    expect(search).toContain('style="min-height:44px"');
+    expect(search).not.toContain('disabled');
+    expect(support).toContain('aria-describedby="asset-catalog-support-scope"');
+    expect(support).toContain('style="min-height:44px;min-width:0"');
+    expect(support.includes('disabled=""')).toBe(readOnly);
+    expect(support).toContain('<option value="" selected="">自動（支持台未選択）</option>');
+    expect(support).toContain('value="'+table.id+'"');
+    expect(support).toContain('value="other-table"');
+    expect(support).toContain('other-table'.slice(-6));
+    const selectedCatalog=markup(table,[table,sameName,stove],readOnly).match(/<select[^>]*aria-label="卓上設置先"[^>]*>[\s\S]*?<\/select>/)?.[0]??'';
+    expect(selectedCatalog).toContain('<option value="" selected="">自動（'+table.name+'）</option>');
+    expect(catalog).toContain('卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。');
+    expect(catalog).toContain('内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。');
+    expect(catalog.match(/<button[^>]*class="asset-preset"[^>]*tabindex="0"[^>]*>/g)).toHaveLength(1);
+    expect(catalog.match(/<button[^>]*class="asset-tab active"[^>]*tabindex="0"[^>]*>/g)).toHaveLength(1);
+    const rows=catalog.match(/<button[^>]*class="asset-preset"[^>]*>/g)??[];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every(row=>row.includes('disabled=""')===readOnly)).toBe(true);
+    expect(rows.every(row=>row.includes('title=')&&row.includes('aria-label=')&&row.includes('ミリメートルを追加'))).toBe(true);
+    expect(JSON.stringify([table,sameName,stove])).toBe(before);
+  });
   it('offers bounded add-count repeats for standalone chairs but not for tabletop equipment',()=>{
     const chair = {...table,kind:'chair' as const,assetPresetId:undefined,supportFixtureId:undefined};
     const standalone=markup(chair,[chair]);

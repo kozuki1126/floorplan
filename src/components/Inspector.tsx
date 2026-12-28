@@ -1926,14 +1926,6 @@ export function Inspector({
         <details ref={assetCatalogRef} className="catalog-disclosure asset-catalog">
           <summary aria-keyshortcuts="/" onKeyDown={event=>{if(event.key===' '||event.code==='Space')event.stopPropagation();}}><span>実寸プリセット</span><span className="catalog-summary-meta"><kbd>/</kbd><span className="catalog-count">{FIXTURE_ASSET_PRESETS.length}</span></span></summary>
           <div className="catalog-content">
-            <label className="field">
-              <span>卓上設置先</span>
-              <select aria-label="卓上設置先" value={explicitCatalogSupport?.id ?? ''} disabled={readOnly} onChange={event=>setCatalogSupportId(event.target.value)}>
-                <option value="">自動（{selectedCatalogSupport ? selectedCatalogSupport.name : '支持台未選択'}）</option>
-                {catalogSupports.map(support=><option key={support.id} value={support.id}>{supportOptionLabel(support,catalogSupports)}</option>)}
-              </select>
-            </label>
-            <p className="hint">卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。</p>
             <div className="asset-filter">
               <div className="asset-search">
                 <Search size={13} aria-hidden="true" />
@@ -1941,6 +1933,7 @@ export function Inspector({
                   ref={assetSearchRef}
                   type="search"
                   data-catalog-search="true"
+                  style={{minHeight:44}}
                   value={assetQuery}
                   aria-label="実寸プリセットを検索"
                   aria-controls="asset-preset-results"
@@ -1966,7 +1959,7 @@ export function Inspector({
                   }}
                 />
                 {assetQuery && (
-                  <button type="button" className="asset-search-clear" aria-label="プリセット検索をクリア" onClick={() => { setAssetQuery(''); assetSearchRef.current?.focus(); }}>
+                  <button type="button" className="asset-search-clear" style={{width:44,height:44}} aria-label="プリセット検索をクリア" onClick={() => { setAssetQuery(''); assetSearchRef.current?.focus(); }}>
                     <X size={13} aria-hidden="true" />
                   </button>
                 )}
@@ -2019,6 +2012,14 @@ export function Inspector({
               </label>
               <small id="asset-catalog-scope" className="asset-catalog-scope">内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。</small>
             </div>
+            <label className="field">
+              <span>卓上設置先</span>
+              <select aria-label="卓上設置先" aria-describedby="asset-catalog-support-scope" style={{minHeight:44,minWidth:0}} value={explicitCatalogSupport?.id ?? ''} disabled={readOnly} onChange={event=>setCatalogSupportId(event.target.value)}>
+                <option value="">自動（{selectedCatalogSupport ? selectedCatalogSupport.name : '支持台未選択'}）</option>
+                {catalogSupports.map(support=><option key={support.id} value={support.id}>{supportOptionLabel(support,catalogSupports)}</option>)}
+              </select>
+            </label>
+            <p className="hint" id="asset-catalog-support-scope">卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。</p>
             <div
               ref={assetPresetListRef}
               id="asset-preset-results"

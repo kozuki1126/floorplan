@@ -38,6 +38,9 @@ export function FixturePlacementModeControls({unit,anchor,onChangeUnit,onChangeA
       <ModeChoice<Anchor> name={id+'-anchor'} value="corner" current={anchor} label="回転前左上" full="回転前左上（既定）" onChange={onChangeAnchor}/>
       <ModeChoice<Anchor> name={id+'-anchor'} value="center" current={anchor} label="中心" full="中心（幅・奥行変更時も固定）" onChange={onChangeAnchor}/>
     </div>
-    <p className="hint">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</p>
+    <p className="hint" data-role="fixture-placement-input-rule" style={{position:'relative'}}>
+      <span aria-hidden="true" title="数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。">数値のみは選択単位。m/cm/mm・四則演算可。座標はグリッド非依存。</span>
+      <span className="sr-only">数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。</span>
+    </p>
   </>;
 }

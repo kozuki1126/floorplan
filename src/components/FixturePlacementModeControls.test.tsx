@@ -21,7 +21,16 @@ describe('basic placement native mode choices',()=>{
         expect(html).toContain('aria-label="'+label+'"');
         expect(html).toContain('title="'+label+'"');
       }
-      expect(html).toContain('数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。');
+      const hint=html.match(/<p[^>]*data-role="fixture-placement-input-rule"[^>]*>[\s\S]*?<\/p>/)?.[0]??'';
+      const full='数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。';
+      const compact='数値のみは選択単位。m/cm/mm・四則演算可。座標はグリッド非依存。';
+      expect(hint).toContain('title="'+full+'"');
+      expect(hint).toContain('<span aria-hidden="true" title="'+full+'">'+compact+'</span>');
+      expect(hint).toContain('<span class="sr-only">'+full+'</span>');
+      expect(hint).toContain('style="position:relative"');
+      expect([...compact]).toHaveLength(35);
+      expect([...full]).toHaveLength(44);
+      expect(hint).not.toMatch(/<(button|input|a|details|summary)\b|tabindex=/i);
     });
   }
   it('keeps group names unique across component instances and native fieldset disabled inheritance',()=>{
