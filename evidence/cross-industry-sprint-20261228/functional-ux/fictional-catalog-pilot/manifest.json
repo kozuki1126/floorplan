@@ -1,0 +1,416 @@
+{
+  "schema": "fictional-project-catalog-private-pilot-source-v1",
+  "status": "SOURCE_ONLY_PRIVATE_CANDIDATE_NOT_TESTED_NOT_ADOPTED",
+  "branch": "work/aaa-foundation-20261223",
+  "base": {
+    "files": 1264,
+    "sha256": "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+    "defaultRuntime8UnchangedHistorical": true
+  },
+  "candidate": {
+    "files": 1268,
+    "sha256": "b4f5076e6382496b145c31363fbd9c2ae8c4924eb8931d375778f405cb021619",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+    "paths": {
+      "src/lib/fictionalProjectCatalog.ts": {
+        "pre": null,
+        "post": [
+          18732,
+          "ee134174d6615425b604f4f3e6d2704730f3e51e3e97e1d39f68147c1bcf7096"
+        ],
+        "gitSHA": "4d4b925d9050e36a93958dd555982828f93d1ddd"
+      },
+      "src/lib/fictionalProjectCatalog.test.ts": {
+        "pre": null,
+        "post": [
+          5130,
+          "19ea48f7aad24c8fb4853e789fccd26e581fa1eb083d745c91fab30d3c407815"
+        ],
+        "gitSHA": "1c49459d0e26138df21ca70a5ab4c224d7a106b6"
+      },
+      "src/components/FictionalProjectCatalogDetails.tsx": {
+        "pre": null,
+        "post": [
+          2007,
+          "e29f16782f707a043623917b53bf1af55255f466c14ab0885dea85300da1c79e"
+        ],
+        "gitSHA": "17e8e89ab447dafe76a682ca11f46e89e88ef54e"
+      },
+      "src/components/FictionalProjectCatalogDetails.test.tsx": {
+        "pre": null,
+        "post": [
+          4028,
+          "71bed5888c5162908f8294432f01cef07c9be949d4e82b505f349b2be947566d"
+        ],
+        "gitSHA": "1e35ffe4982a26585ea6c370263aa18138493677"
+      },
+      "src/components/ExportPanel.tsx": {
+        "pre": [
+          35916,
+          "9e0666955065b6abe9a0cc7b79e31369b2a6e08ae3b6e3037bb3d411c8dac1c7"
+        ],
+        "post": [
+          37837,
+          "71b9ef35644ca77fa8bc3c15ebbcbc51da862a4cc471a125b3277c00fbfb17b6"
+        ],
+        "gitSHA": "c6c4d6ea727ad13939126da69f24c98f929fd35a"
+      },
+      "src/components/ExportPanelBusinessSamplesDisclosure.css": {
+        "pre": [
+          956,
+          "d7501584d6046a270dcb2a04ae87e629078537687780951f06f18640ecca4d1d"
+        ],
+        "post": [
+          1861,
+          "a2ca9bea6a5566e300eda854f2607e9a8d52d9c392f23f9b48438455f897d4f7"
+        ],
+        "gitSHA": "2c71f6527cc8cd8c11751cda23e9f86188e94eee"
+      }
+    },
+    "remoteExact": [
+      {
+        "path": "src/lib/fictionalProjectCatalog.ts",
+        "gitSHA": "4d4b925d9050e36a93958dd555982828f93d1ddd",
+        "remoteExact": true
+      },
+      {
+        "path": "src/lib/fictionalProjectCatalog.test.ts",
+        "gitSHA": "1c49459d0e26138df21ca70a5ab4c224d7a106b6",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/FictionalProjectCatalogDetails.tsx",
+        "gitSHA": "17e8e89ab447dafe76a682ca11f46e89e88ef54e",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/FictionalProjectCatalogDetails.test.tsx",
+        "gitSHA": "1e35ffe4982a26585ea6c370263aa18138493677",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/ExportPanel.tsx",
+        "gitSHA": "c6c4d6ea727ad13939126da69f24c98f929fd35a",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/ExportPanelBusinessSamplesDisclosure.css",
+        "gitSHA": "2c71f6527cc8cd8c11751cda23e9f86188e94eee",
+        "remoteExact": true
+      }
+    ],
+    "assetAdds": 12,
+    "assetBytes": 512382,
+    "assets": [
+      {
+        "path": "assets/samples/fictional-projects/cafe-original.floorplan.json",
+        "bytes": 44379,
+        "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "gitSHA": "08720fcc24e9f986c2f97dfe085a07c21daee7e1",
+        "sourceOriginal": "evidence/fictional-store-audit-20261227/cafe.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "business-sample-fictional-cafe-morning-light",
+        "fixtureCount": 30,
+        "assetCount": 12,
+        "wallCount": 1,
+        "openingCount": 3,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": 4,
+        "group": "base",
+        "industry": "カフェ",
+        "verification": "過去2D・CG原本照合（限定）",
+        "proofScope": "1264 歴史対照 CG GLB・receipt 同一。現行実画面未確認。",
+        "proofSha": "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037"
+      },
+      {
+        "path": "assets/samples/fictional-projects/yoru-original.floorplan.json",
+        "bytes": 38226,
+        "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "gitSHA": "304435bc1926646317f9b20b6770f8506897cd1d",
+        "sourceOriginal": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "business-sample-fictional-ramen-yoru",
+        "fixtureCount": 24,
+        "assetCount": 12,
+        "wallCount": 1,
+        "openingCount": 3,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": 5,
+        "group": "base",
+        "industry": "飲食店",
+        "verification": "CAD・CG原本照合（限定）",
+        "proofScope": "1255 B1対照A0/A1原本完全一致。厨房正面の明示開口は原案なし。",
+        "proofSha": "56d7e48de2d56553f91e46334a90ecaf749b74a0ea713717a2da914124b2c383"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-original.floorplan.json",
+        "bytes": 38314,
+        "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "gitSHA": "7c6fdc731664a0bf766531d49285487512473183",
+        "sourceOriginal": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fictional-bakery-mugi-20261227",
+        "fixtureCount": 17,
+        "assetCount": 14,
+        "wallCount": 5,
+        "openingCount": 6,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "base",
+        "industry": "製造併設ベーカリー",
+        "verification": "過去2D確認・CG品質保留",
+        "proofScope": "過去独立2D・業務監査。全体CG品質保留。未配置・製造動作・施工未確認。",
+        "proofSha": "2e1896fccfd5db207dc4730f2601f18a267f6126d0fb3fb343fa7461dac9f300"
+      },
+      {
+        "path": "assets/samples/fictional-projects/localmart-original.floorplan.json",
+        "bytes": 40326,
+        "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+        "gitSHA": "7b1c8d3293eaeb7df165bfa02e536e48fd083772",
+        "sourceOriginal": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fiction-localmart",
+        "fixtureCount": 21,
+        "assetCount": 10,
+        "wallCount": 6,
+        "openingCount": 5,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "base",
+        "industry": "コンビニ",
+        "verification": "1255 CG原本照合（限定）",
+        "proofScope": "閉状態の源泉形状のみ。搬入・開扉・冷却・実稼働は未確認。",
+        "proofSha": "086380531731fd3e8ce073c792ee508f91722f044764b2588e693e6fd199ae58"
+      },
+      {
+        "path": "assets/samples/fictional-projects/atelier-original.floorplan.json",
+        "bytes": 34530,
+        "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "gitSHA": "f1fc6a8950142d2610d3a70b67ead901777a2b1a",
+        "sourceOriginal": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fiction-atelier",
+        "fixtureCount": 13,
+        "assetCount": 8,
+        "wallCount": 3,
+        "openingCount": 4,
+        "ceilingCount": 0,
+        "tenant": true,
+        "nativeLedgerCount": null,
+        "group": "base",
+        "industry": "アパレル",
+        "verification": "過去2D確認・施設条件保留",
+        "proofScope": "過去1440実画面2D15/15。元の3DはHOLD、共用部・貸主条件未確認。",
+        "proofSha": "1d9ce02ad7c039501cedf9ec2dee8b90c036aa601255067b73877148945f6968"
+      },
+      {
+        "path": "assets/samples/fictional-projects/hibiki-original.floorplan.json",
+        "bytes": 55795,
+        "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "gitSHA": "17b61029a56ad74f28dd3b4ba02adfa8dd1997da",
+        "sourceOriginal": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fictional-mini-super-hibiki-20261227",
+        "fixtureCount": 28,
+        "assetCount": 14,
+        "wallCount": 5,
+        "openingCount": 7,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "base",
+        "industry": "食品小売",
+        "verification": "過去2D確認・CG品質保留",
+        "proofScope": "過去独立2D・業務監査。全体CG品質保留。商品容量・棚連結・冷却・搬入条件未確認。",
+        "proofSha": "2e1896fccfd5db207dc4730f2601f18a267f6126d0fb3fb343fa7461dac9f300"
+      },
+      {
+        "path": "assets/samples/fictional-projects/east-court.floorplan.json",
+        "bytes": 66223,
+        "sha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+        "gitSHA": "3f96da480f7845b4ccd401604dddbf480bbf7ee2",
+        "sourceOriginal": "/tmp/cafe-east-court-v1.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fictional-cafe-morning-light-east-court-v1",
+        "fixtureCount": 34,
+        "assetCount": 14,
+        "wallCount": 3,
+        "openingCount": 10,
+        "ceilingCount": 1,
+        "tenant": false,
+        "nativeLedgerCount": 4,
+        "group": "base",
+        "industry": "カフェ・別設計",
+        "verification": "CAD・源泉形状確認（限定）",
+        "proofScope": "実CAD・壁開口差分のみ。景観・設置・現行実画面は未確認。",
+        "proofSha": "059be80f6eb339a18da1247f2237d70b145371bc338d4d04b36b6c1ab9273460",
+        "parentId": "cafe-original"
+      },
+      {
+        "path": "assets/samples/fictional-projects/yoru-b1.floorplan.json",
+        "bytes": 38949,
+        "sha256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+        "gitSHA": "311e9557544acbb8a3d4a173b89bbc5abd245544",
+        "sourceOriginal": "/tmp/yoru-B1-authority.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "business-sample-fictional-ramen-yoru",
+        "fixtureCount": 24,
+        "assetCount": 12,
+        "wallCount": 2,
+        "openingCount": 4,
+        "ceilingCount": 0,
+        "tenant": false,
+        "nativeLedgerCount": 5,
+        "group": "variant",
+        "industry": "飲食店",
+        "verification": "1255 CAD/CG差分照合（限定）",
+        "proofScope": "959非対象ノード一致。上部壁追加は別設計、通路幅・消防・実施工未確認。",
+        "proofSha": "56d7e48de2d56553f91e46334a90ecaf749b74a0ea713717a2da914124b2c383",
+        "parentId": "yoru-original"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-ceil1.floorplan.json",
+        "bytes": 38932,
+        "sha256": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+        "gitSHA": "2cd1205750eb140f8b4c3dffa4144ac4d54a0e03",
+        "sourceOriginal": "evidence/MUGI-ceiling-reference-prereg/bakery-C-ceiling-reference.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fictional-bakery-mugi-20261227",
+        "fixtureCount": 17,
+        "assetCount": 14,
+        "wallCount": 5,
+        "openingCount": 6,
+        "ceilingCount": 1,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "variant",
+        "industry": "製造併設ベーカリー",
+        "verification": "過去CAD/CG原本照合（限定）",
+        "proofScope": "旧17配置参照と天井差分のCG原本SHA。現行実画面・取付条件未確認。",
+        "proofSha": "57e779314c32c96092f4d9c6bbac839a24fc2c55ce5c1177d2205ab2d24a456a",
+        "parentId": "mugi-original"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-xfx-off.floorplan.json",
+        "bytes": 39314,
+        "sha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+        "gitSHA": "8794e4bfd7d1e49bae83b127488f37985ea8b5d7",
+        "sourceOriginal": "evidence/MUGI-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fictional-bakery-mugi-20261227",
+        "fixtureCount": 29,
+        "assetCount": 15,
+        "wallCount": 5,
+        "openingCount": 6,
+        "ceilingCount": 1,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "variant",
+        "industry": "製造併設ベーカリー",
+        "verification": "1255 CAD原本照合（限定）",
+        "proofScope": "29配置/15資産、CAD反復一致。吊り・取付・照度・電気は未確認。",
+        "proofSha": "958c1d12e280e57dff78a02d0e47ba76fca69997655a6981e96d94c872a0752e",
+        "parentId": "mugi-original"
+      },
+      {
+        "path": "assets/samples/fictional-projects/localmart-ceil1.floorplan.json",
+        "bytes": 40674,
+        "sha256": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+        "gitSHA": "7f140b31aad89bd1974b0f441d58d496f62258e9",
+        "sourceOriginal": "/tmp/localmart-ceil1-industry-1255.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fiction-localmart",
+        "fixtureCount": 21,
+        "assetCount": 10,
+        "wallCount": 6,
+        "openingCount": 5,
+        "ceilingCount": 1,
+        "tenant": false,
+        "nativeLedgerCount": null,
+        "group": "variant",
+        "industry": "コンビニ",
+        "verification": "1255 CG原本照合（限定）",
+        "proofScope": "天井12三角面の差分。照明、開扉、商品・運用は別の未確認課題。",
+        "proofSha": "5692e7e8cd5bdd57ab72a0139795b7f6b1082af4fb65599550ec460b8971d700",
+        "parentId": "localmart-original"
+      },
+      {
+        "path": "assets/samples/fictional-projects/atelier-facility.floorplan.json",
+        "bytes": 36720,
+        "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+        "gitSHA": "7bb3719140880fe0f99b0ddc0133794e8e639757",
+        "sourceOriginal": "/tmp/atelier-facility-raw-source/atelier-facility-reference-v1.floorplan.json",
+        "remoteExact": true,
+        "immutableCopy": true,
+        "projectId": "fiction-atelier-facility-reference-v1",
+        "fixtureCount": 13,
+        "assetCount": 8,
+        "wallCount": 6,
+        "openingCount": 4,
+        "ceilingCount": 1,
+        "tenant": true,
+        "nativeLedgerCount": null,
+        "group": "variant",
+        "industry": "商業テナント",
+        "verification": "1226 CG原本照合（限定）",
+        "proofScope": "13配置・8資産、明示壁と天井。共用部・貸主・電力・施工未確認。",
+        "proofSha": "35b9c8a3fade50a4f1ed2cd49fb47d7ff0c4b1be82c54f65cfb640d38308cb89",
+        "parentId": "atelier-original"
+      }
+    ]
+  },
+  "ui": {
+    "existing27": "unchanged businessSampleLibrary and existing confirmation; one existing closed disclosure and selector, no duplicate navigation",
+    "privateFlag": "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE==='1'",
+    "default": "off; not deployed; actual off-runtime byte equality not asserted (static CSS/imports may remain)",
+    "enabled": "7 authored design examples (six industries, East Court second café), 5 separate native variants, 1 non-loadable CG-only reference; 40 selectable rows including 27 original",
+    "actions": "same existing public onImport, all replace confirmation/locked notice/Undo history destruction warning retained; selecting or viewing has no load and CG-only is disabled, readOnly/busy blocked; exact immutable raw SHA/bytes/shape and ordinary parse with strict authored equality, no native normalization except additive view defaults with explicit values exact. Any mismatch is HOLD before callback; no automatic repair, no asset registration, no CG lighting applied."
+  },
+  "tests": {
+    "newAuthored": 9,
+    "newFiles": 2,
+    "expectedFullIfSameBase": [
+      478,
+      4922
+    ],
+    "target": [
+      "src/lib/fictionalProjectCatalog.test.ts",
+      "src/components/FictionalProjectCatalogDetails.test.tsx",
+      "src/lib/businessSampleLibrary.test.ts",
+      "src/components/ExportPanelBusinessSamplesDisclosure.test.ts",
+      "src/lib/storage.test.ts",
+      "src/App.test.ts",
+      "src/lib/planningReservationReference.test.ts",
+      "src/lib/cgGlbExportContract.test.ts"
+    ],
+    "note": "Exact source and source-only checks; no target execution yet. Native exact-source tests may expose parser normalization; preserve first HOLD and diagnose field-specific, do not relax to obtain pass. Enabled SSR flag test verifies 40 options but not real browser operation."
+  },
+  "acceptance": [
+    "Stage private root exact1264→1268, only 4 new src + 2 existing component/CSS changes, 12 exact source JSON data copies under explicit new sample directory; no App/storage/renderer/registry/ordinary export files edited; prove original source and all asset originals unmodified, no filename collision.",
+    "Run scoped tests, app/node TSC, docs and full if target passes. Existing 27 manifest choices/data/source exact independent. Old App raw import path, current native lock warning, Undo reset and deployment guards untouched.",
+    "Build default OFF and enabled isolated separately; compare default 8 runtime bytes to adopted1264, if changed do not claim identity/adopt until explicitly validated. Enabled private only; do not set production flag.",
+    "Supported independent browser when available; preserve earlier Chromium socket HOLD. Fixed 1440/390/320 disclosure closed/44px/no horizontal overflow/keyboard+touch, one selector grouped, current doc vs candidate title clear; choose all 7 base and all 5 variants at least1440, representative mobile tenant/base/CG, source proof disclosure accessible, no mutation on selection/cancel/read-only/CG. Verify genuine replace confirmation; current snapshot saved voluntarily first, Undo history destruction explicit (not promise Undo after full replacement). Locked source confirm preserved. On confirmed load compare native authored fields exact against source JSON; same ordinary six exports via direct JSON-import control A0/B/A1, no browser fallback/synthetic screenshot or hidden plan change. Row-specific HOLD remains unavailable; no global formal compliance.",
+    "Possible narrower source-only integration as separate add-only dormant library after own tests, but no user-facing UI activation until actual browser gate. Restore 2 existing files and remove 4 new src/12 source copies to exactly revert private candidate."
+  ],
+  "notClaims": [
+    "current actual screen or user-facing catalog adoption",
+    "seventh different industry",
+    "source variant fulfills reserved equipment or physical operation",
+    "asset registration, CG-only applied to native, formal JIS/installation/site/production"
+  ]
+}
