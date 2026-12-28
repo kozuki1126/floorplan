@@ -1,0 +1,49 @@
+{
+  "terminal": "ACTUAL_ALIAS_STATIC_PASS_AND_ORIGINAL_RESOURCE_HOLD_PRESERVED",
+  "preregGit": "0aca3b69257653a0714fd78806985e43e0b92e6e",
+  "staticHarnessGit": "0af27ef46cb63e611a93b19b75108905d7eb0cc8",
+  "firstResourceHold": "MemAvailable 4193996KiB <4194304 before any arm",
+  "continuationGit": "df5f3822d615d40cb3b9cffe2905d26fb72655b7",
+  "originals": [
+    {
+      "path": "/tmp/run-fos6-memory-v1.sh",
+      "bytes": 1673,
+      "sha256": "25c08ccc25fea87812fafbed58757ec962f9f3d1426fafd3f09ca0835283b2bb",
+      "git": "ad7f8ba386d244d6e353470a84bfa0f08dfa5829"
+    },
+    {
+      "path": "/tmp/fos6-memory-v1-driver.log",
+      "bytes": 239,
+      "sha256": "deb20026cf8746ecbe40922c01d26c540d1668e5d2aa03f44463461092a97e94",
+      "git": "bb9adb55bc4ca10f101386ba93205d620795c4a0"
+    },
+    {
+      "path": "/tmp/fos6-image-alias-v1/alias-build.json",
+      "bytes": 119504,
+      "sha256": "8e63e772ca3a40cb08bfff430b764d6a48dbdd9c09e77175fc8e5d6c21f73748",
+      "git": "b239c4075f7b142a573d23fee2bde9f924130da4"
+    },
+    {
+      "path": "/tmp/fos6-image-alias-v1/alias-independent.json",
+      "bytes": 113843,
+      "sha256": "d8c043184e088f373738c5615ba04ae167c5a281bc4dbe1145967d5cbe39360c",
+      "git": "005785eb71a0e37f86614b890b3665e4efae8ea2"
+    },
+    {
+      "path": "/tmp/fos6-image-alias-v1/B-private-import-plan.json",
+      "bytes": 45512,
+      "sha256": "b79bdf6698b9c20052a3a232de98795c233a36116c156bb6e74824f8081e8822",
+      "git": "9a728f7c60d4be82e40b0f9059e44ab09dc1663a"
+    }
+  ],
+  "derivative": {
+    "path": "/tmp/fos6-image-alias-v1/private-import-only-image-alias.glb",
+    "bytes": 9139564,
+    "sha256": "3e54001211a2c0619f4c8a7239581e9a116f186cfb05dff602ba5e2d1367a125",
+    "originalRawSha256": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "originalRawArchiveGit": "e274a66f2017eb36d4b7c6fbceea85c3c1d389a3",
+    "builderGit": "ad1e02f7f923fb44989949a9efb406fbaad7973d",
+    "reconstruction": "Exact builder replacement of only JSON images and texture.source, raw BIN bytes exact, re-run private fresh directory with original raw and verify SHA. Derivative raw payload not yet duplicated remotely."
+  },
+  "prearmActualMeasuredRSSReduction": false
+}

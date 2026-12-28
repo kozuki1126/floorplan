@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_ONLY_UNEXECUTED_NO_ADMISSION",
+  "purpose": "Native Cycles adaptive sampling 96 cap/min32 threshold .025 seed17 CPU1, fixed96 independent quality control versus historical fixed32; no synthetic guide, denoise, geometry/material/light change, no timing or efficiency proof or A1 claim",
+  "files": [
+    {
+      "path": "industry-adaptive-sampling-v1.py",
+      "git": "7e9dbfb2945df1b79a937e8d3d3d5fa860faf446",
+      "sha256": "645789b831a076ba6136121886c0cfaf74f2046dd2cf0f7ea2cabbf2116ec1af"
+    },
+    {
+      "path": "industry-adaptive-sampling-v1-audit.py",
+      "git": "d54fdcd01739174c8efd7483e9d54094f01ae122",
+      "sha256": "7a5db1556a636a25e45521155e3520961c76442472c98d71085e687453fd0d4d"
+    }
+  ],
+  "fos6": {
+    "native": "/tmp/localmart-fos6-variant-v1.floorplan.json",
+    "raw": "/tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb",
+    "priorRender": "/tmp/localmart-fos6-still-v1-B/LOCALMART-central-six-reference.png",
+    "priorPngSha": "28bb509d3103163d6f188081b5dfa217b54bbf5bfb0782b78a77d53da3205038",
+    "plan": "/tmp/localmart-fos6-camera-v1/B-plan.json",
+    "planSha": "2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965",
+    "fixedCommand": "blender -b -t 1 --python-exit-code 23 --python /tmp/industry-adaptive-sampling-v1.py -- fos6 fixed96 --native /tmp/localmart-fos6-variant-v1.floorplan.json --canonical /tmp/localmart-fos6-raw-v1/B/canonical-source.json --glb /tmp/localmart-fos6-raw-v1/B/offline-diagnostic.glb --raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --plan /tmp/localmart-fos6-camera-v1/B-plan.json --expected-plan-sha 2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965 --independent-raw-receipt /tmp/localmart-fos6-camera-v1/B-independent.json --camera-receipt /tmp/localmart-fos6-camera-v1/B-camera.json --out /tmp/fos6-fixed96-v1",
+    "adaptiveCommand": "same exact source arguments, replace fixed96 with adaptive96 and output with /tmp/fos6-adaptive96-v1",
+    "audit": "python /tmp/industry-adaptive-sampling-v1-audit.py fos6 /tmp/fos6-fixed96-v1 /tmp/fos6-adaptive96-v1 /tmp/fos6-adaptive-audit-v1.json"
+  },
+  "mugi": {
+    "scope": "historical exact B close not latest MUGI scale candidate",
+    "fixedCommand": "blender -b -t 1 --python-exit-code 23 --python /tmp/industry-adaptive-sampling-v1.py -- mugi fixed96 /tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json /tmp/mugi-xfx-reference-actual/B/cg-passive.glb /tmp/mugi-xfx-reference-actual/B/passive-direct-raw.json /tmp/mugi-xfx-reference-actual/B/passive-architecture-raw.json /tmp/mugi-xfx-reference-actual/B/cg-passive-ceiling-raw.json /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual /tmp/mugi-fixed96-v1",
+    "adaptiveCommand": "same exact source arguments, replace fixed96 with adaptive96 and output /tmp/mugi-adaptive96-v1"
+  },
+  "gate": "Each frozen flat ROI >=25% noise reduction vs32, <=1.15× fixed96, abs mean <=3DN both comparisons, edge contrast >=.8 shift <=1px both, clip fraction <=max historic/fixed+.01. First HOLD retain. Actual render only on root grant. Prior unsupported OIDN hold and guide deviations not reclassified."
+}

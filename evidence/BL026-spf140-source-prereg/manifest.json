@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_RUN_NOT_REGISTERED",
+  "scope": "BL-026 new distinct SPF-140 nominal size variant; source-backed static unmachined hood body only. No scope fulfillment or placement.",
+  "source": {
+    "manufacturer": "サンタ株式会社",
+    "sku": "SPF-140",
+    "variant": "D700/H850",
+    "official": [
+      {
+        "url": "https://no1-santa.com/pdf/santa-hood.pdf#page=3",
+        "facts": [
+          "SPF-140 family individual photo and W1400×D700×H850",
+          "D850/H700 separate posture not in this arm"
+        ]
+      },
+      {
+        "url": "https://no1-santa.com/pdf/santa-hood.pdf#page=4",
+        "facts": [
+          "front apron H300, standard reference field 500×250; actual field machining/attached accessories separate"
+        ]
+      },
+      {
+        "url": "https://no1-santa.com/products/chubo.html",
+        "facts": [
+          "SPF-140 photo includes distinct optional SGW-512-2S grease separator, not copied or modeled",
+          "t1.0 stainless joint; source family figure no full manufacturing dimensions"
+        ]
+      }
+    ],
+    "referenceOnly": [
+      "SUS430 body2B/apron #400 proxies",
+      "side rear lower run diagram 300mm",
+      "folds/drain/pressed ribs, seams and side profile approximate",
+      "no price or quotation; never infer from SPF120"
+    ]
+  },
+  "actualDemand": {
+    "native": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+    "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+    "reservation": "hood / BL-026 unplaced-reference; no requiredRectMm; candidate reference old SPF120 unregistered",
+    "knownCounterpart": "fixture-fictional-ramen-yoru-range / MGTX-126F registered floor W1200 D600 H1000 including guard; comparison SPF140 nominal width residual200/depth100 only; centering not a design assignment",
+    "sixOtherOriginalSamples": {
+      "ramen-mihl10-reference-trial": "d46538b9dbc1096f0a43d951ffb99d2293d84004e6ca63ceb7f3354eed5b0207",
+      "ramen-mrycl06-fixed-trial": "d4839228140dd3e3535e35037ba7ad128728ca826e8cdcf0edd85e5daf569562",
+      "ramen-fryer-extension": "e9d07b2aa0a6d23de359ab67a8bca2e8844828ccf38f8e41b0742f7335020c74",
+      "ramen-vtb20-estimated-ticket-trial": "be7a66b74c9c3d643e42af173a5da4ee0c03b6975187f084b800985f9c95adbb",
+      "ramen-bs096-width-trial": "5e709f996033a1399940d5b1e963b6f42584ba9d86cdf5202cb6157ad4fe0c44",
+      "ramen-hr120bt-cold-access-trial": "50babc7971c3399dac3c78ce9c612c45aea0a0bdb519187e8614d96c832ab552"
+    },
+    "notSevenRequiredSPF140": "Seven existing generic requirements, required SKU/quantity/fit unresolved; new dimension variant useful comparison only"
+  },
+  "duplicateAudit": {
+    "assetLedgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "gapMatrixSha": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+    "result": "No SPF-140/spf140 source/preset/public textual matches and no model-named candidate archive; prior SPF120 separate already generated: do not recreate or scale old GLB."
+  },
+  "priorArchive": {
+    "D700": "5bb9b345dfc5e178f14b1001f71e92e10b23eaa130970e7b5e9df22e8e3004f0",
+    "D850": "7f2ed42ec8f9e11b763e7adb40b74a051f07a3f3ff78ec1a5642e2992181924f",
+    "reuse": "Source code analytic panel construction/independent verifier patterns only; independent explicit width and profile coordinates, no old mesh bytes or uniform scaling. Prior visual HOLD retained."
+  },
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "d910da48cee2d472691dc6f5646437848e7a7b42",
+      "sha256": "b608d1da0854547ef1fe24723f2a5707dced0bb690a4b4d946675520185ee736"
+    },
+    {
+      "path": "verify_raw.py",
+      "git": "797c683e659aa8f402e8c679b067bd0a8e695ab8",
+      "sha256": "bdd5ba9ceb1b955c378c51eba5acc4a5a3b5ce808129e0ebd3e6a57c451f62f4"
+    },
+    {
+      "path": "studio.py",
+      "git": "fdc226249ae9d39238386eef2e7a6888f4ad065e",
+      "sha256": "25a51cf5bd8ef18a06204c4b4d39ebcc874034ba47360dc7b703e891ab44d1dc"
+    }
+  ],
+  "gate": {
+    "raw": "Strict 3 LOD expected224/224/140 triangles x3 draws, WDH1400/700/850 +/-0.02mm, true 1mm sheets, four core body components (+6 inferred relief near/mid), one apron, 6/7 separate drains, positive volume and manifold+winding, all plane overlap <0.05mm² incl slope, flat normal>.999, 36 center/open/roof rays and side 4 intersections, opaque exact source roles; no hidden bottom, diagonal closure or cutout",
+    "visual": "640×640 RGB8 48spp CPU1 fixed AgX and four analytic studio areas front-under and rear-top; inspect front apron/diagonal reveal actual shadow and open lower cavity, blank upper closed roof/rear, sheet edge continuity, no zfight/false gas appliance/accessory, clear full silhouette in both images. Reject if white opaque washout obscures real cavity boundaries or source silhouette; source photos optional fitted equipment, so no exact product photo matching or AAA claim.",
+    "future": "Actual run only root-approved resource lane. Never update 157-row registry/backlog counts or fulfill generic PLANNING requirement."
+  },
+  "command": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/spf140-source-v1/generate.py -- /tmp/spf140-d700-h850-v1",
+    "python /tmp/spf140-source-v1/verify_raw.py /tmp/spf140-d700-h850-v1 > /tmp/spf140-d700-h850-v1/raw-proof.json",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/spf140-source-v1/studio.py -- /tmp/spf140-d700-h850-v1 /tmp/spf140-d700-h850-v1/raw-proof.json front-under",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/spf140-source-v1/studio.py -- /tmp/spf140-d700-h850-v1 /tmp/spf140-d700-h850-v1/raw-proof.json rear-top"
+  ]
+}
