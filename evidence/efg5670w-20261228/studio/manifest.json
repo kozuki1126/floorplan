@@ -1,0 +1,61 @@
+{
+  "archive": "efg5670w-fixed-off-studio-20261228.zip",
+  "bytes": 591518,
+  "sha256": "6e0081ec151ac91bef2f7bf9851bab61b250350aed451fb55484d9a687a1e6ff",
+  "files": {
+    "actual/collar.json": {
+      "bytes": 1048,
+      "sha256": "1ec29545c2a093268f400987a2871b8fa9f80862a9837da648195f595fcd71a7"
+    },
+    "actual/collar.log": {
+      "bytes": 5291,
+      "sha256": "e3ba359c2c74e4e26efa907b68ed716287b502f74850818a1ba0ffd7c581cede"
+    },
+    "actual/collar.png": {
+      "bytes": 297240,
+      "sha256": "b9d97c5e39e1c802934d4ca3ad2955c5785b2f934713d62876fa15be9b0ed372"
+    },
+    "actual/underside.json": {
+      "bytes": 1052,
+      "sha256": "4fc40c0be04ae7137fc9b4797d5d3d2c0db1af8407be9282ad1fc3f3bd888cff"
+    },
+    "actual/underside.log": {
+      "bytes": 5294,
+      "sha256": "e83c982bef2e4c5b9324c07ca6498447dec98c9c7f35fa40f8cceb4da4a081a6"
+    },
+    "actual/underside.png": {
+      "bytes": 294339,
+      "sha256": "81e1368f1777cc5daf1bb6392f4793308e85c133622fd6d16124fe618ebce901"
+    },
+    "source/studio.py": {
+      "bytes": 4816,
+      "sha256": "175820c21d6c23126d201704dcee865ae730027e332ee8be26e4a42ffa5f70b5"
+    }
+  },
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "75783fe28ab1a7ee2877990941b488525a4b7ab60f9add8bdbe27ffcf04e5226",
+      "git": "b2c3906c66d70882b3930af962aac690176ba14f"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "c9d2c115dcb43a594079f58889656291788b78b42917c1f2893883b70d424719",
+      "git": "6af26557338f05a4223c5ec3e31d842298ccd806"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 480000,
+      "bytes": 111518,
+      "sha256": "a18d5e074ca3344d68a9a495be60d1ba9e9e638024552e5ebe9f7a9f5d0d955f",
+      "git": "f6ee286cfea5158e73272cb5e5a97693b2fcd42e"
+    }
+  ],
+  "sourceRawManifestGit": "fccc2949f7c80da683a33851e17e48dee1b75b47",
+  "sourceGLBSHA": "81d3e041e68e80d0143fe8fa4e37727b322ca3ef8f880c5f8a625c57422bfec4",
+  "scope": "two fixed OFF source views technical PASS, local geometry readable; whole visual HOLD (flat facets, approximate collar/diffuser materials, no measured finish). No actual light emission or registry/placement/photometry."
+}

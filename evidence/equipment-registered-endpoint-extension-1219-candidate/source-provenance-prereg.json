@@ -1,0 +1,137 @@
+{
+  "scope": "Source-only registered equipment static endpoint extension, target pending, no native placement/operation/accessibility/service clearance/physical/budget/UI/renderer",
+  "sourceMap": {
+    "base": {
+      "files": 1219,
+      "sha256": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779"
+    },
+    "candidate": {
+      "files": 1222,
+      "sha256": "b2ea40a9d45810e657d9132d43828a5d8fe03e3b2719ec6ff001ad796875fe94"
+    },
+    "diff": {
+      "src/lib/equipmentServiceEndpointReferenceV1.ts": {
+        "change": "modify",
+        "before": {
+          "size": 8646,
+          "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5"
+        },
+        "after": {
+          "size": 14555,
+          "sha256": "b2391ea91aa5f9f81957af81a49341319b801a8c636567b8451be18c601b389e"
+        },
+        "gitLocal": "28f5754f552982642e2f5a24b75f39dd28db2e2a",
+        "git": "28f5754f552982642e2f5a24b75f39dd28db2e2a"
+      },
+      "src/lib/equipmentServiceEndpointRegisteredReferenceV1.test.ts": {
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 9973,
+          "sha256": "305e467ee8b5104c15eb6cda13deef9aed8deda99fcefa7833715d857ce2aa0d"
+        },
+        "gitLocal": "3edb8b31e3ebcc68edd111c0483b08531019c6f7",
+        "git": "3edb8b31e3ebcc68edd111c0483b08531019c6f7"
+      },
+      "src/lib/__fixtures__/hr120bt-service-endpoint-source.json": {
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 2375,
+          "sha256": "c70e8b22e85ed9b10597a9d3929d5207e0cae273cd088cab62f8028fd1314ba5"
+        },
+        "gitLocal": "15f99b895be5bf0a1d7af9ab46ce7347ca903219",
+        "git": "15f99b895be5bf0a1d7af9ab46ce7347ca903219"
+      },
+      "src/lib/__fixtures__/bkw62k-service-endpoint-source.json": {
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 2144,
+          "sha256": "aed930bd453191ffe27f502b8b0c809e8c3f3f2cedd85b29a825bee0e23576e8"
+        },
+        "gitLocal": "43d2b9f447ec949a5edc1e34fae84dcfb9f0eff9",
+        "git": "43d2b9f447ec949a5edc1e34fae84dcfb9f0eff9"
+      }
+    }
+  },
+  "sourceNote": {
+    "git": "8ddc9285a9b2cd41320da9e7481067dcc5df2f06",
+    "sha256": "32ff407b1d9e74ca95b525fd4fa31e0fbfdd65d04e9b281564b0f20193a68add",
+    "bytes": 4000
+  },
+  "sourceRecords": {
+    "hr": {
+      "git": "15f99b895be5bf0a1d7af9ab46ce7347ca903219",
+      "size": 2375,
+      "sha256": "c70e8b22e85ed9b10597a9d3929d5207e0cae273cd088cab62f8028fd1314ba5"
+    },
+    "bk": {
+      "git": "43d2b9f447ec949a5edc1e34fae84dcfb9f0eff9",
+      "size": 2144,
+      "sha256": "aed930bd453191ffe27f502b8b0c809e8c3f3f2cedd85b29a825bee0e23576e8"
+    }
+  },
+  "baselineMcp": {
+    "sourceModuleSha": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5",
+    "oldTestUnchanged": true,
+    "responseShapePreserved": true
+  },
+  "cases": {
+    "hr": {
+      "closed": [
+        1200,
+        683,
+        1910
+      ],
+      "openPlan": [
+        1316,
+        1191,
+        null
+      ],
+      "openWidthDerivation": [
+        58,
+        1200,
+        58
+      ],
+      "delta": [
+        116,
+        508,
+        null
+      ],
+      "drawing": "D39032 2024-09-30",
+      "manufacturerDrawing": "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf",
+      "unknownOpenHeight": true,
+      "near": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64"
+    },
+    "bk": {
+      "closed": [
+        286,
+        98,
+        676
+      ],
+      "open": [
+        286,
+        280,
+        676
+      ],
+      "delta": [
+        0,
+        182,
+        0
+      ],
+      "manufacturer": "https://www.combiwith.co.jp/biz/toilet/bk_w62k/",
+      "near": "40c3da706114fe808dc5be3e11751c490633683aa835e29f258287713c681d47",
+      "wallMountUnverified": true,
+      "childSafetyAndAccessibilityUnverified": true
+    }
+  },
+  "gates": [
+    "old MCP target18 unchanged + full exact D200 response shape independent",
+    "new reviewed source proof bytes and exact existing registered Near+catalog hashes",
+    "unknown source dimension null, explicit no-comparable-known-axis, signed 0.01mm residual",
+    "source-only no model/native/UI/ordinary exports/placement",
+    "target and TSC only root instructions; no full/Vite/browser/adoption"
+  ],
+  "actualPending": true
+}
