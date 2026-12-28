@@ -1,0 +1,199 @@
+{
+  "terminal": "CEILING_HATCH_PRESENTATION_REFERENCE_SOURCE_ONLY",
+  "base": {
+    "source": [
+      1309,
+      "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+    ],
+    "commit": "f09af787e580883ed0a3805552b20eaba297c405"
+  },
+  "candidate": {
+    "source": [
+      1310,
+      "d7dbb6a591ef2998cdf8ef5d683afddbc15d1b36abf994b91c2ce824179bb34a"
+    ],
+    "path": "src/lib/ceilingHatchPresentationReferenceV1.ts",
+    "bytes": 4550,
+    "sha256": "d0648f1f9fae2de1938d204819b55b4e4ef46342b881b6c124ab44faf583b847",
+    "git": "b4a5241b6e3cf47ad0d5e6424c361c326901da38",
+    "disjointFrom1314V3": true,
+    "notRuntimeImported": true
+  },
+  "observed": {
+    "actualFos6Composite": {
+      "sha256": "c487e0e7453c2e136fc0af830f973744e86ac598d5346b9fd0a929e994e3282d",
+      "receipt": "3599b64dc18328b85b5e366b53188d0da926f1e9",
+      "visible": "Large diagonal hatch over nearly entire layout (floor zones and circulation), visually competes with fixture and ceiling-light outlines; detail is clear without hatch but has a separate purpose. Main schedule and5 opening cross-reference must remain; no loss of source semantics."
+    },
+    "sourceImplementation": "src/lib/planSvg.ts lines1750,1859-1865,2361-2384,2675+,2991+: shared pattern, group, callout and table; only pattern density changes.",
+    "sourceHatch": {
+      "tileSvg": 14,
+      "printTileMm": 4.2,
+      "perpendicularMm": 2.969848,
+      "strokeMm": 0.405,
+      "strokeOpacity": 0.38,
+      "dotOpacity": 0.28
+    },
+    "trialHatch": {
+      "tileSvg": 28,
+      "printTileMm": 8.4,
+      "perpendicularMm": 5.939697,
+      "strokeMm": 0.405,
+      "strokeOpacity": 0.38,
+      "dotOpacity": 0.28,
+      "analyticLineDensityRatio": 0.5,
+      "dotDensityRatio": 0.25
+    },
+    "caseSource": [
+      {
+        "id": "fos6",
+        "path": "/tmp/opening-location-panel-actual-quarter1309/atomic-pairs/fos6/FP-01.svg",
+        "rawGit": "bfe900f672292c1016a6a2c02c213288b47c973a",
+        "rawGitComputedLocally": true,
+        "scale": "1:50",
+        "fixtures": 33,
+        "zones": 8,
+        "openings": 5,
+        "ceilingCount": 1,
+        "ceilingSvgRect": [
+          84,
+          74.5,
+          804,
+          714.5
+        ],
+        "ceilingAreaSvg": 460800,
+        "coverageOfNativeRect": 1,
+        "priorPNG": "9b9613a230b3ca0651b714c9ce3cfed363f5dce9b01cc82cbf5698e79c01fec0"
+      },
+      {
+        "id": "mugi",
+        "path": "/tmp/mugi-current1255-cad-w5-1303-native/plan.svg",
+        "rawGit": "4bcab200fd0db4032e83e77422124d93a89acdda",
+        "rawGitComputedLocally": true,
+        "scale": "1:100",
+        "fixtures": 30,
+        "zones": 7,
+        "openings": 6,
+        "ceilingCount": 1,
+        "ceilingSvgRect": [
+          284,
+          190.66666666666663,
+          604,
+          617.3333333333334
+        ],
+        "ceilingAreaSvg": 136533.33333333337,
+        "coverageOfNativeRect": 1,
+        "priorPNG": null,
+        "knownRawOnly": true
+      }
+    ]
+  },
+  "staticIndependentProjection": [
+    {
+      "case": "fos6",
+      "A0SHA": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb",
+      "predictedBSHA": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+      "predictedByteLength": 122889,
+      "inverseExact": true,
+      "exactGroups": [
+        [
+          "id",
+          "ceilings"
+        ],
+        [
+          "id",
+          "fixtures"
+        ],
+        [
+          "id",
+          "walls"
+        ],
+        [
+          "id",
+          "openings"
+        ],
+        [
+          "id",
+          "ceiling-annotations"
+        ],
+        [
+          "id",
+          "zone-schedule"
+        ],
+        [
+          "data-role",
+          "scale-bar"
+        ],
+        [
+          "data-role",
+          "overall-dimensions"
+        ]
+      ],
+      "allSourceChildren": 67,
+      "noGeometryMutation": true
+    },
+    {
+      "case": "mugi",
+      "A0SHA": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+      "predictedBSHA": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+      "predictedByteLength": 106734,
+      "inverseExact": true,
+      "exactGroups": [
+        [
+          "id",
+          "ceilings"
+        ],
+        [
+          "id",
+          "fixtures"
+        ],
+        [
+          "id",
+          "walls"
+        ],
+        [
+          "id",
+          "openings"
+        ],
+        [
+          "id",
+          "ceiling-annotations"
+        ],
+        [
+          "id",
+          "zone-schedule"
+        ],
+        [
+          "data-role",
+          "scale-bar"
+        ],
+        [
+          "data-role",
+          "overall-dimensions"
+        ]
+      ],
+      "allSourceChildren": 52,
+      "noGeometryMutation": true
+    }
+  ],
+  "staticHarnessFirstHold": "Scale bar was data-role rather than id in read-only independent XML witness; no source modification, corrected exact role lookup subsequently all8 groups exact. No actual product test/raster was run.",
+  "runtimeGates": {
+    "source": "Only exact two previously admitted SVGs; unknown, mutated, repeat derivative, wrong source case or missing pattern rejects without result. Exact inverse all bytes. Both original ordinary and paired ZIP unchanged. Separate reference visualization only, no manifest pair slot replacement; output root reference-only, source metadata kept source-role, original sealed pair completeness false for preview derivative.",
+    "target": "One isolated actual worker and app TSC after root resource gate; assert both expected B bytes/SHA, exact physical and annotation groups, pattern properties, mismatch negatives; no ordinary tests automatic discovery. No source-based generalization until future separately verified actual browser/print.",
+    "visual": "Later actual same pinned Inkscape at 1680x1188 A0(original)/B(sparse)/A1(original restored) + C separate diagnostic no-hatch fill only, same original source and output geometry. C is never output/deliverable; only compare hatch pixel contribution.",
+    "thresholdsPredeclared": {
+      "A0A1DecodedPixelExact": true,
+      "outsideTargetMaskExact": "All pixels outside source ceiling polygon dilated 3px for antialias and existing warning line x=[920,1320],y=[922,957] SVG units (title wording only), no changed pixels. Source geometry groups byte exact. Fixed raster scale1.2.",
+      "hatchAreaMetric": "Inside original ceiling polygon eroded 3px, compare each A0/B to no-hatch C using max RGB abs≥8; nonzero both and B/A0 changed-pixel fraction 0.35..0.70, p95 nonzero contrast ratio B/A0 0.85..1.15; no safeguard omission. Count actual source shade against no-hatch, not fixture visibility conflated.",
+      "visualReview": "Both human reviewers read C01 and FL source, dashed perimeter, all opening/scale/fixture/zone labels, source warnings, no new overlap of revised title warning with left stats. FOS6 detail must remain exact. MUGI inherited opening-mark placement not addressed; no quality pass if unreadable source or revised output.",
+      "negative": "wrong case, wrong SHA, source mutated, duplicate candidate input, no ceiling known input, missing pattern => no output."
+    }
+  },
+  "noNewRender": true,
+  "noBrowser": true,
+  "noActualWorkerRun": true,
+  "noJISCertification": true,
+  "ordinaryExportChanged": false,
+  "publicActivation": false,
+  "adoption": false
+}
