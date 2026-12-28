@@ -1,0 +1,10 @@
+import json,struct,hashlib,numpy as np
+p='/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb';r=open(p,'rb').read();assert hashlib.sha256(r).hexdigest()=='d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c';n=struct.unpack_from('<I',r,12)[0];j=json.loads(r[20:20+n]);bb=r[28+n:]
+def acc(i):
+ a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];dt=np.dtype({5126:'<f4',5123:'<u2',5125:'<u4'}[a['componentType']]);num={'VEC3':3,'SCALAR':1}[a['type']];off=v.get('byteOffset',0)+a.get('byteOffset',0);return np.ndarray((a['count'],num),dtype=dt,buffer=bb,offset=off,strides=(v.get('byteStride',dt.itemsize*num),dt.itemsize)).copy()
+nodes=j['nodes'];pmap={c:i for i,x in enumerate(nodes) for c in x.get('children',[])}
+def local(x):
+ if 'matrix' in x:return np.array(x['matrix']).reshape((4,4),order='F')
+ m=np.eye(4);t=np.array(x.get('translation',[0,0,0]));s=np.array(x.get('scale',[1,1,1]));x1,y,z,w=x.get('rotation',[0,0,0,1]);m[:3,:3]=np.array([[1-2*y*y-2*z*z,2*x1*y-2*z*w,2*x1*z+2*y*w],[2*x1*y+2*z*w,1-2*x1*x1-2*z*z,2*y*z-2*x1*w],[2*x1*z-2*y*w,2*y*z+2*x1*w,1-2*x1*x1-2*y*y]])@np.diag(s);m[:3,3]=t;return m
+def world(i):return (world(pmap[i]) if i in pmap else np.eye(4))@local(nodes[i])
+i=next(i for i,x in enumerate(nodes) if x.get('name')=='Material batch Inactive touch screen surface');p=j['meshes'][nodes[i]['mesh']]['primitives'][0];v=acc(p['attributes']['POSITION']);v=(world(i)@np.c_[v,np.ones(len(v))].T).T[:,:3];t=v[acc(p['indices']).reshape(-1,3)];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);areas=np.linalg.norm(n,axis=1);major=n[areas.argmax()]/areas.max();print(json.dumps({'sourceSha':hashlib.sha256(r).hexdigest(),'screenBoundsNativeGltfMm':[list(v.min(0)*1000),list(v.max(0)*1000)],'largestTriangleFaceNormalNative':major.tolist(),'triangles':len(t),'scope':'actual raw material screen geometry; app source front correction 180deg makes native+Z point staff-negative plan Y at fixture rotation0; guest camera +Y sees rear shell, not certified pixels'},indent=2))
