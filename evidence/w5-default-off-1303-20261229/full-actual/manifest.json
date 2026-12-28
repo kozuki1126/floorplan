@@ -1,0 +1,53 @@
+{
+  "files": {
+    "w5-default-off-1303-full-driver.log": {
+      "bytes": 1229,
+      "gitBlob": "4664a7026d3334ec9746dc03725e9ebb7de72596",
+      "sha256": "47c493b5dd1ff2b84d433aef4d4b31a2012bb5220f583f0e9b1d6c4c22d5aa70"
+    },
+    "w5-default-off-1303-full-proof.json": {
+      "bytes": 887,
+      "gitBlob": "3d44729e538f784f4289e4e76fabb78cf2202e4c",
+      "sha256": "482b9960d7723e53035deb18386c852c40a2615fb94bc6828a70525e7883206a"
+    },
+    "w5-default-off-1303-full.log": {
+      "bytes": 765,
+      "gitBlob": "40df289b941aaad46f3de7d27e6a8d2b16f1fa9b",
+      "sha256": "292adcb568beaaa016e0f131cf3667b5552c282e1fb2d23d2427614c7d669fee"
+    },
+    "w5-default-off-1303-native-all-driver.log": {
+      "bytes": 5102,
+      "gitBlob": "488deac12dce98cd81f1095b83cd0556b177f3e2",
+      "sha256": "5623d5bd145362c1bed35eb861f025739f68a595eca0f3841d20b16ab3757f5a"
+    }
+  },
+  "firstNativeHold": {
+    "fullProofPassed": true,
+    "innerAssertionThresholdKiB": 4194304,
+    "innerObservedExactValue": null,
+    "noProducerInOriginalInvocation": true,
+    "notSourceFailure": true,
+    "outerMemoryKiB": 4198748,
+    "proofAuthority": "literal traceback raw4.py L38 before native manifest creation, no inferred exact memory value",
+    "sourcePreparationPassed": true,
+    "terminal": "HOLD_PRE_NATIVE_HISTORICAL_MEMORY_RESOURCE"
+  },
+  "fullActual": {
+    "docBroken": 0,
+    "docIndexes": 610,
+    "durationSeconds": 543.54,
+    "files": 494,
+    "returnCode": 0,
+    "tests": 5006
+  },
+  "normalZipAdmission": false,
+  "publicBrowserAdmission": false,
+  "runtimeAdoption": false,
+  "source": [
+    1303,
+    "05bbf436c4bd5dc25f6b8826ad19ab718eb9848661ca02f0e85e7fa1cc8696f1"
+  ],
+  "sourceNativePreregGit": "a77b6d35b7c5d500b195cc1ef354c66e80035f4f",
+  "sourcePreregGit": "bb531f9c27bbaa11eac2d2d3f066355d4fa3f893",
+  "terminal": "PASS_1303_FULL_FIRST_NATIVE_RESOURCE_HOLD_PRESERVED"
+}

@@ -1,0 +1,31 @@
+/** Private actual MUGI native projection reference only. Not default suite. */
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseDocument} from '../../src/lib/storage';
+import {walkthroughSourceCanonicalV1} from '../../src/lib/walkthroughPlanV1';
+import {inspectCheckoutSupportPlanningRefV1} from '../../src/lib/checkoutSupportPlanningRefV1';
+const sha=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex');
+const pin=(p:string,h:string)=>{const b=readFileSync(p);expect(sha(b)).toBe(h);return b;};
+it('MUGI exact host, existing QT300 staff-contained reference only, customer lip overhang',async()=>{
+ const raw=pin('/tmp/mugi-bl039-link-v1.floorplan.json','fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b');
+ const staff=pin('/tmp/mugi-qt300-staff-reference.json','2fdd9120a45812cbdff9d60e813a4d53345213caf7dbfa4de9534bb0a975dfa0').toString('utf8');
+ const lip=pin('/tmp/mugi-qt300-lip-negative.json','87ad90701154688b28737bf18750cf63c841a2c47a0ff4fbec2bf734fc84ffbb').toString('utf8');
+ const doc=parseDocument(raw.toString('utf8'));if(!doc)throw Error('native parse rejected');
+ const canonical=walkthroughSourceCanonicalV1(doc);expect(canonical).not.toBeNull();expect(sha(canonical!)).toBe('2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7');
+ expect(doc.fixtures).toHaveLength(30);expect(doc.assets).toHaveLength(16);
+ const host=doc.fixtures.find(f=>f.id==='fixture-fictional-bakery-mugi-20261227-cash')!;
+ expect(host).toMatchObject({x:7.05,y:10.7,width:1.2,depth:.6,height:1.1,rotation:180,assetPresetId:'storeexpress-61-830-18-1-white-smalltop-open-h1100'});
+ expect(doc.fixtures.some(f=>f.supportFixtureId===host.id||f.assetPresetId==='toshibatec-qt300-15-white-max419')).toBe(false);
+ const bytes={rawNative:raw,hostNear:pin('src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb','aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2'),deviceNear:pin('src/assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb','d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c'),hostCatalog:pin('assets/catalog/storeexpress-61-830-18-1-white-smalltop-open-h1100.json','1ced967b2bd9c422ff3a211cef5ce7a3a47de4b89379d34b77528d5d6a32f630'),deviceCatalog:pin('assets/catalog/toshibatec-qt300-15-white-max419.json','d8296ffa5fb91580c86f338f1786bb4d351765ff8ca84b36789d332e21490802')};
+ const before=JSON.stringify(doc);
+ const a=await inspectCheckoutSupportPlanningRefV1(staff,doc,bytes),b=await inspectCheckoutSupportPlanningRefV1(lip,doc,bytes);
+ const no={nativeAdmission:false,supportAdmission:false,fixtureCreated:false,physicalAdmission:false,rendererAdmission:false,videoAdmission:false,load:'unknown',installation:'unknown',operation:'unknown',electrical:'unknown'};
+ expect(a).toMatchObject({...no,ok:true,status:'reference-projection-contained-only',geometry:{baseFlMm:900,topFlMm:1319,deviceScreenDirectionPlan:{x:0,y:1},marginsMm:{front:60,rear:60}}});
+ if(!a.ok)throw Error('staff planning ref unexpectedly rejected');
+ expect(a.geometry.marginsMm.left).toBeCloseTo(398.3,8);expect(a.geometry.marginsMm.right).toBeCloseTo(398.3,8);
+ expect(b).toMatchObject({...no,ok:false,issue:'overhang',geometry:{baseFlMm:1100,topFlMm:1519,marginsMm:{front:-40,rear:-40}}});
+ expect(JSON.stringify(doc)).toBe(before);expect(sha(raw)).toBe('fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b');
+ const out=process.env.MUGI_CHECKOUT_REF_RECEIPT;if(!out||!/^\/tmp\/[A-Za-z0-9_.-]+\.json$/.test(out)||existsSync(out))throw Error('fresh output required');
+ writeFileSync(out,JSON.stringify({terminal:'PASS_MUGI_QT300_REFERENCE_CONTAINMENT_ONLY',nativeSHA:sha(raw),canonicalSHA:sha(canonical!),staff:a,customerLip:b,nativeUnchanged:true,fixtureCount:doc.fixtures.length,assetCount:doc.assets.length,scope:'planning reference only; no native placement/support/price/renderer/operation admission'},null,2)+'\n',{flag:'wx'});
+});

@@ -1,0 +1,96 @@
+{
+  "terminal": "SOURCE_ONLY_OPENING_LOCATION_PAIRED_DRAWING_SET_V1",
+  "base": [
+    1303,
+    "ecec28f0e2c1d64754c45681f9ecbd621df65d0e9b81089af3ce5205056c9635"
+  ],
+  "candidate": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "paths": [
+    {
+      "path": "src/lib/openingLocationPairedDrawingSetV1.ts",
+      "pre": null,
+      "post": [
+        16131,
+        "3b7ed032748b4dff569e687f7b6cb6fe9f864f4af999a0e23b7e491f9083f976"
+      ],
+      "git": "2a31089d03374a28ecf38f658039eefbb0389cac"
+    },
+    {
+      "path": "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+      "pre": null,
+      "post": [
+        5272,
+        "ed55df6fa3ea76cd7b5e8bbd122abe726cca7c9a730bd579238af6af128f1fb0"
+      ],
+      "git": "284684f2ef7cc547dcb2d5d2d2df9f8ae4f2cc3d"
+    }
+  ],
+  "baseStage": "/tmp/offline-cg-source-package-opening-location-reference-1303-v1",
+  "candidateStage": "/tmp/offline-cg-source-package-opening-location-paired-1305-v1",
+  "stageRunnerGit": "522ee0e11c4be37e3eca13e3cc2e3c917cad2d5f",
+  "payloadRoot": "/tmp/opening-location-paired-v1-payload",
+  "sourcePlanGit": "7701cc43ec4a1b7531b4b56bfd601283d20c7628",
+  "priorActualArchiveGit": "9ebb51fa463099337e2a9b484338118db069e37e",
+  "sourcePins": {
+    "ordinaryPlanSvgSHA256": "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04",
+    "priorStandaloneModuleGit": "7b81b90d69b7d80354fa9c35c5c2edf9216d6e47",
+    "priorStandaloneTestGit": "0f98445989af6540e6ec57dee6c0e179721c55d3"
+  },
+  "readOnlyActualStructuralPrecheck": {
+    "bothActualCases": [
+      "fos6",
+      "wallpair"
+    ],
+    "fiveStackedLegacyBoxes": true,
+    "actualOldOverlayLineCount": 39,
+    "sourceGroupsRawEqualityPerCase": [
+      "walls",
+      "openings",
+      "overall-dimensions",
+      "scale-bar",
+      "opening-schedule",
+      "ceiling-schedule"
+    ],
+    "priorSourceWindowDoorsOnly": true,
+    "strictTitleConservativeGapSVGUnits": 28,
+    "detailCountNoteGapSVGUnits": 184.5,
+    "sourcePriorActualOnly": true
+  },
+  "testPlan": {
+    "target": [
+      "src/lib/openingLocationReferenceSheetV1.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV1.test.ts"
+    ],
+    "expected": [
+      2,
+      7
+    ],
+    "newAuthoredTests": 4,
+    "existingStandaloneTests": 3,
+    "appTscAfterTarget": true,
+    "oneWorker": true,
+    "memAvailableMinimumKiB": 4194304,
+    "excludeEvidence": true,
+    "rootExecutionOnly": true
+  },
+  "scope": {
+    "onlyOneLevelOneCeilingFiveAuthoredDoorWindowIds": true,
+    "allFiveLegacyBoxesStackedRequired": true,
+    "noPassageDerivedOrOpenAreaFallback": true,
+    "exactGroupGrammarAndInverse": true,
+    "sameSourceCanonicalBeforeAfterAsync": true,
+    "primaryAndDetailBothOrNone": true,
+    "visibleCrosslinks": true,
+    "primaryPhysicalAndScheduleBytesExact": true,
+    "noDefaultExportChange": true,
+    "noPublicActivation": true,
+    "wholeDrawingSetComplete": false,
+    "jisCertification": false,
+    "physicalAdmission": false,
+    "adoption": false,
+    "actualExecution": false
+  }
+}
