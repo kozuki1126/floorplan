@@ -1,0 +1,92 @@
+{
+  "terminal": "V2_TEST_ORACLE_LITERAL_FIX_ONLY_SOURCE_PENDING_ACTUAL",
+  "base": {
+    "commit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+    "source": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "adoptionProofSHA": "4df113f8cb2569d1ac389529a72267036aaba62e7bbca2f162cfd4bd792abb84"
+  },
+  "V1": {
+    "actualHOLD": "8 failed/2 passed at 2 test expectation sites, array ['blobs'] vs actual string 'blobs', no close assertions reached",
+    "targetLogSHA": "22cf6b49f66267db817003401ccaee179d0c00210b17de0b81148325e48d6de6",
+    "receiptSHA": "3a092232ba4af2ba1fe8da1f7e4dc38d695fef097796cbc5e66851927505ea9b",
+    "archiveManifestGit": "b8d4a43eb697e7b9c0dcaeda2a06ceace7c94dba",
+    "memoryPrelaunchHoldsKiB": [
+      4157820,
+      4178108,
+      4194068
+    ],
+    "actualLaunchKiB": 4209864,
+    "V1BNotRun": true
+  },
+  "V2": {
+    "test": {
+      "old": [
+        4116,
+        "1b52a562a41ceb1b6aada54e6a60b777a6a26151c416f297b2f04dd92a0b93cc",
+        "e1131231d7b97f0e9357cc3e497208f60785a553"
+      ],
+      "new": [
+        4112,
+        "b746a3b84449dc74befd9956353462ef870100470240a0f27329d80a9d9eff7d",
+        "5e813add0c59425b235253bc8753747271a8718b"
+      ],
+      "literalReplacements": 2,
+      "oldLiteral": "toHaveBeenCalledExactlyOnceWith(['blobs'],'readonly')",
+      "newLiteral": "toHaveBeenCalledExactlyOnceWith('blobs','readonly')",
+      "otherAssertionsUnchanged": true
+    },
+    "runtimeCandidateUnchanged": [
+      2542,
+      "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4",
+      "6760630babfea2f10229ead78f3330934e209719"
+    ],
+    "A0": [
+      1315,
+      "dc07dc169e075719485d64b93f3859b18b555e65c98b248bb7beae924104874e"
+    ],
+    "B": [
+      1315,
+      "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe"
+    ],
+    "stageDriver": [
+      "1c817572aac9131fd5d980309774f3fa00fa2c6f",
+      "9e83a188e539a837e5e9a9e56b299e14a8b147c7e6911a30cfe0b63b81b2cbe2",
+      "/tmp/stage-asset-read-lifecycle-v2.py"
+    ],
+    "targetRunner": [
+      "7ff19955b9ce73711893e149f26488706d003796",
+      "e616b480e1c22f4ca7c1cec2be485cd61fde003e50766728102dbf4946996eac",
+      "/tmp/run-asset-read-lifecycle-v2.py"
+    ],
+    "freshPrefix": "/tmp/asset-read-lifecycle-1314-v3-v2-",
+    "payloadDir": "/tmp/asset-read-lifecycle-v2-payload",
+    "expectedA0": "6 close failure assertions/4 passed, actual not run",
+    "expectedB": "1 file/10 passed, actual not run",
+    "actualBuiltin16": "same exact original actual worker/config, independent A0/B fresh V2 receipt paths",
+    "fullExpected": [
+      500,
+      5038
+    ],
+    "raw4DeferredContract": [
+      17072,
+      "8eb64696fac485ffe38b67659b9e08f5ff52577ed39f97cc2aeefd70960f9c05",
+      "283077a1512ab32350d711f6f73b3a8bb2c73f96"
+    ]
+  },
+  "gates": {
+    "memoryKiB": 4194304,
+    "cpu": 1,
+    "allPriorAssertionsRetained": true,
+    "normalRuntimeIndexExpectedChangedOnly": true,
+    "normalSevenStaticExact": true,
+    "defaultOffRaw4ExactSelectedPredecessor": true,
+    "physicalAdmission": false,
+    "actualBrowser": false,
+    "noMemoryClaim": true,
+    "fullRaw4PendingRootGrant": true
+  },
+  "executed": false
+}
