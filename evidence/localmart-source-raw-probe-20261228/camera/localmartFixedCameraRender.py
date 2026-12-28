@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""LOCAL MART exact raw fixed-camera technical stills V1; not app/video/quality admission."""
+import argparse,hashlib,importlib.util,json,math,pathlib,sys,time,os
+import bpy
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+STATIC='bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35'
+DRIVER='c96249ee5b81a4e2db1f46a0b1bee35d669bbd0df2b8275cfe747643c3e9030b'
+LEDGER='32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a'
+IMPORTED='311fa408c38c4bbc9e4f90c8f157f05dfca38754490c6ca18d60e63fce967858'
+IDS=['I-central','I-refrigeration','I-checkout']
+def H(b):return hashlib.sha256(b).hexdigest()
+def need(p,msg):
+ if not p:raise ValueError(msg)
+def read(p,h):
+ need(p.is_file() and not p.is_symlink(),'regular file '+str(p));b=p.read_bytes();need(H(b)==h,'SHA '+str(p));return b
+def module(n,p,h):
+ read(p,h);s=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+def atomic(p,x):
+ t=p.with_suffix('.tmp')
+ with t.open('wb')as f:f.write((json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode());f.flush();os.fsync(f.fileno())
+ os.replace(t,p)
+def vec(v):return [float(x)for x in v]
+def light(scene,n,loc,power,size,target):
+ d=bpy.data.lights.new(n,'AREA');d.energy=power;d.shape='DISK';d.size=size;d.color=(1,1,1)
+ o=bpy.data.objects.new(n,d);scene.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
+def lightrow(o):
+ return {'name':o.name,'locationM':vec(o.location),'rotationRad':vec(o.rotation_euler),'powerW':float(o.data.energy),'sizeM':float(o.data.size),'shape':o.data.shape,'colorLinear':vec(o.data.color)}
+def projection(scene,cam,objects,base,sid):
+ pts=[];behind=0;meshes=0
+ for o in objects:
+  if o.type!='MESH'or base.object_role(o)['sourceId']!=sid:continue
+  meshes+=1
+  for v in o.data.vertices:
+   q=world_to_camera_view(scene,cam,o.matrix_world@v.co)
+   if q.z<=cam.data.clip_start:behind+=1
+   else:pts.append(vec(q))
+ need(meshes and pts,'target source projection')
+ mn=[min(v[i]for v in pts)for i in range(3)];mx=[max(v[i]for v in pts)for i in range(3)]
+ return {'sourceId':sid,'meshObjects':meshes,'verticesBehindNear':behind,'bboxBottomLeft':[mn[:2],mx[:2]],'projectedSizePx':[(mx[0]-mn[0])*640,(mx[1]-mn[1])*360],'fullyWithinImage':behind==0 and min(mn[:2])>=0 and max(mx[:2])<=1,'scope':'geometric bounds only, not pixel visibility/readability'}
+def main():
+ p=argparse.ArgumentParser()
+ for n in ['raw','native','canonical','compare','phase0','plan','static','driver','ledger','out']:p.add_argument('--'+n,type=pathlib.Path,required=True)
+ a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);need(not a.out.exists(),'fresh output directory')
+ r={'terminal':'HOLD','scope':'three fixed technical source stills; no browser/production/physical/visual certification','rendererAdmission':False,'packageAdmission':False,'videoAdmission':False,'audio':'none','frames':[]}
+ try:
+  need(bpy.app.version_string=='4.3.2','exact Blender version')
+  base=module('localmart_static',a.driver,DRIVER);sys.path.insert(0,str(a.ledger.parent));ledger=module('localmart_ledger',a.ledger,LEDGER)
+  raw=read(a.raw,base.RAW);doc=json.loads(read(a.native,base.NATIVE));read(a.canonical,base.CANON);compare=json.loads(read(a.compare,base.COMPARE));phase0=json.loads(read(a.phase0,base.PHASE0));plan=json.loads(read(a.plan,base.PLAN));st=json.loads(read(a.static,STATIC))
+  need(compare['terminal']=='LOCALMART_RAW_A0_A1_STATIC_REFERENCE_PASS_ONLY'and compare['wholeGlbByteExact']and phase0['canonicalSha']==base.CANON and phase0['importPass']==21,'raw lineage')
+  need(st['terminal']=='LOCALMART_FIXED_CAMERA_STATIC_PROBES_PASS_ONLY'and all(st['gates'].values())and st['geometryMaterialUnchanged']and st['source']=={'rawSha':base.RAW,'nativeSha':base.NATIVE,'canonicalSha':base.CANON,'planSha':base.PLAN,'compareSha':base.COMPARE,'phase0ReceiptSha':base.PHASE0},'static lineage')
+  need(st['import']['geometryMaterialFingerprint']==IMPORTED and st['import']['totalImportedTriangles']==86690 and st['import']['meshObjects']==975,'static imported fingerprint')
+  need([x['id']for x in st['shots']]==IDS and [x['id']for x in plan['shots']]==IDS and all(x['pass'] for x in st['shots']),'fixed shot roster')
+  need(doc['project']['id']=='fiction-localmart'and len(doc['fixtures'])==21 and not doc['ceilings'] and plan['entryTransition']['reason']=='closed-door-reference'and base.raw_opening(raw)==st['entry'],'native geometry and closed-entry reference')
+  bvh,role,tri,nmesh,objects=base.init_bvh(a.raw);scene=bpy.context.scene;initial=base.digest(objects)
+  rt,rs=base.fixture_role_triangles(objects)
+  need(initial==IMPORTED and tri==86690 and nmesh==975 and rt==st['import']['fixtureRoleTriangles']and rs==st['import']['fixtureRoleSourceSha'],'import exact')
+  # Independently recompute all fixed rays against this imported scene.
+  need([base.probes(s,plan,bvh,role)for s in plan['shots']]==st['shots'],'fixed camera static witness exact')
+  scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
+  # One disclosed neutral diagnostic studio preset, not actual installed lighting.
+  # No geometry, ceiling, exterior site, stock, signage or material adjustments.
+  scene.world=bpy.data.worlds.new('LM reference neutral world');scene.world.use_nodes=True
+  bg=scene.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.65,.65,.65,1);bg.inputs[1].default_value=.45
+  lights=[light(scene,'LM reference exterior key',(5.4,-8.16,5.67),2600,8,(0,0,1)),light(scene,'LM reference overhead fill',(-3.78,1.92,8.1),1800,9,(0,0,0)),light(scene,'LM reference rear fill',(4.32,6.72,5.4),1100,7,(0,0,1))]
+  frozen=[lightrow(o)for o in lights]
+  need([(x['name'],x['powerW'],x['sizeM'],x['shape'])for x in frozen]==[('LM reference exterior key',2600.,8.,'DISK'),('LM reference overhead fill',1800.,9.,'DISK'),('LM reference rear fill',1100.,7.,'DISK')],'light literal gate')
+  d=bpy.data.cameras.new('LM fixed source camera');cam=bpy.data.objects.new('LM fixed source camera',d);scene.collection.objects.link(cam);scene.camera=cam
+  d.type='PERSP';d.sensor_fit='HORIZONTAL';d.sensor_width=36.;d.sensor_height=20.25;d.clip_start=.1;d.clip_end=1000.;cam.rotation_mode='QUATERNION'
+  scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=32;scene.cycles.seed=17;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=False;scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=3;scene.cycles.glossy_bounces=3;scene.cycles.transmission_bounces=4
+  scene.render.threads_mode='FIXED';scene.render.threads=1;scene.render.resolution_x=640;scene.render.resolution_y=360;scene.render.resolution_percentage=100;scene.render.pixel_aspect_x=scene.render.pixel_aspect_y=1
+  scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB';scene.render.image_settings.color_depth='8';scene.render.film_transparent=False;scene.render.use_file_extension=True;scene.render.use_compositing=False;scene.render.use_sequencer=False
+  scene.view_settings.view_transform='AgX';scene.view_settings.exposure=0;scene.view_settings.gamma=1
+  def unchanged():
+   need(base.digest(objects)==initial and len([o for o in scene.objects if o.type=='MESH'])==nmesh and len([o for o in scene.objects if o.type=='LIGHT'])==3 and [lightrow(o)for o in lights]==frozen and H(a.raw.read_bytes())==base.RAW,'source/rig changed')
+  unchanged()
+  r.update({'source':st['source'],'staticReceiptSha':STATIC,'importedFingerprintBefore':initial,'meshCount':nmesh,'triangles':tri,'fixtureCount':21,'sourceGeometryAdditionCount':0,'nativeLimitations':['架空原本・天井・実照明・敷地・陳列商品は未登録','閉扉・冷蔵・会計・荷重・施工・避難・実通行は未確認','CG照明は電気・照度・設置仕様ではない'],'settings':{'resolution':[640,360],'samples':32,'sourceStaticPlanRenderNote':'16spp initial note superseded by explicitly approved new 32spp technical diagnostic, camera/probe gates unchanged','engine':'Cycles','device':'CPU','threads':1,'seed':17,'denoise':False,'adaptive':False,'maxBounces':6,'diffuseBounces':3,'glossyBounces':3,'transmissionBounces':4,'viewTransform':scene.view_settings.view_transform,'look':scene.view_settings.look,'exposure':0,'gamma':1,'worldColor':[.65,.65,.65],'worldStrength':.45,'lights':frozen,'nearClipM':.1,'farClipM':1000},'entry':st['entry'],'visualReview':'PENDING'})
+  a.out.mkdir(parents=True);atomic(a.out/'receipt.json',r)
+  for s,w in zip(plan['shots'],st['shots']):
+   cam.location=base.xyz(s['eyeMm']);cam.rotation_quaternion=(base.xyz(s['targetMm'])-cam.location).to_track_quat('-Z','Y');d.lens=s['lensMm'];bpy.context.view_layer.update()
+   fw=cam.matrix_world.to_quaternion()@Vector((0,0,-1));up=cam.matrix_world.to_quaternion()@Vector((0,1,0));h=math.degrees(2*math.atan(d.sensor_width/(2*d.lens)));v=math.degrees(2*math.atan(d.sensor_width*360/640/(2*d.lens)))
+   need((cam.matrix_world.translation-Vector(w['eyeBlenderM'])).length<=2e-6 and (fw-Vector(w['forward'])).length<=2e-6 and (up-Vector(w['up'])).length<=2e-6 and abs(h-w['hFovDegrees'])<1e-8 and abs(v-w['vFovDegrees'])<1e-8,'camera exact transform/FOV')
+   projected=projection(scene,cam,objects,base,s['targetFixtureId']);unchanged()
+   file=s['id']+'.png';o=a.out/file;need(not o.exists(),'fresh image');scene.render.filepath=str(o)
+   start=time.monotonic();bpy.ops.render.render(write_still=True);elapsed=time.monotonic()-start
+   png=ledger.png_structure(o.read_bytes(),640,360);unchanged()
+   r['frames'].append({'id':s['id'],'file':file,'png':png,'elapsedSeconds':elapsed,'sourceCamera':s,'actualCamera':{'locationM':vec(cam.matrix_world.translation),'quaternionWXYZ':vec(cam.rotation_quaternion),'hFovDeg':h,'vFovDeg':v},'targetProjection':projected,'staticTargetHits':w['targetHitCount'],'importedFingerprintAfter':initial,'visualReview':'PENDING'})
+   atomic(a.out/'receipt.json',r)
+  need([f['id']for f in r['frames']]==IDS,'three exact stills');unchanged();r['importedFingerprintAfter']=base.digest(objects)
+  r['terminal']='LOCALMART_THREE_FIXED_STILLS_TECHNICAL_ONLY_VISUAL_REVIEW_PENDING'
+ except Exception as e:r['error']=str(e)
+ if not a.out.exists():a.out.mkdir(parents=True)
+ atomic(a.out/'receipt.json',r);print(r['terminal'],r.get('error'));return 0 if r['terminal']=='LOCALMART_THREE_FIXED_STILLS_TECHNICAL_ONLY_VISUAL_REVIEW_PENDING'else 2
+if __name__=='__main__':sys.exit(main())
