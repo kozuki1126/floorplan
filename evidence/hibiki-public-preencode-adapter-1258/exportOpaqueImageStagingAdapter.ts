@@ -1,0 +1,186 @@
+/** Export-only staging adapter candidate. Not imported by production/default exporter.
+ * Public THREE texture/material/source objects only; no GLTFWriter or plugin hooks.
+ * Requires explicit source-approved texture and real-canvas snapshot callbacks.
+ * Preserves staged material identity, normalMap/normalScale, geometry, UV and texture wrapper flags.
+ */
+import * as THREE from 'three';
+import {createOpaqueExportImagePlan,EXACT_OPAQUE_EXPORT_CAPS,planOpaquePackedMetalRough,type OpaqueExportImage,type OpaqueExportImageRole} from './exportOpaqueImagePlanning';
+
+type Stage = {root:THREE.Group;materials:Set<THREE.Material>;dispose:()=>void};
+type Canvas = HTMLCanvasElement | OffscreenCanvas;
+export type ExportOpaqueCanvasBackend = Readonly<{
+  /** Must establish source-specific opaque same-size, same-color-path real canvas. */
+  isVerifiedCanvas(image:unknown): image is Canvas;
+  readRgba(canvas:Canvas): Uint8Array | Uint8ClampedArray | null;
+  createRgba(width:number,height:number,pixels:Uint8Array):Canvas;
+}>;
+export type ExportOpaqueSourceAdmission = (texture:THREE.Texture, purpose:'direct'|'metal'|'rough')=>boolean;
+const MAX_CANONICAL_BYTES=8*1024*1024; // two owned snapshots <=16MiB, plus bounded transient reads
+const DIRECT:Readonly<Record<string,OpaqueExportImageRole>>=Object.freeze({map:'albedo',emissiveMap:'emissive',aoMap:'occlusion'});
+const hashableNumber=(n:number)=>Number.isFinite(n)&&Number.isSafeInteger(n);
+const exactly=(a:Uint8Array|Uint8ClampedArray,b:Uint8Array)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+function uvSamplerToken(t:THREE.Texture):string|null{
+  // Do not call updateMatrix() on source wrappers. Capture authored transform fields and matrix.
+  const a=[t.channel,t.mapping,t.wrapS,t.wrapT,t.magFilter,t.minFilter,t.anisotropy,t.rotation,
+    t.offset.x,t.offset.y,t.center.x,t.center.y,t.repeat.x,t.repeat.y,...t.matrix.elements];
+  if(a.some(n=>!Number.isFinite(n)))return null;
+  return JSON.stringify([a,t.flipY,t.matrixAutoUpdate,t.generateMipmaps,t.premultiplyAlpha,t.unpackAlignment,t.colorSpace,t.format,t.type,t.userData.mimeType??'image/png']);
+}
+function roleColor(t:THREE.Texture):'none'|'srgb'|null{
+  return t.colorSpace===THREE.NoColorSpace?'none':t.colorSpace===THREE.SRGBColorSpace?'srgb':null;
+}
+function candidateTexture(t:THREE.Texture):boolean{
+  return t instanceof THREE.Texture && !(t instanceof THREE.CompressedTexture) && !(t instanceof THREE.VideoTexture)
+   && !(t instanceof THREE.CubeTexture) && t.mapping===THREE.UVMapping && t.format===THREE.RGBAFormat
+   && t.type===THREE.UnsignedByteType && t.source.dataReady===true && !t.isRenderTargetTexture && !t.isArrayTexture && t.renderTarget===null && t.mipmaps.length===0 && t.premultiplyAlpha===false && roleColor(t)!==null
+   && (t.userData.mimeType===undefined||t.userData.mimeType==='image/png')
+   && typeof t.flipY==='boolean' && uvSamplerToken(t)!==null;
+}
+type Patch={material:THREE.Material;key:string;old:THREE.Texture;next:THREE.Texture};
+type Report=Readonly<{
+  terminal:'STAGED_OPAQUE_REFERENCE_ONLY';
+  directReplacements:number;packedMaterials:number;normalUntouched:number;otherUntouchedSlots:number;passthrough:number;
+  rawReadBytes:number;canonicalSourceCount:number;canonicalSnapshotBytes:number;
+  stats:ReturnType<ReturnType<typeof createOpaqueExportImagePlan>['stats']>;
+  rendererAdmission:false;nativeAdmission:false;
+}>;
+/** Stages an atomic optional candidate. Caller must export only the returned stage and dispose
+ * it after the exporter callback, or on cancellation before starting export. Legacy stage not
+ * passed through this function remains exact. Unsupported slots are reported, not certified.
+ * On budget/source/readback failure, original staged material slots are unchanged.
+ */
+export function stageOpaqueExportImages(
+  stage:Stage,backend:ExportOpaqueCanvasBackend,admit:ExportOpaqueSourceAdmission,
+):{staging:Stage;report:Report}{
+ const cache=createOpaqueExportImagePlan({maxCacheBytes:MAX_CANONICAL_BYTES});
+ const sources=new Map<number,THREE.Source<unknown>>(),owned=new Set<THREE.Texture>(),patches:Patch[]=[];
+ const clonedDirect=new Map<THREE.Texture,THREE.Texture>();
+ let reads=0,directReplacements=0,packedMaterials=0,normalUntouched=0,otherUntouchedSlots=0,passthrough=0;
+ const seenRoles=new Map<THREE.Texture,Set<string>>();
+ const register=(t:THREE.Texture,key:string)=>{const ks=seenRoles.get(t)??new Set<string>();ks.add(key);seenRoles.set(t,ks);};
+ const typed=(m:THREE.Material)=>m as unknown as Record<string,unknown>;
+ for(const m of stage.materials){
+   for(const key of Object.keys(m)){const v=typed(m)[key];if(v instanceof THREE.Texture){register(v,key);if(!(key in DIRECT)&&key!=='normalMap'&&key!=='metalnessMap'&&key!=='roughnessMap')otherUntouchedSlots++;}}
+ }
+ const read=(t:THREE.Texture,role:OpaqueExportImageRole,purpose:'direct'|'metal'|'rough'):OpaqueExportImage|null=>{
+   if(!candidateTexture(t)||!admit(t,purpose))return null;
+   const image=t.image as unknown as {width?:number;height?:number;data?:unknown};
+   if(!image||!hashableNumber(image.width??NaN)||!hashableNumber(image.height??NaN))return null;
+   const width=image.width!,height=image.height!;
+   if(width<1||height<1||width>EXACT_OPAQUE_EXPORT_CAPS.maxDimension||height>EXACT_OPAQUE_EXPORT_CAPS.maxDimension)return null;
+   const n=width*height*4;if(reads+n>EXACT_OPAQUE_EXPORT_CAPS.maxScannedBytes)throw Error('Opaque export source read budget');
+   reads+=n;
+   let pixels:Uint8Array|Uint8ClampedArray|null=null;let sourceKind:OpaqueExportImage['sourceKind'];
+   if(t instanceof THREE.DataTexture){
+     if(!(image.data instanceof Uint8Array||image.data instanceof Uint8ClampedArray))return null;
+     pixels=image.data;sourceKind='rgba-data';
+   }else{
+     if(!backend.isVerifiedCanvas(image))return null;
+     pixels=backend.readRgba(image);sourceKind='canvas-rgba';
+   }
+   if(!pixels||pixels.length!==n)return null;
+   return {sourceKind,format:'rgba8',mime:'image/png',role,colorSpace:roleColor(t)!,width,height,flipY:t.flipY,pixels};
+ };
+ const immutableSource=(image:OpaqueExportImage):THREE.Source<unknown>|null=>{
+   const r=cache.intern(image);
+   if(!r.ok){if(r.reason==='unsupported')return null;throw Error('Opaque export '+r.reason+' budget');}
+   const prior=sources.get(r.id);if(prior)return prior;
+   const pixels=cache.copyPixels(r.id);if(!pixels)throw Error('Missing opaque snapshot');
+   let candidate:Canvas|{data:Uint8Array;width:number;height:number};
+   if(image.sourceKind==='rgba-data')candidate={data:pixels,width:image.width,height:image.height};
+   else{
+     const c=backend.createRgba(image.width,image.height,pixels);
+     if(!backend.isVerifiedCanvas(c)||c.width!==image.width||c.height!==image.height)throw Error('Canvas snapshot identity');
+     const roundTrip=backend.readRgba(c);
+     if(!roundTrip||!exactly(roundTrip,pixels))throw Error('Canvas snapshot byte mismatch');
+     candidate=c;
+   }
+   const source=new THREE.Source(candidate);sources.set(r.id,source);return source;
+ };
+ const clone=(t:THREE.Texture,source:THREE.Source<unknown>)=>{
+   // Texture.clone()/copy() assigns the original Source and then needsUpdate=true
+   // (r185 increments the shared Source version). Build a new wrapper using public
+   // fields instead, so this optional staging action never touches source.version.
+   const c:THREE.Texture=t instanceof THREE.DataTexture?new THREE.DataTexture():
+     t instanceof THREE.CanvasTexture?new THREE.CanvasTexture(source.data as Canvas):new THREE.Texture();
+   owned.add(c);c.source=source;c.name=t.name;c.mapping=t.mapping;c.channel=t.channel;
+   c.wrapS=t.wrapS;c.wrapT=t.wrapT;c.magFilter=t.magFilter;c.minFilter=t.minFilter;c.anisotropy=t.anisotropy;
+   c.format=t.format;c.internalFormat=t.internalFormat;c.type=t.type;c.normalized=t.normalized;
+   c.offset.copy(t.offset);c.repeat.copy(t.repeat);c.center.copy(t.center);c.rotation=t.rotation;
+   c.matrixAutoUpdate=t.matrixAutoUpdate;c.matrix.copy(t.matrix);c.generateMipmaps=t.generateMipmaps;
+   c.premultiplyAlpha=t.premultiplyAlpha;c.flipY=t.flipY;c.unpackAlignment=t.unpackAlignment;c.colorSpace=t.colorSpace;
+   c.userData=JSON.parse(JSON.stringify(t.userData));c.needsUpdate=true;return c;
+ };
+ const add=(m:THREE.Material,key:string,old:THREE.Texture,next:THREE.Texture)=>patches.push({material:m,key,old,next});
+ const discard=()=>{owned.forEach(t=>t.dispose());owned.clear();sources.clear();cache.dispose();};
+ try{
+  for(const m of stage.materials){
+    if(!(m instanceof THREE.MeshStandardMaterial||m instanceof THREE.MeshBasicMaterial))continue;
+    if(m instanceof THREE.MeshStandardMaterial){
+      if(m.normalMap)normalUntouched++;
+      const metal=m.metalnessMap,rough=m.roughnessMap;
+      if(metal||rough){
+        if(metal&&rough&&metal===rough){
+          // Existing packed map can be shared by image Source while its texture wrapper stays distinct.
+          const roles=seenRoles.get(metal);
+          if(roles&&[...roles].every(k=>k==='roughnessMap'||k==='metalnessMap')){
+            let next=clonedDirect.get(metal);
+            if(!next){
+              const image=read(metal,'packed-mr','direct');const source=image?immutableSource(image):null;
+              if(source){next=clone(metal,source);clonedDirect.set(metal,next);}
+            }
+            if(next){add(m,'metalnessMap',metal,next);add(m,'roughnessMap',rough,next);directReplacements+=2;}else passthrough++;
+          }else passthrough++;
+        }else if(!metal||!rough){passthrough++;}
+        else{
+          const mi=metal?read(metal,'packed-mr','metal'):null,ri=rough?read(rough,'packed-mr','rough'):null;
+          const mt=metal?uvSamplerToken(metal):null,rt=rough?uvSamplerToken(rough):null;
+          if((metal&&(!mi||!mt))||(rough&&(!ri||!rt))){passthrough++;}
+          else{
+            const packed=planOpaquePackedMetalRough(mi&&mt?{image:mi,uvSamplerToken:mt}:null,ri&&rt?{image:ri,uvSamplerToken:rt}:null);
+            if(!packed){passthrough++;}
+            else{
+              const ref=packed.reference==='metal'?metal:rough;
+              if(!ref)throw Error('Packed MR reference absent');
+              const source=immutableSource({sourceKind:'canvas-rgba',format:'rgba8',mime:'image/png',colorSpace:'none',role:'packed-mr',width:packed.width,height:packed.height,flipY:packed.flipY,pixels:packed.pixels});
+              if(!source)throw Error('Packed opaque MR unexpectedly unsupported');
+              const next=clone(ref,source);
+              // Only two present maps are admitted; one-map null-to-nonnull remains deferred.
+              add(m,'metalnessMap',metal,next);add(m,'roughnessMap',rough,next);packedMaterials++;
+            }
+          }
+        }
+      }
+    }
+    for(const [key,role] of Object.entries(DIRECT)){
+      const texture=typed(m)[key];if(!(texture instanceof THREE.Texture))continue;
+      // A texture shared with another semantic slot is left untouched (including normal/extension).
+      if(seenRoles.get(texture)?.size!==1) {passthrough++;continue;}
+      let next=clonedDirect.get(texture);
+      if(!next){
+        const image=read(texture,role,'direct'),source=image?immutableSource(image):null;
+        if(source){next=clone(texture,source);clonedDirect.set(texture,next);}
+      }
+      if(next){add(m,key,texture,next);directReplacements++;}else passthrough++;
+    }
+  }
+  // All reads/snapshots validated before the first staged write.
+  for(const p of patches)if(typed(p.material)[p.key]!==p.old)throw Error('Staged material changed before apply');
+ }catch(e){discard();throw e;}
+ let applied=0;
+ try{for(const p of patches){typed(p.material)[p.key]=p.next;applied++;}}
+ catch(e){for(let i=applied-1;i>=0;i--){const p=patches[i];typed(p.material)[p.key]=p.old;}discard();throw e;}
+ const stats=cache.stats();
+ let disposed=false;
+ // No global ownership: the original staging callback still owns staged materials and prior copies.
+ const staging:Stage={root:stage.root,materials:stage.materials,dispose:()=>{
+   if(disposed)return;disposed=true;
+   try{
+     // Restore prior private slots before its established disposal path.
+     for(const p of patches)typed(p.material)[p.key]=p.old;
+     stage.dispose();
+   }finally{discard();}
+ }};
+ return {staging,report:{terminal:'STAGED_OPAQUE_REFERENCE_ONLY',directReplacements,packedMaterials,normalUntouched,otherUntouchedSlots,passthrough,
+   rawReadBytes:reads,canonicalSourceCount:sources.size,canonicalSnapshotBytes:stats.cacheBytes,stats,rendererAdmission:false,nativeAdmission:false}};
+}

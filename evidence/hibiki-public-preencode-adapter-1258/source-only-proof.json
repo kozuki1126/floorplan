@@ -1,0 +1,67 @@
+{
+  "terminal": "SOURCE_ONLY_PUBLIC_STAGING_ADAPTER_SYNTHETIC_PREREG",
+  "base": [
+    1257,
+    "838adb1355eca8d483489186dfdf2fc2c677adc45fd1db037e5bcb303bc3516e"
+  ],
+  "candidate": [
+    1258,
+    "2cb0c3f224ec3fea4d09ed267fbf2b91c47201e0379f663dfdb80b4b60e74681"
+  ],
+  "files": [
+    {
+      "path": "src/lib/exportOpaqueImageStagingAdapter.ts",
+      "git": "054ee1e9cb29c65f6cec778471ffdfe0111c82d4",
+      "size": 12509,
+      "sha256": "46134dd5aa5a89eb6e341bae82e6a284ae922220d9973eed30edd94c8ce3b4ab"
+    },
+    {
+      "path": "evidence/hibiki-public-preencode-adapter-1258/opaquePublicStaging.synthetic.worker.ts",
+      "git": "7646acadab9c0bef0e70d45fa527633acd2d102b",
+      "size": 22618,
+      "sha256": "280203e7c7c0b2085e812c2a19fee080225c092cce2f0f2c222550558b6e801a"
+    },
+    {
+      "path": "evidence/hibiki-public-preencode-adapter-1258/vitest.opaque-public-staging.config.ts",
+      "git": "ea0c73ec41cfc65acc465ebbe928b22e485c7e5e",
+      "sha256": "cf269e6733d2ea98948960e590b20da4245431bdc85b2e8bc58f67e54bd9fca8",
+      "size": 272
+    }
+  ],
+  "predecessorProof": "cbb18e26d3f6dae954bf066186d0c498b4f3fa27",
+  "predecessorActual": "4 suites 26/26 and app TSC PASS parent-confirmed, not rerun",
+  "scope": "unmounted pure staging adapter, public Three APIs, no private writer patch; stage clones only, no source texture.clone/copy (r185 needsUpdate mutates shared source.version); exact public wrapper fields + private shared Source, normal unchanged",
+  "limits": {
+    "canonicalSnapshotBytes": 8388608,
+    "twoOwnedCopyEquivalentBytes": 16777216,
+    "sourceReadBytes": 134217728,
+    "compareBytes": 134217728,
+    "dimension": 2048,
+    "entries": 128,
+    "calls": 1024
+  },
+  "unsupported": "explicit count for direct/MR/normal/other extension passthrough; one-map and mismatched UV/alpha/unknown source untouched, no claimed full HIBIKI optimization",
+  "testRoot": "/tmp/offline-cg-source-package-hibiki-public-adapter-1258",
+  "output": "/tmp/hibiki-public-adapter-1258-synthetic",
+  "actualGate": "FP_OPAQUE_STAGING_WITNESS_OUT=/tmp/hibiki-public-adapter-1258-synthetic ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.opaque-public-staging.config.ts --maxWorkers=1",
+  "actualExpected": {
+    "legacyA0A1RawExact": true,
+    "logicalAllSlotsExact": true,
+    "allGeometryAccessorsNodesMaterialSlotsSamplerUvExact": true,
+    "actualDecodedRGBAPerLogicalSlot": true,
+    "sourceVersionAndPixelSnapshotUnchangedByAdapter": true,
+    "normalMapScaleUnchanged": true,
+    "packedMaterials": 7,
+    "normalUntouched": 9,
+    "alphaAndOneMapAndMixedUvPassthrough": true,
+    "strictImageAndEncodeReduction": true,
+    "noExpectedExactHIBIKI19": true
+  },
+  "testsRun": false,
+  "runtimeBuilt": false,
+  "browserRun": false,
+  "rootMutated": false,
+  "ordinaryLegacyChanged": false,
+  "productionAdmission": false,
+  "rendererAdmission": false
+}

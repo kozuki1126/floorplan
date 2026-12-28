@@ -1,0 +1,218 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fictional-retail-shiori-margin-20261228",
+  "fixtureCount": 15,
+  "expectedRawTriangleCount": 102384,
+  "source": {
+    "nativeSha256": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+    "canonicalSha256": "5ae0bcdb34c90bf6f8bd5ff3dd0569ef9b6cf0ec1065cb0c4443427a044df80f",
+    "glbSha256": "490f2e51d8baba49d4bc35397fa97b86ebbc8a6c143481dff94bb4324d021176",
+    "rawReceiptSha256": "6799d2a9af883d165d1d848c9d9c84e967e521fe4b0d94b02df593fbcab706fb",
+    "expectedRawTerminal": "SHIORI_RETAIL_A_RAW_DIAGNOSTIC_ONLY",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "5d190c4b7f823e91d0b30f4b647f29f680b2474a81ae858dbda5b478c0aa6bfc",
+      "terminal": "SHIORI_RAW_INDEPENDENT_GEOMETRY_SOURCE_ID_PASS_VISUAL_NOT_ASSESSED",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "745833553dbd078c3d4ef5dfffad1cb0e9d736bba7f104a3a664b117ac93310a",
+      "terminal": "SHIORI_FIXED_SOURCE_CAMERA_STOCK_CONTEXT_PRECHECK_ONLY",
+      "allShotsExact": true
+    }
+  },
+  "shots": [
+    {
+      "id": "SHIORI-sales-whole",
+      "label": "Source customer view, bookshelf and table; no merch/anchor/ceiling",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5500,
+        8750,
+        1620
+      ],
+      "aimPlanMmFL": [
+        3300,
+        4600,
+        1200
+      ],
+      "lensMm": 28,
+      "sourceCameraContext": "Source customer view, bookshelf and table; no merch/anchor/ceiling",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-3",
+          "pointPlanMmFL": [
+            140.00000476837204,
+            5029.970714135584,
+            1101.6248820008748
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-1",
+          "pointPlanMmFL": [
+            266.8969685279663,
+            3020.000004768372,
+            948.1460762484356
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-stationery-table",
+          "pointPlanMmFL": [
+            3739.9999928474426,
+            5429.999986507676,
+            360.3121899470909
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIORI-bookstore-context",
+      "label": "Whole four bookcase envelopes",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        4450,
+        5000,
+        1620
+      ],
+      "aimPlanMmFL": [
+        200,
+        4850,
+        1020
+      ],
+      "lensMm": 35,
+      "sourceCameraContext": "New full-case composition independently verified on original raw; stock comparison fixed camera",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-4",
+          "pointPlanMmFL": [
+            410.0000005960469,
+            5714.579172371762,
+            250.97502012700667
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-3",
+          "pointPlanMmFL": [
+            140.00000476837295,
+            4847.882353109471,
+            148.47518220490952
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-2",
+          "pointPlanMmFL": [
+            141.8237168115377,
+            3920.0000047683716,
+            137.9298454249571
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-retail-shiori-margin-20261228-books-left-1",
+          "pointPlanMmFL": [
+            231.61481820828467,
+            3020.000004768372,
+            157.71663167387695
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "CG-neutral-open-top-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          -2,
+          1,
+          5
+        ],
+        "targetWorldM": [
+          -1,
+          0,
+          0.9
+        ],
+        "illustrativeEnergyW": 1100,
+        "sizeM": 5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-open-top-fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          2,
+          -1,
+          4.5
+        ],
+        "targetWorldM": [
+          1,
+          -0.5,
+          1
+        ],
+        "illustrativeEnergyW": 900,
+        "sizeM": 4.5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-storefront-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          0,
+          -8,
+          5
+        ],
+        "targetWorldM": [
+          0,
+          -4.8,
+          1.5
+        ],
+        "illustrativeEnergyW": 1500,
+        "sizeM": 5,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "limitations": [
+    "No authored registered ceiling; source open top deliberately unchanged, no actual site/roof/lighting claim.",
+    "15 source-confirmed static fixtures/7 assets; wall anchoring mandatory for seven fixtures and actually unverified; no load/operation or commercial installation.",
+    "No books, stationery, POS, product support, stock, prices, physical clearance or fire/egress certification; empty products not idealized.",
+    "Raw 102384 triangles + 3 line primitives. Inverse-facing coincident pairs 32 from two existing 6H75LG racks (16 each in source); retain source. If Blender importer changes triangle count, HOLD; no implicit face correction or source mutation.",
+    "No ordinary WebGL/GLB equivalence or public renderer/video admission."
+  ],
+  "subsetEvidence": {
+    "originalPlanSha256": "ea544dd86aaea44a8d19ad5bd7c0131f3ad27c569e26452e6b26ba7da661347f",
+    "previousStaticHold": "bounded still shots",
+    "scope": "Only three unchanged source shots; all original source geometry, illumination, quality and independent gates unchanged."
+  }
+}
