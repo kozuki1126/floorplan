@@ -1,0 +1,70 @@
+{
+  "terminal": "RIMG_FOS6_EXPLICIT_ALLOWLIST_SOURCE_ONLY_AST_PASS",
+  "sourceOnly": true,
+  "oldUtility": {
+    "path": "/tmp/mugi-render-image-alias.py",
+    "git": "1bdbb29ac981c9c56d7eb5380b45cd39ca76c463",
+    "sha256": "cecb181786701a6e76470918e857daf4355e71ff4f7f2135c37cee8570ba1444"
+  },
+  "candidate": {
+    "path": "/tmp/rimg-fos6-source-v1.py",
+    "git": "bcb074c7dfec47cd13656a08515f8e5c86ee640c",
+    "sha256": "ca79194be965964330148627847cae898286ab9bb3a67b008b875f17989bf067",
+    "bytes": 12996,
+    "unifiedDiffGit": "d2121f0c7df59fb3869ed6fc28a198d84ed4b0f5"
+  },
+  "tests": {
+    "path": "/tmp/test-rimg-fos6-source-v1.py",
+    "git": "677328f4948b417e6e0af913ef86fb04ca445f6a",
+    "sha256": "6071cc8a8c4aba1a016ad4e650184d28b16d8102bde403989411c0cd93d4834e",
+    "bytes": 5387,
+    "authored": 9,
+    "executed": false,
+    "command": "PYTHONDONTWRITEBYTECODE=1 python /tmp/test-rimg-fos6-source-v1.py -v"
+  },
+  "proofs": {
+    "rawReceipt": {
+      "path": "/tmp/localmart-fos6-raw-v1/B/receipt.json",
+      "sha256": "81f1927e3c3c146da54a4eb2cfbe6d4816783b456193764296088547dfbdc29f",
+      "archiveGit": "e274a66f2017eb36d4b7c6fbceea85c3c1d389a3"
+    },
+    "static": {
+      "path": "/tmp/fos6-image-alias-v1/alias-independent.json",
+      "sha256": "d8c043184e088f373738c5615ba04ae167c5a281bc4dbe1145967d5cbe39360c",
+      "git": "005785eb71a0e37f86614b890b3665e4efae8ea2"
+    },
+    "memoryV2": {
+      "path": "/tmp/fos6-memory-audit-v2.json",
+      "sha256": "91224e271645c4eddbd70d1acdc9b1c31c9ffe7a3989341c2563bab7f512d58c",
+      "bytes": 4348,
+      "git": "7f32416afe5fcaa6ad8837cfe3f523341c1c75b8"
+    },
+    "priorV1Hold": {
+      "path": "/tmp/fos6-memory-audit-v1.json",
+      "sha256": "661b909de077dbc65545ef83b07deff95146fd5bb88ac8fc1ab38836d586b819",
+      "git": "fbdf4cade96d160ca300ab6f7b4f135d94633d51"
+    }
+  },
+  "explicitFuturePrivateCommand": "PYTHONDONTWRITEBYTECODE=1 python /tmp/rimg-fos6-source-v1.py --write-fos6-dir /tmp/rimg-fos6-explicit-output-v1 --fos6-raw-receipt /tmp/localmart-fos6-raw-v1/B/receipt.json --fos6-static-proof /tmp/fos6-image-alias-v1/alias-independent.json --fos6-memory-proof /tmp/fos6-memory-audit-v2.json --fos6-prior-hold /tmp/fos6-memory-audit-v1.json",
+  "expectedOutput": [
+    "private-import-only-image-alias.glb SHA3e54001211a2c0619f4c8a7239581e9a116f186cfb05dff602ba5e2d1367a125",
+    "alias-independent.json byte exact existing SHA d8c043184e088f373738c5615ba04ae167c5a281bc4dbe1145967d5cbe39360c",
+    "receipt.json PASS_FOS6_EXPLICIT_PRIVATE_IMPORT_REFERENCE_ONLY with all production/renderer/native/video false"
+  ],
+  "nextImportOnly": "existing fos6-private-plan.py consumes exact copied alias-independent.json and known derivative, generic source-bound renderer privateImport proof remains opt-in; no new production or browser hookup",
+  "staticObservation": {
+    "sourceTestAstPass": true,
+    "oldFunctionsAstExact": [
+      "parse",
+      "role_uses",
+      "inventory",
+      "totals",
+      "candidate"
+    ],
+    "defaultOldBodyRetained": true,
+    "sourceOnlyNoActualExecution": true
+  },
+  "originalStrictMemoryHoldPreserved": true,
+  "publicOrCanonicalMutation": false,
+  "adoption": false
+}
