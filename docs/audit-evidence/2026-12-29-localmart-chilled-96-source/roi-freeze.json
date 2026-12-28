@@ -1,0 +1,162 @@
+{
+  "schema": "localmart-chilled-graphic-b32-to-b96-source-rois-v1",
+  "terminal": "PRE_B96_FIXED_SOURCE_ROI_FREEZE_ONLY",
+  "baselineReceiptSHA": "0cbcee80713cb88d03573b14368d579416705c88a950e6a462bdbf965bd85f54",
+  "baselineAuditSHA": "8c611618c5b0e4ca7873362b3e774edab2056d68cea8ad2dd543213271337f04",
+  "baselineImageSHA": "38e9e1c2be3d6f66f638c0543019296dfbe0c09b766d84f69fc47be51b71d5b3",
+  "baselineDecodedSHA": "e6fe27f506551d0564fcb6d39bf292ae38c61f504c69cbc5f36858452f3d7896",
+  "sourceGraphicManifestGit": "ad0ab00e44c487888c7e730197dcdbde77cc18b9",
+  "flatRegions": [
+    {
+      "name": "wall-back-cell9",
+      "boxXYXY": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "noise32DN": 21.212599999999988,
+      "medianLuma32DN": 140.6768,
+      "source": "same plane raw 9 witness from original ROI prereg; graphic non-target"
+    },
+    {
+      "name": "case1-body",
+      "boxXYXY": [
+        20,
+        276,
+        44,
+        300
+      ],
+      "noise32DN": 17.99799999999999,
+      "medianLuma32DN": 175.8175,
+      "source": "same plane raw 9 witness from original ROI prereg; graphic non-target"
+    },
+    {
+      "name": "case2-body",
+      "boxXYXY": [
+        84,
+        276,
+        108,
+        300
+      ],
+      "noise32DN": 17.85300000000001,
+      "medianLuma32DN": 176.7132,
+      "source": "same plane raw 9 witness from original ROI prereg; graphic non-target"
+    },
+    {
+      "name": "graphic-background",
+      "boxXYXY": [
+        180,
+        20,
+        204,
+        44
+      ],
+      "noise32DN": 17.853599999999997,
+      "medianLuma32DN": 58.1508,
+      "source": "first row-major 24×24 wholly inside projected graphic background core on 32px grid"
+    }
+  ],
+  "edgeRegions": [
+    {
+      "id": "outer-top",
+      "xSpan": [
+        250,
+        390
+      ],
+      "preRows": [
+        67,
+        76
+      ],
+      "postRows": [
+        86,
+        95
+      ],
+      "crossingWindow": [
+        77,
+        87
+      ],
+      "baselineContrastDN": 31.578649999999982,
+      "baselineLocationPx": 82.50268724286774,
+      "baselineWidthPx": 3.5770000939922966
+    },
+    {
+      "id": "fascia-opening",
+      "xSpan": [
+        250,
+        390
+      ],
+      "preRows": [
+        100,
+        110
+      ],
+      "postRows": [
+        120,
+        130
+      ],
+      "crossingWindow": [
+        111,
+        123
+      ],
+      "baselineContrastDN": 114.60250000000002,
+      "baselineLocationPx": 116.29845957148223,
+      "baselineWidthPx": 1.4480656908377654
+    },
+    {
+      "id": "graphic-top-edge",
+      "xSpan": [
+        180,
+        204
+      ],
+      "preRows": [
+        3,
+        9
+      ],
+      "postRows": [
+        22,
+        28
+      ],
+      "crossingWindow": [
+        10,
+        20
+      ],
+      "baselineContrastDN": 104.03659999999996,
+      "baselineLocationPx": 15.0401502715944,
+      "baselineWidthPx": 1.6405946252629722
+    }
+  ],
+  "baselineGraphicMasks": {
+    "projectedPixels": 16698,
+    "backgroundCore": 11492,
+    "textCore": 1498,
+    "accentCore": 694,
+    "medianLetterContrastDN": 136.7455,
+    "glyphs": [
+      142.2389,
+      142.39249999999998,
+      140.53089999999997,
+      139.95409999999998,
+      136.64119999999997,
+      133.4647,
+      131.42860000000002
+    ],
+    "accentMedianRGBDistance": 127.1573827978541
+  },
+  "gates": {
+    "noiseReductionEach": 0.25,
+    "noiseReductionStrong": 0.35,
+    "noiseReductionStrongCount": 3,
+    "medianShiftDN": 10,
+    "edgeContrastRetention": 0.75,
+    "edgeMinContrastDN": 15,
+    "edgeShiftPx": 2,
+    "edgeWidthGrowthPx": 2,
+    "overallLetterContrastRetention": 0.75,
+    "overallLetterMinContrastDN": 25,
+    "eachGlyphContrastRetention": 0.75,
+    "eachGlyphMinContrastDN": 15,
+    "accentContrastRetention": 0.75,
+    "accentMinRGBDistance": 5
+  },
+  "sourceNoChange": true,
+  "noActual": true
+}

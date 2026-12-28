@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-diagnostic-only",
+  "admissionId": "alternate-40-passive",
+  "sourceRoot": "/tmp/offline-cg-source-package-combined-final-1287",
+  "sourceInventory": {
+    "files": 1287,
+    "sha256": "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "toolPins": {
+    "runnerSha256": "f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79",
+    "admissionsSha256": "e57091eeadde9a382cffa6b01ae72f4a41373a37c39f45cf6975d3c4c78ea980",
+    "offlineVitestConfigSha256": "077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa",
+    "baseViteConfigSha256": "d0e2d0e8481220e5b1213c0d55b0002178d28b74154c58615a11d7fe03b4b9f6"
+  },
+  "backend": {
+    "node": "24.24.0",
+    "three": "0.185.1",
+    "vitest": "4.1.10",
+    "canvas": "0.1.100",
+    "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+  },
+  "native": {
+    "path": "/tmp/E-MUGI-kitchen-front-native-design/cafe-E-KPA2-MUGI-native-front-design.floorplan.json",
+    "sha256": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "canonicalSha256": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "version": 4
+  },
+  "policy": {
+    "levelId": "level_ground",
+    "ceilingPolicy": "include-registered",
+    "ceilingSurfacePolicy": "passive-registered-white"
+  },
+  "controls": {
+    "historicalBrowser": {
+      "path": "/tmp/W5b-PASSIVE-v3-320-B-mobile-stay-three-v8/B/direct-include-registered.glb",
+      "sha256": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87"
+    },
+    "serialHistoricalReceipt": {
+      "path": "/tmp/offline-cg-result-pack-combined-cg-link-hibiki-precision-1287-historical/worker/receipt.json",
+      "sha256": "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24"
+    },
+    "sameSourceActive": {
+      "path": "/tmp/offline-skia-cafe-alternate-v3-serial/offline-diagnostic.glb",
+      "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5"
+    },
+    "historicalBrowserPassive": {
+      "path": "/tmp/E-MUGI-kitchen-front-passive-actual/B/cg-passive.glb",
+      "sha256": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1"
+    }
+  },
+  "budget": {
+    "timeoutMs": 120000,
+    "killGraceMs": 5000,
+    "maxNativeBytes": 2097152,
+    "maxControlBytes": 33554432,
+    "maxAssetBytes": 1048576,
+    "maxAssetTotalBytes": 8388608,
+    "maxImageCount": 512,
+    "maxImageSide": 2048,
+    "maxEncodedRgbaBytes": 134217728,
+    "maxGlbBytes": 33554432,
+    "maxReceiptBytes": 16777216
+  },
+  "outputDir": "/tmp/offline-cg-result-pack-combined-cg-link-hibiki-precision-1287-passive"
+}

@@ -1,0 +1,255 @@
+{
+  "terminal": "SOURCE_ONLY_PLANNING_ASSET_CAUSE_READOUT_V1",
+  "base": [
+    1287,
+    "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012"
+  ],
+  "candidate": [
+    1290,
+    "947b83ebe3a7478bf7ecdf36ebe7691c717cf1dd6b713219bfb1cb6704695ebf"
+  ],
+  "paths": [
+    {
+      "path": "src/components/PlanningAssetCauseReadout.test.tsx",
+      "pre": null,
+      "post": [
+        4555,
+        "e39d8dd2f64102f8534a91e1db6a4837a0e06937e52cbac1224bd8cd3af580e6"
+      ],
+      "git": "991b9b29759a1bc8c126d5f97ceda47423739c70"
+    },
+    {
+      "path": "src/components/PlanningAssetCauseReadout.tsx",
+      "pre": null,
+      "post": [
+        2162,
+        "eb8e3ba54a8bee88b7281a91a8c1f0c3e55533e1ada94851298d87d63ef9cc44"
+      ],
+      "git": "0dca2eb794ff8bf67f3e109fc403367a9ce182bb"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "pre": [
+        20792,
+        "8a25dafdef271682aa5c6efae9b2abdd6ba1abd13662822c74b6aac20a522c99"
+      ],
+      "post": [
+        21197,
+        "7c59bff6056651cbd9df3112b7050b475ed0c3f36a1f29682b3f7f1927e3add6"
+      ],
+      "git": "1d6a00bc90fd69cc69c0579aa0f655d2903e23ae"
+    },
+    {
+      "path": "src/lib/planningAssetCauseReadoutV1.ts",
+      "pre": null,
+      "post": [
+        5899,
+        "4adddc1c54ac031827f591423ca74af44191aa172ab108e8b0a69328481dc8bd"
+      ],
+      "git": "0a39d8c4969695cd139a0d678080ee290349f5d8"
+    }
+  ],
+  "ledgerAudit": [
+    {
+      "id": "BL-005",
+      "status": "integrated_development",
+      "archive": "assets/pilots/BL005-61-830-18-1-v0.1.0-candidate.zip",
+      "archiveSha": "f1989fe8eb5f317e4bb6fd021affed9735d1858c0b5d365f1e66d0c6cd2d312f",
+      "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100"
+    },
+    {
+      "id": "BL-006",
+      "status": "integrated_development",
+      "archive": "assets/pilots/BL006-storeexpress-61-838-6-1-v0.1.2-candidate.zip",
+      "archiveSha": "e09ba0ea80fae5a06b912280b1d8270cc849e8f0ab9509d53a969e7df98c072c",
+      "presetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference"
+    },
+    {
+      "id": "BL-010",
+      "status": "integrated_development",
+      "archive": "assets/pilots/BL010-rts90std-v0.1.2-candidate.zip",
+      "archiveSha": "58f1e6603ff0625d09b79ac7b14e46e8fa44629ee24b52ceef2def20dc47141f",
+      "presetId": "hoshizaki-rts90std-front459"
+    },
+    {
+      "id": "BL-014",
+      "status": "integrated_development",
+      "archive": "assets/pilots/BL014-rt150mncj-v0.1.1-candidate.zip",
+      "archiveSha": "b0d2af6e1fbdd7b1ceed889e458409265f43d2faea1df43574dbac664d8dc4c8",
+      "presetId": "hoshizaki-rt150mncj-handle626"
+    },
+    {
+      "id": "BL-022",
+      "status": "integrated_development",
+      "archive": "assets/pilots/maruzen-mrycl06-fixed-lift1190-v0.1.0-candidate.zip",
+      "archiveSha": "134c8e9e36e0bfc594b57fc0df657e853959f86ef512c02bc7cbffc1a10d69d7",
+      "presetId": "maruzen-mrycl06-fixed-lift1190"
+    },
+    {
+      "id": "BL-026",
+      "status": "blender_candidate",
+      "archive": "assets/pilots/santa-spf120-d700-h850-unmachined-reference-v0.1.0-candidate.zip",
+      "archiveSha": "5bb9b345dfc5e178f14b1001f71e92e10b23eaa130970e7b5e9df22e8e3004f0",
+      "presetId": null
+    },
+    {
+      "id": "BL-031",
+      "status": "blender_candidate_visual_hold",
+      "archive": "assets/pilots/sdrs-tsr-b090xb-rear-slide-closed-reference-v0.1.0-visual-HOLD.zip",
+      "archiveSha": "8a389a16f900e5b46675635758cbd36aab58067df2c584e5dd5e0d0bf0e50379",
+      "presetId": null
+    },
+    {
+      "id": "BL-032",
+      "status": "blender_candidate_visual_hold",
+      "archive": "assets/pilots/cleansui-mp02-2-external-reference-v0.1.2-visual-HOLD.zip",
+      "archiveSha": "827e7b128cf6fdae6ca94b7944d10b0944f2456f039743fca621815f13d299de",
+      "presetId": null
+    },
+    {
+      "id": "BL-033",
+      "status": "support_review",
+      "archive": null,
+      "archiveSha": null,
+      "presetId": null
+    },
+    {
+      "id": "BL-035",
+      "status": "integrated_development",
+      "archive": "evidence/aaa-20261225-1752/vtb20-v011-static-reference-four-view-and-ab.zip",
+      "archiveSha": "3ca9c5ddf4f77172316c3c1957aa9fdf0979398a738748345a91937b0582ae69",
+      "presetId": "glory-vtb20-closed-ticket-reference-d360-estimated"
+    },
+    {
+      "id": "BL-036",
+      "status": "integrated_development",
+      "archive": "assets/pilots/maruzen-mihl10-back1325-reference-v0.1.0-candidate.zip",
+      "archiveSha": "23f4deda9d7e2d524faa9101361ea268e666f4c854a16ae6d4514d3db6b849a3",
+      "presetId": "maruzen-mihl10-back1325-reference"
+    },
+    {
+      "id": "BL-042",
+      "status": "pending_source",
+      "archive": null,
+      "archiveSha": null,
+      "presetId": null
+    }
+  ],
+  "actual": false,
+  "sourceGenerator": [
+    {
+      "name": "generator",
+      "git": "1aac1bbcfaf66be23697aad02a9f0d01bee7849f",
+      "exact": true
+    },
+    {
+      "name": "module",
+      "git": "0a39d8c4969695cd139a0d678080ee290349f5d8",
+      "exact": true
+    },
+    {
+      "name": "component",
+      "git": "0dca2eb794ff8bf67f3e109fc403367a9ce182bb",
+      "exact": true
+    },
+    {
+      "name": "test",
+      "git": "991b9b29759a1bc8c126d5f97ceda47423739c70",
+      "exact": true
+    }
+  ],
+  "assetLedger": {
+    "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "rows": 157,
+    "revisionAndArchiveRecorded": 122,
+    "bothNotRecorded": 35
+  },
+  "backlog": {
+    "sha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "rows": 64,
+    "states": {
+      "integrated_development": 30,
+      "blender_candidate_visual_hold": 17,
+      "blender_candidate": 6,
+      "pending_source": 5,
+      "support_review": 3,
+      "component_candidate": 3
+    }
+  },
+  "historicalGapMatrix": {
+    "sha256": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+    "rows": 37,
+    "scope": "prior matrix records only, not all current 27 layout versions"
+  },
+  "nativeAudit": [
+    {
+      "id": "cafe-original",
+      "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "fixtures": 30,
+      "originalGaps": 4,
+      "sourceExpected": {
+        "BL005": 0,
+        "BL006": 0,
+        "BL010": 0,
+        "BL014": 0,
+        "BL031": "candidate",
+        "BL032": "candidate"
+      }
+    },
+    {
+      "id": "yoru-original",
+      "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtures": 24,
+      "originalGaps": 5,
+      "sourceExpected": {
+        "BL022": 1,
+        "BL035": 1,
+        "BL005": 0,
+        "BL006": 0,
+        "BL036": 0,
+        "BL026": "candidate"
+      }
+    },
+    {
+      "id": "mugi-original",
+      "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "fixtures": 17,
+      "originalGaps": null
+    },
+    {
+      "id": "hibiki-original",
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtures": 28,
+      "originalGaps": null
+    },
+    {
+      "id": "localmart-original",
+      "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "fixtures": 21,
+      "originalGaps": null
+    },
+    {
+      "id": "atelier-original",
+      "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "fixtures": 13,
+      "originalGaps": null
+    }
+  ],
+  "uiAudit": {
+    "planningReference": "immutable original reservation; unchanged row/state; current absence cannot be inferred",
+    "catalog": "existing catalogNativeManifest verifies metadata and exact source envelope, not decoded pixels",
+    "fixtureInspector": "current asset link/type/geometry conditions, no visual observation",
+    "threePreview": "fallback stage and renderer status can identify global HOLD but not per-fixture current visibility from registry, historical six-industry evidence separately",
+    "fictionalCatalog": "nativeLedgerCount=null distinguishes absence; not public activated",
+    "readout": "selected existing reservation only with matching current doc/original level; groups count candidate IDs not quantities; closed details contains all short statuses, no new toolbar/no data writes. Scope limited 12 of 64; rest unconfirmed; no ledger means no new panel."
+  },
+  "target": [
+    "src/components/PlanningAssetCauseReadout.test.tsx",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/planningReservationReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/lib/fixtureModelStatus.test.ts",
+    "src/lib/businessSampleDocument.test.ts"
+  ],
+  "actualPlan": "A0/B/A1 current exact selected native café counter/pastry/filtration and YORU noodle/ticket, fixture-layer off/on and unknown/different level. Source hash, gap count, six ordinary outputs, overlays and candidate views unchanged; no auto registration/placement or budget. 1440/390/320 width, 44px summary, keyboard Enter/Space/Escape, no overflow, actual no screenshot if unsupported. Runtime UI changes only if gates pass; no visual observation or compliance claim from source."
+}
