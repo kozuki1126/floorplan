@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1219",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1219,
+    "sha256": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/planPdfTitleInkProbeV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 6535,
+        "sha256": "ad495a521fb7b060259a539a1e58ce3026f8ca54be475907e4f32df7db4f826b"
+      }
+    },
+    {
+      "path": "src/lib/planPdfTitleInkProbeV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 8266,
+        "sha256": "c586968de92d22d9b6e74cdafe130102193e708ce7daa8c36f2527f7273736ac"
+      }
+    },
+    {
+      "path": "src/lib/planSvg.worker.ts",
+      "change": "modify",
+      "before": {
+        "size": 11216,
+        "sha256": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013"
+      },
+      "after": {
+        "size": 12238,
+        "sha256": "3c8ab65fc37416727d131bc42345f5be028629535a44f93076dfc6ac32c9fb30"
+      }
+    }
+  ]
+}
