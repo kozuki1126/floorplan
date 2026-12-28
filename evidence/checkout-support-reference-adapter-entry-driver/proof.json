@@ -1,0 +1,100 @@
+{
+  "scope": "actual isolated Vite production entry byte proof; not normal app, UI or physical admission",
+  "sourceBefore": {
+    "count": 1210,
+    "sha256": "ea84573e348b18b7b1824f0b1ecfa693dc1b8156cec896d580727984e4a1f3c0"
+  },
+  "privateSourceAfter": {
+    "count": 1212,
+    "sha256": "68770f91dfc258551c987ced3db618edcfa0a2920be5e68ad5c43abbdb5d72c9"
+  },
+  "sourceDelta": {
+    "src/lib/checkoutSupportSnapshotAdapterV1.test.ts": {
+      "before": null,
+      "after": "b0f7156f9a8edd0598a03018b37450b49eaa0d86dba5d032e683c94e89e37d45"
+    },
+    "src/lib/checkoutSupportSnapshotAdapterV1.ts": {
+      "before": null,
+      "after": "adc39b3fc7087a0f8aac7411a06b6e0eb55dca141105669cdefca3f571d2d1b7"
+    }
+  },
+  "actualReceipt": {
+    "bytes": 7864,
+    "sha256": "d6aef66b8913ae64ecd75cc13e92ec5c80d619badcca71880895f4a3fa407046",
+    "git": "0f3e656e12623d447e5a9792acbce8553cdfa564"
+  },
+  "actualBuild": {
+    "bytes": 252,
+    "sha256": "d9b05a41d9fb1e670e9e5253d011346b2d10bb5b03b1920fc6755e19fab190ba",
+    "git": "5ef4216139dd37973977dd231a8e7140fc5c05f5"
+  },
+  "driver": {
+    "inspector-wiring-phase-b.md": {
+      "bytes": 6515,
+      "sha256": "27ad294ae75dfd9ef85e20a9b6d2408cdab5be8a3b02bdef098e5b4bb26ae153",
+      "git": "93ca857021f25930d4315fbb08d147facc2deeba"
+    },
+    "checkout-adapter-proof-verify.mjs": {
+      "bytes": 7256,
+      "sha256": "2a94b943a17ab51e59a768178276a704842c7a418b174cc4aea3a690d1d1415a",
+      "git": "47ead4ab5e2981d2cfbf4f5d28745bc8530bff07"
+    },
+    "checkout-adapter-proof.vite.config.mts": {
+      "bytes": 596,
+      "sha256": "2eacf748e06b54217a5bb63664d345a4d442b79bd3541607239a1bf64b4d5e2a",
+      "git": "727ed4cbb989dda4d5ccce12311c6fe2aae965d4"
+    },
+    "checkout-adapter-proof-entry.ts": {
+      "bytes": 710,
+      "sha256": "1de199d4b837be383135aeaa05e2143e8df2f5694deabff93ae0ecb7011b6e54",
+      "git": "61fc3de50f266ee355f45530994a45e156e12e49"
+    }
+  },
+  "derivedBundle": {
+    "adapter-proof.mjs": {
+      "bytes": 26315542,
+      "sha256": "84228ab1a31acd494d50e208c1bb4b7e52a9e6567a8341b709f780cbe2cd8353",
+      "git": "ccfe201dc747dcfa8fe8aa491a059e89fcbc931e"
+    }
+  },
+  "rawEvidence": {
+    "host": {
+      "catalog": {
+        "bytes": 15552,
+        "sha256": "1ced967b2bd9c422ff3a211cef5ce7a3a47de4b89379d34b77528d5d6a32f630"
+      },
+      "glb": {
+        "bytes": 85952,
+        "sha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2"
+      },
+      "registeredKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900"
+    },
+    "device": {
+      "catalog": {
+        "bytes": 12890,
+        "sha256": "d8296ffa5fb91580c86f338f1786bb4d351765ff8ca84b36789d332e21490802"
+      },
+      "glb": {
+        "bytes": 52540,
+        "sha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c"
+      },
+      "registeredKey": "builtin:toshibatec-qt300-15-white-max419-0.1.1-near-d3bf40ddd50f"
+    }
+  },
+  "sourceOriginal": {
+    "bytes": 59278,
+    "sha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "originalCanonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "originalAndCurrentCanonicalEqual": true
+  },
+  "sourceCurrentSnapshot": {
+    "bytes": 59277,
+    "sha256": "6661b7b885e0ecf10ac83c1d6d522e0c0e341f8f65703eea516e7f2489f1484e",
+    "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "label": "\u73fe\u5728\u56f3\u9762\u30b9\u30ca\u30c3\u30d7\u30b7\u30e7\u30c3\u30c8\uff08\u672a\u4fdd\u5b58\uff09",
+    "notOriginalRaw": true
+  },
+  "actualDataOnlyCalls": 6,
+  "browser": "HOLD_UNAVAILABLE",
+  "bundleRecoverability": "derived bundle SHA/size recorded; reproduce from exact source, driver and pinned dependencies; no remote raw bundle claim"
+}
