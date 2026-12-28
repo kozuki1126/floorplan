@@ -1,0 +1,151 @@
+{
+  "terminal": "INDEPENDENT_TARGET_EVIDENCE_1290_PASS_1289_FIRST_HOLD",
+  "runner": "a088d0254fcc3301366dd470bd764a1274cefc42",
+  "candidate1290": {
+    "manifest": "dbc0cd26da18a7768207e9d9b80865033f09151b",
+    "source": [
+      1290,
+      "947b83ebe3a7478bf7ecdf36ebe7691c717cf1dd6b713219bfb1cb6704695ebf"
+    ],
+    "files": [
+      {
+        "name": "stage.json",
+        "sha256": "0ef43b88f70e711a4b81a50dccf7bbf86ddff1a86dd645d4f960d7e82340958d",
+        "bytes": 432,
+        "git": "4ecc963b2b4404fa52ee8bd75893910dd10549d6",
+        "remoteExact": true
+      },
+      {
+        "name": "target.log",
+        "sha256": "d38ab3315ed5806f25c5c6776eb31dd7ba4e932bd15efdd8493bdad57756a1bb",
+        "bytes": 245,
+        "git": "fc7fdc470740f5dbf49f7699c4d0fa7b2c41e72c",
+        "remoteExact": true
+      },
+      {
+        "name": "target.json",
+        "sha256": "ddf8e13aa2d45c0533732c1cdcfac557691a9e385bfadec7ffa480676870901d",
+        "bytes": 799,
+        "git": "e1466df0f3c4aa56406689c241d03efc9e164179",
+        "remoteExact": true
+      },
+      {
+        "name": "tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "remoteExact": true
+      },
+      {
+        "name": "tsc.json",
+        "sha256": "57d440c37a8121b24fc43d3b56c9b186b053663694b6e1beef79c956e5490ebc",
+        "bytes": 395,
+        "git": "5989eaac1ac5b8b9ff98f36f91a68206b3aa2c17",
+        "remoteExact": true
+      }
+    ],
+    "target": [
+      6,
+      63
+    ],
+    "appTsc": "PASS",
+    "initialPreTscResourceHold": {
+      "rootReported": true,
+      "availableKiB": 4189288,
+      "requiredKiB": 4194304,
+      "tscNotStarted": true,
+      "sourceAndThresholdUnchanged": true,
+      "actualSeparateTscReceipt": "5989eaac1ac5b8b9ff98f36f91a68206b3aa2c17"
+    }
+  },
+  "candidate1289": {
+    "manifest": "d1fa2104bc288d114f525604f16133cfb5cfe15a",
+    "source": [
+      1289,
+      "b32ef5b4b527d0c989a4fc69b57c7260a7a5c3c9e16caa9e6c8befde2b6d1692"
+    ],
+    "files": [
+      {
+        "name": "stage.json",
+        "sha256": "c8f7bed9fa69bf98157865ff1424d2f32cff0a19a19f10d08ea2e833a91681a6",
+        "bytes": 436,
+        "git": "cf992b410afe8d40edba82e489a4f7501f94f4df",
+        "remoteExact": true
+      },
+      {
+        "name": "target.log",
+        "sha256": "fa67b2d13f1ab03ab78e9c59695abff50057c17591413789fce2fd222decff12",
+        "bytes": 248,
+        "git": "57d9729e1c60f76a32af26e76d5402ae97835ff3",
+        "remoteExact": true
+      },
+      {
+        "name": "target.json",
+        "sha256": "92ab50c0e2b0e68bf7b8785994b7c6815e51a97390793a17202557e18acb8f86",
+        "bytes": 744,
+        "git": "a51547a3cc39340eb082b14dfd9130900829f5b3",
+        "remoteExact": true
+      },
+      {
+        "name": "tsc.log",
+        "sha256": "058035c1f57be05cfa793210f3664403e3910ed59efb839c307025970deda6f3",
+        "bytes": 117,
+        "git": "f8de638e4c88dbe898f9ee8da4f6e4540826fa7b",
+        "remoteExact": true
+      },
+      {
+        "name": "tsc.json",
+        "sha256": "4d68fa0563f16a34e6a8f75ac8f4f5227e3f7eb815d8ed1b5b9a8da589f7d8ba",
+        "bytes": 384,
+        "git": "0b17550381d0073b4333bc7dc7e83ffd563be114",
+        "remoteExact": true
+      }
+    ],
+    "target": [
+      5,
+      195
+    ],
+    "appTsc": "HOLD: TS18048 child.height possibly undefined (test-only optional property)",
+    "correctionV2": {
+      "terminal": "SOURCE_ONLY_ROTATION_TEST_TYPE_NARROWING_V2",
+      "base": [
+        1289,
+        "b32ef5b4b527d0c989a4fc69b57c7260a7a5c3c9e16caa9e6c8befde2b6d1692"
+      ],
+      "candidate": [
+        1289,
+        "b1a63d1f794488fcde150a08e25e97368445dbe915ca2dbf3a22b1d9c16b5adc"
+      ],
+      "paths": [
+        {
+          "path": "src/components/SurfaceQuickRotationControls.test.tsx",
+          "pre": [
+            4717,
+            "2fc63efaf33fe61836df991f6eb327de97883254418e3a4df7a784bd12a13ca0"
+          ],
+          "post": [
+            4791,
+            "794b8065f16ec8dfd4bbb114259375db6e34b827c32da46ef31389edc1145431"
+          ],
+          "git": "b91d0f0e4d6c60cba4afd4f3dc10b77f67548fcc"
+        }
+      ],
+      "runtimeSourceUnchanged": true,
+      "firstHold": "TS18048 child.height possibly undefined",
+      "actual": false,
+      "generatorAndTest": [
+        {
+          "name": "generator",
+          "git": "c42ad4f6163e3c9fccb2784251920ba89bb61922",
+          "remoteExact": true
+        },
+        {
+          "name": "test",
+          "git": "b91d0f0e4d6c60cba4afd4f3dc10b77f67548fcc",
+          "remoteExact": true
+        }
+      ]
+    }
+  },
+  "scope": "Both source candidates independent, no runtime/adoption/browser/build/full regression. 1290 exact six-target and TSC passed. 1289 tests PASS but real first app TSC HOLD retained; V2 source-only test guard narrows optional fixture height before original .0001 calculation, runtime unchanged, actual pending."
+}

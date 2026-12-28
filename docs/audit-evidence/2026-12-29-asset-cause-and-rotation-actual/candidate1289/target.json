@@ -1,0 +1,27 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "task": "target",
+  "source": [
+    1289,
+    "b32ef5b4b527d0c989a4fc69b57c7260a7a5c3c9e16caa9e6c8befde2b6d1692"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/SurfaceQuickRotationControls.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/lib/fixturePlacement.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts"
+  ],
+  "returncode": 0,
+  "logSha256": "fa67b2d13f1ab03ab78e9c59695abff50057c17591413789fce2fd222decff12",
+  "logBytes": 248,
+  "sourceExact": true,
+  "targetFilesExact": true,
+  "testsAllPass": true,
+  "testCount": 195
+}

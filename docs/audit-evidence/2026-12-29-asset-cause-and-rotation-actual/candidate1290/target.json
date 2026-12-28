@@ -1,0 +1,28 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "task": "target",
+  "source": [
+    1290,
+    "947b83ebe3a7478bf7ecdf36ebe7691c717cf1dd6b713219bfb1cb6704695ebf"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/PlanningAssetCauseReadout.test.tsx",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/planningReservationReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/lib/fixtureModelStatus.test.ts",
+    "src/lib/businessSampleDocument.test.ts"
+  ],
+  "returncode": 0,
+  "logSha256": "d38ab3315ed5806f25c5c6776eb31dd7ba4e932bd15efdd8493bdad57756a1bb",
+  "logBytes": 245,
+  "sourceExact": true,
+  "targetFilesExact": true,
+  "testsAllPass": true,
+  "testCount": 63
+}
