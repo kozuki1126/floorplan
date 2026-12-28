@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "terminal": "KZ_BLACK_W120_CATALOG_MATCH_ONLY_MOUNT_HOLD",
+  "scope": "LOCAL MART existing black KZ body six exact instances; catalog/geometry planning reference only; no registered shelf/native geometry/CG mount/quantity/cost changes",
+  "sourceNativeSHA": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "sourceHostRawSHA": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+  "sourceHostArchiveSHA": "97210e1c0a7038ae8d2052301b02c3d806f958262ba28b009b0620c92fb14f66",
+  "sourceHostGeneratorSHA": "45239c2faa5321000bf3d7b474845d178f9cb5534f85f79aa08023edd874da2e",
+  "sourceShelfRawSHA": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774",
+  "sourceShelfRawBytes": 7792,
+  "sourceShelfArchiveSHA": "1ee6f72e87c518bdb609959f0c67547a2176c91dcaafb409f42489e9c13968c4",
+  "sourceShelfGeneratorSHA": "73e8de736236de1bd3244578792e1b87144e57ce5257dd2f0483c373066c1d8e",
+  "sourceShelfMetaSHA": "89763a3b88dfbcc0d3a10ecb665b772f185a73a2bb2561c8a87768dd8a181075",
+  "sourcePriorDossierSHA": "da9df0dcb011991aeeae9c91978add6dbd03041c0dac1af75d0f2f41362ac804",
+  "sourceResearchSHA": "e496d4dcde8f50d2961889e361b07712944001072b19888432d9cf14a1a4d9fc",
+  "manufacturer": {
+    "hostUrl": "https://www.store-express.com/shop/g/g61-535-29-1/",
+    "shelfUrl": "https://www.store-express.com/shop/g/g61-27-12-6/",
+    "assembly": "https://www.store-express.com/pdf/KZKS_assembly-instructions.pdf",
+    "currentAssemblyPDFPages": 32,
+    "notes": "Actual PDF text now accessible, unlike earlier unavailable fetch; KZ body assembly and safety, clips/fixation, not exact shelf claw/profile/slot origin on this SKU. Do not use KZR/front-column or end-unit instructions as exact 61-27-12-6 mount."
+  },
+  "host": {
+    "model": "61-535-29-1",
+    "dimensionsMm": [
+      1226,
+      876,
+      1200
+    ],
+    "standardStageDepthMm": 400,
+    "standardStageCount": 2,
+    "standalone": true,
+    "rawSupportSurface": false,
+    "rawSlitVisualOnly": true,
+    "rawOptionalShelf": false,
+    "postCentersXmm": [
+      -600,
+      600
+    ],
+    "postWidthMm": 26,
+    "postDepthMm": 80,
+    "postHeightModelFLMm": [
+      110.1,
+      1194.8
+    ],
+    "sourceSlitSpanMm": 1188,
+    "firstSlotFLUnknown": true,
+    "physicalLoadUnknown": true,
+    "manufacturerCatalogTotalLoadKg": 250
+  },
+  "shelf": {
+    "model": "61-27-12-6",
+    "plateMm": [
+      1199,
+      405,
+      27
+    ],
+    "nominalDepthMm": 400,
+    "actualHorizontalDepthMm": 405,
+    "sourceSlitSpanMm": 1188,
+    "rawBracketCentersXmm": [
+      -594,
+      594
+    ],
+    "parts": {
+      "plate": 1,
+      "brackets": 2
+    },
+    "angleStatesDeg": [
+      0,
+      15,
+      30
+    ],
+    "rawModeledAngle": 0,
+    "rawTriCount": 116,
+    "rawDraws": 3,
+    "rawCombinedReferenceMm": [
+      1199,
+      416.5,
+      105
+    ],
+    "mountDatumVerified": false,
+    "clawModeled": false,
+    "rawRegistration": false,
+    "catalogReferencePriceExTaxYen": 2880,
+    "manufacturerCatalogLoadNote": "prior catalog load chart 100/50/20kg by angle, source prescribed conditions; not verified for actual arrangement, never add per shelf to host total"
+  },
+  "localHostIds": [
+    "fx-mart-gondola1-1",
+    "fx-mart-gondola1-2",
+    "fx-mart-gondola1-3",
+    "fx-mart-gondola2-1",
+    "fx-mart-gondola2-2",
+    "fx-mart-gondola2-3"
+  ],
+  "analyticUnverifiedFlushDatum": {
+    "scope": "source generated geometry intersection, not manufacturer physical fit",
+    "shelfPlateRearAtPostFaceYmm": 40,
+    "illustrativeShelfTopFLmm": 600,
+    "plateFrontAbsYmm": 445,
+    "hostStageFrontAbsYmm": 438,
+    "oneFacePlanOverhangMm": 7,
+    "rawBracketRearPadBeyondPlateMm": 11.5,
+    "rawBracketThicknessMm": 2.6,
+    "padHeightMm": 79,
+    "analyticSolidPostIntersectionMm3PerBracket": 2362.1,
+    "analyticSolidPostIntersectionMm3Pair": 4724.2,
+    "sourceSlitMarkNotHole": true,
+    "rootSupportFalse": true,
+    "actualClawDatumUnknown": true,
+    "noMeshBooleanOperationPerformed": true
+  },
+  "planningReferenceExample": {
+    "status": "hypothetical arithmetic only, do not populate default",
+    "selectedHostCount": 6,
+    "selectedFacesPerHost": 2,
+    "selectedShelfKitsPerFace": 2,
+    "requestedButUncommittedKitCount": 24,
+    "platePartCount": 24,
+    "bracketPartCount": 48,
+    "grossNominalPlateAreaM2": 11.65428,
+    "priceReferenceTaxExYen": 69120,
+    "existingProjectBudgetEffect": 0,
+    "actualProductStockCount": null,
+    "actualPhysicalLoad": null,
+    "actualMountFL": null,
+    "actualAisleClearance": null,
+    "nominalSingleFaceEnvelopeDepthMm": 883,
+    "nominalBothFaceEnvelopeDepthMm": 890,
+    "centralGapBareMm": 2274,
+    "conditionalCentralGapBothFacingMm": 2260,
+    "originalCentralRouteMm": 1550,
+    "conditionalLeftRouteOffsetMarginMm": 267,
+    "conditionalRightRouteOffsetMarginMm": 443,
+    "conditionalRightOuterRouteOffsetMarginMm": 167,
+    "condition": "only if illustrative flush plate envelope; geometry conflicts, cannot compute operational clearance from these references"
+  },
+  "futureSidecar": {
+    "validateExactProjectNativeVersionAndHostId": [
+      "level",
+      "source asset id/sha",
+      "host pose x/y/rotation",
+      "exact W1226 D876 H1200",
+      "source SKU black W120",
+      "unmodified support false"
+    ],
+    "explicitUserSelections": [
+      "host IDs",
+      "face(s)",
+      "shelf-kit count",
+      "source SKU horizontal reference only"
+    ],
+    "reject": [
+      "missing/stale host",
+      "different W90/white/network or edited dimensions",
+      "unsupported angle/derived physical FL",
+      "auto-placing shelf as floor or surface-supported native fixture",
+      "count/price mutation",
+      "hidden CG attachment",
+      "load certification or slot carving"
+    ],
+    "outputs": [
+      "catalog compatible only",
+      "mount interface HOLD",
+      "requested reference count and part count",
+      "conditional nominal envelope and route residuals explicitly not actual installed footprint",
+      "source price reference separately if chosen"
+    ],
+    "noPlacementOrAutoMerchandise": true,
+    "noRender": true
+  },
+  "nextGate": "Obtain exact manufacturer or authorized physical measurement of slot/claw lateral width, first slot FL, insertion profile/depth, rear datum, bracket seat/pair and load/install constraints. Until then, planning/reference only; exploded diagram separate if explicitly requested, not realistic mounted shelf."
+}
