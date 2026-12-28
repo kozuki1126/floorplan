@@ -1,0 +1,4911 @@
+{
+  "terminal": "PASS_STATIC_BREAD1_ENVELOPES_RAW_SUPPORT_ONLY_NOT_ACTUAL",
+  "sourceGLBSHA": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+  "sourceProjectSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "sourceTriangles": 102162,
+  "sourceLinePrimitives": [
+    {
+      "node": 831,
+      "mesh": 810,
+      "mode": 1,
+      "positions": 24
+    },
+    {
+      "node": 833,
+      "mesh": 812,
+      "mode": 1,
+      "positions": 24
+    },
+    {
+      "node": 835,
+      "mesh": 814,
+      "mode": 1,
+      "positions": 24
+    },
+    {
+      "node": 843,
+      "mesh": 821,
+      "mode": 1,
+      "positions": 24
+    },
+    {
+      "node": 845,
+      "mesh": 823,
+      "mode": 1,
+      "positions": 24
+    },
+    {
+      "node": 848,
+      "mesh": 825,
+      "mode": 1,
+      "positions": 24
+    }
+  ],
+  "shelves": {
+    "fixture-fictional-bakery-mugi-20261227-bread-a": {
+      "centerX": -3.6999999999999997,
+      "centerZ": 0.8999999999999995,
+      "sourceNode": 861,
+      "sourceEnvelope": {
+        "width": 1200,
+        "depth": 600,
+        "height": 1500
+      },
+      "sourceSupportStatus": "excluded-reference-only",
+      "platforms": [
+        {
+          "height": 1.0,
+          "areaM2": 0.35839999351501445,
+          "box": [
+            [
+              -4.260000002384185,
+              1.0,
+              0.8200000017881387
+            ],
+            [
+              -3.139999997615814,
+              1.0,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            43426,
+            43427
+          ]
+        },
+        {
+          "height": 1.4,
+          "areaM2": 0.35839999351501445,
+          "box": [
+            [
+              -4.260000002384185,
+              1.399999976158142,
+              0.8200000017881387
+            ],
+            [
+              -3.139999997615814,
+              1.399999976158142,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            43438,
+            43439
+          ]
+        }
+      ]
+    },
+    "fixture-fictional-bakery-mugi-20261227-bread-b": {
+      "centerX": -1.1999999999999997,
+      "centerZ": 0.8999999999999995,
+      "sourceNode": 870,
+      "sourceEnvelope": {
+        "width": 1200,
+        "depth": 600,
+        "height": 1500
+      },
+      "sourceSupportStatus": "excluded-reference-only",
+      "platforms": [
+        {
+          "height": 1.0,
+          "areaM2": 0.3583999935150146,
+          "box": [
+            [
+              -1.7600000023841855,
+              1.0,
+              0.8200000017881387
+            ],
+            [
+              -0.6399999976158139,
+              1.0,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            44558,
+            44559
+          ]
+        },
+        {
+          "height": 1.4,
+          "areaM2": 0.3583999935150146,
+          "box": [
+            [
+              -1.7600000023841855,
+              1.399999976158142,
+              0.8200000017881387
+            ],
+            [
+              -0.6399999976158139,
+              1.399999976158142,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            44570,
+            44571
+          ]
+        }
+      ]
+    },
+    "fixture-fictional-bakery-mugi-20261227-bread-c": {
+      "centerX": 1.2999999999999998,
+      "centerZ": 0.8999999999999995,
+      "sourceNode": 879,
+      "sourceEnvelope": {
+        "width": 1200,
+        "depth": 600,
+        "height": 1500
+      },
+      "sourceSupportStatus": "excluded-reference-only",
+      "platforms": [
+        {
+          "height": 1.0,
+          "areaM2": 0.3583999935150146,
+          "box": [
+            [
+              0.739999997615814,
+              1.0,
+              0.8200000017881387
+            ],
+            [
+              1.8600000023841856,
+              1.0,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            45690,
+            45691
+          ]
+        },
+        {
+          "height": 1.4,
+          "areaM2": 0.3583999935150146,
+          "box": [
+            [
+              0.739999997615814,
+              1.399999976158142,
+              0.8200000017881387
+            ],
+            [
+              1.8600000023841856,
+              1.399999976158142,
+              1.1399999946355814
+            ]
+          ],
+          "triangleIndices": [
+            45702,
+            45703
+          ]
+        }
+      ]
+    }
+  },
+  "props": [
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.5699999999999998,
+        1.0434999999999999,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.66,
+          1.001,
+          0.8424999999999995
+        ],
+        [
+          -1.4799999999999998,
+          1.0859999999999999,
+          0.9674999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.5699999999999998,
+        -0.9049999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.642,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.642,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.642,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4979999999999998,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4979999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4979999999999998,
+            1.0,
+            0.9549999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.7612503738671716,
+          -0.08233953862550421
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "elongated_loaf",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.3249999999999997,
+        1.045,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.4339999999999997,
+          1.001,
+          0.8474999999999995
+        ],
+        [
+          -1.2159999999999997,
+          1.089,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.3249999999999997,
+        -0.9049999999999995,
+        1.045
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4121999999999997,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4121999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4121999999999997,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2377999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2377999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2377999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.688551331667331,
+          -0.06871312482405338
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "paper_sleeve",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.0749999999999997,
+        1.041,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.1699999999999997,
+          1.001,
+          0.8474999999999995
+        ],
+        [
+          -0.9799999999999998,
+          1.081,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.0749999999999997,
+        -0.9049999999999995,
+        1.041
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1509999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1509999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1509999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9989999999999997,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9989999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9989999999999997,
+            1.0,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6196361561414405,
+          -0.058778067314295024
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -0.8299999999999997,
+        1.0434999999999999,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -0.9199999999999997,
+          1.001,
+          0.8424999999999995
+        ],
+        [
+          -0.7399999999999998,
+          1.0859999999999999,
+          0.9674999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -0.8299999999999997,
+        -0.9049999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9019999999999997,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9019999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9019999999999997,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7579999999999998,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7579999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7579999999999998,
+            1.0,
+            0.9549999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.5566842024152879,
+          -0.04698488073392742
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "paper_sleeve",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.5699999999999998,
+        1.041,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.6649999999999998,
+          1.001,
+          0.9874999999999995
+        ],
+        [
+          -1.4749999999999999,
+          1.081,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.5699999999999998,
+        -1.0449999999999995,
+        1.041
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.646,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.646,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.646,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.5699999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4939999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4939999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.4939999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.742509379227811,
+          -0.08924163227390283
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.3249999999999997,
+        1.0434999999999999,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.4149999999999998,
+          1.001,
+          0.9824999999999995
+        ],
+        [
+          -1.2349999999999997,
+          1.0859999999999999,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.3249999999999997,
+        -1.0449999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3969999999999998,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3969999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3969999999999998,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.3249999999999997,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44558,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2529999999999997,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2529999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.2529999999999997,
+            1.0,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6679146193971475,
+          -0.07495734236546965
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "elongated_loaf",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -1.0749999999999997,
+        1.045,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.1839999999999997,
+          1.001,
+          0.9874999999999995
+        ],
+        [
+          -0.9659999999999997,
+          1.089,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.0749999999999997,
+        -1.0449999999999995,
+        1.045
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1621999999999997,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1621999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.1621999999999997,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -1.0749999999999997,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9877999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9877999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9877999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.5994171792669548,
+          -0.06171532014575543
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "paper_sleeve",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        -0.8299999999999997,
+        1.041,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -0.9249999999999997,
+          1.001,
+          0.9874999999999995
+        ],
+        [
+          -0.7349999999999998,
+          1.081,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        -0.8299999999999997,
+        -1.0449999999999995,
+        1.041
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9059999999999997,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9059999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.9059999999999997,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.8299999999999997,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7539999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7539999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44559,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            -0.7539999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.5368640274477996,
+          -0.05250666805360592
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.5699999999999998,
+        1.4449999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.6789999999999998,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          -1.4609999999999999,
+          1.4889999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.5699999999999998,
+        -0.9049999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.6571999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.6571999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.6571999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4828,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4828,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4828,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.7683446852954238,
+          0.12946554290267684
+        ],
+        "sourceBeforeCenter": {
+          "triangle": 44003,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "frame",
+          "distance": 4.911604489151144,
+          "xyz": [
+            -1.666625852207395,
+            1.453329814845465,
+            1.1879999876022334
+          ]
+        },
+        "sourceRayClear": false,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "paper_sleeve",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.3249999999999997,
+        1.4409999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.4199999999999997,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          -1.2299999999999998,
+          1.4809999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.3249999999999997,
+        -0.9049999999999995,
+        1.4409999999999998
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4009999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4009999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4009999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.2489999999999997,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.2489999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.2489999999999997,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6940287518705792,
+          0.1313389530410528
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.0749999999999997,
+        1.4434999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.1649999999999998,
+          1.4009999999999998,
+          0.8424999999999995
+        ],
+        [
+          -0.9849999999999998,
+          1.4859999999999998,
+          0.9674999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.0749999999999997,
+        -0.9049999999999995,
+        1.4434999999999998
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.1469999999999998,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.1469999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.1469999999999998,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.0029999999999997,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.0029999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.0029999999999997,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6237267275145488,
+          0.13625632134884721
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -0.8299999999999997,
+        1.4449999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          -0.9389999999999997,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          -0.7209999999999998,
+          1.4889999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -0.8299999999999997,
+        -0.9049999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -0.9171999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9171999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9171999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7427999999999997,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7427999999999997,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7427999999999997,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.5615505774642783,
+          0.1403548657476282
+        ],
+        "sourceBeforeCenter": {
+          "triangle": 44003,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "frame",
+          "distance": 5.229317679756877,
+          "xyz": [
+            -0.9618490692682191,
+            1.453329814845465,
+            1.1879999876022342
+          ]
+        },
+        "sourceRayClear": false,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.5699999999999998,
+        1.4434999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.66,
+          1.4009999999999998,
+          0.9824999999999995
+        ],
+        [
+          -1.4799999999999998,
+          1.4859999999999998,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.5699999999999998,
+        -1.0449999999999995,
+        1.4434999999999998
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.642,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.642,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.642,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.5699999999999998,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4979999999999998,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4979999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.4979999999999998,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.7481879528337722,
+          0.1268051801273246
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.3249999999999997,
+        1.4449999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.4339999999999997,
+          1.4009999999999998,
+          0.9874999999999995
+        ],
+        [
+          -1.2159999999999997,
+          1.4889999999999999,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.3249999999999997,
+        -1.0449999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.4121999999999997,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.4121999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.4121999999999997,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44570,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.3249999999999997,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.2377999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.2377999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.2377999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6741303270699713,
+          0.13174089267887884
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "paper_sleeve",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -1.0749999999999997,
+        1.4409999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -1.1699999999999997,
+          1.4009999999999998,
+          0.9874999999999995
+        ],
+        [
+          -0.9799999999999998,
+          1.4809999999999999,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        -1.0749999999999997,
+        -1.0449999999999995,
+        1.4409999999999998
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.1509999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.1509999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.1509999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -1.0749999999999997,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9989999999999997,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9989999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9989999999999997,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.6040701903617235,
+          0.13355177443541813
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "role": "round_roll",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        -0.8299999999999997,
+        1.4434999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          -0.9199999999999997,
+          1.4009999999999998,
+          0.9824999999999995
+        ],
+        [
+          -0.7399999999999998,
+          1.4859999999999998,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        -0.8299999999999997,
+        -1.0449999999999995,
+        1.4434999999999998
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9019999999999997,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9019999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.9019999999999997,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.8299999999999997,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7579999999999998,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7579999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 44571,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            -0.7579999999999998,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.540185137343763,
+          0.13819986072457002
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        0.9299999999999998,
+        1.045,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          0.8209999999999998,
+          1.001,
+          0.8474999999999995
+        ],
+        [
+          1.039,
+          1.089,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        0.9299999999999998,
+        -0.9049999999999995,
+        1.045
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8427999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8427999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8427999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0171999999999999,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0171999999999999,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0171999999999999,
+            1.0,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.22017072791539022,
+          0.01194209645459922
+        ],
+        "sourceBeforeCenter": {
+          "triangle": 45123,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "frame",
+          "distance": 6.263951041143932,
+          "xyz": [
+            0.7124643879263886,
+            1.072612136190359,
+            1.1899999916553492
+          ]
+        },
+        "sourceRayClear": false,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "paper_sleeve",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.1749999999999998,
+        1.041,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.0799999999999998,
+          1.001,
+          0.8474999999999995
+        ],
+        [
+          1.2699999999999998,
+          1.081,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.1749999999999998,
+        -0.9049999999999995,
+        1.041
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0989999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0989999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0989999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.251,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.251,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.251,
+            1.0,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.1844251695402224,
+          0.01668311654159348
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.4249999999999998,
+        1.0434999999999999,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.3349999999999997,
+          1.001,
+          0.8424999999999995
+        ],
+        [
+          1.515,
+          1.0859999999999999,
+          0.9674999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.4249999999999998,
+        -0.9049999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3529999999999998,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3529999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3529999999999998,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4969999999999999,
+            1.0,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4969999999999999,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4969999999999999,
+            1.0,
+            0.9549999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.14934594494557565,
+          0.023414367767333508
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.67,
+        1.045,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.561,
+          1.001,
+          0.8474999999999995
+        ],
+        [
+          1.779,
+          1.089,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.67,
+        -0.9049999999999995,
+        1.045
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5828,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5828,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5828,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.7571999999999999,
+            1.0,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.7571999999999999,
+            1.0,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.7571999999999999,
+            1.0,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.11824514921735756,
+          0.029493698801049895
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        0.9299999999999998,
+        1.0434999999999999,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          0.8399999999999999,
+          1.001,
+          0.9824999999999995
+        ],
+        [
+          1.0199999999999998,
+          1.0859999999999999,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        0.9299999999999998,
+        -1.0449999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8579999999999999,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8579999999999999,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.8579999999999999,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            0.9299999999999998,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0019999999999998,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0019999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0019999999999998,
+            1.0,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.19899708561143936,
+          0.008537648543051321
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.1749999999999998,
+        1.045,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.0659999999999998,
+          1.001,
+          0.9874999999999995
+        ],
+        [
+          1.2839999999999998,
+          1.089,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.1749999999999998,
+        -1.0449999999999995,
+        1.045
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0877999999999999,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0877999999999999,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.0877999999999999,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45690,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.1749999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.2621999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.2621999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.2621999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.1641568596292138,
+          0.01550298094945327
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "paper_sleeve",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.4249999999999998,
+        1.041,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.3299999999999998,
+          1.001,
+          0.9874999999999995
+        ],
+        [
+          1.5199999999999998,
+          1.081,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.4249999999999998,
+        -1.0449999999999995,
+        1.041
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3489999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3489999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.3489999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.4249999999999998,
+            1.0,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.501,
+            1.0,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.501,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.501,
+            1.0,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.12994388094208834,
+          0.020182536409406152
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "round_roll",
+      "platformFL": 1.0,
+      "centerXYZglTF": [
+        1.67,
+        1.0434999999999999,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.5799999999999998,
+          1.001,
+          0.9824999999999995
+        ],
+        [
+          1.76,
+          1.0859999999999999,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.67,
+        -1.0449999999999995,
+        1.0434999999999999
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5979999999999999,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5979999999999999,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.5979999999999999,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.67,
+            1.0,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.742,
+            1.0,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.742,
+            1.0,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45691,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0019999999999997797,
+          "xyz": [
+            1.742,
+            1.0,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.09759553257918202,
+          0.026593108487544197
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "paper_sleeve",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        0.9299999999999998,
+        1.4409999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          0.8349999999999999,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          1.025,
+          1.4809999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        0.9299999999999998,
+        -0.9049999999999995,
+        1.4409999999999998
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8539999999999999,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8539999999999999,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8539999999999999,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0059999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0059999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0059999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.22143483759858718,
+          0.15679231673738192
+        ],
+        "sourceBeforeCenter": {
+          "triangle": 45122,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "frame",
+          "distance": 6.24231421599881,
+          "xyz": [
+            0.7124643879263886,
+            1.4495957780488247,
+            1.1899999916553492
+          ]
+        },
+        "sourceRayClear": false,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "round_roll",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.1749999999999998,
+        1.4434999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.0849999999999997,
+          1.4009999999999998,
+          0.8424999999999995
+        ],
+        [
+          1.265,
+          1.4859999999999998,
+          0.9674999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.1749999999999998,
+        -0.9049999999999995,
+        1.4434999999999998
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1029999999999998,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1029999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1029999999999998,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.2469999999999999,
+            1.399999976158142,
+            0.8549999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.2469999999999999,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.2469999999999999,
+            1.399999976158142,
+            0.9549999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.1847508328092538,
+          0.15959412310121127
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.4249999999999998,
+        1.4449999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.3159999999999998,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          1.5339999999999998,
+          1.4889999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.4249999999999998,
+        -0.9049999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.3377999999999999,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.3377999999999999,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.3377999999999999,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.5121999999999998,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.5121999999999998,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5121999999999998,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.15087892187550217,
+          0.16197993179945366
+        ],
+        "sourceBeforeCenter": {
+          "triangle": 45135,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "frame",
+          "distance": 6.579509959481077,
+          "xyz": [
+            1.185815316580216,
+            1.453329814845465,
+            1.1879999876022334
+          ]
+        },
+        "sourceRayClear": false,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "paper_sleeve",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.67,
+        1.4409999999999998,
+        0.9049999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.575,
+          1.4009999999999998,
+          0.8474999999999995
+        ],
+        [
+          1.765,
+          1.4809999999999999,
+          0.9624999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.67,
+        -0.9049999999999995,
+        1.4409999999999998
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.5939999999999999,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5939999999999999,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5939999999999999,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.746,
+            1.399999976158142,
+            0.8589999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.746,
+            1.399999976158142,
+            0.9049999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.746,
+            1.399999976158142,
+            0.9509999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.11886724881170374,
+          0.162316488890275
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_1",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        0.9299999999999998,
+        1.4449999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          0.8209999999999998,
+          1.4009999999999998,
+          0.9874999999999995
+        ],
+        [
+          1.039,
+          1.4889999999999999,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        0.9299999999999998,
+        -1.0449999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8427999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8427999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.8427999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            0.9299999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0171999999999999,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0171999999999999,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.0171999999999999,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.20091461925836457,
+          0.1574165668962471
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_2",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "paper_sleeve",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.1749999999999998,
+        1.4409999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.0799999999999998,
+          1.4009999999999998,
+          0.9874999999999995
+        ],
+        [
+          1.2699999999999998,
+          1.4809999999999999,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.1749999999999998,
+        -1.0449999999999995,
+        1.4409999999999998
+      ],
+      "widthDepthHeight": [
+        0.19,
+        0.115,
+        0.08
+      ],
+      "supportRays": [
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.0989999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.0989999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.0989999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45702,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.002000023841857601,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.1749999999999998,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.251,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.251,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.251,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.16508336044855737,
+          0.15791349251924208
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_3",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "round_roll",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.4249999999999998,
+        1.4434999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.3349999999999997,
+          1.4009999999999998,
+          0.9824999999999995
+        ],
+        [
+          1.515,
+          1.4859999999999998,
+          1.1074999999999995
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.4249999999999998,
+        -1.0449999999999995,
+        1.4434999999999998
+      ],
+      "widthDepthHeight": [
+        0.18,
+        0.125,
+        0.085
+      ],
+      "supportRays": [
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.3529999999999998,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.3529999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.3529999999999998,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4249999999999998,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4969999999999999,
+            1.399999976158142,
+            0.9949999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4969999999999999,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.4969999999999999,
+            1.399999976158142,
+            1.0949999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.12993643319138906,
+          0.16067384954168118
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    },
+    {
+      "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_4",
+      "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "role": "elongated_loaf",
+      "platformFL": 1.4,
+      "centerXYZglTF": [
+        1.67,
+        1.4449999999999998,
+        1.0449999999999995
+      ],
+      "boxGlTF": [
+        [
+          1.561,
+          1.4009999999999998,
+          0.9874999999999995
+        ],
+        [
+          1.779,
+          1.4889999999999999,
+          1.1024999999999996
+        ]
+      ],
+      "worldBlenderCenter": [
+        1.67,
+        -1.0449999999999995,
+        1.4449999999999998
+      ],
+      "widthDepthHeight": [
+        0.218,
+        0.115,
+        0.088
+      ],
+      "supportRays": [
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5828,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5828,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.5828,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.67,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.7571999999999999,
+            1.399999976158142,
+            0.9989999999999994
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.7571999999999999,
+            1.399999976158142,
+            1.0449999999999995
+          ]
+        },
+        {
+          "triangle": 45703,
+          "owner": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "mesh": "wood",
+          "distance": 0.0020000238418576006,
+          "xyz": [
+            1.7571999999999999,
+            1.399999976158142,
+            1.0909999999999995
+          ]
+        }
+      ],
+      "cameraEvidence": {
+        "ndc": [
+          -0.0988467803460947,
+          0.16295454996976247
+        ],
+        "sourceBeforeCenter": null,
+        "sourceRayClear": true,
+        "onscreen": true
+      }
+    }
+  ],
+  "visibility": {
+    "rawSourceRayClear": 27,
+    "onscreen": 32,
+    "visibleSourceClear": 27,
+    "camera": {
+      "eyePlanM": [
+        1.2,
+        12.1,
+        1.62
+      ],
+      "aimPlanM": [
+        5.2,
+        9.1,
+        1.15
+      ],
+      "lensMm": 24.0,
+      "targets": [
+        "bread-b",
+        "bread-c",
+        "cash"
+      ],
+      "role": "customer diagonal sales/checkout",
+      "blenderEyeM": [
+        -3.5999999999999996,
+        -5.699999999999999,
+        1.62
+      ],
+      "blenderTargetM": [
+        0.40000000000000036,
+        -2.6999999999999993,
+        1.15
+      ],
+      "hFovDeg": 73.73979529168804,
+      "vFovDeg": 45.74733038125343,
+      "rawTargetProjectionBounds": {
+        "bread-b": {
+          "box": [
+            [
+              0.054712501039770656,
+              0.160140217980121
+            ],
+            [
+              0.27052062694265977,
+              0.5851833982011475
+            ]
+          ],
+          "minDepthM": 4.13306027229582
+        },
+        "bread-c": {
+          "box": [
+            [
+              0.34574334058407347,
+              0.30357540881973877
+            ],
+            [
+              0.47230089841969647,
+              0.5922033490299766
+            ]
+          ],
+          "minDepthM": 6.12428240060649
+        },
+        "cash": {
+          "box": [
+            [
+              0.7821364928748886,
+              0.2467871069784865
+            ],
+            [
+              0.8896791374468103,
+              0.516177925539215
+            ]
+          ],
+          "minDepthM": 5.186018531515203
+        }
+      }
+    }
+  },
+  "scope": "original fictional generic bread silhouette illustrations, not actual edible product or hygiene design, CG-only; 288 exact downward source support rays, no new shelves or loose food, no SKU/stock/price/hygiene/operation/loading claim"
+}

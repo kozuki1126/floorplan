@@ -1,0 +1,340 @@
+{
+  "terminal": "LOCALMART_FOS_WALL_PAIR_NATIVE_SOURCE_VARIANT_STATIC_ONLY",
+  "oldNativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+  "newNativeSHA": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df",
+  "oldCanonicalSHA": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+  "expectedNewCanonicalSHA": "0c011089e29e91787858784c1a503f59c683aa344297c71e35371fa8576abbdb",
+  "originalInverseBytesExact": true,
+  "sourceNearSHA": "4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb",
+  "sourceNearBytes": 35560,
+  "sourceLocalShelves": [
+    {
+      "FLm": 0.1,
+      "localM": [
+        [
+          -0.4399999976158142,
+          -0.23499999940395355,
+          0.10000000149011612
+        ],
+        [
+          0.4399999976158142,
+          0.17499999701976776,
+          0.10000000149011612
+        ]
+      ],
+      "triangleCount": 2,
+      "supportNotCertified": true
+    },
+    {
+      "FLm": 0.65,
+      "localM": [
+        [
+          -0.4375,
+          -0.1850000023841858,
+          0.6499999761581421
+        ],
+        [
+          0.4375,
+          0.17499999701976776,
+          0.6499999761581421
+        ]
+      ],
+      "triangleCount": 2,
+      "supportNotCertified": true
+    },
+    {
+      "FLm": 1.2,
+      "localM": [
+        [
+          -0.4375,
+          -0.1850000023841858,
+          1.2000000476837158
+        ],
+        [
+          0.4375,
+          0.17499999701976776,
+          1.2000000476837158
+        ]
+      ],
+      "triangleCount": 2,
+      "supportNotCertified": true
+    }
+  ],
+  "sourceActualFrontPriceRailBoundsM": [
+    [
+      -0.4399999976158142,
+      -0.23499999940395355,
+      0.041999999433755875
+    ],
+    [
+      0.4399999976158142,
+      -0.17299999296665192,
+      1.180999994277954
+    ]
+  ],
+  "rows": [
+    {
+      "id": "fx-mart-wall-single1",
+      "oldXYmm": [
+        9596,
+        3224
+      ],
+      "newXYmm": [
+        9609,
+        3228
+      ],
+      "centerMm": [
+        10059,
+        3463
+      ],
+      "rotationDeg": 90,
+      "oldWdhMm": [
+        926,
+        478,
+        1200
+      ],
+      "newWdhMm": [
+        900,
+        470,
+        1500
+      ],
+      "frontDirectionWorld": "west -X",
+      "unitCostYenUnknown": true,
+      "expectedRawBoundsM": [
+        [
+          4.424000000596045,
+          0.8870000119209287,
+          0
+        ],
+        [
+          4.8939999994039525,
+          1.7869999880790708,
+          1.5
+        ]
+      ],
+      "expectedCandidateTriangles": 572
+    },
+    {
+      "id": "fx-mart-wall-single2",
+      "oldXYmm": [
+        9596,
+        4324
+      ],
+      "newXYmm": [
+        9609,
+        4328
+      ],
+      "centerMm": [
+        10059,
+        4563
+      ],
+      "rotationDeg": 90,
+      "oldWdhMm": [
+        926,
+        478,
+        1200
+      ],
+      "newWdhMm": [
+        900,
+        470,
+        1500
+      ],
+      "frontDirectionWorld": "west -X",
+      "unitCostYenUnknown": true,
+      "expectedRawBoundsM": [
+        [
+          4.424000000596045,
+          -0.21299998807907095,
+          0
+        ],
+        [
+          4.8939999994039525,
+          0.6869999880790711,
+          1.5
+        ]
+      ],
+      "expectedCandidateTriangles": 572
+    }
+  ],
+  "unchangedFixtureCount": 31,
+  "totalFixtures": 33,
+  "assetCount": 11,
+  "typeCount": 22,
+  "expectedOldTriangles": 103406,
+  "expectedNewTriangles": 103054,
+  "sourcePredictedNoRetainedRawTriangleAabbIntrusion": true,
+  "cameraSourceOnly": {
+    "eyePlanMmFL": [
+      7900,
+      4450,
+      1620
+    ],
+    "aimPlanMmFL": [
+      10059,
+      4013,
+      750
+    ],
+    "lensMm": 26,
+    "near5": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "twoOwners": {
+      "fx-mart-wall-single1": {
+        "ndc": [
+          -0.4,
+          -0.66
+        ],
+        "pointWorldM": [
+          4.424000000596045,
+          1.4508423400326989,
+          0.09315699829429569
+        ],
+        "sourcePredictedHit": {
+          "distanceM": 2.6916313662461167,
+          "pointM": [
+            4.424000000596045,
+            1.4508423400326989,
+            0.09315699829429569
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single1"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single1"
+        }
+      },
+      "fx-mart-wall-single2": {
+        "ndc": [
+          0.4,
+          -0.66
+        ],
+        "pointWorldM": [
+          4.690792955111403,
+          0.0852152114636795,
+          0.10000000149011634
+        ],
+        "sourcePredictedHit": {
+          "distanceM": 2.679568015907794,
+          "pointM": [
+            4.690792955111403,
+            0.0852152114636795,
+            0.10000000149011634
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single2"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single2"
+        }
+      }
+    },
+    "fullOutlineNdc": {
+      "fx-mart-wall-single1": [
+        [
+          -0.6546222370303447,
+          -0.8056035224910878
+        ],
+        [
+          -0.02585568078285252,
+          0.8812341314537135
+        ]
+      ],
+      "fx-mart-wall-single2": [
+        [
+          0.0369226974151011,
+          -0.9694131172474169
+        ],
+        [
+          0.7261748930909564,
+          0.8694415764598724
+        ]
+      ]
+    },
+    "explicitUpperShelfRays": [
+      {
+        "owner": "fx-mart-wall-single1",
+        "tierFLm": 0.65,
+        "ndc": [
+          -0.35442321904956475,
+          -0.1290635349528683
+        ],
+        "rawPredictedFirstHit": {
+          "distanceM": 2.4148520216916207,
+          "pointM": [
+            4.479000048642305,
+            1.3370000242597047,
+            0.6499999761581422
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single1"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single1"
+        }
+      },
+      {
+        "owner": "fx-mart-wall-single1",
+        "tierFLm": 1.2,
+        "ndc": [
+          -0.3878773121172016,
+          0.47245641546195405
+        ],
+        "rawPredictedFirstHit": {
+          "distanceM": 2.2510017435483802,
+          "pointM": [
+            4.478999775318871,
+            1.3369998879432674,
+            1.2000000476837158
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single1"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single1"
+        }
+      },
+      {
+        "owner": "fx-mart-wall-single2",
+        "tierFLm": 0.65,
+        "ndc": [
+          0.33982924773739404,
+          -0.2375202013603134
+        ],
+        "rawPredictedFirstHit": {
+          "distanceM": 2.206832626051907,
+          "pointM": [
+            4.479000048642305,
+            0.23699999722254655,
+            0.649999976158142
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single2"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single2"
+        }
+      },
+      {
+        "owner": "fx-mart-wall-single2",
+        "tierFLm": 1.2,
+        "ndc": [
+          0.37526608252263577,
+          0.4157039701569704
+        ],
+        "rawPredictedFirstHit": {
+          "distanceM": 2.0262302603007454,
+          "pointM": [
+            4.478999775318871,
+            0.23700001282919034,
+            1.2000000476837158
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-wall-single2"
+          ],
+          "uniqueSourceOwner": "fx-mart-wall-single2"
+        }
+      }
+    ],
+    "actualRawBlenderRecheckRequired": true
+  },
+  "scope": "private fictional design alternative only; actual source wall-pair width/height changes explicit; no auto replacement/fulfillment, no price, route/load/installation or support certification. Existing original source retained, central six unchanged/empty."
+}

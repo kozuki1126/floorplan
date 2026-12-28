@@ -1,0 +1,45 @@
+/** Private source-variant CAD trial. Never app runtime. Existing frozen1255 exact base, separate stage only. */
+import {test} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,lstatSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+import {parseDocument} from '../../src/lib/storage';
+import {buildPlanSvg} from '../../src/lib/planSvg';
+import {jsonBlob,dxfBlob,fixturesCsvBlob,zonesCsvBlob} from '../../src/lib/exporters';
+import {walkthroughSourceCanonicalV1} from '../../src/lib/walkthroughPlanV1';
+import {fosSingleNominal,fixturePlacementBaseElevation} from '../../src/lib/fixturePlacement';
+import {getBuiltinAssetBlob} from '../../src/lib/builtinAssets';
+import {authenticateVerifiedNativeAsset} from '../../src/lib/verifiedImportRegistry';
+import {verifySource,verifyBackend} from './contract.mjs';
+const A='/tmp/localmart-xfx12-industry-1255.floorplan.json',B='/tmp/localmart-fos-wall-pair-variant-v1.floorplan.json';
+const AS='29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7',BS='91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df',AC='4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629',BC='0c011089e29e91787858784c1a503f59c683aa344297c71e35371fa8576abbdb';
+const SHA='4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb',ASSET='builtin-rakudana-fos-900-470-1500-single-2shelf-0.1.2-near-4172d5fa776c',OLD='builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa';
+const IDS=['fx-mart-wall-single1','fx-mart-wall-single2'],TYPE=IDS.map(id=>'type-'+id),H=(x:Uint8Array|string)=>createHash('sha256').update(x).digest('hex');
+test('LOCAL MART existing registered FOS wall pair native A0/B/A1 exact parser CAD',async()=>{
+ const ROOT=process.env.FP_FOS_OWNER_STAGE,out=process.env.FP_FOS_WALL_CAD_OUT;assert(ROOT&&ROOT===process.cwd()&&ROOT===realpathSync(ROOT)&&lstatSync(ROOT).isDirectory()&&out&&/^\/tmp\/localmart-fos-wallpair-cad-[a-z0-9-]+$/.test(out)&&!existsSync(out));
+ const inv=verifySource(ROOT);assert.equal(inv.files,1255);assert.equal(inv.sha256,'f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb');verifyBackend(ROOT);
+ mkdirSync(out);const report:any={terminal:'HOLD',scope:'private fictional design variant, exact registered product identity and ordinary CAD; no route/use/load/installation/renderer admission',sourceInventory:inv,arms:[]};const save=()=>writeFileSync(join(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');save();
+ try{
+  const ar=readFileSync(A),br=readFileSync(B);assert.equal(H(ar),AS);assert.equal(H(br),BS);const adoc=parseDocument(ar.toString('utf8'));assert(adoc&&adoc.version===4);assert.equal(H(walkthroughSourceCanonicalV1(adoc)!),AC);
+  assert.equal(adoc.fixtures.length,33);assert.equal(adoc.fixtureTypes.length,22);assert.equal(adoc.assets.length,11);
+  for(const arm of ['A0','B','A1']){
+   const isB=arm==='B',path=isB?B:A,raw=readFileSync(path);assert.equal(H(raw),isB?BS:AS);const doc=parseDocument(raw.toString('utf8'));assert(doc&&doc.version===4);const before=JSON.stringify(doc);assert.deepEqual(parseDocument(before),doc);assert.equal(H(walkthroughSourceCanonicalV1(doc)!),isB?BC:AC);
+   assert.equal(doc.fixtures.length,33);assert.equal(doc.fixtureTypes.length,22);assert.equal(doc.assets.length,11);
+   if(isB){
+    const old=new Map(adoc.fixtures.map(f=>[f.id,f])),oldT=new Map(adoc.fixtureTypes.map(f=>[f.id,f])),assetOld=adoc.assets.find(a=>a.id===OLD);assert(assetOld);
+    const inverse={...doc,fixtures:doc.fixtures.map(f=>IDS.includes(f.id)?old.get(f.id)!:f),fixtureTypes:doc.fixtureTypes.map(f=>TYPE.includes(f.id)?oldT.get(f.id)!:f),assets:doc.assets.map(a=>a.id===ASSET?assetOld:a)};
+    assert.deepEqual(inverse,adoc);assert.equal(walkthroughSourceCanonicalV1(inverse),walkthroughSourceCanonicalV1(adoc));
+    const asset=doc.assets.find(a=>a.id===ASSET);assert(asset&&asset.byteLength===35560&&!doc.assets.some(a=>a.id===OLD));const blob=await getBuiltinAssetBlob(asset.storageKey);assert(blob&&blob.size===35560);let ab=await blob.arrayBuffer();assert.equal(H(new Uint8Array(ab)),SHA);const verified=await authenticateVerifiedNativeAsset(ab);assert(verified&&verified.sha256===SHA&&verified.presetId==='rakudana-fos-900-470-1500-single-2shelf'&&verified.revision==='0.1.2'&&verified.lod==='near'&&verified.placementMode==='floor');assert.deepEqual(verified.dimensionsMm,{width:900,depth:470,height:1500});report.authenticatedAsset={sha:SHA,bytes:35560,preset:verified.presetId};
+    for(const [i,id]of IDS.entries()){
+     const f=doc.fixtures.find(q=>q.id===id),t=doc.fixtureTypes.find(q=>q.id===TYPE[i]);assert(f&&t);assert(fosSingleNominal(f));assert.equal(f.x,9.609);assert.equal(f.y,i?4.328:3.228);assert.equal(f.rotation,90);assert.equal(fixturePlacementBaseElevation(f,doc.fixtures,2.7,doc.ceilings),0);assert.equal(f.unitCostYen,undefined);assert.equal(t.unitCostYen,undefined);assert.equal(t.assetModelId,ASSET);assert.equal(t.width,.9);assert.equal(t.depth,.47);assert.equal(t.height,1.5);
+     for(const bad of [{...f,width:.901},{...f,height:1.2},{...f,assetPresetId:'rakutana-fos-900-470-1500'},{...f,supportFixtureId:'not-verified'}])assert(!fosSingleNominal(bad));
+    }
+   }else assert.deepEqual(doc,adoc);
+   const dir=join(out,arm);mkdirSync(dir);const outputs:Record<string,Uint8Array>={'plan.svg':Buffer.from(buildPlanSvg(doc,{levelId:'level_ground',drawingScaleMode:'jis',respectLayerVisibility:false}))};for(const [name,blob]of Object.entries({'plan.dxf':dxfBlob(doc,{levelId:'level_ground'}),'fixtures.csv':fixturesCsvBlob(doc,{levelId:'level_ground'}),'zones.csv':zonesCsvBlob(doc,{levelId:'level_ground'}),'native.json':jsonBlob(doc)}))outputs[name]=new Uint8Array(await blob.arrayBuffer());for(const [k,v]of Object.entries(outputs))writeFileSync(join(dir,k),v,{flag:'wx'});assert.equal(JSON.stringify(doc),before);assert.equal(H(readFileSync(path)),isB?BS:AS);assert.deepEqual(verifySource(ROOT),inv);report.arms.push({arm,nativeSha:isB?BS:AS,canonicalSha:isB?BC:AC,outputs:Object.fromEntries(Object.entries(outputs).map(([k,v])=>[k,{sha256:H(v),bytes:v.length}]))});save();
+  }
+  for(const name of ['plan.svg','plan.dxf','fixtures.csv','zones.csv','native.json'])assert(readFileSync(join(out,'A0',name)).equals(readFileSync(join(out,'A1',name))),'A0/A1 exact '+name);
+  assert(readFileSync(join(out,'A0','zones.csv')).equals(readFileSync(join(out,'B','zones.csv'))));
+  report.terminal='LOCALMART_1255_FOS_WALL_PAIR_NATIVE_CAD_PASS_ONLY';save();
+ }catch(e){report.error=String(e);save();throw e;}
+},120000);
