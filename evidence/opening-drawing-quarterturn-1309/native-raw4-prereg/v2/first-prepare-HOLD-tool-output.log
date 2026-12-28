@@ -1,0 +1,19 @@
+/tmp/opening-drawing-six-1309-native-prereg/qualification-pins.json: OK
+/tmp/opening-drawing-six-1309-native-prereg/raw4.py: OK
+/tmp/opening-drawing-six-1309-native-prereg/contract.mjs: OK
+/tmp/opening-drawing-six-1309-native-prereg/run.sh: OK
+/tmp/opening-drawing-six-1309-native-prereg/qualification-pins.json: OK
+/tmp/opening-drawing-six-1309-native-prereg/raw4.py: OK
+/tmp/opening-drawing-six-1309-native-prereg/contract.mjs: OK
+/tmp/opening-drawing-six-1309-native-prereg/run.sh: OK
+Traceback (most recent call last):
+  File "/tmp/opening-drawing-six-1309-native-prereg/raw4.py", line 75, in <module>
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['pre',*ARMS]);a=p.parse_args();pre()
+                                                                                              ^^^^^
+  File "/tmp/opening-drawing-six-1309-native-prereg/raw4.py", line 45, in pre
+    assert inv(BASE,'assets')==inv(CLEAN,'assets')==inv(STAGE,'assets')
+           ^^^^^^^^^^^^^^^^^^
+  File "/tmp/opening-drawing-six-1309-native-prereg/raw4.py", line 20, in inv
+    assert not p.is_symlink()
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

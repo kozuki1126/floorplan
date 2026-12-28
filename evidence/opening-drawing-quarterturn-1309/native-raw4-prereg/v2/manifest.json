@@ -1,0 +1,56 @@
+{
+  "terminal": "OPENING_1309_RAW4_V2_KNOWN_ASSET_LINKS_SOURCE_ONLY",
+  "priorPreregGit": "084b2514c0adb6b0f5431ab9febdbcbf48d95ce1",
+  "firstActualFailure": "Parent observed raw4.py line45 inv(BASE,'assets') no-symlink assertion before any worker; first source stage retained; no raw output. No cause attributed to renderer.",
+  "oldStage": "/tmp/offline-cg-source-opening-drawing-six-1309-native-raw4",
+  "newStage": "/tmp/offline-cg-source-opening-drawing-six-1309-native-raw4-v2",
+  "cleanSource": "/tmp/opening-drawing-six-quarterturn-1309-full-v2-private",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "assetProof": {
+    "actualReadOnlyExistingThree": true,
+    "files": 301,
+    "inventorySha": "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28",
+    "fileLinks": 289,
+    "linksMapSha": "a62e3d073ec64a8ab3470b15697c640eaa90fa0854f38e0af99a2c0ec081c9cb",
+    "regular": 12,
+    "regularMapSha": "462b1ea63bdd90764af1bf16bd2ad81465ea96fa17a32a831ad00dd9e7ec98e9",
+    "dirs": 6,
+    "exactRosterGit": "81291e09f35e121d480bc0079623d464d5cb4447",
+    "resolvedTarget": "Each file link literal absolute exact same repo asset path, target regular and resolve exact; no symlink directory, arbitrary links, broken links, new paths, changed content, or root symlink changes admitted."
+  },
+  "files": {
+    "qualification-pins.json": {
+      "git": "c05cb7f2e7627db173981c61ac21349a543e9df6",
+      "sha": "5f0900239e467904730cac2d0a473a91b473fb298ceadf365739107afde9a5a0",
+      "bytes": 7412
+    },
+    "raw4.py": {
+      "bytes": 9430,
+      "sha": "06c0cf226ec9ab000374062ab1cc584d68445b7712c7ba70acfd6107536cb99f",
+      "git": "67125553d2ded70dbc98021bc850208df5b5a73a"
+    },
+    "contract.mjs": {
+      "git": "1ceab924b52083de24989a04a2d34ee77fae908d",
+      "sha": "765e2af8b6d1d37c7bfc6b964308141002b694d0241110160ffbeb1347a3c0eb",
+      "bytes": 17072
+    },
+    "run.sh": {
+      "bytes": 3481,
+      "sha": "44f072d8b9b1dd27c52c1159f2304bb57dcb875a7148cf9ea617aa2fa0d52f1e",
+      "git": "1927150c3af567495f654d7e5da4980116843bc0"
+    },
+    "pins.txt": {
+      "git": "8b801eb22d53b981bd78bf03ae1eb33e58215e4e",
+      "sha": "b16b912e2d0d0fdb2108b9ad0405519d8bafcce656e6da103f8ec096f5d4b4b6",
+      "bytes": 504
+    }
+  },
+  "gates": "All previous full V2/OFF/ON/raw/critical source gates remain unchanged. Generic src/scripts/dist inv continues reject any nested link. V2 asset-only stricter explicit topology/content gate. Separate source stage and output names, original V1 no artifacts and exact existing source checked at every pre. No source/runtime/renderer/admissions/expected bytes change.",
+  "actualWorkerRun": false,
+  "actualBuildRun": false,
+  "browserAdmission": false,
+  "publicActivation": false
+}
