@@ -1,0 +1,11 @@
+
+/* Optional fictional project source disclosure, no normal export-row changes. */
+.fictional-catalog-current,.fictional-catalog-summary{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.fictional-catalog-summary{display:grid;gap:4px;margin:8px 0;padding:6px 0;line-height:1.4}
+.fictional-catalog-badges{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.fictional-catalog-badges > strong{border:1px solid var(--border);border-radius:4px;padding:2px 5px;color:var(--text)}
+.fictional-catalog-source{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.fictional-catalog-source > summary{box-sizing:border-box;min-height:44px;min-width:44px;padding:8px 4px;cursor:pointer}
+.fictional-catalog-source > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fictional-catalog-source p{margin:4px 0}
+.fictional-catalog-source code{overflow-wrap:anywhere;word-break:break-word}
