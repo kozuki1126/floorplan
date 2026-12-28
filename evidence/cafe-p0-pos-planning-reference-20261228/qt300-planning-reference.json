@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "kind": "floorplan-private-planning-surface-reference-proposal",
+  "status": "HOLD_NATIVE_SUPPORT_NOT_ADMITTED",
+  "scope": "Exact fictional P0 source, independent non-native reference arithmetic only; not a fixture, support graph edge, asset registration, actual rendering or real installation.",
+  "source": {
+    "nativePath": "/tmp/cafe-P0-service-redesign-source.floorplan.json",
+    "nativeSha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "projectId": "business-sample-fictional-cafe-morning-light",
+    "levelId": "level_ground",
+    "glbSha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+    "routeSidecarSha256": "4b27ecfe7e46f1ac684596af1e7c4946c526861c5e46a592fd240174da9bbd4c",
+    "staticRouteReceiptSha256": "f70e1ff5e0a7424aba3d8d6a6e2ccadd4b1f0707cda3f89af9ab59cc9e0edbec",
+    "originalFixtureCount": 31,
+    "originalCeilingCount": 0,
+    "unplacedRequirementsPreserved": 4
+  },
+  "host": {
+    "id": "fixture-fictional-cafe-service-redesign-bl005-reference",
+    "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+    "model": "61-830-18-1",
+    "registryRevision": "0.1.0",
+    "nearSha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+    "catalogSourceSha256": "1ced967b2bd9c422ff3a211cef5ce7a3a47de4b89379d34b77528d5d6a32f630",
+    "officialProductUrl": "https://www.store-express.com/shop/g/g61-830-18-1/",
+    "authoredBoundsMm": [
+      2950,
+      3450,
+      4150,
+      4050
+    ],
+    "rotationDeg": 0,
+    "staffSide": "negative plan Y; source staff drawer/open face",
+    "customerSide": "positive plan Y; source rear solid panel and lip",
+    "rawPlaneProbeSourceGit": "36ae58fa469e5a754e0903417ab6343c29f6a95a",
+    "rawPlaneProbeReceiptGit": "e364d858454ff9784eea0179e6d7d9d0cd0e2af3",
+    "planes": {
+      "mainBoardRawMm": {
+        "planBounds": [
+          2972.20002413,
+          3449.99998808,
+          4127.79997587,
+          4028.80001068
+        ],
+        "FL": 899.99998,
+        "triangles": 2
+      },
+      "upperUndersideRawMm": {
+        "planBounds": [
+          2949.99997616,
+          3850.00000149,
+          4150.00002384,
+          4050.00001192
+        ],
+        "FL": 1070.00005,
+        "triangles": 2
+      },
+      "customerSmallTopRawMm": {
+        "planBounds": [
+          2949.99997616,
+          3850.00000149,
+          4150.00002384,
+          4050.00001192
+        ],
+        "FL": 1100.00002,
+        "triangles": 2
+      },
+      "staffExposedPlanningOnly": {
+        "planBounds": [
+          2972.2,
+          3450,
+          4127.8,
+          3850
+        ],
+        "nominalModelWidthMm": 1155.6,
+        "depthMm": 400,
+        "FL": 900,
+        "localBoundsAboutHostCenter": [
+          -577.8,
+          -300,
+          577.8,
+          100
+        ],
+        "overlapUnderLipExcluded": true
+      },
+      "customerSmallTopPlanningOnly": {
+        "planBounds": [
+          2950,
+          3850,
+          4150,
+          4050
+        ],
+        "widthMm": 1200,
+        "depthMm": 200,
+        "FL": 1100,
+        "localBoundsAboutHostCenter": [
+          -600,
+          100,
+          600,
+          300
+        ]
+      },
+      "documentedClearUnderLipMm": 170
+    },
+    "manufacturerReferenceLoadsKg": {
+      "mainTop": 60,
+      "smallTop": 10,
+      "scope": "published catalog values only; installed support, load, attachment and operation unknown; no device load comparison"
+    },
+    "nativeSupportPolicy": {
+      "fixtureSupportPlane": null,
+      "isValidFixtureSupport": false,
+      "reason": "explicit checkoutSmalltop both tops excluded; single general AABB top would misrepresent H900/H1100 roles"
+    },
+    "actualSupportLoad": null,
+    "installation": null
+  },
+  "referenceDevice": {
+    "presetId": "toshibatec-qt300-15-white-max419",
+    "model": "QT-300 WILLPOS-Mini 15型 ピュアホワイト（最大高419mm固定・消灯）",
+    "manufacturer": "東芝テック",
+    "registryRevision": "0.1.1",
+    "kind": "register",
+    "shapeKey": "pos-compact-15-integrated-printer",
+    "nearSha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+    "nearBytes": 52540,
+    "triangles": 1020,
+    "draws": 4,
+    "nominalEnvelopeMm": [
+      359,
+      280,
+      419
+    ],
+    "sourceRangeHeightMm": [
+      403,
+      419
+    ],
+    "baseEnvelopeMm": [
+      265,
+      271
+    ],
+    "sourceUrl": "https://www.toshibatec.co.jp/product/pdf/No3060-QT-300.pdf",
+    "sourceLedgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "registeredDevelopmentReference": true,
+    "actualAppearanceCertification": false,
+    "actualDeviceOperation": false,
+    "actualPaymentCapability": null,
+    "excludes": "customer display, peripheral reader/keyboard, receipt/cables; inactive screen"
+  },
+  "proposedPlanningPose": {
+    "role": "staff-main-exposed",
+    "planningHostId": "fixture-fictional-cafe-service-redesign-bl005-reference",
+    "planOriginMm": [
+      3370.5,
+      3510
+    ],
+    "planEnvelopeMm": [
+      3370.5,
+      3510,
+      3729.5,
+      3790
+    ],
+    "centerMm": [
+      3550,
+      3650
+    ],
+    "rotationDeg": 0,
+    "screenDirection": "staff side (negative plan Y) source model orientation; guest-side image recognition unverified",
+    "referenceBaseFLMm": 900,
+    "referenceTopFLMm": 1319,
+    "staffExposedSideMarginsMm": {
+      "left": 398.3,
+      "right": 398.3,
+      "staffFront": 60,
+      "customerLipEdge": 60
+    },
+    "underLipHeightDifferenceMm": 249,
+    "smallTopDepthOverhangTotalMm": 80,
+    "smallTopCenteredMarginEachMm": -40,
+    "physicalSupportStatus": "unknown / not admitted",
+    "nativeFixtureCreated": false,
+    "supportFixtureId": null,
+    "sourceGeometryEdited": false,
+    "scale": 1
+  },
+  "routeImpact": {
+    "sourceRoutePlanMm": {
+      "start": [
+        3550,
+        5700
+      ],
+      "end": [
+        3550,
+        5400
+      ],
+      "eyeFL": 1620,
+      "aim": [
+        3550,
+        4050,
+        800
+      ]
+    },
+    "existingHostNearestRoutePlanDistanceMm": 1350,
+    "proposedDeviceNearestProjectedRouteDistanceMm": 1610,
+    "proposedDeviceInsideExistingHostXY": true,
+    "additionalProjectedFloorObstructionMm2": 0,
+    "portalOpeningPlanX": [
+      2800,
+      6065
+    ],
+    "portalHostMarginsMm": {
+      "left": 150,
+      "right": 1915
+    },
+    "note": "portal residual arithmetic not a passage width certification; staff work area, customer access/reach, checkout queue, door/electrical/operation still unvalidated. Existing static route raw triangle probe PASS only for original source without POS; do not inherit for new geometry."
+  },
+  "otherCandidates": [
+    {
+      "presetId": "toshibatec-qt30h-12-black-18deg",
+      "registered": true,
+      "envelopeMm": [
+        295,
+        265,
+        142
+      ],
+      "staffExposedDepthResidualMm": 135,
+      "customerSmallTopDepthResidualMm": -65,
+      "underLipHeightResidualMm": 28,
+      "scope": "low black angle may be visually unobtrusive; no placement or operation admission"
+    },
+    {
+      "presetId": "toshibatec-ssu1-156-20deg",
+      "registered": true,
+      "envelopeMm": [
+        237,
+        200,
+        657.5
+      ],
+      "staffExposedDepthResidualMm": 200,
+      "customerSmallTopDepthResidualMm": 0,
+      "scope": "zero small-top depth margin; portrait customer-facing alternative if future separately verified role/access/support, not proposed fixture"
+    },
+    {
+      "model": "Square S145",
+      "registered": false,
+      "nominalMm": [
+        86.4,
+        142.2,
+        63.5
+      ],
+      "smallTopDepthResidualMm": 57.8,
+      "scope": "source-only read-only unadopted device reference; no asset/support admission"
+    },
+    {
+      "model": "mPOP POP10CBI WHT JP",
+      "registered": false,
+      "nominalMm": [
+        308,
+        300,
+        100
+      ],
+      "scope": "BL029 pending visual HOLD, unregistered; no substitution/placement"
+    }
+  ],
+  "admission": {
+    "fixture": false,
+    "nativeGLB": false,
+    "ordinaryExports": false,
+    "budget": false,
+    "support": false,
+    "physical": false,
+    "renderer": false,
+    "video": false
+  },
+  "next": "Separate role-aware planning-only host reference contract/UI; exact authored host+surface+device source fingerprints, explicit selection, no native support graph edit or automatic placement. Later native support decision must be separate with two actual role planes and explicit support/load unknown limitations. Visual comparison requires new source proof and no inherited camera safety claim."
+}
