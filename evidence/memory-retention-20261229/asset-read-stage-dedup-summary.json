@@ -1,0 +1,71 @@
+{
+  "terminal": "PRIVATE_IMMUTABLE_STAGE_HARDLINK_EXACT_RETENTION_ONLY",
+  "originalSHA256": "fad4585cf5dff7cf2efb163cf43ab35a37f0036554bd7c6daf16413a6969c6d6",
+  "originalBytes": 1009446,
+  "gzipSHA256": "b84e84f7a2a66ebdfbdb382deb771c256af34b29b87c3539591e4f43f3729264",
+  "gzipBytes": 76969,
+  "roundtripExact": true,
+  "stages": [
+    {
+      "stage": "/tmp/asset-read-lifecycle-1314-v3-a0",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "560cc27de036646e57f1956cc0eba6605532968a998206e3c13135c180be200b"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/asset-read-lifecycle-1314-v3-v2-a0",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "dc07dc169e075719485d64b93f3859b18b555e65c98b248bb7beae924104874e"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/asset-read-lifecycle-1314-v3-v2-b",
+      "files": 1382,
+      "bytes": 34929473,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    }
+  ],
+  "totalPotentialUniqueBytesFreed": 104793285,
+  "actualObservedMemAvailableBeforeKiB": 4185732,
+  "actualObservedMemAvailableAfterKiB": 4294952,
+  "scope": "private immutable scratch stages storage retention, not browser/runtime savings"
+}

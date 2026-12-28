@@ -1,0 +1,178 @@
+{
+  "schema": "asset-read-lifecycle-v2-target-builtin16-tsc-actual-v2",
+  "terminal": "B_TARGET_BUILTIN16_CROSS_EXACT_APP_NODE_TSC_ONLY",
+  "source": {
+    "base": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+    "a0": "dc07dc169e075719485d64b93f3859b18b555e65c98b248bb7beae924104874e",
+    "b": "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe",
+    "runtime": "6760630babfea2f10229ead78f3330934e209719",
+    "test": "5e813add0c59425b235253bc8753747271a8718b",
+    "stageDriver": "1c817572aac9131fd5d980309774f3fa00fa2c6f",
+    "witnessDriver": "1cbe0830f9dd472ca100eb174d0efa099fcd9888",
+    "witnessActual": "a70fdf741c67bd53772d2d9e09b2cc89700894a7",
+    "activeRunner": "0b47891fe481c2c62f8a4c8f36d834110b3fe737",
+    "builtin16Worker": "9a1d8fa2c7f82ec426c9cd072068de9b82bfe2ab",
+    "builtin16Config": "3238c48ee7c7c574f7d396b98b9f7796d33642d7"
+  },
+  "priorHolds": {
+    "v1": "b8d4a43eb697e7b9c0dcaeda2a06ceace7c94dba",
+    "v2A0": "a4ec231e5e8f9dc9f52e1d33f39b21967687c453",
+    "v2BResourceKiB": 4193368,
+    "resourceGateKiB": 4194304
+  },
+  "actual": {
+    "a0ExpectedFailures6Pass4Witness": true,
+    "bUnit": {
+      "files": 1,
+      "passed": 10
+    },
+    "native": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "fixtures": 30,
+    "assets": 16,
+    "perArm": {
+      "dataURLFetches": 16,
+      "externalNetworkFetches": 0,
+      "IDBOpens": 0
+    },
+    "nativeUnchanged": true,
+    "actualReceiptBytes": 6159,
+    "actualReceiptSHA": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+    "receiptByteIdentical": true,
+    "appTsc": true,
+    "nodeTsc": true
+  },
+  "limitations": {
+    "customIDBUnitConnectionCloseOnly": true,
+    "actualBuiltinPathNotCustomIDB": true,
+    "memoryGainMeasured": false,
+    "mugiStallCauseProven": false,
+    "browser": false,
+    "tscThisArchive": true,
+    "fullRegression": false,
+    "raw4": false,
+    "adoption": false
+  },
+  "files": [
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-stage.json",
+      "bytes": 416,
+      "sha256": "d1323546d50a568abe5146bd10e41d3a5ba19a2ff9edd5c43c67ed55893c9a9f",
+      "git": "b2da57489a64dd2d60776e89adf1aebda1657113",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-stage.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-stage.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-target.json",
+      "bytes": 738,
+      "sha256": "1f686e4498558ea499a17f44300edb1fe9a62614045f6e8ce6318e7dac99095b",
+      "git": "53522851b0ef2773cfaa050bc83cc84f0d40a3cb",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-target.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-target.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-target.log",
+      "bytes": 224,
+      "sha256": "e4d15bf72b991f3ce659c29e4e8d8653f88318299d070148b4e106a60691c672",
+      "git": "e121c6336a375cc88d097cc5a8ec32c0bbdef370",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-target.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-target.log"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-a0-builtin16.json",
+      "bytes": 905,
+      "sha256": "282240e551bd3e5b0d3adcc5d82596eee191984225bd3c9cd5b1ecb818063839",
+      "git": "ef4bcc50021c14d2b2ebb52558ccbd975c6835ca",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-a0-builtin16.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-a0-builtin16.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-a0-builtin16.log",
+      "bytes": 242,
+      "sha256": "c1628dfec4e37641a9f4c390171c5c127f559231f6f8e13b2ea412873c67941b",
+      "git": "fe537193cafae81b0c97e458c4995ee061431c1b",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-a0-builtin16.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-a0-builtin16.log"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-a0-builtin16-actual.json",
+      "bytes": 6159,
+      "sha256": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+      "git": "e5b159db6de8d5e78fd51ec0cb0de5487f60bfc4",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-a0-builtin16-actual.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-a0-builtin16-actual.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-builtin16.json",
+      "bytes": 902,
+      "sha256": "365828253e5435bc74467ba947f6ca7aecfbf147ebf6222a71c0c0347f7fe50f",
+      "git": "eb680f79130e2ed0e719db3380bfe88f3de9eae4",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-builtin16.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-builtin16.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-builtin16.log",
+      "bytes": 241,
+      "sha256": "1ee8ef86474b3d4dc7c545cd4850e50135801de5104daa5dcaea18c9508b8c52",
+      "git": "f4032a9eecb56b6a916f4406d3f9b654999b0aa4",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-builtin16.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-builtin16.log"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-builtin16-actual.json",
+      "bytes": 6159,
+      "sha256": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+      "git": "e5b159db6de8d5e78fd51ec0cb0de5487f60bfc4",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-builtin16-actual.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-builtin16-actual.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-builtin16-resource-first-hold.json",
+      "bytes": 336,
+      "sha256": "bc6d470d56f9d67fb17f85a17bdda26e1911b3aea216b6ab60adbcbe4315fbea",
+      "git": "cc74fedb651718fd068fe142b85e7fc78fb1ea6b",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-builtin16-resource-first-hold.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-builtin16-resource-first-hold.json"
+    },
+    {
+      "name": "asset-read-v2-b-builtin16-driver-resume.log",
+      "bytes": 902,
+      "sha256": "ef644ad14012d07e4727ec6c9ae42ac9347f517806746c187e069e840b6ee3f1",
+      "git": "6dcd063bd16df93217b15ee36dc845b99182bbc1",
+      "rootPath": "/tmp/asset-read-v2-b-builtin16-driver-resume.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-v2-b-builtin16-driver-resume.log"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-app-tsc.json",
+      "bytes": 689,
+      "sha256": "784e7e0bedc9d5bda0836c632c3d9a8d98a11c7de7bf9de270260f2ea8c4bfc3",
+      "git": "2f2f6c8956345ab0f1f666da29eca3de61eefc48",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-app-tsc.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-app-tsc.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-app-tsc.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-app-tsc.log"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-node-tsc.json",
+      "bytes": 691,
+      "sha256": "849f70ba9b30aec62ee1e511310ceea5856e411792cc3fe7a50ee77ff3259de5",
+      "git": "e99f362318dd5bb3800c1b16232aac081cc71b45",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-node-tsc.json",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-node-tsc.json"
+    },
+    {
+      "name": "asset-read-lifecycle-1314-v3-v2-b-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "rootPath": "/tmp/asset-read-lifecycle-1314-v3-v2-b-node-tsc.log",
+      "gitPath": "evidence/asset-read-lifecycle-20261229/V2-b-target-builtin16/asset-read-lifecycle-1314-v3-v2-b-node-tsc.log"
+    }
+  ],
+  "priorManifestGit": "bc7a22baf52f77bb36f1cb732c77264d5516fd40"
+}

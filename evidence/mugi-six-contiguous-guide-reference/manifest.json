@@ -1,0 +1,222 @@
+{
+  "schema": "mugi-legacy-aisle-original-material-six-frame-lowres-diagnostic-plan-v1",
+  "status": "SOURCE_ONLY_NO_NEW_RENDER",
+  "whyNotDuplicate": "Old 20 frame actual receipt at 8fps 6.5–9s is different raw 506b16f0…/sourceFingerprint2cd9… 84186 triangles, three lamps, no ceiling or XFX. New 4 keyframe actual (0,11,12,18) uses raw8d6ad1d2… with separate 48 props and new 6s plan; not a contiguous same-source guide sequence. Only current original raw b3ff51d1… fixed 6.5s 320×180/4spp B and 960×540/64spp B64 actual; no same raw 6 adjacent true guides found. No evidence found in MUGI of an adjacent0 range result; do not claim it.",
+  "source": {
+    "rawPath": "/tmp/mugi-xfx-reference-actual/B/cg-passive.glb",
+    "rawSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+    "digest": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5",
+    "supplement": "d71ed8c0f3fd9568b14d7d3f232dad538a16fa1cb90626f472ef80d26a726d09",
+    "sourceStudio": "/tmp/mugi-xfx-crop-convergence-v2-prereg/studio.py",
+    "studioSHA": "bfc92d0a33c1496ad1207b36fd1988cbe947dcb6e2b466116801eb73b51cd723",
+    "path": "/tmp/mugi-xfx-crop-convergence-v2-prereg/path.py",
+    "pathSHA": "f5f7f7d883492ec605619fb745216199c46825722adf6d9d87ccde58aedf8e86",
+    "historicalLedger": "/tmp/mugi-aisle-clip-actual/walkthrough-receipt.json",
+    "historicalLedgerSHA": "a596de87dfca27f14342915acc14279e3a723c5a303f2a228797a7f10e5a196f",
+    "historicalRaySHA": "e037c41a8c20f66395720e0efe1134e210afb929fa26844ae2b7a63b588cfc45",
+    "fixedBReceiptSHA": "7683dc5ef2e24fc64238a299ef70a3b93bc95b17c96d03388f27112caab1d6da",
+    "fixedBImageSHA": "dd1dc5c2c791ce8e5e0c8f2e843c2b5672ac74ebf5b70b5208bed3c7843457ac",
+    "B64GuideReceiptSHA": "0bd039d98365f81e33f6e9d3bd307745cf1eb84f7779db9934e3774d78ed8753",
+    "B64GuideRangeHoldSHA": "ad435f243dac7271d33e8d60d0150dd95a28880f93c6a45e03a94f86e479a93b"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "camera": {
+        "seconds": 6.5,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.725454097148024,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -5.3254540971480235,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "2c2298be4339f74969a7b1756a494c5ad5de82add1593ec63720088e57ea399f"
+    },
+    {
+      "index": 1,
+      "camera": {
+        "seconds": 6.625,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.637811886789061,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -5.237811886789061,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "b0646b561c808cb558621885c7b3659f4798bbe2f8a8262ea004ca69cc1c0ad8"
+    },
+    {
+      "index": 2,
+      "camera": {
+        "seconds": 6.75,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.5421875,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -5.1421875,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "f5886dffe8005ae66d540e0c28d4c8edb1ee3f5f79dbab76a41b0ce6a04e7874"
+    },
+    {
+      "index": 3,
+      "camera": {
+        "seconds": 6.875,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.439363503097518,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -5.039363503097517,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "5ac54c9005af548602a3c7cfd178d84d45af8f89304350ded8ae72c6fa3299c2"
+    },
+    {
+      "index": 4,
+      "camera": {
+        "seconds": 7,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.330122462398291,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -4.930122462398291,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "5c388f7b99b37ec2dff9e0960d7e090f8b9a302ec7c2515b34b0931d79e9362e"
+    },
+    {
+      "index": 5,
+      "camera": {
+        "seconds": 7.125,
+        "shot": "customer-sales-aisle",
+        "planXYZm": [
+          4.85,
+          11.215246944218995,
+          1.62
+        ],
+        "planTargetXYZm": [
+          4.85,
+          7.6,
+          1.45
+        ],
+        "blenderXYZm": [
+          0.04999999999999982,
+          -4.815246944218995,
+          1.62
+        ],
+        "blenderTargetXYZm": [
+          0.04999999999999982,
+          -1.1999999999999993,
+          1.45
+        ]
+      },
+      "oldDifferentSourceImageSHA": "15038a05be982f7373b12a2a98015c071807de3c94125ca53861fb67ec5391e7"
+    }
+  ],
+  "renderSettings": {
+    "fps": 8,
+    "durationSeconds": 0.75,
+    "lastSampleTime": 7.125,
+    "frameRange": "0–5, original scene times6.5–7.125; no cut",
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": 4,
+    "seed": 17,
+    "originalMaterial": true,
+    "all15Lights": true,
+    "denoise": false,
+    "CPUThreads": 1,
+    "previousB4DecodedControl": "fresh frame0 true-guide pass capture may be an expected control, compare exact historical decoded B4 first; fail if not exact, no tolerance/forced adaptive",
+    "fullFrameTrueFloatGuides": [
+      "beauty",
+      "albedo",
+      "normal"
+    ],
+    "framesNeverInterpolation": "all actual native independent poses; no video rendering yet"
+  },
+  "gates": {
+    "before": "All source project/GLB/rig/camera/crop and current raw historical checks re-run unchanged through studio imported Bvh. Match exact camera(6.5+i/8) to immutable old ledger all six; actual centre near surface≥.23m and five near rays≥.35m, continuous 25ms route checks already in studio source; no camera obstacle hiding.",
+    "perFrame": "Actual source graph digest and supplementary exact before/after, 15 lights exact, full 320×180 output RGB PNG and 3 finite FLOAT32 guide EXRs exact dimensions/channels/receipt; independently albedo[0,1], normals[-1,1], beauty≥0, retain every failure coordinate. A true-guide range violation blocks filtering but may finish six capture as standalone diagnosis only, no auto video or OIDN.",
+    "ownerMotion": "Per frame actual BVH source owner/mesh and world hit position at all pixel centres, window Mesh815 separate sash and raw opaque wall source object, not generic projected rectangle. Freeze source-owner categories from raw before capture. For each consecutive pair reproject previous hit into next camera, nearest pixel exact same source owner and primitive identity and both >2px from owner boundary. Validate world first-hit at exact projected ray against previous world point (1e-5m numerical geometric identity; no cosmetic pixel tolerance), exclude occlusion/out-of-frame and report denominator. No cross-time EXR averaging. For matched opaque wall record RGB linear/dn median/MAD/p95 and temporal deltas with geometric reprojection. For glass report first-hit invalid count/range per frame, matched glass RGB deltas separately as total temporal variation, not pure noise (legitimate changing reflection/specular); no flicker threshold invented. Visual human review six actual native images, clearly 4spp draft, no proof 64spp anomaly count or physical flicker. If no eligible matched wall anchor, HOLD that scope rather than replace mask.",
+    "ledger": "W5 existing file-ledger script SHA32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a is package-bound and not renderer certification; this older route isn't current W5 accepted package, use current legacy exact receipt rows as pose authority and own fresh six-frame hash/receipt inventory. Do not forge W5 job fingerprint or re-use old image hashes as current."
+  },
+  "decision": "Do not run if root prioritizes current W5 package instead. This is only shortest nonduplicate native original-material moving-camera draft study, no high-res run or new runner authored."
+}

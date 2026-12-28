@@ -1,0 +1,31 @@
+{
+  "terminal": "BUILTIN16_PASS_ONLY",
+  "source": [
+    1315,
+    "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe"
+  ],
+  "arm": "b",
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "scripts/offline-cg/vitest.asset-read-builtin16.config.ts"
+  ],
+  "cwd": "/tmp/asset-read-lifecycle-1314-v3-v2-b-builtin16-private",
+  "MemAvailableKiB": 4222764,
+  "logSHA": "1ee8ef86474b3d4dc7c545cd4850e50135801de5104daa5dcaea18c9508b8c52",
+  "logBytes": 241,
+  "sourceExact": true,
+  "actualReceiptSHA": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+  "actualAssets": 16,
+  "A0BExact": true,
+  "adoption": false,
+  "actualBrowser": false,
+  "A0IndependentWitnessSHA": "fef3f6a60ec91d82fb7ca3e3c0387618f2b5a4149cb6d7bf40ed0ef2780c0bbe",
+  "A0OriginalRunnerHoldPreserved": true
+}

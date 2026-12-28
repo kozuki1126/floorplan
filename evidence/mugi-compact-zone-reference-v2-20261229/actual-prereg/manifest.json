@@ -1,0 +1,157 @@
+{
+  "terminal": "MUGI_COMPACT_ZONE_REFERENCE_1315_ACTUAL_ROOT_PREREG_ONLY",
+  "sourceStaticManifestGit": "111f086e775a1256223cb707abedec14cb83ebab",
+  "priorHorizontalFirstHoldSourceGit": "62dcc11b76f6c143976f51fdda80c265f9dbe3dd",
+  "priorHorizontalFirstHoldAuditGit": "c2750b16af30cf02aebe9604b8513efbca1405b6",
+  "priorHatchActualManifestGit": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+  "adoptedBaseCommit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+  "base": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "candidate": [
+    1315,
+    "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+  ],
+  "sourceRoot": "/tmp/mugi-compact-zone-reference-1315-actual-private",
+  "sourceActual": "/tmp/mugi-compact-zone-reference-1315-source-actual",
+  "rasterActual": "/tmp/mugi-compact-zone-reference-1315-raster-actual",
+  "restore": [
+    [
+      "/tmp/mugiCompactZoneReferenceV2.ts",
+      "d1eadacf10b5d236af1c6a4be8285a74e41604c8"
+    ],
+    [
+      "/tmp/mugi-compact-zone-reference-1315.worker.ts",
+      "df37ca0674fff394b736b2aa3e979a161d071002"
+    ],
+    [
+      "/tmp/mugi-compact-zone-reference-1315-raster.py",
+      "54eea1a4f88ce05d6ae2a1a86a082cb0126e4b05"
+    ],
+    [
+      "/tmp/mugi-compact-zone-reference-1315-run.py",
+      "6f35df15a37c18160792ab0d041088628b914633"
+    ]
+  ],
+  "commands": [
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py pre",
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py stage",
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py tsc",
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py actual",
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py raster",
+    "python -B /tmp/mugi-compact-zone-reference-1315-run.py compare"
+  ],
+  "resource": {
+    "gateKiB": 4194304,
+    "CPU1": true,
+    "rasterWaitSecondsMax": 120,
+    "rasterWaitEverySeconds": 2,
+    "firstHoldPreserve": true,
+    "normalScripts57Unchanged": true,
+    "privateWorkerSeparateStage": true
+  },
+  "actualSource": {
+    "target": [
+      1,
+      1
+    ],
+    "negativeNoArtifact": 8,
+    "FOS6NoOp": true,
+    "MugiExactPredictedSHA": "c70807d89e3b3dfbcf543d3942457c2611a9f65382d5a0cd546587ae052a6a50",
+    "exactSemanticInverse": true,
+    "sourceGroupsExact": 11,
+    "otherZoneCardsExact": 4,
+    "sealedZipAndOrdinarySourcesUnchanged": true,
+    "sourceInputsPriorBExact": true,
+    "sourceEarlierHatchReceiptSHA": "49959683c54d4e5acb1eaf0f50dcc2e670cab5d911a1df467051acf807a51fb4",
+    "sourceEarlierHatchRasterReceiptSHA": "8e3de6a6621ab27abac42e3381220be2c6363ebfd4187a5d7a36516c2be554ca",
+    "sourceEarlierHatchCompareSHA": "b627aa8b38abc688f49d7f32a88ccf26ef45c8cd2d1498af4d874869b81222a8"
+  },
+  "raster": {
+    "sameRendererBinarySHA": "a1db427b1666d73e477a841b925f2bc44185623cd178cd007f6da3ca8ab4c873",
+    "dimensions": [
+      1680,
+      1188
+    ],
+    "FOS6_A0_B_A1": "fresh, whole decoded exact prior B",
+    "MUGI_A0_B_A1_C": "fresh, A0/A1 exact decoded prior B; C removes old3/old6 map annotation only, never deliverable",
+    "oldPNGHash": {
+      "fos6": "5c135fe048f5733f80814dd17386502ba49ea93cc6b5104accad321f2cd49407",
+      "mugi": "53620ee026f2d864b9a21e2002b964b015f3b54a6e105cb87b5551d9fd884360"
+    },
+    "maskShapeBoxesAndStrokeInSvg": [
+      [
+        322.50666666666666,
+        549.5416666666667,
+        478.8266666666667,
+        596.2916666666667,
+        0.4
+      ],
+      [
+        368.74,
+        671.3333333333334,
+        515.26,
+        701.3333333333334,
+        0.6
+      ],
+      [
+        445.66666666666663,
+        605.3333333333334,
+        445.66666666666663,
+        671.3333333333334,
+        3
+      ],
+      [
+        445.66666666666663,
+        605.3333333333334,
+        445.66666666666663,
+        605.3333333333334,
+        3.2
+      ],
+      [
+        348,
+        548,
+        406,
+        570,
+        0.4
+      ],
+      [
+        412,
+        576,
+        479,
+        598,
+        0.4
+      ]
+    ],
+    "maskDilationRasterPx": 2,
+    "outsidePixelsExactlyZero": true,
+    "oldFacadeRailRegionBEqualsCDiagnostic": true,
+    "oldFacadeObstructionA0VsCNonzero": true,
+    "newCardsBVsCNonzero": true,
+    "glyph": {
+      "temporaryIdOnlySourceInverseExact": true,
+      "inkscapeQueryAll": true,
+      "cssPxToSvgFactor": "420*96/25.4/1400",
+      "actualMinimumMarginsSvg": 1.5,
+      "zoneFonts": [
+        14.75,
+        14
+      ],
+      "humanReadabilityInspectionRequired": true
+    },
+    "wholeQualityNotAdmitted": true
+  },
+  "pythonSyntaxOnlyPass": true,
+  "actualTSNotRun": true,
+  "actualRasterNotRun": true,
+  "ordinaryExportChanged": false,
+  "publicActivation": false,
+  "JISCertification": false,
+  "gitPathMap": {
+    "evidence/mugi-compact-zone-reference-v2-20261229/actual-prereg/mugiCompactZoneReferenceV2.ts": "d1eadacf10b5d236af1c6a4be8285a74e41604c8",
+    "evidence/mugi-compact-zone-reference-v2-20261229/actual-prereg/mugi-compact-zone-reference-1315.worker.ts": "df37ca0674fff394b736b2aa3e979a161d071002",
+    "evidence/mugi-compact-zone-reference-v2-20261229/actual-prereg/mugi-compact-zone-reference-1315-raster.py": "54eea1a4f88ce05d6ae2a1a86a082cb0126e4b05",
+    "evidence/mugi-compact-zone-reference-v2-20261229/actual-prereg/mugi-compact-zone-reference-1315-run.py": "6f35df15a37c18160792ab0d041088628b914633"
+  }
+}

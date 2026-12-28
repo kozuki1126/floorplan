@@ -1,0 +1,43 @@
+{
+  "terminal": "COMPRESSED_INACTIVE_STAGE_ROUNDTRIP_EXACT_ONLY",
+  "items": [
+    {
+      "original": "/tmp/offline-cg-source-package-combined-storage-1255-phase2",
+      "archive": "/tmp/retained-compressed-inactive-2303/offline-cg-source-package-combined-storage-1255-phase2.tar.zst",
+      "archiveSHA256": "18ef888330727f2c692c990e54ced1e64a7ae8a194de4a6efd7a48cde98e2e25",
+      "archiveBytes": 6689844,
+      "originalBytes": 33180078,
+      "entries": 1334,
+      "inventorySHA256": "e99cce6fec918beff26c258e02d0db2872d5f3bd2f2cbdfb67b802f5ac36e5f7",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2303/offline-cg-source-package-combined-storage-1255-phase2.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    },
+    {
+      "original": "/tmp/offline-cg-source-localmart-industry-1255",
+      "archive": "/tmp/retained-compressed-inactive-2303/offline-cg-source-localmart-industry-1255.tar.zst",
+      "archiveSHA256": "5e1f90c80bc71bb2f0bedf71268035dcdcaa1a42c6eaa5d9903c4b8fe6c630c0",
+      "archiveBytes": 7175132,
+      "originalBytes": 33248877,
+      "entries": 1345,
+      "inventorySHA256": "0390f7fe62f2aa887a6df34827759fc69eb602c16ff32d2b227722553a0aa824",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2303/offline-cg-source-localmart-industry-1255.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    }
+  ],
+  "onlyHistoricalPrivateStages": true,
+  "noCurrentV3OrNativeWorkerMutation": true
+}

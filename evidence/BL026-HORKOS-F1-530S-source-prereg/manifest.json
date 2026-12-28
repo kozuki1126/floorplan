@@ -1,0 +1,146 @@
+{
+  "terminal": "HORKOS_F1_530S_SOURCE_GEOMETRY_CANDIDATE_GO_ONLY",
+  "scope": "No model generation or actual visual proof, no active registry/native/cost/placement changes. Independent hood component source candidate only. No airflow, grease separation, installation, fire/regulatory or use safety claim.",
+  "selected": {
+    "maker": "ホーコス株式会社",
+    "sku": "F1-530S",
+    "primaryProduct": "https://horkos.shop-pro.jp/?pid=172092885",
+    "primaryShowroom": "https://www.horkos.co.jp/showroom/con/product/kutyou/gf/",
+    "primaryAssemblyDrawing": "https://www.horkos.co.jp/showroom/con/download/4f8d7e6e5acfbe44f44351c8e77357a4692eb3bf935448182/",
+    "assemblyDrawingRevision": "visual actual screenshot inspected, F1-S third-angle FREE mm, designed 2000-10-06, checked 2022-08-26. Exact F1-530S table row. Title code OCR uncertain so physical drawing link/version above is authoritative.",
+    "primaryCartridgeDrawing": "https://www.horkos.co.jp/showroom/con/download/e6e3ec8edc1d49f6ce9a0769c8fc30801ea65ebd1862951223/",
+    "cartridgeRevision": "actual image inspected: F-530, scale1/3, X2000AF100021A, designed/checked 2005-10-04. Separate actual component drawing, not substitute for complete F1-S assembly.",
+    "role": "single-face single cassette grease separation assembly, not unmachined hood and not free-standing fitting.",
+    "sourceDimsMm": {
+      "upperChamberWidth": 503,
+      "bottomPanWidth": 505,
+      "AplanDepth": 270,
+      "BheightLeft": 325.5,
+      "CheightRight": 337.1,
+      "drainBelowLowerDatum": 18,
+      "provisionalRigidAssemblyEnvelope": [
+        505,
+        270,
+        355.1
+      ],
+      "openings": {
+        "top": [
+          423,
+          185
+        ],
+        "rear": [
+          423,
+          207
+        ]
+      },
+      "upperHolePitch443": 443,
+      "topNominalDuctOpeningD": 185,
+      "rearNominalOpeningD": 207,
+      "lowerDepth103": 103,
+      "lowerCentral64": 64,
+      "oilDrain": "G1/2, source 25 lateral offset callout, 18 projection; actual thread geometry not inferred",
+      "mount": {
+        "E": 205,
+        "G": 227,
+        "H": "6-φ6",
+        "I": "6-φ6",
+        "sourceNote": "extra holes for other size only; do not scale"
+      }
+    },
+    "cartridge": {
+      "nominal": [
+        500,
+        300,
+        30
+      ],
+      "actualExternal": [
+        498,
+        298,
+        30
+      ],
+      "stage1Blades": 9,
+      "stage2Blades": 10,
+      "pitch": 50,
+      "sectionCallouts": [
+        42,
+        8,
+        50,
+        5.5,
+        44.5,
+        6,
+        45,
+        70
+      ],
+      "material": "SUS430 t0.4 all blade/frame",
+      "uncertainty": "source exact count and section callouts shown; precise bend radii, installed angle and end conditions not fully dimensioned. Build explicit analytic approximations for source shape, not operating flow paths."
+    },
+    "assemblyMaterials": {
+      "chamber": "SUS430 t0.5/t0.6",
+      "pan": "SUS430 t0.5",
+      "filter": "SUS430 t0.4",
+      "cup": "SUS304 t0.6",
+      "holderAndBracket": "SUS304 t1.0",
+      "flex": "SUS304 φ13 t0.3, drawing length1005; manufacturer's product says hose/cup included"
+    },
+    "separateNotInRigidReference": "flex 1005/cup holder/cup (drawing174×110 and side81+30 dimensions), installation location, other support materials, blind plate and optional fire shutter; absence must be displayed and no full installed envelope/efficiency inferred.",
+    "visualEvidence": [
+      {
+        "url": "https://www.horkos.co.jp/showroom/con/wpcms/wp-content/uploads/2023/11/F3-W-720x424.jpg",
+        "observed": "manufacturer F-series F3-W real photograph, inclined metallic face and vertical baffle pattern; different count and double-face type, visual family only"
+      },
+      {
+        "url": "https://www.horkos.co.jp/showroom/con/wpcms/wp-content/uploads/2023/11/d1596b180bed83eda5920f0bd2bf1e3e-720x720.jpg",
+        "observed": "manufacturer showroom generic two-panel actual assembly view; metallic frame and narrow vertical texture, not F1-530S exact verification"
+      }
+    ],
+    "visualLimit": "exact F1-530S full front/rear/side photography not confirmed; primary two orthographic/parts drawings unusually complete; geometry reference GO conditional, product-likeness and finish visual HOLD until actual review, family photographs only as shape material context."
+  },
+  "inventoryEvidence": {
+    "assetLedgerRows": 157,
+    "assetLedgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogRows": 64,
+    "backlogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "gapRows": 37,
+    "gapSha": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+    "exactSearch": "rg -il 'F1[-_ ]?530S|F[-_ ]?530\\b|HORKOS|ホーコス' src assets evidence (excluding image/binary/large logs) and candidate filenames under assets/public/evidence; no exact source model or registry hit. Unnamed external compressed archives not covered.",
+    "prior": "BL026 SPF120 unmachined hood raw candidate and independent SPF140 raw candidate are not filter assemblies; source top unmachined, filter/damper/duct separate. BL052 GV-FR general room supply/suction unsuitable for grease. No missing linked existing fixture claim."
+  },
+  "requirements": {
+    "backlog": "BL026 P0 排気フード・給気/排気口 飲食/惣菜/ベーカリー 1–3 planning range; filter/damper/duct explicitly separate; requirement unfulfilled. BL026 original ramen seven native plans one no-rect requirement each (not filter procurement count). Old gap matrix row ramen-quick hood no rect. No automatic fulfilment.",
+    "YORU": {
+      "nativePath": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "sha": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "count": 24,
+      "sourceFixtures": [
+        "fixture-fictional-ramen-yoru-range / MGTX126F W1200 D600",
+        "fixture-fictional-ramen-yoru-noodle-fixed-trial / MRY-CL06 fixed W600 D700",
+        "fixture-fictional-ramen-yoru-fryer / MGF18K W430 D600"
+      ],
+      "sourceNote": "未生成要件 排気・給気; source native 0 placed hood/filter",
+      "meaning": "only concept equipment area, no gas/fire/required ventilation or mounting; no count inference."
+    },
+    "MUGI": {
+      "nativePath": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+      "sha": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "count": 17,
+      "sourceNote": "排気・給気／防火設備 / 建物側容量・設置情報なし; earlier oven unplaced source A",
+      "meaning": "unknown whether this filter type applies to actual bake process; conceptual group only."
+    },
+    "compare": "If independent envelope against earlier SPF140 outer envelope 1400×700×850 or SPF120 1200×700×850, arithmetic W/D/H residuals [895,430,494.9] and [695,430,494.9], only outside bounding boxes, never proves fit inside hood or support, exact openings absent. No placement or quantity selected."
+  },
+  "nextModel": {
+    "identity": "horkos-f1-530s-unmounted-rigid-reference",
+    "separateComponent": "F-530 cartridge as authored source role inside F1-530S only, not separate order row/additional asset unless future explicitly approved.",
+    "near": "exact body W503 upper/W505 lower, A270/B325.5/C337.1 and 18 drain projection, actual top/rear apertures and source 6×φ6 per face if source geometry verified, slanted single cassette actual498×298×30 with 9+10 independently represented static baffles using source cross-section and explicit unknown bends, bottom pan and G1/2 rigid reference. No hose/cup placement or blind panel, no operation.",
+    "mid": "same outer/apertures/cassette count and actual panel axis; simplify tiny edge bends only, preserve two physically visible rows of static ribs and drain.",
+    "far": "same exterior/open apertures and one cassette source role; simplify nonvisible 2nd blade profiles only if declared, retain visible 9/10 rhythm when camera can see. No transparent painted texture as invented vent path.",
+    "rawGates": "raw GLB separate material roles and exact dimensioned datums, directed face/nondegenerate/winding/closed material parts if applicable, 1st/2nd blade counts, no shell solid across source apertures, rear/top opening first-hit finite source rays, drain hole reference and exact outer bounds, source role ownership/estimated bend limitations, no airflow/safety certifications. Independent Near/Mid/Far, target draw/triangle budget before execution.",
+    "studioGates": "actual fixed CPU1 front-under and rear-top, source legibility of tilted single cassette, vertical relief, openings, oil pan/pipe and steel finish vs family photos and actual exact drawings; source role audit and actual local quality, whole visual HOLD unless independently reviewed. Never hide missing cup/hose in claim of completeness."
+  },
+  "rejectedToday": {
+    "sku": "LIXIL LF-7K-19-U",
+    "source": "https://buhinnavi.lixil.co.jp/faucet/fast-05?code=LF-7K-19-U&hinbanSearch=1&keyword=LF-7K-19-U&page=1&parentCode=LF-7K-19-U&radioValue=&screen=&series_launch_filter=",
+    "sourceSet": "https://cad.biz-lixil.com/search-result?category1=%E5%90%84%E7%A8%AE%E6%96%BD%E8%A8%AD%E7%94%A8%E8%A8%AD%E5%82%99%E6%A9%9F%E5%99%A8&category2=%E7%89%B9%E5%AE%9A%E6%96%BD%E8%A8%AD%E5%90%91%E3%81%91%E8%A8%AD%E5%82%99%E6%A9%9F%E5%99%A8&category3=%E3%83%90%E3%83%AA%E3%82%A2%E3%83%95%E3%83%AA%E3%83%BC%E5%AF%BE%E5%BF%9C%E5%99%A8%E5%85%B7%E3%83%BB%E6%B5%81%E3%81%97&drawingClass=2D%2C3D%2CBIM&keyword=%E6%B5%81%E3%81%97",
+    "decision": "official LF-7K-19-U source 130mm wall reach, 20mm pipe, official S200 wall/floor drain CAD set. Individual width/height, fully dimensioned source drawing and real views not confirmed this pass; NO-GO detailed model. Existing cleaning sink candidates preserved."
+  }
+}
