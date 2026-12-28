@@ -1,0 +1,54 @@
+{
+  "terminal": "SOURCE_ONLY_ORDINARY_ACTUAL_WORKER_ISOLATION_V2_AND_PRIVATE_UI_HARNESS_PREVENTION",
+  "source1309": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "source1314": [
+    1314,
+    "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+  ],
+  "original1309RunnerGit": "61c28d468a09e274765adacca16f66d47d0ce6bc",
+  "fullV2RunnerGit": "b8606340064cd21dbb063cb509beeaec4096d0f0",
+  "fullV2RunnerLocalRestore": "/tmp/opening-drawing-six-quarterturn-1309-full-v2.py",
+  "clean1309Stage": "/tmp/opening-drawing-six-quarterturn-1309-full-v2-private",
+  "original1309ActualArchiveGit": "28942402b58b7b1e0d5102b0a453d57d557d5ef8",
+  "preliminaryObservedFullHold": "Full in progress: scripts/opening-location-panel-quarter1309.actual.test.ts 1 fail, source diagnostic actual already PASS when provided exact output env; no final full claim yet; fullV2 runner refuses until exact terminal sole extra failure first proof.",
+  "readOnlyScriptsProof": {
+    "originalOrdinaryScriptCount": 57,
+    "actualPrivateStageScriptCount": 58,
+    "soleExtraPath": "opening-location-panel-quarter1309.actual.test.ts",
+    "extraGit": "945f489a316abdf00981696d2ac460fdcebd24f5",
+    "extraSHA256": "50a54e576327213544c1fb93c4e0f715ec1b509086c83748b1e0b7c2264229be",
+    "allOriginal57Exact": true,
+    "preSourceActualPass": true
+  },
+  "fullCorrection": {
+    "newIndependentSourceInodes": true,
+    "oldSourceAndActualWorkerUntouched": true,
+    "originalCommandUnchanged": "npm test -- --maxWorkers=1",
+    "expected": [
+      497,
+      5021
+    ],
+    "noExtraExclude": true,
+    "firstFullHoldMustBeArchivedBeforeStage": true,
+    "buildProofPathsUnchangedButCleanSourceStageRecorded": true
+  },
+  "privateUI": {
+    "priorPreregGit": "97326517f804182b7611328b7655b0f12498ad41",
+    "oldStageRunnerGit": "6eb78be423f44d50a49b051543032ec9bd795a18",
+    "oldActualRunnerGit": "c245f8202ecf8d3c9aa0b61ef3412007be4dd3af",
+    "cleanStageRunnerGit": "b0ee8dc66d953f0b91e2dbe0b7dc482c375c9cbc",
+    "cleanStageRunnerRestore": "/tmp/opening-pair-private-ui-1314-clean-v2.py",
+    "cleanActualRunnerGit": "8e7b3dfa81b6a9a47c2038c16a6cbe141da36d91",
+    "cleanActualRunnerRestore": "/tmp/opening-pair-private-zip-1314-actual-clean-v2.py",
+    "actualStageSeparate": "/tmp/opening-pair-private-ui-1314-actual-private",
+    "workerGit": "0dd783e9e31d4e4aca19f32ab6098ba5985baeae",
+    "comparatorGit": "460fea56e8ee70c5dc358de5b8aa18a10affd1e5",
+    "productionSourceUnchanged": true,
+    "ordinaryStageNoDiagnosticWorker": true,
+    "allGatesUnchanged": true
+  },
+  "status": "source-only, full first terminal pending, no actual rerun or adoption"
+}
