@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "scope": "actual historical scoped diagnostic pass; phase2 source candidate only",
+  "preregGit": "6470ddc11c96cf0f4e7ca287b2ac163d572e3fbb",
+  "priorArchiveGit": "b8eec68424ac0cd2334f00eba8cccb26962f54c7",
+  "actual": {
+    "terminal": "PHASE1_ACTUAL_HISTORICAL_EXACT_SCOPE_ONLY",
+    "supervisor": {
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "scope": "private source diagnostic, no app/browser/package/render/video admission",
+      "manifestSha": "1d130e4ee88a4928e09bbad6e32592d3ac9cb4194c175dda1077ab593ac39a09",
+      "admissionId": "historical-30-control",
+      "rendererAdmission": false,
+      "videoAdmission": false,
+      "packageAdmission": false,
+      "startedAt": "2026-12-28T02:59:01.562Z",
+      "preflight": {
+        "admissionId": "historical-30-control",
+        "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+        "sourceInventory": {
+          "files": 1226,
+          "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+          "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+        },
+        "backend": {
+          "node": "24.24.0",
+          "three": "0.185.1",
+          "vitest": "4.1.10",
+          "canvas": "0.1.100",
+          "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+        },
+        "nativeRoster": {
+          "projectId": "business-sample-fictional-cafe-morning-light",
+          "version": 4,
+          "fixtureCount": 30,
+          "assetCount": 12,
+          "ceilingIds": [],
+          "assetBytes": 1893300
+        },
+        "controlHashes": {
+          "historicalBrowser": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+          "sameBackendV2": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89"
+        },
+        "scope": "preflight-only; native parser/canonical and real exported evidence pending"
+      },
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "workerReceiptSha": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "verified": {
+        "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+        "admissionId": "historical-30-control",
+        "sourceSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "canonicalSha": "540e8848632bf3cd45e7df611b5dc7defd509e32ffb358ffab8bafac4586f098",
+        "outputSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+        "outputBytes": 10356780,
+        "fixtureCount": 30,
+        "assetCount": 12,
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "sourceAfter": {
+        "files": 1226,
+        "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "finishedAt": "2026-12-28T02:59:23.221Z"
+    },
+    "receipt": {
+      "path": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker/receipt.json",
+      "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "bytes": 8211033,
+      "wholeByteExactExceptSinglePredeclaredSourcePin": true
+    },
+    "raw": {
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "bytes": 10356780,
+      "exactTo1224": true
+    },
+    "queue": {
+      "maxActive": 1,
+      "active": 0,
+      "enqueued": 333,
+      "resolved": 333,
+      "rejected": 0,
+      "encodedRgbaBudget": 89653248
+    },
+    "sameBackendControl": {
+      "priorRawSha": "7391c4c8e878bc4d2f87f19fc72016d8dbec93b1423083b11866c261ff048a89",
+      "rawExact": false,
+      "logicalPixelsExact": true,
+      "logicalEncodedExact": true,
+      "exactFields": true,
+      "nonImageExact": true,
+      "oldImageCount": 333,
+      "newImageCount": 333
+    },
+    "cgEvidence": {
+      "version": 1,
+      "ceilingPolicy": "include-registered",
+      "registeredCeilingIds": [],
+      "includedCeilingIds": [],
+      "removedPlanningRows": [
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-order",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-pickup",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-queue",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "kind-surface"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+          "role": "tint"
+        },
+        {
+          "zoneId": "zone-fictional-cafe-morning-light-entrance",
+          "role": "tint"
+        }
+      ]
+    },
+    "allAdmissionFalse": true
+  },
+  "archive": {
+    "trace": {
+      "path": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker/trace.jsonl",
+      "rawBytes": 3741637,
+      "rawSha": "4d1af7d85aadd438dbdc5f93905e31977ec7619ecf1c36e95478dac66fbeb9f3",
+      "mode": "0o644",
+      "bytes": 330677,
+      "sha256": "93b3d3f1d65d65f93b46deba400afb5fec511cb711458d247fa8c03e65790004",
+      "git": "626a3085db9f605b8abea4e475521aff60b2279a",
+      "remoteGit": "626a3085db9f605b8abea4e475521aff60b2279a",
+      "ok": true
+    },
+    "small": {
+      "members": [
+        {
+          "path": "/tmp/offline-cg-pack-1226-phase1-historical.log",
+          "member": "tmp/offline-cg-pack-1226-phase1-historical.log",
+          "sha256": "1504a3cd4708534429a6f6cd2480238f90db14d3822785a20e7387fe451a295d",
+          "bytes": 224,
+          "mode": "0o644",
+          "mtimeNs": 1798426763220083500
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase1-historical/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase1-historical/manifest.json",
+          "sha256": "1d130e4ee88a4928e09bbad6e32592d3ac9cb4194c175dda1077ab593ac39a09",
+          "bytes": 2272,
+          "mode": "0o644",
+          "mtimeNs": 1798426741555958300
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase1-historical/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase1-historical/supervisor.json",
+          "sha256": "cd49ca032593f0aa83f109e91dd2221be3a914e9d32f61ac9c5c6abfbcb9bc58",
+          "bytes": 2522,
+          "mode": "0o644",
+          "mtimeNs": 1798426763216083500
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker.log",
+          "member": "tmp/offline-cg-result-pack-1226-phase1-historical/worker.log",
+          "sha256": "3e18b1b62008ca9afa7af9aa28a4c3df86ba849050c247543b1682ecd2d9140a",
+          "bytes": 229,
+          "mode": "0o644",
+          "mtimeNs": 1798426762544077000
+        }
+      ],
+      "bytes": 2083,
+      "sha256": "2639702b21150c1d319ad208a25fdfdb2c3fda04f2c19b0a63509250afe6bb72",
+      "git": "d378b72123194a4a0a5c5c245518b8216fc2f0b2",
+      "remoteGit": "d378b72123194a4a0a5c5c245518b8216fc2f0b2",
+      "ok": true
+    }
+  },
+  "rawRestoration": {
+    "prior1224GLB": "/tmp/offline-cg-result-pack-1224-historical/worker/offline-diagnostic.glb",
+    "newExactAlias": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker/offline-diagnostic.glb",
+    "receipt": {
+      "prior": "/tmp/offline-cg-result-pack-1224-historical/worker/receipt.json",
+      "priorSha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+      "new": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker/receipt.json",
+      "onlyExactByteReplacementOnce": [
+        "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+        "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878"
+      ],
+      "restoreSha": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "actualVerifiedAlready": true
+    }
+  },
+  "phase2": {
+    "sourceFiles": [
+      {
+        "path": "scripts/offline-cg/admissions.mjs",
+        "expected": "189ec676baa761472f6fc8b0e28af5c9ee0b2a2e",
+        "git": "189ec676baa761472f6fc8b0e28af5c9ee0b2a2e",
+        "sha256": "72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0",
+        "bytes": 55256,
+        "ok": true
+      },
+      {
+        "path": "scripts/offline-cg/contract.mjs",
+        "expected": "dac32386463c0d6bc0514f5666a7ebc94dcc0fe6",
+        "git": "dac32386463c0d6bc0514f5666a7ebc94dcc0fe6",
+        "sha256": "9e689dc6b808f5fea2ae3c0987226afdfef7930265779913f5b4625fcb97f828",
+        "bytes": 16957,
+        "ok": true
+      },
+      {
+        "path": "scripts/offline-cg/README.md",
+        "expected": "cad574fb976a6398e8f2efa71501d5ffd3ffb9ef",
+        "git": "cad574fb976a6398e8f2efa71501d5ffd3ffb9ef",
+        "sha256": "092a897d613ab5ad602bb4460e4a23e90cbbd08218e4243345091635a4d71efe",
+        "bytes": 8311,
+        "ok": true
+      }
+    ],
+    "prospectiveWorkerReceipts": {
+      "p0": {
+        "sha256": "5788f9a9c2e6eb7b9bcda94528681096d15cbe7c90a45e11e8c0fc19e3e64174",
+        "bytes": 8234566,
+        "onlyAllowedChanges": [
+          "sourcePins.ThreePreview",
+          "sameBackendControlPredecessor.receiptSha"
+        ]
+      },
+      "active": {
+        "sha256": "5617ea0a912438af4b9643a4895c5122bca0cdee481206f14507fc0ad1422b29",
+        "bytes": 8299382,
+        "onlyAllowedChanges": [
+          "sourcePins.ThreePreview",
+          "sameBackendControlPredecessor.receiptSha"
+        ]
+      },
+      "passive": {
+        "sha256": "ac39f25c35e6552142b140dec96463fb80c92d7f649ed8463ef06689cf71fa63",
+        "bytes": 8300763,
+        "onlyAllowedChanges": [
+          "sourcePins.ThreePreview",
+          "sameBackendControlPredecessor.receiptSha"
+        ]
+      }
+    },
+    "predecessorActualSha": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+    "rawExpectationsUnchanged": true,
+    "requiresAllFourFreshActualAndRuntime": true
+  },
+  "admission": false
+}

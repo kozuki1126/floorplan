@@ -1,0 +1,230 @@
+{
+  "terminal": "SOURCE_ONLY_FICTIONAL_FACILITY_AUTHORED_REFERENCE_PASS",
+  "sourceSha": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+  "candidateSha": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "candidateCanonicalSha": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+  "scope": "fictional independent design assumption, not real facility; native original unchanged, no raw/CAD/renderer",
+  "rawReverseExact": true,
+  "parsedReverseExact": true,
+  "parsedRoundtripExact": true,
+  "sourceCounts": {
+    "walls": 3,
+    "ceilings": 0,
+    "fixtures": 13,
+    "assets": 8,
+    "openings": 4
+  },
+  "candidateCounts": {
+    "walls": 6,
+    "ceilings": 1,
+    "fixtures": 13,
+    "assets": 8,
+    "openings": 4
+  },
+  "changedFields": [
+    "project.id/name/notes",
+    "tenantContext.edges e0/e1/e3 fictional role ownership + evidence",
+    "append3 authored border walls",
+    "append1 authored ceiling",
+    "fx-atelier-mirror.x only"
+  ],
+  "newWallClosedFixtureIntrusionBefore": [
+    {
+      "id": "fx-atelier-mirror",
+      "wall": "east",
+      "intersectionMm2": 7100
+    }
+  ],
+  "newWallClosedFixtureIntrusionAfter": [],
+  "mirror": {
+    "sourceXmm": 7600,
+    "candidateXmm": 7480,
+    "closedOuterEastMm": 8240,
+    "innerWallFaceMm": 8340,
+    "nominalGapMm": 100,
+    "genericSideClearanceMm": 100,
+    "actualUse": "not-assessed"
+  },
+  "allOtherFixturePairsNoOverlap": true,
+  "oldRoute": {
+    "status": "complete-reference",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-atelier",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[8.4,0],[8.4,10.8],[0,10.8]],[[\"level_ground\",4.2,2.8]],[[\"wall-atelier-front\",\"level_ground\",0,10.8,8.4,10.8,0.12,2.8,0,\"new\"],[\"wall-atelier-stock-front\",\"level_ground\",0,2.5,2.8,2.5,0.12,2.8,0,\"new\"],[\"wall-atelier-stock-side\",\"level_ground\",2.8,0,2.8,2.5,0.12,2.8,0,\"new\"]],[[\"opening-atelier-entry\",\"wall-atelier-front\",\"passage\",4.2,2.4,2.25,0,\"none\",\"left\",1,null],[\"opening-atelier-left-glass\",\"wall-atelier-front\",\"window\",1.5,2.4,2.05,0.2,\"fixed\",\"left\",1,null],[\"opening-atelier-right-glass\",\"wall-atelier-front\",\"window\",6.9,2.4,2.05,0.2,\"fixed\",\"left\",1,null],[\"opening-atelier-stock\",\"wall-atelier-stock-front\",\"door\",1.65,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-atelier-checkout\",\"level_ground\",6.35,8.65,1.2,0.6,1.1,180,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fx-atelier-checkout\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null],[\"fx-atelier-fitting1\",\"level_ground\",6.15,0.3,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fx-atelier-fitting1\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fx-atelier-fitting2\",\"level_ground\",7.22,0.3,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fx-atelier-fitting2\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fx-atelier-kallax\",\"level_ground\",1.72,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",\"ikea-kallax-20351884-white-upright\",\"type-fx-atelier-kallax\",\"IKEA\",\"KALLAX 203.518.84\",\"shelf-cube-eight-open-upright\",null,null,null,null,null],[\"fx-atelier-left1\",\"level_ground\",1,3.75,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-left2\",\"level_ground\",1,5.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-left3\",\"level_ground\",1,7.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left3\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-mirror\",\"level_ground\",7.6,2.24,0.76,0.355,0.4,0,\"new\",\"floor\",\"storeexpress-61-139-7-1-shoe-mirror-stool\",\"type-fx-atelier-mirror\",\"ストア・エキスプレス\",\"61-139-7-1\",\"shoe-mirror-stool-dual-ended\",null,null,null,null,null],[\"fx-atelier-right1\",\"level_ground\",6.15,3.75,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-right1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-right2\",\"level_ground\",6.15,5.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-right2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-sign\",\"level_ground\",1.8,9.7,0.33,0.38,0.887,0,\"new\",\"floor\",\"first-comabo-cm691-yellow-open\",\"type-fx-atelier-sign\",\"FIRST / Comabo\",\"CM-691\",\"signage-digital-a-frame-open\",null,null,null,null,null],[\"fx-atelier-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-atelier-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-atelier-windowdisplay\",\"level_ground\",0.35,9.35,0.954,0.419,1.8,0,\"new\",\"floor\",\"storeexpress-lateral-showcase-90-180\",\"type-fx-atelier-windowdisplay\",\"ストア・エキスプレス\",\"61-830-39-2\",\"lateral-glass-showcase-closed\",null,null,null,null,null]],[[\"type-fx-atelier-checkout\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"],[\"type-fx-atelier-fitting1\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fx-atelier-fitting2\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fx-atelier-kallax\",0.765,0.39,1.465,0.9,0.1,\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"IKEA\",\"KALLAX 203.518.84\"],[\"type-fx-atelier-left1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-left2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-left3\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-mirror\",0.76,0.355,0.4,0.9,0.1,\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"ストア・エキスプレス\",\"61-139-7-1\"],[\"type-fx-atelier-right1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-right2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-sign\",0.33,0.38,0.887,0.9,0.1,\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"FIRST / Comabo\",\"CM-691\"],[\"type-fx-atelier-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-atelier-windowdisplay\",0.954,0.419,1.8,0.9,0.1,\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"ストア・エキスプレス\",\"61-830-39-2\"]],[[\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",104400,\"model/gltf-binary\"],[\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",76888,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",121396,\"model/gltf-binary\"],[\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",245208,\"model/gltf-binary\"],[\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",138252,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",299048,\"model/gltf-binary\"]]]"
+    },
+    "opening": {
+      "id": "opening-atelier-entry",
+      "hostWallId": "wall-atelier-front",
+      "nominalWidthMm": 2400,
+      "heightMm": 2250,
+      "sillFlMm": 0,
+      "toward": "negative-normal",
+      "depthMm": 8140
+    },
+    "projectionMm": {
+      "minX": 3000,
+      "minY": 2600,
+      "maxX": 5400,
+      "maxY": 10740
+    },
+    "evaluatedFixtureIds": [
+      "fx-atelier-checkout",
+      "fx-atelier-fitting1",
+      "fx-atelier-fitting2",
+      "fx-atelier-kallax",
+      "fx-atelier-left1",
+      "fx-atelier-left2",
+      "fx-atelier-left3",
+      "fx-atelier-mirror",
+      "fx-atelier-right1",
+      "fx-atelier-right2",
+      "fx-atelier-sign",
+      "fx-atelier-stock",
+      "fx-atelier-windowdisplay"
+    ],
+    "excludedDemolitionFixtureIds": [],
+    "unknownFixtures": [],
+    "hits": [],
+    "knownIntersectionUnion": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    },
+    "knownIntersectionSum": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    }
+  },
+  "newRoute": {
+    "status": "complete-reference",
+    "scope": "authored-closed-rectangle-reference-only",
+    "actualOperation": "not-assessed",
+    "snapshot": {
+      "projectId": "fiction-atelier-facility-reference-v1",
+      "levelId": "level_ground",
+      "nativeVersion": 4,
+      "updatedAt": "2026-12-27T09:40:00.000Z",
+      "referenceGeometryKey": "[[[0,0],[8.4,0],[8.4,10.8],[0,10.8]],[[\"level_ground\",4.2,2.8]],[[\"wall-atelier-facility-east-reference\",\"level_ground\",8.4,0,8.4,10.8,0.12,2.8,0,\"new\"],[\"wall-atelier-facility-rear-reference\",\"level_ground\",0,0,8.4,0,0.12,2.8,0,\"new\"],[\"wall-atelier-facility-west-reference\",\"level_ground\",0,10.8,0,0,0.12,2.8,0,\"new\"],[\"wall-atelier-front\",\"level_ground\",0,10.8,8.4,10.8,0.12,2.8,0,\"new\"],[\"wall-atelier-stock-front\",\"level_ground\",0,2.5,2.8,2.5,0.12,2.8,0,\"new\"],[\"wall-atelier-stock-side\",\"level_ground\",2.8,0,2.8,2.5,0.12,2.8,0,\"new\"]],[[\"opening-atelier-entry\",\"wall-atelier-front\",\"passage\",4.2,2.4,2.25,0,\"none\",\"left\",1,null],[\"opening-atelier-left-glass\",\"wall-atelier-front\",\"window\",1.5,2.4,2.05,0.2,\"fixed\",\"left\",1,null],[\"opening-atelier-right-glass\",\"wall-atelier-front\",\"window\",6.9,2.4,2.05,0.2,\"fixed\",\"left\",1,null],[\"opening-atelier-stock\",\"wall-atelier-stock-front\",\"door\",1.65,1.1,2.1,0,\"sliding\",\"left\",1,null]],[[\"fx-atelier-checkout\",\"level_ground\",6.35,8.65,1.2,0.6,1.1,180,\"new\",\"floor\",\"storeexpress-61-830-18-1-white-smalltop-open-h1100\",\"type-fx-atelier-checkout\",\"ストア・エキスプレス\",\"61-830-18-1\",\"checkout-smalltop-open-reference\",null,null,null,null,null],[\"fx-atelier-fitting1\",\"level_ground\",6.15,0.3,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fx-atelier-fitting1\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fx-atelier-fitting2\",\"level_ground\",7.22,0.3,0.87,0.9,2.1,0,\"new\",\"floor\",\"storeexpress-61-427-34-1-white-curtainless\",\"type-fx-atelier-fitting2\",\"ストア・エキスプレス\",\"61-427-34-1\",\"fitting-room-curtainless-open-top\",null,null,null,null,null],[\"fx-atelier-kallax\",\"level_ground\",1.72,0.25,0.765,0.39,1.465,0,\"new\",\"floor\",\"ikea-kallax-20351884-white-upright\",\"type-fx-atelier-kallax\",\"IKEA\",\"KALLAX 203.518.84\",\"shelf-cube-eight-open-upright\",null,null,null,null,null],[\"fx-atelier-left1\",\"level_ground\",1,3.75,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-left2\",\"level_ground\",1,5.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-left3\",\"level_ground\",1,7.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-left3\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-mirror\",\"level_ground\",7.48,2.24,0.76,0.355,0.4,0,\"new\",\"floor\",\"storeexpress-61-139-7-1-shoe-mirror-stool\",\"type-fx-atelier-mirror\",\"ストア・エキスプレス\",\"61-139-7-1\",\"shoe-mirror-stool-dual-ended\",null,null,null,null,null],[\"fx-atelier-right1\",\"level_ground\",6.15,3.75,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-right1\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-right2\",\"level_ground\",6.15,5.9,1.25,0.47,1.16,0,\"new\",\"floor\",\"storeexpress-61-818-91-2-black-min1160\",\"type-fx-atelier-right2\",\"ストア・エキスプレス\",\"61-818-91-2\",\"garment-rack-h-base-min1160\",null,null,null,null,null],[\"fx-atelier-sign\",\"level_ground\",1.8,9.7,0.33,0.38,0.887,0,\"new\",\"floor\",\"first-comabo-cm691-yellow-open\",\"type-fx-atelier-sign\",\"FIRST / Comabo\",\"CM-691\",\"signage-digital-a-frame-open\",null,null,null,null,null],[\"fx-atelier-stock\",\"level_ground\",0.25,0.25,1.2,0.45,2.1,0,\"new\",\"floor\",\"okamura-63y6am-za75\",\"type-fx-atelier-stock\",\"オカムラ\",\"63Y6AM ZA75\",\"shelf-open\",null,null,null,null,null],[\"fx-atelier-windowdisplay\",\"level_ground\",0.35,9.35,0.954,0.419,1.8,0,\"new\",\"floor\",\"storeexpress-lateral-showcase-90-180\",\"type-fx-atelier-windowdisplay\",\"ストア・エキスプレス\",\"61-830-39-2\",\"lateral-glass-showcase-closed\",null,null,null,null,null]],[[\"type-fx-atelier-checkout\",1.2,0.6,1.1,0.9,0.1,\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"ストア・エキスプレス\",\"61-830-18-1\"],[\"type-fx-atelier-fitting1\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fx-atelier-fitting2\",0.87,0.9,2.1,0.9,0.1,\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"ストア・エキスプレス\",\"61-427-34-1\"],[\"type-fx-atelier-kallax\",0.765,0.39,1.465,0.9,0.1,\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"IKEA\",\"KALLAX 203.518.84\"],[\"type-fx-atelier-left1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-left2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-left3\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-mirror\",0.76,0.355,0.4,0.9,0.1,\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"ストア・エキスプレス\",\"61-139-7-1\"],[\"type-fx-atelier-right1\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-right2\",1.25,0.47,1.16,0.9,0.1,\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"ストア・エキスプレス\",\"61-818-91-2\"],[\"type-fx-atelier-sign\",0.33,0.38,0.887,0.9,0.1,\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"FIRST / Comabo\",\"CM-691\"],[\"type-fx-atelier-stock\",1.2,0.45,2.1,0.9,0.1,\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"オカムラ\",\"63Y6AM ZA75\"],[\"type-fx-atelier-windowdisplay\",0.954,0.419,1.8,0.9,0.1,\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"ストア・エキスプレス\",\"61-830-39-2\"]],[[\"builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",\"builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea\",104400,\"model/gltf-binary\"],[\"builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",\"builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f\",76888,\"model/gltf-binary\"],[\"builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",\"builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e\",224940,\"model/gltf-binary\"],[\"builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",\"builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f\",121396,\"model/gltf-binary\"],[\"builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",\"builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8\",245208,\"model/gltf-binary\"],[\"builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",\"builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633\",138252,\"model/gltf-binary\"],[\"builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",\"builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900\",85952,\"model/gltf-binary\"],[\"builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",\"builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e\",299048,\"model/gltf-binary\"]]]"
+    },
+    "opening": {
+      "id": "opening-atelier-entry",
+      "hostWallId": "wall-atelier-front",
+      "nominalWidthMm": 2400,
+      "heightMm": 2250,
+      "sillFlMm": 0,
+      "toward": "negative-normal",
+      "depthMm": 8140
+    },
+    "projectionMm": {
+      "minX": 3000,
+      "minY": 2600,
+      "maxX": 5400,
+      "maxY": 10740
+    },
+    "evaluatedFixtureIds": [
+      "fx-atelier-checkout",
+      "fx-atelier-fitting1",
+      "fx-atelier-fitting2",
+      "fx-atelier-kallax",
+      "fx-atelier-left1",
+      "fx-atelier-left2",
+      "fx-atelier-left3",
+      "fx-atelier-mirror",
+      "fx-atelier-right1",
+      "fx-atelier-right2",
+      "fx-atelier-sign",
+      "fx-atelier-stock",
+      "fx-atelier-windowdisplay"
+    ],
+    "excludedDemolitionFixtureIds": [],
+    "unknownFixtures": [],
+    "hits": [],
+    "knownIntersectionUnion": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    },
+    "knownIntersectionSum": {
+      "mm2": 0,
+      "m2": 0,
+      "exactMm2": "0",
+      "exactM2": "0",
+      "exactGridArea": "0"
+    }
+  },
+  "authority": {
+    "profile": "tenant-authored-reference-only-v1",
+    "tenantId": "tenant-atelier",
+    "levelId": "level_ground",
+    "frontEdgeId": "atelier-e2",
+    "frontOwner": "shared",
+    "authoredWallIds": [
+      "wall-atelier-facility-east-reference",
+      "wall-atelier-facility-rear-reference",
+      "wall-atelier-facility-west-reference",
+      "wall-atelier-front",
+      "wall-atelier-stock-front",
+      "wall-atelier-stock-side"
+    ],
+    "authoredOpeningIds": [
+      "opening-atelier-entry",
+      "opening-atelier-left-glass",
+      "opening-atelier-right-glass",
+      "opening-atelier-stock"
+    ],
+    "unmodeledBoundaryEdgeIds": [],
+    "unknownHeightReferenceIds": [
+      "atelier-height"
+    ],
+    "omittedFacilityReferenceIds": [
+      "atelier-column",
+      "atelier-common",
+      "atelier-height",
+      "atelier-power"
+    ],
+    "omittedGeneratedZoneBoundaryIds": [
+      "zone-fiction-atelier-1",
+      "zone-fiction-atelier-2",
+      "zone-fiction-atelier-3",
+      "zone-fiction-atelier-4",
+      "zone-fiction-atelier-5",
+      "zone-fiction-atelier-6",
+      "zone-fiction-atelier-7"
+    ],
+    "construction": "unverified",
+    "corridor": "unverified",
+    "walkthrough": "not-admitted"
+  },
+  "ceiling": {
+    "undersideFlMm": 2740,
+    "topFlMm": 2800,
+    "levelElevationMm": 4200,
+    "areaM2": 90.72,
+    "maxExistingFixtureHeightMm": 2100,
+    "nominalClearMm": 640
+  },
+  "facilityUnknown": {
+    "actualOwner": true,
+    "actualCeilingHeight": true,
+    "powerCapacity": null,
+    "hvacVentilation": "unknown",
+    "fireRating": "unknown",
+    "mounting": "unknown",
+    "construction": "unknown",
+    "corridorMovement": "unknown"
+  },
+  "expenseScope": "material rates and fixture unit costs unchanged; added source geometry may change planning estimate, no actual quote or budget approval",
+  "sourceUnchanged": true
+}
