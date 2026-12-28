@@ -1,0 +1,86 @@
+{
+  "scope": "Original V2 B true auxiliary emission HOLD, exact local archive restore, not admitted",
+  "archive": {
+    "sha256": "9eb34025ade47d807c66180a3a9c63a2b2a45223df8c07be0665cbd702c567e1",
+    "size": 2244476,
+    "parts": [
+      {
+        "path": "B-HOLD-CAS.zip.part-000.bin",
+        "index": 0,
+        "size": 480000,
+        "sha256": "6ee198352ee320a56c2986c66cb1f0143800a81ccea3c7c6e4d095af4033a718",
+        "git": "3eeef6cfde12ebdb7e849265b70486772f115f00",
+        "exact": true
+      },
+      {
+        "path": "B-HOLD-CAS.zip.part-001.bin",
+        "index": 1,
+        "size": 480000,
+        "sha256": "24751e53d006ded1a6c8d4913f2fbc61907ae689b00c93dc47ff0d04f90d4261",
+        "git": "3b077494a7606ea592a7c88098d68438a12438a0",
+        "exact": true
+      },
+      {
+        "path": "B-HOLD-CAS.zip.part-002.bin",
+        "index": 2,
+        "size": 480000,
+        "sha256": "37b1554bbf2f212c06f2300d707c32379cf9e1dbb4661e093cdb7c1964375f1a",
+        "git": "a1a42de48c087d6ac619c02bf45e1f76be572eb0",
+        "exact": true
+      },
+      {
+        "path": "B-HOLD-CAS.zip.part-003.bin",
+        "index": 3,
+        "size": 480000,
+        "sha256": "6d9279988af0f03ce5c60c48394f7da021dfc70ddff6cc507c99f7a11b1fff3a",
+        "git": "bb34d20967ad90e56a37f37aed0f784801a05ca7",
+        "exact": true
+      },
+      {
+        "path": "B-HOLD-CAS.zip.part-004.bin",
+        "index": 4,
+        "size": 324476,
+        "sha256": "2d8f1aadd140948cf3a4f0e96473eeee1f23a1153451d51a1c126f42ad6924ec",
+        "git": "a429db4d2475d0bf82f79644265bee23e77b3cac",
+        "exact": true
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "manifest.json",
+      "size": 1600,
+      "sha256": "78887c644c18751496b7f921efa378cd4f7ca048199826842aa8caa05447df92"
+    },
+    {
+      "path": "supervisor.json",
+      "size": 945,
+      "sha256": "bb97e71f333514aabe0b4698e5e2bbc281a1a0f5be1b614ce1817e4a92253ffe"
+    },
+    {
+      "path": "worker/offline-diagnostic.glb",
+      "size": 9081572,
+      "sha256": "8d7e2e1789d2fd2a9f4b352ba21bd4c09f1db88b25bd15248addc02d9ea15d46"
+    },
+    {
+      "path": "worker/receipt.json",
+      "size": 3822863,
+      "sha256": "e0ce4202a9c515e596f7758f3c159b0e205f83df61a3a05bec20ddc4d44f7ab2"
+    },
+    {
+      "path": "worker/trace.jsonl",
+      "size": 2619803,
+      "sha256": "a370fd0e33a11cca53244871770fe956e3e1d836efdbce05e530af41efb78fd4"
+    },
+    {
+      "path": "worker.log",
+      "size": 32225,
+      "sha256": "4ca98b4aa31b24d6424be1c2e525d3447dab39b7a19afd765a81e8194dda376b"
+    },
+    {
+      "path": "supervisor-stdout.log",
+      "size": 210,
+      "sha256": "1fde76042941d251a47cad95f36144bd8843f85836b693682acbf1dde4e4d673"
+    }
+  ]
+}
