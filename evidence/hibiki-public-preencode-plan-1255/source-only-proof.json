@@ -1,0 +1,44 @@
+{
+  "terminal": "SOURCE_ONLY_OPAQUE_PREENCODE_PLANNING_PURE_INCREMENT",
+  "inventory": {
+    "base": [
+      1255,
+      "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+    ],
+    "candidate": [
+      1257,
+      "838adb1355eca8d483489186dfdf2fc2c677adc45fd1db037e5bcb303bc3516e"
+    ]
+  },
+  "files": [
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.ts",
+      "git": "dd997d6829f2e1b8827bc34817730544c5314348",
+      "size": 6909,
+      "sha256": "30871e77d1b83b1a56ce6ade329d791b3202d3428a093ee4dda8352f990b0e5d"
+    },
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.test.ts",
+      "git": "0ba2bff623b2c80bf2c83b6693808dd5cf3a9a79",
+      "size": 4858,
+      "sha256": "d3c415a9d9a2d5676c3fbdfff76253d6fc2b065e43e25a085b6cf056a3e37f1c"
+    }
+  ],
+  "sourcePins": {
+    "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+    "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+    "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+    "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+    "node_modules/three/examples/jsm/exporters/GLTFExporter.js": "318c588c527d03528a60610a4fc420018375a5c1bcf520e48f3666c5bc28d90d"
+  },
+  "actualPrivateBArchive": "eaa1c9e53761c8bb1a5792fd35fd7ab66929fe9c",
+  "sourcePlanGit": "10b3e0dc9181b032d76c1d1abc1e3b7549be1c14",
+  "newTestCases": 10,
+  "testsRun": false,
+  "runtimeWired": false,
+  "privateWriterHookInProduction": false,
+  "ordinaryLegacyChanged": false,
+  "rootMutated": false,
+  "targetAfterGrant": "./node_modules/.bin/vitest run --maxWorkers=1 --exclude 'evidence/**' src/lib/exportOpaqueImagePlanning.test.ts src/lib/glbImageDedup.test.ts src/lib/gltfMaterialCompatibility.test.ts src/lib/proceduralMaterialMaps.test.ts; ./node_modules/.bin/tsc --noEmit -p tsconfig.app.json",
+  "scope": "pure bounded source plan, stage adapter/census/browser actual still pending"
+}
