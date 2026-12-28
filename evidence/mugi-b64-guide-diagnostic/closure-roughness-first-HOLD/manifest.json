@@ -1,0 +1,65 @@
+{
+  "terminal": "MUGI_CLOSURE_FIRST_PRE_RENDER_HOLD_ARCHIVED_READBACK_ONLY_PREPARED",
+  "priorDriverGit": "b5af417d2e0af9b3db87fb0cf6aafdf62d2fdc15",
+  "priorPreregGit": "b9f3290ba621692f03fc9d0045f0481c3c5fec39",
+  "actualExit": 23,
+  "actualProcessTerminal": "HOLD_PROCESS",
+  "actualRenderCount": 0,
+  "actualArms": 0,
+  "failedComposedSourceLine": 370,
+  "exactAssertion": "mat=target.material_slots[0].material;assert mat.name=='透明ガラス' and mat.use_nodes and mat.node_tree is not None",
+  "priorPassedTargets": "lines368/369 actual owner Mesh_815, single non-null slot; prior exact raw node837 mesh815 mat200, camera/source/rig guards",
+  "observedUnknown": "which conjunction failed not logged; exact source material names duplicated at 180/182/200, importer suffix plausible but not established",
+  "originals": [
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-proc-v1/child.log",
+      "bytes": 46960,
+      "sha256": "7e3157a7a1d3ced1a7b438f77d5991433f0c6186f942889fd9eb23162d52e49f",
+      "gitExpected": "41fe02f2daa4cc3ffd393f5df746edac49e487ed",
+      "git": "41fe02f2daa4cc3ffd393f5df746edac49e487ed"
+    },
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-proc-v1/rss-samples.jsonl",
+      "bytes": 13505,
+      "sha256": "5f538131c01235da6770d4c9bb47a126947c9204aa732c08c287a25c5705e218",
+      "gitExpected": "d0d92043acbc34d2d28f55413747440e4684bc1a",
+      "git": "d0d92043acbc34d2d28f55413747440e4684bc1a"
+    },
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-proc-v1/rss-summary.json",
+      "bytes": 443,
+      "sha256": "bc969249b0166440cda73c43ce65bf6f54334838c207c086f0f9dccf45f7e2fc",
+      "gitExpected": "7a33945ff48b9beab213f76062464c064fa5ee2d",
+      "git": "7a33945ff48b9beab213f76062464c064fa5ee2d"
+    },
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-actual-v1/receipt.json",
+      "bytes": 8540,
+      "sha256": "a6698f4ddbaa94fa4f5e5cba917a5a4dd052f0932e1a2b25cf76ec59f8d3f5a3",
+      "gitExpected": "35e0a6b09a7882bcef91929f586addea3b3e6952",
+      "git": "35e0a6b09a7882bcef91929f586addea3b3e6952"
+    }
+  ],
+  "sourceRayEvidence": {
+    "path": "/tmp/mugi-glass-closure-roughness-actual-v1/source-ray-pixels.json",
+    "bytes": 1122235,
+    "sha256": "4384180e630f109ab0e3cd95f55c710dda2c21b7680713f8f6660ec33ce89687",
+    "cmpByteExactPriorPath": "/tmp/mugi-glass-true-guide-crop-actual-v1/source-ray-pixels.json",
+    "priorArchiveManifestGit": "1a3d607c2bf6849d8442ad1a481aad485af1527f",
+    "priorArchiveZipGit": "a21f4108a71f2450dd8ba369b06ee6bf09fee395",
+    "duplicatePayloadUploaded": false
+  },
+  "newReadback": {
+    "path": "/tmp/mugi-glass-closure-importer-readback-v1.py",
+    "git": "69ea0d79f8b4c449d87c3161d36b534bdf28c9fe",
+    "sha256": "9399ac499ed34cbb2bb6b44ffd073ad74cc35495020b4f183083dd2aada57ebb",
+    "bytes": 6097,
+    "staticAstPass": true,
+    "composedCharacters": 38771,
+    "assertNoRenderCallInEntireComposedSource": true,
+    "executed": false,
+    "scope": "preserve all original preflight guards to line369, stop original composition before line370 and read exact actual name/use_nodes/node tree/material users/all material owners/roughness socket links/values plus raw three same-name material mappings; no source mutation, no render, no speculative name acceptance. Preserve exact original V1 HOLD."
+  },
+  "allGitHashesRecomputed": true,
+  "originalSourceUnchanged": true
+}
