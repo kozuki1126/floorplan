@@ -1,0 +1,45 @@
+{
+  "scope": "Initial RSC source-only sidecar target PASS, app TSC HOLD TS2352; no runtime adoption or change. Separate V2 type-only correction, initial evidence retained.",
+  "sourceFiles": [
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "git": "21685fc9cf35170a8732c78dfc63d9601927bba3"
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "git": "ad667e1e71869f1ab432b4bca1bc3d7241c463cc"
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "git": "7e0fd03d717f8e0c076b427d88f1955da2ba55e2"
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "git": "7051916dc7f4aca9b382a93a5d4762a011513ad1"
+    }
+  ],
+  "target": {
+    "files": 5,
+    "tests": 37,
+    "durationSec": 16.35,
+    "exit": 0
+  },
+  "tsc": {
+    "exit": 1,
+    "diagnostic": "TS2352 at freezeCandidate return cast to generic T"
+  },
+  "files": [
+    {
+      "name": "rsc-sidecar-1226-target.log",
+      "bytes": 322,
+      "sha256": "fc281f3565d685aa02b6d78b3cee81f880d935cc7e9e39e90c62e6d32c5fcddd",
+      "git": "e1cc3d528c22ef22c315d58a42eb2ced584534e8"
+    },
+    {
+      "name": "rsc-sidecar-1226-tsc.log",
+      "bytes": 521,
+      "sha256": "a0b3beef0f6bc75a8ef8808ecaf63eeb62690a79c5c3531bb5eb56c51e8468d7",
+      "git": "45b295c57f6cb3c676070fb5fd2b8fbf96a84895"
+    }
+  ]
+}
