@@ -1,0 +1,72 @@
+
+ RUN  v4.1.10 /tmp/w5-v4-unit-1293-actual
+
+ ❯ evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts (0 test)
+ ❯ evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts (0 test)
+ ❯ evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts (0 test)
+ ❯ evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts (0 test)
+ ❯ evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts [ evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts ]
+Error: Cannot find module '../data/templates' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts
+ ❯ ../../workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts:2:1
+      1| import {describe,expect,it} from 'vitest';
+      2| import {createDefaultProject} from '../data/templates';
+       | ^
+      3| import {makeDocument} from './storage';
+      4| import type {FloorplanDocument,Opening,Wall} from '../types';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts [ evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts ]
+Error: Cannot find module '../data/templates' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts
+ ❯ ../../workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts:2:1
+      1| import {describe,expect,it,vi} from 'vitest';
+      2| import {createDefaultProject} from '../data/templates';
+       | ^
+      3| import {makeDocument} from './storage';
+      4| import {deriveWalkthroughSourceLinkV1,type WalkthroughPlanV1,type Walk…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts [ evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts ]
+Error: Cannot find module '../data/templates' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts
+ ❯ ../../workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts:2:1
+      1| import {describe,expect,it} from 'vitest';
+      2| import {createDefaultProject} from '../data/templates';
+       | ^
+      3| import {makeDocument} from './storage';
+      4| import type {FloorplanDocument,Opening,Wall} from '../types';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts [ evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts ]
+Error: Cannot find module '../data/templates' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts
+ ❯ ../../workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts:2:1
+      1| import {describe,expect,it} from 'vitest';
+      2| import {createDefaultProject} from '../data/templates';
+       | ^
+      3| import {makeDocument} from './storage';
+      4| import type {FloorplanDocument,Opening,Wall} from '../types';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts [ evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts ]
+Error: Cannot find module '../data/templates' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts
+ ❯ ../../workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts:2:1
+      1| import {describe,expect,it,vi} from 'vitest';
+      2| import {createDefaultProject} from '../data/templates';
+       | ^
+      3| import {makeDocument} from './storage';
+      4| import {deriveWalkthroughSourceLinkV1,type WalkthroughPlanV1,type Walk…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 5 passed (10)
+      Tests  28 passed (28)
+   Start at  02:49:27
+   Duration  4.77s (transform 1.21s, setup 0ms, import 2.08s, tests 173ms, environment 2ms)
+

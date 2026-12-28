@@ -1,0 +1,21 @@
+{
+  "terminal": "V1_HOLD_TARGET_DISCOVERED_EVIDENCE_ARCHIVE_FILES_ONLY",
+  "originalResultSha": "ee05733b97556461e9fb937aaa7bd4ac8be8d606fb4502d17f46ae20e8d79ef5",
+  "originalTargetLogSha": "6e182c6a60d73b8252004cfedab3acd8782bf8eab0e185d0607de7f8c8de7393",
+  "sourceInventoryExactBeforeAfter": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  },
+  "actualIntendedFilesPassed": 5,
+  "actualIntendedTestsPassed": 28,
+  "extraArchiveFailures": [
+    "evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughPlanV1.test.ts",
+    "evidence/walkthrough-app-wire-D1V4/src/lib/walkthroughSidecarSessionV1.test.ts",
+    "evidence/walkthrough-plan-v1-4c73086/src/lib/walkthroughPlanV1.test.ts",
+    "evidence/walkthrough-plan-v1-4c73086-v2/src/lib/walkthroughPlanV1.test.ts",
+    "evidence/walkthrough-sidecar-ui-4c73086/src/lib/walkthroughSidecarSessionV1.test.ts"
+  ],
+  "tscExecuted": false,
+  "priorHOLDRetained": true,
+  "correction": "add exact standard --exclude evidence/**; new stage namespace, no code/threshold/test-list edits"
+}
