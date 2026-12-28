@@ -1,0 +1,136 @@
+{
+  "terminal": "SOURCE_ONLY_CONDITIONAL_FLOORPOINT_PROJECTED_AXIS_1310_NOT_TESTED_NOT_ADOPTED",
+  "scope": "private flag only, display valid asymmetric quarter turn plan XY; no authority/export/native/operation or browser claim",
+  "baseAdopted": {
+    "source": [
+      1303,
+      "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+    ],
+    "sourceCandidate": [
+      1304,
+      "eab1cd82f9153d0886cf5e6095188d7b01369fb8e3773fc7ca6c78e333dd546b"
+    ],
+    "commit": "e6fd49c6fc504548a683d79a920cf9a194821556"
+  },
+  "baseConditional1309": {
+    "source": [
+      1309,
+      "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+    ],
+    "sourceCandidate": [
+      1310,
+      "c01a823dd2ce919b4d9952d873a33317d2dc8468f0d672698ce79c2801d83e84"
+    ],
+    "mustBeAdoptedOrExactFrozenBeforeRun": true,
+    "opening6PathOverlap": 0
+  },
+  "paths": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "pre": {
+        "bytes": 6138,
+        "sha256": "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+        "git": "561fa722cbc917b1b78a3c482047b12865b9a8b1"
+      },
+      "post": {
+        "bytes": 8132,
+        "sha256": "be2f968b984201f915883e56a3036206214351ddb2b5c1ec2c381361af3333e9",
+        "git": "3b9b90893ae7bf4e88ae6297426182dc1a58afd0"
+      }
+    },
+    "src/components/FloorPointProjectedEnvelope.test.tsx": {
+      "pre": null,
+      "post": {
+        "bytes": 9126,
+        "sha256": "15af46e139e7309a325487b0c3cbe04c2eb697de97f5323f8cfd01c369a9eab8",
+        "git": "e154ef647cf3d3d6b76c7c903ba442f301515619"
+      }
+    }
+  },
+  "planGit": "d87678cccf7825a17e113a4249fc23560dc94b01",
+  "actualTestsExecuted": false,
+  "syntaxTypeTestExecuted": false,
+  "virtualSourceOnly": true,
+  "target": {
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/lib/floorPointPlacementIntentV1.test.ts src/AppFloorPointPilot.test.tsx src/components/FloorPointProjectedEnvelope.test.tsx",
+    "expectedThreeFiles": true,
+    "newTests": 3,
+    "existingTests": "exact full existing test counts read from frozen logs, no assertion counts invented",
+    "appTsc": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json (use existing actual project's tsc binary)",
+    "nodeTsc": "same project tsc --noEmit -p tsconfig.node.json",
+    "testSourceNoActualWorker": true
+  },
+  "build": {
+    "defaultFlagsAllOff": true,
+    "expectedNormal8": {
+      "index.html": [
+        37399366,
+        "e9176984cd720371f5dcd26f5c62c43f877100c11c0103342c243a5f3a730217"
+      ],
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+        317506,
+        "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      ],
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+        314062,
+        "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+      ],
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+        326977,
+        "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+      ],
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+        69955,
+        "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+      ],
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+        9142,
+        "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+      ],
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+        6706,
+        "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+      ],
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+        6054,
+        "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      ]
+    },
+    "existingProofSha": "13d904cf7ed3b7ff36ae03c7692b697881db8d9240d98e43ea279d016240db30",
+    "flagOnSeparate": {
+      "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+      "otherFlagsOff": true,
+      "expected": "new private index; other seven files exact source baseline; actual exact config/compiled runtime only proof pending"
+    },
+    "full": "normal stage no actual worker, clean full Vitest/doclinks/app+node TSC first"
+  },
+  "actualNative": {
+    "scope": "real HIBIKI native input, original 28/14, hypothetical private one native commit existing TRE asset reused, printed dimensions and docs; no product need, actual browser or route approval",
+    "sourceSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "required": "fresh external actual/native worker isolated from full test source stage, exact candidate source and original input/flags receipt, actual selected existing SKU 90deg+fractional numeric, no implicit fixture add, one native commit, SVG/DXF ordinary and opt-in metadata exact, JSON/CSV/Undo/Redo; actual A0/B/A1 restore, no browser substitution",
+    "browser": "1440/390/320 private ON actual keyboard/touch and source/raw receipt, old 0/180 behavior unchanged, 44px/warnings; actual browser unavailable => HOLD independently",
+    "newWorkerIncludedInSource": false
+  },
+  "raw4": {
+    "required": "fresh independent four-case default-off native raw pack on exact repinned source1310; normal stage clean; actual worker scripts and results in separate private stage, never stage after source commitment to src; prior accepted1309 raw receipts must pass before comparative repin, release only exact raw4 across four cases plus normal source8",
+    "historical1303BaselineOnly": {
+      "historical": [
+        "10356780",
+        "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701"
+      ],
+      "p0": [
+        "10284932",
+        "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d"
+      ],
+      "active": [
+        "10389808",
+        "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5"
+      ],
+      "passive": [
+        "10389884",
+        "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+      ]
+    },
+    "claim": "expected not actual; 1309 current raw4 pending per root, no substitution"
+  },
+  "noRuntimeAdoption": true
+}
