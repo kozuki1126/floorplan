@@ -1,0 +1,2693 @@
+{
+  "terminal": "SOURCE_STRAIGHT_WINDOW_SITE_PROBE_ONLY",
+  "scope": "analytic AABB pane and ground continuation, not actual first-hit, refraction, visible pixels, real site or daylight",
+  "sourcePins": {
+    "native": [
+      "/tmp/cafe-p0-ceil1-xfx3-native-source/cafe-P0-CEIL1-XFX3-off-reference.floorplan.json",
+      "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8"
+    ],
+    "scene": [
+      "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/offline-diagnostic.glb",
+      "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0"
+    ],
+    "frame": [
+      "/tmp/ceil1-frame144-private-v1/receipt.json",
+      "fed1dde8b148274424d4aaac1c268cdc010cf7652965454fe1d908d81bb41919"
+    ],
+    "site": [
+      "/tmp/cafe-cinematic48-SITE3-source/descriptor.json",
+      "9124a88799e6c1dd6aba4ce0d332c083b5f1d17d5f16224920e4815db670f501"
+    ],
+    "siteStatic": [
+      "/tmp/cafe-cinematic48-SITE3-source/static.json",
+      "f356c2012981cad86d479cec1a96164f68894dd2728149555f7979fd802038fe"
+    ],
+    "siteActual": [
+      "/tmp/cafe-cinematic48-SITE3-render-actual/receipt.json",
+      "7fc4b49aa1de6e565c247203f4721cd68d8b6e238b848e1d03cab14d0818e333"
+    ],
+    "siteGeometry": [
+      "/tmp/cafe-cinematic48-SITE3-render-actual/context-geometry.json",
+      "071e02564f8274cd61dcddc3cdc9f8464b8554ea4de05a8eaa4ee0473698c72a"
+    ]
+  },
+  "nativeActualWindows": [
+    "opening-fictional-cafe-morning-light-left",
+    "opening-fictional-cafe-morning-light-right"
+  ],
+  "eastConceptPaneNodes": [
+    406,
+    426,
+    446,
+    466,
+    486,
+    506,
+    526,
+    546
+  ],
+  "rawMaterial177": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.5583403896257968,
+        0.7681511472425809,
+        0.775822218312646,
+        0.28
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.055
+    },
+    "alphaMode": "BLEND",
+    "doubleSided": true,
+    "name": "FacadeMaterial_facade-pbr-v1_timber_glass_clear-low-e",
+    "extras": {
+      "facadeMaterialProfileId": "facade-pbr-v1:timber:glass:clear-low-e",
+      "facadeMaterialPreset": "timber",
+      "facadeMaterialRole": "glass",
+      "facadeGlassType": "clear-low-e",
+      "facadeMaterialBaseTint": "#c5e3e4",
+      "facadeMaterialRoughness": 0.055,
+      "facadeMaterialMetalness": 0,
+      "facadeMaterialClearcoat": 0.92,
+      "facadeMaterialEnvironmentIntensity": 1.28,
+      "facadeMaterialMicrostructureProfile": "low-e-subtle-wave",
+      "facadeMaterialMicrostructureSeed": 3860456081,
+      "facadeNonPeriodicRoughness": false,
+      "facadeDirectionalBanding": false
+    },
+    "extensions": {
+      "KHR_materials_transmission": {
+        "transmissionFactor": 0.84
+      },
+      "KHR_materials_volume": {
+        "thicknessFactor": 0.012,
+        "attenuationColor": [
+          1,
+          1,
+          1
+        ]
+      },
+      "KHR_materials_clearcoat": {
+        "clearcoatFactor": 0.92,
+        "clearcoatRoughnessFactor": 0.04
+      }
+    }
+  },
+  "siteGroundOnlyCount": 108,
+  "rows": [
+    {
+      "pixel": [
+        530,
+        344
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.752015432322338,
+      "straightGroundDistanceM": 68.20513959076989,
+      "straightGroundPointM": [
+        47.69109432178388,
+        -0.20500000000000007,
+        -40.29100700989955
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        344
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.741101644433009,
+      "straightGroundDistanceM": 68.19509795867528,
+      "straightGroundPointM": [
+        47.73552062308024,
+        -0.20500000000000007,
+        -40.22536217663934
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        344
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.73022105337598,
+      "straightGroundDistanceM": 68.18514699310246,
+      "straightGroundPointM": [
+        47.77994692437661,
+        -0.20500000000000007,
+        -40.159717343379114
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        530,
+        345
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.752420437244337,
+      "straightGroundDistanceM": 65.36754934706109,
+      "straightGroundPointM": [
+        45.56158635908471,
+        -0.20500000000000007,
+        -38.414005660276956
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        345
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.74150563409416,
+      "straightGroundDistanceM": 65.35792509463008,
+      "straightGroundPointM": [
+        45.60416522183164,
+        -0.20499999999999985,
+        -38.351090624276445
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        345
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.73062403173676,
+      "straightGroundDistanceM": 65.3483877401172,
+      "straightGroundPointM": [
+        45.646744084578586,
+        -0.20500000000000007,
+        -38.28817558827594
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        530,
+        346
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.75284000867758,
+      "straightGroundDistanceM": 62.75662045595757,
+      "straightGroundPointM": [
+        43.602115878324746,
+        -0.20500000000000007,
+        -36.68687958169198
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        346
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.741924179639607,
+      "straightGroundDistanceM": 62.74738026862618,
+      "straightGroundPointM": [
+        43.64299481725547,
+        -0.20500000000000007,
+        -36.62647637342002
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        346
+      ],
+      "parentPixel": [
+        531,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.731041555355146,
+      "straightGroundDistanceM": 62.738223511416706,
+      "straightGroundPointM": [
+        43.6838737561862,
+        -0.20500000000000007,
+        -36.56607316514806
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        530,
+        380
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.775793043651628,
+      "straightGroundDistanceM": 26.625166764607897,
+      "straightGroundPointM": [
+        16.469841962810364,
+        -0.2050000000000003,
+        -12.771817675466597
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        380
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.764835981406527,
+      "straightGroundDistanceM": 26.621247776331806,
+      "straightGroundPointM": [
+        16.487182502428436,
+        -0.20500000000000007,
+        -12.746195087075506
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        380
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.753912258772187,
+      "straightGroundDistanceM": 26.617364172983432,
+      "straightGroundPointM": [
+        16.504523042046515,
+        -0.20500000000000007,
+        -12.720572498684419
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        530,
+        381
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.77672414138912,
+      "straightGroundDistanceM": 26.18250749795184,
+      "straightGroundPointM": [
+        16.136970277458364,
+        -0.20500000000000007,
+        -12.47841628246833
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        381
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.765765678713006,
+      "straightGroundDistanceM": 26.17865388375264,
+      "straightGroundPointM": [
+        16.1540220367599,
+        -0.20500000000000007,
+        -12.45322039932109
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        381
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.754840559621327,
+      "straightGroundDistanceM": 26.174835064243975,
+      "straightGroundPointM": [
+        16.17107379606144,
+        -0.20500000000000007,
+        -12.428024516173846
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        530,
+        382
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.777669889737304,
+      "straightGroundDistanceM": 25.754385105164918,
+      "straightGroundPointM": [
+        15.815003923794709,
+        -0.20500000000000007,
+        -12.194627120396468
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        531,
+        382
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.766710015859932,
+      "straightGroundDistanceM": 25.750594728407528,
+      "straightGroundPointM": [
+        15.831776363617845,
+        -0.20500000000000007,
+        -12.169843963045672
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        532,
+        382
+      ],
+      "parentPixel": [
+        531,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.003"
+      ],
+      "rawPaneNode": 486,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-125zey01k2oo6e:2875-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 10.755783489541196,
+      "straightGroundDistanceM": 25.74683857539582,
+      "straightGroundPointM": [
+        15.848548803440984,
+        -0.20500000000000007,
+        -12.145060805694875
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        344
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.734410527590505,
+      "straightGroundDistanceM": 67.65063644505138,
+      "straightGroundPointM": [
+        52.57798746437776,
+        -0.20500000000000007,
+        -33.070075351285496
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        344
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.726711285098125,
+      "straightGroundDistanceM": 67.65072931832415,
+      "straightGroundPointM": [
+        52.62241376567402,
+        -0.2050000000000003,
+        -33.00443051802546
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        344
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.719037575743034,
+      "straightGroundDistanceM": 67.65091506448805,
+      "straightGroundPointM": [
+        52.66684006697026,
+        -0.20499999999999985,
+        -32.93878568476542
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        345
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.734724769083872,
+      "straightGroundDistanceM": 64.83609399516384,
+      "straightGroundPointM": [
+        50.24526126124259,
+        -0.2050000000000003,
+        -31.493351700230445
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        345
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.727024871101296,
+      "straightGroundDistanceM": 64.83618300819563,
+      "straightGroundPointM": [
+        50.287840123989426,
+        -0.20500000000000007,
+        -31.430436664230104
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        345
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.71935050891665,
+      "straightGroundDistanceM": 64.83636103389341,
+      "straightGroundPointM": [
+        50.33041898673627,
+        -0.2050000000000003,
+        -31.36752162822977
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        346
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.735052405401058,
+      "straightGroundDistanceM": 62.24637326611184,
+      "straightGroundPointM": [
+        48.098799160699215,
+        -0.20500000000000007,
+        -30.042526671784568
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        346
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.727351841226831,
+      "straightGroundDistanceM": 62.24645872701893,
+      "straightGroundPointM": [
+        48.13967809962985,
+        -0.20500000000000007,
+        -29.982123463512753
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        346
+      ],
+      "parentPixel": [
+        641,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.719676815510093,
+      "straightGroundDistanceM": 62.24662964848183,
+      "straightGroundPointM": [
+        48.18055703856048,
+        -0.20500000000000007,
+        -29.921720255240945
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        380
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.754179423416197,
+      "straightGroundDistanceM": 26.408758796177874,
+      "straightGroundPointM": [
+        18.377301320797837,
+        -0.20500000000000007,
+        -9.953332952448388
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        380
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.74644981535391,
+      "straightGroundDistanceM": 26.40879504213314,
+      "straightGroundPointM": [
+        18.39464186041589,
+        -0.20500000000000007,
+        -9.927710364057322
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        380
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.738745835563963,
+      "straightGroundDistanceM": 26.408867533894558,
+      "straightGroundPointM": [
+        18.411982400033956,
+        -0.20500000000000007,
+        -9.902087775666267
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        381
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.754977313312201,
+      "straightGroundDistanceM": 25.969709558554698,
+      "straightGroundPointM": [
+        18.012663800626562,
+        -0.20500000000000007,
+        -9.706869136273394
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        381
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.747246662295895,
+      "straightGroundDistanceM": 25.969745199861453,
+      "straightGroundPointM": [
+        18.029715559928086,
+        -0.20500000000000007,
+        -9.681673253126181
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        381
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.739541642176803,
+      "straightGroundDistanceM": 25.96981648232833,
+      "straightGroundPointM": [
+        18.04676731922961,
+        -0.20500000000000007,
+        -9.656477369978969
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        640,
+        382
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.755788667881415,
+      "straightGroundDistanceM": 25.54507920970318,
+      "straightGroundPointM": [
+        17.659972304339163,
+        -0.20499999999999985,
+        -9.468479811810475
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        641,
+        382
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.748056963092788,
+      "straightGroundDistanceM": 25.545114266122507,
+      "straightGroundPointM": [
+        17.67674474416229,
+        -0.20500000000000007,
+        -9.443696654459707
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        642,
+        382
+      ],
+      "parentPixel": [
+        641,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.004"
+      ],
+      "rawPaneNode": 506,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-16u7t9t0j91uk7:4312-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.740350891825386,
+      "straightGroundDistanceM": 25.545184378816945,
+      "straightGroundPointM": [
+        17.693517183985414,
+        -0.20500000000000007,
+        -9.418913497108939
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        344
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.02819666001306,
+      "straightGroundDistanceM": 68.21527184916312,
+      "straightGroundPointM": [
+        57.46488060695857,
+        -0.20500000000000007,
+        -25.84914369269077
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        344
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.022969028215183,
+      "straightGroundDistanceM": 68.22549469384302,
+      "straightGroundPointM": [
+        57.5093069082547,
+        -0.20500000000000007,
+        -25.783498859430907
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        344
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.017760976622819,
+      "straightGroundDistanceM": 68.23580808391397,
+      "straightGroundPointM": [
+        57.55373320955083,
+        -0.20500000000000007,
+        -25.717854026171043
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        345
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.028452871039017,
+      "straightGroundDistanceM": 65.37726045886471,
+      "straightGroundPointM": [
+        54.92893616338846,
+        -0.20500000000000007,
+        -24.5726977402017
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        345
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.023224825837675,
+      "straightGroundDistanceM": 65.38705839167602,
+      "straightGroundPointM": [
+        54.971515026135194,
+        -0.20499999999999985,
+        -24.50978270420152
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        345
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.018016362628892,
+      "straightGroundDistanceM": 65.39694310630492,
+      "straightGroundPointM": [
+        55.014093888881916,
+        -0.2050000000000003,
+        -24.446867668201342
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        346
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.028721294870666,
+      "straightGroundDistanceM": 62.76594403640863,
+      "straightGroundPointM": [
+        52.595482443062615,
+        -0.20500000000000007,
+        -23.39817376189352
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        346
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.02349282550036,
+      "straightGroundDistanceM": 62.77535097313118,
+      "straightGroundPointM": [
+        52.63636138199315,
+        -0.20500000000000007,
+        -23.33777055362186
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        346
+      ],
+      "parentPixel": [
+        751,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.018283939909919,
+      "straightGroundDistanceM": 62.78484122850399,
+      "straightGroundPointM": [
+        52.67724032092366,
+        -0.20500000000000007,
+        -23.277367345350193
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        380
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.045129099447465,
+      "straightGroundDistanceM": 26.629121122161006,
+      "straightGroundPointM": [
+        20.284760678783314,
+        -0.20500000000000007,
+        -7.134848229433122
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        380
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.039879779936243,
+      "straightGroundDistanceM": 26.63311083329241,
+      "straightGroundPointM": [
+        20.302101218401354,
+        -0.20500000000000007,
+        -7.109225641042088
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        380
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.034650105157295,
+      "straightGroundDistanceM": 26.63713588208864,
+      "straightGroundPointM": [
+        20.3194417580194,
+        -0.20500000000000007,
+        -7.083603052651056
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        381
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.045826179845957,
+      "straightGroundDistanceM": 26.186395891453273,
+      "straightGroundPointM": [
+        19.88835732379284,
+        -0.20500000000000007,
+        -6.935321990081307
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        381
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.04057605746209,
+      "straightGroundDistanceM": 26.19031904882004,
+      "straightGroundPointM": [
+        19.905409083094344,
+        -0.20500000000000007,
+        -6.910126106934119
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        381
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.03534558160959,
+      "straightGroundDistanceM": 26.194276954405446,
+      "straightGroundPointM": [
+        19.922460842395843,
+        -0.20500000000000007,
+        -6.88493022378693
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        750,
+        382
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.046535531201018,
+      "straightGroundDistanceM": 25.758209690533533,
+      "straightGroundPointM": [
+        19.504940684881756,
+        -0.20500000000000007,
+        -6.742332503227241
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        751,
+        382
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.041284595082557,
+      "straightGroundDistanceM": 25.762068469329826,
+      "straightGroundPointM": [
+        19.521713124704867,
+        -0.2050000000000003,
+        -6.717549345876498
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        752,
+        382
+      ],
+      "parentPixel": [
+        751,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1ggdxof"
+      ],
+      "rawPaneNode": 406,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-03oi9fa1kvgvfs:5750-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 9.036053307294988,
+      "straightGroundDistanceM": 25.765961426165173,
+      "straightGroundPointM": [
+        19.53848556452797,
+        -0.20500000000000007,
+        -6.692766188525753
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        344
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.46666801522068,
+      "straightGroundDistanceM": 70.50434823663815,
+      "straightGroundPointM": [
+        63.68456278840614,
+        -0.2050000000000003,
+        -16.658867036325454
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        344
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.463752770701625,
+      "straightGroundDistanceM": 70.52671236024024,
+      "straightGroundPointM": [
+        63.72898908970211,
+        -0.20499999999999985,
+        -16.59322220306581
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        344
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.460851209732198,
+      "straightGroundDistanceM": 70.5491584520733,
+      "straightGroundPointM": [
+        63.77341539099808,
+        -0.20500000000000007,
+        -16.52757736980617
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        345
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.466881096698017,
+      "straightGroundDistanceM": 67.57119010039462,
+      "straightGroundPointM": [
+        60.889976947920374,
+        -0.2050000000000003,
+        -15.764592700190807
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        345
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.463965633574002,
+      "straightGroundDistanceM": 67.59262463286973,
+      "straightGroundPointM": [
+        60.93255581066697,
+        -0.20500000000000007,
+        -15.701677664190832
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        345
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.461063855045516,
+      "straightGroundDistanceM": 67.61413772621081,
+      "straightGroundPointM": [
+        60.97513467341355,
+        -0.2050000000000003,
+        -15.638762628190857
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        346
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.467104896757,
+      "straightGroundDistanceM": 64.87232148355974,
+      "straightGroundPointM": [
+        58.31853389332727,
+        -0.20500000000000007,
+        -14.941724603874047
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        346
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.464189204530793,
+      "straightGroundDistanceM": 64.89290062514901,
+      "straightGroundPointM": [
+        58.359412832257675,
+        -0.2050000000000003,
+        -14.881321395602573
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        346
+      ],
+      "parentPixel": [
+        891,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.461287197949723,
+      "straightGroundDistanceM": 64.91355519223265,
+      "straightGroundPointM": [
+        58.400291771188066,
+        -0.2050000000000003,
+        -14.820918187331099
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        380
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.481103470519152,
+      "straightGroundDistanceM": 27.52249177258266,
+      "straightGroundPointM": [
+        22.712436225307407,
+        -0.20500000000000007,
+        -3.547685854690685
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        380
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.478173723621998,
+      "straightGroundDistanceM": 27.531219977865565,
+      "straightGroundPointM": [
+        22.72977676492543,
+        -0.20500000000000007,
+        -3.5220632662996847
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        380
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.475257700290971,
+      "straightGroundDistanceM": 27.53998017410447,
+      "straightGroundPointM": [
+        22.747117304543444,
+        -0.20500000000000007,
+        -3.4964406779086827
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        381
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.481703385113102,
+      "straightGroundDistanceM": 27.064864718625568,
+      "straightGroundPointM": [
+        22.27560362600168,
+        -0.20500000000000007,
+        -3.4078983494773185
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        381
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.478773040129896,
+      "straightGroundDistanceM": 27.073447341241256,
+      "straightGroundPointM": [
+        22.292655385303156,
+        -0.20500000000000007,
+        -3.3827024663301613
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        381
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.475856419894614,
+      "straightGroundDistanceM": 27.082061421362827,
+      "straightGroundPointM": [
+        22.30970714460463,
+        -0.20500000000000007,
+        -3.3575065831830058
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        890,
+        382
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.482314064421306,
+      "straightGroundDistanceM": 26.622263772135984,
+      "straightGroundPointM": [
+        21.853082260115087,
+        -0.20500000000000007,
+        -3.272690474125292
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        891,
+        382
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.479383110778903,
+      "straightGroundDistanceM": 26.630705570926487,
+      "straightGroundPointM": [
+        21.869854699938173,
+        -0.20500000000000007,
+        -3.2479073167745804
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        892,
+        382
+      ],
+      "parentPixel": [
+        891,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.005"
+      ],
+      "rawPaneNode": 526,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-1bx6s700pqjyda:7187-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.476465883070063,
+      "straightGroundDistanceM": 26.63917831121706,
+      "straightGroundPointM": [
+        21.886627139761256,
+        -0.20500000000000007,
+        -3.2231241594238673
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        344
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.163627312806419,
+      "straightGroundDistanceM": 74.72879129502202,
+      "straightGroundPointM": [
+        70.34850798279072,
+        -0.20500000000000007,
+        -6.812142047397361
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        344
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.162395873274344,
+      "straightGroundDistanceM": 74.76249839725808,
+      "straightGroundPointM": [
+        70.39293428408654,
+        -0.20500000000000007,
+        -6.746497214137956
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        344
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.161173422659848,
+      "straightGroundDistanceM": 74.79627431006064,
+      "straightGroundPointM": [
+        70.43736058538234,
+        -0.20500000000000007,
+        -6.680852380878565
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        345
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.163817243102587,
+      "straightGroundDistanceM": 71.6200348943162,
+      "straightGroundPointM": [
+        67.27680635989725,
+        -0.20500000000000007,
+        -6.327337300211053
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        345
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.162585701976335,
+      "straightGroundDistanceM": 71.65234085381798,
+      "straightGroundPointM": [
+        67.31938522264369,
+        -0.2050000000000003,
+        -6.2644222642112934
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        345
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.161363150320811,
+      "straightGroundDistanceM": 71.68471276306386,
+      "straightGroundPointM": [
+        67.3619640853901,
+        -0.20500000000000007,
+        -6.201507228211544
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        346
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.164016372175222,
+      "straightGroundDistanceM": 68.75958459479158,
+      "straightGroundPointM": [
+        64.45037473287663,
+        -0.20499999999999985,
+        -5.881243363168312
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        346
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.162784719775784,
+      "straightGroundDistanceM": 68.79060125549627,
+      "straightGroundPointM": [
+        64.49125367180689,
+        -0.20499999999999985,
+        -5.820840154897039
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        346
+      ],
+      "parentPixel": [
+        1041,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.1615620574072,
+      "straightGroundDistanceM": 68.8216812335147,
+      "straightGroundPointM": [
+        64.53213261073714,
+        -0.20500000000000007,
+        -5.760436946625776
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        380
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.176269228045923,
+      "straightGroundDistanceM": 29.17120569513754,
+      "straightGroundPointM": [
+        25.313517168008207,
+        -0.20500000000000007,
+        0.2957024039566347
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        380
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.175028017753538,
+      "straightGroundDistanceM": 29.184360969717957,
+      "straightGroundPointM": [
+        25.3308577076262,
+        -0.20500000000000007,
+        0.32132499234759937
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        380
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.173795820714277,
+      "straightGroundDistanceM": 29.197543101025957,
+      "straightGroundPointM": [
+        25.34819824724419,
+        -0.20500000000000007,
+        0.34694758073856224
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        381
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.17679106574813,
+      "straightGroundDistanceM": 28.686081227957175,
+      "straightGroundPointM": [
+        24.833367521221966,
+        -0.20500000000000007,
+        0.3714841225932686
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        381
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.17554940415825,
+      "straightGroundDistanceM": 28.699017116014062,
+      "straightGroundPointM": [
+        24.850419280523422,
+        -0.20500000000000007,
+        0.3966800057403894
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        381
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.17431675662798,
+      "straightGroundDistanceM": 28.71197941319311,
+      "straightGroundPointM": [
+        24.86747103982487,
+        -0.20500000000000007,
+        0.4218758888875076
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1040,
+        382
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.177322138316923,
+      "straightGroundDistanceM": 28.21688182312787,
+      "straightGroundPointM": [
+        24.368948233576024,
+        -0.20500000000000007,
+        0.44478312847898493
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1041,
+        382
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.17608001569197,
+      "straightGroundDistanceM": 28.22960549778053,
+      "straightGroundPointM": [
+        24.385720673399092,
+        -0.2050000000000003,
+        0.4695662858296643
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1042,
+        382
+      ],
+      "parentPixel": [
+        1041,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg"
+      ],
+      "rawPaneNode": 426,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pkwjgk124m7it:8625-0-1437-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.174846907940195,
+      "straightGroundDistanceM": 28.242355148597802,
+      "straightGroundPointM": [
+        24.40249311322215,
+        -0.20500000000000007,
+        0.49434944318034013
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        344
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.06669665795564,
+      "straightGroundDistanceM": 83.17645893263642,
+      "straightGroundPointM": [
+        79.67803125488824,
+        -0.20499999999999985,
+        6.9732729370415685
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        344
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.066860318590772,
+      "straightGroundDistanceM": 83.22259953712917,
+      "straightGroundPointM": [
+        79.72245755618385,
+        -0.2050000000000003,
+        7.038917770300637
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        344
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.067028637452138,
+      "straightGroundDistanceM": 83.26879002809484,
+      "straightGroundPointM": [
+        79.76688385747943,
+        -0.20499999999999985,
+        7.104562603559695
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        345
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.066874240040878,
+      "straightGroundDistanceM": 79.71653458641067,
+      "straightGroundPointM": [
+        76.21836753662731,
+        -0.20500000000000007,
+        6.884820259705123
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        345
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.067037872542265,
+      "straightGroundDistanceM": 79.760757066268,
+      "straightGroundPointM": [
+        76.26094639937355,
+        -0.20500000000000007,
+        6.947735295704572
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        345
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.067206163463998,
+      "straightGroundDistanceM": 79.80502735808466,
+      "straightGroundPointM": [
+        76.30352526211978,
+        -0.20500000000000007,
+        7.010650331704013
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        346
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.0670591598514,
+      "straightGroundDistanceM": 76.53294863432289,
+      "straightGroundPointM": [
+        73.03495190821111,
+        -0.20500000000000007,
+        6.803430373768569
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        346
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.06722275623975,
+      "straightGroundDistanceM": 76.57540610992294,
+      "straightGroundPointM": [
+        73.07583084714122,
+        -0.2050000000000003,
+        6.8638335820395575
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        346
+      ],
+      "parentPixel": [
+        1251,
+        345
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.067391011251209,
+      "straightGroundDistanceM": 76.6179094886161,
+      "straightGroundPointM": [
+        73.11670978607125,
+        -0.20500000000000007,
+        6.924236790310537
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        380
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.077718808699677,
+      "straightGroundDistanceM": 32.468211891719015,
+      "straightGroundPointM": [
+        28.95503048778311,
+        -0.20500000000000007,
+        5.676445966053679
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        380
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.077876418670913,
+      "straightGroundDistanceM": 32.486220089683776,
+      "straightGroundPointM": [
+        28.972371027401064,
+        -0.20500000000000007,
+        5.702068554444593
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        380
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.078038699324889,
+      "straightGroundDistanceM": 32.50424775945265,
+      "straightGroundPointM": [
+        28.989711567019018,
+        -0.20499999999999985,
+        5.7276911428355035
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        381
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.07816107756609,
+      "straightGroundDistanceM": 31.928111994204304,
+      "straightGroundPointM": [
+        28.414236974524336,
+        -0.20500000000000007,
+        5.662619583483189
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        381
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.078318371272385,
+      "straightGroundDistanceM": 31.945819955549016,
+      "straightGroundPointM": [
+        28.43128873382577,
+        -0.20500000000000007,
+        5.68781546663026
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        381
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.07848033616847,
+      "straightGroundDistanceM": 31.96354706443419,
+      "straightGroundPointM": [
+        28.448340493127187,
+        -0.20500000000000007,
+        5.713011349777329
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1250,
+        382
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.078610709957207,
+      "straightGroundDistanceM": 31.405735011159376,
+      "straightGroundPointM": [
+        27.8911605964155,
+        -0.20500000000000007,
+        5.649246172116365
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1251,
+        382
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.078767679378858,
+      "straightGroundDistanceM": 31.42315255625999,
+      "straightGroundPointM": [
+        27.907933036238532,
+        -0.20500000000000007,
+        5.674029329466997
+      ],
+      "possibleOtherSiteBoxHits": []
+    },
+    {
+      "pixel": [
+        1252,
+        382
+      ],
+      "parentPixel": [
+        1251,
+        381
+      ],
+      "priorActualSourceRole": [
+        "glazing|None",
+        "Facade_Assembly_glazing_facade-element_facade-elevation-1gg.001"
+      ],
+      "rawPaneNode": 446,
+      "paneElementId": "facade-element:facade-elevation-1ggdxof0ul4t40:facade-cell:facade-elevation-1ggdxof0ul4t40:facade-bay-0pv6g8w03wyczx:10062-0-1438-2800:glazing:vision-glass",
+      "paneAabbEntryM": 8.078929320506067,
+      "straightGroundDistanceM": 31.440588935261154,
+      "straightGroundPointM": [
+        27.924705476061558,
+        -0.20500000000000007,
+        5.6988124868176255
+      ],
+      "possibleOtherSiteBoxHits": []
+    }
+  ],
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false
+}

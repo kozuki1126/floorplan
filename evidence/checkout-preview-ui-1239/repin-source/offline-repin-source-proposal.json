@@ -1,0 +1,125 @@
+{
+  "terminal": "CHECKOUT_PREVIEW_UI_1239_OFFLINE_REPIN_PROPOSAL_ONLY",
+  "source": {
+    "prior": {
+      "files": 1237,
+      "sha256": "65a1f559313b14474f65a171112055b88098c7fc4e258926b1be9a41dcdb1574",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "candidate": {
+      "files": 1239,
+      "sha256": "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "delta": [
+      {
+        "path": "src/App.tsx",
+        "change": "modify",
+        "before": {
+          "size": 257543,
+          "sha256": "aa7449acbed48c5c6d9a2bacf2d02790fab019fb6a0ce52704f59a9be46554f2"
+        },
+        "after": {
+          "size": 260856,
+          "sha256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d"
+        }
+      },
+      {
+        "path": "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 5682,
+          "sha256": "8dff81928507393a16039c9ff9f2f51442154ded6d73a011e6c70a4788d37131"
+        }
+      },
+      {
+        "path": "src/components/CheckoutPlacementPreviewPanel.tsx",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 3023,
+          "sha256": "80aba8d6467b74b57ae1508abc8b1fd8f51af05746b0ed4fcfb34be1202850e1"
+        }
+      },
+      {
+        "path": "src/components/CheckoutReservationComparison.tsx",
+        "change": "modify",
+        "before": {
+          "size": 4054,
+          "sha256": "d77b6833b22e86ac507afffa6ce1b5e1cba91cf220de934608ee18e0704f4893"
+        },
+        "after": {
+          "size": 4336,
+          "sha256": "23674cda42a3afd5b6bd8da70b40abb5b49944d2afded1cfabba2d86f06fcca9"
+        }
+      },
+      {
+        "path": "src/components/PlanningReservationReference.tsx",
+        "change": "modify",
+        "before": {
+          "size": 17152,
+          "sha256": "50495e2a16cadea3afa7dc864818182f71155ce56b890d4f342a718333a02701"
+        },
+        "after": {
+          "size": 18778,
+          "sha256": "bcf981fb607b1158739de53d5bc9242c85acf59e97fb06eff1978e78bf792430"
+        }
+      }
+    ]
+  },
+  "actualIndependentReadOnly": "PASS_SOURCE_1239_EXACT_CHECKOUT_PREVIEW_FIVE_PATHS",
+  "criticalPins": "11 source/lock exact plus worker/admissions/offline Vite/base Vite/package configs exact",
+  "priorFirstHoldPreserved": "24a3222d75db9eefb47ce86c5b6be1b21c6e6f01",
+  "sourceArtifacts": {
+    "contract": {
+      "git": "ad758a1615600da42a520bb8bc6289b11b6027b0",
+      "sha": "8f6f3cbbcccf8de43c7714215f497f0d3419388e18d60c5c9abcfda78b46a2ba",
+      "bytes": 16965
+    },
+    "readme": {
+      "git": "8fce907c0417dc676389667a1979ff103d7ee24a",
+      "sha": "9b27b3b46e720854f5c4d25debbc653110f5e40ccf3dc744ed5144620dc3707c",
+      "bytes": 11227
+    },
+    "intent": {
+      "git": "a16bd889a9e13a0c5be18ff9ca2734cf5ab8ac82",
+      "sha": "badd9a2682e4e2eaaa0bd57e833ac91866e4c55bda1151451c89f02151d89f6c",
+      "bytes": 2027
+    },
+    "Verify": {
+      "sha": "6f5a48474f9c8fea06657e0cc43bb01d691e1ec10979375f1fa5d3d9160ee2ed",
+      "git": "a240a7573774bfef0edb5f22973d537a9cb256f1"
+    },
+    "RawReceipt": {
+      "sha": "d8aaff6c1422e7fd647a851fa70ca84632c488550dc86fe44bce8d39181c10a4",
+      "git": "34a3f9ebf21a254f17837eb764d6acc101a0b36b"
+    },
+    "RuntimeReceipt": {
+      "sha": "aa780192f09f2eaddd98711877526ac4508755a8e478eddc0ddc4f910ed457bc",
+      "git": "2b2ccaffdbb75d024b35183b366be5ca82bdfdcc"
+    }
+  },
+  "stage": {
+    "priorRegular": "/tmp/offline-cg-source-package-checkout-1237",
+    "candidateRegular": "/tmp/offline-cg-source-package-checkout-preview-1239",
+    "candidateNative": "/workspace/scratch/ccdb7c42ce26/checkout-preview-ui-pure-adopted1239",
+    "candidatePaired": "/workspace/scratch/ccdb7c42ce26/checkout-preview-pair-runtime-1239"
+  },
+  "prereg": {
+    "fullFiles": 465,
+    "fullTests": 4821,
+    "pure27": true,
+    "defaultDiscovery": 465,
+    "optin": 1,
+    "raw4": true,
+    "rawReceiptExact": "prior Checkout pure1237",
+    "sameLayoutRuntimeExact8": "candidate native vs paired; earlier UI1235/checkout1237 index is not equality criterion",
+    "noBrowser": true
+  },
+  "execution": "not run by child; root full candidate session58483 in progress",
+  "noRender": true,
+  "noVideo": true,
+  "noPackage": true,
+  "noDeployment": true
+}

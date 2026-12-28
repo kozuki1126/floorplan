@@ -1,0 +1,90 @@
+{
+  "scope": "CEIL1 1280x720 fixed actual frame144 experimental post-only beauty OIDN; no renderer/video/quality admission",
+  "sourceReceiptSHA": "fed1dde8b148274424d4aaac1c268cdc010cf7652965454fe1d908d81bb41919",
+  "rawPNGSHA": "735fedf804a2e741a066cfb32e0ac1424056933e35c8e196bc4c2e28e8a838d4",
+  "beautyEXRSHA": "9961a668c1eb6ac8686164c23d292b3238d29b1fb92627556aca546f612ff971",
+  "privateDerivativeSHA": "53f97f966f79e120da14a54c94ea6d3b676e07988eada0f6c7cc5a08ca3e72ab",
+  "prior640HOLD": "44/52 local old HDR remains HOLD, independent higher resolution source not comparable",
+  "size": [
+    1280,
+    720
+  ],
+  "raw32spp": true,
+  "guide": "none, actual source EXR only",
+  "maskCounts": {
+    "table1": 6,
+    "table3": 7,
+    "wall": 10,
+    "ceiling": 10,
+    "floor": 13,
+    "kitchen-control": 8,
+    "window-control": 12
+  },
+  "noiseGroups": [
+    "wall",
+    "ceiling",
+    "floor"
+  ],
+  "noiseMADRatioMax": 0.8,
+  "sourceMaskMedianDeltaMaxDN": 3,
+  "sourceMaskP95AbsDeltaMaxDN": 10,
+  "aggregateRGBMeanDeltaMaxDN": 4,
+  "linearRatio": [
+    0.8,
+    1.25
+  ],
+  "newTargetClipMax": 0,
+  "wholeWhiteFractionMax": 0.01,
+  "newWhiteFractionMax": 0.0005,
+  "displayRouteMaxDN": 2,
+  "edgeRatioMin": 0.8,
+  "edgeShiftMaxPx": 1,
+  "ghostSecondaryRatioMax": 0.65,
+  "ghostSecondaryIncreaseMaxDN": 2,
+  "edgeROIs": {
+    "leftWindowJamb": [
+      510,
+      330,
+      525,
+      410,
+      "x"
+    ],
+    "centerWindowJamb": [
+      711,
+      330,
+      729,
+      412,
+      "x"
+    ],
+    "rightWindowJamb": [
+      1000,
+      330,
+      1019,
+      420,
+      "x"
+    ],
+    "table1Front": [
+      603,
+      425,
+      645,
+      448,
+      "y"
+    ],
+    "table3Front": [
+      946,
+      445,
+      985,
+      469,
+      "y"
+    ],
+    "foregroundChairBack": [
+      307,
+      557,
+      372,
+      589,
+      "y"
+    ]
+  },
+  "edgeScope": "Fixed spatial image-only detail proxies on raw actual 1280 image, not geometric or physical seam proof; every prereg retained; no after-B masks",
+  "acceptance": "All source/route/noise/tone/clipping and six edge proxies pass or HOLD; source physical contact/optical/full quality/temporal explicitly HOLD"
+}

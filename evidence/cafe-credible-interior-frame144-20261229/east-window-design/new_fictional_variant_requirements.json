@@ -1,0 +1,168 @@
+{
+  "scope": "new fictional design requirement only; NOT native JSON or executable placement",
+  "sourceNativeSha256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+  "sourceRawGLBSha256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "sourceOriginalUnaffected": true,
+  "authoringDecision": "Designer must explicitly authorize proposed independent variant, exact rough sizes/centers and host. Existing generated glazing is not authored division or measured opening.",
+  "newFictionalVariantLabel": "\u671d\u706f\u73c8\u7432 \u6771\u9762\u56fa\u5b9a\u7a93\u30fb\u4e2d\u5ead\u53c2\u8003",
+  "rightWall": {
+    "coordinateSystem": "native plan mm X east; Y north->south; FL mm",
+    "start": [
+      9000,
+      0
+    ],
+    "end": [
+      9000,
+      11500
+    ],
+    "thicknessMm": 160,
+    "baseFL": 0,
+    "topFL": 2800,
+    "thicknessBasis": "hypothetical same nominal as old south authored front, not measured side structure",
+    "status": "new authored design option, pending exact envelope ownership and shell cut source admission"
+  },
+  "windows": [
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 3593.5,
+      "roughOpeningMm": {
+        "firstStation": 3143.5,
+        "lastStation": 4043.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    },
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 5030.5,
+      "roughOpeningMm": {
+        "firstStation": 4580.5,
+        "lastStation": 5480.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    },
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 6468.5,
+      "roughOpeningMm": {
+        "firstStation": 6018.5,
+        "lastStation": 6918.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    },
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 7905.5,
+      "roughOpeningMm": {
+        "firstStation": 7455.5,
+        "lastStation": 8355.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    },
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 9343.5,
+      "roughOpeningMm": {
+        "firstStation": 8893.5,
+        "lastStation": 9793.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    },
+    {
+      "role": "right-derived-to-authored-design-option",
+      "stationCenterMm": 10780.5,
+      "roughOpeningMm": {
+        "firstStation": 10330.5,
+        "lastStation": 11230.5,
+        "width": 900,
+        "height": 1400,
+        "sillFL": 650,
+        "headFL": 2050
+      },
+      "operation": "fixed"
+    }
+  ],
+  "centersBasis": "concept pane center stations from six actual frame144 source witnesses; proposed rough opening 900x1400 unrelated to original visible glass size643x1252",
+  "minimumPierMm": 537.0,
+  "northEndResidualMm": 3143.5,
+  "southEndResidualMm": 269.5,
+  "nativeMutation": false,
+  "newSiteRoleProposal": {
+    "classification": "fictional optional CG-only designed courtyard requirements, not native/site survey",
+    "coordinateSystem": "native plan mm east of source boundary X9000",
+    "existingSiteApronExtentEastXmm": 14000,
+    "referenceBoundedEnvelope": {
+      "x": [
+        14000,
+        17500
+      ],
+      "y": [
+        -3000,
+        13500
+      ],
+      "fl": [
+        -205,
+        1800
+      ]
+    },
+    "roles": [
+      {
+        "id": "east-court-edge-low-wall",
+        "x": [
+          14500,
+          14700
+        ],
+        "y": [
+          -3000,
+          13500
+        ],
+        "fl": [
+          -160,
+          650
+        ],
+        "materialIntent": "authored masonry or timber reference, not calibrated"
+      },
+      {
+        "id": "east-court-planting-reference",
+        "x": [
+          14700,
+          17500
+        ],
+        "y": [
+          -3000,
+          13500
+        ],
+        "fl": [
+          -205,
+          1800
+        ],
+        "materialIntent": "designer-authored planting/soil concept; no generated plant species or asset until source approved"
+      }
+    ],
+    "status": "bounded design proposal only. Must be separately authored by owner before any geometry; ground continuity, occlusion and daylight revalidated. Not SITE3 actual ground-as-scenery."
+  },
+  "limits": [
+    "No structure/egress/lighting/glazing photometry/real site claim",
+    "No overwrite original native 34 fixtures/14 assets/4 gaps",
+    "No price or fulfillment inference"
+  ]
+}

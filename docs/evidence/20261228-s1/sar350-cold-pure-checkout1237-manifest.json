@@ -1,0 +1,65 @@
+{
+  "scope": "SAR350 existing registered single cold source preview only; exact5 chilled original; source-only, no normal UI/add/price/fulfillment",
+  "sourceDossierGit": "1003b8c86c515e817145f388ce11c8536309ee9b",
+  "base": {
+    "sourceCount": 1237,
+    "indexSHA256": "a70f30f82f96540e49163b285d2a4e419f897d199de44fc037c9a444ba89910a",
+    "independentInventorySHA256": "880de564661e0eb4070c84a0534473f35068fca92f772b2d42314345a8f8d4b0",
+    "method": "SHA256(sorted '${fileSHA256}  ${rootRelativePath}\\n') source inventory",
+    "deps": {
+      "src/lib/nkb120PlacementTrial.ts": "c0fa3b56174a388f04de92eb1e03d7eba0ac799318f6bc3c2456b3c7e1bec81a",
+      "src/lib/checkoutPlacementTrial.ts": "d8f8ad06fd72e370ba03cf1270626bdb93eff82d5e97bba21973ecc3e25150e0",
+      "src/lib/bl008ChilledReservationComparison.ts": "06cba9723336103de5c8454e57a0b9e8ee2974abd0a1ecd00896109cbed0828e",
+      "src/lib/mrsHighReservationComparison.ts": "53601ebff6f0671b0a020534efb0a8da5174e0f2cfc7a782c0bc73dbc2e8fc42",
+      "src/lib/sar350tvcDrawingReference.ts": "3cbfc9ecd52b1399c730c700ae017be503be6df4f013538c3a37c235d58ddc93",
+      "src/lib/planningReservationReference.ts": "f9d6ad60b4da83904f82c0eb8a035417d71c9f92b3c8ac039e5f2d74323791ad",
+      "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "src/lib/businessSampleDocument.ts": "b9b2ff4f22d9e990d297bd213a38eb776d9e1d801ea70b5a4b59511b9841ceb3",
+      "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+      "src/lib/verticalConnectionPlacement.ts": "37c922a91a31ba67a1381069b2589189f77620513513d6e53788b9f109acaa63",
+      "src/lib/businessSampleLibrary.ts": "1f14f46599f719d8b1d64c7a2722840bdfb5325c739fa4c1a7c17e6c3ce15",
+      "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2"
+    }
+  },
+  "samples": {
+    "assets/samples/business-samples-linked.json": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15",
+    "assets/samples/mini-super-mpr3-receiving-trial.json": "bcef20ef18c0bc385049d137e475de727c5dc70aad1c73312556c1e6563b144d",
+    "assets/samples/mini-super-rcs612n-bagging-trial.json": "519904ec2ef9f7aa805003a9470f38462d9dea9a234b25e90161aba16bf69e59",
+    "assets/samples/mini-super-sar-es90fu-island-trial.json": "5c26d257661924e07dbd88eaf610b5b7fe0ced8e9c84ced62388946ee993f64a",
+    "derivedNegativeControl/assets/samples/convenience-open-chilled-trial.json": "e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a"
+  },
+  "newPaths": [
+    {
+      "path": "src/lib/sar350PlacementTrial.ts",
+      "preimage": null,
+      "gitBlob": "d5febbb3b6f8e86f57974db4fdde11a27bd7846e",
+      "sha256": "ac83005ad969f02b9fb97e7b8fffb46c0bc8bbe53015825cd7565f175f871cb4",
+      "bytes": 15211
+    },
+    {
+      "path": "src/lib/sar350PlacementTrial.test.ts",
+      "preimage": null,
+      "gitBlob": "56e64bd47df67ece0ec3c71e8bb04e67d20eca7e",
+      "sha256": "a0b1115310d690146366e65717263565f00bcccb4b6bc9aeb6a289f4e8979a1b",
+      "bytes": 7718
+    }
+  ],
+  "candidate": {
+    "sourceCount": 1239,
+    "virtualInventorySHA256": "b2c1e246f0f2aef50a3dd37b544631d91d52fbe55c4e822f0ab0e6fcb04e02bd",
+    "stageSuggested": "W/sar350-cold-pure-checkout-adopted1239"
+  },
+  "conditionalCheckoutUIRebase": {
+    "condition": "ONLY if exact checkout preview UI candidate adopted and all source dependencies/samples above remain exact; no source overlap, no code rewrite",
+    "checkoutUIManifest": "a785d08bc55480450d7286a98cb9c8a58292eeca",
+    "prospectiveUIBaseCount": 1239,
+    "prospectiveUIBaseInventorySHA256": "b78d3d6ec4e1005d5f788d21aa8b3027efff8ad10bb2dfc81dd3d7bb699bcf16",
+    "virtualUnionCount": 1241,
+    "virtualUnionInventorySHA256": "870ec1668697c42f74dcedf9d47c13e0d96027f456107351ba7cef7f180d267c"
+  },
+  "state": "STATIC ONLY child read-only; source path absent checked, no execution/build/browser; root may restore only after separate slot. Candidate does not depend on checkout UI; original checkout pure source unchanged and only design CAS pattern reused.",
+  "targetCommand": "npx vitest run src/lib/sar350PlacementTrial.test.ts src/lib/sar350tvcCore.test.ts src/lib/sar350tvcDrawingReference.test.ts src/lib/bl008ChilledReservationComparison.test.ts src/components/Bl008ChilledReservationComparisonPanel.test.tsx src/lib/nkb120PlacementTrial.test.ts src/lib/checkoutPlacementTrial.test.ts --maxWorkers=1 && npx tsc --noEmit"
+}
