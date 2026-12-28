@@ -1,0 +1,382 @@
+{
+  "terminal": "MUGI_INDUSTRY_STILLS_EXACT_PNG_SOURCE_ONLY_VISUAL_REVIEW_REQUIRED",
+  "frames": [
+    {
+      "role": "sales",
+      "file": "sales.png",
+      "actualPNGReadbackExact": true,
+      "medianLumaDN": 136.8986,
+      "darkBelow20Fraction": 0.0020572916666666665,
+      "allChannel250ClipFraction": 0.0,
+      "allChannelUnder1Fraction": 8.680555555555556e-05,
+      "decodedRGBSHA": "f643313b088101ec3bb017561c756ebb5cd52dcdef099f2c4e451fa4927ad4c5",
+      "sourceComposition": {
+        "terminal": "PASS_MUGI_STILL_SOURCE_COMPOSITION_ONLY",
+        "gates": {
+          "eyeClearance": true,
+          "fiveNearFrustumClear": true,
+          "sourceProjection": true,
+          "nativeShelvesAndCheckout": true
+        },
+        "eyeClearanceM": 0.6856002807617188,
+        "nearHits": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "actualTargetProjection": {
+          "bread-b": {
+            "actualBox": [
+              [
+                0.05471247384934935,
+                0.16014023769188973
+              ],
+              [
+                0.27052061145855144,
+                0.5851834029140948
+              ]
+            ],
+            "expectedRawBox": [
+              [
+                0.054712501039770656,
+                0.160140217980121
+              ],
+              [
+                0.27052062694265977,
+                0.5851833982011475
+              ]
+            ],
+            "maxDrift": 2.7190421303391332e-08,
+            "minDepthM": 4.133060242980719,
+            "pass": true
+          },
+          "bread-c": {
+            "actualBox": [
+              [
+                0.34574331574252604,
+                0.3035754242489998
+              ],
+              [
+                0.47230085677468814,
+                0.5922033561289086
+              ]
+            ],
+            "expectedRawBox": [
+              [
+                0.34574334058407347,
+                0.30357540881973877
+              ],
+              [
+                0.47230089841969647,
+                0.5922033490299766
+              ]
+            ],
+            "maxDrift": 4.164500833070406e-08,
+            "minDepthM": 6.124282386153936,
+            "pass": true
+          },
+          "cash": {
+            "actualBox": [
+              [
+                0.7821364322806477,
+                0.2467871309107863
+              ],
+              [
+                0.8896791238908691,
+                0.5161779402787284
+              ]
+            ],
+            "expectedRawBox": [
+              [
+                0.7821364928748886,
+                0.2467871069784865
+              ],
+              [
+                0.8896791374468103,
+                0.516177925539215
+              ]
+            ],
+            "maxDrift": 6.059424095816723e-08,
+            "minDepthM": 5.1860186830163,
+            "pass": true
+          }
+        },
+        "firstHitCounts": {
+          "other-native": 3176,
+          "source-fixture": 317,
+          "registered-window": 107
+        },
+        "sourceFixtureFirstHits": {
+          "fixture-fictional-bakery-mugi-xfx-04-02": 3,
+          "fixture-fictional-bakery-mugi-xfx-03-02": 8,
+          "fixture-fictional-bakery-mugi-xfx-04-03": 5,
+          "fixture-fictional-bakery-mugi-xfx-03-03": 2,
+          "fixture-fictional-bakery-mugi-20261227-bread-c": 65,
+          "fixture-fictional-bakery-mugi-20261227-bread-b": 146,
+          "fixture-fictional-bakery-mugi-20261227-cash": 88
+        },
+        "windowApertureRays": 0,
+        "registeredPaneFirstHits": 0,
+        "samePaneExitRays": 0,
+        "straightBehindFixtureCounts": {},
+        "emptyOvenReservationFloorHits": 0,
+        "scope": "synthetic independent fixed camera and source straight-ray visibility only; no physical route, glass optical or operational claim"
+      },
+      "seconds": 106.98383626799477,
+      "visualQuality": "REVIEW_REQUIRED; source-correct screenshot does not establish realistic materials, goods, calibrated lighting or complete workflow"
+    },
+    {
+      "role": "window",
+      "file": "window.png",
+      "actualPNGReadbackExact": true,
+      "medianLumaDN": 138.097,
+      "darkBelow20Fraction": 0.0035416666666666665,
+      "allChannel250ClipFraction": 0.0008463541666666667,
+      "allChannelUnder1Fraction": 0.0005251736111111111,
+      "decodedRGBSHA": "2cfe8a285abaf5741bfb0dd579e1defbe0d5a4f237efad10b3dc1990138ba756",
+      "sourceComposition": {
+        "terminal": "PASS_MUGI_STILL_SOURCE_COMPOSITION_ONLY",
+        "gates": {
+          "eyeClearance": true,
+          "fiveNearFrustumClear": true,
+          "sourceProjection": true,
+          "registeredViewAperture": true,
+          "straightBehindRegisteredProduction": true
+        },
+        "eyeClearanceM": 0.7738844752311707,
+        "nearHits": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "actualTargetProjection": {},
+        "firstHitCounts": {
+          "other-native": 1630,
+          "registered-window": 1970
+        },
+        "sourceFixtureFirstHits": {},
+        "windowApertureRays": 1732,
+        "registeredPaneFirstHits": 1732,
+        "samePaneExitRays": 1732,
+        "straightBehindFixtureCounts": {
+          "fixture-fictional-bakery-mugi-xfx-01-01": 9,
+          "fixture-fictional-bakery-mugi-xfx-01-02": 9,
+          "fixture-fictional-bakery-mugi-20261227-blast": 139,
+          "fixture-fictional-bakery-mugi-20261227-fridge": 120,
+          "fixture-fictional-bakery-mugi-20261227-cart-b": 23,
+          "fixture-fictional-bakery-mugi-20261227-cart-a": 44,
+          "fixture-fictional-bakery-mugi-20261227-mixer": 18,
+          "fixture-fictional-bakery-mugi-20261227-proofer": 45,
+          "fixture-fictional-bakery-mugi-20261227-sink": 11,
+          "fixture-fictional-bakery-mugi-20261227-prep-large": 75,
+          "fixture-fictional-bakery-mugi-20261227-prep-mid": 27
+        },
+        "emptyOvenReservationFloorHits": 0,
+        "scope": "synthetic independent fixed camera and source straight-ray visibility only; no physical route, glass optical or operational claim"
+      },
+      "seconds": 117.52504594099446,
+      "visualQuality": "REVIEW_REQUIRED; source-correct screenshot does not establish realistic materials, goods, calibrated lighting or complete workflow"
+    },
+    {
+      "role": "production",
+      "file": "production.png",
+      "actualPNGReadbackExact": true,
+      "medianLumaDN": 123.73479999999999,
+      "darkBelow20Fraction": 0.02216145833333333,
+      "allChannel250ClipFraction": 0.0,
+      "allChannelUnder1Fraction": 0.003142361111111111,
+      "decodedRGBSHA": "5d6be7331cca35bd8143886b6749debed0e21b73dd247cfc06f46f25b668bec7",
+      "sourceComposition": {
+        "terminal": "PASS_MUGI_STILL_SOURCE_COMPOSITION_ONLY",
+        "gates": {
+          "eyeClearance": true,
+          "fiveNearFrustumClear": true,
+          "sourceProjection": true,
+          "nativeMixerAndProofer": true,
+          "emptyOvenReservationFloorVisible": true
+        },
+        "eyeClearanceM": 0.3299999237060547,
+        "nearHits": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "actualTargetProjection": {
+          "mixer": {
+            "actualBox": [
+              [
+                0.17051837513878165,
+                0.13563715469960685
+              ],
+              [
+                0.3180618305600639,
+                0.4888500705423275
+              ]
+            ],
+            "expectedRawBox": [
+              [
+                0.1705183571876862,
+                0.1356371573232234
+              ],
+              [
+                0.3180618157145396,
+                0.4888500484021798
+              ]
+            ],
+            "maxDrift": 2.21401476596661e-08,
+            "minDepthM": 3.7432535737752914,
+            "pass": true
+          },
+          "proofer": {
+            "actualBox": [
+              [
+                0.32973351657195316,
+                0.15623470263952743
+              ],
+              [
+                0.46740982683719234,
+                0.4747592292766307
+              ]
+            ],
+            "expectedRawBox": [
+              [
+                0.3297335105704452,
+                0.1562347144824922
+              ],
+              [
+                0.4674098256595406,
+                0.4747592038666975
+              ]
+            ],
+            "maxDrift": 2.540993321309415e-08,
+            "minDepthM": 3.915430761873722,
+            "pass": true
+          }
+        },
+        "firstHitCounts": {
+          "other-native": 2846,
+          "source-fixture": 754
+        },
+        "sourceFixtureFirstHits": {
+          "fixture-fictional-bakery-mugi-20261227-fridge": 377,
+          "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 24,
+          "fixture-fictional-bakery-mugi-20261227-mixer": 110,
+          "fixture-fictional-bakery-mugi-20261227-proofer": 130,
+          "fixture-fictional-bakery-mugi-20261227-sink": 113
+        },
+        "windowApertureRays": 0,
+        "registeredPaneFirstHits": 0,
+        "samePaneExitRays": 0,
+        "straightBehindFixtureCounts": {},
+        "emptyOvenReservationFloorHits": 95,
+        "scope": "synthetic independent fixed camera and source straight-ray visibility only; no physical route, glass optical or operational claim"
+      },
+      "seconds": 79.65809100699698,
+      "visualQuality": "REVIEW_REQUIRED; source-correct screenshot does not establish realistic materials, goods, calibrated lighting or complete workflow"
+    }
+  ],
+  "retainedOriginalRequirements": [
+    [
+      "oven",
+      "焼成オーブン独立枠",
+      "P0",
+      [
+        "BL-024"
+      ],
+      [
+        4950,
+        300,
+        1200,
+        1200
+      ],
+      "候補機種・焼成容量・排気・必要設置外形未確定"
+    ],
+    [
+      "hood",
+      "排気・給気／防火設備",
+      "P0",
+      [
+        "BL-026"
+      ],
+      null,
+      "建物側容量・設置情報なし"
+    ],
+    [
+      "bread",
+      "パン陳列量・衛生カバー",
+      "P0",
+      [
+        "BL-028"
+      ],
+      null,
+      "NKB既登録3台の資料参考配置のみ、食品陳列能力・背面作業未確認"
+    ],
+    [
+      "weight",
+      "秤・トレー・包装什器",
+      "P1",
+      [
+        "BL-039"
+      ],
+      null,
+      "載置先・荷重・回転率未確定"
+    ],
+    [
+      "checkout",
+      "販売カウンター構成",
+      "P0",
+      [
+        "BL-005"
+      ],
+      null,
+      "既登録1台の参考配置。POS搭載、収納/作業幅、求める販売量未確認"
+    ]
+  ],
+  "ovenGap": {
+    "rectMm": [
+      4950,
+      300,
+      1200,
+      1200
+    ],
+    "actualRegisteredFixtureOverlap": [],
+    "knownReferenceModel": "MBCO-4E",
+    "nominalMm": [
+      770,
+      645,
+      610
+    ],
+    "closedVisualReferenceMm": [
+      805,
+      740,
+      610
+    ],
+    "staticResidualMm": [
+      395,
+      460
+    ],
+    "separateMaintenanceDoorArithmeticMm": [
+      1270,
+      1300
+    ],
+    "arithmeticShortfallMm": [
+      70,
+      100
+    ],
+    "officialReferencePriceExTaxYen": 874000,
+    "budgetIncluded": false,
+    "registeredOrPlaced": false,
+    "scope": "source dossier only; combined opening/installation/support/load/electrical/exhaust not verified; no fixture demand fulfilled"
+  },
+  "sourceAssetCurrentByteParity": true,
+  "newCurrentAppExportVerification": false,
+  "ordinaryDesignCADOperationsComplianceAdmission": false,
+  "qualityAdmission": false,
+  "scope": "separate actual fictional bakery stills from frozen actual source; no product inventory or certification"
+}
