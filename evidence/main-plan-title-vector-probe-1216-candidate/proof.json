@@ -1,0 +1,184 @@
+{
+  "scope": "source-only optional rectangular title-contract vector fallback after old path; no actual new render/test/adoption",
+  "baseCommit": "ab5b0b67417082deba7ccd28016b33e8a940aa55",
+  "baseSourceLogicalInventory": "215196460b4df27253cbccf0916d32c41747db7a61740160df4617aff5e3663d",
+  "paths": {
+    "src/lib/planSvg.worker.ts": {
+      "before": {
+        "bytes": 11216,
+        "sha256": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013",
+        "git": "770b5118aefb03cf8441c5a17d0fe4ac8127820d"
+      },
+      "after": {
+        "bytes": 12238,
+        "sha256": "3c8ab65fc37416727d131bc42345f5be028629535a44f93076dfc6ac32c9fb30",
+        "git": "e39e43de3c989bc9d8c40e34a816cd7404bc4429"
+      }
+    },
+    "src/lib/planPdfTitleInkProbeV1.ts": {
+      "before": null,
+      "after": {
+        "bytes": 8266,
+        "sha256": "c586968de92d22d9b6e74cdafe130102193e708ce7daa8c36f2527f7273736ac",
+        "git": "1bef95d842519474fde7b39bdcaf94c7c1304cb1"
+      }
+    },
+    "src/lib/planPdfTitleInkProbeV1.test.ts": {
+      "before": null,
+      "after": {
+        "bytes": 6535,
+        "sha256": "ad495a521fb7b060259a539a1e58ce3026f8ca54be475907e4f32df7db4f826b",
+        "git": "f5af7d26e7f4487d52af9c1fc047dd741ba1ed0b"
+      }
+    }
+  },
+  "expectedSourceCount": 1218,
+  "historicActual": {
+    "cafe": {
+      "pdf": {
+        "bytes": 473687,
+        "sha256": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a",
+        "git": "913167e496ac4daae6ca2ad59e85247a39e7124f"
+      },
+      "selectableLines": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 9000",
+        "外形奥行 11500",
+        "▼ 道路・入口側"
+      ],
+      "exactColorBBox": {
+        "title": {
+          "exactColorPixels": 3739,
+          "bboxSvg": [
+            1005.0,
+            879.5833333333334,
+            1308.3333333333335,
+            892.5
+          ]
+        },
+        "project": {
+          "exactColorPixels": 17607,
+          "bboxSvg": [
+            90.83333333333334,
+            870.8333333333334,
+            475.0,
+            897.5
+          ]
+        }
+      },
+      "source": {
+        "bytes": 44379,
+        "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "git": "08720fcc24e9f986c2f97dfe085a07c21daee7e1"
+      },
+      "ordinary": {
+        "bytes": 484727,
+        "sha256": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87",
+        "git": "65ebe8aabc6872c4e613270ec83c5cb2d381e074"
+      },
+      "svg": {
+        "bytes": 78741,
+        "sha256": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9",
+        "git": "b6b7bcfd697520e5c9b045536e3d597d8e201e54"
+      },
+      "dxf": {
+        "bytes": 59205,
+        "sha256": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c",
+        "git": "0851ff2ef35413963195007966fd40c85ffc146a"
+      },
+      "oldTitleCrop": {
+        "bytes": 167846,
+        "sha256": "e9c4ab92b4d0b52b2c42d2ca9383a0d71989d6d622721b61a3bfedd76a103665",
+        "git": "925aee15a0693affbb0157ee1f5e96141b37b59e"
+      }
+    },
+    "atelier": {
+      "pdf": {
+        "bytes": 487729,
+        "sha256": "c2a338559469f4bcb9c78d7b2ed168189a2e31f830eab17e007cbb5c9ba1d7d4",
+        "git": "8be431d326ad365f1521edcb87ee9200285d96aa"
+      },
+      "selectableLines": [
+        "0",
+        "5m",
+        "1",
+        "2",
+        "3",
+        "4",
+        "外形幅 8400",
+        "外形奥行 10800",
+        "▼ 通路・入口側"
+      ],
+      "exactColorBBox": {
+        "title": {
+          "exactColorPixels": 3612,
+          "bboxSvg": [
+            1005.0,
+            880.0,
+            1308.3333333333335,
+            892.5
+          ]
+        },
+        "project": {
+          "exactColorPixels": 14825,
+          "bboxSvg": [
+            90.41666666666667,
+            871.6666666666667,
+            528.75,
+            893.75
+          ]
+        }
+      },
+      "source": {
+        "bytes": 34692,
+        "sha256": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+        "git": "b9aa07648b33138f6e3bc97bc3ee1556bd511ebf"
+      },
+      "ordinary": {
+        "bytes": 496270,
+        "sha256": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06",
+        "git": "d7ef99bd4a4ebc9748567b5159e459b01dd6f9eb"
+      },
+      "svg": {
+        "bytes": 70216,
+        "sha256": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f",
+        "git": "c36dbd20fedccdf6c412e3bc84ef5a08d8f64c64"
+      },
+      "dxf": {
+        "bytes": 40778,
+        "sha256": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7",
+        "git": "e10a7d1370400c0858f57824e0a8764ac85aa34d"
+      },
+      "oldTitleCrop": {
+        "bytes": 194857,
+        "sha256": "6ec0b2500134125517d06e635e3cb7b50ead51d62f94c40541bdadbe016d3d0a",
+        "git": "c4ba9543833c7867fbbf6e736934aeaaf20f0023"
+      }
+    }
+  },
+  "observation": "old title present but not selectable in both real authored Node-rendered A3 PDFs, existing conservative non-target bounds/ATELIER frame warning gate retained. Exact target color bounds are historical observation; new actual transparent proof remains required.",
+  "actualDriver": {
+    "planPdfTitleInkProbeV1.actual.test.ts": {
+      "bytes": 6144,
+      "sha256": "3b17e275b542c8e735a191e002f49690ca1b6b0f87da11135dfef35f37c807c1",
+      "git": "939635c15b4f26c766fa11484685da41a7575e87"
+    },
+    "verify-title-pdf-actual.py": {
+      "bytes": 4845,
+      "sha256": "de191400601f24f8fbbe6b7abeeadcbbbbc582370cf55df56ebb64a3b093a97b",
+      "git": "9e20ffe6d1aee65913f9d8eafa4d9bc80867854f"
+    }
+  },
+  "gates": [
+    "target pure tests + related round14ExportContract + tenant vector + planPdfNonrect + TSC; no ordinary source change",
+    "separate opt-in stage only, copy actual driver to src/lib temporarily, run Vitest target with FLOORPLAN_MAIN_PLAN_REPO exact source root and fresh FLOORPLAN_MAIN_PLAN_OUT; remove driver from normal source discovery afterwards",
+    "Node CJK raster adapter same as old explicit historical local font, actual transparent crop strict alpha inside0/outside>0, no new browser claim",
+    "Independent verifier PyMuPDF title exact selectable, existing native text/stroke/rect geometry exact, native title baseline/bbox, 300dpi+embedded raster outside0; A0/A1 exact, current ordinary/SVG/DXF/source and old vector A0 byte exact. No tolerance adjustment after output; any first failure HOLD",
+    "Actual source/fixture/tenant context unchanged and authority unknown warnings preserved; no physical print/JIS certification"
+  ]
+}
