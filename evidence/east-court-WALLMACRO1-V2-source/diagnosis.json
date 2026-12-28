@@ -1,0 +1,117 @@
+{
+  "terminal": "HOLD_V1_SERIALIZATION_RETAINED_V2_EXACT_BOOL_FIX_SOURCE_ONLY",
+  "originalActualPins": {
+    "source-masks.npz": "18c7dc008d9dd1808c0fa5b122a74460b8e436d17a43873e948a7816f82d37d2",
+    "receipt.json": "3c36f0165aa138375f8803d5bb39f91b53edb3f66e306c4f3449d326c374408f",
+    "traceback.log": "6fce597e7722e15214bffa544b3e07feae6648d2f34994b5cc52d47d32ca382e"
+  },
+  "originalNativePrecisionRollbackExact": true,
+  "actualFrozenMaskObservableGates": {
+    "positive": true,
+    "negative": true,
+    "neutral": true,
+    "floor": true,
+    "ceiling": true,
+    "glass": true,
+    "frame": true,
+    "chair": true,
+    "table": true,
+    "other-wall": true,
+    "edge-window": true,
+    "reference-window": true,
+    "edge-chair": true,
+    "reference-chair": true,
+    "edge-table": true,
+    "reference-table": true
+  },
+  "counts": {
+    "positive": {
+      "pixels": 3390,
+      "owners": [
+        39,
+        41,
+        43,
+        45,
+        47,
+        133,
+        134,
+        136,
+        137,
+        139,
+        140,
+        146,
+        148
+      ]
+    },
+    "negative": {
+      "pixels": 3880,
+      "owners": [
+        39,
+        41,
+        43,
+        45,
+        47,
+        131,
+        133,
+        136,
+        139,
+        140,
+        142,
+        145,
+        146
+      ]
+    },
+    "neutral": {
+      "pixels": 2270,
+      "owners": [
+        39,
+        41,
+        43,
+        45,
+        47,
+        131,
+        133,
+        134,
+        136,
+        137,
+        139,
+        140,
+        142,
+        143,
+        145,
+        146,
+        148
+      ]
+    },
+    "floor": 47075,
+    "ceiling": 62203,
+    "glass": 15246,
+    "frame": 194,
+    "chair": 5575,
+    "table": 11027,
+    "other-wall": 24965,
+    "edge-window": {
+      "pixels": 256,
+      "contrastDN": -49.327200000000005
+    },
+    "edge-chair": {
+      "pixels": 256,
+      "contrastDN": 59.46549999999999
+    },
+    "edge-table": {
+      "pixels": 256,
+      "contrastDN": 67.52309999999999
+    }
+  },
+  "wallPixels": 22488,
+  "unpersistedAndNotClaimed": [
+    "sample64",
+    "sourceSeams24"
+  ],
+  "sourceScalarType": "<class 'numpy.bool'>",
+  "sourceReplicatedSerializationError": "Object of type bool is not JSON serializable",
+  "nativeBoolRepresentationEquivalent": true,
+  "originalMaskSourceSHA": "893576ad51039ae011f116e7ecf03365c406aa67412e4ee51c9f79287b64fa7d",
+  "correctedMaskSourceSHA": "52aec39f5bbb5d21877ad2ae9bb6e456aabaf4d4d931aa0b371dc73703052f5d",
+  "scope": "no actual new probe; no original gate relaxed, no original actual result reclassified, V2 requires raw mask bytes exact"
+}
