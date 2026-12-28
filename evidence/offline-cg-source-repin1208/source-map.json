@@ -1,0 +1,108 @@
+{
+  "scope": "Read-only adopted transition helper actual source1206→1208 proposal plus source-only diagnostic re-pin candidate. No source/runtime/branch edits; no raw expectation adjustment.",
+  "adoptedCommit": "9e5bbb2ad74668bb99c8c65ad44f54959e184d7f",
+  "priorCliRepinDevCommit": "73ca1b44ff374ed6193c1441a1dc80ed5ca1da89",
+  "prior1206ActualProof": "829e05e8b803504b3265cbe92a27e08c263f675f",
+  "intent": {
+    "git": "7cbd30adcf676afe3b2d6736b6485031c60ededc",
+    "sha": "c26ee4d4009c36f6c5b975fb869a35a7ed8b2981efcec041d2acb7402285a169",
+    "size": 1638
+  },
+  "actualTransition": {
+    "git": "c87283c8b68e993e30b5d35eea0015a5c9fe88aa",
+    "terminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+    "prior": {
+      "files": 1206,
+      "sha256": "b7dbbcb30496bd295f4f9c7055f2c9474c3862f59ac1f0d1fdb5bc7769168985",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "candidate": {
+      "files": 1208,
+      "sha256": "e445159ddbd335dbfad47be3a3edaead0ff4d8ef70f518dc4795d481f0dae981",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "comparison": {
+      "unchanged": 1204,
+      "diff": [
+        {
+          "path": "src/lib/planPdfVectorDimensions.ts",
+          "change": "modify",
+          "before": {
+            "size": 22250,
+            "sha256": "321ef78528105188291b44a299815dff4cbd00e41806b700219fc911c6880527"
+          },
+          "after": {
+            "size": 22446,
+            "sha256": "bfdab3a72f7e10988293564b13fa366379ce3fa1b54d47e6de6b476da2e9aaa8"
+          }
+        },
+        {
+          "path": "src/lib/planSvg.worker.ts",
+          "change": "modify",
+          "before": {
+            "size": 10890,
+            "sha256": "7057a49567eade844a8047a01f665d55e99a6752a169bab54d606f87a4286d2a"
+          },
+          "after": {
+            "size": 11216,
+            "sha256": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013"
+          }
+        },
+        {
+          "path": "src/lib/tenantPlanVectorPreviewStreetV1.test.ts",
+          "change": "add",
+          "before": null,
+          "after": {
+            "size": 6203,
+            "sha256": "3ff92ab07d189c621d6b3631247bbf1d0d4f62e4aaa6a980b4dc8030ab7fed6c"
+          }
+        },
+        {
+          "path": "src/lib/tenantPlanVectorPreviewStreetV1.ts",
+          "change": "add",
+          "before": null,
+          "after": {
+            "size": 5003,
+            "sha256": "0142b91f637b5246c3aeb7ba80e9a13debc62f30d79be270fd55fc507f7469ed"
+          }
+        }
+      ],
+      "added": 2,
+      "removed": 0,
+      "modified": 2
+    },
+    "criticalFilesExact": true,
+    "backendExact": true,
+    "reconciliation": {
+      "exact": true,
+      "unexpected": [],
+      "missing": [],
+      "mismatch": []
+    },
+    "invocation": "read-only imported adopted helper, exact canonical intent bytes externally verified before call",
+    "flags": {
+      "sourceEdited": false,
+      "admissionApproved": false,
+      "rawExpectedHashesEdited": false,
+      "rendererAdmission": false,
+      "videoAdmission": false,
+      "packageAdmission": false
+    }
+  },
+  "candidateFiles": [
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "baaa2c56c28ba536a745e9f7602d7efe394711da",
+      "sha": "a27782e2b402c5dec308888dbe58539810e34278e1df265792e6cb2f9ca8cf73",
+      "size": 16944
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "6963d8e50576fa17b58bba153b491cee4d0b2e8a",
+      "sha": "2b21575855ad3344d9e9b726ee549b8f525e246824301550630da6bf49160a38",
+      "size": 7546
+    }
+  ],
+  "sourceChange": "only inventory pin/comment and README update, no app source edits, no critical/source/backend/admission/expected raw edits",
+  "validation": "fresh private1208 source,27 unit tests, normal discovery452 no worker and opt-in single worker, all4 supervisor exact previous whole raw SHA; regular runtime source/artifacts remain same current vector adoption, no deploy. New actual results not claimed yet."
+}
