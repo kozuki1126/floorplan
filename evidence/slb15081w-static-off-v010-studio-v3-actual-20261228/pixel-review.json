@@ -1,0 +1,157 @@
+{
+  "terminal": "PENDANT_OFF_LOCAL_STUDIO_READABILITY_REFERENCE_PASS_ONLY",
+  "results": [
+    {
+      "tag": "full",
+      "globe": {
+        "rect": [
+          225,
+          637,
+          415,
+          828
+        ],
+        "backgroundMedianLumaCode": 82.0,
+        "globeInnerMedianLumaCode": 193.8556,
+        "innerP95MinusP5": 87.14440000000002,
+        "nearWhiteClipFraction": 0.0,
+        "pass": true
+      },
+      "cordProbes": [
+        {
+          "targetM": [
+            0,
+            0,
+            0.32
+          ],
+          "pixelCenter": [
+            320,
+            584
+          ],
+          "medianCenterLuma": 200.14039999999997,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 118.14039999999997,
+          "pass": true
+        },
+        {
+          "targetM": [
+            0,
+            0,
+            0.45
+          ],
+          "pixelCenter": [
+            320,
+            485
+          ],
+          "medianCenterLuma": 199.8556,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 117.85560000000001,
+          "pass": true
+        },
+        {
+          "targetM": [
+            0,
+            0,
+            0.58
+          ],
+          "pixelCenter": [
+            320,
+            387
+          ],
+          "medianCenterLuma": 202.8556,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 120.85560000000001,
+          "pass": true
+        },
+        {
+          "targetM": [
+            0,
+            0,
+            0.71
+          ],
+          "pixelCenter": [
+            320,
+            288
+          ],
+          "medianCenterLuma": 204.85559999999998,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 122.85559999999998,
+          "pass": true
+        },
+        {
+          "targetM": [
+            0,
+            0,
+            0.84
+          ],
+          "pixelCenter": [
+            320,
+            189
+          ],
+          "medianCenterLuma": 207.14039999999997,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 125.14039999999997,
+          "pass": true
+        }
+      ],
+      "flangeProbes": [
+        {
+          "pixelCenter": [
+            319,
+            106
+          ],
+          "medianCenterLuma": 210.9278,
+          "backgroundMedian": 82.0,
+          "absoluteContrastCode": 128.9278,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "globe-close",
+      "globe": {
+        "rect": [
+          97,
+          123,
+          543,
+          568
+        ],
+        "backgroundMedianLumaCode": 82.0,
+        "globeInnerMedianLumaCode": 200.85559999999998,
+        "innerP95MinusP5": 51.07220000000001,
+        "nearWhiteClipFraction": 0.0,
+        "pass": true
+      },
+      "cordProbes": [
+        {
+          "targetM": [
+            0,
+            0,
+            0.3
+          ],
+          "pixelCenter": [
+            320,
+            51
+          ],
+          "medianCenterLuma": 197.0682,
+          "medianSideBackground": 82.0,
+          "absoluteContrastCode": 115.06819999999999,
+          "pass": true
+        }
+      ],
+      "flangeProbes": [],
+      "pass": true
+    }
+  ],
+  "thresholds": {
+    "globeMedianVsBackdropAbsCodeMin": 20,
+    "globeInnerP95MinusP5Min": 15,
+    "globeNearWhiteClipFractionMax": 0.05,
+    "cordVsAdjacentBackdropAbsCodeMin": 16,
+    "flangeVsBackdropAbsCodeMin": 20
+  },
+  "manualReviewRequired": "Inspect actual full-length silhouette, white flange/cable, globe shape and seams/opacity, OFF no fake glow, edge alias, source appearance limits. No manufacturer's exact appearance, illumination, installation or asset registration claim.",
+  "registration": false,
+  "appearanceAdmission": false,
+  "opticalElectricalInstallCertified": false
+}

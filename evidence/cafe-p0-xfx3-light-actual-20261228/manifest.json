@@ -1,0 +1,84 @@
+{
+  "scope": "actual XFX3 kitchen local CG light PASS only; whole visual HOLD, dark guest area and grain, native OFF preserved, no installation/photometry/renderer/video/package admission",
+  "archive": "actual.tar.gz",
+  "archiveSha256": "2471c61df19c15b35fc166304adca8b5524e0c9ba2b047d5037e5ae6b650e926",
+  "bytes": 1721968,
+  "parts": [
+    {
+      "name": "part-000",
+      "git": "06274fa3fb0eb33abe220c890fa14831ab579c19",
+      "sha256": "53149331a939e969c964ab18ae97290b6438d9c59c5e4b35c5d49a061944c7c6",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-001",
+      "git": "b3717ff1b909620d2eca046ca493a4f767f381c0",
+      "sha256": "5f6e5ca5c9a17a66445f37b8e13fd5c84e7fc65a4c5ffb3b740ca8d95bf8206b",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-002",
+      "git": "f475ae68fe8a3213609d5c179f5fba7eed91c07b",
+      "sha256": "b2ed315f4d1d03013b3198add0d798e51473249135ab77e3b6b754686c3cc528",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-003",
+      "git": "53585ec223113168fdd4203634c6e744904ed9c3",
+      "sha256": "2a97c1c1efb5f231643f82169fd2777c57d380569a92c641fa9fb85e67336508",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-004",
+      "git": "55208a52b04cf8fb363111240eac63f33ca33e6b",
+      "sha256": "f65944f71635f8f1fb78d7e496fa1807082914ef279692a797592f269f96a528",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-005",
+      "git": "f7235af07ab43a998281176fbc90fb97e96ff506",
+      "sha256": "43adc56bdbd1219296cb26cf92f5f01768bf7dc0c905b6adf96bb47c2c4871e4",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-006",
+      "git": "dda7e34e6757b7f382c3545f2d1137c37029c065",
+      "sha256": "d02a0e02445a4805cc1e50d40bb0e6d8f25681cb6a0fda6efc205363fa95e036",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-007",
+      "git": "5417c979d6abc57ebd79560b21ea4d4dcc27f76c",
+      "sha256": "0f3b1c5d0d18902ed48be9d5f16483602638001c6b5a12563ecc78a5f639b0b2",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-008",
+      "git": "058865fcae5ea5315f54aee0e1aae2ecac094415",
+      "sha256": "e9bc16fa0f0aa10fea1811bf3bb164d76b06970eb50fbb2d72fa9f1961b335ec",
+      "bytes": 121968,
+      "create": true,
+      "fetch": true
+    }
+  ],
+  "A0Sha256": "f570891e4c48b221de1cf6590351bec6c5e7ed12d9b69d69bf128e671c198d1c",
+  "BSha256": "6476b4312cde3199a48f67ec4fae53c356df1f0adb3e6340dae7d1e09244ae6a",
+  "A1Sha256": "3d1634ae6f677a7bcc81fd61e922bc9813d96193034692e4ef810fa2f9b306b5",
+  "restore": "Concatenate exact part bytes in listed order, verify archive SHA, extract and verify per-file file-manifest.json"
+}
