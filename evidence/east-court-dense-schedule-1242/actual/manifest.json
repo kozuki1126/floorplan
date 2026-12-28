@@ -1,0 +1,495 @@
+{
+  "terminal": "EAST_COURT_DENSE_SCHEDULE_1242_NATIVE_RASTER_GLYPH_LOCAL_PASS_ONLY",
+  "sourceProofGit": "93f64dadac2c20b0cc2d2203b4caa871deb1846c",
+  "sourceInventory": {
+    "base": [
+      1241,
+      "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6"
+    ],
+    "candidate": [
+      1242,
+      "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6"
+    ]
+  },
+  "firstOriginalNativeHOLD": [
+    {
+      "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual/receipt.json",
+      "bytes": 322,
+      "sha256": "45bfa0fb91ff84bf510f297d84cc9ee008d34d7eb7c9c8adaf4084f9a2d2de03",
+      "git": "dd2bdced2d78177c8edec6ac6009b73d59fbceae"
+    },
+    {
+      "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual.log",
+      "bytes": 1027,
+      "sha256": "7981b978d2202737ae9a3bf73040b1bc685a6c281b2180d5f54e564cb71c8420",
+      "git": "9b9968eb0ea5be11de60f1c2ef7270aedbc3ddb6"
+    }
+  ],
+  "secondNativeHOLD": "V2 ordinary CSV route raw vs decoded text transport, preserved in archive, 12 gates PASS before original CSV false. Independent old source CSV Blob arrayBuffer exact V2, Blob.text exact old archival, only BOM prefix. Final readback no rerun, original late in-memory assertion not reached; source file SHA post exact, focused no mutation separate.",
+  "sourceTools": {
+    "canonicalDiagnostic": "680605cd92aaf5e3f926c7089485ebdb7f0c60c9",
+    "actualV2": "157317ef67b41141d0dbd5f9e138aeaa73e4831a",
+    "csvBaseline": "b5b030c5bb68e4a10c1931996fc46271fd259737",
+    "finalReadback": "7b6a008f253fbb07509a938bf0fd79f122f7260a",
+    "rasterV3": "f2cdc5cff4fd39aed260806b35306e30a15ad8de"
+  },
+  "actual": {
+    "nativeFinal": "DENSE_SCHEDULE_ACTUAL_NATIVE_SCOPED_PASS_ONLY",
+    "raster": "DENSE_SCHEDULE_ACTUAL_RASTER_GLYPH_LOCAL_PASS_ONLY",
+    "rasterChecks": 8,
+    "pixelsChanged": 96466,
+    "outsideTarget": 0,
+    "sourceRegion": [
+      1022,
+      82,
+      1598,
+      946
+    ],
+    "oldTextBoxes": 45,
+    "newTextBoxes": 44,
+    "oldCollisions": 2,
+    "newCollisions": 0,
+    "oldOutsidePanel": 1,
+    "newOutsidePanel": 0,
+    "oldC01ActualY": [
+      769.0156522823647,
+      782.3436811816271
+    ],
+    "newC01ActualY": [
+      668.0154028436018,
+      681.3434317428643
+    ],
+    "candidateSvgSha": "5ad71a549716a3399a713830ee7dc744c50127a450cc63ce5923c82e1619b8da",
+    "candidatePngSha": "629cf3a3b96c146ffc8fd9b304d89b400b29f8b63b4bde8eeda45f7c37bffc6c",
+    "candidatePngLibrary": "libfile_fde3_f-60de69a40ca08191bb9926d2b28537f9_82339af13d2c81919adf618810d35f9d"
+  },
+  "archive": {
+    "records": [
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-canon-v2/actual-parsed.json",
+        "bytes": 66223,
+        "sha256": "7b0c86d131973d44f69887e9fbcd327f4fbcd7517266a93ce4fba6559afb5f7b",
+        "member": "cafe-east-court-dense-schedule-canon-v2/actual-parsed.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-canon-v2/official-canonical.json",
+        "bytes": 66229,
+        "sha256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+        "member": "cafe-east-court-dense-schedule-canon-v2/official-canonical.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-canon-v2/receipt.json",
+        "bytes": 2406,
+        "sha256": "00ad91997c9c1a8c65073d16290c4da5beca883fd27564b919c8c94f735b0f45",
+        "member": "cafe-east-court-dense-schedule-canon-v2/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-canon-v2.log",
+        "bytes": 254,
+        "sha256": "095a7b884addab9d267b8aa331ee69d3fa7c5c8ee1db1482a17088878838b1d0",
+        "member": "cafe-east-court-dense-schedule-canon-v2.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv",
+        "bytes": 13662,
+        "sha256": "3a72af9a817af94ee80e5227c3ad45438745f1bea59699d78e2440e1c415c6c9",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv.decoded-text",
+        "bytes": 13659,
+        "sha256": "7e1e986691a0bc16dcef3037eaa5153d954b516d277a5da0f1dbe2fba33c11fd",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv.decoded-text"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3/receipt.json",
+        "bytes": 948,
+        "sha256": "9385ce22ff4efe83d54f91c54310acef3b956f0ea4bf6add464568ca59e26819",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv",
+        "bytes": 1186,
+        "sha256": "4f9bc826d64092639dedb40e9033a987391eeebaa48bb86b618e6414aadbd7ba",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv.decoded-text",
+        "bytes": 1183,
+        "sha256": "b84d54072bdcb46079ded01a7ebe42d2622d890cffa5311b5f3b2026f4ee30bc",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv.decoded-text"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-csv-blob-baseline-v3.log",
+        "bytes": 252,
+        "sha256": "bf76efc240f18e0afc034d4ee32b3ccb437e711e4a76a427b155bde307e29a58",
+        "member": "cafe-east-court-dense-schedule-csv-blob-baseline-v3.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual/receipt.json",
+        "bytes": 322,
+        "sha256": "45bfa0fb91ff84bf510f297d84cc9ee008d34d7eb7c9c8adaf4084f9a2d2de03",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/A0.dxf",
+        "bytes": 67089,
+        "sha256": "330a486de5c5e06e26aa6876a0f9bedf97f2eb084e4e65451ee62c8afbc19f8e",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2/A0.dxf"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/A0.svg",
+        "bytes": 89083,
+        "sha256": "2b2bf04413db131d30536f78ef6a6801df91d8c2eb0c904bf21e03418267975e",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2/A0.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/B.dxf",
+        "bytes": 71516,
+        "sha256": "35855aa46324a6af43479edc6cddeec80fc248d49f412b89fdd9576808c8b613",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2/B.dxf"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/B.svg",
+        "bytes": 112614,
+        "sha256": "5ad71a549716a3399a713830ee7dc744c50127a450cc63ce5923c82e1619b8da",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2/B.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/fixtures.csv",
+        "bytes": 13662,
+        "sha256": "3a72af9a817af94ee80e5227c3ad45438745f1bea59699d78e2440e1c415c6c9",
+        "exactAliasMember": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/official-canonical.json",
+        "bytes": 66229,
+        "sha256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+        "exactAliasMember": "cafe-east-court-dense-schedule-canon-v2/official-canonical.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/receipt.json",
+        "bytes": 964,
+        "sha256": "6bf765553b8620edcceda8b07ec4675598a09e245724309fa313ff6b6353b69b",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2/zones.csv",
+        "bytes": 1186,
+        "sha256": "4f9bc826d64092639dedb40e9033a987391eeebaa48bb86b618e6414aadbd7ba",
+        "exactAliasMember": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual-v2.log",
+        "bytes": 1038,
+        "sha256": "909f5a595e5512f3e8e6b550e2d62247b5843e36fd1bc4809f88580d5798765d",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual-v2.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual.log",
+        "bytes": 1027,
+        "sha256": "7981b978d2202737ae9a3bf73040b1bc685a6c281b2180d5f54e564cb71c8420",
+        "member": "cafe-east-court-dense-schedule-native-1242-actual.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-final-readback-v3.json",
+        "bytes": 1950,
+        "sha256": "7e70e6a3cbda339d9d5c6e92bb1d92e60c4b3e305c4e76f6fd9a44eb3aa5d838",
+        "member": "cafe-east-court-dense-schedule-native-final-readback-v3.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-final-readback-v3.log",
+        "bytes": 46,
+        "sha256": "b1dbd302f55f601d54b725d571995ddd4cc1fa5a3cd7a1f58d00bd0ac1e76f2b",
+        "member": "cafe-east-court-dense-schedule-native-final-readback-v3.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-bboxes.json",
+        "bytes": 22060,
+        "sha256": "0479a1f89b7c0c18068462e1a4c0b732de6eaea3c32b54fc7fb6508d1bf164de",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-bboxes.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.log",
+        "bytes": 492,
+        "sha256": "61996ad9e13085af4f677154f30ae5059a7e712a47b1b50d72fbc0e7ee6f4a9f",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.png",
+        "bytes": 550376,
+        "sha256": "5bbcefa0d0e6a72a81f132e3ace93c9111f2dad824805c37a3c17e110676ee8e",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.svg",
+        "bytes": 111470,
+        "sha256": "a2dc769c70ff17fddcccdc015707cd5130075fe6a59257e9b88ae2d1e8c2ffcf",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-query.log",
+        "bytes": 492,
+        "sha256": "b0fb139981584b74cd020518907ca4f34783deea5fe5c558cc6492831d162769",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-query.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-query.stdout",
+        "bytes": 21413,
+        "sha256": "f8914ba1e71bd1323c512f2792dcff61d62afdb6d1fe731ab4113529ebbe7112",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-query.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-old-native.log",
+        "bytes": 492,
+        "sha256": "5545e088b67339160ad2f103e0778f209f13832643c1cfbd03e154490851e3eb",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-old-native.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-old-native.png",
+        "bytes": 550376,
+        "sha256": "5bbcefa0d0e6a72a81f132e3ace93c9111f2dad824805c37a3c17e110676ee8e",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-old-native.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A1-old-native.log",
+        "bytes": 492,
+        "sha256": "c103301813cc74903db3d633538b92dbf0d64ade64a71c973a95c4b8249069ad",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A1-old-native.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A1-old-native.png",
+        "bytes": 550376,
+        "sha256": "5bbcefa0d0e6a72a81f132e3ace93c9111f2dad824805c37a3c17e110676ee8e",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/A1-old-native.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-bboxes.json",
+        "bytes": 20000,
+        "sha256": "7f7e53f1048c1e45ba600af78c66e26c238a4306d8952dea53955e029deef6c1",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-bboxes.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.log",
+        "bytes": 492,
+        "sha256": "5f79f01aa9d7d1117b60819df7c53bdb994121c2f61379f393848498d6caa305",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.png",
+        "bytes": 539761,
+        "sha256": "629cf3a3b96c146ffc8fd9b304d89b400b29f8b63b4bde8eeda45f7c37bffc6c",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.svg",
+        "bytes": 113783,
+        "sha256": "d96c352e0caf75a154b59b7afb68c0ffd7e8f4caf7b1394c2d2748c9b160c58a",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-query.log",
+        "bytes": 492,
+        "sha256": "ae300cdf79aa150dcd41b605307c2e5683a1ebfdabd59a76058a9956ff5c5baf",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-query.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-query.stdout",
+        "bytes": 21972,
+        "sha256": "a57c722810653d2d444951b9f1d95674915e1debe009fb640c10c5cf1ce138d2",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-query.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-new-native.log",
+        "bytes": 492,
+        "sha256": "5e61fdbc1abe0533d0ba97b28b3fc6005fde34711655726cbc09231fb073af91",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-new-native.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-new-native.png",
+        "bytes": 539761,
+        "sha256": "629cf3a3b96c146ffc8fd9b304d89b400b29f8b63b4bde8eeda45f7c37bffc6c",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/B-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/B-new-native.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3/receipt.json",
+        "bytes": 873,
+        "sha256": "af79f458824bb79f5309125fedae73a59e6df2964c1308fdefa3d833ec0030c2",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-raster-1242-actual-v3.log",
+        "bytes": 789,
+        "sha256": "86c207023131dd12014e234cce30788f51c8db38fa328dbbd8c2f0d4650702fc",
+        "member": "cafe-east-court-dense-schedule-raster-1242-actual-v3.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/A0.dxf",
+        "bytes": 67089,
+        "sha256": "330a486de5c5e06e26aa6876a0f9bedf97f2eb084e4e65451ee62c8afbc19f8e",
+        "exactAliasMember": "cafe-east-court-dense-schedule-native-1242-actual-v2/A0.dxf"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/A0.svg",
+        "bytes": 89083,
+        "sha256": "2b2bf04413db131d30536f78ef6a6801df91d8c2eb0c904bf21e03418267975e",
+        "exactAliasMember": "cafe-east-court-dense-schedule-native-1242-actual-v2/A0.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/B.dxf",
+        "bytes": 71516,
+        "sha256": "35855aa46324a6af43479edc6cddeec80fc248d49f412b89fdd9576808c8b613",
+        "exactAliasMember": "cafe-east-court-dense-schedule-native-1242-actual-v2/B.dxf"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/B.svg",
+        "bytes": 110275,
+        "sha256": "8b10c2835c344f67a36072b2615e4584c4e3fcd35e0e0bb2395dec93d3dea75a",
+        "member": "cafe-east-court-native-proof-v1/B.svg"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/canonical-native.json",
+        "bytes": 66229,
+        "sha256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+        "exactAliasMember": "cafe-east-court-dense-schedule-canon-v2/official-canonical.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/fixtures.csv",
+        "bytes": 13659,
+        "sha256": "7e1e986691a0bc16dcef3037eaa5153d954b516d277a5da0f1dbe2fba33c11fd",
+        "exactAliasMember": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/fixtures.csv.decoded-text"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/receipt.json",
+        "bytes": 963,
+        "sha256": "059be80f6eb339a18da1247f2237d70b145371bc338d4d04b36b6c1ab9273460",
+        "member": "cafe-east-court-native-proof-v1/receipt.json"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1/zones.csv",
+        "bytes": 1183,
+        "sha256": "b84d54072bdcb46079ded01a7ebe42d2622d890cffa5311b5f3b2026f4ee30bc",
+        "exactAliasMember": "cafe-east-court-dense-schedule-csv-blob-baseline-v3/zones.csv.decoded-text"
+      },
+      {
+        "path": "/tmp/cafe-east-court-native-proof-v1.log",
+        "bytes": 253,
+        "sha256": "2da778713fd32db8db9fc220851d92a7c7e0a8846e25edc44b1557a6fc1cc80c",
+        "member": "cafe-east-court-native-proof-v1.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-v1-drawing.log",
+        "bytes": 489,
+        "sha256": "13ea98b7e00fb1b669fb079f968a064e48421109666c8f791c66fcc9b7084f0f",
+        "member": "cafe-east-court-v1-drawing.log"
+      },
+      {
+        "path": "/tmp/cafe-east-court-v1-drawing.png",
+        "bytes": 550376,
+        "sha256": "5bbcefa0d0e6a72a81f132e3ace93c9111f2dad824805c37a3c17e110676ee8e",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.png"
+      },
+      {
+        "path": "/tmp/cafe-east-court-v1.floorplan.json",
+        "bytes": 66223,
+        "sha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+        "member": "cafe-east-court-v1.floorplan.json"
+      },
+      {
+        "path": "/tmp/cafe-p0-ceil1-xfx3-native-source/cafe-P0-CEIL1-XFX3-off-reference.floorplan.json",
+        "bytes": 63116,
+        "sha256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+        "member": "cafe-p0-ceil1-xfx3-native-source/cafe-P0-CEIL1-XFX3-off-reference.floorplan.json"
+      },
+      {
+        "path": "/tmp/plan-svg-dense-1242-native-supplement.log",
+        "bytes": 259,
+        "sha256": "b14dc7fdb8fb22e2ab892fef0de9efe351f4eb4f47b3dc799373fbd0595f184e",
+        "member": "plan-svg-dense-1242-native-supplement.log"
+      },
+      {
+        "path": "/tmp/plan-svg-dense-1242-target.log",
+        "bytes": 260,
+        "sha256": "2afa30ee629f6a5d8c2faaf0dbfdee0e5ebe3ed1fa3f5d5abdd496fd3e68467b",
+        "member": "plan-svg-dense-1242-target.log"
+      },
+      {
+        "path": "/tmp/plan-svg-dense-1242-tsc.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exactAliasMember": "cafe-east-court-dense-schedule-raster-1242-actual-v3/A0-glyph-instrumented.stdout"
+      }
+    ],
+    "unique": 46,
+    "tarBytes": 2201600,
+    "tarSha256": "b0754b71734cc863315536128ae46666c03bc4b053144001d2f865ab28064215",
+    "gzipBytes": 1226969,
+    "gzipSha256": "e3bf7e1fc36bef28dc655280e6e09910d8b76ba7820bbea52449ce0c9eb03f93",
+    "partSize": 360000,
+    "parts": [
+      {
+        "index": 0,
+        "bytes": 360000,
+        "sha256": "e0896395836d34cf94f9f0cd19b7caa3720088adf7fa57f97a715a0139e5a8e8",
+        "base64Length": 480000,
+        "git": "5bdb4deff426c24b3eebce92721da4afe1af1a64"
+      },
+      {
+        "index": 1,
+        "bytes": 360000,
+        "sha256": "ca7cb6c016b95decf461edaf46838e9024df8faf23103e6dda5155885ed35de8",
+        "base64Length": 480000,
+        "git": "2ad5848ec0880ac883957aeb3c1c08df05885727"
+      },
+      {
+        "index": 2,
+        "bytes": 360000,
+        "sha256": "64c3c0a80916513a107d0b71291e83a5f4a7c5b06314be89deb512754fffb1d4",
+        "base64Length": 480000,
+        "git": "0e0d542c5310a21cbf489f08f0a17ca2b918c431"
+      },
+      {
+        "index": 3,
+        "bytes": 146969,
+        "sha256": "cd1ee6c14efe94a2b46d6cb038e18921a43c4d0bd7eca05ce255ba39e4fa068f",
+        "base64Length": 195960,
+        "git": "453c9f3df33fbb22275898ccc58c2159a7747fce"
+      }
+    ],
+    "restore": "Concatenate binary parts by index, verify whole gzip SHA/size, gunzip exact tar, extract each member under /tmp; duplicate paths restore bytes from exactAliasMember; independent decompression + each original path verified before upload."
+  },
+  "legalCertification": false,
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "productionAdmission": false
+}

@@ -1,0 +1,80 @@
+{
+  "terminal": "DENSE_SCHEDULE_1242_SOURCE_CANDIDATE_AND_ACTUAL_PREREG",
+  "diagnosisGit": "ad56ac46d6a426944a49aa80a8b10c405c84622f",
+  "source": {
+    "base": [
+      1241,
+      "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6"
+    ],
+    "candidate": [
+      1242,
+      "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6"
+    ]
+  },
+  "delta": [
+    {
+      "path": "src/lib/planSvg.ts",
+      "before": {
+        "size": 280716,
+        "sha256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+      },
+      "after": {
+        "size": 285471,
+        "sha256": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54",
+        "git": "00a4ed9ad175827f32c2c1ea1510e55257774d08"
+      }
+    },
+    {
+      "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "before": null,
+      "after": {
+        "size": 15775,
+        "sha256": "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4",
+        "git": "bf8b677655706286e5c690452fc00a083fe1098a"
+      }
+    }
+  ],
+  "patch": {
+    "size": 16258,
+    "sha256": "a4f6f91a14b0e4d6c6408c7b25044d24bf7f5ff1bfa5f54fab077f525c77ed74",
+    "git": "d52e99d296493a2d41e8ab81598d666b87a4983c"
+  },
+  "sourceTargetReported": "root target7/159 plus supplemental3/18 and app TSC PASS",
+  "firstActualHold": {
+    "receipt": [
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual/receipt.json",
+        "bytes": 322,
+        "sha256": "45bfa0fb91ff84bf510f297d84cc9ee008d34d7eb7c9c8adaf4084f9a2d2de03",
+        "git": "dd2bdced2d78177c8edec6ac6009b73d59fbceae"
+      },
+      {
+        "path": "/tmp/cafe-east-court-dense-schedule-native-1242-actual.log",
+        "bytes": 1027,
+        "sha256": "7981b978d2202737ae9a3bf73040b1bc685a6c281b2180d5f54e564cb71c8420",
+        "git": "9b9968eb0ea5be11de60f1c2ef7270aedbc3ddb6"
+      }
+    ],
+    "worker": "5ce69cc88506eb2aada8b655824e96791dc5474d",
+    "reason": "frozen official scene canonical uses view/time neutral projection; direct parsed native raw equality conflated different representations. No SVG produced.",
+    "correction": "official walkthroughSourceCanonicalV1 whole raw equality to frozen canonical+authored entire source semantic equality, no other gate change."
+  },
+  "diagnostic": {
+    "size": 3386,
+    "sha256": "3a721c91b95b58e5fdd6551838f543c3e4a9a61a2068f6d92272e3c29c2f3b17",
+    "git": "680605cd92aaf5e3f926c7089485ebdb7f0c60c9"
+  },
+  "actualV2": {
+    "size": 7505,
+    "sha256": "a6bd2f4084c30ffe77af363bfbd10ce4e30ad0c0aaf5c76c15905a12f59b387d",
+    "git": "157317ef67b41141d0dbd5f9e138aeaa73e4831a"
+  },
+  "rasterV2": {
+    "size": 6396,
+    "sha256": "f23b44acb6b20c5887026d11b371871409d1c5a1548c2875b8e1671135c1d5d6",
+    "git": "70ba4875288d7cd1059f585394dfb9a9f53475ba"
+  },
+  "physicalAdmission": false,
+  "legalCertification": false,
+  "productionAdmission": false
+}
