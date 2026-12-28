@@ -1,0 +1,49 @@
+{
+  "scope": "checkout pure preview static rebase; old S1 candidate unchanged",
+  "priorManifest": "3408dccfdaab5cabae7a06d058de20aca7778d2b",
+  "base": {
+    "sourceCount": 1235,
+    "coordinatorSourceInventorySHA256": "964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80",
+    "sourceInventoryIndependentMethod": "sha256 of sorted root-relative source rows `${fileSHA256}  ${path}\\n` (includes all regular src files)",
+    "sourceInventoryIndependentSHA256": "48a99142d775e4195a268516a3b6643b994bc13f666b23d6fc954a05623c9f11",
+    "indexSHA256": "a70f30f82f96540e49163b285d2a4e419f897d199de44fc037c9a444ba89910a",
+    "ledgerSHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSHA256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0"
+  },
+  "sourceDependenciesExactSameAsPrior": [
+    "src/lib/nkb120PlacementTrial.ts",
+    "src/lib/checkoutReservationComparison.ts",
+    "src/lib/checkoutSmalltopDrawingReference.ts",
+    "src/lib/planningReservationReference.ts",
+    "src/lib/fixturePlacement.ts",
+    "src/lib/verifiedImportRegistry.ts",
+    "src/lib/builtinAssets.ts",
+    "src/lib/businessSampleDocument.ts",
+    "src/data/fixtureAssets.ts"
+  ],
+  "allFourOriginalSampleHashesExactSameAsPrior": true,
+  "newPaths": [
+    {
+      "path": "src/lib/checkoutPlacementTrial.ts",
+      "preimage": null,
+      "gitBlob": "7d2f5d2927ac90df4638837d5d62d798ad7d3866",
+      "sha256": "d8f8ad06fd72e370ba03cf1270626bdb93eff82d5e97bba21973ecc3e25150e0",
+      "bytes": 14652
+    },
+    {
+      "path": "src/lib/checkoutPlacementTrial.test.ts",
+      "preimage": null,
+      "gitBlob": "b6ec90c94a3489acc19cce0a91a52d83114bca92",
+      "sha256": "ad1ee63d0c3edd2401894584c4560568695231078d821e443689a5e6c90cd7f1",
+      "bytes": 7065
+    }
+  ],
+  "candidate": {
+    "expectedSourceCount": 1237,
+    "virtualInventoryIndependentSHA256": "880de564661e0eb4070c84a0534473f35068fca92f772b2d42314345a8f8d4b0",
+    "allOldFilesPreserved": true,
+    "stageProposed": "checkout-placement-pure-ui-adopted1237",
+    "status": "STATIC VIRTUAL ONLY; child read-only, root restore exactly2 new path blobs into safe detached stage after renderer terminal, no code rewrite and no tests/build/browser done"
+  },
+  "targetCommand": "npx vitest run src/lib/checkoutPlacementTrial.test.ts src/lib/nkb120PlacementTrial.test.ts src/lib/checkoutReservationComparison.test.ts src/lib/checkoutSmalltopCore.test.ts --maxWorkers=1 && npx tsc --noEmit"
+}
