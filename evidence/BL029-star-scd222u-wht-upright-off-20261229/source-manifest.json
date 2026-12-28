@@ -1,0 +1,101 @@
+{
+  "schema": "BL029-scd222u-wht-upright-off-source-candidate-v1",
+  "terminal": "SOURCE_ONLY_NO_BLENDER_ACTUAL_YET",
+  "reason": "Audit requirement rows LOCAL MART payment peripheral and SHIORI POS/wrapping peripherals (Git e7f17680f6b849b6b74e9bb5b9819f15126f0393). Exact current standalone customer display is absent from catalog/registered assets/local archived candidate roster; not an entire payment workflow. Potential benefit to checkout at cafe/bakery/apparel only if explicit external display need; no demand or auto-add when existing POS includes customer display.",
+  "source": {
+    "officialProduct": "https://star-m.jp/products/s_print/scd222u/index.html",
+    "officialCurrentSales": "https://faq.smjp.star-m.jp/faqs/000819?query=2026",
+    "officialDrawingImage": "https://star-m.jp/wp-content/uploads/sp07_02_ill_01.png",
+    "officialWhitePhoto": "https://star-m.jp/wp-content/uploads/scd222u_01.jpg",
+    "officialBlackPhotoSeparateVariant": "https://star-m.jp/wp-content/uploads/scd222u_02.jpg",
+    "officialCatalogue": "https://star-m.jp/service/catalog/cata_spvc-v09.pdf#page=18",
+    "currentRegionalSource": "https://www.smjp.star-m.jp/scd222u",
+    "sourceInspected": "official dimension drawing visually inspected including solid upright and dashed max tilt, white exact photo and black variant photo viewed. No source image copied into model or redistributed.",
+    "price": null
+  },
+  "product": {
+    "maker": "Star Micronics",
+    "sku": "SCD222U WHT",
+    "bodyColor": "snow white",
+    "placementType": "flat tabletop source reference, no placement admission",
+    "display": "graphic LCD FSTN blue backlight, maximum 20 chars×2 lines, USB HID; modeled OFF blank (reflectance estimate, actual powered-off photo not available)",
+    "nominalUprightBodyMm": [
+      141,
+      60,
+      79
+    ],
+    "tolerancesMm": [
+      0.5,
+      0.5,
+      1
+    ],
+    "panelMm": [
+      141,
+      13,
+      65
+    ],
+    "panelToleranceMm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "baseMaxWidthMm": 114.7,
+    "baseMaxWidthToleranceMm": 0.5,
+    "tiltMaxSourceDeg": 40,
+    "modeledTiltDeg": 0,
+    "cableReferenceLengthMm": 1350,
+    "cableAndActualRouteModeled": false,
+    "derivedPanelBottomLocalMm": 14,
+    "unknown": "true panel corner R, screen window width/height/offset, bevel/thickness transitions, base/trapezoid lower profile, hinge geometry and actual tilt sweep, rear panel detail, cable bend/support/access, load, actual displayed content, optical glare, actual material/finish; model estimates visibly marked."
+  },
+  "comparison": {
+    "nominalD200ReferenceResidualMm": 140,
+    "nominalD175ReferenceResidualMm": 115,
+    "sourceBodyFootprintOnlyMm": [
+      141,
+      60
+    ],
+    "actualHostPlacement": null,
+    "actualSupportLoad": null,
+    "actualBudgetYen": 0,
+    "rolePolicy": "Not payment terminal, cash drawer, barcode scanner, receipt printer, service counter, wrapping device or payment processor. Existing integrated customer display prohibits automatic additional external screen. No guarantee of Star printer compatibility or actual use in any sample."
+  },
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "712325a84449bd836b66cdb5fbf02095bfa24dc6",
+      "size": 4859,
+      "sha256": "37b534fcd77908e37ca3b6dbb2e6c05cdbb14e59b898b31336f786f4370f2d90"
+    },
+    {
+      "path": "verify-raw.py",
+      "git": "97be3132da56f8ee668894b051360a8631484cc9",
+      "size": 5428,
+      "sha256": "f2b04ab516f5dbd22bc9183744948e109b0cfcfe507222acbb3b53d533abc476"
+    },
+    {
+      "path": "studio.py",
+      "git": "6c69e7d0de088f26d0008a436d51c954a6d236e4",
+      "size": 2937,
+      "sha256": "4d7d9fd0e0e7f049142aa1025d8e020732dea3c8bbb86f9627a4604ab0ececdf"
+    }
+  ],
+  "staticSourceMath": {
+    "terminal": "SYNTHETIC_SOURCE_MATH_ONLY",
+    "triangles": [
+      700,
+      412,
+      268
+    ],
+    "exactUprightBoundsMm": [
+      141,
+      60,
+      79
+    ],
+    "allSixRaysEachLod": true,
+    "expectedDraws": 5,
+    "actualSourceRaw": false
+  },
+  "rawExpected": "independent exact outer bounds, panel13×65, base W114.7 D60, local support/hinge only inferred, three closed welded mesh roles and 5 draws/3 materials; zero emission and no text/logo/cable; six rays verify actual recessed dark LCD, surrounding black bezel and white rear case; ≤1MiB and LOD caps.",
+  "studio": "CPU1 48spp 640×640, actual near raw front-oblique + rear-oblique, exact raw receipt input; no denoise/source match claim. Existing manufacturer photo powered-on front, no fake amount text, logo, backlight."
+}

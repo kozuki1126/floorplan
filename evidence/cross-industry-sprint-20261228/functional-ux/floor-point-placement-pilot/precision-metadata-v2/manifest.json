@@ -1,0 +1,159 @@
+{
+  "schema": "placement-precision-metadata-v2-source-only",
+  "terminal": "SOURCE_ONLY_OPTIONAL_IMPLEMENTATION_NOT_EXECUTED",
+  "baselineActualYoruGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+  "roadmapGit": "94e8da26c6ccb1370ce94105fddffb494e0ef57a",
+  "generator": {
+    "gitSHA": "20027781d9328fd34cce4ccccee435194b315a9b",
+    "bytes": 12767,
+    "sha256": "868170b595f107115e4545a1fc0e2808a3fcc499dc787f63185c8994ffb0f9a3"
+  },
+  "virtual": {
+    "adopted1264": {
+      "terminal": "SOURCE_ONLY_PRECISION_METADATA_V2_EXACT_VIRTUAL",
+      "base": [
+        1264,
+        "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f"
+      ],
+      "candidate": [
+        1266,
+        "3e32f44a9a293280751acb9b2706e2743fb64a7e7d6147646696bb5f1f834be3"
+      ],
+      "paths": [
+        {
+          "path": "src/lib/exporters.ts",
+          "pre": [
+            136420,
+            "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+          ],
+          "post": [
+            136733,
+            "d308d5da7ec812233e2a51791ee9804bc4f1fc0d4dbe8ed1e9adad787d98e8c0"
+          ],
+          "gitSHA": "548594ec5829de7df01ac7636414185e01601299"
+        },
+        {
+          "path": "src/lib/fixtureProjectionMetadataV2.test.ts",
+          "pre": null,
+          "post": [
+            4910,
+            "546fa512f77df8825ab1ee537e7ad8a0adc4e3915227538e9630638c9bea4297"
+          ],
+          "gitSHA": "3ada7cb4a6a95c74a47006233b8fd0fc76f00504"
+        },
+        {
+          "path": "src/lib/fixtureProjectionMetadataV2.ts",
+          "pre": null,
+          "post": [
+            2535,
+            "30462870e57859c4d605ef74ac20426a2ced629c18cb8322e9cb5ee2555b7a2a"
+          ],
+          "gitSHA": "541edaa7b75b69a7ff8f0b8fe3ad8962c2c69c52"
+        },
+        {
+          "path": "src/lib/planSvg.ts",
+          "pre": [
+            285471,
+            "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+          ],
+          "post": [
+            285983,
+            "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04"
+          ],
+          "gitSHA": "81fe0df2f0667d0be922e0c7feb375858a18dcce"
+        }
+      ],
+      "actualTests": false
+    },
+    "dormant1277": {
+      "terminal": "SOURCE_ONLY_PRECISION_METADATA_V2_EXACT_VIRTUAL",
+      "base": [
+        1277,
+        "676d26217b3426fb99c1e8e075c8f45ef69f3a5609d8a8d7d63ecd6de99744dc"
+      ],
+      "candidate": [
+        1279,
+        "8323a861ff779c71213a355d37377e5eb68854d93838fa83d235d0915c46d3ec"
+      ],
+      "paths": [
+        {
+          "path": "src/lib/exporters.ts",
+          "pre": [
+            136420,
+            "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+          ],
+          "post": [
+            136733,
+            "d308d5da7ec812233e2a51791ee9804bc4f1fc0d4dbe8ed1e9adad787d98e8c0"
+          ],
+          "gitSHA": "548594ec5829de7df01ac7636414185e01601299"
+        },
+        {
+          "path": "src/lib/fixtureProjectionMetadataV2.test.ts",
+          "pre": null,
+          "post": [
+            4910,
+            "546fa512f77df8825ab1ee537e7ad8a0adc4e3915227538e9630638c9bea4297"
+          ],
+          "gitSHA": "3ada7cb4a6a95c74a47006233b8fd0fc76f00504"
+        },
+        {
+          "path": "src/lib/fixtureProjectionMetadataV2.ts",
+          "pre": null,
+          "post": [
+            2535,
+            "30462870e57859c4d605ef74ac20426a2ced629c18cb8322e9cb5ee2555b7a2a"
+          ],
+          "gitSHA": "541edaa7b75b69a7ff8f0b8fe3ad8962c2c69c52"
+        },
+        {
+          "path": "src/lib/planSvg.ts",
+          "pre": [
+            285471,
+            "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+          ],
+          "post": [
+            285983,
+            "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04"
+          ],
+          "gitSHA": "81fe0df2f0667d0be922e0c7feb375858a18dcce"
+        }
+      ],
+      "actualTests": false
+    }
+  },
+  "sourceScope": [
+    "Optional fixtureProjectionMetadata literal source-aabb-decimal-v2; unknown fail, absent legacy.",
+    "New helper values source analytic AABB numeric representation max3 decimals mm, axes and scope explicit; DXF line-coordinate decimal count3/4/6 separately.",
+    "SVG data-source-aabb fields appended after old attrs; DXF XDATA source fields appended after all old metadata; existing cap boundary exact, any new required field overflow throws, ordinary old omissions unchanged.",
+    "Existing ordinary native/CSV/geometry/old SVG-DXF metadata/global DXF precision untouched; bundle MAY change therefore actual ordinary output byte proof mandatory. No UI/schema activation."
+  ],
+  "target": {
+    "paths": [
+      "src/lib/fixtureProjectionMetadataV2.test.ts",
+      "src/lib/dxfFixtureCoordinatePrecision.test.ts",
+      "src/lib/fixtureCsvPrecisionReference.test.ts",
+      "src/lib/exporters.test.ts",
+      "src/lib/round14ExportContract.test.ts"
+    ],
+    "authoredNewTests": 5,
+    "tsc": true
+  },
+  "actual": [
+    {
+      "kind": "worker",
+      "bytes": 4522,
+      "sha256": "de27e49192af3ed4c08c43f362f1f40d2aec45ec921cc13282eff97cd3747fa2",
+      "gitSHA": "a13ce1990131ebc72bcb851a4bb2f38f9e8e52cf",
+      "remoteExact": true
+    },
+    {
+      "kind": "audit",
+      "bytes": 8331,
+      "sha256": "72e2aecf220e92de5a491414b504e3bb43d135dc4c7165702f48f538f3b503cc",
+      "gitSHA": "cb51498d370548a333d1cb26fd942a03d65c9ba4",
+      "remoteExact": true
+    }
+  ],
+  "actualPlan": "Exact archived YORU B native+6 original raw source SHA, A0/A1 same6, B other4 exact, B optional SVG225 attrs/DXF250 fields only. Strip new additions exact whole legacy bytes, all25 analytic new numeric representation <=0.000500001mm and legacy keys exact. Browser/actual CAD import-re-save/JIS not claimed."
+}
