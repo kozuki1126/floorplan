@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "scope": "registered-static-endpoint-source-reference-only",
+  "sourceNoteGit": "8ddc9285a9b2cd41320da9e7481067dcc5df2f06",
+  "sourceNoteSha256": "32ff407b1d9e74ca95b525fd4fa31e0fbfdd65d04e9b281564b0f20193a68add",
+  "actualPosition": null,
+  "actualInstalledEnvelope": null,
+  "actualSweep": null,
+  "actualForwardProjectionMm": null,
+  "exactPivot": null,
+  "actualServiceClearance": null,
+  "physicalAdmission": false,
+  "operationAdmission": false,
+  "rendererAdmission": false,
+  "budgetContribution": false,
+  "referenceId": "hoshizaki-hr120bt-handle683-d39032",
+  "manufacturer": "ホシザキ",
+  "model": "HR-120BT",
+  "registration": "integrated-development-reference",
+  "asset": {
+    "presetId": "hoshizaki-hr120bt-handle683",
+    "revision": "0.1.0",
+    "nearSha256": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+    "nearBytes": 118700,
+    "modeledState": "closed-static"
+  },
+  "catalog": {
+    "path": "assets/catalog/hr120bt-source-research-20261225.json",
+    "git": "b79597ed8be9e36d1a5758c9931376d238badb84",
+    "sha256": "13acf068f5ee2c055cfc5364d67b0569dd22ef6da079572d63ccdef5d60a1317"
+  },
+  "source": {
+    "url": "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf",
+    "publisher": "Hoshizaki manufacturer drawing (retailer-hosted)",
+    "drawing": "D39032",
+    "date": "2024-09-30",
+    "page": 1,
+    "manufacturerUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-120t/",
+    "observed": "2026-12-28 JST"
+  },
+  "closedMm": [
+    1200,
+    683,
+    1910
+  ],
+  "closedBasis": [
+    "dimensioned-nominal-width",
+    "derived-body-plus-closed-grip",
+    "fixed-lower-height-reference"
+  ],
+  "openMm": [
+    1316,
+    1191,
+    null
+  ],
+  "openBasis": [
+    "derived-body-plus-two-lateral-reference-projections",
+    "dimensioned-open-plan-depth-reference",
+    "unknown-open-height"
+  ],
+  "sourceComponentsMm": {
+    "nominalWidth": 1200,
+    "nominalDepth": 650,
+    "closedFrontGrip": 33,
+    "shownOpenDepth": 1191,
+    "leftReferenceProjection": 58,
+    "rightReferenceProjection": 58,
+    "sourceHeightRange": [
+      1910,
+      1940
+    ]
+  },
+  "qualitativeDirection": "shown-opposed-side-door-plan-no-sweep",
+  "staticDifferenceMm": [
+    116,
+    508,
+    null
+  ],
+  "sourceHeightUnresolved": true,
+  "installation": "unverified",
+  "cooling": "unverified"
+}
