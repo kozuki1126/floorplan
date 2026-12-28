@@ -119,10 +119,12 @@ export function MetricsPanel({ project, zones, fixtures, analysis, scope, onScop
 
       <section className="panel-block grow">
         <h2>工種別概算コスト</h2>
-        <div className="meta-row">
-          <span>登録範囲合計</span><strong>{formatYen(Math.round(analysis.totalCostYen))}</strong>
-          <span>{scope.kind === 'active-level' ? '全館避難は全館で評価' : analysis.routeStatus === 'unevaluated' ? '動線 未評価' : `動線到達 ${Math.round(analysis.routeCoverage * 100)}%${analysis.routeStatus === 'partial' ? '（要確認）' : ''}`}</span>
-          {scope.kind === 'building' && analysis.verticalRouteStatus !== 'not-applicable' && <span>階間避難 {analysis.verticalRouteStatus === 'complete' ? '接続済み' : analysis.verticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'} / バリアフリー {analysis.accessibleVerticalRouteStatus === 'complete' ? '接続済み' : analysis.accessibleVerticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'}</span>}
+        <div className="meta-row" data-role="metrics-cost-summary" style={{flexWrap:'wrap',alignItems:'baseline',gap:'4px 8px',minWidth:0}}>
+          <span data-role="metrics-cost-total" style={{display:'inline-flex',flexWrap:'wrap',alignItems:'baseline',gap:'2px 6px',minWidth:0,maxWidth:'100%'}}>
+            <span style={{whiteSpace:'nowrap'}}>登録範囲合計</span><strong style={{flex:'0 0 auto',maxWidth:'100%',overflowWrap:'anywhere',fontVariantNumeric:'tabular-nums'}}>{formatYen(Math.round(analysis.totalCostYen))}</strong>
+          </span>
+          <span data-role="metrics-cost-route-status" style={{minWidth:0,maxWidth:'100%',overflowWrap:'anywhere'}}>{scope.kind === 'active-level' ? '全館避難は全館で評価' : analysis.routeStatus === 'unevaluated' ? '動線 未評価' : `動線到達 ${Math.round(analysis.routeCoverage * 100)}%${analysis.routeStatus === 'partial' ? '（要確認）' : ''}`}</span>
+          {scope.kind === 'building' && analysis.verticalRouteStatus !== 'not-applicable' && <span data-role="metrics-cost-vertical-status" style={{minWidth:0,maxWidth:'100%',overflowWrap:'anywhere'}}>階間避難 {analysis.verticalRouteStatus === 'complete' ? '接続済み' : analysis.verticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'} / バリアフリー {analysis.accessibleVerticalRouteStatus === 'complete' ? '接続済み' : analysis.accessibleVerticalRouteStatus === 'unevaluated' ? '未評価' : '未接続あり'}</span>}
         </div>
         {fixtureCostLines.length === 0 ? (
           <p className="hint">新設什器の概算対象がありません。「什器自動配置」または右上の什器パレットから追加してください。</p>

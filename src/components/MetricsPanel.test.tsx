@@ -125,3 +125,27 @@ describe('individual fixture cost row exact yen display',()=>{
   expect(markup.slice(end)).not.toContain('fixture-estimate-cost-table');
  });
 });
+
+describe('cost summary compact label / amount grouping',()=>{
+ it('keeps exact total and scope warning together semantically without fragmenting the amount into a third column',()=>{
+  const project=createDefaultProject('retail'),fixtures=[{...createFixture('shelf',1,1),unitCostYen:950000,phase:'new' as const}];
+  const analysis=analyzeDesign({project,zones:[],fixtures,scopeKind:'active-level'}),before=JSON.stringify({project,fixtures,analysis});
+  const onScopeChange=vi.fn(),ui=renderToStaticMarkup(<MetricsPanel project={project} zones={[]} fixtures={fixtures} analysis={analysis} scope={{kind:'active-level',levelId:'level_ground',label:'現在階: 1階',levelCount:1}} onScopeChange={onScopeChange}/>);
+  const start=ui.indexOf('data-role="metrics-cost-summary"'),end=ui.indexOf('</div>',start),summary=ui.slice(start,end);
+  expect(start).toBeGreaterThan(0);expect(end).toBeGreaterThan(start);
+  expect(summary).toContain('flex-wrap:wrap');expect(summary).toContain('data-role="metrics-cost-total"');
+  expect(summary).toMatch(/data-role="metrics-cost-total"[\s\S]*?登録範囲合計<\/span><strong[^>]*>95万円<\/strong><\/span><span data-role="metrics-cost-route-status"/);
+  expect(summary).toContain('全館避難は全館で評価');expect(summary).not.toContain('aria-hidden');
+  expect(onScopeChange).not.toHaveBeenCalled();expect(JSON.stringify({project,fixtures,analysis})).toBe(before);
+ });
+ it.each(['unevaluated','partial','complete'] as const)('retains building route value and warning: %s',routeStatus=>{
+  const project=createDefaultProject('retail'),fixtures:ReturnType<typeof createFixture>[]=[],zones:Zone[]=[],base=analyzeDesign({project,zones,fixtures});
+  const analysis={...base,routeStatus,routeCoverage:.375,verticalRouteStatus:'partial' as const,accessibleVerticalRouteStatus:'unevaluated' as const};
+  const ui=renderToStaticMarkup(<MetricsPanel project={project} zones={zones} fixtures={fixtures} analysis={analysis} scope={{kind:'building',label:'全館',levelCount:2}} onScopeChange={vi.fn()}/>);
+  const start=ui.indexOf('data-role="metrics-cost-summary"'),end=ui.indexOf('</div>',start),summary=ui.slice(start,end);
+  expect(summary).toContain(routeStatus==='unevaluated'?'動線 未評価':routeStatus==='partial'?'動線到達 38%（要確認）':'動線到達 38%');
+  if(routeStatus!=='partial')expect(summary).not.toContain('（要確認）');
+  expect(summary).toContain('階間避難 未接続あり / バリアフリー 未評価');
+  expect(summary).toContain('data-role="metrics-cost-vertical-status"');
+ });
+});
