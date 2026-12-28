@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "terminal": "FOS6_SYNTHETIC_MERCH_CG_ONLY_SOURCE_PLAN_READY",
+  "original": {
+    "nativeSha": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+    "BrawSha": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "originalNativeCanonicalSha": "4806f9d58bf1dccc73e6372500a7c1c00d0727f84e24dca30c7de62682fddd0d",
+    "BrawIndependentAuditSha": "e21e030a24b311a6367890044acad1807279e64ed7485c1400257d97fd2d8f6c",
+    "localFosNearSha": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+    "localFosRawReceiptSha": "f59ceab99ba9436e606ead172f0205b4fa7ac3e60a9ccd842be34c176e046c53",
+    "BcameraSha": "ae852c4ee86f0865ba559f7a93ea7dd7b6893b0d6334f0856ff2803ec64bdf9e",
+    "BplanSha": "2f8734e1b9c26804d2156404e9e8e4929d1a0083bf181da486343aa3cfeb7965",
+    "BstillReceiptSha": "db8f050b711ab3339c8277e9de8d0ab052fa74e489c15355910159eba507ddbb",
+    "BstillPngSha": "28bb509d3103163d6f188081b5dfa217b54bbf5bfb0782b78a77d53da3205038"
+  },
+  "files": [
+    {
+      "path": "static-props-reference.py",
+      "git": "2f9031ba743b67a3bf5cfb9caed8d6a2ef5a7758",
+      "sha256": "5878073a8349788f29467e2bb4994d38673785719b9695e937b0883b22326920",
+      "bytes": 13341
+    },
+    {
+      "path": "static-props-receipt.json",
+      "git": "5869f2ea781281ed78d2ff60aa51b05c77559334",
+      "sha256": "a5ada1ec5891005067a2aae2fd568b32a73b7a5d56cddd1911db88e67188a1cb",
+      "bytes": 300622
+    }
+  ],
+  "actualStaticMath": {
+    "terminal": "LOCALMART_FOS6_SYNTHETIC_CG_PROPS_STATIC_SOURCE_REFERENCE_ONLY",
+    "sourceZone": "zone-fiction-localmart-3 日用品・常温棚",
+    "nativeFixtureOwners": 6,
+    "originalRoleMeshExactAllSix": true,
+    "originalWrapperScale": 0.9999999602635717,
+    "localProof": 68,
+    "actualRawLocalSupportRays": 340,
+    "transformedSupportWitnesses": 2040,
+    "actualWorldBVHRaysNotExecuted": true,
+    "allConservativePropAabbInsideOriginalFixtureEnvelope": true,
+    "sourceRoleIntersectionsZero": true,
+    "propPairIntersectionsZero": true,
+    "minPropHorizontalGapMm": 15,
+    "minSourcePriceRailClearMm": 55,
+    "minSourceRearPanelClearMm": 28.5,
+    "illustrativeInstanceCount": 408,
+    "archetypeCounts": {
+      "case": 144,
+      "carton": 84,
+      "pouch": 84,
+      "bottle": 60,
+      "lowbox": 36
+    },
+    "instanceTriangleUpperBound": 8832,
+    "maxSharedMaterials": 4,
+    "textureCount": 0,
+    "centerInFrustumInner": 190,
+    "centerInFrustumOuter": 168,
+    "innerFaceTotal": 204,
+    "outerFaceTotal": 204,
+    "fixedInnerProbeNdcInFrame": 18
+  },
+  "artDirection": "Original anonymous synthetic cartons/pouches/opaque bottle forms, everyday/ambient shelf context. No brands/labels/SKU/stock/price. 12 face groups, 3 levels, 34 instances per face; all within source envelope. Four muted shared material colors, zero texture. Current planned all408 receipt unchanged; separate initial actual branch uses exactly inner204 only, outer204 explicitly omitted. Counts are illustration objects not inventory.",
+  "limitations": "Source math only, actual world/Blender not run. Source profile nominal/estimated not physical. Native/raw/exports/inventory untouched. Separate later actual prereg for inner204.",
+  "noHeavyExecution": true
+}
