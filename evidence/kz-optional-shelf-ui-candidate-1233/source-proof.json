@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-only selected Inspector black W120 optional shelf reference UI candidate; user local evidence mandatory, no native/support/renderer/cost mutation",
+  "base": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c"
+  },
+  "candidate": {
+    "files": 1233,
+    "sha256": "e3c37cad922905c6b702534ae9aa75913926fe485d7d41009c7b974b08cba356"
+  },
+  "modified": [
+    {
+      "path": "src/App.tsx",
+      "before": "41b26b72f694d54ae2ebdc170c524f8a250c40dec11e660acb61375f1e164cef",
+      "bytes": 257543,
+      "sha": "aa7449acbed48c5c6d9a2bacf2d02790fab019fb6a0ce52704f59a9be46554f2",
+      "git": "3cf318818a182af430adc84b1b12f7beb25423a2",
+      "newline": "CRLF",
+      "edits": 2
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "before": "acd17b8f1cee9025cf1defa476e615a925828d9d34f8a959748908c8916492a0",
+      "bytes": 212449,
+      "sha": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd",
+      "git": "b1710590a3016490ed7f12654f0ea18492cffab9",
+      "newline": "LF",
+      "edits": 3
+    }
+  ],
+  "added": [
+    {
+      "path": "src/lib/kzOptionalShelfSnapshotAdapterV1.ts",
+      "git": "f9dce13c3a66c63489fe54702bf922974a771765",
+      "bytes": 8916,
+      "sha": "c1cff78140477ee57c1d6ec67879a2dbb87240121dba99f63c672334195a8768"
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.tsx",
+      "git": "25d6833f08b1974d9a269bc265ef37188e3db11d",
+      "bytes": 12786,
+      "sha": "8a9134344aa5f689a8f43ad5bb6c228f27ad89c1e8454709f3331c3986103bbf"
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.test.tsx",
+      "git": "ea829c35dfdf87141857cbbbd0a6ea268af443bf",
+      "bytes": 10861,
+      "sha": "4ca5e996c409f4dbbf8254019b9f087d107c0f7fe45d9092b579ad5b12d16b5b"
+    }
+  ],
+  "sourceProvenance": {
+    "native": "current in-memory export-format snapshot, not original import bytes; actual official parser canonical cross-check",
+    "host": "exact registered builtin actual data URL bytes",
+    "shelf": "explicit user local File/Blob exactly 7792B and source SHA; no fetch, no production test fixture import, no auto registry. Missing file yields no arithmetic."
+  },
+  "workflow": {
+    "scope": "selected one exact KZ W120 black host in plan Inspector, same-level parallel target host explicitly chosen",
+    "counts": "A/B front/rear counts mandatory blank initially, explicit 0 permitted, all zero rejected",
+    "station": "explicit coordinate + target width blank initially; axis from cardinal source orientation",
+    "action": "one 44px explicit verification; no automatic load/read; no native mutation; close/selection/source/owner/level/mode/file invalidates result",
+    "outputs": "compact count/conditional aisle minimum/station width/residual; source conditions/price separate disclosure; mount HOLD always, no fulfillment",
+    "responsive": "min-width:0 grid, labels/44px inputs/buttons, native summary keyboard, scoped Escape only when open; actual responsive unverified"
+  },
+  "testPlan": {
+    "syntax": "in-memory transformWithOxc source adapter/session/test all passed; actual TSC/test not run",
+    "target": [
+      "src/components/KzOptionalShelfReferenceSession.test.tsx",
+      "src/lib/kzOptionalShelfPlanningV1.test.ts",
+      "src/components/CheckoutSupportReferenceSession.test.tsx",
+      "src/lib/checkoutSupportSnapshotAdapterV1.test.ts",
+      "src/components/Inspector.test.tsx",
+      "src/App.test.ts"
+    ],
+    "testFlags": "--exclude 'evidence/**' --maxWorkers=1; verify source paths, no archived test discovery",
+    "actualBrowser": "actual public UI 1440/390/320, exact native localmart, selected known first/second host, local file missing/wrong/correct, no stale metrics across context, actual JSON/ordinary exports exact with before/after, no design/history writes. Browser unavailable means HOLD; no native render or physical claim."
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
