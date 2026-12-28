@@ -1,0 +1,587 @@
+{
+  "terminal": "MUGI_COMPACT_ZONE_REFERENCE_V2_SOURCE_STATIC_GEOMETRY_PASS_ONLY",
+  "adoptedBaseCommit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+  "sourceBase": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "candidate": [
+    1315,
+    "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+  ],
+  "candidateSource": {
+    "path": "src/lib/mugiCompactZoneReferenceV2.ts",
+    "bytes": 11476,
+    "sha256": "ad3abcef342ca7f1ec066e7fb8aed4fa90aac3f975ca36eb343ad69f9dfcd365",
+    "git": "d1eadacf10b5d236af1c6a4be8285a74e41604c8"
+  },
+  "sourceHatchActualManifest": "da505c990a685ba701b7f2ea700f2f1d8925d0c8",
+  "sourceInputs": {
+    "mugi": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/mugi/B.svg",
+    "mugiSHA": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+    "fos6": "/tmp/ceiling-hatch-reference-1315-source-actual/cases/fos6/B.svg",
+    "fos6SHA": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+    "fos6NoOpControl": true
+  },
+  "firstHold": {
+    "sourceGit": "62dcc11b76f6c143976f51fdda80c265f9dbe3dd",
+    "auditGit": "c2750b16af30cf02aebe9604b8513efbca1405b6",
+    "terminal": "STATIC_REAL_GEOMETRY_HOLD_DO_NOT_USE",
+    "reason": "Previously omitted facade BAY axis extends to y612.783333, old candidate card clearance 0.783333/0 and route 7.45 <8. No gate weakening; all source physical groups included. Original raw source unresolved preserved.",
+    "toolObservedFirstCandidate": [
+      {
+        "card": [
+          512,
+          592,
+          584,
+          612
+        ],
+        "clearance": 0.7833333333334167,
+        "routeClearance": 7.4500000000000455
+      },
+      {
+        "card": [
+          512,
+          593,
+          584,
+          613
+        ],
+        "clearance": 0,
+        "routeClearance": 7.4500000000000455
+      }
+    ],
+    "firstToolWitnessTranscribed": true
+  },
+  "secondNoCandidate": {
+    "width68": 0,
+    "reason": "73.333 source zone width minus two 2.8 margins =67.733; 68 does not fit. Font14 unchanged; compact width67 gives 11.28 spare advance based on exact full-width Japanese glyph estimate 55.72. Thresholds unchanged."
+  },
+  "rootCause": {
+    "planSvgLines": [
+      1681,
+      1721,
+      1736,
+      2329,
+      2571,
+      2629
+    ],
+    "sourceZone6Unresolved": true,
+    "oldZone6RouteClear": false,
+    "oldCard": [
+      368.74,
+      671.3333333333334,
+      515.26,
+      701.3333333333334
+    ],
+    "overlapWithFacadeRows": [
+      2051.2799999999997,
+      2783.8799999999997
+    ],
+    "oldFacadeBaselines": [
+      676.3333333333334,
+      698.3333333333334
+    ],
+    "openingLeaderLengthsSvg": {
+      "D01": 127.672,
+      "W01": 127.824,
+      "D02": 149.667,
+      "W03": 196.667
+    },
+    "openingLeaderCause": "full ceiling bbox as candidate blocker, original dimensional/physical constraints, outer fallback nearest tag search, direct endpoint leader not route collision tested. Do not remove actual opening marks. Separate six-opening detailing (includes passage P01, outside current five-case pair contract) later."
+  },
+  "independentStatic": {
+    "auditGit": "9ce497f1782146a628727bbbe62a6266d805007d",
+    "proof": {
+      "terminal": "STATIC_COMPACT_INTERNAL_TWO_CARDS_SOURCE_GEOMETRY_PASS_ONLY",
+      "originalBlockers": 222,
+      "relevantBlockers": [
+        [
+          "fixtures",
+          "fixture-fictional-bakery-mugi-20261227-cold",
+          [
+            300.06666666666666,
+            503.4,
+            341.2666666666667,
+            519.6
+          ]
+        ],
+        [
+          "fixtures",
+          "line",
+          [
+            320.2666666666667,
+            505.70000000000005,
+            321.06666666666666,
+            517.3
+          ]
+        ],
+        [
+          "fixtures",
+          "fixture-fictional-bakery-mugi-xfx-04-01",
+          [
+            315.9,
+            536.2333333333332,
+            358.7666666666667,
+            545.1
+          ]
+        ],
+        [
+          "fixtures",
+          "line",
+          [
+            327.4166666666667,
+            537.4633333333334,
+            347.25,
+            538.9633333333334
+          ]
+        ],
+        [
+          "fixtures",
+          "fixture-fictional-bakery-mugi-xfx-04-02",
+          [
+            422.5666666666666,
+            536.2333333333332,
+            465.4333333333334,
+            545.1
+          ]
+        ],
+        [
+          "fixtures",
+          "line",
+          [
+            434.0833333333333,
+            537.4633333333334,
+            453.9166666666667,
+            538.9633333333334
+          ]
+        ],
+        [
+          "walls",
+          "wall-fictional-bakery-mugi-20261227-front",
+          [
+            381.5083333333334,
+            613.8416666666667,
+            409.825,
+            620.825
+          ]
+        ],
+        [
+          "walls",
+          "wall-centerline",
+          [
+            381.90833333333336,
+            616.9083333333334,
+            409.425,
+            617.7583333333333
+          ]
+        ],
+        [
+          "walls",
+          "wall-fictional-bakery-mugi-20261227-front",
+          [
+            481.5083333333333,
+            613.8416666666667,
+            506.4916666666667,
+            620.825
+          ]
+        ],
+        [
+          "walls",
+          "wall-centerline",
+          [
+            481.9083333333333,
+            616.9083333333334,
+            506.0916666666667,
+            617.7583333333333
+          ]
+        ],
+        [
+          "openings",
+          "opening-jamb",
+          [
+            408.1,
+            613.3666666666667,
+            409.9,
+            621.3000000000001
+          ]
+        ],
+        [
+          "openings",
+          "opening-jamb",
+          [
+            481.43333333333334,
+            613.3666666666667,
+            483.2333333333333,
+            621.3000000000001
+          ]
+        ],
+        [
+          "openings",
+          "sliding-track",
+          [
+            408.442,
+            617.6086666666667,
+            482.8913333333333,
+            618.7246666666667
+          ]
+        ],
+        [
+          "openings",
+          "sliding-track",
+          [
+            408.442,
+            615.942,
+            482.8913333333333,
+            617.058
+          ]
+        ],
+        [
+          "openings",
+          "sliding-panel",
+          [
+            408.1,
+            616.6666666666666,
+            447.9,
+            619.6666666666666
+          ]
+        ],
+        [
+          "openings",
+          "sliding-panel",
+          [
+            443.4333333333334,
+            615,
+            483.2333333333333,
+            618
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            420.1573333333333,
+            617.5906666666667,
+            440.376,
+            618.7426666666668
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            420.1573333333333,
+            615.9906666666667,
+            424.6426666666666,
+            618.7426666666668
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            420.1573333333333,
+            617.5906666666667,
+            424.6426666666666,
+            620.3426666666667
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            450.9573333333333,
+            615.924,
+            471.176,
+            617.076
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            466.69066666666663,
+            615.924,
+            471.176,
+            618.676
+          ]
+        ],
+        [
+          "openings",
+          "sliding-motion",
+          [
+            466.69066666666663,
+            614.324,
+            471.176,
+            617.076
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-envelope-edge",
+          [
+            283.425,
+            616.7583333333333,
+            604.575,
+            617.9083333333334
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-entrance-canopy-footprint",
+          [
+            399.9666666666667,
+            616.6333333333333,
+            491.3666666666666,
+            643.0333333333334
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-primary-edge",
+          [
+            282,
+            615.3333333333334,
+            606,
+            619.3333333333334
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-bay-axis",
+          [
+            481.7833333333333,
+            612.7833333333334,
+            482.8833333333333,
+            627.8833333333333
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-bay-axis",
+          [
+            445.1166666666666,
+            612.7833333333334,
+            446.21666666666664,
+            627.8833333333333
+          ]
+        ],
+        [
+          "facade-design-plan",
+          "facade-bay-axis",
+          [
+            408.45,
+            612.7833333333334,
+            409.55,
+            627.8833333333333
+          ]
+        ],
+        [
+          "zone-leader",
+          "4",
+          [
+            507.7054518311967,
+            526.8240735817662,
+            542,
+            582
+          ]
+        ],
+        [
+          "zone-label",
+          "4",
+          [
+            382.0247311827957,
+            501.22258064516126,
+            518.8247311827957,
+            532.4225806451612
+          ]
+        ],
+        [
+          "opening-leader",
+          "D01",
+          [
+            478.64285714285717,
+            614.8333333333334,
+            484.8333333333333,
+            747.5000000000001
+          ]
+        ]
+      ],
+      "relevantCount": 31,
+      "zones": {
+        "kitchen": [
+          290.6666666666667,
+          197.3333333333333,
+          597.3333333333333,
+          364
+        ],
+        "display": [
+          292.3333333333333,
+          415.66666666666663,
+          515.6666666666667,
+          504
+        ],
+        "sales": [
+          292.3333333333333,
+          509,
+          509,
+          607.3333333333333
+        ],
+        "checkout": [
+          514,
+          539,
+          597.3333333333334,
+          589
+        ],
+        "queue": [
+          480.6666666666667,
+          509,
+          517.3333333333334,
+          540.6666666666666
+        ],
+        "entrance": [
+          409,
+          557.3333333333333,
+          482.33333333333337,
+          617.3333333333334
+        ],
+        "service": [
+          294,
+          374,
+          594,
+          415.66666666666663
+        ]
+      },
+      "counts": [
+        2075,
+        22
+      ],
+      "selected": [
+        24.0540114797249,
+        548,
+        348,
+        576,
+        412,
+        [
+          23.681333483474994,
+          548,
+          348,
+          2.8999999999999773,
+          [
+            348,
+            548,
+            406,
+            570
+          ]
+        ],
+        [
+          0.3726779962499056,
+          576,
+          412,
+          14.783333333333417,
+          [
+            412,
+            576,
+            479,
+            598
+          ]
+        ]
+      ],
+      "oldOverlap": [
+        2051.2799999999997,
+        2783.8799999999997
+      ],
+      "ignoredGraphicalTypes": []
+    },
+    "predicted": {
+      "sourceSHA": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+      "predictedSHA": "c70807d89e3b3dfbcf543d3942457c2611a9f65382d5a0cd546587ae052a6a50",
+      "predictedBytes": 106269,
+      "inverseExact": true,
+      "exactGroups": [
+        [
+          "id",
+          "ceilings"
+        ],
+        [
+          "id",
+          "fixtures"
+        ],
+        [
+          "id",
+          "walls"
+        ],
+        [
+          "id",
+          "openings"
+        ],
+        [
+          "id",
+          "ceiling-annotations"
+        ],
+        [
+          "id",
+          "zone-schedule"
+        ],
+        [
+          "id",
+          "opening-tags"
+        ],
+        [
+          "id",
+          "opening-tag-leaders"
+        ],
+        [
+          "id",
+          "facade-design-plan"
+        ],
+        [
+          "data-role",
+          "scale-bar"
+        ],
+        [
+          "data-role",
+          "overall-dimensions"
+        ]
+      ],
+      "otherCardsExact": true,
+      "oldZone6LeaderRemovedInVariant": true
+    },
+    "cardGapSvg": 8.485281374238571,
+    "sourceZone3DisplayFontPreserved": 14.75,
+    "sourceZone6DisplayFontPreserved": 14,
+    "compactLabels": [
+      "3 売場",
+      "6 出入口"
+    ],
+    "sourceLabelTitles": [
+      "3. 売場 customer · 19.2㎡ / 6.5×2.95m",
+      "6. 出入口 entrance · 4.0㎡ / 2.2×1.8m"
+    ],
+    "fontSizeNotReduced": true,
+    "sourceScheduleRawExact": true,
+    "sourceOpeningTagsAndLeadersAll6Exact": true
+  },
+  "futureActualGates": {
+    "rootOnly": true,
+    "oneActualWorkerPlusAppTsc": true,
+    "exactFOS6SvgNoOpAndRasterWholeExact": true,
+    "exactMugiPredictedRawAndInverse": true,
+    "negativeWrongCaseChangedSHAExistingDerivativeNoOutcome": true,
+    "actualRasterA0_B_A1": "same source 1680×1188; source original B hatch reference A0, new compact B; A1 exact original restore. C-diagnostic optional source old3/old6 annotation removed only, for target-restored facade text crosscheck, never deliverable.",
+    "nonTargetMask": "Union of exact old zone3 card rect [322.5066667,549.5416667,478.8266667,596.2916667], old6 card [368.74,671.3333333,515.26,701.3333333], old6 leader/anchor bounds [445.6667,605.3333,445.6667,671.3333] + exact stroke3/dot3.2px, new cards [348,548,406,570] and [412,576,479,598]. Convert SVG→raster1.2, antialias dilation2px beyond strokes; no broad exclusions; outside raw decoded RGB exact. Main physical and other labels exact whole XML.",
+    "localGates": "Old facade label baselines restored (no old card/leader overlay; compare C only inside old target region), no new card/leader overlap physical source, margin≥2px shape and zone boundaries, mutual gap≥4px; actual text glyph extents within 58×22/67×22 and 14.75/14px same font, center in own source zone, all source schedule rows/metrics unchanged, source warning and scale retained. Human review visible all labels, original long opening leaders retained separately; whole quality HOLD."
+  },
+  "actualTSNotRun": true,
+  "actualRasterNotRun": true,
+  "browser": false,
+  "publicActivation": false,
+  "ordinaryExportUnchanged": true,
+  "sourceGeometryUnchanged": true,
+  "JISCertification": false,
+  "gitPathMap": {
+    "evidence/mugi-compact-zone-reference-v2-20261229/payload/src/lib/mugiCompactZoneReferenceV2.ts": "d1eadacf10b5d236af1c6a4be8285a74e41604c8",
+    "evidence/mugi-compact-zone-reference-v2-20261229/independent-static-audit.py": "9ce497f1782146a628727bbbe62a6266d805007d",
+    "evidence/mugi-compact-zone-reference-v2-20261229/first-horizontal-HOLD-audit.py": "c2750b16af30cf02aebe9604b8513efbca1405b6",
+    "evidence/mugi-compact-zone-reference-v2-20261229/first-horizontal-HOLD-source.ts": "62dcc11b76f6c143976f51fdda80c265f9dbe3dd"
+  }
+}

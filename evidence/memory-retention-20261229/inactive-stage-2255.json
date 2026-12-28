@@ -1,0 +1,43 @@
+{
+  "terminal": "COMPRESSED_INACTIVE_STAGE_ROUNDTRIP_EXACT_ONLY",
+  "items": [
+    {
+      "original": "/tmp/offline-cg-source-package-ceiling-mark-recovery-1301-v2-actual-A-v3",
+      "archive": "/tmp/retained-compressed-inactive-2255/offline-cg-source-package-ceiling-mark-recovery-1301-v2-actual-A-v3.tar.zst",
+      "archiveSHA256": "de277e397ca3fc7dc64c354a6245846ad4198374dc79b9f8373ef3fa6af90fd7",
+      "archiveBytes": 6974140,
+      "originalBytes": 34804644,
+      "entries": 1688,
+      "inventorySHA256": "fa56e0ba2ba1e6e316ead8e6f192884112f65839a5bb4973ed5c76a04b1b556c",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2255/offline-cg-source-package-ceiling-mark-recovery-1301-v2-actual-A-v3.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    },
+    {
+      "original": "/tmp/offline-cg-source-package-ceiling-mark-recovery-1302-actual-B-v3",
+      "archive": "/tmp/retained-compressed-inactive-2255/offline-cg-source-package-ceiling-mark-recovery-1302-actual-B-v3.tar.zst",
+      "archiveSHA256": "d332626eb58233ecb0f6917e0bad8c1ff8970ee5a1c0c6f69f9a2a63b4b62da8",
+      "archiveBytes": 6983718,
+      "originalBytes": 34810877,
+      "entries": 1689,
+      "inventorySHA256": "5527f2665a8419d28c3f77876e5959264b3eabeee136ec9313070c161e746b8b",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2255/offline-cg-source-package-ceiling-mark-recovery-1302-actual-B-v3.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    }
+  ],
+  "onlyHistoricalPrivateStages": true,
+  "noCurrentV3OrNativeWorkerMutation": true
+}
