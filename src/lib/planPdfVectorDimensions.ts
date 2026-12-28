@@ -1,4 +1,5 @@
 import type { SvgNode } from './svgCanvasRenderer';
+import {TENANT_VECTOR_CORRIDOR_LABEL} from './tenantPlanVectorPreviewStreetV1';
 import { PLAN_SVG_FONT_FAMILY, PLAN_SVG_PHYSICAL_SIZE, PLAN_SVG_SIZE, PLAN_STANDARD_SCALE_DENOMINATORS } from './planSvg';
 
 export interface PdfDimensionLine {
@@ -17,7 +18,7 @@ const allowed=(a:Record<string,string>,keys:string[])=>Object.keys(a).every(k=>k
 const finite=(value:string|undefined)=>value!==undefined&&value.trim()!==''&&Number.isFinite(Number(value));
 /** Split only a verified exact known rectangular straight, opaque A3 dimension
  * group. Never draw paths on top of an already-rasterized dimension group. */
-export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=false,enableTitleContract=false):PdfDimensionSplit|null {
+export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=false,enableTitleContract=false,allowTenantCorridorLabel=false):PdfDimensionSplit|null {
   const a=root.attributes;
   if(root.name!=='svg'||a.width!=='420mm'||a.height!=='297mm'||a.viewBox!=='0 0 1400 990'||a.transform!==undefined||a.style!==undefined||a.opacity!==undefined||a['data-scale-mode']!=='jis')return null;
   const groups=root.children.filter(n=>n.name==='g'&&n.attributes['data-role']==='overall-dimensions');
@@ -70,7 +71,7 @@ export function splitOverallDimensionsForPdf(root:SvgNode,enableJapaneseLabels=f
     // or potentially overlapping annotation raster rather than duplicating it.
     const streetNodes=root.children.filter(n=>n.attributes['data-role']==='street-label');
     const street=streetNodes[0];
-    if(streetNodes.length===1&&street?.name==='text'&&street.children.length===1&&street.children[0]!.name==='#text'&&street.children[0]!.text==='▼ 道路・入口側'){
+    if(streetNodes.length===1&&street?.name==='text'&&street.children.length===1&&street.children[0]!.name==='#text'&&(street.children[0]!.text==='▼ 道路・入口側'||allowTenantCorridorLabel&&street.children[0]!.text===TENANT_VECTOR_CORRIDOR_LABEL)){
       const a=street.attributes, x=Number(a.x), y=Number(a.y), offset=Number(a['data-annotation-outward-offset-px']);
       const keys=['data-role','data-annotation-rail','data-annotation-outward-offset-px','x','y','text-anchor','font-size','fill'];
       if(allowed(a,keys)&&a['data-annotation-rail']==='bottom-exterior'&&a['text-anchor']==='middle'&&a['font-size']==='14'&&a.fill==='#66747a'&&[a.x,a.y,a['data-annotation-outward-offset-px']].every(finite)

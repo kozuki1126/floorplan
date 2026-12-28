@@ -1,0 +1,126 @@
+{
+  "baseSourceCount": 1206,
+  "baseInventorySHA": "d8e9a3725a63ae336936b08c3177c423349ed64f58f27d5658facc7e0ee96d10",
+  "candidateSourceCount": 1208,
+  "candidateInventorySHA": "35796a16b1d7df1ab66e4f39ec776d936488ba1924cb692befad9df47ed485d1",
+  "inventoryAlgorithm": "SHA256 of sorted relative path lines SHA256+two spaces+path+LF",
+  "sourceDelta": [
+    {
+      "path": "src/lib/tenantPlanVectorPreviewStreetV1.ts",
+      "oid": "7c8c7812063c820fe814acdc02eac2b3780261e0",
+      "git": "7c8c7812063c820fe814acdc02eac2b3780261e0",
+      "sha": "0142b91f637b5246c3aeb7ba80e9a13debc62f30d79be270fd55fc507f7469ed"
+    },
+    {
+      "path": "src/lib/planPdfVectorDimensions.ts",
+      "oid": "3b0ab8628ce12254594ad3f65b88d7c8ec14d0d0",
+      "git": "3b0ab8628ce12254594ad3f65b88d7c8ec14d0d0",
+      "sha": "bfdab3a72f7e10988293564b13fa366379ce3fa1b54d47e6de6b476da2e9aaa8"
+    },
+    {
+      "path": "src/lib/planSvg.worker.ts",
+      "oid": "770b5118aefb03cf8441c5a17d0fe4ac8127820d",
+      "git": "770b5118aefb03cf8441c5a17d0fe4ac8127820d",
+      "sha": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013"
+    },
+    {
+      "path": "tenantPlanVectorPreviewStreetV1.test.ts",
+      "git": "bfde54e0e2a3deba2540c9fb79bbb242bb163f31",
+      "oid": "bfde54e0e2a3deba2540c9fb79bbb242bb163f31",
+      "sha": "3ff92ab07d189c621d6b3631247bbf1d0d4f62e4aaa6a980b4dc8030ab7fed6c"
+    }
+  ],
+  "removed": [],
+  "previousSourceProofGit": "171ada6ed6e5ec7a44551a5a35c9f9522cf9c24d",
+  "exactRawCASManifestGit": "a2d53ae56452e7db62656c601efc2b5dd7d5d71a",
+  "firstTarget": "140 PASS, app TSC HOLD unused name parameter in test only",
+  "correction": "test-only unused name to _name; no source or assertion change",
+  "correctedTarget": "4 files140 PASS; app+node TSC PASS; actual 2 files2 PASS; independent28/28 exact same receipt SHAef5441...; previous and current actual outputs same raw",
+  "logs": [
+    {
+      "path": "tenantPlanVectorPreviewStreetV1.test.ts",
+      "git": "bfde54e0e2a3deba2540c9fb79bbb242bb163f31",
+      "oid": "bfde54e0e2a3deba2540c9fb79bbb242bb163f31",
+      "sha": "3ff92ab07d189c621d6b3631247bbf1d0d4f62e4aaa6a980b4dc8030ab7fed6c"
+    },
+    {
+      "path": "main-plan-tenant-vector-test-first.ts",
+      "git": "98d1775b983bd738b7661db55b2769765539db03",
+      "oid": "98d1775b983bd738b7661db55b2769765539db03",
+      "sha": "78471be20860a7f7200bcd8229a286d2dc9f66bb4e517895c750e36defff8d7e"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-target.log",
+      "git": "0f3366dc4883253e1fb8fbb9eccc1276d26c77ec",
+      "oid": "0f3366dc4883253e1fb8fbb9eccc1276d26c77ec",
+      "sha": "ac3b01ced114c53272b508d5aad3bb86df93200e449c53d0de1828546e4b843b"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-app-tsc.log",
+      "git": "a26a86cf69c3eb5fd07f87914cf04405ee93a425",
+      "oid": "a26a86cf69c3eb5fd07f87914cf04405ee93a425",
+      "sha": "0722c35d15d20d4902d2393404013c09775e9b4603139d2e93dc42fc0072d5f7"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-target-corrected.log",
+      "git": "e8e95ddf0843f722fb318054912a8976079756e3",
+      "oid": "e8e95ddf0843f722fb318054912a8976079756e3",
+      "sha": "29f63be12a8b7eb6967bfa1a5d8ed224348e47bf893576a506672824c2875df2"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-app-tsc-corrected.log",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-node-tsc-corrected.log",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "main-plan-tenant-vector-current1206-actual.log",
+      "git": "0e66e8e2bb0cfbbe0e922141a2621b45efafea06",
+      "oid": "0e66e8e2bb0cfbbe0e922141a2621b45efafea06",
+      "sha": "af3f6e331fd1062ab45f5eae924738f53acd7f447f2f273057c21a0c0232b56f"
+    }
+  ],
+  "full": {
+    "status": "PASS",
+    "files": 452,
+    "tests": 4620,
+    "durationSeconds": 492.67,
+    "exit": 0,
+    "git": "3388f5da66933035d76bdcb98ef340e4d7b76e3b",
+    "sha256": "b6d1d9183a811b9a24d4c16fe9383cbbe31a2c405e9300fc99d70cc9b9c6aa40"
+  },
+  "scope": "independent vector preview source only, no branch/no browser/physical/JIS/approval certification",
+  "build": {
+    "status": "PASS",
+    "doclinks": "610/0",
+    "viteSeconds": 5.7,
+    "distCount": 8,
+    "indexSHA": "2705cc00da3bd510a429a4090378a8405ffc5c649e4a8414145654aa64a24167",
+    "distInventorySHA": "55308d505d7a70020feebcfc1ae5078a8272c79ecb3edf7a04e23c8ed75b0da8",
+    "oldDistSHA": "5da6e5f46f15bf8d3b3c2fe135e69ca151f39a9d73d8a7e78f5bc4db2431a5c6",
+    "onlyIndexChanged": true,
+    "logs": [
+      {
+        "path": "main-plan-tenant-vector-current1206-doclinks.log",
+        "git": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+        "oid": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+        "sha": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2"
+      },
+      {
+        "path": "main-plan-tenant-vector-current1206-vite.log",
+        "git": "110b9eabe172da1f091764ff2b7f58af9fbe1e92",
+        "oid": "110b9eabe172da1f091764ff2b7f58af9fbe1e92",
+        "sha": "7445c25ee5e34a30bcd7c9b6251d927026a1dac54055223f9d893c1e26ea0f26"
+      }
+    ]
+  },
+  "postFullSourceReverified": true,
+  "actualBrowser": "not reverified, Node-native scope only",
+  "branch": "no mutation by subagent"
+}
