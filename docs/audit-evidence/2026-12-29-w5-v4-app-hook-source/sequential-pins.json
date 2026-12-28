@@ -1,0 +1,143 @@
+{
+  "terminal": "W5_V4_SEQUENTIAL_STAGE_PREREG_SOURCE_ONLY",
+  "base": "/tmp/offline-cg-source-package-combined-final-1287",
+  "baseInventory": {
+    "files": 1287,
+    "sha256": "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012"
+  },
+  "unit": {
+    "inventory": {
+      "files": 1293,
+      "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+    },
+    "files": [
+      {
+        "path": "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughEmbeddedResourcesV4.test.ts",
+        "preSha": null,
+        "bytes": 1391,
+        "postSha": "36b8faa8b0b7965e1dcba9bb14f6b3a8e0ccc12adda9fdf93fddb01a9b889175"
+      },
+      {
+        "path": "src/lib/walkthroughEmbeddedResourcesV4.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughEmbeddedResourcesV4.ts",
+        "preSha": null,
+        "bytes": 2962,
+        "postSha": "ae429a9a069d5259e93bbc150eb150244024301aaf68b527165012a526b80b7e"
+      },
+      {
+        "path": "src/lib/walkthroughExportLeaseV4.test.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughExportLeaseV4.test.ts",
+        "preSha": null,
+        "bytes": 6522,
+        "postSha": "381c0a63a0327d680f94b0dea678e4d417550875f72f45b64ab979f1ab29c0f2"
+      },
+      {
+        "path": "src/lib/walkthroughExportLeaseV4.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughExportLeaseV4.ts",
+        "preSha": null,
+        "bytes": 6301,
+        "postSha": "9240aedd297793d6d3aaa6c377846d5d1523d6e69997a220753f67763017acca"
+      },
+      {
+        "path": "src/lib/walkthroughPassiveHandoffV4.test.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughPassiveHandoffV4.test.ts",
+        "preSha": null,
+        "bytes": 6156,
+        "postSha": "1770163ef65f2d98a1a53c3c817768bc9d3382e939a220b8eae3bbd44adc32af"
+      },
+      {
+        "path": "src/lib/walkthroughPassiveHandoffV4.ts",
+        "source": "/tmp/w5-v4-export-lease-source-1280/walkthroughPassiveHandoffV4.ts",
+        "preSha": null,
+        "bytes": 10764,
+        "postSha": "023aa393835bade2bbf93acea0371ce063f9928573a01585f1f7a53885de2ecd"
+      }
+    ],
+    "targets": [
+      "src/lib/walkthroughExportLeaseV4.test.ts",
+      "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+      "src/lib/walkthroughPassiveHandoffV4.test.ts",
+      "src/lib/walkthroughSidecarSessionV1.test.ts",
+      "src/lib/walkthroughPlanV1.test.ts"
+    ]
+  },
+  "app": {
+    "inventory": {
+      "files": 1296,
+      "sha256": "c2041baa4033ae9bb332b021a99487b6169c5d3c5a150f41c0d510dde4fda540"
+    },
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "preSha": "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b",
+        "postSha": "08660899ad07dd10369d84e90966c1da57e16a8c01ee7c9781626dc6517dcaf9",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/App.tsx",
+        "bytes": 268241
+      },
+      {
+        "path": "src/components/ExportPanel.tsx",
+        "preSha": "9e0666955065b6abe9a0cc7b79e31369b2a6e08ae3b6e3037bb3d411c8dac1c7",
+        "postSha": "75a2361bae1f2abc0579a51f79d4ba6f228af5d07da5c734ad6e2f4865544788",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/components/ExportPanel.tsx",
+        "bytes": 37659
+      },
+      {
+        "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+        "preSha": "15868e55609e4bc17d50d93fe671992d5411a49b07d8ca31bf0d73e8808a3c33",
+        "postSha": "ba25a8507c28c6ac67e41908a05128bedc513cbe3e94e6f42ec372c13c3ac8ce",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/lib/useWalkthroughSidecarAppSession.ts",
+        "bytes": 8498
+      },
+      {
+        "path": "src/lib/useWalkthroughPackageExportV4.ts",
+        "preSha": null,
+        "postSha": "3a9e7f29c6f919a1873bb63058d572050bc7eaac2746ca05181f451ab5798331",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/lib/useWalkthroughPackageExportV4.ts",
+        "bytes": 6111
+      },
+      {
+        "path": "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+        "preSha": null,
+        "postSha": "6b4c77cf389336d0808b0077d963250a08a86ff30da345b38ccde35c903ecbd1",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/components/ExportPanelWalkthroughPackageV4.test.ts",
+        "bytes": 2620
+      },
+      {
+        "path": "src/lib/useWalkthroughPackageExportV4.test.ts",
+        "preSha": null,
+        "postSha": "97b318c0a505893320dca29633e23966faa5b316685a776ca426cfdb4f0a3bc4",
+        "source": "/tmp/w5-v4-app-hook-candidate-1280/generated-final/src/lib/useWalkthroughPackageExportV4.test.ts",
+        "bytes": 3896
+      }
+    ],
+    "targets": [
+      "src/lib/walkthroughExportLeaseV4.test.ts",
+      "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+      "src/lib/walkthroughPassiveHandoffV4.test.ts",
+      "src/lib/walkthroughSidecarSessionV1.test.ts",
+      "src/lib/walkthroughPlanV1.test.ts",
+      "src/lib/useWalkthroughPackageExportV4.test.ts",
+      "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      "src/components/ExportPanel.test.ts",
+      "src/components/ExportPanelStandardCompact.test.ts",
+      "src/components/ExportPanelBusinessSamplesDisclosure.test.ts",
+      "src/lib/cgGlbExportContract.test.ts",
+      "src/lib/exporters.test.ts"
+    ]
+  },
+  "configs": {
+    "README.md": "0a907dca3d719d4f89d3c024a5ef132712d62efd03fff669453a3d95bc82551f",
+    "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+    "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+    "vite.config.ts": "d0e2d0e8481220e5b1213c0d55b0002178d28b74154c58615a11d7fe03b4b9f6",
+    "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586"
+  },
+  "unitPrereq": "all fixed target tests + app/node TSC exit0 and exact source post",
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false
+}

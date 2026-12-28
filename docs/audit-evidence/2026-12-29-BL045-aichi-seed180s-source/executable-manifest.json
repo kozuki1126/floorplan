@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "terminal": "SOURCE_ONLY_READY_FOR_ROOT_AUTHORIZED_ACTUAL",
+  "priorEvidence": {
+    "sourcePlan": "cc3ad5dc3d302f20b65acd2b9005dab239caedf1",
+    "placementVerifier": "26d6940a050856a0fdb8710c92085e941a09cc51",
+    "placementActual": "c092679f83d551c95c930f5dc9e99a38c1773e61"
+  },
+  "source": {
+    "manufacturer": "愛知ディスプレイ製作所",
+    "sku": "SEED-180S",
+    "product": "https://www.aichi-display.co.jp/item/seed-ryoumenkatamenjaseikahanbaidai",
+    "catalog": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=48",
+    "printedPage": 45,
+    "exactNominal": {
+      "widthMm": 1800,
+      "depthMm": 780,
+      "heightRefsMm": [
+        700,
+        900
+      ],
+      "boxOuterMm": [
+        240,
+        360,
+        80
+      ],
+      "boxCount": 14
+    },
+    "heightDatumsVerified": false
+  },
+  "staticWitness": {
+    "scope": "AST syntax and generator literal geometry arithmetic without bpy",
+    "sourceTriangulationCounts": [
+      716,
+      588,
+      476
+    ],
+    "boundsM": [
+      [
+        -0.9,
+        0.9
+      ],
+      [
+        -0.39,
+        0.39
+      ],
+      [
+        0,
+        0.9
+      ]
+    ],
+    "actualGLB": false
+  },
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "5cb270367762aff333ba671fa35e47958a2ccf0f",
+      "size": 5787,
+      "sha256": "66ea3afc2e18cbeaefcd206310ab83602f8bb553dbd6df674114c68267f1e759"
+    },
+    {
+      "path": "verify-raw.py",
+      "git": "9c5825f411cc313722f9ad24543a904f07a16ca0",
+      "size": 9189,
+      "sha256": "515e61cb3957f4854c8ed8ef41a85337c1a0df6cdc0ae22eebb99ad5747d2938"
+    },
+    {
+      "path": "studio.py",
+      "git": "273187aa6e7c32a9140dc3f7bc73e244e4aca8b0",
+      "size": 3891,
+      "sha256": "c42eb76f290aeb9842fd96581577ed57162bbda695af1d89a570afd07461fa02"
+    }
+  ],
+  "commands": [
+    "blender -b -t 1 -P /tmp/bl045-seed180s-generate.py -- /tmp/bl045-seed180s-reference",
+    "python /tmp/bl045-seed180s-verify-raw.py /tmp/bl045-seed180s-reference > /tmp/bl045-seed180s-reference/raw-verification.json",
+    "blender -b -t 1 -P /tmp/bl045-seed180s-studio.py -- /tmp/bl045-seed180s-reference /tmp/bl045-seed180s-studio"
+  ],
+  "requirements": "verify each source SHA; fresh directories; execute sequentially; stop at first genuine failure preserve all raw/logs. Studio only after independent raw exit0 and receipt exact; inspect both actual PNGs, do not certify likeness. 3LOD tri caps4000/1800/500; material/draw<=4; GLB<=1MiB; read-only original native; placement HOLD; no physical/stock/price registration."
+}
