@@ -1,0 +1,18 @@
+{
+  "terminal": "TARGET_RUNNER_SHA256_METADATA_CORRECTION_EXACT_GIT_UNCHANGED",
+  "git": "026f155b9014495672011ded94cf586d4f81da16",
+  "actualPath": "/tmp/view1246-combined1255-target.sh",
+  "bytes": 2974,
+  "correctSha256": "cee426851d592cafbf0e7e075e052a543a37f29a5cd7f61db60c47a9cf898143",
+  "withdrawnAuxiliarySha256": "e846db10a899607effe67cf408f54496092a69bf3d32f412938242ec96c18b26",
+  "cause": "Prior auxiliary hash command passed script through double-quoted shell argument permitting shell parameter expansion. Actual Git creation and readback source were exact and unchanged.",
+  "actualReadOnly": {
+    "gitHashObject": true,
+    "sha256sum": true,
+    "wcBytes": true,
+    "connectorRemoteContentExact": true,
+    "bashSyntaxCheckExit0": true
+  },
+  "testsRun": false,
+  "sourceRevised": false
+}
