@@ -1,0 +1,52 @@
+{
+  "terminal": "SOURCE_AUTHORITY_HOLD_EXTERIOR_OWNERSHIP_NOT_DEFINED",
+  "adopted": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "sourcePins": {
+    "src/lib/facadeAssembly.ts": "565d5276e35ce303f3973b61da1d844e0b5084bb0028be255fa429f595ad89c1",
+    "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+    "src/lib/planSvg.ts": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54",
+    "src/components/Editor2D.tsx": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+    "src/lib/exporters.ts": "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+  },
+  "priorRaw": {
+    "path": "/tmp/offline-cg-result-east-court-b-v1/worker/offline-diagnostic.glb",
+    "bytes": 9784252,
+    "sha256": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30"
+  },
+  "priorGridDiagnostic": {
+    "sha256": "4d384a921aedc96f6c5338cb431b6abac195f6975fc397bb05b1e55fa7064605",
+    "logSha256": "82cf7d8b50b85cf3ede5877a3dc8cf348ea9f7dd6ad36186427dc85267490b9b",
+    "parentPlanGit": "8e5649c1977ffa8db46daf82933ed5bac40ef0aa"
+  },
+  "actualStaticRead": {
+    "positivePairCount": 328,
+    "differentMaterialLayerPairCount": 256,
+    "elevationBoxes": 164,
+    "targetOverlapVolumeMm3": 5348000,
+    "station500DuplicateFaceMm2": 133700,
+    "station500InteriorSubsetMm2": 18200,
+    "station500RemainingExteriorCandidateMm2": 115500,
+    "oppositeStation460RevealContactMm2": 152800,
+    "coordinateCorrection": "station500 actual ray, station460 opposite side (matrix X=4.5-station/1000)"
+  },
+  "files": [
+    {
+      "path": "evidence/facade-exterior-ownership-1255/README.md",
+      "git": "d4b15a912654b70f26aa7b4490818ee123627d97"
+    },
+    {
+      "path": "evidence/facade-exterior-ownership-1255/audit-historical-raw.py",
+      "git": "ab9d2ef88a2612a8b39dcfdc634c12736c628ebb"
+    }
+  ],
+  "scope": "read-only raw metadata and exact interval arithmetic; prospective audit script saved, not separately executed",
+  "sourceChange": false,
+  "testsRun": false,
+  "rendered": false,
+  "physicalAdmission": false,
+  "productionAdmission": false,
+  "ownershipExplicitPolicyRequired": true
+}
