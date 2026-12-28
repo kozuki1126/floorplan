@@ -1,0 +1,82 @@
+{
+  "state": "fictional source-only authored and static geometry PASS; native parse/CAD/raw/render unexecuted",
+  "sourceInventory": "1255 f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "templateNativeSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+  "design": [
+    {
+      "path": "shiori-margin.project.json",
+      "bytes": 32664,
+      "sha256": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+      "git": "a89333cd486f48a6bf101757b1e8bd591fbcb6b8"
+    },
+    {
+      "path": "shiori-margin-static-source-receipt.json",
+      "bytes": 22939,
+      "sha256": "ca9215a2618290da6a2cc5ea54e25c6b20cc75cb74ebf31b6a7e7e46b33194c1",
+      "git": "3b0a861f67ed02fcf3d03d743f6f124bdc30b790"
+    },
+    {
+      "path": "author-shiori-margin.py",
+      "bytes": 13012,
+      "sha256": "5ac8f0fe7522b3908f7ef1df123f61f676b51e5324a1cf4060ea7f18927e588c",
+      "git": "1ec90e576f4a27e8094a6d53ce8bbe80011a2481"
+    }
+  ],
+  "stockAndGapCsv": "9787fda1685356556f988ad1b888e75224c126e7",
+  "workerFiles": [
+    {
+      "name": "shioriRetail.worker.ts",
+      "bytes": 30583,
+      "sha256": "60fe8eeb6adf16375a29b2bc51c1f4418087f48cd397bbd733330ad427d5dd0d",
+      "git": "94d3ddb3fb7c54644ee7db688468a72ee86708f0"
+    },
+    {
+      "name": "shioriCad.worker.ts",
+      "bytes": 12133,
+      "sha256": "ee147f07939907a3ddca07c75511ea05b262b0be308a780626ce90c796ce833b",
+      "git": "04758a4939a7b4de7dad3d13c2673eeffa9f36ce"
+    },
+    {
+      "name": "vitest.shiori-retail.config.ts",
+      "bytes": 255,
+      "sha256": "55522e2f9806095fc68dd54a5f2a141f29ee1355dd16bfa076f150aa3de5b922",
+      "git": "d3bd02e8dca386d4574a4ea0f5ddf7d1374a87da"
+    },
+    {
+      "name": "vitest.shiori-cad.config.ts",
+      "bytes": 252,
+      "sha256": "1cd63c1e0618494224347d6809808ce9db5763d6edcc019848e7cf7ab4079de4",
+      "git": "84761d4e68cbf45aa96e0c9f3d9c929492d84a15"
+    }
+  ],
+  "sourceRoot": "/tmp/offline-cg-source-package-shiori-1255",
+  "restoreNative": "/tmp/shiori-margin.project.json",
+  "stage": "Root only regular cp-a current phase2 private package into new exact source root, add only 4 scripts outside src; no normal runtime mutation. Validate complete source pin and worker exact. No generated sample added to built-in list or canonical ledger.",
+  "cad": {
+    "command": "FP_SHIORI_NATIVE=/tmp/shiori-margin.project.json FP_SHIORI_CAD_OUT=/tmp/shiori-1255-A-cad ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.shiori-cad.config.ts --maxWorkers=1 --reporter=dot",
+    "scope": "actual native parser, exact IDs/asset shapes, A3 native SVG, R12 DXF, fixture/zone CSV, native JSON and canonical bytes; no actual PDF or real UI",
+    "state": "unexecuted"
+  },
+  "raw": {
+    "command": "FP_SHIORI_MANIFEST=/tmp/shiori-1255-A.manifest.json FP_SHIORI_MANIFEST_SHA=<actual sha> FP_SHIORI_OUT=/tmp/shiori-1255-A-raw ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.shiori-retail.config.ts --maxWorkers=1 --reporter=dot",
+    "manifest": {
+      "schemaVersion": 1,
+      "scope": "shiori-original-first-raw-only",
+      "sourceRoot": "/tmp/offline-cg-source-package-shiori-1255",
+      "sourceSha": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "nativeSha": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+      "native": "/tmp/shiori-margin.project.json",
+      "outputDir": "/tmp/shiori-1255-A-raw",
+      "workerSha": "60fe8eeb6adf16375a29b2bc51c1f4418087f48cd397bbd733330ad427d5dd0d",
+      "configSha": "55522e2f9806095fc68dd54a5f2a141f29ee1355dd16bfa076f150aa3de5b922"
+    },
+    "scope": "actual current source detailed scene, 15 fixture IDs/7 near assets, 41812 source triangles, no proxy, 0.1mm exact AABB and five opening groups, no ceiling, canonical native source, cap512/128MiB/32MiB and 120s unchanged. If budget HOLD, preserve. HIBIKI preencode optimization remains distinct unverified and is not injected automatically."
+  },
+  "camera": {
+    "nativePlan": "X0..7.2,Y0..9.6, scene x=planX-3.6,z=planY-4.8, glTF→Blender X same,Y=-z,Z up",
+    "proposedExterior": "camera plan x5.5/ y13.0, FL1.65, toward entrance x5.5/y9.6; fixed 40mm, no external site invented",
+    "interior": "entry x5.5/y8.8 FL1.62, toward central table x3.295/y5.8, separate aisle x4.8/y4.6 and checkout x2.2/y7.1; camera valid only after actual source raw ray verification; no operational route certification",
+    "visual": "Empty shelves/boxes/checkout, no ceiling/lighting, white household wall-anchor fixtures are not commercial-ready; actual new CG not yet."
+  },
+  "scope": "15 source-confirmed existing registered static fixture references, no proxy source, 7 actual specialized needs unfulfilled. Source CAD/raw not actual until root execution. No branch/runtime change or stock/price/physical claim."
+}
