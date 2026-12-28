@@ -1,0 +1,421 @@
+{
+  "inventory": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "samples": {
+    "ramen": {
+      "path": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "bytesSha": [
+        38226,
+        "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8"
+      ],
+      "fixtures": 24,
+      "sku": 12,
+      "assetMetadata": 12,
+      "placementModes": {
+        "floor": 16,
+        "absent": 8
+      },
+      "fixtureSourceURLCount": 24,
+      "unitCostAuthored": 0,
+      "adjustmentAuthored": 0,
+      "projectBudgetTargetYen": 14000000,
+      "fixtureGaps": [
+        {
+          "key": "noodle",
+          "priority": "P0",
+          "ids": [
+            "BL-022"
+          ]
+        },
+        {
+          "key": "counter",
+          "priority": "P0",
+          "ids": [
+            "BL-005",
+            "BL-006"
+          ]
+        },
+        {
+          "key": "ticket",
+          "priority": "P1",
+          "ids": [
+            "BL-035"
+          ]
+        },
+        {
+          "key": "soup",
+          "priority": "P1",
+          "ids": [
+            "BL-036"
+          ]
+        },
+        {
+          "key": "hood",
+          "priority": "P0",
+          "ids": [
+            "BL-026"
+          ]
+        }
+      ],
+      "nativePlanningReference": true,
+      "sidecarRouteCount": 0,
+      "walls": 1,
+      "openings": 3,
+      "ceilings": 0,
+      "tenantContext": false
+    },
+    "bakery": {
+      "path": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+      "bytesSha": [
+        38314,
+        "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6"
+      ],
+      "fixtures": 17,
+      "sku": 14,
+      "assetMetadata": 14,
+      "placementModes": {
+        "floor": 17
+      },
+      "fixtureSourceURLCount": 17,
+      "unitCostAuthored": 0,
+      "adjustmentAuthored": 0,
+      "projectBudgetTargetYen": 15000000,
+      "fixtureGaps": [
+        {
+          "key": "oven",
+          "priority": "P0",
+          "ids": [
+            "BL-024"
+          ]
+        },
+        {
+          "key": "hood",
+          "priority": "P0",
+          "ids": [
+            "BL-026"
+          ]
+        },
+        {
+          "key": "bread",
+          "priority": "P0",
+          "ids": [
+            "BL-028"
+          ]
+        },
+        {
+          "key": "weight",
+          "priority": "P1",
+          "ids": [
+            "BL-039"
+          ]
+        },
+        {
+          "key": "checkout",
+          "priority": "P0",
+          "ids": [
+            "BL-005"
+          ]
+        }
+      ],
+      "nativePlanningReference": false,
+      "sidecarRouteCount": 6,
+      "walls": 5,
+      "openings": 6,
+      "ceilings": 0,
+      "tenantContext": false,
+      "historicalManufacturerPriceRef": {
+        "newFixtureRecordCount": 17,
+        "pricedFixtureCount": 6,
+        "unconfirmedPriceCount": 11,
+        "subtotalExTaxYen": 3114000
+      }
+    },
+    "retail": {
+      "path": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "bytesSha": [
+        55795,
+        "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd"
+      ],
+      "fixtures": 28,
+      "sku": 14,
+      "assetMetadata": 14,
+      "placementModes": {
+        "floor": 28
+      },
+      "fixtureSourceURLCount": 28,
+      "unitCostAuthored": 0,
+      "adjustmentAuthored": 0,
+      "projectBudgetTargetYen": 24000000,
+      "fixtureGaps": [
+        {
+          "key": "gondola-shelves",
+          "priority": "P0",
+          "ids": [
+            "BL-049"
+          ]
+        },
+        {
+          "key": "produce",
+          "priority": "P1",
+          "ids": []
+        },
+        {
+          "key": "chilled",
+          "priority": "P0",
+          "ids": [
+            "BL-008"
+          ]
+        },
+        {
+          "key": "bagging",
+          "priority": "P0",
+          "ids": [
+            "BL-029"
+          ]
+        },
+        {
+          "key": "checkout",
+          "priority": "P0",
+          "ids": [
+            "BL-005",
+            "BL-006"
+          ]
+        },
+        {
+          "key": "receiving",
+          "priority": "P1",
+          "ids": [
+            "BL-044"
+          ]
+        }
+      ],
+      "nativePlanningReference": false,
+      "sidecarRouteCount": 12,
+      "walls": 5,
+      "openings": 7,
+      "ceilings": 0,
+      "tenantContext": false,
+      "historicalManufacturerPriceRef": {
+        "newFixtureRecordCount": 28,
+        "pricedFixtureCount": 13,
+        "unconfirmedPriceCount": 15,
+        "subtotalExTaxYen": 5344360
+      }
+    },
+    "tenant": {
+      "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "bytesSha": [
+        34530,
+        "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17"
+      ],
+      "fixtures": 13,
+      "sku": 8,
+      "assetMetadata": 8,
+      "placementModes": {
+        "floor": 13
+      },
+      "fixtureSourceURLCount": 13,
+      "unitCostAuthored": 0,
+      "adjustmentAuthored": 0,
+      "projectBudgetTargetYen": 9500000,
+      "fixtureGaps": null,
+      "nativePlanningReference": false,
+      "sidecarRouteCount": 7,
+      "walls": 3,
+      "openings": 4,
+      "ceilings": 0,
+      "tenantContext": true,
+      "sidecarRouteBasis": "static-design-audit-v2 stores.atelier.routes; narrative gap roster only"
+    }
+  },
+  "uniqueSKUAll": 38,
+  "evidenceSources": {
+    "evidence/fictional-store-audit-20261227/cafe-ramen-actual-independent-audit.zip": [
+      13023,
+      "20702375e35f65e6e305bc19573507a661b112fee1baf88d80a1827cfa591658"
+    ],
+    "evidence/fictional-bakery-foodretail-20261227/source-audit.json": [
+      60453,
+      "6b39089edb5eb8ca2dc1c325ee5c5d31b0d061a95bb4291b3ec17ad00e6e4f2d"
+    ],
+    "evidence/fictional-bakery-foodretail-20261227/independent-audit/bakery-food-audit.md": [
+      2234,
+      "ff87bf6bcd083ab5731b68a5d436b80cc42edb72a76554d075c9d42f8836f577"
+    ],
+    "evidence/fictional-retail-tenant-convenience-20261227/ACTUAL_RETAIL_SCORECARD.md": [
+      8013,
+      "e122c9a8f6ff6fa37ad664f5b7a650569c15f7866f49a961d0de11f45a02eb70"
+    ],
+    "evidence/fictional-retail-tenant-convenience-20261227/static-design-audit-v2.json": [
+      11289,
+      "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9"
+    ],
+    "evidence/fictional-retail-tenant-convenience-20261227/DESIGN_BRIEF.md": [
+      6179,
+      "057e38d39595a620fed818cbb36ff353139bad7d5db43991b17370e55b339e0f"
+    ],
+    "evidence/fictional-visual-functional-priorities-20261227/functional-wording-proof.json": [
+      7777,
+      "d8f522af2514d2f7b05db31622cb96fd215194eb45e29070d0013889102abd72"
+    ]
+  },
+  "implementationSources": {
+    "src/lib/planningReservationReference.ts": [
+      9599,
+      "f9d6ad60b4da83904f82c0eb8a035417d71c9f92b3c8ac039e5f2d74323791ad"
+    ],
+    "src/lib/operationalReferenceAuditV1.ts": [
+      19685,
+      "b6a3f43233cf37b0d151ef0d46e6c84f0a418b192fe824846aa50393cfaf1c3d"
+    ],
+    "src/lib/operationalReferenceAuditExportV1.ts": [
+      14392,
+      "072d739f495ec6312380b866c5ccb5132005c57a08d51a81e599603a0c8f2198"
+    ],
+    "src/lib/validate.ts": [
+      65224,
+      "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7"
+    ],
+    "src/lib/fixturePlacement.ts": [
+      159666,
+      "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599"
+    ],
+    "src/lib/fixtureAutoPlacement.ts": [
+      29879,
+      "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f"
+    ],
+    "src/lib/storage.ts": [
+      60546,
+      "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+    ],
+    "src/lib/fixtureCsvPrecisionReference.ts": [
+      1243,
+      "bddcd1762ebd85b68c9d1431b9ef5b1c42e2a64615d7f6bb8e047f8d2ec9ab1e"
+    ],
+    "src/lib/exporters.ts": [
+      136420,
+      "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+    ],
+    "src/lib/manufacturerReferenceBudget.ts": [
+      23701,
+      "bc94e6cfc474cb8bfda09408daa4bca17c476164d9ff792e4b7b508b44b4816c"
+    ],
+    "src/lib/equipmentSchedule.ts": [
+      19467,
+      "e1ef3a83850af357248f25b9664c33cab3b0ef122c3fb54fe9f9a404e3070719"
+    ],
+    "src/lib/fixtureAuthoredDimensions.ts": [
+      473,
+      "61e2128f08e73f8ff199a20e68e5bdf8a39ea972d386df663a8a9be7a56c473e"
+    ],
+    "src/lib/units.ts": [
+      3454,
+      "5103d5222d8ba1eb30227f6e82e728c5b5c6137deb49a463380bc86c292d147f"
+    ],
+    "src/components/Inspector.tsx": [
+      213298,
+      "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47"
+    ],
+    "src/components/Editor2D.tsx": [
+      318645,
+      "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d"
+    ],
+    "src/components/ExportPanel.tsx": [
+      35916,
+      "9e0666955065b6abe9a0cc7b79e31369b2a6e08ae3b6e3037bb3d411c8dac1c7"
+    ],
+    "src/components/PlanningReservationReference.tsx": [
+      20792,
+      "8a25dafdef271682aa5c6efae9b2abdd6ba1abd13662822c74b6aac20a522c99"
+    ],
+    "src/components/MetricsPanel.tsx": [
+      15057,
+      "8fd44c5b8598c038d0ad8bfac6902a74e1506c2fc976f4ca9a81c5ceac82a0f5"
+    ],
+    "src/components/ThreePreview.tsx": [
+      1424058,
+      "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878"
+    ],
+    "src/App.tsx": [
+      266142,
+      "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b"
+    ],
+    "src/lib/tenantContextV1.ts": [
+      9082,
+      "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814"
+    ],
+    "src/lib/tenantAuthoredGeometryReferenceV1.ts": [
+      7521,
+      "040d83adfaff9e9a3acfedaa9aed85b344f0ebd1e754d2f20476bc103a8cc76d"
+    ],
+    "src/lib/walkthroughPlanV1.ts": [
+      13663,
+      "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5"
+    ]
+  },
+  "limit": "four pinned original sample sources, not later CEIL1/tenant facility/other derivative",
+  "historicalActual": {
+    "source": "f8670119f6a3668be695e69186d0dd5fc892ed2f,1440 software Chromium only",
+    "ramen": {
+      "plan": [
+        15,
+        15
+      ],
+      "singleAxis": "x2650→2660mm",
+      "undoRedo": true,
+      "ordinary6ByteExact": true,
+      "a3PageSize": true,
+      "threeD": "four software fast frames, native12/24, 12 proxy; functional8 subset PASS, full detailed HOLD",
+      "validator": "6error/14warn/6info score0"
+    },
+    "bakery": {
+      "plan": [
+        14,
+        14
+      ],
+      "ordinary6ByteExact": true,
+      "a3PageSize": true,
+      "threeD": "four actual frames, native12 metadata +5proxy, full detailed HOLD",
+      "validator": "8error/12warn/3info score0"
+    },
+    "retail": {
+      "plan": [
+        14,
+        14
+      ],
+      "ordinary6ByteExact": true,
+      "a3PageSize": true,
+      "threeD": "12s screenshot HOLD, no fresh successful detailed frame",
+      "validator": "7error/19warn/6info score0"
+    },
+    "tenant": {
+      "plan": [
+        15,
+        15
+      ],
+      "singleAxis": "x250→260mm",
+      "undoRedo": true,
+      "ordinary6ByteExact": true,
+      "a3PageSize": true,
+      "threeD": "first screenshot12s HOLD; proxy reference2, no fresh completed frame"
+    }
+  },
+  "currentAudit": {
+    "sourceOnly": true,
+    "newCurrentBrowser": false,
+    "sourceTestsPreviouslyFullRootConfirmed": [
+      473,
+      4891
+    ],
+    "noNewTestRun": true,
+    "noRender": true,
+    "noNativeMutation": true
+  },
+  "priority": [
+    "P0 authored requirement and route reference provenance (three originals no native planningReference; do not forge built-in source; 16 known gaps total11 P0 in ramen/bakery/retail, 25 sidecar route rectangles across bakery/retail/tenant)",
+    "P0 exact-source functional body/partial-role and operational clearance independent view/export; current generic kind rules remain, pure source module and CLI not UI, leave unknown actual operations/installation",
+    "P1 snapshot-bound compact workflow and deliverable status: user estimate cost vs manufacturer reference + unknown, design/proxy/CG-ready + actual export separate, no false readiness or global grading"
+  ]
+}
