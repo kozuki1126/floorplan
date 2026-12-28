@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "archive": "mugi-current1255-native-raw-v1.tar.gz",
+  "archiveBytes": 2816036,
+  "archiveSHA256": "daed800c4dd6a2ed8ec6139d82a64055bd1ccc508ab7e1200b2e69d55bfd22d4",
+  "memberCount": 18,
+  "members": [
+    {
+      "path": "mugi-current1255-cad-v1/canonical.json",
+      "bytes": 50627,
+      "sha256": "33d820d1c4b36588f0524bd23adbcd36a45c2426347c28115373bd1b5db6dd54"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/fixtures.csv",
+      "bytes": 14890,
+      "sha256": "ddcb5c37d9189bb3e350658d72e4375d3e9448b9f6e394da956384c497d3f009"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/parsed.json",
+      "bytes": 50621,
+      "sha256": "c42a54c6b8453166b8425ad0357728e157c26022be0b5486b1aebda68c89b389"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/plan.dxf",
+      "bytes": 74781,
+      "sha256": "f226811d45c6c245b330e09800bd0182ee5c268caf7f49f2fbf938e00015aa2d"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/plan.svg",
+      "bytes": 105462,
+      "sha256": "49f6bbb750d617658130ab586ff109c8864fb7271b7059c1172916eb725c1097"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/receipt.json",
+      "bytes": 1305,
+      "sha256": "958c1d12e280e57dff78a02d0e47ba76fca69997655a6981e96d94c872a0752e"
+    },
+    {
+      "path": "mugi-current1255-cad-v1/zones.csv",
+      "bytes": 1225,
+      "sha256": "d57b5817af4cef7ea4ec1c8769d2ba8ee28f527630b377117dfb5cbe929b9dd6"
+    },
+    {
+      "path": "mugi-current1255-cad.log",
+      "bytes": 505,
+      "sha256": "09646135bb49d6d549ee65e4d5ad397a899e2a2dcb26b18be4070f51e25dee4b"
+    },
+    {
+      "path": "mugi-current1255-independent-raw-compare-v1.json",
+      "bytes": 561,
+      "sha256": "414dd9eddcf74c9249b76c1760893caf971d3002a620bfaf5bdb63f5a8e6a9b9"
+    },
+    {
+      "path": "mugi-current1255-independent-raw-compare-v1.log",
+      "bytes": 49,
+      "sha256": "88d98268d6aea57911e29eef8c084d823598ea277cf3525c8aa9808ff4365ef5"
+    },
+    {
+      "path": "mugi-current1255-prepare.log",
+      "bytes": 600,
+      "sha256": "ff27d79f00fbad6be5462ed7008a998c4dddb087cd24eb012507c4d58588abc9"
+    },
+    {
+      "path": "mugi-current1255-raw.log",
+      "bytes": 1708,
+      "sha256": "45ed370acf80bcaeb351306c92b15cf53b85e622a8f701e95cab98f266522b75"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/manifest.json",
+      "bytes": 798,
+      "sha256": "d9378fc8bde55e5d321e91e91fad0df4ab6e6c6b6eab2b34112bd1bd84f324fa"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/supervisor.json",
+      "bytes": 1615,
+      "sha256": "a17bf7ac5abd4e43bef87436d77df97f831341e3e7dc98feade77a48d6d7302a"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/worker.log",
+      "bytes": 236,
+      "sha256": "d994b9659d65cdf358037becb1ce9457ace8f1274bf8b27b45d00782f8f87fcc"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/worker/offline-diagnostic.glb",
+      "bytes": 10548372,
+      "sha256": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/worker/receipt.json",
+      "bytes": 4072898,
+      "sha256": "e99c1947a1b8b0aa0846692de939aaa4ffc91bfc74835e1f8d2a435c00b78aa0"
+    },
+    {
+      "path": "offline-cg-result-mugi-current1255-v1/worker/trace.jsonl",
+      "bytes": 2783081,
+      "sha256": "a82100c44e43c59909efedcde80a6bb34e8160360774d59deed08fee053e68aa"
+    }
+  ],
+  "recipe": "sorted relative paths; USTAR mode0644 uid/gid0 uname/gname empty mtime0; gzip6 mtime0 empty filename",
+  "scope": "current1255 native exact CAD and raw actual discovery; first independent raw comparator HOLD immutable, no renderer/video admission",
+  "parts": [
+    {
+      "i": 0,
+      "sha": "afec596985f51cacf52c881019bfda8cc165784a",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part000"
+    },
+    {
+      "i": 1,
+      "sha": "1c97c5da8aa8ee124705fdfb5a2934216660604d",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part001"
+    },
+    {
+      "i": 2,
+      "sha": "80d025a4ca2913f3427218682692969167f79233",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part002"
+    },
+    {
+      "i": 3,
+      "sha": "4d7ab0615a29b622176908d065329a6fa205d235",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part003"
+    },
+    {
+      "i": 4,
+      "sha": "aa237cd677e9de95250e3e0c8a27bb685cb6e805",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part004"
+    },
+    {
+      "i": 5,
+      "sha": "5f5480c482ce04422aed1676debe62b7b025509b",
+      "bytes": 416036,
+      "path": "raw.tar.gz.part005"
+    }
+  ]
+}

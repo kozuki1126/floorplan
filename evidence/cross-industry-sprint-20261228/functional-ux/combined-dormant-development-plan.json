@@ -1,0 +1,287 @@
+{
+  "schema": "industry-cross-lane-reversible-development-integration-v1",
+  "status": "STATIC_EXACT_COMPOSITION_SOURCE_ONLY_NO_EXECUTION",
+  "branch": "work/aaa-foundation-20261223",
+  "scope": "No production/main/deploy, no change to user native project/assets or ordinary output admission; read-only composition prepared.",
+  "composition": {
+    "base": [
+      1255,
+      "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "b0904a5b69109d01a3525b5c4aa229108e4811c6426731639482b33d4f189fdd"
+    ],
+    "lanes": [
+      {
+        "root": "/tmp/offline-cg-source-package-kz-one-link-1255",
+        "files": 1257,
+        "digest": "b40b8d7137a97edbd05904c35b25e05bd517f3e7dffa96839ff0cdcf19585999",
+        "delta": [
+          "src/lib/kzBoardOneLinkIntentV1.test.ts",
+          "src/lib/kzBoardOneLinkIntentV1.ts"
+        ]
+      },
+      {
+        "root": "/tmp/offline-cg-source-package-hibiki-public-mip-1258",
+        "files": 1258,
+        "digest": "2bdcd1be939dbebf36c39ef8a4b680962b3a1eb3e38ca965e5a79be78e419eb5",
+        "delta": [
+          "src/lib/exportOpaqueImagePlanning.test.ts",
+          "src/lib/exportOpaqueImagePlanning.ts",
+          "src/lib/exportOpaqueImageStagingAdapter.ts"
+        ]
+      },
+      {
+        "root": "/tmp/offline-cg-source-package-compact-authority-1259",
+        "files": 1259,
+        "digest": "6e91d44d28b62824909cc523b27a18f195fe5b2c4f78236b70556d2d6351dfca",
+        "delta": [
+          "src/App.tsx",
+          "src/components/DesignAuthorityDisclosure.css",
+          "src/components/DesignAuthorityDisclosure.test.tsx",
+          "src/components/DesignAuthorityDisclosure.tsx",
+          "src/lib/designAuthorityStatus.ts"
+        ]
+      }
+    ],
+    "dormant": [
+      1264,
+      "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+      "4fcf3d5a502f811a07dcc3167da19c86b0b5e53709b7c2eab7cba0955ee560b1"
+    ],
+    "gated": [
+      1264,
+      "91071fa7ef562f5f8650f2cdc823fd633a7d2554dcf6b7e06ff8cf16e654a0ee",
+      "d797660b9a2878d8ddf8e5355a731580ad6728e4934579f68e8313d41c21b183"
+    ],
+    "ungatedHistoricalOnly": [
+      1264,
+      "cc0567f45e8ef97b29fa96edab9f292c0ef6d5258114fe0aa6a6457406f11552",
+      "33e6e63f89deb0af1611a809321a070504f6011be23f05220c4c4eb8bb98563d"
+    ],
+    "files": [
+      {
+        "lane": 0,
+        "path": "src/lib/kzBoardOneLinkIntentV1.test.ts",
+        "pre": null,
+        "post": [
+          6192,
+          "ee782f62a261fdb0eee6b8383f5a9e8be7781b8262fa87fc477e8cf851b2777d"
+        ],
+        "gitSHA": "319cd9708bcdc7d48b7dacac619f19f5e48adbc8"
+      },
+      {
+        "lane": 0,
+        "path": "src/lib/kzBoardOneLinkIntentV1.ts",
+        "pre": null,
+        "post": [
+          8475,
+          "5a3414288cf77b30d1d22e8e9b44c60bd77ac4740170b62c1e089ed30a8e1bd5"
+        ],
+        "gitSHA": "56f8840529e47d3a56fb71c6698d2c926852666c"
+      },
+      {
+        "lane": 1,
+        "path": "src/lib/exportOpaqueImagePlanning.test.ts",
+        "pre": null,
+        "post": [
+          4858,
+          "d3c415a9d9a2d5676c3fbdfff76253d6fc2b065e43e25a085b6cf056a3e37f1c"
+        ],
+        "gitSHA": "0ba2bff623b2c80bf2c83b6693808dd5cf3a9a79"
+      },
+      {
+        "lane": 1,
+        "path": "src/lib/exportOpaqueImagePlanning.ts",
+        "pre": null,
+        "post": [
+          6909,
+          "30871e77d1b83b1a56ce6ade329d791b3202d3428a093ee4dda8352f990b0e5d"
+        ],
+        "gitSHA": "dd997d6829f2e1b8827bc34817730544c5314348"
+      },
+      {
+        "lane": 1,
+        "path": "src/lib/exportOpaqueImageStagingAdapter.ts",
+        "pre": null,
+        "post": [
+          15756,
+          "eece9664d54f262680ec1aad5b97fefc9483e081e4adfd80a5f6670037121587"
+        ],
+        "gitSHA": "ccc3d13ba7315b2f8f881f7a7e15e32523734597"
+      },
+      {
+        "lane": 2,
+        "path": "src/components/DesignAuthorityDisclosure.css",
+        "pre": null,
+        "post": [
+          1001,
+          "cfe4e1c9e172c50a303f7db477563c0f7d9f13337e922c1e8faa046c8d5bdd79"
+        ],
+        "gitSHA": "28e135217a2f6a142ad2846e837126174e58db8b"
+      },
+      {
+        "lane": 2,
+        "path": "src/components/DesignAuthorityDisclosure.test.tsx",
+        "pre": null,
+        "post": [
+          6748,
+          "6ab5984304bf4d3238c31b408624ed0a6b22a04c420e6d381f49b1c02e25889e"
+        ],
+        "gitSHA": "ad43429f5c331c6dc5b7b6ce899c95ac1f1f9427"
+      },
+      {
+        "lane": 2,
+        "path": "src/components/DesignAuthorityDisclosure.tsx",
+        "pre": null,
+        "post": [
+          4528,
+          "2c312d735c1187b36d7004d694ca99bedfff7ba4eea33e0b873b9412aa78024f"
+        ],
+        "gitSHA": "9a7769542d7b580f46fe65e0fdd204764f800d6d"
+      },
+      {
+        "lane": 2,
+        "path": "src/lib/designAuthorityStatus.ts",
+        "pre": null,
+        "post": [
+          5493,
+          "f577e48f444d615deaa5b8d892bf1a97941581eba2f99e0b081be629435d56e7"
+        ],
+        "gitSHA": "d8067c30662e47a0f9a1982872942bd5b7e1da3b"
+      }
+    ],
+    "App": {
+      "pre": [
+        266142,
+        "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b"
+      ],
+      "historical": [
+        266448,
+        "3af6eb62d9f5a67b2a72dd9f344e453839d117ba1a7472c52dbc9a446ab35219"
+      ],
+      "historicalGit": "365c911b76562e4b6f8db28de5e7d8fb3577d4d5",
+      "post": [
+        266516,
+        "ff884cb3bd3430e8de180d61ae368ad13b5a12bee2523eeae37cc0ebaebd7f2f"
+      ],
+      "gitSHA": "9e73e4d96779079fc5ac410f93fc44658b3553a3",
+      "inverseExact": true
+    }
+  },
+  "remoteReadback": [
+    {
+      "path": "src/lib/kzBoardOneLinkIntentV1.test.ts",
+      "gitSHA": "319cd9708bcdc7d48b7dacac619f19f5e48adbc8",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/lib/kzBoardOneLinkIntentV1.ts",
+      "gitSHA": "56f8840529e47d3a56fb71c6698d2c926852666c",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.test.ts",
+      "gitSHA": "0ba2bff623b2c80bf2c83b6693808dd5cf3a9a79",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.ts",
+      "gitSHA": "dd997d6829f2e1b8827bc34817730544c5314348",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/lib/exportOpaqueImageStagingAdapter.ts",
+      "gitSHA": "ccc3d13ba7315b2f8f881f7a7e15e32523734597",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.css",
+      "gitSHA": "28e135217a2f6a142ad2846e837126174e58db8b",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.test.tsx",
+      "gitSHA": "ad43429f5c331c6dc5b7b6ce899c95ac1f1f9427",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.tsx",
+      "gitSHA": "9a7769542d7b580f46fe65e0fdd204764f800d6d",
+      "remoteExact": true,
+      "created": false
+    },
+    {
+      "path": "src/lib/designAuthorityStatus.ts",
+      "gitSHA": "d8067c30662e47a0f9a1982872942bd5b7e1da3b",
+      "remoteExact": true,
+      "created": false
+    }
+  ],
+  "appGate": {
+    "gitSHA": "9e73e4d96779079fc5ac410f93fc44658b3553a3",
+    "sha256": "ff884cb3bd3430e8de180d61ae368ad13b5a12bee2523eeae37cc0ebaebd7f2f",
+    "bytes": 266516,
+    "remoteExact": true,
+    "sourceBefore": "{rightTab === 'check' && viewMode==='plan' && <DesignAuthorityDisclosure",
+    "sourceAfter": "{import.meta.env.VITE_DESIGN_AUTHORITY_DISCLOSURE_CANDIDATE==='1' && rightTab === 'check' && viewMode==='plan' && <DesignAuthorityDisclosure",
+    "reason": "compile-time explicit opt-in, no URL/localStorage or user runtime toggle; preserve actual component/keyboard source exactly",
+    "default": "unset or not literal 1: no component mount",
+    "enabled": "private development/test build with explicitly set VITE_DESIGN_AUTHORITY_DISCLOSURE_CANDIDATE=1",
+    "note": "ordinary default byte identity unproven; static import/CSS may survive tree shake. Do not claim no runtime delta if built bytes differ; fall back to dormant no-App branch with exact runtime."
+  },
+  "priorActual": {
+    "KZ": "3 suites/45 PASS, TSC PASS; source reference intent-only, no physical/interface/support/renderer/placement/budget/fulfilment admission",
+    "compact": "7 suites/85 PASS + TSC + Vite, first A0 browser socket HOLD before page; no candidate B actual, no visual/keyboard/touch/ordinary export proof; preserved Git1656b38e2c24e957e256560a644939eb6debafa2",
+    "mip": "1 actual synthetic test PASS+TSC, PUBLIC_MIP_BASE_SHARING_SYNTHETIC_LOGICAL_EXACT_ONLY source1258, A0/A1 SHA e5ff1562... exact, 8960→8840 B, 10→7 images/10 logical textures, six positive source-certified mip, four negatives, source preserved, no renderer/native/video/package admission. Does not establish actual HIBIKI/ordinary output equivalence. Existing 10 planner source tests are still to be run in composed target or full."
+  },
+  "staticNewTests": {
+    "KZ": 6,
+    "compact": 6,
+    "mipPlanner": 10,
+    "netFiles": 3,
+    "netTests": 22,
+    "expectedFullIfNoOtherChanges": [
+      476,
+      4913
+    ],
+    "note": "Static: MIP planner six standalone cases plus it.each four =10. Actual full counts authoritative."
+  },
+  "recommendedTarget": [
+    "src/components/DesignAuthorityDisclosure.test.tsx",
+    "src/components/ValidationPanel.test.tsx",
+    "src/components/ValidationPanel.test.ts",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/zoneFrontWallAuthorityV1.test.ts",
+    "src/lib/roomConnectivity.test.ts",
+    "src/App.test.ts",
+    "src/lib/kzBoardOneLinkIntentV1.test.ts",
+    "src/lib/kzOptionalShelfPlanningV1.test.ts",
+    "src/lib/kzBoardDrawingReference.test.ts",
+    "src/lib/fixturePlacement.test.ts",
+    "src/lib/exportOpaqueImagePlanning.test.ts",
+    "src/lib/textureMipChain.test.ts",
+    "src/lib/exporters.test.ts",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/storage.test.ts"
+  ],
+  "adoptionSteps": [
+    "Gate0 stage source exact count/digests and no overlaps; source root original unchanged; stage new nine no App. Verify source imports absent from existing production and candidate new modules not called except tests/internal helpers.",
+    "Gate1 focused targets all pass with no assertion/timeout relaxation; app and node TSC, doc links, full one-worker regression excluding evidence. Rerun exact existing MIP private synthetic harness on combined source only if separately repinned/authorized, not ordinary admission; preserve all first HOLDs. Record actual counts. Any real failure HOLD before runtime adopt.",
+    "Gate2 dormant default build VITE_DESIGN_AUTHORITY_DISCLOSURE_CANDIDATE unset; all 8 raw dist files must equal adopted1255 exact bytes (root prior pair proof). Compare isolated existing 4 actual raw CG diagnostic profiles historical/passive/active/p0 exact source/geometry/material/output fingerprints; ordinary source JSON/SVG/DXF/fixture CSV/zone CSV/spec CSV in supported browser remains pending unless exact runtime identity establishes unchanged artifact. No claim new browser behavior. If binary mismatch, preserve HOLD and do not replace current runtime; source-only development commit with unchanged original dist only if explicitly accepted as separated build/evidence, preferred investigate deterministic difference first.",
+    "Gate3 only after dormant source accepted, separately stage gated App source exact. Build default OFF first and prove all 8 runtime bytes equal dormant. If CSS/import bundle remains different, maintain default original and keep App gate in private evidence only rather than silently adopting. Optional enabled VITE...=1 private build separate exact pin; original ungated candidate never claimed actual UI PASS.",
+    "Gate4 when supported authorized browser available, re-pin exact source/runtime/browser environment and original/B1/absent at1440/390/320 fresh A0/B/A1, assert 44px/no overflow/closed/Enter/Space/Tab/touch/actual images and six ordinary outputs byte exact. No retry/bypass of previous socket HOLD. Disabled gate verify no UI mount/default behavior; enabled candidate only after all original actual gates. No user-facing release before PASS.",
+    "Gate5 integration only dev branch and reachable exact Git evidence. Rollback gated App commit independently retains dormant components; revert dormant source add-only nine files independently restores exact base source digest, old runtime retained. No changes to main, prices, source placement, ordinary export code or registered assets."
+  ],
+  "notClaims": [
+    "native KZ support, placement, registration or installation",
+    "MIP actual HIBIKI image/geometry or ordinary export equivalence",
+    "compact authority browser screenshot/UX/accessibility or user-visible admission",
+    "JIS/physical compliance, production deploy"
+  ]
+}

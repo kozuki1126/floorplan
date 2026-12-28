@@ -1,0 +1,55 @@
+{
+  "terminal": "SOURCE_ONLY_NOT_TESTED",
+  "base": {
+    "srcFiles": 1258,
+    "digest": "2bdcd1be939dbebf36c39ef8a4b680962b3a1eb3e38ca965e5a79be78e419eb5",
+    "actualMipArchive": "39043860dcb209d3e2481c1df40127214e34bd9e"
+  },
+  "candidate": {
+    "root": "/tmp/offline-cg-source-package-hibiki-public-one-mr-1258",
+    "srcFiles": 1258,
+    "digest": "544d6390d0497ad8dcd40c4737c7971055b1d135b392ecd0d207eed21e5b6b07",
+    "changed": {
+      "src/lib/exportOpaqueImageStagingAdapter.ts": {
+        "size": 17841,
+        "sha256": "c02634c3c270a571383b69fa889881d0eb6996adbb5a2b18b66ae87284ad6382",
+        "git": "a2641bce3bb21151b6a8d23de277ca2967e40366"
+      }
+    }
+  },
+  "optIn": {
+    "scripts/offline-cg/opaquePublicOneMr.synthetic.worker.ts": {
+      "size": 24215,
+      "sha256": "bded9e7465d0c540545a1d7e12522602a1ecf9fd509c632ba5ef05eddd671508",
+      "git": "3ae66a7d054969891398adacb286975323bb6555"
+    },
+    "scripts/offline-cg/vitest.opaque-public-one-mr.config.ts": {
+      "size": 270,
+      "sha256": "bc6bd1680a669a36bfda2715f6e27a770dc4bf4e5c4dc4d53541cb94615fd877",
+      "git": "4fbe5cf56e294522f82f3a731478e99d062e0fb4"
+    }
+  },
+  "actualNativeHoldPreserved": "95ce58fa8900444a37b0418e8074b70bd1efddc6",
+  "rules": [
+    "explicit option off by default; no actual HIBIKI run",
+    "same source-certified mip chain exact; additional known architectural roughness only for one-rough role",
+    "actual opaque linear canvas and source callback; no sRGB/alpha/source conflict; preserve wrapper per material, source sharing only",
+    "r185 default [0,255,255,255], exactly present G/B byte, missing channel255",
+    "restore original null slot and preserve original source/mip flags/metadata/factors/normal, no renderer mounting",
+    "legacy writer may increment source version when cloning derived input, source bytes unchanged; candidate B positive no increment"
+  ],
+  "prereg": {
+    "A0": 10,
+    "B": 8,
+    "A1": 10,
+    "logicalTextureCount": 10,
+    "oneMrPacked": 4,
+    "oneMrRejected": 4,
+    "normalUntouched": 2,
+    "rawA0A1Exact": true,
+    "allLogicalExact": true
+  },
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}
