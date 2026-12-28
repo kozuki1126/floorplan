@@ -1,0 +1,282 @@
+{
+  "terminal": "SEVEN_PRESENTATION_DESIGN_GAPS_SOURCE_LEDGER_ONLY",
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "publicOutputAdmission": false,
+  "sourceRows": [
+    {
+      "id": "cafe",
+      "sourceScope": "mixed-older-fixed-scope",
+      "primaryGap": "source-select before new scene",
+      "checklistCards": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/ceil1-n180-E-actual-v1/receipt.json",
+          "sha256": "3ea56e2df96c1a2c949c77edd84ba25af0bbf94f87bac63f788618712adfaf4f",
+          "bytes": 4722,
+          "terminal": "PASS_N180_E_FIXED_COMPOSITION_RAW_ONLY_VISUAL_REVIEW_PENDING"
+        },
+        {
+          "path": "/tmp/ceil1-n180-E-actual-v1/B.png",
+          "sha256": "e93f393646d736cc2e66e8869b464bb8c13b75f60d8543ff081f4661baa7aed4",
+          "bytes": 619604
+        },
+        {
+          "path": "/tmp/cafe-p0-dining-128spp-actual/receipt.json",
+          "sha256": "44531477e6bc8140cf78c909ad56d52bec1e192effcc2d52c7019d048f0d59cb",
+          "bytes": 43514,
+          "terminal": "PASS_DINING_128SPP_LOCAL_CG_WARM_LIGHT_REFERENCE_ONLY"
+        },
+        {
+          "path": "/tmp/cafe-p0-dining-128spp-actual/B.png",
+          "sha256": "f885496fd555b9915891a328b1608de9b6c494000c85a929a03ec7976186a4ba",
+          "bytes": 542178
+        },
+        {
+          "path": "/tmp/cafe-SITE3-oblique40-V2-render-actual/receipt.json",
+          "sha256": "e2c980b113b9977554716a4eef045cd77269a6cba30287c70f7e6e07a66cdf73",
+          "bytes": 14327,
+          "terminal": "PASS_OBLIQUE40_ACTUAL_LOCAL_CAMERA_REFERENCE_VISUAL_REVIEW_REQUIRED"
+        },
+        {
+          "path": "/tmp/cafe-SITE3-oblique40-V2-render-actual/B.png",
+          "sha256": "63c8d605036f286e73cd23ef4c7889b7fcfca8e4be34d708958de32460de7cb3",
+          "bytes": 302593
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "atelier",
+      "sourceScope": "1255 private render; tenant unknown",
+      "primaryGap": "tenant-boundary author before props",
+      "checklistCards": [
+        "A",
+        "B",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/atelier-industry-1255-B-stills/receipt.json",
+          "sha256": "237c8205b75e8e1722ac466e08747be91b496c902fbeac5e500241b8f64d07db",
+          "bytes": 29360,
+          "terminal": "PASS_ATELIER_B_DIAGNOSTIC_STILLS_ONLY_UNKNOWN_BOUNDARIES_VISUAL_REVIEW_REQUIRED"
+        },
+        {
+          "path": "/tmp/atelier-industry-1255-B-stills/corridor-front-partial.png",
+          "sha256": "d806ea5fc6a4ee26e7d62b55e812e755a535a6364cda9f702faba958fb61e49b",
+          "bytes": 323076
+        },
+        {
+          "path": "/tmp/atelier-industry-1255-B-stills/interior-side-and-sales.png",
+          "sha256": "181edba0025163ff67ab8b76ed0f11c0f8d56af112ca82af72638d55b36ebe3d",
+          "bytes": 244994
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "yoru",
+      "sourceScope": "1255 visual old; C320Z source raw separate",
+      "primaryGap": "customer and staff source roles before CG",
+      "checklistCards": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/yoru-official-guided-v1/final-comparison.json",
+          "sha256": "c5f054f48cced6a31346af67d9ec3758f1a2d62f796c1845425e97d74af6cd09",
+          "bytes": 3589,
+          "terminal": "HOLD_YORU_OFFICIAL_GUIDED_VISUAL_SCREEN"
+        },
+        {
+          "path": "/tmp/yoru-official-guided-v1/B-guided.png",
+          "sha256": "1dc3ffa1c1c66362d06d8de7318da0654935e471e56c7711491f946741b3e5b3",
+          "bytes": 190069
+        },
+        {
+          "path": "/tmp/yoru-C320Z-source-plan-receipt.json",
+          "sha256": "8216072f6f1b552c12f812b7f45c2890b8b28ed9b7241c5100509e3f5dab31d2",
+          "bytes": 6035,
+          "terminal": "PASS_B1_C320_NATIVE_BYTES_AND_NOMINAL_ROUTE_ONLY"
+        },
+        {
+          "path": "/tmp/yoru-C320Z-raw-independent.json",
+          "sha256": "ef7c775df0cc1256f1dd2a82b34654b22f42d8ae7dd472a47c330ad85b6d4440",
+          "bytes": 3735,
+          "terminal": "PASS_ACTUAL_C320Z_NATIVE_CG_RAW_FIVE_STOOL_TRANSLATIONS_ONLY"
+        },
+        {
+          "path": "/tmp/yoru-B1-raw-independent.json",
+          "sha256": "56d7e48de2d56553f91e46334a90ecaf749b74a0ea713717a2da914124b2c383",
+          "bytes": 2165,
+          "terminal": "YORU_B1_CG_RAW_TARGET_ONLY_PASS_DIAGNOSTIC"
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "mugi",
+      "sourceScope": "1255 private raw and recent 4 native stills",
+      "primaryGap": "missing oven remains; window optical and merch",
+      "checklistCards": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-render-actual/receipt.json",
+          "sha256": "1155d29ee4b0b239f7d20629e45bc624d362660e80761236eb4bd1ac6a462978",
+          "bytes": 79465,
+          "terminal": "MUGI_FOUR_NATIVE_KEYFRAMES_CAPTURED_REVIEW_REQUIRED"
+        },
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-render-actual/frame-000000.png",
+          "sha256": "2cd580f7a26c4d01b142275155c3b80e4234f4690c44a018932ec335f72a21d9",
+          "bytes": 583274
+        },
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-render-actual/frame-000011.png",
+          "sha256": "f6a629cb5d9bda67f42b005e9117686d68720402837c1c45741ac2de395fe02b",
+          "bytes": 573321
+        },
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-render-actual/frame-000012.png",
+          "sha256": "ebfa71ee7313998f70bada8365b9cf3e43334816a60000931b4779a17a01b29b",
+          "bytes": 558533
+        },
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-render-actual/frame-000018.png",
+          "sha256": "311c597a2675449c7f129422a6ce59289788afed7f86a5a7487d24dc865ebc70",
+          "bytes": 555500
+        },
+        {
+          "path": "/tmp/mugi-walkthrough-pilot-keyframe-independent-audit.json",
+          "sha256": "b13f58e1aa4d4dbbf60f78ba3aa00926824fc1eb1d928d1d54dc974c76752168",
+          "bytes": 3784,
+          "terminal": "PASS_FOUR_NATIVE_KEYFRAME_FILES_SOURCE_LINK_ONLY_HUMAN_VISUAL_REVIEW_PENDING"
+        },
+        {
+          "path": "/tmp/mugi-BL024-walkthrough-gap-source-alternative.json",
+          "sha256": "2793e329748d33f3cc32274c76dab42a52f689426b58a47dd5f4463415236e58",
+          "bytes": 4302,
+          "terminal": "MUGI_BL024_DRAWING_RESERVATION_ALTERNATIVE_ARITHMETIC_ONLY_NO_ADMISSION"
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "hibiki",
+      "sourceScope": "1255 preencode private; public budget HOLD",
+      "primaryGap": "source ceiling and temperature-zone shelf roles",
+      "checklistCards": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/hibiki-industry-three-stills-v1/receipt.json",
+          "sha256": "f750f1d9518582944a8462163772b8905b9be56fa0270a6abd2911bfad3d8904",
+          "bytes": 1069155,
+          "terminal": "INDUSTRY_SOURCE_BOUND_DIAGNOSTIC_STILLS_CAPTURED_VISUAL_REVIEW_PENDING"
+        },
+        {
+          "path": "/tmp/hibiki-industry-three-stills-v1/HIBIKI-sales-whole.png",
+          "sha256": "504c0762833b1f7c09ab7b2e829dc9956c9c2992e5ae973ba37ad8d47647dfd0",
+          "bytes": 296322
+        },
+        {
+          "path": "/tmp/hibiki-industry-three-stills-v1/HIBIKI-chilled-detail.png",
+          "sha256": "7c8831ef72582e896874598e2f014bbd252b8fac42d9f03ea1eadca81d8725f7",
+          "bytes": 365834
+        },
+        {
+          "path": "/tmp/hibiki-industry-three-stills-v1/HIBIKI-storefront.png",
+          "sha256": "89e10f46f598dcb53278b6493f79b079cd0a09ff15133e53ab7dfa23a5a5a66f",
+          "bytes": 236396
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "shiori",
+      "sourceScope": "1255 private; CG-only stock independent",
+      "primaryGap": "platform source support and ceiling",
+      "checklistCards": [
+        "A",
+        "B",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/shiori-stock-actual-v1-audit.json",
+          "sha256": "11e251de47b4aa65935626a92a4016486dad2efc7920eca7187409d17f25674c",
+          "bytes": 1101,
+          "terminal": "SHIORI_CG_STOCK_GEOMETRY_AND_FIXED_STILLS_PASS_VISUAL_REVIEW_REQUIRED"
+        },
+        {
+          "path": "/tmp/shiori-stock-actual-v1/B-SHIORI-sales-whole.png",
+          "sha256": "158ae625aa0cd904bf268e22e943d28f0e5e7beebc4d888d1674d8fa9a29e28d",
+          "bytes": 345607
+        },
+        {
+          "path": "/tmp/shiori-stock-actual-v1/B-SHIORI-bookstore-context.png",
+          "sha256": "196f873a65c3a33b6ec938ccd711302042c10cf467c5d4108922b7b8218efd09",
+          "bytes": 464498
+        }
+      ],
+      "wholeVisual": "HOLD"
+    },
+    {
+      "id": "localmart",
+      "sourceScope": "1255 base private; XFX12 S128-V3 older separate source",
+      "primaryGap": "chill/support/checkout scene identity before quality",
+      "checklistCards": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "actualEvidence": [
+        {
+          "path": "/tmp/localmart-xfx12-reference-light-actual/receipt.json",
+          "sha256": "165f28626a8120703517a450ad676cc8cd6e43d2eb16de7640fe7d96c82c7a10",
+          "bytes": 20870,
+          "terminal": "LOCALMART_XFX12_REFERENCE_LIGHT_LOCAL_NUMERIC_PASS_VISUAL_REVIEW_PENDING"
+        },
+        {
+          "path": "/tmp/localmart-XFX12-S128-V3-actual/receipt.json",
+          "sha256": "0538322e1ea8fe155734c73fb27de8c059d1a7ee4c19cb5934559afabe841878",
+          "bytes": 5656,
+          "terminal": "S128_V3_ALL_NATIVE_ARMS_READY_FOR_AUDIT"
+        },
+        {
+          "path": "/tmp/localmart-XFX12-S128-V3-actual/paired-audit.json",
+          "sha256": "8487fcfead223dde8e49515f9a6eaa57ac4e9e92c9ec92ba696de33e9b09a5eb",
+          "bytes": 6171,
+          "terminal": "HOLD_S128_V3_STRICT_PAIRED_OPTICAL_GATES"
+        },
+        {
+          "path": "/tmp/localmart-XFX12-S128-V3-actual/B17.png",
+          "sha256": "e9f739173af85d180358d6eefafe6d7f9de86cb6b4f12b20d30bbf545194e145",
+          "bytes": 489629
+        }
+      ],
+      "wholeVisual": "HOLD"
+    }
+  ]
+}
