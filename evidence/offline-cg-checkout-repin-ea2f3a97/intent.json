@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1210",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1210,
+    "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/App.tsx",
+      "change": "modify",
+      "before": {
+        "size": 255128,
+        "sha256": "18b71beb993556bf80a664120c740f4ea46f8b7eb59d9350216f5385a2a3e3f3"
+      },
+      "after": {
+        "size": 256339,
+        "sha256": "41b26b72f694d54ae2ebdc170c524f8a250c40dec11e660acb61375f1e164cef"
+      }
+    },
+    {
+      "path": "src/components/CheckoutSupportPlanningReferencePanel.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7323,
+        "sha256": "652bc98a525cdc53b4dd9b135a738393c831ed2257a382a2be04449a1b3ddb32"
+      }
+    },
+    {
+      "path": "src/components/CheckoutSupportPlanningReferencePanel.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 6358,
+        "sha256": "1941fb0a3c773fbf0b3bbcd1d7e00ef1cb6bd590e00245c1373593df96a279fb"
+      }
+    },
+    {
+      "path": "src/components/CheckoutSupportReferenceSession.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 8278,
+        "sha256": "43d08c04d7b6a8d40ab75b690755d649ab9e98dea6e792b820132677133ea20a"
+      }
+    },
+    {
+      "path": "src/components/CheckoutSupportReferenceSession.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 9748,
+        "sha256": "9ac16f5cfccb8a6a6a88b716d3fbcbc6df039b7a4006684972b7b3ea02682537"
+      }
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "change": "modify",
+      "before": {
+        "size": 211978,
+        "sha256": "dcab0959ddb030e665b7b67cc84b77e2c4d348b1bfcc770fbbc2c85cda74fd6f"
+      },
+      "after": {
+        "size": 212123,
+        "sha256": "122cc8e109fbec597392f087f56bcd9f441104fdb9c4267eed9fb027aa82198f"
+      }
+    },
+    {
+      "path": "src/lib/checkoutSupportSnapshotAdapterV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 9119,
+        "sha256": "b0f7156f9a8edd0598a03018b37450b49eaa0d86dba5d032e683c94e89e37d45"
+      }
+    },
+    {
+      "path": "src/lib/checkoutSupportSnapshotAdapterV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 11171,
+        "sha256": "adc39b3fc7087a0f8aac7411a06b6e0eb55dca141105669cdefca3f571d2d1b7"
+      }
+    }
+  ]
+}
