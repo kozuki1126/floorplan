@@ -1,0 +1,112 @@
+{
+  "terminal": "DORMANT_DEV_FOS6_SIBLING_ACTUAL_27_AND_EXPLICIT_PRIVATE_REFERENCE_PASS",
+  "sourceOnlyDevAppendCandidate": true,
+  "priorStaticIntegrationManifestGit": "4f0b01b6fc9b255c875e4f44514e73fc24f0080c",
+  "isolatedStage": "/tmp/rimg-dev-sibling-verify-v1",
+  "sourceFiles": [
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_v1.py",
+      "git": "eb773fe0e17a88013289fac0442d54c429ddf7ea",
+      "sha256": "c6542bbd38dc2427d8dd1e9fe31b69e7f45c45c2ec79fb04235b6faf4b470239",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/test_walkthrough_renderer_image_alias_v1.py",
+      "git": "b207504377e5420f1bb6efb15ef17b83fb6145a6",
+      "sha256": "c2dabdbdda43c85baef2682fbe5042bc7f7b5c4f6853f5f9cdb3ca8a67b9876d",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_fos6_v1.py",
+      "git": "f18335305fdb4a16f37f1474359e5a0a6ba6d502",
+      "sha256": "28e2bd67d6825dc0c8e29bf451af2e41afe4741245be06105dc0861257471879",
+      "new": true
+    },
+    {
+      "path": "scripts/test_walkthrough_renderer_image_alias_fos6_v1.py",
+      "git": "69f987478a9e153c08dd6de2c1c1f2f909d551ee",
+      "sha256": "7e5d4eeadd49f8c605b1985d12f853161bf4a95fccfff6bbfc9140f1fbcfba07",
+      "new": true
+    }
+  ],
+  "actualOldTests": {
+    "pass": 13,
+    "total": 13,
+    "seconds": 0.007
+  },
+  "actualNewTests": {
+    "pass": 14,
+    "total": 14,
+    "seconds": 2.178
+  },
+  "explicitPrivateOutput": {
+    "terminal": "PASS_FOS6_EXPLICIT_PRIVATE_IMPORT_REFERENCE_ONLY",
+    "directory": "/tmp/rimg-dev-fos6-explicit-v1",
+    "rawSourceSha256": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "actualDerivative": {
+      "path": "private-import-only-image-alias.glb",
+      "bytes": 9139564,
+      "sha256": "3e54001211a2c0619f4c8a7239581e9a116f186cfb05dff602ba5e2d1367a125",
+      "cmpExactPriorPath": "/tmp/fos6-image-alias-v1/private-import-only-image-alias.glb",
+      "priorReconstructionManifestGit": "6035d6cbae2739ef4b5313974046fa5617afd512",
+      "samePriorBytes": true,
+      "duplicatePayloadArchived": false
+    },
+    "actualIndependentReceipt": {
+      "path": "alias-independent.json",
+      "bytes": 113843,
+      "sha256": "d8c043184e088f373738c5615ba04ae167c5a281bc4dbe1145967d5cbe39360c",
+      "samePriorBytes": true,
+      "priorExactGit": "005785eb71a0e37f86614b890b3665e4efae8ea2"
+    },
+    "originalImageRows": 345,
+    "candidateImageRows": 16,
+    "textureWrappers": 351,
+    "materials": 243,
+    "PNGCRC16": true,
+    "BINExact": true,
+    "nonImageJSONExact": true,
+    "materialSamplerUVExact": true,
+    "ordinarySourceUnchanged": true
+  },
+  "actualOriginals": [
+    {
+      "path": "/tmp/rimg-dev-sibling-old13.log",
+      "bytes": 1654,
+      "sha256": "ab12d7966b6e7c92a957f10d8e904eb527307ed2ee24de7cd7a93286a6f9539a",
+      "expectedGit": "1588e9809024939d3af254fcc76e8b80eb28bf4d",
+      "git": "1588e9809024939d3af254fcc76e8b80eb28bf4d"
+    },
+    {
+      "path": "/tmp/rimg-dev-sibling-new14.log",
+      "bytes": 1781,
+      "sha256": "a5ab09cdc1cd8d173225168ebd7c15bdf18f94846ad2192c60dbea767dba13a0",
+      "expectedGit": "f88cc23fb70affb5b088aa85ca88130da918af53",
+      "git": "f88cc23fb70affb5b088aa85ca88130da918af53"
+    },
+    {
+      "path": "/tmp/rimg-dev-sibling-explicit.log",
+      "bytes": 1620,
+      "sha256": "591ed36c6e529d9ad1e9ae4499bc3bc4c189681c4caa02f266cba33b370fb3cb",
+      "expectedGit": "69ff0c784c213d4d48c9d931b67b7263a4867812",
+      "git": "69ff0c784c213d4d48c9d931b67b7263a4867812"
+    },
+    {
+      "path": "/tmp/rimg-dev-fos6-explicit-v1/receipt.json",
+      "bytes": 194952,
+      "sha256": "97916f96fd3eefae5fa52d87823f000a952eb49c15fd22cf5293b52428a5a9a2",
+      "expectedGit": "b487b09913ef92c88cede7685cc81c83a91a2476",
+      "git": "b487b09913ef92c88cede7685cc81c83a91a2476"
+    }
+  ],
+  "allUploadedGitSHA1RecomputedAndMatched": true,
+  "firstPrivateSourceV1HoldArchivedGit": "deccf95dae65ab14217b47b090d35c262125cde1",
+  "privateV2ActualTestLogGit": "d6e06a3b762b0b7f428e17128d990c107f3e5bcc",
+  "priorMemoryOriginalStrictHoldGit": "fbdf4cade96d160ca300ab6f7b4f135d94633d51",
+  "priorMemoryV2IndependentLocalPassGit": "7f32416afe5fcaa6ad8837cfe3f523341c1c75b8",
+  "actualActivation": false,
+  "appSourceDelta": 0,
+  "existingDevGeneralAdmissionUnchanged": true,
+  "productionAdmission": false,
+  "branchMutationByChild": false
+}
