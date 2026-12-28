@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "kind": "fictional-store-oven-planning-overlay-reference-only",
+  "source": {
+    "nativePath": "/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json",
+    "nativeSha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+    "canonicalSha256": "33d820d1c4b36588f0524bd23adbcd36a45c2426347c28115373bd1b5db6dd54",
+    "currentRawSha256": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a",
+    "currentRawReceiptSha256": "e99c1947a1b8b0aa0846692de939aaa4ffc91bfc74835e1f8d2a435c00b78aa0",
+    "planSha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "frame18Sha256": "311c597a2675449c7f129422a6ce59289788afed7f86a5a7487d24dc865ebc70",
+    "probeSha256": "4301c0c1e291a932e600de9e343e0ecbaaa873249171af46ba73708fc7a91283",
+    "emptyFloorFirstHits": 95
+  },
+  "gap": {
+    "key": "oven",
+    "backlogId": "BL-024",
+    "state": "unplaced-reference",
+    "oldReservationMm": [
+      4950,
+      300,
+      1200,
+      1200
+    ],
+    "proposedReservationMm": [
+      4950,
+      300,
+      1270,
+      1300
+    ],
+    "scope": "source arithmetic of separate maintenance and front-door endpoint diagrams; not actual operating envelope or safety",
+    "nominalBodyMm": [
+      5150,
+      450,
+      770,
+      645
+    ],
+    "fixedReferenceFootprintMm": [
+      5150,
+      420,
+      805,
+      740
+    ],
+    "sourceFrontDirection": "+plan-y; reference orientation only; hinge standard non-L",
+    "declaredMaintenanceLeftRightRearMm": [
+      200,
+      300,
+      150
+    ],
+    "frontEndpointBeyondNominalMm": 505,
+    "actualHeatClearance": null,
+    "actualDoorSweep": null,
+    "actualInstallationEnvelope": null,
+    "actualBodySupport": null,
+    "actualHostId": null,
+    "actualFL": null,
+    "actualOperatingAisle": null
+  },
+  "model": {
+    "manufacturer": "マルゼン",
+    "id": "MBCO-4E",
+    "catalogUrl": "https://www.maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_050/",
+    "drawingUrl": "https://www.epoch88.com/wp-content/item_spec/MBCO-4E%28L%29.pdf#page=1",
+    "drawing": "06916 2017.2 p1",
+    "caseMm": [
+      770,
+      645,
+      610
+    ],
+    "modeledFixedMm": [
+      805,
+      740,
+      610
+    ],
+    "fixedProjectionMm": {
+      "front": 65,
+      "right": 35,
+      "rear": 30
+    },
+    "catalogTrays": {
+      "count": 4,
+      "euMm": [
+        450,
+        350
+      ],
+      "eightCutMm": [
+        430,
+        340
+      ],
+      "pitchMm": 88
+    },
+    "power": {
+      "phase": "3φ",
+      "V": 200,
+      "Hz": [
+        50,
+        60
+      ],
+      "kW": 4.5,
+      "handSwitchA": 15
+    },
+    "water": "15A",
+    "drain": "20A",
+    "exhaust": "25A",
+    "massKg": 88,
+    "priceExTaxYen": 874000,
+    "modelStatus": "existing raw + studio v011, whole visual HOLD, not registered",
+    "archiveSha256": "61e5bee10f765d44839bb168e5c23d96013f5e74bbc7ced5aad4d44b72fc23ab",
+    "nearSha256": "f6c2554f0e4b13884839260d5812bee614f2b2343a3df119ca2eba4dbac441d5"
+  },
+  "supportAlternatives": [
+    {
+      "model": "MBK-4",
+      "state": "registered-unplaced",
+      "nominalMm": [
+        770,
+        645,
+        850
+      ],
+      "individualSumHeightMm": 1460,
+      "publishedCombinationHeightMm": 1410
+    },
+    {
+      "model": "MBKH-4E",
+      "state": "registered-and-placed-separate",
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "nominalMm": [
+        770,
+        645,
+        1000
+      ],
+      "individualSumHeightMm": 1610,
+      "publishedCombinationHeightMm": 1560
+    }
+  ],
+  "rejectedEquivalence": [
+    {
+      "model": "SSC-05MSD",
+      "state": "registered-unplaced different steam combi",
+      "closedRefMm": [
+        740,
+        625,
+        715
+      ],
+      "traySource": "2/3GN×5, not same bakery pans",
+      "powerKW": 5.7
+    },
+    {
+      "model": "MIC-3A",
+      "state": "registered-unplaced different mini combi",
+      "closedRefMm": [
+        500,
+        553,
+        403
+      ],
+      "traySource": "1/2GN×3 (bottom depth≤20mm), not same bakery pans"
+    }
+  ],
+  "admissions": {
+    "nativeFixture": false,
+    "nativeDesignWrite": false,
+    "assetRegistration": false,
+    "sourceFulfilled": false,
+    "budgetEffectYen": 0,
+    "quantityCommitted": 0,
+    "installation": false,
+    "physicalSupport": false,
+    "electrical": false,
+    "ventilation": false,
+    "thermalSafety": false,
+    "actualOperation": false,
+    "rendererAdmission": false,
+    "videoAdmission": false
+  }
+}
