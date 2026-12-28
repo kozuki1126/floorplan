@@ -1,0 +1,1920 @@
+{
+  "terminal": "PASS_STATIC_ATELIER_ROOM_DIFFUSE_REFERENCE_GEOMETRY_ONLY",
+  "scope": "Virtual room-wide CG-only area references. No actual light geometry, product installation, photometry, or power demand. Center rays not complete area distribution.",
+  "source": {
+    "glb": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+    "native": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+    "rawReceipt": "35b9c8a3fade50a4f1ed2cd49fb47d7ff0c4b1be82c54f65cfb640d38308cb89"
+  },
+  "lights": [
+    {
+      "id": "sales-west",
+      "nativePositionMm": [
+        2350,
+        5850,
+        2590
+      ],
+      "sizeMm": [
+        2100,
+        5600
+      ],
+      "worldLocationM": [
+        -1.85,
+        -0.4499999999999993,
+        6.79
+      ],
+      "CGPowerIllustrativeW": 646.8,
+      "registerFixture": false,
+      "planningZoneReference": "zone-fiction-atelier-3",
+      "sourceReceiverSamples": [
+        {
+          "worldPositionM": [
+            -1.85,
+            -0.4499999999999993,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -1.85,
+              -0.4499999999999993,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -1.85,
+              -0.4499999999999993,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -2.9000000000000004,
+            2.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -2.9000000000000004,
+              2.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -2.9000000000000004,
+              2.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -0.8000000000000003,
+            2.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -0.8000000000000003,
+              2.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -0.8000000000000003,
+              2.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -2.9000000000000004,
+            -3.25,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -2.9000000000000004,
+              -3.25,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -2.9000000000000004,
+              -3.25,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -0.8000000000000003,
+            -3.25,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -0.8000000000000003,
+              -3.25,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -0.8000000000000003,
+              -3.25,
+              4.199999998211861
+            ]
+          }
+        }
+      ],
+      "virtualBoundsM": [
+        -2.9000000000000004,
+        -0.8,
+        -3.249999999999999,
+        2.3500000000000005,
+        6.79
+      ]
+    },
+    {
+      "id": "sales-east",
+      "nativePositionMm": [
+        6050,
+        5850,
+        2590
+      ],
+      "sizeMm": [
+        2100,
+        5600
+      ],
+      "worldLocationM": [
+        1.8499999999999996,
+        -0.4499999999999993,
+        6.79
+      ],
+      "CGPowerIllustrativeW": 646.8,
+      "registerFixture": false,
+      "planningZoneReference": "zone-fiction-atelier-3",
+      "sourceReceiverSamples": [
+        {
+          "worldPositionM": [
+            1.8499999999999996,
+            -0.4499999999999993,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              1.8499999999999996,
+              -0.4499999999999993,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              1.8499999999999996,
+              -0.4499999999999993,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            0.7999999999999998,
+            2.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              0.7999999999999998,
+              2.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              0.7999999999999998,
+              2.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            2.8999999999999995,
+            2.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              2.8999999999999995,
+              2.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              2.8999999999999995,
+              2.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            0.7999999999999998,
+            -3.25,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              0.7999999999999998,
+              -3.25,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              0.7999999999999998,
+              -3.25,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            2.8999999999999995,
+            -3.25,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              2.8999999999999995,
+              -3.25,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 64,
+            "name": "White_melamine",
+            "owner": "fx-atelier-checkout",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-checkout"
+            },
+            "distanceM": 1.4899999761581422,
+            "pointM": [
+              2.8999999999999995,
+              -3.25,
+              5.300000023841858
+            ]
+          }
+        }
+      ],
+      "virtualBoundsM": [
+        0.7999999999999996,
+        2.8999999999999995,
+        -3.249999999999999,
+        2.3500000000000005,
+        6.79
+      ]
+    },
+    {
+      "id": "front",
+      "nativePositionMm": [
+        4200,
+        9650,
+        2590
+      ],
+      "sizeMm": [
+        4600,
+        1400
+      ],
+      "worldLocationM": [
+        0.0,
+        -4.25,
+        6.79
+      ],
+      "CGPowerIllustrativeW": 354.2,
+      "registerFixture": false,
+      "planningZoneReference": "zone-fiction-atelier-7",
+      "sourceReceiverSamples": [
+        {
+          "worldPositionM": [
+            0.0,
+            -4.25,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              0.0,
+              -4.25,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              0.0,
+              -4.25,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -2.3000000000000003,
+            -3.549999999999999,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -2.3000000000000003,
+              -3.549999999999999,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -2.3000000000000003,
+              -3.549999999999999,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            2.3,
+            -3.549999999999999,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              2.3,
+              -3.549999999999999,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 64,
+            "name": "White_melamine",
+            "owner": "fx-atelier-checkout",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-checkout"
+            },
+            "distanceM": 1.6900000238418575,
+            "pointM": [
+              2.3,
+              -3.549999999999999,
+              5.099999976158142
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -2.3000000000000003,
+            -4.949999999999999,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -2.3000000000000003,
+              -4.949999999999999,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -2.3000000000000003,
+              -4.949999999999999,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            2.3,
+            -4.949999999999999,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              2.3,
+              -4.949999999999999,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              2.3,
+              -4.949999999999999,
+              4.199999998211861
+            ]
+          }
+        }
+      ],
+      "virtualBoundsM": [
+        -2.3,
+        2.3,
+        -4.95,
+        -3.55,
+        6.79
+      ]
+    },
+    {
+      "id": "rear",
+      "nativePositionMm": [
+        6200,
+        1600,
+        2590
+      ],
+      "sizeMm": [
+        3100,
+        1400
+      ],
+      "worldLocationM": [
+        2.0,
+        3.8000000000000003,
+        6.79
+      ],
+      "CGPowerIllustrativeW": 238.7,
+      "registerFixture": false,
+      "planningZoneReference": "zone-fiction-atelier-2",
+      "sourceReceiverSamples": [
+        {
+          "worldPositionM": [
+            2.0,
+            3.8000000000000003,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              2.0,
+              3.8000000000000003,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              2.0,
+              3.8000000000000003,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            0.4500000000000002,
+            4.5,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              0.4500000000000002,
+              4.5,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              0.4500000000000002,
+              4.5,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            3.55,
+            4.5,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              3.55,
+              4.5,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 81,
+            "name": "Material_batch_Neutral_charcoal_carpet_stage",
+            "owner": "fx-atelier-fitting2",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-fitting2"
+            },
+            "distanceM": 2.5100000017881396,
+            "pointM": [
+              3.55,
+              4.5,
+              4.27999999821186
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            0.4500000000000002,
+            3.1000000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              0.4500000000000002,
+              3.1000000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              0.4500000000000002,
+              3.1000000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            3.55,
+            3.1000000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              3.55,
+              3.1000000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 119,
+            "name": "Material_batch_Black_synthetic_leather_upholstered_seat",
+            "owner": "fx-atelier-mirror",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-mirror"
+            },
+            "distanceM": 2.1899999940395354,
+            "pointM": [
+              3.55,
+              3.1000000000000005,
+              4.600000005960465
+            ]
+          }
+        }
+      ],
+      "virtualBoundsM": [
+        0.44999999999999996,
+        3.55,
+        3.1000000000000005,
+        4.5,
+        6.79
+      ]
+    },
+    {
+      "id": "stock",
+      "nativePositionMm": [
+        1400,
+        1300,
+        2590
+      ],
+      "sizeMm": [
+        1900,
+        1500
+      ],
+      "worldLocationM": [
+        -2.8000000000000003,
+        4.1000000000000005,
+        6.79
+      ],
+      "CGPowerIllustrativeW": 156.75,
+      "registerFixture": false,
+      "planningZoneReference": "zone-fiction-atelier-1",
+      "sourceReceiverSamples": [
+        {
+          "worldPositionM": [
+            -2.8000000000000003,
+            4.1000000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -2.8000000000000003,
+              4.1000000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -2.8000000000000003,
+              4.1000000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -3.75,
+            4.8500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -3.75,
+              4.8500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 150,
+            "name": "Material_batch_Neo_white_approximate_powder_coat",
+            "owner": "fx-atelier-stock",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-stock"
+            },
+            "distanceM": 0.5400000476837157,
+            "pointM": [
+              -3.75,
+              4.8500000000000005,
+              6.249999952316284
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -1.85,
+            4.8500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -1.85,
+              4.8500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 89,
+            "name": "Material_batch_White_satin_paper_foil_and_edge_board_visual",
+            "owner": "fx-atelier-kallax",
+            "props": {
+              "selectableType": "fixture",
+              "selectableId": "fx-atelier-kallax"
+            },
+            "distanceM": 1.1249999666213988,
+            "pointM": [
+              -1.85,
+              4.8500000000000005,
+              5.665000033378601
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -3.75,
+            3.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -3.75,
+              3.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -3.75,
+              3.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "worldPositionM": [
+            -1.85,
+            3.3500000000000005,
+            6.79
+          ],
+          "above": {
+            "node": 59,
+            "name": "Ceiling_\u67b6\u7a7a\u5185\u88c5_\u5929\u4e95FL2740_\u8a2d\u8a08\u4eee\u5b9a_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 0.15000000067055283,
+            "pointM": [
+              -1.85,
+              3.3500000000000005,
+              6.940000000670553
+            ]
+          },
+          "below": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 2.5900000017881393,
+            "pointM": [
+              -1.85,
+              3.3500000000000005,
+              4.199999998211861
+            ]
+          }
+        }
+      ],
+      "virtualBoundsM": [
+        -3.75,
+        -1.8500000000000003,
+        3.3500000000000005,
+        4.8500000000000005,
+        6.79
+      ]
+    }
+  ],
+  "totalIllustrativeW": 2043.25,
+  "camera": {
+    "id": "interior-side-and-sales",
+    "eye": [
+      4550,
+      9300,
+      1620
+    ],
+    "aim": [
+      1700,
+      3800,
+      1200
+    ],
+    "lens": 24
+  },
+  "patches": [
+    {
+      "pixelCenterXY": [
+        80,
+        150
+      ],
+      "sizePx": 9,
+      "role": "wall-atelier-facility-west-reference",
+      "light": "sales-west",
+      "rays": [
+        {
+          "pixelXY": [
+            76,
+            146
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341105,
+            -0.9876761496456412,
+            5.869573433616093
+          ],
+          "cameraDistanceM": 5.352026508408422,
+          "lightDistanceM": 2.525941549629619
+        },
+        {
+          "pixelXY": [
+            76,
+            150
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341105,
+            -0.9894102934675439,
+            5.826197933683565
+          ],
+          "cameraDistanceM": 5.350857021655293,
+          "lightDistanceM": 2.542435425704422
+        },
+        {
+          "pixelXY": [
+            76,
+            154
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341106,
+            -0.99114548313573,
+            5.7827962743835934
+          ],
+          "cameraDistanceM": 5.350039133457299,
+          "lightDistanceM": 2.5595698437346903
+        },
+        {
+          "pixelXY": [
+            80,
+            146
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341104,
+            -0.9422442940527733,
+            5.870003330577513
+          ],
+          "cameraDistanceM": 5.376887497537524,
+          "lightDistanceM": 2.516505180387721
+        },
+        {
+          "pixelXY": [
+            80,
+            150
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341105,
+            -0.9439796663656175,
+            5.8262516980256365
+          ],
+          "cameraDistanceM": 5.375704168630492,
+          "lightDistanceM": 2.5331653531665492
+        },
+        {
+          "pixelXY": [
+            80,
+            154
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341105,
+            -0.9457160943470817,
+            5.78247345030582
+          ],
+          "cameraDistanceM": 5.374876896187943,
+          "lightDistanceM": 2.55047921000655
+        },
+        {
+          "pixelXY": [
+            84,
+            146
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341105,
+            -0.8960175824930565,
+            5.870440748829014
+          ],
+          "cameraDistanceM": 5.402458203991625,
+          "lightDistanceM": 2.5077122854205878
+        },
+        {
+          "pixelXY": [
+            84,
+            150
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341106,
+            -0.8977539609901997,
+            5.826306403293753
+          ],
+          "cameraDistanceM": 5.401261062151658,
+          "lightDistanceM": 2.524537376244862
+        },
+        {
+          "pixelXY": [
+            84,
+            154
+          ],
+          "role": "wall-atelier-facility-west-reference",
+          "worldPointM": [
+            -4.140000001341104,
+            -0.8994914050138338,
+            5.78214497477264
+          ],
+          "cameraDistanceM": 5.400424505866547,
+          "lightDistanceM": 2.542029559466138
+        }
+      ]
+    },
+    {
+      "pixelCenterXY": [
+        540,
+        205
+      ],
+      "sizePx": 9,
+      "role": "wall-atelier-facility-rear-reference",
+      "light": "rear",
+      "rays": [
+        {
+          "pixelXY": [
+            536,
+            201
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.2926255233414008,
+            5.340000001341105,
+            4.843899384552293
+          ],
+          "cameraDistanceM": 9.291591051420252,
+          "lightDistanceM": 3.012313930041451
+        },
+        {
+          "pixelXY": [
+            536,
+            205
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.295012977079721,
+            5.340000001341105,
+            4.765943379043612
+          ],
+          "cameraDistanceM": 9.3000891908441,
+          "lightDistanceM": 3.0619252043925806
+        },
+        {
+          "pixelXY": [
+            536,
+            209
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.29740284183680465,
+            5.340000001341105,
+            4.687908648075675
+          ],
+          "cameraDistanceM": 9.30924257471747,
+          "lightDistanceM": 3.1127520201505012
+        },
+        {
+          "pixelXY": [
+            540,
+            201
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.3614822228338311,
+            5.340000001341105,
+            4.847656511375166
+          ],
+          "cameraDistanceM": 9.29102705442708,
+          "lightDistanceM": 2.971369842012848
+        },
+        {
+          "pixelXY": [
+            540,
+            205
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.3638950991567235,
+            5.340000001341107,
+            4.77000260745844
+          ],
+          "cameraDistanceM": 9.29947781452853,
+          "lightDistanceM": 3.0213951606118457
+        },
+        {
+          "pixelXY": [
+            540,
+            209
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.36631040278334176,
+            5.340000001341107,
+            4.692270585318865
+          ],
+          "cameraDistanceM": 9.308578822073736,
+          "lightDistanceM": 3.0726227235706904
+        },
+        {
+          "pixelXY": [
+            544,
+            201
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.4298108796493777,
+            5.340000001341105,
+            4.8513848258483385
+          ],
+          "cameraDistanceM": 9.29097331590673,
+          "lightDistanceM": 2.931778073328392
+        },
+        {
+          "pixelXY": [
+            544,
+            205
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.4322487190524686,
+            5.340000001341107,
+            4.774030691201664
+          ],
+          "cameraDistanceM": 9.29937721955172,
+          "lightDistanceM": 2.9822099753471507
+        },
+        {
+          "pixelXY": [
+            544,
+            209
+          ],
+          "role": "wall-atelier-facility-rear-reference",
+          "worldPointM": [
+            0.43468900145875994,
+            5.340000001341107,
+            4.696599038569893
+          ],
+          "cameraDistanceM": 9.30842639611518,
+          "lightDistanceM": 3.0338302707305917
+        }
+      ]
+    },
+    {
+      "pixelCenterXY": [
+        350,
+        90
+      ],
+      "sizePx": 9,
+      "role": "wall-atelier-stock-front",
+      "light": "sales-west",
+      "rays": [
+        {
+          "pixelXY": [
+            346,
+            86
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.634253817935371,
+            2.8400000013411058,
+            6.917144284859062
+          ],
+          "cameraDistanceM": 7.4523215476614295,
+          "lightDistanceM": 3.384570833790156
+        },
+        {
+          "pixelXY": [
+            346,
+            90
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.63394507826034,
+            2.8400000013411058,
+            6.849804657006387
+          ],
+          "cameraDistanceM": 7.442581936380967,
+          "lightDistanceM": 3.3826389833313173
+        },
+        {
+          "pixelXY": [
+            346,
+            94
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.633635963296348,
+            2.8400000013411066,
+            6.782383174371131
+          ],
+          "cameraDistanceM": 7.433428882680328,
+          "lightDistanceM": 3.382047212536886
+        },
+        {
+          "pixelXY": [
+            350,
+            86
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.5602382907607755,
+            2.8400000013411058,
+            6.912066157499451
+          ],
+          "cameraDistanceM": 7.422243287540764,
+          "lightDistanceM": 3.368002165274532
+        },
+        {
+          "pixelXY": [
+            350,
+            90
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.5598862316446005,
+            2.8400000013411058,
+            6.845035329047382
+          ],
+          "cameraDistanceM": 7.4125390606045505,
+          "lightDistanceM": 3.366165081832201
+        },
+        {
+          "pixelXY": [
+            350,
+            94
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.5595337465655965,
+            2.8400000013411058,
+            6.777923398757719
+          ],
+          "cameraDistanceM": 7.403418391416879,
+          "lightDistanceM": 3.365662489115248
+        },
+        {
+          "pixelXY": [
+            354,
+            86
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.486904767997294,
+            2.840000001341105,
+            6.907034821744137
+          ],
+          "cameraDistanceM": 7.393055754182311,
+          "lightDistanceM": 3.3531246385756126
+        },
+        {
+          "pixelXY": [
+            354,
+            90
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.486510199274934,
+            2.8400000013411058,
+            6.840309973756377
+          ],
+          "cameraDistanceM": 7.383388285280381,
+          "lightDistanceM": 3.351384241782021
+        },
+        {
+          "pixelXY": [
+            354,
+            94
+          ],
+          "role": "wall-atelier-stock-front",
+          "worldPointM": [
+            -2.4861151553586813,
+            2.8400000013411058,
+            6.773504766534808
+          ],
+          "cameraDistanceM": 7.374301358931428,
+          "lightDistanceM": 3.350972186161583
+        }
+      ]
+    },
+    {
+      "pixelCenterXY": [
+        400,
+        280
+      ],
+      "sizePx": 9,
+      "role": "Shell_Floor",
+      "light": "sales-east",
+      "rays": [
+        {
+          "pixelXY": [
+            396,
+            276
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.2672111633032108,
+            1.3734225497292814,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.7488048619255965,
+          "lightDistanceM": 4.444094423023206
+        },
+        {
+          "pixelXY": [
+            396,
+            280
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.2156693765182265,
+            1.2074331464976602,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.582257065766815,
+          "lightDistanceM": 4.342063261917466
+        },
+        {
+          "pixelXY": [
+            396,
+            284
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.1672178880862114,
+            1.0513959938846869,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.426110247127281,
+          "lightDistanceM": 4.2503992428833035
+        },
+        {
+          "pixelXY": [
+            400,
+            276
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.2212356172236212,
+            1.3972462417887055,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.757950947756522,
+          "lightDistanceM": 4.421866902516177
+        },
+        {
+          "pixelXY": [
+            400,
+            280
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.171114707532804,
+            1.2305205658810134,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.591102864032661,
+          "lightDistanceM": 4.319650849048175
+        },
+        {
+          "pixelXY": [
+            400,
+            284
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.1239989044618452,
+            1.073791285399131,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.4346731757172515,
+          "lightDistanceM": 4.227849261085493
+        },
+        {
+          "pixelXY": [
+            404,
+            276
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.1752600711440313,
+            1.4210699338481305,
+            4.19999999821186
+          ],
+          "cameraDistanceM": 5.76754744508638,
+          "lightDistanceM": 4.400136498413588
+        },
+        {
+          "pixelXY": [
+            404,
+            280
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.1265600385473817,
+            1.2536079852643711,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.60038434565069,
+          "lightDistanceM": 4.297707509800577
+        },
+        {
+          "pixelXY": [
+            404,
+            284
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -1.0807799208374789,
+            1.096186576913576,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.443657915317298,
+          "lightDistanceM": 4.205741775748295
+        }
+      ]
+    },
+    {
+      "pixelCenterXY": [
+        570,
+        320
+      ],
+      "sizePx": 9,
+      "role": "Shell_Floor",
+      "light": "front",
+      "rays": [
+        {
+          "pixelXY": [
+            566,
+            316
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6175438926207535,
+            0.8424355231754488,
+            4.19999999821186
+          ],
+          "cameraDistanceM": 5.018632725329542,
+          "lightDistanceM": 5.746508507456936
+        },
+        {
+          "pixelXY": [
+            566,
+            320
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6124205729756649,
+            0.7281701049729161,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 4.910521671215744,
+          "lightDistanceM": 5.644939021948106
+        },
+        {
+          "pixelXY": [
+            566,
+            324
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6075335842969609,
+            0.6191755772435235,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 4.807667984666656,
+          "lightDistanceM": 5.548519430202626
+        },
+        {
+          "pixelXY": [
+            570,
+            316
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6524027306932261,
+            0.8604987392675483,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.037677606188412,
+          "lightDistanceM": 5.766361651538494
+        },
+        {
+          "pixelXY": [
+            570,
+            320
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6464564371074517,
+            0.745806870932114,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 4.92907779477014,
+          "lightDistanceM": 5.664282145690902
+        },
+        {
+          "pixelXY": [
+            570,
+            324
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6407844370280137,
+            0.636405564567796,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 4.825757043288953,
+          "lightDistanceM": 5.567374968999213
+        },
+        {
+          "pixelXY": [
+            574,
+            316
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6872615687656991,
+            0.8785619553596469,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.05695557947373,
+          "lightDistanceM": 5.7864130688300515
+        },
+        {
+          "pixelXY": [
+            574,
+            320
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6804923012392392,
+            0.7634436368913153,
+            4.19999999821186
+          ],
+          "cameraDistanceM": 4.947861328031949,
+          "lightDistanceM": 5.683817984558834
+        },
+        {
+          "pixelXY": [
+            574,
+            324
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            0.6740352897590669,
+            0.6536355518920685,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 4.844068085221161,
+          "lightDistanceM": 5.586417922683817
+        }
+      ]
+    },
+    {
+      "pixelCenterXY": [
+        120,
+        300
+      ],
+      "sizePx": 9,
+      "role": "Shell_Floor",
+      "light": "front",
+      "rays": [
+        {
+          "pixelXY": [
+            116,
+            296
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.813550019245695,
+            -0.803528585535755,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.435778140169869,
+          "lightDistanceM": 5.755816968013366
+        },
+        {
+          "pixelXY": [
+            116,
+            300
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.700744742884961,
+            -0.8890274420945197,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.300838492376804,
+          "lightDistanceM": 5.630252942474872
+        },
+        {
+          "pixelXY": [
+            116,
+            304
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.593821303409527,
+            -0.9700682595935675,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.17326072051868,
+          "lightDistanceM": 5.51195099686384
+        },
+        {
+          "pixelXY": [
+            120,
+            296
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.7738972370072092,
+            -0.7829812347394483,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.417262630718183,
+          "lightDistanceM": 5.742004831365262
+        },
+        {
+          "pixelXY": [
+            120,
+            300
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.662153411337103,
+            -0.8690301157469933,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.282854667804729,
+          "lightDistanceM": 5.616976497694853
+        },
+        {
+          "pixelXY": [
+            120,
+            304
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.5562360769157673,
+            -0.9505922785922558,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.1557818225261896,
+          "lightDistanceM": 5.499182335229925
+        },
+        {
+          "pixelXY": [
+            124,
+            296
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.7342444547687235,
+            -0.7624338839431428,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.399053056298923,
+          "lightDistanceM": 5.728507577991097
+        },
+        {
+          "pixelXY": [
+            124,
+            300
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.6235620797892456,
+            -0.8490327893994665,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.265168233579265,
+          "lightDistanceM": 5.604005721172053
+        },
+        {
+          "pixelXY": [
+            124,
+            304
+          ],
+          "role": "Shell_Floor",
+          "worldPointM": [
+            -3.518650850422008,
+            -0.9311162975909446,
+            4.199999998211861
+          ],
+          "cameraDistanceM": 5.138592204747774,
+          "lightDistanceM": 5.486710567047848
+        }
+      ]
+    }
+  ]
+}
