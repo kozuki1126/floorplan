@@ -1,0 +1,221 @@
+{
+  "profile": "LOCALMART-B2-PET-FICTIONAL-UNBRANDED-LABEL-BAND1-CG-ONLY",
+  "terminal": "SOURCE_ONLY_LABEL_BAND_PLAN_READY_NO_RENDER",
+  "purpose": "existing neutral PET6 unreadable in noisy real reference image; differentiate three unbranded color pairs with local matte band, no actual product/SKU/contents/label text/stock/price/quantity/safety/optical claim",
+  "source": {
+    "assetSha256": "da3f85fc6e19c6a02cedc9e38991c180349c9e163393d9f7f5f27997d5eda60b",
+    "b2ImportSha256": "008fb3a5b02dd8f0e10b81170b97981e364265166c07ba86a1db7c67a86c180e",
+    "b2RenderReceiptSha256": "5aeb233b9eaf5bb6639f5fbd3ae12695592a3cb4b52cde3845a4973153033cb6",
+    "priorBImageSha256": "20a81fbac5aef684bc608cad7159ebda30136132f6716b94b40f9ea0fc463eb6",
+    "rawLabelMaskSha256": "19eee5d97e5efbb9ed3133040532890d0896e51fc3f1c1250a08e3778514f372",
+    "materialRecipeSha256": "5bf1ed0b45bff4722d3774bcd1cdf069f9d2b0a577a72ec290a43e773da290ee"
+  },
+  "sourceGeometricBasis": "verified 60mm dia/184mm height; body actual raw cylinder FL13\u2013103mm at radius30mm. Label FL35\u201395mm within cylindrical section, zero added thickness, no geometry/transform/envelope/UV/normal/native support changes, six shared body meshes, exact source cap material untouched. No logos or text (source projected band ~10\u00d710px too small).",
+  "colorBasis": "actual prior neutral core RGB median nearly gray 114\u2013124 DN; distinguish warm amber / muted green / blue, pairs ordered left\u2192right; convert authored sRGB exact to linear, not color-calibrated actual product",
+  "rows": [
+    {
+      "actorId": "CG-neutral-pet-upper-1",
+      "priorNeutralCoreMedianRgbDN": [
+        114.0,
+        116.0,
+        116.0
+      ],
+      "priorNeutralCoreMedianLumaDN": 115.2218,
+      "labelHex": "#D29D53",
+      "labelLinearRgb": [
+        0.6444796819705821,
+        0.33716361504833037,
+        0.08650046203654976
+      ],
+      "corePixels": 107,
+      "outsideBodyControls": 143,
+      "capControls": 50,
+      "boundaryPixels": 4,
+      "coreBBoxPx": [
+        [
+          268,
+          121
+        ],
+        [
+          278,
+          131
+        ]
+      ]
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-2",
+      "priorNeutralCoreMedianRgbDN": [
+        117.0,
+        116.0,
+        113.0
+      ],
+      "priorNeutralCoreMedianLumaDN": 116.0682,
+      "labelHex": "#D29D53",
+      "labelLinearRgb": [
+        0.6444796819705821,
+        0.33716361504833037,
+        0.08650046203654976
+      ],
+      "corePixels": 111,
+      "outsideBodyControls": 139,
+      "capControls": 46,
+      "boundaryPixels": 10,
+      "coreBBoxPx": [
+        [
+          285,
+          120
+        ],
+        [
+          295,
+          130
+        ]
+      ]
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-3",
+      "priorNeutralCoreMedianRgbDN": [
+        121.0,
+        124.0,
+        122.5
+      ],
+      "priorNeutralCoreMedianLumaDN": 123.3622,
+      "labelHex": "#368E78",
+      "labelLinearRgb": [
+        0.03688945040110004,
+        0.2704977910130658,
+        0.18782077230067787
+      ],
+      "corePixels": 104,
+      "outsideBodyControls": 136,
+      "capControls": 44,
+      "boundaryPixels": 5,
+      "coreBBoxPx": [
+        [
+          303,
+          120
+        ],
+        [
+          312,
+          130
+        ]
+      ]
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-4",
+      "priorNeutralCoreMedianRgbDN": [
+        120.5,
+        122.5,
+        120.0
+      ],
+      "priorNeutralCoreMedianLumaDN": 121.89429999999999,
+      "labelHex": "#368E78",
+      "labelLinearRgb": [
+        0.03688945040110004,
+        0.2704977910130658,
+        0.18782077230067787
+      ],
+      "corePixels": 100,
+      "outsideBodyControls": 135,
+      "capControls": 50,
+      "boundaryPixels": 6,
+      "coreBBoxPx": [
+        [
+          320,
+          120
+        ],
+        [
+          329,
+          129
+        ]
+      ]
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-5",
+      "priorNeutralCoreMedianRgbDN": [
+        119.5,
+        123.0,
+        121.5
+      ],
+      "priorNeutralCoreMedianLumaDN": 122.36019999999999,
+      "labelHex": "#4C79B2",
+      "labelLinearRgb": [
+        0.07227185068231748,
+        0.19120168274079138,
+        0.44520119451622786
+      ],
+      "corePixels": 100,
+      "outsideBodyControls": 134,
+      "capControls": 43,
+      "boundaryPixels": 8,
+      "coreBBoxPx": [
+        [
+          337,
+          119
+        ],
+        [
+          346,
+          128
+        ]
+      ]
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-6",
+      "priorNeutralCoreMedianRgbDN": [
+        120.0,
+        120.5,
+        118.0
+      ],
+      "priorNeutralCoreMedianLumaDN": 120.1791,
+      "labelHex": "#4C79B2",
+      "labelLinearRgb": [
+        0.07227185068231748,
+        0.19120168274079138,
+        0.44520119451622786
+      ],
+      "corePixels": 106,
+      "outsideBodyControls": 137,
+      "capControls": 48,
+      "boundaryPixels": 6,
+      "coreBBoxPx": [
+        [
+          353,
+          119
+        ],
+        [
+          363,
+          128
+        ]
+      ]
+    }
+  ],
+  "materialChange": "object-linked per actor copied material; world Position transformed WORLD\u2192OBJECT POINT and local Z mask, only core band base color palette/alpha1/roughness.62 (illustrative matte), outside preserve exact old linear RGB/alpha.3/roughness.22, cap unchanged. Original mesh shared material remains unchanged and exact restore object slot DATA then remove generated unused material. No geometry labels or text.",
+  "futureActualA0BA1Gates": {
+    "A0": "fresh exact B2 import semantic receipt; all existing8 cans and PET6 visible original; actual A0 decoded exact prior B PNG, otherwise first HOLD before B",
+    "B": "same camera/source/lighting/renderer settings (640\u00d7360 32spp seed17, denoise OFF), six body material slot changes only, all source/old/cap geometry and material fingerprints, native inputs/registry unchanged, original data material shared intact",
+    "predeclaredMasks": {
+      "corePixels": 628,
+      "outsideBodyControls": 824,
+      "capControls": 281,
+      "bandBoundaryExcludedPixels": 39,
+      "coreLocalRangeM": [
+        0.036,
+        0.094
+      ],
+      "bandEdgeDeclaredExclusionM": 0.001,
+      "noPostHocMaskChanges": true,
+      "allMasksExactlyRecomputedActualSourceRaysBeforeRender": true
+    },
+    "eachCore": "fraction maxRGBDelta>=8 DN >=.6 and median maxRGBDelta>=10, fixed original local visibility thresholds; no texture text claim",
+    "colorDirection": "on every core median displayed RGB: amber R\u2212G>=8 and G\u2212B>=5; green G\u2212R>=8 and G\u2212B>=4; blue B\u2212R>=8 and B\u2212G>=4. Fixed before render, illustrative discriminability only. If not met HOLD, no retune.",
+    "controls": "outside-body per actor median maxRGB delta<=3, cap per actor median<=3, existing8 masks and prior150 non-target controls median<=3, global median Y abs delta<=3, new nearwhite fraction<=.01, all original limits; true new indirect appearance effect fails scope even if plausible",
+    "A1": "only after B all fixed gates; restore source object slots/geometry/material exact, A1 decoded equals A0 and historical B; whole visual quality separately HOLD"
+  },
+  "limitations": "actual 32spp source still grainy. Distinct hues may improve readability without changing real material/source facts; no claim of actual optical transmittance or shelf life, no actual packaging labels or text. Label visibility may genuinely HOLD due existing noise/lighting; no post-hoc intensity/threshold changes.",
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "audio": "none",
+  "video": "none"
+}
