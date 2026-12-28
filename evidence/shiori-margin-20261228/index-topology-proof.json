@@ -1,0 +1,694 @@
+{
+  "terminal": "SHIORI_INVERSE_FACES_ALREADY_DISJOINT_INDEX_TOPOLOGY",
+  "rawSha256": "490f2e51d8baba49d4bc35397fa97b86ebbc8a6c143481dff94bb4324d021176",
+  "quantizationMicrometre": 1,
+  "meshRows": [
+    {
+      "mesh": 852,
+      "nodes": [
+        949,
+        956
+      ],
+      "material": 236,
+      "doubleSided": true,
+      "triangles": 576,
+      "duplicateUnorderedIndexTriples": 0
+    },
+    {
+      "mesh": 853,
+      "nodes": [
+        950,
+        957
+      ],
+      "material": 237,
+      "doubleSided": true,
+      "triangles": 576,
+      "duplicateUnorderedIndexTriples": 0
+    }
+  ],
+  "pairsPerStockInstance": 16,
+  "withinMeshDistinctVertexIndexPairs": 8,
+  "crossMeshPairs": 8,
+  "instances": 2,
+  "expandedInversePairs": 32,
+  "sameIndexDuplicatePairs": 0,
+  "pairs": [
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          12000,
+          225000
+        ],
+        [
+          -580000,
+          12000,
+          185000
+        ],
+        [
+          -580000,
+          12000,
+          225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 1,
+        "indices": [
+          1,
+          7,
+          4
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 852,
+        "triangleIndex": 2,
+        "indices": [
+          13,
+          16,
+          19
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          12000,
+          185000
+        ],
+        [
+          -620000,
+          12000,
+          225000
+        ],
+        [
+          -580000,
+          12000,
+          185000
+        ]
+      ],
+      "positive": {
+        "mesh": 852,
+        "triangleIndex": 3,
+        "indices": [
+          13,
+          19,
+          22
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 0,
+        "indices": [
+          1,
+          10,
+          7
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          12000,
+          -185000
+        ],
+        [
+          -580000,
+          12000,
+          -225000
+        ],
+        [
+          -580000,
+          12000,
+          -185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 25,
+        "indices": [
+          49,
+          55,
+          52
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 852,
+        "triangleIndex": 14,
+        "indices": [
+          37,
+          40,
+          43
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          12000,
+          -225000
+        ],
+        [
+          -620000,
+          12000,
+          -185000
+        ],
+        [
+          -580000,
+          12000,
+          -225000
+        ]
+      ],
+      "positive": {
+        "mesh": 852,
+        "triangleIndex": 15,
+        "indices": [
+          37,
+          43,
+          46
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 24,
+        "indices": [
+          49,
+          58,
+          55
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          12000,
+          225000
+        ],
+        [
+          620000,
+          12000,
+          185000
+        ],
+        [
+          620000,
+          12000,
+          225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 49,
+        "indices": [
+          97,
+          103,
+          100
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 852,
+        "triangleIndex": 26,
+        "indices": [
+          61,
+          64,
+          67
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          12000,
+          185000
+        ],
+        [
+          580000,
+          12000,
+          225000
+        ],
+        [
+          620000,
+          12000,
+          185000
+        ]
+      ],
+      "positive": {
+        "mesh": 852,
+        "triangleIndex": 27,
+        "indices": [
+          61,
+          67,
+          70
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 48,
+        "indices": [
+          97,
+          106,
+          103
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          12000,
+          -185000
+        ],
+        [
+          620000,
+          12000,
+          -225000
+        ],
+        [
+          620000,
+          12000,
+          -185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 73,
+        "indices": [
+          145,
+          151,
+          148
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 852,
+        "triangleIndex": 38,
+        "indices": [
+          85,
+          88,
+          91
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          12000,
+          -225000
+        ],
+        [
+          580000,
+          12000,
+          -185000
+        ],
+        [
+          620000,
+          12000,
+          -225000
+        ]
+      ],
+      "positive": {
+        "mesh": 852,
+        "triangleIndex": 39,
+        "indices": [
+          85,
+          91,
+          94
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 72,
+        "indices": [
+          145,
+          154,
+          151
+        ],
+        "sign": -1
+      },
+      "sameMesh": false,
+      "sharedVertexIndices": null
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          2088000,
+          225000
+        ],
+        [
+          -580000,
+          2088000,
+          185000
+        ],
+        [
+          -580000,
+          2088000,
+          225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 13,
+        "indices": [
+          25,
+          31,
+          28
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 2,
+        "indices": [
+          13,
+          16,
+          19
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          2088000,
+          185000
+        ],
+        [
+          -620000,
+          2088000,
+          225000
+        ],
+        [
+          -580000,
+          2088000,
+          185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 3,
+        "indices": [
+          13,
+          19,
+          22
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 12,
+        "indices": [
+          25,
+          34,
+          31
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          2088000,
+          -185000
+        ],
+        [
+          -580000,
+          2088000,
+          -225000
+        ],
+        [
+          -580000,
+          2088000,
+          -185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 37,
+        "indices": [
+          73,
+          79,
+          76
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 26,
+        "indices": [
+          61,
+          64,
+          67
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          -620000,
+          2088000,
+          -225000
+        ],
+        [
+          -620000,
+          2088000,
+          -185000
+        ],
+        [
+          -580000,
+          2088000,
+          -225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 27,
+        "indices": [
+          61,
+          67,
+          70
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 36,
+        "indices": [
+          73,
+          82,
+          79
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          2088000,
+          225000
+        ],
+        [
+          620000,
+          2088000,
+          185000
+        ],
+        [
+          620000,
+          2088000,
+          225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 61,
+        "indices": [
+          121,
+          127,
+          124
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 50,
+        "indices": [
+          109,
+          112,
+          115
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          2088000,
+          185000
+        ],
+        [
+          580000,
+          2088000,
+          225000
+        ],
+        [
+          620000,
+          2088000,
+          185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 51,
+        "indices": [
+          109,
+          115,
+          118
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 60,
+        "indices": [
+          121,
+          130,
+          127
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          2088000,
+          -185000
+        ],
+        [
+          620000,
+          2088000,
+          -225000
+        ],
+        [
+          620000,
+          2088000,
+          -185000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 85,
+        "indices": [
+          169,
+          175,
+          172
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 74,
+        "indices": [
+          157,
+          160,
+          163
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    },
+    {
+      "verticesMicrometre": [
+        [
+          580000,
+          2088000,
+          -225000
+        ],
+        [
+          580000,
+          2088000,
+          -185000
+        ],
+        [
+          620000,
+          2088000,
+          -225000
+        ]
+      ],
+      "positive": {
+        "mesh": 853,
+        "triangleIndex": 75,
+        "indices": [
+          157,
+          163,
+          166
+        ],
+        "sign": 1
+      },
+      "negative": {
+        "mesh": 853,
+        "triangleIndex": 84,
+        "indices": [
+          169,
+          178,
+          175
+        ],
+        "sign": -1
+      },
+      "sameMesh": true,
+      "sharedVertexIndices": 0
+    }
+  ],
+  "implication": "YORU disconnect-index adapter not warranted: within-mesh pairs already disjoint, cross-mesh pairs separate. Actual Blender static import strict count/attribute/owner audit first; no derivative before observed loss."
+}
