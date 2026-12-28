@@ -1,0 +1,135 @@
+{
+  "terminal": "SOURCE_ONLY_CG_IDENTITY_HOST_AND_PROJECTION_REFERENCE_PASS",
+  "nativeSha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+  "rawGlbSha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+  "sidecarSha256": "9d775656a25b65410d164044a81f6982d710c5d146dd523989f05bb93db8dff7",
+  "cameraSamplesSha256": "e6d579db8f6f8466b6d8e01e74d4770d284aecf94236d677395f4753e930e257",
+  "headerNode": 850,
+  "actualRawHeaderVertexCount": 24,
+  "rawHeaderBoundsMmFL": {
+    "min": [
+      2799.9999475479126,
+      3204.9999982118607,
+      2064.9999928474426
+    ],
+    "max": [
+      6065.000052452087,
+      3295.0000017881393,
+      2800.0000071525574
+    ]
+  },
+  "nativeHeaderNominalBoundsMmFL": {
+    "min": [
+      2800,
+      3205,
+      2065
+    ],
+    "max": [
+      6065,
+      3295,
+      2800
+    ]
+  },
+  "signNominalBoundsMmFL": {
+    "min": [
+      2900,
+      3295,
+      2140
+    ],
+    "max": [
+      4700,
+      3307,
+      2500
+    ]
+  },
+  "projections": [
+    {
+      "frame": 0,
+      "aimFL": 1450,
+      "ndcMin": [
+        -0.08457466473870692,
+        0.23515950625991758
+      ],
+      "ndcMax": [
+        0.25533346258449435,
+        0.37263103211390103
+      ],
+      "margin": 0.627368967886099,
+      "visibleByProjectionOnly": true
+    },
+    {
+      "frame": 60,
+      "aimFL": 1450,
+      "ndcMin": [
+        -0.0905573536439765,
+        0.31494795621949756
+      ],
+      "ndcMax": [
+        0.36649367494897434,
+        0.519700894840891
+      ],
+      "margin": 0.480299105159109,
+      "visibleByProjectionOnly": true
+    },
+    {
+      "frame": 119,
+      "aimFL": 1450,
+      "ndcMin": [
+        -0.058620394304930816,
+        0.4644073197539153
+      ],
+      "ndcMax": [
+        0.6404099865464788,
+        0.8735000971091647
+      ],
+      "margin": 0.12649990289083535,
+      "visibleByProjectionOnly": true
+    },
+    {
+      "frame": 120,
+      "aimFL": 1450,
+      "ndcMin": [
+        -0.05858264573167365,
+        0.4644939283225827
+      ],
+      "ndcMax": [
+        0.6406048208062,
+        0.8737531932574895
+      ],
+      "margin": 0.12624680674251054,
+      "visibleByProjectionOnly": true
+    },
+    {
+      "frame": 144,
+      "aimFL": 800,
+      "ndcMin": [
+        -0.10866806519312452,
+        1.2255977173306587
+      ],
+      "ndcMax": [
+        0.8434530822816845,
+        1.8208585321534663
+      ],
+      "margin": -0.8208585321534663,
+      "visibleByProjectionOnly": false
+    },
+    {
+      "frame": 191,
+      "aimFL": 800,
+      "ndcMin": [
+        -0.649548697582791,
+        2.3877031162227893
+      ],
+      "ndcMax": [
+        1.151357770516182,
+        3.2707144729364215
+      ],
+      "margin": -2.2707144729364215,
+      "visibleByProjectionOnly": false
+    }
+  ],
+  "floorMacroProfileObserved": "floor-mineral",
+  "stockWhiteMaterialsRetained": true,
+  "allNativeAndRawInputsReadOnly": true,
+  "scope": "nominal board attachment and projection only; no scene creation, mounting, visibility/occlusion, text readability, material accuracy, design/stock/cost/operation/video approval"
+}

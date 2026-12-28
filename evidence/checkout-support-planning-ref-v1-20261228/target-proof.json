@@ -1,0 +1,67 @@
+{
+  "scope": "Actual scoped pure target and historical native P0 diagnostic; no app/runtime/fixture/CG/physical admission",
+  "rootInventory": {
+    "count": 1208,
+    "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6"
+  },
+  "stageInventory": {
+    "count": 1211,
+    "sha256": "79723a2d0d5c9a4ebb5ecf9aad3005dd2c1dcc6167143d01b350926187f7d94c",
+    "unchanged": 1208,
+    "changed": 0,
+    "deleted": 0
+  },
+  "adoptionOnly": {
+    "count": 1210,
+    "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709"
+  },
+  "sourceMap": "cf6a7e7b122232943ff9806ff2d5cac9b67b0cc8",
+  "logs": [
+    {
+      "name": "target",
+      "path": "/tmp/checkout-support-planning-ref-v1-target.log",
+      "sha256": "7ecf98688f9e2ce67faf1c5d81477641fb9e641598ad364a9317a2c95b484192",
+      "size": 233,
+      "git": "42d22609280614d5ed3736dffc7e1af3a207e639"
+    },
+    {
+      "name": "actual",
+      "path": "/tmp/checkout-support-planning-ref-v1-actual.log",
+      "sha256": "dc5999047bd23fa70f75c5db4a98f8f09fb29616e721361bf74fa6fc5c81cf4b",
+      "size": 228,
+      "git": "acc3e91ca64e7764e68f06441bc0f8a80de08573"
+    },
+    {
+      "name": "tsc",
+      "path": "/tmp/checkout-support-planning-ref-v1-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "target": {
+    "files": 1,
+    "passed": 26
+  },
+  "actualP0": {
+    "files": 1,
+    "passed": 1,
+    "nativeSha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "nativeFixtureCount": 31,
+    "ceilings": 0,
+    "staffBaseFL": 900,
+    "staffTopFL": 1319,
+    "frontRearMargin": 60,
+    "leftRightMargin": 398.3,
+    "lipMargin": -40,
+    "originalSourceUnchanged": true,
+    "nativeAdmission": false,
+    "supportAdmission": false,
+    "physicalAdmission": false,
+    "rendererAdmission": false,
+    "videoAdmission": false
+  },
+  "tsc": "empty log; root exit state separately required",
+  "oldProofsPreserved": true
+}

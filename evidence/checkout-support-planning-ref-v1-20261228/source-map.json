@@ -1,0 +1,43 @@
+{
+  "scope": "source-only candidate; not tested, no UI/native/runtime edits",
+  "rootInventory": {
+    "count": 1208,
+    "sha256": "5031ed608917bfaad647b229d2886c7aad70a17fa4305bcef23a8e8f894082d6"
+  },
+  "candidateInventory": {
+    "count": 1210,
+    "sha256": "6f8bdbfa82d8b67f1b6a8aa973a321be4012dd2985a5296546cb88c34a196709"
+  },
+  "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+  "added": [
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.ts",
+      "git": "8bf95d4f4cbc3793c144700dda0db1d5fafe59be",
+      "bytes": 11708,
+      "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc"
+    },
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.test.ts",
+      "git": "bd86e4f882507c528f7263e0bf9fe880aa12158e",
+      "bytes": 9775,
+      "sha256": "3824755d46888e25abe541bf498be9374e7b00aa4dcb74ea975d292912abc6ff"
+    }
+  ],
+  "actualPrivateDiagnostic": {
+    "path": "src/lib/checkoutSupportPlanningRefV1.actual.test.ts",
+    "git": "b76b805d4e9cfac36f79a04cc4ad724c4ecc67d4",
+    "notAdoptionDelta": true
+  },
+  "prereg": [
+    "target synthetic native documents + actual registered raw files",
+    "app tsc strict",
+    "private actual P0 immutable historical native source and exact source-linked SHA",
+    "source/no-write native support remains false",
+    "future UI separate scope after pure validation; old P0 clip visual HOLD preserved"
+  ],
+  "existingSourceProof": [
+    "3c28e694f55c81b6387435599f16c3dfc61007ac",
+    "7c989746a3dbf2759080aeb3d0ef5b677471447b",
+    "e364d858454ff9784eea0179e6d7d9d0cd0e2af3"
+  ]
+}
