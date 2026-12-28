@@ -1,0 +1,105 @@
+{
+  "terminal": "HOLD_S128_PREREG_SOURCE_UNTEXTURED_ROLE_MINIMUM_STATIC",
+  "sourceFieldNotExecuted": true,
+  "sourceMasksWitnessCounts": {
+    "aisle-floor": {
+      "Shell_Floor": 40
+    },
+    "ceiling": {
+      "Ceiling_\u67b6\u7a7a\u5e97\u8217\u5185\u88c5\u5929\u4e95_FL2640_\u8a2d\u8a08\u4eee\u5b9a_": 50
+    },
+    "gondola": {
+      "Batch_Powder_coated_steel_frame_and_stages": 15,
+      "Batch_Opaque_solid_resin_board": 30
+    }
+  },
+  "sourceRawSHA": "474a85fb4431da6776193060364568b79deee5e088a0f2df55c5a90864a89283",
+  "rows": {
+    "aisle-floor": {
+      "node": 2,
+      "name": "Shell_Floor",
+      "rawMaterial": 0,
+      "PBR": {
+        "baseColorFactor": [
+          0.7304607400847158,
+          0.6866853124288864,
+          0.6104955708001716,
+          1
+        ],
+        "metallicFactor": 0.015,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                7.2,
+                6.3999999999999995
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                7.2,
+                6.3999999999999995
+              ]
+            }
+          }
+        }
+      },
+      "fixedWitnessHitCount": 40,
+      "untexturedNoiseRoleEligible": false
+    },
+    "ceiling": {
+      "node": 801,
+      "name": "Ceiling_\u67b6\u7a7a\u5e97\u8217\u5185\u88c5\u5929\u4e95_FL2640_\u8a2d\u8a08\u4eee\u5b9a_",
+      "rawMaterial": 193,
+      "PBR": {
+        "baseColorFactor": [
+          0.913098651791473,
+          0.8962693533719567,
+          0.8468732315065057,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 339,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                6,
+                4
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 331,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                6,
+                4
+              ]
+            }
+          }
+        }
+      },
+      "fixedWitnessHitCount": 50,
+      "untexturedNoiseRoleEligible": false
+    }
+  },
+  "requiredIndependentGroups": 2,
+  "maximumEligibleNamedGroups": 1,
+  "reason": "Original named floor/ceiling/gondola groups, fixed 40/50 source hits all on linked-texture raw surfaces. No threshold or original eligible groups changed. Actual native full source field not run.",
+  "noRender": true
+}

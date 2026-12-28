@@ -1,0 +1,443 @@
+{
+  "scope": "source-only prereg, no renderer grant; one factor 32->128 spp only",
+  "files": {
+    "/tmp/localmart-xfx12-reference-light-actual/receipt.json": "165f28626a8120703517a450ad676cc8cd6e43d2eb16de7640fe7d96c82c7a10",
+    "/tmp/localmart-xfx12-reference-light-actual/B-12-reference-lights.png": "0801183b8fd15ab561323ae0f9847bbf918c75e394d45d216c3648965d5d3abf",
+    "/tmp/localmart-xfx12-actual-off-import.json": "fab8bf1fb361b5840b8937175e97431df4b4a037c3cf7c42d641976b4ad76727",
+    "/tmp/localmart-XFX12-cg-reference.source-receipt.json": "876eaa401126420186b08e1fb510d9b6caa42c59f13470956b6e0a498c95fe0d",
+    "/tmp/localmart-XFX12-fixed-masks.json": "8b6ae0173e620f8d27ac81eea9316908708a0d4ca73d68d6d1337f7a36bd050b",
+    "/tmp/localmartXfx12ReferenceLightRender.py": "b8cd4aac8ddf932bff3587b4d8aca8895ca7282f936e3eb004eeba1864a325d3",
+    "/tmp/localmartXfx12ActualOffImport.py": "dc943f59cffaf714fc3bfe660d0aa76a171b6fbe4b91fddf7eda423aa6645d6d",
+    "/tmp/slb15081w-static-off-v010-studio-v2-prereg/README.md": "21d0be136451ffd83698ae7e668c9ce8b071d3aeedfe1208f79c2174d81c9b9d",
+    "/tmp/cafe-p0-guide-frame0-actual/guide-admission.json": "c484fac2fc851f19bae22b75a64499ae51f1f296033163b1a50d86c65ccc80c6",
+    "/tmp/cafe-p0-guide-frame0-filtered/comparison.json": "1363bd73126567d594e7e4837a4cb11088d8dda1856d43ad455a89bf5bf077a7"
+  },
+  "sourceFingerprint": "cec62b0135888ed2d6ce67dc57b4e8db20bf8b6c268472a0589228815555f7c5",
+  "actorFingerprint": "95bb8f093daf7c9a540a63cd1478133c6c5293e6b9f2f43e3d38435f0e00790f",
+  "fixedSettings": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32,
+    "sourceStaticPlanRenderNote": "16spp initial note superseded by explicitly approved new 32spp technical diagnostic, camera/probe gates unchanged",
+    "engine": "Cycles",
+    "device": "CPU",
+    "threads": 1,
+    "seed": 17,
+    "denoise": false,
+    "adaptive": false,
+    "maxBounces": 6,
+    "diffuseBounces": 3,
+    "glossyBounces": 3,
+    "transmissionBounces": 4,
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1,
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "lights": [
+      {
+        "name": "LM reference exterior key",
+        "locationM": [
+          5.400000095367432,
+          -8.15999984741211,
+          5.670000076293945
+        ],
+        "rotationRad": [
+          1.125503659248352,
+          3.130211467805566e-08,
+          0.5846013426780701
+        ],
+        "powerW": 2600.0,
+        "sizeM": 8.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "LM reference overhead fill",
+        "locationM": [
+          -3.7799999713897705,
+          1.9199999570846558,
+          8.100000381469727
+        ],
+        "rotationRad": [
+          0.48220446705818176,
+          -1.0737410605088371e-07,
+          -2.0407731533050537
+        ],
+        "powerW": 1800.0,
+        "sizeM": 9.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "LM reference rear fill",
+        "locationM": [
+          4.320000171661377,
+          6.71999979019165,
+          5.400000095367432
+        ],
+        "rotationRad": [
+          1.0673612356185913,
+          1.1529800758580677e-07,
+          2.5702552795410156
+        ],
+        "powerW": 1100.0,
+        "sizeM": 7.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "nearClipM": 0.1,
+    "farClipM": 1000
+  },
+  "camera": {
+    "locationM": [
+      -0.18700000643730164,
+      -2.799999952316284,
+      1.6200000047683716
+    ],
+    "quaternionWXYZ": [
+      0.7305800914764404,
+      0.6817088723182678,
+      -0.026647398248314857,
+      -0.028557732701301575
+    ],
+    "hFovDeg": 65.4704525442152,
+    "vFovDeg": 39.76070472928529
+  },
+  "exactB": {
+    "arm": "B-12-reference-lights",
+    "sourceActorsOff": true,
+    "referenceLightCount": 12,
+    "referenceLights": [
+      {
+        "id": "cg-only-localmart-ceil1-xfx-stock",
+        "posM": [
+          -3.75,
+          3.700000047683716,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-chilled-west",
+        "posM": [
+          -0.20000000298023224,
+          3.3499999046325684,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-chilled-east",
+        "posM": [
+          3.5,
+          3.3499999046325684,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-staff-north",
+        "posM": [
+          -3.75,
+          1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-central-north",
+        "posM": [
+          -0.20000000298023224,
+          1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-east-north",
+        "posM": [
+          3.5,
+          1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-staff-south",
+        "posM": [
+          -3.75,
+          -1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-central-south",
+        "posM": [
+          -0.20000000298023224,
+          -1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-east-south",
+        "posM": [
+          3.5,
+          -1.149999976158142,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          1.5707963705062866
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-checkout",
+        "posM": [
+          -3.75,
+          -3.3499999046325684,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-entry",
+        "posM": [
+          -0.20000000298023224,
+          -3.3499999046325684,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cg-only-localmart-ceil1-xfx-frozen",
+        "posM": [
+          3.5,
+          -3.3499999046325684,
+          2.5889999866485596
+        ],
+        "rotationRad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": "RECTANGLE",
+        "sizeM": [
+          1.2100000381469727,
+          0.07599999755620956
+        ],
+        "energyIllustrativeW": 36.0,
+        "linearColor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "png": {
+      "width": 640,
+      "height": 360,
+      "colorType": 2,
+      "bitDepth": 8,
+      "inflatedScanlineBytes": 691560,
+      "inflatedScanlinesSha256": "bad0dee7dd871f2f279fdd28bbbb9414503d2b12f194260fe273b4cc2d3c74ac",
+      "fileBytes": 578879,
+      "fileSha256": "0801183b8fd15ab561323ae0f9847bbf918c75e394d45d216c3648965d5d3abf"
+    },
+    "decodedRgbSha": "1e4d1d1fab996603a9b84ac4f02741e8b59b195e31bea1d7e237eaf531327fce",
+    "elapsedSeconds": 98.4733630089977
+  },
+  "oldLocalAudit": {
+    "chilled": true,
+    "gondola": true,
+    "aisleFloor": true,
+    "ceiling": true,
+    "eligibleFractionGainAtLeast10": true,
+    "globalMedianGain": true,
+    "newNearWhiteFraction": true
+  }
+}
