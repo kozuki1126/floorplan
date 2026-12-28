@@ -1,0 +1,238 @@
+{
+  "status": "SOURCE_ONLY_PRIVATE_CANDIDATE_UNTESTED_NO_REGISTRATION",
+  "base1303": [
+    1303,
+    "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+  ],
+  "conditionalOpening1309": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "virtualCandidate1303": [
+    1303,
+    "8d29c78002f14d285c998d33b464c4c2b3749a6c40223c2b52c4433f859cd8ed"
+  ],
+  "virtualCandidate1309": [
+    1309,
+    "7ac31a80c637d0d9b87e172d3cbcc4d2bb00ac0f4f8198f85dd98df76956c8b6"
+  ],
+  "exactSixReplacements": [
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "bytes": 28741,
+      "sha256": "5d625628c7d261e370e02c688cbea4dc3ffc5813db6b9a6109182d02efbed6c8",
+      "errors": [],
+      "git": "cc3383d571f9f86a33d63c56b1445dd24cc9fbf5",
+      "preimage": {
+        "bytes": 26308,
+        "sha256": "c4326f2ead0433d05cd02336d19682d2674f034ed521595cf56c40b56cc12ed0"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "bytes": 26638,
+      "sha256": "ad9d07938d507e4f129224bf3a2ab2d4b88aac797bd320644cd15ba2fdc232de",
+      "errors": [],
+      "git": "eb2cd2040cce504f371e06076f235212714d3d9b",
+      "preimage": {
+        "bytes": 22906,
+        "sha256": "05e3f11d0426672ef220b6c16a53653e195ccee7063b657f9bd215ee1a1842b2"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.ts",
+      "bytes": 11448,
+      "sha256": "0dc7a33bf432a32e4e499fc15e53d1f7e4c699e952eafeae87427a62435229c8",
+      "errors": [],
+      "git": "def2ec11d08a5d99399bd03ce8c1581fba12d1d8",
+      "preimage": {
+        "bytes": 10939,
+        "sha256": "aa7ce429d9ca529a0a2a155c3c70978f520107a0d9c69370824b5dfcf960a0fa"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.test.ts",
+      "bytes": 10812,
+      "sha256": "078256f23ae7ad6f0e4461ea9c32cbcfe1640c29c419802e16d4cff6c9d5d9f9",
+      "errors": [],
+      "git": "c7e3ca63764315a0f2b81a597115519472bd9d0b",
+      "preimage": {
+        "bytes": 8483,
+        "sha256": "5af6af474b0bdf025b48bab4bde94877847804ebb7ee68dd725ec74dfe8cae9b"
+      }
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "bytes": 27758,
+      "sha256": "cbe4dd8b6fd9a5967e16398e6a3f657a0b060cfee69328b7e27e1539549d88f3",
+      "errors": [],
+      "git": "f91242b5946c88e29c2c3a3edb3159997d74abf0",
+      "preimage": {
+        "bytes": 26137,
+        "sha256": "453a8ae7383cc34628685f88027c0b887dff7bf5f52b02a40a2435a87ecbfebb"
+      }
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "bytes": 16720,
+      "sha256": "9fa143ae0a113d0c339641995925cb785c46e3b9b00f06d44a548955dff8a079",
+      "errors": [],
+      "git": "addfbb7f908b5f69809be3a20c11928889dda8b1",
+      "preimage": {
+        "bytes": 14684,
+        "sha256": "caaf9ac0dce8fe3b77add036d9a5bbc2f040f89b715a981731a97151a2c7fae8"
+      }
+    }
+  ],
+  "openingDisjoint": [
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.ts",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationReferenceSheetV1.ts"
+  ],
+  "priorSixCatalogDigest": "b68a95a3c624ad882512b03d0842976cb837061169098eec334d1bd7c4d31c3b",
+  "staticSyntax": "rolldown/experimental parseSync all six and both private worker files zero errors; prior six catalog JSON computed independently exact. No TypeScript semantic test, Vite, browser, or full tests run.",
+  "rawProof": {
+    "scriptGit": "96673ede1482e19cc45ab1fd4caa356d04edaea4",
+    "actualReadOnlyReceiptGit": "44852ae91d35e975d6a06330717e040cc1bf1633",
+    "archivePath": "assets/pilots/hoshizaki-usf120at3-white-handle735-lower-closed-reference-v0.1.0-a0-candidate-visual-HOLD.zip",
+    "archiveGit": "4d6999e8c934958373913c305ab74237eb9a6691",
+    "archiveSha": "edd0c193e9107cfb04b235e49bd9668e83a398f188316eff25840a6fd4c47df7",
+    "nearSha": "19de81c854d25ee4f95e26ec0ae2dd494fae48507170d57a759c7947d645b9b7",
+    "midSha": "55ab7165ff26b8a6be280a60682ba72b37932d7e84d202bfd6a5ddbf4d0d1eb5",
+    "farSha": "2c31eaad49013e1240209b619bbff2cadc4a1a9cf3be873de078a0073e23eb56",
+    "counts": [
+      5452,
+      2332,
+      488
+    ],
+    "draws": [
+      5,
+      5,
+      5
+    ],
+    "actualCenterLocalYmm": -17.499998211860657,
+    "exactOldFullRawReceiptSha": "14f96dd3de236a01f31c83f3ff17fa7fdc22426395d775f342c634b779dc674a",
+    "scope": "Exact existing archive raw read only; GLB bytes loaded for hash & position read, not real app runtime GLTFLoader and not new model."
+  },
+  "official": {
+    "page": "https://www.hoshizaki.co.jp/p/rs/usf-120t3/",
+    "drawing": "https://www.hoshizaki.co.jp/dimensions/USF-120AT3_D20135.PDF",
+    "sourceDrawing": "D20135 2018.02.28 visual rechecked",
+    "nominal": [
+      1200,
+      700,
+      1945
+    ],
+    "closedReference": [
+      1200,
+      735,
+      1945
+    ],
+    "modelLocalBounds": [
+      -600,
+      -385,
+      0,
+      600,
+      350,
+      1945
+    ],
+    "sourceOpenEnvelopeArithmetic": [
+      1222,
+      1246
+    ],
+    "sourceOpenAngleUnknown": true,
+    "adjustHeight": [
+      1945,
+      1975
+    ],
+    "twoSupplyRequiredSource": true,
+    "iceCreamDedicatedFreezerSource": true,
+    "priceExcludedFromCandidate": true
+  },
+  "scope": {
+    "why": "Current FOS6 LOCALMART and HIBIKI already contain registered freezer models, not missing fixture display. Original eight alternative BL040 requirements are unplaced reference frames (CVS4 and mini4), not 8 physical units and not USF-specific demand. USF120 model already generated and raw PASS; do not recreate. Add useful explicit dimensions reference while whole visual remains HOLD and no normal placement or registry/preset/price mutation.",
+    "sourceGeometry": "Existing pilot MRS source origin/version/level/status/rect guards reused exactly, MRS draft code and prior six catalog unchanged. New USF pilot draft only, generic sidecar manual remains existing schematic only; no auto add, state/price/export changes. X/Y unrotated closed rectangle top-left, not raw model origin; authored local center shift explicit. New open residual reported only if exact quarter turn and frame, separate diagram arithmetic, not a visible open model or door sweep.",
+    "CVS": {
+      "frame": [
+        10900,
+        2550,
+        850,
+        3400
+      ],
+      "rotation": 90,
+      "closedDraftXY": [
+        10725,
+        3882.5
+      ],
+      "closedResidual": [
+        115,
+        2200
+      ],
+      "openEnvelopeResidual": [
+        -396,
+        2178
+      ]
+    },
+    "mini": {
+      "frame": [
+        13800,
+        4050,
+        3800,
+        1000
+      ],
+      "rotation": 0,
+      "closedDraftXY": [
+        15100,
+        4182.5
+      ],
+      "closedResidual": [
+        2600,
+        265
+      ],
+      "openEnvelopeResidual": [
+        2578,
+        -246
+      ]
+    }
+  },
+  "stageRecipe": "Choose actual adopted base 1303 /tmp/floorpoint-quarterturn-1303-private or conditional *only after adopted* 1309 /tmp/opening-drawing-six-quarterturn-1309-private. Create NEW regular private stage with independent copy of src/ assets/ scripts/ config; immutable symlink only existing external dependencies as approved root stage helper; verify all old src count/fingerprint and exact preimages, then atomic replace six regular leaves from exact Git and recheck whole candidate inventory above. No source mutation in root. Restore worker/config only to scripts/offline-cg, not src. No production source registration, new built-in data, app route changes, or deploy.",
+  "tests": {
+    "target": "taskset -c $ONE_CPU ./node_modules/.bin/vitest run src/lib/dimensionReferenceSidecar.test.ts src/lib/dimensionReferenceWorkspaceState.test.ts src/components/DimensionReferenceWorkspace.test.tsx --maxWorkers=1 --exclude 'evidence/**'",
+    "tsc": [
+      "taskset -c $ONE_CPU ./node_modules/.bin/tsc --noEmit -p tsconfig.app.json",
+      "taskset -c $ONE_CPU ./node_modules/.bin/tsc --noEmit -p tsconfig.node.json"
+    ],
+    "actualWorker": [
+      {
+        "path": "scripts/offline-cg/usfReferenceActual.worker.ts",
+        "sha256": "16bb3bd482113151a02775c5a19955595e65f00b22374b490d417e9a862e97d4",
+        "bytes": 6710,
+        "errors": [],
+        "git": "a274e8408ab43b747226c2ae5cde01f0cd9734dc"
+      },
+      {
+        "path": "scripts/offline-cg/vitest.usf-reference.config.ts",
+        "sha256": "079b911a0c20dc17ce02ffb3cec3879fe22d7be1d59a89e8527da151bff00e27",
+        "bytes": 261,
+        "errors": [],
+        "git": "a2223f1d63898cafd724ec023893c7176d0d34cf"
+      }
+    ],
+    "exactExtract": "unzip -p assets/pilots/hoshizaki-usf120at3-white-handle735-lower-closed-reference-v0.1.0-a0-candidate-visual-HOLD.zip raw/hoshizaki-usf120at3-white-handle735-lower-closed-reference-near.glb > /tmp/usf-reference-v1-near.glb; sha256sum /tmp/usf-reference-v1-near.glb; verify SHA19de... and 279432 bytes, no source write.",
+    "actualCommand": "USF_REFERENCE_ACTUAL_RECEIPT=/tmp/usf-reference-actual-v1.json taskset -c $ONE_CPU ./node_modules/.bin/vitest run --config scripts/offline-cg/vitest.usf-reference.config.ts --maxWorkers=1",
+    "actualScope": "8 exact native built-in sample manifests, actual existing raw archive/GLB bytes hash-bound independent read, real sidecar create/measure/SSR/serialize/reimport/Undo and stale guard, 8 original MRS pilot exact, normal JSON and 2 CSV before/after exact. No browser nor GLTFLoader/native registry/admission.",
+    "build": "Root full/tests only after target+TSC+actual PASS. Default unset VITE_FLOOR_POINT_PLACEMENT_PILOT/VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE/VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE; Vite default expect seven static exact, index changed measured (new explicit existing reference workspace option), raw4 predecessor exact proof separately repinned source inventory if needed, ordinary native/UI actual no claims until gates. Public browser A0/B/A1 representative CVS+mini 1440/390/320 explicit opt-in, sidecar only, old MRS labels/AX/warnings/44px same, exact normal JSON/CSV+other raw outputs separate, stale/Undo/export no native change. True HOLD preserved."
+  },
+  "oldVisual": {
+    "archiveGit": "2de14f5932339541b76cbdfeb72a306983ff4895",
+    "zipSha": "a449779bd5c839710304febe50aede86820708aba763217c3d8b5fdc06510f5f",
+    "file": "evidence/2026-12-26/usf-120at3-studio-actual-HOLD-proof.zip/front-near.png",
+    "sha256": "727d930e443e880e760efc16d3dd6cb73d8e6dfd3b4a211080a0ee2f054b7fd1",
+    "bytes": 471435,
+    "archiveDate": "2026-12-26 00:37",
+    "scope": "Historical actual 640²32spp CPU2 30.21s, whole visual HOLD; not fresh render"
+  }
+}
