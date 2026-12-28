@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART V3 checkout-only static whole-fixture framing, V2 joint HOLD retained",
+  "originalPlanSHA": "f9af0904c1b9f4ec08b28a14254bbab3e80e83b5fd93179e4fde0a904466160d",
+  "originalStaticSHA": "bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35",
+  "originalStillsReceiptSHA": "f9edc4d2c713772fe69887fd623d1971cb78b070a4fdca8b5fc90dd82ccb5d3e",
+  "v2HoldSHA": "24161e21634eedef3fb1f8bfbd5b8fedc8b61b8ce650e35184b8e74f471a37b7",
+  "sourceRawSHA": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+  "sourceGeometryFingerprint": "311fa408c38c4bbc9e4f90c8f157f05dfca38754490c6ca18d60e63fce967858",
+  "sourceUnchanged": true,
+  "shots": [
+    {
+      "id": "I-checkout-v3",
+      "eyeMm": [
+        4500,
+        6600,
+        1620
+      ],
+      "targetMm": [
+        1200,
+        7625,
+        700
+      ],
+      "lensMm": 28,
+      "targetFixtureId": "fx-mart-pos",
+      "sourceExpectedAabbMm": [
+        [
+          350,
+          7400,
+          0
+        ],
+        [
+          2050,
+          7850,
+          1380
+        ]
+      ],
+      "predictedAabbProjectionApprox": [
+        [
+          0.412,
+          0.071
+        ],
+        [
+          0.635,
+          0.787
+        ]
+      ],
+      "framing": "East customer central aisle, not previous enclosed replenishment partition. Ray crosses y7100 at x2890 > source staff zone x2100. Crosses gondola plan edge near x3901, high over source 1200mm by conservative center ray math; actual BVH still mandatory. Product oblique front component, screen face readability unverified."
+    }
+  ],
+  "gates": {
+    "fullFixtureProjectionMargin": 0.04,
+    "eyeMarginMm": 230,
+    "nearFrustumProbeMm": 350,
+    "targetRayHalfOffsetMm": 60,
+    "targetHitsMinimumOf5": 3,
+    "targetCenterRequired": true,
+    "noNearClipVertices": true,
+    "sensorWidthMm": 36,
+    "aspect": [
+      16,
+      9
+    ],
+    "nearClipMm": 100,
+    "expectedImportedTriangles": 86690,
+    "expectedMeshObjects": 975,
+    "sourceFixtures": 21
+  },
+  "lighting": "unchanged V1 neutral rig if later separately admitted, 32spp 640x360",
+  "rendererAdmission": false,
+  "videoAdmission": false
+}
