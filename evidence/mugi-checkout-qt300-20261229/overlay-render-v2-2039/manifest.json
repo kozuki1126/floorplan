@@ -1,0 +1,66 @@
+{
+  "scope": "actual V2 local still PASS, historical actual A0 byte alias preserved, B and A1 fresh, independent decoded exact A0/A1, no native placement/physical/whole visual/video admission",
+  "archiveBytes": 1179690,
+  "archiveSHA256": "59893763218b78687a87bc55c96f7976b6eeafbaf9fe0ec1e51131ebf01b8591",
+  "files": {
+    "A0.png": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039/A0.png",
+      "bytes": 574756,
+      "sha256": "90528d06ae9d9ebfb6dd26a8972562cecd65d9243a05b992f688c12b87b626dc"
+    },
+    "B.png": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039/B.png",
+      "bytes": 574905,
+      "sha256": "cdb6778f831eb5908adb7135f8b7841fb8778ea29aeaba3cf32bafab7a3d5a29"
+    },
+    "A1.png": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039/A1.png",
+      "bytes": 574756,
+      "sha256": "b46b42cd4d6094c70db69e2892813bb61dac7976128786abb829434f5e08de4c"
+    },
+    "masks.npz": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039/masks.npz",
+      "bytes": 4580,
+      "sha256": "e2999d1278bc743d3c751c7d914813c3241a80c0f51ed4cc1da408fccb681706"
+    },
+    "receipt.json": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039/receipt.json",
+      "bytes": 12085,
+      "sha256": "2883aafafa58c86344345ae3befa8e14b50d678a5382fa17021594aa19c24b35"
+    },
+    "mugi-qt300-overlay-render-v2-2039.log": {
+      "original": "/tmp/mugi-qt300-overlay-render-v2-2039.log",
+      "bytes": 491015,
+      "sha256": "2fede7ea38f20425fc14cb3af64743ea680d0979b53f83ec1aaf7c39e1df725a"
+    },
+    "mugi-qt300-overlay-independent-v2-2039.json": {
+      "original": "/tmp/mugi-qt300-overlay-independent-v2-2039.json",
+      "bytes": 4014,
+      "sha256": "0a18ea95b143af633fdfc31114e80523a064c9cfea4ec481db3a8dc58ecf37e2"
+    }
+  },
+  "parts": [
+    {
+      "path": "part000.bin",
+      "offset": 0,
+      "bytes": 480000,
+      "sha256": "7366ee5df406b6343854c964393e9801cf94542c7682c7e48000cfd128ca0ee5",
+      "git": "1057bc6a30fa4082dc28c2ed0d7b7dc76609793c"
+    },
+    {
+      "path": "part001.bin",
+      "offset": 480000,
+      "bytes": 480000,
+      "sha256": "75e452b5437b4ea54ca986c2ca83e0b2c28218a309237d35c34a7e16497e37fe",
+      "git": "16e791b7aa71334c7bdc085194ca5cb7e3ac46fc"
+    },
+    {
+      "path": "part002.bin",
+      "offset": 960000,
+      "bytes": 219690,
+      "sha256": "081596244e7a5f85189fcd6b4c93037eaecfe83db48dc4c21aa7dd9610b8a47a",
+      "git": "f055951c900f2f8d48216cfe9edb520a8992e747"
+    }
+  ],
+  "exactReconstructed": true
+}
