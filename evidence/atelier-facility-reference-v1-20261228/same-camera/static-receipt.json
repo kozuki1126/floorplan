@@ -1,0 +1,1547 @@
+{
+  "terminal": "PASS_RAW_ATELIER_FICTIONAL_FACILITY_FIXED_CAMERA_RAYS_ONLY",
+  "scope": "Explicit fictional facility geometry, same previous camera. Corridor floor/actual facility still not modeled; no render or installation claim.",
+  "glbSha": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+  "nativeSha": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "rawReceiptSha": "35b9c8a3fade50a4f1ed2cd49fb47d7ff0c4b1be82c54f65cfb640d38308cb89",
+  "priorBStaticSha": "95ae45e6c62a72f6274e0b29d9535700bc746d02dc35e6028350693d25c77a73",
+  "comparisonSha": "9178fcbf7c52e5e61c3c87d32c95e225890490512eb4de2b5ec61b568ea20310",
+  "triangles": 47624,
+  "meshModeCounts": {
+    "4": 81,
+    "1": 16
+  },
+  "geometryRows": 81,
+  "sourceFloorBounds": [
+    {
+      "node": 2,
+      "name": "Shell_Floor",
+      "owner": "Shell_Floor",
+      "props": {
+        "footprintSlab": true,
+        "footprintRegionId": "region-atelier"
+      },
+      "triangles": 12,
+      "worldBounds": [
+        [
+          -4.199999809265137,
+          -5.400000095367432,
+          4.0400000017881394
+        ],
+        [
+          4.199999809265137,
+          5.400000095367432,
+          4.199999998211861
+        ]
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "corridor-front-partial",
+      "eye": [
+        4200,
+        13700,
+        1620
+      ],
+      "aim": [
+        4200,
+        10800,
+        1450
+      ],
+      "lens": 18,
+      "cameraWorldM": [
+        0.0,
+        -8.299999999999999,
+        5.82
+      ],
+      "aimWorldM": [
+        0.0,
+        -5.4,
+        5.65
+      ],
+      "floorBelow": null,
+      "grid": [
+        {
+          "ndc": [
+            -0.8,
+            -0.8
+          ],
+          "hit": {
+            "node": 21,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.966223804275187,
+            "pointM": [
+              -2.3375637052227547,
+              -5.459999998658896,
+              4.336380378261687
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            -0.8
+          ],
+          "hit": {
+            "node": 31,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.5017852415850705,
+            "pointM": [
+              -1.1999999940395358,
+              -5.384143651728332,
+              4.2967529259073105
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 3.4987141183610126,
+            "pointM": [
+              0.0,
+              -5.198935589797414,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            -0.8
+          ],
+          "hit": {
+            "node": 36,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.501785241585072,
+            "pointM": [
+              1.1999999940395363,
+              -5.38414365172833,
+              4.29675292590731
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            -0.8
+          ],
+          "hit": {
+            "node": 38,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.966223804275187,
+            "pointM": [
+              2.3375637052227547,
+              -5.459999998658896,
+              4.336380378261687
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            -0.4
+          ],
+          "hit": {
+            "node": 26,
+            "name": "",
+            "owner": "opening-atelier-left-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-left-glass"
+            },
+            "distanceM": 3.8134010194725336,
+            "pointM": [
+              -2.346274507245472,
+              -5.410800000280142,
+              4.989610553063831
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            -0.4
+          ],
+          "hit": {
+            "node": 31,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.3008521463042984,
+            "pointM": [
+              -1.1999999940395356,
+              -5.344642498789996,
+              4.9705961230906865
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            -0.4
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 5.86470125246085,
+            "pointM": [
+              0.0,
+              -2.663483276453241,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            -0.4
+          ],
+          "hit": {
+            "node": 36,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.3008521463042997,
+            "pointM": [
+              1.199999994039536,
+              -5.3446424987899945,
+              4.9705961230906865
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            -0.4
+          ],
+          "hit": {
+            "node": 43,
+            "name": "",
+            "owner": "opening-atelier-right-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-right-glass"
+            },
+            "distanceM": 3.8134010194725336,
+            "pointM": [
+              2.346274507245472,
+              -5.410800000280142,
+              4.989610553063831
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0
+          ],
+          "hit": {
+            "node": 26,
+            "name": "",
+            "owner": "opening-atelier-left-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-left-glass"
+            },
+            "distanceM": 3.7063331374551423,
+            "pointM": [
+              -2.3153279555550785,
+              -5.410800000280142,
+              5.650633103464698
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 11.147291154379456,
+            "pointM": [
+              -4.140000001341103,
+              2.0322624114796852,
+              5.214315651740846
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0
+          ],
+          "hit": {
+            "node": 51,
+            "name": "",
+            "owner": "wall-atelier-facility-rear-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-rear-reference"
+            },
+            "distanceM": 13.663416049398856,
+            "pointM": [
+              0.0,
+              5.340000001341105,
+              5.020413793024832
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0
+          ],
+          "hit": {
+            "node": 54,
+            "name": "",
+            "owner": "wall-atelier-facility-east-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-east-reference"
+            },
+            "distanceM": 11.14729115437946,
+            "pointM": [
+              4.140000001341105,
+              2.032262411479689,
+              5.214315651740846
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0
+          ],
+          "hit": {
+            "node": 43,
+            "name": "",
+            "owner": "opening-atelier-right-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-right-glass"
+            },
+            "distanceM": 3.7063331374551423,
+            "pointM": [
+              2.3153279555550785,
+              -5.410800000280142,
+              5.650633103464698
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.4
+          ],
+          "hit": {
+            "node": 26,
+            "name": "",
+            "owner": "opening-atelier-left-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-left-glass"
+            },
+            "distanceM": 3.7141156700333613,
+            "pointM": [
+              -2.2851871253670484,
+              -5.410800000280142,
+              6.294445333060438
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.4
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 7.419394172082274,
+            "pointM": [
+              -2.6972649993559936,
+              -1.4796062135331587,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0.4
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 6.911741560849736,
+            "pointM": [
+              0.0,
+              -1.4796062135331578,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0.4
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 7.419394172082274,
+            "pointM": [
+              2.6972649993559936,
+              -1.4796062135331587,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0.4
+          ],
+          "hit": {
+            "node": 43,
+            "name": "",
+            "owner": "opening-atelier-right-glass",
+            "props": {
+              "selectableType": "opening",
+              "selectableId": "opening-atelier-right-glass"
+            },
+            "distanceM": 3.7141156700333613,
+            "pointM": [
+              2.2851871253670484,
+              -5.410800000280142,
+              6.294445333060438
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.8
+          ],
+          "hit": {
+            "node": 23,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.762349373885769,
+            "pointM": [
+              -2.217406726590441,
+              -5.459999998658896,
+              6.902949773734975
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.8
+          ],
+          "hit": {
+            "node": 33,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.2353675784726894,
+            "pointM": [
+              -1.1087033632952206,
+              -5.459999998658896,
+              6.902949773734975
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0.8
+          ],
+          "hit": {
+            "node": 33,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.0394703847956968,
+            "pointM": [
+              0.0,
+              -5.459999998658896,
+              6.902949773734975
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0.8
+          ],
+          "hit": {
+            "node": 33,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.2353675784726894,
+            "pointM": [
+              1.1087033632952206,
+              -5.459999998658896,
+              6.902949773734975
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0.8
+          ],
+          "hit": {
+            "node": 40,
+            "name": "",
+            "owner": "wall-atelier-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-front"
+            },
+            "distanceM": 3.762349373885769,
+            "pointM": [
+              2.217406726590441,
+              -5.459999998658896,
+              6.902949773734975
+            ]
+          }
+        }
+      ],
+      "nearClear": true,
+      "changedRays": [
+        {
+          "ndc": [
+            -0.4,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 11.147291154379456
+        },
+        {
+          "ndc": [
+            0,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-rear-reference",
+          "oldDistance": null,
+          "newDistance": 13.663416049398856
+        },
+        {
+          "ndc": [
+            0.4,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-east-reference",
+          "oldDistance": null,
+          "newDistance": 11.14729115437946
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.4
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 7.419394172082274
+        },
+        {
+          "ndc": [
+            0,
+            0.4
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 6.911741560849736
+        },
+        {
+          "ndc": [
+            0.4,
+            0.4
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 7.419394172082274
+        }
+      ]
+    },
+    {
+      "id": "interior-side-and-sales",
+      "eye": [
+        4550,
+        9300,
+        1620
+      ],
+      "aim": [
+        1700,
+        3800,
+        1200
+      ],
+      "lens": 24,
+      "cameraWorldM": [
+        0.34999999999999964,
+        -3.9000000000000004,
+        5.82
+      ],
+      "aimWorldM": [
+        -2.5,
+        1.6000000000000005,
+        5.4
+      ],
+      "floorBelow": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 1.6200000017881395,
+        "pointM": [
+          0.34999999999999964,
+          -3.9000000000000004,
+          4.199999998211861
+        ]
+      },
+      "grid": [
+        {
+          "ndc": [
+            -0.8,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 4.863710218703256,
+            "pointM": [
+              -3.5810839166570823,
+              -1.538251426183363,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 4.3957106391006,
+            "pointM": [
+              -2.5139801368108263,
+              -0.9852976493539387,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 4.2282151868643245,
+            "pointM": [
+              -1.4468763569645697,
+              -0.43234387252451434,
+              4.19999999821186
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 4.3957106391006,
+            "pointM": [
+              -0.3797725771183126,
+              0.12060990430490826,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            -0.8
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 4.8637102187032575,
+            "pointM": [
+              0.6873312027279441,
+              0.6735636811343335,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            -0.4
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 5.363123261269553,
+            "pointM": [
+              -4.140000001341106,
+              -1.1706920012448259,
+              4.745817077282236
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            -0.4
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 6.5939193761603,
+            "pointM": [
+              -4.140000001341105,
+              0.6993873316379435,
+              4.348501138013516
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            -0.4
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 6.961173733475757,
+            "pointM": [
+              -2.7647737949878954,
+              2.1109669727836593,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            -0.4
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 7.259366403280744,
+            "pointM": [
+              -0.9364244941265041,
+              3.058384337775471,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            -0.4
+          ],
+          "hit": {
+            "node": 2,
+            "name": "Shell_Floor",
+            "owner": "Shell_Floor",
+            "props": {
+              "footprintSlab": true,
+              "footprintRegionId": "region-atelier"
+            },
+            "distanceM": 8.088249691090546,
+            "pointM": [
+              0.8919248067348874,
+              4.005801702767284,
+              4.199999998211861
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 5.279733232848462,
+            "pointM": [
+              -4.140000001341104,
+              -1.1392592052736128,
+              5.513743143203512
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 6.462307585928151,
+            "pointM": [
+              -4.140000001341105,
+              0.728822502125074,
+              5.401285817147326
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0
+          ],
+          "hit": {
+            "node": 4,
+            "name": "",
+            "owner": "wall-atelier-stock-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-stock-front"
+            },
+            "distanceM": 7.6085728298416555,
+            "pointM": [
+              -3.1425454552403904,
+              2.8400000013411058,
+              5.30530909080668
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0
+          ],
+          "hit": {
+            "node": 16,
+            "name": "",
+            "owner": "wall-atelier-stock-side",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-stock-side"
+            },
+            "distanceM": 9.157941621418773,
+            "pointM": [
+              -1.3400000013411053,
+              5.081074712897738,
+              5.226626813775515
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0
+          ],
+          "hit": {
+            "node": 51,
+            "name": "",
+            "owner": "wall-atelier-facility-rear-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-rear-reference"
+            },
+            "distanceM": 9.274184672004223,
+            "pointM": [
+              0.9360894834762711,
+              5.340000001341107,
+              5.282040500583052
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.4
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 5.306620190494043,
+            "pointM": [
+              -4.140000001341104,
+              -1.108157568854196,
+              6.273578740429716
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.4
+          ],
+          "hit": {
+            "node": 57,
+            "name": "",
+            "owner": "wall-atelier-facility-west-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-west-reference"
+            },
+            "distanceM": 6.499123268151182,
+            "pointM": [
+              -4.140000001341106,
+              0.7578345040167775,
+              6.438935356698702
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0.4
+          ],
+          "hit": {
+            "node": 4,
+            "name": "",
+            "owner": "wall-atelier-stock-front",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-stock-front"
+            },
+            "distanceM": 7.628859770281747,
+            "pointM": [
+              -3.142545455240391,
+              2.8400000013411058,
+              6.577646104474155
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0.4
+          ],
+          "hit": {
+            "node": 16,
+            "name": "",
+            "owner": "wall-atelier-stock-side",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-stock-side"
+            },
+            "distanceM": 9.030625833526106,
+            "pointM": [
+              -1.3400000013411049,
+              4.9292960743127345,
+              6.680019635090875
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0.4
+          ],
+          "hit": {
+            "node": 51,
+            "name": "",
+            "owner": "wall-atelier-facility-rear-reference",
+            "props": {
+              "selectableType": "wall",
+              "selectableId": "wall-atelier-facility-rear-reference"
+            },
+            "distanceM": 9.289740189789155,
+            "pointM": [
+              0.8896158174353044,
+              5.340000001341107,
+              6.614032454358032
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.8
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 5.05324499901207,
+            "pointM": [
+              -3.821716459218231,
+              -1.277469389611217,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.8
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 4.567007861348594,
+            "pointM": [
+              -2.7130285241930534,
+              -0.7029674596436242,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0,
+            0.8
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 4.392985249327952,
+            "pointM": [
+              -1.6043405891678746,
+              -0.1284655296760313,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.4,
+            0.8
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 4.567007861348594,
+            "pointM": [
+              -0.49565265414269555,
+              0.4460364002915611,
+              6.940000000670553
+            ]
+          }
+        },
+        {
+          "ndc": [
+            0.8,
+            0.8
+          ],
+          "hit": {
+            "node": 59,
+            "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+            "owner": "ceiling-atelier-facility-fitout-reference",
+            "props": {
+              "selectableType": "ceiling",
+              "selectableId": "ceiling-atelier-facility-fitout-reference"
+            },
+            "distanceM": 5.0532449990120725,
+            "pointM": [
+              0.6130352808824833,
+              1.0205383302591544,
+              6.940000000670553
+            ]
+          }
+        }
+      ],
+      "nearClear": true,
+      "changedRays": [
+        {
+          "ndc": [
+            -0.8,
+            -0.4
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 5.363123261269553
+        },
+        {
+          "ndc": [
+            -0.4,
+            -0.4
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 6.5939193761603
+        },
+        {
+          "ndc": [
+            -0.8,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 5.279733232848462
+        },
+        {
+          "ndc": [
+            -0.4,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 6.462307585928151
+        },
+        {
+          "ndc": [
+            0.8,
+            0
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-rear-reference",
+          "oldDistance": null,
+          "newDistance": 9.274184672004223
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.4
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 5.306620190494043
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.4
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-west-reference",
+          "oldDistance": null,
+          "newDistance": 6.499123268151182
+        },
+        {
+          "ndc": [
+            0.8,
+            0.4
+          ],
+          "old": null,
+          "new": "wall-atelier-facility-rear-reference",
+          "oldDistance": null,
+          "newDistance": 9.289740189789155
+        },
+        {
+          "ndc": [
+            -0.8,
+            0.8
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 5.05324499901207
+        },
+        {
+          "ndc": [
+            -0.4,
+            0.8
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 4.567007861348594
+        },
+        {
+          "ndc": [
+            0,
+            0.8
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 4.392985249327952
+        },
+        {
+          "ndc": [
+            0.4,
+            0.8
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 4.567007861348594
+        },
+        {
+          "ndc": [
+            0.8,
+            0.8
+          ],
+          "old": null,
+          "new": "ceiling-atelier-facility-fitout-reference",
+          "oldDistance": null,
+          "newDistance": 5.0532449990120725
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "ndc": [
+        -0.4,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 11.147291154379456
+    },
+    {
+      "ndc": [
+        0,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-rear-reference",
+      "oldDistance": null,
+      "newDistance": 13.663416049398856
+    },
+    {
+      "ndc": [
+        0.4,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-east-reference",
+      "oldDistance": null,
+      "newDistance": 11.14729115437946
+    },
+    {
+      "ndc": [
+        -0.4,
+        0.4
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 7.419394172082274
+    },
+    {
+      "ndc": [
+        0,
+        0.4
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 6.911741560849736
+    },
+    {
+      "ndc": [
+        0.4,
+        0.4
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 7.419394172082274
+    },
+    {
+      "ndc": [
+        -0.8,
+        -0.4
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 5.363123261269553
+    },
+    {
+      "ndc": [
+        -0.4,
+        -0.4
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 6.5939193761603
+    },
+    {
+      "ndc": [
+        -0.8,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 5.279733232848462
+    },
+    {
+      "ndc": [
+        -0.4,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 6.462307585928151
+    },
+    {
+      "ndc": [
+        0.8,
+        0
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-rear-reference",
+      "oldDistance": null,
+      "newDistance": 9.274184672004223
+    },
+    {
+      "ndc": [
+        -0.8,
+        0.4
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 5.306620190494043
+    },
+    {
+      "ndc": [
+        -0.4,
+        0.4
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-west-reference",
+      "oldDistance": null,
+      "newDistance": 6.499123268151182
+    },
+    {
+      "ndc": [
+        0.8,
+        0.4
+      ],
+      "old": null,
+      "new": "wall-atelier-facility-rear-reference",
+      "oldDistance": null,
+      "newDistance": 9.289740189789155
+    },
+    {
+      "ndc": [
+        -0.8,
+        0.8
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 5.05324499901207
+    },
+    {
+      "ndc": [
+        -0.4,
+        0.8
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 4.567007861348594
+    },
+    {
+      "ndc": [
+        0,
+        0.8
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 4.392985249327952
+    },
+    {
+      "ndc": [
+        0.4,
+        0.8
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 4.567007861348594
+    },
+    {
+      "ndc": [
+        0.8,
+        0.8
+      ],
+      "old": null,
+      "new": "ceiling-atelier-facility-fitout-reference",
+      "oldDistance": null,
+      "newDistance": 5.0532449990120725
+    }
+  ]
+}
