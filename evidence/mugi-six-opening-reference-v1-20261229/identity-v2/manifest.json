@@ -1,0 +1,212 @@
+{
+  "terminal": "MUGI_SIX_OPENING_IDENTITY_PROFILE_CORRECTION_V2_SOURCE_ONLY",
+  "originalPreregGit": "cc2b06d6ae36be2f5af7dbaf4876c3e33a2648bb",
+  "originalSourcePlanGit": "7967121d91fb6b01aed83313740be8c27dbbd5c3",
+  "originalActualHold": {
+    "source": [
+      1315,
+      "6fe59d54df39f9766c88516605726541a1e14c3ad635ec1ab973efd1be6c4dce"
+    ],
+    "target": [
+      0,
+      1
+    ],
+    "appTscPass": true,
+    "actualReturncode": 1,
+    "soleGate": "canonical-source-hold",
+    "actualLogSHA": "c882530b7f54fb6ff3b4c42b11701bef478bd6d5be76ab183909cb48d2081320",
+    "actualLogGit": "d7659582231e40aa9099f73a70604d7e8b8ae6fe",
+    "actualReceiptGit": "dae7e6cae2c3eb84af6f1076ce8a06b4074f7a41",
+    "originalOutputNotCreated": true,
+    "noRasterLaunched": true,
+    "originals": [
+      {
+        "path": "/tmp/mugi-six-opening-reference-1315-actual.json",
+        "bytes": 613,
+        "sha256": "bd6e0ec2eaf71f40eaaf96f657c1c0d8b0d68741113d35fc22b5196a51c8e09d",
+        "git": "dae7e6cae2c3eb84af6f1076ce8a06b4074f7a41",
+        "remoteExact": true
+      },
+      {
+        "path": "/tmp/mugi-six-opening-reference-1315-actual.log",
+        "bytes": 852,
+        "sha256": "c882530b7f54fb6ff3b4c42b11701bef478bd6d5be76ab183909cb48d2081320",
+        "git": "d7659582231e40aa9099f73a70604d7e8b8ae6fe",
+        "remoteExact": true
+      },
+      {
+        "path": "/tmp/mugi-six-opening-reference-1315-stage.json",
+        "bytes": 339,
+        "sha256": "8ec9c7120beec5bbdc5c2b29a7508309d02da9af4f67f294015adec5421685fd",
+        "git": "2f8b31ce7ba8ce64efcc274973098b6c286f5bab",
+        "remoteExact": true
+      },
+      {
+        "path": "/tmp/mugi-six-opening-reference-1315-tsc.json",
+        "bytes": 518,
+        "sha256": "8537cf6b6cbe797a38e50e49761ab1622335c575ff9bbb2e858cf9aa109d223e",
+        "git": "243eb55c6a8a494f995b2ca617944486fce014cb",
+        "remoteExact": true
+      },
+      {
+        "path": "/tmp/mugi-six-opening-reference-1315-tsc.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "remoteExact": true
+      }
+    ]
+  },
+  "diagnosis": {
+    "sourcePreviousActualWorker": "/tmp/mugiNativeCad.bl039.worker.ts uses walkthroughSourceCanonicalV1 for historical canonical.json",
+    "sourceCurrentA3Canonical": "captureCanonicalDocument full native canonical",
+    "sourceCurrentStorageSHA": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+    "sameAsHistoricalReceipt": true,
+    "a3SourceSHA": "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389",
+    "walkthroughProfileSourceSHA": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "independentScriptGit": "2cda44549d3901e4ce7e5fa836ef9994fde27edd",
+    "proof": {
+      "terminal": "RAW_NATIVE_FULL_VS_HISTORICAL_NEUTRAL_PROFILE_STATIC_EXACT",
+      "rawNativeSHA": "86671fdaf5554d081d5b67d19bb2076a744294341c46115627da7ff663749850",
+      "fullCanonicalSHA": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e",
+      "historicalSceneCanonicalSHA": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+      "historicalSceneReproducedByteExact": true,
+      "differingTopLevelKeys": [
+        "updatedAt",
+        "viewSettings"
+      ],
+      "actualCurrentParserNotExecuted": true,
+      "rawUpdatedAt": "2026-12-27T09:00:00.000Z",
+      "historicalUpdatedAt": "1970-01-01T00:00:00.000Z",
+      "rawViewSettings": {
+        "template": "work",
+        "projection": "perspective",
+        "layers": {
+          "spaces": true,
+          "walls": true,
+          "openings": true,
+          "ceilings": true,
+          "fixtures": true,
+          "obstacles": true,
+          "annotations": true,
+          "underlays": true
+        },
+        "sectionBox": {
+          "enabled": false,
+          "minX": -100,
+          "maxX": 100,
+          "minY": -1,
+          "maxY": 20,
+          "minZ": -100,
+          "maxZ": 100
+        },
+        "showShadows": true,
+        "showEdges": true,
+        "showGrid": true,
+        "exposure": 1.08
+      },
+      "historicalViewSettings": {
+        "exposure": 1,
+        "layers": {
+          "annotations": true,
+          "ceilings": false,
+          "fixtures": true,
+          "obstacles": true,
+          "openings": true,
+          "spaces": true,
+          "underlays": true,
+          "walls": true
+        },
+        "projection": "perspective",
+        "sectionBox": {
+          "enabled": false,
+          "maxX": 1000,
+          "maxY": 1000,
+          "maxZ": 1000,
+          "minX": -1000,
+          "minY": -1000,
+          "minZ": -1000
+        },
+        "showEdges": true,
+        "showGrid": true,
+        "showShadows": true,
+        "template": "work"
+      }
+    },
+    "actualCurrentParserReadbackPending": true
+  },
+  "v2": {
+    "base": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "source": [
+      1315,
+      "4db4fc170a257549aae7d72bcd4e991b00876510010f1fd5fe8c70450b758e83"
+    ],
+    "sourcePath": "src/lib/mugiSixOpeningReferenceV1.ts",
+    "bytes": 23608,
+    "sha256": "4fb829c57bb5e78a4f9aa1ed11457a6cd5d21336ebabf567dbb8d04988b88fad",
+    "git": "6c953e1b473a6fdaac720a50272a5b5485fc87c8",
+    "onlySourceAuthorityProfileCorrection": true,
+    "fullSourceSHAExpected": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e",
+    "historicalSceneSHAExpected": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "primaryPredictedSHAUnchanged": "6ffaada10ccefe5ed38f03467a854280561148de722aebaccc05ca2547fc5dea",
+    "detailMetadataSourceFullAndHistoricalSeparate": true,
+    "actualIdentityReadbackBeforePair": "/tmp/mugi-six-opening-reference-1315-v2-identity-readback",
+    "rawIndependentFullCurrentParserFullByteExactRequired": true,
+    "historicalNeutralCurrentParserPriorBytesExactRequired": true,
+    "ifMismatchNoPair": true
+  },
+  "restore": [
+    [
+      "/tmp/mugiSixOpeningReferenceV2.ts",
+      "6c953e1b473a6fdaac720a50272a5b5485fc87c8"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315-v2.worker.ts",
+      "36736190696c5f85fe0fc64fe8d519b7c3d0cd0e"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315-v2-raster.py",
+      "a79ea2c9ef125c04c04ebbe80ea5339c94ef6e8b"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315-v2-run.py",
+      "9089ded92b501f07a023c4706056c7d950eaa238"
+    ]
+  ],
+  "commands": [
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py pre",
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py stage",
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py tsc",
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py actual",
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py raster",
+    "python -B /tmp/mugi-six-opening-reference-1315-v2-run.py compare"
+  ],
+  "gates": {
+    "original4GiBCPU1Unchanged": true,
+    "actualTarget": [
+      1,
+      1
+    ],
+    "negativeNoArtifact7": true,
+    "priorSixGapGeometryAndPixelMasksUnchanged": true,
+    "detailGlyphAndRowCheckUnchanged": true,
+    "normalWorkerDiscoveryNoChange": true,
+    "publicActivation": false,
+    "adoption": false
+  },
+  "gitPathMap": {
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/static-profile-comparison.mjs": "2cda44549d3901e4ce7e5fa836ef9994fde27edd",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/first-HOLD/mugi-six-opening-reference-1315-actual.json": "dae7e6cae2c3eb84af6f1076ce8a06b4074f7a41",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/first-HOLD/mugi-six-opening-reference-1315-actual.log": "d7659582231e40aa9099f73a70604d7e8b8ae6fe",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/first-HOLD/mugi-six-opening-reference-1315-stage.json": "2f8b31ce7ba8ce64efcc274973098b6c286f5bab",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/first-HOLD/mugi-six-opening-reference-1315-tsc.json": "243eb55c6a8a494f995b2ca617944486fce014cb",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/first-HOLD/mugi-six-opening-reference-1315-tsc.log": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/mugiSixOpeningReferenceV2.ts": "6c953e1b473a6fdaac720a50272a5b5485fc87c8",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/mugi-six-opening-reference-1315-v2.worker.ts": "36736190696c5f85fe0fc64fe8d519b7c3d0cd0e",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/mugi-six-opening-reference-1315-v2-raster.py": "a79ea2c9ef125c04c04ebbe80ea5339c94ef6e8b",
+    "evidence/mugi-six-opening-reference-v1-20261229/identity-v2/mugi-six-opening-reference-1315-v2-run.py": "9089ded92b501f07a023c4706056c7d950eaa238"
+  }
+}

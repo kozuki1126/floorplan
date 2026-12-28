@@ -1,0 +1,27 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1315,
+    "6fe59d54df39f9766c88516605726541a1e14c3ad635ec1ab973efd1be6c4dce"
+  ],
+  "returncode": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/mugi-six-opening-reference-1315.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "MemAvailableKiB": 4231440,
+  "logSha256": "c882530b7f54fb6ff3b4c42b11701bef478bd6d5be76ab183909cb48d2081320",
+  "logBytes": 852,
+  "sourceExact": true,
+  "gateError": "",
+  "humanReviewPending": true,
+  "publicActivation": false,
+  "adoption": false
+}
