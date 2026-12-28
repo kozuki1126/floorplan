@@ -1,0 +1,71 @@
+{
+  "terminal": "PANEL_V2_PRIVATE_SOURCE_STAGE_EXACT_ONLY",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "base": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "paths": {
+    "src/lib/openingLocationPairedDrawingSetV2.ts": [
+      12872,
+      "ce48ca96d5074be6e3d6007a16670de6fc70ccc99327195f52200ec5249de8c9",
+      "7c8997ca3c67557f5960ac1dcc66f28d938f316e"
+    ],
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts": [
+      5030,
+      "a4b397021f2823deebe7470a729e65388f70107400cc204f9b5846bd58a0f933",
+      "48e7b3a51dd99d6cc6f22c71e2e7b29c2220107e"
+    ]
+  },
+  "priorActualArchiveGit": "1f22770f4ef96a99f10ad227d82b1baa8c16a173",
+  "ordinaryPlanSvgSourceUnchanged": true,
+  "baseAndInodesUnchanged": true,
+  "publicActivation": false,
+  "adoption": false
+}
+
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "3447c9d234f303dfad516aa30826b483a36c039ff98ab6769f9ac33bc7f4eb5d",
+  "logBytes": 248,
+  "MemAvailableKiBBefore": 4307556,
+  "sourceExact": true,
+  "actualCounts": [
+    3,
+    10
+  ],
+  "expectedCounts": [
+    3,
+    10
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false
+}
+
+{
+  "terminal": "HOLD_BEFORE_EXECUTION",
+  "task": "app-tsc",
+  "MemAvailableKiB": 4127820,
+  "minimumKiB": 4194304
+}
+
+resource HOLD app-tsc 4127820 KiB
