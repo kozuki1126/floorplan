@@ -1,0 +1,71 @@
+{
+  "terminal": "SOURCE_ONLY_AST_PARSE_PASS_TESTS_NOT_RUN",
+  "scope": "Source-bound read-only offline frame handoff; no renderer, actual video, package/live authorization or quality/collision admission. Genuine future consumption remains blocked.",
+  "paths": {
+    "scripts/test_walkthrough_batch_handoff_v1.py": {
+      "size": 10750,
+      "sha256": "05af178259a75c157fabbec81f7176814551d30f34960be5ab8b9acd8421900e",
+      "git": "e38d7e90a828ae952cf0cccf31b1a3b23f22921f"
+    },
+    "scripts/walkthrough_batch_handoff_v1.py": {
+      "size": 10826,
+      "sha256": "2e352ab14cbb3427c6817cb823cbc0628be1df2debac7ae2639fccc13af82e2e",
+      "git": "118928af09e96e7f61d59d2f9334c3f8e9a7ed3e"
+    }
+  },
+  "unchangedDependencies": {
+    "scripts/walkthrough_package_preflight_v1.py": {
+      "size": 25298,
+      "sha256": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+      "git": "a4efe57a530ad1674aca09fc26564eb74ac2e49d"
+    },
+    "scripts/walkthrough_camera_math_v1.py": {
+      "size": 18168,
+      "sha256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+    },
+    "scripts/walkthrough_frame_ledger_v1.py": {
+      "size": 22591,
+      "sha256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+    },
+    "scripts/walkthrough_dispatch_plan_v1.py": {
+      "size": 6861,
+      "sha256": "2205e8ff208a2302d804e877628097ca5de8ab7f64cee8f21dda2df6604bd50e",
+      "git": "46e7deccb5aecc2609365cc8873e07dbe493f1ff"
+    },
+    "scripts/test_walkthrough_package_preflight_v1.py": {
+      "size": 11801,
+      "sha256": "cc11995b7bc8dd2f6b4dcf8f564685170a1afe3b093e7bd02a8368cb65afc2dc",
+      "git": "23d292122bfdabbdb596d7e9c48cb208746ca1d6"
+    },
+    "scripts/test_walkthrough_camera_math_v1.py": {
+      "size": 11438,
+      "sha256": "5b4af8097dfea109725330995a1d56277f19d02a92467b811681b6834450e654",
+      "git": "f0f52d855af5b736885258ac943dca301aa44df1"
+    },
+    "scripts/test_walkthrough_frame_ledger_v1.py": {
+      "size": 12332,
+      "sha256": "36e0a533de438656b2b3388a4bea0f072b960a2b6db81c2c32ec08716389adfe",
+      "git": "8801a03bc1439a15e649af18ebeff2d4e3dcb407"
+    },
+    "scripts/test_walkthrough_dispatch_plan_v1.py": {
+      "size": 5021,
+      "sha256": "dd45fa16210179763528431bf74ca019235e39455648f9ba90fe4d3a2f387923",
+      "git": "640d366d0ec179c0b842883d44048beae42e8c00"
+    }
+  },
+  "gap": "Existing frame ledger already validates frame/receipt pairs + atomic journal resume/cancel. Existing dispatch pure planner budgets pending slots and suggests benchmarks, no CLI/fresh filesystem check or exact camera pose join. This script consumes rather than duplicates all four existing modules.",
+  "procedure": [
+    "Run preflight on exact W5 package/direct GLB, camera math already source-bound. Initialize/resume ledger only through existing ledger command.",
+    "Call new CLI --mode describe with explicit root and all source/preflight/job/journal/policy pins, optional calibration raw pin; regenerates preflight from actual package and direct, recomputes camera math and dispatch, validates current ledger and actual frame/receipt bytes. Emits only JSON stdout with progress counts, selectable exact batch hashes or cold benchmark indices.",
+    "Call --mode batch --expected-dispatch-plan-sha256 ... --batch-sha256 ... or --mode benchmark --expected-dispatch-plan-sha256 ... --benchmark-index N. Current pending slot/pose exact, no cross-cut or accepted overwrite; emits exact expected relative PNG/receipt slots + camera poses. Re-scan before any use.",
+    "Cancelled, missing/failed, stale ledger/dispatch, changed accepted frame/receipt, newly produced pending slot, unexpected paths or concurrent snapshot changes fail closed. No new frame or ledger writes; no lock acquisition and no process launch. A handoff is not an execution lease."
+  ],
+  "testPlan": {
+    "newTests": 9,
+    "scope": "Synthetic four-frame-per-shot two shots, actual stdlib PNG test fixtures (not Blender). cold benchmark, calibrated batch and resume, stale and invalid, no-write checks, CLI stdout-only, complete remains no encode. AST parse both only; no tests executed.",
+    "rootSuggestedCommand": "python -B -m unittest discover -s scripts -p test_walkthrough_batch_handoff_v1.py -v (in private exact stage, with existing scripts and fixtures; no renderer). Then existing four Python suites unchanged.",
+    "futureActualGate": "No actual W5 production pack admitted currently. Once exact native package/current GLB and approved collision/door/geometry/renderer gates exist, selected handoff is independently checked against a real renderer receipt and current source. Do not feed arbitrary historic PNGs or source-only camera receipt as admission. End-to-end video still HOLD."
+  }
+}
