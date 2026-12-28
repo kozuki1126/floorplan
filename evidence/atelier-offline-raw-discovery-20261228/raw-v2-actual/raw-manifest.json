@@ -1,0 +1,67 @@
+{
+  "profile": "atelier-raw-v2-exact-archive-v1",
+  "scope": "raw diagnostic source PASS only; authority HOLD; no app/render admission",
+  "bytes": 2575760,
+  "sha256": "5267655a83edb86460df0443a43cf777f77847046210ba796d33d72272dad507",
+  "entries": [
+    {
+      "path": "offline-diagnostic.glb",
+      "bytes": 8766520,
+      "sha256": "7fd44d92d06d0758c132d6668e203bdfa71db3297fb40a840479dae0e81512b1"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 3414317,
+      "sha256": "8015841eb6fd9073d32863128e3456f70640e5cf34e6d96a6e05def4065301ea"
+    },
+    {
+      "path": "trace.jsonl",
+      "bytes": 2755383,
+      "sha256": "4dfba070e80d210d2a1eb682445e03ad25649839ac00431b0206fb89a7d1dd99"
+    },
+    {
+      "path": "worker.log",
+      "bytes": 222,
+      "sha256": "864f9894fd94e971971954666dce2023829345db585f77173d15def108107b32"
+    }
+  ],
+  "parts": [
+    {
+      "path": "raw-archive.zip.part-000.bin",
+      "bytes": 480000,
+      "sha256": "300772d56c5b622177eb0d85df7586c19743979c015c7db45e14fe3af165cb57",
+      "git": "2b6cdf92043589ccb95f90d7a642dea2581fa6e0"
+    },
+    {
+      "path": "raw-archive.zip.part-001.bin",
+      "bytes": 480000,
+      "sha256": "7f9d86622c47053f8d8b4b3526a71ac936e829ebabdb78af413e4d0893e7871c",
+      "git": "2de6a6836fd22eddf6f69f7ad958e6c5a39f1b90"
+    },
+    {
+      "path": "raw-archive.zip.part-002.bin",
+      "bytes": 480000,
+      "sha256": "7071de0fd13d38e62369f6efa806a96bff7f3e498e62a31dcdebad105b5b0f08",
+      "git": "3602f1d4f053084ca93cda3ae740aaf248849d31"
+    },
+    {
+      "path": "raw-archive.zip.part-003.bin",
+      "bytes": 480000,
+      "sha256": "7e7350c585a3690be3f295ba5fc037ee11d25b01475e6a6d9925008cb3141ae3",
+      "git": "736ead19f3fc8659fa5245a49b0da3d4ad652ff7"
+    },
+    {
+      "path": "raw-archive.zip.part-004.bin",
+      "bytes": 480000,
+      "sha256": "3251473b8eb4a6de05e03f8052f558ef6a3ea5478e3d376398d36d98ff41630e",
+      "git": "009b217606b2f5a7ae715d5e804866a198d9dd07"
+    },
+    {
+      "path": "raw-archive.zip.part-005.bin",
+      "bytes": 175760,
+      "sha256": "cdc73337c37ab070287567f23fa6fb88de2bf37679cfa434a01b719ff28f8719",
+      "git": "62f6f0e8270811d4a8f15c278d88b3857c31ced7"
+    }
+  ],
+  "localRestoreExact": true
+}

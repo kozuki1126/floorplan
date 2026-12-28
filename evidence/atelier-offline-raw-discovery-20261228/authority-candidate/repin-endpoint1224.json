@@ -1,0 +1,37 @@
+{
+  "scope": "read-only source inventory calculation; no stage mutation/compile/runtime/adoption",
+  "baseFiles": 1224,
+  "baseDigest": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+  "endpointDeltaFromCurrent": [
+    "src/lib/__fixtures__/bkw62k-service-endpoint-source.json",
+    "src/lib/__fixtures__/hr120bt-service-endpoint-source.json",
+    "src/lib/equipmentServiceEndpointReferenceV1.ts",
+    "src/lib/equipmentServiceEndpointRegisteredReferenceV1.test.ts"
+  ],
+  "candidateFiles": 1226,
+  "candidateDigest": "f03f0378962fb649327e5fd3126ccac8b8a67d0fa41c723596fb062a0d6c46da",
+  "patchPaths": [
+    "src/components/ThreePreview.tsx",
+    "src/lib/tenantAuthoredGeometryReferenceV1.ts",
+    "src/components/TenantAuthoredGeometryReference.test.ts"
+  ],
+  "source1221Digest": "26b6c531061a6551a3f6822ae7dd7d58cfcfd6666d85d2df3878979c28f427b3",
+  "sourcePayload": {
+    "patch": "a2435a96e0caf002b9e82031bab4467641ef5d00",
+    "helper": "2ca3b3505662f189ae24222d50f3c31fd9937881",
+    "test": "9188b4160bc5ac53b64e7559e4999bf548947d71",
+    "proof1219": "a31002bd533e063058ca54f99e1d2c4ed66d1ed9"
+  },
+  "targets": [
+    "src/components/TenantAuthoredGeometryReference.test.ts",
+    "src/components/ThreePreview.test.ts",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/tenantConceptCorridorViewpointV2.test.ts",
+    "src/lib/equipmentServiceEndpointReferenceV1.test.ts",
+    "src/lib/equipmentServiceEndpointRegisteredReferenceV1.test.ts",
+    "src/lib/planPdfTitleInkProbeV1.test.ts"
+  ],
+  "actualRawA0": "7fd44d92d06d0758c132d6668e203bdfa71db3297fb40a840479dae0e81512b1",
+  "actualRawA0Receipt": "8015841eb6fd9073d32863128e3456f70640e5cf34e6d96a6e05def4065301ea",
+  "note": "actual A0 source1219; disjoint adopted source current endpoint/plan changes require actual fresh runtime source pin before B. No direct image bridge in app candidate."
+}
