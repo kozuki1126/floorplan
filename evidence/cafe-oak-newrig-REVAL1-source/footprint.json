@@ -1,0 +1,106 @@
+{
+  "terminal": "PASS_REVAL1_ACTUAL_FOOTPRINT_DIAGNOSIS_SOURCE_ONLY",
+  "originalTerminal": "HOLD_REVAL1_NEW_CAMERA_SOURCE_SUPPORT",
+  "sourceMaskSHA": "190755756e7f3c2e8fa8402ae0c510ac36733b3dbd84580b89b5f24e79c68718",
+  "actualRoleCounts": {
+    "FOH": 39420,
+    "kitchenFloor": 2486,
+    "sideBottom": 0
+  },
+  "allFourSourceNeighborCount": 35253,
+  "percentiles": [
+    0,
+    5,
+    25,
+    50,
+    75,
+    95,
+    100
+  ],
+  "footprintMM": {
+    "dx": [
+      9.279787175776598,
+      9.442840679865652,
+      10.217286763087305,
+      11.776131667480286,
+      13.664287579910471,
+      16.60483667188827,
+      18.71544106133435
+    ],
+    "dy": [
+      22.81467855701501,
+      24.824645374001225,
+      29.89549133763483,
+      38.765630738450085,
+      52.92414463643526,
+      74.29288007401478,
+      94.99210262293452
+    ],
+    "max4": [
+      23.07871102318002,
+      25.024944859663243,
+      29.96844455544959,
+      38.869729211157654,
+      53.29399851590739,
+      74.72800903719374,
+      94.93295905317599
+    ]
+  },
+  "linearRasterEstimatesNotActual": [
+    {
+      "scale": 1,
+      "virtualRaster": [
+        640,
+        360
+      ],
+      "oldSourceCenterSupportEstimate": 0,
+      "fraction": 0.0
+    },
+    {
+      "scale": 2,
+      "virtualRaster": [
+        1280,
+        720
+      ],
+      "oldSourceCenterSupportEstimate": 0,
+      "fraction": 0.0
+    },
+    {
+      "scale": 3,
+      "virtualRaster": [
+        1920,
+        1080
+      ],
+      "oldSourceCenterSupportEstimate": 10750,
+      "fraction": 0.30493858678694014
+    },
+    {
+      "scale": 4,
+      "virtualRaster": [
+        2560,
+        1440
+      ],
+      "oldSourceCenterSupportEstimate": 19907,
+      "fraction": 0.5646895299690806
+    },
+    {
+      "scale": 5,
+      "virtualRaster": [
+        3200,
+        1800
+      ],
+      "oldSourceCenterSupportEstimate": 26038,
+      "fraction": 0.7386038067682184
+    },
+    {
+      "scale": 6,
+      "virtualRaster": [
+        3840,
+        2160
+      ],
+      "oldSourceCenterSupportEstimate": 30527,
+      "fraction": 0.8659404873344112
+    }
+  ],
+  "recommendation": "1280\u00d7720 not supported at old centers; separately prereg 1920 virtual resolution candidate actual native border crop or new downward/closer composition and actual source ray recast. No new source or render, unchanged threshold and original HOLD."
+}

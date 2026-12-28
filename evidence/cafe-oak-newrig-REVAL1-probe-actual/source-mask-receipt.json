@@ -1,0 +1,84 @@
+{
+  "terminal": "HOLD_REVAL1_NEW_CAMERA_SOURCE_SUPPORT",
+  "gates": {
+    "sourceAttachDetachExact": true,
+    "eligibleFOH": false,
+    "brightDark": false,
+    "withinBoard": false,
+    "jointBands": false
+  },
+  "counts": {
+    "eligible": 0
+  },
+  "roleCounts": {
+    "FOH": 39420,
+    "kitchenFloor": 2486,
+    "sideBottom": 0
+  },
+  "kitchenVisualControl": true,
+  "groups": [],
+  "maskSHA": "190755756e7f3c2e8fa8402ae0c510ac36733b3dbd84580b89b5f24e79c68718",
+  "fieldSHA": {
+    "roles": "98e73640a94b94951adbadf5ff34bcf6b3c29c02a9e8dad08514d1cb27898a74",
+    "eligible": "2a589ae1f2fa2a6328223ff195a29c9244bec633dca49139f6f231e1d79c0eb2",
+    "worldXY": "dc73ade6749d714be6dd1dbe192f6c4ca762eb702d0dae83a1cfc82b5e498825"
+  },
+  "sourceGeometrySHA": "98e97c441184b1fb30c36bca1c1ccd3cb54d07a7cd0e15e77b1ffb9820c754a7",
+  "sourceFingerprint": "d7765b433fdf0b9053381f7d6a6401cb9e213ab0c67d87d6cd9f0df904d36b46",
+  "candidateEvidence": [
+    {
+      "object": "Shell_Floor",
+      "material": "Material_0",
+      "sourceShapeUVNormalSHA": "98e97c441184b1fb30c36bca1c1ccd3cb54d07a7cd0e15e77b1ffb9820c754a7",
+      "originalNodesExact": true,
+      "otherMaterialsExact": true,
+      "oldThreeImageLinksReplacedOnly": [
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ]
+      ],
+      "newNodeCount": 22,
+      "newLinkCount": 29,
+      "phaseLUTFloatSHA": "68146a635b8bf11437623eb5048547d2bbe38dec72924de9ac0da072e0498aa0",
+      "phaseTableRows55": true,
+      "worldTopAndFOHOnly": true,
+      "allSourceImagesByteExact": true,
+      "samePBRParameters": true,
+      "noSourceProjectChange": true
+    },
+    {
+      "atlasFloatRGBA_SHA": "a8ed93b612761e067a9c6992f3b216b359baa636dced41069ef132db9b971854",
+      "atlasReadbackExact": true,
+      "sourceImagesByteExact": true,
+      "otherMaterialsExact": true,
+      "originalNodesExact": true,
+      "oneRemovedLink": [
+        "Mix",
+        "Result",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      "sameGeometryUVNormal": true,
+      "FOHExistingGateOnly": true,
+      "newNodeCount": 7
+    }
+  ],
+  "priorCurrentReceiptSHA": "44531477e6bc8140cf78c909ad56d52bec1e192effcc2d52c7019d048f0d59cb",
+  "priorCurrentReviewSHA": "6be549ed836b20e4a7fe2da08be802613234ec9c00e8257aeeec529ce4b9919c",
+  "scope": "actual source full first-hit mask and attach/detach only, NO RENDERS; source support failure stops render"
+}
