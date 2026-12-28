@@ -1,0 +1,3442 @@
+{
+  "terminal": "PASS_LINEAR_WALLWASH_KITCHEN_CONTRIBUTION_DIAGNOSTIC_ONLY",
+  "scope": "native scene-linear contribution readback only; all unity fixed, no mixing or prior gate/admission change",
+  "A": {
+    "alphaOpaque": true,
+    "allUnity": true,
+    "maxAbsError": 1.8440186977386475e-07,
+    "badComponents": 0,
+    "componentCount": 691200,
+    "receiptSha": "eb0ad546d74e397726ccace54b18f06f7ca53f054cc7c1eabbb7f879f36f3871",
+    "nativeExrSha": "78d16b4c0351d56f6eda4c6d34011faafc71114c6c39285a27288ff955ff5601"
+  },
+  "B": {
+    "alphaOpaque": true,
+    "allUnity": true,
+    "maxAbsError": 3.688037395477295e-07,
+    "badComponents": 0,
+    "componentCount": 691200,
+    "receiptSha": "b75ed803301c4f43bde5cf12d7d3ff64b5c0099dcb13ecc1d4ef22de2c3f99f1",
+    "nativeExrSha": "492801dfd5e1049bcd9b47713a815cd0538b5fadf6696bcee746c4e1f937a109"
+  },
+  "allOriginalCenterRows": [
+    {
+      "role": "floor",
+      "pixelXY": [
+        290,
+        293
+      ],
+      "ACombinedLinearY": 0.08336810487806796,
+      "BCombinedLinearY": 0.13365572790801525,
+      "deltaLinearY": 0.050287623029947284,
+      "AGroupLinearY": {
+        "KITCHEN": 0.05109439926669001,
+        "PENDANTS": 0.008235045913310023,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.02403865614887327
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.09236260204911231,
+        "PENDANTS": 0.01204573263891507,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.005157914295687805,
+        "REMAINDER": 0.02408947144523263
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.041268202782422304,
+        "PENDANTS": 0.003810686725605047,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.005157914295687805,
+        "REMAINDER": 5.081529635935986e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        280,
+        309
+      ],
+      "ACombinedLinearY": 0.05531810261048376,
+      "BCombinedLinearY": 0.2764251314967871,
+      "deltaLinearY": 0.22110702888630335,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.02151256729452871,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0338055327327922
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.07052276773750782,
+        "PENDANTS": 0.01980832213511458,
+        "AMBIENT": 0.14038588689211753,
+        "WALLWASH": 0.011756953786453231,
+        "REMAINDER": 0.0339511873036623
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.07052276773750782,
+        "PENDANTS": -0.0017042451594141313,
+        "AMBIENT": 0.14038588689211753,
+        "WALLWASH": 0.011756953786453231,
+        "REMAINDER": 0.00014565457087009626
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        266,
+        333
+      ],
+      "ACombinedLinearY": 0.08353239079527557,
+      "BCombinedLinearY": 0.2921716204628349,
+      "deltaLinearY": 0.20863922966755932,
+      "AGroupLinearY": {
+        "KITCHEN": 0.03851876128520816,
+        "PENDANTS": 0.0266717158353189,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01834190917443484
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.05330452420562505,
+        "PENDANTS": 0.02766882063257508,
+        "AMBIENT": 0.17889585637263955,
+        "WALLWASH": 0.013877978599257768,
+        "REMAINDER": 0.018424449670594187
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.01478576292041689,
+        "PENDANTS": 0.0009971047972561799,
+        "AMBIENT": 0.17889585637263955,
+        "WALLWASH": 0.013877978599257768,
+        "REMAINDER": 8.254049615934525e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        337,
+        294
+      ],
+      "ACombinedLinearY": 0.055298573017120364,
+      "BCombinedLinearY": 0.1177546786405146,
+      "deltaLinearY": 0.06245610562339424,
+      "AGroupLinearY": {
+        "KITCHEN": 0.04036800479143858,
+        "PENDANTS": 0.004521812671120278,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.010408758106920867
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.06428083538636564,
+        "PENDANTS": 0.00019786864281704766,
+        "AMBIENT": 0.02724270209893584,
+        "WALLWASH": 0.015585668175597676,
+        "REMAINDER": 0.01044760347250849
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.023912830594927062,
+        "PENDANTS": -0.004323944028303231,
+        "AMBIENT": 0.02724270209893584,
+        "WALLWASH": 0.015585668175597676,
+        "REMAINDER": 3.884536558762357e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        334,
+        310
+      ],
+      "ACombinedLinearY": 0.09870276593118907,
+      "BCombinedLinearY": 0.09728669432215392,
+      "deltaLinearY": -0.0014160716090351466,
+      "AGroupLinearY": {
+        "KITCHEN": 0.06593693188279867,
+        "PENDANTS": 0.012840252202958799,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01992558839758858
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.007669225448556244,
+        "AMBIENT": 0.06315455142017454,
+        "WALLWASH": 0.006453752178733703,
+        "REMAINDER": 0.020009158619679508
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.06593693188279867,
+        "PENDANTS": -0.005171026754402555,
+        "AMBIENT": 0.06315455142017454,
+        "WALLWASH": 0.006453752178733703,
+        "REMAINDER": 8.357022209092707e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        330,
+        335
+      ],
+      "ACombinedLinearY": 0.09347973735481499,
+      "BCombinedLinearY": 0.06824441832378506,
+      "deltaLinearY": -0.025235319031029935,
+      "AGroupLinearY": {
+        "KITCHEN": 0.05342593373954295,
+        "PENDANTS": 0.02086609619872179,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01918770184703171
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.02626162387244403,
+        "PENDANTS": 0.023995920859486798,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0017681106994597942,
+        "REMAINDER": 0.016218761119339613
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.027164309867098918,
+        "PENDANTS": 0.0031298246607650085,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0017681106994597942,
+        "REMAINDER": -0.0029689407276920973
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        384,
+        295
+      ],
+      "ACombinedLinearY": 0.08099602855443955,
+      "BCombinedLinearY": 0.19189856970161198,
+      "deltaLinearY": 0.11090254114717243,
+      "AGroupLinearY": {
+        "KITCHEN": 0.05135639265924693,
+        "PENDANTS": 0.004977634649211541,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.024661997722834346
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.05562496416941285,
+        "PENDANTS": 0.007494001573190326,
+        "AMBIENT": 0.09664502598680556,
+        "WALLWASH": 0.007411783244332765,
+        "REMAINDER": 0.024722778849489986
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.004268571510165922,
+        "PENDANTS": 0.002516366923978785,
+        "AMBIENT": 0.09664502598680556,
+        "WALLWASH": 0.007411783244332765,
+        "REMAINDER": 6.078112665564017e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        389,
+        312
+      ],
+      "ACombinedLinearY": 0.08877110890373587,
+      "BCombinedLinearY": 0.11463495480492711,
+      "deltaLinearY": 0.025863845901191243,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0642095252647996,
+        "PENDANTS": 0.007236291476013139,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.017325292870868
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.07128016240894794,
+        "PENDANTS": 0.010995315060601571,
+        "AMBIENT": 0.00012901914581907474,
+        "WALLWASH": 0.014838895831396803,
+        "REMAINDER": 0.017391551835276187
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.007070637144148337,
+        "PENDANTS": 0.0037590235845884317,
+        "AMBIENT": 0.00012901914581907474,
+        "WALLWASH": 0.014838895831396803,
+        "REMAINDER": 6.625896440818832e-05
+      }
+    },
+    {
+      "role": "floor",
+      "pixelXY": [
+        396,
+        337
+      ],
+      "ACombinedLinearY": 0.0545965878855437,
+      "BCombinedLinearY": 0.16719003299213944,
+      "deltaLinearY": 0.11259344510659575,
+      "AGroupLinearY": {
+        "KITCHEN": 0.02273791289627552,
+        "PENDANTS": 0.01559801622760715,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.016260664448328317
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.006585755056235939,
+        "PENDANTS": 0.0059467678200453514,
+        "AMBIENT": 0.13516804791856557,
+        "WALLWASH": 0.003165488533425378,
+        "REMAINDER": 0.016323975594807416
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.016152157840039583,
+        "PENDANTS": -0.009651248407561798,
+        "AMBIENT": 0.13516804791856557,
+        "WALLWASH": 0.003165488533425378,
+        "REMAINDER": 6.33111464790996e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        150,
+        207
+      ],
+      "ACombinedLinearY": 0.04475068555735051,
+      "BCombinedLinearY": 0.1566805197291076,
+      "deltaLinearY": 0.11192983417175709,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0001493266251129171,
+        "PENDANTS": 0.0041146974368137315,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.040486658218503
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.000137419867718927,
+        "PENDANTS": 0.030222988920426,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.08571551403664053,
+        "REMAINDER": 0.040604576856642954
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -1.1906757393990113e-05,
+        "PENDANTS": 0.026108291483612267,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.08571551403664053,
+        "REMAINDER": 0.00011791863813995218
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        150,
+        180
+      ],
+      "ACombinedLinearY": 0.12745059776157142,
+      "BCombinedLinearY": 0.21779599689543247,
+      "deltaLinearY": 0.09034539913386105,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0693457426480949,
+        "PENDANTS": 0.011365680991148111,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.046739165738970044
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.015498996994644404,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.15535762687847018,
+        "REMAINDER": 0.04693936301022768
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.0693457426480949,
+        "PENDANTS": 0.004133316003496293,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.15535762687847018,
+        "REMAINDER": 0.0002001972712576336
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        150,
+        146
+      ],
+      "ACombinedLinearY": 0.021801615473628043,
+      "BCombinedLinearY": 0.3332945570364594,
+      "deltaLinearY": 0.31149294156283136,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.001858406475567608,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01994320986494422
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0017678607937967172,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.31303010659515856,
+        "REMAINDER": 0.018496584065631032
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -9.054568177089086e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.31303010659515856,
+        "REMAINDER": -0.0014466257993131885
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        201,
+        207
+      ],
+      "ACombinedLinearY": 0.046608084095641975,
+      "BCombinedLinearY": 0.1854889692813158,
+      "deltaLinearY": 0.13888088518567382,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0011718997420510277,
+        "PENDANTS": 0.010476105410209855,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.03496007922627032
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.024611420765332875,
+        "PENDANTS": 0.004973679786419962,
+        "AMBIENT": 0.01705073421462439,
+        "WALLWASH": 0.10381722440980375,
+        "REMAINDER": 0.035035895751416676
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.023439521023281847,
+        "PENDANTS": -0.005502425623789893,
+        "AMBIENT": 0.01705073421462439,
+        "WALLWASH": 0.10381722440980375,
+        "REMAINDER": 7.581652514635634e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        201,
+        180
+      ],
+      "ACombinedLinearY": 0.050802053032070395,
+      "BCombinedLinearY": 0.3811378557398915,
+      "deltaLinearY": 0.3303358027078211,
+      "AGroupLinearY": {
+        "KITCHEN": 0.008204564567562193,
+        "PENDANTS": 0.008464898860827089,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.034132598004862666
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.030657879167236387,
+        "PENDANTS": 0.00036877555534956625,
+        "AMBIENT": 0.029677258732705377,
+        "WALLWASH": 0.2862526223212481,
+        "REMAINDER": 0.034181284631416196
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.022453314599674194,
+        "PENDANTS": -0.008096123305477522,
+        "AMBIENT": 0.029677258732705377,
+        "WALLWASH": 0.2862526223212481,
+        "REMAINDER": 4.8686626553530454e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        201,
+        146
+      ],
+      "ACombinedLinearY": 0.042831040060520166,
+      "BCombinedLinearY": 0.4182661547973752,
+      "deltaLinearY": 0.37543511473685504,
+      "AGroupLinearY": {
+        "KITCHEN": 0.010243049396388234,
+        "PENDANTS": 0.0076300660147448065,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.02495792121067643
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.00011557212567422539,
+        "PENDANTS": 0.00972981118087191,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.38340661734342574,
+        "REMAINDER": 0.025014162818714977
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.010127477270714008,
+        "PENDANTS": 0.0020997451661271043,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.38340661734342574,
+        "REMAINDER": 5.624160803854861e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        452,
+        208
+      ],
+      "ACombinedLinearY": 0.07609715205207468,
+      "BCombinedLinearY": 0.1549800812833011,
+      "deltaLinearY": 0.07888292923122642,
+      "AGroupLinearY": {
+        "KITCHEN": 0.01667519802162424,
+        "PENDANTS": 0.02544561672899872,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.03397632982358336
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0234284980090335,
+        "PENDANTS": 0.031485614055301994,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.06603531727567315,
+        "REMAINDER": 0.03403066124618053
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.006753299987409259,
+        "PENDANTS": 0.006039997326303274,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.06603531727567315,
+        "REMAINDER": 5.4331422597170276e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        452,
+        180
+      ],
+      "ACombinedLinearY": 0.04290559966862202,
+      "BCombinedLinearY": 0.2015000824332237,
+      "deltaLinearY": 0.1585944827646017,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0007129017267870949,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.04219269571229815
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.00011168354848487069,
+        "PENDANTS": 0.0008064678942901083,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.15826304208338263,
+        "REMAINDER": 0.04231891576871276
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.00011168354848487069,
+        "PENDANTS": 9.356616750301342e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.15826304208338263,
+        "REMAINDER": 0.00012622005641460543
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        451,
+        144
+      ],
+      "ACombinedLinearY": 0.045419151721894736,
+      "BCombinedLinearY": 0.3191395364180207,
+      "deltaLinearY": 0.2737203846961259,
+      "AGroupLinearY": {
+        "KITCHEN": 0.009152256084792317,
+        "PENDANTS": 5.449252751313906e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.036212404028698804
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.004759489830117673,
+        "PENDANTS": 0.002653192617371678,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.27538145074695347,
+        "REMAINDER": 0.03634542391449212
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.0043927662546746436,
+        "PENDANTS": 0.002598700089858539,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.27538145074695347,
+        "REMAINDER": 0.00013301988579331875
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        521,
+        208
+      ],
+      "ACombinedLinearY": 0.1138661490291357,
+      "BCombinedLinearY": 0.18681543366611003,
+      "deltaLinearY": 0.07294928463697434,
+      "AGroupLinearY": {
+        "KITCHEN": 0.012701920187380165,
+        "PENDANTS": 0.01503456440723967,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0861296433582902
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.011104181928292383,
+        "PENDANTS": 0.015522138101560995,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.07407203776277602,
+        "REMAINDER": 0.08611705871373415
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.001597738259087782,
+        "PENDANTS": 0.00048757369432132595,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.07407203776277602,
+        "REMAINDER": -1.2584644556043467e-05
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        521,
+        180
+      ],
+      "ACombinedLinearY": 0.11332290084362029,
+      "BCombinedLinearY": 0.25039626182913777,
+      "deltaLinearY": 0.13707336098551748,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.001388970278587658,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.11193392234146594
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 9.063468925014603e-05,
+        "PENDANTS": 0.0009822102939506293,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.13702757473774255,
+        "REMAINDER": 0.11229581761956214
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 9.063468925014603e-05,
+        "PENDANTS": -0.0004067599846370286,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.13702757473774255,
+        "REMAINDER": 0.0003618952780961998
+      }
+    },
+    {
+      "role": "wall",
+      "pixelXY": [
+        521,
+        143
+      ],
+      "ACombinedLinearY": 0.04627527623325586,
+      "BCombinedLinearY": 0.32496548241376877,
+      "deltaLinearY": 0.2786902061805129,
+      "AGroupLinearY": {
+        "KITCHEN": 5.661527686970657e-05,
+        "PENDANTS": 0.00016461508492793655,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.04605404891744256
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0031752464663179127,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.2759667442649603,
+        "REMAINDER": 0.04582346798703074
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -5.661527686970657e-05,
+        "PENDANTS": 0.003010631381389976,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.2759667442649603,
+        "REMAINDER": -0.0002305809304118181
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        110,
+        274
+      ],
+      "ACombinedLinearY": 0.023230252590775487,
+      "BCombinedLinearY": 0.042520345458574596,
+      "deltaLinearY": 0.01929009286779911,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.016152095491439103,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.007078156442381441
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.018546788613731043,
+        "AMBIENT": 0.0033845877939602358,
+        "WALLWASH": 0.013450303612882273,
+        "REMAINDER": 0.007138663962110877
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0023946931222919403,
+        "AMBIENT": 0.0033845877939602358,
+        "WALLWASH": 0.013450303612882273,
+        "REMAINDER": 6.0507519729436146e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        104,
+        277
+      ],
+      "ACombinedLinearY": 0.013597921324614435,
+      "BCombinedLinearY": 0.03769302393458784,
+      "deltaLinearY": 0.024095102609973402,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.01050518436068669,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0030927369300276036
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.018930398938944566,
+        "AMBIENT": 0.0015233157744805794,
+        "WALLWASH": 0.014142363475775346,
+        "REMAINDER": 0.0030969464854337272
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.008425214578257876,
+        "AMBIENT": 0.0015233157744805794,
+        "WALLWASH": 0.014142363475775346,
+        "REMAINDER": 4.20955540612368e-06
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        98,
+        279
+      ],
+      "ACombinedLinearY": 0.023975807284470643,
+      "BCombinedLinearY": 0.03651793081779033,
+      "deltaLinearY": 0.01254212353331969,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.017072315327683465,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.006903490612655877
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.018968287082575263,
+        "AMBIENT": 0.001147340065636672,
+        "WALLWASH": 0.009475704144360497,
+        "REMAINDER": 0.006926598786469548
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0018959717548917981,
+        "AMBIENT": 0.001147340065636672,
+        "WALLWASH": 0.009475704144360497,
+        "REMAINDER": 2.3108173813670904e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        130,
+        275
+      ],
+      "ACombinedLinearY": 0.024086092158500105,
+      "BCombinedLinearY": 0.03912857633121312,
+      "deltaLinearY": 0.015042484172713012,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.019532591833127663,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.004553500576224178
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.0105278064024169,
+        "AMBIENT": 0.008529149052547291,
+        "WALLWASH": 0.015506672738492489,
+        "REMAINDER": 0.0045649467964656645
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -0.009004785430710762,
+        "AMBIENT": 0.008529149052547291,
+        "WALLWASH": 0.015506672738492489,
+        "REMAINDER": 1.1446220241486532e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        124,
+        277
+      ],
+      "ACombinedLinearY": 0.028122093894705175,
+      "BCombinedLinearY": 0.045481192480959,
+      "deltaLinearY": 0.017359098586253823,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.024302356673497706,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0038197346390690654
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.007782499043596908,
+        "PENDANTS": 0.01179022328411229,
+        "AMBIENT": 0.01102672018148005,
+        "WALLWASH": 0.011054638324677945,
+        "REMAINDER": 0.0038271097288932647
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.007782499043596908,
+        "PENDANTS": -0.012512133389385416,
+        "AMBIENT": 0.01102672018148005,
+        "WALLWASH": 0.011054638324677945,
+        "REMAINDER": 7.375089824199297e-06
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        118,
+        279
+      ],
+      "ACombinedLinearY": 0.02485465947445482,
+      "BCombinedLinearY": 0.04912072422932833,
+      "deltaLinearY": 0.02426606475487351,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0020269835813203825,
+        "PENDANTS": 0.018430777018889784,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.004396898762555793
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.021657790269702673,
+        "AMBIENT": 0.00877382578672841,
+        "WALLWASH": 0.014289782771654425,
+        "REMAINDER": 0.004399323644302786
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.0020269835813203825,
+        "PENDANTS": 0.0032270132508128886,
+        "AMBIENT": 0.00877382578672841,
+        "WALLWASH": 0.014289782771654425,
+        "REMAINDER": 2.424881746993131e-06
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        150,
+        275
+      ],
+      "ACombinedLinearY": 0.0337752291303128,
+      "BCombinedLinearY": 0.15991037496179342,
+      "deltaLinearY": 0.1261351458314806,
+      "AGroupLinearY": {
+        "KITCHEN": 0.00039836326217846367,
+        "PENDANTS": 0.01713515651030466,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.016241710146516562
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.02416547508891672,
+        "AMBIENT": 0.01472580807278864,
+        "WALLWASH": 0.1108573378548026,
+        "REMAINDER": 0.010161745477467775
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.00039836326217846367,
+        "PENDANTS": 0.007030318578612058,
+        "AMBIENT": 0.01472580807278864,
+        "WALLWASH": 0.1108573378548026,
+        "REMAINDER": -0.006079964669048787
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        145,
+        277
+      ],
+      "ACombinedLinearY": 0.04123083514235914,
+      "BCombinedLinearY": 0.07307530077584089,
+      "deltaLinearY": 0.03184446563348175,
+      "AGroupLinearY": {
+        "KITCHEN": 0.01744610081817955,
+        "PENDANTS": 0.01771462220312096,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.006070112941414118
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.024971334349736574,
+        "PENDANTS": 0.00979738777303137,
+        "AMBIENT": 0.01231468661739491,
+        "WALLWASH": 0.01990292715150863,
+        "REMAINDER": 0.006088971121516078
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.007525233531557023,
+        "PENDANTS": -0.007917234430089591,
+        "AMBIENT": 0.01231468661739491,
+        "WALLWASH": 0.01990292715150863,
+        "REMAINDER": 1.8858180101960324e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-1",
+      "pixelXY": [
+        139,
+        280
+      ],
+      "ACombinedLinearY": 0.03044719224385917,
+      "BCombinedLinearY": 0.06317539225965739,
+      "deltaLinearY": 0.03272820001579822,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.024298756289482117,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.006148435618914663
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.023414187862724062,
+        "AMBIENT": 0.01713704733327031,
+        "WALLWASH": 0.016458507939754057,
+        "REMAINDER": 0.006165646488033235
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -0.0008845684267580547,
+        "AMBIENT": 0.01713704733327031,
+        "WALLWASH": 0.016458507939754057,
+        "REMAINDER": 1.7210869118571524e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        530,
+        267
+      ],
+      "ACombinedLinearY": 0.023309944387711584,
+      "BCombinedLinearY": 0.05471580096110701,
+      "deltaLinearY": 0.031405856573395424,
+      "AGroupLinearY": {
+        "KITCHEN": 0.00017626750935160088,
+        "PENDANTS": 0.012937300327746197,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.010196376288961619
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.001273531173937954,
+        "PENDANTS": 0.011192281435662881,
+        "AMBIENT": 0.01366550031583756,
+        "WALLWASH": 0.018547101287124678,
+        "REMAINDER": 0.010037384742219001
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.001097263664586353,
+        "PENDANTS": -0.0017450188920833162,
+        "AMBIENT": 0.01366550031583756,
+        "WALLWASH": 0.018547101287124678,
+        "REMAINDER": -0.00015899154674261715
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        534,
+        269
+      ],
+      "ACombinedLinearY": 0.023217865640856324,
+      "BCombinedLinearY": 0.04941080394033343,
+      "deltaLinearY": 0.02619293829947711,
+      "AGroupLinearY": {
+        "KITCHEN": 0.001006753003015183,
+        "PENDANTS": 0.014773424159968272,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.007437688973452895
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.00013058206027781124,
+        "PENDANTS": 0.01312862494001165,
+        "AMBIENT": 0.01083870409252122,
+        "WALLWASH": 0.0178502840930596,
+        "REMAINDER": 0.007462611583154649
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.0008761709427373717,
+        "PENDANTS": -0.0016447992199566212,
+        "AMBIENT": 0.01083870409252122,
+        "WALLWASH": 0.0178502840930596,
+        "REMAINDER": 2.4922609701753633e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        538,
+        271
+      ],
+      "ACombinedLinearY": 0.021214099191874267,
+      "BCombinedLinearY": 0.052484502974897616,
+      "deltaLinearY": 0.03127040378302335,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.015054705562256276,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.006159394776308909
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.011431417221715673,
+        "AMBIENT": 0.013546571027208121,
+        "WALLWASH": 0.022499985190108415,
+        "REMAINDER": 0.005006529388297349
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -0.003623288340540603,
+        "AMBIENT": 0.013546571027208121,
+        "WALLWASH": 0.022499985190108415,
+        "REMAINDER": -0.0011528653880115598
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        550,
+        267
+      ],
+      "ACombinedLinearY": 0.03264522279221564,
+      "BCombinedLinearY": 0.05827683145068585,
+      "deltaLinearY": 0.02563160865847021,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0010638313999865204,
+        "PENDANTS": 0.02189224317111075,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.009689148493018001
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0002377535711362725,
+        "PENDANTS": 0.034752452905662354,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.013746906650904566,
+        "REMAINDER": 0.00953971919082105
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.0008260778288502479,
+        "PENDANTS": 0.012860209734551604,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.013746906650904566,
+        "REMAINDER": -0.00014942930219695102
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        554,
+        269
+      ],
+      "ACombinedLinearY": 0.031192450017295776,
+      "BCombinedLinearY": 0.053553478385694325,
+      "deltaLinearY": 0.02236102836839855,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.022736530208960173,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.00845591948442161
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0001237577198931831,
+        "PENDANTS": 0.02330858275108039,
+        "AMBIENT": 0.009616391867492349,
+        "WALLWASH": 0.012021775474073366,
+        "REMAINDER": 0.008482969215512276
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0001237577198931831,
+        "PENDANTS": 0.0005720525421202168,
+        "AMBIENT": 0.009616391867492349,
+        "WALLWASH": 0.012021775474073366,
+        "REMAINDER": 2.7049731090666648e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        559,
+        271
+      ],
+      "ACombinedLinearY": 0.022546296894550323,
+      "BCombinedLinearY": 0.046176486185751854,
+      "deltaLinearY": 0.02363018929120153,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.016500408459920436,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.006045888265967369
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.013130328861111774,
+        "AMBIENT": 0.006057895674882456,
+        "WALLWASH": 0.02091836593700573,
+        "REMAINDER": 0.006069899279624223
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -0.003370079598808662,
+        "AMBIENT": 0.006057895674882456,
+        "WALLWASH": 0.02091836593700573,
+        "REMAINDER": 2.401101365685429e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        569,
+        268
+      ],
+      "ACombinedLinearY": 0.022579110007733105,
+      "BCombinedLinearY": 0.0473327808689326,
+      "deltaLinearY": 0.024753670861199492,
+      "AGroupLinearY": {
+        "KITCHEN": 0.00025369711474631916,
+        "PENDANTS": 0.014138567355135455,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.00818684530518949
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0001121512881029048,
+        "PENDANTS": 0.022741077999491245,
+        "AMBIENT": 0.00237614020772744,
+        "WALLWASH": 0.013896138876676558,
+        "REMAINDER": 0.008207269359845669
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.00014154582664341434,
+        "PENDANTS": 0.00860251064435579,
+        "AMBIENT": 0.00237614020772744,
+        "WALLWASH": 0.013896138876676558,
+        "REMAINDER": 2.0424054656178678e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        574,
+        270
+      ],
+      "ACombinedLinearY": 0.030579100776091217,
+      "BCombinedLinearY": 0.0524605513677001,
+      "deltaLinearY": 0.021881450591608884,
+      "AGroupLinearY": {
+        "KITCHEN": 0.00018883905053080526,
+        "PENDANTS": 0.021190648764139043,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.009199611102417111
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.000135188688319613,
+        "PENDANTS": 0.02253168402193114,
+        "AMBIENT": 0.008572521264711395,
+        "WALLWASH": 0.01200404818849638,
+        "REMAINDER": 0.00921711375489831
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -5.365036221119225e-05,
+        "PENDANTS": 0.0013410352577920975,
+        "AMBIENT": 0.008572521264711395,
+        "WALLWASH": 0.01200404818849638,
+        "REMAINDER": 1.750265248119838e-05
+      }
+    },
+    {
+      "role": "cg-only-p0-dining-pendant-2",
+      "pixelXY": [
+        580,
+        272
+      ],
+      "ACombinedLinearY": 0.038515503962337966,
+      "BCombinedLinearY": 0.06725504830814898,
+      "deltaLinearY": 0.02873954434581101,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.023230440638680013,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.015285058154538272
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": 0.022129840550431983,
+        "AMBIENT": 0.02217802194347605,
+        "WALLWASH": 0.007329072595457546,
+        "REMAINDER": 0.015618115755356847
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.0,
+        "PENDANTS": -0.0011006000882480306,
+        "AMBIENT": 0.02217802194347605,
+        "WALLWASH": 0.007329072595457546,
+        "REMAINDER": 0.0003330576008185749
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        259,
+        188
+      ],
+      "ACombinedLinearY": 0.2701796807080507,
+      "BCombinedLinearY": 0.22848730370700357,
+      "deltaLinearY": -0.04169237700104714,
+      "AGroupLinearY": {
+        "KITCHEN": 0.26740815044045446,
+        "PENDANTS": 0.0001758338694926351,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.002595677622803487
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.2258125986665487,
+        "PENDANTS": 7.9066713316206e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.002595624002069235
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.04159555177390575,
+        "PENDANTS": -9.676715617642912e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": -5.362073425205227e-08
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        318,
+        242
+      ],
+      "ACombinedLinearY": 0.1048574983894825,
+      "BCombinedLinearY": 0.1430223146751523,
+      "deltaLinearY": 0.03816481628566981,
+      "AGroupLinearY": {
+        "KITCHEN": 0.0873550275698304,
+        "PENDANTS": 0.001403988103568554,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01609847494792193
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.12557770741134883,
+        "PENDANTS": 0.0013500145054247698,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.016094587069563567
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.03822267984151842,
+        "PENDANTS": -5.39735981437842e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": -3.887878358362767e-06
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        318,
+        215
+      ],
+      "ACombinedLinearY": 0.21479623926579952,
+      "BCombinedLinearY": 0.17797320414632561,
+      "deltaLinearY": -0.03682303511947391,
+      "AGroupLinearY": {
+        "KITCHEN": 0.2079479572713375,
+        "PENDANTS": 0.0015656417066638824,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.005282643260527401
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.16977856969386337,
+        "PENDANTS": 0.0013374186804896453,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0015575116529085791,
+        "REMAINDER": 0.005299706754973158
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.03816938757747412,
+        "PENDANTS": -0.0002282230261742371,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0015575116529085791,
+        "REMAINDER": 1.7063494445757228e-05
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        318,
+        188
+      ],
+      "ACombinedLinearY": 0.30740677353739737,
+      "BCombinedLinearY": 0.4094833961367607,
+      "deltaLinearY": 0.10207662259936334,
+      "AGroupLinearY": {
+        "KITCHEN": 0.29826316426396365,
+        "PENDANTS": 0.0005203464368358255,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.008623283024597913
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.40038172445893283,
+        "PENDANTS": 0.00044911375479423445,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.008652555131353436
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.10211856019496918,
+        "PENDANTS": -7.123268204159108e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 2.927210675552315e-05
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        378,
+        243
+      ],
+      "ACombinedLinearY": 0.14400294018834828,
+      "BCombinedLinearY": 0.11373597207218407,
+      "deltaLinearY": -0.03026696811616421,
+      "AGroupLinearY": {
+        "KITCHEN": 0.1288971968367696,
+        "PENDANTS": 0.0,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.015105773701518773
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.09820136295333504,
+        "PENDANTS": 0.0003386448113757069,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.01519597461018711
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.030695833883434553,
+        "PENDANTS": 0.0003386448113757069,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 9.02009086683371e-05
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        378,
+        216
+      ],
+      "ACombinedLinearY": 0.24609262385964395,
+      "BCombinedLinearY": 0.195466180498898,
+      "deltaLinearY": -0.050626443360745954,
+      "AGroupLinearY": {
+        "KITCHEN": 0.23851279416680335,
+        "PENDANTS": 0.0023291276642878073,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.005250698850071058
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.17241170725077387,
+        "PENDANTS": 0.017780440521496348,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.005274048438854516
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": -0.06610108691602948,
+        "PENDANTS": 0.01545131285720854,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 2.3349588783458386e-05
+      }
+    },
+    {
+      "role": "kitchen",
+      "pixelXY": [
+        378,
+        188
+      ],
+      "ACombinedLinearY": 0.20555839762091638,
+      "BCombinedLinearY": 0.300204456949234,
+      "deltaLinearY": 0.0946460593283176,
+      "AGroupLinearY": {
+        "KITCHEN": 0.19709497691094877,
+        "PENDANTS": 0.004944078786950559,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0035193448065780103
+      },
+      "BGroupLinearY": {
+        "KITCHEN": 0.288626865568757,
+        "PENDANTS": 0.008049784672335955,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 0.0035278100232593716
+      },
+      "deltaGroupLinearY": {
+        "KITCHEN": 0.09153188865780823,
+        "PENDANTS": 0.0031057058853853963,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 8.465216681361257e-06
+      }
+    }
+  ],
+  "sourceKitchenPatches": [
+    {
+      "center": [
+        259,
+        188
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_12",
+        "pointM": [
+          -1.9186499118804932,
+          5.6700005531311035,
+          1.5264973640441895
+        ],
+        "distanceM": 11.293509483337402
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            258,
+            187
+          ],
+          "ACombinedLinearY": 0.2498522495239973,
+          "BCombinedLinearY": 0.16006987140923737,
+          "deltaLinearY": -0.08978237811475992,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2400087889879942,
+            "PENDANTS": 0.0005051493771112291,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.009338298973441123
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.1503632936373353,
+            "PENDANTS": 0.00022546738513337916,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.00014640932438269373,
+            "REMAINDER": 0.009334708523005247
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.08964549535065888,
+            "PENDANTS": -0.0002796819919778499,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.00014640932438269373,
+            "REMAINDER": -3.5904504358755945e-06
+          }
+        },
+        {
+          "pixelXY": [
+            258,
+            188
+          ],
+          "ACombinedLinearY": 0.379403084513545,
+          "BCombinedLinearY": 0.292596291616559,
+          "deltaLinearY": -0.08680679289698601,
+          "AGroupLinearY": {
+            "KITCHEN": 0.3768930280774832,
+            "PENDANTS": 0.00018001301522454013,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.002330058937659487
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2901902081489563,
+            "PENDANTS": 7.549206782459806e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0023305918764090165
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.08670281992852691,
+            "PENDANTS": -0.00010452094739994208,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 5.329387495296364e-07
+          }
+        },
+        {
+          "pixelXY": [
+            258,
+            189
+          ],
+          "ACombinedLinearY": 0.26424373146593566,
+          "BCombinedLinearY": 0.29811150498986244,
+          "deltaLinearY": 0.03386777352392678,
+          "AGroupLinearY": {
+            "KITCHEN": 0.25685641994774344,
+            "PENDANTS": 0.0004326078917220002,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006954702220205217
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.291053392341733,
+            "PENDANTS": 7.891177081401111e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006979209993127733
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.034196972393989555,
+            "PENDANTS": -0.0003536961209079891,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.4507772922515922e-05
+          }
+        },
+        {
+          "pixelXY": [
+            259,
+            187
+          ],
+          "ACombinedLinearY": 0.2580035778611899,
+          "BCombinedLinearY": 0.22058646004199983,
+          "deltaLinearY": -0.03741711781919005,
+          "AGroupLinearY": {
+            "KITCHEN": 0.25177231415510176,
+            "PENDANTS": 0.0004601356143328303,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005771159367728979
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.21448279614448543,
+            "PENDANTS": 0.000332770186007474,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005770912647247314
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.037289518010616335,
+            "PENDANTS": -0.0001273654283253563,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -2.4672048166453353e-07
+          }
+        },
+        {
+          "pixelXY": [
+            259,
+            188
+          ],
+          "ACombinedLinearY": 0.2701796807080507,
+          "BCombinedLinearY": 0.22848730370700357,
+          "deltaLinearY": -0.04169237700104714,
+          "AGroupLinearY": {
+            "KITCHEN": 0.26740815044045446,
+            "PENDANTS": 0.0001758338694926351,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.002595677622803487
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2258125986665487,
+            "PENDANTS": 7.9066713316206e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.002595624002069235
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.04159555177390575,
+            "PENDANTS": -9.676715617642912e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -5.362073425205227e-08
+          }
+        },
+        {
+          "pixelXY": [
+            259,
+            189
+          ],
+          "ACombinedLinearY": 0.28660506299138067,
+          "BCombinedLinearY": 0.34140983031094074,
+          "deltaLinearY": 0.05480476731956008,
+          "AGroupLinearY": {
+            "KITCHEN": 0.28069250573813914,
+            "PENDANTS": 0.00031788728032843206,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0055946934300474815
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3347000938475132,
+            "PENDANTS": 0.0009731822813686448,
+            "AMBIENT": 0.0001403606760170078,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005596198177151382
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.05400758810937406,
+            "PENDANTS": 0.0006552950010402128,
+            "AMBIENT": 0.0001403606760170078,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.5047471039007082e-06
+          }
+        },
+        {
+          "pixelXY": [
+            260,
+            187
+          ],
+          "ACombinedLinearY": 0.27113696065247056,
+          "BCombinedLinearY": 0.35118916195929045,
+          "deltaLinearY": 0.08005220130681989,
+          "AGroupLinearY": {
+            "KITCHEN": 0.26509701905846594,
+            "PENDANTS": 8.640986714217433e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005953518594056368
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.34509706342816354,
+            "PENDANTS": 0.0001388464447700244,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005953266538120806
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.0800000443696976,
+            "PENDANTS": 5.243657762785006e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -2.5205593556180267e-07
+          }
+        },
+        {
+          "pixelXY": [
+            260,
+            188
+          ],
+          "ACombinedLinearY": 0.3131844213783741,
+          "BCombinedLinearY": 0.34265953234434127,
+          "deltaLinearY": 0.029475110965967166,
+          "AGroupLinearY": {
+            "KITCHEN": 0.30444976249635214,
+            "PENDANTS": 0.0008093906359761604,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.007925296723656355
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.33332853544950486,
+            "PENDANTS": 0.000588602601068851,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0007919956192461541,
+            "REMAINDER": 0.007950422316882758
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.02887877295315272,
+            "PENDANTS": -0.00022078803490730944,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0007919956192461541,
+            "REMAINDER": 2.512559322640287e-05
+          }
+        },
+        {
+          "pixelXY": [
+            260,
+            189
+          ],
+          "ACombinedLinearY": 0.22124439784586428,
+          "BCombinedLinearY": 0.2769793561577797,
+          "deltaLinearY": 0.05573495831191541,
+          "AGroupLinearY": {
+            "KITCHEN": 0.21792001467645167,
+            "PENDANTS": 0.000204165022529196,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00312019193074666
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.27368333864510064,
+            "PENDANTS": 0.0001749380265133368,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.003121075495518744
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.05576332396864897,
+            "PENDANTS": -2.9226996015859207e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 8.835647720842679e-07
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": 0.029475110965967166,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": 0.02887877295315272,
+        "PENDANTS": -0.00010452094739994208,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 5.329387495296364e-07
+      }
+    },
+    {
+      "center": [
+        318,
+        242
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_15",
+        "pointM": [
+          -0.3673418164253235,
+          5.669999599456787,
+          0.1304943561553955
+        ],
+        "distanceM": 11.157979965209961
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            317,
+            241
+          ],
+          "ACombinedLinearY": 0.16459792325496672,
+          "BCombinedLinearY": 0.21420038228929042,
+          "deltaLinearY": 0.0496024590343237,
+          "AGroupLinearY": {
+            "KITCHEN": 0.15038716996908189,
+            "PENDANTS": 0.0013611512937874066,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.012849590298533439
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.20001938130557537,
+            "PENDANTS": 0.0013332024961477144,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.012847801696509122
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.04963221133649348,
+            "PENDANTS": -2.7948797639692222e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -1.7886020243166462e-06
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            242
+          ],
+          "ACombinedLinearY": 0.13931924497336148,
+          "BCombinedLinearY": 0.17152896489202976,
+          "deltaLinearY": 0.03220971991866828,
+          "AGroupLinearY": {
+            "KITCHEN": 0.12552408521026373,
+            "PENDANTS": 0.001576345204998506,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.012218819015473125
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.15330508152693512,
+            "PENDANTS": 0.0008127147247374523,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.005190021845733281,
+            "REMAINDER": 0.012221147314272821
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.027780996316671386,
+            "PENDANTS": -0.0007636304802610538,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.005190021845733281,
+            "REMAINDER": 2.328298799696149e-06
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            243
+          ],
+          "ACombinedLinearY": 0.09923047779351471,
+          "BCombinedLinearY": 0.06151058511734008,
+          "deltaLinearY": -0.03771989267617463,
+          "AGroupLinearY": {
+            "KITCHEN": 0.08624882461801171,
+            "PENDANTS": 0.001494635747972643,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.011487026167847216
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.04862023424729705,
+            "PENDANTS": 0.001403139574988745,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.011487218255549669
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.037628590370714664,
+            "PENDANTS": -9.149617298389798e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.9208770245249251e-07
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            241
+          ],
+          "ACombinedLinearY": 0.13099211410880088,
+          "BCombinedLinearY": 0.1242752412840724,
+          "deltaLinearY": -0.006716872824728479,
+          "AGroupLinearY": {
+            "KITCHEN": 0.11472568268030882,
+            "PENDANTS": 0.0015227797850704517,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.014743648138269779
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.10650930205881595,
+            "PENDANTS": 0.001583221505547408,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0014261668158142128,
+            "REMAINDER": 0.014756549514830113
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.008216380621492866,
+            "PENDANTS": 6.044172047695636e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0014261668158142128,
+            "REMAINDER": 1.2901376560334188e-05
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            242
+          ],
+          "ACombinedLinearY": 0.1048574983894825,
+          "BCombinedLinearY": 0.1430223146751523,
+          "deltaLinearY": 0.03816481628566981,
+          "AGroupLinearY": {
+            "KITCHEN": 0.0873550275698304,
+            "PENDANTS": 0.001403988103568554,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01609847494792193
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.12557770741134883,
+            "PENDANTS": 0.0013500145054247698,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.016094587069563567
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.03822267984151842,
+            "PENDANTS": -5.39735981437842e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -3.887878358362767e-06
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            243
+          ],
+          "ACombinedLinearY": 0.14047007217407226,
+          "BCombinedLinearY": 0.1469843241885304,
+          "deltaLinearY": 0.006514252014458155,
+          "AGroupLinearY": {
+            "KITCHEN": 0.11676079038828611,
+            "PENDANTS": 0.0017108214329084148,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.02199846951831132
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.12343085311651229,
+            "PENDANTS": 0.0015325345426565034,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.022020946280658246
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.006670062728226178,
+            "PENDANTS": -0.0001782868902519114,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.247676234692561e-05
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            241
+          ],
+          "ACombinedLinearY": 0.16221004807800052,
+          "BCombinedLinearY": 0.14846693264544011,
+          "deltaLinearY": -0.013743115432560404,
+          "AGroupLinearY": {
+            "KITCHEN": 0.14271078545749186,
+            "PENDANTS": 0.0015660080179513898,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01793324986025691
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.12247640474289656,
+            "PENDANTS": 0.0009018652587968973,
+            "AMBIENT": 0.00512757517871214,
+            "WALLWASH": 0.0020027828129823315,
+            "REMAINDER": 0.017958306033164263
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.020234380714595296,
+            "PENDANTS": -0.0006641427591544925,
+            "AMBIENT": 0.00512757517871214,
+            "WALLWASH": 0.0020027828129823315,
+            "REMAINDER": 2.5056172907354096e-05
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            242
+          ],
+          "ACombinedLinearY": 0.21953629818260667,
+          "BCombinedLinearY": 0.18168943365067242,
+          "deltaLinearY": -0.037846864531934254,
+          "AGroupLinearY": {
+            "KITCHEN": 0.20969730123430486,
+            "PENDANTS": 0.0007773566142277559,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00906164435269311
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.16816312334537506,
+            "PENDANTS": 0.001463600297240191,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0030026620685064697,
+            "REMAINDER": 0.009060046540386973
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.041534177888929796,
+            "PENDANTS": 0.0006862436830124351,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0030026620685064697,
+            "REMAINDER": -1.5978123061363009e-06
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            243
+          ],
+          "ACombinedLinearY": 0.1087233242601156,
+          "BCombinedLinearY": 0.14368297187238932,
+          "deltaLinearY": 0.034959647612273714,
+          "AGroupLinearY": {
+            "KITCHEN": 0.09241864968389273,
+            "PENDANTS": 0.00220352406836173,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.014101146210543812
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.12593134311586618,
+            "PENDANTS": 0.003653462853701785,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.014098175205849111
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.03351269343197345,
+            "PENDANTS": 0.0014499387853400551,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": -2.9710046947004076e-06
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": 0.006514252014458155,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": 0.006670062728226178,
+        "PENDANTS": -5.39735981437842e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 1.9208770245249251e-07
+      }
+    },
+    {
+      "center": [
+        318,
+        215
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_16",
+        "pointM": [
+          -0.3673704266548157,
+          5.67000150680542,
+          0.8285006880760193
+        ],
+        "distanceM": 11.086408615112305
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            317,
+            214
+          ],
+          "ACombinedLinearY": 0.2427174135029316,
+          "BCombinedLinearY": 0.2562545986771584,
+          "deltaLinearY": 0.013537185174226779,
+          "AGroupLinearY": {
+            "KITCHEN": 0.22473749957680703,
+            "PENDANTS": 0.0046291129117482345,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.013350784529745578
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.23598295018374918,
+            "PENDANTS": 0.0069066599432029765,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01336499063204974
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.011245450606942153,
+            "PENDANTS": 0.002277547031454742,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.4206102304160917e-05
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            215
+          ],
+          "ACombinedLinearY": 0.300900523853302,
+          "BCombinedLinearY": 0.24468419487774373,
+          "deltaLinearY": -0.05621632897555828,
+          "AGroupLinearY": {
+            "KITCHEN": 0.28487718239724635,
+            "PENDANTS": 0.0017865335654874798,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.014236796413362026
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.22888871317207812,
+            "PENDANTS": 0.0015479974438465432,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01424749955460429
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.05598846922516823,
+            "PENDANTS": -0.0002385361216409366,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.0703141242263473e-05
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            216
+          ],
+          "ACombinedLinearY": 0.26375924668014045,
+          "BCombinedLinearY": 0.2383958967298269,
+          "deltaLinearY": -0.025363349950313557,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2492654425680637,
+            "PENDANTS": 0.0015897625182929914,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.012904014160111546
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.22410198257565497,
+            "PENDANTS": 0.0013776055392285343,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.012916343744471669
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.025163459992408738,
+            "PENDANTS": -0.00021215697906445713,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.232958436012295e-05
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            214
+          ],
+          "ACombinedLinearY": 0.3049531541824341,
+          "BCombinedLinearY": 0.26045876590907574,
+          "deltaLinearY": -0.04449438827335839,
+          "AGroupLinearY": {
+            "KITCHEN": 0.25560843501687047,
+            "PENDANTS": 0.0015745131631178084,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.04777023657783866
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.21131541550457478,
+            "PENDANTS": 0.0013636607540305704,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.047779657594859595
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.044293019512295695,
+            "PENDANTS": -0.00021085240908723791,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 9.421017020935785e-06
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            215
+          ],
+          "ACombinedLinearY": 0.21479623926579952,
+          "BCombinedLinearY": 0.17797320414632561,
+          "deltaLinearY": -0.03682303511947391,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2079479572713375,
+            "PENDANTS": 0.0015656417066638824,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005282643260527401
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.16977856969386337,
+            "PENDANTS": 0.0013374186804896453,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0015575116529085791,
+            "REMAINDER": 0.005299706754973158
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.03816938757747412,
+            "PENDANTS": -0.0002282230261742371,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0015575116529085791,
+            "REMAINDER": 1.7063494445757228e-05
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            216
+          ],
+          "ACombinedLinearY": 0.22672480122745037,
+          "BCombinedLinearY": 0.24057779667973517,
+          "deltaLinearY": 0.0138529954522848,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2037595315307379,
+            "PENDANTS": 0.0016382516439130996,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.02132702029161155
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.21727474972605704,
+            "PENDANTS": 0.0019328479897463692,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.02137020431254059
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.013515218195319145,
+            "PENDANTS": 0.0002945963458332696,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 4.318402092904142e-05
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            214
+          ],
+          "ACombinedLinearY": 0.1861879932910204,
+          "BCombinedLinearY": 0.18690454259216785,
+          "deltaLinearY": 0.0007165493011474511,
+          "AGroupLinearY": {
+            "KITCHEN": 0.1776293175622821,
+            "PENDANTS": 0.001963623096141964,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006595060442015528
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.1783472956418991,
+            "PENDANTS": 0.0019604753048857674,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006596781267412007
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.0007179780796170154,
+            "PENDANTS": -3.147791256196634e-06,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.7208253964787895e-06
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            215
+          ],
+          "ACombinedLinearY": 0.26458401620090005,
+          "BCombinedLinearY": 0.26406146049201484,
+          "deltaLinearY": -0.0005225557088852084,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2577302879065275,
+            "PENDANTS": 0.0015277359100349713,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005325972325354814
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.25696013438105586,
+            "PENDANTS": 0.0017673898115463087,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005333902572514489
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.0007701535254716618,
+            "PENDANTS": 0.00023965390151133741,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 7.930247159674414e-06
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            216
+          ],
+          "ACombinedLinearY": 0.28824246813952925,
+          "BCombinedLinearY": 0.23748753774464132,
+          "deltaLinearY": -0.05075493039488793,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2616829100340604,
+            "PENDANTS": 0.005504052215185948,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.021055471726134416
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.21006657202541829,
+            "PENDANTS": 0.006349815818754723,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.021071140085719524
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.051616338008642126,
+            "PENDANTS": 0.0008457636035687751,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.566835958510815e-05
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": -0.025363349950313557,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": -0.025163459992408738,
+        "PENDANTS": -3.147791256196634e-06,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 1.232958436012295e-05
+      }
+    },
+    {
+      "center": [
+        318,
+        188
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_17",
+        "pointM": [
+          -0.367398738861084,
+          5.6700005531311035,
+          1.527528166770935
+        ],
+        "distanceM": 11.05850601196289
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            317,
+            187
+          ],
+          "ACombinedLinearY": 0.3205065815091133,
+          "BCombinedLinearY": 0.22723789907991884,
+          "deltaLinearY": -0.09326868242919448,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2551701136678457,
+            "PENDANTS": 0.004214963832165812,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.06112147796154022
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.15868112968504428,
+            "PENDANTS": 0.0073691628162399865,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.06118759952262043
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.09648898398280142,
+            "PENDANTS": 0.003154198984074174,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 6.612156108020545e-05
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            188
+          ],
+          "ACombinedLinearY": 0.5173196557879448,
+          "BCombinedLinearY": 0.558714266359806,
+          "deltaLinearY": 0.04139461057186122,
+          "AGroupLinearY": {
+            "KITCHEN": 0.36696259842216966,
+            "PENDANTS": 0.0035259357516712045,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.14683112848252058
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.4054073450088501,
+            "PENDANTS": 0.0063735563642811025,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.14693338710069653
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.038444746586680456,
+            "PENDANTS": 0.002847620612609898,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00010225861817594883
+          }
+        },
+        {
+          "pixelXY": [
+            317,
+            189
+          ],
+          "ACombinedLinearY": 0.2605673098027706,
+          "BCombinedLinearY": 0.18729421899616716,
+          "deltaLinearY": -0.07327309080660344,
+          "AGroupLinearY": {
+            "KITCHEN": 0.24824933134019375,
+            "PENDANTS": 0.000732311538781505,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.011585667135939
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.17087220764011143,
+            "PENDANTS": 0.0048151730257901355,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.011606839126069099
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.07737712370008232,
+            "PENDANTS": 0.004082861487008631,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.1171990130098087e-05
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            187
+          ],
+          "ACombinedLinearY": 0.29690513965785503,
+          "BCombinedLinearY": 0.2764947927355766,
+          "deltaLinearY": -0.020410346922278444,
+          "AGroupLinearY": {
+            "KITCHEN": 0.28986306492984293,
+            "PENDANTS": 0.00032340886394522386,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006718679249566048
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2693805640399456,
+            "PENDANTS": 0.000388227065702813,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.006726011658180505
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.020482500889897337,
+            "PENDANTS": 6.481820175758911e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 7.3324086144570255e-06
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            188
+          ],
+          "ACombinedLinearY": 0.30740677353739737,
+          "BCombinedLinearY": 0.4094833961367607,
+          "deltaLinearY": 0.10207662259936334,
+          "AGroupLinearY": {
+            "KITCHEN": 0.29826316426396365,
+            "PENDANTS": 0.0005203464368358255,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.008623283024597913
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.40038172445893283,
+            "PENDANTS": 0.00044911375479423445,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.008652555131353436
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.10211856019496918,
+            "PENDANTS": -7.123268204159108e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.927210675552315e-05
+          }
+        },
+        {
+          "pixelXY": [
+            318,
+            189
+          ],
+          "ACombinedLinearY": 0.3920144051194191,
+          "BCombinedLinearY": 0.37684167007803915,
+          "deltaLinearY": -0.015172735041379948,
+          "AGroupLinearY": {
+            "KITCHEN": 0.3842314763069153,
+            "PENDANTS": 0.0004837721227784641,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.007299142396543175
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3691633726894855,
+            "PENDANTS": 0.00037848562179860893,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.007299814567063004
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.015068103617429773,
+            "PENDANTS": -0.00010528650097985516,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 6.721705198293321e-07
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            187
+          ],
+          "ACombinedLinearY": 0.37785462201833725,
+          "BCombinedLinearY": 0.3747706882059574,
+          "deltaLinearY": -0.0030839338123798687,
+          "AGroupLinearY": {
+            "KITCHEN": 0.3725788327872753,
+            "PENDANTS": 0.00033525346760652613,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004940510846348479
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3627700109839439,
+            "PENDANTS": 0.007058261067362036,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00494242544742301
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.009808821803331425,
+            "PENDANTS": 0.00672300759975551,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.914601074531723e-06
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            188
+          ],
+          "ACombinedLinearY": 0.2753967483103275,
+          "BCombinedLinearY": 0.23924472042024136,
+          "deltaLinearY": -0.03615202789008615,
+          "AGroupLinearY": {
+            "KITCHEN": 0.2565512450456619,
+            "PENDANTS": 0.0055344565651612365,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.013311048956960439
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.22553958400487897,
+            "PENDANTS": 0.00034171061201777777,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.013363425533287227
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.03101166104078293,
+            "PENDANTS": -0.005192745953143459,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 5.237657632678819e-05
+          }
+        },
+        {
+          "pixelXY": [
+            319,
+            189
+          ],
+          "ACombinedLinearY": 0.31049547758698465,
+          "BCombinedLinearY": 0.28089302683472633,
+          "deltaLinearY": -0.029602450752258314,
+          "AGroupLinearY": {
+            "KITCHEN": 0.30045289798676966,
+            "PENDANTS": 0.00045045058167306705,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.009592151652649044
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2708911536961794,
+            "PENDANTS": 0.00039990959848073545,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00960196371562779
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.029561744290590275,
+            "PENDANTS": -5.05409831923316e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 9.81206297874515e-06
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": -0.020410346922278444,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": -0.020482500889897337,
+        "PENDANTS": 6.481820175758911e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 2.1171990130098087e-05
+      }
+    },
+    {
+      "center": [
+        378,
+        243
+      ],
+      "sourceHit": {
+        "role": "fixture|fixture-fictional-cafe-morning-light-cold-table-reference",
+        "mesh": "Material_batch_Satin_stainless_steel_proxy",
+        "pointM": [
+          1.1282267570495605,
+          4.873998165130615,
+          0.2296818494796753
+        ],
+        "distanceM": 10.334285736083984
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            377,
+            242
+          ],
+          "ACombinedLinearY": 0.10426779195517302,
+          "BCombinedLinearY": 0.13222906270921228,
+          "deltaLinearY": 0.027961270754039258,
+          "AGroupLinearY": {
+            "KITCHEN": 0.08558799452334642,
+            "PENDANTS": 0.002453911644115578,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01622589612714946
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.11375281471759081,
+            "PENDANTS": 0.0008411353261908516,
+            "AMBIENT": 0.0014043882927275264,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.016230723655968903
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.02816482019424439,
+            "PENDANTS": -0.0016127763179247267,
+            "AMBIENT": 0.0014043882927275264,
+            "WALLWASH": 0.0,
+            "REMAINDER": 4.827528819442012e-06
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            243
+          ],
+          "ACombinedLinearY": 0.09508840041011571,
+          "BCombinedLinearY": 0.062293140085786576,
+          "deltaLinearY": -0.03279526032432913,
+          "AGroupLinearY": {
+            "KITCHEN": 0.08546358857676385,
+            "PENDANTS": 0.0,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.009624805354513228
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.05115362339019775,
+            "PENDANTS": 0.0008391134691017214,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0006656804974190891,
+            "REMAINDER": 0.009634719882905481
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.0343099651865661,
+            "PENDANTS": 0.0008391134691017214,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0006656804974190891,
+            "REMAINDER": 9.914528392253319e-06
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            244
+          ],
+          "ACombinedLinearY": 0.03471768203154206,
+          "BCombinedLinearY": 0.07681721522808074,
+          "deltaLinearY": 0.04209953319653868,
+          "AGroupLinearY": {
+            "KITCHEN": 0.02838058393895626,
+            "PENDANTS": 0.0010521756378730062,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005284924399387091
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.07117459034398198,
+            "PENDANTS": 0.0003268139467312721,
+            "AMBIENT": 0.0,
+            "WALLWASH": 1.5323865314553584e-05,
+            "REMAINDER": 0.005300483622495085
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.04279400640502572,
+            "PENDANTS": -0.000725361691141734,
+            "AMBIENT": 0.0,
+            "WALLWASH": 1.5323865314553584e-05,
+            "REMAINDER": 1.5559223107993944e-05
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            242
+          ],
+          "ACombinedLinearY": 0.12196349387168882,
+          "BCombinedLinearY": 0.1096884213760495,
+          "deltaLinearY": -0.01227507249563932,
+          "AGroupLinearY": {
+            "KITCHEN": 0.04914252229332924,
+            "PENDANTS": 0.0009457906047173311,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.07187517733201385
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.022979385255649683,
+            "PENDANTS": 0.0009333758921362459,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.013657632396533153,
+            "REMAINDER": 0.07211803066432476
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.026163137037679553,
+            "PENDANTS": -1.2414712581085155e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.013657632396533153,
+            "REMAINDER": 0.0002428533323109161
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            243
+          ],
+          "ACombinedLinearY": 0.14400294018834828,
+          "BCombinedLinearY": 0.11373597207218407,
+          "deltaLinearY": -0.03026696811616421,
+          "AGroupLinearY": {
+            "KITCHEN": 0.1288971968367696,
+            "PENDANTS": 0.0,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.015105773701518773
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.09820136295333504,
+            "PENDANTS": 0.0003386448113757069,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01519597461018711
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.030695833883434553,
+            "PENDANTS": 0.0003386448113757069,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 9.02009086683371e-05
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            244
+          ],
+          "ACombinedLinearY": 0.14860491837114095,
+          "BCombinedLinearY": 0.18228130912035703,
+          "deltaLinearY": 0.03367639074921608,
+          "AGroupLinearY": {
+            "KITCHEN": 0.13084241257905957,
+            "PENDANTS": 0.0020534170287079176,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.01570909770540893
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.16477667024880646,
+            "PENDANTS": 0.0017834171239752322,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.015721219950914384
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.03393425766974689,
+            "PENDANTS": -0.0002699999047326854,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.21222455054526e-05
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": 0.00784309912919997,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": 0.001000841578282419,
+        "PENDANTS": -0.00014120730865688528,
+        "AMBIENT": 0.0,
+        "WALLWASH": 7.661932657276792e-06,
+        "REMAINDER": 1.3840734306723272e-05
+      }
+    },
+    {
+      "center": [
+        378,
+        216
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_21",
+        "pointM": [
+          1.174330711364746,
+          5.670002460479736,
+          0.8116852045059204
+        ],
+        "distanceM": 11.067230224609375
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            377,
+            215
+          ],
+          "ACombinedLinearY": 0.20834729557931422,
+          "BCombinedLinearY": 0.21537325541377067,
+          "deltaLinearY": 0.007025959834456447,
+          "AGroupLinearY": {
+            "KITCHEN": 0.19433126469552514,
+            "PENDANTS": 0.009253097710374275,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004762931776139886
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.20657346487045286,
+            "PENDANTS": 0.004018509246839676,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0047812893424183135
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.01224220017492772,
+            "PENDANTS": -0.005234588463534599,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.835756627842789e-05
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            216
+          ],
+          "ACombinedLinearY": 0.15436290077418088,
+          "BCombinedLinearY": 0.17581153684556483,
+          "deltaLinearY": 0.021448636071383947,
+          "AGroupLinearY": {
+            "KITCHEN": 0.15075835996121167,
+            "PENDANTS": 0.0009854175776767078,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0026191304891370237
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.17042300610244276,
+            "PENDANTS": 0.0027644459386181553,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0026240875727031377
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.01966464614123109,
+            "PENDANTS": 0.0017790283609414475,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 4.957083566113976e-06
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            217
+          ],
+          "ACombinedLinearY": 0.21841803303360938,
+          "BCombinedLinearY": 0.1975220482826233,
+          "deltaLinearY": -0.020895984750986085,
+          "AGroupLinearY": {
+            "KITCHEN": 0.21439926530122755,
+            "PENDANTS": 0.0013207612581638386,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.002698016989044845
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.18888559427261353,
+            "PENDANTS": 0.001531068274891004,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.004408282635407522,
+            "REMAINDER": 0.0026971060543088243
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.025513671028614016,
+            "PENDANTS": 0.00021030701672716551,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.004408282635407522,
+            "REMAINDER": -9.109347360205904e-07
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            215
+          ],
+          "ACombinedLinearY": 0.19873008950948712,
+          "BCombinedLinearY": 0.20194800326824186,
+          "deltaLinearY": 0.0032179137587547424,
+          "AGroupLinearY": {
+            "KITCHEN": 0.19572032692432403,
+            "PENDANTS": 0.0009944726479618113,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0020153005476808176
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.1990594435364008,
+            "PENDANTS": 0.0008703005545568885,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0020182645158609374
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.0033391166120767535,
+            "PENDANTS": -0.00012417209340492277,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.963968180119767e-06
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            216
+          ],
+          "ACombinedLinearY": 0.24609262385964395,
+          "BCombinedLinearY": 0.195466180498898,
+          "deltaLinearY": -0.050626443360745954,
+          "AGroupLinearY": {
+            "KITCHEN": 0.23851279416680335,
+            "PENDANTS": 0.0023291276642878073,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005250698850071058
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.17241170725077387,
+            "PENDANTS": 0.017780440521496348,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005274048438854516
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.06610108691602948,
+            "PENDANTS": 0.01545131285720854,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.3349588783458386e-05
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            217
+          ],
+          "ACombinedLinearY": 0.11935642859637736,
+          "BCombinedLinearY": 0.2638639948457479,
+          "deltaLinearY": 0.14450756624937056,
+          "AGroupLinearY": {
+            "KITCHEN": 0.11451057056337594,
+            "PENDANTS": 0.0003080992043476726,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004537765485467389
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2590461858063936,
+            "PENDANTS": 0.0002674602607461565,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004550367542123421
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.14453561524301767,
+            "PENDANTS": -4.063894360151611e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.2602056656031875e-05
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            215
+          ],
+          "ACombinedLinearY": 0.11978489685505628,
+          "BCombinedLinearY": 0.29831319623589514,
+          "deltaLinearY": 0.17852829938083886,
+          "AGroupLinearY": {
+            "KITCHEN": 0.11054770091623069,
+            "PENDANTS": 0.004512827722233488,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004724365922715515
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2566374733865261,
+            "PENDANTS": 0.006123806503682863,
+            "AMBIENT": 0.030810101715801286,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004741817566845566
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.14608977247029542,
+            "PENDANTS": 0.0016109787814493747,
+            "AMBIENT": 0.030810101715801286,
+            "WALLWASH": 0.0,
+            "REMAINDER": 1.7451644130051305e-05
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            216
+          ],
+          "ACombinedLinearY": 0.1509926257804036,
+          "BCombinedLinearY": 0.1010839657947421,
+          "deltaLinearY": -0.04990865998566149,
+          "AGroupLinearY": {
+            "KITCHEN": 0.14785831305384634,
+            "PENDANTS": 0.0007097828767902683,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00242454167928081
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.09803553979694843,
+            "PENDANTS": 0.0006177108592994046,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00243070248356089
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.049822773256897906,
+            "PENDANTS": -9.207201749086369e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 6.160804280079882e-06
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            217
+          ],
+          "ACombinedLinearY": 0.26460755730569363,
+          "BCombinedLinearY": 0.3222442088961601,
+          "deltaLinearY": 0.05763665159046649,
+          "AGroupLinearY": {
+            "KITCHEN": 0.26184376917481417,
+            "PENDANTS": 3.523324802599745e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00272855033474043
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3186167178630829,
+            "PENDANTS": 0.00047583349680062386,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0004228401607888373,
+            "REMAINDER": 0.0027288283865433186
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.05677294868826871,
+            "PENDANTS": 0.0004406002487746264,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0004228401607888373,
+            "REMAINDER": 2.78051802888625e-07
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": 0.007025959834456447,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": 0.01224220017492772,
+        "PENDANTS": 0.00021030701672716551,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 6.160804280079882e-06
+      }
+    },
+    {
+      "center": [
+        378,
+        188
+      ],
+      "sourceHit": {
+        "role": "unclassified|None",
+        "mesh": "Wall_Back_Cell_22",
+        "pointM": [
+          1.1754577159881592,
+          5.669999599456787,
+          1.5285533666610718
+        ],
+        "distanceM": 11.03811264038086
+      },
+      "rows": [
+        {
+          "pixelXY": [
+            377,
+            187
+          ],
+          "ACombinedLinearY": 0.24977869194149968,
+          "BCombinedLinearY": 0.22023876569867135,
+          "deltaLinearY": -0.029539926242828335,
+          "AGroupLinearY": {
+            "KITCHEN": 0.23957025715708732,
+            "PENDANTS": 0.002865720355542726,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0073427075305022285
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.21277648978829383,
+            "PENDANTS": 9.375714568395778e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0073685135438106945
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.026793767368793492,
+            "PENDANTS": -0.002771963209858768,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.5806013308466054e-05
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            188
+          ],
+          "ACombinedLinearY": 0.2567894035279751,
+          "BCombinedLinearY": 0.31816628928780555,
+          "deltaLinearY": 0.06137688575983047,
+          "AGroupLinearY": {
+            "KITCHEN": 0.24713238963186737,
+            "PENDANTS": 0.0039524371012405034,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005704567805025726
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.30862744301855566,
+            "PENDANTS": 0.0018574017532111613,
+            "AMBIENT": 0.0019681572181754745,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.005713302452582866
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.061495053386688286,
+            "PENDANTS": -0.002095035348029342,
+            "AMBIENT": 0.0019681572181754745,
+            "WALLWASH": 0.0,
+            "REMAINDER": 8.73464755713968e-06
+          }
+        },
+        {
+          "pixelXY": [
+            377,
+            189
+          ],
+          "ACombinedLinearY": 0.30561727162003516,
+          "BCombinedLinearY": 0.3714328627496958,
+          "deltaLinearY": 0.06581559112966062,
+          "AGroupLinearY": {
+            "KITCHEN": 0.3019597527861595,
+            "PENDANTS": 0.00013026582562633847,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0035272674426436424
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3621277807712555,
+            "PENDANTS": 0.00035005035805152145,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.005406423062435351,
+            "REMAINDER": 0.0035486040588933974
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.06016802798509602,
+            "PENDANTS": 0.00021978453242518298,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.005406423062435351,
+            "REMAINDER": 2.1336616249755056e-05
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            187
+          ],
+          "ACombinedLinearY": 0.23452664455175398,
+          "BCombinedLinearY": 0.20501219365000725,
+          "deltaLinearY": -0.02951445090174673,
+          "AGroupLinearY": {
+            "KITCHEN": 0.23144655103087425,
+            "PENDANTS": 9.709840699397319e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0029829952961299565
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.20193958239555357,
+            "PENDANTS": 8.70858358020996e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0029855203825514764
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.02950696863532068,
+            "PENDANTS": -1.0012571191873583e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.5250864215198635e-06
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            188
+          ],
+          "ACombinedLinearY": 0.20555839762091638,
+          "BCombinedLinearY": 0.300204456949234,
+          "deltaLinearY": 0.0946460593283176,
+          "AGroupLinearY": {
+            "KITCHEN": 0.19709497691094877,
+            "PENDANTS": 0.004944078786950559,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0035193448065780103
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.288626865568757,
+            "PENDANTS": 0.008049784672335955,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0035278100232593716
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.09153188865780823,
+            "PENDANTS": 0.0031057058853853963,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 8.465216681361257e-06
+          }
+        },
+        {
+          "pixelXY": [
+            378,
+            189
+          ],
+          "ACombinedLinearY": 0.35162329661250113,
+          "BCombinedLinearY": 0.3151555380493402,
+          "deltaLinearY": -0.036467758563160924,
+          "AGroupLinearY": {
+            "KITCHEN": 0.34678987743258477,
+            "PENDANTS": 0.0003663574652004172,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004467067666118965
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.3080237522572279,
+            "PENDANTS": 0.0002369504969348782,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0024237013303674755,
+            "REMAINDER": 0.00447112553762272
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.03876612517535688,
+            "PENDANTS": -0.000129406968265539,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0024237013303674755,
+            "REMAINDER": 4.0578715037554655e-06
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            187
+          ],
+          "ACombinedLinearY": 0.25478949528336525,
+          "BCombinedLinearY": 0.24285332423746586,
+          "deltaLinearY": -0.01193617104589939,
+          "AGroupLinearY": {
+            "KITCHEN": 0.25233767588436606,
+            "PENDANTS": 0.0002663383703256841,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.002185509340697899
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2400958221256733,
+            "PENDANTS": 0.00023517073775183235,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0003361064826436632,
+            "REMAINDER": 0.0021862129646819085
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": -0.012241853758692772,
+            "PENDANTS": -3.116763257385175e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0003361064826436632,
+            "REMAINDER": 7.036239840093293e-07
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            188
+          ],
+          "ACombinedLinearY": 0.2142624352633953,
+          "BCombinedLinearY": 0.27934780078232285,
+          "deltaLinearY": 0.06508536551892755,
+          "AGroupLinearY": {
+            "KITCHEN": 0.20229706184864044,
+            "PENDANTS": 0.007004171584395227,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.004961197627242654
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.2570080209225416,
+            "PENDANTS": 0.010252353231143206,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.007120129199535585,
+            "REMAINDER": 0.004967310889065266
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.054710959073901166,
+            "PENDANTS": 0.003248181646747979,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.007120129199535585,
+            "REMAINDER": 6.113261822611633e-06
+          }
+        },
+        {
+          "pixelXY": [
+            379,
+            189
+          ],
+          "ACombinedLinearY": 0.3791972087651491,
+          "BCombinedLinearY": 0.4441507703125476,
+          "deltaLinearY": 0.06495356154739851,
+          "AGroupLinearY": {
+            "KITCHEN": 0.3721576135367155,
+            "PENDANTS": 0.00014441859358339568,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.00689517185445875
+          },
+          "BGroupLinearY": {
+            "KITCHEN": 0.4371036245167255,
+            "PENDANTS": 0.00012924091030436103,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 0.0069178901757113625
+          },
+          "deltaGroupLinearY": {
+            "KITCHEN": 0.06494601098001002,
+            "PENDANTS": -1.517768327903465e-05,
+            "AMBIENT": 0.0,
+            "WALLWASH": 0.0,
+            "REMAINDER": 2.271832125261275e-05
+          }
+        }
+      ],
+      "medianDeltaCombinedLinearY": 0.06137688575983047,
+      "medianDeltaGroupLinearY": {
+        "KITCHEN": 0.054710959073901166,
+        "PENDANTS": -1.517768327903465e-05,
+        "AMBIENT": 0.0,
+        "WALLWASH": 0.0,
+        "REMAINDER": 8.465216681361257e-06
+      }
+    }
+  ],
+  "medianOfSevenPatchCombinedLinearDeltaY": 0.007025959834456447,
+  "medianOfSevenPatchGroupDeltaY": {
+    "KITCHEN": 0.006670062728226178,
+    "PENDANTS": -1.517768327903465e-05,
+    "AMBIENT": 0.0,
+    "WALLWASH": 0.0,
+    "REMAINDER": 8.465216681361257e-06
+  }
+}
