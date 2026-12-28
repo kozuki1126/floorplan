@@ -1,0 +1,39 @@
+{
+  "terminal": "SOURCE_ONLY_NOT_TESTED",
+  "scope": "same-native HIBIKI V2 memo noencode identity preflight",
+  "root": "/tmp/offline-cg-source-package-hibiki-public-memo-v2-1258",
+  "sourceFiles": 1258,
+  "sourceDigest": "dd652a043312e8ffdfcc650f24ca39b6a61ac4fc7a80901e00ef5f56c6a28443",
+  "sourceChanges": 0,
+  "worker": {
+    "size": 50073,
+    "sha256": "3933b5107d34843b28eec57cfba50f2dfc32548cdaf04010b71ab31429c668e8",
+    "git": "1625d59ea656290f1c7558ed2067523bcd569746"
+  },
+  "config": {
+    "size": 266,
+    "sha256": "8431cbb2447cd206491ba6ef4d3c9d5acd5240513f0232b9188b7b3f8a282a88",
+    "git": "68ccf5131f2a54255bedca55662681f4626bdea2"
+  },
+  "input": {
+    "size": 2323,
+    "sha256": "da9b2c646138878e2a65899647217cef8c789701877e25d26d9319a63ab0bc93",
+    "git": "38bc4439abc03f64764bc7f3bd00d7f59ccf2c6a"
+  },
+  "priorIdentityExact": {
+    "receipt": "34df5abbe959b350f3536c094d7d7481919f1bc42decabef9bfd54e832959886",
+    "roster": "0dce18295c333b2bd20293eddab7d5c5f0dc8d8bc0537bbafdf929da7ab74228",
+    "actualArchive": "25c90e1036af3886047cf70aef35f6dc36eefced"
+  },
+  "memoActual": "364c40b112ed14c58e4f4d9bedda7e5791b046b8",
+  "rules": [
+    "all five synthetic gates exact",
+    "same source roster, exact full previous identity census and roster decoded with explicit old literal suffix, new proper JSON LF strict readback",
+    "only combined memo option enabled; exact previous source geometry checks",
+    "prior caps unchanged, target32 separate prospective observation",
+    "no native encoder call/GLB/browser/renderer, no raw run until actual PASS"
+  ],
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}

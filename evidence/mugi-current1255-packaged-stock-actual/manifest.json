@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "archive": "mugi-current1255-packaged-stock-actual.tar.gz",
+  "archiveBytes": 1813241,
+  "archiveSHA256": "ee91d33b8ef32359cdeafa8618a1e85a4623fb8816e0b3ff1f681e1654680217",
+  "memberCount": 10,
+  "members": [
+    {
+      "path": "mugi-current1255-packaged-stock-actual-render.log",
+      "bytes": 707949,
+      "sha256": "037c8e0d170b53bec2251167d399f80eb38633d0798c4c767bd1a484d58713b7"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/A0.png",
+      "bytes": 583620,
+      "sha256": "c94b231b22535ca0db5b92cab4c215bf6425b400e61684763b40f19d724152a4"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/A1.png",
+      "bytes": 583620,
+      "sha256": "c08de3a1406ca4b550897129cd055fed25b4ac30d29e81b362efba3f23d45b30"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/B.png",
+      "bytes": 583287,
+      "sha256": "e078789bd4b6dddc9e731bde5ffe997507e203b546399550b78cc87df97145ac"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/independent-audit.json",
+      "bytes": 1180,
+      "sha256": "b90763aaa78e3c2b528246a7f1a7814c3c3ca777fe257e3b00b55c07b73b9cbb"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/independent-visual-review.md",
+      "bytes": 2055,
+      "sha256": "750349bf762eb0dd3ec5ed13a1f6b583665b5e47861eeb3888964c1c743f1088"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/receipt.json",
+      "bytes": 67757,
+      "sha256": "a992bd1a796b36075a2a6570a4c44a359fa5536896172f1b659ed0fce6e297fa"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/source-owner-masks.npz",
+      "bytes": 1761,
+      "sha256": "d1cdc4ff7cfc82f3bd08ec389d9371fcb772e1219b7a25a9db42551eb1662e24"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-actual/source-preflight.json",
+      "bytes": 10928,
+      "sha256": "72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3"
+    },
+    {
+      "path": "mugi-current1255-packaged-stock-command.log",
+      "bytes": 2133,
+      "sha256": "9173d4ba6ae59b1ad881744b30eb0d57f7870f698e0f8a6f1d16a52236e46fbe"
+    }
+  ],
+  "recipe": "sorted relative paths; USTAR mode0644 uid/gid0 uname/gname empty mtime0; gzip6 mtime0 empty filename",
+  "scope": "current1255 private sealed package CG-only actual A0/B/A1 source/optical local PASS, whole visual HOLD; no native stock/price/fixture changes",
+  "parts": [
+    {
+      "i": 0,
+      "sha": "f4e8b80a3fd02968a7a1f7f54a3b0096e07c7770",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part000"
+    },
+    {
+      "i": 1,
+      "sha": "7cd073e475c04233fa9dd41603ad6f9a32d67cb7",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part001"
+    },
+    {
+      "i": 2,
+      "sha": "cb4d4f56169137c2136e2ba68b753c54db3e2a82",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part002"
+    },
+    {
+      "i": 3,
+      "sha": "b7c377622611da66ea60219574f64f8f3c8e25b1",
+      "bytes": 373241,
+      "path": "raw.tar.gz.part003"
+    }
+  ]
+}
