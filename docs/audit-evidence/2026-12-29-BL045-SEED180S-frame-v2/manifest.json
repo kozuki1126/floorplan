@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "terminal": "SOURCE_ONLY_SEED180S_CLOSED_DOOR_FRAME_CANDIDATE",
+  "baseline": {
+    "sourceManifestGit": "53a45aace8943b0fd684ec2a9f140b4b155fd1f2",
+    "actualManifestGit": "808e1ce9515e7574cd36ab6c696f1a7fd9329e1b",
+    "rawReceiptSha": "ced495255b9bf940db3737479074bc516cdd24ddf238991cf15733a65deed567",
+    "appearance": "HOLD",
+    "placement": "HOLD"
+  },
+  "sourcePhoto": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=48 (printed p45, visually checked; installed SEED-180S closed panels visibly framed; exact frame section/wood species/finish and track unknown)",
+  "scope": "Modify only near/mid two closed door front surfaces from flat slabs to recessed inset wood-panel reference. Nominal 36mm surround and 6mm recess are CG estimates, not manufacturer measurements. Same exact two original outer door bounds and back planes; materials unchanged. No new hinges/handles/functional track/interior, no native placement or registration. Far original geometry and exact raw byte gate retained.",
+  "files": [
+    {
+      "path": "generate-frame-v2.py",
+      "git": "b7dff14061345b84e665a0e3c4735a45f65c72cf",
+      "size": 6696,
+      "sha256": "26829f22565efe4d7ff3475aee3324297403c6a4ea9476dc37c3c48ad58f05a1"
+    },
+    {
+      "path": "verify-frame-v2.py",
+      "git": "d79b777c374342e8c125bc1a9f0073046d6a20b0",
+      "size": 9333,
+      "sha256": "10e1aad7bcdbc7277e4719b660dee148ea7196bdf1069fae16edbd3ca801a488"
+    },
+    {
+      "path": "compare-frame-v2.py",
+      "git": "acfe68e231478932ddce4c08bcc8ccc0a00bde84",
+      "size": 6005,
+      "sha256": "fefa2a6d546cebe126ea6356eb4e8be9fd9aa03cb20748b6c60a35fe4d547701"
+    },
+    {
+      "path": "studio-frame-v2.py",
+      "git": "ed44bbcd14c6ac30ac92d7d36d5e348d617ea99d",
+      "size": 3909,
+      "sha256": "e65b49624f0d87835c5e4e8956826f4c3640b7921178feb59130282de6524449"
+    }
+  ],
+  "staticProof": {
+    "ast4": true,
+    "sourceGeomTriangulation": [
+      748,
+      620,
+      476
+    ],
+    "sourceBoundsM": [
+      [
+        -0.9,
+        0.9
+      ],
+      [
+        -0.39,
+        0.39
+      ],
+      [
+        0,
+        0.9
+      ]
+    ],
+    "orientedFaceEdges2": true,
+    "actualBlender": false
+  },
+  "gates": [
+    "Original V2 independent raw strict gate: source dimensions unchanged, 14 boxes every LOD, all original box ray/size/component/normals, original draw/material counts, 1MiB and 4000/1800/500 limits; only source terminal and source SHA repin and exact candidate estimate metadata",
+    "Independent A/B raw comparison: immutable historical A exact receipt; entire far bytes exact; near/mid box/fork/wheel POSITION/NORMAL/index arrays exact; non-door cabinet exact triangles/normals; whole material JSON exact; both original door bounds; 9 fixed actual front-ray observations per door A flat → B five inset and four original rim locations; exactly32 extra triangles per near/mid, far0.",
+    "Studio B only after both positive raw gates; fixed old camera/light/resolution/Cycles/CPU1/48spp/seed17/no-denoise unchanged apart from source check, fresh output. Review fixed front/high images against prior actual A, look for recognizable coherent two framed fields and uninterrupted door perimeter/no holes/no false handles. Existing material/whole appearance HOLD remains; no arbitrary visual threshold or posthoc pixel masking. If frame not legible, local appearance HOLD. Actual render quality/stability claims require independent A0/B/A1 later, not assumed from A historic+B."
+  ],
+  "commands": [
+    "blender -b -t 1 -P /tmp/bl045-seed180s-generate-frame-v2.py -- /tmp/bl045-seed180s-frame-v2-reference",
+    "python /tmp/bl045-seed180s-verify-frame-v2.py /tmp/bl045-seed180s-frame-v2-reference > /tmp/bl045-seed180s-frame-v2-reference/raw-verification.json",
+    "python /tmp/bl045-seed180s-compare-frame-v2.py /tmp/bl045-seed180s-reference /tmp/bl045-seed180s-frame-v2-reference > /tmp/bl045-seed180s-frame-v2-reference/compare-frame-v2.json",
+    "blender -b -t 1 -P /tmp/bl045-seed180s-studio-frame-v2.py -- /tmp/bl045-seed180s-frame-v2-reference /tmp/bl045-seed180s-frame-v2-studio"
+  ],
+  "constraints": "Root execution only, fresh paths and exact source SHAs, sequential stop at first failure. No ordinary runtime, stock, prices, production or native source effects. No physical finish or actual support/door function."
+}
