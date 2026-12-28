@@ -1,0 +1,52 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1301,
+    "02c4a3ceaee07684840346838303fb757c45f0d4ed3fac51579728fa6d28458b"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/PlanningAssetCauseReadout.test.tsx",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/planningReservationReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/lib/fixtureModelStatus.test.ts",
+    "src/lib/businessSampleDocument.test.ts",
+    "src/components/SurfaceQuickRotationControls.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/lib/fixturePlacement.test.ts",
+    "src/lib/walkthroughExportLeaseV4.test.ts",
+    "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+    "src/lib/walkthroughPassiveHandoffV4.test.ts",
+    "src/lib/walkthroughSidecarSessionV1.test.ts",
+    "src/lib/walkthroughPlanV1.test.ts",
+    "src/lib/useWalkthroughPackageExportV4.test.ts",
+    "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+    "src/components/ExportPanel.test.ts",
+    "src/components/ExportPanelStandardCompact.test.ts",
+    "src/components/ExportPanelBusinessSamplesDisclosure.test.ts",
+    "src/lib/cgGlbExportContract.test.ts",
+    "src/lib/exporters.test.ts"
+  ],
+  "returncode": 0,
+  "logSha256": "274a25088b00c79bca514459e358df5c18344ac39d60072c8a543f2796a52770",
+  "logBytes": 259,
+  "sourceExact": true,
+  "expectedCounts": [
+    22,
+    374
+  ],
+  "actualCounts": [
+    22,
+    374
+  ],
+  "exactCounts": true,
+  "adoption": false,
+  "ordinaryActualAdmission": false,
+  "alternateW5Parity": false
+}
