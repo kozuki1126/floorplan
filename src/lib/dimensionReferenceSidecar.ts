@@ -1,7 +1,7 @@
 /** Pure opt-in dimension-reference sidecar V1. Not a FloorplanDocument, fixture,
  * normal catalog entry, model admission, price record, or export extension.
  * No mutation, browser/storage access, normal registry, or renderer import.
- * All measurements are modeled closed reference only; real occupancy and
+ * All measurements are static modeled envelope references only; real occupancy and
  * installation/safety/loads/clearance remain unverified.
  */
 import type { FloorplanDocument, Point } from '../types';
@@ -12,22 +12,26 @@ export const DIMENSION_REFERENCE_SCOPE='dimension-reference-only' as const;
 type Mm3=readonly [number,number,number];
 type RectMm=readonly [number,number,number,number];
 type BoundsMm=readonly [number,number,number,number,number,number];
-export type ReferenceCandidateKey='bw186n'|'to500-sa1208'|'hr120b3'|'mrs180fwtr2'|'rsc-d150kh';
+export type ReferenceCandidateKey='bw186n'|'to500-sa1208'|'hr120b3'|'mrs180fwtr2'|'rsc-d150kh'|'sar-v660k';
 interface ReferenceCandidateCore {
  readonly candidateKey:ReferenceCandidateKey; readonly maker:string; readonly model:string; readonly sku:string;
- readonly sourceUrl:string; readonly nominalMm:Mm3; readonly modelClosedBoundsMm:BoundsMm;
+ readonly sourceUrl:string; readonly nominalMm:Mm3;
  readonly realOccupiedMm:null; readonly operatingClearanceMm:null; readonly nearSha256:string; readonly nearByteLength:number;
  readonly rawArchiveBlob:string; readonly visual:'HOLD'; readonly adoption:'not-registered'; readonly uncertainty:string;
- /** Explicitly authored pose for a family-level photo, never manufacturer-verified closed dimensions. */
- readonly modelPoseStatus?:'assumed-closed'; readonly sourceBodyWdMm?:readonly [number,number]; readonly sourceFamilyPhotoUrl?:string; readonly visualHoldArchive?:string;
+ /** Optional exact source body dimensions and document evidence, not operating clearance. */
+ readonly sourceBodyWdMm?:readonly [number,number]; readonly sourceFamilyPhotoUrl?:string; readonly visualHoldArchive?:string;
+ readonly sourceDrawingUrl?:string; readonly sourceCanopyDepthMm?:number;
  /** Manufacturer open drawing dimensions, not an operating clearance or model pose. */
  readonly sourceOpenDrawingDepthMm?:number; readonly sourceOpenDrawingAngleDeg?:number; readonly sourceOpenLateralReferenceMm?:number;
  readonly sourceAdjustHeightMinMm?:number; readonly sourceAdjustHeightMaxMm?:number;
 }
 type ReferenceCandidate=ReferenceCandidateCore & (
+ {readonly modelPoseStatus?:'assumed-closed';readonly modelClosedBoundsMm:BoundsMm;readonly modelOpenReferenceBoundsMm?:never} |
+ {readonly modelPoseStatus:'open-front-empty';readonly modelOpenReferenceBoundsMm:BoundsMm;readonly modelClosedBoundsMm?:never}) & (
  {readonly referencePriceExTaxYen:number;readonly priceObservedJst:string;readonly priceSourceUrl:string} |
  {readonly referencePriceExTaxYen:null;readonly priceObservedJst:null;readonly priceSourceUrl:null});
 function freezeCandidate(v:ReferenceCandidate):ReferenceCandidate {
+ if(v.modelPoseStatus==='open-front-empty')return Object.freeze({...v,nominalMm:Object.freeze([...v.nominalMm]) as Mm3,modelOpenReferenceBoundsMm:Object.freeze([...v.modelOpenReferenceBoundsMm]) as BoundsMm});
  return Object.freeze({...v,nominalMm:Object.freeze([...v.nominalMm]) as Mm3,modelClosedBoundsMm:Object.freeze([...v.modelClosedBoundsMm]) as BoundsMm});
 }
 const CATALOG:Readonly<Record<ReferenceCandidateKey,ReferenceCandidate>>=Object.freeze({
@@ -35,7 +39,8 @@ const CATALOG:Readonly<Record<ReferenceCandidateKey,ReferenceCandidate>>=Object.
  'to500-sa1208':freezeCandidate({candidateKey:'to500-sa1208',maker:'スギコ産業株式会社',model:'TO-500',sku:'SA1208 / 000000001458',sourceUrl:'https://shop.sugico.co.jp/view/item/000000001458?category_page_id=all_items',nominalMm:[412,570,700],modelClosedBoundsMm:[-206,-285,0,206,285,700],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'bde6578e3ade014f085294b8fc447cd4b3b6fde2e1caba183f38cd56897f8781',nearByteLength:91656,rawArchiveBlob:'96ba970f53a6d48135dbe534d90d76adc72764ef',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:190000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://sugico.co.jp/wp/wp-content/uploads/2025/02/HCJ2025-3.pdf#page=7',uncertainty:'閉空モデル参考。実最大・蓋開閉・旋回・容量・支持・荷重・衛生・施工未確認。'}),
  'hr120b3':freezeCandidate({candidateKey:'hr120b3',maker:'ホシザキ',model:'HR-120B3',sku:'HR-120B3',sourceUrl:'https://www.epoch88.com/wp-content/item_spec/HR-120B3.pdf',nominalMm:[1200,800,1910],modelClosedBoundsMm:[-600,-433,0,600,400,1910],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'b2f688dcf495dad59ec294c2b1170a976dc2bd3670deb1980c1e6ba090c6719c',nearByteLength:121992,rawArchiveBlob:'e68e83693de44b8d5ee356b0fef6b45f5f64f4f2',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:1463000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-1203/',uncertainty:'メーカー図 D38981（2024.09.30、販売店掲載）公称奥行800＋固定閉取手33mm。薄型HR-120BTとは別SKU（三相／単相も別）。開扉図のW1316・D1341は資料値のみで動作未実装。実最大占有・冷却・電源適合・作業保守・荷重・衛生・施工未確認。'}),
  'mrs180fwtr2':freezeCandidate({candidateKey:'mrs180fwtr2',maker:'フクシマガリレイ株式会社',model:'MRS-180FWTR2',sku:'MRS-180FWTR2',sourceUrl:'https://www.galilei.co.jp/Files/siyozu/MRS-180FWTR2.pdf',nominalMm:[1800,650,1900],modelClosedBoundsMm:[-900,-371.75,0,900,371.75,1900],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'90bd5b655836c3067990709b69d5b315ff2a25b9acbb9f6273d808054c57143d',nearByteLength:166344,rawArchiveBlob:'2ff2b5955f86133b05d855fa7b2ca0b0e2ed5916',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:2314000,priceObservedJst:'2026-12-26',priceSourceUrl:'https://www.galilei.co.jp/products/search/?daibunrui_id=2&syobunrui_id=50&tyubunrui_id=5',sourceOpenDrawingDepthMm:1262,sourceOpenDrawingAngleDeg:110,sourceOpenLateralReferenceMm:227,sourceAdjustHeightMinMm:1895,sourceAdjustHeightMaxMm:1910,uncertainty:'メーカー図2025.03.28。閉奥行743.5＝本体600＋後部50＋取手93.5。3扉・18棚板の閉静止近似。開図・調整高は資料値、動作未実装。低背MRS-060FWSR2-15とは別型番。光学・実占有・冷却・電源・支持・荷重・施工未確認。'}),
- 'rsc-d150kh':freezeCandidate({candidateKey:'rsc-d150kh',maker:'三洋スーパースタンド株式会社',model:'RSC-D150KH',sku:'RSC-D150KH',sourceUrl:'https://www.sanyoss.jp/products/register/checker/checker-register/sliding-doors.html',nominalMm:[1500,450,800],modelClosedBoundsMm:[-750,-225,0,750,225,800],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'dfe036fb4d7de71b1fa54f4901d930d830d08e3e697fc96a77bbfb3e5c6b976d',nearByteLength:44720,rawArchiveBlob:'fb7078f90e8b27f42db6d87aeb65d76026de0897',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:null,priceObservedJst:null,priceSourceUrl:null,modelPoseStatus:'assumed-closed',sourceBodyWdMm:Object.freeze([1460,410] as const),sourceFamilyPhotoUrl:'https://www.sanyo-asco.co.jp/shopping/catalog/img/pdf/catalog-vol2_P213-P233-around-regi-juki.pdf#page=4',visualHoldArchive:'0e384651b8c50de19e4af8c0ce05606a2aeeb9c7',uncertainty:'公称1500×450×800、胴1460×410は資料値。系列写真は部分開、閉姿勢・戸・引手・棚・背面・仕上げは推定。実占有・開閉・支持・荷重・衛生・施工・価格未確認。'})
+ 'rsc-d150kh':freezeCandidate({candidateKey:'rsc-d150kh',maker:'三洋スーパースタンド株式会社',model:'RSC-D150KH',sku:'RSC-D150KH',sourceUrl:'https://www.sanyoss.jp/products/register/checker/checker-register/sliding-doors.html',nominalMm:[1500,450,800],modelClosedBoundsMm:[-750,-225,0,750,225,800],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'dfe036fb4d7de71b1fa54f4901d930d830d08e3e697fc96a77bbfb3e5c6b976d',nearByteLength:44720,rawArchiveBlob:'fb7078f90e8b27f42db6d87aeb65d76026de0897',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:null,priceObservedJst:null,priceSourceUrl:null,modelPoseStatus:'assumed-closed',sourceBodyWdMm:Object.freeze([1460,410] as const),sourceFamilyPhotoUrl:'https://www.sanyo-asco.co.jp/shopping/catalog/img/pdf/catalog-vol2_P213-P233-around-regi-juki.pdf#page=4',visualHoldArchive:'0e384651b8c50de19e4af8c0ce05606a2aeeb9c7',uncertainty:'公称1500×450×800、胴1460×410は資料値。系列写真は部分開、閉姿勢・戸・引手・棚・背面・仕上げは推定。実占有・開閉・支持・荷重・衛生・施工・価格未確認。'}),
+ 'sar-v660k':freezeCandidate({candidateKey:'sar-v660k',maker:'パナソニック',model:'SAR-V660K',sku:'SAR-V660K',sourceUrl:'https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-V660K',nominalMm:[1790,650,1650],modelOpenReferenceBoundsMm:[-895,-345,0,895,325,1650],realOccupiedMm:null,operatingClearanceMm:null,nearSha256:'c6319f8f308f9bb9d8c1b6ff427b16ec5f8e3eb190a244e28fc1193fb4d2b615',nearByteLength:238060,rawArchiveBlob:'af5444fdc04235c3f0e80179d2e22cb436a13185',visual:'HOLD',adoption:'not-registered',referencePriceExTaxYen:null,priceObservedJst:null,priceSourceUrl:null,modelPoseStatus:'open-front-empty',sourceBodyWdMm:Object.freeze([1790,650] as const),sourceDrawingUrl:'https://www.epoch88.com/wp-content/item_spec/SAR-V660K.pdf',sourceCanopyDepthMm:670,visualHoldArchive:'cd70bc8b9df3f15ef3d68760790a6f6c036ff6d2',uncertainty:'メーカー公称D650、2018.03.08図の上部D670（＋20mm）を前面開放・空・消灯の静止モデル外形に反映。上棚左右5組10枚＋下デッキ、商品表記6段とは区別、可動未実装。実最大占有・冷却・透明材光学・電源・保守・支持・荷重・施工・価格未確認。'})
 });
 export function dimensionReferenceCandidates():readonly ReferenceCandidate[] {return Object.freeze(Object.values(CATALOG));}
 export interface ReferenceEntry {
@@ -149,7 +154,7 @@ interface ReferenceOverlap {
 const areaToleranceMm2=.001; // numerical classification only, not clearance.
 const boundMm=(p:Point[]):ReferenceAabbMm=>({minX:Math.min(...p.map(q=>q.x))*1000,minY:Math.min(...p.map(q=>q.y))*1000,maxX:Math.max(...p.map(q=>q.x))*1000,maxY:Math.max(...p.map(q=>q.y))*1000});
 const rect=(x:number,y:number,w:number,d:number):Point[]=>[{x,y},{x:x+w,y},{x:x+w,y:y+d},{x,y:y+d}];
-export const modelSize=(c:ReferenceCandidate):Mm3=>[c.modelClosedBoundsMm[3]-c.modelClosedBoundsMm[0],c.modelClosedBoundsMm[4]-c.modelClosedBoundsMm[1],c.modelClosedBoundsMm[5]-c.modelClosedBoundsMm[2]];
+export const modelSize=(c:ReferenceCandidate):Mm3=>{const b=c.modelPoseStatus==='open-front-empty'?c.modelOpenReferenceBoundsMm:c.modelClosedBoundsMm;return [b[3]-b[0],b[4]-b[1],b[5]-b[2]];};
 function projected(e:ReferenceEntry):Point[]{
  const [w,d]=modelSize(CATALOG[e.candidateKey]);const cx=(e.xMm+w/2)/1000,cy=(e.yMm+d/2)/1000,a=e.rotationDeg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
  return rect(-w/2000,-d/2000,w/1000,d/1000).map(p=>({x:cx+p.x*cs-p.y*sn,y:cy+p.x*sn+p.y*cs}));
@@ -161,9 +166,9 @@ function overlap(p:Point[],q:Point[],kind:ReferenceOverlap['kind'],id:string,rel
  if(!Number.isFinite(area))throw Error('invalid polygon area');
  return {kind,id,aabbPositiveAreaMm2:broad,polygonPositiveAreaMm2:area>areaToleranceMm2?area:0,relation};
 }
-export interface ReferenceMeasurement {
+interface ReferenceMeasurementCore {
  readonly id:string;readonly candidate:ReferenceCandidate;readonly levelId:string;readonly flBottomMm:0;readonly flTopMm:number;
- readonly modelClosedMm:Mm3;readonly aabbMm:ReferenceAabbMm;readonly polygonMm:readonly {x:number;y:number}[];
+ readonly aabbMm:ReferenceAabbMm;readonly polygonMm:readonly {x:number;y:number}[];
  readonly footprint:'inside-reference'|'outside-reference';readonly overlaps:readonly ReferenceOverlap[];
  readonly frame?:{readonly sizeResidualMm:readonly [number,number];readonly sideResidualMm:readonly [number,number,number,number];readonly containsAabb:boolean;readonly scope:'conceptual-frame-not-clearance'};
  readonly comparison?:{readonly originalFixtureId:string;readonly originalMaker:string|null;readonly originalModel:string|null;readonly originalMm:Mm3;readonly deltaMm:Mm3;readonly originalUserUnitCostYen:number|null;readonly existingManufacturerReferencePrice:null;readonly scope:'comparison-only-not-substitution'};
@@ -171,6 +176,7 @@ export interface ReferenceMeasurement {
  readonly candidateReferencePrice:{readonly yen:number;readonly dateJst:string;readonly sourceUrl:string;readonly scope:'manufacturer-ex-tax-reference-not-budget'}|{readonly yen:null;readonly dateJst:null;readonly sourceUrl:null;readonly scope:'unknown-not-budget'};
  readonly fulfillment:false;readonly physicalCertification:false;readonly defaultExport:false;
 }
+export type ReferenceMeasurement=ReferenceMeasurementCore & ({readonly modelClosedMm:Mm3;readonly modelOpenReferenceMm?:never}|{readonly modelClosedMm?:never;readonly modelOpenReferenceMm:Mm3});
 export async function measureDimensionReferenceSidecar(sidecar:unknown,rawBase:string,doc:Readonly<FloorplanDocument>):Promise<ReferenceResult<readonly ReferenceMeasurement[]>>{
  try {
   const checked=await parseDimensionReferenceSidecar(JSON.stringify(sidecar),rawBase,doc);if(!checked.ok)return checked;
@@ -196,7 +202,7 @@ export async function measureDimensionReferenceSidecar(sidecar:unknown,rawBase:s
    const frame=e.frameMm?{sizeResidualMm:[e.frameMm[2]-(aabb.maxX-aabb.minX),e.frameMm[3]-(aabb.maxY-aabb.minY)] as const,sideResidualMm:[aabb.minX-e.frameMm[0],e.frameMm[0]+e.frameMm[2]-aabb.maxX,aabb.minY-e.frameMm[1],e.frameMm[1]+e.frameMm[3]-aabb.maxY] as const,containsAabb:aabb.minX>=e.frameMm[0]-.001&&aabb.maxX<=e.frameMm[0]+e.frameMm[2]+.001&&aabb.minY>=e.frameMm[1]-.001&&aabb.maxY<=e.frameMm[1]+e.frameMm[3]+.001,scope:'conceptual-frame-not-clearance' as const}:undefined;
    // Uses validated v4 authoritative per-level footprint or explicit legacy shell;
    // invalid v4 is rejected above. Tiny numerical tolerance only.
-   return {id:e.id,candidate:c,levelId:e.levelId,flBottomMm:0 as const,flTopMm:m[2],modelClosedMm:m,aabbMm:aabb,polygonMm:p.map(q=>({x:q.x*1000,y:q.y*1000})),footprint:polygonInsideProjectFootprint(p,doc.project,e.levelId,.000001)?'inside-reference':'outside-reference',overlaps:hits,...(frame?{frame}:{}),...(comparison?{comparison}:{}),sourceRoutes:pr&&Object.prototype.hasOwnProperty.call(pr,'routes')?'unverified-extra-route-data':'not-materialized-in-project',checksExcluded:['walls/openings','vertical clearance/storey','fixture/service/access working envelopes','actual route/egress','support/load/operation/installation'],candidateReferencePrice:c.referencePriceExTaxYen===null?{yen:null,dateJst:null,sourceUrl:null,scope:'unknown-not-budget'}:{yen:c.referencePriceExTaxYen,dateJst:c.priceObservedJst,sourceUrl:c.priceSourceUrl,scope:'manufacturer-ex-tax-reference-not-budget'},fulfillment:false,physicalCertification:false,defaultExport:false} satisfies ReferenceMeasurement;
+   return {id:e.id,candidate:c,levelId:e.levelId,flBottomMm:0 as const,flTopMm:m[2],...(c.modelPoseStatus==='open-front-empty'?{modelOpenReferenceMm:m}:{modelClosedMm:m}),aabbMm:aabb,polygonMm:p.map(q=>({x:q.x*1000,y:q.y*1000})),footprint:polygonInsideProjectFootprint(p,doc.project,e.levelId,.000001)?'inside-reference':'outside-reference',overlaps:hits,...(frame?{frame}:{}),...(comparison?{comparison}:{}),sourceRoutes:pr&&Object.prototype.hasOwnProperty.call(pr,'routes')?'unverified-extra-route-data':'not-materialized-in-project',checksExcluded:['walls/openings','vertical clearance/storey','fixture/service/access working envelopes','actual route/egress','support/load/operation/installation'],candidateReferencePrice:c.referencePriceExTaxYen===null?{yen:null,dateJst:null,sourceUrl:null,scope:'unknown-not-budget'}:{yen:c.referencePriceExTaxYen,dateJst:c.priceObservedJst,sourceUrl:c.priceSourceUrl,scope:'manufacturer-ex-tax-reference-not-budget'},fulfillment:false,physicalCertification:false,defaultExport:false} satisfies ReferenceMeasurement;
   }));
  }catch{return fail('invalid-base');}
 }

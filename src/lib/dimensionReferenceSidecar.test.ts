@@ -25,8 +25,10 @@ async function create(d:FloorplanDocument,entries:unknown){return value(await cr
 async function measure(d:FloorplanDocument,s:DimensionReferenceSidecar){return value(await measureDimensionReferenceSidecar(s,raw(d),d));}
 
 describe('dimension-reference sidecar V1, never normal fixtures',()=>{
- it('preserves four exact prior candidates and adds one explicit RSC reference, no registration/physical status',async()=>{
-  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3','mrs180fwtr2','rsc-d150kh']);
+ it('preserves five exact prior candidates, adds one explicit open-front SAR reference, no registration/physical status',async()=>{
+  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3','mrs180fwtr2','rsc-d150kh','sar-v660k']);
+  const priorFiveDigest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(catalog.slice(0,5))));
+  expect(Array.from(new Uint8Array(priorFiveDigest),v=>v.toString(16).padStart(2,'0')).join('')).toBe('4dc9471aa59df9cb6846c747d730ae21597149cfa81d8e9a47ecce5bc2edb75d');
   const priorDigest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(catalog.slice(0,4))));
   expect(Array.from(new Uint8Array(priorDigest),v=>v.toString(16).padStart(2,'0')).join('')).toBe('988ba275813154b2b949ff3a78e57cddc7a823c5bca0f7ed4f98258baca816c7');
   expect(catalog.slice(0,4).map(x=>[x.nominalMm,x.modelClosedBoundsMm,x.referencePriceExTaxYen,x.visual,x.adoption,x.realOccupiedMm])).toEqual([
@@ -35,7 +37,7 @@ describe('dimension-reference sidecar V1, never normal fixtures',()=>{
    [[1200,800,1910],[-600,-433,0,600,400,1910],1463000,'HOLD','not-registered',null],
    [[1800,650,1900],[-900,-371.75,0,900,371.75,1900],2314000,'HOLD','not-registered',null],
   ]);
-  expect(Object.isFrozen(catalog)&&catalog.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.nominalMm)&&Object.isFrozen(x.modelClosedBoundsMm))).toBe(true);
+  expect(Object.isFrozen(catalog)&&catalog.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.nominalMm)&&Object.isFrozen(x.modelOpenReferenceBoundsMm??x.modelClosedBoundsMm))).toBe(true);
  });
  it('BW same-footprint comparison shows -50 mm without substitution or source/BOM mutation',async()=>{
   const doc=base(),before=raw(doc),s=await create(doc,[bwEntry]),[r]=await measure(doc,s);
@@ -159,5 +161,36 @@ describe('RSC-D150KH source-bound provisional nominal reference',()=>{
   const s=await create(d,[e]),edited={...d,project:{...d.project,notes:d.project.notes+' edited'}};
   expect(await parseDimensionReferenceSidecar(JSON.stringify(s),raw(edited),edited)).toEqual({ok:false,reason:'base-mismatch'});
   expect(raw(d)).toBe(before);
+ });
+});
+
+describe('SAR-V660K source-bound front-open empty provisional envelope',()=>{
+ const c=catalog.find(x=>x.candidateKey==='sar-v660k')!;
+ const e:ReferenceEntry={id:'ref:sar-v660k',candidateKey:'sar-v660k',nearSha256:c.nearSha256,levelId:'level_ground',xMm:3300,yMm:250,rotationDeg:0,frameMm:[3300,250,8400,850]};
+ const cvs=():FloorplanDocument=>buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((s:{id:string})=>s.id==='convenience')).document;
+ it('pins manufacturer nominal650 and actual modeled canopy670, open-front empty without a closed field, price unknown',async()=>{
+  expect(c).toMatchObject({nominalMm:[1790,650,1650],modelOpenReferenceBoundsMm:[-895,-345,0,895,325,1650],sourceBodyWdMm:[1790,650],sourceCanopyDepthMm:670,modelPoseStatus:'open-front-empty',nearSha256:'c6319f8f308f9bb9d8c1b6ff427b16ec5f8e3eb190a244e28fc1193fb4d2b615',nearByteLength:238060,rawArchiveBlob:'af5444fdc04235c3f0e80179d2e22cb436a13185',visualHoldArchive:'cd70bc8b9df3f15ef3d68760790a6f6c036ff6d2',visual:'HOLD',adoption:'not-registered',realOccupiedMm:null,operatingClearanceMm:null,referencePriceExTaxYen:null,priceObservedJst:null,priceSourceUrl:null,sourceDrawingUrl:'https://www.epoch88.com/wp-content/item_spec/SAR-V660K.pdf'});
+  expect(c).not.toHaveProperty('modelClosedBoundsMm');expect(Object.isFrozen(c.sourceBodyWdMm)).toBe(true);
+  const d=cvs(),before=raw(d),s=await create(d,[e]),[m]=await measure(d,s);
+  expect(m.modelOpenReferenceMm).toEqual([1790,670,1650]);expect(m).not.toHaveProperty('modelClosedMm');expect(m.flBottomMm).toBe(0);expect(m.flTopMm).toBe(1650);
+  expect(m.aabbMm.maxX-m.aabbMm.minX).toBeCloseTo(1790,6);expect(m.aabbMm.maxY-m.aabbMm.minY).toBeCloseTo(670,6);
+  expect(m.frame!.sizeResidualMm[0]).toBeCloseTo(6610,6);expect(m.frame!.sizeResidualMm[1]).toBeCloseTo(180,6);expect(m.frame!.scope).toBe('conceptual-frame-not-clearance');
+  expect(m.candidateReferencePrice).toEqual({yen:null,dateJst:null,sourceUrl:null,scope:'unknown-not-budget'});
+  expect(m).toMatchObject({fulfillment:false,physicalCertification:false,defaultExport:false});
+  const saved=value(await exportDimensionReferenceSidecar(s,before,d));expect(value(await parseDimensionReferenceSidecar(saved,before,d))).toEqual(s);
+  expect(JSON.parse(saved).entries).toEqual([e]);expect(parseDocument(saved)).toBeNull();expect(raw(d)).toBe(before);
+ });
+ it('rotated 90° reference uses D670 canopy, never 650 nominal depth; negative frame residual is not a passage',async()=>{
+  const d=cvs(),before=raw(d),[m]=await measure(d,await create(d,[{...e,rotationDeg:90}]));
+  expect(m.aabbMm.maxX-m.aabbMm.minX).toBeCloseTo(670,6);expect(m.aabbMm.maxY-m.aabbMm.minY).toBeCloseTo(1790,6);
+  expect(m.frame!.sizeResidualMm[1]).toBeCloseTo(-940,6);expect(m.frame!.containsAabb).toBe(false);expect(raw(d)).toBe(before);
+ });
+ it('rejects native host, support, source/pose/price/status override and stale snapshots',async()=>{
+  const d=cvs(),before=raw(d);
+  for(const [patch,reason] of [[{nearSha256:'0'.repeat(64)},'source-mismatch'],[{candidateKey:'sar-350tvc'},'unknown-candidate'],[{modelPoseStatus:'assumed-closed'},'invalid-sidecar'],[{modelClosedBoundsMm:[0,0,0,1,1,1]},'invalid-sidecar'],[{placementMode:'floor'},'invalid-sidecar'],[{hostWallId:'wall'},'invalid-sidecar'],[{supportFixtureId:'support'},'invalid-sidecar'],[{unitCostYen:0},'invalid-sidecar'],[{fulfillment:true},'invalid-sidecar']] as const){
+   expect(await createDimensionReferenceSidecar(before,d,[{...e,...patch}])).toEqual({ok:false,reason});
+  }
+  const s=await create(d,[e]),edited={...d,project:{...d.project,notes:d.project.notes+' edited'}};
+  expect(await parseDimensionReferenceSidecar(JSON.stringify(s),raw(edited),edited)).toEqual({ok:false,reason:'base-mismatch'});expect(raw(d)).toBe(before);
  });
 });

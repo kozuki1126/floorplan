@@ -22,6 +22,7 @@ import {
   captureInteractionModeTransitionStart,
   recordOptimisticQualityTransitionFrame,
 } from '../lib/qualityTransitionTiming';
+import './HeaderInteractionModeCompact.css';
 
 interface HeaderProps {
   inert?: boolean;

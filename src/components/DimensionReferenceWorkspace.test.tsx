@@ -97,3 +97,24 @@ describe('RSC provisional nominal reference, not an ordinary product',()=>{
   expect(full).not.toContain('GLB 3Dモデル');expect(pilotDraft(doc,'rsc-d150kh')).toBeNull();expect(JSON.stringify(doc)).toBe(raw);
  });
 });
+
+describe('SAR-V660K is explicitly front-open empty, not a closed cabinet',()=>{
+ it('shows 670 modeled versus 650 nominal and no closed-pose or unknown-price confusion',async()=>{
+  const doc=buildBusinessSampleDocument(JSON.parse(bakeryText).scenes.find((x:{id:string})=>x.id==='convenience')).document,raw=JSON.stringify(doc),
+   draft={...blankReferenceDraft('level_ground'),candidateKey:'sar-v660k' as const,xMm:'3300',yMm:'250',frameEnabled:true,frameX:'3300',frameY:'250',frameW:'8400',frameD:'850'};
+  const entry=value(entryFromDraft(draft,'ref:sar')),version=value(await referenceVersionForEntries(raw,doc,[entry]));
+  const card=renderToStaticMarkup(<DimensionReferenceMeasurementCard measurement={version.measured[0]}/>);
+  for(const t of ['SAR-V660K','未登録・視覚HOLD','原寸参考 W×D×H','1,790×670×1,650','前面開放・空・消灯','公称D650 / 上部＋20mm','価格未確認','積算対象外','前面開放・静止モデル W×D×H','1,790 × 650 × 1,650','図面上部奥行（離隔ではない）','メーカー個別寸法図','上棚左右5組10枚＋下デッキ','元の設備要求は未充足','+6,610 / +180'])expect(card).toContain(t);
+  for(const t of ['閉参考','閉姿勢は推定','閉静止モデル','0円','>価格資料</a>','実寸確認済み'])expect(card).not.toContain(t);
+  expect(card).toContain('data-reference-summary="open-dimensions"');expect(card).not.toContain('data-reference-summary="closed-dimensions"');
+  expect((card.match(/data-reference-summary=/g)||[]).length).toBe(4);
+  expect(card.indexOf('公称D650 / 上部＋20mm')).toBeLessThan(card.indexOf('data-reference-details'));
+  expect(card.indexOf('価格未確認')).toBeLessThan(card.indexOf('data-reference-details'));
+  const full=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const t of ['SAR-V660K 1790×670×1650 mm（前面開放・原寸参考）','前面開放・空・消灯・視覚HOLD・価格未確認（積算対象外）','公称D650 / 図面上部D670（＋20mm）','図上静止参考のみ','data-reference-id="ref:sar"','寸法参考に追加','参照試験JSONを保存'])expect(full).toContain(t);
+  expect(full).not.toContain('図上閉静止参考のみ');expect(full).not.toContain('GLB 3Dモデル');
+  const changedDraft=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={blankReferenceDraft('level_ground')} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  expect(changedDraft).toContain('図上静止参考のみ');expect(changedDraft).not.toContain('図上閉静止参考のみ');
+  expect(pilotDraft(doc,'sar-v660k')).toBeNull();expect(JSON.stringify(doc)).toBe(raw);
+ });
+});

@@ -66,6 +66,28 @@ describe('Header responsive contract', () => {
     expect(phone).toMatch(/\.popover\s*\{[\s\S]*?top:\s*104px;/);
   });
 
+  it('compacts only desktop duplicate mode sublabels without changing accessible names or mobile touch contracts', () => {
+    const source=readFileSync(new URL('./Header.tsx',import.meta.url),'utf8');
+    const compact=readFileSync(new URL('./HeaderInteractionModeCompact.css',import.meta.url),'utf8');
+    const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+    expect(source).toContain("import './HeaderInteractionModeCompact.css';");
+    expect(source).toContain('<span>編集</span><small>設計・編集</small>');
+    expect(source).toContain('<span>閲覧</span><small>編集保護</small>');
+    expect(source).toContain('<small>品質は3Dで確認</small>');
+    expect(compact).toMatch(/@media\s*\(min-width:\s*1181px\)/);
+    expect(compact).toMatch(/\.app-header \.interaction-switch \.interaction-button\s*\{[^}]*position:\s*relative;[^}]*display:\s*flex;[^}]*min-width:\s*64px;/);
+    expect(compact).toMatch(/\.app-header \.interaction-switch \.interaction-button span\s*\{[^}]*font-size:\s*12\.5px;/);
+    const sublabel=compact.match(/\.app-header \.interaction-switch \.interaction-button small\s*\{[^}]*\}/)?.[0]??'';
+    expect(sublabel).toContain('position: absolute;');
+    expect(sublabel).toContain('width: 1px;');
+    expect(sublabel).toContain('height: 1px;');
+    expect(sublabel).toContain('clip: rect(0, 0, 0, 0);');
+    expect(sublabel.replace(/\/\*[\s\S]*?\*\//g,'')).not.toMatch(/display:\s*none|visibility:\s*hidden/);
+    expect(compact.replace(/\/\*[\s\S]*?\*\//g,'')).not.toMatch(/interaction-mode-status|pointer-events|display:\s*none|visibility:\s*hidden/);
+    const coarse=css.slice(css.indexOf('@media (pointer: coarse)'));
+    expect(coarse).toMatch(/\.interaction-button\s*\{[^}]*min-height:\s*44px;/);
+  });
+
   it('closes the snapshot popover and restores focus after destructive snapshot actions settle', () => {
     const source = readFileSync(new URL('./Header.tsx', import.meta.url), 'utf8');
     const deleteActionStart = source.indexOf('className="snapshot-delete"');
