@@ -1,0 +1,307 @@
+{
+  "terminal": "MUGI_TRUE_GUIDE_CROP_VALUE_OWNER_ASSOCIATION_DIAGNOSTIC_ONLY",
+  "sourceAlbedoSHA": "a00087f5a99862ead5848ebdc3682aeaa07527ad13edab6c83957ec18b556f64",
+  "sourceGuideRangeSHA": "ad435f243dac7271d33e8d60d0150dd95a28880f93c6a45e03a94f86e479a93b",
+  "sourceInvalidPixelsSHA": "1aacbf63d19c558508a918e9b9d47de5ddb7f93bc7c934c41f8229e07a00fbb2",
+  "sourceRayPixelReceiptSHA": "4384180e630f109ab0e3cd95f55c710dda2c21b7680713f8f6660ec33ce89687",
+  "decodedBlocks": [
+    {
+      "block": 9,
+      "startY": 144,
+      "compressedBytes": 169893,
+      "decodedBytes": 184320
+    },
+    {
+      "block": 10,
+      "startY": 160,
+      "compressedBytes": 171026,
+      "decodedBytes": 184320
+    },
+    {
+      "block": 11,
+      "startY": 176,
+      "compressedBytes": 170872,
+      "decodedBytes": 184320
+    }
+  ],
+  "ROI": [
+    240,
+    155,
+    360,
+    190
+  ],
+  "allHistoricalInvalidCoordinatesExact": true,
+  "invalidComponents": 696,
+  "invalidRGBChannelsAbove1": {
+    "R": 230,
+    "G": 233,
+    "B": 233
+  },
+  "invalidPixelsComponentCountHistogram": {
+    "3": 230,
+    "2": 3
+  },
+  "invalidRGBMaxStats": {
+    "count": 233,
+    "min": 1.0834245681762695,
+    "median": 2.1092352867126465,
+    "p95": 5.617170619964599,
+    "max": 9.100921630859375
+  },
+  "invalidRGBSpreadStats": {
+    "count": 233,
+    "min": 0.26008737087249756,
+    "median": 0.5768862962722778,
+    "p95": 1.6262532234191895,
+    "max": 2.6689157485961914
+  },
+  "invalidChannelRatiosRtoB": {
+    "count": 233,
+    "min": 0.7067422556912872,
+    "median": 0.7229800713769101,
+    "p95": 0.7334663038925621,
+    "max": 0.759939567080057
+  },
+  "invalidChannelRatiosGtoB": {
+    "count": 233,
+    "min": 0.9628685211203847,
+    "median": 0.9755704740486328,
+    "p95": 0.9808178937891321,
+    "max": 0.9972175593920354
+  },
+  "exactRawSourceMaterialAssociation": {
+    "815": {
+      "rawNode": 837,
+      "rawMaterialIndex": 200,
+      "material": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5209955731953768,
+            0.8069522576650873,
+            0.85499260812105,
+            0.28
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.12
+        },
+        "alphaMode": "BLEND",
+        "name": "\u900f\u660e\u30ac\u30e9\u30b9",
+        "extras": {
+          "materialDefinitionId": "mat_glass_clear"
+        },
+        "extensions": {
+          "KHR_materials_transmission": {
+            "transmissionFactor": 0.9047999999999999
+          },
+          "KHR_materials_volume": {
+            "thicknessFactor": 0.025,
+            "attenuationDistance": 3.2,
+            "attenuationColor": [
+              0.48514994004665124,
+              0.7304607400847158,
+              0.6938717612856897
+            ]
+          }
+        }
+      }
+    },
+    "819": {
+      "rawNode": 841,
+      "rawMaterialIndex": 201,
+      "material": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0722718506743852,
+            0.10461648408208657,
+            0.09530746662221588,
+            1
+          ],
+          "metallicFactor": 0.32,
+          "roughnessFactor": 0.48
+        }
+      }
+    }
+  },
+  "validSameMesh815MaxStats": {
+    "count": 2527,
+    "min": 0.24773913621902466,
+    "median": 0.2861689031124115,
+    "p95": 0.36588255763053895,
+    "max": 0.9998549818992615
+  },
+  "invalidByActualFirstHit": {
+    "registered-window|opening-fictional-bakery-mugi-20261227-production-view|Mesh_815": {
+      "total": 2760,
+      "invalidPixels": 233,
+      "fraction": 0.08442028985507247,
+      "validRGBMaxStats": {
+        "count": 2527,
+        "min": 0.24773913621902466,
+        "median": 0.2861689031124115,
+        "p95": 0.36588255763053895,
+        "max": 0.9998549818992615
+      }
+    },
+    "registered-window|opening-fictional-bakery-mugi-20261227-production-view|Mesh_819": {
+      "total": 600,
+      "invalidPixels": 0,
+      "fraction": 0.0,
+      "validRGBMaxStats": {
+        "count": 600,
+        "min": 0.1257403939962387,
+        "median": 0.12594103813171387,
+        "p95": 0.1685972958803177,
+        "max": 0.20207758247852325
+      }
+    }
+  },
+  "invalidPerRow": {
+    "167": {
+      "invalid": 8,
+      "mesh815": 120,
+      "invalidFraction": 0.06666666666666667
+    },
+    "168": {
+      "invalid": 36,
+      "mesh815": 120,
+      "invalidFraction": 0.3
+    },
+    "169": {
+      "invalid": 54,
+      "mesh815": 120,
+      "invalidFraction": 0.45
+    },
+    "170": {
+      "invalid": 50,
+      "mesh815": 120,
+      "invalidFraction": 0.4166666666666667
+    },
+    "171": {
+      "invalid": 43,
+      "mesh815": 120,
+      "invalidFraction": 0.35833333333333334
+    },
+    "172": {
+      "invalid": 25,
+      "mesh815": 120,
+      "invalidFraction": 0.20833333333333334
+    },
+    "173": {
+      "invalid": 16,
+      "mesh815": 120,
+      "invalidFraction": 0.13333333333333333
+    },
+    "175": {
+      "invalid": 1,
+      "mesh815": 120,
+      "invalidFraction": 0.008333333333333333
+    }
+  },
+  "largest10ExactRGB": [
+    [
+      9.100921630859375,
+      308,
+      170,
+      [
+        6.432005882263184,
+        8.762990951538086,
+        9.100921630859375
+      ]
+    ],
+    [
+      8.628195762634277,
+      293,
+      169,
+      [
+        6.1099324226379395,
+        8.311339378356934,
+        8.628195762634277
+      ]
+    ],
+    [
+      7.382795333862305,
+      305,
+      169,
+      [
+        5.220022201538086,
+        7.111817359924316,
+        7.382795333862305
+      ]
+    ],
+    [
+      7.347667217254639,
+      319,
+      168,
+      [
+        5.200047969818115,
+        7.081423759460449,
+        7.347667217254639
+      ]
+    ],
+    [
+      7.335718631744385,
+      295,
+      170,
+      [
+        5.200461387634277,
+        7.070409774780273,
+        7.335718631744385
+      ]
+    ],
+    [
+      6.156126499176025,
+      285,
+      171,
+      [
+        4.372226715087891,
+        5.942633152008057,
+        6.156126499176025
+      ]
+    ],
+    [
+      5.643692970275879,
+      280,
+      170,
+      [
+        4.014841079711914,
+        5.449899196624756,
+        5.643692970275879
+      ]
+    ],
+    [
+      5.6427321434021,
+      276,
+      170,
+      [
+        4.010982990264893,
+        5.447845935821533,
+        5.6427321434021
+      ]
+    ],
+    [
+      5.629139423370361,
+      297,
+      170,
+      [
+        4.001672267913818,
+        5.435770511627197,
+        5.629139423370361
+      ]
+    ],
+    [
+      5.621735572814941,
+      317,
+      169,
+      [
+        3.9892938137054443,
+        5.426366329193115,
+        5.621735572814941
+      ]
+    ]
+  ],
+  "perSampleEventsUnavailable": true,
+  "onlyAveragedGuideData": true,
+  "noSourceOrPixelModification": true,
+  "noFilterNoClamp": true,
+  "causeNotEstablished": true
+}
