@@ -1,0 +1,239 @@
+{
+  "schema": "optional-source-aabb-precision-v2-actual-yoru",
+  "terminal": "OFFLINE_OPTIONAL_METADATA_V2_RAW_TARGET_ONLY_PASS",
+  "source": [
+    1266,
+    "3e32f44a9a293280751acb9b2706e2743fb64a7e7d6147646696bb5f1f834be3"
+  ],
+  "sourceManifestGit": "e65e066224af67556a358197d160903ec3b0b20d",
+  "priorYoruActualGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+  "target": {
+    "files": 5,
+    "tests": 85,
+    "appTsc": true
+  },
+  "actualWorker": {
+    "files": 1,
+    "tests": 1,
+    "rawOriginalPaths": 18
+  },
+  "independent": {
+    "checks": 37,
+    "exit": 0,
+    "terminal": "OFFLINE_OPTIONAL_METADATA_V2_RAW_TARGET_ONLY_PASS",
+    "newTargetMm": [
+      4400.1,
+      1858.7
+    ],
+    "oldTargetMm": [
+      4400,
+      1859
+    ],
+    "actualDxfLineDecimalsM": 4,
+    "closedBodyMm": [
+      1200,
+      683,
+      1910
+    ],
+    "all25AnalyticRepresentationMaxErrorMm": 1.7053025658242404e-12,
+    "dxfAddedDirectFields": 250,
+    "svgAddedAttrs": 225,
+    "strippingOnlyNewRecreatesExactOriginalBytes": true,
+    "legacyGlobalDxfContractUnchanged": true
+  },
+  "scope": "Explicit optional SVG/DXF metadata only, no actual CAD application import/re-save, no PDF/PNG/ZIP opt-in, no browser/public activation. Actual separate source1266 base1264; requalification needed if combined with newer source. Legacy rounded metadata still retained, current V2 fields separate.",
+  "files": [
+    {
+      "path": "A0.dxf",
+      "bytes": 55182,
+      "sha256": "54839cc8cf0f8b66e8c23dc2f8b5252561d9cb264978e3dc4a346c6486c1e0e9",
+      "gitSHA": "3ebacedbf78e4ae4f5d5df9adf7f164fd862a1cc",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.dxf",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A0.fixtures.csv",
+      "bytes": 10334,
+      "sha256": "f55d12fdf2d848e05f386af5ceeecb82d3b23e3011b5071af477245f12de1354",
+      "gitSHA": "dc8063f1510ba5513a251fb23a16a1d4ab9cb288",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.fixtures.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A0.json",
+      "bytes": 50228,
+      "sha256": "e37f39a54ad750f62be4f0a57b906ce9bc62a0d2c383a5be60be8c61d6bf1d93",
+      "gitSHA": "e81e9d29f3511f0eab87cf51546d71ceaa60ebec",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.json",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A0.specifications.csv",
+      "bytes": 18973,
+      "sha256": "1ccc94aa2e83089bd999491183db92c49aa8c1d0428af419efba71c7bceb2fc3",
+      "gitSHA": "024e3adbfbc552cf48512ac21fcefaee5d45ba28",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.specifications.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A0.svg",
+      "bytes": 76165,
+      "sha256": "2cb52cb0cde434796771391c485ec9a92c0c0a2f186204c31d5f6ce850a7ae41",
+      "gitSHA": "392d738a46d70d9160af62aacaec6c15a869ba48",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.svg",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A0.zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "gitSHA": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.zones.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.dxf",
+      "bytes": 55182,
+      "sha256": "54839cc8cf0f8b66e8c23dc2f8b5252561d9cb264978e3dc4a346c6486c1e0e9",
+      "gitSHA": "3ebacedbf78e4ae4f5d5df9adf7f164fd862a1cc",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.dxf",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.fixtures.csv",
+      "bytes": 10334,
+      "sha256": "f55d12fdf2d848e05f386af5ceeecb82d3b23e3011b5071af477245f12de1354",
+      "gitSHA": "dc8063f1510ba5513a251fb23a16a1d4ab9cb288",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.fixtures.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.json",
+      "bytes": 50228,
+      "sha256": "e37f39a54ad750f62be4f0a57b906ce9bc62a0d2c383a5be60be8c61d6bf1d93",
+      "gitSHA": "e81e9d29f3511f0eab87cf51546d71ceaa60ebec",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.json",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.specifications.csv",
+      "bytes": 18973,
+      "sha256": "1ccc94aa2e83089bd999491183db92c49aa8c1d0428af419efba71c7bceb2fc3",
+      "gitSHA": "024e3adbfbc552cf48512ac21fcefaee5d45ba28",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.specifications.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.svg",
+      "bytes": 76165,
+      "sha256": "2cb52cb0cde434796771391c485ec9a92c0c0a2f186204c31d5f6ce850a7ae41",
+      "gitSHA": "392d738a46d70d9160af62aacaec6c15a869ba48",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.svg",
+      "actualByteCmp": true
+    },
+    {
+      "path": "A1.zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "gitSHA": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.zones.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "B.dxf",
+      "bytes": 64860,
+      "sha256": "a40ef0592e5401a64332ea1b7e96fb41ee9205b1fe52b748123f8324cec9b668",
+      "gitSHA": "e61474c1716504375c4e174f1ebdcca31aac54ba",
+      "uploadExact": true
+    },
+    {
+      "path": "B.fixtures.csv",
+      "bytes": 10334,
+      "sha256": "f55d12fdf2d848e05f386af5ceeecb82d3b23e3011b5071af477245f12de1354",
+      "gitSHA": "dc8063f1510ba5513a251fb23a16a1d4ab9cb288",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.fixtures.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "B.json",
+      "bytes": 50228,
+      "sha256": "e37f39a54ad750f62be4f0a57b906ce9bc62a0d2c383a5be60be8c61d6bf1d93",
+      "gitSHA": "e81e9d29f3511f0eab87cf51546d71ceaa60ebec",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.json",
+      "actualByteCmp": true
+    },
+    {
+      "path": "B.specifications.csv",
+      "bytes": 18973,
+      "sha256": "1ccc94aa2e83089bd999491183db92c49aa8c1d0428af419efba71c7bceb2fc3",
+      "gitSHA": "024e3adbfbc552cf48512ac21fcefaee5d45ba28",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.specifications.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "B.svg",
+      "bytes": 84818,
+      "sha256": "18865715ac4a7b72f91121997214c39eae5f715d2b527a0add8e4e6da972ac71",
+      "gitSHA": "a785854fe0dd5c8e0f6cd644cf4564342cbdf1bc",
+      "uploadExact": true
+    },
+    {
+      "path": "B.zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "gitSHA": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "priorArchiveManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+      "priorPath": "B.zones.csv",
+      "actualByteCmp": true
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 3322,
+      "sha256": "429a8f35c669e9671be1838ea8fc01027ecd2da78d79efa3d45bb3f38cce5e88",
+      "gitSHA": "b2f6c9de3d9c146bc1663e7ccb9427cc8673a0e0",
+      "uploadExact": true
+    },
+    {
+      "path": "floor-point-precision-v2-yoru-independent.json",
+      "bytes": 3894,
+      "sha256": "c703a4916730042a0211a8eae03f41c7554772cb91a24161830a6a9ef739f211",
+      "gitSHA": "278fd4bb6987116940230a3f7a17bf5370024c38",
+      "uploadExact": true
+    },
+    {
+      "path": "precision-metadata-v2-1266-target.log",
+      "bytes": 246,
+      "sha256": "1f18c69d23c3f15014649580ab4274d154f793e1e9f86cc901e8f84ae2372dac",
+      "gitSHA": "d757d903f07a96918434895ecc1d017589f179a7",
+      "uploadExact": true
+    },
+    {
+      "path": "precision-metadata-v2-1266-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "uploadExact": true
+    }
+  ],
+  "aliases": {
+    "count": 16,
+    "priorManifestGit": "94ace9b77ec56b79823468f21ca5fe809a6c745f",
+    "directActualByteCmp": true,
+    "restore": "Use prior original B artifact matching priorPath; verify bytes, SHA256 and Git SHA; do not duplicate raw bytes."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "terminal": "OFFLINE_OPTIONAL_METADATA_V2_RAW_TARGET_ONLY_PASS",
+  "checks": [
+    {
+      "name": "exact completed source exporter worker",
+      "pass": true
+    },
+    {
+      "name": "all18 raw exact paths specified",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.json",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.svg",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A0.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.json",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.svg",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes A1.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.json",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.svg",
+      "pass": true
+    },
+    {
+      "name": "raw SHA/bytes B.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source json",
+      "pass": true
+    },
+    {
+      "name": "B non-target ordinary exact json",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source svg",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source dxf",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "B non-target ordinary exact fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source zones.csv",
+      "pass": true
+    },
+    {
+      "name": "B non-target ordinary exact zones.csv",
+      "pass": true
+    },
+    {
+      "name": "both legacy arms exact archived YORU source specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "B non-target ordinary exact specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "same 25 fixture and 12 asset native",
+      "pass": true
+    },
+    {
+      "name": "DXF whole file only exact 250 new direct XDATA fields (25×10)",
+      "pass": true
+    },
+    {
+      "name": "SVG whole file only exact 225 new attributes (25×9)",
+      "pass": true
+    },
+    {
+      "name": "all25 fixture identities identical in native SVG DXF",
+      "pass": true
+    },
+    {
+      "name": "all25 new analytic projection fields agree with independent source and actual line representation; old exact",
+      "pass": true
+    },
+    {
+      "name": "exact 0.1mm target metadata now provided while legacy integer summary retained",
+      "pass": true
+    },
+    {
+      "name": "legacy global DXF profile remains exact",
+      "pass": true
+    }
+  ],
+  "scope": "optional source analytic AABB metadata only; no physical or CAD application import/re-save certification",
+  "workerReceiptSHA": "429a8f35c669e9671be1838ea8fc01027ecd2da78d79efa3d45bb3f38cce5e88",
+  "maxAnalyticRepresentationErrorMm": 1.7053025658242404e-12,
+  "target": {
+    "new": {
+      "SOURCE_AABB_X_MIN_MM": "4400.1",
+      "SOURCE_AABB_Y_MIN_MM": "1858.7",
+      "SOURCE_AABB_X_WIDTH_MM": "1200",
+      "SOURCE_AABB_Y_WIDTH_MM": "683"
+    },
+    "old": [
+      "4400",
+      "1859"
+    ],
+    "actualLineDecimalsM": "4"
+  }
+}
