@@ -1,0 +1,61 @@
+{
+  "schema": "floorplan-exact-w5-v4-slot48-probe-archive-v1",
+  "terminal": "PASS_PRIVATE_V4_SLOT48_ACTUAL_SOURCE_PROBE_ONLY",
+  "scope": "Actual source/owner and camera probe only; no render, no accepted frame/producer, no video/quality/production admission",
+  "files": [
+    {
+      "path": "w5-v4-slot48-probe-actual/receipt.json",
+      "bytes": 18670,
+      "sha256": "c6a68f9015386a9a0118d04a2599c132c8814378d4c3e49422a855dfe9c045ed",
+      "git": "8e568e2f9189b2a2cc79ce522a8340f9ab602c4a"
+    },
+    {
+      "path": "w5-v4-slot48-benchmark-probe-2045.log",
+      "bytes": 48457,
+      "sha256": "ceb6ead4f3b60b951372d3a2668108a6ebce4e53e04aadece9d5e0d8986480bc",
+      "git": "0b54867f4c6aeb155bf212d2449a7829940ce539"
+    },
+    {
+      "path": "w5-v4-slot48-probe-actual/owner-mask-i16le.bin",
+      "bytes": 1843200,
+      "sha256": "afbdc3422195a8ce2d3bff4a2ebd2a1b311168c51b367ec4e774a129ba18ee59",
+      "representation": {
+        "name": "owner-mask-i16le.bin.gz",
+        "encoding": "gzip",
+        "bytes": 9239,
+        "sha256": "f785ab85ccec7c192e3b79a4e2ae8cb82333d53012b6d1d2ce5475ceba14164a",
+        "git": "e7a46372acd663f409689c66a618089e3dc774a4"
+      }
+    },
+    {
+      "path": "w5-v4-slot48-probe-actual/source-from-package.glb",
+      "bytes": 10616772,
+      "sha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+      "representation": {
+        "encoding": "byte-exact ZIP member within prior verified durable tar.gz",
+        "priorArchiveManifestGit": "24c42b3627bff232dfc8de6c7c783e65994a060d",
+        "tarSha256": "c4185a159ab8916833ec63d7902901ece5c2d66524a837e86778735fa71525df",
+        "tarMember": "offline-cg-result-mugi-current1255-w5-1301-private/worker/private-w5-diagnostic-only.zip",
+        "zipSha256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+        "zipMember": "scene.cg.glb",
+        "localIndependentExactByteComparison": true
+      }
+    },
+    {
+      "path": "w5-v4-slot48-probe-proof/independent-probe-readback.json",
+      "bytes": 1317,
+      "sha256": "4100d8f49593fbebe18842cff917d99d0a4c81b17e5253185b4b15d3ab66a887",
+      "git": "781554022d66811b14287134ba8452eaae7897ac"
+    },
+    {
+      "path": "w5-v4-slot48-probe-proof/probe-readback.py",
+      "bytes": 3553,
+      "sha256": "f2c7064fbf95969d8991ec50aa6c6e9a3a22b3777332cafd831258c6262c7a1f",
+      "git": "15211c92a890f61ee9e15c679fde277034f2c44d"
+    }
+  ],
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "qualityAdmission": false,
+  "permitIssued": false
+}
