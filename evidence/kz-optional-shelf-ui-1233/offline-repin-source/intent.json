@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-kz-1230",
+  "candidateRoot": "/tmp/offline-cg-source-package-kz-ui-1233",
+  "priorInventory": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/App.tsx",
+      "change": "modify",
+      "before": {
+        "size": 256339,
+        "sha256": "41b26b72f694d54ae2ebdc170c524f8a250c40dec11e660acb61375f1e164cef"
+      },
+      "after": {
+        "size": 257543,
+        "sha256": "aa7449acbed48c5c6d9a2bacf2d02790fab019fb6a0ce52704f59a9be46554f2"
+      }
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "change": "modify",
+      "before": {
+        "size": 212307,
+        "sha256": "acd17b8f1cee9025cf1defa476e615a925828d9d34f8a959748908c8916492a0"
+      },
+      "after": {
+        "size": 212449,
+        "sha256": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd"
+      }
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 10861,
+        "sha256": "4ca5e996c409f4dbbf8254019b9f087d107c0f7fe45d9092b579ad5b12d16b5b"
+      }
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 12786,
+        "sha256": "8a9134344aa5f689a8f43ad5bb6c228f27ad89c1e8454709f3331c3986103bbf"
+      }
+    },
+    {
+      "path": "src/lib/kzOptionalShelfSnapshotAdapterV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 8916,
+        "sha256": "c1cff78140477ee57c1d6ec67879a2dbb87240121dba99f63c672334195a8768"
+      }
+    }
+  ]
+}
