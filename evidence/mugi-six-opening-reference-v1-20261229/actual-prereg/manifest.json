@@ -1,0 +1,145 @@
+{
+  "terminal": "MUGI_SIX_OPENING_REFERENCE_1315_ACTUAL_ROOT_PREREG_ONLY",
+  "sourceStaticManifestGit": "7967121d91fb6b01aed83313740be8c27dbbd5c3",
+  "priorCompactActualManifestGit": "c3b7169852d72e68bed8cbe583047bc85472b7b3",
+  "baseAdoptedCommit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+  "base": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "candidate": [
+    1315,
+    "6fe59d54df39f9766c88516605726541a1e14c3ad635ec1ab973efd1be6c4dce"
+  ],
+  "sourceRoot": "/tmp/mugi-six-opening-reference-1315-actual-private",
+  "sourceActual": {
+    "target": [
+      1,
+      1
+    ],
+    "negativeNoArtifact": 7,
+    "sourceCompactActualProofSHA": "a401c71d1bb5ad91fa60b7b0a0051c52e078d2b958b240dc51d6d8f4b6a5b904",
+    "sourceCompactRasterReceiptSHA": "d6117e17a5d562e97a65d405dd125e2e17366c7245483af1959c4913234c86cb",
+    "sourceCompactCompareSHA": "b88d2e588caa03f7c59daa1dd3c7dd01396ebec0e2bd9369a7008f02ea8485c5",
+    "sourceCompactMugiSvgSHA": "c70807d89e3b3dfbcf543d3942457c2611a9f65382d5a0cd546587ae052a6a50",
+    "sourceCompactMugiPNGSHA": "75c554dbbb3b75495e1909b72d28b89d0d9e8b53da79160c671a06c579eca797",
+    "nativeRawSHA": "86671fdaf5554d081d5b67d19bb2076a744294341c46115627da7ff663749850",
+    "canonicalSHA": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "predictedPrimarySha": "6ffaada10ccefe5ed38f03467a854280561148de722aebaccc05ca2547fc5dea",
+    "predictedPrimaryBytes": 100887,
+    "repeatPairExact": true,
+    "primaryInverseExact": true,
+    "oldFos6FiveZipUnchanged": true,
+    "ordinaryFosMugiExact": true,
+    "openingMarks": [
+      "D01",
+      "W01",
+      "W02",
+      "D02",
+      "W03",
+      "P01"
+    ],
+    "sourceNormalizedLeafCounts": [
+      2,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "authoredLeafCounts": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "P01SourceOperation": "none",
+    "clearanceTotalSvg": 129.5
+  },
+  "rasterActual": "/tmp/mugi-six-opening-reference-1315-raster-actual",
+  "restore": [
+    [
+      "/tmp/mugiSixOpeningReferenceV1.ts",
+      "845a74f15398c62978425edb1be9d221892f4fc3"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315.worker.ts",
+      "0592cba2138aea14cd414d1dfb05a5f2b4f10d90"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315-raster.py",
+      "de221c926fd7246b2d68a11008330ac0053278ac"
+    ],
+    [
+      "/tmp/mugi-six-opening-reference-1315-run.py",
+      "77cb637aeec90d7cfcf1af0d6e191d5b90727e39"
+    ]
+  ],
+  "commands": [
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py pre",
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py stage",
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py tsc",
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py actual",
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py raster",
+    "python -B /tmp/mugi-six-opening-reference-1315-run.py compare"
+  ],
+  "resource": {
+    "minimumKiB": 4194304,
+    "CPU1": true,
+    "rasterWaitMax120Seconds": true,
+    "poll2Seconds": true,
+    "firstHoldPreserve": true,
+    "normalScripts57Exact": true,
+    "privateActualWorkerPhysicallyIsolated": true
+  },
+  "raster": {
+    "binarySHA": "a1db427b1666d73e477a841b925f2bc44185623cd178cd007f6da3ca8ab4c873",
+    "dimensions": [
+      1680,
+      1188
+    ],
+    "arms": [
+      "A0",
+      "B-primary",
+      "A1",
+      "C-diagnostic",
+      "B-detail"
+    ],
+    "A0A1AndPriorCompactDecodedExact": true,
+    "primarySourceGroupExact": 10,
+    "detailSourceGroupExact": 8,
+    "oldSixMarksMask": "source exact translate/48x25 rect +0.5SVG stroke, old six leaders segment distance from raw endpoints +2.5SVG knockout; 2 raster px antialias dilation; new crossref exact rect248,759,640,792 +0.5px stroke. No broad exclusions.",
+    "outsideChangedZero": true,
+    "primaryBvsCOutsideCrossrefZero": true,
+    "oldFacadeLeaderRailSignalNonzeroAndRestoredZero": true,
+    "glyph": {
+      "queries": [
+        "primary cross-reference",
+        "detail six marks plus six rows×5 texts"
+      ],
+      "temporaryIdOnlyExactInverse": true,
+      "marginMinSvg": 1.5,
+      "pairwiseNoGlyphOverlapAllRows": true,
+      "scaleFactor": "420*96/25.4/1400"
+    },
+    "humanReadabilityReviewPending": true,
+    "wholeQualityAdmitted": false
+  },
+  "staticPythonSyntaxOnlyPass": true,
+  "noActualTSExecuted": true,
+  "noActualRasterExecuted": true,
+  "ordinaryExportChanged": false,
+  "legacyFivePairChanged": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "publicActivation": false,
+  "adoption": false,
+  "gitPathMap": {
+    "evidence/mugi-six-opening-reference-v1-20261229/actual-prereg/mugiSixOpeningReferenceV1.ts": "845a74f15398c62978425edb1be9d221892f4fc3",
+    "evidence/mugi-six-opening-reference-v1-20261229/actual-prereg/mugi-six-opening-reference-1315.worker.ts": "0592cba2138aea14cd414d1dfb05a5f2b4f10d90",
+    "evidence/mugi-six-opening-reference-v1-20261229/actual-prereg/mugi-six-opening-reference-1315-raster.py": "de221c926fd7246b2d68a11008330ac0053278ac",
+    "evidence/mugi-six-opening-reference-v1-20261229/actual-prereg/mugi-six-opening-reference-1315-run.py": "77cb637aeec90d7cfcf1af0d6e191d5b90727e39"
+  }
+}
