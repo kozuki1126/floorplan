@@ -1,0 +1,111 @@
+{
+  "terminal": "ROOT_VERIFIED_ADOPTED_COMBINED_BASE",
+  "branch": "work/aaa-foundation-20261223",
+  "commit": "c5115491ae553656e3a093a03183fd5f33b8b6c0",
+  "tree": "1b7680d87b6bdf850b66558c552732b16b89fb3b",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "sourceGitTreeExpected": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+  "baseCommit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+  "sourceOverlayGit": "3efb684d90b28f38537e7da4319c99b9036e742e",
+  "nativeActualArchiveGit": "a89a444261604be09d20a54c3b67b87f2dcae8d8",
+  "fullActual": [
+    500,
+    5039
+  ],
+  "staticBuilds5Pass": true,
+  "actualRaw4AndReceiptsAll8ByteExact": true,
+  "proofs": {
+    "/tmp/combined-dirty-idb-1315-full.json": "82779e8ca561d864395166df30786ffcf19d6c43080e9a8be71e5b6a8d742186",
+    "/tmp/combined-dirty-idb-1315-static-build-gates.json": "33c8a3349faa171ddccba8c1a81116a4ec41040299968963eb1256fc75aacb91",
+    "/tmp/combined-dirty-idb-1315-root-raw4-crossproof.json": "c95da57b84dc8a5792b07c1abde47450d70c7e9d876b22b98a31e0d14311ef05"
+  },
+  "oldReadback": [
+    {
+      "path": "src/AppFloorPointPilot.tsx",
+      "expected": "80a6e56bb629a53e2cb8ca45d0cae59b42168e2c",
+      "actual": "80a6e56bb629a53e2cb8ca45d0cae59b42168e2c",
+      "ok": true
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "expected": "3707c02c638a5739734f6891059be9540608cd6e",
+      "actual": "3707c02c638a5739734f6891059be9540608cd6e",
+      "ok": true
+    },
+    {
+      "path": "src/components/Editor2DFloorPointPilot.tsx",
+      "expected": "d84239655e542f454f98a1158bba1cd5e57ed2ab",
+      "actual": "d84239655e542f454f98a1158bba1cd5e57ed2ab",
+      "ok": true
+    },
+    {
+      "path": "src/components/FloorPointPlacementPilotControls.tsx",
+      "expected": "561fa722cbc917b1b78a3c482047b12865b9a8b1",
+      "actual": "561fa722cbc917b1b78a3c482047b12865b9a8b1",
+      "ok": true
+    },
+    {
+      "path": "src/lib/assetStore.ts",
+      "expected": "a63be8167dc304396a3e555d01b5bde123775e5a",
+      "actual": "a63be8167dc304396a3e555d01b5bde123775e5a",
+      "ok": true
+    },
+    {
+      "path": "src/lib/assetStoreReadLifecycle.test.ts",
+      "expected": null,
+      "actual": null,
+      "error": "NOT_FOUND",
+      "ok": true
+    }
+  ],
+  "newReadback": [
+    {
+      "path": "src/AppFloorPointPilot.tsx",
+      "expected": "d0c1ea427a93d3b024ea4748de70dc0bdafea67a",
+      "actual": "d0c1ea427a93d3b024ea4748de70dc0bdafea67a",
+      "ok": true
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "expected": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+      "actual": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+      "ok": true
+    },
+    {
+      "path": "src/components/Editor2DFloorPointPilot.tsx",
+      "expected": "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2",
+      "actual": "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2",
+      "ok": true
+    },
+    {
+      "path": "src/components/FloorPointPlacementPilotControls.tsx",
+      "expected": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+      "actual": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+      "ok": true
+    },
+    {
+      "path": "src/lib/assetStore.ts",
+      "expected": "6760630babfea2f10229ead78f3330934e209719",
+      "actual": "6760630babfea2f10229ead78f3330934e209719",
+      "ok": true
+    },
+    {
+      "path": "src/lib/assetStoreReadLifecycle.test.ts",
+      "expected": "5e813add0c59425b235253bc8753747271a8718b",
+      "actual": "5e813add0c59425b235253bc8753747271a8718b",
+      "ok": true
+    }
+  ],
+  "sixSourcePathsExactlyChanged": true,
+  "ordinaryIndexChangeFromIdbOnly": true,
+  "floorPointPilotDefaultOff": true,
+  "browserActual": false,
+  "publicActivation": false,
+  "mainChanged": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "normalZipAdmission": false
+}
