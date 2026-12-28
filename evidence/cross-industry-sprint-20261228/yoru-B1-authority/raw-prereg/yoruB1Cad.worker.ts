@@ -1,0 +1,53 @@
+import {test,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {verifySource,SOURCE_INVENTORY} from './contract.mjs';
+import {parseDocument} from '../../src/lib/storage';
+import {walkthroughSourceCanonicalV1} from '../../src/lib/walkthroughPlanV1';
+import {buildPlanSvg} from '../../src/lib/planSvg';
+import {buildWallElevationSvg} from '../../src/lib/wallElevationSvg';
+import {dxfBlob,fixturesCsvBlob,zonesCsvBlob} from '../../src/lib/exporters';
+import {zoneUsesExplicitFrontWallAuthorityV1} from '../../src/lib/zoneFrontWallAuthorityV1';
+import {deriveExteriorShellOwnership} from '../../src/lib/exteriorShellOwnership';
+import {analyzeRoomConnectivity} from '../../src/lib/roomConnectivity';
+const A='/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-store-audit-20261227/ramen.floorplan.json',B='/tmp/yoru-B1-authority.floorplan.json',L='/tmp/yoru-B1-authority-private-actual.log';
+const AS='c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8',BS='c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7',LS='9c52098b811942c96d63fd19faa4a3ddd499308a9db3ac643eda7a83720a2ad3';
+const W='wall-fictional-ramen-yoru-b1-kitchen-front',O='opening-fictional-ramen-yoru-b1-kitchen-passage',Z='zone-fictional-ramen-yoru-kitchen',levelId='level_ground';
+const sha=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex');
+type Pair=[string,string];function entities(s:string){const l=s.trimEnd().split(/\r?\n/);expect(l.length%2).toBe(0);const ee:Pair[][]=[];let cur:Pair[]=[];for(let i=0;i<l.length;i+=2){const k=l[i].trim(),v=l[i+1];if(k==='0'&&cur.length){ee.push(cur);cur=[]}cur.push([k,v])}if(cur.length)ee.push(cur);return ee;}
+const field=(e:Pair[],k:string)=>e.find(q=>q[0]===k)?.[1];
+function sig(e:Pair[]){expect(field(e,'0')).toBe('LINE');const f=(x:string,y:string)=>[Math.round(Number(field(e,x))*1000),Math.round(Number(field(e,y))*1000)].join(',');return [f('10','20'),f('11','21')].sort().join('|');}
+const tags=(s:string,k:string)=>[...s.matchAll(new RegExp('<[^>]+ '+k+'="[^"]+"[^>]*>','g'))].map(m=>m[0]);
+test('YORU B1 actual canonical and CAD source only, no renderer',async()=>{
+ const root=realpathSync(process.cwd());expect(SOURCE_INVENTORY).toMatchObject({files:1255,sha256:'f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb'});verifySource(root);
+ const ar=readFileSync(A),br=readFileSync(B);expect(sha(ar)).toBe(AS);expect(sha(br)).toBe(BS);expect(sha(readFileSync(L))).toBe(LS);
+ const a=parseDocument(ar.toString('utf8')),b=parseDocument(br.toString('utf8'));if(!a||!b)throw Error('native parser HOLD');
+ const inverse=structuredClone(b);delete inverse.zones.find(z=>z.id===Z)!.frontWallAuthorityV1;inverse.walls=inverse.walls.filter(w=>w.id!==W);inverse.openings=inverse.openings.filter(o=>o.id!==O);expect(inverse).toEqual(a);
+ expect([a.ceilings.length,b.ceilings.length]).toEqual([0,0]);expect([a.fixtures.length,b.fixtures.length,a.assets.length,b.assets.length]).toEqual([24,24,12,12]);
+ const ownership=deriveExteriorShellOwnership({project:b.project,levelId,zones:b.zones,walls:b.walls,openings:b.openings});expect(ownership.exteriorAuthoredWallIds.has(W)).toBe(false);
+ expect(zoneUsesExplicitFrontWallAuthorityV1(b.zones.find(z=>z.id===Z)!,b.walls.filter(w=>!ownership.exteriorAuthoredWallIds.has(w.id)),b.openings,b.levels[0].height)).toBe(true);
+ expect(analyzeRoomConnectivity(b.zones,b.walls,b.openings).rooms.find(r=>r.zoneId===Z)).toMatchObject({reachable:true,openingIds:[O]});
+ const aa=JSON.stringify(a),bb=JSON.stringify(b),ca=walkthroughSourceCanonicalV1(a),cb=walkthroughSourceCanonicalV1(b);if(ca===null||cb===null)throw Error('canonical HOLD');expect(sha(ca)).toBe('77c68db7ea5863c277b2a33988530a11e67e15412d712d8b8221a0166ade9580');expect(cb).not.toBe(ca);
+ const ac=await fixturesCsvBlob(a,{levelId}).text(),bc=await fixturesCsvBlob(b,{levelId}).text(),az=await zonesCsvBlob(a,{levelId}).text(),bz=await zonesCsvBlob(b,{levelId}).text();expect(bc).toBe(ac);expect(bz).toBe(az);
+ const as=buildPlanSvg(a,{levelId}),bs=buildPlanSvg(b,{levelId});
+ expect(tags(bs,'data-fixture-id')).toEqual(tags(as,'data-fixture-id'));
+ expect(tags(bs,'data-wall-id').filter(t=>!t.includes('data-wall-id="'+W+'"'))).toEqual(tags(as,'data-wall-id'));
+ expect(tags(bs,'data-wall-id').filter(t=>t.includes('data-wall-id="'+W+'"'))).toHaveLength(2);
+ expect(tags(bs,'data-opening-id').filter(t=>!t.includes('data-opening-id="'+O+'"'))).toEqual(tags(as,'data-opening-id'));
+ expect(tags(bs,'data-opening-id').filter(t=>t.includes('data-opening-id="'+O+'"'))).toHaveLength(1);
+ const elevation=buildWallElevationSvg(b,W,1);expect(elevation).toContain('data-opening-id="'+O+'" data-offset-mm="4000" data-width-mm="2880" data-height-mm="2120" data-bottom-fl-mm="0"');
+ const ad=await dxfBlob(a,{levelId}).text(),bd=await dxfBlob(b,{levelId}).text(),ae=entities(ad),be=entities(bd);
+ const unaffected=/^(SHELL|SHELL_VOID|ZONE|FIXTURE(?:_.*)?|OBSTACLE|CEILING|VERTICAL_.*|FACADE(?:_.*)?)$/;
+ expect(be.filter(e=>unaffected.test(field(e,'8')??''))).toEqual(ae.filter(e=>unaffected.test(field(e,'8')??'')));
+ const subset=(e:Pair[][],layer:string)=>e.filter(x=>field(x,'8')===layer&&field(x,'0')==='LINE').map(sig);
+ const diff=(x:string[],y:string[])=>{const r=[...x];for(const z of y){const i=r.indexOf(z);expect(i).toBeGreaterThanOrEqual(0);r.splice(i,1);}return r;};
+ const center=diff(subset(be,'WALL_CENTER'),subset(ae,'WALL_CENTER'));expect(center.sort()).toEqual(['0,7700|2560,7700','5440,7700|8000,7700']);
+ const face=diff(subset(be,'WALL_NEW'),subset(ae,'WALL_NEW'));expect(face.sort()).toEqual(['0,7655|2560,7655','0,7745|2560,7745','5440,7655|8000,7655','5440,7745|8000,7745','0,7655|0,7745','8000,7655|8000,7745'].sort());
+ // Exact native source fixture/zone output and existing wall center/face retained; opening symbol readback separately.
+ expect(JSON.stringify(a)).toBe(aa);expect(JSON.stringify(b)).toBe(bb);expect(sha(readFileSync(A))).toBe(AS);expect(sha(readFileSync(B))).toBe(BS);verifySource(root);
+ const out=process.env.YORU_B1_CAD_OUT!;expect(out).toBe('/tmp/yoru-B1-cad-exact');expect(existsSync(out)).toBe(false);mkdirSync(out);
+ const files={'canonical-A0.json':ca,'canonical-B.json':cb,'A0.svg':as,'B.svg':bs,'A0.dxf':ad,'B.dxf':bd,'B-wall-elevation.svg':elevation,'fixtures.csv':ac,'zones.csv':az};
+ for(const [k,v]of Object.entries(files))writeFileSync(join(out,k),v,{flag:'wx'});
+ writeFileSync(join(out,'receipt.json'),JSON.stringify({terminal:'YORU_B1_NATIVE_CAD_PASS_ONLY',originalSha:AS,candidateSha:BS,canonicalA0:sha(ca),canonicalB:sha(cb),priorTargetSha:LS,sourceInventory:SOURCE_INVENTORY,existingFixtureAndZoneCsvExact:true,sourceUnchanged:true,newWallCenterMm:center,newWallFaceMm:face,ceilingCount:0,rendererAdmission:false,files:Object.fromEntries(Object.entries(files).map(([k,v])=>[k,sha(v)]))},null,2)+'\n',{flag:'wx'});
+},120000);

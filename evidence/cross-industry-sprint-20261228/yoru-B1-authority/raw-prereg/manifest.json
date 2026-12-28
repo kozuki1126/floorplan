@@ -1,0 +1,81 @@
+{
+  "terminal": "YORU_B1_NO_CEILING_CG_RAW_A0_B_A1_PREREG_SOURCE_ONLY",
+  "baseNativeProof": "dabdf70c037c500630f3c0d25001e0d9e154091b",
+  "actualPrivateTarget": {
+    "tests": [
+      5,
+      5
+    ],
+    "seconds": 10.22,
+    "git": "15c18aa162460a09f1eec4cf6edede7a151fb0d8",
+    "sha256": "9c52098b811942c96d63fd19faa4a3ddd499308a9db3ac643eda7a83720a2ad3"
+  },
+  "source": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "artifacts": [
+    {
+      "path": "yoruB1Cad.worker.ts",
+      "bytes": 7014,
+      "sha256": "56cacfe5e8708036fb6082ef3ffc2e2979477eccd7d3c8435357e20fe6790474",
+      "git": "91d236ad91a80cedbb246663ce81e5376690604d"
+    },
+    {
+      "path": "yoruB1Cad.config.ts",
+      "bytes": 252,
+      "sha256": "8e149293f021212ec08186250eb2a04fa9218f5b80acb5be57cf32390897b7dc",
+      "git": "f1e31c72542e4ae30124433377f31443628b17a4"
+    },
+    {
+      "path": "yoruB1Discovery.worker.ts",
+      "bytes": 21225,
+      "sha256": "a04c36168a1ef91820facfa41ce27aec7fe9e78a6a1316e2e1074ef3427ebded",
+      "git": "cb005628f7f443b504168926e0a6655c82703ed8"
+    },
+    {
+      "path": "yoruB1Discovery.config.ts",
+      "bytes": 258,
+      "sha256": "a9781638bf2bc2cb494d31da36f555bfd510e1cc13598a5e0b3499931759c1db",
+      "git": "3f5449f937853938127b58683a823f9b3f2b8723"
+    },
+    {
+      "path": "yoruB1DiscoveryContract.mjs",
+      "bytes": 8199,
+      "sha256": "bdc3520bffe190fce058ca08434ac665be8be3a0485e82ed121dd3a731b6fed0",
+      "git": "f0710abc5eaffe688c1c8b1ddebaabed706ec0ea"
+    },
+    {
+      "path": "yoruB1DiscoverySupervisor.mjs",
+      "bytes": 5866,
+      "sha256": "3f453fe9ca5d8d867b268371623468b3ea47f7014e582d0574bea2ca5fce9176",
+      "git": "e194889c8aec6cb48157cb27b3b734f37383813f"
+    },
+    {
+      "path": "compare-B1-raw.py",
+      "bytes": 8650,
+      "sha256": "fd35e9ba53214eadcd27179d3decb8cd0dfc96f12893e28c6f9002e39a60269a",
+      "git": "a2d5fce624075997e7b49217f477e7ecb4eb51a6"
+    }
+  ],
+  "baseWorkerSourceSha": "5d3d3e52200552a9b75a6fd3bb4cbbe0306b4777ff09f77434de5c5e10a82554",
+  "baseSupervisorSha": "37188edf9885a2d0d4ab035af8865e2227ab5eba3a6b9e12eeff201b78ac961f",
+  "priorFixtureRosterOnly": {
+    "path": "/tmp/yoru-source-receipt.json",
+    "sha256": "20ca38d44fbf9861d7e73d3ddcaaea0c89f71f39df055a6a805ff42ef52f91d1",
+    "notPriorCeilingRaw": true
+  },
+  "sourceContractExpectedSha": "4b6d7957e97b475aa330cc12f057fe070c1085d6b05873a5006f913f6cd4466d",
+  "helper": {
+    "path": "/tmp/n180-current-raw.py",
+    "sha256": "3baa94ed94c3627828bab1b76c5890b3c828b76a74a7d13f317d875fd99ce77d"
+  },
+  "commands": {
+    "root": "exact detached1255 root with normal contract plus six new scripts under scripts/offline-cg; no src edits, no tests in src, no production admission",
+    "cad": "YORU_B1_CAD_OUT=/tmp/yoru-B1-cad-exact ./node_modules/.bin/vitest run --config scripts/offline-cg/yoruB1Cad.config.ts scripts/offline-cg/yoruB1Cad.worker.ts --exclude 'evidence/**' --maxWorkers=1",
+    "raw": "for arm in A0 B A1; do output=/tmp/offline-cg-result-yoru-b1-${arm,,}; node scripts/offline-cg/yoruB1DiscoverySupervisor.mjs \"$PWD\" candidate-cg \"$arm\" \"$output\" bdc3520bffe190fce058ca08434ac665be8be3a0485e82ed121dd3a731b6fed0 a04c36168a1ef91820facfa41ce27aec7fe9e78a6a1316e2e1074ef3427ebded a9781638bf2bc2cb494d31da36f555bfd510e1cc13598a5e0b3499931759c1db /tmp/yoru-B1-cad-exact/receipt.json \"$(sha256sum /tmp/yoru-B1-cad-exact/receipt.json | cut -d' ' -f1)\" || exit $?; done",
+    "compare": "python compare-B1-raw.py /tmp/offline-cg-result-yoru-b1-a0 /tmp/offline-cg-result-yoru-b1-b /tmp/offline-cg-result-yoru-b1-a1 /tmp/yoru-B1-cad-exact/receipt.json /tmp/yoru-B1-raw-independent.json"
+  },
+  "gates": "CAD actual canonical A0 exact prior independent native; B only source delta, actual SVG/fixture/zone/DXF control and center/face six including endcaps, elevation nominal. Raw A0/B/A1 mandatory exact fixture source24/12, CG no ceiling, synthetic backend witness and serialized encoder; A0/A1 byte equality; independent compare target only exact five old generated nodes and one authored host with 3 physical wall solids / new explicit lintel, pick proxy excluded, all other node/accessor/material/texture path+order exact. New passage has no visible raw mesh by design, CAD/native ID source. Never weaken gate at first HOLD. Original outer 3 openings unaltered and non-target comparison retained.",
+  "limits": "Raw scope CG only not ordinary raw, no browser/production/actual 3D view or quality; ordinary raw separate after actual if needed. Native/CAD prior 5 tests actual but new artifact outputs not yet. No renderer/build/worker actual by child; root grant serial, memory ≥4 GiB and no competing heavy."
+}
