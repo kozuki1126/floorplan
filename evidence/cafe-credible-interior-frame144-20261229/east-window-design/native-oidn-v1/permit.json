@@ -1,0 +1,32 @@
+{
+  "action": "render-native-oidn-A0-B-A1-R128-fixed-frame144",
+  "anchorMethodSHA256": "65832538d64e3474906edf1dc831fbc6867c4ea9feaaf21b6dd70d5b895bcb35",
+  "blenderBinarySHA256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "combinedPreflightSHA256": "8c127fc6986f62f135b8986b044ead7320ef26b4c5c2b239c3311976a8559d05",
+  "current14AnchorReceiptSHA256": "f24281933b0e34011be9e88fd9eba1f74fb3c834babc3edf6e7a214ae09cb2d1",
+  "priorEastBPNGSHA256": "e6a6064eb10567180387981422d863ea80e7e1d4be3e305db7a819ba3b1f9784",
+  "priorEastContextReceiptSHA256": "7d9b65c29ac143deed1c65dc4300bfcb4d18aacda3455a5d9147f10ae58ce143",
+  "profile": {
+    "arms": [
+      "A0-raw",
+      "B-denoised",
+      "A1-raw",
+      "R-raw128"
+    ],
+    "context": "East current B",
+    "denoise": "compositor OIDN genuine Cycles Normal+Albedo",
+    "device": "CPU",
+    "fixed14ReferenceLights": true,
+    "frameIndex": 144,
+    "height": 360,
+    "persistentData": false,
+    "referenceSamples": 128,
+    "referenceSeed": 37,
+    "samples": 32,
+    "seed": 17,
+    "threads": 1,
+    "width": 640
+  },
+  "rendererDriverSha256": "6f7c911c5c1c0495178365e56a942ff9a0d64278d1e6214f172f26823c26d981",
+  "schema": "east-court-native-oidn-cpu1-permit-v1"
+}

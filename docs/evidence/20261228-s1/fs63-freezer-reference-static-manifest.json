@@ -1,0 +1,56 @@
+{
+  "state": "static-source-only-unexecuted",
+  "baseline": {
+    "sourceCount": 1244,
+    "sourceSha256": "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2",
+    "indexSha256": "9ec8de18cd26e3069058f0cc405c52cdc9fb5e7957ee85ce0764561ebaeeb688"
+  },
+  "candidate": {
+    "sourceCount": 1246,
+    "sourceSha256": "a96a28fae44b9e0f72cc07f0c9a5613d8439bcb39ae218a211b5a6bffd8d7b14"
+  },
+  "paths": [
+    {
+      "path": "src/lib/fs63FreezerComparison.ts",
+      "bytes": 3860,
+      "sha256": "a5d3c3fc0e4736e4f39fa113e1f2bd697783b4b54fcfb8b51a8dcc42fb7335a5",
+      "git": "3a8e7b9812357d79a4f77c74d42903dd98f03439",
+      "preimage": null
+    },
+    {
+      "path": "src/lib/fs63FreezerComparison.test.tsx",
+      "bytes": 6750,
+      "sha256": "0d783a0eceb4e846ea8c3b697bf135e4ffc44b567e73350f2816718b5a76e32e",
+      "git": "2290d9893dc6a2a180a0a5d2385f415ceee6a2f9",
+      "preimage": null
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.tsx",
+      "bytes": 8768,
+      "sha256": "4e12cd2df8a13a40c3dd05ffb79b865e69277f793c96f16a600ab501d1eb7965",
+      "git": "c3e3f2722e83c6c7479448ffa319cf9476efef15",
+      "preimage": {
+        "bytes": 6668,
+        "sha256": "f299ecb05e1795ffbc7759880ca1d2276b618516c2d7d2a82c535eb29a24e13e",
+        "git": "b9833e67e08ae42660bb80ac6f5d8e0fff0ef111"
+      }
+    }
+  ],
+  "unchangedDependencies": {
+    "src/lib/mrsHighReservationComparison.ts": "53601ebff6f0671b0a020534efb0a8da5174e0f2cfc7a782c0bc73dbc2e8fc42",
+    "src/components/PlanningReservationReference.tsx": "8a25dafdef271682aa5c6efae9b2abdd6ba1abd13662822c74b6aac20a522c99"
+  },
+  "sourceDossier": "a03426fa2048aebb756e3e5334db9de29d222a93",
+  "scope": "Existing MRS details inside original BL040 only: 8 manifest origins / 2 distinct demand patterns, no extra top-level disclosure or normal model; independent current SKU FS-63BT3. Existing MRS/SAR and source gates unmodified. Single closed and open drawing deficiency; width count hypothetical arithmetic only, no source price multiplication or actual quantity. No placement/registration/actual fit/door sweep/thermal/electrical/estimate/fulfillment.",
+  "target": {
+    "command": "npx vitest run src/lib/fs63FreezerComparison.test.tsx src/lib/mrsHighReservationComparison.test.ts src/components/MrsHighReservationComparisonPanel.test.tsx --maxWorkers=1 --reporter=dot",
+    "newTests": 15,
+    "controlTests": "existing MRS pure + SSR; count actual after run",
+    "tsc": "npx tsc --noEmit -p tsconfig.app.json",
+    "actual": "not performed; root grant required. Later public browser representative two origins 1440/390/320, 8 original source tests + negative and exports/raw untouched, existing MRS closed pane and SAR controls."
+  },
+  "notes": [
+    "Read-only child emitted exact Git blobs; root to apply private copy and prove all other source paths unchanged.",
+    "No UI actual/browser/Blender/Vite/test execution during OIDN."
+  ]
+}

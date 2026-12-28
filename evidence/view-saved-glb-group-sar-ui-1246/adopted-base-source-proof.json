@@ -1,0 +1,90 @@
+{
+  "terminal": "SOURCE_ONLY_VIEW1246_REBASE_AND_INSPECTOR1249_CONDITIONAL_EXACT",
+  "adopted": "7b1ef422a539d39678fc920601a8466a281c4c7e",
+  "rootSource": [
+    1244,
+    "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2"
+  ],
+  "rootAndPairInventoryExact": true,
+  "sourceDelta": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "old": [
+        49668,
+        "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b"
+      ],
+      "new": [
+        51341,
+        "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e"
+      ],
+      "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.css",
+      "old": null,
+      "new": [
+        666,
+        "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c"
+      ],
+      "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "old": null,
+      "new": [
+        6321,
+        "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e"
+      ],
+      "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+    }
+  ],
+  "candidate": [
+    1246,
+    "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01"
+  ],
+  "pairedFilesUnchanged": {
+    "contract": "39fb31005206220e9ecaa91ce09f870694066c2c7111ca464fd6b9fb0e837b57",
+    "readme": "ac2e1ff7aecae28b8ae99a4950b347c6200046d7970809345e0c7e47e73af6e7",
+    "lock": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
+  },
+  "stageGit": "f6d429f60760f7078bbed2fffd8957bc6f7c3f0e",
+  "verifyGit": "b299161cef527f3602af225c76bcd8825559e1aa",
+  "targetGit": "88020934fe754f0d8982fc6fcdc9f237bd2d1037",
+  "stagePath": "/workspace/scratch/ccdb7c42ce26/view-saved-glb-group-sar-ui-candidate-1246",
+  "stageCreated": false,
+  "conditionalInspector": {
+    "count": 1249,
+    "sha256": "f8789eb9a7ce48ba0de005284f41fd561912b68dfdde97db254c1046897cefaf",
+    "oldInspector": [
+      212449,
+      "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd"
+    ],
+    "otherThreeAbsent": true,
+    "delta": {
+      "src/components/Inspector.tsx": [
+        213298,
+        "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47"
+      ],
+      "src/components/InspectorDiagramMeasurementDisclosure.tsx": [
+        3746,
+        "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44"
+      ],
+      "src/components/InspectorDiagramMeasurementDisclosure.css": [
+        976,
+        "18e064f514b89f4b3de2ca1c92fca3fffbb66ddd961c6f7a8e562d3fcb9146f5"
+      ],
+      "src/components/InspectorDiagramMeasurementDisclosure.test.tsx": [
+        7049,
+        "b89d03f9a17b8f76e2e7596728b47fcf6c26ba079025cf63c7e4233c59b21218"
+      ]
+    },
+    "viewOverlap": [],
+    "sourceOnlyPriorProof": "5396ca1a0a62e3dcb1ebb978d59fa807258dad91",
+    "conditionalOnlyAfterNewAdoption": true
+  },
+  "testsRun": false,
+  "browserRun": false,
+  "runtimeBuilt": false,
+  "priorTargetSeparate": "1244-on-drawing 13 files/153 actual PASS per existing /tmp log; not a combined candidate result",
+  "previousPlan": "206dab21f37eaad8f54728f108be6ef6d65e3886"
+}
