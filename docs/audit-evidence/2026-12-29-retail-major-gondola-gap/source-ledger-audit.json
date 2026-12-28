@@ -1,0 +1,296 @@
+{
+  "actualNativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+  "actualRawReceiptSHA": "24526567ed46de6bece7acc15fe88fe6615cf54e00bcab9a072a4298f60881a5",
+  "currentLedgerSHA": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "currentLedgerRows": 157,
+  "currentBacklogSHA": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+  "currentBacklogRows": 64,
+  "doubleFactoryVariant": {
+    "replacedSourceIds": [
+      "fx-mart-gondola1-1",
+      "fx-mart-gondola1-2",
+      "fx-mart-gondola1-3",
+      "fx-mart-gondola2-1",
+      "fx-mart-gondola2-2",
+      "fx-mart-gondola2-3"
+    ],
+    "unchangedOtherFixtureCount": 27,
+    "nominalWdhMm": [
+      1200,
+      880,
+      1500
+    ],
+    "centerAndRotationFrozen": true,
+    "candidateAABBsPlanMmFL": {
+      "fx-mart-gondola1-1": [
+        [
+          3198,
+          3013,
+          0
+        ],
+        [
+          4078,
+          4213,
+          1500
+        ]
+      ],
+      "fx-mart-gondola1-2": [
+        [
+          3198,
+          4313,
+          0
+        ],
+        [
+          4078,
+          5513,
+          1500
+        ]
+      ],
+      "fx-mart-gondola1-3": [
+        [
+          3198,
+          5613,
+          0
+        ],
+        [
+          4078,
+          6813,
+          1500
+        ]
+      ],
+      "fx-mart-gondola2-1": [
+        [
+          6348,
+          3013,
+          0
+        ],
+        [
+          7228,
+          4213,
+          1500
+        ]
+      ],
+      "fx-mart-gondola2-2": [
+        [
+          6348,
+          4313,
+          0
+        ],
+        [
+          7228,
+          5513,
+          1500
+        ]
+      ],
+      "fx-mart-gondola2-3": [
+        [
+          6348,
+          5613,
+          0
+        ],
+        [
+          7228,
+          6813,
+          1500
+        ]
+      ]
+    },
+    "positiveVolumeAabbFixtureCollisions": [],
+    "minimumFixtureSeparationMm": 100
+  },
+  "singleRegisteredVariant": {
+    "replacedSourceIds": [
+      "fx-mart-wall-single1",
+      "fx-mart-wall-single2"
+    ],
+    "unchangedOtherFixtureCount": 31,
+    "nominalWdhMm": [
+      900,
+      470,
+      1500
+    ],
+    "centerAndRotationFrozen": true,
+    "candidateAABBsPlanMmFL": {
+      "fx-mart-wall-single1": [
+        [
+          9824,
+          3013,
+          0
+        ],
+        [
+          10294,
+          3913,
+          1500
+        ]
+      ],
+      "fx-mart-wall-single2": [
+        [
+          9824,
+          4113,
+          0
+        ],
+        [
+          10294,
+          5013,
+          1500
+        ]
+      ]
+    },
+    "positiveVolumeAabbFixtureCollisions": [],
+    "minimumFixtureSeparationMm": 200
+  },
+  "sourceExistingRows": [
+    {
+      "preset_id": "rakudana-fos-900-470-1500-single-2shelf",
+      "category": "display",
+      "preset_manufacturer": "楽棚",
+      "preset_model": "FOS片面・基本タイプ H1500×W900×D470 棚板2枚構成",
+      "preset_width_mm": "900",
+      "preset_depth_mm": "470",
+      "preset_height_mm": "1500",
+      "preset_source_url": "https://rakudana.com/products/h1500-w900-d330mm",
+      "independent_source_review": "Brand product title and official listing graphic W900D470H1500 (URL d330 historical only); stage880×410, two upper875×360 shelf boards, five back panels. Adjustable shelves reference pose100/650/1200 nonofficial heights; independent white steel/slots/brackets/rails approximate, no structural load support. v010 raw overlap HOLD, v011 dark rear HOLD, v012 white rear A/B and 4 actual pass. Old typo-ID generic unchanged.",
+      "model_revision": "0.1.2",
+      "source_archive": "assets/pilots/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-candidate.zip",
+      "lod_triangles": "near572/4draw / mid460/4draw / far404/4draw; near/far bundled, mid registry only",
+      "app_and_export_evidence": "FOS f3561251 actual ISO1/full12/invalid0 raw47/47, UI17/17, JIS native42 and 6 CAD audit0; quiet full suite122/2054/0 (first timeout retained). evidence/aaa-20261224-1820/fos-jis-crossformat-actual.zip; evidence/aaa-20261224-1820/fos-jis-native-pdf-exact.zip; evidence/aaa-20261224-1820/fos-jis-a3-a4-pdf.zip; evidence/aaa-20261224-1820/fos-jis-native-pdf-legacy.zip; evidence/aaa-20261224-1820/fos-jis-native-pdf-resized.zip; evidence/aaa-20261224-1820/fos-ui-final-actual.zip; evidence/aaa-20261224-1820/fos-renderer-final-actual-compact.zip; evidence/aaa-20261224-1820/full-suite-first-timeout-hold.log",
+      "viewport_quality": "VM software WebGL only, Far404/4. White empty shelves and rear structure distinguishable; minor slot cues and material texture weak; no hardware GPU or AAA certification",
+      "appearance_certification": "independent static empty single sided shelf approximation; shelf heights adjustable illustrative, actual loading/price labels not modeled",
+      "installation_certification": "floor only, no upper or own support, no actual shelf loads/anchoring/stability/fixing/assembly/slot dimensions or installation/safety certification",
+      "release": "not released"
+    },
+    {
+      "preset_id": "storeexpress-61-535-29-1-black-board-double",
+      "category": "display",
+      "preset_manufacturer": "ストア・エキスプレス",
+      "preset_model": "61-535-29-1",
+      "preset_width_mm": "1226",
+      "preset_depth_mm": "876",
+      "preset_height_mm": "1200",
+      "preset_source_url": "https://www.store-express.com/shop/g/g61-535-29-1/",
+      "independent_source_review": "Official SKU standalone solid resin panel, powder coat steel, D400 standard stage x2; FL110 estimated family reference. Width class distinct; separately sold upper shelves/connectors not modeled; load/install unverified.",
+      "model_revision": "0.1.0",
+      "source_archive": "assets/pilots/storeexpress-61-535-29-1-black-board-double-v0.1.0-candidate.zip",
+      "lod_triangles": "1108/980/452 raw tri,4draw",
+      "app_and_export_evidence": "33 trial actual exact Near both roots raw validated, A3/CAD/CSV/JSON and price38; evidence/aaa-20261225-1338/kz-board-actual-compact.zip",
+      "viewport_quality": "Mixed33 HOLD/rollback pass; separate single diagnostic strict Far software 4 draws; black appearance dark and white shadow approximation.",
+      "appearance_certification": "illustrative-unverified",
+      "installation_certification": "unverified",
+      "release": "development-only / no production deployment"
+    },
+    {
+      "preset_id": "storeexpress-61-26-5-1-white-board-single",
+      "category": "display",
+      "preset_manufacturer": "ストア・エキスプレス",
+      "preset_model": "61-26-5-1",
+      "preset_width_mm": "926",
+      "preset_depth_mm": "478",
+      "preset_height_mm": "1200",
+      "preset_source_url": "https://www.store-express.com/shop/g/g61-26-5-1/",
+      "independent_source_review": "Official SKU standalone solid resin panel, powder coat steel, D400 standard stage x1; FL110 official. Width class distinct; separately sold upper shelves/connectors not modeled; load/install unverified.",
+      "model_revision": "0.1.0",
+      "source_archive": "assets/pilots/storeexpress-61-26-5-1-white-board-single-v0.1.0-candidate.zip",
+      "lod_triangles": "748/620/340 raw tri,4draw",
+      "app_and_export_evidence": "33 trial actual exact Near both roots raw validated, A3/CAD/CSV/JSON and price38; evidence/aaa-20261225-1338/kz-board-actual-compact.zip",
+      "viewport_quality": "Mixed33 HOLD/rollback pass; separate single diagnostic strict Far software 4 draws; black appearance dark and white shadow approximation.",
+      "appearance_certification": "illustrative-unverified",
+      "installation_certification": "unverified",
+      "release": "development-only / no production deployment"
+    }
+  ],
+  "existingBacklogRows": [
+    {
+      "backlog_id": "BL-003",
+      "priority": "P0",
+      "family": "ゴンドラ両面ボード",
+      "need_scenarios": "食品/雑貨",
+      "sample_quantity_range": "2-10",
+      "maker": "ストア・エキスプレス",
+      "candidate_model": "61-535-29-1",
+      "nominal_width_mm": "1226",
+      "nominal_depth_mm": "876",
+      "nominal_height_mm": "1200",
+      "source_url": "https://www.store-express.com/shop/g/g61-535-29-1/",
+      "source_scope_status": "公式SKU公称確認済;本体/標準ステージ;棚板別",
+      "model_status": "integrated_development",
+      "related_existing_preset": "storeexpress-61-535-29-1-black-board-double",
+      "next_gate": "第15独立33台案/旧他31・4予約・4route・5zone保持、残長1448mm/幅154・552、仮間隔100。Near両SKU原寸・床板2/1/無孔板実ray、A3/DXF/CSV/JSON・価格38項目。混在HOLD/旧表示保持、別単独strict Far。棚追加・容量充足・連結・荷重・施工未認証。",
+      "catalog_reference_price_ex_tax_yen": "23880",
+      "catalog_price_observed_jst": "2026-12-25",
+      "catalog_price_scope": "公式サイト税抜参考、送料・施工・見積未確認",
+      "candidate_archive": "assets/pilots/storeexpress-61-535-29-1-black-board-double-v0.1.0-candidate.zip",
+      "candidate_sha256": "97210e1c0a7038ae8d2052301b02c3d806f958262ba28b009b0620c92fb14f66",
+      "integration_status": "native_export_and_single_fast_verified_mixed_preview_hold"
+    },
+    {
+      "backlog_id": "BL-004",
+      "priority": "P0",
+      "family": "ゴンドラ片面ボード",
+      "need_scenarios": "食品/雑貨/ドラッグ",
+      "sample_quantity_range": "4-12",
+      "maker": "ストア・エキスプレス",
+      "candidate_model": "61-26-5-1",
+      "nominal_width_mm": "926",
+      "nominal_depth_mm": "478",
+      "nominal_height_mm": "1200",
+      "source_url": "https://www.store-express.com/shop/g/g61-26-5-1/",
+      "source_scope_status": "公式SKU公称確認済;標準ステージD400含;棚板別",
+      "model_status": "integrated_development",
+      "related_existing_preset": "storeexpress-61-26-5-1-white-board-single",
+      "next_gate": "第15独立33台案/旧他31・4予約・4route・5zone保持、残長1448mm/幅154・552、仮間隔100。Near両SKU原寸・床板2/1/無孔板実ray、A3/DXF/CSV/JSON・価格38項目。混在HOLD/旧表示保持、別単独strict Far。棚追加・容量充足・連結・荷重・施工未認証。",
+      "catalog_reference_price_ex_tax_yen": "16190",
+      "catalog_price_observed_jst": "2026-12-25",
+      "catalog_price_scope": "公式サイト税抜参考、送料・施工・見積未確認",
+      "candidate_archive": "assets/pilots/storeexpress-61-26-5-1-white-board-single-v0.1.0-candidate.zip",
+      "candidate_sha256": "c1ef63f1e8c86d9935d4dde0f197ba53efef5bcfdea119789695cdd2d3356abb",
+      "integration_status": "native_export_and_single_fast_verified_mixed_preview_hold"
+    },
+    {
+      "backlog_id": "BL-027",
+      "priority": "P0",
+      "family": "ゴンドラ棚板/エンド/連結部材",
+      "need_scenarios": "小売/CVS/食品",
+      "sample_quantity_range": "4-40",
+      "maker": "",
+      "candidate_model": "",
+      "nominal_width_mm": "",
+      "nominal_depth_mm": "",
+      "nominal_height_mm": "",
+      "source_url": "",
+      "source_scope_status": "別SKU照合必要;実部品型番未確定",
+      "model_status": "pending_source",
+      "related_existing_preset": "BL-001",
+      "next_gate": "連結SKU BL-047/048、追加単棚 BL-049を別部品として照合。エンド部材・接合外形未解決。",
+      "catalog_reference_price_ex_tax_yen": "",
+      "catalog_price_observed_jst": "",
+      "catalog_price_scope": "未確認",
+      "candidate_archive": "",
+      "candidate_sha256": "",
+      "integration_status": "not_integrated"
+    },
+    {
+      "backlog_id": "BL-049",
+      "priority": "P0",
+      "family": "KZ追加棚 黒 D40",
+      "need_scenarios": "CVS/食品/小売",
+      "sample_quantity_range": "必要数は本体・棚数に応じ別計算",
+      "maker": "ストア・エキスプレス",
+      "candidate_model": "61-27-11-6",
+      "nominal_width_mm": "899",
+      "nominal_depth_mm": "405",
+      "nominal_height_mm": "",
+      "source_url": "https://www.store-express.com/shop/g/g61-27-11-6/",
+      "source_scope_status": "公式棚水平実寸W899 D405 板厚27。棚1＋ブラケット2、芯888、角度選択0/15/30。板厚は組立高さではない。",
+      "model_status": "component_candidate",
+      "related_existing_preset": "BL-001/002/027",
+      "next_gate": "独立水平棚候補。36組合せraw: 片面D883/両面D890、既存本体D876差7/14mm。solid柱へのブラケット6mm干渉（Near1548mm³/片面）を検出、スリット/爪実形状未確認。取り付け未確認、通常什器登録なし。",
+      "catalog_reference_price_ex_tax_yen": "2380",
+      "catalog_price_observed_jst": "2026-12-25",
+      "catalog_price_scope": "公式サイト表示、税抜参考、運賃施工未確認",
+      "candidate_archive": "assets/pilots/BL049-61-27-11-6-v0.1.0-component-repro.zip",
+      "candidate_sha256": "073db27c177b04e0cd8335c2c6889448bab14adb965175caeec6e66c7ce9858c",
+      "integration_status": "component_candidate_mount_interference_hold"
+    }
+  ],
+  "scope": "nominal envelope arithmetic against 33 exact existing raw fixture world boxes only; no route/architectural interference, host, load, stability, price, layout edit or actual candidate GLB"
+}
