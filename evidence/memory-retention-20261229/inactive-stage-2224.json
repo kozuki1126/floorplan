@@ -1,0 +1,45 @@
+{
+  "terminal": "COMPRESSED_INACTIVE_STAGE_ROUNDTRIP_EXACT_ONLY",
+  "items": [
+    {
+      "original": "/tmp/offline-cg-source-package-opening-location-paired-1305-v1",
+      "archive": "/tmp/retained-compressed-inactive-2224/offline-cg-source-package-opening-location-paired-1305-v1.tar.zst",
+      "archiveSHA256": "f59c0c59394b413fecdb8c0e1b9c76c5c9ac57e27a862938eec5350fc9a2e2dc",
+      "archiveBytes": 6978892,
+      "originalBytes": 34846934,
+      "entries": 1693,
+      "inventorySHA256": "45dc13b324438af07549e24d0bb9df0c639ca731c70c93ef5460aca7ad0888f1",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2224/offline-cg-source-package-opening-location-paired-1305-v1.tar.zst",
+        "-C",
+        "/tmp"
+      ],
+      "onlyInactiveHistoricalStage": true
+    },
+    {
+      "original": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2",
+      "archive": "/tmp/retained-compressed-inactive-2224/offline-cg-source-package-opening-location-panel-1307-v2.tar.zst",
+      "archiveSHA256": "e920de7f06eaed3bdbe6da6120301c440cbe4380501d514847c2af44829aa924",
+      "archiveBytes": 6974709,
+      "originalBytes": 34875536,
+      "entries": 1696,
+      "inventorySHA256": "54c35474705505cb68cb1ab10e4983ba46ad01b65700573dc210098dddb15dd0",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-inactive-2224/offline-cg-source-package-opening-location-panel-1307-v2.tar.zst",
+        "-C",
+        "/tmp"
+      ],
+      "onlyInactiveHistoricalStage": true
+    }
+  ],
+  "originalsReconstructableFromArchive": true,
+  "noUserOrActiveSourceMutation": true
+}
