@@ -1,0 +1,142 @@
+/tmp/w5-bread32-presentation-replay-source/binding.py: OK
+/tmp/w5-bread32-presentation-replay-source/actual-wrapper.py: OK
+/tmp/w5-bread32-presentation-replay-source/audit-wrapper.py: OK
+/tmp/w5-bread32-presentation-replay-source/test_static.py: OK
+/tmp/w5-bread32-presentation-replay-source/run.sh: OK
+/tmp/w5-bread32-presentation-replay-source/PREREG-ja.md: OK
+/tmp/w5-bread32-sidecar-v3-source/contract.py: OK
+/tmp/w5-bread32-sidecar-v3-source/candidate.json: OK
+/tmp/mugi-rimg-sales-bread1-source/actual.py: OK
+/tmp/mugi-rimg-sales-bread1-source/audit.py: OK
+/tmp/mugi-rimg-sales-bread1-source/props-V2.py: OK
+/tmp/mugi-rimg-sales-bread1-source/static-V2-receipt.json: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual/B.png: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual/receipt.json: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual/source-owner-masks.npz: OK
+/tmp/w5-v4-slot48-benchmark-source/actual.py: OK
+/tmp/w5-v4-slot48-probe-actual/receipt.json: OK
+/tmp/w5-bread32-sidecar-v3-source/contract.py: OK
+/tmp/w5-bread32-sidecar-v3-source/candidate.json: OK
+/tmp/w5-bread32-sidecar-v3-source/verify-actual.json: OK
+/tmp/w5-bread32-sidecar-v3-source/test_contract.py: OK
+/tmp/w5-bread32-sidecar-v3-source/test-actual.log: OK
+/tmp/w5-bread32-sidecar-v3-source/alternate-readback.py: OK
+/tmp/w5-bread32-sidecar-v3-source/alternate-readback.json: OK
+/tmp/w5-bread32-sidecar-v3-source/PREREG-ja.md: OK
+/tmp/w5-bread32-sidecar-v3-source/run.sh: OK
+/tmp/w5-bread32-sidecar-source/contract.py: OK
+/tmp/w5-bread32-sidecar-source/candidate.json: OK
+/tmp/w5-bread32-sidecar-v2-source/contract.py: OK
+/tmp/w5-bread32-sidecar-v2-source/candidate.json: OK
+/tmp/mugi-rimg-sales-bread1-source/props-V2.py: OK
+/tmp/mugi-rimg-sales-bread1-source/static-V2-receipt.json: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual/receipt.json: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual/source-owner-masks.npz: OK
+/tmp/mugi-rimg-sales-bread1-V2-actual-independent-audit.json: OK
+/tmp/mugi-current1255-packaged-stock-source/static-receipt.json: OK
+/tmp/mugi-current1255-packaged-stock-actual/receipt.json: OK
+/tmp/w5-v4-slot48-probe-actual/receipt.json: OK
+{
+  "job": {
+    "baseCaptureReceiptSha256": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+    "baseConfigurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+    "baseIndependentAuditSha256": "02d6bad69e510e3d9420ac5a3154f4bf582956cb8ec8ae488cdc1a124b8dfecb",
+    "baseJobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+    "baseSceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "baseSlotFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+    "baseSourceGraphSha256": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383",
+    "builderSha256": "4c7610a0908b8c19acb36e8ccc582d0af06e89c9dd3d6c41c113e13baa53fab9",
+    "companionCanonicalSha256": "41bf98cac047bed582024b00421481f1f74090a6f96dcff69208510d6678f943",
+    "companionFileSha256": "e8f604f6110d86a2cbbcf8064218914e55e0e75b19282b9696566b5e2e8dba35",
+    "framesPlanned": 1,
+    "inventoryAdmission": false,
+    "ledgerAdmission": false,
+    "nativePlacementAdmission": false,
+    "physicalSupportAdmission": false,
+    "priceAdmission": false,
+    "profile": {
+      "adaptive": false,
+      "denoise": false,
+      "device": "CPU",
+      "display": "AgX",
+      "engine": "CYCLES",
+      "exposure": 0,
+      "gamma": 1,
+      "height": 360,
+      "illustrativeProxyOnly": true,
+      "lensMm": 24,
+      "lightCount": 15,
+      "nativeLights": "OFF",
+      "profile": "private-presentation-bread32-legacy-rimg-replay-640-not-highres",
+      "samples": 32,
+      "seed": 17,
+      "sensorWidthMm": 36,
+      "threads": 1,
+      "width": 640
+    },
+    "qualityAdmission": false,
+    "rendererAdmission": false,
+    "rendererWrapperSha256": "d13ee03af49d58f76ed30bb08da6e06dc89b820a950a770b9f5e2694265f8272",
+    "schema": "floorplan-private-presentation-replay-job-v1",
+    "selectionReceiptSha256": "9243becf5248c64f52e26964d375a96c94fb8c62def4ffe06811f81bc91ec669",
+    "videoAdmission": false
+  },
+  "presentationJobFingerprintSha256": "0559a1207e465ada2c8da1b146b721f0594db71e9dfa3a59c624e0e1d49c3f89",
+  "rendererExecution": false,
+  "scope": "private separate lowres replay diagnostic; no base W5 modification/ledger/quality/video",
+  "selection": {
+    "action": "explicit-root-authorize-one-lowres-ABA-replay-only",
+    "baseCaptureReceiptSha256": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+    "baseConfigurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+    "baseFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+    "baseIndependentAuditSha256": "02d6bad69e510e3d9420ac5a3154f4bf582956cb8ec8ae488cdc1a124b8dfecb",
+    "baseJobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+    "baseSceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "builderSha256": "4c7610a0908b8c19acb36e8ccc582d0af06e89c9dd3d6c41c113e13baa53fab9",
+    "companionCanonicalSha256": "41bf98cac047bed582024b00421481f1f74090a6f96dcff69208510d6678f943",
+    "companionFileSha256": "e8f604f6110d86a2cbbcf8064218914e55e0e75b19282b9696566b5e2e8dba35",
+    "explicitPrivateSelection": true,
+    "noBaseLedgerWrite": true,
+    "oneStillSlotOnly": 48,
+    "profile": {
+      "adaptive": false,
+      "denoise": false,
+      "device": "CPU",
+      "display": "AgX",
+      "engine": "CYCLES",
+      "exposure": 0,
+      "gamma": 1,
+      "height": 360,
+      "illustrativeProxyOnly": true,
+      "lensMm": 24,
+      "lightCount": 15,
+      "nativeLights": "OFF",
+      "profile": "private-presentation-bread32-legacy-rimg-replay-640-not-highres",
+      "samples": 32,
+      "seed": 17,
+      "sensorWidthMm": 36,
+      "threads": 1,
+      "width": 640
+    },
+    "replayWrapperSha256": "d13ee03af49d58f76ed30bb08da6e06dc89b820a950a770b9f5e2694265f8272",
+    "schema": "floorplan-private-presentation-replay-selection-v1"
+  },
+  "source": {
+    "archiveSha256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "canonicalSha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "configurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+    "frameManifestSha256": "37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c",
+    "jobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+    "nativeRawSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "referenceFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+    "sceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "sourceGraphSha256": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383",
+    "sourceLink": {
+      "documentVersion": 4,
+      "profile": "native-v4-scene-no-view-time-sha256-v1",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "sha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7"
+    }
+  },
+  "terminal": "PASS_PRIVATE_PRESENTATION_REPLAY_BINDING_ONLY"
+}

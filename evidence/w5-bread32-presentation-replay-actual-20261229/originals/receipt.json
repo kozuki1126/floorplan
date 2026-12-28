@@ -1,0 +1,1761 @@
+{
+  "A0A1DecodedExact": true,
+  "frames": [
+    {
+      "decodedRGBSHA": "dd6e7a084645b96c7f2a105e19aa93ca52793a1ca0da9c9fd92559f3e8f6a950",
+      "elapsedSec": 99.33352209901204,
+      "pngSHA": "1c10535a72930e2f8f76d8fe8b402b567363ad905e96bc91c4a0ac519812c3b7",
+      "role": "A0"
+    },
+    {
+      "decodedRGBSHA": "f5304d1c96f26d022a4cbd9caa992fc70a8affbc9140ae0f0f5c96d0f2194621",
+      "elapsedSec": 99.12609908399463,
+      "pngSHA": "b1f316a7cf37912e969d23b458623fb5bf4732898187d73627fa83f301e72076",
+      "role": "B"
+    },
+    {
+      "decodedRGBSHA": "dd6e7a084645b96c7f2a105e19aa93ca52793a1ca0da9c9fd92559f3e8f6a950",
+      "elapsedSec": 91.39965830800065,
+      "pngSHA": "f615f8d3c8df1f5a2ae9f5ea59e12483e92120c6b305a1fb074d42a492749832",
+      "role": "A1"
+    }
+  ],
+  "historicCompanionBDecodedExact": true,
+  "historicCompanionMasksDecodedExact": true,
+  "inventoryAdmission": false,
+  "ledgerAdmission": false,
+  "nativePlacementAdmission": false,
+  "nativeSourceSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "optical": {
+    "gates": {
+      "changed": true,
+      "checkoutMean": true,
+      "checkoutMedian": true,
+      "hostMeans": true,
+      "propMedian": true
+    },
+    "values": {
+      "checkoutMeanDN": 0.04779476366192233,
+      "checkoutMedianDN": 0.0,
+      "hostMeanDN": {
+        "fixture-fictional-bakery-mugi-20261227-bread-b": 46.54380952380952,
+        "fixture-fictional-bakery-mugi-20261227-bread-c": 40.04656862745098
+      },
+      "outsideChangedPixels": 15794,
+      "propChangedPixels": 972,
+      "propMedianDN": 37.5
+    }
+  },
+  "physicalSupportAdmission": false,
+  "presentationBinding": {
+    "job": {
+      "baseCaptureReceiptSha256": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+      "baseConfigurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+      "baseIndependentAuditSha256": "02d6bad69e510e3d9420ac5a3154f4bf582956cb8ec8ae488cdc1a124b8dfecb",
+      "baseJobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+      "baseSceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+      "baseSlotFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+      "baseSourceGraphSha256": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383",
+      "builderSha256": "4c7610a0908b8c19acb36e8ccc582d0af06e89c9dd3d6c41c113e13baa53fab9",
+      "companionCanonicalSha256": "41bf98cac047bed582024b00421481f1f74090a6f96dcff69208510d6678f943",
+      "companionFileSha256": "e8f604f6110d86a2cbbcf8064218914e55e0e75b19282b9696566b5e2e8dba35",
+      "framesPlanned": 1,
+      "inventoryAdmission": false,
+      "ledgerAdmission": false,
+      "nativePlacementAdmission": false,
+      "physicalSupportAdmission": false,
+      "priceAdmission": false,
+      "profile": {
+        "adaptive": false,
+        "denoise": false,
+        "device": "CPU",
+        "display": "AgX",
+        "engine": "CYCLES",
+        "exposure": 0,
+        "gamma": 1,
+        "height": 360,
+        "illustrativeProxyOnly": true,
+        "lensMm": 24,
+        "lightCount": 15,
+        "nativeLights": "OFF",
+        "profile": "private-presentation-bread32-legacy-rimg-replay-640-not-highres",
+        "samples": 32,
+        "seed": 17,
+        "sensorWidthMm": 36,
+        "threads": 1,
+        "width": 640
+      },
+      "qualityAdmission": false,
+      "rendererAdmission": false,
+      "rendererWrapperSha256": "d13ee03af49d58f76ed30bb08da6e06dc89b820a950a770b9f5e2694265f8272",
+      "schema": "floorplan-private-presentation-replay-job-v1",
+      "selectionReceiptSha256": "9243becf5248c64f52e26964d375a96c94fb8c62def4ffe06811f81bc91ec669",
+      "videoAdmission": false
+    },
+    "presentationJobFingerprintSha256": "0559a1207e465ada2c8da1b146b721f0594db71e9dfa3a59c624e0e1d49c3f89",
+    "scope": "private separate lowres replay diagnostic; no base W5 modification/ledger/quality/video",
+    "selection": {
+      "action": "explicit-root-authorize-one-lowres-ABA-replay-only",
+      "baseCaptureReceiptSha256": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+      "baseConfigurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+      "baseFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+      "baseIndependentAuditSha256": "02d6bad69e510e3d9420ac5a3154f4bf582956cb8ec8ae488cdc1a124b8dfecb",
+      "baseJobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+      "baseSceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+      "builderSha256": "4c7610a0908b8c19acb36e8ccc582d0af06e89c9dd3d6c41c113e13baa53fab9",
+      "companionCanonicalSha256": "41bf98cac047bed582024b00421481f1f74090a6f96dcff69208510d6678f943",
+      "companionFileSha256": "e8f604f6110d86a2cbbcf8064218914e55e0e75b19282b9696566b5e2e8dba35",
+      "explicitPrivateSelection": true,
+      "noBaseLedgerWrite": true,
+      "oneStillSlotOnly": 48,
+      "profile": {
+        "adaptive": false,
+        "denoise": false,
+        "device": "CPU",
+        "display": "AgX",
+        "engine": "CYCLES",
+        "exposure": 0,
+        "gamma": 1,
+        "height": 360,
+        "illustrativeProxyOnly": true,
+        "lensMm": 24,
+        "lightCount": 15,
+        "nativeLights": "OFF",
+        "profile": "private-presentation-bread32-legacy-rimg-replay-640-not-highres",
+        "samples": 32,
+        "seed": 17,
+        "sensorWidthMm": 36,
+        "threads": 1,
+        "width": 640
+      },
+      "replayWrapperSha256": "d13ee03af49d58f76ed30bb08da6e06dc89b820a950a770b9f5e2694265f8272",
+      "schema": "floorplan-private-presentation-replay-selection-v1"
+    },
+    "source": {
+      "archiveSha256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+      "canonicalSha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+      "configurationSha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+      "frameManifestSha256": "37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c",
+      "jobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+      "nativeRawSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "referenceFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+      "sceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+      "sourceGraphSha256": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383",
+      "sourceLink": {
+        "documentVersion": 4,
+        "profile": "native-v4-scene-no-view-time-sha256-v1",
+        "projectId": "fictional-bakery-mugi-20261227",
+        "sha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7"
+      }
+    }
+  },
+  "presentationReplayTerminal": "CAPTURED_W5_COMPANION_LOCAL_REPLAY_PENDING_INDEPENDENT",
+  "priceAdmission": false,
+  "qualityAdmission": false,
+  "rawSHA": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+  "rendererAdmission": false,
+  "scope": "private lowres companion exact replay only; not base W5 frame, native, inventory, price, quality or video admission",
+  "sourceMasks": {
+    "counts": [
+      33,
+      66,
+      47,
+      32,
+      109,
+      84,
+      95,
+      78,
+      11,
+      9,
+      3,
+      9,
+      32,
+      42,
+      31,
+      19,
+      26,
+      18,
+      10,
+      14,
+      24,
+      41,
+      38,
+      28,
+      19,
+      0,
+      1,
+      1,
+      14,
+      14,
+      9,
+      15
+    ],
+    "gates": {
+      "breadANotOccluded": true,
+      "cashControl": true,
+      "cashNotOccluded": true,
+      "hostCount": true,
+      "hostPixels": true,
+      "propPixels": true,
+      "roleCount": true,
+      "sourceMetaExact": true,
+      "sourceSupport288": true,
+      "triangleBudget": true,
+      "visibleCount": true
+    },
+    "maskSHA": "e2f09d10b51f32c0495f9678772a9be6de5fe7b255d2b521442aa536337f4105",
+    "ownerNames": [
+      "__anonymous_architecture__",
+      "ceiling-fictional-bakery-mugi-reference-v1",
+      "fixture-fictional-bakery-mugi-20261227-blast",
+      "fixture-fictional-bakery-mugi-20261227-bread-a",
+      "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "fixture-fictional-bakery-mugi-20261227-cash",
+      "fixture-fictional-bakery-mugi-20261227-cold",
+      "fixture-fictional-bakery-mugi-20261227-fridge",
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+      "fixture-fictional-bakery-mugi-20261227-mixer",
+      "fixture-fictional-bakery-mugi-20261227-pack-aux",
+      "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "fixture-fictional-bakery-mugi-20261227-proofer",
+      "fixture-fictional-bakery-mugi-20261227-sink",
+      "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1",
+      "fixture-fictional-bakery-mugi-xfx-01-01",
+      "fixture-fictional-bakery-mugi-xfx-01-02",
+      "fixture-fictional-bakery-mugi-xfx-01-03",
+      "fixture-fictional-bakery-mugi-xfx-02-01",
+      "fixture-fictional-bakery-mugi-xfx-02-02",
+      "fixture-fictional-bakery-mugi-xfx-02-03",
+      "fixture-fictional-bakery-mugi-xfx-03-01",
+      "fixture-fictional-bakery-mugi-xfx-03-02",
+      "fixture-fictional-bakery-mugi-xfx-03-03",
+      "fixture-fictional-bakery-mugi-xfx-04-01",
+      "fixture-fictional-bakery-mugi-xfx-04-02",
+      "fixture-fictional-bakery-mugi-xfx-04-03",
+      "opening-fictional-bakery-mugi-20261227-entry",
+      "opening-fictional-bakery-mugi-20261227-production-view",
+      "opening-fictional-bakery-mugi-20261227-show-left",
+      "opening-fictional-bakery-mugi-20261227-show-right",
+      "opening-fictional-bakery-mugi-20261227-staff-door",
+      "wall-fictional-bakery-mugi-20261227-partition",
+      "world"
+    ],
+    "pixelsByHost": {
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 700,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 272
+    },
+    "rows": [
+      {
+        "bbox": [
+          [
+            -1.6600000858306885,
+            -0.9674999713897705,
+            1.000999927520752
+          ],
+          [
+            -1.4800000190734863,
+            -0.8424999713897705,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_1",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.434000015258789,
+            -0.9624999761581421,
+            1.000999927520752
+          ],
+          [
+            -1.2160000801086426,
+            -0.8474999666213989,
+            1.0889999866485596
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_2",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.9999744836241007,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.1700000762939453,
+            -0.9624999761581421,
+            1.0010000467300415
+          ],
+          [
+            -0.9800000190734863,
+            -0.8474999666213989,
+            1.0809999704360962
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_3",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            -0.9199999570846558,
+            -0.9674999713897705,
+            1.000999927520752
+          ],
+          [
+            -0.7400000095367432,
+            -0.8424999713897705,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_1_4",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.665000081062317,
+            -1.1024999618530273,
+            1.0010000467300415
+          ],
+          [
+            -1.475000023841858,
+            -0.9874999523162842,
+            1.0809999704360962
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_1",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.0000936929136515,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            -1.415000081062317,
+            -1.1074999570846558,
+            1.000999927520752
+          ],
+          [
+            -1.2350000143051147,
+            -0.9824999570846558,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_2",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.9999744836241007,
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.184000015258789,
+            -1.1024999618530273,
+            1.000999927520752
+          ],
+          [
+            -0.9660000801086426,
+            -0.9874999523162842,
+            1.0889999866485596
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_3",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.9999740179628134,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.9999744836241007
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -0.9249999523162842,
+            -1.1024999618530273,
+            1.0010000467300415
+          ],
+          [
+            -0.7350000143051147,
+            -0.9874999523162842,
+            1.0809999704360962
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_1_2_4",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.0000936929136515
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            -1.6790000200271606,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            -1.4610000848770142,
+            -0.8474999666213989,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_1",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.4200000762939453,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            -1.2300000190734863,
+            -0.8474999666213989,
+            1.4809999465942383
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_2",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            -1.165000081062317,
+            -0.9674999713897705,
+            1.4010000228881836
+          ],
+          [
+            -0.9850000143051147,
+            -0.8424999713897705,
+            1.4860000610351562
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_3",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -0.9390000104904175,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            -0.7209999561309814,
+            -0.8474999666213989,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_1_4",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.6600000858306885,
+            -1.1074999570846558,
+            1.4010000228881836
+          ],
+          [
+            -1.4800000190734863,
+            -0.9824999570846558,
+            1.4860000610351562
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_1",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          2.0000936929136515,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.434000015258789,
+            -1.1024999618530273,
+            1.4010000228881836
+          ],
+          [
+            -1.2160000801086426,
+            -0.9874999523162842,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_2",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            -1.1700000762939453,
+            -1.1024999618530273,
+            1.4010000228881836
+          ],
+          [
+            -0.9800000190734863,
+            -0.9874999523162842,
+            1.4809999465942383
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_3",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093227252364,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            -0.9199999570846558,
+            -1.1074999570846558,
+            1.4010000228881836
+          ],
+          [
+            -0.7400000095367432,
+            -0.9824999570846558,
+            1.4860000610351562
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-b",
+        "id": "CG_ONLY_BREAD_REFERENCE_1_2_2_4",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            0.8209999799728394,
+            -0.9624999761581421,
+            1.000999927520752
+          ],
+          [
+            1.0390000343322754,
+            -0.8474999666213989,
+            1.0889999866485596
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_1",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.0799999237060547,
+            -0.9624999761581421,
+            1.0010000467300415
+          ],
+          [
+            1.2699999809265137,
+            -0.8474999666213989,
+            1.0809999704360962
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_2",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            1.334999918937683,
+            -0.9674999713897705,
+            1.000999927520752
+          ],
+          [
+            1.5149999856948853,
+            -0.8424999713897705,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_3",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.5609999895095825,
+            -0.9624999761581421,
+            1.000999927520752
+          ],
+          [
+            1.778999924659729,
+            -0.8474999666213989,
+            1.0889999866485596
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_1_4",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            0.8400000333786011,
+            -1.1074999570846558,
+            1.000999927520752
+          ],
+          [
+            1.0199999809265137,
+            -0.9824999570846558,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_1",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.065999984741211,
+            -1.1024999618530273,
+            1.000999927520752
+          ],
+          [
+            1.2839999198913574,
+            -0.9874999523162842,
+            1.0889999866485596
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_2",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999740179628134,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.3299999237060547,
+            -1.1024999618530273,
+            1.0010000467300415
+          ],
+          [
+            1.5199999809265137,
+            -0.9874999523162842,
+            1.0809999704360962
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_3",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            1.5799999237060547,
+            -1.1074999570846558,
+            1.000999927520752
+          ],
+          [
+            1.7599999904632568,
+            -0.9824999570846558,
+            1.0859999656677246
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_1_2_4",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.999974250793457,
+          1.9999744836241007,
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            0.8350000381469727,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            1.024999976158142,
+            -0.8474999666213989,
+            1.4809999465942383
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_1",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            1.084999918937683,
+            -0.9674999713897705,
+            1.4010000228881836
+          ],
+          [
+            1.2649999856948853,
+            -0.8424999713897705,
+            1.4860000610351562
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_2",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093227252364,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.315999984741211,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            1.5339999198913574,
+            -0.8474999666213989,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_3",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364,
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.5749999284744263,
+            -0.9624999761581421,
+            1.4010000228881836
+          ],
+          [
+            1.7649999856948853,
+            -0.8474999666213989,
+            1.4809999465942383
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_1_4",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093460083008
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            0.8209999799728394,
+            -1.1024999618530273,
+            1.4010000228881836
+          ],
+          [
+            1.0390000343322754,
+            -0.9874999523162842,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_1",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.0000936929136515,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.0799999237060547,
+            -1.1024999618530273,
+            1.4010000228881836
+          ],
+          [
+            1.2699999809265137,
+            -0.9874999523162842,
+            1.4809999465942383
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_2",
+        "role": "paper_sleeve",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364
+        ],
+        "triangles": 76
+      },
+      {
+        "bbox": [
+          [
+            1.334999918937683,
+            -1.1074999570846558,
+            1.4010000228881836
+          ],
+          [
+            1.5149999856948853,
+            -0.9824999570846558,
+            1.4860000610351562
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_3",
+        "role": "round_roll",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      },
+      {
+        "bbox": [
+          [
+            1.5609999895095825,
+            -1.1024999618530273,
+            1.4010000228881836
+          ],
+          [
+            1.778999924659729,
+            -0.9874999523162842,
+            1.4890000820159912
+          ]
+        ],
+        "host": "fixture-fictional-bakery-mugi-20261227-bread-c",
+        "id": "CG_ONLY_BREAD_REFERENCE_2_2_2_4",
+        "role": "elongated_loaf",
+        "supportRayDistancesMm": [
+          2.000093460083008,
+          2.000093227252364,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.000093460083008,
+          2.0000936929136515,
+          2.0000936929136515,
+          2.000093460083008
+        ],
+        "triangles": 156
+      }
+    ],
+    "visibleByHost": {
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 15,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 13
+    },
+    "visibleByRole": {
+      "elongated_loaf": 10,
+      "paper_sleeve": 9,
+      "round_roll": 9
+    }
+  },
+  "sourceMeta": {
+    "depthSHA": "eff1e42735fc4a682c64d2f2fbba7378921e68aeb69e25e59c5cd432f5c854ae",
+    "geometryMatrixMaterialSlotSHA": "03416b97e2de1464f4faf56dffa51408b7adc888669e6099ef86ca53b31d940e",
+    "maskSHA": "ab93508eaf6dee1c60380bd2ecc830e011da9e852bc6260ff1b2f7b2449fe247",
+    "near5": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "nearEyeM": 0.6856002807617188,
+    "ownerNames": [
+      "__anonymous_architecture__",
+      "ceiling-fictional-bakery-mugi-reference-v1",
+      "fixture-fictional-bakery-mugi-20261227-blast",
+      "fixture-fictional-bakery-mugi-20261227-bread-a",
+      "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "fixture-fictional-bakery-mugi-20261227-cash",
+      "fixture-fictional-bakery-mugi-20261227-cold",
+      "fixture-fictional-bakery-mugi-20261227-fridge",
+      "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+      "fixture-fictional-bakery-mugi-20261227-mixer",
+      "fixture-fictional-bakery-mugi-20261227-pack-aux",
+      "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "fixture-fictional-bakery-mugi-20261227-proofer",
+      "fixture-fictional-bakery-mugi-20261227-sink",
+      "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1",
+      "fixture-fictional-bakery-mugi-xfx-01-01",
+      "fixture-fictional-bakery-mugi-xfx-01-02",
+      "fixture-fictional-bakery-mugi-xfx-01-03",
+      "fixture-fictional-bakery-mugi-xfx-02-01",
+      "fixture-fictional-bakery-mugi-xfx-02-02",
+      "fixture-fictional-bakery-mugi-xfx-02-03",
+      "fixture-fictional-bakery-mugi-xfx-03-01",
+      "fixture-fictional-bakery-mugi-xfx-03-02",
+      "fixture-fictional-bakery-mugi-xfx-03-03",
+      "fixture-fictional-bakery-mugi-xfx-04-01",
+      "fixture-fictional-bakery-mugi-xfx-04-02",
+      "fixture-fictional-bakery-mugi-xfx-04-03",
+      "opening-fictional-bakery-mugi-20261227-entry",
+      "opening-fictional-bakery-mugi-20261227-production-view",
+      "opening-fictional-bakery-mugi-20261227-show-left",
+      "opening-fictional-bakery-mugi-20261227-show-right",
+      "opening-fictional-bakery-mugi-20261227-staff-door",
+      "wall-fictional-bakery-mugi-20261227-partition",
+      "world"
+    ],
+    "roleCounts": {
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 9762,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 4033,
+      "fixture-fictional-bakery-mugi-20261227-cash": 5691
+    },
+    "sourceAnchor12": true,
+    "triangles": 102162
+  },
+  "sourceSessionSnapshot": "9b4730f44f37bdfdd239447eba93c46a969ca768e6eab446833f009f25dba2fb",
+  "sourceSupportStatus": "excluded-reference-only",
+  "terminal": "PASS_BREAD1_V2_LOCAL_ONLY_WHOLE_VISUAL_REVIEW",
+  "videoAdmission": false,
+  "w5CameraProof": {
+    "actualCamera": {
+      "far": 1000.0,
+      "lens": 24.0,
+      "location": [
+        -3.5999999046325684,
+        -5.699999809265137,
+        1.6200000047683716
+      ],
+      "near": 0.05000000074505806,
+      "quaternion": [
+        0.6613886952400208,
+        0.6021336913108826,
+        -0.30106687545776367,
+        -0.33069437742233276
+      ],
+      "sensorFit": "HORIZONTAL",
+      "sensorHeight": 24.0,
+      "sensorWidth": 36.0
+    },
+    "adaptive": false,
+    "aspect": [
+      1.0,
+      1.0
+    ],
+    "bounces": [
+      6,
+      3,
+      3,
+      4
+    ],
+    "compositing": true,
+    "denoise": false,
+    "device": "CPU",
+    "display": [
+      "AgX",
+      "None",
+      0.0,
+      1.0
+    ],
+    "engine": "CYCLES",
+    "filmTransparent": false,
+    "lightingScope": "existing 3 neutral lights plus 12 source-bound 36 illustrative analytic proxies; authored native lights OFF; no physical lux claim; no CG bread props",
+    "output": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "percentage": 100,
+    "rig": [
+      [
+        "DIAGNOSTIC exterior key",
+        [
+          4.800000190734863,
+          -10.880000114440918,
+          6.300000190734863
+        ],
+        [
+          1.1515357494354248,
+          -1.1613559891543446e-08,
+          0.4154921770095825
+        ],
+        2600.0,
+        "DISK",
+        8.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "DIAGNOSTIC overhead fill",
+        [
+          -3.359999895095825,
+          2.559999942779541,
+          9.0
+        ],
+        [
+          0.43882566690444946,
+          2.357214334836044e-08,
+          -2.2218730449676514
+        ],
+        1800.0,
+        "DISK",
+        9.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "DIAGNOSTIC rear fill",
+        [
+          3.8399999141693115,
+          8.960000038146973,
+          6.0
+        ],
+        [
+          1.0968694686889648,
+          7.164330639852778e-08,
+          2.7367007732391357
+        ],
+        1100.0,
+        "DISK",
+        7.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-01",
+        [
+          -3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-02",
+        [
+          0.0,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-03",
+        [
+          3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-01",
+        [
+          -3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-02",
+        [
+          0.0,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-03",
+        [
+          3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-01",
+        [
+          -3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-02",
+        [
+          0.0,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-03",
+        [
+          3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-01",
+        [
+          -3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-02",
+        [
+          0.0,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-03",
+        [
+          3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    ],
+    "samples": 32,
+    "seed": 17,
+    "sequencer": true,
+    "size": [
+      640,
+      360
+    ],
+    "slotPose": {
+      "aim": {
+        "blenderTargetM": [
+          0.4,
+          -2.7,
+          1.15
+        ],
+        "gltfTargetM": [
+          0.4,
+          1.15,
+          2.7
+        ],
+        "kind": "target",
+        "planTargetMmFL": [
+          5200.0,
+          9100.0,
+          1150.0
+        ]
+      },
+      "blenderCameraBasisRows": [
+        [
+          0.6,
+          0.074869952024,
+          -0.796488851324
+        ],
+        [
+          -0.8,
+          0.056152464018,
+          -0.597366638493
+        ],
+        [
+          0.0,
+          0.995611064155,
+          0.093587440031
+        ]
+      ],
+      "blenderEyeM": [
+        -3.6,
+        -5.7,
+        1.62
+      ],
+      "blenderForward": [
+        0.796488851324,
+        0.597366638493,
+        -0.093587440031
+      ],
+      "blenderQuaternionWXYZ": [
+        0.661388672425,
+        0.602133726001,
+        -0.301066863,
+        -0.330694336213
+      ],
+      "blenderUp": [
+        0.074869952024,
+        0.056152464018,
+        0.995611064155
+      ],
+      "firstFrameOfShot": true,
+      "gltfEyeM": [
+        -3.6,
+        1.62,
+        5.7
+      ],
+      "gltfForward": [
+        0.796488851324,
+        -0.093587440031,
+        -0.597366638493
+      ],
+      "index": 48,
+      "lens": {
+        "aspect": {
+          "height": 9,
+          "width": 16
+        },
+        "focalLengthMm": 24.0,
+        "horizontalFovDeg": 73.739795291688,
+        "nearClipM": 0.05,
+        "pixelAspect": 1,
+        "sensorFit": "HORIZONTAL",
+        "sensorHeightEquivalentMm": 20.25,
+        "sensorWidthMm": 36.0,
+        "verticalFovDeg": 45.747330381253
+      },
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeSecondsExact": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "planEyeMmFL": [
+        1200.0,
+        12100.0,
+        1620.0
+      ],
+      "shotId": "sales",
+      "timeSecondsExact": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "transitionAtFirstFrame": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      }
+    },
+    "threads": 1,
+    "world": [
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      0.44999998807907104
+    ]
+  },
+  "w5SourceGraphSHA": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383"
+}
