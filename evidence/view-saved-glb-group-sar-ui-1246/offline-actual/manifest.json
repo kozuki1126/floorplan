@@ -1,0 +1,375 @@
+{
+  "terminal": "VIEW1246_RAW4_AND_RECEIPT4_AND_PAIRED_RUNTIME8_EXACT_PASS_NO_PUBLIC_BROWSER",
+  "source": [
+    1246,
+    "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01"
+  ],
+  "prior": [
+    1244,
+    "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2"
+  ],
+  "nativeFull": [
+    469,
+    4854
+  ],
+  "pure27": true,
+  "regularDiscovery469": true,
+  "optIn1": true,
+  "actualSessions": [
+    {
+      "id": 69020,
+      "exit": 1,
+      "completed": [
+        "historical"
+      ],
+      "p0ManifestAbsent": true,
+      "reason": "later arm not started; transient resource gate suspected, not independently proven"
+    },
+    {
+      "id": 71007,
+      "exit": 1,
+      "completed": [
+        "p0",
+        "active"
+      ],
+      "passiveManifestAbsent": true,
+      "reason": "later arm not started; original record retained"
+    },
+    {
+      "id": 78191,
+      "exit": 0,
+      "completed": [
+        "passive"
+      ],
+      "sourcePostExact": true
+    },
+    {
+      "id": 35392,
+      "exit": 0,
+      "scope": "same-layout native vs pair dist all8 independently exact"
+    }
+  ],
+  "dist": {
+    "files": 8,
+    "indexSha256": "64c7e70f0c090fcd4e00191b0ff2ae530e6bd7c9fc316228b83c34f0c3bcd883",
+    "pairByteExact": true
+  },
+  "rawAliases": [
+    {
+      "arm": "historical",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/worker/offline-diagnostic.glb",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-historical/worker/offline-diagnostic.glb",
+      "bytes": 10356780,
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "byteExact": true
+    },
+    {
+      "arm": "historical",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/worker/receipt.json",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-historical/worker/receipt.json",
+      "bytes": 8211033,
+      "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "byteExact": true
+    },
+    {
+      "arm": "p0",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/worker/offline-diagnostic.glb",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-p0/worker/offline-diagnostic.glb",
+      "bytes": 10284932,
+      "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "byteExact": true
+    },
+    {
+      "arm": "p0",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/worker/receipt.json",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-p0/worker/receipt.json",
+      "bytes": 8234566,
+      "sha256": "5788f9a9c2e6eb7b9bcda94528681096d15cbe7c90a45e11e8c0fc19e3e64174",
+      "byteExact": true
+    },
+    {
+      "arm": "active",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/worker/offline-diagnostic.glb",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-active/worker/offline-diagnostic.glb",
+      "bytes": 10389808,
+      "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "byteExact": true
+    },
+    {
+      "arm": "active",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/worker/receipt.json",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-active/worker/receipt.json",
+      "bytes": 8299382,
+      "sha256": "5617ea0a912438af4b9643a4895c5122bca0cdee481206f14507fc0ad1422b29",
+      "byteExact": true
+    },
+    {
+      "arm": "passive",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/worker/offline-diagnostic.glb",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-passive/worker/offline-diagnostic.glb",
+      "bytes": 10389884,
+      "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+      "byteExact": true
+    },
+    {
+      "arm": "passive",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/worker/receipt.json",
+      "priorLocalAlias": "/tmp/offline-cg-result-pack-sar350-preview-1244-passive/worker/receipt.json",
+      "bytes": 8300763,
+      "sha256": "ac39f25c35e6552142b140dec96463fb80c92d7f649ed8463ef06689cf71fa63",
+      "byteExact": true
+    }
+  ],
+  "rawCopiesUploadedInThisArchive": false,
+  "aliasScope": "Exact direct compare against preserved prior SAR1244 local originals; prior raw archive lineage separate, no claim these duplicate raw paths were uploaded again",
+  "trace": [
+    {
+      "arm": "historical",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/worker/trace.jsonl",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/offline-actual/historical-trace.jsonl.gz",
+      "rawSize": 3746160,
+      "rawSha256": "717cf6e912666c96ffcc2ee70f7145426b1139e1bef1ceef2e603c2701774f72",
+      "storedSize": 330907,
+      "storedSha256": "3985120c938445c7e83373b3f84a285a068e282d2849beb48d37a6190a17be7b",
+      "git": "9ef72221598252d08377fb0b06e147580bb2d982"
+    },
+    {
+      "arm": "p0",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/worker/trace.jsonl",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/offline-actual/p0-trace.jsonl.gz",
+      "rawSize": 3189278,
+      "rawSha256": "3317a7f054d21aa068731af45d4e5523ba3cb004987046e8eff3680033cfee30",
+      "storedSize": 287677,
+      "storedSha256": "a4c54b7e95117fb4bae25ba901e002e551704f81fb459191b93df0aedaf65263",
+      "git": "ce08fdb74c83e5c3d8ad5c2712511754c87bf44e"
+    },
+    {
+      "arm": "active",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/worker/trace.jsonl",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/offline-actual/active-trace.jsonl.gz",
+      "rawSize": 3204598,
+      "rawSha256": "4283b19669f9a44d78d6624c684f7a2637f4626df6ffe20ac0b71cd7a2a9df57",
+      "storedSize": 289193,
+      "storedSha256": "4a1f6299cd08e3d4203ee39ec1c4a73e9e9104a007bef22ac69c6a66b908963a",
+      "git": "966ea47dfaedd3a3d1a61741045de08712dbfb91"
+    },
+    {
+      "arm": "passive",
+      "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/worker/trace.jsonl",
+      "path": "evidence/view-saved-glb-group-sar-ui-1246/offline-actual/passive-trace.jsonl.gz",
+      "rawSize": 3205075,
+      "rawSha256": "39a022239f70ce522fd62ff62cf42aaa1b5ccf04244ed10fc2d6dd370f7938a6",
+      "storedSize": 290574,
+      "storedSha256": "3463e514083641058ac307e9f0731ad81df7d67c402032155887ef391adf9795",
+      "git": "c09a7816948f8bcd565f58d2a74c1eb4f29cbc0d"
+    }
+  ],
+  "smallRecords": {
+    "storedBytes": 13250,
+    "storedSha256": "aa75858654fefce75cd84e518aab826efe864036067b031ab7736b3f84e4d449",
+    "tarBytes": 102400,
+    "tarSha256": "04cd5e562ad8b8235a94d37828f11f356af17154da077d3add842be2e6b30cf1",
+    "records": [
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-active.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-active.log",
+        "bytes": 226,
+        "sha256": "89efe7897f93c677a8a26d0d5725b299559143632939ee714a5629e2a3c968c7"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-active.manifest.json",
+        "member": "offline-cg-pack-view-saved-glb-1246-active.manifest.json",
+        "bytes": 2343,
+        "sha256": "152f62f1e42fdf439d70ec1adda11744c1fca7c04616761df8436bc700da25eb"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-default-source-files.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-default-source-files.log",
+        "bytes": 19424,
+        "sha256": "4693c73021dd026d2fb573156a658992c31fa22e76a770fd500224cfdd2c0eda"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-historical.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-historical.log",
+        "bytes": 232,
+        "sha256": "3387652e2fbc066ac96dc1b9ebeb10491b91fd109bc408b9cd5222b1eae755db"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-historical.manifest.json",
+        "member": "offline-cg-pack-view-saved-glb-1246-historical.manifest.json",
+        "bytes": 2288,
+        "sha256": "1838b67edb8ed2d58e7c267e9292a9b6da21f759262ef48508b44882b06624ca"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-optin-files.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-optin-files.log",
+        "bytes": 54,
+        "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-p0.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-p0.log",
+        "bytes": 223,
+        "sha256": "92941585a6425913fc4c49cab7545025144ab293a6a7cb2c347a72356025d43f"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-p0.manifest.json",
+        "member": "offline-cg-pack-view-saved-glb-1246-p0.manifest.json",
+        "bytes": 2300,
+        "sha256": "45c70264ddfd12b5f8ced3940d21137449c727a1ddf02715658d27b0944e7f66"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-passive.log",
+        "member": "offline-cg-pack-view-saved-glb-1246-passive.log",
+        "bytes": 228,
+        "sha256": "0b6fbdbf483b387d5949c73e0f54ef13b97d82048b9aeb8ccc1bf29e333a3622"
+      },
+      {
+        "original": "/tmp/offline-cg-pack-view-saved-glb-1246-passive.manifest.json",
+        "member": "offline-cg-pack-view-saved-glb-1246-passive.manifest.json",
+        "bytes": 2763,
+        "sha256": "b61e2731c7be5701dd360f8f464c5af960a5f93ac34875475fc759c29c175a57"
+      },
+      {
+        "original": "/tmp/offline-cg-repin-view-saved-glb-1246-pure.log",
+        "member": "offline-cg-repin-view-saved-glb-1246-pure.log",
+        "bytes": 2513,
+        "sha256": "9c9ba4a9ac6d8f4e65d809ea0d6353b41474d3ea864243540fa3cdbeb03edc36"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/manifest.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-active/manifest.json",
+        "bytes": 2343,
+        "sha256": "152f62f1e42fdf439d70ec1adda11744c1fca7c04616761df8436bc700da25eb"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/supervisor.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-active/supervisor.json",
+        "bytes": 2593,
+        "sha256": "5c570487612cd8627c2a3a0e9fb1d90cf81054832ab4f07589012f26cae8e9f0"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-active/worker.log",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-active/worker.log",
+        "bytes": 238,
+        "sha256": "281824fe6f1f6caebcddf3aaf77d68f90e0a59cefa4107b76d4d9f8cffd0185e"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/manifest.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-historical/manifest.json",
+        "bytes": 2288,
+        "sha256": "1838b67edb8ed2d58e7c267e9292a9b6da21f759262ef48508b44882b06624ca"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/supervisor.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-historical/supervisor.json",
+        "bytes": 2522,
+        "sha256": "ef75040a760070395d4a2ea6735f98d49d4fa8e02626a16538152c93c0b88aa4"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-historical/worker.log",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-historical/worker.log",
+        "bytes": 237,
+        "sha256": "4dc906835ad95c244320f48f7329966a576691b74e4da3c84fcfa17ebd5677e9"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/manifest.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-p0/manifest.json",
+        "bytes": 2300,
+        "sha256": "45c70264ddfd12b5f8ced3940d21137449c727a1ddf02715658d27b0944e7f66"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/supervisor.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-p0/supervisor.json",
+        "bytes": 2529,
+        "sha256": "251753011a983761637774562c62c77535bbcc5a107abcc378f219ecb8a14c55"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-p0/worker.log",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-p0/worker.log",
+        "bytes": 237,
+        "sha256": "7d840fc620bb8324dba5dcdfe7bcf017a15f5db4986fe8c3e3586f6764d18b3c"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/manifest.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-passive/manifest.json",
+        "bytes": 2763,
+        "sha256": "b61e2731c7be5701dd360f8f464c5af960a5f93ac34875475fc759c29c175a57"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/supervisor.json",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-passive/supervisor.json",
+        "bytes": 2792,
+        "sha256": "9ee33ea5365f8d530f51d5308a177f69f9e067471455c5aeee6e4a8bfaaeee3a"
+      },
+      {
+        "original": "/tmp/offline-cg-result-pack-view-saved-glb-1246-passive/worker.log",
+        "member": "offline-cg-result-pack-view-saved-glb-1246-passive/worker.log",
+        "bytes": 238,
+        "sha256": "906129626443d4b2f083138585311a10f4862b4c842d208d2d9ccec88c97142a"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-pair-runtime-build.log",
+        "member": "view-saved-glb-1246-pair-runtime-build.log",
+        "bytes": 597,
+        "sha256": "5e5e8da68bb9aac74051e003c0821b510761fb4c31dea5024f5851a09a73c8bc"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-pair-runtime-driver.log",
+        "member": "view-saved-glb-1246-pair-runtime-driver.log",
+        "bytes": 305,
+        "sha256": "ec545befe91cf9d9e06caaa0e204e2cd64bfdb2c11226a628c5b985146fb3f47"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-pair-runtime-proof.json",
+        "member": "view-saved-glb-1246-pair-runtime-proof.json",
+        "bytes": 3275,
+        "sha256": "273706c4c44797bfe58cf7de29c4cd999f2f5c5b70991650005e4b1c72f871f2"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-raw4-driver.log",
+        "member": "view-saved-glb-1246-raw4-driver.log",
+        "bytes": 50,
+        "sha256": "f0b238afdc977a0dc3c6c2367f5c892eda42be855e8631cb0468d3e3ccada4ef"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-raw4-passive-remaining.log",
+        "member": "view-saved-glb-1246-raw4-passive-remaining.log",
+        "bytes": 50,
+        "sha256": "f0b238afdc977a0dc3c6c2367f5c892eda42be855e8631cb0468d3e3ccada4ef"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-raw4-remaining.log",
+        "member": "view-saved-glb-1246-raw4-remaining.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-repin-source/RUN-RAW4-PASSIVE-REMAINING.sh",
+        "member": "view-saved-glb-1246-repin-source/RUN-RAW4-PASSIVE-REMAINING.sh",
+        "bytes": 1677,
+        "sha256": "d03749ce17e783d5b1f5fad5b74eef280eb077af46efa3cc87baaf442cc16383"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-repin-source/RUN-RAW4-REMAINING.sh",
+        "member": "view-saved-glb-1246-repin-source/RUN-RAW4-REMAINING.sh",
+        "bytes": 2040,
+        "sha256": "9487cdd13427d61e5dec5d3637049c68641e00e52fc7b854f40be869c1e70914"
+      },
+      {
+        "original": "/tmp/view-saved-glb-1246-repin-transition.json",
+        "member": "view-saved-glb-1246-repin-transition.json",
+        "bytes": 11356,
+        "sha256": "ca673dcd6fc5540fa89a1de3e70ee6aace35da7c1b460fcfc2d4700ad17b7e81"
+      }
+    ],
+    "git": "f971d54d09f512dccc3937fd526b01757ade3a30",
+    "path": "evidence/view-saved-glb-group-sar-ui-1246/offline-actual/small-records.tar.gz"
+  },
+  "preliminaryProof": "2ab80b3653c09201da19db863c2ca88145bfb5dc",
+  "targetProof": "2b2bd5719cae4b462c387e3bd197a46073acd053",
+  "browserAdmission": false,
+  "productionAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false
+}
