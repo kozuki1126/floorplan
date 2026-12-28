@@ -108,6 +108,7 @@ import {
   type InteractionModeTransitionTiming,
   type QualityTransitionMilestone,
 } from '../lib/qualityTransitionTiming';
+import {deriveTenantAuthoredGeometryReferenceV1,assertTenantAuthoredEvidenceV1,type TenantAuthoredGeometryReferenceV1,type TenantAuthoredGeometryEvidenceV1} from '../lib/tenantAuthoredGeometryReferenceV1';
 import type { AssetModel, Ceiling, CgGlbExportOptions, EntitySelection, Fixture, FixtureTypeDefinition, FootprintRingV4, FootprintSetV4, GestureFinalUpdate, Level, MaterialDefinition, Obstacle, Opening, Point, SceneExportHandle, Selection, StoreProject, ValidationFocus, VerticalConnection, ViewSettings, Wall, Zone } from '../types';
 import {
   deriveVerticalConnectionDesign,
@@ -7484,7 +7485,9 @@ export function buildStackedStoreModel(
   renderingPolicy?: RenderingPolicy,
   verticalConnections: VerticalConnection[] = [],
   viewportTexturePool?: ArchitecturalViewportTexturePool,
+  tenantAuthoredReference?: TenantAuthoredGeometryEvidenceV1,
 ): void {
+  if(tenantAuthoredReference)assertTenantAuthoredEvidenceV1(tenantAuthoredReference);
   const input: StackedStoreModelBuildInput = {
     modelRoot,
     helperRoot,
@@ -7505,6 +7508,7 @@ export function buildStackedStoreModel(
     renderingPolicy,
     verticalConnections,
     viewportTexturePool,
+    tenantAuthoredReference,
   };
   const session = createArchitecturalSceneBuildSession(
     renderLod,
@@ -7541,6 +7545,7 @@ type StackedStoreModelBuildInput = Readonly<{
   renderingPolicy?: RenderingPolicy;
   verticalConnections: VerticalConnection[];
   viewportTexturePool?: ArchitecturalViewportTexturePool;
+  tenantAuthoredReference?: TenantAuthoredGeometryEvidenceV1;
 }>;
 
 type StackedStoreModelBuildState = {
@@ -7676,6 +7681,7 @@ function* createStackedStoreModelBuildJobs(input: StackedStoreModelBuildInput): 
       renderingPolicy: input.renderingPolicy,
       floorPenetrations: buildState.floorPenetrations.filter((penetration) => penetration.levelId === level.id),
       facadeStoreyRole: facadeStoreyRoleForLevel(buildState.orderedLevels, level.id),
+      tenantAuthoredReference:input.tenantAuthoredReference?.levelId===level.id?input.tenantAuthoredReference:undefined,
     });
     if (index === 0) {
       yield {
@@ -10630,6 +10636,7 @@ type StoreModelBuildInput = Readonly<{
   renderingPolicy?: RenderingPolicy;
   floorPenetrations: readonly VerticalFloorPenetration3D[];
   facadeStoreyRole: FacadeStoreyRole;
+  tenantAuthoredReference?: TenantAuthoredGeometryEvidenceV1;
 }>;
 
 function deriveStoreModelBuildPlan(input: StoreModelBuildInput) {
@@ -10804,6 +10811,8 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     id: `level:${levelId}:exterior-shell`,
     run: () => {
       const current = plan!;
+      // Explicit source-only tenant artifact: do not construct automatic shell walls/cuts.
+      if(input.tenantAuthoredReference)return;
       const wallMaterialBase = new THREE.MeshPhysicalMaterial({
         color: THREE_VISUAL_PROFILE.shellWall,
         roughness: 0.62,
@@ -10878,6 +10887,7 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     id: `level:${levelId}:exterior-openings`,
     run: () => {
       const current = plan!;
+      if(input.tenantAuthoredReference)return;
       if (viewSettings.layers.openings && current.exteriorOpeningPlans3D.length > 0) {
         const renderableExteriorPlans = !current.hasLegacyPolygonShell && !current.hasComplexFootprint
           ? current.exteriorOpeningPlans3D.filter((openingPlan) => openingPlan.source === 'authored' || openingPlan.role === 'receiving')
@@ -10895,7 +10905,7 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
   };
   const facadeResult = plan!.facadeDesignResult;
   const plannedFacadeAssembly = plan!.facadeAssembly;
-  if (viewSettings.layers.walls && facadeResult.ok && plannedFacadeAssembly) {
+  if (!input.tenantAuthoredReference && viewSettings.layers.walls && facadeResult.ok && plannedFacadeAssembly) {
     const current = plan!;
     if (!renderingPolicy) {
       yield {
@@ -10977,10 +10987,10 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     id: `level:${levelId}:authored-walls`,
     run: () => {
       const current = plan!;
-      const interiorAuthoredWalls = current.exteriorAuthoredWallIds.size > 0
+      const interiorAuthoredWalls = !input.tenantAuthoredReference && current.exteriorAuthoredWallIds.size > 0
         ? walls.filter((wall) => !current.exteriorAuthoredWallIds.has(wall.id))
         : walls;
-      const interiorAuthoredOpenings = current.exteriorAuthoredWallIds.size > 0
+      const interiorAuthoredOpenings = !input.tenantAuthoredReference && current.exteriorAuthoredWallIds.size > 0
         ? openings.filter((opening) => !current.exteriorAuthoredWallIds.has(opening.hostWallId))
         : openings;
       if ((viewSettings.layers.walls && interiorAuthoredWalls.length > 0) || (viewSettings.layers.openings && interiorAuthoredOpenings.length > 0)) {
@@ -11080,6 +11090,8 @@ function* createStoreModelBuildJobs(input: StoreModelBuildInput): IterableIterat
     if (selected || !current.presentationView) helperRoot.add(outline);
     else disposeObject(outline);
 
+    // The explicitly authored-only artifact reports these omitted planning-generated walls.
+    if(input.tenantAuthoredReference)return;
     // Full-height legacy partitions belong to the wall layer, not the spaces layer.
     // Keep the zone floor/outline above, but do not fall through to a low boundary for an enclosed room.
     if (ZONE_KINDS[zone.kind]?.enclosed && !viewSettings.layers.walls) return;
@@ -11289,6 +11301,17 @@ function assertCgPhysicalScene(root:THREE.Group,levels:readonly Level[],ceilings
     node.geometry.computeBoundingBox();const size=node.geometry.boundingBox?.getSize(new THREE.Vector3());
     if(!size||Math.abs(size.y-ceiling.thickness)>1e-5)throw new Error('CG用GLBの登録天井厚が一致しません');
   }
+}
+
+function assertTenantAuthoredSceneReference(root:THREE.Group,evidence:TenantAuthoredGeometryEvidenceV1):void{
+  const walls=new Set<string>(),openings=new Set<string>();
+  root.traverse(node=>{
+    const u=node.userData;
+    if(u.facadeDesign||u.facadeAssemblyId||u.exteriorShellSolid!==undefined||u.exteriorShellBaseboard!==undefined||u.facadeShellCell!==undefined||u.facadeShellCutIds!==undefined||node.name.startsWith('Facade_')||node.name.startsWith('Shell_Wall_'))throw Error('商業テナントCG参照に自動外壁が混在しています');
+    if(u.selectableType==='wall'&&node instanceof THREE.Mesh&&!u.exportExcluded&&node.geometry.attributes.position?.count)walls.add(u.selectableId);
+    if(u.selectableType==='opening'&&node instanceof THREE.Group){if(openings.has(u.selectableId))throw Error('商業テナントCG参照の開口重複');openings.add(u.selectableId);}
+  });
+  if(JSON.stringify([...walls].sort())!==JSON.stringify(evidence.authoredWallIds)||JSON.stringify([...openings].sort())!==JSON.stringify(evidence.authoredOpeningIds))throw Error('商業テナントCG参照の登録壁・開口識別不一致');
 }
 
 function assertCgFixtureRoster(root:THREE.Group,fixtures:readonly Fixture[]):void{
@@ -22020,6 +22043,8 @@ export interface DetailedExportSceneOptions {
   assets: AssetModel[];
   viewSettings: ViewSettings;
   cgOptions?: CgGlbExportOptions;
+  /** Private diagnostic-only option, intentionally not wired to public download/UI. */
+  tenantAuthoredGeometryReference?: TenantAuthoredGeometryReferenceV1;
   maxAnisotropy?: number;
   sourceRoot?: THREE.Object3D;
   sourcePresentationState?: LevelPresentationState;
@@ -22033,7 +22058,7 @@ export interface DetailedExportScene {
   importedCount: number;
   failedImports: number;
   cancelled: boolean;
-  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>;passiveCeiling?:PassiveCeilingEvidence};
+  cgEvidence?: {version:1;ceilingPolicy:CgGlbExportOptions['ceilingPolicy'];registeredCeilingIds:string[];includedCeilingIds:string[];removedPlanningRows:Array<{zoneId:string;role:CgPlanningZoneProof['role']}>;passiveCeiling?:PassiveCeilingEvidence;tenantAuthoredReference?:TenantAuthoredGeometryEvidenceV1};
   dispose: () => void;
 }
 
@@ -22042,6 +22067,8 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
   const cgOptions=options.cgOptions;
   const artifactSettings=cgOptions?cgGlbArtifactSettings(options.viewSettings,cgOptions):options.viewSettings;
   if(cgOptions)assertCgGlbSource(options.levels,options.zones,options.ceilings,options.materials);
+  if(options.tenantAuthoredGeometryReference!==undefined&&!cgOptions)throw Error('商業テナントCG参照は明示CG専用です');
+  const tenantAuthoredReference=options.tenantAuthoredGeometryReference!==undefined?deriveTenantAuthoredGeometryReferenceV1(options,options.tenantAuthoredGeometryReference):undefined;
   const root = new THREE.Group();
   root.name = 'Floorplan_DetailedExportModel';
   root.userData = { exportQuality: 'detailed', viewportIndependent: true };
@@ -22065,19 +22092,22 @@ export async function createDetailedExportScene(options: DetailedExportSceneOpti
     options.floorMaterialFactory,
     undefined,
     options.verticalConnections ?? [],
+    undefined,
+    tenantAuthoredReference,
   );
   disposeObject(helpers);
   let cgEvidence: DetailedExportScene['cgEvidence'];
   if(cgOptions){
     try{
       assertCgPhysicalScene(root,options.levels,options.ceilings,cgOptions.ceilingPolicy==='include-registered');
+      if(tenantAuthoredReference)assertTenantAuthoredSceneReference(root,tenantAuthoredReference);
       const removedPlanningRows=filterCgPlanningZoneMeshes(root,options.zones);
       // The legacy texture copier depends on viewport availability. Until this opt-in
       // owns independent decoding, do not publish a false authored image material.
       if(collectAuthoredMaterialTargets(root,options.materials).length)throw new Error('CG用GLBは画像指定の建材に未対応です。通常GLBを使用してください');
       const registeredCeilingIds=options.ceilings.map(c=>c.id);
       const passiveCeiling=cgOptions.ceilingSurfacePolicy==='passive-registered-white'?suppressRegisteredWhiteCeilingFill(root,options.ceilings,options.materials):undefined;
-      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows,...(passiveCeiling?{passiveCeiling}:{})};
+      cgEvidence={version:1,ceilingPolicy:cgOptions.ceilingPolicy,registeredCeilingIds,includedCeilingIds:cgOptions.ceilingPolicy==='include-registered'?[...registeredCeilingIds]:[],removedPlanningRows,...(passiveCeiling?{passiveCeiling}:{}),...(tenantAuthoredReference?{tenantAuthoredReference}:{})};
     }catch(error){disposeObject(root);root.clear();throw error;}
   }
   if (options.sourceRoot) {
