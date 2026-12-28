@@ -1,0 +1,74 @@
+{
+  "rawSha": "af5654eaacb49684fa5d69b236896308ab7c0b28e6a87d8d6d23a7fc25f8893a",
+  "gzipSha": "92bb561ae05ecff62b47494f9039128bc16fba2ff73de47916bcd55db28f6fcd",
+  "rawBytes": 648118,
+  "gzipBytes": 53271,
+  "gitSha": "fcb4aaa978c44e4adaabe6679ef2e2d96a523e09",
+  "coverage": {
+    "table1": 6,
+    "table3": 7,
+    "wall": 10,
+    "ceiling": 10,
+    "floor": 13,
+    "kitchen-control": 8,
+    "window-control": 12
+  },
+  "baseline": {
+    "table1": {
+      "medianOfPatchMedianY": 28.3576,
+      "p5P95PatchMedians": [
+        10.5636,
+        34.21744999999999
+      ]
+    },
+    "table3": {
+      "medianOfPatchMedianY": 31.2636,
+      "p5P95PatchMedians": [
+        24.92498,
+        48.83557999999998
+      ]
+    },
+    "wall": {
+      "medianOfPatchMedianY": 43.718900000000005,
+      "p5P95PatchMedians": [
+        25.51504,
+        69.98213
+      ]
+    },
+    "ceiling": {
+      "medianOfPatchMedianY": 56.11659999999999,
+      "p5P95PatchMedians": [
+        42.7893,
+        71.74118999999999
+      ]
+    },
+    "floor": {
+      "medianOfPatchMedianY": 44.9484,
+      "p5P95PatchMedians": [
+        28.953,
+        117.44443999999999
+      ]
+    },
+    "kitchen-control": {
+      "medianOfPatchMedianY": 142.77189999999996,
+      "p5P95PatchMedians": [
+        121.64322999999999,
+        158.33932
+      ]
+    },
+    "window-control": {
+      "medianOfPatchMedianY": 135.4685,
+      "p5P95PatchMedians": [
+        128.14542,
+        137.10988999999998
+      ]
+    }
+  },
+  "intended": {
+    "table1": 6,
+    "table3": 7,
+    "wall": 10,
+    "ceiling": 10,
+    "floor": 13
+  }
+}
