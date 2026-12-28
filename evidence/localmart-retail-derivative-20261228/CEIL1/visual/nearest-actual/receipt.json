@@ -1,0 +1,584 @@
+{
+  "terminal": "LOCALMART_CEIL1_CENTRAL_ONLY_NEAREST_CEILING_REFERENCE_PASS",
+  "scope": "central camera BVH differential reference only; no rendering or physical access certification",
+  "A": {
+    "id": "I-central",
+    "eyeBlenderM": [
+      -0.18700000643730164,
+      -2.799999952316284,
+      1.6200000047683716
+    ],
+    "targetBlenderM": [
+      0.36500000953674316,
+      4.25,
+      1.1299999952316284
+    ],
+    "forward": [
+      0.07787224650382996,
+      0.9945639371871948,
+      -0.0691257193684578
+    ],
+    "up": [
+      0.0053958832286298275,
+      0.06891480833292007,
+      0.9976080060005188
+    ],
+    "right": [
+      0.996948778629303,
+      -0.07805897295475006,
+      0.0
+    ],
+    "lensMm": 28,
+    "hFovDegrees": 65.4704525442152,
+    "vFovDegrees": 39.760704729285294,
+    "nearest": {
+      "pointM": [
+        -0.18700003623962402,
+        -2.8000001907348633,
+        0.0
+      ],
+      "distanceM": 1.6200000047683716,
+      "role": {
+        "object": "Shell_Floor",
+        "ancestorNames": [
+          "Shell_Floor",
+          "Level_Model_1F_level_ground",
+          "Floorplan_DetailedExportModel"
+        ],
+        "sourceProps": {},
+        "role": "unclassified",
+        "sourceId": null
+      }
+    },
+    "nearFrustum": [
+      {
+        "direction": [
+          0,
+          0
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          -1,
+          -1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          -1,
+          1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "hit": null
+      }
+    ],
+    "targetRays": [
+      {
+        "offsetMm": [
+          0,
+          0
+        ],
+        "aimM": [
+          0.36500000953674316,
+          4.25,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.36500003933906555,
+            4.25,
+            1.1299999952316284
+          ],
+          "distanceM": 7.0885329246521,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          -60,
+          0
+        ],
+        "aimM": [
+          0.305183082818985,
+          4.254683494567871,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.3051831126213074,
+            4.2546844482421875,
+            1.1299999952316284
+          ],
+          "distanceM": 7.088788032531738,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          60,
+          0
+        ],
+        "aimM": [
+          0.42481693625450134,
+          4.245316505432129,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.42481687664985657,
+            4.2453155517578125,
+            1.130000114440918
+          ],
+          "distanceM": 7.0887861251831055,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          0,
+          -60
+        ],
+        "aimM": [
+          0.36467626690864563,
+          4.245865345001221,
+          1.070143461227417
+        ],
+        "firstHit": {
+          "pointM": [
+            0.3772145211696625,
+            4.406000137329102,
+            1.0576465129852295
+          ],
+          "distanceM": 7.249897480010986,
+          "role": {
+            "object": "Batch_body.002",
+            "ancestorNames": [
+              "Batch_body.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          0,
+          60
+        ],
+        "aimM": [
+          0.3653237521648407,
+          4.254134654998779,
+          1.1898565292358398
+        ],
+        "firstHit": {
+          "pointM": [
+            0.37721458077430725,
+            4.406001091003418,
+            1.180596113204956
+          ],
+          "distanceM": 7.24139928817749,
+          "role": {
+            "object": "Batch_body.002",
+            "ancestorNames": [
+              "Batch_body.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      }
+    ],
+    "targetHitCount": 5,
+    "gates": {
+      "eyeMargin": true,
+      "nearFrustumClear": true,
+      "centerTarget": true,
+      "targetHits": true
+    },
+    "pass": true
+  },
+  "B": {
+    "id": "I-central",
+    "eyeBlenderM": [
+      -0.18700000643730164,
+      -2.799999952316284,
+      1.6200000047683716
+    ],
+    "targetBlenderM": [
+      0.36500000953674316,
+      4.25,
+      1.1299999952316284
+    ],
+    "forward": [
+      0.07787224650382996,
+      0.9945639371871948,
+      -0.0691257193684578
+    ],
+    "up": [
+      0.0053958832286298275,
+      0.06891480833292007,
+      0.9976080060005188
+    ],
+    "right": [
+      0.996948778629303,
+      -0.07805897295475006,
+      0.0
+    ],
+    "lensMm": 28,
+    "hFovDegrees": 65.4704525442152,
+    "vFovDegrees": 39.760704729285294,
+    "nearest": {
+      "pointM": [
+        -0.18699979782104492,
+        -2.799999952316284,
+        2.640000104904175
+      ],
+      "distanceM": 1.0200001001358032,
+      "role": {
+        "object": "Ceiling_架空店舗内装天井_FL2640_設計仮定_",
+        "ancestorNames": [
+          "Ceiling_架空店舗内装天井_FL2640_設計仮定_",
+          "Level_Model_1F_level_ground",
+          "Floorplan_DetailedExportModel"
+        ],
+        "sourceProps": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-mart-fitout-reference-ceil1"
+        },
+        "role": "ceiling",
+        "sourceId": "ceiling-mart-fitout-reference-ceil1"
+      }
+    },
+    "nearFrustum": [
+      {
+        "direction": [
+          0,
+          0
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          -1,
+          -1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          -1,
+          1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "hit": null
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "hit": null
+      }
+    ],
+    "targetRays": [
+      {
+        "offsetMm": [
+          0,
+          0
+        ],
+        "aimM": [
+          0.36500000953674316,
+          4.25,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.36500003933906555,
+            4.25,
+            1.1299999952316284
+          ],
+          "distanceM": 7.0885329246521,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          -60,
+          0
+        ],
+        "aimM": [
+          0.305183082818985,
+          4.254683494567871,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.3051831126213074,
+            4.2546844482421875,
+            1.1299999952316284
+          ],
+          "distanceM": 7.088788032531738,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          60,
+          0
+        ],
+        "aimM": [
+          0.42481693625450134,
+          4.245316505432129,
+          1.1299999952316284
+        ],
+        "firstHit": {
+          "pointM": [
+            0.42481687664985657,
+            4.2453155517578125,
+            1.130000114440918
+          ],
+          "distanceM": 7.0887861251831055,
+          "role": {
+            "object": "Batch_trim.002",
+            "ancestorNames": [
+              "Batch_trim.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          0,
+          -60
+        ],
+        "aimM": [
+          0.36467626690864563,
+          4.245865345001221,
+          1.070143461227417
+        ],
+        "firstHit": {
+          "pointM": [
+            0.3772145211696625,
+            4.406000137329102,
+            1.0576465129852295
+          ],
+          "distanceM": 7.249897480010986,
+          "role": {
+            "object": "Batch_body.002",
+            "ancestorNames": [
+              "Batch_body.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      },
+      {
+        "offsetMm": [
+          0,
+          60
+        ],
+        "aimM": [
+          0.3653237521648407,
+          4.254134654998779,
+          1.1898565292358398
+        ],
+        "firstHit": {
+          "pointM": [
+            0.37721458077430725,
+            4.406001091003418,
+            1.180596113204956
+          ],
+          "distanceM": 7.24139928817749,
+          "role": {
+            "object": "Batch_body.002",
+            "ancestorNames": [
+              "Batch_body.002",
+              "panasonic-sar350tvc-open-three-shelf-glass-sides.002",
+              "Scene.004",
+              "VerifiedNativeFrontAlignment.004",
+              "Imported_SAR-350TVC_組込_前面開放3棚_側面透過参.001",
+              "Floorplan_DetailedExportModel"
+            ],
+            "sourceProps": {
+              "selectableType": "fixture",
+              "selectableId": "fx-mart-chilled3",
+              "importedAssetVerifiedSha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+            },
+            "role": "fixture",
+            "sourceId": "fx-mart-chilled3"
+          }
+        },
+        "targetMatch": true
+      }
+    ],
+    "targetHitCount": 5,
+    "gates": {
+      "eyeMargin": true,
+      "nearFrustumClear": true,
+      "centerTarget": true,
+      "targetHits": true
+    },
+    "pass": true
+  },
+  "differingFields": [
+    "nearest"
+  ]
+}
