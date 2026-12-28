@@ -1,0 +1,4 @@
+# W5 slot48 720p96spp 実描画レビュー（whole HOLD）
+actual PNG e0c52265c04f6e263d6e890ec9ca62f83bcfd17c29ac67076f73a1ab0c29d6f7（1280×720/96spp CPU1 seed17）。原寸実画像をroot及び独立担当が確認。形状・カメラ・raw/PNG・source probe独立technical PASSのみ。レジ/木棚2台、製造窓の存在は読め、床接地と木棚の枠/支持・白レジの開口は旧低解像度より実画像上明瞭に見えるが、解像度とsample数が異なるためノイズ収束・性能の同条件比較は不可。天井、壁、床、木材すべてに著しい粒状が残り、木目・素材の物性と照明の自然性が乏しい。棚は空、会計は白い無特徴の箱、広い空床、見学窓は左端が切れ、パン店としての実用/ブランド文脈が弱く、単に高解像度化してもAAAではない。whole visual HOLD。既存CG-onlyパン32未接続を別source候補として照合PASSしたが実描画利用は未実施。旧48別sourceは自動接続不可。内壁サイン案も未生成。
+
+actual guardの同時group RSS max778936KiB、individual observed VmHWM777020、ru_maxrss children776348（個別定義差で値の大小関係を認定しない）、3940 samples/0.25s、991.1987s（約16分31秒）、stop none、min available3458484KiB、survivors無し。OSのhard limit/OOM完全保証ではない。720p1stillの実測から単純144draw/24fps全再描画の計算目安は約39.65時間（単純掛算、処理速度保証ではない）。元planは3静止編集holdのみ、動きのない画像を144実フレームと数えない、動画未生成。実映像の出力効率はGPU/静止holdの正直な編集/優先shot/別品質profileの検証が別課題。元source/通常出力/設計/原本維持。

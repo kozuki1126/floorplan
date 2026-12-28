@@ -1,0 +1,28 @@
+{
+  "environment": {
+    "cgroup": {
+      "observable": false,
+      "scope": "cgroup v2 memory files not exposed; no hard-limit guarantee"
+    },
+    "memKiB": {
+      "MemAvailable": 4267960,
+      "MemTotal": 10206448,
+      "SwapFree": 0,
+      "SwapTotal": 0
+    },
+    "tmpFreeKiB": 679780
+  },
+  "frameCompletion": null,
+  "limits": "sampled soft stop only; not a kernel hard cap/OOM guarantee; no renderer execution",
+  "qualityAdmission": false,
+  "reason": null,
+  "rendererAdmission": false,
+  "terminal": "PASS_RESOURCE_PREFLIGHT_ONLY",
+  "thresholdKiB": {
+    "ownConcurrentRSSSoft": 2097152,
+    "reserve": 2097152,
+    "start": 4194304,
+    "tmpReserve": 262144
+  },
+  "videoAdmission": false
+}
