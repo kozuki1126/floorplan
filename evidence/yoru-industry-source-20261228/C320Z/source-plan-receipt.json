@@ -1,0 +1,33 @@
+{
+  "terminal": "PASS_STATIC_C320Z_ONE_ZONE_DEPTH_ONLY",
+  "baseSHA256": "6513c22bd4ff3eac6bb87d93bc5a3c7fd03a77245c00ee6f857d2e8bd21c5cdb",
+  "candidateSHA256": "5c2c65b3460bf744fcb75ca1079c71e564c68bc832960e2148cadee1feffb53c",
+  "candidateBytes": 38955,
+  "zoneId": "zone-fictional-ramen-yoru-service",
+  "zoneOriginalDepthMm": 2100,
+  "zoneNewDepthMm": 2440,
+  "zoneOriginalAreaM2": 7.77,
+  "zoneNewAreaM2": 9.028,
+  "areaDeltaM2": 1.258,
+  "zoneNewPlanMm": [
+    0,
+    3800.0,
+    3700.0,
+    6240.0
+  ],
+  "stoolsAllContained": true,
+  "stoolZoneBackResidualMm": 0.0,
+  "externalCounterConceptContained": true,
+  "otherZonePositiveOverlapM2": {
+    "zone-fictional-ramen-yoru-kitchen": 0.0,
+    "zone-fictional-ramen-yoru-table-dining": 0.0,
+    "zone-fictional-ramen-yoru-queue": 0.0,
+    "zone-fictional-ramen-yoru-entrance": 0.0
+  },
+  "customerBranchSweepSouthEdgeToZoneGapMm": 30.0,
+  "all24FixturesAnd12AssetsExact": true,
+  "allFivePlanningGapsExact": true,
+  "nativeCounterPlaced": false,
+  "sourcePlanningBaselineKeyPreserved": true,
+  "scope": "Only semantic zone coverage. Zero containment reserve is not actual ergonomic/operation/access proof. Label remains service, not an assertion of staff/customer exclusive zoning. No source geometry/CSV or generated presentation effect claim until independent actual; source UI may generate zone tint/low boundary/decor by zone dimensions in other modes. Neither native placement nor requirement fulfillment."
+}
