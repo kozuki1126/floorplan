@@ -1,0 +1,170 @@
+{
+  "terminal": "HIBIKI_PRODUCE_SOURCE_SCREEN_ENVELOPE_REFERENCE_GO_DETAILED_MODEL_HOLD",
+  "scope": "Read-only manufacturer/ledger research; no model generation, placement, requirement quantity, price or registry change. No physical fit, operation, load, use or construction claim.",
+  "audit": {
+    "assetLedger": {
+      "rows": 157,
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369"
+    },
+    "backlog": {
+      "rows": 64,
+      "sha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0"
+    },
+    "gapMatrix": {
+      "rows": 37,
+      "sha256": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf"
+    },
+    "checkedPaths": "read-only exact case-insensitive SKU token search src/assets/evidence (excluding GLB/ZIP binary contents) and filename search assets/public/evidence, exact active ledger row and source paths; WTB-1232/1532 and 4015-3Y no match; 1W266P has old source-only comparison only. Within searchable repository no evidence of WTB exact generation or registry; cannot prove undisclosed archives outside repository."
+  },
+  "native": {
+    "file": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+    "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "plans": "evidence/fictional-bakery-foodretail-20261227/plans.json",
+    "plansSha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "currentFixtures": 28,
+    "sourceGap": [
+      "produce",
+      "青果什器・容量",
+      "P1",
+      [],
+      null,
+      "木製NKBは別商品資料参考、青果専用・陳列量未確定"
+    ],
+    "currentWood": "3 native NKB120 exact registered references, source W1200 D600 H1500, x1.15 y6.6/8.4/10.2 rotation270; rotated rectangles x1450..2050, y6300..7500/8100..9300/9900..11100mm. No source missing link. Separate existing 8 gondola bodies and 2 chilled wall cases+2 island cases+freezer not a produce requirement.",
+    "band": {
+      "rearRoute": [
+        250,
+        6100,
+        1100,
+        5100
+      ],
+      "customerRoute": [
+        2050,
+        6100,
+        1200,
+        5100
+      ],
+      "hypotheticalBetween": {
+        "x": [
+          1350,
+          2050
+        ],
+        "y": [
+          6100,
+          11200
+        ],
+        "depth": 700,
+        "length": 5100
+      },
+      "scope": "inferred comparison band between authored route rectangles, not native requirement/reservation and not free; three NKB occupy it today. Comparison assumes separate future design alternative, no changes made."
+    }
+  },
+  "selected": {
+    "manufacturer": "有限会社 愛知ディスプレイ製作所",
+    "sku": "WTB-1232",
+    "status": "exact source dimensions and two closed doors confirmed; no registry/model found; source reference only, detailed generation held",
+    "W": 1200,
+    "D": 600,
+    "H": 650,
+    "frontDoors": 2,
+    "source": "https://www.aichi-display.co.jp/item/wtb-nacyuraruyasaihanbaidai",
+    "photo": "https://www.aichi-display.co.jp/wp-content/uploads/2020/05/WTB-0.jpg",
+    "installationExample": "https://www.aichi-display.co.jp/tomesibussancyokubaizyo",
+    "sourceVisual": "manufacturer product family photo actual viewed: four-sided rim, horizontal plank display floor, closed lower two-door wood cabinet and shown casters; no exact variant photographic label, no exact dated orthographic or assembly drawing found; example linked WTB series only. No pixel transfer.",
+    "finish": "uncoated wood; wood species, grain, precise colors unknown. Artificial grass and price card holder separate optional items omitted.",
+    "comparison": {
+      "fourUnits": {
+        "count": 4,
+        "spacerHypothesis": 20,
+        "occupiedWidth": 4860,
+        "widthResidual": 240,
+        "depthResidual": 100,
+        "orientation": "nominal W along plan Y"
+      },
+      "threeUnitsSameExistingCount": {
+        "count": 3,
+        "spacerHypothesis": 20,
+        "occupiedWidth": 3640,
+        "widthResidual": 1460,
+        "depthResidual": 100
+      },
+      "noRequirementCount": true,
+      "doorSwingAndAccess": "unknown; storage door operation may conflict with customer/replenishment routes; exact caster swivel extent, handles, rear protrusions, rim/slat/or cabinet internal dimensions not documented; do not infer load/food hygiene/installation/locking."
+    },
+    "nextStep": "Source-only nominal envelope reference if useful; preserve exact old native A. Need manufacturer exact WTB-1232 individual dimension drawing, caster outer/swivel, handle and rear geometry, confirmed four support locations, panel/rim/door dimensions and full closed occupied envelope before detailed 3LOD. No external contact performed. If source provided, independent raw dimensions, ray checks for 2 closed doors/true rim/casters, no copied textures, near separate parts, mid simplified, far same external envelope, source roles, no detached/unclaimed supports, actual front/rear top comparison and controls. Do not claim actual product likeness from family photograph alone."
+  },
+  "alternatives": [
+    {
+      "sku": "WTB-932",
+      "W": 900,
+      "D": 600,
+      "H": 650,
+      "doors": 2,
+      "comparison": "5×900 +4×20=4580, residual520; D+100"
+    },
+    {
+      "sku": "WTB-1532",
+      "W": 1500,
+      "D": 600,
+      "H": 650,
+      "doors": 4,
+      "comparison": "3×1500+2×20=4540, residual560; D+100; family photo two doors, cannot infer four leaf shape"
+    },
+    {
+      "sku": "WTB-1200",
+      "W": 1200,
+      "D": 750,
+      "H": 650,
+      "doors": 2,
+      "comparison": "D−50 no-go; distinct SKU"
+    },
+    {
+      "sku": "4015-3Y",
+      "W": 1300,
+      "D": 570,
+      "H": 750,
+      "source": "https://www.aichi-display.co.jp/item/4015-3ynacyuraruyasaihanbaidai",
+      "photo": "https://www.aichi-display.co.jp/wp-content/uploads/2020/04/4015-3Y-0.jpg",
+      "catalog": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=46 (printed43; screenshot actual viewed)",
+      "comparison": "3×1300+2×20=3940 residual1160; D+130; 4×1300=5200>5100 even no gap",
+      "hold": "the website states four BOX 530×300×160 but 2024 printed actual catalog says H600; photo has four across, 4×530>1300 if W literal. No axis swap or H correction silently; detailed source HOLD. Separate from generated 4015 double version."
+    },
+    {
+      "sku": "4015-1Y",
+      "W": 1810,
+      "D": 700,
+      "H": 1200,
+      "catalog": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=48 (printed45)",
+      "comparison": "2×1810+20=3640 residual1460; D0 no margin; 3 units impossible; box axis inconsistency in printed catalog, no generation from double mesh"
+    },
+    {
+      "sku": "SEED-180S",
+      "W": 1800,
+      "D": 780,
+      "H": "700/900",
+      "catalog": "https://www.aichi-display.co.jp/digital_book/2024/catalog.pdf#page=48",
+      "comparison": "D−80 no-go, source-only previous research; separate model, no height axis claim; 14 boxes source nominal"
+    },
+    {
+      "sku": "TST-120K-1",
+      "W": 1200,
+      "D": 1008,
+      "H": 1108,
+      "comparison": "D−308; existing BL045 generated visual HOLD; no recreate"
+    },
+    {
+      "sku": "4015-double",
+      "W": 1810,
+      "D": 1200,
+      "H": 1200,
+      "comparison": "D−500; generated BL045 raw candidate visual HOLD, no duplicate"
+    },
+    {
+      "sku": "Okamura 1W266P-ZD72",
+      "source": "https://gmd.okamura.jp/iportal/CatalogPageGroupDetail.do?catalogID=28429620000&method=initial_screen&pageGroupID=28&volumeID=OKM05 (2024-12 p52)",
+      "prior": "evidence/aaa-20261225-1819/srl-4065uv-source-modeling-requirements.json has explicit prior W670 D800 H1080, thumbnail-only, successor flag, not fresh candidate.",
+      "comparison": "D−100 per earlier source orientation, no axis swap to claim fit; reseller successor note, current availability uncertain"
+    }
+  ],
+  "decision": "Do not add to active ledger or generate exact-looking model based on nominal fit alone. Source-backed reference WTB-1232 is genuine separate uncovered SKU in examined inventory, pending drawing; HIBIKI design need remains unresolved/nonzero unknown. More valuable than reusing prior 4015 scaled mesh. No quote or quantity."
+}

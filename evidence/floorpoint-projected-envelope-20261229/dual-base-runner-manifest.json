@@ -1,0 +1,170 @@
+{
+  "terminal": "SOURCE_ONLY_FLOORPOINT_PROJECTED_AXIS_DUAL_BASE_RUNNERS_PREPARED_NOT_EXECUTED",
+  "base": {
+    "adopted1309": {
+      "commit": "f09af787e580883ed0a3805552b20eaba297c405",
+      "before": [
+        1309,
+        "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+      ],
+      "after": [
+        1310,
+        "c01a823dd2ce919b4d9952d873a33317d2dc8468f0d672698ce79c2801d83e84"
+      ],
+      "baseFull": [
+        497,
+        5021
+      ],
+      "expectedFull": [
+        498,
+        5024
+      ],
+      "vite": "0b8fc4ca9b052d16e043e15c717bfd8df955b142a812923ab1ffb59ad897d880"
+    },
+    "conditional1314": {
+      "before": [
+        1314,
+        "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+      ],
+      "after": [
+        1315,
+        "8191ee5c3dbd2f05846cbd9a9e0af42874b2af98838a1435cf01f6ffbe35cd74"
+      ],
+      "baseFullExpected": [
+        499,
+        5027
+      ],
+      "expectedFull": [
+        500,
+        5030
+      ],
+      "vite": "31d7906a13c69e2d25786fd27664b3b2bd9b7e16a1c0d8aca8e76795d87331f8",
+      "runtimeAllowedOnlyAfterRootAdoption": true
+    }
+  },
+  "paths": {
+    "controls": {
+      "relative": "src/components/FloorPointPlacementPilotControls.tsx",
+      "pre": [
+        6138,
+        "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+        "561fa722cbc917b1b78a3c482047b12865b9a8b1"
+      ],
+      "post": [
+        8132,
+        "be2f968b984201f915883e56a3036206214351ddb2b5c1ec2c381361af3333e9",
+        "3b9b90893ae7bf4e88ae6297426182dc1a58afd0"
+      ]
+    },
+    "test": {
+      "relative": "src/components/FloorPointProjectedEnvelope.test.tsx",
+      "pre": null,
+      "post": [
+        9126,
+        "15af46e139e7309a325487b0c3cbe04c2eb697de97f5323f8cfd01c369a9eab8",
+        "e154ef647cf3d3d6b76c7c903ba442f301515619"
+      ]
+    }
+  },
+  "rootRunner": {
+    "path": "/tmp/floorpoint-projected-candidate-driver.py",
+    "git": "78c58cc16710a39d93b6929b2c103a49bd96b84e",
+    "sha": "513c816f740de08cbfa4464fdbfff129ae7319bc401e1b5f43ba776effb3de24",
+    "steps": [
+      "verify",
+      "stage",
+      "target",
+      "app-tsc",
+      "node-tsc",
+      "docs",
+      "full",
+      "off",
+      "floor-on",
+      "native"
+    ],
+    "expectedTarget": [
+      3,
+      19
+    ],
+    "normalStage": "/tmp/floorpoint-projected-1310|1315-normal",
+    "actualStageSeparate": "/tmp/floorpoint-projected-1310|1315-native-private",
+    "normalScripts": [
+      57,
+      "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+    ],
+    "assetInventory": [
+      301,
+      "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+    ],
+    "payload": "/tmp/floorpoint-projected-candidate-payload",
+    "actualWorker": {
+      "file": "floorPointProjectedActual.worker.ts",
+      "git": "e5b0ba0efa503e54e785f12252cfed84e4631037",
+      "sha": "45e5f67141ac4f7ddf415fe2ab9b44ffefe6a39d9f58d635ae5a430fa93e99a0",
+      "config": "vitest.floorpoint-projected-actual.config.ts",
+      "configGit": "1a312abe1371899879df3c1dc8a3d0af877970a2",
+      "configSHA": "65e96c24315403e3d4d1f7d191e8c422a01de65682a0c2ff80a5ad3b4f70f30b",
+      "sourceOutputCount": 25,
+      "receiptAdditional": 1,
+      "actualBrowser": false,
+      "scope": "A0/B/A1/B1 six docs native actual, hypothetical existing registered SKU second fixture commit/undo/redo; no operation or deployment"
+    }
+  },
+  "raw4Runner": {
+    "path": "/tmp/floorpoint-projected-raw4.py",
+    "git": "4f1edaeb0cba63194747c109eb80a5d19724d896",
+    "sha": "ea4f35c003490c22280c53eb9aa5cfc2e6caae73c7d095e976780d50df35830b",
+    "steps": [
+      "verify",
+      "stage",
+      "historical",
+      "p0",
+      "active",
+      "passive"
+    ],
+    "sourcePrivateSeparate": true,
+    "contracts": {
+      "1310": [
+        "836d45a31e411805776480d39ab15fc2f8f00fd64ef10d9fff9e9828babf39b3",
+        "8ec117a38067099facded6778aeaf33e4b5e33c0"
+      ],
+      "1315": [
+        "4fade1d00a477d0c3c9725b6df9d02734fe3f2585a6fb6d47fc8c0b7bbec8de7",
+        "5b88af55a7f5f19e24c8dfd21dadb41a220c43bf"
+      ]
+    }
+  },
+  "conditionalAdoptionProofSchema": {
+    "terminal": "ROOT_VERIFIED_ADOPTED_BASE",
+    "branch": "work/aaa-foundation-20261223",
+    "source": [
+      1314,
+      "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+    ],
+    "commit": "actual root verified Git commit",
+    "fullProofPath": "actual full receipt file",
+    "fullProofSHA": "exact actual full receipt SHA",
+    "raw4Verified": true,
+    "defaultOff8Exact": true,
+    "raw4Paths": {
+      "historical": "actual adopted1314 raw output directory",
+      "p0": "same",
+      "active": "same",
+      "passive": "same"
+    }
+  },
+  "gates": {
+    "memoryKiB": 4194304,
+    "cpu": 1,
+    "ordinaryOff8Exact": "compare current accepted1309 original actual bytes",
+    "floorOn": "only floor-point flag1, opening/W5/catalog unset, other7 exact and expected index marker/new private index",
+    "actualBrowser": "supported actual private ON 1440/390/320 still independent HOLD until actual; no SSR substitute, actual native worker is not browser",
+    "normalRaw4": "fresh exact source-private default off, raw and receipt byte-exact against selected predecessor; no broadened provider/admissions"
+  },
+  "executed": false,
+  "sourceOnlyVirtualCompositionVerified": true,
+  "pythonASTOnly": true,
+  "codeChangesSinceCandidateV1": false,
+  "preregGit": "d87678cccf7825a17e113a4249fc23560dc94b01",
+  "priorManifest": "5066a354a64d2c431dad0a981b5d51bca396c72e"
+}
