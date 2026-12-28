@@ -1,0 +1,136 @@
+{
+  "terminal": "SOURCE_ONLY_SKY1_V2_LOWER_MIXED_SAMPLE_CAUSE_SUPPORTED",
+  "oldOpticalHoldSHA": "e434cb32a3a3af467f0892a4f156514388e0dbf4b63faf5f638b80b1ca6ec082",
+  "actualReceiptSHA": "b20c45cbb51031fbe4619bf1910fd70a928563ec35882b17b91559f3143951cd",
+  "actualRawSHA": {
+    "A0/Combined": "2eb95a154cba7a293a836ef501a75dff57cd61c53c37848233f1ef5e463377e5",
+    "A0/Env": "66725ea9cc6dba8d22e792f00ac3800b63c658addd1bec88a23126b25dc0f824",
+    "B/Combined": "545ab95bcf55b68d993ee45a6310c828e08ec1da995cce8cbc1fc1815c0f1359",
+    "B/Env": "138af4a765b1d2782059729285b079dc8b954a56ca860dc72e08bb449b9d1ae0"
+  },
+  "lowerMaskSHA": "d82271337c72e58cdb8f2111a05780653de37c091edc3391267c8bc7877f7df3",
+  "oldGateResults": {
+    "skyHighFinite": true,
+    "skyHighLuma": true,
+    "skyLowFinite": true,
+    "skyLowLuma": true,
+    "skyHighBlue": true,
+    "skyGradient": true,
+    "lowerNeutralExact": false,
+    "band": true,
+    "door": true,
+    "glazing": true,
+    "side": true,
+    "street": true,
+    "sidewalk": true,
+    "entrance-approach": true,
+    "signContrast": true,
+    "edge-sign": true,
+    "edge-door": true,
+    "edge-glass": true,
+    "edge-road": true,
+    "wholeClip": true
+  },
+  "lowerComparison": {
+    "PNG": {
+      "pixels": 568,
+      "changed": 0,
+      "maxAbs": 0.0,
+      "p95Abs": 0.0
+    },
+    "Combined": {
+      "pixels": 568,
+      "changed": 2,
+      "maxAbs": 0.0002887845039367676,
+      "p95Abs": 0.0
+    },
+    "Env": {
+      "pixels": 568,
+      "changed": 0,
+      "maxAbs": 0.0,
+      "p95Abs": 0.0
+    }
+  },
+  "mixedPixels": [
+    {
+      "pixelXY": [
+        561,
+        176
+      ],
+      "outwardCenterZ": -0.006974055897444487,
+      "nativeEnvRGB": [
+        0.2879294455051422,
+        0.2879294455051422,
+        0.2879294455051422
+      ],
+      "directEnvironmentFractionOfNeutral": [
+        0.984375,
+        0.984375,
+        0.984375
+      ],
+      "equivalentDirectEnvironmentSamplesOf64": 63,
+      "A0CombinedRGB": [
+        0.28830021619796753,
+        0.28836333751678467,
+        0.28839507699012756
+      ],
+      "BCombinedRGB": [
+        0.28806015849113464,
+        0.2881242334842682,
+        0.288239985704422
+      ],
+      "A0CombinedMinusEnvRGB": [
+        0.0003707706928253174,
+        0.00043389201164245605,
+        0.00046563148498535156
+      ],
+      "neighbors": {
+        "[561, 175]": 1.0,
+        "[561, 177]": 0.7187501788139343,
+        "[560, 176]": 1.0,
+        "[562, 176]": 1.0
+      }
+    },
+    {
+      "pixelXY": [
+        582,
+        176
+      ],
+      "outwardCenterZ": -0.006909526884555817,
+      "nativeEnvRGB": [
+        0.2879294455051422,
+        0.2879294455051422,
+        0.2879294455051422
+      ],
+      "directEnvironmentFractionOfNeutral": [
+        0.984375,
+        0.984375,
+        0.984375
+      ],
+      "equivalentDirectEnvironmentSamplesOf64": 63,
+      "A0CombinedRGB": [
+        0.288266122341156,
+        0.28831830620765686,
+        0.28834453225135803
+      ],
+      "BCombinedRGB": [
+        0.28798428177833557,
+        0.2880295217037201,
+        0.28810954093933105
+      ],
+      "A0CombinedMinusEnvRGB": [
+        0.00033667683601379395,
+        0.00038886070251464844,
+        0.0004150867462158203
+      ],
+      "neighbors": {
+        "[582, 175]": 1.0,
+        "[582, 177]": 0.7500001192092896,
+        "[581, 176]": 1.0,
+        "[583, 176]": 1.0
+      }
+    }
+  ],
+  "neutralLinearMeasured": 0.29249975085258484,
+  "interpretation": "same native Env pass exact on all 568 lower mask pixels, same RGB exact; two Combined cells have exactly 63/64 environment fraction in both arms, A0 Combined adds surface transport. This is evidence that source center/five-ray mask does not guarantee individual render sample purity near finite ground silhouette, not lower-world radiance leakage. Old strict Combined equality still HOLD. No new mask, renderer, threshold or adoption."
+}
