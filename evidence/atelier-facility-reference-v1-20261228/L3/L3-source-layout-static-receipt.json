@@ -1,0 +1,1227 @@
+{
+  "terminal": "PASS_STATIC_ATELIER_L3_MANUFACTURER_REFERENCE_LAYOUT_ONLY",
+  "scope": "Fictional plan references; no register/place, MEP/installation, physical photometry, full fixture envelope, rail attachment, electrical demand or CG render. Point rays are illustrative source geometry only.",
+  "source": {
+    "glb": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+    "native": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+    "rawReceipt": "35b9c8a3fade50a4f1ed2cd49fb47d7ff0c4b1be82c54f65cfb640d38308cb89"
+  },
+  "roomReferenceRailCount": 13,
+  "baseCount": 7,
+  "accentCount": 6,
+  "referenceFluxSumLm": 22020,
+  "referenceNameplateSumW": 308.4,
+  "referenceIncompleteCatalogSubtotalTaxExcludedYen": 747000,
+  "lights": [
+    {
+      "id": "west-base-1",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "west-base-1",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          3550,
+          4000
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          3533.5,
+          3000,
+          3566.5,
+          5000
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        3550,
+        4000
+      ],
+      "illustrativeEmitterMm": [
+        3550,
+        4000,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          -0.6500000000000004,
+          1.4000000000000004,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          -0.6500000000000004,
+          1.4000000000000004,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "east-base-1",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "east-base-1",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          4850,
+          4000
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          4833.5,
+          3000,
+          4866.5,
+          5000
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        4850,
+        4000
+      ],
+      "illustrativeEmitterMm": [
+        4850,
+        4000,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          0.6499999999999995,
+          1.4000000000000004,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          0.6499999999999995,
+          1.4000000000000004,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "west-base-2",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "west-base-2",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          3550,
+          7000
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          3533.5,
+          6000,
+          3566.5,
+          8000
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        3550,
+        7000
+      ],
+      "illustrativeEmitterMm": [
+        3550,
+        7000,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          -0.6500000000000004,
+          -1.5999999999999996,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          -0.6500000000000004,
+          -1.5999999999999996,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "east-base-2",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "east-base-2",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          4850,
+          7000
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          4833.5,
+          6000,
+          4866.5,
+          8000
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        4850,
+        7000
+      ],
+      "illustrativeEmitterMm": [
+        4850,
+        7000,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          0.6499999999999995,
+          -1.5999999999999996,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          0.6499999999999995,
+          -1.5999999999999996,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "front-base",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "front-base",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          4200,
+          9650
+        ],
+        "axis": "X",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          3200,
+          9633.5,
+          5200,
+          9666.5
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        4200,
+        9650
+      ],
+      "illustrativeEmitterMm": [
+        4200,
+        9650,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          0.0,
+          -4.25,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          0.0,
+          -4.25,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "fitting-base",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "fitting-base",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          6900,
+          1650
+        ],
+        "axis": "X",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          5900,
+          1633.5,
+          7900,
+          1666.5
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        6900,
+        1650
+      ],
+      "illustrativeEmitterMm": [
+        6900,
+        1650,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          2.7,
+          3.7500000000000004,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          2.7,
+          3.7500000000000004,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "stock-base",
+      "role": "base",
+      "SKU": "NNN35002B LE1",
+      "rail": {
+        "id": "stock-base",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          1400,
+          1500
+        ],
+        "axis": "X",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          400,
+          1483.5,
+          2400,
+          1516.5
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalFixtureSizeMm": [
+        1200,
+        44,
+        64
+      ],
+      "nominalLengthResidualMm": 800,
+      "planFixtureCenterMm": [
+        1400,
+        1500
+      ],
+      "illustrativeEmitterMm": [
+        1400,
+        1500,
+        2640
+      ],
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.10000000067055304,
+        "pointM": [
+          -2.8000000000000003,
+          3.9000000000000004,
+          6.940000000670553
+        ]
+      },
+      "centerRayDown": {
+        "node": 2,
+        "name": "Shell_Floor",
+        "owner": "Shell_Floor",
+        "props": {
+          "footprintSlab": true,
+          "footprintRegionId": "region-atelier"
+        },
+        "distanceM": 2.640000001788139,
+        "pointM": [
+          -2.8000000000000003,
+          3.9000000000000004,
+          4.199999998211861
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "west-accent-1",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "west-accent-1",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          2550,
+          3985
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          2533.5,
+          2985,
+          2566.5,
+          4985
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        2550,
+        3985
+      ],
+      "illustrativeEmitterMm": [
+        2550,
+        3985,
+        2500
+      ],
+      "aimNativeMm": [
+        1625,
+        3985,
+        1160
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          -1.6500000000000004,
+          1.4150000000000005,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 95,
+        "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+        "owner": "fx-atelier-left1",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-left1"
+        },
+        "distanceM": 1.6355490721241535,
+        "pointM": [
+          -2.579141843052053,
+          1.4150000000000005,
+          5.353999924659729
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "west-accent-2",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "west-accent-2",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          2550,
+          6135
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          2533.5,
+          5135,
+          2566.5,
+          7135
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        2550,
+        6135
+      ],
+      "illustrativeEmitterMm": [
+        2550,
+        6135,
+        2500
+      ],
+      "aimNativeMm": [
+        1625,
+        6135,
+        1160
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          -1.6500000000000004,
+          -0.7349999999999994,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 103,
+        "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+        "owner": "fx-atelier-left2",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-left2"
+        },
+        "distanceM": 1.6355490721241532,
+        "pointM": [
+          -2.579141843052053,
+          -0.7349999999999994,
+          5.353999924659729
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "west-accent-3",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "west-accent-3",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          2550,
+          8190
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          2533.5,
+          7190,
+          2566.5,
+          9190
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        2550,
+        8135
+      ],
+      "illustrativeEmitterMm": [
+        2550,
+        8135,
+        2500
+      ],
+      "aimNativeMm": [
+        1625,
+        8135,
+        1160
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          -1.6500000000000004,
+          -2.7349999999999994,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 111,
+        "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+        "owner": "fx-atelier-left3",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-left3"
+        },
+        "distanceM": 1.6355490721241535,
+        "pointM": [
+          -2.579141843052053,
+          -2.7349999999999994,
+          5.353999924659729
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "east-accent-1",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "east-accent-1",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          5850,
+          3985
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          5833.5,
+          2985,
+          5866.5,
+          4985
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        5850,
+        3985
+      ],
+      "illustrativeEmitterMm": [
+        5850,
+        3985,
+        2500
+      ],
+      "aimNativeMm": [
+        6775,
+        3985,
+        1160
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          1.6499999999999995,
+          1.4150000000000005,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 127,
+        "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+        "owner": "fx-atelier-right1",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-right1"
+        },
+        "distanceM": 1.6355490721241541,
+        "pointM": [
+          2.579141843052053,
+          1.4150000000000005,
+          5.353999924659729
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "east-accent-2",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "east-accent-2",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          5850,
+          6135
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          5833.5,
+          5135,
+          5866.5,
+          7135
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        5850,
+        6135
+      ],
+      "illustrativeEmitterMm": [
+        5850,
+        6135,
+        2500
+      ],
+      "aimNativeMm": [
+        6775,
+        6135,
+        1160
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          1.6499999999999995,
+          -0.7349999999999994,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 135,
+        "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+        "owner": "fx-atelier-right2",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-right2"
+        },
+        "distanceM": 1.6355490721241541,
+        "pointM": [
+          2.579141843052053,
+          -0.7349999999999994,
+          5.353999924659729
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    },
+    {
+      "id": "checkout-accent",
+      "role": "accent",
+      "SKU": "NTS00207B LE1",
+      "rail": {
+        "id": "checkout-accent",
+        "SKU": "DH0222",
+        "centerNativeMm": [
+          5850,
+          8950
+        ],
+        "axis": "Y",
+        "nominalLengthMm": 2000,
+        "nominalWidthMm": 33,
+        "nominalHeightMm": 19,
+        "planRectMm": [
+          5833.5,
+          7950,
+          5866.5,
+          9950
+        ],
+        "hostMountConfirmed": false,
+        "sourceOnly": true
+      },
+      "nominalHeadDiameterMm": 75,
+      "nominalHeadLengthMm": 149,
+      "planFixtureCenterMm": [
+        5850,
+        8950
+      ],
+      "illustrativeEmitterMm": [
+        5850,
+        8950,
+        2500
+      ],
+      "aimNativeMm": [
+        6950,
+        8950,
+        1100
+      ],
+      "beamReferenceDeg": 32,
+      "centerRayUp": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.2400000006705527,
+        "pointM": [
+          1.6499999999999995,
+          -3.549999999999999,
+          6.940000000670553
+        ]
+      },
+      "centerRayTarget": {
+        "node": 64,
+        "name": "White_melamine",
+        "owner": "fx-atelier-checkout",
+        "props": {
+          "selectableType": "fixture",
+          "selectableId": "fx-atelier-checkout"
+        },
+        "distanceM": 2.0347993234368564,
+        "pointM": [
+          2.907142875875746,
+          -3.549999999999999,
+          5.099999976158142
+        ]
+      },
+      "photometryOrMountConfirmed": false
+    }
+  ],
+  "materialEvidence": {
+    "nativeFloorFinish": "oak",
+    "nativeFloorMaterial": {
+      "baseColor": "#b8895d",
+      "category": "floor",
+      "id": "mat_floor_oak",
+      "metalness": 0.01,
+      "name": "オーク調床",
+      "opacity": 1,
+      "roughness": 0.68,
+      "textureScale": 1.2,
+      "unitCostYen": 8900
+    },
+    "rawFloorMaterial": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8227857543924378,
+          0.6653872982754769,
+          0.46207699964472876,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                4.666666666666667,
+                6
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                4.666666666666667,
+                6
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0,
+        "scale": 0.14,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              4.666666666666667,
+              6
+            ]
+          }
+        }
+      },
+      "doubleSided": true,
+      "extras": {
+        "architecturalFloorPbrPreserved": true,
+        "architecturalTextureResolution": 512,
+        "normalOnlyMicroRelief": true,
+        "architecturalMacroResponseProfile": "floor-mineral",
+        "architecturalMacroResponse": {
+          "primaryCyclesPerMeter": [
+            0.46,
+            0.08,
+            0.62
+          ],
+          "secondaryCyclesPerMeter": [
+            0.79,
+            0.03,
+            -0.31
+          ],
+          "phase": 1.17,
+          "albedoAmplitude": 0.052,
+          "roughnessAmplitude": 0.085
+        },
+        "architecturalMacroResponseTextureCost": 0
+      },
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpFactor": 0
+        }
+      }
+    },
+    "rawFloorTextures": [
+      {
+        "index": 0,
+        "sha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372",
+        "median": [
+          0.0,
+          166.0,
+          255.0
+        ],
+        "p05p95": [
+          [
+            0.0,
+            155.0,
+            255.0
+          ],
+          [
+            0.0,
+            175.0,
+            255.0
+          ]
+        ],
+        "std": [
+          0.0,
+          6.757864463052298,
+          0.0
+        ]
+      },
+      {
+        "index": 1,
+        "sha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f",
+        "median": [
+          179.0,
+          148.0,
+          110.0
+        ],
+        "p05p95": [
+          [
+            166.0,
+            136.0,
+            100.0
+          ],
+          [
+            187.0,
+            154.0,
+            114.0
+          ]
+        ],
+        "std": [
+          6.2582575205090825,
+          5.438622658843259,
+          4.155959277361093
+        ]
+      },
+      {
+        "index": 2,
+        "sha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f",
+        "median": [
+          128.0,
+          127.0,
+          255.0
+        ],
+        "p05p95": [
+          [
+            126.0,
+            114.0,
+            252.0
+          ],
+          [
+            129.0,
+            141.0,
+            255.0
+          ]
+        ],
+        "std": [
+          1.2237058158700551,
+          9.149011710297975,
+          0.9360186128655846
+        ]
+      }
+    ],
+    "rawBlackRackPipeMaterial": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02199999988079071,
+          0.02500000037252903,
+          0.02800000086426735,
+          1
+        ],
+        "metallicFactor": 0.10000000149011612,
+        "roughnessFactor": 0.5699999928474426
+      },
+      "doubleSided": true,
+      "name": "Black powder coated slim steel pipe",
+      "extras": {
+        "sharedResource": true
+      }
+    },
+    "rawWallMaterial": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.85499260812105,
+          0.8148465722120952,
+          0.7230551289161951,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 30,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                6,
+                4
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 4,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                6,
+                4
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 31,
+        "texCoord": 0,
+        "scale": 0.055,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              6,
+              4
+            ]
+          }
+        }
+      },
+      "name": "壁・白塗装",
+      "extras": {
+        "materialDefinitionId": "mat_wall_white",
+        "architecturalMicroSurface": "eggshell",
+        "architecturalTextureResolution": 256,
+        "architecturalPhysicalTileMeters": [
+          0.45,
+          0.45
+        ],
+        "hdrReflectionEquivalent": true,
+        "normalOnlyMicroRelief": true,
+        "architecturalMacroResponseProfile": "wall-eggshell",
+        "architecturalMacroResponse": {
+          "primaryCyclesPerMeter": [
+            0.58,
+            0.43,
+            0.19
+          ],
+          "secondaryCyclesPerMeter": [
+            0.23,
+            0.81,
+            0.11
+          ],
+          "phase": 0.35,
+          "albedoAmplitude": 0.045,
+          "roughnessAmplitude": 0.07
+        },
+        "architecturalMacroResponseTextureCost": 0,
+        "textureOffsetMeters": [
+          -0.06,
+          0
+        ]
+      },
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpFactor": 0
+        }
+      }
+    }
+  }
+}
