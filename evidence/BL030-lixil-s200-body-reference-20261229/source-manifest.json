@@ -1,0 +1,88 @@
+{
+  "schema": "BL030-lixil-S200-BW1-body-source-candidate-v1",
+  "scope": "source only / bare ceramic local geometry / no actual Blender execution",
+  "priority": "P1 original group food and retail back-of-house, distinct sanitation function. No claim of six explicit unplaced samples.",
+  "sku": "S-200/BW1",
+  "catalogueBodyMm": [
+    560,
+    460,
+    530
+  ],
+  "catalogueReferencePriceExTaxYen": 80000,
+  "priceAdmission": false,
+  "sourceObserved": {
+    "currentPhotoAndDimensions": "https://iinavi.inax.lixil.co.jp/pdf/catalog/l_jpg/SEWG01_48/SEWG01_48_2604_P1079.jpg",
+    "currentOrthographicAndFinishDrawing": "https://iinavi.inax.lixil.co.jp/pdf/catalog/l_jpg/SEWG142_46/SEWG142_46_2604_P0601.jpg",
+    "manufacturerCurrentCatalogue2026": "https://iinavi.inax.lixil.co.jp/cataloglib/hinlist.php?code=1&complete_match=yes&d=2&hinban=S-200",
+    "manufacturerInstall": "https://iinavi.inax.lixil.co.jp/pdf/torikousetsu/pmf-1066-08114.pdf#page=1",
+    "manufacturerManual": "https://www.lixil.co.jp/support/purpose/manualsearch?pid=155700",
+    "secondaryExactSkuPhoto": "https://jp.images-monotaro.com/Monotaro3/pi/thum/mono64033254-210406-02.jpg",
+    "secondaryExactSkuGeometry": "https://www.monotaro.com/p/6403/3254/",
+    "secondaryPhotoLimitation": "same front assembly depiction, not an independent angle; retailer marked handling ended, not manufacturer discontinuation. Official 2026 catalog carries exact SKU."
+  },
+  "geometry": {
+    "localOrigin": "ceramic bottom, NOT ground support or installed FL",
+    "rimReferenceMm": 330,
+    "rearTopMm": 530,
+    "bodyWidthMm": 560,
+    "bodyDepthMm": 460,
+    "sourceReferenceDrainCenterFromWallMm": 230,
+    "material": "BW1 pure white ceramic; roughness/colour numeric estimate",
+    "estimated": "body outer taper/curvature, backsplash shoulder, rim and inner shell thickness, drain bore diameter50mm and exact contour; no water volume or tolerance certification",
+    "excluded": [
+      "LF-7K-19-U faucet",
+      "SF-20SAF-P floor trap",
+      "SF-20PA-P wall trap",
+      "SF-10E wall hanger",
+      "gray rim cover on full source photo",
+      "water",
+      "pipes",
+      "installation brackets",
+      "support"
+    ]
+  },
+  "ledgerAudit": {
+    "backlog": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "assetLedger": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "original": "BL-030 pending_source, no candidate_archive/registry",
+    "oldDossier": "docs/evidence/20261226-1123/bl030-source-dossier.md",
+    "nonduplicate": "SH-1612MS unresolved revision; S-202A different 630H; CL-K1200SKW distinct existing modeled unregistered HOLD reported by asset_backlog; BS1/BS2 food-wash do not meet utility cleaning use"
+  },
+  "validation": {
+    "sourceStaticOnly": "Python syntax all3 and mathematical rings triangulation simulated near1408/mid768/far384; minimum cross norm² 2.4389e-11/1.0459e-10/7.5007e-10, five modeled center-bore rays clear and four off-center body hits all LOD; actual GLB still pending.",
+    "rawGate": "fresh Blender actual export, independent exact bound<=0.1mm, 1 primitive/1 material, manifold weld/no degenerates+duplicates, 5 bore rays, 4 basin rays, source rim reference/height, size<=1MiB and triangle budgets, no installed FL",
+    "studio": "fresh CPU1 48spp 800×800 two diagnostic actual source GLB (front/oblique), neutral no physical wall/support or normal fitting, no denoise until vendor availability verified.",
+    "visualGate": "explicit manual source comparison shape/ceramic contour, open bowl and backsplash; source full assembly photo includes parts deliberately excluded. Whole model/installation/stock/render acceptance false."
+  },
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "c357edd166fab1d6ac9e14733dec193e625fde2f",
+      "size": 4723,
+      "sha256": "bfe3838ba46f69434d6f64260b1b4f1dcddd6a7d89a09a4ac19f8a7c6deb6793"
+    },
+    {
+      "path": "verify-raw.py",
+      "git": "7dd428998cf75533427f38e5e56cd71ae46fb3f1",
+      "size": 4945,
+      "sha256": "c87ef7e5b15a6c524cc79df5858f16ffa718d68f9ae59e743fef42cacc126788"
+    },
+    {
+      "path": "studio.py",
+      "git": "e3025cf46505a07c4552645ae0b78a5cc0f8920e",
+      "size": 3040,
+      "sha256": "708bf3d6f85cb7c964cca6edd9a40c0a4b25e8a108f6b071a5adaf97d62b9e7a"
+    }
+  ],
+  "admissions": {
+    "nativeRegistration": false,
+    "quantityCommitted": 0,
+    "budgetEffectYen": 0,
+    "hostOrLoad": false,
+    "plumbing": false,
+    "installation": false,
+    "hygiene": false,
+    "renderer": false,
+    "production": false
+  }
+}

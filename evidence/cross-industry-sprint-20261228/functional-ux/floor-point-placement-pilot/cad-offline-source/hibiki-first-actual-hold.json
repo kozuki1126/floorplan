@@ -1,0 +1,20 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "sourceInput": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+  "target": "private-floor-point-cad-tre-001",
+  "checks": [
+    "source inventory exact",
+    "native parser exact canonical",
+    "one committed fixture/type only; asset list exact",
+    "native position0.1mm exact",
+    "walkthrough canonical stale only on commit",
+    "Undo/Redo native exact"
+  ],
+  "outputs": {},
+  "scope": "actual source reducer + ordinary exporter functions; no browser/renderer/certification",
+  "failure": "Error: 製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+}

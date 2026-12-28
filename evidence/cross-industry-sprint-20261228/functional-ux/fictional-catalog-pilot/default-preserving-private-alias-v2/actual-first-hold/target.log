@@ -1,0 +1,22 @@
+
+ RUN  v4.1.10 /tmp/offline-cg-source-package-fictional-catalog-alias-v2-1270
+
+ ❯ src/components/FictionalProjectCatalogDetails.test.tsx (4 tests | 1 failed) 5028ms
+     × explicit enabled pilot SSR uses same one disclosure, grouped choices and separate current title; never starts a load 5006ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/FictionalProjectCatalogDetails.test.tsx > fictional sample presentation inside existing import disclosure > explicit enabled pilot SSR uses same one disclosure, grouped choices and separate current title; never starts a load
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/FictionalProjectCatalogDetails.test.tsx:20:2
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 134 passed (135)
+   Start at  01:15:20
+   Duration  23.66s (transform 10.61s, setup 0ms, import 14.91s, tests 7.09s, environment 1ms)
+
