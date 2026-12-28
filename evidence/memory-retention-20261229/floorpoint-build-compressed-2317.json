@@ -1,0 +1,48 @@
+{
+  "terminal": "COMPRESSED_INACTIVE_DIRTY_BUILD_OUTPUT_ROUNDTRIP_EXACT_ONLY",
+  "items": [
+    {
+      "original": "/tmp/floorpoint-dirty-1314-dist-floor-a0",
+      "archive": "/tmp/retained-compressed-floorpoint-build-2317/floorpoint-dirty-1314-dist-floor-a0.tar.zst",
+      "archiveSHA256": "d005000079095d907b983dee1aff5e56867549381e0d8ddbc6ca5c7edee4b34b",
+      "archiveBytes": 7780201,
+      "originalBytes": 38450905,
+      "entries": 13,
+      "inventorySHA256": "e14309adbcc461c156c680cff3daeed2b17ad71ac760d8fb03bfaf942a2873ef",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-floorpoint-build-2317/floorpoint-dirty-1314-dist-floor-a0.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    },
+    {
+      "original": "/tmp/floorpoint-dirty-1314-dist-floor-b",
+      "archive": "/tmp/retained-compressed-floorpoint-build-2317/floorpoint-dirty-1314-dist-floor-b.tar.zst",
+      "archiveSHA256": "2fdb87557569185de8650bd248f170b98b058d189bd67e9b1494a46b5f1ec40c",
+      "archiveBytes": 7779645,
+      "originalBytes": 38451401,
+      "entries": 13,
+      "inventorySHA256": "e369cdf52af60f8d77fa141e334b067f4cb5102ad5f3c956a8020614eed3583f",
+      "allBytesModesLinksRestoredExact": true,
+      "restoreCommand": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/retained-compressed-floorpoint-build-2317/floorpoint-dirty-1314-dist-floor-b.tar.zst",
+        "-C",
+        "/tmp"
+      ]
+    }
+  ],
+  "priorProofSHA": "6cc956cec2ba661005eb90fd5eee8b6f3e04d0eb6b7a820b563b5cacb7403e07",
+  "A1AliasTarget": "/tmp/floorpoint-dirty-1314-dist-floor-a0",
+  "restoreA0BeforeUsingA1Alias": true,
+  "normalOFFAliasRetained": true,
+  "combinedRunnerUsesNoCompressedOutput": true,
+  "sourceStageRetained": true,
+  "noSourceMutation": true
+}

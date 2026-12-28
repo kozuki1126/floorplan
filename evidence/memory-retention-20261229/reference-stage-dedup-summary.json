@@ -1,0 +1,69 @@
+{
+  "terminal": "PRIVATE_IMMUTABLE_STAGE_HARDLINK_EXACT_RETENTION_ONLY",
+  "originalSHA256": "732e42ec75c2238951478f515b39cfda7e9baffe018d97d8ff34011a4b7c15d7",
+  "originalBytes": 1008737,
+  "gzipSHA256": "0a0dd02b87b8ea29b6fc538a742262a113bb9e88ddb663b7cb94b70ed6a180c9",
+  "gzipBytes": 76997,
+  "roundtripExact": true,
+  "stages": [
+    {
+      "stage": "/tmp/ceiling-hatch-reference-1315-actual-private",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "fdfcec84ba5b2cb174896e1ec180aff7500b5feb8ce7be47d9b3ff62275f9648"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/mugi-compact-zone-reference-1315-actual-private",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1315,
+          "3ff516f837386705ea817caecd93468cd3366625707c717371265404a5b5d47c"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "24c69644c999e1ef3ffd3719e41843b92251144c7418bcfe67b338c1a75d8756"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/floorpoint-dirty-1314-private",
+      "files": 1379,
+      "bytes": 34320574,
+      "inventoryExact": {
+        "src": [
+          1314,
+          "1f33cf367d409f0be273e1fcf2c5d46b073581bdb5862663ca7d6485b668f083"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    }
+  ],
+  "totalPotentialUniqueBytesFreed": 104184386,
+  "scope": "immutable private scratch stage storage retention, not app runtime"
+}
