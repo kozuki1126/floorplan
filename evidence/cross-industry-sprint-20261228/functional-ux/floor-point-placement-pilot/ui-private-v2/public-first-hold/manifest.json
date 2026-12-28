@@ -1,0 +1,30 @@
+{
+  "schema": "floor-point-ui-v2-1271-public-normal-playwright-first-hold",
+  "terminal": "HOLD_BROWSER_PROCESS_SOCKET_PERMISSION_BEFORE_PAGE",
+  "source": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "actualPrivateProofGit": "5835c765aad2131e993997cd54b36238a59371ef",
+  "runnerGit": "e5c2b12a789d20a6a3582d8d0af0332d7791289c",
+  "preregGit": "ef6c25a63d981f4221939b6d86745f201b8e0e78",
+  "case": "YORU",
+  "arm": "A0 ordinary",
+  "width": 1440,
+  "passedPrechecks": 4,
+  "passedActualUI": 0,
+  "screens": 0,
+  "downloads": 0,
+  "failure": "chrome/browser/process_singleton_posix.cc:297 socket() failed: Operation not permitted (1)",
+  "allRemainingArms": "Not launched. Do not retry or bypass sandbox. Independent supported browser required.",
+  "userFacingAdoption": false,
+  "files": [
+    {
+      "path": "report.json",
+      "bytes": 25511,
+      "sha256": "1cabe64889892f81b5a4390a74257dd4424e455128150f4af591d1ee4ca4e4dd",
+      "gitSHA": "c8e4e40fd32ff38ded95f5be28ac95cca4b9d5e3",
+      "uploadExact": true
+    }
+  ]
+}
