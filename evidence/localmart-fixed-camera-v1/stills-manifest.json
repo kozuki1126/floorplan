@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART exact fixed source camera B-only technical actual3/3; independent visual HOLD all, no browser/production/renderer/video/package admission",
+  "sourcePlanGit": "97012286c588ea51698ca1d40bb013390119c875",
+  "staticDriverGit": "0b9bce2193dc7b56c9e7f6b1dee7da9f2b59a2a0",
+  "staticArchive": {
+    "rows": [
+      {
+        "path": "/tmp/localmart-fixed-camera-v1-static.json",
+        "size": 29179,
+        "sha": "bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35",
+        "mode": 420
+      },
+      {
+        "path": "/tmp/localmart-fixed-camera-v1-static.log",
+        "size": 42820,
+        "sha": "a039fb19fcad833ef4a151a90bec74ad48ab24822e85ff5cac54df62facb83a7",
+        "mode": 420
+      }
+    ],
+    "bytes": 7540,
+    "sha": "78764d97151131ae34a925faf4416130059b474fe7ad5393b663208f5d9c6f8f",
+    "git": "f5b766bed501670fb9d3963d11488e0d44a5dec0"
+  },
+  "renderDriver": {
+    "git": "b24885c46aa90dc83961f030579a3397aed8faee",
+    "sha": "c1c3fa63aacc2a231afbdce642dd1561709488ed847d6afa6704b240e0d55a48"
+  },
+  "records": {
+    "rows": [
+      {
+        "path": "/tmp/localmart-fixed-camera-v1-stills/receipt.json",
+        "size": 10184,
+        "sha": "f9edc4d2c713772fe69887fd623d1971cb78b070a4fdca8b5fc90dd82ccb5d3e",
+        "mode": 420
+      },
+      {
+        "path": "/tmp/localmart-fixed-camera-v1-stills.log",
+        "size": 656563,
+        "sha": "d67b222ff269b012c791cd05b1bfcd5bb5f7d6312a98fdd56110a2afbbdab091",
+        "mode": 420
+      }
+    ],
+    "bytes": 45041,
+    "sha": "036b4c7a6f1eeec0522b4335fbde65a210dbc36e9974a899b1edaa2214193512",
+    "git": "c7ce6fe94508a8596e4001f5943080019ae88305"
+  },
+  "images": [
+    {
+      "path": "/tmp/localmart-fixed-camera-v1-stills/I-central.png",
+      "bytes": 339604,
+      "sha": "557311646c2708145920bfebf1d198fe3be168909ef8c62616d61107948c3969",
+      "mode": 420,
+      "git": "19f5b08a4ddfd785a52ed98e5793e04d6fd5816a"
+    },
+    {
+      "path": "/tmp/localmart-fixed-camera-v1-stills/I-refrigeration.png",
+      "bytes": 387596,
+      "sha": "2d50f59f66c14f6b17e1421a41218decb08812ec8fa0b9596cf8458191fd13cc",
+      "mode": 420,
+      "git": "e410efb8126e07663ca08d027521e82b6cfdeb52"
+    },
+    {
+      "path": "/tmp/localmart-fixed-camera-v1-stills/I-checkout.png",
+      "bytes": 428617,
+      "sha": "5ed7c9545321dee21cea53a859f6cc7616dd2fd3b5fdfa22eb270bca1323adac",
+      "mode": 420,
+      "git": "28930fa89c439435aaa5e7434983af16dfa294ae"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "I-central",
+      "result": "HOLD",
+      "facts": "Source central aisle, six empty back refrigerated cases recognizable; grey unregistered ceiling/world, dark gondola backs, blank stock, blank white floor/walls and noise. Target full projection yes."
+    },
+    {
+      "id": "I-refrigeration",
+      "result": "HOLD",
+      "facts": "Shelf stacks readable but upper close cropped frame, base and lateral product bounds outside; all empty stock, low contrast, noise; full target projection false."
+    },
+    {
+      "id": "I-checkout",
+      "result": "HOLD",
+      "facts": "Self checkout rear/side and wall/windows dominate, operation screen unreadable and full terminal/counter crop; target projection false, target rays 4/5."
+    }
+  ],
+  "noNativeDesignOrSourceGeometryChanged": true,
+  "technicalTerminal": "LOCALMART_THREE_FIXED_STILLS_TECHNICAL_ONLY_VISUAL_REVIEW_PENDING",
+  "visualReviewTerminal": "INDEPENDENT_VISUAL_HOLD_3_OF_3_NO_BEAUTY_VIDEO"
+}

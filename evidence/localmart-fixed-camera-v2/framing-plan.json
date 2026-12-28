@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART V2 two independent fixed source camera framing; no render or design changes",
+  "originalPlanSHA": "f9af0904c1b9f4ec08b28a14254bbab3e80e83b5fd93179e4fde0a904466160d",
+  "originalStaticSHA": "bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35",
+  "originalStillsReceiptSHA": "f9edc4d2c713772fe69887fd623d1971cb78b070a4fdca8b5fc90dd82ccb5d3e",
+  "sourceRawSHA": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+  "sourceGeometryFingerprint": "311fa408c38c4bbc9e4f90c8f157f05dfca38754490c6ca18d60e63fce967858",
+  "sourceUnchanged": true,
+  "shots": [
+    {
+      "id": "I-refrigeration-v2",
+      "eyeMm": [
+        5213,
+        3400,
+        1620
+      ],
+      "targetMm": [
+        5765,
+        550,
+        850
+      ],
+      "lensMm": 28,
+      "targetFixtureId": "fx-mart-chilled3",
+      "sourceExpectedAabbMm": [
+        [
+          5320,
+          250,
+          0
+        ],
+        [
+          6210,
+          850,
+          1500
+        ]
+      ],
+      "predictedAabbProjectionApprox": [
+        [
+          0.354,
+          0.055
+        ],
+        [
+          0.626,
+          0.813
+        ]
+      ],
+      "framing": "further into central aisle, lower aiming point with whole registered unit in 4% geometric frame; no merchandise"
+    },
+    {
+      "id": "I-checkout-v2",
+      "eyeMm": [
+        1200,
+        4700,
+        1620
+      ],
+      "targetMm": [
+        1200,
+        7625,
+        700
+      ],
+      "lensMm": 28,
+      "targetFixtureId": "fx-mart-pos",
+      "sourceExpectedAabbMm": [
+        [
+          350,
+          7400,
+          0
+        ],
+        [
+          2050,
+          7850,
+          1380
+        ]
+      ],
+      "predictedAabbProjectionApprox": [
+        [
+          0.25,
+          0.168
+        ],
+        [
+          0.75,
+          0.822
+        ]
+      ],
+      "framing": "source authored front -Y: camera from low native Y facing device, full width incl tower. Catalog front yaw correction180000mdeg. No functional checkout/screen readability guarantee."
+    }
+  ],
+  "gates": {
+    "fullFixtureProjectionMargin": 0.04,
+    "eyeMarginMm": 230,
+    "nearFrustumProbeMm": 350,
+    "targetRayHalfOffsetMm": 60,
+    "targetHitsMinimumOf5": 3,
+    "targetCenterRequired": true,
+    "noNearClipVertices": true,
+    "sensorWidthMm": 36,
+    "aspect": [
+      16,
+      9
+    ],
+    "nearClipMm": 100,
+    "expectedImportedTriangles": 86690,
+    "expectedMeshObjects": 975,
+    "sourceFixtures": 21
+  },
+  "lighting": "unchanged V1 neutral rig if later separately admitted, same 32spp 640x360 settings",
+  "notClaimed": [
+    "no camera interpolation or travel, no collision/human access/door operation; static 2 viewpoints only",
+    "no screen or shelf pixel-visibility/quality claim from projection",
+    "no design, source geometry, light/material change, no browser or video"
+  ],
+  "rendererAdmission": false,
+  "videoAdmission": false
+}
