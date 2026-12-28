@@ -1,0 +1,75 @@
+{
+  "terminal": "DIRTY_FLOORPOINT_1314_TARGET_AND_BOTH_TSC_PASS_ONLY",
+  "source": [
+    1314,
+    "1f33cf367d409f0be273e1fcf2c5d46b073581bdb5862663ca7d6485b668f083"
+  ],
+  "base": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "sourceStageExactOnly4": true,
+  "sourceGuards9Exact": true,
+  "sourceDetachedInodes": true,
+  "actualTarget": {
+    "files": 10,
+    "tests": 135,
+    "durationSec": 35.88,
+    "session95649ReturnCode": 0
+  },
+  "actualTsc": {
+    "rootReportedSession95913ReturnCode": 0,
+    "appReturnCode": 0,
+    "nodeReturnCode": 0,
+    "originalEmptyLogs": {
+      "/tmp/floorpoint-dirty-1314-app-tsc.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "/tmp/floorpoint-dirty-1314-node-tsc.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    "scope": "Root observed literal process exit; child independently verified both empty original logs. No fabricated TSC stdout."
+  },
+  "files": {
+    "/tmp/floorpoint-dirty-1314-pre.json": {
+      "sha256": "ff4e0ead229a830951fa35ae26345c8b046f4c6f33bf283268bb0e79f113f5c8",
+      "git": "1ef1bf91c7ed4a6aa87898f3c8eed2a9587b916c",
+      "bytes": 3017
+    },
+    "/tmp/floorpoint-dirty-1314-stage.json": {
+      "sha256": "c766fd85fc886c4fed9e98c91f1cd870226b02bd01f321cdc8f465684dc88710",
+      "git": "80b129345a7bc23b1d2173162b8792d080d52a6e",
+      "bytes": 3013
+    },
+    "/tmp/floorpoint-dirty-1314-target.log": {
+      "sha256": "844a0f63ce50e0b1dbd1f4fe68f3c0664b7011e45ae79a935a03c48d501a22cf",
+      "git": "26ec7bbe68f8600e96463bf2a0aec74e70d14bb5",
+      "bytes": 228
+    },
+    "/tmp/floorpoint-dirty-1314-app-tsc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "/tmp/floorpoint-dirty-1314-node-tsc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "priorSourceTargetCheckpointGit": "2c704743084f1bafa8c89e3fec2773ef3fae6421",
+  "sourcePreregGit": "1eeefd9d69f242993d37c9ff9cfccbdd7718de65",
+  "staticBaselineInferenceGit": "420abdd8a0afb15b670ac95a0cbbef46021ecacb",
+  "scope": "Target units/SSR and TypeScript only. No actual browser hazard reproduction or UX acceptance, no build/full/raw4/adoption.",
+  "buildRun": false,
+  "fullRun": false,
+  "raw4Run": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
