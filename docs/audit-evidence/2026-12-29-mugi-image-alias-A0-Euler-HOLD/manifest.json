@@ -1,0 +1,78 @@
+{
+  "bytes": 15668,
+  "sha256": "058904b0b3093b4372ef65877a95956a80f0031c66634f2c9c5d82c0ffe8b848",
+  "files": [
+    {
+      "path": "actual/A0-external.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v1/A0-external.json",
+      "bytes": 1025,
+      "sha256": "f4003bf6c1fe8802651c139b47e753b7e9ea0d15ca8fd6c862b7a7e0161440d8"
+    },
+    {
+      "path": "actual/A0-internal.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v1/A0-internal.json",
+      "bytes": 92896,
+      "sha256": "5ed889096b70a18a2ff37a6df124601806dc299cf5feaca6eef482385a1b08ef"
+    },
+    {
+      "path": "actual/A0.log",
+      "original": "/tmp/mugi-render-image-alias-actual-v1/A0.log",
+      "bytes": 47213,
+      "sha256": "fd5e7c9d79a3095caa99193b023c24e91262fc95d90129797d0b73491448ee36"
+    },
+    {
+      "path": "actual/receipt.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v1/receipt.json",
+      "bytes": 242607,
+      "sha256": "b1c7f659cf341cb36ea288ac573c7cd75e7e190c4fec8eade3c21cc536ec6296"
+    },
+    {
+      "path": "actual/static.log",
+      "original": "/tmp/mugi-render-image-alias-actual-v1-static.log",
+      "bytes": 2228,
+      "sha256": "216ca0530eed92ff62b32f59c08df6f59053bd97662cc041b64d020f994ef860"
+    },
+    {
+      "path": "source/mugi-render-image-alias.py",
+      "original": "/tmp/mugi-render-image-alias.py",
+      "bytes": 6773,
+      "sha256": "cecb181786701a6e76470918e857daf4355e71ff4f7f2135c37cee8570ba1444"
+    },
+    {
+      "path": "source/mugi-render-image-alias-import.py",
+      "original": "/tmp/mugi-render-image-alias-import.py",
+      "bytes": 5305,
+      "sha256": "04cec0ce03fba33fe3a1df9e02aef1a7bd25dd4cf33e1afebe074cb898159fdd"
+    },
+    {
+      "path": "source/mugi-render-image-alias-wait4.py",
+      "original": "/tmp/mugi-render-image-alias-wait4.py",
+      "bytes": 3104,
+      "sha256": "857256fa66a7f0687f07edf340eae90b2d6a8233aab3f16fc2b9c47d7ce29e71"
+    },
+    {
+      "path": "source/mugi-render-image-alias-compare.py",
+      "original": "/tmp/mugi-render-image-alias-compare.py",
+      "bytes": 2204,
+      "sha256": "82d7cbe6fb44726c5e825060cf4de6c85c9b6b54603c2eac27b2a54ae7bb89c5"
+    }
+  ],
+  "candidateReconstruct": {
+    "original": "/tmp/mugi-render-image-alias-actual-v1/private-render-image-alias.glb",
+    "sha256": "ea741c8af100e2380d3704893445f1f9d9e3173d3e0207f74ecd45ca92b8264e",
+    "bytes": 10601160,
+    "generatorSHA": "cecb181786701a6e76470918e857daf4355e71ff4f7f2135c37cee8570ba1444",
+    "sourceSHA": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09"
+  },
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 15668,
+      "sha256": "058904b0b3093b4372ef65877a95956a80f0031c66634f2c9c5d82c0ffe8b848",
+      "git": "fd9c5afa687df957074b004abbe9b59b969a81b7"
+    }
+  ],
+  "scope": "actual A0 first HOLD before B/A1; static candidate exact reproducible reference, no render/actual memory admission",
+  "archiveFormat": "tar.zst"
+}
