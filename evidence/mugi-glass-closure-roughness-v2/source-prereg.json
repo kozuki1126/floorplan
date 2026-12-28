@@ -1,0 +1,69 @@
+{
+  "schema": "mugi-glass-closure-observed-importer-binding-v2",
+  "scope": "source-only V2, exact readback name correction; original HOLD not reclassified; no render yet, no B guide reuse",
+  "originalHoldManifestGit": "14ea0d27e4178783df6a863d6269ed684b97541f",
+  "readbackSourceGit": "69ea0d79f8b4c449d87c3161d36b534bdf28c9fe",
+  "actualReadbackArchive": {
+    "bytes": 8783,
+    "sha256": "9d2217e1a1450842513b32841d67bfe42dcbb03b5e36272b133ec87ffc86008c",
+    "rows": [
+      {
+        "path": "mugi-glass-closure-importer-readback-actual-v1/importer-readback.json",
+        "bytes": 9344,
+        "sha256": "c87541e4e57c0c98292257bf2bac0d9dd25d8c686ba3bc5403ffbeaefa697f6a"
+      },
+      {
+        "path": "mugi-glass-closure-importer-readback-actual-v1/receipt.json",
+        "bytes": 8540,
+        "sha256": "a6698f4ddbaa94fa4f5e5cba917a5a4dd052f0932e1a2b25cf76ec59f8d3f5a3",
+        "exactPriorOriginalAlias": "/tmp/mugi-glass-closure-roughness-actual-v1/receipt.json",
+        "priorArchiveManifestGit": "14ea0d27e4178783df6a863d6269ed684b97541f"
+      },
+      {
+        "path": "mugi-glass-closure-importer-readback-actual-v1/source-ray-pixels.json",
+        "bytes": 1122235,
+        "sha256": "4384180e630f109ab0e3cd95f55c710dda2c21b7680713f8f6660ec33ce89687",
+        "exactPriorOriginalAlias": "/tmp/mugi-glass-closure-roughness-actual-v1/source-ray-pixels.json",
+        "priorArchiveManifestGit": "14ea0d27e4178783df6a863d6269ed684b97541f"
+      },
+      {
+        "path": "mugi-glass-closure-importer-readback-proc-v1/child.log",
+        "bytes": 46544,
+        "sha256": "ac569687eeaed7e61846fadf4b4f07fbc62fc002dca2e28c5dc2ba7fcd241058"
+      },
+      {
+        "path": "mugi-glass-closure-importer-readback-proc-v1/rss-samples.jsonl",
+        "bytes": 17511,
+        "sha256": "8cd37a57d3d37f3a72b00f76916e273d977f7435bd92272433defcced069c6b3"
+      },
+      {
+        "path": "mugi-glass-closure-importer-readback-proc-v1/rss-summary.json",
+        "bytes": 455,
+        "sha256": "34d40c3caf33c842d3490e26b6c61d9a73a08e1b9e813f3ec1b082d4ad85a0e1"
+      }
+    ],
+    "git": "a2bddd045a2cfd07092389ca0684bedaaba9da49"
+  },
+  "actualReadback": "full graph exact, all original conjunctions true except unsuffixed name. Three material objects distinct. The original target slot is exact transparent glass .002, one material user and no unrelated owner.",
+  "newSource": [
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-driver-v2.py",
+      "sha256": "efd68c9dd5d803e47a094fed46e4e9174df1e5b2a22c9d0a5283493bf90ee7ee",
+      "bytes": 3059,
+      "git": "e5eebe41b67b046b2703e107df1fea69339ea439"
+    },
+    {
+      "path": "/tmp/mugi-glass-closure-roughness-audit-v2.py",
+      "sha256": "db426d5fc8f06fbb87298592d679ac5dd73b2f520c0c859d96239aff93d2ade7",
+      "bytes": 1134,
+      "git": "aca08b6ec5ba03e874c19b859f14833163ff7ee1"
+    }
+  ],
+  "priorDriverGit": "b5af417d2e0af9b3db87fb0cf6aafdf62d2fdc15",
+  "priorAuditGit": "0b81eb61f13e799570bf24a7dd8de67202f93000",
+  "priorDecoderGit": "e998069bc25adbf6b9461919477195dc48b8c925",
+  "priorCaptureArchiveGit": "1a3d607c2bf6849d8442ad1a481aad485af1527f",
+  "staticChecks": "wrappers AST exact, composed driver AST exact 47985 chars and 1 render call (original loop). No actual import/render/audit V2.",
+  "launch": "D=/tmp/mugi-xfx-reference-actual/B\nP=/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json\ntest \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304\npython /tmp/scene-memory-source-v1/rss-monitor.py /tmp/mugi-glass-closure-roughness-proc-v2 180 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/mugi-glass-closure-roughness-driver-v2.py -- \"$P\" \"$D/cg-passive.glb\" \"$D/passive-direct-raw.json\" \"$D/passive-architecture-raw.json\" \"$D/cg-passive-ceiling-raw.json\" /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual /tmp/mugi-xfx-presentation-actual /tmp/mugi-xfx-B64-guide-actual /tmp/mugi-glass-closure-roughness-actual-v2\npython /tmp/mugi-glass-closure-roughness-audit-v2.py /tmp/mugi-glass-closure-roughness-actual-v2 /tmp/mugi-glass-closure-roughness-audit-v2.json",
+  "gates": "same immutable source/rig/camera, full exact actual readback before A0, exact source controls before B; one pointer Roughness .12→.30→.12, unchanged other digest, all 64 spp, strict B all range and exact A0/A1. Original controls remain HOLD on invalid albedo; B beauty changed and cannot supply guides for original. Stop first genuine failure, no clamp/tune."
+}

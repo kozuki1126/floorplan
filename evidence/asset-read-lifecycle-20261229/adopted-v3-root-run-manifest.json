@@ -1,0 +1,137 @@
+{
+  "terminal": "ADOPTED_V3_EXACT_ROOT_EXECUTION_READY_SOURCE_ONLY_NO_RUN",
+  "base": {
+    "commit": "678b209bb9f852fb5be57e1ad158ec31a4aefcff",
+    "adoptionProof": "/tmp/1314-v3-root-adoption-proof.json",
+    "adoptionProofSHA": "4df113f8cb2569d1ac389529a72267036aaba62e7bbca2f162cfd4bd792abb84",
+    "source": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "full": [
+      499,
+      5028
+    ],
+    "fullProofSHA": "d327f25bec07ede8b4f0c76258e858dfcb0035baccc188255309d4608c398b9f",
+    "config": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+    "defaultOffProofSHA": "50621cecb61a8966ad15991c715d353abe4826d6bedf9d5166822248e0d75a8c",
+    "scripts": [
+      57,
+      "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+    ],
+    "assets": [
+      301,
+      "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+    ]
+  },
+  "A0": {
+    "source": [
+      1315,
+      "560cc27de036646e57f1956cc0eba6605532968a998206e3c13135c180be200b"
+    ],
+    "stage": "/tmp/asset-read-lifecycle-1314-v3-a0",
+    "targetExpected": "6 rejection close assertions fail, 4 other pass; expected baseline HOLD only; never adopt"
+  },
+  "B": {
+    "source": [
+      1315,
+      "817c776373d90379e48516882e9dc2412f5e53dbc9ab292b724d9d1cd23ff64e"
+    ],
+    "stage": "/tmp/asset-read-lifecycle-1314-v3-b",
+    "targetExpected": [
+      1,
+      10
+    ],
+    "fullDeferred": [
+      500,
+      5038
+    ]
+  },
+  "restoration": {
+    "stageDriver": [
+      "/tmp/stage-asset-read-lifecycle.py",
+      "a39a3e3e49f804415d8898c95a6cab34684cbf8c",
+      "d4c97f9b36f3344c35ad687246541716b634a8b3bc4137537fac6c88ba92d55a"
+    ],
+    "runDriver": [
+      "/tmp/run-asset-read-lifecycle.py",
+      "28ac8e827c48027953379ac29f7b4c4c25c2ac49",
+      "dcf9f2b44b67f928c45dcf9a7d3b81357f45d6c327ef9e254f682bffce1f02ed"
+    ],
+    "payload": {
+      "assetStore.ts": [
+        "6760630babfea2f10229ead78f3330934e209719",
+        "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4",
+        2542
+      ],
+      "assetStoreReadLifecycle.test.ts": [
+        "e1131231d7b97f0e9357cc3e497208f60785a553",
+        "1b52a562a41ceb1b6aada54e6a60b777a6a26151c416f297b2f04dd92a0b93cc",
+        4116
+      ]
+    },
+    "payloadDir": "/tmp/asset-read-lifecycle-payload",
+    "builtin16PayloadDir": "/tmp/asset-read-lifecycle-builtin16-payload",
+    "builtin16": {
+      "assetReadBuiltin16Actual.worker.ts": [
+        "9a1d8fa2c7f82ec426c9cd072068de9b82bfe2ab",
+        "b426fd0ad007c4e49b91496afdc69b2c81e703cc1973460647175fa8cc7df630",
+        3135
+      ],
+      "vitest.asset-read-builtin16.config.ts": [
+        "3238c48ee7c7c574f7d396b98b9f7796d33642d7",
+        "4c9b6c8ffc8ad1d4c743f0e7390f5209441a0f1c297e84ba1cf2e05d9152d3ce",
+        267
+      ]
+    }
+  },
+  "commands": [
+    "python /tmp/stage-asset-read-lifecycle.py 1314-v3 verify",
+    "python /tmp/stage-asset-read-lifecycle.py 1314-v3 stage-a0 --adoption-proof /tmp/1314-v3-root-adoption-proof.json",
+    "python /tmp/stage-asset-read-lifecycle.py 1314-v3 stage-b --adoption-proof /tmp/1314-v3-root-adoption-proof.json",
+    "python /tmp/run-asset-read-lifecycle.py a0 target",
+    "python /tmp/run-asset-read-lifecycle.py b target",
+    "python /tmp/run-asset-read-lifecycle.py a0 builtin16",
+    "python /tmp/run-asset-read-lifecycle.py b builtin16"
+  ],
+  "deferred": [
+    "python /tmp/run-asset-read-lifecycle.py b app-tsc",
+    "python /tmp/run-asset-read-lifecycle.py b node-tsc",
+    "python /tmp/run-asset-read-lifecycle.py b full",
+    "python /tmp/run-asset-read-lifecycle.py b off"
+  ],
+  "actualBuiltin16": {
+    "source": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "readCount": 16,
+    "authenticatedBytesRequired": true,
+    "dataURLOnly": true,
+    "actualIDBOpenExpected": 0,
+    "networkExpected": 0,
+    "A0BReceiptExact": true,
+    "stageSeparate": true,
+    "notExecuted": true
+  },
+  "raw4Deferred": {
+    "contractPre": "c097f384f639bf8b28ff7544bd4ef85aa052053a549a5a153f371c23a24fcf80",
+    "contractPost": "63a4145e5db68ea51bbbf17148a6adbb280b3522027475a302d0a8fda77a6461",
+    "contractGit": "6a12010e532ae37b5c323ae9d777822cbe2683f0",
+    "onlySourceInventoryRepin": true,
+    "expectedCurrentV3WorkerAndGLBExact": true,
+    "actualNotRun": true
+  },
+  "gate": {
+    "cpu": 1,
+    "minMemKiB": 4194304,
+    "flagsUnset": [
+      "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE",
+      "VITE_FLOOR_POINT_PLACEMENT_PILOT",
+      "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE",
+      "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE",
+      "NODE_OPTIONS"
+    ],
+    "fullAndRaw4NotAuthorizedYet": true
+  },
+  "scope": "custom IDB failed-read ownership; MUGI 16 builtin only unrelated to stall; no memory reduction/browser/operation claim",
+  "priorManifest": "245cea73e2a04dc132016248dd81fbaad7fce8be",
+  "notExecuted": true
+}

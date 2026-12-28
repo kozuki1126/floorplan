@@ -1,0 +1,139 @@
+{
+  "terminal": "DIRTY_FLOORPOINT_1314_SOURCE_ONLY_PREREG_NO_BROWSER",
+  "base": {
+    "source": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "commitObserved": "678b (parent supplied prefix; refresh exact lease before any integration)",
+    "viteConfigSHA": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+    "ordinaryFull": [
+      499,
+      5028
+    ],
+    "priorNativeRaw4ArchiveGit": "d6a94aec39a0b11565ac86d71d1f63e116e2059b"
+  },
+  "candidate": {
+    "source": [
+      1314,
+      "1f33cf367d409f0be273e1fcf2c5d46b073581bdb5862663ca7d6485b668f083"
+    ],
+    "paths": {
+      "src/AppFloorPointPilot.tsx": {
+        "old": [
+          276055,
+          "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e",
+          "80a6e56bb629a53e2cb8ca45d0cae59b42168e2c"
+        ],
+        "new": [
+          276711,
+          "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+          "d0c1ea427a93d3b024ea4748de70dc0bdafea67a"
+        ],
+        "crlf": true,
+        "edits": 8
+      },
+      "src/components/FloorPointPlacementPilotControls.tsx": {
+        "old": [
+          6138,
+          "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+          "561fa722cbc917b1b78a3c482047b12865b9a8b1"
+        ],
+        "new": [
+          6633,
+          "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+          "6294c99d0d3b2a78c98862c79adc70db9752d8ed"
+        ],
+        "crlf": false,
+        "edits": 9
+      },
+      "src/components/Editor2DFloorPointPilot.tsx": {
+        "old": [
+          322097,
+          "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0",
+          "d84239655e542f454f98a1158bba1cd5e57ed2ab"
+        ],
+        "new": [
+          322263,
+          "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+          "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2"
+        ],
+        "crlf": true,
+        "edits": 4
+      },
+      "src/AppFloorPointPilot.test.tsx": {
+        "old": [
+          7042,
+          "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+          "3707c02c638a5739734f6891059be9540608cd6e"
+        ],
+        "new": [
+          8468,
+          "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+          "b479fd9a96cfabd071233fc9218a82c5291f308d"
+        ],
+        "crlf": false,
+        "edits": 4
+      }
+    },
+    "guardedStagePath": "/tmp/floorpoint-dirty-1314-private",
+    "stageScriptGit": "5d566211a1f38ec921b5b068e6aae31fd0c7e10e",
+    "stageScriptSHA": "de76f76ee62e5f7da2ade429696f8dbe8055bca27930d176be397a8a98cc62c3",
+    "virtualActualReadOnlyPass": true,
+    "normalGraphGuards": {
+      "vite.config.ts": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+      "src/App.tsx": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+      "src/components/AppDialog.tsx": "e7555b48d10b948e946111226a733916918e306cfad36d0d8d925a999ed8b515",
+      "src/components/ExportPanel.tsx": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+      "src/components/Inspector.tsx": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+      "src/components/Editor2D.tsx": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "src/lib/floorPointPlacementIntentV1.ts": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+      "src/lib/fixtureAutoPlacement.ts": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+      "src/lib/openingPairPrivateBuildTransformV1.ts": "a11f7c470d6d8c21310108d6fc2ace8f0ad1802a555645d16dc0b9d98a3f4ddf"
+    }
+  },
+  "diagnosis": {
+    "historical1266": "Pure floor point exact source intent; now 1303 dormant native App/Editor/Inspector pilot and quarter-turn adopted default OFF. Existing supported IDs TRE-WT150NB, HR120BT683, KZ W1226 only; no unsupported/surface/wall/ceiling/general registry activation.",
+    "actualSourceObservation": "Current FloorPointControls disables panel confirm when typed x/y differs, but Editor canvas Enter and App confirmation only inspect chosen prior point+valid ghost. Dirty numeric text is local to panel, shared canvas/App cannot see it. Source-supported risk only; old browser never started, no observed actual stale placement claim.",
+    "scope": "Share ephemeral numericDirty via synchronous App draft ref and session; common may-commit guard panel/canvas/App. Input edit marks dirty, ghost blocked + concise status; no hover/nudge replace and no Enter commit while dirty. Input Enter calls numeric Apply only; explicit numeric Apply or explicit new point selection clears dirty, including same value re-apply. Rotation independent, no source dimensions/registry/history/CAS/Undo/Redo edits. Cancel/stale/lock/unsupported retains prior behavior."
+  },
+  "target": {
+    "command": "npx vitest run --maxWorkers=1 --exclude 'evidence/**' src/lib/floorPointPlacementIntentV1.test.ts src/AppFloorPointPilot.test.tsx src/lib/fixtureAutoPlacement.test.ts src/components/FixturePlacementModeControls.test.tsx src/components/InspectorBasicPlacementOrder.test.tsx src/App.test.ts src/lib/walkthroughPrivateFlagV4.test.ts src/components/ExportPanelWalkthroughPackageV4.test.ts src/lib/openingPairPrivateBuildTransformV1.test.ts src/lib/openingPairPrivateZipV2.test.tsx",
+    "expected": [
+      10,
+      135
+    ],
+    "derivation": "Prior quarterturn actual8/127 +1 new dirty helper/SSR case +2 opening transform and5 ZIP tests =10/135; full existing499/5028 +1=499/5029.",
+    "tsc": [
+      "tsconfig.app.json",
+      "tsconfig.node.json"
+    ],
+    "full": [
+      499,
+      5029
+    ],
+    "heavyNotRun": true
+  },
+  "buildGates": [
+    "Fresh candidate default OFF (all4 private flags absent) all8 direct bytes vs current 1314 OFF, not normalized digest. No pilot marker in default.",
+    "Separate current1314 floor-only ON A0/A1 and candidate B, exact floor flag1 and opening/W5/catalog=0. Same7 non-index direct, A0/A1 full8 byte exact, candidate index may differ only floor pilot code. Existing W5/paired opening/catalog markers absent; ordinary labels remain. No combined flags allowed.",
+    "Fresh private ordinary native raw4 (four outputs+receipts byte exact) before any source adoption, no ordinary export/placement authority change."
+  ],
+  "actualGate": {
+    "notRun": true,
+    "priorBrowserHoldPath": "/tmp/floor-point-ui-v2-1271-public-yoru1440-a0/report.json",
+    "priorBrowserHoldSHA": "1cabe64889892f81b5a4390a74257dd4424e455128150f4af591d1ee4ca4e4dd",
+    "priorRunner": "/tmp/floor-point-ui-v2-1271-public.py (source route inspiration only; stale exact pins, must re-pin current fresh build/source/Chromium/natives; no retry/bypass on launch denial)",
+    "cohorts": [
+      "Desktop1440 HIBIKI exact source28 fixtures/14 assets SHA1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd, existing proven TRE-WT-150NB center5000.1/13500.2 mm, prior storage corner4.2501/13.2002; choose 0° initial then test 90° separately only if known clear. Dirty edit X from5000.1→5100.1 without apply; do not claim new position legal until actual ghost verified. Tab/Shift+Tab real keyboard to SVG (no hidden state injection), Enter and Arrow no commit/move, dirty text preserved, old ghost blocked; actual native fixture count/autosave/history unchanged. Apply via input Enter only, no commit; explicit confirm/Enter one candidate exact native type+asset and one Undo/Redo; Cancel/ESC while dirty no-write. Prior actual ON A0/A1 source route fresh for defect witness; if no observed A0 issue, no claim causation.",
+      "390/320 touch HIBIKI tap chosen point, dirty typed mm edit/Apply/explicit new tap replacement, 44px all controls and no overflow at natural viewport, no forced scroll. Real keyboard (R/Enter) and tap are distinct, no synthetic events.",
+      "YORU exact native24 fixtures/12 assets SHAc40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8; existing HR locked/conflict center1100/3291.5; remains blocked/no fallback, rotation conflict, unsupported equipment, readonly/locked level, stale after replacement/Undo, cancel no native write. Existing model/asset/phase source IDs exact. No real aisle/install/load claims."
+    ],
+    "ordinarySix": "A0/B/A1 fresh default OFF native JSON, SVG, DXF, fixture CSV, zone CSV, specification CSV exact unchanged (JSON known updatedAt only per historical user-facing canonical; raw files exact under same fixed clock). Private ON before/after cancel/Undo ordinary six and storage snapshots exact; target commit only fixture/type/verified asset delta. Full viewport strict controls/keyboard screenshots; no replacing actual browser by SSR."
+  },
+  "sourceWritten": false,
+  "testRun": false,
+  "buildRun": false,
+  "browserRun": false,
+  "publicActivation": false
+}

@@ -1,0 +1,123 @@
+{
+  "terminal": "CITIZEN_CSJ36DR240W_SOURCE_MODEL_CANDIDATE_GO_ONLY",
+  "scope": "source-only evidence and candidate modeling brief; no generation, registered entry, placement, quantity, price, fit, electrical compatibility, operation, security or load certification",
+  "primary": {
+    "maker": "シチズン・システムズ",
+    "sku": "CSJ36DR240W",
+    "color": "white",
+    "page": "https://www.citizen-systems.co.jp/printer/accessory/drawer_csj36/",
+    "drawing": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_03.png",
+    "drawingEdition": "live official dimension diagram image; no date/revision shown, no PDF/CAD downloaded; visually inspected full 800×480",
+    "photos": [
+      {
+        "url": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_01.jpg",
+        "confirmed": "white closed front-right/top, centered key, thin dark drawer reveal, rounded pale enclosure, visible dark low feet"
+      },
+      {
+        "url": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_06.jpg",
+        "confirmed": "black same series open interior top view, 3 note wells with presses, 6 coin wells; color-specific white interior not confirmed; no currency geometry/texture"
+      },
+      {
+        "url": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_07.jpg",
+        "confirmed": "white rear detail with black security slot, circular hole and dark rounded foot; not full rear photograph"
+      }
+    ],
+    "sourceReview": "All dimension diagram and listed photos actually seen. No source imagery copied to mesh or texture.",
+    "nominalMm": {
+      "width": 278,
+      "depth": 395,
+      "height": 108,
+      "feetIncluded": true
+    },
+    "drawingFacts": {
+      "sideBodyDepth": 395,
+      "totalHeight": 108,
+      "footHeight": 10,
+      "frontFootCenterFromFrontDatum": 30,
+      "frontRearFootCenterPitch": 352,
+      "rearFootCenterDatumDerived": 382,
+      "remainingRearBodyMarginDerived": 13,
+      "frontAndRearViewsNote": "dimensioned 248/258 and 97/89/8 references on rotated diagram, not confidently attributed to individual panel or feet; preserve source drawing and must independently interpret before assigning component thickness",
+      "keyProjection": "top and side drawing show central lock slightly beyond body front datum; projection not individually dimensioned. Source nominal depth395; a later fixed occupied envelope may exceed395 by measured or explicitly estimated projection. Do not assert actual closed maximum or omit lock to pass source dimension."
+    },
+    "spec": {
+      "capacity": "3 notes, 6 coin",
+      "weightKg": 8.5,
+      "interface": "6P modular",
+      "power": "DC24V from compatible printer, 1A or less, 50–250ms specified",
+      "security": "rear right as viewed from rear security-lock hole; separate lock attachment not included",
+      "key": "manufacturer 2 keys included; no keys inserted or motion in model",
+      "support": "rear fixation holes in drawing, screw/plate/counter structure/anti-tip/cable routing and support load unconfirmed; no actual mounting approval",
+      "material": "exact steel alloy, paint/wall thickness/reflectance not verified; painted light neutral exterior and dark rubber visual proxies only"
+    }
+  },
+  "audit": {
+    "assetLedgerRows": 157,
+    "assetLedgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogRows": 64,
+    "backlogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "gapRows": 37,
+    "gapSha": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+    "commands": [
+      "rg -il 'CSJ36DR240|CSJ36DR|csj36' src assets evidence --glob '!*.svg' --glob '!*.zip' --glob '!*.glb' --glob '!*.gltf' --glob '!*.jsonl'",
+      "find assets public evidence -iname '*csj36*' -o -iname '*citizen*'"
+    ],
+    "observed": "No exact token or named candidate hit in searchable inventory; no active ledger row. No proof about undisclosed files or arbitrary unnamed compressed archives. Existing mPOP POP10CBI WHT JP printer-integrated drawer raw visual HOLD, SCD222U customer display candidate, existing SS-U1/QT-300/QT-30H/Web3800P POS devices and RCS bagging asset all distinct. No registered existing drawer unlinked proof."
+  },
+  "requirements": {
+    "BL029": "P1 決済端末・キャッシュドロア・袋詰台; retail/food service, nominal1–3 planning range, SKU unspecified, pending source. Separate from receipt printer, customer display, bagging counter and automated cash-change machines.",
+    "gapMatrix": "BL029 mini-super checkout reference overlaps BL005 physical conveyor register frame [500,14000,2800,800]; bagging [3000,18800,4200,750] separate function not satisfied by drawer. Neither native placement nor exact drawer quantity asserted.",
+    "samples": [
+      {
+        "path": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+        "sha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "nativeCount": 28,
+        "hostIds": [
+          "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-2"
+        ],
+        "host": "61-838-6-1 black platform 1200×600×910 reference H",
+        "notes": "POS support, wiring, customer-service capacity unconfirmed; no native drawer spec"
+      },
+      {
+        "path": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+        "sha": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "nativeCount": 17,
+        "hostIds": [
+          "fixture-fictional-bakery-mugi-20261227-cash"
+        ],
+        "host": "61-830-18-1 white smalltop-open 1200×600×1100",
+        "notes": "native notes POS equipment, storage/work width, sales quantity unconfirmed; small split top cannot be assumed full W1200 surface"
+      },
+      {
+        "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+        "sha": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "nativeCount": 13,
+        "hostIds": [
+          "fx-atelier-checkout"
+        ],
+        "host": "61-830-18-1 white smalltop-open 1200×600×1100",
+        "notes": "actual host exists, exact drawer requirement unsupported; reference alternative only"
+      }
+    ],
+    "nominalArithmetic": "1200−278=922mm, 600−395=205mm before protrusions, but actual usable top, height, occupied neighboring fixtures, support and electrical/operation/door clearance not established. No automatic fill or placement; these counts are existing counters not drawer procurement counts."
+  },
+  "model": {
+    "id": "citizen-csj36dr240w-closed-off-reference",
+    "state": "closed unloaded OFF static, no currency, no cable/inserted key/lock mounting accessory, no internal tray visible in closed model, no drawn open occupied dimension available",
+    "roles": [
+      "white_coated_shell_proxy",
+      "white_closed_drawer_face_proxy",
+      "dark_recessed_perimeter_reveal_proxy",
+      "centered_silver_lock_bezel_proxy",
+      "dark_rubber_feet_proxy",
+      "rear_security_and_mount_hole_reference"
+    ],
+    "near": "analytic closed thin shell around true perimeter reveal, drawer face separate, centered lock bezel with estimated geometry and no key, four feet only if exact diagram/photo confirms count (otherwise visible source subset and uncertainty), rear holes genuine recess or precise reference marks without arbitrary mechanism, top/side smooth light finish",
+    "mid": "reduce circular segments and small recess detail, retain separate face and feet, lock and source silhouette, material roles unchanged",
+    "far": "closed box with readable seam and lock silhouette/feet, same documented body datum/nominal dimensions and explicit reference protrusion; no hidden interior invented. No exact triangle budget until generator; near≤800/mid≤400/far≤180 suggested targets.",
+    "rawProof": "independent GLB accessor/triangle audit, documented body W278×D395×H108 excluding estimated projection where necessary, local coordinate origin and separate max occupied, signed direction and normals/degenerates/duplicates, closed face/reveal ray checks, front center lock and rear hole roles, exact foot datum where interpretable; no inferred open envelope/support placement",
+    "studioProof": "same CPU1 source camera profile for actual front-oblique and rear-oblique, white paint vs gray/plastic, seam/feet/lock/readability, source image comparison without texture, whole visual HOLD unless independently reviewed; explicit white rear full-photo absence. No source/canonical change. Source quality enough for independent closed visual reference not functional model."
+  },
+  "alternatives": "Discontinued Star mC-Drawer no-go. Busicom BC-DW330M-W material and dimensioned photo available, but exact orthographic not found; Citizen exact diagram strongest. HIBIKI WTB source reference HOLD separate."
+}
