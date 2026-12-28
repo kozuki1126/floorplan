@@ -1,0 +1,54 @@
+"""NNN35002B LE1 source-backed longitudinal reservation comparison only.
+Not an approval of attachment, operation, electrical safety, stock, or install.
+"""
+from dataclasses import dataclass
+from typing import Optional
+LAMP_LENGTH_MM=1200
+BANDS_MM=((130,270),(930,1070))
+DH0222_LENGTH_MM=2000
+DH0222_DRAWING_HOLE_CENTERS_MM=(250,1000,1750)
+MANUAL='https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/04/04/2026040400210684.PDF#page=2'
+DH_DRAWING='https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/05/08/2026050800200368.PDF'
+# Single local host coordinate frame. Blocked station extents required from project/verified source,
+# not silently inferred from hole center, which says nothing about occupied screw-head width.
+@dataclass(frozen=True)
+class Host:
+ id: str
+ length_mm: int
+ blocked_mm: Optional[tuple[tuple[int,int],...]]
+ complete: bool
+def compare(hosts:tuple[Host,...],host_id:str,start_mm:int):
+ scope='図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。'
+ if type(start_mm)is not int or not isinstance(host_id,str)or not host_id:return dict(status='未確認',reason='invalid-coordinate-or-host',scope=scope)
+ if any(not isinstance(h,Host)or not h.id or type(h.length_mm)is not int or h.length_mm<=0 for h in hosts)or len({h.id for h in hosts})!=len(hosts):return dict(status='未確認',reason='invalid-or-duplicate-host',scope=scope)
+ h=next((h for h in hosts if h.id==host_id),None)
+ if h is None:return dict(status='未確認',reason='single-host-not-observed',scope=scope)
+ body=(start_mm,start_mm+LAMP_LENGTH_MM);bands=tuple((start_mm+a,start_mm+b)for a,b in BANDS_MM)
+ base=dict(hostId=h.id,bodyMM=body,bandsMM=bands,scope=scope)
+ if body[0]<0 or body[1]>h.length_mm:return dict(base,status='図上不適合',reason='outside-single-host')
+ if h.blocked_mm is None or any(not isinstance(q,tuple)or len(q)!=2 or any(type(x)is not int for x in q)or not 0<=q[0]<=q[1]<=h.length_mm for q in h.blocked_mm):return dict(base,status='未確認',reason='blocked-stations-missing-or-invalid')
+ hits=tuple((i,q)for i,(a,b)in enumerate(bands,1)for q in h.blocked_mm if max(a,q[0])<=min(b,q[1]))
+ if hits:return dict(base,status='図上不適合',reason='blocked-station-crosses-band',hits=hits)
+ if h.complete is not True:return dict(base,status='未確認',reason='blocked-station-coverage-incomplete')
+ return dict(base,status='既知の禁止位置との交差なし',reason='source-bands-clear-of-reported-stations')
+if __name__=='__main__':
+ import json
+ S=Host('synthetic-A',2000,((700,700),),True)
+ cases=[
+ ('synthetic400',compare((S,),'synthetic-A',400),'既知の禁止位置との交差なし'),
+ ('synthetic500',compare((S,),'synthetic-A',500),'図上不適合'),
+ ('edge-touch',compare((Host('edge',2000,((630,630),),True),),'edge',500),'図上不適合'),
+ ('unconnected-two',compare((Host('one',1000,(),True),Host('two',1000,(),True)),'one',0),'図上不適合'),
+ ('unknown-stations',compare((Host('unknown',2000,None,False),),'unknown',400),'未確認'),
+ ('incomplete-stations',compare((Host('partial',2000,(),False),),'partial',400),'未確認'),
+ ('known-block-incomplete',compare((Host('partial',2000,((700,700),),False),),'partial',500),'図上不適合'),
+ ('invalid-station',compare((Host('invalid',2000,((700,699),),True),),'invalid',400),'未確認'),
+ ('missing-host',compare((S,),'other',400),'未確認'),
+ ('duplicated-host-id',compare((S,S),'synthetic-A',400),'未確認'),
+ ('actual-hole-centers-not-station-width',compare((Host('DH0222-drawing-only',2000,None,False),),'DH0222-drawing-only',400),'未確認'),
+ ('out-of-host',compare((S,),'synthetic-A',801),'図上不適合')]
+ for name,actual,expected in cases:assert actual['status']==expected,(name,actual,expected)
+ assert cases[0][1]['bandsMM']==((530,670),(1330,1470))
+ assert cases[1][1]['bandsMM']==((630,770),(1430,1570))
+ assert cases[1][1]['hits']==((1,(700,700)),)
+ print(json.dumps(dict(terminal='PASS_SOURCE_ONLY_NNN_BAND_RESERVATION_QA_NOT_INSTALLATION',manual=MANUAL,dhDrawing=DH_DRAWING,dhDrawingHoleCentersMM=DH0222_DRAWING_HOLE_CENTERS_MM,cases=[dict(name=n,actual=a,expected=e)for n,a,e in cases]),ensure_ascii=False,indent=2))

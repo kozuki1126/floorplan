@@ -1,0 +1,297 @@
+{
+  "terminal": "PASS_SOURCE_ONLY_NNN_BAND_RESERVATION_QA_NOT_INSTALLATION",
+  "manual": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/04/04/2026040400210684.PDF#page=2",
+  "dhDrawing": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/05/08/2026050800200368.PDF",
+  "dhDrawingHoleCentersMM": [
+    250,
+    1000,
+    1750
+  ],
+  "cases": [
+    {
+      "name": "synthetic400",
+      "actual": {
+        "hostId": "synthetic-A",
+        "bodyMM": [
+          400,
+          1600
+        ],
+        "bandsMM": [
+          [
+            530,
+            670
+          ],
+          [
+            1330,
+            1470
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "既知の禁止位置との交差なし",
+        "reason": "source-bands-clear-of-reported-stations"
+      },
+      "expected": "既知の禁止位置との交差なし"
+    },
+    {
+      "name": "synthetic500",
+      "actual": {
+        "hostId": "synthetic-A",
+        "bodyMM": [
+          500,
+          1700
+        ],
+        "bandsMM": [
+          [
+            630,
+            770
+          ],
+          [
+            1430,
+            1570
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "図上不適合",
+        "reason": "blocked-station-crosses-band",
+        "hits": [
+          [
+            1,
+            [
+              700,
+              700
+            ]
+          ]
+        ]
+      },
+      "expected": "図上不適合"
+    },
+    {
+      "name": "edge-touch",
+      "actual": {
+        "hostId": "edge",
+        "bodyMM": [
+          500,
+          1700
+        ],
+        "bandsMM": [
+          [
+            630,
+            770
+          ],
+          [
+            1430,
+            1570
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "図上不適合",
+        "reason": "blocked-station-crosses-band",
+        "hits": [
+          [
+            1,
+            [
+              630,
+              630
+            ]
+          ]
+        ]
+      },
+      "expected": "図上不適合"
+    },
+    {
+      "name": "unconnected-two",
+      "actual": {
+        "hostId": "one",
+        "bodyMM": [
+          0,
+          1200
+        ],
+        "bandsMM": [
+          [
+            130,
+            270
+          ],
+          [
+            930,
+            1070
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "図上不適合",
+        "reason": "outside-single-host"
+      },
+      "expected": "図上不適合"
+    },
+    {
+      "name": "unknown-stations",
+      "actual": {
+        "hostId": "unknown",
+        "bodyMM": [
+          400,
+          1600
+        ],
+        "bandsMM": [
+          [
+            530,
+            670
+          ],
+          [
+            1330,
+            1470
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "未確認",
+        "reason": "blocked-stations-missing-or-invalid"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "incomplete-stations",
+      "actual": {
+        "hostId": "partial",
+        "bodyMM": [
+          400,
+          1600
+        ],
+        "bandsMM": [
+          [
+            530,
+            670
+          ],
+          [
+            1330,
+            1470
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "未確認",
+        "reason": "blocked-station-coverage-incomplete"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "known-block-incomplete",
+      "actual": {
+        "hostId": "partial",
+        "bodyMM": [
+          500,
+          1700
+        ],
+        "bandsMM": [
+          [
+            630,
+            770
+          ],
+          [
+            1430,
+            1570
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "図上不適合",
+        "reason": "blocked-station-crosses-band",
+        "hits": [
+          [
+            1,
+            [
+              700,
+              700
+            ]
+          ]
+        ]
+      },
+      "expected": "図上不適合"
+    },
+    {
+      "name": "invalid-station",
+      "actual": {
+        "hostId": "invalid",
+        "bodyMM": [
+          400,
+          1600
+        ],
+        "bandsMM": [
+          [
+            530,
+            670
+          ],
+          [
+            1330,
+            1470
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "未確認",
+        "reason": "blocked-stations-missing-or-invalid"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "missing-host",
+      "actual": {
+        "status": "未確認",
+        "reason": "single-host-not-observed",
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "duplicated-host-id",
+      "actual": {
+        "status": "未確認",
+        "reason": "invalid-or-duplicate-host",
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "actual-hole-centers-not-station-width",
+      "actual": {
+        "hostId": "DH0222-drawing-only",
+        "bodyMM": [
+          400,
+          1600
+        ],
+        "bandsMM": [
+          [
+            530,
+            670
+          ],
+          [
+            1330,
+            1470
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "未確認",
+        "reason": "blocked-stations-missing-or-invalid"
+      },
+      "expected": "未確認"
+    },
+    {
+      "name": "out-of-host",
+      "actual": {
+        "hostId": "synthetic-A",
+        "bodyMM": [
+          801,
+          2001
+        ],
+        "bandsMM": [
+          [
+            931,
+            1071
+          ],
+          [
+            1731,
+            1871
+          ]
+        ],
+        "scope": "図上長手方向の寸法比較のみ。取付・電気・配光・施工は未確認。",
+        "status": "図上不適合",
+        "reason": "outside-single-host"
+      },
+      "expected": "図上不適合"
+    }
+  ]
+}
