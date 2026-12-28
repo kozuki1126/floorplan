@@ -1,0 +1,30 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1301,
+    "02c4a3ceaee07684840346838303fb757c45f0d4ed3fac51579728fa6d28458b"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 1,
+  "logSha256": "aa75f5a4dffc84721c241611441fcf8a6c83eba9ce71d49396aee4130db2e61a",
+  "logBytes": 152514,
+  "sourceExact": true,
+  "expectedCounts": [
+    493,
+    4992
+  ],
+  "actualCounts": [
+    null,
+    null
+  ],
+  "exactCounts": false,
+  "adoption": false,
+  "ordinaryActualAdmission": false,
+  "alternateW5Parity": false
+}

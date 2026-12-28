@@ -1,0 +1,68 @@
+{
+  "terminal": "FOS_DOUBLE_SOURCE_ONLY_STATIC_AST_PASS_ACTUAL_NOT_RUN",
+  "sku": "9999-8181rk1512",
+  "nominalMm": [
+    1200,
+    880,
+    1500
+  ],
+  "sourcePlateMm": {
+    "upper": [
+      1190,
+      360
+    ],
+    "base": [
+      1190,
+      410
+    ]
+  },
+  "upperCount": 4,
+  "baseCount": 2,
+  "referenceOnly": true,
+  "sourceDir": "/tmp/fos-double-source-v1",
+  "git": {
+    "SOURCE.md": {
+      "oid": "0f5e41fc2c215c7d62cf4bbfc209393596649c75",
+      "sha256": "274ddd6fecdba94077db9fcee326b6483e23a1420a80d875e1f77d6b56b85a90",
+      "bytes": 5499
+    },
+    "generate.py": {
+      "oid": "c11b8c08384be9e90ff87df666cac87c509ab70f",
+      "sha256": "0c9a588bdf897a55d37e691321505f1a67d5f22bab1bf116081a55abd32311a1",
+      "bytes": 4420
+    },
+    "verify.py": {
+      "oid": "48e6df42770e45c6b71ba5e4d9f2cbedbd3b3ab4",
+      "sha256": "c6402c9808075290f0acdac9c421c389502f79910c66977927503cb2f82ed653",
+      "bytes": 7065
+    },
+    "render_studio.py": {
+      "oid": "c5df6a0a0d699f63e0fa17d23d22955776814ef8",
+      "sha256": "7598d3662efdddf8ec0c1c939ae2fa8e988f11c3f81f0c314fbe5fcf88dd25bf",
+      "bytes": 6349
+    },
+    "audit_studio.py": {
+      "oid": "f58ea68b4e41b654728c82af0afe0c6c8a9422e3",
+      "sha256": "c80218c09f05cbd893b10f777c406e0f389a9d427f151040a16cdd8f3ba452c1",
+      "bytes": 2552
+    },
+    "dedup.json": {
+      "oid": "9004b72549fb6685e40acc504d9b26fe74a28426"
+    }
+  },
+  "commands": [
+    "blender -b -t 1 --python-exit-code 1 --python /tmp/fos-double-source-v1/generate.py -- /tmp/fos-double-actual-v1",
+    "python /tmp/fos-double-source-v1/verify.py /tmp/fos-double-actual-v1",
+    "blender -b -t 1 --python-exit-code 1 --python /tmp/fos-double-source-v1/render_studio.py -- /tmp/fos-double-actual-v1 /tmp/fos-double-studio-v1",
+    "python /tmp/fos-double-source-v1/audit_studio.py /tmp/fos-double-actual-v1 /tmp/fos-double-studio-v1"
+  ],
+  "gates": [
+    "root grants CPU1; check MemAvailable≥4GiB, stop on genuine hold",
+    "fresh output directories, capture original stdout/stderr separately",
+    "only raw PASS authorizes studio, no retake or threshold loosening",
+    "studio source raw sha and imported model digest pre/post exact",
+    "same fixed two 640x640/48spp CPU1 cameras, source model projected bounds margin≥7.5%",
+    "studio technical PASS does not mean source appearance/pass or physical mount",
+    "retain prior KZ physical mounting HOLD; no registry/native layout mutation"
+  ]
+}

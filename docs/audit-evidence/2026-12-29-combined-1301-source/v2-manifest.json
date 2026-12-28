@@ -1,0 +1,66 @@
+{
+  "terminal": "SOURCE_ONLY_HISTORICAL_RESERVATION_LABEL_TEST_V2",
+  "base": [
+    1301,
+    "02c4a3ceaee07684840346838303fb757c45f0d4ed3fac51579728fa6d28458b"
+  ],
+  "candidate": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "paths": [
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.test.tsx",
+      "pre": [
+        6906,
+        "63177f99bd4327364e0a7914ec3f95c9a53767d9cdb5f7dcd1235862f328d1e1"
+      ],
+      "post": [
+        7043,
+        "6fb9d4d379ebf33d4f5de3bc8e2691280a48f4e2752e161f6bf7dd85f1d410fc"
+      ],
+      "git": "cabf80484d3667d9b7702617c2e022fff27d4438"
+    }
+  ],
+  "runtimeSourceUnchanged": true,
+  "originalExpectationsExceptTwoExactIntendedLabelsUnchanged": true,
+  "additionalUnderlyingSourceAssertions": [
+    "gap.state===unplaced-reference",
+    "non-ramen-quick candidateReference.state===unregistered-reference"
+  ],
+  "sourceInverseExact": true,
+  "actual": false,
+  "requiresFirstFullTerminalProof": true,
+  "sourceGenerator": [
+    {
+      "name": "generator",
+      "git": "3493c6e80ee82c67cc039d1ec41e5a402a0196f0",
+      "exact": true
+    },
+    {
+      "name": "test",
+      "git": "cabf80484d3667d9b7702617c2e022fff27d4438",
+      "exact": true
+    }
+  ],
+  "firstFullPartialStatus": "7 parameterized NoodlePlanningComparisonPanel original ramen tests failed; stack details terminal pending; do not execute until verified",
+  "firstFullPartialManifest": "fb7ea77539482705bc15c2cd5c5ffa4de1c7d187",
+  "target": [
+    "src/components/NoodlePlanningComparisonPanel.test.tsx",
+    "src/components/PlanningAssetCauseReadout.test.tsx",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/planningReservationReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/lib/fixtureModelStatus.test.ts",
+    "src/lib/businessSampleDocument.test.ts"
+  ],
+  "expectedTarget": [
+    7,
+    72
+  ],
+  "expectedFull": [
+    493,
+    4992
+  ],
+  "scope": "No runtime changes, no test threshold weakening, all source calculations and 6-SKU checks and synthetic negative cases retained, exact replacement of historical status label only. No adoption or public/ordinary output."
+}

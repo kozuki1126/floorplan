@@ -1,0 +1,36 @@
+{
+  "terminal": "NORMAL_1301_FIRST_FULL_HOLD_HISTORICAL_LABEL_EXPECTATION",
+  "source": [
+    1301,
+    "02c4a3ceaee07684840346838303fb757c45f0d4ed3fac51579728fa6d28458b"
+  ],
+  "partialManifest": "fb7ea77539482705bc15c2cd5c5ffa4de1c7d187",
+  "raw": [
+    {
+      "name": "full.log",
+      "sha256": "aa75f5a4dffc84721c241611441fcf8a6c83eba9ce71d49396aee4130db2e61a",
+      "bytes": 152514,
+      "git": "b26fd8d9b5b330065a769bc982f8aca7de4a9c81",
+      "remoteExact": true
+    },
+    {
+      "name": "full.json",
+      "sha256": "e969d35191686fd00e25ee78d70427c87a9fcf1a1c82a01d9e4ab6d08e55744b",
+      "bytes": 591,
+      "git": "cf9d8f346ccc667ffc03b6875eba682aebc4e776",
+      "remoteExact": true
+    }
+  ],
+  "actualCounts": {
+    "filesPassed": 492,
+    "filesTotal": 493,
+    "testsPassed": 4985,
+    "testsTotal": 4992,
+    "failures": 7,
+    "durationSec": 657.96
+  },
+  "allFailureStack": "src/components/NoodlePlanningComparisonPanel.test.tsx:27:18",
+  "diagnosis": "All seven parameterized original ramen cases expect obsolete 'P0　麺ゆで機・未配置' rather than intended historical source label 'P0　麺ゆで機・元未配置予約'. Type and prior target had passed. Existing gap state, geometry, all comparison data unchanged; corrected candidate test-only adds source state assertions and updates exact display text including old MREY origin label. Full first HOLD remains.",
+  "v2SourceManifest": "5dd72ab85dd775f6b66761f0e3f8e5ab4f7a3ade",
+  "noAdoption": true
+}
