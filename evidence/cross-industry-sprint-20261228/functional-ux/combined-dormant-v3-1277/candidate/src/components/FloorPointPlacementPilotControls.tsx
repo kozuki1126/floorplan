@@ -1,0 +1,49 @@
+import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';
+import {FLOOR_POINT_PILOT_PRESETS,floorPointTicksFromNumeric,floorPointTicksFromPointer,type FloorPointTicks,previewFloorPointPlacement} from '../lib/floorPointPlacementIntentV1';
+export type FloorPointPreview=ReturnType<typeof previewFloorPointPlacement>;
+export interface FloorPointPilotCanvasSession {
+ presetId:keyof typeof FLOOR_POINT_PILOT_PRESETS;
+ label:string; point:FloorPointTicks|null; result:FloorPointPreview|null; chosen:boolean;
+ onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onCancel:()=>void;onConfirm:()=>void;
+}
+export function floorPointMmText(t:number){return (t/10).toFixed(1);}
+export function parseFloorPointMmText(s:string):number|null{
+ if(!/^-?\d{1,6}(?:\.\d)?$/.test(s.trim()))return null;
+ const [whole,fraction='0']=s.trim().replace(/^-/,'').split('.');
+ const ticks=(Number(whole)*10+Number(fraction))*(s.trim().startsWith('-')?-1:1);
+ return Number.isSafeInteger(ticks)&&Math.abs(ticks)<=5000000?(ticks===0?0:ticks):null;
+}
+export function floorPointPointerSample(e:Pick<PointerEvent<SVGSVGElement>,'clientX'|'clientY'>,toMeters:(x:number,y:number)=>{x:number;y:number},snapStep:number|null){
+ const p=toMeters(e.clientX,e.clientY);return floorPointTicksFromPointer(p.x,p.y,snapStep);
+}
+const issues:Record<string,string>={'unsupported-preset':'対象外モデル','source-unconfirmed':'原本未確認','level-locked':'階ロック','stale-lease':'図面が変更されました','invalid-point':'座標未確認','outside':'外形外','fixture':'什器重複','wall':'壁重複','obstacle':'障害物重複','core':'コア重複','invalid':'位置未確認','asset-conflict':'モデル情報不一致','invalid-id':'識別子不一致'};
+export function FloorPointPilotGhost({session,scale}:{session:FloorPointPilotCanvasSession;scale:number}){
+ if(!session.point)return null;
+ const [w,d]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+ const x=session.point.xDeciMm/10000-w/2000,y=session.point.yDeciMm/10000-d/2000;
+ const valid=session.result?.ok===true;
+ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'}><rect x={x} y={y} width={w/1000} height={d/1000} fill={valid?'#26b986':'#e25454'} fillOpacity={.22} stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale} strokeDasharray={`${7/scale} ${4/scale}`}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={valid?'#118459':'#bf2626'} strokeWidth={1.5/scale}/></g>
+}
+export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession}){
+ const [x,setX]=useState(''),[y,setY]=useState('');
+ const xRef=useRef<HTMLInputElement>(null);
+ useEffect(()=>{if(session.point){setX(floorPointMmText(session.point.xDeciMm));setY(floorPointMmText(session.point.yDeciMm));}},[session.point]);
+ const [w,d,h]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+ const currentX=parseFloorPointMmText(x),currentY=parseFloorPointMmText(y);
+ const exactShown=!!session.point&&currentX===session.point.xDeciMm&&currentY===session.point.yDeciMm;
+ const status=session.result?.ok?'閉形状の位置候補':session.result?issues[session.result.reason]??'位置未確認':'図面をタップ・クリック';
+ const apply=()=>{const px=parseFloorPointMmText(x),py=parseFloorPointMmText(y);session.onPoint(px===null||py===null?null:floorPointTicksFromNumeric(px,py),true);};
+ const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();}};
+ return <section data-floor-point-controls="" aria-label="図面配置候補" onKeyDown={key} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>
+  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>
+  <div role="status" aria-live="polite" aria-atomic="true" style={{fontSize:12}}>{status} ／ 施工・通路未確認</div>
+  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>
+   <label>中心 X (mm)<input ref={xRef} aria-label="配置中心 X ミリメートル" inputMode="decimal" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>setX(e.target.value)}/></label>
+   <label>中心 Y (mm)<input aria-label="配置中心 Y ミリメートル" inputMode="decimal" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>setY(e.target.value)}/></label>
+  </div><div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:6}}>
+   <button type="button" style={{minHeight:44,minWidth:0}} disabled={currentX===null||currentY===null} onClick={apply}>座標確認</button>
+   <button type="button" style={{minHeight:44,minWidth:0}} disabled={!session.chosen||!exactShown||session.result?.ok!==true} onClick={session.onConfirm}>配置確定</button>
+   <button type="button" style={{minHeight:44,minWidth:0}} onClick={session.onCancel}>取消</button>
+  </div>
+ </section>;
+}

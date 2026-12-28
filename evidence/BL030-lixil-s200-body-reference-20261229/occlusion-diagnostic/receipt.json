@@ -1,0 +1,431 @@
+{
+  "terminal": "S200_EXISTING_CAMERA_OCCLUSION_GEOMETRY_DIAGNOSTIC_ONLY",
+  "rawSHA": "3a3d09e4918af6d58490133b811716339cfdfc9e05b8a37e41700a44269ed4a5",
+  "studioReceiptSHA": "d62b4b6c2bfa30c373bce80fa5133dbdfae902b23360c7a594cda84144288806",
+  "actualPriorCameras": [
+    {
+      "name": "front",
+      "camera": [
+        0,
+        1.8,
+        0.91
+      ],
+      "target": [
+        0,
+        0,
+        0.27
+      ],
+      "elevationDeg": 19.57312583041019,
+      "probes": [
+        {
+          "id": "bore",
+          "pointMm": [
+            0,
+            7,
+            0
+          ],
+          "distanceFrontOfTargetMm": 191.6984,
+          "hitMm": [
+            0,
+            71.2208,
+            -180.621
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "left",
+          "pointMm": [
+            -70,
+            29.403,
+            0
+          ],
+          "distanceFrontOfTargetMm": 195.1059,
+          "hitMm": [
+            -70,
+            94.7654,
+            -183.8316
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "right",
+          "pointMm": [
+            70,
+            29.403,
+            0
+          ],
+          "distanceFrontOfTargetMm": 195.1059,
+          "hitMm": [
+            70,
+            94.7654,
+            -183.8316
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "rear",
+          "pointMm": [
+            0,
+            33.778,
+            70
+          ],
+          "distanceFrontOfTargetMm": 273.85,
+          "hitMm": [
+            0,
+            125.5204,
+            -188.0255
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "front",
+          "pointMm": [
+            0,
+            33.778,
+            -70
+          ],
+          "distanceFrontOfTargetMm": 117.6927,
+          "hitMm": [
+            0,
+            73.2062,
+            -180.8917
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        }
+      ]
+    },
+    {
+      "name": "oblique",
+      "camera": [
+        1.15,
+        1.5,
+        1.2
+      ],
+      "target": [
+        0,
+        0,
+        0.27
+      ],
+      "elevationDeg": 26.198844113313328,
+      "probes": [
+        {
+          "id": "bore",
+          "pointMm": [
+            0,
+            7,
+            0
+          ],
+          "distanceFrontOfTargetMm": 263.6454,
+          "hitMm": [
+            143.9308,
+            123.3962,
+            -187.7358
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "left",
+          "pointMm": [
+            -70,
+            29.403,
+            0
+          ],
+          "distanceFrontOfTargetMm": 268.3318,
+          "hitMm": [
+            76.4892,
+            147.8682,
+            -191.0729
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        },
+        {
+          "id": "right",
+          "pointMm": [
+            70,
+            29.403,
+            0
+          ],
+          "distanceFrontOfTargetMm": 252.6934,
+          "hitMm": [
+            207.9518,
+            140.964,
+            -179.9371
+          ],
+          "normal": [
+            0.514305,
+            -0.176404,
+            -0.839269
+          ]
+        },
+        {
+          "id": "rear",
+          "pointMm": [
+            0,
+            33.778,
+            70
+          ],
+          "distanceFrontOfTargetMm": 370.9595,
+          "hitMm": [
+            202.5163,
+            197.5521,
+            -194.1517
+          ],
+          "normal": [
+            0.374872,
+            -0.201012,
+            -0.905022
+          ]
+        },
+        {
+          "id": "front",
+          "pointMm": [
+            0,
+            33.778,
+            -70
+          ],
+          "distanceFrontOfTargetMm": 161.8643,
+          "hitMm": [
+            88.3659,
+            105.2391,
+            -185.2599
+          ],
+          "normal": [
+            0,
+            -0.135113,
+            -0.99083
+          ]
+        }
+      ]
+    }
+  ],
+  "prospectiveCamera": {
+    "name": "high_oblique_prospective",
+    "camera": [
+      0.65,
+      0.75,
+      2.9
+    ],
+    "target": [
+      0,
+      0,
+      0.27
+    ],
+    "elevationDeg": 69.32521611759161,
+    "probes": [
+      {
+        "id": "bore",
+        "pointMm": [
+          0,
+          7,
+          0
+        ],
+        "distanceFrontOfTargetMm": null,
+        "hitMm": null,
+        "normal": null
+      },
+      {
+        "id": "left",
+        "pointMm": [
+          -70,
+          29.403,
+          0
+        ],
+        "distanceFrontOfTargetMm": 0,
+        "hitMm": [
+          -70,
+          29.403,
+          0
+        ],
+        "normal": [
+          0.192312,
+          0.981334,
+          0
+        ]
+      },
+      {
+        "id": "right",
+        "pointMm": [
+          70,
+          29.403,
+          0
+        ],
+        "distanceFrontOfTargetMm": 0,
+        "hitMm": [
+          70,
+          29.403,
+          0
+        ],
+        "normal": [
+          -0.192312,
+          0.981334,
+          0
+        ]
+      },
+      {
+        "id": "rear",
+        "pointMm": [
+          0,
+          33.778,
+          70
+        ],
+        "distanceFrontOfTargetMm": 0.0002,
+        "hitMm": [
+          0,
+          33.7782,
+          69.9999
+        ],
+        "normal": [
+          0,
+          0.96377,
+          -0.266733
+        ]
+      },
+      {
+        "id": "front",
+        "pointMm": [
+          0,
+          33.778,
+          -70
+        ],
+        "distanceFrontOfTargetMm": 0.0002,
+        "hitMm": [
+          0.0001,
+          33.7782,
+          -70.0001
+        ],
+        "normal": [
+          0,
+          0.96377,
+          0.266733
+        ]
+      }
+    ]
+  },
+  "actualRawSection": [
+    {
+      "xMm": 0,
+      "zMm": -210,
+      "verticalHitHeightsMm": [
+        271.733,
+        304.615
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": -190,
+      "verticalHitHeightsMm": [
+        140,
+        240.628
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": -160,
+      "verticalHitHeightsMm": [
+        9.792,
+        129.491
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": -120,
+      "verticalHitHeightsMm": [
+        7.023,
+        47.616
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": -80,
+      "verticalHitHeightsMm": [
+        4.254,
+        36.546
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": -40,
+      "verticalHitHeightsMm": [
+        1.485,
+        25.475
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 40,
+      "verticalHitHeightsMm": [
+        1.485,
+        25.475
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 80,
+      "verticalHitHeightsMm": [
+        4.254,
+        36.546
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 120,
+      "verticalHitHeightsMm": [
+        7.023,
+        47.616
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 160,
+      "verticalHitHeightsMm": [
+        9.792,
+        140.057
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 190,
+      "verticalHitHeightsMm": [
+        140,
+        338.93
+      ]
+    },
+    {
+      "xMm": 0,
+      "zMm": 210,
+      "verticalHitHeightsMm": [
+        369.733,
+        483.769
+      ]
+    }
+  ],
+  "scope": "Raw triangle ray check. Source prior full appearance HOLD, no actual new render. Inner depth and roll/rim radii versus maker unknown; do not adjust geometry by invented target. No installation/plumbing/render acceptance."
+}
