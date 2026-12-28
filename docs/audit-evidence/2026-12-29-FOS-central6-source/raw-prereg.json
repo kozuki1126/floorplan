@@ -1,0 +1,44 @@
+{
+  "terminal": "FOS6_WHOLE_PRIVATE_RAW_SOURCE_STATIC_READY_NOT_EXECUTED",
+  "frozenSource1255": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "runner": {
+    "path": "/tmp/run-localmart-fos6-raw-v1.sh",
+    "oid": "f78a1146dc9277eb1c0ea80bd21bfaf5cfe671c9"
+  },
+  "inputDir": "/tmp/fos6-raw-input-v1",
+  "files": {
+    "localmartFos6CustomRaw.worker.ts": {
+      "oid": "ee0412f28662225148cdf8a20e78e1c526fbff01",
+      "sha256": "cedd26b3dd05a1b4ab073e06a3750d75fae8f98195411742716ba4aeb188d5e1"
+    },
+    "vitest.localmart-fos6-raw.config.ts": {
+      "oid": "dd320e6d13100c5314ea1bcaae99389088d0a48f",
+      "sha256": "ee835df0fbb77647dea0750b2a3deed300e1113586586a1123f00ec04cc3e12c"
+    },
+    "localmart-fos6-raw-compare.py": {
+      "oid": "f8ceb15bd181246bd51c7c4070ebad0ef05601df",
+      "sha256": "02ab033cd3f40d5b0f26b10a02c2899eea2e73ed2a7d8ef7820449a35a555c83"
+    },
+    "cad-audit-v2.json": {
+      "oid": "34fa804e8b34e7fb6a4404ece91df7e91f1e35ff",
+      "sha256": "64f2ae4d1869ea18cc09aaf21a7f9e22dd3754869b86f02d2236949698a37e7f"
+    }
+  },
+  "output": "/tmp/localmart-fos6-raw-v1/{A0,B,A1}",
+  "audit": "/tmp/localmart-fos6-raw-v1-independent-audit.json",
+  "gates": [
+    "root grant only; CPU1 max1, bounded90s wait before each unchanged available≥4GiB, fresh per-arm process, preserve previous results and stop first HOLD",
+    "A0/A1 whole raw byte identical prior XFX12 source",
+    "B only six changed custom root subtrees, all27 non-target fixture raw graph and entire remaining graph exact including source 12 XFX OFF, ceiling, walls, openings, material/texture/accessor bytes",
+    "actual source custom GLB standard validation and source raw SHA, 6x492 tri and independent exact directed position/normalized normals at encoding six decimals and materials semantics",
+    "whole raw A0/A1 103406 vs expected B99710, 48 line segments each",
+    "strict CAD actual worker and corrected independent V2 receipt pins; V1 harness HOLD and XFX historic CAD original HOLD preserved",
+    "no render, scene support/load/route/price/stock/fixture registry adoption"
+  ],
+  "staticChecks": [
+    "Node stripTypeScriptTypes parse worker/config",
+    "Python AST comparator",
+    "bash -n runner"
+  ],
+  "cameraNext": "fixed central eye [5213,7600,1620], aim [5213,4300,900], 20mm lens provisional prereg before actual raw ray proof; all six source inner shelf rails source owner targets and near5 must pass, no rendering until exact actual camera/actor proof."
+}
