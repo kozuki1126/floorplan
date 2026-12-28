@@ -1,0 +1,103 @@
+{
+  "terminal": "CEILING_MOUNT_PHASE1B_SOURCE_ONLY_CONSUMER_PLAN",
+  "source": {
+    "inventory": [
+      1255,
+      "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+    ],
+    "files": {
+      "src/types.ts": [
+        28526,
+        "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60"
+      ],
+      "src/App.tsx": [
+        266142,
+        "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b"
+      ],
+      "src/lib/ceilingMountIngressProtection.ts": [
+        2007,
+        "42a130ebfb5b0c58a1f4d1bbd43149ebd79c5b0a3f81b418a14143f101e60d39"
+      ],
+      "src/lib/storage.ts": [
+        60546,
+        "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+      ],
+      "src/lib/fixturePlacement.ts": [
+        159666,
+        "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599"
+      ],
+      "src/lib/geometry.ts": [
+        27912,
+        "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653"
+      ],
+      "src/lib/validate.ts": [
+        65224,
+        "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7"
+      ],
+      "src/lib/fixtureDrawingMount.ts": [
+        3171,
+        "ee093e0c394dee09399b7221d9316b509e1f336ae3eb405456a6eb3534b89a51"
+      ],
+      "src/lib/planSvg.ts": [
+        285471,
+        "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+      ],
+      "src/lib/exporters.ts": [
+        136420,
+        "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b"
+      ],
+      "src/lib/equipmentSchedule.ts": [
+        19467,
+        "e1ef3a83850af357248f25b9664c33cab3b0ef122c3fb54fe9f9a404e3070719"
+      ],
+      "src/lib/wallElevationSvg.ts": [
+        8675,
+        "564388fb15ba79f2787f98abf20c8f8f6e70876c991465d70a2c9b67ce2bd7dd"
+      ],
+      "src/lib/fixtureAutoPlacement.ts": [
+        29879,
+        "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f"
+      ],
+      "src/lib/a3RecoveryCanonicalSource.ts": [
+        3973,
+        "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389"
+      ],
+      "src/lib/walkthroughPlanV1.ts": [
+        13663,
+        "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5"
+      ],
+      "src/components/Inspector.tsx": [
+        213298,
+        "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47"
+      ],
+      "src/components/ThreePreview.tsx": [
+        1424058,
+        "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878"
+      ],
+      "src/data/fixtureAssets.ts": [
+        119247,
+        "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2"
+      ]
+    }
+  },
+  "planGit": "172f36dacdce6cd50625d73329995a3e660addcb",
+  "phase0": "1dc4f6eb946757977358469da882d7b8928f339e",
+  "adoptedPhase1A": "91946dac6a1468dc50bb30c90dd29adafc30350d",
+  "sourceAnchors": {
+    "types": "259 Ceiling, 502 Fixture, 768 document version4",
+    "storage": "78 makeDocument, 155-277 protected recovery/writes, 297 parse, 350 supports normalize, 656 sanitizeFixture",
+    "fixturePlacement": "1288 XFX identity, 1290 nominal, 1310 author contact, 1409 numeric legacy",
+    "ThreePreview": "9 fixturePlacementBaseElevation callers; 6465 exportGlb, 22244 createGlbExportStaging",
+    "validate": "414 fixtureVerticalIntervals, 520 baseElevation",
+    "drawing": "fixtureDrawingMount, planSvg 1349, exporters439/964, equipmentSchedule50, wallElevationSvg30/33",
+    "canonical": "a3RecoveryCanonicalSource canonicalDocumentJson; walkthroughPlanV1 132"
+  },
+  "scope": "private classifier + typed known-structural parser + exact inverse, no runtime schema admission; later XFX source-backed OFF direct-contact pilot only after all consumer gate; FYY unregistered",
+  "actual": {
+    "testsRun": false,
+    "build": false,
+    "browser": false,
+    "renderer": false,
+    "rootChanged": false
+  }
+}
