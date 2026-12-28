@@ -1,0 +1,71 @@
+{
+  "status": "APPEND_ONLY_SOURCE_PROOF_NO_REGISTRY_OR_REQUIREMENT_CHANGE",
+  "scope": "Independent documentation companion delta, no application source, asset registry, price, existing backlog changes. Root may attach exact artifacts without adopting registration.",
+  "base": {
+    "companionGit": "35029c1194247c629658ed7d0127ba56c01748f5",
+    "companionSha256": "301b25b9a3369c18fee86560ea1f6da0085dbd976ee05dea0dab9b095d457505",
+    "rows": 11,
+    "assetLedger": {
+      "git": "57547f618b1d71590e723a1ed3dfa658500ca176",
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+      "rows": 157
+    },
+    "backlog": {
+      "git": "8125e75a7b531249496ef8ba5963c61a0ebf7596",
+      "sha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+      "rows": 64
+    }
+  },
+  "delta": {
+    "newKey": "BL026-SPF-140-D700-H850-source-proof",
+    "fullCompanionGit": "a0ff7883c81b3d2ca0901d39a8834431c6abc530",
+    "fullCompanionSha256": "017757a5322c9bf40f05221b439a85f9e88a74cfe642759d33dc6721f33c918d",
+    "fullBytes": 22579,
+    "fullRows": 12,
+    "appendOnlyRowGit": "73550f4b33f67363bd607409cbe3ddbd78fd34af",
+    "appendOnlyRowSha256": "2426afba9619333c3c850e6dd1353bf5bde1a314cf816c08eee6d4f057d9e4bd",
+    "prior11RowsAndHeaderByteExact": true,
+    "registration": false,
+    "fulfillment": false,
+    "actualArchiveManifest": "93b84785c09ae7e863543de1a7fb35ca2a64e185",
+    "rawAndVisualSameArchiveSha256": "4f9055ee29846c827e79d6fa2e11cd6392eb39118b28f347f1037da77dd8b1c3"
+  },
+  "correctionBL036": {
+    "classification": "REGISTERED_DEVELOPMENT_STATIC_REFERENCE_NOT_PLACED_IN_CURRENT_YORU; source requirements unfulfilled, visual/front occlusion and physical function unknown; not a missing-model SKU. Do not count as truly absent.",
+    "authority": "BL-036 current backlog explicitly integrated_development and related_existing_preset maruzen-mihl10-back1325-reference; asset-ledger data row150/file line151 exact same preset; nominal600×750×450 vs estimated model600×765×1325 includes guard/cap, no physical maximum claim.",
+    "source": [
+      {
+        "path": "src/data/fixtureAssets.ts",
+        "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+        "witness": "lines976–979 and placement mode line1882 floor"
+      },
+      {
+        "path": "src/lib/verifiedImportRegistry.ts",
+        "sha256": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+        "witness": "line53 exact presetId revision0.1.0 sourceDimensions600/765/1325 floor"
+      },
+      {
+        "path": "src/lib/builtinAssets.ts",
+        "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+        "witness": "Near and Far imported lines59/60 and registered lines336/337"
+      },
+      {
+        "path": "src/assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-near.glb",
+        "sha256": "ea3ba41e4594519045024f9bc2562c12c850d6e283f0822f696a5c872c248247"
+      },
+      {
+        "path": "src/assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-far.glb",
+        "sha256": "a207d9303d50942e2ba718a459831eda32de746fae92cff7b0cf9318e574349d"
+      }
+    ],
+    "placement": {
+      "currentNative": "evidence/fictional-store-audit-20261227/ramen.floorplan.json SHA c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8, exact MIHL10 placement count 0",
+      "existingOtherAlternates": [
+        "assets/samples/ramen-mihl10-reference-trial.json SHA d46538b9dbc1096f0a43d951ffb99d2293d84004e6ca63ceb7f3354eed5b0207, exact one placement",
+        "assets/samples/ramen-vtb20-estimated-ticket-trial.json SHA be7a66b74c9c3d643e42af173a5da4ee0c03b6975187f084b800985f9c95adbb, same logical trial placement"
+      ],
+      "sameTrialKey": "mihl10-static-trial; rect[2500,2200,600,765]; modelState P1-static-off-estimated-projection-reference; floor. Two sample alternatives not two physical unit demands."
+    },
+    "correctionOnly": "No BL036 new companion product row; correct classification in report/requirement taxonomy only. Prior historical matrix classified zero candidate from then-matched candidate set; do not infer absent model from that number. Current direct source shows registered development static reference, not real-time GPU or deployment."
+  }
+}
