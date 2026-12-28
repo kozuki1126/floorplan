@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "cafe-p0-ceiling-lighting-priority-reference-v1",
+  "scope": "source-only fictional design planning; no authored native ceiling or fixture placement; no optical/electrical/installation certification",
+  "source": {
+    "nativeSha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+    "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+    "cameraSamplesSha256": "e6d579db8f6f8466b6d8e01e74d4770d284aecf94236d677395f4753e930e257",
+    "nativeFixtureCount31": true,
+    "nativeCeilingsEmpty": true,
+    "nativeCeilingCount": 0
+  },
+  "ceilingHost": {
+    "status": "awaiting-source-owned-model-agent-candidate",
+    "symbol": "C underside elevation mm",
+    "exampleOnlyC": 2740,
+    "exampleOnlyNotAuthored": true,
+    "requireOneFullSameLevelUniqueHost": true,
+    "exampleOnlyXfxLowerFl": 2690,
+    "exampleOnlyPendantBottomFl": 1740,
+    "exampleOnlyPendantGapAboveTable": 990
+  },
+  "kitchen": {
+    "sourceZoneBoundsMm": {
+      "x": [
+        0,
+        9000
+      ],
+      "y": [
+        0,
+        3250
+      ]
+    },
+    "existingRegisteredSKU": {
+      "presetId": "panasonic-xfx450denle9",
+      "model": "XFX450DEN LE9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "nearSha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "nearTriangles": 1392,
+      "draws": 3,
+      "manufacturerPage": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=XFX450DEN+LE9&id=S00391063",
+      "catalogReferenceOnly": {
+        "cctK": 5000,
+        "lumens": 5200,
+        "manufacturerElectricW": 31.9,
+        "ra": 83,
+        "massKg": 2.4,
+        "manufacturerTaxExcludedYen": 33600,
+        "dimming": false
+      },
+      "renderCurrent": "OFF no emission/photometry"
+    },
+    "fixedReferenceCenters": [
+      {
+        "id": "planning-kitchen-xfx-ref-1",
+        "centerPlanMm": [
+          1500,
+          1625
+        ],
+        "bounds": {
+          "x": [
+            875,
+            2125
+          ],
+          "y": [
+            1510,
+            1740
+          ]
+        },
+        "rotationDeg": 0,
+        "nominalMm": [
+          1250,
+          230,
+          50
+        ],
+        "hostElevationFormula": "C",
+        "lowerFlFormula": "C - 50",
+        "state": "existing-registered-off-reference-not-placed"
+      },
+      {
+        "id": "planning-kitchen-xfx-ref-2",
+        "centerPlanMm": [
+          4500,
+          1625
+        ],
+        "bounds": {
+          "x": [
+            3875,
+            5125
+          ],
+          "y": [
+            1510,
+            1740
+          ]
+        },
+        "rotationDeg": 0,
+        "nominalMm": [
+          1250,
+          230,
+          50
+        ],
+        "hostElevationFormula": "C",
+        "lowerFlFormula": "C - 50",
+        "state": "existing-registered-off-reference-not-placed"
+      },
+      {
+        "id": "planning-kitchen-xfx-ref-3",
+        "centerPlanMm": [
+          7500,
+          1625
+        ],
+        "bounds": {
+          "x": [
+            6875,
+            8125
+          ],
+          "y": [
+            1510,
+            1740
+          ]
+        },
+        "rotationDeg": 0,
+        "nominalMm": [
+          1250,
+          230,
+          50
+        ],
+        "hostElevationFormula": "C",
+        "lowerFlFormula": "C - 50",
+        "state": "existing-registered-off-reference-not-placed"
+      }
+    ],
+    "referenceCount3": true,
+    "conditionalTotals": {
+      "listedLumensArithmetic": 15600,
+      "listedElectricalWArithmetic": 95.7,
+      "listedYenArithmeticTaxExcluded": 100800,
+      "notIlluminanceOrBudget": true
+    },
+    "clearanceUnknown": [
+      "ceiling structural mounting",
+      "wiring",
+      "HVAC/sprinklers/ducts",
+      "hygiene/wet/rating",
+      "actual optical distribution",
+      "actual project lighting requirement"
+    ]
+  },
+  "dining": {
+    "referenceProduct": {
+      "registered": false,
+      "manufacturer": "Panasonic",
+      "model": "SLB15081W",
+      "manufacturerPage": "https://www2.panasonic.biz/jp/catalog/lighting/products/detail/shouhin.php?at=mvdetail&ct=zentai&hinban=SLB15081W&id=S00412134",
+      "nominal": {
+        "diameterMm": 250,
+        "heightMm": 250,
+        "totalHeightAdjustableMm": [
+          480,
+          1880
+        ]
+      },
+      "catalogReferenceOnly": {
+        "cctK": 2700,
+        "lumens": 729,
+        "manufacturerElectricW": 7.4,
+        "ra": 90,
+        "massKg": 0.8,
+        "manufacturerTaxExcludedYen": 69000,
+        "dimming": false
+      },
+      "ceilingConnection": "hook type ceiling rosette; commercial suitability and host unknown",
+      "sourceModelStatus": "UNREGISTERED priority research / source drawing required"
+    },
+    "reservations": [
+      {
+        "id": "planning-dining-pendant-ref-1",
+        "tableId": "fixture-fictional-cafe-morning-light-seat0-t",
+        "centerPlanMm": [
+          2900,
+          7235
+        ],
+        "tableNominalMm": [
+          1100,
+          670,
+          750
+        ],
+        "envelopeDiameterMm": 250,
+        "bodyHeightMm": 250,
+        "totalDropMm": 1000,
+        "projectedTableMarginMm": {
+          "x": 425,
+          "y": 210
+        },
+        "lowerFlFormula": "C - 1000",
+        "tableTopGapFormula": "C - 1750",
+        "state": "unregistered-manufacturer-reference-not-placed",
+        "planRouteCircleEdgeSampleMinMm": 1739.15888461238,
+        "nearestRouteSample": 166
+      },
+      {
+        "id": "planning-dining-pendant-ref-2",
+        "tableId": "fixture-fictional-cafe-morning-light-seat1-t",
+        "centerPlanMm": [
+          7100,
+          6535
+        ],
+        "tableNominalMm": [
+          1100,
+          670,
+          750
+        ],
+        "envelopeDiameterMm": 250,
+        "bodyHeightMm": 250,
+        "totalDropMm": 1000,
+        "projectedTableMarginMm": {
+          "x": 425,
+          "y": 210
+        },
+        "lowerFlFormula": "C - 1000",
+        "tableTopGapFormula": "C - 1750",
+        "state": "unregistered-manufacturer-reference-not-placed",
+        "planRouteCircleEdgeSampleMinMm": 1925.0004134437663,
+        "nearestRouteSample": 113
+      },
+      {
+        "id": "planning-dining-pendant-ref-3",
+        "tableId": "fixture-fictional-cafe-morning-light-seat2-t",
+        "centerPlanMm": [
+          2900,
+          10035
+        ],
+        "tableNominalMm": [
+          1100,
+          670,
+          750
+        ],
+        "envelopeDiameterMm": 250,
+        "bodyHeightMm": 250,
+        "totalDropMm": 1000,
+        "projectedTableMarginMm": {
+          "x": 425,
+          "y": 210
+        },
+        "lowerFlFormula": "C - 1000",
+        "tableTopGapFormula": "C - 1750",
+        "state": "unregistered-manufacturer-reference-not-placed",
+        "planRouteCircleEdgeSampleMinMm": 2025.0084157379802,
+        "nearestRouteSample": 15
+      },
+      {
+        "id": "planning-dining-pendant-ref-4",
+        "tableId": "fixture-fictional-cafe-morning-light-seat3-t",
+        "centerPlanMm": [
+          7100,
+          9135
+        ],
+        "tableNominalMm": [
+          1100,
+          670,
+          750
+        ],
+        "envelopeDiameterMm": 250,
+        "bodyHeightMm": 250,
+        "totalDropMm": 1000,
+        "projectedTableMarginMm": {
+          "x": 425,
+          "y": 210
+        },
+        "lowerFlFormula": "C - 1000",
+        "tableTopGapFormula": "C - 1750",
+        "state": "unregistered-manufacturer-reference-not-placed",
+        "planRouteCircleEdgeSampleMinMm": 1925.0955155864322,
+        "nearestRouteSample": 43
+      }
+    ],
+    "conditionalTotals": {
+      "listedLumensArithmetic": 2916,
+      "listedElectricalWArithmetic": 29.6,
+      "listedYenArithmeticTaxExcluded": 276000,
+      "notIlluminanceOrBudget": true
+    },
+    "ambientFunctionalGeneralLighting": "UNCONFIRMED; pendant source-only accent/small task proposal not proof of sufficient total lighting"
+  },
+  "presentation": {
+    "rendererCurrent": "ThreePreview hemisphere/sun/fill; existing XFX static OFF; no RectAreaLights",
+    "proposed": "after exact source-owned ceiling and optional exact native OFF-light geometry approval, independent presentation-only light records bound to existing accepted fixture IDs; rectangular diffuse area at C-55 under inactive cover reference (1210x76 mm approximate subdimension), source CCT qualitative 5000K; actual optical output, wattage/radiance and photometry unknown. Set explicit illustrative CG power in separate prereg after baseline with valid ceiling/daylight, not convert catalog electric W or lm to Blender watts. Keep fixture OFF in native/ordinary export; CG optical layer explicitly active reference, no product photometry. Dining warm accent requires sourced registered geometry or explicit fictional temporary non-product rendered object with approval; no hidden emitters.",
+    "nativeMutated": false,
+    "geometryMutated": false,
+    "priceOrDemandMutated": false,
+    "actualLightingAdmission": false
+  }
+}

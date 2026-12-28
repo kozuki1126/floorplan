@@ -1,0 +1,110 @@
+{
+  "terminal": "SOURCE_ONLY_CEIL1_THREE_XFX_OFF_VARIANT_PARSE_AND_HOST_REFERENCE_PASS_NOT_ACCEPTED",
+  "baseNativeSha": "4d0dd1d6a934772bc3e12a0e1ceab3adfb6924cdf2db97d2d3107f1dbe6d52cd",
+  "baseCanonical": "09ae84f3a1dafbdd5b93b13b7fb0739754805385fa7f62d481d30615c2f8a24d",
+  "newNativeSha": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+  "newCanonical": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+  "changedOnly": [
+    "append fixtures3",
+    "append shared fixtureType1",
+    "append existing registered near asset1"
+  ],
+  "sourcePins": {
+    "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+    "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "src/types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+    "assets/catalog/panasonic-xfx450denle9.json": "c1b609c8e55d537eacb3bd22801ef45ad92dcdf0908967fe928293d056032305",
+    "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e"
+  },
+  "reverseDiffExact": true,
+  "parsedReverseDiffExact": true,
+  "fixtureCount": 34,
+  "assetCount": 14,
+  "typeCount": 32,
+  "unchangedOriginalFixtures": 31,
+  "unchangedGapCount": 4,
+  "ceilingUnchanged": {
+    "id": "ceiling-fictional-cafe-P0-service-reference-v1",
+    "name": "主天井（架空意匠参考・FL2740）",
+    "levelId": "level_ground",
+    "x": 0,
+    "y": 0,
+    "width": 9,
+    "depth": 11.5,
+    "elevation": 2.74,
+    "thickness": 0.06,
+    "materialId": "mat_ceiling_white",
+    "locked": false
+  },
+  "rows": [
+    {
+      "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+      "assetPresetId": "panasonic-xfx450denle9",
+      "x": 0.875,
+      "y": 1.51,
+      "exactNominal": [
+        1.25,
+        0.23,
+        0.05
+      ],
+      "referenceFlMm": [
+        2690,
+        2740
+      ],
+      "hostId": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "missingHostRejected": true,
+      "duplicateHostRejected": true,
+      "editedNominalRejected": true
+    },
+    {
+      "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+      "assetPresetId": "panasonic-xfx450denle9",
+      "x": 3.875,
+      "y": 1.51,
+      "exactNominal": [
+        1.25,
+        0.23,
+        0.05
+      ],
+      "referenceFlMm": [
+        2690,
+        2740
+      ],
+      "hostId": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "missingHostRejected": true,
+      "duplicateHostRejected": true,
+      "editedNominalRejected": true
+    },
+    {
+      "id": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+      "assetPresetId": "panasonic-xfx450denle9",
+      "x": 6.875,
+      "y": 1.51,
+      "exactNominal": [
+        1.25,
+        0.23,
+        0.05
+      ],
+      "referenceFlMm": [
+        2690,
+        2740
+      ],
+      "hostId": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "missingHostRejected": true,
+      "duplicateHostRejected": true,
+      "editedNominalRejected": true
+    }
+  ],
+  "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+  "unregisteredPendantPlaced": 0,
+  "priceNoneAdded": true,
+  "defaultGenericClearanceNotMEP": true,
+  "oldCameraPlanStale": true,
+  "rawOrActualRenderStatus": "HOLD_PENDING_CEIL1 actual and independent raw source stage",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
