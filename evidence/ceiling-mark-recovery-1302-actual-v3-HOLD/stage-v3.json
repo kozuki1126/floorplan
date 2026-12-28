@@ -1,0 +1,7835 @@
+{
+  "terminal": "ACTUAL_WORKER_STAGES_V3_DETACHED_EXACT_ONLY",
+  "A": "/tmp/offline-cg-source-package-ceiling-mark-recovery-1301-v2-actual-A-v3",
+  "B": "/tmp/offline-cg-source-package-ceiling-mark-recovery-1302-actual-B-v3",
+  "A_source": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "B_source": [
+    1302,
+    "45e16d56b052aaf9b4bbd5137ea749cd3a3b06252a616117064441c1a605ad1c"
+  ],
+  "firstActualStageHold": {
+    "rootReported": true,
+    "stage": "frozen(BASE,OLD) before any actual stage or worker execution",
+    "path": "src/AppFloorPointPilot.tsx",
+    "observedPriorLinkCount": 5,
+    "baselineContentExact": true
+  },
+  "baselineSharedInodeWitnesses": [
+    {
+      "path": "src/App.test.ts",
+      "device": 39,
+      "inode": 464155,
+      "nlink": 5
+    },
+    {
+      "path": "src/App.tsx",
+      "device": 39,
+      "inode": 464154,
+      "nlink": 4
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "device": 39,
+      "inode": 465460,
+      "nlink": 5
+    },
+    {
+      "path": "src/AppFloorPointPilot.tsx",
+      "device": 39,
+      "inode": 465461,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465207,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-mid.glb",
+      "device": 39,
+      "inode": 465208,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465209,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/aicohsha-as25c-closed-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465210,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/aicohsha-as25c-closed-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465211,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/chiyoda-epd0945c-m-closed-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465212,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/chiyoda-epd0945c-m-closed-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465213,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/cimbali-m26dt2cptts-handle600-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465214,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/cimbali-m26dt2cptts-handle600-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465215,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/cimbali-mod2-empty-hopper-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465216,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/cimbali-mod2-empty-hopper-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465217,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/combiwith-bkw62k-open-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465218,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/combiwith-bkw62k-open-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465219,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/daikin-byfp56d-visible8-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465220,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/daikin-byfp56d-visible8-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465221,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465222,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/daikin-f40ztep-w-indoor-closed-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465223,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465224,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/first-comabo-cm691-yellow-open-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465225,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/fujimak-frbc121eb-closed-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465226,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/fujimak-frbc121eb-closed-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465227,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/fujitsu-asx404r2w-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465228,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/fujitsu-asx404r2w-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465229,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465230,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465231,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/glory-vtb20-closed-ticket-reference-d360-estimated-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465232,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/glory-vtb20-closed-ticket-reference-d360-estimated-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465233,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-diw30ap-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465234,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-diw30ap-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465235,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-far.glb",
+      "device": 39,
+      "inode": 465236,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-ft90snj-handle626-v0.1.4-near.glb",
+      "device": 39,
+      "inode": 465237,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hmn18d-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465238,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hmn18d-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465239,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465240,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465241,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hr75bt3-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465242,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hr75bt3-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465243,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465244,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-hrf120bt3-handle683-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465245,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-im25m2-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465246,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-im25m2-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465247,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-jwe400tuc-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465248,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-jwe400tuc-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465249,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-mic3a-min403-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465250,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-mic3a-min403-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465251,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-pte100h3wb-wh-min840-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465252,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-pte100h3wb-wh-min840-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465253,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465254,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rft120mtcj-handle476-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465255,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rt120mncgml-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465256,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rt120mncgml-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465257,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465258,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rt150mncj-handle626-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465259,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rts120std-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465260,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rts120std-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465261,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rts90std-front459-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465262,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-rts90std-front459-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465263,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-ssb48dt-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465264,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/hoshizaki-ssb48dt-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465265,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-billy-80-202-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465266,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-billy-80-202-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465267,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465268,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-kallax-20351884-white-upright-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465269,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-metod-h80-5-open-drawers-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465270,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-metod-h80-5-open-drawers-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465271,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-norden-70422394-white-one-leaf-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465272,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465273,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-09420394-black-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465274,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-09420394-black-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465275,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465276,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465277,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465278,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465279,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465280,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-stig-10498419-black-63-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465281,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-stig-10498419-black-63-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465282,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-vedbo-10417456-white-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465283,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/ikea-vedbo-10417456-white-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465284,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/jcm-jcmc310-closed-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465285,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/jcm-jcmc310-closed-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465286,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465287,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465288,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465289,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465290,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bds156-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465291,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bds156-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465292,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs1096-bg950-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465293,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs1096-bg950-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465294,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465295,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465296,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs2096-bg950-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465297,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bs2096-bg950-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465298,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bshd064h-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465299,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bshd064h-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465300,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465301,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bsm1-126r-bg950-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465302,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bsm1-126rn-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465303,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bsm1-126rn-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465304,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw096-bg950-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465305,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw096-bg950-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465306,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw126-bg950-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465307,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw126-bg950-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465308,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw156-bg950-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465309,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-bw156-bg950-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465310,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-cr44-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465311,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-cr44-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465312,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-m822e-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465313,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-m822e-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465314,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbk4-stand770645850-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465315,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbk4-stand770645850-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465316,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465317,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465318,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbrc620-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465319,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mbrc620-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465320,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mcf085b-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465321,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mcf085b-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465322,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mef5tae-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465323,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mef5tae-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465324,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-meg066-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465325,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-meg066-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465326,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465327,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mehx-t126-closed632-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465328,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465329,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465330,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mgtx126f-backguard1000-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465331,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mgtx126f-backguard1000-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465332,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mih02c-raised135-static-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465333,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mih02c-raised135-static-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465334,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465335,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mihl10-back1325-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465336,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mrycl06-fixed-lift1190-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465337,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mrycl06-fixed-lift1190-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465338,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-msdl5151-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465339,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-msdl5151-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465340,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465341,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-mshc30se-ramp-reference-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465342,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-ssc05msd-fixed740625715-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465343,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/maruzen-ssc05msd-fixed740625715-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465344,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-gk2509s3-wall-reference-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465345,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-gk2509s3-wall-reference-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465346,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-jtsb116lh-wall-reference-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465347,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-jtsb116lh-wall-reference-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465348,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465349,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465350,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/okamura-63y6am-za75-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465351,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/okamura-63y6am-za75-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465352,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/okamura-6h75lg-za75-single1240-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465353,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/okamura-6h75lg-za75-single1240-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465354,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-cslx903d2-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465355,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-cslx903d2-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465356,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465357,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es120fu-open-glass-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465358,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465359,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb",
+      "device": 39,
+      "inode": 465360,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465361,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465362,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465363,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465364,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465365,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465366,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465367,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465368,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb",
+      "device": 39,
+      "inode": 465369,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465370,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/sdrs-agvg390x-handle4745-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465371,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/sdrs-agvg390x-handle4745-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465372,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465373,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465374,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465375,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-26-5-1-white-board-single-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465376,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465377,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465378,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465379,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465380,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-651-3-1-black-net-double-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465381,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-651-3-1-black-net-double-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465382,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-651-3-4-black-net-double-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465383,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-651-3-4-black-net-double-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465384,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465385,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465386,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465387,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465388,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465389,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465390,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465391,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465392,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465393,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465394,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465395,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465396,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-mid.glb",
+      "device": 39,
+      "inode": 465397,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465398,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-39-2-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465399,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-830-39-2-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465400,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465401,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465402,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tic-a2cpi-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465403,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tic-a2cpi-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465404,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465405,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465406,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-pr-150-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465407,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt150nb-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465408,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt150nb-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465409,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt180nb-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465410,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt180nb-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465411,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt180nb-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465412,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt90nb-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465413,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre-wt90nb-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465414,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre3s120-bg1000-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465415,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tanico-tre3s120-bg1000-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465416,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-web3800p-g3-customer104-v0.1.0-far.glb",
+      "device": 39,
+      "inode": 465417,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-web3800p-g3-customer104-v0.1.0-near.glb",
+      "device": 39,
+      "inode": 465418,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-web3800p-g3-customer104-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465419,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-web3800p-g3-customer104-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465420,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465421,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/teraoka-webspeeza-sl-s-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465422,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tiger-jno-a361xs-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465423,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/tiger-jno-a361xs-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465424,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465425,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465426,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-qt30h-12-black-18deg-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465427,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-qt30h-12-black-18deg-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465428,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-ssu1-156-20deg-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465429,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toshibatec-ssu1-156-20deg-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465430,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toto-ls705-nw1-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465431,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toto-ls705-nw1-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465432,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toto-yh650-white-empty-wall-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465433,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/toto-yh650-white-empty-wall-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465434,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-pvn901ec100-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465435,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-pvn901ec100-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465436,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465437,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-mid.glb",
+      "device": 39,
+      "inode": 465438,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-sl20-red-darkgray-folded-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465439,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-uds211w10-min168-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465440,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamato-uds211w10-min168-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465441,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-ca387000xmb-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465442,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-ca387000xmb-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465443,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-cl513000xmb-closed-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465444,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-cl513000xmb-closed-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465445,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-ya97lidbl-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465446,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-ya97lidbl-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465447,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yb168lwn-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465448,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yb168lwn-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465449,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yb173lle-min600-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465450,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yb173lle-min600-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465451,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yg41lpc-v0.1.3-far.glb",
+      "device": 39,
+      "inode": 465452,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yg41lpc-v0.1.3-near.glb",
+      "device": 39,
+      "inode": 465453,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yo52lpc-v0.1.2-far.glb",
+      "device": 39,
+      "inode": 465454,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yo52lpc-v0.1.2-near.glb",
+      "device": 39,
+      "inode": 465455,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yw20lid-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465456,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/yamazaki-yw20lid-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465457,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-far.glb",
+      "device": 39,
+      "inode": 465458,
+      "nlink": 5
+    },
+    {
+      "path": "src/assets/builtin/zap-a25706-single-mesh-925515-v0.1.1-near.glb",
+      "device": 39,
+      "inode": 465459,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/AppDialog.test.tsx",
+      "device": 39,
+      "inode": 464930,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/AppDialog.tsx",
+      "device": 39,
+      "inode": 464931,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ApparelLg90CheckoutComparison.test.tsx",
+      "device": 39,
+      "inode": 464932,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ApparelLg90CheckoutComparison.tsx",
+      "device": 39,
+      "inode": 464933,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ArchitecturalOpeningNativePdfDownload.css",
+      "device": 39,
+      "inode": 464934,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ArchitecturalOpeningNativePdfDownload.test.tsx",
+      "device": 39,
+      "inode": 464935,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ArchitecturalOpeningNativePdfDownload.tsx",
+      "device": 39,
+      "inode": 464936,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/BakeryNarrowCheckoutComparison.test.tsx",
+      "device": 39,
+      "inode": 464937,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/BakeryNarrowCheckoutComparison.tsx",
+      "device": 39,
+      "inode": 464938,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/BasicFixtureAngleInput.test.tsx",
+      "device": 39,
+      "inode": 464939,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/BasicFixtureAngleInput.tsx",
+      "device": 39,
+      "inode": 464940,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Bk93wBreadReservationReference.test.tsx",
+      "device": 39,
+      "inode": 464941,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Bl008ChilledReservationComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 464942,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Bl008ChilledReservationComparisonPanel.tsx",
+      "device": 39,
+      "inode": 464943,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CatalogPresetIdentity.test.tsx",
+      "device": 39,
+      "inode": 464944,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CatalogPresetIdentity.tsx",
+      "device": 39,
+      "inode": 464945,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CatalogThumbnail.css",
+      "device": 39,
+      "inode": 464946,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CatalogThumbnail.test.tsx",
+      "device": 39,
+      "inode": 464947,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CatalogThumbnail.tsx",
+      "device": 39,
+      "inode": 464948,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Checkout1800Reference.test.tsx",
+      "device": 39,
+      "inode": 464949,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Checkout1800Reference.tsx",
+      "device": 39,
+      "inode": 464950,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.css",
+      "device": 39,
+      "inode": 464951,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.test.tsx",
+      "device": 39,
+      "inode": 464952,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutCustomPlateReferenceDialog.tsx",
+      "device": 39,
+      "inode": 464953,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutLongRunComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 464954,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutLongRunComparisonPanel.tsx",
+      "device": 39,
+      "inode": 464955,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "device": 39,
+      "inode": 465185,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutPlacementPreviewPanel.tsx",
+      "device": 39,
+      "inode": 465184,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutReservationComparison.test.tsx",
+      "device": 39,
+      "inode": 464956,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutReservationComparison.tsx",
+      "device": 39,
+      "inode": 464957,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutSupportPlanningReferencePanel.test.tsx",
+      "device": 39,
+      "inode": 465177,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutSupportPlanningReferencePanel.tsx",
+      "device": 39,
+      "inode": 465176,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutSupportReferenceSession.test.tsx",
+      "device": 39,
+      "inode": 465175,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/CheckoutSupportReferenceSession.tsx",
+      "device": 39,
+      "inode": 465174,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.css",
+      "device": 39,
+      "inode": 465195,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465196,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DesignAuthorityDisclosure.tsx",
+      "device": 39,
+      "inode": 465197,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionNominalPoseReference.css",
+      "device": 39,
+      "inode": 464958,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionNominalPoseReference.integration.test.tsx",
+      "device": 39,
+      "inode": 464959,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionNominalPoseReference.test.tsx",
+      "device": 39,
+      "inode": 464960,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionNominalPoseReference.tsx",
+      "device": 39,
+      "inode": 464961,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceAppDialog.css",
+      "device": 39,
+      "inode": 464962,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceAppDialog.test.tsx",
+      "device": 39,
+      "inode": 464963,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceAppDialog.tsx",
+      "device": 39,
+      "inode": 464964,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.css",
+      "device": 39,
+      "inode": 464965,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "device": 39,
+      "inode": 464966,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "device": 39,
+      "inode": 464967,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Editor2D.test.tsx",
+      "device": 39,
+      "inode": 464968,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Editor2D.tsx",
+      "device": 39,
+      "inode": 464969,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Editor2DFloorPointPilot.tsx",
+      "device": 39,
+      "inode": 465203,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/EquipmentDrawingOverview.css",
+      "device": 39,
+      "inode": 464970,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/EquipmentDrawingOverview.test.tsx",
+      "device": 39,
+      "inode": 464971,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/EquipmentTitleNativePdfDownload.css",
+      "device": 39,
+      "inode": 464972,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/EquipmentTitleNativePdfDownload.test.tsx",
+      "device": 39,
+      "inode": 464973,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/EquipmentTitleNativePdfDownload.tsx",
+      "device": 39,
+      "inode": 464974,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanel.test.ts",
+      "device": 39,
+      "inode": 464975,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "device": 39,
+      "inode": 464928,
+      "nlink": 4
+    },
+    {
+      "path": "src/components/ExportPanelBusinessSamplesDisclosure.css",
+      "device": 39,
+      "inode": 465182,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelBusinessSamplesDisclosure.test.ts",
+      "device": 39,
+      "inode": 465183,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelFictionalCatalogPilot.css",
+      "device": 39,
+      "inode": 465202,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelFictionalCatalogPilot.tsx",
+      "device": 39,
+      "inode": 465201,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelStandardCompact.css",
+      "device": 39,
+      "inode": 464976,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelStandardCompact.test.ts",
+      "device": 39,
+      "inode": 464977,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      "device": 39,
+      "inode": 464927,
+      "nlink": 4
+    },
+    {
+      "path": "src/components/FictionalProjectCatalogDetails.test.tsx",
+      "device": 39,
+      "inode": 465200,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FictionalProjectCatalogDetails.tsx",
+      "device": 39,
+      "inode": 465199,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureGeometryInspectionCard.test.tsx",
+      "device": 39,
+      "inode": 464978,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureGeometryInspectionCard.tsx",
+      "device": 39,
+      "inode": 464979,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixturePairMeasurementThumbnail.test.tsx",
+      "device": 39,
+      "inode": 464980,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixturePairMeasurementThumbnail.tsx",
+      "device": 39,
+      "inode": 464981,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.css",
+      "device": 39,
+      "inode": 464982,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.test.tsx",
+      "device": 39,
+      "inode": 464983,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.tsx",
+      "device": 39,
+      "inode": 464984,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureSpecificationCard.mpr3.test.tsx",
+      "device": 39,
+      "inode": 464985,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureSpecificationCard.tsx",
+      "device": 39,
+      "inode": 464986,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureSpecificationCard.vtb20.test.tsx",
+      "device": 39,
+      "inode": 464987,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureUnitCostInput.test.tsx",
+      "device": 39,
+      "inode": 464988,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FixtureUnitCostInput.tsx",
+      "device": 39,
+      "inode": 464989,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/FloorPointPlacementPilotControls.tsx",
+      "device": 39,
+      "inode": 465204,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Header.responsive.test.tsx",
+      "device": 39,
+      "inode": 464990,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "device": 39,
+      "inode": 464991,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/HeaderInteractionModeCompact.css",
+      "device": 39,
+      "inode": 465179,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Inspector.test.tsx",
+      "device": 39,
+      "inode": 464992,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "device": 39,
+      "inode": 464923,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "device": 39,
+      "inode": 464993,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.css",
+      "device": 39,
+      "inode": 465193,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465194,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.tsx",
+      "device": 39,
+      "inode": 465192,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorFloorPointPilot.tsx",
+      "device": 39,
+      "inode": 464922,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorOperationGuide.test.tsx",
+      "device": 39,
+      "inode": 464994,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorOperationGuide.tsx",
+      "device": 39,
+      "inode": 464995,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/InspectorReferenceCompact.css",
+      "device": 39,
+      "inode": 464996,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/IntracNsvd2680CheckoutComparison.test.tsx",
+      "device": 39,
+      "inode": 464997,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/IntracNsvd2680CheckoutComparison.tsx",
+      "device": 39,
+      "inode": 464998,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/KzLinkedReservationComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 464999,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/KzLinkedReservationComparisonPanel.tsx",
+      "device": 39,
+      "inode": 465000,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.test.tsx",
+      "device": 39,
+      "inode": 465180,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/KzOptionalShelfReferenceSession.tsx",
+      "device": 39,
+      "inode": 465181,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/LengthInput.test.tsx",
+      "device": 39,
+      "inode": 465001,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/LengthInput.tsx",
+      "device": 39,
+      "inode": 465002,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ManufacturerReferenceBudgetSummary.css",
+      "device": 39,
+      "inode": 465003,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ManufacturerReferenceBudgetSummary.test.tsx",
+      "device": 39,
+      "inode": 465004,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ManufacturerReferenceBudgetSummary.tsx",
+      "device": 39,
+      "inode": 465005,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4eAssemblyPlanningReadout.test.tsx",
+      "device": 39,
+      "inode": 465006,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4eDimensionalPreviewPanel.css",
+      "device": 39,
+      "inode": 465007,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4eDimensionalPreviewPanel.test.tsx",
+      "device": 39,
+      "inode": 465008,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4eDimensionalPreviewPanel.tsx",
+      "device": 39,
+      "inode": 465009,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4ePlanningDossier.test.tsx",
+      "device": 39,
+      "inode": 465010,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Mbco4ePlanningDossier.tsx",
+      "device": 39,
+      "inode": 465011,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MbcoCatalogComparison.test.tsx",
+      "device": 39,
+      "inode": 465012,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MbcoCatalogComparison.tsx",
+      "device": 39,
+      "inode": 465013,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsBuildingEstimateDisclosure.css",
+      "device": 39,
+      "inode": 465014,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsBuildingEstimateDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465015,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsFixtureEstimateDisclosure.css",
+      "device": 39,
+      "inode": 465016,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsFixtureEstimateDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465017,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsPanel.test.tsx",
+      "device": 39,
+      "inode": 465018,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MetricsPanel.tsx",
+      "device": 39,
+      "inode": 465019,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MobileFootprintTools2D.test.tsx",
+      "device": 39,
+      "inode": 465020,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MobileFootprintTools2D.tsx",
+      "device": 39,
+      "inode": 465021,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.css",
+      "device": 39,
+      "inode": 465022,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.test.tsx",
+      "device": 39,
+      "inode": 465023,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ModelAssetLibraryRow.tsx",
+      "device": 39,
+      "inode": 465024,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 465025,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.tsx",
+      "device": 39,
+      "inode": 465026,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NkbPlacementTrialPanel.test.tsx",
+      "device": 39,
+      "inode": 465027,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NkbPlacementTrialPanel.tsx",
+      "device": 39,
+      "inode": 465028,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NkbWidthReservationComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 465029,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NkbWidthReservationComparisonPanel.tsx",
+      "device": 39,
+      "inode": 465030,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NoodleCombustibleReferencePanel.test.tsx",
+      "device": 39,
+      "inode": 465031,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NoodleCombustibleReferencePanel.tsx",
+      "device": 39,
+      "inode": 465032,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 465840,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/NoodlePlanningComparisonPanel.tsx",
+      "device": 39,
+      "inode": 465034,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/PlanningAssetCauseReadout.test.tsx",
+      "device": 39,
+      "inode": 464926,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/PlanningAssetCauseReadout.tsx",
+      "device": 39,
+      "inode": 464925,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/PlanningReservationReference.test.tsx",
+      "device": 39,
+      "inode": 465035,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "device": 39,
+      "inode": 464924,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/PresentationQualityCopy.test.tsx",
+      "device": 39,
+      "inode": 465036,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ProjectIdentityDisclosure.css",
+      "device": 39,
+      "inode": 465037,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ProjectIdentityDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465038,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ProjectIdentityDisclosure.tsx",
+      "device": 39,
+      "inode": 465039,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "device": 39,
+      "inode": 465191,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.tsx",
+      "device": 39,
+      "inode": 465190,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ReadonlyPanels.test.tsx",
+      "device": 39,
+      "inode": 465040,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/RegisteredWallDesignReferenceDownload.test.tsx",
+      "device": 39,
+      "inode": 465041,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/RegisteredWallDesignReferenceDownload.tsx",
+      "device": 39,
+      "inode": 465042,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/RightDrawerScrollOwner.test.ts",
+      "device": 39,
+      "inode": 465043,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Sar350PlacementPreviewPanel.test.tsx",
+      "device": 39,
+      "inode": 465187,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Sar350PlacementPreviewPanel.tsx",
+      "device": 39,
+      "inode": 465186,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Sar450PlanningReferencePanel.test.tsx",
+      "device": 39,
+      "inode": 465044,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Sar450PlanningReferencePanel.tsx",
+      "device": 39,
+      "inode": 465045,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SceneErrorBoundary.tsx",
+      "device": 39,
+      "inode": 465046,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SelectedFixturePlacement.css",
+      "device": 39,
+      "inode": 465047,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Sidebar.tsx",
+      "device": 39,
+      "inode": 464929,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SidebarFacadeAccentTintV1.test.tsx",
+      "device": 39,
+      "inode": 465048,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SidebarProjectSummaryCompact.css",
+      "device": 39,
+      "inode": 465049,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SidebarProjectSummaryCompact.test.tsx",
+      "device": 39,
+      "inode": 465050,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SidebarZoneLegendDisclosure.css",
+      "device": 39,
+      "inode": 465051,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SidebarZoneLegendDisclosure.test.tsx",
+      "device": 39,
+      "inode": 465052,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.test.tsx",
+      "device": 39,
+      "inode": 465053,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/Spf120PlanningDossier.tsx",
+      "device": 39,
+      "inode": 465054,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SurfaceQuickRotationControls.test.tsx",
+      "device": 39,
+      "inode": 464921,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SurfaceQuickRotationControls.tsx",
+      "device": 39,
+      "inode": 464920,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SwdTabletopReference.css",
+      "device": 39,
+      "inode": 465055,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SwdTabletopReference.test.tsx",
+      "device": 39,
+      "inode": 465056,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/SwdTabletopReference.tsx",
+      "device": 39,
+      "inode": 465057,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TempoOakReservationComparisonPanel.test.tsx",
+      "device": 39,
+      "inode": 465058,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TempoOakReservationComparisonPanel.tsx",
+      "device": 39,
+      "inode": 465059,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantAuthoredGeometryReference.test.ts",
+      "device": 39,
+      "inode": 465178,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.css",
+      "device": 39,
+      "inode": 465060,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.test.tsx",
+      "device": 39,
+      "inode": 465061,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantConstraintAuditPanel.tsx",
+      "device": 39,
+      "inode": 465062,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.css",
+      "device": 39,
+      "inode": 465063,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.test.tsx",
+      "device": 39,
+      "inode": 465064,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantContextAuthoring.tsx",
+      "device": 39,
+      "inode": 465065,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantContextReference.test.tsx",
+      "device": 39,
+      "inode": 465066,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantContextReference.tsx",
+      "device": 39,
+      "inode": 465067,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthAuthoredCeilingControls.test.tsx",
+      "device": 39,
+      "inode": 465068,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.css",
+      "device": 39,
+      "inode": 465069,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.test.tsx",
+      "device": 39,
+      "inode": 465070,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthConceptControls.tsx",
+      "device": 39,
+      "inode": 465071,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthFixtureControls.test.tsx",
+      "device": 39,
+      "inode": 465072,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantDepthFixtureRosterControls.test.tsx",
+      "device": 39,
+      "inode": 465073,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantEntranceRevealControls.test.tsx",
+      "device": 39,
+      "inode": 465074,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantEntranceRevealControls.tsx",
+      "device": 39,
+      "inode": 465075,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantEntranceRevealDetailDownload.test.tsx",
+      "device": 39,
+      "inode": 465076,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantEntranceRevealDetailDownload.tsx",
+      "device": 39,
+      "inode": 465077,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantExhaustHandoffAuthoring.css",
+      "device": 39,
+      "inode": 465078,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantExhaustHandoffAuthoring.test.tsx",
+      "device": 39,
+      "inode": 465079,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantExhaustHandoffAuthoring.tsx",
+      "device": 39,
+      "inode": 465080,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFixedReferenceAuthoring.css",
+      "device": 39,
+      "inode": 465081,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFixedReferenceAuthoring.test.tsx",
+      "device": 39,
+      "inode": 465082,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFixedReferenceAuthoring.tsx",
+      "device": 39,
+      "inode": 465083,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageAuthoring.css",
+      "device": 39,
+      "inode": 465084,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageAuthoring.tsx",
+      "device": 39,
+      "inode": 465085,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageConceptPreview.css",
+      "device": 39,
+      "inode": 465086,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageConceptPreview.test.tsx",
+      "device": 39,
+      "inode": 465087,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageConceptPreview.tsx",
+      "device": 39,
+      "inode": 465088,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageDxfDownload.tsx",
+      "device": 39,
+      "inode": 465089,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.css",
+      "device": 39,
+      "inode": 465090,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.test.tsx",
+      "device": 39,
+      "inode": 465091,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageElevationDownload.tsx",
+      "device": 39,
+      "inode": 465092,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageEntranceLocatorPanel.css",
+      "device": 39,
+      "inode": 465093,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageEntranceLocatorPanel.test.tsx",
+      "device": 39,
+      "inode": 465094,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageEntranceLocatorPanel.tsx",
+      "device": 39,
+      "inode": 465095,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.css",
+      "device": 39,
+      "inode": 465096,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.test.tsx",
+      "device": 39,
+      "inode": 465097,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "device": 39,
+      "inode": 465098,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageOpeningComparison.test.tsx",
+      "device": 39,
+      "inode": 465099,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageOpeningComparison.tsx",
+      "device": 39,
+      "inode": 465100,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageReference.test.tsx",
+      "device": 39,
+      "inode": 465101,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantFrontageReference.tsx",
+      "device": 39,
+      "inode": 465102,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantHeightLimitAuthoring.css",
+      "device": 39,
+      "inode": 465103,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantHeightLimitAuthoring.test.tsx",
+      "device": 39,
+      "inode": 465104,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantHeightLimitAuthoring.tsx",
+      "device": 39,
+      "inode": 465105,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantLeaseReferenceDownload.test.tsx",
+      "device": 39,
+      "inode": 465106,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantLeaseReferenceDownload.tsx",
+      "device": 39,
+      "inode": 465107,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantNativeConceptReadout.css",
+      "device": 39,
+      "inode": 465108,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantNativeConceptReadout.test.tsx",
+      "device": 39,
+      "inode": 465109,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantNativeConceptReadout.tsx",
+      "device": 39,
+      "inode": 465110,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.css",
+      "device": 39,
+      "inode": 465111,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.test.tsx",
+      "device": 39,
+      "inode": 465112,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantOpeningCoordinationDownload.tsx",
+      "device": 39,
+      "inode": 465113,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantServiceReferencePanel.css",
+      "device": 39,
+      "inode": 465114,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantServiceReferencePanel.test.tsx",
+      "device": 39,
+      "inode": 465115,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantServiceReferencePanel.tsx",
+      "device": 39,
+      "inode": 465116,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantShellDimensionReadout.tsx",
+      "device": 39,
+      "inode": 465117,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantWallWorkReferenceDownload.test.tsx",
+      "device": 39,
+      "inode": 465118,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/TenantWallWorkReferenceDownload.tsx",
+      "device": 39,
+      "inode": 465119,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreeFastBuiltinBudgetStatus.test.tsx",
+      "device": 39,
+      "inode": 465120,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreeFastBuiltinBudgetStatus.tsx",
+      "device": 39,
+      "inode": 465121,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreeOperationGuide.test.tsx",
+      "device": 39,
+      "inode": 465122,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreePreview.test.ts",
+      "device": 39,
+      "inode": 465123,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "device": 39,
+      "inode": 465198,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ThreeQualityFallbackStatus.test.tsx",
+      "device": 39,
+      "inode": 465124,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/UdsTabletopReference.test.tsx",
+      "device": 39,
+      "inode": 465125,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/UdsTabletopReference.tsx",
+      "device": 39,
+      "inode": 465126,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationGoldenRepairDisclosure.css",
+      "device": 39,
+      "inode": 465127,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationHeaderCompact.css",
+      "device": 39,
+      "inode": 465128,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationHeaderCompact.test.tsx",
+      "device": 39,
+      "inode": 465129,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationLocationDensity.css",
+      "device": 39,
+      "inode": 465130,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationLocationDensity.test.tsx",
+      "device": 39,
+      "inode": 465131,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationPanel.test.ts",
+      "device": 39,
+      "inode": 465132,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationPanel.test.tsx",
+      "device": 39,
+      "inode": 465133,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationPanel.tsx",
+      "device": 39,
+      "inode": 465134,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ValidationRuleIdCompact.css",
+      "device": 39,
+      "inode": 465135,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.css",
+      "device": 39,
+      "inode": 465136,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.test.tsx",
+      "device": 39,
+      "inode": 465137,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountAuthoring.tsx",
+      "device": 39,
+      "inode": 465138,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountReferencePanel.css",
+      "device": 39,
+      "inode": 465139,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountReferencePanel.test.tsx",
+      "device": 39,
+      "inode": 465140,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/VentilationMountReferencePanel.tsx",
+      "device": 39,
+      "inode": 465141,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanel.test.ts",
+      "device": 39,
+      "inode": 465142,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "device": 39,
+      "inode": 465143,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelFacadeKpiCompact.css",
+      "device": 39,
+      "inode": 465144,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelLayerGrid.css",
+      "device": 39,
+      "inode": 465145,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelLayerGrid.test.tsx",
+      "device": 39,
+      "inode": 465146,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelLevelAttributes.css",
+      "device": 39,
+      "inode": 465147,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelLevelAttributes.test.tsx",
+      "device": 39,
+      "inode": 465148,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.css",
+      "device": 39,
+      "inode": 465188,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "device": 39,
+      "inode": 465189,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelSingleFloorVertical.css",
+      "device": 39,
+      "inode": 465149,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+      "device": 39,
+      "inode": 465150,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.css",
+      "device": 39,
+      "inode": 465151,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.test.tsx",
+      "device": 39,
+      "inode": 465152,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/ViewSectionBoxControls.tsx",
+      "device": 39,
+      "inode": 465153,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/WalkthroughShotInspector.tsx",
+      "device": 39,
+      "inode": 465154,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.css",
+      "device": 39,
+      "inode": 465155,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.test.tsx",
+      "device": 39,
+      "inode": 465156,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/WalkthroughSidecarPanel.tsx",
+      "device": 39,
+      "inode": 465157,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/as25cNativeReference.test.ts",
+      "device": 39,
+      "inode": 465158,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/bs096BgNativeReference.test.ts",
+      "device": 39,
+      "inode": 465159,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/checkoutCutawayNativeReference.test.ts",
+      "device": 39,
+      "inode": 465160,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/checkoutSmalltopNativeReference.test.ts",
+      "device": 39,
+      "inode": 465161,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/hr120btNativeReference.test.ts",
+      "device": 39,
+      "inode": 465162,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/kzBoardNativeReference.test.ts",
+      "device": 39,
+      "inode": 465163,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/mbk4NativeReference.test.ts",
+      "device": 39,
+      "inode": 465164,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/mgf18kNativeReference.test.ts",
+      "device": 39,
+      "inode": 465165,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/mihl10NativeReference.test.ts",
+      "device": 39,
+      "inode": 465166,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/mrs060NativeReference.test.ts",
+      "device": 39,
+      "inode": 465167,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/mrycl06NativeReference.test.ts",
+      "device": 39,
+      "inode": 465168,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/nkb120NativeReference.test.ts",
+      "device": 39,
+      "inode": 465169,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/sar350tvcNativeReference.test.ts",
+      "device": 39,
+      "inode": 465170,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/treWtNbNativeReference.test.ts",
+      "device": 39,
+      "inode": 465171,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/useA3RecoveryOptin.ts",
+      "device": 39,
+      "inode": 465172,
+      "nlink": 5
+    },
+    {
+      "path": "src/components/vtb20NativeReference.test.ts",
+      "device": 39,
+      "inode": 465173,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/architecture.ts",
+      "device": 39,
+      "inode": 464906,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/fixtureAssets.test.ts",
+      "device": 39,
+      "inode": 464907,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "device": 39,
+      "inode": 464908,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/fixtures.test.ts",
+      "device": 39,
+      "inode": 464909,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/fixtures.ts",
+      "device": 39,
+      "inode": 464910,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/obstacles.ts",
+      "device": 39,
+      "inode": 464911,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/templates.test.ts",
+      "device": 39,
+      "inode": 464912,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/templates.ts",
+      "device": 39,
+      "inode": 464913,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/zoneArchitecture.footprintV4.test.ts",
+      "device": 39,
+      "inode": 464914,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/zoneArchitecture.polygon.test.ts",
+      "device": 39,
+      "inode": 464915,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/zoneArchitecture.precomputed.test.ts",
+      "device": 39,
+      "inode": 464916,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/zoneArchitecture.test.ts",
+      "device": 39,
+      "inode": 464917,
+      "nlink": 5
+    },
+    {
+      "path": "src/data/zoneArchitecture.ts",
+      "device": 39,
+      "inode": 464918,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/FloorplanDraftJP-OFL.txt",
+      "device": 39,
+      "inode": 464172,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/bkw62k-service-endpoint-source.json",
+      "device": 39,
+      "inode": 464880,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/deluxe900-fictional-cafe-native-e95789.floorplan.json",
+      "device": 39,
+      "inode": 464876,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/deluxe900-jc682k-unadopted-near.glb",
+      "device": 39,
+      "inode": 464877,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/hr120bt-service-endpoint-source.json",
+      "device": 39,
+      "inode": 464879,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb",
+      "device": 39,
+      "inode": 464881,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json",
+      "device": 39,
+      "inode": 464878,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryCanonicalSource.test.ts",
+      "device": 39,
+      "inode": 464173,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryCanonicalSource.ts",
+      "device": 39,
+      "inode": 464174,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryEligibility.ts",
+      "device": 39,
+      "inode": 464175,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryExactFragments.ts",
+      "device": 39,
+      "inode": 464176,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryOptin.worker.ts",
+      "device": 39,
+      "inode": 464177,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryOrdinaryCapture.test.ts",
+      "device": 39,
+      "inode": 464178,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryPngOpaque.ts",
+      "device": 39,
+      "inode": 464179,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryRasterCore.ts",
+      "device": 39,
+      "inode": 464180,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryTicket.test.ts",
+      "device": 39,
+      "inode": 464181,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryTicket.ts",
+      "device": 39,
+      "inode": 464182,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryWorkerAction.test.ts",
+      "device": 39,
+      "inode": 464183,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryWorkerAction.ts",
+      "device": 39,
+      "inode": 464184,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryWorkerFactory.ts",
+      "device": 39,
+      "inode": 464185,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/a3RecoveryWorkerProtocol.ts",
+      "device": 39,
+      "inode": 464186,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/agvDrawingReference.ts",
+      "device": 39,
+      "inode": 464187,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/agvG390xReference.test.ts",
+      "device": 39,
+      "inode": 464188,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/agvPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464189,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/agvPlanSymbol.ts",
+      "device": 39,
+      "inode": 464190,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/analysis.test.ts",
+      "device": 39,
+      "inode": 464191,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/analysis.ts",
+      "device": 39,
+      "inode": 464192,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/annotationLayout2D.test.ts",
+      "device": 39,
+      "inode": 464193,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/annotationLayout2D.ts",
+      "device": 39,
+      "inode": 464194,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/apparelLg90CheckoutComparison.ts",
+      "device": 39,
+      "inode": 464195,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningFontCoverage.ts",
+      "device": 39,
+      "inode": 464196,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningFontIntegrity.ts",
+      "device": 39,
+      "inode": 464197,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningFontLoader.test.ts",
+      "device": 39,
+      "inode": 464198,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningFontLoader.ts",
+      "device": 39,
+      "inode": 464199,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningFontPack.ts",
+      "device": 39,
+      "inode": 464200,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnostic.test.ts",
+      "device": 39,
+      "inode": 464201,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnostic.ts",
+      "device": 39,
+      "inode": 464202,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkDiagnosticPdf.ts",
+      "device": 39,
+      "inode": 464203,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNative.worker.test.ts",
+      "device": 39,
+      "inode": 464204,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNative.worker.ts",
+      "device": 39,
+      "inode": 464205,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNativeAction.test.ts",
+      "device": 39,
+      "inode": 464206,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkNativeAction.ts",
+      "device": 39,
+      "inode": 464207,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkWorkerFactory.ts",
+      "device": 39,
+      "inode": 464208,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningMarkWorkerProtocol.ts",
+      "device": 39,
+      "inode": 464209,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningNative.worker.ts",
+      "device": 39,
+      "inode": 464210,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningNativeAction.test.ts",
+      "device": 39,
+      "inode": 464211,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningNativeAction.ts",
+      "device": 39,
+      "inode": 464212,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningNativePdf.test.ts",
+      "device": 39,
+      "inode": 464213,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningNativePdf.ts",
+      "device": 39,
+      "inode": 464214,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningWorkerFactory.ts",
+      "device": 39,
+      "inode": 464215,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/architecturalOpeningWorkerProtocol.ts",
+      "device": 39,
+      "inode": 464216,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/artifactAudit.test.ts",
+      "device": 39,
+      "inode": 464217,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/artifactAudit.ts",
+      "device": 39,
+      "inode": 464218,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/as25cDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464219,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/as25cDrawingReference.ts",
+      "device": 39,
+      "inode": 464220,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/as25cReference.test.ts",
+      "device": 39,
+      "inode": 464221,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/assetLibrary.test.ts",
+      "device": 39,
+      "inode": 464222,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/assetLibrary.ts",
+      "device": 39,
+      "inode": 464223,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/assetStore.ts",
+      "device": 39,
+      "inode": 464224,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/assetValidation.test.ts",
+      "device": 39,
+      "inode": 464225,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/assetValidation.ts",
+      "device": 39,
+      "inode": 464226,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/atomicNativePreview.test.ts",
+      "device": 39,
+      "inode": 464227,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/atomicNativePreview.ts",
+      "device": 39,
+      "inode": 464228,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/atomicRosterExperiment.test.ts",
+      "device": 39,
+      "inode": 464229,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/atomicRosterExperiment.ts",
+      "device": 39,
+      "inode": 464230,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bakeryNarrowCheckoutComparison.ts",
+      "device": 39,
+      "inode": 464231,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/basketStandDrawingReference.ts",
+      "device": 39,
+      "inode": 464232,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/basketStandReference.test.ts",
+      "device": 39,
+      "inode": 464233,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/billyDrawingReference.ts",
+      "device": 39,
+      "inode": 464234,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/billyPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464235,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/billyPlanSymbol.ts",
+      "device": 39,
+      "inode": 464236,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bkw62kDrawingReference.ts",
+      "device": 39,
+      "inode": 464237,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bkw62kPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464238,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bkw62kPlanSymbol.ts",
+      "device": 39,
+      "inode": 464239,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bkw62kReference.test.ts",
+      "device": 39,
+      "inode": 464240,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bl008ChilledReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464241,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bl008ChilledReservationComparison.ts",
+      "device": 39,
+      "inode": 464242,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bs096BgCore.test.ts",
+      "device": 39,
+      "inode": 464243,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bs096DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464244,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bs096DrawingReference.ts",
+      "device": 39,
+      "inode": 464245,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bsm126rDrawingReference.ts",
+      "device": 39,
+      "inode": 464246,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bsm126rPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464247,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bsm126rPlanSymbol.ts",
+      "device": 39,
+      "inode": 464248,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bsm126rReference.test.ts",
+      "device": 39,
+      "inode": 464249,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/builtinAssets.test.ts",
+      "device": 39,
+      "inode": 464250,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "device": 39,
+      "inode": 464251,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/businessSampleDocument.test.ts",
+      "device": 39,
+      "inode": 464252,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/businessSampleDocument.ts",
+      "device": 39,
+      "inode": 464253,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.test.ts",
+      "device": 39,
+      "inode": 464254,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/businessSampleLibrary.ts",
+      "device": 39,
+      "inode": 464255,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bw126DrawingReference.ts",
+      "device": 39,
+      "inode": 464256,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bw126PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464257,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bw126PlanSymbol.ts",
+      "device": 39,
+      "inode": 464258,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bw126Reference.test.ts",
+      "device": 39,
+      "inode": 464259,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bwRt150DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464260,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bwWidthVariantDrawingReference.ts",
+      "device": 39,
+      "inode": 464261,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/bwWidthVariantReference.test.ts",
+      "device": 39,
+      "inode": 464262,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/byfpPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464263,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/byfpPlanSymbol.ts",
+      "device": 39,
+      "inode": 464264,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/byfpReference.test.ts",
+      "device": 39,
+      "inode": 464265,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cameraViewContract.test.ts",
+      "device": 39,
+      "inode": 464266,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cameraViewContract.ts",
+      "device": 39,
+      "inode": 464267,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogSearch.test.ts",
+      "device": 39,
+      "inode": 464268,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogSearch.ts",
+      "device": 39,
+      "inode": 464269,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogThumbnailAcquisition.test.ts",
+      "device": 39,
+      "inode": 464270,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogThumbnailAcquisition.ts",
+      "device": 39,
+      "inode": 464271,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogThumbnailBrowserAdapter.ts",
+      "device": 39,
+      "inode": 464272,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/catalogThumbnailManifest.ts",
+      "device": 39,
+      "inode": 464273,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ceilingMountIngressProtection.test.ts",
+      "device": 39,
+      "inode": 464867,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ceilingMountIngressProtection.ts",
+      "device": 39,
+      "inode": 464866,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cgGlbExportContract.test.ts",
+      "device": 39,
+      "inode": 464274,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cgGlbExportContract.ts",
+      "device": 39,
+      "inode": 464275,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cgPassiveCeiling.ts",
+      "device": 39,
+      "inode": 464276,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cgUdsAuthoredSupportV1.test.ts",
+      "device": 39,
+      "inode": 464891,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cgUdsAuthoredSupportV1.ts",
+      "device": 39,
+      "inode": 464890,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkout1800Reference.test.ts",
+      "device": 39,
+      "inode": 464277,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkout1800Reference.ts",
+      "device": 39,
+      "inode": 464278,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceSvg.ts",
+      "device": 39,
+      "inode": 464279,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceV1.test.ts",
+      "device": 39,
+      "inode": 464280,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCustomPlateReferenceV1.ts",
+      "device": 39,
+      "inode": 464281,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCutawayCore.test.ts",
+      "device": 39,
+      "inode": 464282,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCutawayDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464283,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutCutawayDrawingReference.ts",
+      "device": 39,
+      "inode": 464284,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutLanePlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464285,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutLanePlanSymbol.ts",
+      "device": 39,
+      "inode": 464286,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutLongRunComparison.test.ts",
+      "device": 39,
+      "inode": 464287,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutLongRunComparison.ts",
+      "device": 39,
+      "inode": 464288,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutPlacementTrial.test.ts",
+      "device": 39,
+      "inode": 464862,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutPlacementTrial.ts",
+      "device": 39,
+      "inode": 464861,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutProoferDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464289,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutProoferDrawingReference.ts",
+      "device": 39,
+      "inode": 464290,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutReservationComparison.ts",
+      "device": 39,
+      "inode": 464291,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSmalltopCore.test.ts",
+      "device": 39,
+      "inode": 464292,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSmalltopDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464293,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSmalltopDrawingReference.ts",
+      "device": 39,
+      "inode": 464294,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.test.ts",
+      "device": 39,
+      "inode": 464849,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSupportPlanningRefV1.ts",
+      "device": 39,
+      "inode": 464848,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSupportSnapshotAdapterV1.test.ts",
+      "device": 39,
+      "inode": 464851,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/checkoutSupportSnapshotAdapterV1.ts",
+      "device": 39,
+      "inode": 464850,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cimbaliM26DrawingReference.ts",
+      "device": 39,
+      "inode": 464295,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cimbaliM26PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464296,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cimbaliM26PlanSymbol.ts",
+      "device": 39,
+      "inode": 464297,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cimbaliM26Reference.test.ts",
+      "device": 39,
+      "inode": 464298,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cl513DrawingReference.ts",
+      "device": 39,
+      "inode": 464299,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cl513Reference.test.ts",
+      "device": 39,
+      "inode": 464300,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/continuationDrawingSetPreflightV1.test.ts",
+      "device": 39,
+      "inode": 464902,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/continuationDrawingSetPreflightV1.ts",
+      "device": 39,
+      "inode": 464901,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/continuationDrawingSetScheduleSvgV1.test.ts",
+      "device": 39,
+      "inode": 464904,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/continuationDrawingSetScheduleSvgV1.ts",
+      "device": 39,
+      "inode": 464903,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cooperativeJobGraph.test.ts",
+      "device": 39,
+      "inode": 464301,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/cooperativeJobGraph.ts",
+      "device": 39,
+      "inode": 464302,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/daikinClosedReference.test.ts",
+      "device": 39,
+      "inode": 464303,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/daikinClosedWallPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464304,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/daikinClosedWallPlanSymbol.ts",
+      "device": 39,
+      "inode": 464305,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/daikinDrawingReference.ts",
+      "device": 39,
+      "inode": 464306,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/deluxe900ReferencePreviewVerifier.test.ts",
+      "device": 39,
+      "inode": 464845,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/deluxe900ReferencePreviewVerifier.ts",
+      "device": 39,
+      "inode": 464836,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/deluxe900ReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464842,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/deluxe900ReservationComparison.ts",
+      "device": 39,
+      "inode": 464841,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/designAuthorityStatus.ts",
+      "device": 39,
+      "inode": 464874,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "device": 39,
+      "inode": 464307,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "device": 39,
+      "inode": 464308,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.test.ts",
+      "device": 39,
+      "inode": 464309,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.ts",
+      "device": 39,
+      "inode": 464310,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/directCeilingWarning.test.ts",
+      "device": 39,
+      "inode": 464311,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/dxfFixtureCoordinatePrecision.test.ts",
+      "device": 39,
+      "inode": 464312,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/editor2dFitWitness.test.ts",
+      "device": 39,
+      "inode": 464313,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/editor2dFitWitness.ts",
+      "device": 39,
+      "inode": 464314,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/entranceSightline.test.ts",
+      "device": 39,
+      "inode": 464315,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/entranceSightline.ts",
+      "device": 39,
+      "inode": 464316,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/epdDrawingReference.ts",
+      "device": 39,
+      "inode": 464317,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/epdPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464318,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/epdPlanSymbol.ts",
+      "device": 39,
+      "inode": 464319,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/epdReference.test.ts",
+      "device": 39,
+      "inode": 464320,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentSchedule.test.ts",
+      "device": 39,
+      "inode": 464321,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentSchedule.ts",
+      "device": 39,
+      "inode": 464322,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointReferenceV1.test.ts",
+      "device": 39,
+      "inode": 464853,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointReferenceV1.ts",
+      "device": 39,
+      "inode": 464852,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointRegisteredReferenceV1.test.ts",
+      "device": 39,
+      "inode": 464856,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleFontCoverage.ts",
+      "device": 39,
+      "inode": 464323,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleFontIntegrity.ts",
+      "device": 39,
+      "inode": 464324,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleFontLoader.ts",
+      "device": 39,
+      "inode": 464325,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleFontPack.ts",
+      "device": 39,
+      "inode": 464326,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleNativePdf.ts",
+      "device": 39,
+      "inode": 464327,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleNativePdfAction.test.ts",
+      "device": 39,
+      "inode": 464328,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleNativePdfAction.ts",
+      "device": 39,
+      "inode": 464329,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleNativeSplit.test.ts",
+      "device": 39,
+      "inode": 464330,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/equipmentTitleNativeSplit.ts",
+      "device": 39,
+      "inode": 464331,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exactA3RepeatCache.test.ts",
+      "device": 39,
+      "inode": 464332,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exactA3RepeatCache.ts",
+      "device": 39,
+      "inode": 464333,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exactAtomicRosterPilot.test.ts",
+      "device": 39,
+      "inode": 464334,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exactAtomicRosterPilot.ts",
+      "device": 39,
+      "inode": 464335,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.test.ts",
+      "device": 39,
+      "inode": 464872,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exportOpaqueImagePlanning.ts",
+      "device": 39,
+      "inode": 464873,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exportOpaqueImageStagingAdapter.test.ts",
+      "device": 39,
+      "inode": 464893,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exportOpaqueImageStagingAdapter.ts",
+      "device": 39,
+      "inode": 464892,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exporters.test.ts",
+      "device": 39,
+      "inode": 464336,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exporters.ts",
+      "device": 39,
+      "inode": 464337,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/exteriorShellOwnership.ts",
+      "device": 39,
+      "inode": 464338,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAccentTintHistoryV1.test.ts",
+      "device": 39,
+      "inode": 464614,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAccentTintPersistenceV1.test.ts",
+      "device": 39,
+      "inode": 464342,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAccentTintV1.test.ts",
+      "device": 39,
+      "inode": 464346,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAccentTintV1.ts",
+      "device": 39,
+      "inode": 464835,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAssembly.test.ts",
+      "device": 39,
+      "inode": 464339,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeAssembly.ts",
+      "device": 39,
+      "inode": 464340,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeDesign.test.ts",
+      "device": 39,
+      "inode": 464341,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeDesign.ts",
+      "device": 39,
+      "inode": 464832,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeMaterialProfiles.test.ts",
+      "device": 39,
+      "inode": 464343,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeMaterialProfiles.ts",
+      "device": 39,
+      "inode": 464344,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeSettings.test.ts",
+      "device": 39,
+      "inode": 464345,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/facadeSettings.ts",
+      "device": 39,
+      "inode": 464833,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fictionalProjectCatalog.test.ts",
+      "device": 39,
+      "inode": 464895,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fictionalProjectCatalog.ts",
+      "device": 39,
+      "inode": 464894,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureAuthoredDimensions.test.ts",
+      "device": 39,
+      "inode": 464347,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureAuthoredDimensions.ts",
+      "device": 39,
+      "inode": 464348,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureAutoPlacement.test.ts",
+      "device": 39,
+      "inode": 464349,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureAutoPlacement.ts",
+      "device": 39,
+      "inode": 464350,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureCeilingDrawingReference.ts",
+      "device": 39,
+      "inode": 464351,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureCsvPrecisionReference.test.ts",
+      "device": 39,
+      "inode": 464352,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureCsvPrecisionReference.ts",
+      "device": 39,
+      "inode": 464353,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingDxf.test.ts",
+      "device": 39,
+      "inode": 464354,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingDxf.ts",
+      "device": 39,
+      "inode": 464355,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingDxfDimension.test.ts",
+      "device": 39,
+      "inode": 464356,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingDxfDimension.ts",
+      "device": 39,
+      "inode": 464357,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingExport.test.ts",
+      "device": 39,
+      "inode": 464358,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingExport.ts",
+      "device": 39,
+      "inode": 464359,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingMount.test.ts",
+      "device": 39,
+      "inode": 464360,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingMount.ts",
+      "device": 39,
+      "inode": 464361,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingSvg.test.ts",
+      "device": 39,
+      "inode": 464362,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureDrawingSvg.ts",
+      "device": 39,
+      "inode": 464363,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureGeometryInspection.test.ts",
+      "device": 39,
+      "inode": 464364,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureGeometryInspection.ts",
+      "device": 39,
+      "inode": 464365,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureLocatorReference.test.ts",
+      "device": 39,
+      "inode": 464366,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureLocatorReference.ts",
+      "device": 39,
+      "inode": 464367,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureModelStatus.test.ts",
+      "device": 39,
+      "inode": 464368,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureModelStatus.ts",
+      "device": 39,
+      "inode": 464369,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureOverlapSelection.test.ts",
+      "device": 39,
+      "inode": 464370,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureOverlapSelection.ts",
+      "device": 39,
+      "inode": 464371,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixturePlacement.test.ts",
+      "device": 39,
+      "inode": 464372,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixturePlacement.ts",
+      "device": 39,
+      "inode": 464373,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixturePlanPaintOrder.test.ts",
+      "device": 39,
+      "inode": 464374,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixturePlanPaintOrder.ts",
+      "device": 39,
+      "inode": 464375,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureProjectionMetadataV2.boundary.test.ts",
+      "device": 39,
+      "inode": 464899,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureProjectionMetadataV2.test.ts",
+      "device": 39,
+      "inode": 464900,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureProjectionMetadataV2.ts",
+      "device": 39,
+      "inode": 464898,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureSpecificationAudit.test.ts",
+      "device": 39,
+      "inode": 464376,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fixtureSpecificationAudit.ts",
+      "device": 39,
+      "inode": 464377,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/floorPointPlacementIntentV1.test.ts",
+      "device": 39,
+      "inode": 464897,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/floorPointPlacementIntentV1.ts",
+      "device": 39,
+      "inode": 464896,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/floorplanDraftJpFont.ts",
+      "device": 39,
+      "inode": 464378,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/floorplanDraftJpTitleFont.ts",
+      "device": 39,
+      "inode": 464379,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/footprintAuthoring2D.test.ts",
+      "device": 39,
+      "inode": 464380,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/footprintAuthoring2D.ts",
+      "device": 39,
+      "inode": 464381,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fosDrawingReference.ts",
+      "device": 39,
+      "inode": 464382,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fosSinglePlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464383,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fosSinglePlanSymbol.ts",
+      "device": 39,
+      "inode": 464384,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fosSingleReference.test.ts",
+      "device": 39,
+      "inode": 464385,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/frbc121ebReference.test.ts",
+      "device": 39,
+      "inode": 464386,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/frbcClosedPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464387,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/frbcClosedPlanSymbol.ts",
+      "device": 39,
+      "inode": 464388,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/frbcDrawingReference.ts",
+      "device": 39,
+      "inode": 464389,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fs63FreezerComparison.test.tsx",
+      "device": 39,
+      "inode": 464869,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/fs63FreezerComparison.ts",
+      "device": 39,
+      "inode": 464868,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ft90DrawingReference.ts",
+      "device": 39,
+      "inode": 464390,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ft90PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464391,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ft90PlanSymbol.ts",
+      "device": 39,
+      "inode": 464392,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ft90Reference.test.ts",
+      "device": 39,
+      "inode": 464393,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/geometry.test.ts",
+      "device": 39,
+      "inode": 464394,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/geometry.ts",
+      "device": 39,
+      "inode": 464395,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gk2509s3Drawing.test.ts",
+      "device": 39,
+      "inode": 464396,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gk2509s3DrawingReference.ts",
+      "device": 39,
+      "inode": 464397,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gk2509s3PlanSymbol.ts",
+      "device": 39,
+      "inode": 464398,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gk2509s3Reference.test.ts",
+      "device": 39,
+      "inode": 464399,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/glbImageDedup.test.ts",
+      "device": 39,
+      "inode": 464400,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/glbImageDedup.ts",
+      "device": 39,
+      "inode": 464401,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gltfMaterialCompatibility.test.ts",
+      "device": 39,
+      "inode": 464402,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gltfMaterialCompatibility.ts",
+      "device": 39,
+      "inode": 464403,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/guardedShaderCompile.test.ts",
+      "device": 39,
+      "inode": 464404,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/guardedShaderCompile.ts",
+      "device": 39,
+      "inode": 464405,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gvfrMountReferenceV1.test.ts",
+      "device": 39,
+      "inode": 464406,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/gvfrMountReferenceV1.ts",
+      "device": 39,
+      "inode": 464407,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/h80DrawingReference.ts",
+      "device": 39,
+      "inode": 464408,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/h80Reference.test.ts",
+      "device": 39,
+      "inode": 464409,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/hr120btCore.test.ts",
+      "device": 39,
+      "inode": 464410,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/hr120btDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464411,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/hr120btDrawingReference.ts",
+      "device": 39,
+      "inode": 464412,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/initialLayout.test.ts",
+      "device": 39,
+      "inode": 464413,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/initialLayout.ts",
+      "device": 39,
+      "inode": 464414,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/intracNsvd2680CheckoutComparison.ts",
+      "device": 39,
+      "inode": 464415,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jcmc310ClosedReference.test.ts",
+      "device": 39,
+      "inode": 464416,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jcmc310DrawingReference.ts",
+      "device": 39,
+      "inode": 464417,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jcmc310PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464418,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jcmc310PlanSymbol.ts",
+      "device": 39,
+      "inode": 464419,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jtsb116lhDrawing.test.ts",
+      "device": 39,
+      "inode": 464420,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jtsb116lhDrawingReference.ts",
+      "device": 39,
+      "inode": 464421,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jtsb116lhPlanSymbol.ts",
+      "device": 39,
+      "inode": 464422,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/jtsb116lhReference.test.ts",
+      "device": 39,
+      "inode": 464423,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kallaxDrawingReference.ts",
+      "device": 39,
+      "inode": 464424,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kallaxUprightReference.test.ts",
+      "device": 39,
+      "inode": 464425,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBoardCore.test.ts",
+      "device": 39,
+      "inode": 464426,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBoardDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464427,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBoardDrawingReference.ts",
+      "device": 39,
+      "inode": 464428,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBoardOneLinkIntentV1.test.ts",
+      "device": 39,
+      "inode": 464870,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBoardOneLinkIntentV1.ts",
+      "device": 39,
+      "inode": 464871,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzBusinessPilot.test.ts",
+      "device": 39,
+      "inode": 464429,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzDoubleDrawingReference.ts",
+      "device": 39,
+      "inode": 464430,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzDoubleReference.test.ts",
+      "device": 39,
+      "inode": 464431,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzLinkedReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464432,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzLinkedReservationComparison.ts",
+      "device": 39,
+      "inode": 464433,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.test.ts",
+      "device": 39,
+      "inode": 464859,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.ts",
+      "device": 39,
+      "inode": 464858,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/kzOptionalShelfSnapshotAdapterV1.ts",
+      "device": 39,
+      "inode": 464860,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/lateralShowcasePlanSymbol.ts",
+      "device": 39,
+      "inode": 464434,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/lateralShowcaseUpgrade.test.ts",
+      "device": 39,
+      "inode": 464435,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/lateralShowcaseUpgrade.ts",
+      "device": 39,
+      "inode": 464436,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/levelLocks.test.ts",
+      "device": 39,
+      "inode": 464437,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/levelLocks.ts",
+      "device": 39,
+      "inode": 464438,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/levels.test.ts",
+      "device": 39,
+      "inode": 464439,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/levels.ts",
+      "device": 39,
+      "inode": 464440,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/magnetSnap.test.ts",
+      "device": 39,
+      "inode": 464441,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/magnetSnap.ts",
+      "device": 39,
+      "inode": 464442,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.test.tsx",
+      "device": 39,
+      "inode": 464443,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/manufacturerReferenceBudget.ts",
+      "device": 39,
+      "inode": 464444,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco4eAssemblyPlanningReadout.ts",
+      "device": 39,
+      "inode": 464445,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco4eDimensionalPreview.test.ts",
+      "device": 39,
+      "inode": 464446,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco4eDimensionalPreview.ts",
+      "device": 39,
+      "inode": 464447,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco4ePlanningReference.ts",
+      "device": 39,
+      "inode": 464448,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco5eReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464449,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbco5eReservationComparison.ts",
+      "device": 39,
+      "inode": 464450,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbcoCatalogPairComparison.test.ts",
+      "device": 39,
+      "inode": 464451,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbcoCatalogPairComparison.ts",
+      "device": 39,
+      "inode": 464452,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbk4Core.test.ts",
+      "device": 39,
+      "inode": 464453,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbk4DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464454,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mbk4DrawingReference.ts",
+      "device": 39,
+      "inode": 464455,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mehxClosedPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464456,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mehxClosedPlanSymbol.ts",
+      "device": 39,
+      "inode": 464457,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mehxDrawingReference.ts",
+      "device": 39,
+      "inode": 464458,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/metodH80PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464459,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/metodH80PlanSymbol.ts",
+      "device": 39,
+      "inode": 464460,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/metrics.test.ts",
+      "device": 39,
+      "inode": 464461,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/metrics.ts",
+      "device": 39,
+      "inode": 464462,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgf18kCore.test.ts",
+      "device": 39,
+      "inode": 464463,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgf18kDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464464,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgf18kDrawingReference.ts",
+      "device": 39,
+      "inode": 464465,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgtxDrawingReference.ts",
+      "device": 39,
+      "inode": 464466,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgtxNominalPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464467,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mgtxNominalPlanSymbol.ts",
+      "device": 39,
+      "inode": 464468,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mih02cDrawing.test.ts",
+      "device": 39,
+      "inode": 464469,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mih02cDrawingReference.ts",
+      "device": 39,
+      "inode": 464470,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mih02cPlanSymbol.ts",
+      "device": 39,
+      "inode": 464471,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mih02cReference.test.ts",
+      "device": 39,
+      "inode": 464472,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mihl10Core.test.ts",
+      "device": 39,
+      "inode": 464473,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mihl10DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464474,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mihl10DrawingReference.ts",
+      "device": 39,
+      "inode": 464475,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mod2DrawingReference.ts",
+      "device": 39,
+      "inode": 464476,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mod2PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464477,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mod2PlanSymbol.ts",
+      "device": 39,
+      "inode": 464478,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mod2Reference.test.ts",
+      "device": 39,
+      "inode": 464479,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mpr3Core.test.ts",
+      "device": 39,
+      "inode": 464480,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mpr3DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464481,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mpr3DrawingReference.ts",
+      "device": 39,
+      "inode": 464482,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrs060Core.test.ts",
+      "device": 39,
+      "inode": 464483,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrs060DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464484,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrs060DrawingReference.ts",
+      "device": 39,
+      "inode": 464485,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrsHighReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464486,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrsHighReservationComparison.ts",
+      "device": 39,
+      "inode": 464487,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrycl06Core.test.ts",
+      "device": 39,
+      "inode": 464488,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrycl06DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464489,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mrycl06DrawingReference.ts",
+      "device": 39,
+      "inode": 464490,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mshcRampPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464491,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/mshcRampPlanSymbol.ts",
+      "device": 39,
+      "inode": 464492,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/netBasketStandPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464493,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/netBasketStandPlanSymbol.ts",
+      "device": 39,
+      "inode": 464494,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120Core.test.ts",
+      "device": 39,
+      "inode": 464495,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464496,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120DrawingReference.ts",
+      "device": 39,
+      "inode": 464497,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120PlacementTransaction.test.ts",
+      "device": 39,
+      "inode": 464498,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120PlacementTransaction.ts",
+      "device": 39,
+      "inode": 464499,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120PlacementTrial.test.ts",
+      "device": 39,
+      "inode": 464500,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120PlacementTrial.ts",
+      "device": 39,
+      "inode": 464501,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkb120Sample.test.ts",
+      "device": 39,
+      "inode": 464502,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkbWidthReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464503,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nkbWidthReservationComparison.ts",
+      "device": 39,
+      "inode": 464504,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nocriaUpgrade.test.ts",
+      "device": 39,
+      "inode": 464505,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nocriaUpgrade.ts",
+      "device": 39,
+      "inode": 464506,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nocriaWallPlanSymbol.ts",
+      "device": 39,
+      "inode": 464507,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/noodleCombustibleReference.ts",
+      "device": 39,
+      "inode": 464508,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/noodlePlanningComparison.test.ts",
+      "device": 39,
+      "inode": 464509,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/noodlePlanningComparison.ts",
+      "device": 39,
+      "inode": 464510,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nordenBirchBodyAnchorReference.test.ts",
+      "device": 39,
+      "inode": 464511,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/nordenBirchBodyAnchorReference.ts",
+      "device": 39,
+      "inode": 464512,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/okamura6hDrawingReference.ts",
+      "device": 39,
+      "inode": 464513,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/okamura6hPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464514,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/okamura6hPlanSymbol.ts",
+      "device": 39,
+      "inode": 464515,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/okamura6hReference.test.ts",
+      "device": 39,
+      "inode": 464516,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingGeometry2D.test.ts",
+      "device": 39,
+      "inode": 464517,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingGeometry2D.ts",
+      "device": 39,
+      "inode": 464518,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/clamp.json",
+      "device": 39,
+      "inode": 464883,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/dwp-100.json",
+      "device": 39,
+      "inode": 464884,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/dwp-50.json",
+      "device": 39,
+      "inode": 464885,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/e01.json",
+      "device": 39,
+      "inode": 464886,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/r01-wrapped.json",
+      "device": 39,
+      "inode": 464887,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/t300-wrapped.json",
+      "device": 39,
+      "inode": 464888,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingMarkDiagnosticFixtures/unknown.json",
+      "device": 39,
+      "inode": 464889,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingScheduleObservation.ts",
+      "device": 39,
+      "inode": 464519,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/openingSwingClearance.ts",
+      "device": 39,
+      "inode": 464520,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.test.ts",
+      "device": 39,
+      "inode": 464839,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditExportV1.ts",
+      "device": 39,
+      "inode": 464840,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditV1.test.ts",
+      "device": 39,
+      "inode": 464838,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/operationalReferenceAuditV1.ts",
+      "device": 39,
+      "inode": 464837,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planGrayPreview.ts",
+      "device": 39,
+      "inode": 464521,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfNonrectDimensions.test.ts",
+      "device": 39,
+      "inode": 464522,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfNonrectDimensions.ts",
+      "device": 39,
+      "inode": 464523,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfTitleInkProbeV1.test.ts",
+      "device": 39,
+      "inode": 464855,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfTitleInkProbeV1.ts",
+      "device": 39,
+      "inode": 464854,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfVectorDimensions.ts",
+      "device": 39,
+      "inode": 464524,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planPdfWorker.ts",
+      "device": 39,
+      "inode": 464525,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvg.test.ts",
+      "device": 39,
+      "inode": 464526,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvg.ts",
+      "device": 39,
+      "inode": 464527,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvg.worker.ts",
+      "device": 39,
+      "inode": 464528,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgAsync.test.ts",
+      "device": 39,
+      "inode": 464529,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgAsync.ts",
+      "device": 39,
+      "inode": 464530,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "device": 39,
+      "inode": 464865,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgFacadeRailCollisionOnly.test.ts",
+      "device": 39,
+      "inode": 464531,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgOwnTimeoutProvenance.test.ts",
+      "device": 39,
+      "inode": 464532,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planSvgWorkerProtocol.ts",
+      "device": 39,
+      "inode": 464533,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2D.test.ts",
+      "device": 39,
+      "inode": 464534,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2D.ts",
+      "device": 39,
+      "inode": 464535,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2D.worker.ts",
+      "device": 39,
+      "inode": 464536,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2DAsync.test.ts",
+      "device": 39,
+      "inode": 464537,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2DAsync.ts",
+      "device": 39,
+      "inode": 464538,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2DTransfer.test.ts",
+      "device": 39,
+      "inode": 464539,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planTopology2DTransfer.ts",
+      "device": 39,
+      "inode": 464540,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planningAssetCauseReadoutV1.ts",
+      "device": 39,
+      "inode": 464162,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planningReservationReference.test.ts",
+      "device": 39,
+      "inode": 464541,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/planningReservationReference.ts",
+      "device": 39,
+      "inode": 464542,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/proceduralMaterialMaps.test.ts",
+      "device": 39,
+      "inode": 464543,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/proceduralMaterialMaps.ts",
+      "device": 39,
+      "inode": 464544,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/projectFootprintV4.test.ts",
+      "device": 39,
+      "inode": 464545,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/projectFootprintV4.ts",
+      "device": 39,
+      "inode": 464546,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/projectIdentityDraft.test.ts",
+      "device": 39,
+      "inode": 464547,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/projectIdentityDraft.ts",
+      "device": 39,
+      "inode": 464548,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qt300PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464549,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qt300PlanSymbol.ts",
+      "device": 39,
+      "inode": 464550,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qt30hDrawingReference.ts",
+      "device": 39,
+      "inode": 464551,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qt30hPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464552,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qt30hPlanSymbol.ts",
+      "device": 39,
+      "inode": 464553,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qualityGateContract.test.ts",
+      "device": 39,
+      "inode": 464554,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qualityTransitionTiming.test.ts",
+      "device": 39,
+      "inode": 464555,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/qualityTransitionTiming.ts",
+      "device": 39,
+      "inode": 464556,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rayOverlapSelection.test.ts",
+      "device": 39,
+      "inode": 464557,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rayOverlapSelection.ts",
+      "device": 39,
+      "inode": 464558,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nAppTrial.test.ts",
+      "device": 39,
+      "inode": 464559,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nCatalogTrial.test.ts",
+      "device": 39,
+      "inode": 464560,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nTrialContract.test.ts",
+      "device": 39,
+      "inode": 464561,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nTrialContract.ts",
+      "device": 39,
+      "inode": 464562,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nTrialDescriptor.ts",
+      "device": 39,
+      "inode": 464563,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rcs612nTrialRoles.ts",
+      "device": 39,
+      "inode": 464564,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/referenceAlignmentPreview.test.ts",
+      "device": 39,
+      "inode": 464565,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/referenceAlignmentPreview.ts",
+      "device": 39,
+      "inode": 464566,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/registeredWallDesignReference.test.ts",
+      "device": 39,
+      "inode": 464567,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/registeredWallDesignReference.ts",
+      "device": 39,
+      "inode": 464568,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/registeredWallDesignReferenceGlb.test.ts",
+      "device": 39,
+      "inode": 464569,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/registeredWallDesignReferenceGlb.ts",
+      "device": 39,
+      "inode": 464570,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/renderingPolicy.test.ts",
+      "device": 39,
+      "inode": 464571,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/renderingPolicy.ts",
+      "device": 39,
+      "inode": 464572,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rftColdTablePlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464573,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rftColdTablePlanSymbol.ts",
+      "device": 39,
+      "inode": 464574,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rftDeckDrawingReference.ts",
+      "device": 39,
+      "inode": 464575,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/roomConnectivity.test.ts",
+      "device": 39,
+      "inode": 464576,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/roomConnectivity.ts",
+      "device": 39,
+      "inode": 464577,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/round14ExportContract.test.ts",
+      "device": 39,
+      "inode": 464578,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/rt150MncjReference.test.ts",
+      "device": 39,
+      "inode": 464579,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar350PlacementTrial.test.ts",
+      "device": 39,
+      "inode": 464864,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar350PlacementTrial.ts",
+      "device": 39,
+      "inode": 464863,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar350tvcCore.test.ts",
+      "device": 39,
+      "inode": 464580,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar350tvcDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464581,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar350tvcDrawingReference.ts",
+      "device": 39,
+      "inode": 464582,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sar450PlanningReference.ts",
+      "device": 39,
+      "inode": 464583,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarEs90AppTrial.test.ts",
+      "device": 39,
+      "inode": 464584,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarEs90TrialContract.ts",
+      "device": 39,
+      "inode": 464585,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarEs90TrialDescriptor.ts",
+      "device": 39,
+      "inode": 464586,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarEs90TrialRoles.ts",
+      "device": 39,
+      "inode": 464587,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarOpenGlassDrawingReference.ts",
+      "device": 39,
+      "inode": 464588,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarOpenGlassPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464589,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/sarOpenGlassPlanSymbol.ts",
+      "device": 39,
+      "inode": 464590,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/seating.test.ts",
+      "device": 39,
+      "inode": 464591,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/seating.ts",
+      "device": 39,
+      "inode": 464592,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/segmentSpatialIndex2D.test.ts",
+      "device": 39,
+      "inode": 464593,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/segmentSpatialIndex2D.ts",
+      "device": 39,
+      "inode": 464594,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shaderMaterialLease.test.ts",
+      "device": 39,
+      "inode": 464595,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shaderMaterialLease.ts",
+      "device": 39,
+      "inode": 464596,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shellPolygonEditing2D.test.ts",
+      "device": 39,
+      "inode": 464597,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shellPolygonEditing2D.ts",
+      "device": 39,
+      "inode": 464598,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shellShapePresets2D.test.ts",
+      "device": 39,
+      "inode": 464599,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/shellShapePresets2D.ts",
+      "device": 39,
+      "inode": 464600,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/spf120HoodReference.test.ts",
+      "device": 39,
+      "inode": 464601,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/spf120HoodReference.ts",
+      "device": 39,
+      "inode": 464602,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/spf120PlanningReadout.ts",
+      "device": 39,
+      "inode": 464603,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/spf120SampleReference.test.ts",
+      "device": 39,
+      "inode": 464604,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssc05msdDrawingReference.ts",
+      "device": 39,
+      "inode": 464605,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssc05msdPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464606,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssc05msdPlanSymbol.ts",
+      "device": 39,
+      "inode": 464607,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssc05msdReference.test.ts",
+      "device": 39,
+      "inode": 464608,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssu1DrawingReference.ts",
+      "device": 39,
+      "inode": 464609,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssu1PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464610,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssu1PlanSymbol.ts",
+      "device": 39,
+      "inode": 464611,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ssu1Reference.test.ts",
+      "device": 39,
+      "inode": 464612,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/storage.test.ts",
+      "device": 39,
+      "inode": 464613,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "device": 39,
+      "inode": 464834,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/storefrontPlan2D.test.ts",
+      "device": 39,
+      "inode": 464615,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/storefrontPlan2D.ts",
+      "device": 39,
+      "inode": 464616,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/strictCheckoutProoferReference.test.ts",
+      "device": 39,
+      "inode": 464617,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/strictRefrigerationDrawingReference.ts",
+      "device": 39,
+      "inode": 464618,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/strictRefrigerationDrawings.test.ts",
+      "device": 39,
+      "inode": 464619,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/strictRefrigerationFrontDrawing.test.ts",
+      "device": 39,
+      "inode": 464620,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/strictRefrigerationReference.test.ts",
+      "device": 39,
+      "inode": 464621,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/svgCanvasRenderer.test.ts",
+      "device": 39,
+      "inode": 464622,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/svgCanvasRenderer.ts",
+      "device": 39,
+      "inode": 464623,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/swd15aTabletopReference.test.ts",
+      "device": 39,
+      "inode": 464624,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/swd15aTabletopReference.ts",
+      "device": 39,
+      "inode": 464625,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tempoOakReservationComparison.test.ts",
+      "device": 39,
+      "inode": 464626,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tempoOakReservationComparison.ts",
+      "device": 39,
+      "inode": 464627,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantAuthoredGeometryReferenceV1.ts",
+      "device": 39,
+      "inode": 464857,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCommonFloor.test.ts",
+      "device": 39,
+      "inode": 464628,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCommonFloor.ts",
+      "device": 39,
+      "inode": 464629,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.test.ts",
+      "device": 39,
+      "inode": 464630,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorCameraV1.ts",
+      "device": 39,
+      "inode": 464631,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.test.ts",
+      "device": 39,
+      "inode": 464632,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorViewpointV2.ts",
+      "device": 39,
+      "inode": 464633,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptCorridorVisibilityProofV2Isolated.ts",
+      "device": 39,
+      "inode": 464634,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.test.ts",
+      "device": 39,
+      "inode": 464635,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorFloorReference.ts",
+      "device": 39,
+      "inode": 464636,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.test.ts",
+      "device": 39,
+      "inode": 464637,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptInteriorPassage.ts",
+      "device": 39,
+      "inode": 464638,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptNormalEligibility.test.ts",
+      "device": 39,
+      "inode": 464639,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptNormalEligibility.ts",
+      "device": 39,
+      "inode": 464640,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptThreeProof.ts",
+      "device": 39,
+      "inode": 464641,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptThreeScene.test.ts",
+      "device": 39,
+      "inode": 464642,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConceptThreeScene.ts",
+      "device": 39,
+      "inode": 464643,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.test.ts",
+      "device": 39,
+      "inode": 464644,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantConstraintAuditV1.ts",
+      "device": 39,
+      "inode": 464645,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantContextAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464646,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantContextAuthoringV1.ts",
+      "device": 39,
+      "inode": 464647,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantContextV1.test.ts",
+      "device": 39,
+      "inode": 464648,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantContextV1.ts",
+      "device": 39,
+      "inode": 464649,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthAuthoredCeilingAdmission.ts",
+      "device": 39,
+      "inode": 464650,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthAuthoredCeilingScene.test.ts",
+      "device": 39,
+      "inode": 464651,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthAuthoredCeilingScene.ts",
+      "device": 39,
+      "inode": 464652,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthConceptAdmission.ts",
+      "device": 39,
+      "inode": 464653,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.test.ts",
+      "device": 39,
+      "inode": 464654,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthConceptScene.ts",
+      "device": 39,
+      "inode": 464655,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealAdmission.ts",
+      "device": 39,
+      "inode": 464656,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealOpaqueClip.test.ts",
+      "device": 39,
+      "inode": 464657,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealOpaqueClip.ts",
+      "device": 39,
+      "inode": 464658,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealScene.test.ts",
+      "device": 39,
+      "inode": 464659,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthEntranceRevealScene.ts",
+      "device": 39,
+      "inode": 464660,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureAdmission.test.ts",
+      "device": 39,
+      "inode": 464661,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureAdmission.ts",
+      "device": 39,
+      "inode": 464662,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixturePreflight.ts",
+      "device": 39,
+      "inode": 464663,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterAdmission.test.ts",
+      "device": 39,
+      "inode": 464664,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterAdmission.ts",
+      "device": 39,
+      "inode": 464665,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterScene.test.ts",
+      "device": 39,
+      "inode": 464666,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureRosterScene.ts",
+      "device": 39,
+      "inode": 464667,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureScene.test.ts",
+      "device": 39,
+      "inode": 464668,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantDepthFixtureScene.ts",
+      "device": 39,
+      "inode": 464669,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantEntranceRevealDetailSvg.test.ts",
+      "device": 39,
+      "inode": 464670,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantEntranceRevealDetailSvg.ts",
+      "device": 39,
+      "inode": 464671,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantExhaustHandoffAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464672,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantExhaustHandoffAuthoringV1.ts",
+      "device": 39,
+      "inode": 464673,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantExhaustHandoffCommitHistory.test.ts",
+      "device": 39,
+      "inode": 464674,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantExistingDfgLease.test.ts",
+      "device": 39,
+      "inode": 464675,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantExistingDfgLease.ts",
+      "device": 39,
+      "inode": 464676,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFixedReferenceAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464677,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFixedReferenceAuthoringV1.ts",
+      "device": 39,
+      "inode": 464678,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFixedReferenceCommitHistory.test.ts",
+      "device": 39,
+      "inode": 464679,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageAuthoring.test.ts",
+      "device": 39,
+      "inode": 464680,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageAuthoring.ts",
+      "device": 39,
+      "inode": 464681,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationDownload.ts",
+      "device": 39,
+      "inode": 464682,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationDxf.test.ts",
+      "device": 39,
+      "inode": 464683,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationDxf.ts",
+      "device": 39,
+      "inode": 464684,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationPdf.test.ts",
+      "device": 39,
+      "inode": 464685,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationPdf.ts",
+      "device": 39,
+      "inode": 464686,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationSvg.test.ts",
+      "device": 39,
+      "inode": 464687,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageElevationSvg.ts",
+      "device": 39,
+      "inode": 464688,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageEntranceLocator.test.ts",
+      "device": 39,
+      "inode": 464689,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageEntranceLocator.ts",
+      "device": 39,
+      "inode": 464690,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageFrame.test.ts",
+      "device": 39,
+      "inode": 464691,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageFrame.ts",
+      "device": 39,
+      "inode": 464692,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageGeometry.test.ts",
+      "device": 39,
+      "inode": 464693,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageGeometry.ts",
+      "device": 39,
+      "inode": 464694,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageLayout.test.ts",
+      "device": 39,
+      "inode": 464695,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageLayout.ts",
+      "device": 39,
+      "inode": 464696,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageLayoutsV1.test.ts",
+      "device": 39,
+      "inode": 464697,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageLayoutsV1.ts",
+      "device": 39,
+      "inode": 464698,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageNativePdfAction.ts",
+      "device": 39,
+      "inode": 464699,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.test.ts",
+      "device": 39,
+      "inode": 464700,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageOpeningComparisonV1.ts",
+      "device": 39,
+      "inode": 464701,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontCoverage.ts",
+      "device": 39,
+      "inode": 464702,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontCoverageV2.ts",
+      "device": 39,
+      "inode": 464843,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontPack.test.ts",
+      "device": 39,
+      "inode": 464703,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontPack.ts",
+      "device": 39,
+      "inode": 464704,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontagePdfFontV2.test.ts",
+      "device": 39,
+      "inode": 464844,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageProjection.test.ts",
+      "device": 39,
+      "inode": 464705,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantFrontageProjection.ts",
+      "device": 39,
+      "inode": 464706,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantHeightLimitAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464707,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantHeightLimitAuthoringV1.ts",
+      "device": 39,
+      "inode": 464708,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantHeightLimitCommitHistory.test.ts",
+      "device": 39,
+      "inode": 464709,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantLeaseReferenceSvg.test.ts",
+      "device": 39,
+      "inode": 464710,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantLeaseReferenceSvg.ts",
+      "device": 39,
+      "inode": 464711,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantOpeningCoordinationReferenceSvg.test.ts",
+      "device": 39,
+      "inode": 464712,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantOpeningCoordinationReferenceSvg.ts",
+      "device": 39,
+      "inode": 464713,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantPlanVectorPreviewStreetV1.test.ts",
+      "device": 39,
+      "inode": 464847,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantPlanVectorPreviewStreetV1.ts",
+      "device": 39,
+      "inode": 464846,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceAuditCsv.test.ts",
+      "device": 39,
+      "inode": 464714,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceAuditCsv.ts",
+      "device": 39,
+      "inode": 464715,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464716,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceAuthoringV1.ts",
+      "device": 39,
+      "inode": 464717,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceCommitHistory.test.ts",
+      "device": 39,
+      "inode": 464718,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceCommitV1.test.ts",
+      "device": 39,
+      "inode": 464719,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceCommitV1.ts",
+      "device": 39,
+      "inode": 464720,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceCoordinationV1.test.ts",
+      "device": 39,
+      "inode": 464721,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceCoordinationV1.ts",
+      "device": 39,
+      "inode": 464722,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceMetadataV1.test.ts",
+      "device": 39,
+      "inode": 464723,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceMetadataV1.ts",
+      "device": 39,
+      "inode": 464724,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantServiceReferenceNativeStorage.test.ts",
+      "device": 39,
+      "inode": 464725,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantShellDimensionReadout.test.ts",
+      "device": 39,
+      "inode": 464726,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantShellDimensionReadout.ts",
+      "device": 39,
+      "inode": 464727,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantWallWorkAuditV1.test.ts",
+      "device": 39,
+      "inode": 464728,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantWallWorkFixedReferenceSvg.test.ts",
+      "device": 39,
+      "inode": 464729,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantWallWorkFixedReferenceSvg.ts",
+      "device": 39,
+      "inode": 464730,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantWallWorkReferenceDimensions.test.ts",
+      "device": 39,
+      "inode": 464731,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tenantWallWorkReferenceDimensions.ts",
+      "device": 39,
+      "inode": 464732,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/textureMipChain.test.ts",
+      "device": 39,
+      "inode": 464733,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/textureMipChain.ts",
+      "device": 39,
+      "inode": 464734,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/threeMaterials.test.ts",
+      "device": 39,
+      "inode": 464735,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/threeMaterials.ts",
+      "device": 39,
+      "inode": 464736,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/threeShaderLeaseAdapter.test.ts",
+      "device": 39,
+      "inode": 464737,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/threeShaderLeaseAdapter.ts",
+      "device": 39,
+      "inode": 464738,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tre3sDrawingReference.ts",
+      "device": 39,
+      "inode": 464739,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tre3sPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464740,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tre3sPlanSymbol.ts",
+      "device": 39,
+      "inode": 464741,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/tre3sReference.test.ts",
+      "device": 39,
+      "inode": 464742,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/treWtNbCore.test.ts",
+      "device": 39,
+      "inode": 464743,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/treWtNbDrawingReference.test.ts",
+      "device": 39,
+      "inode": 464744,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/treWtNbDrawingReference.ts",
+      "device": 39,
+      "inode": 464745,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/uds211w10TabletopReference.test.ts",
+      "device": 39,
+      "inode": 464746,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/uds211w10TabletopReference.ts",
+      "device": 39,
+      "inode": 464747,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/underlays.test.ts",
+      "device": 39,
+      "inode": 464748,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/underlays.ts",
+      "device": 39,
+      "inode": 464749,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/units.test.ts",
+      "device": 39,
+      "inode": 464750,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/units.ts",
+      "device": 39,
+      "inode": 464751,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useSettledValue.ts",
+      "device": 39,
+      "inode": 464752,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useTenantAuthoredCeilingPreparation.ts",
+      "device": 39,
+      "inode": 464753,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useTenantEntranceRevealPreparation.ts",
+      "device": 39,
+      "inode": 464754,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useTenantFixturePreparation.ts",
+      "device": 39,
+      "inode": 464755,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useTenantFixtureRosterPreparation.ts",
+      "device": 39,
+      "inode": 464756,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useValidation.ts",
+      "device": 39,
+      "inode": 464757,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useWalkthroughPackageExportV4.test.ts",
+      "device": 39,
+      "inode": 464171,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useWalkthroughPackageExportV4.ts",
+      "device": 39,
+      "inode": 464170,
+      "nlink": 4
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.test.ts",
+      "device": 39,
+      "inode": 464758,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/useWalkthroughSidecarAppSession.ts",
+      "device": 39,
+      "inode": 464169,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validate.test.ts",
+      "device": 39,
+      "inode": 464759,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validate.ts",
+      "device": 39,
+      "inode": 464760,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validation.worker.test.ts",
+      "device": 39,
+      "inode": 464761,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validation.worker.ts",
+      "device": 39,
+      "inode": 464762,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validationFocus.test.ts",
+      "device": 39,
+      "inode": 464763,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/validationFocus.ts",
+      "device": 39,
+      "inode": 464764,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vedboDrawingReference.ts",
+      "device": 39,
+      "inode": 464765,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vedboPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464766,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vedboPlanSymbol.ts",
+      "device": 39,
+      "inode": 464767,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vedboWhiteReference.test.ts",
+      "device": 39,
+      "inode": 464768,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringHistory.test.ts",
+      "device": 39,
+      "inode": 464769,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringV1.test.ts",
+      "device": 39,
+      "inode": 464770,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ventilationMountAuthoringV1.ts",
+      "device": 39,
+      "inode": 464771,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ventilationMountReferencesV1.test.ts",
+      "device": 39,
+      "inode": 464772,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/ventilationMountReferencesV1.ts",
+      "device": 39,
+      "inode": 464773,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verifiedImportRegistry.ts",
+      "device": 39,
+      "inode": 464774,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verifiedImportScale.test.ts",
+      "device": 39,
+      "inode": 464775,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verifiedImportScale.ts",
+      "device": 39,
+      "inode": 464776,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalCirculationDesign.test.ts",
+      "device": 39,
+      "inode": 464777,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalCirculationDesign.ts",
+      "device": 39,
+      "inode": 464778,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalConnectionPlacement.test.ts",
+      "device": 39,
+      "inode": 464779,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalConnectionPlacement.ts",
+      "device": 39,
+      "inode": 464780,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalConnections.test.ts",
+      "device": 39,
+      "inode": 464781,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalConnections.ts",
+      "device": 39,
+      "inode": 464782,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalFootprintSafety.test.ts",
+      "device": 39,
+      "inode": 464783,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalFootprintSafety.ts",
+      "device": 39,
+      "inode": 464784,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalPlanGeometry2D.test.ts",
+      "device": 39,
+      "inode": 464785,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/verticalPlanGeometry2D.ts",
+      "device": 39,
+      "inode": 464786,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vtb20Core.test.ts",
+      "device": 39,
+      "inode": 464787,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vtb20DrawingReference.test.ts",
+      "device": 39,
+      "inode": 464788,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vtb20DrawingReference.ts",
+      "device": 39,
+      "inode": 464789,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/vtb20Sample.test.ts",
+      "device": 39,
+      "inode": 464790,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/w900AppTrial.test.ts",
+      "device": 39,
+      "inode": 464791,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/w900TrialDescriptor.ts",
+      "device": 39,
+      "inode": 464792,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+      "device": 39,
+      "inode": 464168,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughEmbeddedResourcesV4.ts",
+      "device": 39,
+      "inode": 464167,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughExportLeaseV4.test.ts",
+      "device": 39,
+      "inode": 464166,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughExportLeaseV4.ts",
+      "device": 39,
+      "inode": 464165,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPassiveHandoffV4.test.ts",
+      "device": 39,
+      "inode": 464164,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPassiveHandoffV4.ts",
+      "device": 39,
+      "inode": 464163,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.test.ts",
+      "device": 39,
+      "inode": 464793,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPlanEditV1.ts",
+      "device": 39,
+      "inode": 464794,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPlanV1.test.ts",
+      "device": 39,
+      "inode": 464795,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughPlanV1.ts",
+      "device": 39,
+      "inode": 464796,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.test.ts",
+      "device": 39,
+      "inode": 464797,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughShotInspectorV1.ts",
+      "device": 39,
+      "inode": 464798,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughSidecarSessionV1.test.ts",
+      "device": 39,
+      "inode": 464799,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/walkthroughSidecarSessionV1.ts",
+      "device": 39,
+      "inode": 464800,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallElevationSvg.test.ts",
+      "device": 39,
+      "inode": 464801,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallElevationSvg.ts",
+      "device": 39,
+      "inode": 464802,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallElevationVectors.ts",
+      "device": 39,
+      "inode": 464803,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallFixtureHit.test.ts",
+      "device": 39,
+      "inode": 464804,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallFixtureHit.ts",
+      "device": 39,
+      "inode": 464805,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallJoints2D.test.ts",
+      "device": 39,
+      "inode": 464806,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wallJoints2D.ts",
+      "device": 39,
+      "inode": 464807,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wireWagonDrawingReference.ts",
+      "device": 39,
+      "inode": 464808,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wireWagonPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464809,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wireWagonPlanSymbol.ts",
+      "device": 39,
+      "inode": 464810,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/wireWagonReference.test.ts",
+      "device": 39,
+      "inode": 464811,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/xfxLinearLightPlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464812,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/xfxLinearLightPlanSymbol.ts",
+      "device": 39,
+      "inode": 464813,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/yh650Drawing.test.ts",
+      "device": 39,
+      "inode": 464814,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/yh650DrawingReference.ts",
+      "device": 39,
+      "inode": 464815,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/yh650PlanSymbol.ts",
+      "device": 39,
+      "inode": 464816,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/yh650Reference.test.ts",
+      "device": 39,
+      "inode": 464817,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zapA25706DrawingReference.ts",
+      "device": 39,
+      "inode": 464818,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zapA25706PlanSymbol.test.ts",
+      "device": 39,
+      "inode": 464819,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zapA25706PlanSymbol.ts",
+      "device": 39,
+      "inode": 464820,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zapA25706Reference.test.ts",
+      "device": 39,
+      "inode": 464821,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneArchitectureSync.test.ts",
+      "device": 39,
+      "inode": 464822,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneArchitectureSync.ts",
+      "device": 39,
+      "inode": 464823,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneFrontWallAuthorityV1.test.ts",
+      "device": 39,
+      "inode": 464824,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneFrontWallAuthorityV1.ts",
+      "device": 39,
+      "inode": 464825,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneLabelPlacement2D.test.ts",
+      "device": 39,
+      "inode": 464826,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneLabelPlacement2D.ts",
+      "device": 39,
+      "inode": 464827,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zonePolygonEditing2D.test.ts",
+      "device": 39,
+      "inode": 464828,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zonePolygonEditing2D.ts",
+      "device": 39,
+      "inode": 464829,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneShapePresets2D.test.ts",
+      "device": 39,
+      "inode": 464830,
+      "nlink": 5
+    },
+    {
+      "path": "src/lib/zoneShapePresets2D.ts",
+      "device": 39,
+      "inode": 464831,
+      "nlink": 5
+    },
+    {
+      "path": "src/main.tsx",
+      "device": 39,
+      "inode": 464156,
+      "nlink": 5
+    },
+    {
+      "path": "src/refrigerationOccupancy.test.ts",
+      "device": 39,
+      "inode": 464157,
+      "nlink": 5
+    },
+    {
+      "path": "src/styles.css",
+      "device": 39,
+      "inode": 464158,
+      "nlink": 5
+    },
+    {
+      "path": "src/types.ts",
+      "device": 39,
+      "inode": 464160,
+      "nlink": 5
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "device": 39,
+      "inode": 464159,
+      "nlink": 5
+    }
+  ],
+  "baseAndSourceCandidateInodesUnchanged": true,
+  "A_privateInodes": 1301,
+  "B_privateInodes": 1302,
+  "allActualInodesDistinctFromSourcesAndEachOther": true,
+  "priorTargetCountOracleGit": "e5773692eb3c86ae3dec48871560e25b0586a940",
+  "priorAppTscGit": "d6e483975a246d42de775f630b9a366351723a06",
+  "adoption": false
+}

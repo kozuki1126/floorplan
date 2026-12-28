@@ -1,0 +1,22 @@
+{
+  "terminal": "ACTUAL_ARM_ARTIFACTS_PASS_ONLY",
+  "arm": "A0",
+  "source": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/plan-svg-ceiling-opening-tag.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "2cf27fc4f6195d9151ee0b96243ceb15ab441232b4b361b017bacd65f21e7db5",
+  "logBytes": 257,
+  "sourceExact": true,
+  "workerReceiptExact": true,
+  "adoption": false
+}

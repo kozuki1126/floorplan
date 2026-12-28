@@ -1,0 +1,23 @@
+{
+  "terminal": "HOLD",
+  "arm": "B",
+  "source": [
+    1302,
+    "45e16d56b052aaf9b4bbd5137ea749cd3a3b06252a616117064441c1a605ad1c"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/plan-svg-ceiling-opening-tag.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 1,
+  "logSha256": "ff9ee3dcb4c08e296159be357abbc428d031baa7384b51484a5590d9e01790d9",
+  "logBytes": 1461,
+  "sourceExact": true,
+  "workerReceiptExact": false,
+  "error": "",
+  "adoption": false
+}
