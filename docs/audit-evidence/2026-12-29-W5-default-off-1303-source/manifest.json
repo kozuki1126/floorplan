@@ -1,0 +1,71 @@
+{
+  "actualTests": false,
+  "base": "/tmp/offline-cg-source-package-w5-normal-asset-cause-rotation-1301-v2",
+  "normalAppRequestBodyOnlyBridgeGateChanged": true,
+  "ordinaryExportPanelItemsExact": true,
+  "patches": {
+    "src/App.tsx": {
+      "after": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+      "before": "08660899ad07dd10369d84e90966c1da57e16a8c01ee7c9781626dc6517dcaf9",
+      "bytes": 268491
+    },
+    "src/components/ExportPanel.tsx": {
+      "after": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+      "before": "75a2361bae1f2abc0579a51f79d4ba6f228af5d07da5c734ad6e2f4865544788",
+      "bytes": 37919
+    },
+    "src/components/ExportPanelWalkthroughPackageV4.test.ts": {
+      "after": "eff1f082a5e97978f3e7862b8b1274e7ab5111d5d659eff89f0bf18938630fb3",
+      "before": "6b4c77cf389336d0808b0077d963250a08a86ff30da345b38ccde35c903ecbd1",
+      "bytes": 2790
+    },
+    "src/lib/useWalkthroughPackageExportV4.ts": {
+      "after": "e24b97ded782a808f970a3fd74fb5595a67d0e3f3ad29debcac143d3abc77b30",
+      "before": "3a9e7f29c6f919a1873bb63058d572050bc7eaac2746ca05181f451ab5798331",
+      "bytes": 6621
+    },
+    "src/lib/walkthroughPrivateFlagV4.test.ts": {
+      "after": "92c576e9b47e2a65e89fa9d5f4d51d3e330a2695c4f7ea425f581ead5dee2545",
+      "before": null,
+      "bytes": 3921
+    },
+    "src/lib/walkthroughPrivateFlagV4.ts": {
+      "after": "a754f64fa958d43f7f186742888f7b0862064c6337367f6d85545a7841ccd061",
+      "before": null,
+      "bytes": 1049
+    },
+    "vite.config.ts": {
+      "after": "0b8fc4ca9b052d16e043e15c717bfd8df955b142a812923ab1ffb59ad897d880",
+      "before": "d0e2d0e8481220e5b1213c0d55b0002178d28b74154c58615a11d7fe03b4b9f6",
+      "bytes": 1271
+    }
+  },
+  "publicActivation": false,
+  "sourceAfter": [
+    1303,
+    "05bbf436c4bd5dc25f6b8826ad19ab718eb9848661ca02f0e85e7fa1cc8696f1"
+  ],
+  "sourceBefore": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "terminal": "W5_DEFAULT_OFF_PRIVATE_SOURCE_ONLY_STATIC_NOT_TESTED",
+  "unchangedControls": {
+    "src/AppFloorPointPilot.test.tsx": "9f07b447b72077430e43bf7d6d07c118632f0717a4da1b10b3ba52fcc4d50715",
+    "src/AppFloorPointPilot.tsx": "12a22518dea35ec44b0d7940ca8decdd2e1be2d0887b91441747b0082585dfae",
+    "src/components/ExportPanelFictionalCatalogPilot.css": "49fdd65a286805d8ed7449a7bfbc23edf54156345abc2f161bbdebc93782cd50",
+    "src/components/ExportPanelFictionalCatalogPilot.tsx": "fe3366c543df026cc03b8e19e1d119a43766e2abd387e34589c166c57f93c29c",
+    "src/components/Inspector.tsx": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+    "src/components/InspectorFloorPointPilot.tsx": "46dbd248ce32ed5ab816689f40d5acd5f34a5f78ff78a95a2992e4c815a668a3",
+    "src/components/PlanningReservationReference.test.tsx": "37e52ee0ecd338b00c42a0d99332b25b4117a6472b463f41c8219380e7f67f6e",
+    "src/components/PlanningReservationReference.tsx": "7c59bff6056651cbd9df3112b7050b475ed0c3f36a1f29682b3f7f1927e3add6",
+    "src/components/WalkthroughShotInspector.tsx": "6bb5c383e8b4f3eff6796a7846aaa3b6b07235c74cd70356e0716abf4de501e0",
+    "src/lib/exporters.ts": "62ee292e9acf79429ff202af4dfd98e4ebde30bf8df4d444a5edb27c32c2047d",
+    "src/lib/walkthroughEmbeddedResourcesV4.test.ts": "36b8faa8b0b7965e1dcba9bb14f6b3a8e0ccc12adda9fdf93fddb01a9b889175",
+    "src/lib/walkthroughEmbeddedResourcesV4.ts": "ae429a9a069d5259e93bbc150eb150244024301aaf68b527165012a526b80b7e",
+    "src/lib/walkthroughExportLeaseV4.test.ts": "381c0a63a0327d680f94b0dea678e4d417550875f72f45b64ab979f1ab29c0f2",
+    "src/lib/walkthroughExportLeaseV4.ts": "9240aedd297793d6d3aaa6c377846d5d1523d6e69997a220753f67763017acca",
+    "src/lib/walkthroughPassiveHandoffV4.test.ts": "1770163ef65f2d98a1a53c3c817768bc9d3382e939a220b8eae3bbd44adc32af",
+    "src/lib/walkthroughPassiveHandoffV4.ts": "023aa393835bade2bbf93acea0371ce063f9928573a01585f1f7a53885de2ecd"
+  }
+}
