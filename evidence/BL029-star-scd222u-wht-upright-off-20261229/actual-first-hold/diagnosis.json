@@ -1,0 +1,531 @@
+{
+  "terminal": "FIRST_ACTUAL_NEAR_LCD_CAP_SMALL_TRIANGLE_HOLD",
+  "strictThresholdM4": 1e-16,
+  "zeroAreaCount": 0,
+  "failedNearTriangles": 14,
+  "scope": "all14 nonzero planar front LCD cap triangles smaller than preregistered quality threshold; strict original HOLD, no render. Additional mid/far role material suffix drift observed but original stopped earlier; no claim subsequent gates passed.",
+  "rows": [
+    {
+      "lod": "near",
+      "sha256": "332b009b9e0efcb036e2b429262c72c2060a014d97d12ef190df2be9e75fcff3",
+      "materials": [
+        "snow_white_case_estimate",
+        "black_gloss_bezel_estimate",
+        "unlit_LCD_blank_reflectance_estimate"
+      ],
+      "nodes": [
+        {
+          "name": "SCD222U_upright_panel",
+          "triangleCount": 500,
+          "minCrossNormSquaredM4": 2.3009753418440133e-17,
+          "strictGateFailures": [
+            {
+              "primitive": 2,
+              "triangleIndex": 73,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                174,
+                171,
+                168
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.302337811324706e-17,
+              "verticesMeters": [
+                [
+                  0.051984626799821854,
+                  0.03964392840862274,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05193910375237465,
+                  0.039493855088949203,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05186517536640167,
+                  0.03935554251074791,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023991341205342742
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 74,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                168,
+                165,
+                162
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.301888355159914e-17,
+              "verticesMeters": [
+                [
+                  0.05186517536640167,
+                  0.03935554251074791,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05176568403840065,
+                  0.03923431411385536,
+                  -0.029400000348687172
+                ],
+                [
+                  0.0516444556415081,
+                  0.03913482278585434,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023988999328650173
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 75,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                162,
+                159,
+                156
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3014696746152574e-17,
+              "verticesMeters": [
+                [
+                  0.0516444556415081,
+                  0.03913482278585434,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05150614678859711,
+                  0.03906089812517166,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05135607346892357,
+                  0.03901537135243416,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023986817601628907
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 77,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                150,
+                147,
+                144
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3029163892469146e-17,
+              "verticesMeters": [
+                [
+                  -0.05119999870657921,
+                  0.039000000804662704,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05135607346892357,
+                  0.03901537135243416,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05150614678859711,
+                  0.03906089812517166,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.002399435553024354
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 78,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                144,
+                141,
+                138
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3028129641568773e-17,
+              "verticesMeters": [
+                [
+                  -0.05150614678859711,
+                  0.03906089812517166,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.0516444556415081,
+                  0.03913482278585434,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05176568403840065,
+                  0.03923431411385536,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.00239938167251319
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 79,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                138,
+                135,
+                132
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3027352470245138e-17,
+              "verticesMeters": [
+                [
+                  -0.05176568403840065,
+                  0.03923431411385536,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05186517536640167,
+                  0.03935554251074791,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05193910375237465,
+                  0.039493855088949203,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023993411840672607
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 80,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                132,
+                129,
+                126
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3016591826997407e-17,
+              "verticesMeters": [
+                [
+                  -0.05193910375237465,
+                  0.039493855088949203,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.051984626799821854,
+                  0.03964392840862274,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.052000001072883606,
+                  0.039799999445676804,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.002398780514500931
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 82,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                120,
+                117,
+                114
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3029276309549134e-17,
+              "verticesMeters": [
+                [
+                  -0.051984626799821854,
+                  0.06635607033967972,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05193910375237465,
+                  0.06650614738464355,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05186517536640167,
+                  0.06664445251226425,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023994414094508087
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 83,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                114,
+                111,
+                108
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3031108586798132e-17,
+              "verticesMeters": [
+                [
+                  -0.05186517536640167,
+                  0.06664445251226425,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05176568403840065,
+                  0.0667656883597374,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.0516444556415081,
+                  0.06686517596244812,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.002399536860875351
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 84,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                108,
+                105,
+                102
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3009753418440133e-17,
+              "verticesMeters": [
+                [
+                  -0.0516444556415081,
+                  0.06686517596244812,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05150614678859711,
+                  0.0669391006231308,
+                  -0.029400000348687172
+                ],
+                [
+                  -0.05135607346892357,
+                  0.0669846311211586,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023984241398489203
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 86,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                96,
+                93,
+                90
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3034744586251925e-17,
+              "verticesMeters": [
+                [
+                  0.05119999870657921,
+                  0.06700000166893005,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05135607346892357,
+                  0.0669846311211586,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05150614678859711,
+                  0.0669391006231308,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.002399726264923352
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 87,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                90,
+                87,
+                84
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3023184871363215e-17,
+              "verticesMeters": [
+                [
+                  0.05150614678859711,
+                  0.0669391006231308,
+                  -0.029400000348687172
+                ],
+                [
+                  0.0516444556415081,
+                  0.06686517596244812,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05176568403840065,
+                  0.0667656883597374,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023991240521992196
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 88,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                84,
+                81,
+                78
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3014953600136506e-17,
+              "verticesMeters": [
+                [
+                  0.05176568403840065,
+                  0.0667656883597374,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05186517536640167,
+                  0.06664445251226425,
+                  -0.029400000348687172
+                ],
+                [
+                  0.05193910375237465,
+                  0.06650614738464355,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.0023986951452892313
+            },
+            {
+              "primitive": 2,
+              "triangleIndex": 89,
+              "indexAccessor": 8,
+              "positionAccessor": 6,
+              "indices": [
+                78,
+                75,
+                72
+              ],
+              "material": "unlit_LCD_blank_reflectance_estimate",
+              "crossNormSquaredM4": 2.3014415127179813e-17,
+              "verticesMeters": [
+                [
+                  0.05193910375237465,
+                  0.06650614738464355,
+                  -0.029400000348687172
+                ],
+                [
+                  0.051984626799821854,
+                  0.06635607033967972,
+                  -0.029400000348687172
+                ],
+                [
+                  0.052000001072883606,
+                  0.06620000302791595,
+                  -0.029400000348687172
+                ]
+              ],
+              "triangleAreaMm2": 0.002398667084402284
+            }
+          ]
+        },
+        {
+          "name": "SCD222U_base",
+          "triangleCount": 60,
+          "minCrossNormSquaredM4": 1.968638919975584e-10,
+          "strictGateFailures": []
+        },
+        {
+          "name": "SCD222U_support",
+          "triangleCount": 140,
+          "minCrossNormSquaredM4": 8.992691072745407e-16,
+          "strictGateFailures": []
+        }
+      ]
+    },
+    {
+      "lod": "mid",
+      "sha256": "ef7bd2ff5122d4f920dc0a748d0f8e8f61618d378198b5b6e84aacbb5b344662",
+      "materials": [
+        "snow_white_case_estimate.001",
+        "black_gloss_bezel_estimate.001",
+        "unlit_LCD_blank_reflectance_estimate.001"
+      ],
+      "nodes": [
+        {
+          "name": "SCD222U_upright_panel",
+          "triangleCount": 276,
+          "minCrossNormSquaredM4": 1.3900774100191612e-15,
+          "strictGateFailures": []
+        },
+        {
+          "name": "SCD222U_base",
+          "triangleCount": 60,
+          "minCrossNormSquaredM4": 1.968638919975584e-10,
+          "strictGateFailures": []
+        },
+        {
+          "name": "SCD222U_support",
+          "triangleCount": 76,
+          "minCrossNormSquaredM4": 5.43073030564291e-14,
+          "strictGateFailures": []
+        }
+      ]
+    },
+    {
+      "lod": "far",
+      "sha256": "13bb7eb69ee63266b8e13e1f4a44c34a08e777e8d004c3794d271c5b80eec6a1",
+      "materials": [
+        "snow_white_case_estimate.002",
+        "black_gloss_bezel_estimate.002",
+        "unlit_LCD_blank_reflectance_estimate.002"
+      ],
+      "nodes": [
+        {
+          "name": "SCD222U_upright_panel",
+          "triangleCount": 164,
+          "minCrossNormSquaredM4": 7.027604556335771e-14,
+          "strictGateFailures": []
+        },
+        {
+          "name": "SCD222U_base",
+          "triangleCount": 60,
+          "minCrossNormSquaredM4": 1.968638919975584e-10,
+          "strictGateFailures": []
+        },
+        {
+          "name": "SCD222U_support",
+          "triangleCount": 44,
+          "minCrossNormSquaredM4": 2.7451616453770707e-12,
+          "strictGateFailures": []
+        }
+      ]
+    }
+  ]
+}

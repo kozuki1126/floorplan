@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "path": "bl029-scd222u-generate.log",
+      "size": 1444,
+      "sha256": "7793dc596c8ce8edc24ed3de81b1d34827e59e3d49bdd77d6d8dc6bde329da7e"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/generation.json",
+      "size": 1076,
+      "sha256": "f0811c404bd0bf3dfd747cd08f511c908f721b3c6575b25f652bc2f441dd5cae"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/raw-verification.json",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/star-scd222u-wht-upright-off-far.glb",
+      "size": 16580,
+      "sha256": "13bb7eb69ee63266b8e13e1f4a44c34a08e777e8d004c3794d271c5b80eec6a1"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/star-scd222u-wht-upright-off-mid.glb",
+      "size": 22640,
+      "sha256": "ef7bd2ff5122d4f920dc0a748d0f8e8f61618d378198b5b6e84aacbb5b344662"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/star-scd222u-wht-upright-off-near.blend",
+      "size": 554492,
+      "sha256": "22d89b624fa6883c071ea064fded7f39aaa245e052cbfd803bc678fbaa39706c"
+    },
+    {
+      "path": "bl029-scd222u-wht-off-reference/star-scd222u-wht-upright-off-near.glb",
+      "size": 34720,
+      "sha256": "332b009b9e0efcb036e2b429262c72c2060a014d97d12ef190df2be9e75fcff3"
+    }
+  ],
+  "rawSize": 645120,
+  "compressedSize": 117857,
+  "sha256": "e3c8320f99b60d636f39e9e1bb13399c69cd4118b4f8ff690ea9891f02ab168c",
+  "git": "a6738ddf0e587faf33112d2968ae934a890ff99e",
+  "format": "USTAR normalized mode0644 mtime0 gzip9 mtime0",
+  "terminal": "FIRST_ACTUAL_NEAR_LCD_CAP_SMALL_TRIANGLE_HOLD",
+  "sourceManifestGit": "18b1b0ccb582caf5ddf9b98d7b8003d0ae17f47f",
+  "actualDiagnosisGit": "c63c5cf27e440ab25c0b1261108f7e03e79f5833",
+  "diagnosticScriptGit": "140f6e2ee1af5511953471e03948b71621a5f256",
+  "firstRootTraceAsObserved": "verify-raw.py line66 parse, line41 n=cross(sub(tri[1],tri[0]),sub(tri[2],tri[0]));assert dot(n,n)>1e-16 AssertionError (parent observed terminal stderr, not stored file); zero-byte raw-verification original preserved; no studio output or visual claim.",
+  "correctionCandidate": {
+    "generateGit": "8b8320cccfc4f0084aaee8eb5310f54798f15d27",
+    "compareGit": "a9d339de4986cf6022fe4e86d2940e439d12567a",
+    "scope": "source-only, no gate changes; original material instance reuse across LODs and front LCD cap planar center fan. Actual pending."
+  }
+}
