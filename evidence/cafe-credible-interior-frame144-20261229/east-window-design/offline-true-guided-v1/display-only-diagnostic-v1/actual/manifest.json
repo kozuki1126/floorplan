@@ -1,0 +1,85 @@
+{
+  "scope": "actual East display-only diagnostic all ten arm PNG exact originals (dedup aliases only raw bytes identical), no render no quality admission",
+  "direct8": {
+    "file": "P1-exr-follow-default8.png",
+    "git": "c1243deecbae04217005deb4c3ee347410d8b627",
+    "aliases": [
+      "P1-repeat-exr-follow-default8.png",
+      "P2-exr-override-default8.png",
+      "D0-exr-follow-explicit0-8.png",
+      "D1-exr-follow-explicit1-8.png"
+    ]
+  },
+  "pfm8": {
+    "file": "P0-pfm-follow-default8.png",
+    "git": "f748de7abe7f32e6ee2e9b67575b6ee3b272db5f",
+    "aliasPriorRawBridge": true
+  },
+  "files16": [
+    {
+      "name": "H0-exr-follow-default16.png",
+      "bytes": 1330554,
+      "sha256": "8c4121963a4fbb002617da75bb2636efb4c68c3431badb1f6cb133a44290d383",
+      "gitFull": "0eb7d3e01920a52a110fb5b82432dba8fa1da6e2",
+      "parts": [
+        {
+          "name": "H0-exr-follow-default16.png.part00",
+          "offset": 0,
+          "bytes": 600000,
+          "git": "cddb6a92d7d0b8ae749a805867d907abff26bb0b",
+          "sha256": "4c8fadde3d74b0a52013c50d13daa97e646a58df12c5b3cfc48f08cb50ec52a9"
+        },
+        {
+          "name": "H0-exr-follow-default16.png.part01",
+          "offset": 600000,
+          "bytes": 600000,
+          "git": "6dff1d98456dbcd56eedf52a633e76fb16a472f1",
+          "sha256": "8e54b3d7382f29932519fcda38612858ae082a8e549a438fd346249bd9e2bf1a"
+        },
+        {
+          "name": "H0-exr-follow-default16.png.part02",
+          "offset": 1200000,
+          "bytes": 130554,
+          "git": "a5c41626b2c51144c80dcbf8f64fe9af3b9bc3a6",
+          "sha256": "7f1bf37a7a89edaf91cb76dac8f574a1050f8b8b58fdeba5381aa1d9fd016703"
+        }
+      ]
+    },
+    {
+      "name": "H1-pfm-follow-default16.png",
+      "bytes": 1330333,
+      "sha256": "0ce8bb094abcf47beb553311c8311b82b509a7aed91c83b11be2c88d9ae40ecd",
+      "gitFull": "b359e76c1e826952e17eac075e239de9a7a20344",
+      "parts": [
+        {
+          "name": "H1-pfm-follow-default16.png.part00",
+          "offset": 0,
+          "bytes": 600000,
+          "git": "92b9e56b5fdaa633352d132e70e49714e9669afa",
+          "sha256": "eb754189b0ec2e0c245b8e67710add395fe372a3a0f3fea2b62ee577e5b22015"
+        },
+        {
+          "name": "H1-pfm-follow-default16.png.part01",
+          "offset": 600000,
+          "bytes": 600000,
+          "git": "d48144daec1065257f699bf764d14cbc7da9028d",
+          "sha256": "24e690f40472231742451330e46f2c6f682b9b7408ee372d55de0cd32fc77381"
+        },
+        {
+          "name": "H1-pfm-follow-default16.png.part02",
+          "offset": 1200000,
+          "bytes": 130333,
+          "git": "3ce45670508e4f611629a5f3a60367cdc8faf5e3",
+          "sha256": "eb83d50671f689d13b4a3ebd7a94697686b30eba8c1d2268313118b29bb38302"
+        }
+      ]
+    }
+  ],
+  "aliases16": {
+    "H2-exr-follow-explicit0-16.png": "H0-exr-follow-default16.png",
+    "H3-exr-override-default16.png": "H0-exr-follow-default16.png"
+  },
+  "receipt": "110525a18eb1e4568c4f030f7a3cc2284641e685",
+  "audit": "858258535eb9fccc926ccfc9fb19624391be1d55",
+  "log": "2c5293e6a8c28db5fd6ffbe6db37d3aadf09b446"
+}

@@ -1,0 +1,333 @@
+{
+  "terminal": "EAST_DISPLAY_DIAGNOSTIC_CAPTURE_ONLY",
+  "scope": "display-only same exact true linear HDR original pixels, no filtering or rendering. Prior display and window strict HOLD retained. Historical dither/override not recorded; reconstructed defaults only.",
+  "sourceCaptureSHA": "e29fa536680b556a6805f43153d5ff63eddc02530d7830653921e49154dc1880",
+  "sourceFilterSHA": "c6ae310c39cc92676d29921c4650a70b48d76ef681aadc89d2b580e6f3a3d4d7",
+  "sourceDisplaySHA": "3990c31c406903db3e76b37ddc82aab626262d867c443e854bf6e9ee5c547816",
+  "sourceLinearBeautySHA": "884c22a1b228e576e5d8b8ab0dddd1c258c1ee23417894181866a29089817c92",
+  "sourceDecodedFloatSHA": "6600c2f141fcc7b1f6447cda6b1965a36469e98588e21c7b9b6c60171b866417",
+  "actualFloatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627",
+  "generatedChannels": 4,
+  "loadedChannels": 4,
+  "generatedAccessorCount": 921600,
+  "loadedAccessorCount": 921600,
+  "defaultDitherObserved": 1.0,
+  "defaultOutputOverrideObserved": "FOLLOW_SCENE",
+  "arms": [
+    {
+      "id": "P0-pfm-follow-default8",
+      "file": "P0-pfm-follow-default8.png",
+      "sha256": "f252444a5c0799d6f4415f4207370f65399cb8bb8c2dcda551f6182cf98a650f",
+      "bytes": 563156,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "Standard",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "P1-exr-follow-default8",
+      "file": "P1-exr-follow-default8.png",
+      "sha256": "3f38a3f170a76da50bc3c4be65699a46272185685089bca3fffe05c5dab8fd2f",
+      "bytes": 563377,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "Standard",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "P2-exr-override-default8",
+      "file": "P2-exr-override-default8.png",
+      "sha256": "3f38a3f170a76da50bc3c4be65699a46272185685089bca3fffe05c5dab8fd2f",
+      "bytes": 563377,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "OVERRIDE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "D0-exr-follow-explicit0-8",
+      "file": "D0-exr-follow-explicit0-8.png",
+      "sha256": "3f38a3f170a76da50bc3c4be65699a46272185685089bca3fffe05c5dab8fd2f",
+      "bytes": 563377,
+      "actualConfig": {
+        "dither": 0.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "D1-exr-follow-explicit1-8",
+      "file": "D1-exr-follow-explicit1-8.png",
+      "sha256": "3f38a3f170a76da50bc3c4be65699a46272185685089bca3fffe05c5dab8fd2f",
+      "bytes": 563377,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "H0-exr-follow-default16",
+      "file": "H0-exr-follow-default16.png",
+      "sha256": "8c4121963a4fbb002617da75bb2636efb4c68c3431badb1f6cb133a44290d383",
+      "bytes": 1330554,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "16",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "H1-pfm-follow-default16",
+      "file": "H1-pfm-follow-default16.png",
+      "sha256": "0ce8bb094abcf47beb553311c8311b82b509a7aed91c83b11be2c88d9ae40ecd",
+      "bytes": 1330333,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "16",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "H2-exr-follow-explicit0-16",
+      "file": "H2-exr-follow-explicit0-16.png",
+      "sha256": "8c4121963a4fbb002617da75bb2636efb4c68c3431badb1f6cb133a44290d383",
+      "bytes": 1330554,
+      "actualConfig": {
+        "dither": 0.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "16",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "H3-exr-override-default16",
+      "file": "H3-exr-override-default16.png",
+      "sha256": "8c4121963a4fbb002617da75bb2636efb4c68c3431badb1f6cb133a44290d383",
+      "bytes": 1330554,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "OVERRIDE",
+        "imageDepth": "16",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    },
+    {
+      "id": "P1-repeat-exr-follow-default8",
+      "file": "P1-repeat-exr-follow-default8.png",
+      "sha256": "3f38a3f170a76da50bc3c4be65699a46272185685089bca3fffe05c5dab8fd2f",
+      "bytes": 563377,
+      "actualConfig": {
+        "dither": 1.0,
+        "outputColorManagement": "FOLLOW_SCENE",
+        "imageDepth": "8",
+        "imageMode": "RGB",
+        "sceneDisplay": "sRGB",
+        "sceneView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ],
+        "overrideDisplay": "sRGB",
+        "overrideView": [
+          "AgX",
+          "None",
+          0.0,
+          1.0,
+          false
+        ]
+      },
+      "floatRGBAHash": "8ea32ac45a4f4a37a1d67bdb34fee90b6fb6b2321af04eecbbcf9446f3c8a627"
+    }
+  ],
+  "qualityAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "restoreSettingsReadback": {
+    "dither": 1.0,
+    "outputColorManagement": "FOLLOW_SCENE",
+    "imageDepth": "8",
+    "imageMode": "RGB",
+    "sceneDisplay": "sRGB",
+    "sceneView": [
+      "AgX",
+      "None",
+      0.0,
+      1.0,
+      false
+    ],
+    "overrideDisplay": "sRGB",
+    "overrideView": [
+      "AgX",
+      "None",
+      0.0,
+      1.0,
+      false
+    ]
+  }
+}
