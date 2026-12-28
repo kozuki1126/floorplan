@@ -1,0 +1,90 @@
+{
+  "terminal": "PASS_RAW_BL005_REFERENCE_SURFACES_ONLY_NO_SUPPORT_ADMISSION",
+  "hostNearSHA256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+  "hostTriangles": 1832,
+  "staffClearRectangle": {
+    "rawFullTopBBoxMm": [
+      [
+        -577.7999758720398,
+        -300.00001192092896,
+        899.9999761581421
+      ],
+      [
+        577.7999758720398,
+        278.80001068115234,
+        899.9999761581421
+      ]
+    ],
+    "rawUpwardTriangles": 2,
+    "referenceRectMm": [
+      -577.8,
+      -300,
+      1155.6,
+      400
+    ],
+    "rawCoveredAreaMm2": 462239.98069763184,
+    "expectedAreaMm2": 462239.99999999994,
+    "maxDifferenceMm2": 0.01930236810585484
+  },
+  "customerUpperRectangle": {
+    "rawFullTopBBoxMm": [
+      [
+        -600.0000238418579,
+        100.00000149011612,
+        1100.000023841858
+      ],
+      [
+        600.0000238418579,
+        300.00001192092896,
+        1100.000023841858
+      ]
+    ],
+    "rawUpwardTriangles": 2,
+    "referenceRectMm": [
+      -600,
+      100,
+      1200,
+      200
+    ],
+    "rawCoveredAreaMm2": 239999.99821186066,
+    "expectedAreaMm2": 240000,
+    "maxDifferenceMm2": 0.0017881393432617188
+  },
+  "upperUndersideRawZMm": [
+    1070.0000524520874,
+    1070.0000524520874
+  ],
+  "staffAbovePlaneInteriorAirBoxMm": [
+    [
+      -577.799,
+      -299.999,
+      900.001
+    ],
+    [
+      577.799,
+      99.999,
+      1319
+    ]
+  ],
+  "positiveGeometryHitsInStrictInterior": 0,
+  "airBoxNote": "0.001 mm numerical boundary exclusion only; no physical clearance or safety approval",
+  "qt300NominalWDH": [
+    359,
+    280,
+    419
+  ],
+  "staffNominalResidualMm": [
+    796.6,
+    120
+  ],
+  "staffNominalBaseLocalFLMm": 900,
+  "staffNominalTopLocalFLMm": 1319,
+  "upperCustomerLipDepthShortageMm": -80,
+  "upperUndersideAboveStaffMm": 170,
+  "currentSupportState": "host intentionally support null, registered child cannot be placed",
+  "actualPhysicalSupport": null,
+  "actualLoad": null,
+  "actualPlacement": null,
+  "nativeChanged": false,
+  "requirementFulfillment": false
+}
