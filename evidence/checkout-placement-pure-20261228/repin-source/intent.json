@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-sample-disclosure-1235",
+  "candidateRoot": "/tmp/offline-cg-source-package-checkout-1237",
+  "priorInventory": {
+    "files": 1235,
+    "sha256": "964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/checkoutPlacementTrial.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7065,
+        "sha256": "ad1ee63d0c3edd2401894584c4560568695231078d821e443689a5e6c90cd7f1"
+      }
+    },
+    {
+      "path": "src/lib/checkoutPlacementTrial.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 14652,
+        "sha256": "d8f8ad06fd72e370ba03cf1270626bdb93eff82d5e97bba21973ecc3e25150e0"
+      }
+    }
+  ]
+}
