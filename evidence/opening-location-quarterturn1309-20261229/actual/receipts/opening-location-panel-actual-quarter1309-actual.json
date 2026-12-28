@@ -1,0 +1,30 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/opening-location-panel-quarter1309.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "3e6d8aa88b76a5cb4de1cf6c2261702f38f6498da713083ee495385bc3940d94",
+  "logBytes": 235,
+  "MemAvailableKiBBefore": 4335484,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    1
+  ],
+  "workerReceiptSHA256": "24ea8307bffd2dca6656ee1ba876243eb1de4481757a0d65cfb4de7fb1ad6e81",
+  "adoption": false,
+  "ordinaryPublicAdmission": false
+}

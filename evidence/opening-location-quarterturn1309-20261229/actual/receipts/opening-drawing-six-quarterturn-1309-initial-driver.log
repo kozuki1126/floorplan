@@ -1,0 +1,120 @@
+MemAvailable:    4310556 kB
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "a2382675a2cf469d9e044fa1688923e43627df9913a8d061e95e0e4e2ad33cdf",
+  "logBytes": 236,
+  "MemAvailableKiBBefore": 4303692,
+  "sourceExact": true,
+  "actualCounts": [
+    3,
+    10
+  ],
+  "expectedCounts": [
+    3,
+    10
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false,
+  "raw4NewAdmission": false,
+  "ordinaryPublicAdmission": false
+}
+
+MemAvailable:    4229732 kB
+{
+  "terminal": "APP-TSC_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "returncode": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logBytes": 0,
+  "MemAvailableKiBBefore": 4229776,
+  "sourceExact": true,
+  "publicActivation": false,
+  "adoption": false,
+  "raw4NewAdmission": false,
+  "ordinaryPublicAdmission": false
+}
+
+MemAvailable:    4226008 kB
+{
+  "terminal": "NODE-TSC_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.node.json"
+  ],
+  "returncode": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logBytes": 0,
+  "MemAvailableKiBBefore": 4214952,
+  "sourceExact": true,
+  "publicActivation": false,
+  "adoption": false,
+  "raw4NewAdmission": false,
+  "ordinaryPublicAdmission": false
+}
+
+MemAvailable:    4214932 kB
+{
+  "terminal": "DOCS_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "scripts/check-doc-links.mjs"
+  ],
+  "returncode": 0,
+  "logSha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+  "logBytes": 52,
+  "MemAvailableKiBBefore": 4215748,
+  "sourceExact": true,
+  "docsNoBroken": true,
+  "publicActivation": false,
+  "adoption": false,
+  "raw4NewAdmission": false,
+  "ordinaryPublicAdmission": false
+}
+

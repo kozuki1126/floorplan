@@ -1,0 +1,24 @@
+{
+  "terminal": "COMPARE_PASS_ONLY",
+  "source": [
+    1309,
+    "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/tmp/opening-location-panel-quarter1309-compare.py",
+    "/tmp/opening-location-panel-actual-quarter1309"
+  ],
+  "returncode": 0,
+  "logSha256": "cdee55a73b443ce66d5d0731e81c72d860a2ae4828366e915cc53e040508aeaa",
+  "logBytes": 1454,
+  "MemAvailableKiBBefore": 4262536,
+  "sourceExact": true,
+  "compareTerminal": "OPENING_LOCATION_PANEL_V2_QUARTERTURN1309_RAW_REQUALIFICATION_PASS",
+  "adoption": false,
+  "ordinaryPublicAdmission": false
+}
