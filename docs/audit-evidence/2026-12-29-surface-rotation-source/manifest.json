@@ -1,0 +1,82 @@
+{
+  "terminal": "SOURCE_ONLY_SURFACE_QUICK_ROTATION_INTENT_V1",
+  "base": [
+    1287,
+    "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012"
+  ],
+  "candidate": [
+    1289,
+    "b32ef5b4b527d0c989a4fc69b57c7260a7a5c3c9e16caa9e6c8befde2b6d1692"
+  ],
+  "paths": [
+    {
+      "path": "src/components/Inspector.tsx",
+      "pre": [
+        213298,
+        "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47"
+      ],
+      "post": [
+        211667,
+        "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077"
+      ],
+      "git": "7d73c2edab64d9df453d1325128d90f6a0143c1d"
+    },
+    {
+      "path": "src/components/InspectorFloorPointPilot.tsx",
+      "pre": [
+        214844,
+        "7cb74f9533874b078287e7105ea9b98b126bdb344d40d7c22b86495563fb8ee1"
+      ],
+      "post": [
+        213213,
+        "46dbd248ce32ed5ab816689f40d5acd5f34a5f78ff78a95a2992e4c815a668a3"
+      ],
+      "git": "5b350b65815216ffac99329f1943ae759889b85e"
+    },
+    {
+      "path": "src/components/SurfaceQuickRotationControls.test.tsx",
+      "pre": null,
+      "post": [
+        4717,
+        "2fc63efaf33fe61836df991f6eb327de97883254418e3a4df7a784bd12a13ca0"
+      ],
+      "git": "f9efe6c005db05d120f4d35da9888331b361535d"
+    },
+    {
+      "path": "src/components/SurfaceQuickRotationControls.tsx",
+      "pre": null,
+      "post": [
+        3323,
+        "aa42d31bce3986b706204ed5040084c81baefb234517d5b23c882060d6b59350"
+      ],
+      "git": "ddba49873bd8be8d3aa1d0a7e4794b153591ebb9"
+    }
+  ],
+  "actual": false,
+  "sourceGenerator": [
+    {
+      "name": "generator",
+      "git": "a53031a202ac52b68524c8965bbca54d9b54f541",
+      "exact": true
+    },
+    {
+      "name": "component",
+      "git": "ddba49873bd8be8d3aa1d0a7e4794b153591ebb9",
+      "exact": true
+    },
+    {
+      "name": "test",
+      "git": "f9efe6c005db05d120f4d35da9888331b361535d",
+      "exact": true
+    }
+  ],
+  "scope": "Existing both Inspector variants only; preserve current App commit checks, source geometry and undo history. Never activate pilot via this candidate. New component key resets on selected geometry/identity/support/permission, candidate derives from current sibling/host geometry every render; no stale project claim beyond supplied props. No source writes until explicit confirmation; existing forced commits still checked in App. Source-only no actual browser or tests.",
+  "target": [
+    "src/components/SurfaceQuickRotationControls.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/lib/fixturePlacement.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts"
+  ],
+  "actualPlan": "1440/390/320 supported browser only; same source A0/B/A1: select supported fixture1 and draft120; select fixture2 -> current actual angle; return fixture1 -> current; draft invalid -> disabled; valid confirm one history entry, exact center/dim/FL/host/other poses; Undo restores and draft clears; redo exact; lock/multiselect/readonly disable; arbitrary existing angle retained; native six exports unchanged for no-write operations. No unsupported physical load/clearance or JIS claim."
+}
