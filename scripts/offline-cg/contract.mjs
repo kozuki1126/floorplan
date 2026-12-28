@@ -25,8 +25,8 @@ export const SOURCE_PINS={
   "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
   "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
 };
-// Exact 049e435de1acbcb7c953db4dd72f51ac7e35ee48 source snapshot; previous private receipts (including prior tenant-authority 1226 inventory) remain independent.
-export const SOURCE_INVENTORY={files:1226,sha256:'ffff838966ec001fc33ad91a50c0a1f681adaa4f9ce4a663b1be8845c80d81b2',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
+// Exact 64ab7e078c45c124f8f34dff5de21e2d7bc766d1 source snapshot; previous private receipts (including prior RSC 1226 inventory) remain independent.
+export const SOURCE_INVENTORY={files:1226,sha256:'7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
 export const TOOL_PINS={runnerSha256:'f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79',admissionsSha256:'72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0',offlineVitestConfigSha256:'077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa',baseViteConfigSha256:'d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98'};
 export const BACKEND={node:'24.24.0',three:'0.185.1',vitest:'4.1.10',canvas:'0.1.100',nativeBinarySha256:'059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0'};
 export const BUDGET={timeoutMs:120000,killGraceMs:5000,maxNativeBytes:2097152,maxControlBytes:33554432,maxAssetBytes:1048576,maxAssetTotalBytes:8388608,maxImageCount:512,maxImageSide:2048,maxEncodedRgbaBytes:134217728,maxGlbBytes:33554432,maxReceiptBytes:16777216};

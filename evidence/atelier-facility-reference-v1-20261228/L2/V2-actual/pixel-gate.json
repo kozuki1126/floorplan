@@ -1,0 +1,153 @@
+{
+  "terminal": "PASS_ATELIER_L2_LOCAL_ROOM_DISPLAY_LIGHT_ONLY_VISUAL_REVIEW_REQUIRED",
+  "wholeQualityAdmission": false,
+  "scope": "Actual whole-room diffuse CG display diagnostic only. No manufactured fixture/photometry/lux/electrical/installation or calibrated reflectance and no final presentation quality.",
+  "actualReceiptSha": "ac40cbf4949827b606b52773579925e1a57f18a95738b0afe5dab3b8db431924",
+  "originalCentralBoundaryRayHold": true,
+  "images": {
+    "A0": {
+      "sha256": "3947140d1d8ee3d6fb5462be5b06b16107636611c6684e10437d4d705364e10a",
+      "decodedSha256": "c9415672d0111871acc7b781c41477bc8659252b4174b9e5b5a0dc5c62c6643b"
+    },
+    "B": {
+      "sha256": "3d2a50b823f2ea874b7f55638ef3019aee090e0adebb111d6a2a7a870511c6ed",
+      "decodedSha256": "eb2c2942f0ddd53f7e616a297a1b66bb22fed561b95c9919d379d6f92c6689a5"
+    },
+    "A1": {
+      "sha256": "08bea204fe61553eca3f8e5d8e16e07f1f28721b475e39ffc9290fbd8317daf5",
+      "decodedSha256": "c9415672d0111871acc7b781c41477bc8659252b4174b9e5b5a0dc5c62c6643b"
+    }
+  },
+  "priorDecodedExact": true,
+  "A0A1DecodedExact": true,
+  "patches": [
+    {
+      "centerXY": [
+        80,
+        150
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 80.6676,
+        "B": 229.051,
+        "A1": 80.6676
+      },
+      "BMedianGain": 148.3834,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    },
+    {
+      "centerXY": [
+        540,
+        205
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 90.4132,
+        "B": 221.25959999999998,
+        "A1": 90.4132
+      },
+      "BMedianGain": 130.84639999999996,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    },
+    {
+      "centerXY": [
+        350,
+        90
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 67.0928,
+        "B": 198.161,
+        "A1": 67.0928
+      },
+      "BMedianGain": 131.0682,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    },
+    {
+      "centerXY": [
+        400,
+        280
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 41.7948,
+        "B": 210.15179999999998,
+        "A1": 41.7948
+      },
+      "BMedianGain": 168.35699999999997,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    },
+    {
+      "centerXY": [
+        570,
+        320
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 44.216,
+        "B": 212.871,
+        "A1": 44.216
+      },
+      "BMedianGain": 168.655,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    },
+    {
+      "centerXY": [
+        120,
+        300
+      ],
+      "size": 9,
+      "medianY": {
+        "A0": 48.160999999999994,
+        "B": 202.4326,
+        "A1": 48.160999999999994
+      },
+      "BMedianGain": 154.2716,
+      "BNearWhiteYOver250": 0,
+      "passed": true
+    }
+  ],
+  "wholeFrame": {
+    "A0": {
+      "meanY": 65.31443661024306,
+      "p05p50p95": [
+        28.8252,
+        62.803999999999995,
+        109.44027999999999
+      ],
+      "nearWhiteYOver250": 0,
+      "nearWhiteFractionYOver250": 0.0
+    },
+    "B": {
+      "meanY": 212.04503911892363,
+      "p05p50p95": [
+        188.4416,
+        213.0114,
+        230.97879999999998
+      ],
+      "nearWhiteYOver250": 0,
+      "nearWhiteFractionYOver250": 0.0
+    },
+    "A1": {
+      "meanY": 65.31443661024306,
+      "p05p50p95": [
+        28.8252,
+        62.803999999999995,
+        109.44027999999999
+      ],
+      "nearWhiteYOver250": 0,
+      "nearWhiteFractionYOver250": 0.0
+    }
+  },
+  "wholeGate": {
+    "medianGain": 150.2074,
+    "B_p95": 230.97879999999998,
+    "B_nearWhiteFraction": 0.0,
+    "passed": true
+  }
+}
