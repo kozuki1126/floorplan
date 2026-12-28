@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "scope": "actual official parser and per-fixture imported roots only",
+  "sourcePrereg": "fe2bbf9d617715b824662382365909752e16885e",
+  "sourceRoster": "54b067a9da8bc5c742994115335bf0cb7048e538",
+  "archive": {
+    "members": [
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/manifest.json",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/manifest.json",
+        "sha256": "4e25ad17d47ac6e376faa6ef7edf9d2d9b691df1460a50e3047aae3907c15dfe",
+        "bytes": 815,
+        "mode": "0o644",
+        "mtimeNs": 1798429800308737000
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/supervisor.json",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/supervisor.json",
+        "sha256": "21d04e8b322a5b0fd556e1d8ab2bee03c2331a25eac4f327f88a5b52e4fecac0",
+        "bytes": 1639,
+        "mode": "0o644",
+        "mtimeNs": 1798429811720800500
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/worker/canonical-source.json",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/worker/canonical-source.json",
+        "sha256": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+        "bytes": 40327,
+        "mode": "0o644",
+        "mtimeNs": 1798429810492793600
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/worker/receipt.json",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/worker/receipt.json",
+        "sha256": "217cb93ad25025d2dd92f4b1b40bce816b8939ef67a0d78343ea878124a68e34",
+        "bytes": 89606,
+        "mode": "0o644",
+        "mtimeNs": 1798429811460799000
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/worker/trace.jsonl",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/worker/trace.jsonl",
+        "sha256": "f3f909440fe3de3a9f1a24c941a5d4b300eb1205fa75677e62c326d187fa4611",
+        "bytes": 5367,
+        "mode": "0o644",
+        "mtimeNs": 1798429811316798200
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1/worker.log",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1/worker.log",
+        "sha256": "0deb72182bd361492160180cb862d1f6395614324b207d5b12c3f88d10b01a2d",
+        "bytes": 231,
+        "mode": "0o644",
+        "mtimeNs": 1798429811476799000
+      },
+      {
+        "path": "/tmp/offline-cg-result-localmart-phase0-v1.log",
+        "member": "tmp/offline-cg-result-localmart-phase0-v1.log",
+        "sha256": "87c653da1ef66d525c66b80bb80afaa7d9f40e8a016259ab5c66ad0815b5eefd",
+        "bytes": 184,
+        "mode": "0o644",
+        "mtimeNs": 1798429811724800500
+      }
+    ],
+    "bytes": 15464,
+    "sha256": "1120bbcf16bcf46b149041a1353cd0b436c9087fcf0cbfb3d9348654088e4918",
+    "git": "cf639eb0c3f2ef594e3225ea607268a7356dd138",
+    "remoteGit": "cf639eb0c3f2ef594e3225ea607268a7356dd138",
+    "ok": true
+  },
+  "actual": {
+    "supervisor": {
+      "terminal": "LOCALMART_PHASE0_SUPERVISOR_PASS_ONLY",
+      "scope": "exact source parse and individual imported fixture roots only; no scene export or automatic admission",
+      "manifestSha": "4e25ad17d47ac6e376faa6ef7edf9d2d9b691df1460a50e3047aae3907c15dfe",
+      "sourceInventory": {
+        "files": 1226,
+        "sha256": "7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "backend": {
+        "node": "24.24.0",
+        "three": "0.185.1",
+        "vitest": "4.1.10",
+        "canvas": "0.1.100",
+        "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+      },
+      "rendererAdmission": false,
+      "videoAdmission": false,
+      "packageAdmission": false,
+      "startedAt": "2026-12-28T03:50:00.314Z",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "workerReceiptSha": "217cb93ad25025d2dd92f4b1b40bce816b8939ef67a0d78343ea878124a68e34",
+      "canonicalObserved": {
+        "sha256": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+        "bytes": 40327,
+        "scope": "actual parser discovery, not an approved source admission"
+      },
+      "sourceAfter": {
+        "files": 1226,
+        "sha256": "7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "verified": {
+        "fixtures": 21,
+        "assets": 10,
+        "fixtureTriangles": 46066,
+        "scope": "source parser and per-fixture native roots only",
+        "rendererAdmission": false,
+        "videoAdmission": false,
+        "packageAdmission": false
+      },
+      "finishedAt": "2026-12-28T03:50:11.726Z"
+    },
+    "canonicalSha": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+    "canonicalBytes": 40327,
+    "receiptSha": "217cb93ad25025d2dd92f4b1b40bce816b8939ef67a0d78343ea878124a68e34",
+    "maxAabbErrorMm": 0.00009536743172944284,
+    "fixtureTriangles": 46066,
+    "importPass": 21,
+    "importHold": 0,
+    "queue": {
+      "maxActive": 0,
+      "active": 0,
+      "enqueued": 0,
+      "resolved": 0,
+      "rejected": 0
+    },
+    "plan": {
+      "sourceOpeningIds": [
+        "opening-mart-entry",
+        "opening-mart-glass-left",
+        "opening-mart-glass-right",
+        "opening-mart-receiving"
+      ],
+      "authoredWallIds": [
+        "wall-mart-back",
+        "wall-mart-front",
+        "wall-mart-left",
+        "wall-mart-right"
+      ],
+      "facadeRoleCount": 550,
+      "edgeRows": [
+        {
+          "id": "facade-edge-1f56lp60s97gg4",
+          "orientation": "north",
+          "isPrimary": false
+        },
+        {
+          "id": "facade-edge-0y6qvmo0v445ot",
+          "orientation": "east",
+          "isPrimary": false
+        },
+        {
+          "id": "facade-edge-0rolwow02qncr7",
+          "orientation": "south",
+          "isPrimary": true
+        },
+        {
+          "id": "facade-edge-1yckxpo0mm33td",
+          "orientation": "west",
+          "isPrimary": false
+        }
+      ],
+      "scope": "source derivation only, no raw façade acceptance"
+    },
+    "assetRoster": [
+      {
+        "id": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+        "sha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+        "size": 41032
+      },
+      {
+        "id": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+        "sha": "563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8",
+        "size": 224940
+      },
+      {
+        "id": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+        "sha": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+        "size": 155608
+      },
+      {
+        "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+        "sha": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+        "size": 66852
+      },
+      {
+        "id": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+        "sha": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+        "size": 42424
+      },
+      {
+        "id": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+        "sha": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+        "size": 61876
+      },
+      {
+        "id": "builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+        "sha": "a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96",
+        "size": 484000
+      },
+      {
+        "id": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+        "sha": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+        "size": 338364
+      },
+      {
+        "id": "builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+        "sha": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+        "size": 218204
+      },
+      {
+        "id": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+        "sha": "38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe",
+        "size": 115448
+      }
+    ],
+    "assetImageRoster": [
+      {
+        "id": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+        "images": 0,
+        "textures": 0
+      },
+      {
+        "id": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+        "images": 0,
+        "textures": 0
+      }
+    ],
+    "sourcePrePostExact": true,
+    "rawParsedGeometryExact": true
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
