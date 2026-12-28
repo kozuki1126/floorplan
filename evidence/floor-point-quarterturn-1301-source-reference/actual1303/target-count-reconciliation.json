@@ -1,0 +1,119 @@
+{
+  "terminal": "TARGET_ACTUAL_127_ALL_PASS_PRIOR_COUNT_PREREG_ERROR_ONLY",
+  "source": [
+    1303,
+    "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+  ],
+  "firstRunner": "09348245b7e197b7bc116da28017b2e3c14b417e",
+  "originalPrereg": "a337aad110880c46b80315ad8488f923bf3ae74b",
+  "firstDriverExit": "parent observed count check stopped; original target 8/127 PASSED, no TSC started",
+  "expectedOriginal": 120,
+  "actualTarget": [
+    8,
+    127
+  ],
+  "durationSeconds": 27.8,
+  "expandedStaticRows": [
+    {
+      "path": "src/lib/floorPointPlacementIntentV1.test.ts",
+      "sha256": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+      "staticExpandedCount": 10
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "sha256": "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+      "staticExpandedCount": 6
+    },
+    {
+      "path": "src/lib/fixtureAutoPlacement.test.ts",
+      "sha256": "3935b1d6ae8f55fc91ef7c5bcd24c39c656fa8fb2e2bb699ef4bbbd7871fe6bd",
+      "staticExpandedCount": 33
+    },
+    {
+      "path": "src/components/FixturePlacementModeControls.test.tsx",
+      "sha256": "c9b1af3ba6ed9343e904aa9406c7a04d3915034e7a30ebfec99cecfd246eb081",
+      "staticExpandedCount": 5
+    },
+    {
+      "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+      "staticExpandedCount": 4
+    },
+    {
+      "path": "src/App.test.ts",
+      "sha256": "a9b354f235088bace155ec7d2523fccce66ba145bd5def1dfd0987fc77026455",
+      "staticExpandedCount": 52
+    },
+    {
+      "path": "src/lib/walkthroughPrivateFlagV4.test.ts",
+      "sha256": "92c576e9b47e2a65e89fa9d5f4d51d3e330a2695c4f7ea425f581ead5dee2545",
+      "staticExpandedCount": 14
+    },
+    {
+      "path": "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      "sha256": "eff1f082a5e97978f3e7862b8b1274e7ab5111d5d659eff89f0bf18938630fb3",
+      "staticExpandedCount": 3
+    }
+  ],
+  "difference": [
+    {
+      "path": "src/components/FixturePlacementModeControls.test.tsx",
+      "lines": "7–8,36",
+      "original": 2,
+      "actual": 5,
+      "why": "Nested 2×2 for loops register four cases plus one standalone."
+    },
+    {
+      "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "lines": "21–22",
+      "original": 1,
+      "actual": 4,
+      "why": "Four readOnly/locked pairs in registration loop."
+    },
+    {
+      "path": "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      "lines": "11,22",
+      "original": 2,
+      "actual": 3,
+      "why": "Two it.each cases plus one standalone."
+    }
+  ],
+  "newFiveQuarterTurnTests": {
+    "pure": [
+      30,
+      45,
+      55
+    ],
+    "reducerAndSSR": [
+      35,
+      45
+    ]
+  },
+  "logFiles": {
+    "stage.json": {
+      "bytes": 3221,
+      "sha256": "841348c6337a66a7333425d493facf3888e854969fa56248452168dcd933eb68",
+      "expectedGit": "c8dc71ea9da65f6dac20c809d87f1de2d6d1d1e1",
+      "git": "c8dc71ea9da65f6dac20c809d87f1de2d6d1d1e1"
+    },
+    "stage-driver.log": {
+      "bytes": 190,
+      "sha256": "5104ef4f168da48c115cd3a3e3a6d883ba126de59c35e289f7c1c9557572261f",
+      "expectedGit": "a880b17864ac4c137fe6c02295db16e9e807506b",
+      "git": "a880b17864ac4c137fe6c02295db16e9e807506b"
+    },
+    "target.log": {
+      "bytes": 232,
+      "sha256": "9392f725c0ff5644b92a754cc74f3e4ede2c4860a86d82609726efe2bf670a90",
+      "expectedGit": "c1834349515013e618224ebe37b0b8a2b209e9c3",
+      "git": "c1834349515013e618224ebe37b0b8a2b209e9c3"
+    },
+    "initial-driver.log": {
+      "bytes": 285,
+      "sha256": "090af8a366df0757538454852df2f303f996c9b0c53587a41ad632d12a99f146",
+      "expectedGit": "464e1e6df4df51c029e9c026e07aaa5e2139b2ac",
+      "git": "464e1e6df4df51c029e9c026e07aaa5e2139b2ac"
+    }
+  },
+  "scope": "Source census independently accounts for all 127 actual aggregate tests. Vitest summary only, no per-file actual listing claimed. Append-only count metadata reconciliation, no test/source changes or repeat. Full prior 494/5006 + 5 = 494/5011 unchanged. Original runner separate non-target phases can resume first fresh; retain old target count-check HOLD. Browser/raw/public activation remain false."
+}

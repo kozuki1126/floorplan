@@ -1,0 +1,74 @@
+{
+  "terminal": "FLOORPOINT_QUARTERTURN_PRIVATE_STAGE_EXACT",
+  "before": [
+    1303,
+    "05bbf436c4bd5dc25f6b8826ad19ab718eb9848661ca02f0e85e7fa1cc8696f1"
+  ],
+  "after": [
+    1303,
+    "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+  ],
+  "rows": {
+    "src/lib/floorPointPlacementIntentV1.ts": {
+      "beforeSha": "bf640184f2db11a7d3c92a2ea8af1ad6123453b8a9872f70ce170bea2a7c62df",
+      "afterSha": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+      "beforeBytes": 12337,
+      "afterBytes": 13589,
+      "crlf": false,
+      "edits": 7
+    },
+    "src/AppFloorPointPilot.tsx": {
+      "beforeSha": "12a22518dea35ec44b0d7940ca8decdd2e1be2d0887b91441747b0082585dfae",
+      "afterSha": "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e",
+      "beforeBytes": 275399,
+      "afterBytes": 276055,
+      "crlf": true,
+      "edits": 7
+    },
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "beforeSha": "ddc194497582b3734f6be1c3330bb2386aeafe72e2de462aaee03242a8475a62",
+      "afterSha": "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+      "beforeBytes": 5253,
+      "afterBytes": 6138,
+      "crlf": false,
+      "edits": 10
+    },
+    "src/components/Editor2DFloorPointPilot.tsx": {
+      "beforeSha": "64f0fe5a3256456fc1107263a3ff32dd9597eac3210a93143fbc6e8d101df013",
+      "afterSha": "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0",
+      "beforeBytes": 321989,
+      "afterBytes": 322097,
+      "crlf": true,
+      "edits": 2
+    },
+    "src/lib/floorPointPlacementIntentV1.test.ts": {
+      "beforeSha": "1fdcb2974b7264ef36dc793cfdef87191e766ba40cfc87f218013540a645d402",
+      "afterSha": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+      "beforeBytes": 8546,
+      "afterBytes": 11702,
+      "crlf": false,
+      "edits": 2
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "beforeSha": "9f07b447b72077430e43bf7d6d07c118632f0717a4da1b10b3ba52fcc4d50715",
+      "afterSha": "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+      "beforeBytes": 4545,
+      "afterBytes": 7042,
+      "crlf": false,
+      "edits": 5
+    }
+  },
+  "sourceWritten": true,
+  "defaultActivation": false,
+  "w5GuardPathsExact": {
+    "vite.config.ts": "0b8fc4ca9b052d16e043e15c717bfd8df955b142a812923ab1ffb59ad897d880",
+    "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "src/App.tsx": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+    "src/components/ExportPanel.tsx": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+    "src/components/ExportPanelWalkthroughPackageV4.test.ts": "eff1f082a5e97978f3e7862b8b1274e7ab5111d5d659eff89f0bf18938630fb3",
+    "src/lib/useWalkthroughPackageExportV4.ts": "e24b97ded782a808f970a3fd74fb5595a67d0e3f3ad29debcac143d3abc77b30",
+    "src/lib/walkthroughPrivateFlagV4.ts": "a754f64fa958d43f7f186742888f7b0862064c6337367f6d85545a7841ccd061",
+    "src/lib/walkthroughPrivateFlagV4.test.ts": "92c576e9b47e2a65e89fa9d5f4d51d3e330a2695c4f7ea425f581ead5dee2545",
+    "src/main.tsx": "ec41839784292c2bb9f14b000d100613f24ce7e5cec9681d42af788d721bb152"
+  }
+}
