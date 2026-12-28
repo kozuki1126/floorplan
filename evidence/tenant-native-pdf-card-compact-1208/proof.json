@@ -1,0 +1,114 @@
+{
+  "baseSourceCount": 1208,
+  "sourcePins": {
+    "src/components/TenantFrontageNativePdfDownload.tsx": {
+      "root": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9",
+      "candidate": "84af420f8581c2b8955616939c74f1b11e96aeb790f77eac76942102665b5196"
+    },
+    "src/components/TenantFrontageNativePdfDownload.test.tsx": {
+      "root": "1833f8cb1b8be3d30bf7465f567b4eb4bfe933253a76800764f44b64479feb54",
+      "candidate": "c75a21f5b4e64cc66f31b49fe1a418fc21a8d5591d1775ef5a8af2f42281370e"
+    },
+    "src/components/TenantFrontageNativePdfDownload.css": {
+      "root": "d02408280637ed8a0a72ec3abc0b2a9e9e9cc0e6d975a6ad56796e634a221ba8",
+      "candidate": "d02408280637ed8a0a72ec3abc0b2a9e9e9cc0e6d975a6ad56796e634a221ba8"
+    },
+    "src/components/TenantFrontageElevationDownload.tsx": {
+      "root": "965dd6ce7c6a9708296b9d0571c2fb3027223b350d5a93f29bcaec6548ccd79c",
+      "candidate": "965dd6ce7c6a9708296b9d0571c2fb3027223b350d5a93f29bcaec6548ccd79c"
+    },
+    "src/lib/tenantFrontageNativePdfAction.ts": {
+      "root": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee",
+      "candidate": "bcfc9606d9a3ebf62406f7efc1b5807ba46be33c53ebf73744aab9774a78a3ee"
+    },
+    "src/lib/tenantFrontagePdfFontPack.ts": {
+      "root": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434",
+      "candidate": "00b8acfd9bab61eafcfb7e8210359c1b58cb916f147d5295f11e90da79f28434"
+    }
+  },
+  "changedPaths": [
+    {
+      "path": "TenantFrontageNativePdfDownload.tsx",
+      "oid": "1febb504666290f0590469d42ac52bdebaa9c930",
+      "git": "1febb504666290f0590469d42ac52bdebaa9c930",
+      "sha": "84af420f8581c2b8955616939c74f1b11e96aeb790f77eac76942102665b5196"
+    },
+    {
+      "path": "TenantFrontageNativePdfDownload.test.tsx",
+      "oid": "759751aec14c5d9f335a9b0b83d798fdbdcc2233",
+      "git": "759751aec14c5d9f335a9b0b83d798fdbdcc2233",
+      "sha": "c75a21f5b4e64cc66f31b49fe1a418fc21a8d5591d1775ef5a8af2f42281370e"
+    }
+  ],
+  "target": {
+    "path": "tenant-native-pdf-card-compact-1208-target.log",
+    "oid": "15d974ddecf3c455353e12831385fcd30f8a0d49",
+    "git": "15d974ddecf3c455353e12831385fcd30f8a0d49",
+    "sha": "c206fbb49e08b1b95b3ec4085ca2636dd9cf08a1aa72105360b55a4046937e75"
+  },
+  "targetPass": "4 files,15 tests",
+  "scope": "text-only compact native PDF action card; no CSS/handlers/action/export/schema/pack modifications, no browser/full/TSC claims",
+  "visibleTextCount": {
+    "paragraph": {
+      "old": 48,
+      "new": 24
+    },
+    "summary": {
+      "old": 21,
+      "new": 11
+    },
+    "total": {
+      "old": 69,
+      "new": 35,
+      "percentReduction": 49.27536231884058
+    }
+  },
+  "historicActual": {
+    "archive": "evidence/aaa-20261225-1741/tenant-frontage-p2c-corrected-a11y-actual.zip",
+    "members": [
+      {
+        "width": 320,
+        "name": "actual-p2c-a11y-v1/hosted-320/hosted-ready.png",
+        "sha": "cc28e7ee8d2401582ec0c02749d22df168c5897ef3d614bb8cfdf43b02b41b61"
+      },
+      {
+        "width": 390,
+        "name": "actual-p2c-a11y-v1/hosted-390/hosted-ready.png",
+        "sha": "72a1431361f21ecd5065bd6fe615eac811457b521c8768839e229c0a3ae6f331"
+      },
+      {
+        "width": 1440,
+        "name": "actual-p2c-a11y-v1/hosted-1440/hosted-ready.png",
+        "sha": "8c510850caf7c62221dd646ac20e235d66aec99bebc2e9acb2c30ea68f1bfa56"
+      }
+    ],
+    "scope": "historical actual adopted UI (before V2, screenshots not current candidate proof) 320 wraps technical paragraph and summary; current code still same old text verified"
+  },
+  "futureActualGate": {
+    "screens": [
+      {
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "w": 390,
+        "h": 844
+      },
+      {
+        "w": 320,
+        "h": 800
+      }
+    ],
+    "cases": [
+      "hosted supported V1",
+      "hosted required V2 ATELIER",
+      "offline no pack (mandatory warning + auto-open native details)",
+      "offline wrong pack held",
+      "unsupported glyph held; SVG remains available",
+      "owner unknown/invalid edge held"
+    ],
+    "controls": "native A3 target remains 44px minimum and all buttons/summary keyboard/touch focusable, old accessible names, Tab order, disabled/busy semantics, font lazy fetch exactly once only click; details closed hosted, open offline no pack, no hidden unsupported warnings",
+    "metrics": "measure actual target group text wrapping and vertical extent (same scroll position/container), no horizontal overflow or isolated orphan glyph; 320 summary 1 line target, 390/1440 no growth; source strings 69→35 static only, no pixel/height claim yet",
+    "raw": "public A0/B/A1 same source output PDF/SVG/DXF and project JSON exact; no normal output action, no design writes. Browser unverified until actual evidence."
+  }
+}
