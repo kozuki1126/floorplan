@@ -1,0 +1,452 @@
+{
+  "schema": "floorplan-source-asset-candidate-admission-draft-v1",
+  "status": "READ_ONLY_DRAFT_NOT_REGISTRY_NOT_PLACEMENT",
+  "baseline": {
+    "ledger": {
+      "path": "assets/catalog/asset-ledger.csv",
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+      "rows": 157
+    },
+    "backlog": {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "sha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+      "rows": 64
+    },
+    "gapMatrix": {
+      "path": "assets/catalog/business-gap-matrix.csv",
+      "sha256": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+      "rows": 37
+    },
+    "registrySearch": "Exact CSJ36DR240W/F1-530S absent in ledger CSVs and builtinAssets/verifiedImportRegistry/fixturePlacement. No claims about other unexamined sources."
+  },
+  "candidates": [
+    {
+      "parentBacklog": "BL-029",
+      "candidateChildId": "citizen-csj36dr240w-closed-off-reference",
+      "classification": "generated-but-unregistered",
+      "manufacturer": "CITIZEN",
+      "sku": "CSJ36DR240W",
+      "nominalMm": [
+        278,
+        395,
+        108
+      ],
+      "referenceOccupiedMm": [
+        278,
+        397.5,
+        108
+      ],
+      "difference": "2.5mm lock projection illustrative, not source measured; opening stroke/cable not modeled",
+      "raw": {
+        "terminal": "CSJ36DR240W_RAW_CLOSED_OFF_REFERENCE_PASS_ONLY",
+        "proofSha256": "c602c7b6d5387e1a052bcd4d76960d5d510d0f60b0b0192902e772872fd78794",
+        "lodTriangles": [
+          1092,
+          756,
+          204
+        ],
+        "draws": 4,
+        "archiveManifestGit": "a71416eebe7a79e2feec0ce9e8e3007839cd4ab7"
+      },
+      "source": {
+        "product": "https://www.citizen-systems.co.jp/printer/accessory/drawer_csj36/",
+        "drawing": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_03.png",
+        "sourceManifestGit": "82d3dc108950b4cdb5faaa6baf0152c28333612b",
+        "modelPreregGit": "7047eeb03240043fc3e6c91ff62f75cca5e9e0c4",
+        "weightKg": 8.5,
+        "connector": "6P/DC24V, specific compatible printer list/placement not inferred"
+      },
+      "visual": {
+        "state": "HOLD",
+        "archiveManifestGit": "f0dd06b4a438fc9a423789acab3547bc0fa8a7a3",
+        "issue": "Sharp shell/corner, flat reflection, lock/feet details, noise; later CG bevel prereg distinct, not adoption."
+      },
+      "requirements": {
+        "legacyGapMatrix": [
+          {
+            "scene": "mini-super",
+            "key": "checkout",
+            "rectMm": [
+              500,
+              14000,
+              2800,
+              800
+            ],
+            "ids": [
+              "BL-005",
+              "BL-029"
+            ],
+            "status": "unplaced; conveyor checkout requirement is not this drawer"
+          },
+          {
+            "scene": "mini-super",
+            "key": "bagging",
+            "rectMm": [
+              3000,
+              18800,
+              4200,
+              750
+            ],
+            "ids": [
+              "BL-029"
+            ],
+            "status": "unplaced; drawer cannot fulfill bagging"
+          }
+        ],
+        "currentNativeMapping": "Four existing checkout host placements across 3 stores; requirements are functional notes, not drawer SKU requirements; purchase quantity null; no new demand count. No active CSJ36 native fixture."
+      },
+      "hostViews": [
+        {
+          "sample": "MUGI original17",
+          "source": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+          "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+          "existingHostIds": [
+            "fixture-fictional-bakery-mugi-20261227-cash"
+          ],
+          "hostPreset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+          "poseMm": [
+            7050,
+            10700,
+            180
+          ],
+          "hostEnvelopeMm": [
+            1200,
+            600,
+            1100
+          ],
+          "nativeNeed": "販売カウンター構成、既登録1台参考配置、POS搭載・収納/作業幅・販売量未確認",
+          "planningReferenceAbsent": true
+        },
+        {
+          "sample": "MUGI private30 BL039",
+          "source": "/tmp/mugi-bl039-link-v1.floorplan.json",
+          "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+          "existingHostIds": [
+            "fixture-fictional-bakery-mugi-20261227-cash"
+          ],
+          "hostPreset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+          "poseMm": [
+            7050,
+            10700,
+            180
+          ],
+          "hostEnvelopeMm": [
+            1200,
+            600,
+            1100
+          ],
+          "nativeNeed": "Same note as original; private scale linkage does not add or certify drawer."
+        },
+        {
+          "sample": "HIBIKI original28",
+          "source": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+          "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+          "existingHostIds": [
+            "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+            "fixture-fictional-mini-super-hibiki-20261227-cash-2"
+          ],
+          "hostPreset": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+          "posesMm": [
+            [
+              7200,
+              14200,
+              180
+            ],
+            [
+              9400,
+              14200,
+              180
+            ]
+          ],
+          "hostEnvelopeMm": [
+            1200,
+            600,
+            910
+          ],
+          "nativeNeed": "POS・受付作業構成、棚・POS機器支持/配線・接客能力未確定",
+          "planningReferenceAbsent": true
+        },
+        {
+          "sample": "ATELIER v2 13",
+          "source": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+          "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+          "existingHostIds": [
+            "fx-atelier-checkout"
+          ],
+          "hostPreset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+          "poseMm": [
+            6350,
+            8650,
+            180
+          ],
+          "hostEnvelopeMm": [
+            1200,
+            600,
+            1100
+          ],
+          "nativeNeed": "会計/スタッフ在庫動線比較のみ; tenant utility power capacity/location unknown, drawer requirement unspecified",
+          "planningReferenceAbsent": true
+        }
+      ],
+      "arithmetic": [
+        {
+          "host": "smalltop",
+          "sourceRole": "staff-main-exposed",
+          "planeLocalRectMm": [
+            -577.8,
+            -300,
+            577.8,
+            100
+          ],
+          "planeWDMm": [
+            1155.6,
+            400
+          ],
+          "baseFlMm": 900,
+          "bodyResidualWD": [
+            877.6,
+            5
+          ],
+          "modeledResidualWD": [
+            877.6,
+            2.5
+          ],
+          "exampleCenteredMarginsWD": [
+            438.8,
+            1.25
+          ],
+          "modeledTopFlMm": 1008,
+          "rot90ModeledResidualWD": [
+            758.1,
+            122
+          ],
+          "meaning": "Only planar arithmetic at selected role, not actual support or operational drawer stroke. 2.5mm total closed depth reserve too small to infer cable/clearance; no orientation auto-rotation."
+        },
+        {
+          "host": "smalltop",
+          "sourceRole": "customer-small-top",
+          "planeLocalRectMm": [
+            -600,
+            100,
+            600,
+            300
+          ],
+          "planeWDMm": [
+            1200,
+            200
+          ],
+          "baseFlMm": 1100,
+          "modeledResidualWD": [
+            922,
+            -197.5
+          ],
+          "rot90ModeledResidualWD": [
+            802.5,
+            -78
+          ],
+          "meaning": "Negative both orientations. NO-GO; do not mount on customer lip."
+        },
+        {
+          "host": "flat",
+          "sourceRole": "outer envelope comparison only",
+          "planeWDMm": null,
+          "bodyOuterResidualWD": [
+            922,
+            205
+          ],
+          "modeledOuterResidualWD": [
+            922,
+            202.5
+          ],
+          "referenceHeightMm": 910,
+          "nominalHeightMm": 900,
+          "meaning": "No certified/accepted flat support plane. Need independent raw owner top-plane, no extrapolation from total AABB. H910 reference differs H900 product listing."
+        }
+      ],
+      "admissionChecklist": [
+        "Keep the existing host models registered and placed, do not regenerate them; QT300 already registered and existing checkout planning reference is ONLY for QT300 + white smalltop, not drawer; exact source contract forbids unknown device.",
+        "Keep existing raw and studio archive, verify actual near/mid/far bytes and source revision, retain nominal/occupied distinction and visual HOLD. No generic scaling.",
+        "First optional reference-only sidecar, explicit selected host ID, local center, orientation, source hashes, exact owner plane and source mass/feet; separate staff vs customer and H910 vs H900. Need independent actual raw top/feet support checks (not load).",
+        "Require chosen drawer orientation and opening path/range, cable bend/access, actual POS/printer compatibility, allowable load and support construction, operator/maintenance access before native support. Unknown = stop, no price or auto placement.",
+        "Test wrong host, lip, 90°, overhang, 0/negative reserves, stale host source pose, deleted host/Undo; no native fixture/CG/support edge/cost or normal exports mutation in reference-only scope. Explicit future linking requires new gate."
+      ]
+    },
+    {
+      "parentBacklog": "BL-026",
+      "candidateChildId": "horkos-f1-530s-unmounted-rigid-reference",
+      "classification": "generated-but-unregistered",
+      "manufacturer": "HORKOS",
+      "sku": "F1-530S",
+      "referenceRigidMm": [
+        505,
+        270,
+        355.1
+      ],
+      "referenceScope": "W503 upper/505 lower, D270, B325.5/C337.1 and drain 18 below datum; actual F-530 component 498x298x30 nominal500x300x30, 9+10 blades, hose/cup/mount holes/blind plate omitted, slope60° estimated, no installed envelope",
+      "source": {
+        "product": "https://horkos.shop-pro.jp/?pid=172092885",
+        "assemblyDrawing": "https://www.horkos.co.jp/showroom/con/download/4f8d7e6e5acfbe44f44351c8e77357a4692eb3bf935448182/",
+        "cassetteDrawing": "https://www.horkos.co.jp/showroom/con/download/e6e3ec8edc1d49f6ce9a0769c8fc30801ea65ebd1862951223/",
+        "sourceManifestGit": "d91b53d93f8ea2888eb2dad7b09d78be065c416b",
+        "modelPreregGit": "db2e65c3fd6b72b20828d3b3130501718b02ea51"
+      },
+      "raw": {
+        "terminal": "HORKOS_F1_530S_RAW_RIGID_REFERENCE_ONLY_PASS",
+        "proofSha256": "a4a4761daf80cb0b8be6dba443d8a05465f3ed5f5062cb30b42fa771a453535b",
+        "lodTriangles": [
+          1532,
+          1100,
+          668
+        ],
+        "draws": 12,
+        "archiveManifestGit": "fc69654f03bf9d6cd7469512eb0ae1ecac3ffd56"
+      },
+      "visual": {
+        "state": "HOLD",
+        "archiveManifestGit": "0305be2eb1ecfaac0343f47f392bb1bcbfbb87db",
+        "issue": "Exact single-panel photographs not confirmed; reflective proxy, seam/layer/drain detail/noise weak."
+      },
+      "requirements": {
+        "legacyGapMatrix": {
+          "scene": "ramen-quick",
+          "key": "hood",
+          "id": "BL-026",
+          "rectMm": null
+        },
+        "sevenBuiltInGroups": [
+          "ramen-quick",
+          "ramen-bs096-width-trial",
+          "ramen-fryer-extension",
+          "ramen-hr120bt-cold-access-trial",
+          "ramen-mihl10-reference-trial",
+          "ramen-mrycl06-fixed-trial",
+          "ramen-vtb20-estimated-ticket-trial"
+        ],
+        "sourceCode": "src/lib/spf120PlanningReadout.ts",
+        "state": "seven existing source requirements unplaced, no footprint rect. Not seven units or filter counts. No F1 automatic fulfillment."
+      },
+      "native": [
+        {
+          "sample": "YORU original24",
+          "source": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+          "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+          "sourceRequirement": "hood 排気・給気 P0 unplaced-reference, no rect, SPF-120 D700 H850 unmachined unregistered reference; no native hood/filter host",
+          "existingThermalFixtures": [
+            {
+              "id": "fixture-fictional-ramen-yoru-range",
+              "sku": "MGTX-126F",
+              "poseMm": [
+                300,
+                250,
+                0
+              ],
+              "wdhMm": [
+                1200,
+                600,
+                1000
+              ]
+            },
+            {
+              "id": "fixture-fictional-ramen-yoru-noodle-fixed-trial",
+              "sku": "MRY-CL06",
+              "poseMm": [
+                2100,
+                2950,
+                0
+              ],
+              "wdhMm": [
+                600,
+                700,
+                1190
+              ]
+            },
+            {
+              "id": "fixture-fictional-ramen-yoru-fryer",
+              "sku": "MGF-18K",
+              "poseMm": [
+                3500,
+                2950,
+                0
+              ],
+              "wdhMm": [
+                430,
+                600,
+                1015
+              ]
+            }
+          ]
+        },
+        {
+          "sample": "YORU private24 ceiling",
+          "source": "/tmp/yoru-private-ceiling.floorplan.json",
+          "sha256": "be3b084033232eb9ff953c89eaea35964f5f0bb9707fea36b7c40e6a5a302660",
+          "ceiling": {
+            "id": "ceiling-fictional-ramen-yoru-main-reference-v1",
+            "flMm": [
+              2740,
+              2800
+            ]
+          },
+          "meaning": "Same thermal objects, no hood or filter; ceiling fictional finish reference not mounting structural support."
+        },
+        {
+          "sample": "MUGI original17",
+          "source": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+          "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+          "sourceRequirement": "焼成オーブン独立枠/容量・排気・外形未確定; 排気・給気／防火設備 建物側容量・設置情報なし. No native planningReference or hood, quantity unknown."
+        },
+        {
+          "sample": "MUGI private30 BL039",
+          "source": "/tmp/mugi-bl039-link-v1.floorplan.json",
+          "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+          "ceiling": {
+            "id": "ceiling-fictional-bakery-mugi-reference-v1",
+            "flMm": [
+              2940,
+              3000
+            ]
+          },
+          "meaning": "Scale placement and XFX OFF lighting do not change vent demand. Separate oven candidate pending; no native hood or filter."
+        }
+      ],
+      "comparison": [
+        {
+          "candidateHost": "SPF-120 D700/H850",
+          "classification": "generated-but-unregistered separate hood, no linkage",
+          "outerWDHResidualMm": [
+            695,
+            430,
+            494.9
+          ]
+        },
+        {
+          "candidateHost": "SPF-140 D700/H850",
+          "classification": "generated-but-unregistered separate hood, no linkage",
+          "outerWDHResidualMm": [
+            895,
+            430,
+            494.9
+          ],
+          "archiveGit": "93b84785c09ae7e863543de1a7fb35ca2a64e185"
+        }
+      ],
+      "comparisonLimit": "Only outer extents subtraction; not interior plenum, mounting path, fire spacing, drain slope/service, gasket/cutout, certified compatibility or airflow. No hood machining. SPF-120's manufacturer catalogue field openings are distinct options, not F1 match.",
+      "admissionChecklist": [
+        "Preserve BL-026 hood requirement and original product row; no automatic filter fulfillment; keep SPF reference unmodified and F1 separate child.",
+        "Require exact hood SKU/configuration, actual host supplied drawing and compatible filter count/layout from maker, cutout/flange/fastener/support data, service/cleaning envelope, drain/cup/hose route, and approved material/airflow/thermal/fire/building engineering. If no authoritative cross-compatibility, no linking.",
+        "First read-only source comparison, no installed FL/actual required quantity inferred; no arbitrary rotate/scale/machine/cut opening. If manufacturer and designer later choose exact host, create separate explicit design variant with stable native source owner, not current original.",
+        "Test stale host/wrong SKU and role, incompatible flange size, missing support, conflicting ceiling/wall/thermal clearance, deleted host+Undo, no cost/normal output changes unless explicitly authorized native placement. No airflow/fire/installation certification from geometric test."
+      ]
+    }
+  ],
+  "ledgerDraft": {
+    "method": "append child candidate proof in independent companion (or existing parent next_gate evidence text only), never add a new master registry row/preset/BL demand until appropriate actual admission; preserve 157/64/37 baseline rows",
+    "candidateCount": 2,
+    "fulfilledDemandCount": 0,
+    "newNativeFixtures": 0,
+    "price": null,
+    "registryAdmission": false,
+    "physicalCertification": false,
+    "priorityRecommendation": "CSJ36 optional read-only host study first (actual checkout hosts exist); staff 2.5mm residual warns strongly; F1 reference only until hood choice and manufacturer compatibility. Proceed on unfulfilled oven/host selection independently instead of forcing filter."
+  }
+}
