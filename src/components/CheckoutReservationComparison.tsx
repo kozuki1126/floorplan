@@ -1,7 +1,8 @@
 import {CHECKOUT_COMPARISON_SOURCES as S,type CheckoutReservationReadout} from '../lib/checkoutReservationComparison';
+import {CheckoutPlacementPreviewPanel,type CheckoutPlacementPreviewControls} from './CheckoutPlacementPreviewPanel';
 const yen=(v:number)=>'¥'+v.toLocaleString('ja-JP');
 /** Compact read-only decision aid within selected unresolved reservation. */
-export function CheckoutReservationComparison({readout:r}:{readout:CheckoutReservationReadout}){
+export function CheckoutReservationComparison({readout:r,previewControls}:{readout:CheckoutReservationReadout;previewControls?:CheckoutPlacementPreviewControls}){
  return <section data-role="checkout-reservation-comparison" data-state={r.state} aria-label="既製レジカウンター比較"
  style={{borderTop:'1px dashed var(--border)',paddingTop:8,marginTop:8,overflowWrap:'anywhere'}}>
   <strong>既製カウンター比較（未配置）</strong>
@@ -17,6 +18,7 @@ export function CheckoutReservationComparison({readout:r}:{readout:CheckoutReser
    {r.scope==='cvs'?<p data-role="checkout-residual">1台の外形差：<strong>余幅500／残奥行50 mm</strong>。小天板と平台の単体価格差 {yen(r.onePriceDeltaYen)}。</p>:
     <p data-role="checkout-residual">3台の閉外形差：<strong>余幅0／残奥行50 mm</strong>。10 mm×2の仮間隔を置くと <strong>20 mm不足</strong>。混在参考 {yen(r.cafeMixedPriceExTaxYen!)}。</p>}
    <p data-role="checkout-reference-warning" style={{fontSize:11}}><strong>未配置・未充足。</strong>外形算術のみ。実据付・支持・通路・レジ機能未確認。参考価格は税抜・予算加算なし。</p>
+   {r.scope==='cvs'&&previewControls&&<CheckoutPlacementPreviewPanel controls={previewControls}/>}
    <details data-role="checkout-comparison-details">
     <summary style={{boxSizing:'border-box',minHeight:44,padding:'11px 0',lineHeight:1.45,cursor:'pointer'}}>寸法・価格の根拠／調整前の確認事項</summary>
     <p>BL005：<a href={S.smalltop.url} target="_blank" rel="noreferrer">{S.smalltop.sku}</a>、小天板D200・H1100／スタッフ面H900。収納公称 W1156×D579×H648、天板厚30。小天板を平台と混同しません。</p>

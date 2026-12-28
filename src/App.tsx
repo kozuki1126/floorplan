@@ -29,6 +29,9 @@ import { TenantContextPanel, type TenantContextDisplay } from './components/Tena
 import { TenantEntranceRevealDetailDownload } from './components/TenantEntranceRevealDetailDownload';
 import { PlanningReservationPanel, type PlanningReservationDisplay } from './components/PlanningReservationReference';
 import type {NkbPlacementTrialControls} from './components/NkbPlacementTrialPanel';
+import type {CheckoutPlacementPreviewControls} from './components/CheckoutPlacementPreviewPanel';
+import {checkoutPlacementTrial,CHECKOUT_TRIAL_ROTATIONS,type CheckoutPlacementTrial,type CheckoutTrialRotation,type CheckoutTrialRequest} from './lib/checkoutPlacementTrial';
+import {checkoutReservationComparison} from './lib/checkoutReservationComparison';
 import {nkb120PlacementTrial,NKB_TRIAL_ROTATIONS,type Nkb120PlacementTrial,type NkbTrialRotation,type NkbTrialRequest} from './lib/nkb120PlacementTrial';
 import {nkbTrialAuthoringDocument,prepareNkbTrialCommit} from './lib/nkb120PlacementTransaction';
 import { planningReferenceStatus } from './lib/planningReservationReference';
@@ -3352,6 +3355,29 @@ export default function App() {
     panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
     appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
   });
+  // Checkout preview owns only ephemeral view state. No history action or fixture write.
+  const [checkoutRotation,setCheckoutRotation]=useState<CheckoutTrialRotation>(0);
+  const [checkoutDraft,setCheckoutDraft]=useState<{owner:AppHistory;document:typeof documentValue;request:CheckoutTrialRequest;preview:CheckoutPlacementTrial}|null>(null);
+  const checkoutSelected=planningVisible&&rightTab==='view'&&viewMode==='plan'?reference?.gaps.find(g=>g.key===planningUI.selectedKey):undefined;
+  const checkoutReadout=checkoutSelected&&reference&&referenceStatus?checkoutReservationComparison(reference,checkoutSelected,project,referenceStatus,resolvedActiveLevelId):null;
+  const checkoutScope=!!(checkoutReadout?.state==='source-arithmetic-only'&&checkoutReadout.scope==='cvs'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left');
+  const checkoutReadOnly=workspaceReadOnly||appDialog.open||!!dimensionReferenceSession||tenantConceptActive||!!tenantConceptIntent||pendingThreeExports!==0;
+  const checkoutLiveRef=useRef({history,document:documentValue,scope:checkoutScope,readOnly:checkoutReadOnly,rotation:checkoutRotation,activeLevelId:resolvedActiveLevelId});
+  checkoutLiveRef.current={history,document:documentValue,scope:checkoutScope,readOnly:checkoutReadOnly,rotation:checkoutRotation,activeLevelId:resolvedActiveLevelId};
+  const checkoutActiveDraft=checkoutScope&&!checkoutReadOnly&&checkoutDraft?.owner===history&&checkoutDraft.document===documentValue&&checkoutDraft.request.rotationDeg===checkoutRotation&&checkoutDraft.request.activeLevelId===resolvedActiveLevelId?checkoutDraft:null;
+  useEffect(()=>{if(checkoutDraft&&!checkoutActiveDraft)setCheckoutDraft(null);if(!checkoutScope)setCheckoutRotation(0);},[checkoutScope,checkoutDraft,checkoutActiveDraft]);
+  const checkoutPreviewControls:CheckoutPlacementPreviewControls|undefined=checkoutScope?{
+    readOnly:checkoutReadOnly,rotation:checkoutRotation,trial:checkoutActiveDraft?.preview??null,
+    onRotation:angle=>{const live=checkoutLiveRef.current;if(!live.scope||live.readOnly||!CHECKOUT_TRIAL_ROTATIONS.includes(angle))return;setCheckoutRotation(angle);setCheckoutDraft(null);},
+    onPreview:()=>{
+      const live=checkoutLiveRef.current;
+      if(!appMountedRef.current||!live.scope||live.readOnly||interactionModeRef.current!=='editing'||live.history.present!==presentRef.current||activeLevelIdRef.current!==live.activeLevelId)return;
+      const request:CheckoutTrialRequest={activeLevelId:live.activeLevelId,gapKey:'cash',rotationDeg:live.rotation,readOnly:false};
+      const preview=checkoutPlacementTrial(live.document,request);
+      setCheckoutDraft({owner:live.history,document:live.document,request,preview});
+    },
+    onCancel:()=>setCheckoutDraft(null),
+  }:undefined;
   // UI-only trial ownership. No geometry, type, asset, cost or history changes until
   // explicit trial-add of one selected candidate. The memo timestamp belongs to this history.
   const [nkbRotation,setNkbRotation]=useState<NkbTrialRotation>(0);
@@ -3556,7 +3582,7 @@ export default function App() {
               levels={levels}
               verticalConnections={verticalConnections}
               project={project}
-              planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview}:undefined}
+              planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview}:undefined}
               tenantContextDisplay={tenantDisplay}
               zones={activeZones}
               fixtures={activeFixtures}
@@ -3796,6 +3822,7 @@ export default function App() {
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
+              checkoutPreviewControls={checkoutPreviewControls}
               mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}
@@ -3843,6 +3870,7 @@ export default function App() {
               reference={reference} status={referenceStatus} project={project} activeLevelId={resolvedActiveLevelId} visible={planningVisible}
               selectedKey={planningVisible?planningUI.selectedKey:null}
               nkbTrialControls={nkbControls}
+              checkoutPreviewControls={checkoutPreviewControls}
               mbcoDocument={documentValue}
               onToggle={()=>{resetNkbTrial();setPlanningUI({reference,visible:!planningVisible,selectedKey:null});}}
               onSelect={key=>{if(key!==planningUI.selectedKey)resetNkbTrial();setPlanningUI({reference,visible:true,selectedKey:key});}}

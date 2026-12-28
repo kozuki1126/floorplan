@@ -8,6 +8,8 @@ import {mbco5eReservationComparison} from '../lib/mbco5eReservationComparison';
 import {mbcoCatalogPairReservationReadout} from '../lib/mbcoCatalogPairComparison';
 import {checkoutReservationComparison} from '../lib/checkoutReservationComparison';
 import {CheckoutReservationComparison} from './CheckoutReservationComparison';
+import type {CheckoutPlacementPreviewControls} from './CheckoutPlacementPreviewPanel';
+import type {CheckoutPlacementTrial} from '../lib/checkoutPlacementTrial';
 import {spf120PlanningReadout} from '../lib/spf120PlanningReadout';
 import {Spf120PlanningDossier} from './Spf120PlanningDossier';
 import {noodlePlanningComparison} from '../lib/noodlePlanningComparison';
@@ -39,6 +41,7 @@ export interface PlanningReservationDisplay {
  status: PlanningReferenceStatus;
  selectedKey: string|null;
  nkbTrial?:Nkb120PlacementTrial;
+ checkoutTrial?:CheckoutPlacementTrial;
 }
 export function planningGapLabel(g:SamplePlanningGap):string{
  const ids=g.backlogIds.join(' / ');
@@ -49,6 +52,7 @@ export function planningGapLabel(g:SamplePlanningGap):string{
 export function PlanningReservationOverlay({display,project,activeLevelId,scale}:{display:PlanningReservationDisplay;project:StoreProject;activeLevelId:string;scale:number}){
  const {reference,status,selectedKey}=display;
  const nkbTrial=display.nkbTrial,nkbCandidate=nkbTrial?.candidate;
+ const checkoutTrial=display.checkoutTrial,checkoutCandidate=checkoutTrial?.candidate;
  const color=status==='original-layout'?'#087ea0':'#68776f';
  return <g data-role="planning-reservation-overlay" data-reference-status={status} pointerEvents="none" aria-hidden="true">
   {reference.gaps.map(g=>{
@@ -62,6 +66,15 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
     {showLabel&&<text x={r.x+r.width/2} y={r.y+r.depth/2} dominantBaseline="central" textAnchor="middle" fontSize={10/scale} fontWeight={700} fill={color} style={{paintOrder:'stroke fill',stroke:'#f9fbf7',strokeWidth:3/scale}}>{label}</text>}
    </g>;
   })}
+  {checkoutTrial&&checkoutCandidate&&status==='original-layout'&&checkoutCandidate.levelId===activeLevelId&&checkoutCandidate.gapKey===selectedKey&&(()=>{
+   const c=checkoutCandidate,ready=checkoutTrial.state==='preview-only';
+   const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.staffSideNormal[0],ny=c.staffSideNormal[1],color=ready?'#087ea0':'#b45309';
+   return <g data-role="checkout-preview-ghost" data-state={checkoutTrial.state} aria-hidden="true" pointerEvents="none">
+    <polygon data-role="checkout-preview-outline" points={c.outline.map(p=>p.x+','+p.y).join(' ')} fill={color} fillOpacity={0.12} stroke={color} strokeDasharray="6 3" strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <line data-role="checkout-preview-staff-arrow" x1={cx} y1={cy} x2={cx+nx*.24} y2={cy+ny*.24} stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+    <polyline points={[[cx+nx*.17-ny*.045,cy+ny*.17+nx*.045],[cx+nx*.24,cy+ny*.24],[cx+nx*.17+ny*.045,cy+ny*.17-nx*.045]].map(p=>p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke"/>
+   </g>;
+  })()}
   {nkbTrial&&nkbCandidate&&status==='original-layout'&&nkbCandidate.levelId===activeLevelId&&nkbCandidate.gapKey===selectedKey&&(()=>{
    const c=nkbCandidate,ready=nkbTrial.state==='preview-only';
    const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.frontNormal[0],ny=c.frontNormal[1],color=ready?'#087ea0':'#b45309';
@@ -74,7 +87,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
   })()}
  </g>;
 }
-export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;mbcoDocument?:FloorplanDocument}){
+export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,checkoutPreviewControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;checkoutPreviewControls?:CheckoutPlacementPreviewControls;mbcoDocument?:FloorplanDocument}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
@@ -120,7 +133,7 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference} customPlateContext={mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))?{document:mbcoDocument,visible,activeLevelId,selectedGapKey:selected.key}:undefined}/>}
     {mbcoReference&&mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))&&selected&&(selected.key==='oven'||selected.key==='oven-proofer-assembly')&&<Mbco4eDimensionalPreviewPanel key={reference.origin.sourceVersion+':'+selected.key+':'+activeLevelId} document={mbcoDocument} activeLevelId={activeLevelId} gapKey={selected.key}/>}
     {mbcoReference&&<Mbco4ePlanningDossier reference={mbcoReference} assemblyReadout={assemblyReadout} catalogComparison={catalogComparison} pairReadout={pairReadout}/>}
-    {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}
+    {checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison} previewControls={checkoutComparison.state==='source-arithmetic-only'&&checkoutComparison.scope==='cvs'?checkoutPreviewControls:undefined}/>}
     {bakeryNarrow&&<BakeryNarrowCheckoutComparison readout={bakeryNarrow}/>}
     {apparelLg90&&<ApparelLg90CheckoutComparison readout={apparelLg90}/>}
     {tempoOakReference&&<TempoOakReservationComparisonPanel key={reference.origin.sourceVersion+':'+selected.key+':'+tempoOakReference.state} readout={tempoOakReference}/>}
