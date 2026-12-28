@@ -1,0 +1,14 @@
+/tmp/w5-slot48-memory-guard-v2-source/guard.py: OK
+/tmp/w5-slot48-memory-guard-v2-source/test_guard.py: OK
+/tmp/w5-slot48-memory-guard-v2-source/test_exit_race.py: OK
+/tmp/w5-slot48-memory-guard-v2-source/actual_exit_witness.py: OK
+/tmp/w5-slot48-memory-guard-v2-source/run.sh: OK
+/tmp/w5-slot48-memory-guard-v2-source/PREREG-ja.md: OK
+/tmp/w5-slot48-memory-guard-source/guard.py: OK
+/tmp/w5-slot48-memory-guard-source/test_guard.py: OK
+/tmp/w5-slot48-memory-guard-source/pure-test-actual.log: OK
+/tmp/w5-slot48-memory-guard-source/read-only-preflight-actual.log: OK
+/tmp/w5-v4-slot48-benchmark-source/run.sh: OK
+/tmp/w5-v4-slot48-benchmark-source/actual.py: OK
+/tmp/w5-v4-slot48-probe-actual/receipt.json: OK
+{"environment": {"cgroup": {"observable": false, "scope": "cgroup v2 memory files not exposed; no hard-limit guarantee"}, "memKiB": {"MemAvailable": 3023224, "MemTotal": 10206448, "SwapFree": 0, "SwapTotal": 0}, "tmpFreeKiB": 577772}, "frameCompletion": null, "limits": "sampled soft stop only; not a kernel hard cap/OOM guarantee; no renderer execution", "qualityAdmission": false, "reason": "host-memory-start", "rendererAdmission": false, "terminal": "HOLD_RESOURCE_PREFLIGHT", "thresholdKiB": {"ownConcurrentRSSSoft": 2097152, "reserve": 2097152, "start": 4194304, "tmpReserve": 262144}, "videoAdmission": false}
