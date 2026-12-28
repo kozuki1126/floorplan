@@ -1,0 +1,77 @@
+{
+  "archive": "cafe-xfx3-cov1-frame48-actual-HOLD.zip",
+  "bytes": 805257,
+  "sha256": "4c0df74aa75ddbb6f31cedda2d1ca3d87e19f84fdcd1ef350fe287f99d8624e9",
+  "files": [
+    {
+      "path": "cafe-xfx3-cov1-frame48-render.py",
+      "bytes": 15881,
+      "sha256": "8597d5f51edfbeab5a176739b85f71558a84d5f30371b5ba51e131182cecdb15"
+    },
+    {
+      "path": "cafe-xfx3-cov1-frame48-actual-NEW.log",
+      "bytes": 487926,
+      "sha256": "97dbe17eb6ed5ab7415c13a5a7622e5f8c28333e770d8f552ae17fe141c9da4f"
+    },
+    {
+      "path": "cafe-xfx3-cov1-frame48-actual-NEW/receipt.json",
+      "bytes": 33153,
+      "sha256": "86564f58c120d43ba9fac2117fc36c50bb694c23dcd43b4c6615fc59a22df77b"
+    },
+    {
+      "path": "cafe-xfx3-cov1-frame48-actual-NEW/A0-original-coverage.png",
+      "bytes": 252554,
+      "sha256": "30dad8ffa65c2213aacafbc8c687cd54073fe3655f49a162d0ac096d4b308c06"
+    },
+    {
+      "path": "cafe-xfx3-cov1-frame48-actual-NEW/B-two-native-panes-full-coverage.png",
+      "bytes": 253118,
+      "sha256": "a10270bf99025ba8540dbca66dcf781399851ceab41dd30b5c18a063df19d757"
+    },
+    {
+      "path": "cafe-xfx3-cinematic264-stills-v1/frame48-checkpoint/receipt-checkpoint.json",
+      "bytes": 10597,
+      "sha256": "a5a38d6b148aeff2246530d6b0e83a5ab67114e71b1df8802fb897d22bc9edb6"
+    },
+    {
+      "path": "cafe-xfx3-cinematic264-stills-v1/frame48-checkpoint/candidate-frame-000048.png",
+      "bytes": 252554,
+      "sha256": "186745b38d7915b38a105e3f30e5d02a74f5a452a4da980cca66b84fe366281e"
+    }
+  ],
+  "parts": [
+    {
+      "index": 0,
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "d82312f587809dad0c9cb77ccfcc34b92124488416396b630e620a16037854d3",
+      "git": "7808e8fb819d6449ff67a78bd63fc29830a918e2"
+    },
+    {
+      "index": 1,
+      "path": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "d29a23674fc616454f61ff461a6bf3f3430e449a85337f7870d9f408c353a8e8",
+      "git": "4c648305af7bbcea443e6ec22f520b6c86a77a5c"
+    },
+    {
+      "index": 2,
+      "path": "part02.bin",
+      "offset": 480000,
+      "bytes": 240000,
+      "sha256": "f04a8f1f4d280b586f2cf36462a2374af5c353bd5e763700e7afbea65f5084e7",
+      "git": "828bd361815d2ec3982d436eb3d6ee252e00c87f"
+    },
+    {
+      "index": 3,
+      "path": "part03.bin",
+      "offset": 720000,
+      "bytes": 85257,
+      "sha256": "35b60338093487b9a52aa1a89969cf426ecf93945f4c76698ce56970539f3b93",
+      "git": "065cbe4dd1d74453c7e64f49380b56ea4c8a68b3"
+    }
+  ],
+  "scope": "Actual frame48 COV1 A0/B local HOLD, no A1 on first failure; original checkpoint exact, source all geometry/material outside two target coverage, six controls exact; prior visual/winding/line HOLD retained"
+}
