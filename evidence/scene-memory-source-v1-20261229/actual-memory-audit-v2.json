@@ -1,0 +1,119 @@
+{
+  "terminal": "MEMORY_INDEPENDENT_KERNEL_AND_PROC_METRIC_REDUCTION_PASS_ONLY",
+  "kind": "FOS6",
+  "scope": "one private CPU1 scene, strict same-source image retention; no global/production memory or AAA claim",
+  "oldWholeVisualHoldPreserved": true,
+  "originalStrictV1HoldPreserved": true,
+  "originalStrictV1ReceiptSha256": "661b909de077dbc65545ef83b07deff95146fd5bb88ac8fc1ab38836d586b819",
+  "scopeDifference": "Do not assume kernel ru_maxrss dominates asynchronously observed /proc VmRSS. Independently require each sampled, kernel and HWM metric reduce by unchanged 20MiB and 5%; original strict HOLD not reclassified.",
+  "actualImageDatablockReduction": true,
+  "target": "exact image alias logical-to-live reduction; no benefit claim if importer already aliases",
+  "arms": {
+    "A0": {
+      "decodedSha256": "db63661d2a09d2f4677c973aec3c2cecabac8473711355804bb7a7cb6a83804a",
+      "pngSha256": "7cb1cd2c84e2c4df4da9fe1c6f46b0ebb878b24b79ff9e8ec6549042c2f35ee4",
+      "actualProcessHighWaterRSSKiB": 769392,
+      "sampleWholePeakRSSKiB": 768088,
+      "kernelObservedVmHWMKiB": 769392,
+      "renderPhaseSamplePeakKiB": 768088,
+      "preRenderRSSKiB": 579912,
+      "postRenderRSSKiB": 639384,
+      "actualPreRenderSceneObjects": {
+        "EMPTY": 155,
+        "MESH": 1018,
+        "LIGHT": 15,
+        "CAMERA": 1
+      },
+      "actualPreRenderMaterials": 243,
+      "actualPreRenderMeshDatablocks": 931,
+      "shaderImageNodes": 516,
+      "uniqueImageDatablocksUsedByShader": 345,
+      "imageDatablocks": 345,
+      "imageWithData": 345,
+      "nominalRGBA8Bytes": 92553216,
+      "processElapsedS": 114.10963299000286,
+      "kernelMinusSampledPhasePeakKiB": 1304
+    },
+    "B": {
+      "decodedSha256": "db63661d2a09d2f4677c973aec3c2cecabac8473711355804bb7a7cb6a83804a",
+      "pngSha256": "454841a9221eb656849aa1ceee72e30cf919af4305902350ed8e7e746d4b41b5",
+      "actualProcessHighWaterRSSKiB": 576808,
+      "sampleWholePeakRSSKiB": 577348,
+      "kernelObservedVmHWMKiB": 577348,
+      "renderPhaseSamplePeakKiB": 577348,
+      "preRenderRSSKiB": 461560,
+      "postRenderRSSKiB": 519340,
+      "actualPreRenderSceneObjects": {
+        "EMPTY": 155,
+        "MESH": 1018,
+        "LIGHT": 15,
+        "CAMERA": 1
+      },
+      "actualPreRenderMaterials": 243,
+      "actualPreRenderMeshDatablocks": 931,
+      "shaderImageNodes": 516,
+      "uniqueImageDatablocksUsedByShader": 16,
+      "imageDatablocks": 16,
+      "imageWithData": 16,
+      "nominalRGBA8Bytes": 6307840,
+      "processElapsedS": 106.94693868199829,
+      "kernelMinusSampledPhasePeakKiB": -540
+    },
+    "A1": {
+      "decodedSha256": "db63661d2a09d2f4677c973aec3c2cecabac8473711355804bb7a7cb6a83804a",
+      "pngSha256": "17efe42e0de7a40adb6133d4ad53ba4fd500a8436b6f245300ec9c9dc9ca086e",
+      "actualProcessHighWaterRSSKiB": 768888,
+      "sampleWholePeakRSSKiB": 769420,
+      "kernelObservedVmHWMKiB": 769420,
+      "renderPhaseSamplePeakKiB": 769420,
+      "preRenderRSSKiB": 581024,
+      "postRenderRSSKiB": 642896,
+      "actualPreRenderSceneObjects": {
+        "EMPTY": 155,
+        "MESH": 1018,
+        "LIGHT": 15,
+        "CAMERA": 1
+      },
+      "actualPreRenderMaterials": 243,
+      "actualPreRenderMeshDatablocks": 931,
+      "shaderImageNodes": 516,
+      "uniqueImageDatablocksUsedByShader": 345,
+      "imageDatablocks": 345,
+      "imageWithData": 345,
+      "nominalRGBA8Bytes": 92553216,
+      "processElapsedS": 107.02459085499868,
+      "kernelMinusSampledPhasePeakKiB": -532
+    }
+  },
+  "rollbackDecodedExact": true,
+  "historicalDecodedExact": true,
+  "wholeProcessPeakGate": {
+    "controlMinimumKiB": 768888,
+    "BKiB": 576808,
+    "reductionKiB": 192080,
+    "reductionPercent": 24.98153177055696,
+    "pass": true
+  },
+  "renderPhasePeakGate": {
+    "controlMinimumKiB": 768088,
+    "BKiB": 577348,
+    "reductionKiB": 190740,
+    "reductionPercent": 24.833092041536908,
+    "pass": true
+  },
+  "wholeProcessSampledPeakGate": {
+    "controlMinimumKiB": 768088,
+    "BKiB": 577348,
+    "reductionKiB": 190740,
+    "reductionPercent": 24.833092041536908,
+    "pass": true
+  },
+  "wholeProcessObservedVmHWMGate": {
+    "controlMinimumKiB": 769392,
+    "BKiB": 577348,
+    "reductionKiB": 192044,
+    "reductionPercent": 24.960488281656165,
+    "pass": true
+  },
+  "actualCameraGeometryLightsPreserved": true
+}
