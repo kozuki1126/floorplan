@@ -1,0 +1,104 @@
+{
+  "terminal": "SAR350_COLD_PURE_1241_OFFLINE_REPIN_PROPOSAL_ONLY",
+  "source": {
+    "prior": {
+      "files": 1239,
+      "sha256": "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "candidate": {
+      "files": 1241,
+      "sha256": "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "delta": [
+      {
+        "path": "src/lib/sar350PlacementTrial.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 7718,
+          "sha256": "a0b1115310d690146366e65717263565f00bcccb4b6bc9aeb6a289f4e8979a1b"
+        }
+      },
+      {
+        "path": "src/lib/sar350PlacementTrial.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 15211,
+          "sha256": "ac83005ad969f02b9fb97e7b8fffb46c0bc8bbe53015825cd7565f175f871cb4"
+        }
+      }
+    ],
+    "pins": {
+      "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+      "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+      "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+      "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+      "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
+    }
+  },
+  "actualIndependentReadOnly": "PASS_SOURCE_1241_EXACT_SAR350_TWO_PURE_PATHS",
+  "criticalPins": "11 source/lock + worker/admission/offline config/base Vite/package configs exact",
+  "priorActualArchive": "c5ce1e8568077385d59f43b3f335fbd25d6b71d5",
+  "sourceArtifacts": {
+    "contract": {
+      "git": "7f8809f750f1716917ae6989909f25a8ead02fe7",
+      "sha": "531b6c1e498db1dfd55eeae784688a402f81a9840f2a4a8586f7b8229f092614",
+      "bytes": 16965
+    },
+    "readme": {
+      "git": "b7e3d921229188e42651f8681c88842409ef6c78",
+      "sha": "c883bdc395cbbd210c18fd42ef9f23109066ad1aef2cec5a11b94de822d8a293",
+      "bytes": 11227
+    },
+    "intent": {
+      "git": "8a4681f8c6dbdbd143e872dc421e3ca4cedca9f0",
+      "sha": "74a4d18852a7ced2d5e5a25f77f2af28591f5d8f9753f82951fad5b35dd4b210",
+      "bytes": 911
+    },
+    "verify": {
+      "git": "891aa7626381cf9c121f23893aa72181375eabe4",
+      "sha": "73334b33afb5fde437a7634403bc9fe4c96591d0131234cd17d8f892925297a1",
+      "bytes": 1330
+    },
+    "raw": {
+      "sha": "2ca354b02fce3cf31e5199eb634a71800a7528830d8de2561b365b98ead0c434",
+      "git": "380405bc637000598611f6d8f4561579e95e334a"
+    },
+    "runtime": {
+      "sha": "7dc1e625a2a9483ab093a8beee3309305166d703344c4e10c4ddeb704cb1f379",
+      "git": "fa7c698674fcf2b0ddea7ea2e4b39b61bf3a82e1"
+    }
+  },
+  "stage": {
+    "priorRegular": "/tmp/offline-cg-source-package-checkout-preview-1239",
+    "candidateRegular": "/tmp/offline-cg-source-package-sar350-1241",
+    "candidateNative": "/workspace/scratch/ccdb7c42ce26/sar350-cold-pure-checkout-ui-adopted1241",
+    "candidatePaired": "/workspace/scratch/ccdb7c42ce26/sar350-cold-pair-runtime-1241"
+  },
+  "prereg": {
+    "fullFiles": 466,
+    "fullTests": 4831,
+    "pure27": true,
+    "defaultDiscovery": 466,
+    "optin": 1,
+    "raw4": true,
+    "rawReceiptExact": "prior adopted checkout preview1239",
+    "sameLayoutRuntimeExact8": "prior adopted 1239 vs unmounted native1241 vs candidate paired1241 direct bytes",
+    "expectedIndex": "22a23962d6c43a442b052fe17f8ae7c845127aa9ac5eefe469098d11b1024f97"
+  },
+  "execution": "root suite36421 ongoing, child no test/build",
+  "browserAdmission": false,
+  "productionAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-checkout-preview-1239",
+  "candidateRoot": "/tmp/offline-cg-source-package-sar350-1241",
+  "priorInventory": {
+    "files": 1239,
+    "sha256": "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/sar350PlacementTrial.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7718,
+        "sha256": "a0b1115310d690146366e65717263565f00bcccb4b6bc9aeb6a289f4e8979a1b"
+      }
+    },
+    {
+      "path": "src/lib/sar350PlacementTrial.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 15211,
+        "sha256": "ac83005ad969f02b9fb97e7b8fffb46c0bc8bbe53015825cd7565f175f871cb4"
+      }
+    }
+  ]
+}
