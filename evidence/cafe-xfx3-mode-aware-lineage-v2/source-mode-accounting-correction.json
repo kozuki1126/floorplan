@@ -1,0 +1,52 @@
+{
+  "terminal": "SOURCE_MODE_ACCOUNTING_CORRECTION_ONLY_NO_ACTUAL_IMPORT",
+  "initialPreregGitBlob": "2f88bd1bf242008cec912ec2e7acddefbf33de8a",
+  "initialPreregSha256": "02b444adf9c9e68a315d10e17354bb53dcd7ba2112499636ef058692319bec39",
+  "initialErroneousMixedModeAggregate": 191310,
+  "cause": "three mode1 LINES each POSITION count24 (72 endpoint rows total); previous unconditional count//3 miscounted them as24 triangles. No geometry omitted or changed.",
+  "sceneSha256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "rawNodeCount": 1245,
+  "meshNodeCount": 1086,
+  "modeCounts": {
+    "4": 1083,
+    "1": 3
+  },
+  "rawTriangleCountMode4": 191286,
+  "rawLineSegmentCountMode1": 36,
+  "lineRows": [
+    {
+      "nodeIndex": 849,
+      "meshIndex": 831,
+      "mode": 1,
+      "accessor": 3290,
+      "count": 24,
+      "segments": 12
+    },
+    {
+      "nodeIndex": 851,
+      "meshIndex": 833,
+      "mode": 1,
+      "accessor": 3295,
+      "count": 24,
+      "segments": 12
+    },
+    {
+      "nodeIndex": 854,
+      "meshIndex": 835,
+      "mode": 1,
+      "accessor": 3300,
+      "count": 24,
+      "segments": 12
+    }
+  ],
+  "historicImportTriangleCountReferenceOnly": 191222,
+  "rawDuplicateInverseWindingCandidate64": "16 mesh1009 instances x4 same index set inverse winding; fresh actual import proof still required, not inherited from old W5 or previous XFX3 reference",
+  "gateChange": "correct mode accounting only; same full current48-frame and 40Hz collision thresholds, source/quality/renderer/video HOLD, inverse winding/line rendering semantics not visual fidelity. Fresh source per-node actual/evaluated triangle multiset and line endpoint multiset and roles required separately; no tolerance change.",
+  "diagnosticDriverSha256": "c418be466f759199bc0fa30c1e83800d959bb9d06b40d5ea52587a879b97f063",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "qualityAdmission": false,
+  "audio": "none",
+  "video": "none"
+}
