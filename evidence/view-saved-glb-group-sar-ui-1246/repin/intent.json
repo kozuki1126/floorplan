@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-sar350-preview-1244",
+  "candidateRoot": "/tmp/offline-cg-source-package-view-saved-glb-1246",
+  "priorInventory": {
+    "files": 1244,
+    "sha256": "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "change": "modify",
+      "before": {
+        "size": 49668,
+        "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b"
+      },
+      "after": {
+        "size": 51341,
+        "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e"
+      }
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.css",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 666,
+        "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c"
+      }
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 6321,
+        "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e"
+      }
+    }
+  ]
+}
