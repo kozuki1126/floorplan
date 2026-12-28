@@ -1,0 +1,96 @@
+{
+  "state": "source-only-phase1-critical-pin-qualification-plan-not-executed",
+  "full": {
+    "files": 473,
+    "tests": 4891,
+    "durationSeconds": 802.44,
+    "session52371Exit": 0,
+    "logGit": "e4e8d2fbd1705e92d69b6bfeafb0184420cce35f"
+  },
+  "priorRoot": "/tmp/offline-cg-source-package-view-saved-glb-1246",
+  "priorSource": "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01",
+  "nativeCandidate": "/workspace/scratch/ccdb7c42ce26/view1246-combined-phase1A-inspector-fs63-1255-corrected",
+  "candidateSource": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "candidateRoot": "/tmp/offline-cg-source-package-combined-storage-1255-phase1",
+  "privatePayload": "/tmp/combined-storage-1255-requalification-source",
+  "files": [
+    {
+      "name": "contract.mjs",
+      "bytes": 16965,
+      "sha256": "1ed0d2e7fdbb388601f384c87e534753a8df5a69ce6fae198cf6c50f8870531d",
+      "git": "c05cf741a8bfebf19d1ea9a2ffbf18559733a1b4"
+    },
+    {
+      "name": "README.md",
+      "bytes": 12240,
+      "sha256": "3ffc2fe53ffbbd1274a7a3b42f28d6bf4f3aa9504b3ba894fb8a23057d9de71e",
+      "git": "aed53d7fffbeceb9df866c293086326806218142"
+    },
+    {
+      "name": "intent.json",
+      "bytes": 4511,
+      "sha256": "d531262f428e2f3637b7162de8e82cabf3346357f02d1105c089aea8c91d079e",
+      "git": "5ec45d2e1703fd128d3618d05e7a5f10aab7805f"
+    },
+    {
+      "name": "verify-stage-and-historical.py",
+      "git": "7755f94839fc0240d9f6c2997f6056f6e63a1dc9"
+    },
+    {
+      "name": "RUN-HISTORICAL-PHASE1-AFTER-GRANT.sh",
+      "git": "85847855bc0c44a9ada194bdc7d35cde75e6762a"
+    }
+  ],
+  "stage": "Root only: cp -a prior private root to fresh regular candidate root (35MiB), copy exact 14 source paths from corrected native stage, install provisional contract/readme only and verify. Preserve old stage and raw. No symlink private root or src files; symlink dependencies existing read-only permitted. Do not stage until root space and build release.",
+  "intent": "Ordinary repin old helper expected HOLD solely critical storage; preserve exact exit2 reason. Historical-only phase1 actual supervisor + raw GLB and whole receipt bytes. No serial predecessor update until actual proof and root review.",
+  "oldStorage": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+  "newStorage": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+  "unchangedAdmissions": "72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0",
+  "knownOrdinaryNativeFixtures": [
+    {
+      "count": 30,
+      "sha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "unsupportedDescriptors": 0
+    },
+    {
+      "count": 31,
+      "sha": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+      "unsupportedDescriptors": 0
+    },
+    {
+      "count": 40,
+      "sha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+      "unsupportedDescriptors": 0
+    }
+  ],
+  "rawExpectation": {
+    "historical": {
+      "glb": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "oldReceipt": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "hypothesisOnlyNotAdmission": "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037"
+    },
+    "p0": {
+      "glb": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "oldReceipt": "5788f9a9c2e6eb7b9bcda94528681096d15cbe7c90a45e11e8c0fc19e3e64174",
+      "hypothesisOnlyNotAdmission": "45fd66367ee9bbddb6b4435d80548641a4e5873889cba6dd869a6398da8ac342"
+    },
+    "active": {
+      "glb": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "oldReceipt": "5617ea0a912438af4b9643a4895c5122bca0cdee481206f14507fc0ad1422b29",
+      "hypothesisOnlyNotAdmission": "1bdd0ac858fdae7cab60a17097afae21bd1389a7f62ddf89452fe5a69bfc5a36"
+    },
+    "passive": {
+      "glb": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+      "oldReceipt": "ac39f25c35e6552142b140dec96463fb80c92d7f649ed8463ef06689cf71fa63",
+      "hypothesisOnlyNotAdmission": "6b8d45d7687be4d5727b28c57f1df2630966e91665af22f2294fcf5f96131e88"
+    }
+  },
+  "phase2": "Only after actual historical proof. Fresh private phase2 copy, update exactly three serialHistoricalReceipt values from old predecessor to actually qualified receipt SHA and tool pin to actual admissions SHA; inverse exact old admissions. Run pure/default and serial three modes. GLB bytes exact against View1246; receipts exact except one storage source pin and serial predecessor receipt field, no more. Pair-only runtime8 all byte exact against full tested candidate after phase2. No browser/production or ceiling mounting admission.",
+  "deferAlternative": {
+    "sourceCount": 1251,
+    "sourceSha": "a5a57939c87cb4183b9792dcbf3a1ddda3230786684d8fb6ac94561370ea9d44",
+    "freshRegressionRequired": true,
+    "projectedFull": "471/4876"
+  },
+  "scope": "14-path combined only; not independent storage-alone causality proof; known native parse ordinary guard and source-roster exact. No actual new raw, serial control or browser claim."
+}

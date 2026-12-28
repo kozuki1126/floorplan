@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-view-saved-glb-1246",
+  "candidateRoot": "/tmp/offline-cg-source-package-combined-storage-1255-phase1",
+  "priorInventory": {
+    "files": 1246,
+    "sha256": "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/App.tsx",
+      "change": "modify",
+      "before": {
+        "size": 264116,
+        "sha256": "ad76a474c3cb3ebbc249398a3cde4162d785a7a7e7b957180cbfb1101c0e6b45"
+      },
+      "after": {
+        "size": 266142,
+        "sha256": "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b"
+      }
+    },
+    {
+      "path": "src/components/Inspector.tsx",
+      "change": "modify",
+      "before": {
+        "size": 212449,
+        "sha256": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd"
+      },
+      "after": {
+        "size": 213298,
+        "sha256": "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47"
+      }
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.css",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 976,
+        "sha256": "18e064f514b89f4b3de2ca1c92fca3fffbb66ddd961c6f7a8e562d3fcb9146f5"
+      }
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7049,
+        "sha256": "b89d03f9a17b8f76e2e7596728b47fcf6c26ba079025cf63c7e4233c59b21218"
+      }
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 3746,
+        "sha256": "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44"
+      }
+    },
+    {
+      "path": "src/components/MrsHighReservationComparisonPanel.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6668,
+        "sha256": "f299ecb05e1795ffbc7759880ca1d2276b618516c2d7d2a82c535eb29a24e13e"
+      },
+      "after": {
+        "size": 8768,
+        "sha256": "4e12cd2df8a13a40c3dd05ffb79b865e69277f793c96f16a600ab501d1eb7965"
+      }
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 1890,
+        "sha256": "4c71645bd99b8aa030bbe6b41280a0082c827d5f95db2d3393589adf13377201"
+      }
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 1630,
+        "sha256": "2659c664be7d3f2a1c0730db89c4168c1cbbab2877d704479497d962d2a6fbd4"
+      }
+    },
+    {
+      "path": "src/lib/ceilingMountIngressProtection.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 8586,
+        "sha256": "167ce42ff8428cc2d97919e00948d79333d1a3477eeb64005e50bb94b3eed182"
+      }
+    },
+    {
+      "path": "src/lib/ceilingMountIngressProtection.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 2007,
+        "sha256": "42a130ebfb5b0c58a1f4d1bbd43149ebd79c5b0a3f81b418a14143f101e60d39"
+      }
+    },
+    {
+      "path": "src/lib/fs63FreezerComparison.test.tsx",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 6881,
+        "sha256": "8155331edc062a8a5f8e3b65c8faa54c42700b1e84b55a3074b26d197bf35e69"
+      }
+    },
+    {
+      "path": "src/lib/fs63FreezerComparison.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 3860,
+        "sha256": "a5d3c3fc0e4736e4f39fa113e1f2bd697783b4b54fcfb8b51a8dcc42fb7335a5"
+      }
+    },
+    {
+      "path": "src/lib/storage.test.ts",
+      "change": "modify",
+      "before": {
+        "size": 62870,
+        "sha256": "1c93e59b286624633280c3b31af82a8897d4705a1a0cb2a6fe74814da81261a2"
+      },
+      "after": {
+        "size": 62926,
+        "sha256": "bb3068bc1663c20e92a55ebefc4095d47fce45bdfbd9b8173e5a480592bcad5b"
+      }
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "change": "modify",
+      "before": {
+        "size": 56752,
+        "sha256": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5"
+      },
+      "after": {
+        "size": 60546,
+        "sha256": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+      }
+    }
+  ]
+}
