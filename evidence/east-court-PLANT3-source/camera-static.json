@@ -1,0 +1,88 @@
+{
+  "terminal": "HOLD_PLANT3_ORIGINAL_STUDIO_CAMERA_MARGIN",
+  "sourceSHA": "f9c81e0341cd35e6d99fd3a8b6b62dec4064b77ee98607dba61025c854499d2b",
+  "oldPoseReceiptSHA": "e7289704de20710bb2aa98bd5bf96b904b6b90b1163a72266a78bf0d183a2740",
+  "gates": {
+    "whole": true,
+    "detail": false
+  },
+  "poses": {
+    "whole": {
+      "pose": {
+        "eye": [
+          1.2,
+          2.5,
+          4.8
+        ],
+        "target": [
+          11.65,
+          -1.3,
+          0.3
+        ],
+        "lens": 40,
+        "expectedBounds": [
+          [
+            0.12821546,
+            0.27275105
+          ],
+          [
+            0.83866199,
+            0.67695462
+          ]
+        ]
+      },
+      "expectedBounds": [
+        [
+          0.12821545550022923,
+          0.27275104981831955
+        ],
+        [
+          0.8386619879399165,
+          0.6825262947904026
+        ]
+      ],
+      "minDepthM": 10.272585100949703,
+      "oldFixedMarginGate": true,
+      "nearDepthGate": true
+    },
+    "detail": {
+      "pose": {
+        "eye": [
+          8.5,
+          2.9,
+          1.8
+        ],
+        "target": [
+          11.65,
+          1.95,
+          0.5
+        ],
+        "lens": 50,
+        "expectedBounds": [
+          [
+            0.33910423,
+            0.12441128
+          ],
+          [
+            0.65041406,
+            0.91566292
+          ]
+        ]
+      },
+      "expectedBounds": [
+        [
+          0.36597705311156303,
+          0.12767027478357218
+        ],
+        [
+          0.6450377215395846,
+          0.9503387867653758
+        ]
+      ],
+      "minDepthM": 3.0682082450200054,
+      "oldFixedMarginGate": false,
+      "nearDepthGate": true
+    }
+  },
+  "scope": "original fixed actual camera, strict 5% margins unchanged; no rendering or geometry change"
+}
