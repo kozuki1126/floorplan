@@ -1,0 +1,150 @@
+{
+  "status": "SOURCE_ONLY_V2_OPEN_DRAWING_DEFICIT_WARNING_PREREG_NOT_EXECUTED",
+  "historicalV1Manifest": "13ea1560f93db38728eab74b6a59c64bd3d468fd",
+  "priorV1Preserved": true,
+  "base1303": {
+    "path": "/tmp/floorpoint-quarterturn-1303-private",
+    "source": [
+      1303,
+      "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+    ],
+    "virtualCandidate": [
+      1303,
+      "06f4f6379c71b2e4a7c5632f347897f124d53797b99d80bb03b0fe82ca3a4306"
+    ]
+  },
+  "conditional1309": {
+    "path": "/tmp/opening-drawing-six-quarterturn-1309-full-v2-private",
+    "source": [
+      1309,
+      "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+    ],
+    "observedReadOnly": "corrected full-v2 stage now exists, exact 1309 dfc3eb0e..., no .actual.test.* src files; all six preimages exact. Only use after root adoption; original mixed worker stage not permitted.",
+    "virtualCandidate": [
+      1309,
+      "5846b10a91393be5a2c084647e352cd2caaec170e0cdf5d58729443f69006ccf"
+    ]
+  },
+  "exactReplacements": [
+    {
+      "path": "src/lib/dimensionReferenceSidecar.ts",
+      "bytes": 28741,
+      "sha256": "5d625628c7d261e370e02c688cbea4dc3ffc5813db6b9a6109182d02efbed6c8",
+      "errors": [],
+      "git": "cc3383d571f9f86a33d63c56b1445dd24cc9fbf5",
+      "preimage": {
+        "bytes": 26308,
+        "sha256": "c4326f2ead0433d05cd02336d19682d2674f034ed521595cf56c40b56cc12ed0"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceSidecar.test.ts",
+      "bytes": 26638,
+      "sha256": "ad9d07938d507e4f129224bf3a2ab2d4b88aac797bd320644cd15ba2fdc232de",
+      "errors": [],
+      "git": "eb2cd2040cce504f371e06076f235212714d3d9b",
+      "preimage": {
+        "bytes": 22906,
+        "sha256": "05e3f11d0426672ef220b6c16a53653e195ccee7063b657f9bd215ee1a1842b2"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.ts",
+      "bytes": 11448,
+      "sha256": "0dc7a33bf432a32e4e499fc15e53d1f7e4c699e952eafeae87427a62435229c8",
+      "errors": [],
+      "git": "def2ec11d08a5d99399bd03ce8c1581fba12d1d8",
+      "preimage": {
+        "bytes": 10939,
+        "sha256": "aa7ce429d9ca529a0a2a155c3c70978f520107a0d9c69370824b5dfcf960a0fa"
+      }
+    },
+    {
+      "path": "src/lib/dimensionReferenceWorkspaceState.test.ts",
+      "bytes": 10812,
+      "sha256": "078256f23ae7ad6f0e4461ea9c32cbcfe1640c29c419802e16d4cff6c9d5d9f9",
+      "errors": [],
+      "git": "c7e3ca63764315a0f2b81a597115519472bd9d0b",
+      "preimage": {
+        "bytes": 8483,
+        "sha256": "5af6af474b0bdf025b48bab4bde94877847804ebb7ee68dd725ec74dfe8cae9b"
+      }
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.tsx",
+      "sha256": "9208cc02d3a3864e443c4f6de702a98dd2da9319d33109f0de50d2ec86ab2dfb",
+      "bytes": 28059,
+      "errors": [],
+      "git": "ccdb4d18c52ffc072dae872a2c311acd98cc5a47",
+      "preimage": {
+        "bytes": 26137,
+        "sha256": "453a8ae7383cc34628685f88027c0b887dff7bf5f52b02a40a2435a87ecbfebb"
+      }
+    },
+    {
+      "path": "src/components/DimensionReferenceWorkspace.test.tsx",
+      "sha256": "05bb84decfc7fd0d12e60a582bcc93e9db6917cd0944be5616b05e1098f521ad",
+      "bytes": 18320,
+      "errors": [],
+      "git": "3488adec252e238a494ccd8ed4dc45bc0a73079f",
+      "preimage": {
+        "bytes": 14684,
+        "sha256": "caaf9ac0dce8fe3b77add036d9a5bbc2f040f89b715a981731a97151a2c7fae8"
+      }
+    }
+  ],
+  "intent": "V1 modeled/open source only. V2 one additional always-visible concise open-drawing deficit warning on new USF card when exact quarter-turn illustrated open-envelope frame residual negative, axis-specific 幅 -396 CVS/奥行 -246 mini examples; detail retains exact both-axis values/source drawing; no warning on positive/unframed/non-quarter-turn because no negative arithmetic evaluated. Does not imply physical fit or actual door sweep. No added text or source behavior outside USF. Existing six catalog digest exact. Old source candidate, USF raw/review HOLD preserved.",
+  "oldCatalogDigest": "b68a95a3c624ad882512b03d0842976cb837061169098eec334d1bd7c4d31c3b",
+  "workerV2Only": [
+    {
+      "path": "scripts/offline-cg/usfReferenceActual.worker.ts",
+      "sha256": "20e13a084bd813f3977a5cf45857d971208fbc3f29fd16e9eb2c321f46047e31",
+      "bytes": 7034,
+      "errors": [],
+      "git": "52f2796c823b252d784285d6e708ddc80528794d"
+    },
+    {
+      "path": "scripts/offline-cg/vitest.usf-reference.config.ts",
+      "sha256": "079b911a0c20dc17ce02ffb3cec3879fe22d7be1d59a89e8527da151bff00e27",
+      "bytes": 261,
+      "errors": [],
+      "git": "a2223f1d63898cafd724ec023893c7176d0d34cf"
+    }
+  ],
+  "rootStageRunner": {
+    "path": "evidence/BL040-USF120-reference-v2-prereg/run-usf-v2.py",
+    "git": "d99df02ed1984e6866c881b65498093a61111a81",
+    "sha256": "305bf0224eb1cd7ef5f496e67c09e0c637595dc44107bf9ce2ac68ab612ded24",
+    "bytes": 12015,
+    "restorePayload": "/tmp/usf-reference-v2-payload/<exact path> (six source files plus worker/config); all preimages, SHA256 and Git OID checked. No source writes until root explicitly executes stage.",
+    "commandOrder": [
+      "python /tmp/run-usf-v2.py BASE pre --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE stage --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE target --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE app-tsc --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE node-tsc --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE actual --payload /tmp/usf-reference-v2-payload",
+      "python /tmp/run-usf-v2.py BASE full --payload /tmp/usf-reference-v2-payload"
+    ],
+    "physicalSeparation": "Creates fresh independent /tmp/usf-reference-v2-BASE-normal and -actual. src and scripts normal/actual distinct inodes, all src bytes exact and same inventory, 6 replacements only, no actual worker/config in normal, normal scripts identical base, actual only two script files extra. Assets existing read-only symlinks preserved, no root/shared symlink content mutation; source manifest/assets exact before/after."
+  },
+  "expectedTarget": [
+    3,
+    41
+  ],
+  "expectedFull": {
+    "1303": [
+      494,
+      5017
+    ],
+    "1309": [
+      497,
+      5027
+    ]
+  },
+  "actualNativeSidecar": "8 actual built-in samples; source archive exact existing Near279432B SHA19de…, raw bytes read independently, not runtime GLTFLoader. SSR always-visible warning appears before details, original MRS exact, native JSON+2CSV/sidecar/Undo/stale exact, no normal/price/requirement/physical admission. Worker outputs distinct per-base Near file and fresh receipt.",
+  "buildAndOutputSeparate": "After target/TSC/actual/full PASS, separately run default Vite with VITE_FLOOR_POINT_PLACEMENT_PILOT/VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE/VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE unset on NORMAL stage only; compare actual default 8 file roster and exact seven static resources vs adopted base, measure intentional changed index, verify dormant markers absent and ordinary controls unchanged. Do not claim default index exact or activated pilot. Independently repin raw4 source inventory only from latest actual adopted predecessor; compare all4 GLB + worker receipts exact, normal CAD/ordinary outputs separate (7 raw output gates incl A3/ZIP as existing), actual browser A0/B/A1 separate. No raw4/effects/browser or build run by this source runner. Never claim reference is actual native placement or renderer.",
+  "staticChecks": "V2 changed UI/SSR and final private worker parseSync errors 0, Python runner AST passes, exact corrected target source inventory/preimages read only. No target/TSC/full/actual/build or browser run.",
+  "rawReceiptGit": "44852ae91d35e975d6a06330717e040cc1bf1633",
+  "rawReaderGit": "96673ede1482e19cc45ab1fd4caa356d04edaea4"
+}

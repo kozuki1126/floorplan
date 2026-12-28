@@ -1,0 +1,58 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {parseDocument} from '../../src/lib/storage';
+import {buildBusinessSampleDocument,type BusinessSampleManifest} from '../../src/lib/businessSampleDocument';
+import {jsonBlob,fixturesCsvBlob,zonesCsvBlob} from '../../src/lib/exporters';
+import {dimensionReferenceCandidates,exportDimensionReferenceSidecar} from '../../src/lib/dimensionReferenceSidecar';
+import {pilotDraft,entryFromDraft,referenceVersionForEntries,referenceVersionFromFile,pushReferenceVersion,undoReferenceVersion} from '../../src/lib/dimensionReferenceWorkspaceState';
+import {DimensionReferenceMeasurementCard,DimensionReferenceWorkspaceView} from '../../src/components/DimensionReferenceWorkspace';
+
+const sha=(b:string|Uint8Array)=>createHash('sha256').update(b).digest('hex');
+const NEAR='19de81c854d25ee4f95e26ec0ae2dd494fae48507170d57a759c7947d645b9b7';
+const ARCH='edd0c193e9107cfb04b235e49bd9668e83a398f188316eff25840a6fd4c47df7';
+const no=()=>{};
+const callbacks={onDraft:no,onSubmit:no,onSelect:no,onNew:no,onUndo:no,onDelete:no,onClose:no,onDiscardClose:no,onStay:no,onExport:no,onImport:no};
+const value=<T,>(r:{ok:true;value:T}|{ok:false;reason:string}):T=>{if(!r.ok)throw Error(r.reason);return r.value;};
+const files=['convenience-open-chilled-trial','convenience-board-gondola-trial','convenience-mrs060-closed-freezer-trial','mini-super-mpr3-receiving-trial','mini-super-rcs612n-bagging-trial','mini-super-sar-es90fu-island-trial'];
+it('actual archived exact Near bytes + exact native built-in sample sidecar dimension reference; no native placement or GLTFLoader claim',async()=>{
+ const out=process.env.USF_REFERENCE_ACTUAL_RECEIPT!;expect(out.startsWith('/tmp/')).toBe(true);expect(existsSync(out)).toBe(false);
+ const archive='assets/pilots/hoshizaki-usf120at3-white-handle735-lower-closed-reference-v0.1.0-a0-candidate-visual-HOLD.zip';
+ expect(sha(readFileSync(archive))).toBe(ARCH);
+ const nearPath=process.env.USF_REFERENCE_NEAR_PATH!;expect(/^\/tmp\/usf-reference-v2-(1303|1309)-near\.glb$/.test(nearPath)).toBe(true);
+ const raw=readFileSync(nearPath);expect(raw.length).toBe(279432);expect(sha(raw)).toBe(NEAR);expect(raw.subarray(0,4).toString()).toBe('glTF');
+ const candidate=dimensionReferenceCandidates().find(x=>x.candidateKey==='usf120at3')!;
+ expect(candidate).toMatchObject({nearSha256:sha(raw),nearByteLength:raw.length,visual:'HOLD',adoption:'not-registered',sourceClosedCenterOffsetMm:[0,-17.5],modelClosedBoundsMm:[-600,-385,0,600,350,1945],sourceOpenDrawingWidthMm:1222,sourceOpenDrawingDepthMm:1246,referencePriceExTaxYen:null});
+ expect(sha(JSON.stringify(dimensionReferenceCandidates().slice(0,6)))).toBe('b68a95a3c624ad882512b03d0842976cb837061169098eec334d1bd7c4d31c3b');
+ const linked=JSON.parse(readFileSync('assets/samples/business-samples-linked.json','utf8')) as {scenes:BusinessSampleManifest[]};
+ const sources=[...linked.scenes.filter(x=>x.id==='convenience'||x.id==='mini-super'),...files.map(name=>JSON.parse(readFileSync('assets/samples/'+name+'.json','utf8')) as BusinessSampleManifest)];
+ expect(sources).toHaveLength(8);
+ const report=[];
+ for(const m of sources){
+  const d=parseDocument(JSON.stringify(buildBusinessSampleDocument(m).document))!;expect(d).toBeTruthy();
+  const before=JSON.stringify(d),f0=await fixturesCsvBlob(d).text(),z0=await zonesCsvBlob(d).text(),j0=await jsonBlob(d).text();
+  const old=pilotDraft(d,'mrs180fwtr2'),proposal=pilotDraft(d,'usf120at3');if(!old||!proposal)throw Error('exact original source not admitted '+m.id);
+  const cv=m.id.startsWith('convenience');const e=value(entryFromDraft(proposal,'ref:usf'));
+  const a0=value(await referenceVersionForEntries(before,d,[]));expect(a0.sidecar.entries).toHaveLength(0);
+  const b=value(await referenceVersionForEntries(before,d,[e]));const row=b.measured[0];
+  expect(row.modelClosedMm).toEqual([1200,735,1945]);expect(row.sourceOpenEnvelopeArithmetic?.frameResidualMm).toEqual(cv?[-396,2178]:[2578,-246]);
+  row.frame!.sizeResidualMm.forEach((v,i)=>expect(v).toBeCloseTo((cv?[115,2200]:[2600,265])[i],6));
+  expect([row.fulfillment,row.physicalCertification,row.defaultExport]).toEqual([false,false,false]);expect(row.candidateReferencePrice.yen).toBeNull();
+  const ui=renderToStaticMarkup(createElement(DimensionReferenceMeasurementCard,{measurement:row}));
+  for(const t of ['USF-120AT3','視覚HOLD','公称D700 / 閉取手＋35mm','価格は別資料','Y -17.5 mm','1,222 × 1,246 mm','資料上2電源が必要','元の設備要求は未充足',cv?'-396 / +2,178':'+2,578 / -246'])expect(ui).toContain(t);
+  expect(ui).toContain(cv?'開図残 幅 -396 mm（作動余裕未確認）':'開図残 奥行 -246 mm（作動余裕未確認）');expect(ui.indexOf('data-reference-open-deficit')).toBeLessThan(ui.indexOf('data-reference-details'));
+  expect(ui).not.toContain('2,122,000円');expect(ui).not.toContain('GLB 3Dモデル');
+  const full=renderToStaticMarkup(createElement(DimensionReferenceWorkspaceView,{doc:d,draft:proposal,version:b,loading:false,stale:false,error:'',canUndo:true,confirmClose:false,...callbacks}));
+  expect(full).toContain('USF-120AT3 冷凍枠の参考を入力');expect(full).toContain('MRS-180FWTR2 冷凍枠の参考を入力');
+  const saved=value(await exportDimensionReferenceSidecar(b.sidecar,before,d));expect(parseDocument(saved)).toBeNull();expect(JSON.parse(saved).entries).toEqual([e]);
+  const restored=value(await referenceVersionFromFile(saved,before,d));expect(restored.sidecar).toEqual(b.sidecar);
+  const a1=undoReferenceVersion(pushReferenceVersion([a0],b));expect(a1).toEqual([a0]);expect(pilotDraft(d,'mrs180fwtr2')).toEqual(old);
+  expect(JSON.stringify(d)).toBe(before);expect(await jsonBlob(d).text()).toBe(j0);expect(await fixturesCsvBlob(d).text()).toBe(f0);expect(await zonesCsvBlob(d).text()).toBe(z0);
+  const changed=structuredClone(d);changed.fixtures[0].x+=.001;expect(pilotDraft(changed,'usf120at3')).toBeNull();
+  report.push({sampleId:m.id,projectId:d.project.id,rotation:e.rotationDeg,frame:e.frameMm,normalJsonSHA:sha(j0),normalFixturesCsvSHA:sha(f0),normalZonesCsvSHA:sha(z0),sidecarSHA:sha(saved),closedResidualMm:row.frame!.sizeResidualMm,openDrawingResidualMm:row.sourceOpenEnvelopeArithmetic?.frameResidualMm,actualSsrCardSHA:sha(ui),actualSsrWorkspaceSHA:sha(full),normalSourceUnchanged:true,oldMrsPilotExact:true,noPlacement:true});
+ }
+ expect(sha(readFileSync(archive))).toBe(ARCH);expect(sha(readFileSync(nearPath))).toBe(NEAR);
+ writeFileSync(out,JSON.stringify({terminal:'USF_EXACT_ARCHIVED_NEAR_BYTES_AND_NATIVE_SIDECAR_REFERENCE_PASS_ONLY',nearSHA:NEAR,nearBytes:raw.length,archiveSHA:ARCH,sourceSamples:report,rendererAdmission:false,browserAdmission:false,normalAssetRegistryAdmission:false,physicalCertification:false,requirementFulfillment:false,priceAdmission:false},null,2)+'\n',{flag:'wx'});
+});
