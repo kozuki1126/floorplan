@@ -1,0 +1,119 @@
+/** Private LOCAL MART six custom FOS candidate: source/parser, actual GLB CPU import and ordinary CAD only.
+ * No WebGL, renderer, physical support/load, route, stock, price, registry or project adoption. */
+import {test} from 'vitest';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,lstatSync,realpathSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import * as THREE from 'three';
+import type {Fixture,FixtureTypeDefinition,AssetModel} from '../../src/types';
+import {parseDocument} from '../../src/lib/storage';
+import {buildPlanSvg} from '../../src/lib/planSvg';
+import {jsonBlob,dxfBlob,fixturesCsvBlob,zonesCsvBlob} from '../../src/lib/exporters';
+import {walkthroughSourceCanonicalV1} from '../../src/lib/walkthroughPlanV1';
+import {fixturePlacementBaseElevation,isFosSingleReference,isKzBoardReference} from '../../src/lib/fixturePlacement';
+import {getBuiltinAssetBlob} from '../../src/lib/builtinAssets';
+import {authenticateVerifiedNativeAsset} from '../../src/lib/verifiedImportRegistry';
+import {validateAssetFile,validateGlbStructure} from '../../src/lib/assetValidation';
+import {fixtureImportRequestsForLod,parseImportedGltfBuffer,inspectImportedAssetRenderability,createImportedFixtureRoot} from '../../src/components/ThreePreview';
+import {verifySource,verifyBackend} from './contract.mjs';
+const A='/tmp/localmart-xfx12-industry-1255.floorplan.json',AC='/tmp/localmart-xfx12-raw-v2/canonical-source.json',P='/tmp/localmart-xfx12-raw-v2/receipt.json';
+const B='/tmp/localmart-fos6-variant-v1.floorplan.json',BC='/tmp/localmart-fos6-variant-v1-expected-canonical.json';
+const CUSTOM='/tmp/fos-double-actual-v1/fos-double-near.glb',CUST_RECEIPT='/tmp/fos-double-actual-v1/raw-independent-receipt.json';
+const A_SHA='29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7',AC_SHA='4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629',P_SHA='24526567ed46de6bece7acc15fe88fe6615cf54e00bcab9a072a4298f60881a5';
+const B_SHA='7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25',BC_SHA='4806f9d58bf1dccc73e6372500a7c1c00d0727f84e24dca30c7de62682fddd0d';
+const GLB_SHA='0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc',RAW_RECEIPT_SHA='f59ceab99ba9436e606ead172f0205b4fa7ac3e60a9ccd842be34c176e046c53';
+const OLD='builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc',ASSET='asset_private_fos_double_0745b2915d4b',STORAGE='blob_private_fos_double_0745b2915d4b';
+const SKU='9999-8181rk1512',NAME='楽棚 FOS両面・基本タイプ W1200（上段4枚・寸法参考／外観未承認）',URL='https://rakudana.com/products/h1500-w1230-d830mm';
+const ids=[1,2].flatMap(i=>[1,2,3].map(j=>'fx-mart-gondola'+i+'-'+j)),types=ids.map(id=>'type-'+id);
+const H=(v:Uint8Array|string)=>createHash('sha256').update(v).digest('hex');
+const exactSize={width:1200,height:1500,depth:880};
+const centers=[3638,6788].flatMap(x=>[3613,4913,6213].map(y=>[x,y]));
+const expectedAsset={id:ASSET,name:'FOS-double-9999-8181rk1512-near-reference.glb',mimeType:'model/gltf-binary',storageKey:STORAGE,byteLength:32204,updatedAt:'2026-12-23T00:00:00.000Z'};
+const pin=(path:string,sha:string)=>{assert(lstatSync(path).isFile()&&!lstatSync(path).isSymbolicLink()&&realpathSync(path)===path,'regular pinned input '+path);const b=readFileSync(path);assert.equal(H(b),sha);return b;};
+const allowed=(f:Fixture,t:FixtureTypeDefinition,a:AssetModel,digest:string,all:Fixture[])=>{
+ const i=ids.indexOf(f.id);if(i<0)return false;const [cx,cy]=centers[i];
+ return digest===GLB_SHA&&a.id===ASSET&&a.storageKey===STORAGE&&a.mimeType==='model/gltf-binary'&&a.byteLength===32204&&a.name===expectedAsset.name&&a.updatedAt===expectedAsset.updatedAt
+ &&f.kind==='shelf'&&f.name===NAME&&f.manufacturer==='楽棚'&&f.model===SKU&&f.sourceUrl===URL&&f.color==='#e5e5e2'&&f.levelId==='level_ground'&&f.fixtureTypeId===types[i]&&f.placementMode==='floor'&&f.phase==='new'&&f.locked===false&&f.assetPresetId===undefined&&f.shapeKey===undefined&&f.supportFixtureId===undefined&&f.hostWallId===undefined&&f.hostWallSide===undefined&&f.wallMountBaseElevation===undefined&&f.adjustment===undefined&&f.unitCostYen===undefined
+ &&f.x===(cx-600)/1000&&f.y===(cy-440)/1000&&f.rotation===90&&f.width===1.2&&f.depth===.88&&f.height===1.5
+ &&t.id===types[i]&&t.assetModelId===ASSET&&t.name===NAME&&t.manufacturer==='楽棚'&&t.model===SKU&&t.width===1.2&&t.depth===.88&&t.height===1.5&&t.unitCostYen===undefined&&t.frontClearance===.9&&t.sideClearance===.1&&Array.isArray(t.utilities)&&t.utilities.length===0
+ &&!all.some(q=>q.supportFixtureId===f.id)&&!isFosSingleReference(f)&&!isKzBoardReference(f);
+};
+test('LOCAL MART six FOS private custom source CAD and real CPU-only import A0/B/A1',async()=>{
+ const ROOT=process.env.FP_FOS6_OWNER_STAGE,out=process.env.FP_FOS6_CAD_OUT;
+ assert(ROOT&&ROOT===process.cwd()&&ROOT===realpathSync(ROOT)&&lstatSync(ROOT).isDirectory()&&out&&/^\/tmp\/localmart-fos6-cad-v[0-9]+$/.test(out)&&!existsSync(out));
+ const inv=verifySource(ROOT);assert.equal(inv.files,1255);assert.equal(inv.sha256,'f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb');verifyBackend(ROOT);
+ mkdirSync(out);const report:any={terminal:'HOLD',scope:'private source-only custom candidate; CAD nominal envelope and real CPU import; no runtime/builtin/renderer/route/installation/stock/price/support admission',sourceInventory:inv,arms:[],customRows:[],physicalAdmission:false,rendererAdmission:false,stockAdmission:false,routeAdmission:false,sourceBudgetPreserved:true,nearestCartGapMm:327,cartGapIsWalkingRoute:false};
+ const save=()=>writeFileSync(join(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');save();
+ try{
+  const ar=pin(A,A_SHA),ac=pin(AC,AC_SHA).toString('utf8'),br=pin(B,B_SHA),bc=pin(BC,BC_SHA).toString('utf8');
+  const prior=JSON.parse(pin(P,P_SHA).toString('utf8')),rawReceipt=JSON.parse(pin(CUST_RECEIPT,RAW_RECEIPT_SHA).toString('utf8')),glb=pin(CUSTOM,GLB_SHA);
+  assert.equal(prior.terminal,'LOCALMART_1255_XFX12_NATIVE_OFF_RAW_ANNOTATION_REFLOW_DIAGNOSTIC_ONLY');
+  assert.equal(rawReceipt.terminal,'FOS_DOUBLE_9999_8181rk1512_RAW_REFERENCE_PASS_ONLY');assert.equal(rawReceipt.sourceSKU,SKU);assert.deepEqual(rawReceipt.nominalMm,[1200,880,1500]);assert.equal(rawReceipt.lods.near.sha256,GLB_SHA);assert.equal(rawReceipt.lods.near.triangles,492);assert.equal(rawReceipt.lods.near.draws,5);assert.equal(glb.length,32204);
+  const adoc=parseDocument(ar.toString('utf8'));assert(adoc&&adoc.version===4);assert.equal(walkthroughSourceCanonicalV1(adoc),ac);
+  assert.equal(adoc.fixtures.length,33);assert.equal(adoc.fixtureTypes.length,22);assert.equal(adoc.assets.length,11);
+  const priorAssets=new Map<string,any>(prior.assetRoster.map((x:any)=>[x.id,x]));
+  assert.equal(priorAssets.size,11);assert(priorAssets.has(OLD));
+  for(const arm of ['A0','B','A1']){
+   const isB=arm==='B',path=isB?B:A,raw=pin(path,isB?B_SHA:A_SHA);
+   const doc=parseDocument(raw.toString('utf8'));assert(doc&&doc.version===4);
+   const before=JSON.stringify(doc);assert.deepEqual(parseDocument(before),doc);const can=walkthroughSourceCanonicalV1(doc);assert(can&&can===(isB?bc:ac)&&H(can)===(isB?BC_SHA:AC_SHA));
+   assert.equal(doc.fixtures.length,33);assert.equal(doc.fixtureTypes.length,22);assert.equal(doc.assets.length,11);
+   const requests=fixtureImportRequestsForLod('detailed',doc.fixtures,doc.fixtureTypes,doc.assets);
+   assert.equal(requests.length,33);assert.equal(fixtureImportRequestsForLod('fast',doc.fixtures,doc.fixtureTypes,doc.assets).length,0);
+   const seen=new Map<string,any>();
+   for(const req of requests){
+    const asset=req.asset;assert(asset&&req.type.assetModelId===asset.id);
+    if(isB&&asset.id===ASSET){assert(allowed(req.fixture,req.type,asset,GLB_SHA,doc.fixtures));continue;}
+    assert(asset.storageKey.startsWith('builtin:'));const old=priorAssets.get(asset.id);assert(old&&asset.byteLength===old.size&&asset.storageKey.endsWith(old.sha.slice(0,12)));
+    if(seen.has(asset.id))continue;
+    const blob=await getBuiltinAssetBlob(asset.storageKey);assert(blob&&blob.size===old.size);
+    const ab=await blob.arrayBuffer(),v=await authenticateVerifiedNativeAsset(ab);
+    assert(v&&v.sha256===old.sha&&v.lod==='near'&&H(new Uint8Array(ab))===old.sha);
+    seen.set(asset.id,{id:asset.id,sha:v.sha256,size:blob.size});
+   }
+   const sorted=(q:any[])=>q.sort((x,y)=>x.id.localeCompare(y.id));
+   assert.deepEqual(sorted([...seen.values()]),sorted(prior.assetRoster.filter((x:any)=>!isB||x.id!==OLD)));
+   if(isB){
+    const old=new Map(adoc.fixtures.map(f=>[f.id,f])),oldT=new Map(adoc.fixtureTypes.map(f=>[f.id,f])),oldAsset=adoc.assets.find(a=>a.id===OLD);assert(oldAsset);
+    const inverse={...doc,fixtures:doc.fixtures.map(f=>ids.includes(f.id)?old.get(f.id)!:f),fixtureTypes:doc.fixtureTypes.map(f=>types.includes(f.id)?oldT.get(f.id)!:f),assets:doc.assets.map(a=>a.id===ASSET?oldAsset:a)};
+    assert.deepEqual(inverse,adoc);assert.equal(walkthroughSourceCanonicalV1(inverse),ac);
+    const asset=doc.assets.find(a=>a.id===ASSET);assert(asset);assert.deepEqual(asset,expectedAsset);assert(!doc.assets.some(a=>a.id===OLD));assert.equal(requests.filter(r=>r.asset?.id===ASSET).length,6);
+    const ab=Uint8Array.from(glb).buffer;
+    assert.equal(await authenticateVerifiedNativeAsset(ab),null,'custom candidate deliberately unregistered');
+    assert.equal(await validateAssetFile(new Blob([ab],{type:'model/gltf-binary'}),'model'),'model/gltf-binary');
+    const structure=validateGlbStructure(ab),j=structure.json as any;
+    assert.equal(structure.chunkCount,2);assert(structure.hasBinaryChunk);assert.equal(j.meshes.length,5);assert.equal(j.materials.length,5);assert.equal((j.images??[]).length,0);assert.equal((j.textures??[]).length,0);
+    assert.equal(j.nodes.filter((q:any)=>q.extras?.sku===SKU&&q.extras?.lod==='near').length,1);
+    assert.deepEqual(j.nodes.filter((q:any)=>q.extras?.sourceSKU===SKU).map((q:any)=>q.extras.role).sort(),['bracket','deck','frame','panel','rail']);
+    const source=await parseImportedGltfBuffer(ab),audit=inspectImportedAssetRenderability(source);assert(audit.valid);assert.equal(audit.renderableMeshCount,5);assert.equal(audit.renderedTriangleCount,492);
+    const size=audit.bounds.getSize(new THREE.Vector3());assert(Math.abs(size.x-1.2)<1e-6&&Math.abs(size.y-1.5)<1e-6&&Math.abs(size.z-.88)<1e-6&&Math.abs(audit.bounds.min.y)<1e-7);
+    report.customAsset={id:asset.id,sha256:GLB_SHA,bytes:32204,validator:'production validateAssetFile default GLTFLoader',builtinRegistryAuthentication:null,sourceSKU:SKU,sourceTriangles:492,sourceMeshes:5,dimensionsMm:exactSize};
+    for(const [i,id]of ids.entries()){
+     const f=doc.fixtures.find(q=>q.id===id),t=doc.fixtureTypes.find(q=>q.id===types[i]);assert(f&&t);assert(allowed(f,t,asset,GLB_SHA,doc.fixtures));assert.equal(fixturePlacementBaseElevation(f,doc.fixtures,2.7,doc.ceilings),0);
+     for(const delta of [{width:1.201},{depth:.881},{height:1.499},{rotation:0},{x:f.x+.001},{y:f.y+.001},{model:'FOS-single'},{assetPresetId:'rakudana-fos-900-470-1500-single-2shelf'},{shapeKey:'gondola-double-board-empty-static'},{supportFixtureId:'unverified'},{hostWallId:'wall-mart-front'},{placementMode:'ceiling'},{phase:'demolish'},{locked:true},{unitCostYen:26900}] as Partial<Fixture>[])assert(!allowed({...f,...delta},t,asset,GLB_SHA,doc.fixtures));
+     assert(!allowed(f,t,asset,'0'.repeat(64),doc.fixtures));assert(!allowed(f,t,{...asset,storageKey:'builtin:fake'},GLB_SHA,doc.fixtures));assert(!allowed(f,{...t,assetModelId:OLD},asset,GLB_SHA,doc.fixtures));
+     assert(!allowed(f,t,asset,GLB_SHA,[...doc.fixtures,{...f,id:'bad-dependent',supportFixtureId:f.id}]));
+     const root=createImportedFixtureRoot(source,f,t,asset,doc.project,doc.levels,doc.fixtures,doc.ceilings,1,doc.walls,doc.openings),u=root.userData;
+     assert.equal(u.selectableId,id);assert.equal(u.importedAssetId,ASSET);assert.equal(u.importedAssetVerifiedPresetId,undefined);assert.equal(u.importedAssetUniformScaleMicrounits,1000000);
+     assert.deepEqual(u.importedAssetSourceSizeMm,exactSize);assert.deepEqual(u.importedAssetTargetEnvelopeMm,exactSize);assert.deepEqual(u.importedAssetFittedSizeMm,exactSize);assert.equal(u.importedAssetRenderedTriangleCount,492);
+     const bb=new THREE.Box3().setFromObject(root),[cx,cy]=centers[i];
+     const lo=[(cx-440)/1000-5.4,0,(cy-600)/1000-4.8],hi=[(cx+440)/1000-5.4,1.5,(cy+600)/1000-4.8];
+     assert(bb.min.toArray().every((v,k)=>Math.abs(v-lo[k])<2e-6)&&bb.max.toArray().every((v,k)=>Math.abs(v-hi[k])<2e-6),'exact actual custom world box '+id);
+     const all27=prior.fixtureRows.filter((q:any)=>!ids.includes(q.id));assert.equal(all27.length,27);
+     const positive=all27.filter((q:any)=>bb.min.toArray().every((v,k)=>Math.min(bb.max.toArray()[k],q.worldAabbM.max[k])-Math.max(v,q.worldAabbM.min[k])>2e-6));assert.equal(positive.length,0);
+     report.customRows.push({id,centerMm:[cx,cy],baseFLmm:0,worldAabbM:{min:bb.min.toArray(),max:bb.max.toArray()},sourceSizeMm:u.importedAssetSourceSizeMm,fitSizeMm:u.importedAssetFittedSizeMm,scaleMicrounits:1000000,triangles:492,builtinAdmission:false,all27ActualPriorAABBsNoPositiveIntersection:true,negativeExactSourceSupportLockPriceVariants:true,physicalSupportAdmission:false});
+    }
+    assert.equal(report.customRows.length,6);assert.equal(H(pin(CUSTOM,GLB_SHA)),GLB_SHA);save();
+   }else assert.deepEqual(doc,adoc);
+   const dir=join(out,arm);mkdirSync(dir);const outputs:Record<string,Uint8Array>={'plan.svg':Buffer.from(buildPlanSvg(doc,{levelId:'level_ground',drawingScaleMode:'jis',respectLayerVisibility:false}))};
+   for(const [name,blob] of Object.entries({'plan.dxf':dxfBlob(doc,{levelId:'level_ground'}),'fixtures.csv':fixturesCsvBlob(doc,{levelId:'level_ground'}),'zones.csv':zonesCsvBlob(doc,{levelId:'level_ground'}),'native.json':jsonBlob(doc)}))outputs[name]=new Uint8Array(await blob.arrayBuffer());
+   for(const [k,v]of Object.entries(outputs))writeFileSync(join(dir,k),v,{flag:'wx'});
+   assert.equal(JSON.stringify(doc),before);assert.equal(H(readFileSync(path)),isB?B_SHA:A_SHA);assert.deepEqual(verifySource(ROOT),inv);
+   report.arms.push({arm,nativeSha:isB?B_SHA:A_SHA,canonicalSha:isB?BC_SHA:AC_SHA,assets:sorted([...seen.values()]),outputs:Object.fromEntries(Object.entries(outputs).map(([k,v])=>[k,{sha256:H(v),bytes:v.length}]))});save();
+  }
+  for(const name of ['plan.svg','plan.dxf','fixtures.csv','zones.csv','native.json'])assert(readFileSync(join(out,'A0',name)).equals(readFileSync(join(out,'A1',name))),'A0/A1 byte exact '+name);
+  assert(readFileSync(join(out,'A0','zones.csv')).equals(readFileSync(join(out,'B','zones.csv'))));assert.equal(report.customRows.length,6);
+  report.terminal='LOCALMART_1255_FOS6_CUSTOM_GLTF_IMPORT_AND_NATIVE_CAD_PASS_ONLY';save();
+ }catch(e){report.error=String(e);save();throw e;}
+},120000);

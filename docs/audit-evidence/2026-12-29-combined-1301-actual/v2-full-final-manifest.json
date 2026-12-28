@@ -1,0 +1,77 @@
+{
+  "terminal": "NORMAL_1301_V2_FULL_ACTUAL_PASS_ONLY",
+  "source": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "initialFullHold": "a0483b9a74dcf6e3e4678957bb688bd86773ccf0",
+  "initialFullHoldRaw": {
+    "log": "b26fd8d9b5b330065a769bc982f8aca7de4a9c81",
+    "logSHA": "aa75f5a4dffc84721c241611441fcf8a6c83eba9ce71d49396aee4130db2e61a",
+    "receipt": "cf9d8f346ccc667ffc03b6875eba682aebc4e776",
+    "receiptSHA": "e969d35191686fd00e25ee78d70427c87a9fcf1a1c82a01d9e4ab6d08e55744b",
+    "actual": [
+      492,
+      493,
+      4985,
+      4992
+    ]
+  },
+  "partialV2Manifest": "32218286229ffbbe6e8eb936e113cd4a3248aa95",
+  "files": [
+    {
+      "name": "full.log",
+      "sha256": "7d7f73a5c1dd0c408e308365f6dc79b5bdc89c139a9b3cd81c8d34f0cb36c931",
+      "bytes": 272,
+      "git": "1ee81e6b64a6945577ee7bad59d3a3305eac710f",
+      "remoteExact": true
+    },
+    {
+      "name": "full.json",
+      "sha256": "2466f923320fad187b6959ae07206ca0f13301f29274e5be6fdb6023d04a232d",
+      "bytes": 672,
+      "git": "41c51dd7995823bda6236283dbdb826239d6eaf1",
+      "remoteExact": true
+    }
+  ],
+  "actual": {
+    "target": {
+      "files": 7,
+      "tests": 72
+    },
+    "appTsc": "PASS",
+    "nodeTscDocs": "previous actual PASS runtime/config unchanged",
+    "full": {
+      "files": 493,
+      "tests": 4992,
+      "failedFiles": 0,
+      "failedTests": 0,
+      "durationSec": 705.85
+    }
+  },
+  "independentCheck": {
+    "oldSource": [
+      1301,
+      "02c4a3ceaee07684840346838303fb757c45f0d4ed3fac51579728fa6d28458b"
+    ],
+    "newSource": [
+      1301,
+      "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+    ],
+    "changedPaths": [
+      "src/components/NoodlePlanningComparisonPanel.test.tsx"
+    ],
+    "runtimeSourceUnchanged": true,
+    "oldHoldUntouched": true
+  },
+  "remainingGates": [
+    "default build and normal graph",
+    "ordinary CAD/GLB actual and raw4 current source repin",
+    "alternate W5 parity or explicitly disabled incompatible private flags",
+    "supported browser public UI/actual package"
+  ],
+  "adoption": false,
+  "ordinaryActualAdmission": false,
+  "alternateW5Parity": false,
+  "browser": false
+}

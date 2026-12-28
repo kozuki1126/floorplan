@@ -1,0 +1,47 @@
+{
+  "terminal": "FOS6_PRIVATE_CAD_CUSTOM_IMPORT_SOURCE_STATIC_READY_NOT_EXECUTED",
+  "sourceFrozen1255": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "inputDir": "/tmp/fos6-cad-input-v1",
+  "stage": "/workspace/scratch/ccdb7c42ce26/fos6-custom-cad-1255-v1",
+  "output": "/tmp/localmart-fos6-cad-v1",
+  "runner": {
+    "path": "/tmp/run-localmart-fos6-cad-v1.sh",
+    "oid": "67f88685ed85accdf656bcf48070124ee0ca080e",
+    "sha256": "cf481fb3dd0eb2a69428664d8b2fb7395a81bbcf5e5713dcb22ad0790d32bf96"
+  },
+  "files": {
+    "native.floorplan.json": "b88e94e043e3bc17de3bfb5d38b8cbc5c3ea5835",
+    "expected-canonical.json": "192516ea7e5a8171bd5b3e89cb19c100c6632b83",
+    "source-proof.json": "4bb90fd8dd819f7b132b8a6fbf074ab497ed6abb",
+    "localmartFos6CustomNativeCad.worker.ts": {
+      "oid": "84fc16ce908bf9da22ed28a0e02546ebf7586998",
+      "sha256": "11059ccd244525d2597e379ce46f3a26e919b332d56613b749916f40945d6748",
+      "bytes": 14934
+    },
+    "vitest.localmart-fos6.config.ts": {
+      "oid": "c081bb485c1a9b027ffd4116a498ea2b3861b040",
+      "sha256": "e5e3478d82814663f149491b8f62d0d1c09b80af79a282be0ae84569d8040f11",
+      "bytes": 271
+    },
+    "localmart-fos6-cad-compare.py": {
+      "oid": "0520996c3b7fcbf993abe9867a40e1547ab8f691",
+      "sha256": "2b6aff97923201141aae48f66f7cf778da0dd56c41cf5dca2489e073985abb44",
+      "bytes": 8091
+    }
+  },
+  "staticChecks": [
+    "Node24 stripTypeScriptTypes source parse worker/config PASS",
+    "Python ast.parse comparator PASS",
+    "bash -n runner PASS",
+    "TypeScript package wrapper API unavailable, esbuild absent; neither was runtime invocation nor source syntax result"
+  ],
+  "execution": [
+    "root grants only after 1301V2 full plus wallpairV2 terminal",
+    "exact regular frozen source and actual FOS GLB/raw-receipt present",
+    "CPU1 one worker, memory≥4GiB, fresh directory, do not weaken source gates",
+    "actual parser canonical exact and inverse all non-target source unchanged; all old builtin SHA independently authenticate",
+    "custom GLB standard validateAssetFile default GLTFLoader, explicit no builtin authentication, exact source SKU/digest/MIME/nominal geometry; six CPU imported roots exact 492tri/5mesh/source-fitted-target, scale1e6; negative width/depth/height/angle/position/model/price/host/support/locked and dependent rejects",
+    "A0/A1 and previous baseline five byte-identical, B six exact target source/rectangle only, all27 non-target source/CAD entities exact, strict outside SVG unchanged; any annotation reflow HOLD",
+    "no full GLB scene generation, actual renderer, package/video, runtime registration, physical placement/support/use, inventory, cost/fulfillment or route approval"
+  ]
+}
