@@ -1,0 +1,69 @@
+{
+  "terminal": "SOURCE_ONLY_NOT_TESTED",
+  "base": {
+    "srcFiles": 1258,
+    "digest": "6399edd86d62155b55631edb21c2df9da0466ace60c5e8b02cd2e0cf89eebb97",
+    "actualNoEncodeHold": "25c90e1036af3886047cf70aef35f6dc36eefced",
+    "actualIdentity": {
+      "slots": 875,
+      "uniqueWrappers": 38,
+      "uniqueImages": 30,
+      "uniqueSources": 30,
+      "uniqueMip0": 16,
+      "uniqueLevels": 143,
+      "uniqueWrapperBaseBytes": 11878400,
+      "uniqueWrapperChainBytes": 11556144,
+      "oncePerWrapperCost": 34990688
+    }
+  },
+  "candidate": {
+    "root": "/tmp/offline-cg-source-package-hibiki-public-memo-1258",
+    "srcFiles": 1258,
+    "digest": "42eee3393cae633b9c6030602c980af7a584207b51a8afeab23c6a9f767dbf7f",
+    "changed": {
+      "src/lib/exportOpaqueImageStagingAdapter.ts": {
+        "size": 26914,
+        "sha256": "98f42834c985c1c4f722b9024bd417416dab62d4ec69b0ae50024a6b6507dbf5",
+        "git": "ce21e6a89fdc6acb6c4bf728f0ee1b5d80d6bd5c"
+      }
+    }
+  },
+  "optIn": {
+    "scripts/offline-cg/opaquePublicDerivedMemo.synthetic.worker.ts": {
+      "size": 21964,
+      "sha256": "febd97e5d4c2c5449fb00cd3ea4356094c9a29562d77f68f192400621c474fba",
+      "git": "3907e692fab60270ea5a7086337b7f56c68bc4ac"
+    },
+    "scripts/offline-cg/vitest.opaque-public-memo.config.ts": {
+      "size": 276,
+      "sha256": "36f432e1029d10e77fd394fd4605d3910e555f0cfb8f21f7a70eee0ae115b623",
+      "git": "b72fb2ba19ce176c313022b5ddbdf417e27ff652"
+    }
+  },
+  "rules": [
+    "explicit opt-in only and already independently admitted source chain",
+    "same texture object/operation; normal exact reversible flip pair, MR only fully opaque grayscale (lossless reconstruct from packed channel); non-gray no memo",
+    "memo holds refs and existing canonical Source, not extra pixel buffers; final actual full source+chain revalidation and canonical readback, exact byte compare before any staged write",
+    "version/metadata/ref change or silent source base mutation rejection; synchronous source authority/no async; original cap unchanged",
+    "no actual HIBIKI encode or browser; next noencode census only after synthetic pass"
+  ],
+  "prereg": {
+    "A0": 12,
+    "B": 4,
+    "A1": 12,
+    "logicalTextures": 12,
+    "derivedMemoHits": 7,
+    "derivedMemoProofs": 3,
+    "normalDerived": 6,
+    "oneMrPacked": 6,
+    "negative": [
+      "source version mutation",
+      "silent mutable base pixel, no version change"
+    ],
+    "legacyRawExact": true,
+    "logicalExact": true
+  },
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}
