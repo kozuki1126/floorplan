@@ -1,0 +1,833 @@
+{
+  "terminal": "PASS_MUGI_MERCH_VIEW_SOURCE_CAMERA_STATIC_ONLY",
+  "sourceRawSha": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a",
+  "actualStockReceiptSha": "a992bd1a796b36075a2a6570a4c44a359fa5536896172f1b659ed0fce6e297fa",
+  "oldPose": {
+    "eyePlanM": [
+      1.2,
+      12.1,
+      1.62
+    ],
+    "aimPlanM": [
+      5.2,
+      9.1,
+      1.15
+    ],
+    "lensMm": 24.0,
+    "targets": [
+      "bread-b",
+      "bread-c",
+      "cash"
+    ],
+    "role": "customer diagonal sales/checkout",
+    "blenderEyeM": [
+      -3.5999999999999996,
+      -5.699999999999999,
+      1.62
+    ],
+    "blenderTargetM": [
+      0.40000000000000036,
+      -2.6999999999999993,
+      1.15
+    ],
+    "hFovDeg": 73.73979529168804,
+    "vFovDeg": 45.74733038125343,
+    "rawTargetProjectionBounds": {
+      "bread-b": {
+        "box": [
+          [
+            0.054712501039770656,
+            0.160140217980121
+          ],
+          [
+            0.27052062694265977,
+            0.5851833982011475
+          ]
+        ],
+        "minDepthM": 4.13306027229582
+      },
+      "bread-c": {
+        "box": [
+          [
+            0.34574334058407347,
+            0.30357540881973877
+          ],
+          [
+            0.47230089841969647,
+            0.5922033490299766
+          ]
+        ],
+        "minDepthM": 6.12428240060649
+      },
+      "cash": {
+        "box": [
+          [
+            0.7821364928748886,
+            0.2467871069784865
+          ],
+          [
+            0.8896791374468103,
+            0.516177925539215
+          ]
+        ],
+        "minDepthM": 5.186018531515203
+      }
+    }
+  },
+  "newPose": {
+    "eyePlanM": [
+      0.95,
+      10.15,
+      1.62
+    ],
+    "aimPlanM": [
+      3.2512621336311005,
+      9.173172178776817,
+      1.02
+    ],
+    "lensMm": 24.0,
+    "blenderEyeM": [
+      -3.8499999999999996,
+      -3.75,
+      1.62
+    ],
+    "blenderTargetM": [
+      -1.5487378663688993,
+      -2.773172178776816,
+      1.02
+    ],
+    "hFovDeg": 73.73979529168804,
+    "vFovDeg": 45.74733038125343,
+    "targets": [
+      "bread-b",
+      "bread-c",
+      "cash"
+    ],
+    "role": "customer eye nearer source shelves, whole B/C/checkout preserved; fixed lens and source"
+  },
+  "oldSourceBoxes": {
+    "bread-b": {
+      "box": [
+        [
+          0.0547125010397706,
+          0.160140217980121
+        ],
+        [
+          0.27052062694265977,
+          0.5851833982011475
+        ]
+      ],
+      "minDepthM": 4.13306027229582,
+      "areaFraction": 0.09172777215130369,
+      "widthPx": 138.11720057784908,
+      "heightPx": 153.01554487956955
+    },
+    "bread-c": {
+      "box": [
+        [
+          0.3457433405840734,
+          0.30357540881973877
+        ],
+        [
+          0.4723008984196964,
+          0.5922033490299766
+        ]
+      ],
+      "minDepthM": 6.124282400606489,
+      "areaFraction": 0.03652804723613391,
+      "widthPx": 80.99683701479873,
+      "heightPx": 103.90605847568563
+    },
+    "cash": {
+      "box": [
+        [
+          0.7821364928748886,
+          0.24678710697848644
+        ],
+        [
+          0.8896791374468102,
+          0.516177925539215
+        ]
+      ],
+      "minDepthM": 5.186018531515203,
+      "areaFraction": 0.028971001051415438,
+      "widthPx": 68.82729252602978,
+      "heightPx": 96.9806946818623
+    }
+  },
+  "newSourceBoxes": {
+    "bread-b": {
+      "box": [
+        [
+          0.04275329005724038,
+          0.16388566625058498
+        ],
+        [
+          0.33123059139302946,
+          0.7490632178316784
+        ]
+      ],
+      "minDepthM": 2.8317856207601384,
+      "areaFraction": 0.16881044088239835,
+      "widthPx": 184.625472854905,
+      "heightPx": 210.66391856919364
+    },
+    "bread-c": {
+      "box": [
+        [
+          0.35883023317258844,
+          0.42011214862537727
+        ],
+        [
+          0.48967369755904216,
+          0.7614892235744932
+        ]
+      ],
+      "minDepthM": 5.069503698031613,
+      "areaFraction": 0.0446669591484564,
+      "widthPx": 83.73981720733039,
+      "heightPx": 122.89574698168174
+    },
+    "cash": {
+      "box": [
+        [
+          0.8340293611767694,
+          0.41887097744613544
+        ],
+        [
+          0.9460520422001679,
+          0.6861283210030287
+        ]
+      ],
+      "minDepthM": 5.144452726389509,
+      "areaFraction": 0.029938884148434684,
+      "widthPx": 71.69451585497505,
+      "heightPx": 96.21264368048156
+    }
+  },
+  "primaryShelfProjectedAreaRatio": 1.840341664506447,
+  "oldPackageStatic": {
+    "projectedBoxAreaSum": 0.01724961524669879,
+    "sourceCentroidsOnScreenClear": 28,
+    "rows": [
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.1186954799605141,
+          0.45903260150796066
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.155813508646078,
+          0.4623865138349518
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.1898264353111539,
+          0.47069681912258815
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.22093721578559938,
+          0.47666577854943415
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.12839290405757914,
+          0.45548461009552027
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.16531936764670813,
+          0.4627140328761727
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.20036717808923116,
+          0.46596269071181007
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.23119573794649234,
+          0.4738287383693934
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.11593234972419436,
+          0.5612791771525201
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.15263593056588604,
+          0.5656987811423448
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_3",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.18742266675788388,
+          0.5681813500722447
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.2192923030285086,
+          0.567125297479194
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.12519902313258657,
+          0.5634680200840918
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.16302445313511277,
+          0.5625007071101777
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.19759554333685475,
+          0.5668037916494982
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.22915928942066566,
+          0.5691507594045012
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_1",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.38993526299994097,
+          0.5036074721887105
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4074300029109032,
+          0.5083875703172701
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.42461763077178954,
+          0.5117936330244076
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.44088758143598666,
+          0.5125784599641788
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.3997623141326132,
+          0.5043686476169028
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.41793668976460585,
+          0.5054274914393713
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.43466475742943506,
+          0.510135731590879
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.45048205735723496,
+          0.5133802702544702
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_1",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.38892085565176177,
+          0.5784114264491291
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_2",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.4069058577234363,
+          0.5798254451920647
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4245739380036222,
+          0.5787361883567037
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.44021316761585433,
+          0.581171064918352
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.39956187092289774,
+          0.576285912779057
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.41708992375395626,
+          0.5789715003023045
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4343011319788994,
+          0.5803643476011351
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4505852473980524,
+          0.579259513088086
+        ]
+      }
+    ]
+  },
+  "newPackageStatic": {
+    "projectedBoxAreaSum": 0.030076018534563584,
+    "sourceCentroidsOnScreenClear": 26,
+    "rows": [
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_1",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.1540021770534658,
+          0.5673273933980092
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.19538478342701432,
+          0.5770966573465127
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.23075365864065184,
+          0.5926746177021149
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.2622275759259417,
+          0.6042142972369428
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.17527019754349732,
+          0.5627826150817582
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.2149012823870758,
+          0.5779269085488593
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.25135324866598074,
+          0.5868483804954293
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_1_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.2813132166054596,
+          0.6009567671100967
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_1",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.14479060799414917,
+          0.711556580648157
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_2",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.18599840441995685,
+          0.7195673242499688
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_3",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.22370103947007347,
+          0.7244548587884272
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.25725110379947635,
+          0.7242409581891819
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.16539808162795416,
+          0.7148197443703985
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.20785512285489632,
+          0.7152144334026301
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.24390180390188637,
+          0.7226993270988886
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_2_2_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.2758385363029262,
+          0.7271105468684653
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.41497907458576966,
+          0.6535401971245599
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.42892003789775346,
+          0.6605037823468048
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4426067937166629,
+          0.6656936812864159
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_1_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.45556367621096316,
+          0.6676682083417039
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.42941524484114524,
+          0.6548224650806268
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4440266737022071,
+          0.6573948402303316
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4567417343753079,
+          0.6641088252718814
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_1_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4687880839190389,
+          0.6689362147801534
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4129308546374615,
+          0.7439015753337971
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_2",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.42772776351574465,
+          0.7460291413098862
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.44222148336218886,
+          0.7451036985806303
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_1_4",
+        "sourceClear": false,
+        "screen": true,
+        "uv": [
+          0.4543681456982484,
+          0.7483449479935486
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_1",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4287648791179786,
+          0.7414396243655923
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_2",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.4425296355106832,
+          0.7451155445994354
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_3",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.45603758195724287,
+          0.7471647098741817
+        ]
+      },
+      {
+        "id": "CG_ONLY_SEALED_BAKERY_PACKAGE_3_2_2_4",
+        "sourceClear": true,
+        "screen": true,
+        "uv": [
+          0.46881799974712296,
+          0.7461945105006843
+        ]
+      }
+    ]
+  },
+  "floorNearestSourceNominal": [
+    [
+      0.30000000596046483,
+      "fixture-fictional-bakery-mugi-20261227-cold"
+    ],
+    [
+      2.5499999880790716,
+      "fixture-fictional-bakery-mugi-20261227-bread-a"
+    ],
+    [
+      3.271849605567415,
+      "fixture-fictional-bakery-mugi-20261227-bread-b"
+    ],
+    [
+      5.180291977778626,
+      "fixture-fictional-bakery-mugi-20261227-cart-b"
+    ]
+  ],
+  "wallNominalMarginM": 0.87,
+  "nearRays": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "gates": {
+    "fixedEyeLens": true,
+    "nativeFootprintClearance": true,
+    "fiveNearRaysClear": true,
+    "allThreeFullWith2.5PctMargin": true,
+    "primaryShelfProjectedAreaAtLeast1p45": true,
+    "checkoutProjectedAreaNotSmaller": true,
+    "packageProjectedAreaIncrease": true
+  },
+  "scope": "fixed source camera only, static footprint/rays/projected source intervals; no real human accessibility, operations, optics, actual prop visibility or finished image claim"
+}

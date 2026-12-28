@@ -1,0 +1,277 @@
+{
+  "schema": "fictional-catalog-private-stage-prereg-v1",
+  "status": "SOURCE_ONLY_READ_ONLY_PRECHECK_NOT_STAGED_OR_TESTED_BY_CHILD",
+  "sourceManifest": "cbbda65a88b0449639894de1cf059687362c74a4",
+  "sourceEvidenceCommit": "815ea8dc3b0cbe344b8d394096545f3480729fa3",
+  "sourceBase": "1264/4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+  "sourceCandidate": "1268/b4f5076e6382496b145c31363fbd9c2ae8c4924eb8931d375778f405cb021619",
+  "assetInventory": {
+    "assetsOld": [
+      289,
+      "fd023bbedf03b35838c2cb157f1afb958f53f4a5b2b55bc79ffffab86657ab5d"
+    ],
+    "assetsNew": [
+      301,
+      "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+    ],
+    "public": [
+      7,
+      "9dd498328f5ea0157149cd8b4a7de7255a5fd092ebca9bea891ddbca86dd35fe"
+    ],
+    "scripts": [
+      54,
+      "40be8febb5dc0b7506741bbb06f79494b0bcf7561a5dc141c0512af1d11b1791"
+    ],
+    "baseAssetsDiskBytes": 209330094,
+    "baseSrcDiskBytes": 32528305
+  },
+  "files": [
+    {
+      "path": "fictional-catalog-1268-stage.py",
+      "bytes": 9649,
+      "sha256": "3bf5a23fda655d1744daed0a38ba961d546e90fd0c9ccd078a76539cdd14712c",
+      "gitSHA": "9e4548af085ff1385cd1870f98ffcc45a37eee9b",
+      "remoteExact": true
+    },
+    {
+      "path": "fictional-catalog-1268-target.sh",
+      "bytes": 3482,
+      "sha256": "0cf5c2e1e6ffee2e65521a20b756d24f9489414fcb7c4ef6e907955e249145a9",
+      "gitSHA": "6311ee290e4c37d87ee05703454807b7d76bc214",
+      "remoteExact": true,
+      "bashSyntax": true
+    }
+  ],
+  "nativeReadOnlyFidelity": {
+    "scope": "No parser executed now. Static raw exact SHA and shape, actual historical parsed/canonical captures where available, not user-facing current import acceptance.",
+    "raw12": [
+      {
+        "id": "cafe-original",
+        "rawSHA": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 12,
+        "rawFixtureCount": 30
+      },
+      {
+        "id": "yoru-original",
+        "rawSHA": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 12,
+        "rawFixtureCount": 24
+      },
+      {
+        "id": "mugi-original",
+        "rawSHA": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 14,
+        "rawFixtureCount": 17
+      },
+      {
+        "id": "hibiki-original",
+        "rawSHA": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 14,
+        "rawFixtureCount": 28
+      },
+      {
+        "id": "atelier-original",
+        "rawSHA": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 8,
+        "rawFixtureCount": 13
+      },
+      {
+        "id": "localmart-original",
+        "rawSHA": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 10,
+        "rawFixtureCount": 21
+      },
+      {
+        "id": "east-court",
+        "rawSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 14,
+        "rawFixtureCount": 34
+      },
+      {
+        "id": "yoru-b1",
+        "rawSHA": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 12,
+        "rawFixtureCount": 24
+      },
+      {
+        "id": "mugi-ceil1",
+        "rawSHA": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 14,
+        "rawFixtureCount": 17
+      },
+      {
+        "id": "localmart-ceil1",
+        "rawSHA": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 10,
+        "rawFixtureCount": 21
+      },
+      {
+        "id": "atelier-facility",
+        "rawSHA": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 8,
+        "rawFixtureCount": 13
+      },
+      {
+        "id": "mugi-xfx-off",
+        "rawSHA": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+        "strictJsonNoDuplicateKeys": true,
+        "entityIdUniqueness": true,
+        "fixtureTypeAndAssetReferenceClosed": true,
+        "openingHostReferenceClosed": true,
+        "explicitCeilingMountAbsent": true,
+        "rawAssetCount": 15,
+        "rawFixtureCount": 29
+      }
+    ],
+    "priorCaptures": [
+      {
+        "id": "yoru-original",
+        "rawSHA": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "captureSHA": "77c68db7ea5863c277b2a33988530a11e67e15412d712d8b8221a0166ade9580",
+        "capture": "/tmp/yoru-B1-cad-exact/canonical-A0.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [
+          "/exposure value",
+          "/sectionBox/maxX value",
+          "/sectionBox/maxY value",
+          "/sectionBox/maxZ value",
+          "/sectionBox/minX value",
+          "/sectionBox/minY value",
+          "/sectionBox/minZ value"
+        ],
+        "updatedAtSame": false,
+        "captureProfile": "walkthroughSourceCanonicalV1 explicitly neutralizes modified time/view settings; authored exact only; view/time differences expected in this proof and never waived in candidate parser gate"
+      },
+      {
+        "id": "yoru-b1",
+        "rawSHA": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+        "captureSHA": "42aab78e7dff1e0b136af9d234eeb862b32121c1962212031da5e120ac4c03d6",
+        "capture": "/tmp/yoru-B1-cad-exact/canonical-B.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [
+          "/exposure value",
+          "/sectionBox/maxX value",
+          "/sectionBox/maxY value",
+          "/sectionBox/maxZ value",
+          "/sectionBox/minX value",
+          "/sectionBox/minY value",
+          "/sectionBox/minZ value"
+        ],
+        "updatedAtSame": false,
+        "captureProfile": "walkthroughSourceCanonicalV1 explicitly neutralizes modified time/view settings; authored exact only; view/time differences expected in this proof and never waived in candidate parser gate"
+      },
+      {
+        "id": "east-court",
+        "rawSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+        "captureSHA": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+        "capture": "/tmp/cafe-east-court-native-proof-v1/canonical-native.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [
+          "/exposure value",
+          "/layers/ceilings value",
+          "/sectionBox/maxX value",
+          "/sectionBox/maxY value",
+          "/sectionBox/maxZ value",
+          "/sectionBox/minX value",
+          "/sectionBox/minY value",
+          "/sectionBox/minZ value"
+        ],
+        "updatedAtSame": false,
+        "captureProfile": "walkthroughSourceCanonicalV1 explicitly neutralizes modified time/view settings; authored exact only; view/time differences expected in this proof and never waived in candidate parser gate"
+      },
+      {
+        "id": "mugi-xfx-off",
+        "rawSHA": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+        "captureSHA": "c42a54c6b8453166b8425ad0357728e157c26022be0b5486b1aebda68c89b389",
+        "capture": "/tmp/mugi-current1255-cad-v1/parsed.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [],
+        "updatedAtSame": true,
+        "captureProfile": "actual direct parser/serialized native capture, authored fields and explicit view/time exact"
+      },
+      {
+        "id": "localmart-original",
+        "rawSHA": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+        "captureSHA": "7cbe7b99cc706dd4157378c8f40fec33147b05d98e35e1566540760fa421bc9d",
+        "capture": "/tmp/localmart-industry-1255-cad-original/A0/native.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [],
+        "updatedAtSame": true,
+        "captureProfile": "actual direct parser/serialized native capture, authored fields and explicit view/time exact"
+      },
+      {
+        "id": "localmart-ceil1",
+        "rawSHA": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+        "captureSHA": "e7598803b7343ec4a3b79d73d42ee2612426fad46854e1886b3091998c39a2d2",
+        "capture": "/tmp/localmart-industry-1255-cad-ceil1-v2/B/native.json",
+        "authoredDifferences": [],
+        "explicitViewDiff": [],
+        "updatedAtSame": true,
+        "captureProfile": "actual direct parser/serialized native capture, authored fields and explicit view/time exact"
+      }
+    ],
+    "interpretation": "3 previous direct all authored and explicit view/time exact; 3 previous walkthrough canonical authored exact only; the remaining6 source records require actual new current parser gate; all twelve candidate current checks remain strict. No normalization whitelist or repair."
+  },
+  "commands": [
+    "Restore 18 source-relative paths from source manifest into fresh `/tmp/fictional-catalog-1268-payload`.",
+    "Restore exact stage script `/tmp/fictional-catalog-1268-stage.py` and verify sha; run dry, then apply with payload path. Destination fixed new `/tmp/offline-cg-source-package-fictional-catalog-1268`; no source modifications outside destination. Stage verify checks always exact source/assets, original base, changed paths nlink1.",
+    "Only under root memory/CPU grant, restore target script and execute bash; eight targets with default-off env, app/node TSC, docs, default-off and separate enabled private builds only after all gates pass. Actual browser remains HOLD. If target parser normalization or any test fails preserve exact first loss and no build/activation; no weaker thresholds."
+  ],
+  "ux": "Keep one existing collapsed import disclosure. Current document title and separate candidate selector only on explicit private flag; group 27 existing, 7 projects, 5 native variants, nonloadable CG row. Four short status lines max default after choice; long source hashes and verification scope nested details closed, native summary 44px keyboard semantics. No product certification. Actual visual/text clipping/key navigation not tested.",
+  "noRuntimeAdmission": true
+}
