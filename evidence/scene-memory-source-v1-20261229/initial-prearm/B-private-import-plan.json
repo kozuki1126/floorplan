@@ -1,0 +1,1707 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fiction-localmart",
+  "fixtureCount": 33,
+  "expectedRawTriangleCount": 99710,
+  "arm": "B",
+  "source": {
+    "nativeSha256": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+    "canonicalSha256": "4806f9d58bf1dccc73e6372500a7c1c00d0727f84e24dca30c7de62682fddd0d",
+    "glbSha256": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "rawReceiptSha256": "81f1927e3c3c146da54a4eb2cfbe6d4816783b456193764296088547dfbdc29f",
+    "expectedRawTerminal": "LOCALMART_1255_FOS6_RAW_ARM_REFERENCE_PASS_ONLY",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "1cc0611660c7e2cd11afe369acffa1fa3491621ca538023caf5219dd8a7ed931",
+      "terminal": "LOCALMART_FOS6_RAW_ARM_FROM_STRICT_GRAPH_PASS_ONLY",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "ae852c4ee86f0865ba559f7a93ea7dd7b6893b0d6334f0856ff2803ec64bdf9e",
+      "terminal": "LOCALMART_FOS6_FIXED_SOURCE_CAMERA_OWNER_WITNESSES_ONLY",
+      "allShotsExact": true
+    },
+    "privateImport": {
+      "derivativeSha256": "3e54001211a2c0619f4c8a7239581e9a116f186cfb05dff602ba5e2d1367a125",
+      "auditReceiptSha256": "d8c043184e088f373738c5615ba04ae167c5a281bc4dbe1145967d5cbe39360c",
+      "terminal": "PRIVATE_IMAGE_ALIAS_EXACT_IMPORT_DERIVATIVE_PASS_ONLY",
+      "rawField": "rawSourceSha256",
+      "derivativeField": "derivativeSha256",
+      "triangleCountField": "physicalTriangles",
+      "restoredCountField": "geometryRestoredCount",
+      "expectedRestoredCount": 0
+    }
+  },
+  "shots": [
+    {
+      "id": "LOCALMART-central-six-reference",
+      "label": "Fixed customer central aisle; both rows of full-source FOS reference or original bare KZ",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5213,
+        8500,
+        1620
+      ],
+      "aimPlanMmFL": [
+        5213,
+        4300,
+        900
+      ],
+      "lensMm": 24,
+      "sourceCameraContext": "same fixed camera all arms; no walking route or real installed claim",
+      "targets": [
+        {
+          "ownerId": "fx-mart-gondola1-1",
+          "pointPlanMmFL": [
+            4078,
+            3113,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-1",
+          "pointPlanMmFL": [
+            4028,
+            3113,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-1",
+          "pointPlanMmFL": [
+            4028,
+            3113,
+            1208
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-2",
+          "pointPlanMmFL": [
+            4078,
+            4413,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-2",
+          "pointPlanMmFL": [
+            4028,
+            4413,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-2",
+          "pointPlanMmFL": [
+            4028,
+            4413,
+            1208
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-3",
+          "pointPlanMmFL": [
+            4078,
+            5713,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-3",
+          "pointPlanMmFL": [
+            4028,
+            5713,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola1-3",
+          "pointPlanMmFL": [
+            4028,
+            5713,
+            1208
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-1",
+          "pointPlanMmFL": [
+            6348,
+            3113,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-1",
+          "pointPlanMmFL": [
+            6398,
+            3113,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-1",
+          "pointPlanMmFL": [
+            6398,
+            3113,
+            1208
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-2",
+          "pointPlanMmFL": [
+            6348,
+            4413,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-2",
+          "pointPlanMmFL": [
+            6398,
+            4413,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-2",
+          "pointPlanMmFL": [
+            6398,
+            4413,
+            1208
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-3",
+          "pointPlanMmFL": [
+            6348,
+            5713,
+            108
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-3",
+          "pointPlanMmFL": [
+            6398,
+            5713,
+            658
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-3",
+          "pointPlanMmFL": [
+            6398,
+            5713,
+            1208
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "LM reference exterior key",
+        "shape": "DISK",
+        "locationWorldM": [
+          5.4,
+          -8.16,
+          5.67
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 2600,
+        "sizeM": 8,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference overhead fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          -3.78,
+          1.92,
+          8.1
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          0
+        ],
+        "illustrativeEnergyW": 1800,
+        "sizeM": 9,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference rear fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          4.32,
+          6.72,
+          5.4
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 1100,
+        "sizeM": 7,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "xfxActors": [
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-stock",
+      "centerWorldM": [
+        -3.7500000000000004,
+        3.6999999999999997,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -4.2,
+            3.6999999999999997,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -4.2,
+              3.6999999999999997,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-stock"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-stock"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -4.2,
+              3.6999999999999997,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -3.7500000000000004,
+            3.6999999999999997,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              3.6999999999999997,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-stock"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-stock"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              3.6999999999999997,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -3.3000000000000003,
+            3.6999999999999997,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.3000000000000003,
+              3.6999999999999997,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-stock"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-stock"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.3000000000000003,
+              3.6999999999999997,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-chilled-west",
+      "centerWorldM": [
+        -0.20000000000000018,
+        3.3499999999999996,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -0.6500000000000001,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.6500000000000001,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-west"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-west"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.6500000000000001,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -0.20000000000000018,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.20000000000000018,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-west"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-west"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            0.24999999999999983,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              0.24999999999999983,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-west"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-west"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              0.24999999999999983,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-chilled-east",
+      "centerWorldM": [
+        3.5,
+        3.3499999999999996,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            3.05,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.05,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-east"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-east"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.05,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            3.5,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-east"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-east"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            3.95,
+            3.3499999999999996,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.95,
+              3.3499999999999996,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-chilled-east"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-chilled-east"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.95,
+              3.3499999999999996,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-staff-north",
+      "centerWorldM": [
+        -3.7500000000000004,
+        1.15,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -3.7500000000000004,
+            1.5999999999999999,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              1.5999999999999999,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              1.5999999999999999,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -3.7500000000000004,
+            1.15,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              1.15,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              1.15,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -3.7500000000000004,
+            0.7,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              0.7,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              0.7,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-central-north",
+      "centerWorldM": [
+        -0.20000000000000018,
+        1.15,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -0.20000000000000018,
+            1.5999999999999999,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.0010000000000003324,
+            "pointM": [
+              -0.20000000000000018,
+              1.5999999999999999,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              1.5999999999999999,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -0.20000000000000018,
+            1.15,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.20000000000000018,
+              1.15,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              1.15,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -0.20000000000000018,
+            0.7,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.0010000000000003327,
+            "pointM": [
+              -0.20000000000000018,
+              0.7,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              0.7,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-east-north",
+      "centerWorldM": [
+        3.5,
+        1.15,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            3.5,
+            1.5999999999999999,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              1.5999999999999999,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              1.5999999999999999,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            3.5,
+            1.15,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              1.15,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              1.15,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            3.5,
+            0.7,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              0.7,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-north"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-north"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              0.7,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-staff-south",
+      "centerWorldM": [
+        -3.7500000000000004,
+        -1.1500000000000004,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -3.7500000000000004,
+            -0.7000000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              -0.7000000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              -0.7000000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -3.7500000000000004,
+            -1.1500000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              -1.1500000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              -1.1500000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -3.7500000000000004,
+            -1.6000000000000003,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              -1.6000000000000003,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-staff-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-staff-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              -1.6000000000000003,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-central-south",
+      "centerWorldM": [
+        -0.20000000000000018,
+        -1.1500000000000004,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -0.20000000000000018,
+            -0.7000000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.0010000000000003324,
+            "pointM": [
+              -0.20000000000000018,
+              -0.7000000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              -0.7000000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -0.20000000000000018,
+            -1.1500000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.20000000000000018,
+              -1.1500000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              -1.1500000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -0.20000000000000018,
+            -1.6000000000000003,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.0010000000000003327,
+            "pointM": [
+              -0.20000000000000018,
+              -1.6000000000000003,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-central-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-central-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              -1.6000000000000003,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-east-south",
+      "centerWorldM": [
+        3.5,
+        -1.1500000000000004,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 90,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            3.5,
+            -0.7000000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              -0.7000000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              -0.7000000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            3.5,
+            -1.1500000000000004,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              -1.1500000000000004,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              -1.1500000000000004,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            3.5,
+            -1.6000000000000003,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              -1.6000000000000003,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-east-south"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-east-south"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              3.5,
+              -1.6000000000000003,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-checkout",
+      "centerWorldM": [
+        -3.7500000000000004,
+        -3.3500000000000005,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -4.2,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -4.2,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-checkout"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-checkout"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -4.2,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -3.7500000000000004,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.7500000000000004,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-checkout"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-checkout"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.7500000000000004,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            -3.3000000000000003,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -3.3000000000000003,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-checkout"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-checkout"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -3.3000000000000003,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-entry",
+      "centerWorldM": [
+        -0.20000000000000018,
+        -3.3500000000000005,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            -0.6500000000000001,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.6500000000000001,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-entry"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-entry"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.6500000000000001,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            -0.20000000000000018,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              -0.20000000000000018,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-entry"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-entry"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              -0.20000000000000018,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            0.24999999999999983,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              0.24999999999999983,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-entry"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-entry"
+          },
+          "down": {
+            "distanceM": 2.5890000017881394,
+            "pointM": [
+              0.24999999999999983,
+              -3.3500000000000005,
+              -1.7881394143159923e-09
+            ],
+            "coNearestSourceOwners": [
+              "Shell_Floor"
+            ],
+            "uniqueSourceOwner": "Shell_Floor"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    },
+    {
+      "sourceOwnerId": "fixture-fictional-localmart-xfx-frozen",
+      "centerWorldM": [
+        3.5,
+        -3.3500000000000005,
+        2.589
+      ],
+      "sizeM": [
+        1.21,
+        0.076
+      ],
+      "rotationDeg": 0,
+      "illustrativeEnergyW": 36,
+      "colorRGB": [
+        1,
+        1,
+        1
+      ],
+      "witnesses": [
+        {
+          "offsetMm": -450,
+          "positionWorldM": [
+            3.05,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.05,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-frozen"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-frozen"
+          },
+          "down": {
+            "distanceM": 2.0838048850158275,
+            "pointM": [
+              3.05,
+              -3.3500000000000005,
+              0.5051951149841725
+            ],
+            "coNearestSourceOwners": [
+              "fx-mart-island"
+            ],
+            "uniqueSourceOwner": "fx-mart-island"
+          }
+        },
+        {
+          "offsetMm": 0,
+          "positionWorldM": [
+            3.5,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.5,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-frozen"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-frozen"
+          },
+          "down": {
+            "distanceM": 2.0838048850158275,
+            "pointM": [
+              3.5,
+              -3.3500000000000005,
+              0.5051951149841725
+            ],
+            "coNearestSourceOwners": [
+              "fx-mart-island"
+            ],
+            "uniqueSourceOwner": "fx-mart-island"
+          }
+        },
+        {
+          "offsetMm": 450,
+          "positionWorldM": [
+            3.95,
+            -3.3500000000000005,
+            2.589
+          ],
+          "up": {
+            "distanceM": 0.001000000000000334,
+            "pointM": [
+              3.95,
+              -3.3500000000000005,
+              2.5900000000000003
+            ],
+            "coNearestSourceOwners": [
+              "fixture-fictional-localmart-xfx-frozen"
+            ],
+            "uniqueSourceOwner": "fixture-fictional-localmart-xfx-frozen"
+          },
+          "down": {
+            "distanceM": 2.0838048850158284,
+            "pointM": [
+              3.95,
+              -3.3500000000000005,
+              0.5051951149841716
+            ],
+            "coNearestSourceOwners": [
+              "fx-mart-island"
+            ],
+            "uniqueSourceOwner": "fx-mart-island"
+          }
+        }
+      ],
+      "photometryScope": "illustrative analytic only; native OFF physical geometry remains unchanged"
+    }
+  ],
+  "limitations": [
+    "Same 12 explicit analytic CG-only source-linked actors ON for A0/B/A1 plus original external3. All native lights remain OFF. No stock/props/sign overlay; private source asset comparison only. No source physical installation, walking, load, IES/lux, budget or product appearance certification."
+  ]
+}
