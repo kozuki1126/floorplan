@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /tmp/main-plan-title-vector-1219-actual-stage
+
+ ❯ src/lib/planPdfTitleInkProbeV1.actual.test.ts (1 test | 1 failed) 5376ms
+   × actual existing source A0/B/A1 title only, Node raster CJK adapter limited evidence 5374ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/planPdfTitleInkProbeV1.actual.test.ts > actual existing source A0/B/A1 title only, Node raster CJK adapter limited evidence
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/lib/planPdfTitleInkProbeV1.actual.test.ts:18:1
+     16| const sha=(v:Uint8Array|Uint8ClampedArray|string)=>createHash('sha256'…
+     17| const EXPECTED={cafe:'e95789f17a4b1c99762decba0dc460683cb89130fa887585…
+     18| it('actual existing source A0/B/A1 title only, Node raster CJK adapter…
+       | ^
+     19|  const source=process.env.FLOORPLAN_MAIN_PLAN_REPO!,out=process.env.FL…
+     20|  const files=[['cafe','evidence/fictional-store-audit-20261227/cafe.fl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:04:57
+   Duration  15.29s (transform 6.50s, setup 0ms, import 9.58s, tests 5.38s, environment 0ms)
+

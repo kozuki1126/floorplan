@@ -1,0 +1,80 @@
+{
+  "scope": "second independent post-only exact PASS46/46; both Node timing HOLDs remain, no actual app/browser/physical/JIS admission",
+  "firstHOLD": {
+    "bytes": 6168,
+    "sha256": "bf57aec31b6dde11c3bc4d6ab28b5f5ab7b763c60a3646c7390a00f6ac5b53cc",
+    "git": "f351ccd33528c651a8cae8540c1932853ed33949"
+  },
+  "secondHOLD": {
+    "bytes": 9742,
+    "sha256": "2e879f92d7714dee0b898ea643a7a69259b03cac33d8fe4a5f82e58e68378fa8",
+    "git": "4292546d8132f0fcc5fccca7f44f41518ba17e7b"
+  },
+  "firstRawCAS": {
+    "bytes": 9442,
+    "sha256": "4d2d65e4a28e899b8923ed58582017b2fa8b17620fe14d83f592aa853d99dd3d",
+    "git": "4a2c606ec335d6be94df846e5ea758c716461276"
+  },
+  "acquired20Exact": 20,
+  "postOnly5Exact": {
+    "independent-receipt.json": {
+      "first": "/tmp/main-plan-title-vector-1219-actual-out/independent-receipt.json",
+      "isolated": "/tmp/main-plan-title-vector-1219-actual-isolated-out/independent-receipt.json",
+      "exact": {
+        "bytes": 7286,
+        "sha256": "1980f4f3e436302d986f8e1923b3dffc699d02035f8dcfc25f444d4066701e56",
+        "git": "26a670d00c48f3836d1e4132f6d84207f1691006"
+      }
+    },
+    "cafe.B.png": {
+      "first": "/tmp/main-plan-title-vector-1219-actual-out/cafe.B.png",
+      "isolated": "/tmp/main-plan-title-vector-1219-actual-isolated-out/cafe.B.png",
+      "exact": {
+        "bytes": 192256,
+        "sha256": "5ee9974a2be51ee38a0a537cd50f6e73d825510edd2e92525d30b93c458eb16d",
+        "git": "c540341391f1da13ec1557c61b8ea768879ca963"
+      }
+    },
+    "cafe.B-title.png": {
+      "first": "/tmp/main-plan-title-vector-1219-actual-out/cafe.B-title.png",
+      "isolated": "/tmp/main-plan-title-vector-1219-actual-isolated-out/cafe.B-title.png",
+      "exact": {
+        "bytes": 159195,
+        "sha256": "d5374a2f2995ace7f7da9739eadf6e8ae81ce99b06f9fe076c3ce6746decb685",
+        "git": "aad63f57bf98cb9d61cdec82629af68e28a53793"
+      }
+    },
+    "atelier.B.png": {
+      "first": "/tmp/main-plan-title-vector-1219-actual-out/atelier.B.png",
+      "isolated": "/tmp/main-plan-title-vector-1219-actual-isolated-out/atelier.B.png",
+      "exact": {
+        "bytes": 198890,
+        "sha256": "0fa6915f3e19c924eeb7e73e40c5b9ad3e2f13a974867a687c034d24ce5c0465",
+        "git": "3506dec3caa9c0e8204b15ad4e572fa4f8f3c86d"
+      }
+    },
+    "atelier.B-title.png": {
+      "first": "/tmp/main-plan-title-vector-1219-actual-out/atelier.B-title.png",
+      "isolated": "/tmp/main-plan-title-vector-1219-actual-isolated-out/atelier.B-title.png",
+      "exact": {
+        "bytes": 185769,
+        "sha256": "af85d6dcf446651357abe77b97b710fc6f364726e1672c0ed2f4717a69cdbe27",
+        "git": "1fb4b0578bf093c7db254b83d790b5d225e08004"
+      }
+    }
+  },
+  "independentLog": {
+    "bytes": 11,
+    "sha256": "7fe5d3922d0a1c289a0a3701474effb60da58269c8bd4b714425b0b3f73030fd",
+    "git": "77a46c5df726d2d15edb82fcfa4f55091d414808"
+  },
+  "independentReceipt": {
+    "bytes": 7286,
+    "sha256": "1980f4f3e436302d986f8e1923b3dffc699d02035f8dcfc25f444d4066701e56",
+    "git": "26a670d00c48f3836d1e4132f6d84207f1691006"
+  },
+  "pass": 46,
+  "total": 46,
+  "noRerunFurther": true,
+  "timing": "5s fixed runner includes8 full-sheet PDF raster+assembly, two source-specific crops and DXFs; no application latency measurement. First5277ms, isolated5376ms; both HOLD, no threshold changed."
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "one separately authorized isolated rerun of same actual input, source and original default5s timeout only after concurrent renderer terminal; no threshold/driver/source changes",
+  "firstHold": "0fd0b1bddc5009474c6522163f79bac2f54b14c4",
+  "firstIndependentPass": "26a670d00c48f3836d1e4132f6d84207f1691006",
+  "sourceStage": "/tmp/main-plan-title-vector-1219-actual-stage",
+  "sourceInventory1221": "e248a7560527297ebbcbe86050cfff1723d2f541690e705a5c42962094cce3ad (permanent source, plus exactly one opt-in diagnostic file)",
+  "driver": {
+    "bytes": 6144,
+    "sha256": "3b17e275b542c8e735a191e002f49690ca1b6b0f87da11135dfef35f37c807c1",
+    "git": "939635c15b4f26c766fa11484685da41a7575e87"
+  },
+  "verifier": {
+    "bytes": 4845,
+    "sha256": "de191400601f24f8fbbe6b7abeeadcbbbbc582370cf55df56ebb64a3b093a97b",
+    "git": "9e20ffe6d1aee65913f9d8eafa4d9bc80867854f"
+  },
+  "freshOutput": "/tmp/main-plan-title-vector-1219-actual-isolated-out",
+  "command": "FLOORPLAN_MAIN_PLAN_REPO=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo FLOORPLAN_MAIN_PLAN_OUT=/tmp/main-plan-title-vector-1219-actual-isolated-out node node_modules/vitest/vitest.mjs run src/lib/planPdfTitleInkProbeV1.actual.test.ts --maxWorkers=1",
+  "postCommand": "python /tmp/main-plan-title-vector-probe-1216-candidate/verify-title-pdf-actual.py /tmp/main-plan-title-vector-1219-actual-isolated-out",
+  "gate": "root confirms no concurrent heavy renderer/build/test. Fresh output path must not exist. Node actual exit0 with unchanged 5000ms; then independent 46/46 exact. Compare acquired non-timing raw all first outputs byte exact; if timeout again preserve and stop, no further rerun or threshold changes. Actual browser remains HOLD."
+}
