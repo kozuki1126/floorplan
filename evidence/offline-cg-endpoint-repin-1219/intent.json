@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-metrics-ab5b0b67",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1216,
+    "sha256": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 3453,
+        "sha256": "e1e7be686af6f2fca8f705db72aa030df25d26949e067b7d5ac1795e240be60e"
+      }
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointReferenceV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7723,
+        "sha256": "c9a6f1dc4b39590dab9cd50fb23be45cc7be66120156fe46d43f96e55d7b541d"
+      }
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointReferenceV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 8646,
+        "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5"
+      }
+    }
+  ]
+}
