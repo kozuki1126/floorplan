@@ -169,12 +169,12 @@ import type {
 import { uid } from './types';
 
 
-import {beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,inspectCatalogPresetPlacementPresence,type FloorPointTicks} from './lib/floorPointPlacementIntentV1';
+import {beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,inspectCatalogPresetPlacementPresence,nextFloorPointQuarterTurn,type FloorPointTicks,type FloorPointQuarterTurn} from './lib/floorPointPlacementIntentV1';
 import {walkthroughSourceCanonicalV1 as floorPointCanonical} from './lib/walkthroughPlanV1';
 import type {FloorPointPilotCanvasSession,FloorPointPreview} from './components/FloorPointPlacementPilotControls';
 type FloorPointLease=Extract<ReturnType<typeof beginFloorPointPlacement>,{ok:true}>['lease'];
 type FloorPointShown=Extract<FloorPointPreview,{ok:true}>;
-type FloorPointDraft={owner:AppHistory;lease:FloorPointLease;levelGeneration:number;modeGeneration:number;replacement:number;point:FloorPointTicks|null;result:FloorPointPreview|null;chosen:boolean};
+type FloorPointDraft={owner:AppHistory;lease:FloorPointLease;levelGeneration:number;modeGeneration:number;replacement:number;point:FloorPointTicks|null;result:FloorPointPreview|null;chosen:boolean;rotation:FloorPointQuarterTurn};
 
 interface HistoryState {
   project: StoreProject;
@@ -3417,7 +3417,7 @@ function FloorplanEditorApp() {
     const epoch=++floorPointSequence.current;
     const result=beginFloorPointPlacement(live.documentValue,presetId,live.resolvedActiveLevelId,epoch);
     if(!result.ok){floorPointCancel();void showAlert({title:'図面指定で配置できません',message:'このモデル・現在階の原本条件を確認してください。',impact:'図面は変更していません。',recovery:'対応する登録モデルを選び直してください。',tone:'warning'});return;}
-    floorPointSet({owner:live.history,lease:result.lease,levelGeneration:levelSelectionGenerationRef.current,modeGeneration:interactionModeTransitionGenerationRef.current,replacement:walkthroughReplacementRef.current,point:null,result:null,chosen:false});
+    floorPointSet({owner:live.history,lease:result.lease,levelGeneration:levelSelectionGenerationRef.current,modeGeneration:interactionModeTransitionGenerationRef.current,replacement:walkthroughReplacementRef.current,point:null,result:null,chosen:false,rotation:0});
     if(activeDrawer==='right')setRightPanelOpen(false);
   };
   const floorPointChoose=(point:FloorPointTicks|null,chosen:boolean)=>{
@@ -3425,11 +3425,17 @@ function FloorplanEditorApp() {
     if(!draft||!floorPointCurrent(draft,live)){floorPointCancel();return;}
     if(!chosen&&draft.chosen)return;
     if(JSON.stringify(draft.point)===JSON.stringify(point)&&draft.chosen===chosen)return;
-    floorPointSet({...draft,point,result:point?previewFloorPointPlacement(draft.lease,live.documentValue,draft.lease.epoch,point):null,chosen});
+    floorPointSet({...draft,point,result:point?previewFloorPointPlacement(draft.lease,live.documentValue,draft.lease.epoch,point,draft.rotation):null,chosen});
+  };
+  const floorPointRotate=()=>{
+    const draft=floorPointDraftRef.current,live=floorPointLive.current;
+    if(!draft||!floorPointCurrent(draft,live)||floorPointPending.current){floorPointCancel();return;}
+    const rotation=nextFloorPointQuarterTurn(draft.rotation);
+    floorPointSet({...draft,rotation,result:draft.point?previewFloorPointPlacement(draft.lease,live.documentValue,draft.lease.epoch,draft.point,rotation):null});
   };
   const floorPointConfirm=()=>{
     const draft=floorPointDraftRef.current,live=floorPointLive.current;
-    if(!draft||!draft.chosen||draft.result?.ok!==true||!floorPointCurrent(draft,live)||floorPointPending.current){floorPointCancel();return;}
+    if(!draft||!draft.chosen||draft.result?.ok!==true||draft.result.ghost.rotation!==draft.rotation||!floorPointCurrent(draft,live)||floorPointPending.current){floorPointCancel();return;}
     const requestId=++floorPointSequence.current,fixtureId=uid('fix');
     floorPointPending.current={requestId,fixtureId,levelId:draft.lease.levelId,replacement:draft.replacement,levelGeneration:draft.levelGeneration,modeGeneration:draft.modeGeneration};
     floorPointCancel();
@@ -3456,7 +3462,7 @@ function FloorplanEditorApp() {
   },[]);
   const floorPointCanvas:FloorPointPilotCanvasSession|undefined=floorPointDraft&&floorPointCurrent(floorPointDraft)?{
     presetId:floorPointDraft.lease.presetId,label:findAssetPreset(floorPointDraft.lease.presetId)?.label??floorPointDraft.lease.presetId,
-    point:floorPointDraft.point,result:floorPointDraft.result,chosen:floorPointDraft.chosen,onPoint:floorPointChoose,onCancel:floorPointCancel,onConfirm:floorPointConfirm,
+    point:floorPointDraft.point,result:floorPointDraft.result,chosen:floorPointDraft.chosen,rotation:floorPointDraft.rotation,onPoint:floorPointChoose,onRotate:floorPointRotate,onCancel:floorPointCancel,onConfirm:floorPointConfirm,
   }:undefined;
 
   const walkthroughSidecar=useWalkthroughSidecarAppSession(documentValue,walkthroughReplacementEpoch,walkthroughReplacementRef,{

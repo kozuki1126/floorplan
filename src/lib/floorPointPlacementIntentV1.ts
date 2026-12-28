@@ -4,7 +4,7 @@ import {FIXTURE_KINDS} from '../data/fixtures';
 import {builtinAssetForPreset,builtinManifestForPreset} from './builtinAssets';
 import {catalogNativeManifest} from './catalogSearch';
 import {inspectFixtureModelReference} from './fixtureModelStatus';
-import {planExactFloorFixtureProjectedCorner} from './fixtureAutoPlacement';
+import {planExactFloorFixtureProjectedCorner,planPreciseFloorFixtureHeading,type FixturePlacementContext} from './fixtureAutoPlacement';
 import {fixturePolygon} from './geometry';
 import {walkthroughSourceCanonicalV1} from './walkthroughPlanV1';
 
@@ -22,6 +22,10 @@ const epochOK=(v:number)=>Number.isSafeInteger(v)&&v>=0;
 const tickOK=(n:number)=>Number.isSafeInteger(n)&&Math.abs(n)<=5000000;
 const normalizedZero=(n:number)=>n===0?0:n;
 const unique=(rows:ReadonlyArray<{id:string}>)=>rows.length===new Set(rows.map(x=>x.id)).size;
+export type FloorPointQuarterTurn=0|90|180|270;
+export const isFloorPointQuarterTurn=(n:number):n is FloorPointQuarterTurn=>n===0||n===90||n===180||n===270;
+export function nextFloorPointQuarterTurn(n:FloorPointQuarterTurn):FloorPointQuarterTurn{return n===0?90:n===90?180:n===180?270:0;}
+export function floorPointRotateShortcut(e:{key:string;ctrlKey:boolean;metaKey:boolean;altKey:boolean;repeat:boolean}):boolean{return e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat;}
 export type FloorPointTicks=Readonly<{xDeciMm:number;yDeciMm:number;snap:'grid'|'point-0.1mm'|'numeric-0.1mm';gridDeciMm:number|null}>;
 /** Pointer sample quantization is explicit, distinct from exact numeric input.
  * No magnet snapping, replacement of coordinates, or nearest-location search. */
@@ -92,22 +96,27 @@ export function beginFloorPointPlacement(doc:FloorplanDocument,presetId:string,l
 }
 /** The source snapshot is immutable by the caller. Preview never writes source;
  * the confirmation path rechecks canonical source + monotonic epoch. */
-export function previewFloorPointPlacement(lease:Lease,doc:FloorplanDocument,epoch:number,point:FloorPointTicks):Preview|FloorPointFailure{
+export function previewFloorPointPlacement(lease:Lease,doc:FloorplanDocument,epoch:number,point:FloorPointTicks,rotation:FloorPointQuarterTurn=0):Preview|FloorPointFailure{
  if(doc!==lease.document||epoch!==lease.epoch)return failure('stale-lease');
  if(!validTicks(point))return failure('invalid-point');
+ if(!isFloorPointQuarterTurn(rotation))return failure('invalid');
  const r=registry(lease.presetId);if(!r||r.pin.sha!==lease.nearSha||r.asset.id!==lease.assetId)return failure('source-unconfirmed');
  const level=doc.levels.filter(l=>l.id===lease.levelId);
  if(level.length!==1||level[0]!.locked)return failure('level-locked');
  if(conflicts(doc,r.asset))return failure('asset-conflict');
- // Explicit zero rotation pilot: center inputs yield exact integer 0.1mm corner.
- // All admitted body dimensions are integer mm; their half widths/depths fit this lattice.
+ // Center inputs yield the exact integer 0.1mm native unrotated storage corner.
+ // Quarter-turns keep source W/D/H and stored center; projected span may swap.
+ // All admitted body dimensions are integer mm; half dimensions fit this lattice.
  const [w,d,h]=r.pin.mm;
  const x=normalizedZero(point.xDeciMm-w*5),y=normalizedZero(point.yDeciMm-d*5);
  if(!tickOK(x)||!tickOK(y))return failure('invalid-point');
  const ghost:Fixture={id:GHOST_ID,name:r.p.label,kind:r.p.kind,levelId:lease.levelId,assetPresetId:r.p.id,manufacturer:r.p.manufacturer,model:r.p.model,sourceUrl:r.p.sourceUrl,shapeKey:r.profile.shapeKey,placementMode:'floor',x:0,y:0,width:w/1000,depth:d/1000,height:h/1000,rotation:0,color:r.p.color||FIXTURE_KINDS[r.p.kind].color,phase:'new',locked:false};
- const checked=planExactFloorFixtureProjectedCorner(ghost,{x:x/10000,y:y/10000},'projected-min',{project:doc.project,levelId:lease.levelId,levels:doc.levels,fixtures:doc.fixtures,walls:doc.walls,obstacles:doc.obstacles,verticalConnections:doc.verticalConnections,authoredWallThickness:true});
+ const context:FixturePlacementContext={project:doc.project,levelId:lease.levelId,levels:doc.levels,fixtures:doc.fixtures,walls:doc.walls,obstacles:doc.obstacles,verticalConnections:doc.verticalConnections,authoredWallThickness:true};
+ // Preserve prior zero-degree branch exactly; nonzero uses existing strict heading
+ // validation at the canonical authored center without swapping native dimensions.
+ const checked=rotation===0?planExactFloorFixtureProjectedCorner(ghost,{x:x/10000,y:y/10000},'projected-min',context):planPreciseFloorFixtureHeading({...ghost,x:x/10000,y:y/10000},rotation,context);
  if(!checked.ok)return failure(checked.reason,checked.blocker);
- if(checked.fixture.x!==x/10000||checked.fixture.y!==y/10000||checked.fixture.rotation!==0)return failure('invalid');
+ if(checked.fixture.x!==x/10000||checked.fixture.y!==y/10000||checked.fixture.rotation!==rotation||checked.fixture.width!==w/1000||checked.fixture.depth!==d/1000||checked.fixture.height!==h/1000)return failure('invalid');
  const frozen=Object.freeze({...checked.fixture});
  return Object.freeze({ok:true,scope:'planar-closed-envelope-preview-only',presetId:r.id,levelId:lease.levelId,point:Object.freeze({...point}),cornerDeciMm:Object.freeze([x,y] as const),dimensionsMm:r.pin.mm,ghost:frozen,polygon:Object.freeze(fixturePolygon(frozen).map(p=>Object.freeze({...p}))),assetState:'registered-metadata-candidate',rendererAdmission:false,physicalAdmission:false,requirementFulfilled:false});
 }
@@ -118,7 +127,8 @@ export function prepareFloorPointConfirmation(lease:Lease,doc:FloorplanDocument,
  const ids=[...doc.fixtures,...doc.fixtureTypes,...doc.assets,...doc.levels,...doc.walls,...doc.openings,...doc.zones,...doc.obstacles,...doc.ceilings];
  if(!idOK(newFixtureId)||newFixtureId===GHOST_ID||ids.some(x=>x.id===newFixtureId||x.id==='type_'+newFixtureId))return failure('invalid-id');
  if(!shown||shown.ok!==true)return failure('invalid-point');
- const fresh=previewFloorPointPlacement(lease,doc,epoch,shown.point);
+ if(!shown.ghost||!isFloorPointQuarterTurn(shown.ghost.rotation))return failure('invalid');
+ const fresh=previewFloorPointPlacement(lease,doc,epoch,shown.point,shown.ghost.rotation);
  if(!fresh.ok)return fresh;
  if(JSON.stringify(fresh)!==JSON.stringify(shown))return failure('stale-lease');
  return {ok:true,fixture:{...fresh.ghost,id:newFixtureId},expectedMetadata:{assetId:lease.assetId,nearSha:lease.nearSha},scope:'candidate-only',nativeCommitted:false};

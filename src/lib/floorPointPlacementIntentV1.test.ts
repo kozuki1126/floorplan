@@ -5,7 +5,7 @@ import {createDefaultProject} from '../data/templates';
 import {createFixtureFromPreset,findAssetPreset} from '../data/fixtureAssets';
 import {fixtureTypeFromFixture} from '../data/architecture';
 import {builtinAssetForPreset} from './builtinAssets';
-import {inspectCatalogPresetPlacementPresence,beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,floorPointTicksFromNumeric,floorPointTicksFromPointer} from './floorPointPlacementIntentV1';
+import {inspectCatalogPresetPlacementPresence,beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,floorPointTicksFromNumeric,floorPointTicksFromPointer,nextFloorPointQuarterTurn,floorPointRotateShortcut,type FloorPointQuarterTurn} from './floorPointPlacementIntentV1';
 const HR='hoshizaki-hr120bt-handle683',TRE='tanico-tre-wt150nb',KZ='storeexpress-61-535-29-1-black-board-double';
 const LEVEL='level_ground';
 const blank=()=>makeDocument(createDefaultProject('retail'),[],[],[]);
@@ -26,6 +26,38 @@ describe('private exact floor-point placement intent, no App/native mutation',()
   const out=prepareFloorPointConfirmation(begin.lease,d,1,preview,'new-cold-reference');expect(out.ok).toBe(true);if(!out.ok)return;
   expect(out.fixture).toEqual({...preview.ghost,id:'new-cold-reference'});expect(out.nativeCommitted).toBe(false);expect(out.expectedMetadata.nearSha).toBe('53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64');
   expect(JSON.stringify(d)).toBe(before);
+ });
+ it('quarter-turn before placement preserves exact native storage corner, center, dimensions and confirms same heading',()=>{
+  const d=blank(),before=JSON.stringify(d),a=beginFloorPointPlacement(d,HR,LEVEL,9);if(!a.ok)throw Error(a.reason);
+  const point=floorPointTicksFromNumeric(22600,25002)!;
+  for(const heading of [0,90,180,270] as const){
+   const p=previewFloorPointPlacement(a.lease,d,9,point,heading);expect(p.ok).toBe(true);if(!p.ok)throw Error(p.reason);
+   expect(p.cornerDeciMm).toEqual([16600,21587]);expect(p.dimensionsMm).toEqual([1200,683,1910]);expect(p.ghost).toMatchObject({x:1.66,y:2.1587,width:1.2,depth:.683,height:1.91,rotation:heading});
+   const lo=[Math.min(...p.polygon.map(q=>q.x)),Math.min(...p.polygon.map(q=>q.y))].map(q=>Math.round(q*10000));
+   expect(lo).toEqual(heading%180===0?[16600,21587]:[19185,19002]);
+   const prepared=prepareFloorPointConfirmation(a.lease,d,9,p,'rotated-reference');expect(prepared.ok).toBe(true);if(!prepared.ok)throw Error(prepared.reason);
+   expect(prepared.fixture.rotation).toBe(heading);expect(prepared.fixture.x).toBe(1.66);expect(prepared.fixture.y).toBe(2.1587);expect(prepared.nativeCommitted).toBe(false);
+  }
+  expect(previewFloorPointPlacement(a.lease,d,9,point,45 as FloorPointQuarterTurn)).toMatchObject({ok:false,reason:'invalid'});
+  expect(previewFloorPointPlacement(a.lease,d,9,point,360 as FloorPointQuarterTurn)).toMatchObject({ok:false,reason:'invalid'});
+  expect(JSON.stringify(d)).toBe(before);
+ });
+ it('rotation rechecks exact same center against blocker; no fallback, forged ghost heading or stale lease rejected',()=>{
+  const d=blank();d.obstacles.push({id:'quarter-turn-blocker',name:'quarter-turn-blocker',kind:'column',levelId:LEVEL,x:2.20,y:3.00,width:.12,depth:.16,locked:true});
+  const before=JSON.stringify(d),a=beginFloorPointPlacement(d,HR,LEVEL,4);if(!a.ok)throw Error(a.reason);
+  const point=floorPointTicksFromNumeric(22600,25002)!;
+  const zero=previewFloorPointPlacement(a.lease,d,4,point,0);if(!zero.ok)throw Error(zero.reason);
+  expect(previewFloorPointPlacement(a.lease,d,4,point,90)).toMatchObject({ok:false,reason:'obstacle',blocker:'quarter-turn-blocker'});
+  expect(prepareFloorPointConfirmation(a.lease,d,4,{...zero,ghost:{...zero.ghost,rotation:90}},'forged')).toMatchObject({ok:false,reason:'obstacle'});
+  expect(previewFloorPointPlacement(a.lease,d,5,point,270)).toMatchObject({ok:false,reason:'stale-lease'});
+  expect(JSON.stringify(d)).toBe(before);
+ });
+ it('quarter-turn shortcut cycles without modifiers or repeated key',()=>{
+  expect([0,90,180,270].map(x=>nextFloorPointQuarterTurn(x as FloorPointQuarterTurn))).toEqual([90,180,270,0]);
+  const base={key:'r',ctrlKey:false,metaKey:false,altKey:false,repeat:false};
+  expect(floorPointRotateShortcut(base)).toBe(true);expect(floorPointRotateShortcut({...base,key:'R'})).toBe(true);
+  for(const field of ['ctrlKey','metaKey','altKey','repeat'] as const)expect(floorPointRotateShortcut({...base,[field]:true})).toBe(false);
+  expect(floorPointRotateShortcut({...base,key:'Enter'})).toBe(false);
  });
  it('real YORU existing fridge is a chosen-point blocker, no relocation; real HIBIKI uncommitted positive point only',()=>{
   const y=load('../../evidence/fictional-store-audit-20261227/ramen.floorplan.json'),oldY=JSON.stringify(y),a=beginFloorPointPlacement(y,HR,LEVEL,2);expect(a.ok).toBe(true);if(!a.ok)return;

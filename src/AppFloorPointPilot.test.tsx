@@ -2,17 +2,17 @@ import {describe,it,expect,vi} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createDefaultProject} from './data/templates';
 import {makeDocument} from './lib/storage';
-import {beginFloorPointPlacement,previewFloorPointPlacement,floorPointTicksFromNumeric} from './lib/floorPointPlacementIntentV1';
+import {beginFloorPointPlacement,previewFloorPointPlacement,floorPointTicksFromNumeric,type FloorPointQuarterTurn} from './lib/floorPointPlacementIntentV1';
 import {FloorPointPilotControls,FloorPointPilotGhost,parseFloorPointMmText} from './components/FloorPointPlacementPilotControls';
 import {builtinAssetForPreset} from './lib/builtinAssets';
 import {historyReducer,historyStateFromDocument} from './AppFloorPointPilot';
 const id='hoshizaki-hr120bt-handle683',levelId='level_ground';
-function setup(){
+function setup(rotation:FloorPointQuarterTurn=0){
  const doc=makeDocument(createDefaultProject('retail'),[],[],[]);
  const state={past:[],present:historyStateFromDocument(doc),future:[],lastKey:null,lastTime:0};
  const start=beginFloorPointPlacement(doc,id,levelId,1);if(!start.ok)throw Error(start.reason);
  const point=floorPointTicksFromNumeric(22600,25002)!;
- const shown=previewFloorPointPlacement(start.lease,doc,1,point);if(!shown.ok)throw Error(shown.reason);
+ const shown=previewFloorPointPlacement(start.lease,doc,1,point,rotation);if(!shown.ok)throw Error(shown.reason);
  const action={type:'commitFloorPointPilot' as const,requestId:2,expectedHistory:state,epoch:1,lease:start.lease,shown,fixtureId:'private-ui-fix1'};
  return {doc,state,start,point,shown,action};
 }
@@ -32,6 +32,24 @@ describe('private 2D floor-point UI and native CAS integration',()=>{
   const u=historyReducer(out,{type:'undo'});expect(u.present).toEqual(state.present);
   const r=historyReducer(u,{type:'redo'});expect(r.present).toEqual(out.present);
  });
+ it('one rotated native commit keeps exact source dimensions and asset identity, then one Undo/Redo',()=>{
+  const {state,action}=setup(90),before=JSON.stringify(state);
+  const out=historyReducer(state,action);expect(out.floorPointPilotReceipt?.ok).toBe(true);
+  expect(out.present.fixtures).toHaveLength(1);expect(out.present.fixtures[0]).toMatchObject({x:1.66,y:2.1587,width:1.2,depth:.683,height:1.91,rotation:90,fixtureTypeId:'type_private-ui-fix1'});
+  expect(out.present.fixtureTypes[0]?.assetModelId).toBe(builtinAssetForPreset(id)?.id);expect(out.present.assets).toEqual([builtinAssetForPreset(id)]);
+  expect(out.past).toEqual([state.present]);expect(out.future).toEqual([]);expect(JSON.stringify(state)).toBe(before);
+  const undo=historyReducer(out,{type:'undo'});expect(undo.present).toEqual(state.present);expect(historyReducer(undo,{type:'redo'}).present).toEqual(out.present);
+  const forged=historyReducer(state,{...action,shown:{...action.shown,ghost:{...action.shown.ghost,rotation:180}}});
+  expect(forged.floorPointPilotReceipt?.ok).toBe(false);expect(forged.present).toBe(state.present);
+ });
+ it('rotated ghost and compact accessible turn control remain reference only',()=>{
+  const {shown,point}=setup(90);const confirm=vi.fn(),rotate=vi.fn();
+  const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:90 as const,onPoint:vi.fn(),onRotate:rotate,onCancel:vi.fn(),onConfirm:confirm};
+  const ghost=renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
+  expect(ghost).toContain('data-floor-point-rotation="90"');expect(ghost).toContain('rotate(90 2.26 2.5002)');expect(ghost).toContain('width="1.2"');expect(ghost).toContain('height="0.683"');
+  const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('向き 90°');expect(controls).toContain('配置候補を90度回転、現在 90 度');expect(controls).toContain('aria-keyshortcuts="R"');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);expect(rotate).not.toHaveBeenCalled();expect(confirm).not.toHaveBeenCalled();
+  const mismatched=renderToStaticMarkup(<svg><FloorPointPilotGhost session={{...session,rotation:180}} scale={40}/></svg>);expect(mismatched).toContain('data-floor-point-ghost="blocked"');
+ });
  it('rejects stale full-history identity, forged point, duplicate dispatch and native data mutation',()=>{
   const {state,action}=setup();
   for(const a of [{...action,expectedHistory:{...state}},{...action,shown:{...action.shown,cornerDeciMm:[0,0] as const}},{...action,epoch:2}]){
@@ -41,7 +59,7 @@ describe('private 2D floor-point UI and native CAS integration',()=>{
   state.present.project.name+=' stale';const changed=historyReducer(state,action);expect(changed.floorPointPilotReceipt?.ok).toBe(false);expect(changed.present).toBe(state.present);
  });
  it('actual SSR markup is only the UI, pointer ghost uses unchanged exact body and does not confirm hover',()=>{
-  const {shown,point}=setup();const confirm=vi.fn();const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,onPoint:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
+  const {shown,point}=setup();const confirm=vi.fn();const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:0 as const,onPoint:vi.fn(),onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
   const ghost=renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
   expect(ghost).toContain('data-floor-point-ghost="valid"');expect(ghost).toContain('pointer-events="none"');expect(ghost).toContain('width="1.2"');
   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('配置中心 X');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);expect(confirm).not.toHaveBeenCalled();

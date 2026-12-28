@@ -94,7 +94,7 @@ import { resolveVerticalPlanDiagnosticMm, resolveVerticalPlanGeometryMm, type Ve
 import { resolveWallJoints } from '../lib/wallJoints2D';
 
 import {FloorPointPilotControls,FloorPointPilotGhost,floorPointPointerSample,type FloorPointPilotCanvasSession} from './FloorPointPlacementPilotControls';
-import {floorPointTicksFromNumeric} from '../lib/floorPointPlacementIntentV1';
+import {floorPointTicksFromNumeric,floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';
 
 interface Editor2DProps {
   floorPointPilot?:FloorPointPilotCanvasSession;
@@ -2649,6 +2649,7 @@ export function Editor2D({
           event.preventDefault();event.stopPropagation();
           if(key==='Escape'){floorPointPilot.onCancel();return;}
           if(key==='Enter'){if(floorPointPilot.chosen&&floorPointPilot.result?.ok===true)floorPointPilot.onConfirm();return;}
+          if(floorPointRotateShortcut(event)){floorPointPilot.onRotate();return;}
           const p=floorPointPilot.point;if(!p)return;
           const n=event.shiftKey?10:1;const dx=key==='ArrowLeft'?-n:key==='ArrowRight'?n:0,dy=key==='ArrowUp'?-n:key==='ArrowDown'?n:0;
           if(dx||dy)floorPointPilot.onPoint(floorPointTicksFromNumeric(p.xDeciMm+dx,p.yDeciMm+dy),true);
