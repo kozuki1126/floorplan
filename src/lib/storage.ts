@@ -50,6 +50,7 @@ import type {
 } from '../types';
 import { uid } from '../types';
 import { sanitizePlanningReference } from './planningReservationReference';
+import { CEILING_MOUNT_UNSUPPORTED_MESSAGE, hasUnsupportedCeilingMountFixtures, hasUnsupportedCeilingMountDocument, hasUnsupportedCeilingMountSnapshots, rawContainsUnsupportedCeilingMount, type ProtectedCeilingMountRecord } from './ceilingMountIngressProtection';
 
 const AUTOSAVE_KEY = 'floorplan.autosave.v4';
 const SNAPSHOT_KEY = 'floorplan.snapshots.v4';
@@ -68,7 +69,7 @@ export type DocumentExtras = Pick<
   'levels' | 'verticalConnections' | 'walls' | 'openings' | 'ceilings' | 'fixtureTypes' | 'materials' | 'assets' | 'underlays' | 'viewSettings'
 >;
 
-export type PersistenceFailureReason = 'quota' | 'unavailable';
+export type PersistenceFailureReason = 'quota' | 'unavailable' | 'protected-recovery';
 export type PersistenceResult = { ok: true } | { ok: false; reason: PersistenceFailureReason };
 export type SnapshotPersistenceResult =
   | { ok: true; snapshots: Snapshot[]; truncated: boolean }
@@ -81,6 +82,7 @@ export function makeDocument(
   obstacles: Obstacle[],
   extras?: Partial<DocumentExtras>,
 ): FloorplanDocument {
+  if(hasUnsupportedCeilingMountFixtures(fixtures))throw new Error(CEILING_MOUNT_UNSUPPORTED_MESSAGE);
   const sourceLevels = extras?.levels?.length ? extras.levels : [createDefaultLevel(project)];
   if (sourceLevels.some((level) => level.id.trim().length === 0)) throw new Error('Blank level id is not allowed');
   if (hasAmbiguousLevelIds(sourceLevels)) throw new Error('Duplicate levels id is not allowed');
@@ -146,7 +148,53 @@ export function makeDocument(
   };
 }
 
+/**
+ * Select the same authoritative key as the existing loaders, without migration/write.
+ * A protected declaration at the selected key stops fallbacks. Lower-priority data behind
+ * a valid primary is not overwritten and does not obstruct normal use.
+ * A failed read is never permission to overwrite the possibly protected key.
+ */
+function inspectCeilingMountStorage(kind:'autosave'|'snapshots'):{status:'safe'}|{status:'unavailable'}|{status:'protected';record:ProtectedCeilingMountRecord}{
+  const keys=kind==='autosave'?[AUTOSAVE_KEY,...LEGACY_KEYS]:[SNAPSHOT_KEY,...LEGACY_SNAPSHOT_KEYS];
+  const priorOrdinary:string[]=[];
+  // Most writes only need the small structural raw scan; full parser precedence
+  // is needed only when a protected declaration (or unreadable key) is encountered.
+  const hasEarlierSelectedOrdinary=()=>priorOrdinary.some(raw=>{
+    try{return kind==='autosave'?parseDocument(raw)!==null:parseSnapshotCollection(raw)!==null;}
+    catch{return false;}
+  });
+  for(const key of keys){
+    let raw:string|null;
+    try{raw=localStorage.getItem(key);}catch{return hasEarlierSelectedOrdinary()?{status:'safe'}:{status:'unavailable'};}
+    if(!raw)continue;
+    if(rawContainsUnsupportedCeilingMount(raw,kind)){
+      if(hasEarlierSelectedOrdinary())return {status:'safe'};
+      return {status:'protected',record:{kind,key,raw}};
+    }
+    priorOrdinary.push(raw);
+  }
+  return {status:'safe'};
+}
+export function readProtectedCeilingMountRecovery():ProtectedCeilingMountRecord[]{
+  const records:ProtectedCeilingMountRecord[]=[];
+  for(const kind of ['autosave','snapshots'] as const){const r=inspectCeilingMountStorage(kind);if(r.status==='protected')records.push(r.record);}
+  return records;
+}
+/** Even an unselected legacy protected record may reference a shared asset blob.
+ * Destructive asset purge must preserve that possibly still recoverable source too.
+ */
+export function hasAnyProtectedCeilingMountRecord():boolean{
+  for(const [kind,keys] of [['autosave',[AUTOSAVE_KEY,...LEGACY_KEYS]],['snapshots',[SNAPSHOT_KEY,...LEGACY_SNAPSHOT_KEYS]]] as const){
+    for(const key of keys){try{const raw=localStorage.getItem(key);if(raw&&rawContainsUnsupportedCeilingMount(raw,kind))return true;}catch{/* Existing ordinary unreadable storage behavior. */}}
+  }
+  return false;
+}
+function ceilingMountWriteFailure(kind:'autosave'|'snapshots'):PersistenceFailureReason|null{
+  const r=inspectCeilingMountStorage(kind);return r.status==='protected'?'protected-recovery':r.status==='unavailable'?'unavailable':null;
+}
 export function saveAutosave(document: FloorplanDocument): PersistenceResult {
+  if(hasUnsupportedCeilingMountDocument(document))return {ok:false,reason:'protected-recovery'};
+  const blocked=ceilingMountWriteFailure('autosave');if(blocked)return {ok:false,reason:blocked};
   try {
     localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document));
     return { ok: true };
@@ -160,11 +208,12 @@ export function loadAutosave(): FloorplanDocument | null {
     try {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
+      if(rawContainsUnsupportedCeilingMount(raw,'autosave'))return null;
       const document = parseDocument(raw);
       if (document) {
         if (key !== AUTOSAVE_KEY) {
           // Legacy data remains recoverable at its old key; v4 receives a best-effort migrated copy.
-          try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document)); } catch { /* read-only/quota */ }
+          if(!ceilingMountWriteFailure('autosave'))try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document)); } catch { /* read-only/quota */ }
         }
         return document;
       }
@@ -180,13 +229,14 @@ export function loadSnapshots(): Snapshot[] {
     try {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
+      if(rawContainsUnsupportedCeilingMount(raw,'snapshots'))return [];
       const snapshots = parseSnapshotCollection(raw);
       if (snapshots === null) continue;
       // A valid explicit empty list at a newer key is authoritative over every older fallback key.
       if (snapshots.length === 0) return [];
       if (key !== SNAPSHOT_KEY) {
         // 旧キーは破壊せず、v3へコピーする。保存不可でも読み出した内容は利用できる。
-        try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapshots.slice(0, 20))); } catch { /* read-only storage */ }
+        if(!ceilingMountWriteFailure('snapshots'))try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapshots.slice(0, 20))); } catch { /* read-only storage */ }
       }
       return snapshots.slice(0, 20);
     } catch {
@@ -198,7 +248,7 @@ export function loadSnapshots(): Snapshot[] {
 
 function parseSnapshotCollection(raw: string): Snapshot[] | null {
   const parsed = JSON.parse(raw);
-  if (!Array.isArray(parsed)) return null;
+  if (!Array.isArray(parsed)||hasUnsupportedCeilingMountSnapshots(parsed)) return null;
   return parsed.flatMap((item, index): Snapshot[] => {
     if (!item || typeof item !== 'object') return [];
     const record = item as Record<string, unknown>;
@@ -215,6 +265,8 @@ function parseSnapshotCollection(raw: string): Snapshot[] | null {
 }
 
 export function saveSnapshots(snapshots: Snapshot[]): SnapshotPersistenceResult {
+  if(hasUnsupportedCeilingMountSnapshots(snapshots))return {ok:false,reason:'protected-recovery'};
+  const blocked=ceilingMountWriteFailure('snapshots');if(blocked)return {ok:false,reason:blocked};
   const primary = snapshots.slice(0, 20);
   try {
     localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(primary));
@@ -222,6 +274,7 @@ export function saveSnapshots(snapshots: Snapshot[]): SnapshotPersistenceResult 
   } catch (primaryError) {
     // 容量超過時は古いものを削って再試行
     const compact = snapshots.slice(0, 5);
+    const blockedBeforeRetry=ceilingMountWriteFailure('snapshots');if(blockedBeforeRetry)return {ok:false,reason:blockedBeforeRetry};
     try {
       localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(compact));
       return { ok: true, snapshots: compact, truncated: compact.length !== snapshots.length };
@@ -243,6 +296,7 @@ function persistenceFailureReason(error: unknown): PersistenceFailureReason {
  */
 export function parseDocument(raw: string): FloorplanDocument | null {
   const data = JSON.parse(raw);
+  if(hasUnsupportedCeilingMountDocument(data))return null;
   if (!data || typeof data !== 'object') return null;
   const body = 'document' in data && data.document ? data.document : data;
   if (!body || typeof body !== 'object') return null;

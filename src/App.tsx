@@ -67,7 +67,9 @@ import { autoGenerateFixtures, createFixture } from './data/fixtures';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
-import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal } from './lib/storage';
+import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, readProtectedCeilingMountRecovery, hasAnyProtectedCeilingMountRecord } from './lib/storage';
+import { CEILING_MOUNT_UNSUPPORTED_MESSAGE, rawContainsUnsupportedCeilingMount } from './lib/ceilingMountIngressProtection';
+import { ProtectedCeilingMountRecoveryPanel, downloadProtectedCeilingMountRecord } from './components/ProtectedCeilingMountRecoveryPanel';
 import { projectCommitKeyForFacadeAccentV1 } from './lib/facadeAccentTintV1';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { isDefaultEmptyProjectIdentityDraft } from './lib/projectIdentityDraft';
@@ -760,6 +762,13 @@ type ThreeHandleWaiter = {
 const THREE_EXPORT_MOUNT_TIMEOUT_MS = 30_000;
 
 export default function App() {
+  const [protectedRecords] = useState(readProtectedCeilingMountRecovery);
+  // Do not mount the editor or autosave/snapshot effects on a protected startup.
+  if(protectedRecords.length>0)return <ProtectedCeilingMountRecoveryPanel records={protectedRecords}/>;
+  return <FloorplanEditorApp/>;
+}
+
+function FloorplanEditorApp() {
   const appDialog = useAppDialog();
   const { alert: showAlert, confirm: showConfirm, prompt: showPrompt } = appDialog;
   const [history, dispatch] = useReducer(historyReducer, undefined, () => {
@@ -847,7 +856,7 @@ export default function App() {
   const [snapEnabled, setSnapEnabled] = useState(true);
   const [showGrid, setShowGrid] = useState(true);
   const [snapshots, setSnapshots] = useState<Snapshot[]>(() => loadSnapshots());
-  const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'pending' | 'saved' | 'quota' | 'unavailable'>('idle');
+  const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'pending' | 'saved' | 'quota' | 'unavailable' | 'protected-recovery'>('idle');
   const [analysisScopeMode, setAnalysisScopeMode] = useState<'active-level' | 'building'>('active-level');
   const [validationFocus, setValidationFocus] = useState<ValidationFocus | null>(null);
   const [activeValidationIssueId, setActiveValidationIssueId] = useState<string | null>(null);
@@ -2622,6 +2631,7 @@ export default function App() {
 
   const handleDeleteModelAsset = useCallback(async (assetId: string): Promise<boolean> => {
     if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中は3Dモデルを削除できません');
+    if(hasAnyProtectedCeilingMountRecord())throw new Error('保護された保存データがあるため、GLBを削除できません。');
     const current = presentRef.current;
     const asset = current.assets.find((item) => item.id === assetId && item.mimeType === 'model/gltf-binary');
     if (!asset) throw new Error('GLBアセットが見つかりません');
@@ -2642,6 +2652,7 @@ export default function App() {
       confirmLabel: builtin?'登録を解除':'完全に削除',
     })) return false;
 
+    if(hasAnyProtectedCeilingMountRecord())throw new Error('保護された保存データがあるため、GLBを削除できません。');
     await deleteAssetBlob(asset.storageKey);
     const purgedSnapshots = snapshots.map((snapshot) => ({
       ...snapshot,
@@ -2963,6 +2974,7 @@ export default function App() {
 
   const handleImport = useCallback(async (raw: string) => {
     if (interactionModeRef.current === 'viewing') return false;
+    if(rawContainsUnsupportedCeilingMount(raw,'autosave'))throw new Error(CEILING_MOUNT_UNSUPPORTED_MESSAGE);
     const doc = parseDocument(raw);
     if (!doc) throw new Error('対応していない形式です');
     const lockedNotice = presentRef.current.levels.some((level) => level.locked) ? 'ロック中の階を含む' : '';
@@ -3015,9 +3027,9 @@ export default function App() {
     } else {
       await showAlert({
         title: 'スナップショットを保存できません',
-        message: result.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
+        message: result.reason === 'protected-recovery' ? '未対応の吊下げ配置を含む保存データを保護しています。' : result.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
         impact: '新しい復元ポイントは作成されていません。現在の図面は保持しています。',
-        recovery: result.reason === 'quota' ? '不要なスナップショットを削除するか、JSONを書き出してください。' : 'ストレージ設定を確認するか、JSONを書き出してください。',
+        recovery: result.reason === 'protected-recovery' ? '対応バージョンで原本を開くか、再読み込みして保護原本を保存してください。' : result.reason === 'quota' ? '不要なスナップショットを削除するか、JSONを書き出してください。' : 'ストレージ設定を確認するか、JSONを書き出してください。',
         tone: 'warning',
       });
     }
@@ -3059,7 +3071,7 @@ export default function App() {
     if (result.ok) setSnapshots(result.snapshots);
     else await showAlert({
       title: '削除を確定できません',
-      message: result.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
+      message: result.reason === 'protected-recovery' ? '未対応の吊下げ配置を含む保存データを保護しています。' : result.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
       impact: 'スナップショット一覧は変更されていません。',
       recovery: 'ストレージ設定と空き容量を確認してから再試行してください。',
       tone: 'warning',
@@ -3512,7 +3524,7 @@ export default function App() {
     if (!snapshotResult.ok) {
       await showAlert({
         title: '復元ポイントを保存できません',
-        message: snapshotResult.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
+        message: snapshotResult.reason === 'protected-recovery' ? '未対応の吊下げ配置を含む保存データを保護しています。' : snapshotResult.reason === 'quota' ? '保存容量が不足しています。' : 'ブラウザのストレージを利用できません。',
         impact: '安全な復元ポイントを作成できないため、基準案は適用していません。',
         recovery: '不要なスナップショットを整理するか、JSONを書き出してから再試行してください。',
         tone: 'warning',
@@ -3994,7 +4006,8 @@ export default function App() {
         <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'} title="計画の検証スコアです。施工・個別機器の取付適合を保証するものではありません。">
           {validationPending ? '検証更新中…' : `計画検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? <><span aria-hidden="true">現在階</span><span className="sr-only">現在階: {activeLevel?.name ?? '現在階'}</span></> : '全館'}
         </span>
-        <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
+        <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' || autosaveStatus === 'protected-recovery' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'protected-recovery' ? '自動保存停止: 原本保護' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
+        {autosaveStatus==='protected-recovery'&&<button type="button" className="secondary" onClick={()=>{const record=readProtectedCeilingMountRecovery().find(item=>item.kind==='autosave');if(record)downloadProtectedCeilingMountRecord(record);}}>保護原本を保存</button>}
         {focusMode && <span className="workspace-state">集中表示</span>}
         {topologyPending && <span className="workspace-state"><span className="status-wide">壁・開口を再構築中…</span><span className="status-compact">再構築中…</span></span>}
         {interactionMode === 'viewing' && <span className="workspace-state viewing"><span className="status-wide">閲覧モード · 編集保護</span><span className="status-compact">閲覧 · 保護</span></span>}

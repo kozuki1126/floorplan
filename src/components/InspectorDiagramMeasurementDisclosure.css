@@ -1,0 +1,27 @@
+/* Only optional read-only diagram measurement disclosure. No control reordering. */
+.inspector .model-reference-details.inspector-diagram-measurement > summary {
+  min-height: 44px;
+  min-width: 0;
+}
+.inspector .inspector-diagram-measurement-summary,
+.inspector .diagram-measurement-closed-results,
+.inspector .diagram-measurement-closed-results > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.inspector .inspector-diagram-measurement-summary [data-role="diagram-measurement-safety"],
+.inspector .inspector-diagram-measurement-summary .diagram-measurement-nominal {
+  color: var(--warn);
+  font-weight: 600;
+}
+/* Expanded original live result/status cards take over; never hide warnings. */
+.inspector .inspector-diagram-measurement[open] .diagram-measurement-closed-results {
+  display: none;
+}
+.inspector .inspector-diagram-measurement-body > .property-fields {
+  min-width: 0;
+}

@@ -18,7 +18,7 @@ export const SOURCE_PINS={
   "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
   "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
   "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
-  "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+  "src/lib/storage.ts": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
   "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
   "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
   "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
@@ -26,8 +26,8 @@ export const SOURCE_PINS={
   "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
 };
 // Exact 9e6fa8affb0d4801c0b75251d6d46871436f00e4 source snapshot; previous private receipts (including prior compact 1226 inventory) remain independent.
-export const SOURCE_INVENTORY={files:1246,sha256:'ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
-export const TOOL_PINS={runnerSha256:'f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79',admissionsSha256:'72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0',offlineVitestConfigSha256:'077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa',baseViteConfigSha256:'d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98'};
+export const SOURCE_INVENTORY={files:1255,sha256:'f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb',algorithm:'sorted-src-path-NUL-size-NUL-sha256-LF-v1'};
+export const TOOL_PINS={runnerSha256:'f68c9e1190e903507516ca48d62f0b245da86bc4af41e22f750cc2a91b36bc79',admissionsSha256:'2adea30137d4b97b796556469eb7cfe2e76d18017e61ede48e75a9814bd4b83f',offlineVitestConfigSha256:'077d182f903bda2805696e0a3ec1d7bc53514988d1a93f1e4b569da9d3bb1cfa',baseViteConfigSha256:'d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98'};
 export const BACKEND={node:'24.24.0',three:'0.185.1',vitest:'4.1.10',canvas:'0.1.100',nativeBinarySha256:'059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0'};
 export const BUDGET={timeoutMs:120000,killGraceMs:5000,maxNativeBytes:2097152,maxControlBytes:33554432,maxAssetBytes:1048576,maxAssetTotalBytes:8388608,maxImageCount:512,maxImageSide:2048,maxEncodedRgbaBytes:134217728,maxGlbBytes:33554432,maxReceiptBytes:16777216};
 export function parseManifestBytes(raw){

@@ -642,7 +642,7 @@ describe('document migration', () => {
   it('reports quota failures instead of claiming autosave or snapshot persistence', () => {
     const quotaError = Object.assign(new Error('full'), { name: 'QuotaExceededError' });
     const setItem = vi.fn(() => { throw quotaError; });
-    vi.stubGlobal('localStorage', { setItem });
+    vi.stubGlobal('localStorage', { getItem: vi.fn(() => null), setItem });
     const document = makeDocument(createDefaultProject('retail'), [], [], []);
     const snapshot = { id: 'snapshot', label: '保存', savedAt: document.updatedAt, document };
 
@@ -658,7 +658,7 @@ describe('document migration', () => {
       if (setItem.mock.calls.length === 1) throw quotaError;
       persisted = value;
     });
-    vi.stubGlobal('localStorage', { setItem });
+    vi.stubGlobal('localStorage', { getItem: vi.fn(() => null), setItem });
     const document = makeDocument(createDefaultProject('retail'), [], [], []);
     const snapshots = Array.from({ length: 8 }, (_, index) => ({ id: `snapshot_${index}`, label: `${index}`, savedAt: document.updatedAt, document }));
     const result = saveSnapshots(snapshots);

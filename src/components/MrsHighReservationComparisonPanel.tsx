@@ -1,3 +1,4 @@
+import {fs63FreezerComparison} from '../lib/fs63FreezerComparison';
 import type {MrsHighArithmeticRow,MrsHighReservationReadout} from '../lib/mrsHighReservationComparison';
 
 const summaryStyle={boxSizing:'border-box' as const,minHeight:44,padding:'10px 0',lineHeight:1.45,cursor:'pointer'};
@@ -31,6 +32,24 @@ function arithmetic(row:MrsHighArithmeticRow,primary:boolean){
   <span data-role="mrs-high-price-sum">資料税抜価格の算術計 {yen(row.separateSourcePricesExTaxYen)}</span>
  </article>;
 }
+function fs63Reference(r:Ready){
+ const f=fs63FreezerComparison(r);
+ if(f.state==='hold')return null;
+ const s=f.source,w=f.widthArithmetic;
+ return <article data-role="fs63-freezer-reference" data-state={f.state} aria-label="FS-63BT3 別型番参考" style={{borderTop:'1px solid var(--border)',marginTop:8,paddingTop:6,minWidth:0,overflowWrap:'anywhere'}}>
+  <strong>FS-63BT3（別型番・未登録／外観HOLD）</strong><br/>
+  <span data-role="fs63-nominal-closed">公称 {s.nominalMm.join(' × ')}／閉図 {s.closedDrawingMm.join(' × ')} mm（取手35含む）</span><br/>
+  <span data-role="fs63-closed-difference">単体閉図差 長手 {signed(f.closedDifferenceMm[0])}／奥行 {signed(f.closedDifferenceMm[1])} mm</span><br/>
+  <span data-role="fs63-open-difference" style={{color:'var(--warn)'}}>開図D {s.illustratedOpenDepthMm}：奥行差 {signed(f.illustratedOpenDepthDifferenceMm)} mm・開閉未判定</span><br/>
+  <span data-role="fs63-width-arithmetic">幅の加算のみ {w.count} × 625＝{w.widthMm} mm／余 {signed(w.residualMm)} mm。仮20mm間隔（指定外）計{w.hypotheticalBetweenMm} mm／差 {signed(w.hypotheticalResidualMm)} mm</span><br/>
+  <small>開図横+4、調整H1940 mmは別。資料の周囲約10mm注記は設置必要寸法の確定値ではない。扉軌跡・通路・排熱・配線・設置は未判定。</small><br/>
+  <small>資料 −20℃（周囲30℃）、定格266 L／冷却内容積401 L。アイスクリーム除外。標準AC100V＋三相200V、単相仕様別。性能・電源回路・置換未確認。</small><br/>
+  <small data-role="fs63-price">資料税抜 {yen(s.sourcePriceExTaxYen)}／受注生産（{s.priceObservedOn}確認）。見積・数量・費用に加算なし。</small><br/>
+  <a href={s.productUrl} target="_blank" rel="noreferrer" style={linkStyle}>製品資料 FS-63BT3</a>{' '}
+  <a href={s.drawingUrl} target="_blank" rel="noreferrer" style={linkStyle}>寸法図 D40385（{s.drawingDate}）</a>
+ </article>;
+}
+
 /** Read-only source comparison. Closed drawing vs open drawing is not
  * a door sweep or installation envelope. Never author fixtures or budget. */
 export function MrsHighReservationComparisonPanel({readout:r}:{readout:MrsHighReservationReadout}){
@@ -52,6 +71,7 @@ export function MrsHighReservationComparisonPanel({readout:r}:{readout:MrsHighRe
    <small data-role="mrs-high-source-caveats">図面 {r.source.drawingDate} R2。120・180型写真はR2ページに関連付けられたR1名画像で、実機外観は未確証。ケーブル等は閉図外形に含めない。設置・電源・冷却・容量要件は未確認。</small><br/>
    <a href={r.source.listUrl} target="_blank" rel="noreferrer" style={linkStyle}>メーカー型番・価格一覧</a><br/>
    <small data-role="mrs-high-price-boundary">資料価格は{r.source.priceObservedOn}の税抜表示。見積・送料・設置条件は未確認。現図の数量・費用・設計変更への加算なし。</small>
+   {fs63Reference(r)}
   </details>
   <small data-role="mrs-high-status" style={{display:'block',color:'var(--warn)',lineHeight:1.4}}>閉図差 長手 {signed(main.closedWidthDepthDifferenceMm[0])}／奥行 {signed(main.closedWidthDepthDifferenceMm[1])} mm<br/>開図奥行差 {signed(main.illustratedOpenDepthDifferenceMm)} mm・適合／開閉未判定</small>
  </section>;
