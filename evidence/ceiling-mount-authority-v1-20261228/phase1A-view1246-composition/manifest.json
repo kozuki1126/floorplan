@@ -1,0 +1,225 @@
+{
+  "terminal": "PHASE1A_VIEW1246_INSPECTOR_FS63_COMPOSITION_SOURCE_ONLY",
+  "base": [
+    1246,
+    "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01"
+  ],
+  "baseAdmission": "View must have completed raw4+pair+branch adoption and local root exact before staging",
+  "manifestSources": {
+    "ingress": "91946dac6a1468dc50bb30c90dd29adafc30350d",
+    "inspector": "5396ca1a0a62e3dcb1ebb978d59fa807258dad91",
+    "fs63": "bdb707c3e03896f6dd8af0246ef4e17030ba60dd"
+  },
+  "scopePaths": {
+    "ingress": [
+      {
+        "path": "src/lib/ceilingMountIngressProtection.ts",
+        "old": null,
+        "new": "42a130ebfb5b0c58a1f4d1bbd43149ebd79c5b0a3f81b418a14143f101e60d39",
+        "bytes": 2007,
+        "git": "3475b250f82e920329682b2de872e0aa9da1251f"
+      },
+      {
+        "path": "src/lib/storage.ts",
+        "old": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+        "new": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+        "bytes": 60546,
+        "git": "001e327352eaea5f70a4947c83482ea4378b45bf"
+      },
+      {
+        "path": "src/App.tsx",
+        "old": "ad76a474c3cb3ebbc249398a3cde4162d785a7a7e7b957180cbfb1101c0e6b45",
+        "new": "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b",
+        "bytes": 266142,
+        "git": "ad25ca2a427c7e5d9e12ffbe0163847f7ee4d241"
+      },
+      {
+        "path": "src/components/ProtectedCeilingMountRecoveryPanel.tsx",
+        "old": null,
+        "new": "2659c664be7d3f2a1c0730db89c4168c1cbbab2877d704479497d962d2a6fbd4",
+        "bytes": 1630,
+        "git": "b1f292aece2bc623672ec5700ee5133693bcae51"
+      },
+      {
+        "path": "src/lib/ceilingMountIngressProtection.test.ts",
+        "old": null,
+        "new": "167ce42ff8428cc2d97919e00948d79333d1a3477eeb64005e50bb94b3eed182",
+        "bytes": 8586,
+        "git": "4e33cd23fd8d808ebb8af7bb130d4eae8dc1e4ed"
+      },
+      {
+        "path": "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+        "old": null,
+        "new": "4c71645bd99b8aa030bbe6b41280a0082c827d5f95db2d3393589adf13377201",
+        "bytes": 1890,
+        "git": "d93ea843046dc61eb4582cfd8123ca0e3413ce3a"
+      },
+      {
+        "path": "src/lib/storage.test.ts",
+        "old": "1c93e59b286624633280c3b31af82a8897d4705a1a0cb2a6fe74814da81261a2",
+        "new": "bb3068bc1663c20e92a55ebefc4095d47fce45bdfbd9b8173e5a480592bcad5b",
+        "bytes": 62926,
+        "git": "ceaf0dbbb92755653430f54a2edc125d6704ee21"
+      }
+    ],
+    "inspector": [
+      {
+        "path": "src/components/Inspector.tsx",
+        "old": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd",
+        "new": "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47",
+        "bytes": 213298,
+        "git": "ed34e3431d3327cd26dcfdd2f62ae2fc352c964d"
+      },
+      {
+        "path": "src/components/InspectorDiagramMeasurementDisclosure.tsx",
+        "old": null,
+        "new": "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44",
+        "bytes": 3746,
+        "git": "5e51ab185f69a40d2df71c7df2f28d8fb4b17aa9"
+      },
+      {
+        "path": "src/components/InspectorDiagramMeasurementDisclosure.css",
+        "old": null,
+        "new": "18e064f514b89f4b3de2ca1c92fca3fffbb66ddd961c6f7a8e562d3fcb9146f5",
+        "bytes": 976,
+        "git": "127b0b47d90f6b54d82c0792a859b0b5fbcc0f74"
+      },
+      {
+        "path": "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+        "old": null,
+        "new": "b89d03f9a17b8f76e2e7596728b47fcf6c26ba079025cf63c7e4233c59b21218",
+        "bytes": 7049,
+        "git": "f84d5d3c2f02d93235b6b2ba9d412812be95b722"
+      }
+    ],
+    "fs63": [
+      {
+        "path": "src/lib/fs63FreezerComparison.ts",
+        "old": null,
+        "new": "a5d3c3fc0e4736e4f39fa113e1f2bd697783b4b54fcfb8b51a8dcc42fb7335a5",
+        "bytes": 3860,
+        "git": "3a8e7b9812357d79a4f77c74d42903dd98f03439"
+      },
+      {
+        "path": "src/lib/fs63FreezerComparison.test.tsx",
+        "old": null,
+        "new": "0d783a0eceb4e846ea8c3b697bf135e4ffc44b567e73350f2816718b5a76e32e",
+        "bytes": 6750,
+        "git": "2290d9893dc6a2a180a0a5d2385f415ceee6a2f9"
+      },
+      {
+        "path": "src/components/MrsHighReservationComparisonPanel.tsx",
+        "old": "f299ecb05e1795ffbc7759880ca1d2276b618516c2d7d2a82c535eb29a24e13e",
+        "new": "4e12cd2df8a13a40c3dd05ffb79b865e69277f793c96f16a600ab501d1eb7965",
+        "bytes": 8768,
+        "git": "c3e3f2722e83c6c7479448ffa319cf9476efef15"
+      }
+    ]
+  },
+  "virtualInventories": {
+    "ingress": [
+      1250,
+      "60392d5fcd7d9a4d129c22ed8e274b2fabec2c8a528d17da770ba469963e6751"
+    ],
+    "inspector": [
+      1249,
+      "f8789eb9a7ce48ba0de005284f41fd561912b68dfdde97db254c1046897cefaf"
+    ],
+    "fs63": [
+      1248,
+      "d71a88d4fb7019ac936f931dfea5e4fa1e57284dad9bc42014dd5650761d791f"
+    ],
+    "ingress+inspector": [
+      1253,
+      "3f34e6a212a6d70a3dfc1bf865f30f60005abbb7a90d60cd0dda9f3acef9f2c5"
+    ],
+    "ingress+fs63": [
+      1252,
+      "7adec5e2bd2f9d355b8e80d83b949fa0207a7717e6e7d742fe10e6ee18109a10"
+    ],
+    "inspector+fs63": [
+      1251,
+      "a71bac293f1abd77e6b05fefe929ce7672bc7eaff54716e517697b494902d1ec"
+    ],
+    "ingress+inspector+fs63": [
+      1255,
+      "08b659b9ea7253d0d5eb585aa42c33987e243dcf60d618243585d3b46eb1d149"
+    ]
+  },
+  "proof": {
+    "disjoint14Paths": true,
+    "allOldSHAOrAbsenceExact": true,
+    "fs63ExistingDependencySHAExact": true,
+    "allSixOrdersEqual": true,
+    "stagePythonAST": true,
+    "stageRemoteExactReadback": true
+  },
+  "stage": {
+    "git": "9e82a11416a946b3f0911ec4431b415f316bca84",
+    "sha256": "3690fc620aeb07585b4aba953a6c8b5c3c0d93932f948485394abe9d72332503",
+    "usage": "python phase1A-stage.py --base <exactView1246> --adopted-root <verifiedAdoptedRoot> --payload <separateRootContainingExactGitFiles> --out <freshPrivateSibling> --scope ingress [--apply] ; optional per-scope/combinations accepted. First dry checks all pins; --apply only after explicit root grant. Never modifies base/root, no dist copy."
+  },
+  "target": {
+    "ingress": [
+      "src/lib/ceilingMountIngressProtection.test.ts",
+      "src/lib/storage.test.ts",
+      "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "src/App.test.ts"
+    ],
+    "inspector": [
+      "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/components/FixturePairMeasurementThumbnail.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/lib/fixturePlacement.test.ts",
+      "src/App.test.ts",
+      "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "src/components/PlanningReservationReference.test.tsx",
+      "src/lib/sar350PlacementTrial.test.ts",
+      "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "src/components/Sar350PlacementPreviewPanel.test.tsx"
+    ],
+    "fs63": [
+      "src/lib/fs63FreezerComparison.test.tsx",
+      "src/lib/mrsHighReservationComparison.test.ts",
+      "src/components/MrsHighReservationComparisonPanel.test.tsx"
+    ],
+    "combinedUnion": [
+      "src/lib/ceilingMountIngressProtection.test.ts",
+      "src/lib/storage.test.ts",
+      "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "src/App.test.ts",
+      "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/components/FixturePairMeasurementThumbnail.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/lib/fixturePlacement.test.ts",
+      "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "src/components/PlanningReservationReference.test.tsx",
+      "src/lib/sar350PlacementTrial.test.ts",
+      "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "src/components/Sar350PlacementPreviewPanel.test.tsx",
+      "src/lib/fs63FreezerComparison.test.tsx",
+      "src/lib/mrsHighReservationComparison.test.ts",
+      "src/components/MrsHighReservationComparisonPanel.test.tsx",
+      "src/components/ViewPanelSavedGlbGroup.test.ts"
+    ],
+    "authoredNewTests": {
+      "ingress": 15,
+      "inspector": 5,
+      "fs63": 15
+    },
+    "execution": "First separately isolated ingress4, app tsc only after PASS. Inspect old storage/autosave regression and protected raw startup. Inspector and FS63 own scoped targets; if all pass, materialize exact all1255 and targeted union one worker, app tsc then actual gates and one official full (do not infer full from union). Raw4/runtime pair exact on final source/ordinary artifacts required before adoption; public browser unavailability remains HOLD. Prior source/actual evidence retained; no scope's PASS substitutes another."
+  },
+  "ingressSafety": "No native mount schema/type/renderer/registry/fixture placement or FYY source body adoption; explicit unsupported property rejects, source raw stored exact recovered by download, startup wrapper prevents editor and autosave effects; read-before-write and quota fallback guard, legacy normal precedence/migration/normal autosave tests, destructive asset purge guard. Storage access unavailable no write. Not cross-tab atomic certification.",
+  "actual": {
+    "target": false,
+    "typecheck": false,
+    "full": false,
+    "browser": false,
+    "build": false,
+    "rootChange": false
+  }
+}

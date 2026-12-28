@@ -1,0 +1,84 @@
+{
+  "state": "virtual-source-only-composition-audit-not-executed",
+  "base": {
+    "sourceCount": 1246,
+    "sourceSha256": "ab84a7273a5b8ab6354532a3bf6ef8faebf175bb61a0af5241925e3f7a07bc01",
+    "actualFull": {
+      "files": 469,
+      "tests": 4854
+    },
+    "adoption": "pending raw4/runtime8"
+  },
+  "components": {
+    "fs63": {
+      "manifest": "bdb707c3e03896f6dd8af0246ef4e17030ba60dd",
+      "sourceCount": 1248,
+      "sha": "d71a88d4fb7019ac936f931dfea5e4fa1e57284dad9bc42014dd5650761d791f",
+      "authoredTests": 15,
+      "newTestFiles": 1
+    },
+    "inspector": {
+      "manifest": "5396ca1a0a62e3dcb1ebb978d59fa807258dad91",
+      "sourceCount": 1249,
+      "sha": "f8789eb9a7ce48ba0de005284f41fd561912b68dfdde97db254c1046897cefaf",
+      "authoredTests": 7,
+      "newTestFiles": 1
+    },
+    "phase1A": {
+      "manifest": "91946dac6a1468dc50bb30c90dd29adafc30350d",
+      "sourceCount": 1250,
+      "sha": "60392d5fcd7d9a4d129c22ed8e274b2fabec2c8a528d17da770ba469963e6751",
+      "authoredTests": 15,
+      "newTestFiles": 2
+    }
+  },
+  "combined": {
+    "sourceCount": 1255,
+    "sourceSha256": "08b659b9ea7253d0d5eb585aa42c33987e243dcf60d618243585d3b46eb1d149",
+    "uniquePaths": 14,
+    "allSixForwardPermutationsExact": true,
+    "allSixReverseInverseExact": true,
+    "sourcePreimagesExact": true,
+    "sourceOverlap": [],
+    "projectedFull": {
+      "files": 473,
+      "tests": 4891,
+      "notExecuted": true
+    }
+  },
+  "targets": {
+    "count": 26,
+    "paths": [
+      "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "src/components/ViewPanel.test.ts",
+      "src/components/ModelAssetLibraryRow.test.tsx",
+      "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+      "src/components/ViewPanelLevelAttributes.test.tsx",
+      "src/components/ViewPanelLayerGrid.test.tsx",
+      "src/components/ViewSectionBoxControls.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/App.test.ts",
+      "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "src/lib/checkoutPlacementTrial.test.ts",
+      "src/lib/sar350PlacementTrial.test.ts",
+      "src/lib/planSvgDenseScheduleLegibility.test.ts",
+      "src/components/Sar350PlacementPreviewPanel.test.tsx",
+      "src/components/PlanningReservationReference.test.tsx",
+      "src/lib/fs63FreezerComparison.test.tsx",
+      "src/lib/mrsHighReservationComparison.test.ts",
+      "src/components/MrsHighReservationComparisonPanel.test.tsx",
+      "src/lib/ceilingMountIngressProtection.test.ts",
+      "src/lib/storage.test.ts",
+      "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/components/FixturePairMeasurementThumbnail.test.tsx",
+      "src/lib/fixturePlacement.test.ts"
+    ],
+    "command": "./node_modules/.bin/vitest run --maxWorkers=1 --exclude 'evidence/**' src/components/ViewPanelSavedGlbGroup.test.ts src/components/ViewPanel.test.ts src/components/ModelAssetLibraryRow.test.tsx src/components/ViewPanelViewingTemplatePriority.test.tsx src/components/ViewPanelLevelAttributes.test.tsx src/components/ViewPanelLayerGrid.test.tsx src/components/ViewSectionBoxControls.test.tsx src/components/ReadonlyPanels.test.tsx src/App.test.ts src/components/CheckoutPlacementPreviewPanel.test.tsx src/lib/checkoutPlacementTrial.test.ts src/lib/sar350PlacementTrial.test.ts src/lib/planSvgDenseScheduleLegibility.test.ts src/components/Sar350PlacementPreviewPanel.test.tsx src/components/PlanningReservationReference.test.tsx src/lib/fs63FreezerComparison.test.tsx src/lib/mrsHighReservationComparison.test.ts src/components/MrsHighReservationComparisonPanel.test.tsx src/lib/ceilingMountIngressProtection.test.ts src/lib/storage.test.ts src/components/ProtectedCeilingMountRecoveryPanel.test.tsx src/components/InspectorDiagramMeasurementDisclosure.test.tsx src/components/Inspector.test.tsx src/components/InspectorBasicPlacementOrder.test.tsx src/components/FixturePairMeasurementThumbnail.test.tsx src/lib/fixturePlacement.test.ts",
+    "actualCount": "unknown until run"
+  },
+  "scope": "FS63 source read-only inside existing MRS collapsed detail, no placement, no actual qty or estimate, no physical fit/door sweep/registration. Inspector and phase1A separately bounded. No source changes or test/build/browser execution.",
+  "note": "Independent SHA math from physical View1246 files and immutable source manifests; root verifies physical stage after View adoption. Phase1A rejects unsupported added descriptor and protects raw; not native ceiling mount support. Target actual and full count projected only."
+}
