@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1224",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1224,
+    "sha256": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/TenantAuthoredGeometryReference.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7189,
+        "sha256": "77fbe7566d8d1da44982b4580f114a5cb44c267c43fe242e25cbd61564f15def"
+      }
+    },
+    {
+      "path": "src/components/ThreePreview.tsx",
+      "change": "modify",
+      "before": {
+        "size": 1421127,
+        "sha256": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6"
+      },
+      "after": {
+        "size": 1424058,
+        "sha256": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878"
+      }
+    },
+    {
+      "path": "src/lib/tenantAuthoredGeometryReferenceV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7521,
+        "sha256": "040d83adfaff9e9a3acfedaa9aed85b344f0ebd1e754d2f20476bc103a8cc76d"
+      }
+    }
+  ]
+}

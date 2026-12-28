@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "scope": "deliberate critical pin requalification preregistration only; old helper HOLD retained, no automatic approval, no app/browser/render/video/package admission",
+  "adoptedSourceCommit": "474bc3049764cea762d424f863cda6edc266308c",
+  "sourceChanges": {
+    "unchanged": 1223,
+    "diff": [
+      {
+        "path": "src/components/TenantAuthoredGeometryReference.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 7189,
+          "sha256": "77fbe7566d8d1da44982b4580f114a5cb44c267c43fe242e25cbd61564f15def"
+        }
+      },
+      {
+        "path": "src/components/ThreePreview.tsx",
+        "change": "modify",
+        "before": {
+          "size": 1421127,
+          "sha256": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6"
+        },
+        "after": {
+          "size": 1424058,
+          "sha256": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878"
+        }
+      },
+      {
+        "path": "src/lib/tenantAuthoredGeometryReferenceV1.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 7521,
+          "sha256": "040d83adfaff9e9a3acfedaa9aed85b344f0ebd1e754d2f20476bc103a8cc76d"
+        }
+      }
+    ],
+    "added": 2,
+    "removed": 0,
+    "modified": 1
+  },
+  "oldHelperHold": {
+    "terminal": "HOLD_SOURCE_TRANSITION",
+    "exitCode": 2,
+    "candidatePin": null,
+    "onlyMismatch": {
+      "expected": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+      "actual": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "size": 1424058,
+      "exact": false
+    },
+    "reconciliation": {
+      "exact": true,
+      "unexpected": [],
+      "missing": [],
+      "mismatch": []
+    },
+    "backendExact": true,
+    "artifacts": [
+      {
+        "path": "scripts/offline-cg/contract.mjs",
+        "git": "6b50a137f1e1afd8216892aa01424e2d40250aa3",
+        "expected": "6b50a137f1e1afd8216892aa01424e2d40250aa3",
+        "sha256": "509bb3e383e064946542fd348de4c50671e2d7a355f573f6d5b7555636ebaf78",
+        "bytes": 16957,
+        "ok": true
+      },
+      {
+        "path": "scripts/offline-cg/README.md",
+        "git": "78297bb938cebe0962c7fd5fe28ed87b4751d38f",
+        "expected": "78297bb938cebe0962c7fd5fe28ed87b4751d38f",
+        "sha256": "f872e8558e021b7ffd7e784d8cb3c177cb453d72f5279f9f358bfdbfd29e4563",
+        "bytes": 7996,
+        "ok": true
+      },
+      {
+        "path": "source-transition-intent.json",
+        "git": "0f09e2b042bcb76f243024b7eac8f153225f0639",
+        "ok": true
+      },
+      {
+        "path": "source-transition-HOLD.json",
+        "git": "a0d36211e781d2957a5f933bd038c553fb468fcf",
+        "ok": true
+      }
+    ]
+  },
+  "sourceScope": {
+    "workerCall": "scripts/offline-cg/officialSourceDiagnostic.worker.ts:200 creates detailed export with cgOptions, no tenantAuthoredGeometryReference option; all four current admitted source records retained",
+    "changedFunctions": [
+      "createDetailedExportScene checks explicit tenant CG-only reference and passes optional derived evidence",
+      "buildStackedStoreModel optional evidence assert and per-level forwarding through existing session",
+      "store model shell/openings/facade/generated zone walls suppression and authored wall/opening selection only when evidence exists",
+      "root assertTenantAuthoredSceneReference forbids shell/facade metadata and mismatched/duplicate authored IDs only when explicit evidence",
+      "new pure tenantAuthoredGeometryReferenceV1 rejects unsupported source/policy, requires authored single-level rectangular tenant, reference mall front, exact wall/opening roster; no public UI callers"
+    ],
+    "runtimePublicTenantOptionAbsent": true,
+    "backendAndOtherCriticalPinsExact": true,
+    "claim": "source path guards support unchanged known arms; actual raw proof required; no universal nonregression claim"
+  },
+  "phase1": {
+    "stage": "/tmp/offline-cg-source-package-1226-phase1",
+    "case": "historical-30-control",
+    "output": "/tmp/offline-cg-result-pack-1226-phase1-historical",
+    "sourcePinOnlyProposal": true,
+    "admissionsUnchanged": true,
+    "expectedRaw": {
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "bytes": 10356780
+    },
+    "expectedWorkerReceipt": {
+      "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "bytes": 8211033,
+      "derivedFrom": "/tmp/offline-cg-result-pack-1224-historical/worker/receipt.json",
+      "priorSha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+      "onlyAllowedChange": "sourcePins.src/components/ThreePreview.tsx old->new, direct exact bytes after substitution",
+      "prospectiveOnly": true
+    },
+    "strictNext": "read actual fresh supervisor terminal exit0+all admission false, exact native/source pre/post/manifest/backend/roster, actual raw cmp prior, actual receipt cmp prior after exactly one old-to-new source pin substitution; if any difference HOLD and preserve, no expectation adjustment"
+  },
+  "phase2": {
+    "notYetAdmitted": true,
+    "onlyAfterPhase1Actual": "prospective historical output must become independent new pinned predecessor",
+    "changes": [
+      "admissions.mjs replace exactly three controlRoles.serialHistoricalReceipt SHA values from original 795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6 to actual verified prospective e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+      "contract.mjs TOOL_PINS.admissionsSha256 exact new file SHA only",
+      "README.md explicitly requalification lineage and historical predecessor path; preserve old version"
+    ],
+    "unchanged": [
+      "all source native hashes and fixture/asset/ceiling rosters",
+      "all raw expected whole GLB bytes/hashes",
+      "historicalBrowser, sameBackendV2, sameSourceActive, historicalBrowserPassive controls exact",
+      "worker, supervisor, config, backend and all budget/timeouts/validation gates",
+      "transition helper source unchanged, prior HOLD remains"
+    ],
+    "freshAllFourRequired": true,
+    "rawWorkerReceiptGate": "exact prior bytes after only sourcePins hash replacement once and (nonhistorical) exact old predecessor SHA replacement once; no acceptance using normalized GLB",
+    "regular27UnitsAndDiscovery460OptIn1": true,
+    "sameLayoutRuntimeAll8ExactToNewAdopted1226": true,
+    "adoptionOnlyAfterRootExplicitReview": true
+  }
+}
