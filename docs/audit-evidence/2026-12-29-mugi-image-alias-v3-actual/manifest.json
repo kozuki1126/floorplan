@@ -1,0 +1,131 @@
+{
+  "bytes": 186212,
+  "sha256": "837f4381c5a28d7d338f2e7e18515ae4216e1f3f32dd31431ef599c6235c38fb",
+  "files": [
+    {
+      "path": "actual/A0-external.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A0-external.json",
+      "bytes": 1057,
+      "sha256": "587c1919c288e9b283a43393677793a897ca7592d7774eb7b144b3f20de085d3"
+    },
+    {
+      "path": "actual/A0-internal.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A0-internal.json",
+      "bytes": 6604413,
+      "sha256": "b86e1aecc3fe3a66651ffeee8224367007bc0bec005f71a6821fa99129102fb4"
+    },
+    {
+      "path": "actual/A0.log",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A0.log",
+      "bytes": 46686,
+      "sha256": "32ebd241e904f47c3cbce23229a32611d5be00403b2d4059b700c1085eca129d"
+    },
+    {
+      "path": "actual/A1-external.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A1-external.json",
+      "bytes": 1057,
+      "sha256": "6c07871523c24452c4bbdf6bfe2342bbf0b0c3e63fa3f94e9db86d3abada2df4"
+    },
+    {
+      "path": "actual/A1-internal.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A1-internal.json",
+      "bytes": 6604411,
+      "sha256": "76cae82e6f963ea7ebb910a7c506d9ba06cb81313693a9be0afa2d06396198eb"
+    },
+    {
+      "path": "actual/A1.log",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/A1.log",
+      "bytes": 46686,
+      "sha256": "207f105131af14bad3b0c2f300202b6cbfe4648a98675cd89c79f4cb43928e48"
+    },
+    {
+      "path": "actual/B-external.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/B-external.json",
+      "bytes": 1048,
+      "sha256": "58b24a7f7272fb59892d07c49bf39516d8fb0a83e31fe119892ac9172539219a"
+    },
+    {
+      "path": "actual/B-internal.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/B-internal.json",
+      "bytes": 6516463,
+      "sha256": "eb37ff2c612a18a593fe0aaf03578ea73dc52e2719948df8cf2d189f3e89dde1"
+    },
+    {
+      "path": "actual/B.log",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/B.log",
+      "bytes": 46686,
+      "sha256": "adb14ac0d6c0876d217ff0eb7c67270b5fbe8e99078300f610340043d2e0aae0"
+    },
+    {
+      "path": "actual/compare.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/compare.json",
+      "bytes": 2477,
+      "sha256": "ca75563800cc65457bbac0f99dc18ba036ba911dc789b3d9d29aadbf1b3f0bfc"
+    },
+    {
+      "path": "actual/external-compare.json",
+      "original": "/tmp/mugi-render-image-alias-actual-v3/external-compare.json",
+      "bytes": 589,
+      "sha256": "9ba49201dcce866f9495cc06592e6966e9ebb103c86c2dd4329c60fb03979b77"
+    },
+    {
+      "path": "source/mugi-render-image-alias-import-v3.py",
+      "original": "/tmp/mugi-render-image-alias-import-v3.py",
+      "bytes": 5943,
+      "sha256": "5ae76456846fc93640cf38a41fea175abc822f5f186bf217df8678ea2e771d08"
+    },
+    {
+      "path": "source/mugi-render-image-alias-wait4-v3.py",
+      "original": "/tmp/mugi-render-image-alias-wait4-v3.py",
+      "bytes": 3107,
+      "sha256": "8232a2119ed840588c9fc21a801ae53a538d6e4658336cdf2e8f9b62f889101e"
+    },
+    {
+      "path": "source/mugi-render-image-alias-compare.py",
+      "original": "/tmp/mugi-render-image-alias-compare.py",
+      "bytes": 2204,
+      "sha256": "82d7cbe6fb44726c5e825060cf4de6c85c9b6b54603c2eac27b2a54ae7bb89c5"
+    },
+    {
+      "path": "source/mugi-render-image-alias-wait4-compare.py",
+      "original": "/tmp/mugi-render-image-alias-wait4-compare.py",
+      "bytes": 1782,
+      "sha256": "a86459fcb8455c96878bb565655888c1df76aa6328d64752b9d1d40e7fa1eac2"
+    }
+  ],
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 186212,
+      "sha256": "837f4381c5a28d7d338f2e7e18515ae4216e1f3f32dd31431ef599c6235c38fb",
+      "git": "e6ca1b40bb60375cd03b514d327cabefd2b062b1"
+    }
+  ],
+  "scope": "actual import-only V3 PASS, original prior V1/V2 HOLD and static derivative remain separate; no actual render/VRAM/whole visual claim",
+  "actualSummary": {
+    "imageObjects": [
+      365,
+      16,
+      365
+    ],
+    "slots": 543,
+    "memoryDecision": {
+      "actualPeakRssKiB": [
+        540092,
+        406328,
+        540116
+      ],
+      "controlSpreadKiB": 24,
+      "minimumObservedGainKiB": 133764,
+      "requiredMarginKiB": 32768
+    },
+    "externalPeak": [
+      540092,
+      406328,
+      540116
+    ],
+    "sourceGeometryMaterialPixelsExact": true
+  },
+  "archiveFormat": "tar.zst"
+}
