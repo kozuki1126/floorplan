@@ -1,0 +1,83 @@
+{
+  "terminal": "INDEPENDENT_B2_EXACT_FLOAT32_GEOMETRY_VISIBILITY_CONFIRMED_ONLY",
+  "scope": "CG-only PET6 geometry, masks and source identity; no physical support/stock/price/optical/operation, no actual image rendering",
+  "actualReceiptSha256": "008fb3a5b02dd8f0e10b81170b97981e364265166c07ba86a1db7c67a86c180e",
+  "originalAndInstrumentedHolds": {
+    "originalSha256": "d74dd0e24cb334bd4968ff1d9e1f24fb8424de5d2bd3137329431cda81fa0f2d",
+    "instrumentedSha256": "1421549102bb5e77ff10d5d8c47236fa25054e34e248618dcf85fa99b10f3b12",
+    "originalGateBoundM": 2e-07,
+    "originalObservedDeltaM": 4.0121376532198383e-07,
+    "originalGateRemainsFalse": true,
+    "actualPredictedFloat32DeltaM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "sixExactSourceDoubleAndActualFloat32": true,
+  "sourceDoubleOriginalComparisonStillFalseSix": true,
+  "newMaskUniquePixels": 1772,
+  "oldEightMaskUniquePixels": 1976,
+  "fixedControlUniquePixels": 150,
+  "newOldAndControlMaskIntersection": 0,
+  "newActorMaskCounts": [
+    {
+      "actorId": "CG-neutral-pet-upper-1",
+      "count": 304,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-1__neutral_cap_milky_matte_proxy": 50,
+        "CG-neutral-pet-upper-1__neutral_pet_clear_exterior_proxy": 254
+      }
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-2",
+      "count": 306,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-2__neutral_cap_milky_matte_proxy": 46,
+        "CG-neutral-pet-upper-2__neutral_pet_clear_exterior_proxy": 260
+      }
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-3",
+      "count": 289,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-3__neutral_cap_milky_matte_proxy": 44,
+        "CG-neutral-pet-upper-3__neutral_pet_clear_exterior_proxy": 245
+      }
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-4",
+      "count": 291,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-4__neutral_cap_milky_matte_proxy": 50,
+        "CG-neutral-pet-upper-4__neutral_pet_clear_exterior_proxy": 241
+      }
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-5",
+      "count": 285,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-5__neutral_cap_milky_matte_proxy": 43,
+        "CG-neutral-pet-upper-5__neutral_pet_clear_exterior_proxy": 242
+      }
+    },
+    {
+      "actorId": "CG-neutral-pet-upper-6",
+      "count": 297,
+      "firstHitObjectCounts": {
+        "CG-neutral-pet-upper-6__neutral_cap_milky_matte_proxy": 48,
+        "CG-neutral-pet-upper-6__neutral_pet_clear_exterior_proxy": 249
+      }
+    }
+  ],
+  "shelfAndOverheadRays": 60,
+  "focalActorRays": 30,
+  "positiveOpenVolumeAabbOverlap": 0,
+  "cameraGate": true,
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "supportAdmission": false
+}

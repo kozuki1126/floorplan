@@ -1,0 +1,68 @@
+{
+  "terminal": "PASS_LOCALMART_MERCH_EXPANSION_V2_EXACT_FLOAT32_GEOMETRY_VISIBILITY_REFERENCE_ONLY",
+  "scope": "all three actual stages including two original HOLDs and V2 exact source-double/f32 PASS; no renderer/native support admission",
+  "gzipBytes": 47220,
+  "gzipSha256": "9d4ba2edfe93cccab554243f6a604205e54f96c54af8d4080324d1139ac607d9",
+  "tarSha256": "c169f0ce328b73ee7a3110677062e7c530c4bed0305ebb73e81fbfec1e92572c",
+  "members": [
+    {
+      "path": "initial-B2-HOLD.json",
+      "bytes": 64078,
+      "sha256": "d74dd0e24cb334bd4968ff1d9e1f24fb8424de5d2bd3137329431cda81fa0f2d"
+    },
+    {
+      "path": "initial-B2-HOLD.log",
+      "bytes": 47314,
+      "sha256": "2994f1c8415d4251f05547bfeed941b58245d59617534fc130982749b0915d32"
+    },
+    {
+      "path": "instrumented-HOLD.json",
+      "bytes": 71212,
+      "sha256": "1421549102bb5e77ff10d5d8c47236fa25054e34e248618dcf85fa99b10f3b12"
+    },
+    {
+      "path": "instrumented-HOLD.log",
+      "bytes": 47314,
+      "sha256": "8b2f9781e8e954228e21510ba28149bed47dcf36856881d92383c754869fed91"
+    },
+    {
+      "path": "v2-actual.json",
+      "bytes": 354482,
+      "sha256": "008fb3a5b02dd8f0e10b81170b97981e364265166c07ba86a1db7c67a86c180e"
+    },
+    {
+      "path": "v2-actual.log",
+      "bytes": 47350,
+      "sha256": "c71d15a9b7ec8cd90201b5b4158cc8ece77ae47917dcc69ad1cc0ba5e5a7f656"
+    },
+    {
+      "path": "independent-v2-geometry-proof.json",
+      "bytes": 2796,
+      "sha256": "1cfa4d9594c2f48988032b6539278ac0c552a010d60b56fde05c19380e019046"
+    },
+    {
+      "path": "source-float32-boundary-hypothesis.json",
+      "bytes": 9422,
+      "sha256": "3d90de491e467e67a494bebe505311a784b796e9f778453ad5e092ea0bb19f63"
+    },
+    {
+      "path": "diagnostic-source.py",
+      "bytes": 20257,
+      "sha256": "7b6d09cd354fe362d51cf0b543079d68407c7c4dd17bda32f3e5c232a1c40e7c"
+    },
+    {
+      "path": "v2-source.py",
+      "bytes": 22549,
+      "sha256": "f60e40a91f408d937ca1d6fe01b25702e7a7524eefc1625d95ba005d4c8b0c27"
+    }
+  ],
+  "parts": [
+    {
+      "path": "archive-000.gzpart",
+      "offset": 0,
+      "bytes": 47220,
+      "sha256": "9d4ba2edfe93cccab554243f6a604205e54f96c54af8d4080324d1139ac607d9",
+      "gitBlobSha": "205ac710e0de51063b76836b9186798bfd461b46"
+    }
+  ]
+}
