@@ -1,0 +1,1097 @@
+{
+  "terminal": "PASS_MUGI_D_CURRENT1255_ASSET_BYTE_PARITY_AND_SOURCE_COMPOSITIONS_ONLY",
+  "sourcePins": {
+    "/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+    "/tmp/mugi-xfx-reference-actual/B/cg-passive.glb": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+    "/tmp/mugi-xfx-reference-actual/B/passive-direct-raw.json": "ee1c5738ae9374f6bc4afdf54ece1a3710adb1078ea6c3e2592c0d0a982bc80d",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-bakery-foodretail-20261227/plans.json": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/lib/mbco4ePlanningReference.ts": "b72dc4b7ced2236adf350b014ff70ea9565b665dcfb1f7a13989e09b28f2d255",
+    "/tmp/mugi-xfx-presentation-actual/receipt.json": "7683dc5ef2e24fc64238a299ef70a3b93bc95b17c96d03388f27112caab1d6da",
+    "/tmp/mugi-xfx-presentation-actual/comparison.json": "944f9bf90e76b0e544112a3bba14f7c338050d3b47b9654ce88466c7dc862848",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/MUGI-xfx-presentation-prereg/path.py": "f5f7f7d883492ec605619fb745216199c46825722adf6d9d87ccde58aedf8e86",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/MUGI-xfx-presentation-prereg/studio.py": "c0a48c87f5c057e46c5101249785ce06d22c3b3d3fe0486100c761cb6583154b"
+  },
+  "currentSourceFileCount": 1255,
+  "sourceFrozenNativeSHA": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+  "sourceFrozenActualCGSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "currentAssetBytesNotCurrentAppRegeneratedGLB": true,
+  "fixtureRows": [
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-blast",
+      "assetId": "builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9",
+      "sourcePath": "src/assets/builtin/fujimak-frbc121eb-closed-v0.1.2-near.glb",
+      "sourceSHA": "b723530521a9b74f2c204b285855e0a9c88d17744d0bb0bc2249bddf8ccbf086",
+      "fixtureDimensionsMm": [
+        840.0,
+        880.0,
+        1950.0
+      ],
+      "sourceTriangles": 3364,
+      "model": "FRBC121EB",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-bread-a",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "sourcePath": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb",
+      "sourceSHA": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "fixtureDimensionsMm": [
+        1200.0,
+        600.0,
+        1500.0
+      ],
+      "sourceTriangles": 1132,
+      "model": "NKB-120",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "sourcePath": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb",
+      "sourceSHA": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "fixtureDimensionsMm": [
+        1200.0,
+        600.0,
+        1500.0
+      ],
+      "sourceTriangles": 1132,
+      "model": "NKB-120",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "sourcePath": "src/assets/builtin/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb",
+      "sourceSHA": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+      "fixtureDimensionsMm": [
+        1200.0,
+        600.0,
+        1500.0
+      ],
+      "sourceTriangles": 1132,
+      "model": "NKB-120",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "assetId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+      "sourcePath": "src/assets/builtin/maruzen-mbrc620-v0.1.2-near.glb",
+      "sourceSHA": "172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e",
+      "fixtureDimensionsMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "sourceTriangles": 3392,
+      "model": "MBRC-620",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "assetId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+      "sourcePath": "src/assets/builtin/maruzen-mbrc620-v0.1.2-near.glb",
+      "sourceSHA": "172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e",
+      "fixtureDimensionsMm": [
+        495.0,
+        620.0,
+        1705.0
+      ],
+      "sourceTriangles": 3392,
+      "model": "MBRC-620",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-cash",
+      "assetId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "sourcePath": "src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb",
+      "sourceSHA": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+      "fixtureDimensionsMm": [
+        1200.0,
+        600.0,
+        1100.0
+      ],
+      "sourceTriangles": 1832,
+      "model": "61-830-18-1",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-cold",
+      "assetId": "builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2",
+      "sourcePath": "src/assets/builtin/hoshizaki-rts120std-v0.1.1-near.glb",
+      "sourceSHA": "3bd7ec16ccb22a82d1ad1f3895ce6d2933549f211ad61bd8daec112424c63e83",
+      "fixtureDimensionsMm": [
+        1200.0,
+        450.0,
+        800.0
+      ],
+      "sourceTriangles": 4312,
+      "model": "RTS-120STD",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "assetId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+      "sourcePath": "src/assets/builtin/hoshizaki-hr120bt-handle683-v0.1.0-near.glb",
+      "sourceSHA": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+      "fixtureDimensionsMm": [
+        1200.0,
+        683.0,
+        1910.0
+      ],
+      "sourceTriangles": 1824,
+      "model": "HR-120BT",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+      "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "sourcePath": "src/assets/builtin/tanico-tre-pr-150-v0.1.0-near.glb",
+      "sourceSHA": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+      "fixtureDimensionsMm": [
+        1500.0,
+        600.0,
+        1850.0
+      ],
+      "sourceTriangles": 5232,
+      "model": "TRE-PR-150",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-mixer",
+      "assetId": "builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087",
+      "sourcePath": "src/assets/builtin/aicohsha-as25c-closed-v0.1.2-near.glb",
+      "sourceSHA": "e14909a9c08715586521bb76abd0eee17965d25b31bebb8dfb293248f9a30b29",
+      "fixtureDimensionsMm": [
+        566.0,
+        847.0,
+        1055.0
+      ],
+      "sourceTriangles": 4924,
+      "model": "AS25C",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-pack-aux",
+      "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+      "sourcePath": "src/assets/builtin/storeexpress-61-809-53-2-white-v0.1.0-near.glb",
+      "sourceSHA": "0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e",
+      "fixtureDimensionsMm": [
+        900.0,
+        450.0,
+        920.0
+      ],
+      "sourceTriangles": 2496,
+      "model": "61-809-53-2",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "sourcePath": "src/assets/builtin/tanico-tre-wt180nb-v0.1.0-near.glb",
+      "sourceSHA": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+      "fixtureDimensionsMm": [
+        1800.0,
+        600.0,
+        850.0
+      ],
+      "sourceTriangles": 3420,
+      "model": "TRE-WT-180NB",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "sourcePath": "src/assets/builtin/tanico-tre-wt150nb-v0.1.0-near.glb",
+      "sourceSHA": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+      "fixtureDimensionsMm": [
+        1500.0,
+        600.0,
+        850.0
+      ],
+      "sourceTriangles": 1428,
+      "model": "TRE-WT-150NB",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "assetId": "builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb",
+      "sourcePath": "src/assets/builtin/tanico-tre-wt90nb-v0.1.0-near.glb",
+      "sourceSHA": "0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f",
+      "fixtureDimensionsMm": [
+        900.0,
+        600.0,
+        850.0
+      ],
+      "sourceTriangles": 1308,
+      "model": "TRE-WT-90NB",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "assetId": "builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d",
+      "sourcePath": "src/assets/builtin/maruzen-mbkh4e-handle680-closed-v0.1.2-near.glb",
+      "sourceSHA": "887f7805105d3e8a70a784af1545a9404da938b2991d9e6e481c30b8ef0184a4",
+      "fixtureDimensionsMm": [
+        770.0,
+        680.0,
+        1000
+      ],
+      "sourceTriangles": 1550,
+      "model": "MBKH-4E",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-20261227-sink",
+      "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "sourcePath": "src/assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb",
+      "sourceSHA": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "fixtureDimensionsMm": [
+        1200.0,
+        600.0,
+        800.0
+      ],
+      "sourceTriangles": 3376,
+      "model": "BS2-126N",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-01-01",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-01-02",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-01-03",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-02-01",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-02-03",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-03-01",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-03-02",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-03-03",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-04-01",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-04-02",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    },
+    {
+      "fixtureId": "fixture-fictional-bakery-mugi-xfx-04-03",
+      "assetId": "builtin-panasonic-xfx450denle9-0.1.1-near-319c2fe0d1eb",
+      "sourcePath": "src/assets/builtin/panasonic-xfx450denle9-v0.1.1-near.glb",
+      "sourceSHA": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+      "fixtureDimensionsMm": [
+        1250.0,
+        230.0,
+        50.0
+      ],
+      "sourceTriangles": 1392,
+      "model": "XFX450DEN LE9",
+      "currentRegistryBytesExact": true
+    }
+  ],
+  "assetCount": 15,
+  "floorFixtureCount": 17,
+  "ceilingLightFixtureCount": 12,
+  "nativeFixtureTriangleCount": 61950,
+  "fullSceneOriginalActualTriangleCount": 100902,
+  "registeredCeilingSourceUnchanged": true,
+  "knownUnfulfilledOriginalRequirements": [
+    [
+      "oven",
+      "焼成オーブン独立枠",
+      "P0",
+      [
+        "BL-024"
+      ],
+      [
+        4950,
+        300,
+        1200,
+        1200
+      ],
+      "候補機種・焼成容量・排気・必要設置外形未確定"
+    ],
+    [
+      "hood",
+      "排気・給気／防火設備",
+      "P0",
+      [
+        "BL-026"
+      ],
+      null,
+      "建物側容量・設置情報なし"
+    ],
+    [
+      "bread",
+      "パン陳列量・衛生カバー",
+      "P0",
+      [
+        "BL-028"
+      ],
+      null,
+      "NKB既登録3台の資料参考配置のみ、食品陳列能力・背面作業未確認"
+    ],
+    [
+      "weight",
+      "秤・トレー・包装什器",
+      "P1",
+      [
+        "BL-039"
+      ],
+      null,
+      "載置先・荷重・回転率未確定"
+    ],
+    [
+      "checkout",
+      "販売カウンター構成",
+      "P0",
+      [
+        "BL-005"
+      ],
+      null,
+      "既登録1台の参考配置。POS搭載、収納/作業幅、求める販売量未確認"
+    ]
+  ],
+  "originalPlanningRoutes": [
+    [
+      "kitchen-cross",
+      "製造横断",
+      [
+        250,
+        1800,
+        9100,
+        1200
+      ],
+      1200
+    ],
+    [
+      "kitchen-to-sales",
+      "製造から補充",
+      [
+        7250,
+        3000,
+        1400,
+        2300
+      ],
+      1200
+    ],
+    [
+      "stock-to-display",
+      "陳列背面の補充",
+      [
+        450,
+        5550,
+        8200,
+        1200
+      ],
+      1200
+    ],
+    [
+      "main-shop",
+      "入口から陳列",
+      [
+        4200,
+        7000,
+        1300,
+        5500
+      ],
+      1200
+    ],
+    [
+      "cross-shop",
+      "売場横断",
+      [
+        1900,
+        8350,
+        5100,
+        1200
+      ],
+      1200
+    ],
+    [
+      "cash-staff",
+      "レジ裏側移動参考",
+      [
+        7250,
+        6750,
+        1400,
+        3700
+      ],
+      1200
+    ]
+  ],
+  "ovenGap": {
+    "rectMm": [
+      4950,
+      300,
+      1200,
+      1200
+    ],
+    "actualRegisteredFixtureOverlap": [],
+    "knownReferenceModel": "MBCO-4E",
+    "nominalMm": [
+      770,
+      645,
+      610
+    ],
+    "closedVisualReferenceMm": [
+      805,
+      740,
+      610
+    ],
+    "staticResidualMm": [
+      395,
+      460
+    ],
+    "separateMaintenanceDoorArithmeticMm": [
+      1270,
+      1300
+    ],
+    "arithmeticShortfallMm": [
+      70,
+      100
+    ],
+    "officialReferencePriceExTaxYen": 874000,
+    "budgetIncluded": false,
+    "registeredOrPlaced": false,
+    "scope": "source dossier only; combined opening/installation/support/load/electrical/exhaust not verified; no fixture demand fulfilled"
+  },
+  "poses": {
+    "sales": {
+      "eyePlanM": [
+        1.2,
+        12.1,
+        1.62
+      ],
+      "aimPlanM": [
+        5.2,
+        9.1,
+        1.15
+      ],
+      "lensMm": 24.0,
+      "targets": [
+        "bread-b",
+        "bread-c",
+        "cash"
+      ],
+      "role": "customer diagonal sales/checkout",
+      "blenderEyeM": [
+        -3.5999999999999996,
+        -5.699999999999999,
+        1.62
+      ],
+      "blenderTargetM": [
+        0.40000000000000036,
+        -2.6999999999999993,
+        1.15
+      ],
+      "hFovDeg": 73.73979529168804,
+      "vFovDeg": 45.74733038125343,
+      "rawTargetProjectionBounds": {
+        "bread-b": {
+          "box": [
+            [
+              0.054712501039770656,
+              0.160140217980121
+            ],
+            [
+              0.27052062694265977,
+              0.5851833982011475
+            ]
+          ],
+          "minDepthM": 4.13306027229582
+        },
+        "bread-c": {
+          "box": [
+            [
+              0.34574334058407347,
+              0.30357540881973877
+            ],
+            [
+              0.47230089841969647,
+              0.5922033490299766
+            ]
+          ],
+          "minDepthM": 6.12428240060649
+        },
+        "cash": {
+          "box": [
+            [
+              0.7821364928748886,
+              0.2467871069784865
+            ],
+            [
+              0.8896791374468103,
+              0.516177925539215
+            ]
+          ],
+          "minDepthM": 5.186018531515203
+        }
+      }
+    },
+    "window": {
+      "eyePlanM": [
+        2.35,
+        7.985955810546875,
+        1.62
+      ],
+      "aimPlanM": [
+        2.6,
+        5.3,
+        1.65
+      ],
+      "lensMm": 26.0,
+      "targets": [],
+      "role": "registered production view aperture, customer side",
+      "blenderEyeM": [
+        -2.4499999999999997,
+        -1.5859558105468743,
+        1.62
+      ],
+      "blenderTargetM": [
+        -2.1999999999999997,
+        1.1000000000000005,
+        1.65
+      ],
+      "hFovDeg": 69.39030706246794,
+      "vFovDeg": 42.55417341315535,
+      "rawTargetProjectionBounds": {}
+    },
+    "production": {
+      "eyePlanM": [
+        4.8,
+        4.9,
+        1.62
+      ],
+      "aimPlanM": [
+        4.8,
+        0.8,
+        1.15
+      ],
+      "lensMm": 24.0,
+      "targets": [
+        "mixer",
+        "proofer"
+      ],
+      "role": "independent production interior / oven reservation (not public route)",
+      "blenderEyeM": [
+        0.0,
+        1.5,
+        1.62
+      ],
+      "blenderTargetM": [
+        0.0,
+        5.6000000000000005,
+        1.15
+      ],
+      "hFovDeg": 73.73979529168804,
+      "vFovDeg": 45.74733038125343,
+      "rawTargetProjectionBounds": {
+        "mixer": {
+          "box": [
+            [
+              0.1705183571876862,
+              0.1356371573232234
+            ],
+            [
+              0.3180618157145396,
+              0.4888500484021798
+            ]
+          ],
+          "minDepthM": 3.7432535473596236
+        },
+        "proofer": {
+          "box": [
+            [
+              0.3297335105704452,
+              0.1562347144824922
+            ],
+            [
+              0.4674098256595406,
+              0.4747592038666975
+            ]
+          ],
+          "minDepthM": 3.9154308199010663
+        }
+      }
+    }
+  },
+  "renderProfile": {
+    "width": 640,
+    "height": 360,
+    "samples": 32,
+    "seed": 17,
+    "threads": 1,
+    "denoise": false,
+    "nativeLightsOFF": true,
+    "referenceRig": [
+      {
+        "name": "DIAGNOSTIC exterior key",
+        "loc": [
+          4.800000190734863,
+          -10.880000114440918,
+          6.300000190734863
+        ],
+        "rot": [
+          1.1515357494354248,
+          -1.1613559891543446e-08,
+          0.4154921770095825
+        ],
+        "energy": 2600.0,
+        "shape": "DISK",
+        "size": 8.0,
+        "sizeY": 0.25,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "DIAGNOSTIC overhead fill",
+        "loc": [
+          -3.359999895095825,
+          2.559999942779541,
+          9.0
+        ],
+        "rot": [
+          0.43882566690444946,
+          2.357214334836044e-08,
+          -2.2218730449676514
+        ],
+        "energy": 1800.0,
+        "shape": "DISK",
+        "size": 9.0,
+        "sizeY": 0.25,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "DIAGNOSTIC rear fill",
+        "loc": [
+          3.8399999141693115,
+          8.960000038146973,
+          6.0
+        ],
+        "rot": [
+          1.0968694686889648,
+          7.164330639852778e-08,
+          2.7367007732391357
+        ],
+        "energy": 1100.0,
+        "shape": "DISK",
+        "size": 7.0,
+        "sizeY": 0.25,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-01",
+        "loc": [
+          -3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-02",
+        "loc": [
+          0.0,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-03",
+        "loc": [
+          3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-01",
+        "loc": [
+          -3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-02",
+        "loc": [
+          0.0,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-03",
+        "loc": [
+          3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-01",
+        "loc": [
+          -3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-02",
+        "loc": [
+          0.0,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-03",
+        "loc": [
+          3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-01",
+        "loc": [
+          -3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-02",
+        "loc": [
+          0.0,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-03",
+        "loc": [
+          3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy": 36.0,
+        "shape": "RECTANGLE",
+        "size": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "newSourceGeometryOrProps": false
+  },
+  "scope": "independent actual frozen D render future; all current registry selected asset bytes exact, no fresh current app GLB/export verification or operations/physical compliance claim"
+}
