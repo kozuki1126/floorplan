@@ -1,0 +1,40 @@
+{
+  "terminal": "PASS_PURE_CG_GLASS_FULL_COVERAGE_DERIVATIVE_SOURCE_ONLY",
+  "scope": "CG-only comparison derivative of original design preview coverage semantics; no actual Blender import/render/physical glass calibration, optical or construction approval. Door/pane geometry/native/ordinary export/lighting unchanged; prior visual HOLD.",
+  "sourceRawSHA256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "candidateSHA256": "078192ef67382c9b57ba7abb6af1f513f7c26d89a5be19bb6d539fa2a1a8f56b",
+  "sourceBytes": 10369504,
+  "candidateBytes": 10369512,
+  "rawBinSHA256": "8b04a4cead672e7cd4ac59b248932c31a110c12d5e030993f0ecb14dc181c6e4",
+  "rawBinSame": true,
+  "allOtherFieldsExact": true,
+  "materialChanges": [
+    {
+      "materialIndex": 168,
+      "nodeIndex": 179,
+      "coverageModeBefore": "BLEND",
+      "coverageModeAfter": "OPAQUE",
+      "alphaBefore": 0.28,
+      "alphaAfter": 1,
+      "transmissionUnchanged": 0.9047999999999999,
+      "roughnessUnchanged": 0.12,
+      "volumeThicknessUnchanged": 0.025,
+      "role": "native opening glazing only"
+    },
+    {
+      "materialIndex": 170,
+      "nodeIndex": 187,
+      "coverageModeBefore": "BLEND",
+      "coverageModeAfter": "OPAQUE",
+      "alphaBefore": 0.28,
+      "alphaAfter": 1,
+      "transmissionUnchanged": 0.9047999999999999,
+      "roughnessUnchanged": 0.12,
+      "volumeThicknessUnchanged": 0.025,
+      "role": "native opening glazing only"
+    }
+  ],
+  "sourceCoverageRationale": "Khronos KHR_materials_transmission separates optical transmission from alpha-as-coverage; whole-pane solid geometry has no cutout/alpha image; full coverage represents alternative CG semantics, not actual glass specification.",
+  "sourceSpecUrl": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md",
+  "rendered": false
+}
