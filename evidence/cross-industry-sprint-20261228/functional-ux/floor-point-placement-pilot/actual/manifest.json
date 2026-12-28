@@ -1,0 +1,40 @@
+{
+  "schema": "floor-point-placement-pilot-private-actual-v1",
+  "terminal": "SOURCE_ONLY_TARGET_8_283_AND_APP_TSC_PASS",
+  "source": {
+    "count": 1266,
+    "sha256": "b2779978b471ac37dd8b09245021610aa64da6edda7401833089469307325eaa",
+    "baseCount": 1264,
+    "baseSHA": "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+    "manifestGit": "35708d22f0c81c17b934248a767b52f883c5fdda",
+    "stageGit": "c8b7da010f0be0c1b00af16255e652744ecab07e"
+  },
+  "firstHold": "No evidence/** exclusion in CLI; three archived snapshot suites unresolved relative imports. Intended eight source suites 283 PASS, preserve first log.",
+  "separateCorrection": "Identical source and intended target filters plus existing repo test exclusion --exclude evidence/**; 8/283 PASS; tsc exit0 reported by root and empty stdout exact. No production source changes.",
+  "actualBrowser": false,
+  "actualUI": false,
+  "runtimeAdmission": false,
+  "files": [
+    {
+      "path": "floor-placement-1266-target.log",
+      "bytes": 3016,
+      "sha256": "397c637ce54b6003cb6ada08cf0cb05a8411dba5bd8b6dbdfc5ed259726bb14e",
+      "gitSHA": "f7f4cefc5a13aad25c1e7ba45ffd4d426c96da23",
+      "uploadExact": true
+    },
+    {
+      "path": "floor-placement-1266-target-source-only.log",
+      "bytes": 243,
+      "sha256": "a7d8452fd23c05aa9e829b4f69bc90d471ccdb5d9d3bde4f8940eb5fdeaf4829",
+      "gitSHA": "f6dc6a5fc8b23e1574c01a8c3f6c5c8386040203",
+      "uploadExact": true
+    },
+    {
+      "path": "floor-placement-1266-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "uploadExact": true
+    }
+  ]
+}
