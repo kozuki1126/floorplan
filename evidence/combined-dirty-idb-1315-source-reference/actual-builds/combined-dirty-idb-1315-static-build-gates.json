@@ -1,0 +1,74 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_STATIC_BUILD_GATES_PASS_ONLY",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "idbSource": [
+    1315,
+    "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe"
+  ],
+  "priorAdoptedOffSource": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "receipts": {
+    "idb-off": "054e0c00f83ed90f12d0cdccef80594d5e154a63798c40177f23827143603326",
+    "combined-off": "7523eadfca9165920e47435c0018a59c7e70563d7696f8c69ea137ca9aac99c1",
+    "floor-a0": "181d54871f4143cd6a7269807c4e9f41a867fe96c37022cc346c836ad125c7a1",
+    "floor-b": "d0f11f7976483b8739156cd0f70067c6709225246a8208686b16fddde990af31",
+    "floor-a1": "53eef36c674494ad5d9c5fc6567325aba977ef5f9f7df9ddd279ab39b5be95f8"
+  },
+  "gates": {
+    "idb-off": {
+      "fileCount8": true,
+      "otherPilotsAbsent": true,
+      "ordinaryLabelsPresent": true,
+      "nonIndex7Exact": true,
+      "indexChanged": true,
+      "floorMarkerAbsent": true
+    },
+    "combined-off": {
+      "fileCount8": true,
+      "otherPilotsAbsent": true,
+      "ordinaryLabelsPresent": true,
+      "all8ExactToIdbOnly": true,
+      "sameIndexAsIdbOnly": true,
+      "floorMarkerAbsent": true
+    },
+    "floor-a0": {
+      "fileCount8": true,
+      "otherPilotsAbsent": true,
+      "ordinaryLabelsPresent": true,
+      "nonIndex7ExactToIdbOff": true,
+      "floorIndexChanged": true,
+      "floorMarkersPresent": true,
+      "dirtyMarkerAbsent": true
+    },
+    "floor-b": {
+      "fileCount8": true,
+      "otherPilotsAbsent": true,
+      "ordinaryLabelsPresent": true,
+      "nonIndex7ExactToIdbOff": true,
+      "floorIndexChanged": true,
+      "floorMarkersPresent": true,
+      "nonIndex7ExactToFloorA0": true,
+      "indexChangedFromFloorA0": true,
+      "oneDirtyMarker": true
+    },
+    "floor-a1": {
+      "fileCount8": true,
+      "otherPilotsAbsent": true,
+      "ordinaryLabelsPresent": true,
+      "nonIndex7ExactToIdbOff": true,
+      "floorIndexChanged": true,
+      "floorMarkersPresent": true,
+      "all8DirectExactToFloorA0": true,
+      "dirtyMarkerAbsent": true
+    }
+  },
+  "browserActual": false,
+  "publicActivation": false,
+  "nativeRaw4Admission": false,
+  "adoption": false
+}
