@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "scope": "1226 critical source deliberate two-phase requalification actual pass; private diagnostic only; no app/browser/package/render/video admission",
+  "sourceCommit": "474bc3049764cea762d424f863cda6edc266308c",
+  "sourceFiles": [
+    {
+      "path": "scripts/offline-cg/admissions.mjs",
+      "expected": "189ec676baa761472f6fc8b0e28af5c9ee0b2a2e",
+      "git": "189ec676baa761472f6fc8b0e28af5c9ee0b2a2e",
+      "sha256": "72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0",
+      "bytes": 55256,
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "expected": "dac32386463c0d6bc0514f5666a7ebc94dcc0fe6",
+      "git": "dac32386463c0d6bc0514f5666a7ebc94dcc0fe6",
+      "sha256": "9e689dc6b808f5fea2ae3c0987226afdfef7930265779913f5b4625fcb97f828",
+      "bytes": 16957,
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "expected": "cad574fb976a6398e8f2efa71501d5ffd3ffb9ef",
+      "git": "cad574fb976a6398e8f2efa71501d5ffd3ffb9ef",
+      "sha256": "092a897d613ab5ad602bb4460e4a23e90cbbd08218e4243345091635a4d71efe",
+      "bytes": 8311,
+      "ok": true
+    }
+  ],
+  "initialTransitionHoldGit": "a0d36211e781d2957a5f933bd038c553fb468fcf",
+  "phase1ActualPredecessorGit": "11e9dbdc7691aa5de69c95d8a7bc9e66b7af0262",
+  "prior1224ArchiveManifest": "b8eec68424ac0cd2334f00eba8cccb26962f54c7",
+  "phase2AllFourSourcePrePostExact": true,
+  "allFourRawGLBByteExactVs1224": true,
+  "allFourWorkerReceiptByteExactAfterPredeclaredMutations": true,
+  "phase1AndPhase2HistoricalReceiptExact": true,
+  "rawExpectationsUnchanged": true,
+  "defaultDiscovery": {
+    "regular": 460,
+    "optin": 1,
+    "unit": 27
+  },
+  "runtime": {
+    "sameLayout": true,
+    "all8ByteExactDirectlyRead": true,
+    "adopted1226": {
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+      },
+      "index.html": {
+        "bytes": 37326186,
+        "sha256": "96d4a5be69c07ad393597ece87c3d1fbcbb66a465445faae7a9b2768c85b2611"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      }
+    },
+    "requalified1226": {
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+      },
+      "index.html": {
+        "bytes": 37326186,
+        "sha256": "96d4a5be69c07ad393597ece87c3d1fbcbb66a465445faae7a9b2768c85b2611"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      }
+    },
+    "all8Exact": true
+  },
+  "cases": {
+    "historical": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1224-historical/worker/offline-diagnostic.glb",
+          "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "bytes": 10356780,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/worker/receipt.json",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1226-phase1-historical/worker/receipt.json",
+          "reconstructFromPrior": "/tmp/offline-cg-result-pack-1224-historical/worker/receipt.json",
+          "priorSha": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+          "exactByteReplacements": [
+            {
+              "before": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+              "after": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+              "count": 1
+            }
+          ],
+          "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+          "bytes": 8211033,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1226,
+        "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 333,
+        "resolved": 333,
+        "rejected": 0,
+        "encodedRgbaBudget": 89653248
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "c96cac45b401d64f50d3145155e2c95d1aa175321998e4ce744e6718c0547766",
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [],
+        "includedCeilingIds": [],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ]
+      }
+    },
+    "p0": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1224-p0/worker/offline-diagnostic.glb",
+          "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "bytes": 10284932,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/worker/receipt.json",
+          "retainedExactAlias": null,
+          "reconstructFromPrior": "/tmp/offline-cg-result-pack-1224-p0/worker/receipt.json",
+          "priorSha": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "exactByteReplacements": [
+            {
+              "before": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+              "after": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+              "count": 1
+            },
+            {
+              "before": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6",
+              "after": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+              "count": 1
+            }
+          ],
+          "sha256": "5788f9a9c2e6eb7b9bcda94528681096d15cbe7c90a45e11e8c0fc19e3e64174",
+          "bytes": 8234566,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1226,
+        "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 339,
+        "resolved": 339,
+        "rejected": 0,
+        "encodedRgbaBudget": 91226112
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "c8314c4c499d4f52ce6d9a30c281bd7a062f6cd51fca8ae2543faed376e39459",
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [],
+        "includedCeilingIds": [],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ]
+      }
+    },
+    "active": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-active/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1224-active/worker/offline-diagnostic.glb",
+          "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "bytes": 10389808,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-active/worker/receipt.json",
+          "retainedExactAlias": null,
+          "reconstructFromPrior": "/tmp/offline-cg-result-pack-1224-active/worker/receipt.json",
+          "priorSha": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "exactByteReplacements": [
+            {
+              "before": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+              "after": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+              "count": 1
+            },
+            {
+              "before": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6",
+              "after": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+              "count": 1
+            }
+          ],
+          "sha256": "5617ea0a912438af4b9643a4895c5122bca0cdee481206f14507fc0ad1422b29",
+          "bytes": 8299382,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1226,
+        "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "9638d308ed7f7d91082ef2c0ee5e34aeb71c1927f0593599fcae2e0b8154616f",
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [
+          "ceiling-fictional-cafe-morning-light-reference-v1"
+        ],
+        "includedCeilingIds": [
+          "ceiling-fictional-cafe-morning-light-reference-v1"
+        ],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ]
+      }
+    },
+    "passive": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1224-passive/worker/offline-diagnostic.glb",
+          "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "bytes": 10389884,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/worker/receipt.json",
+          "retainedExactAlias": null,
+          "reconstructFromPrior": "/tmp/offline-cg-result-pack-1224-passive/worker/receipt.json",
+          "priorSha": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "exactByteReplacements": [
+            {
+              "before": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+              "after": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+              "count": 1
+            },
+            {
+              "before": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6",
+              "after": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f",
+              "count": 1
+            }
+          ],
+          "sha256": "ac39f25c35e6552142b140dec96463fb80c92d7f649ed8463ef06689cf71fa63",
+          "bytes": 8300763,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1226,
+        "sha256": "2cd36c503253f9c972d6848dde36e335e0e14e2eb15e246f3b52ebd73663dae0",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "f61c75badfcf52d02e5df963b5449bf605db5d19bcee6b0f57165f46de92f932",
+      "cgEvidence": {
+        "version": 1,
+        "ceilingPolicy": "include-registered",
+        "registeredCeilingIds": [
+          "ceiling-fictional-cafe-morning-light-reference-v1"
+        ],
+        "includedCeilingIds": [
+          "ceiling-fictional-cafe-morning-light-reference-v1"
+        ],
+        "removedPlanningRows": [
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-order",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-pickup",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-queue",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "kind-surface"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+            "role": "tint"
+          },
+          {
+            "zoneId": "zone-fictional-cafe-morning-light-entrance",
+            "role": "tint"
+          }
+        ],
+        "passiveCeiling": {
+          "policy": "passive-registered-white",
+          "changedCeilingIds": [
+            "ceiling-fictional-cafe-morning-light-reference-v1"
+          ],
+          "untouchedCeilingIds": []
+        }
+      }
+    }
+  },
+  "archive": {
+    "format": "USTAR+gzip9 mtime0 relative paths, modes, SHA and aliases; trace files separate gzip9 mtime0; prior raw GLB aliases; receipt exact restore via declared byte replacements once",
+    "small": {
+      "members": [
+        {
+          "path": "/tmp/offline-cg-pack-1226-p2-default-source-files.log",
+          "member": "tmp/offline-cg-pack-1226-p2-default-source-files.log",
+          "sha256": "6fa8254549428bd03428d61aec2907a0938a2f761a2a05c841061a4310ae6b7d",
+          "bytes": 18991,
+          "mode": "0o644",
+          "mtimeNs": 1798426875196676000
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1226-p2-optin-files.log",
+          "member": "tmp/offline-cg-pack-1226-p2-optin-files.log",
+          "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee",
+          "bytes": 54,
+          "mode": "0o644",
+          "mtimeNs": 1798426875668678700
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1226-phase2-active.log",
+          "member": "tmp/offline-cg-pack-1226-phase2-active.log",
+          "sha256": "05cdb0c1e4ec26f15159d2dfeee6276c3055fdb474455b6d050a4c49b5e6d3cc",
+          "bytes": 218,
+          "mode": "0o644",
+          "mtimeNs": 1798426963673172500
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1226-phase2-historical.log",
+          "member": "tmp/offline-cg-pack-1226-phase2-historical.log",
+          "sha256": "5099412c8727938fd5d27ca54f81415f61def826bbb64045f1799110754543ab",
+          "bytes": 224,
+          "mode": "0o644",
+          "mtimeNs": 1798426904028833500
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1226-phase2-p0.log",
+          "member": "tmp/offline-cg-pack-1226-phase2-p0.log",
+          "sha256": "2858f8dc8c4f2f4e98ef1ee2b0ed8268f3421c46e082604926ef603ffed03e98",
+          "bytes": 215,
+          "mode": "0o644",
+          "mtimeNs": 1798426936461023700
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1226-phase2-passive.log",
+          "member": "tmp/offline-cg-pack-1226-phase2-passive.log",
+          "sha256": "a38d51474066d6fc395e4aee3b740cb86f56559db938d40896e8d63a5b7538cc",
+          "bytes": 220,
+          "mode": "0o644",
+          "mtimeNs": 1798426987905304600
+        },
+        {
+          "path": "/tmp/offline-cg-requal1226-pure.log",
+          "member": "tmp/offline-cg-requal1226-pure.log",
+          "sha256": "3274ec665ed33c1ffe8038c7e610fe3b11efe7e98666ab7c8d70125c1c9a1c13",
+          "bytes": 2511,
+          "mode": "0o644",
+          "mtimeNs": 1798426874168670700
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-active/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-active/manifest.json",
+          "sha256": "9638d308ed7f7d91082ef2c0ee5e34aeb71c1927f0593599fcae2e0b8154616f",
+          "bytes": 2327,
+          "mode": "0o644",
+          "mtimeNs": 1798426936573024500
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-active/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-active/supervisor.json",
+          "sha256": "fc02aac22512b55eb737d0a30af865d5e26bf105e4805ad6d31209c32a440c38",
+          "bytes": 2593,
+          "mode": "0o644",
+          "mtimeNs": 1798426963369171000
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-active/worker.log",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-active/worker.log",
+          "sha256": "b3f0179793f4d8d00f295e5395db5215f7b2872c3f8774f323d33fb057ebfd10",
+          "bytes": 229,
+          "mode": "0o644",
+          "mtimeNs": 1798426962941168600
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-historical/manifest.json",
+          "sha256": "c96cac45b401d64f50d3145155e2c95d1aa175321998e4ce744e6718c0547766",
+          "bytes": 2272,
+          "mode": "0o644",
+          "mtimeNs": 1798426875760679200
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-historical/supervisor.json",
+          "sha256": "73bcd061d2478cc7d86f7df72214099f22e2f48c1c8135d194c0669e47cf7cab",
+          "bytes": 2522,
+          "mode": "0o644",
+          "mtimeNs": 1798426904028833500
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/worker.log",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-historical/worker.log",
+          "sha256": "41f120f0e451545730e704ac6d6ffb139073b9a9e6d63808a1ad7fcbe9618275",
+          "bytes": 230,
+          "mode": "0o644",
+          "mtimeNs": 1798426903672831500
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-p0/manifest.json",
+          "sha256": "c8314c4c499d4f52ce6d9a30c281bd7a062f6cd51fca8ae2543faed376e39459",
+          "bytes": 2284,
+          "mode": "0o644",
+          "mtimeNs": 1798426904164834300
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-p0/supervisor.json",
+          "sha256": "cfcb029778c7276a3dca66fb6c4f0eeff4c8d0600f0eca886d93e0eb90784f98",
+          "bytes": 2529,
+          "mode": "0o644",
+          "mtimeNs": 1798426936457023700
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/worker.log",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-p0/worker.log",
+          "sha256": "41a368dbad2a61c67e97a491fe7e4909fd9f1b0781da6d114eb0e3c1706114e2",
+          "bytes": 229,
+          "mode": "0o644",
+          "mtimeNs": 1798426936169022200
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-passive/manifest.json",
+          "sha256": "f61c75badfcf52d02e5df963b5449bf605db5d19bcee6b0f57165f46de92f932",
+          "bytes": 2747,
+          "mode": "0o644",
+          "mtimeNs": 1798426964165174800
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-passive/supervisor.json",
+          "sha256": "338385a4628a1e1234675f2cbf882439afd899084d9f45c1eac6011741319a87",
+          "bytes": 2792,
+          "mode": "0o644",
+          "mtimeNs": 1798426987905304600
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/worker.log",
+          "member": "tmp/offline-cg-result-pack-1226-phase2-passive/worker.log",
+          "sha256": "31932c5637086b33f73774ae41cb4e8f6c62bfa4c790be83c8e246de94a136a0",
+          "bytes": 229,
+          "mode": "0o644",
+          "mtimeNs": 1798426987625303000
+        },
+        {
+          "path": "/tmp/offline-cg-runtime-requal-1226-build.log",
+          "member": "tmp/offline-cg-runtime-requal-1226-build.log",
+          "sha256": "a1a85a6d712e41041adfdaea533867e9b5b6ba9f4f7f393be0a0840cd5c1ac79",
+          "bytes": 528,
+          "mode": "0o644",
+          "mtimeNs": 1798427001321378300
+        },
+        {
+          "path": "/tmp/offline-cg-runtime-requal-1226-dist-proof.json",
+          "member": "tmp/offline-cg-runtime-requal-1226-dist-proof.json",
+          "sha256": "88a5e465fbab7078f199d00c8da7c06c571fa2c07dda43a42ad71b76108efce5",
+          "bytes": 3072,
+          "mode": "0o644",
+          "mtimeNs": 1798427001517161200
+        }
+      ],
+      "bytes": 9877,
+      "sha256": "3c7293c99513662ed0395d65f77bedb479e4ee214ef5c74f7ff19caf872ede50",
+      "git": "89abaa2a2aedfdec8768be7b3dc022f633afdfd3",
+      "remoteGit": "89abaa2a2aedfdec8768be7b3dc022f633afdfd3",
+      "ok": true
+    },
+    "manifestAliases": [
+      {
+        "path": "/tmp/offline-cg-pack-1226-phase2-historical.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1226-phase2-historical/manifest.json",
+        "sha256": "c96cac45b401d64f50d3145155e2c95d1aa175321998e4ce744e6718c0547766",
+        "bytes": 2272,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1226-phase2-p0.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1226-phase2-p0/manifest.json",
+        "sha256": "c8314c4c499d4f52ce6d9a30c281bd7a062f6cd51fca8ae2543faed376e39459",
+        "bytes": 2284,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1226-phase2-active.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1226-phase2-active/manifest.json",
+        "sha256": "9638d308ed7f7d91082ef2c0ee5e34aeb71c1927f0593599fcae2e0b8154616f",
+        "bytes": 2327,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1226-phase2-passive.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1226-phase2-passive/manifest.json",
+        "sha256": "f61c75badfcf52d02e5df963b5449bf605db5d19bcee6b0f57165f46de92f932",
+        "bytes": 2747,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1226-phase1-historical.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1226-phase1-historical/manifest.json",
+        "sha256": "1d130e4ee88a4928e09bbad6e32592d3ac9cb4194c175dda1077ab593ac39a09",
+        "bytes": 2272,
+        "mode": "0o644"
+      }
+    ],
+    "traces": [
+      {
+        "path": "/tmp/offline-cg-result-pack-1226-phase2-historical/worker/trace.jsonl",
+        "rawBytes": 3746184,
+        "rawSha": "cd19fc23238ddf27bbcda5cffeac073415f962c93bcc75920860472867807b2f",
+        "mode": "0o644",
+        "bytes": 333956,
+        "sha256": "03c21ad1ee3c97df7601936ec9244a2772bd9e2d6acce57dedd686d8a630389d",
+        "git": "3cda20058565a91f10c759f542b4abcbfe92804e",
+        "remoteGit": "3cda20058565a91f10c759f542b4abcbfe92804e",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1226-phase2-p0/worker/trace.jsonl",
+        "rawBytes": 3185317,
+        "rawSha": "3350bea7b5154caf9c581a09334d74f0054ffe74e566b2b6c24cd3f1ac1d8f79",
+        "mode": "0o644",
+        "bytes": 289639,
+        "sha256": "eea66100dea6520e01ea6eabf8f6f61f409fe1dc283af77cb023db14e4d08b37",
+        "git": "5d07f4070db703b9388782da5c2d94e002499b7f",
+        "remoteGit": "5d07f4070db703b9388782da5c2d94e002499b7f",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1226-phase2-active/worker/trace.jsonl",
+        "rawBytes": 3206584,
+        "rawSha": "eb1c4792f2114bfb39ad7fa5f94000e2c1fd996a71560b8932ec4e47e3edb6d8",
+        "mode": "0o644",
+        "bytes": 289617,
+        "sha256": "18d868494cd7837ca98cabb235b4725dc12c568c549c1b78e333cca387e43d0b",
+        "git": "f64f98ef544ba00cbd71539a92c8da2ee68fd9df",
+        "remoteGit": "f64f98ef544ba00cbd71539a92c8da2ee68fd9df",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1226-phase2-passive/worker/trace.jsonl",
+        "rawBytes": 3205287,
+        "rawSha": "139e1b4e67f3ada094b88d9ceeee0cfb130f75cdda6c7cc200374c7738d06b2d",
+        "mode": "0o644",
+        "bytes": 289842,
+        "sha256": "9a8aa0ede84c01ec8eab82d767dd1e5b1d1bd05b0aafb285be0f3fb8323eb7ca",
+        "git": "2bc044de035a69338af467b819538a1e1f8c3942",
+        "remoteGit": "2bc044de035a69338af467b819538a1e1f8c3942",
+        "ok": true
+      }
+    ]
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "legacyHoldsRetained": true
+}
