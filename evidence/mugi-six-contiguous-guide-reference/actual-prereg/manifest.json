@@ -1,0 +1,25 @@
+{
+  "schema": "mugi-six-frame-original-material-actual-ready-v1",
+  "parentPlanGit": "d45371871a6fc1c791396b10f554d584a463a258",
+  "state": "SOURCE_ONLY_AST_PASS_NO_NEW_ACTUAL",
+  "source": [
+    {
+      "path": "/tmp/mugi-six-frame-original-material-driver-v1.py",
+      "bytes": 10667,
+      "sha256": "e88685bc204438b0d555bccde52a8007bf7981ccc4af545de1de908e6e6584c5",
+      "git": "596f608098219060ddaa0b60035be10cadf29f8d"
+    },
+    {
+      "path": "/tmp/mugi-six-frame-original-material-audit-v1.py",
+      "bytes": 10096,
+      "sha256": "b78c224e35d8d03fb7807c84e7f7406eb24010633056d29d3b95d68daf67e9f6",
+      "git": "b89a22408e5c228a8bd18a366f2442e5424d72fa"
+    }
+  ],
+  "baseStudio": "/tmp/mugi-xfx-crop-convergence-v2-prereg/studio.py SHA bfc92d0a33c1496ad1207b36fd1988cbe947dcb6e2b466116801eb73b51cd723",
+  "basePath": "/tmp/mugi-xfx-crop-convergence-v2-prereg/path.py SHA f5f7f7d883492ec605619fb745216199c46825722adf6d9d87ccde58aedf8e86",
+  "priorDecoder": "/tmp/mugi-closure-crop-control-decoder-v1.py Git e998069bc25adbf6b9461919477195dc48b8c925",
+  "staticValidation": "Actual source raw wall6 and glass bindings independently inspected via GLB JSON; parent route six exact poses; composed driver AST 35721chars/1 render call in loop; audit AST only. Generalized existing PNG decoder read actual B4 RGB exact PIL, 172800 bytes SHAaad8298c6dc6f7260062ec8861655b74e332cf1a71ccb273e006bddd5e6e2531.",
+  "launch": "D=/tmp/mugi-xfx-reference-actual/B\nP=/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json\ntest \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304 && python /tmp/scene-memory-source-v1/rss-monitor.py /tmp/mugi-six-frame-original-material-proc-v1 240 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/mugi-six-frame-original-material-driver-v1.py -- \"$P\" \"$D/cg-passive.glb\" \"$D/passive-direct-raw.json\" \"$D/passive-architecture-raw.json\" \"$D/cg-passive-ceiling-raw.json\" /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual /tmp/mugi-xfx-presentation-actual /tmp/mugi-xfx-B64-guide-actual /tmp/mugi-six-frame-original-material-actual-v1 && python /tmp/mugi-six-frame-original-material-audit-v1.py /tmp/mugi-six-frame-original-material-actual-v1 /tmp/mugi-six-frame-original-material-audit-v1.json",
+  "gates": "Fresh actual native 6 lowres frames 320×180 4spp 8fps, no animation/denoise/filter/source changes. First frame decoded historical B4 exactly before other captures; source/15 lights/current true-guide camera rig and native BVH/near5 all exact. All pixel source rays raw triangle+world points; each pair matched glass Mesh815 or six white partition meshes, same tri exact, both 2px inside owner category, exact projected ray same tri and geometric point error≤1e-5m; independent audit recalculates projection roster and numeric projection max≤0.0002px (geometry-only float error, no raster tolerance). All full true guide EXR range strict per frame, keep all failure coords, no OIDN. Motion-aware measurements only, no flicker or quality certification; raw images human review separately. Empty matched owner set HOLD. First capture/harness/source fail stop; completed guide range failures across6 retained as actual diagnostic not filtered. No video admission/old W5 job forgery."
+}
