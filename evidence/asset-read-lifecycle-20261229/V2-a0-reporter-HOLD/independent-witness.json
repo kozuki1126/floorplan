@@ -1,0 +1,40 @@
+{
+  "actualExit": 1,
+  "actualLaunchKiB": 4232988,
+  "actualStageSHA": "95fc1e21bedc371ff51890963fa88703f6e13b0770f37c128e0abf48f323a2d2",
+  "actualTargetHoldSHA": "0bfcdb09deb6ec5761ea2502743342d01c31d21f96930218266e6e752a3f971d",
+  "actualTargetLogSHA": "13ea7781cc8f8ef82adb7efc73392f0302669408fa18ce466e89c045958defcd",
+  "actualTestRerun": false,
+  "failed": [
+    "request-error preserves original rejection identity and closes owned DB exactly once",
+    "transaction-abort preserves original rejection identity and closes owned DB exactly once",
+    "transaction-throw preserves original rejection identity and closes owned DB exactly once",
+    "store-throw preserves original rejection identity and closes owned DB exactly once",
+    "get-throw preserves original rejection identity and closes owned DB exactly once",
+    "request-error-then-abort preserves original rejection identity and closes owned DB exactly once"
+  ],
+  "failedCount": 6,
+  "groupedOneAssertion": "expected \"vi.fn()\" to be called 1 times, but got 0 times",
+  "location": {
+    "closeExpectColumn": 117,
+    "column": 133,
+    "exactSourceLine": "  expect(f.open).toHaveBeenCalledTimes(1);expect(f.transaction).toHaveBeenCalledExactlyOnceWith('blobs','readonly');expect(f.close).toHaveBeenCalledTimes(1);",
+    "file": "src/lib/assetStoreReadLifecycle.test.ts",
+    "line": 48
+  },
+  "measuredMemoryGain": false,
+  "nativeOrBrowserAdmission": false,
+  "oldRuntimeSHA": "361ae5c36aaf245aba70b9d8df5758989c671d7659746f508fb1aac371deaca9",
+  "originalRunnerHoldPreserved": true,
+  "otherFailures": 0,
+  "passedCount": 4,
+  "reporterExcerptMissing": true,
+  "resourceHoldKiB": 4162548,
+  "resourceHoldSHA": "d1511bb8ef3576760ed625a3966ef235cffb8b56f5f7df9c82cdcc433615fb4f",
+  "source": [
+    1315,
+    "dc07dc169e075719485d64b93f3859b18b555e65c98b248bb7beae924104874e"
+  ],
+  "terminal": "PASS_EXPECTED_A0_CLOSE_WITNESS_ONLY_ORIGINAL_RUNNER_HOLD_PRESERVED",
+  "testSourceSHA": "b746a3b84449dc74befd9956353462ef870100470240a0f27329d80a9d9eff7d"
+}

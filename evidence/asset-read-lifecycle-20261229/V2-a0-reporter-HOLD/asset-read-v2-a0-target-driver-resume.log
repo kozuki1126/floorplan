@@ -1,0 +1,27 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1315,
+    "dc07dc169e075719485d64b93f3859b18b555e65c98b248bb7beae924104874e"
+  ],
+  "arm": "a0",
+  "actualExit": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=1",
+    "src/lib/assetStoreReadLifecycle.test.ts"
+  ],
+  "cwd": "/tmp/asset-read-lifecycle-1314-v3-v2-a0",
+  "MemAvailableKiB": 4232988,
+  "logSHA": "13ea7781cc8f8ef82adb7efc73392f0302669408fa18ce466e89c045958defcd",
+  "logBytes": 2415,
+  "sourceExact": true,
+  "gateError": "AssertionError()",
+  "adoption": false,
+  "actualBrowser": false
+}

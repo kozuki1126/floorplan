@@ -1,0 +1,42 @@
+{
+  "terminal": "CSJ36_CG_ONLY_BEVEL_NORMAL_SOURCE_PREREG",
+  "scope": "Source-only distinct normal shader experiment, not physical geometry. Existing V1 raw/whole visual HOLD/registry/placements unchanged. No execution.",
+  "sourceEvidence": "82d3dc108950b4cdb5faaa6baf0152c28333612b",
+  "rawActual": "a71416eebe7a79e2feec0ce9e8e3007839cd4ab7",
+  "studioActual": "f0dd06b4a438fc9a423789acab3547bc0fa8a7a3",
+  "originalStudioSource": "93946b3605fa6fef2ef0a1a2bfdce65be591c993",
+  "basis": {
+    "officialWhite": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_01.jpg",
+    "officialDrawing": "https://www.citizen-systems.co.jp/cms/c-s/printer/accessory/drawer_csj36/img/img_csj36_03.png",
+    "observed": "white product photo folded exterior appears rounded whereas raw studio sharp rectangular local edges. Exact radius not dimensioned; do not assign true radius or mutate mesh.",
+    "officialBlender": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/input/bevel.html",
+    "treatment": "CG only white_coated_shell_proxy Principled Normal input linked to Cycles ShaderNodeBevel, radius .0015m samples4 predeclared illustrative unmeasured. Other graph inputs, materials including drawer/key/feet, geometry, nominal and estimated protrusion, raw 3LOD/rays, camera/material/light/profile fixed. Not exported, no geometry/silhouette modification, no UV/logo/photo substitution."
+  },
+  "files": [
+    {
+      "path": "studio-bevel.py",
+      "git": "9851f55b3be1cdf0f8b7adbc8f8a654d433ca13b",
+      "sha256": "e772b21198228f6ccf5384a2ee9fc2855d1b589e8bfe80fdb05c47a113c9a469",
+      "bytes": 9771
+    },
+    {
+      "path": "audit-bevel.py",
+      "git": "94a81e3f37d7180911835bfb254754cb606e07b3",
+      "sha256": "f9bd20108b688c38c82a99aced45314b54b03bd265856a254aa01b23522aa9b2",
+      "bytes": 5206
+    }
+  ],
+  "gates": {
+    "A0": "fresh two baseline both decoded exact to historical originals. Source fixed shared-face world edge lines top-front/rear, top-side, upright corner, project actual camera, middle60% length. Core±1.5px and shoulder signed3.5..6px, only actual first-hit source shell, at least20 per group. Control boxes from historical image only then source role ray mask, shell/drawer≥500 and lock≥12; immutable A0 receipts. Candidate B forbidden until both baseline prefreeze passed. A1 identical graph/raw/profile/ROI and exact full image.",
+    "B": "only normal shader branch, all other graph/material inputs/raw/source imported geometry, exact A0 camera and ray masks. Quant screen: at least one of three mutual-face edge strips per view local core luminance highlight excess relative brighter shoulder increases≥1DN, B core excess≥−.5DN, core mean abs change≥1.5DN. Shoulders mean≤3/p95≤12DN, core near-white fraction≤+2%; fixed shell interior, drawer, lock source controls mean≤3/p95≤12DN and fixed far-background mean≤2/p95≤8DN. Physically indirect transport may change other pixels, reported diagnostic full changed pixel count; no broad mask/normalization or physical exact outside pixel claim. Rollback full decoded exact. If true HOLD stop, no radius tuning or threshold change.",
+    "visual": "Human local source comparison: subtle fold highlights remain stable in both views, no excessive glow/dark smear, original silhouette/proportions retained, no worsening lock/recess/feet. Whole quality still HOLD if cosmetic/weak; no physical radius, product exactness, placement registration or performance timing claim."
+  },
+  "commands": [
+    "mkdir /tmp/csj36dr240w-bevel-v1",
+    "for view in front-top rear-top; do blender -b -t 1 --python-exit-code 23 --python /tmp/csj36dr240w-bevel-source/studio-bevel.py -- /tmp/csj36dr240w-v1 /tmp/csj36dr240w-v1/raw-proof.json \"$view\" A0 /tmp/csj36dr240w-bevel-v1 || exit $?; done",
+    "python /tmp/csj36dr240w-bevel-source/audit-bevel.py /tmp/csj36dr240w-bevel-v1 /tmp/csj36dr240w-v1 --a0-only > /tmp/csj36dr240w-bevel-v1/prefreeze.json",
+    "for arm in B A1; do for view in front-top rear-top; do blender -b -t 1 --python-exit-code 23 --python /tmp/csj36dr240w-bevel-source/studio-bevel.py -- /tmp/csj36dr240w-v1 /tmp/csj36dr240w-v1/raw-proof.json \"$view\" \"$arm\" /tmp/csj36dr240w-bevel-v1 || exit $?; done; done",
+    "python /tmp/csj36dr240w-bevel-source/audit-bevel.py /tmp/csj36dr240w-bevel-v1 /tmp/csj36dr240w-v1 > /tmp/csj36dr240w-bevel-v1/actual-audit.json"
+  ],
+  "budget": "six actual 640²/48 spp CPU1 seed17 fixed, prior baseline approx 1min each; Bevel docs warns cost, no GPU/latency claim. No actual by child; AST checked both. Only root grants."
+}

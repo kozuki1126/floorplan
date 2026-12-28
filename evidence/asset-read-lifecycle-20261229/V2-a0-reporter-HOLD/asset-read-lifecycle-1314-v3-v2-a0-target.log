@@ -1,0 +1,31 @@
+
+ RUN  v4.1.10 /tmp/asset-read-lifecycle-1314-v3-v2-a0
+
+ ❯ src/lib/assetStoreReadLifecycle.test.ts (10 tests | 6 failed) 20ms
+     × request-error preserves original rejection identity and closes owned DB exactly once 5ms
+     × transaction-abort preserves original rejection identity and closes owned DB exactly once 1ms
+     × transaction-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × store-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × get-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × request-error-then-abort preserves original rejection identity and closes owned DB exactly once 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > request-error preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > transaction-abort preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > transaction-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > store-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > get-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > request-error-then-abort preserves original rejection identity and closes owned DB exactly once
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/lib/assetStoreReadLifecycle.test.ts:48:133
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+   Start at  07:54:53
+   Duration  6.02s (transform 4.17s, setup 0ms, import 5.61s, tests 20ms, environment 0ms)
+
