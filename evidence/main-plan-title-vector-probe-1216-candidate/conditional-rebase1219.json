@@ -1,0 +1,51 @@
+{
+  "scope": "current source-only exact endpoint rebase; no execution",
+  "previous1216": "215196460b4df27253cbccf0916d32c41747db7a61740160df4617aff5e3663d",
+  "endpoint1219": {
+    "count": 1219,
+    "sha256": "567275f2980128e4a524bc0c28177c8a29fe1cd05a2caac1da9e7375f276a1ce",
+    "currentRootExact": true,
+    "sourceOnlyAdditions": [
+      "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json",
+      "src/lib/equipmentServiceEndpointReferenceV1.test.ts",
+      "src/lib/equipmentServiceEndpointReferenceV1.ts"
+    ]
+  },
+  "prospectiveTitle1221": {
+    "count": 1221,
+    "sha256": "e248a7560527297ebbcbe86050cfff1723d2f541690e705a5c42962094cce3ad",
+    "delta": {
+      "src/lib/planSvg.worker.ts": {
+        "before": {
+          "bytes": 11216,
+          "sha256": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013",
+          "git": "770b5118aefb03cf8441c5a17d0fe4ac8127820d"
+        },
+        "after": {
+          "bytes": 12238,
+          "sha256": "3c8ab65fc37416727d131bc42345f5be028629535a44f93076dfc6ac32c9fb30",
+          "git": "e39e43de3c989bc9d8c40e34a816cd7404bc4429"
+        }
+      },
+      "src/lib/planPdfTitleInkProbeV1.ts": {
+        "before": null,
+        "after": {
+          "bytes": 8266,
+          "sha256": "c586968de92d22d9b6e74cdafe130102193e708ce7daa8c36f2527f7273736ac",
+          "git": "1bef95d842519474fde7b39bdcaf94c7c1304cb1"
+        }
+      },
+      "src/lib/planPdfTitleInkProbeV1.test.ts": {
+        "before": null,
+        "after": {
+          "bytes": 6535,
+          "sha256": "ad495a521fb7b060259a539a1e58ce3026f8ca54be475907e4f32df7db4f826b",
+          "git": "f5af7d26e7f4487d52af9c1fc047dd741ba1ed0b"
+        }
+      }
+    }
+  },
+  "algorithm": "sorted logical src path, SHA256 + two spaces + relative path + LF",
+  "firstRead": "initial conditional comparison observed 1216 root vs 1219 endpoint exact3 additions; root adopted during subsequent write assertion, reran on verified current1219 matching endpoint exactly; no source failure or source edit",
+  "driver": "separate temporary actual stage copy only; fixture source/old baseline paths present; actual/browser pending"
+}

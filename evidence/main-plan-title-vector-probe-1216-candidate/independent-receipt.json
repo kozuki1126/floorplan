@@ -1,0 +1,376 @@
+{
+  "scope": "independent PyMuPDF native PDF and raster comparison, not printed/JIS/browser/installation certification",
+  "terminal": "PASS",
+  "checks": [
+    {
+      "check": "cafe/actual-transparent-probe",
+      "ok": true,
+      "detail": {
+        "inside": 0,
+        "outside": 80393
+      }
+    },
+    {
+      "check": "cafe/old-source.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/old-svg",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/old-dxf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/old-ordinary.pdf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/A0-old-vector",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/A0-A1-byte-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/A0-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "cafe/A0-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/B-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "cafe/B-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/A1-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "cafe/A1-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/old-nine-selectable-lines",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/exact-added-title-only",
+      "ok": true,
+      "detail": {
+        "old": [
+          "0",
+          "5m",
+          "1",
+          "2",
+          "3",
+          "4",
+          "外形幅 9000",
+          "外形奥行 11500",
+          "▼ 道路・入口側"
+        ],
+        "new": [
+          "0",
+          "5m",
+          "1",
+          "2",
+          "3",
+          "4",
+          "外形幅 9000",
+          "外形奥行 11500",
+          "▼ 道路・入口側",
+          "図名 平面図 · 図番 FP-01 · 尺度 1:100 · 単位 mm"
+        ]
+      }
+    },
+    {
+      "check": "cafe/all-native-strokes-rects-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/native-exterior-lengths-paper-mm",
+      "ok": true,
+      "detail": {
+        "expected": [
+          90.0,
+          115.0
+        ],
+        "native": [
+          90.00000822279188,
+          5.999999830457899,
+          5.999999830457899,
+          115.00000033908421,
+          9.59999542236328,
+          9.59999542236328
+        ]
+      }
+    },
+    {
+      "check": "cafe/old-native-text-spans-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/title-embedded-font-exact",
+      "ok": true,
+      "detail": [
+        "FloorplanDraftJPTitle"
+      ]
+    },
+    {
+      "check": "cafe/title-baseline-mm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/title-bbox-inside-padded-target",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "cafe/raster-target-only-pixels",
+      "ok": true,
+      "detail": {
+        "changed": 7389,
+        "outside": 0,
+        "target": [
+          1682,
+          2097,
+          3156,
+          2158
+        ]
+      }
+    },
+    {
+      "check": "cafe/300dpi-target-only-pixels",
+      "ok": true,
+      "detail": {
+        "changed": 23316,
+        "outside": 0,
+        "target": [
+          2483,
+          3095,
+          4660,
+          3187
+        ]
+      }
+    },
+    {
+      "check": "atelier/actual-transparent-probe",
+      "ok": true,
+      "detail": {
+        "inside": 0,
+        "outside": 87370
+      }
+    },
+    {
+      "check": "atelier/old-source.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/old-svg",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/old-dxf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/old-ordinary.pdf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/A0-old-vector",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/A0-A1-byte-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/A0-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "atelier/A0-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/B-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "atelier/B-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/A1-A3",
+      "ok": true,
+      "detail": [
+        419.9996005588107,
+        297.0000885009765
+      ]
+    },
+    {
+      "check": "atelier/A1-raster-image-count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/old-nine-selectable-lines",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/exact-added-title-only",
+      "ok": true,
+      "detail": {
+        "old": [
+          "0",
+          "5m",
+          "1",
+          "2",
+          "3",
+          "4",
+          "外形幅 8400",
+          "外形奥行 10800",
+          "▼ 通路・入口側"
+        ],
+        "new": [
+          "0",
+          "5m",
+          "1",
+          "2",
+          "3",
+          "4",
+          "外形幅 8400",
+          "外形奥行 10800",
+          "▼ 通路・入口側",
+          "図名 平面図 · 図番 FP-01 · 尺度 1:100 · 単位 mm"
+        ]
+      }
+    },
+    {
+      "check": "atelier/all-native-strokes-rects-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/native-exterior-lengths-paper-mm",
+      "ok": true,
+      "detail": {
+        "expected": [
+          84.0,
+          108.0
+        ],
+        "native": [
+          83.99999762641058,
+          6.000010596381293,
+          6.000010596381293,
+          107.99999694824218,
+          9.59999542236328,
+          9.59999542236328
+        ]
+      }
+    },
+    {
+      "check": "atelier/old-native-text-spans-exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/title-embedded-font-exact",
+      "ok": true,
+      "detail": [
+        "FloorplanDraftJPTitle"
+      ]
+    },
+    {
+      "check": "atelier/title-baseline-mm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/title-bbox-inside-padded-target",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "atelier/raster-target-only-pixels",
+      "ok": true,
+      "detail": {
+        "changed": 7531,
+        "outside": 0,
+        "target": [
+          1682,
+          2097,
+          3156,
+          2158
+        ]
+      }
+    },
+    {
+      "check": "atelier/300dpi-target-only-pixels",
+      "ok": true,
+      "detail": {
+        "changed": 23539,
+        "outside": 0,
+        "target": [
+          2483,
+          3095,
+          4660,
+          3187
+        ]
+      }
+    }
+  ],
+  "pass": 46,
+  "total": 46
+}

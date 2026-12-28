@@ -1,0 +1,67 @@
+{
+  "scope": "current1219 source-only title candidate target and type logs; actual PDF/browser pending",
+  "base": {
+    "count": 1219,
+    "sha256": "567275f2980128e4a524bc0c28177c8a29fe1cd05a2caac1da9e7375f276a1ce"
+  },
+  "candidate": {
+    "count": 1221,
+    "sha256": "e248a7560527297ebbcbe86050cfff1723d2f541690e705a5c42962094cce3ad"
+  },
+  "logicalLinks": {
+    "src/data": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/data",
+    "src/assets": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/assets"
+  },
+  "exactDelta": {
+    "src/lib/planSvg.worker.ts": {
+      "before": {
+        "bytes": 11216,
+        "sha256": "be1fb1e138d5cf14f9c3cdb861f697fccc17734e1a4b0c0fc607e7d718243013",
+        "git": "770b5118aefb03cf8441c5a17d0fe4ac8127820d"
+      },
+      "after": {
+        "bytes": 12238,
+        "sha256": "3c8ab65fc37416727d131bc42345f5be028629535a44f93076dfc6ac32c9fb30",
+        "git": "e39e43de3c989bc9d8c40e34a816cd7404bc4429"
+      }
+    },
+    "src/lib/planPdfTitleInkProbeV1.ts": {
+      "before": null,
+      "after": {
+        "bytes": 8266,
+        "sha256": "c586968de92d22d9b6e74cdafe130102193e708ce7daa8c36f2527f7273736ac",
+        "git": "1bef95d842519474fde7b39bdcaf94c7c1304cb1"
+      }
+    },
+    "src/lib/planPdfTitleInkProbeV1.test.ts": {
+      "before": null,
+      "after": {
+        "bytes": 6535,
+        "sha256": "ad495a521fb7b060259a539a1e58ce3026f8ca54be475907e4f32df7db4f826b",
+        "git": "f5af7d26e7f4487d52af9c1fc047dd741ba1ed0b"
+      }
+    }
+  },
+  "target": {
+    "bytes": 227,
+    "sha256": "1ea4baba70405960f7231d0159075746a8d3be83d4bcd4838d33d93cfeceeab3",
+    "git": "d51dc1616804dd88bb84a022a14faefe1db2222b"
+  },
+  "appTsc": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "nodeTsc": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "rebase": {
+    "bytes": 2154,
+    "sha256": "befb5c66b63617643b523624016ece7cb2f5bf9d93668fb36eeda5cd0a71a0a1",
+    "git": "85ba18176a1d67470db190b9e0108087072eb535"
+  },
+  "actualBrowser": "HOLD_UNAVAILABLE",
+  "actualNodePdf": "PENDING"
+}
