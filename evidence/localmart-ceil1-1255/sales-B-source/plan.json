@@ -1,0 +1,174 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fiction-localmart",
+  "fixtureCount": 21,
+  "expectedRawTriangleCount": 86702,
+  "source": {
+    "nativeSha256": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+    "canonicalSha256": "5c1eee47134d7ef826283c9540f33eaa2a96b1fd8a8ef1dd9f23f07aa9184d61",
+    "glbSha256": "f6bf8cddde747d8de7af071253bf454c702316c63cf562915e715fd5e7d97dbf",
+    "rawReceiptSha256": "266d46b6ccdaa2be3d9c978fda94efab0fce87d67520b9d973e498427f60de4e",
+    "expectedRawTerminal": "LOCALMART_CEIL1_RAW_ARM_REFERENCE_ONLY_NOT_ADMITTED",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "5692e7e8cd5bdd57ab72a0139795b7f6b1082af4fb65599550ec460b8971d700",
+      "terminal": "LOCALMART_1255_CEIL1_B_RAW_INDEPENDENT_SOURCE_GEOMETRY_ONLY",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "f59eecba382183c3c75c0ab6d6803471bd514e44b3ed5a070b58ed7312c37930",
+      "terminal": "LOCALMART_1255_CEIL1_B_FIXED_SALES_CAMERA_ONLY",
+      "allShotsExact": true
+    }
+  },
+  "shots": [
+    {
+      "id": "LOCALMART-sales-whole",
+      "label": "Central source customer aisle, registered gondolas and rear cold case; empty shelf/ceiling absent",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        5213,
+        7600,
+        1620
+      ],
+      "aimPlanMmFL": [
+        5765,
+        550,
+        1130
+      ],
+      "lensMm": 28,
+      "sourceCameraContext": "Central source customer aisle, registered gondolas and rear cold case; empty shelf/ceiling absent",
+      "targets": [
+        {
+          "ownerId": "fx-mart-gondola1-1",
+          "pointPlanMmFL": [
+            3642.00000018999,
+            3932.100259177992,
+            513.3726684496569
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-1",
+          "pointPlanMmFL": [
+            6783.99999981001,
+            3079.4390358893215,
+            170.3943459914139
+          ]
+        },
+        {
+          "ownerId": "fx-mart-gondola2-2",
+          "pointPlanMmFL": [
+            6783.99999981001,
+            5099.487822455685,
+            801.0031413109825
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled1",
+          "pointPlanMmFL": [
+            3947.7960132447415,
+            407.71672520176946,
+            1129.9999952316284
+          ]
+        },
+        {
+          "ownerId": "fx-mart-chilled3",
+          "pointPlanMmFL": [
+            5765.000005371716,
+            549.9999313938391,
+            1129.9999952316284
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "LM reference exterior key",
+        "shape": "DISK",
+        "locationWorldM": [
+          5.4,
+          -8.16,
+          5.67
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 2600,
+        "sizeM": 8,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference overhead fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          -3.78,
+          1.92,
+          8.1
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          0
+        ],
+        "illustrativeEnergyW": 1800,
+        "sizeM": 9,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "LM reference rear fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          4.32,
+          6.72,
+          5.4
+        ],
+        "targetWorldM": [
+          0,
+          0,
+          1
+        ],
+        "illustrativeEnergyW": 1100,
+        "sizeM": 7,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "limitations": [
+    "Private authored one source ceiling FL2640–2700; no lights/stock/roof/site geometry added; passive source ceiling, no structural/installation/safety/cooling claims; B visual diagnostic uses original camera/lighting; A0 prior actual not new same-run visual A1."
+  ]
+}
