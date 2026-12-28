@@ -1,3 +1,4 @@
+import {PRIVATE_W5_ENABLED_V4} from '../lib/walkthroughPrivateFlagV4';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Archive,
@@ -72,6 +73,7 @@ interface ExportPanelProps {
   requestCgGlb?: (options: CgGlbExportOptions) => Promise<Blob>;
   requestThreePng: () => Promise<Blob>;
   onImport: (raw: string) => boolean | Promise<boolean>;
+  walkthroughPackage?: {show:boolean;ready:boolean;requestPackage:()=>Promise<string>};
 }
 
 export const EXPORT_PERFORMANCE_EVENT = 'floorplan:export-performance';
@@ -198,7 +200,8 @@ export function CgGlbExportControl({ceilingCount,busy,request,save,run}:{ceiling
   </details>;
 }
 
-export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport }: ExportPanelProps) {
+export function ExportPanel({ readOnly = false, document: doc, activeLevelId, validation, requestGlb, requestCgGlb, requestThreePng, onImport, walkthroughPackage }: ExportPanelProps) {
+  const privateWalkthrough=PRIVATE_W5_ENABLED_V4&&walkthroughPackage!==undefined;
   const fileRef = useRef<HTMLInputElement>(null);
   const [businessSampleId,setBusinessSampleId]=useState(BUSINESS_SAMPLE_CHOICES[0]?.id??'');
   const [sampleBusy,setSampleBusy]=useState(false);
@@ -208,6 +211,7 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
 
   const [equipmentSelection,setEquipmentSelection] = useState({levelId:'',fixtureId:''});
   const [busy, setBusy] = useState<string | null>(null);
+  const walkthroughBusyRef=useRef(false),ordinaryOutputRef=useRef(0);
   const [message, setMessage] = useState<{ text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } | null>(null);
   const { project } = doc;
   const activeLevel = doc.levels.find((level) => level.id === activeLevelId) ?? doc.levels[0];
@@ -232,11 +236,12 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
   }, []);
 
   const run = (label: string, task: () => Promise<string | void> | string | void, recoveryOwn=false) => async () => {
-    if (busy) return;
+    if (busy||(privateWalkthrough&&walkthroughBusyRef.current)) return;
     if(!recoveryOwn)recovery.invalidate();
     const startedAt = exportNow();
     setBusy(label);
     setMessage(null);
+    if(privateWalkthrough)ordinaryOutputRef.current++;
     try {
       // Give React one completed paint opportunity to expose aria-busy / "書き出し中".
       // Dense SVG/A3 construction then runs in the export worker; the same boundary
@@ -251,8 +256,16 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
       setMessage({ text: `${label}の書き出しに失敗: ${error instanceof Error ? error.message : String(error)}`, tone: 'error' });
       publishExportPerformance({ label, phase: 'failed', elapsedMs: exportNow() - startedAt });
     } finally {
+      if(privateWalkthrough)ordinaryOutputRef.current=Math.max(0,ordinaryOutputRef.current-1);
       setBusy(null);
     }
+  };
+  const requestWalkthroughInput=async()=>{
+    if(!privateWalkthrough||!walkthroughPackage?.ready||busy||walkthroughBusyRef.current||ordinaryOutputRef.current!==0)return;
+    walkthroughBusyRef.current=true;setBusy('制作素材ZIP');setMessage(null);
+    try{recovery.invalidate();setMessage({text:await walkthroughPackage.requestPackage(),tone:'success'});}
+    catch(error){setMessage({text:error instanceof Error?error.message:'制作素材ZIPの出力に失敗しました',tone:'error'});}
+    finally{walkthroughBusyRef.current=false;setBusy(null);}
   };
 
   const items: { label: string; icon: React.ReactNode; handler: () => void; note: string }[] = [
@@ -501,6 +514,10 @@ export function ExportPanel({ readOnly = false, document: doc, activeLevelId, va
           </div>
         </details>
         {requestCgGlb&&<CgGlbExportControl key={project.id} ceilingCount={doc.ceilings.length} busy={busy} request={requestCgGlb} run={run} save={(blob,options)=>downloadBlob(blob,`${projectStem()}_CG_${options.ceilingPolicy}${options.ceilingSurfacePolicy==='passive-registered-white'?'_passive-white':''}.glb`)}/>}
+        {privateWalkthrough&&walkthroughPackage?.show&&<details className="panel-disclosure" data-role="walkthrough-input-package-v4">
+          <summary style={{minHeight:44}} onKeyDown={event=>{if(event.code==='Space')event.stopPropagation();}}><span>制作素材ZIP（参考）</span><span className="disclosure-summary-value">未レンダー</span></summary>
+          <div className="panel-disclosure-content"><button type="button" className="secondary wide" style={{minHeight:44}} disabled={busy!==null||!walkthroughPackage.ready} aria-busy={busy==='制作素材ZIP'} onClick={requestWalkthroughInput}>{busy==='制作素材ZIP'?'書き出し中…':'CG・撮影計画をまとめる'}</button><p className="hint">{walkthroughPackage.ready?'標準白天井・照合用源データ・CG素材のみ。動画未生成。':'現在の撮影計画を確認してください。'}</p></div>
+        </details>}
         <ArchitecturalOpeningNativePdfDownload document={doc} activeLevelId={activeLevelId} filenameStem={drawingStem()} busy={busy} run={run}/>
         <TenantOpeningCoordinationDownload document={doc} activeLevelId={activeLevelId} busy={busy!==null} readOnly={readOnly} onOutputStart={recovery.invalidate}/>
         <p className="hint">全出力は初期検討用です。施工・申請用の最終成果物ではありません。</p>

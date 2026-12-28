@@ -55,6 +55,8 @@ import { MetricsPanel } from './components/MetricsPanel';
 import { ViewPanel } from './components/ViewPanel';
 import { WalkthroughSidecarPanel } from './components/WalkthroughSidecarPanel';
 import { useWalkthroughSidecarAppSession } from './lib/useWalkthroughSidecarAppSession';
+import {canStartWalkthroughAwareThreeExportV4,createWalkthroughPackageBridgeV4,trackWalkthroughAwareThreeExportV4,useWalkthroughPackageExportV4} from './lib/useWalkthroughPackageExportV4';
+import {PRIVATE_W5_ENABLED_V4} from './lib/walkthroughPrivateFlagV4';
 import { SceneErrorBoundary } from './components/SceneErrorBoundary';
 import { useAppDialog, type AppDialogCopy } from './components/AppDialog';
 import { generateZonesWithDiagnostics, ZONE_KINDS } from './data/templates';
@@ -861,6 +863,7 @@ function FloorplanEditorApp() {
   const [validationFocus, setValidationFocus] = useState<ValidationFocus | null>(null);
   const [activeValidationIssueId, setActiveValidationIssueId] = useState<string | null>(null);
   const [pendingThreeExports, setPendingThreeExports] = useState(0);
+  const [walkthroughPackageBridge]=useState(createWalkthroughPackageBridgeV4);
   const [topologyPending, setTopologyPending] = useState(false);
   const [dimensionReferenceSession,setDimensionReferenceSession]=useState<DimensionReferenceAppSession|null>(null);
   const snapStep = 0.25;
@@ -3248,19 +3251,22 @@ function FloorplanEditorApp() {
     });
   }, []);
 
-  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState): Promise<Blob> => {
+  const requestThreeExport = useCallback(async (kind: 'glb' | 'png', cgOptions?: CgGlbExportOptions, cgOwner?: HistoryState, walkthroughToken?:object): Promise<Blob> => {
+    if(!canStartWalkthroughAwareThreeExportV4(walkthroughPackageBridge,walkthroughToken,PRIVATE_W5_ENABLED_V4))throw new Error('制作素材の出力中です');
     if(tenantConceptActiveRef.current)throw new Error('概念3D検証を閉じて通常3D出力を実行してください。');
     const assertCgOwner=()=>{if(cgOptions&&(kind!=='glb'||!cgOwner||presentRef.current!==cgOwner||frontageAuthoringLiveRef.current.topologyPending||frontageAuthoringLiveRef.current.rightTab!=='export'||gestureBaseRef.current))throw new Error('CG用GLBの設計が変更されました。現在の設計から再度出力してください');};
     assertCgOwner();
+    trackWalkthroughAwareThreeExportV4(walkthroughPackageBridge,PRIVATE_W5_ENABLED_V4,1);
     setPendingThreeExports((current) => current + 1);
     try {
       const handle = await acquireThreeExportHandle();
       if(cgOptions){assertCgOwner();const blob=await handle.exportGlb(cgOptions);assertCgOwner();return blob;}
       return kind === 'glb' ? await handle.exportGlb() : await handle.capturePng();
     } finally {
+      trackWalkthroughAwareThreeExportV4(walkthroughPackageBridge,PRIVATE_W5_ENABLED_V4,-1);
       if (appMountedRef.current) setPendingThreeExports((current) => Math.max(0, current - 1));
     }
-  }, [acquireThreeExportHandle]);
+  }, [acquireThreeExportHandle,walkthroughPackageBridge]);
 
   const requestGlb = useCallback(() => requestThreeExport('glb'), [requestThreeExport]);
   const requestCgGlb = useCallback((options:CgGlbExportOptions) => requestThreeExport('glb',options,history.present), [requestThreeExport,history.present]);
@@ -3370,6 +3376,14 @@ function FloorplanEditorApp() {
     panelAvailable:rightPanelOpen&&!focusMode&&activeDrawer!=='left',topologyPending,
     appDialogOpen:appDialog.open||!!dimensionReferenceSession,tenantConceptActive:tenantConceptActive||!!tenantConceptIntent,pendingThreeExports,
   });
+  const walkthroughPackageLiveGuard=useCallback((expected:object,epoch:number,levelId:string)=>appMountedRef.current&&presentRef.current===expected&&walkthroughReplacementRef.current===epoch&&activeLevelIdRef.current===levelId&&frontageAuthoringLiveRef.current.rightTab==='export'&&!frontageAuthoringLiveRef.current.topologyPending&&!gestureBaseRef.current&&!tenantConceptActiveRef.current,[]);
+  const requestWalkthroughPackageProducer=useCallback((options:CgGlbExportOptions,expected:object,token:object)=>{
+    if(presentRef.current!==expected)return Promise.reject(new Error('CG用GLBの設計が変更されました'));
+    return requestThreeExport('glb',options,presentRef.current,token);
+  },[requestThreeExport]);
+  const walkthroughPackage=useWalkthroughPackageExportV4({featureEnabled:PRIVATE_W5_ENABLED_V4,document:documentValue,historyOwner:history.present,replacementEpoch:walkthroughReplacementEpoch,activeLevelId:resolvedActiveLevelId,
+    scopeAllowed:viewMode==='three'&&(viewSettings.template==='presentation'||viewSettings.template==='walkthrough')&&rightTab==='export'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left'&&!topologyPending&&!appDialog.open&&!dimensionReferenceSession&&!tenantConceptActive&&!tenantConceptIntent,
+    acceptedRecord:walkthroughSidecar.session.record,acceptedPending:walkthroughSidecar.pending,readAccepted:walkthroughSidecar.readAcceptedExportReference,stillLive:walkthroughPackageLiveGuard,bridge:walkthroughPackageBridge,requestProducer:requestWalkthroughPackageProducer});
   // One SAR350 case preview: ephemeral view state, independent from checkout/NKB and history.
   const [sar350Rotation,setSar350Rotation]=useState<Sar350TrialRotation>(180);
   const [sar350Draft,setSar350Draft]=useState<{owner:AppHistory;document:typeof documentValue;request:Sar350TrialRequest;preview:Sar350PlacementTrial}|null>(null);
@@ -3991,7 +4005,7 @@ function FloorplanEditorApp() {
                 <div className="dimension-reference-entry">
                   <button type="button" className="secondary wide" aria-haspopup="dialog" disabled={topologyPending||pendingThreeExports>0||appDialog.open||tenantConceptActive||!!dimensionReferenceSession} onClick={event=>setDimensionReferenceSession({document:documentValue,levelId:resolvedActiveLevelId,opener:event.currentTarget})}>寸法参考候補（別作業）</button>
                 </div>
-                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} onImport={handleImport} />
+                <ExportPanel readOnly={interactionMode === 'viewing'} document={documentValue} activeLevelId={resolvedActiveLevelId} validation={activeExportValidation} requestGlb={requestGlb} requestCgGlb={topologyPending?undefined:requestCgGlb} requestThreePng={requestThreePng} walkthroughPackage={PRIVATE_W5_ENABLED_V4?walkthroughPackage:undefined} onImport={handleImport} />
               </>
             )}
           </div>

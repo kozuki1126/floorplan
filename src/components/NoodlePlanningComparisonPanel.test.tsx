@@ -20,11 +20,11 @@ function panel(doc:FloorplanDocument,key:string|null,visible=true,status:'origin
 describe('noodle comparison compact disclosure / original reservation stays unplaced',()=>{
  it.each(ids)('exact original %s, independent synthetic example and source figures',async id=>{
   const doc=await load(id),ref=doc.project.planningReference!,gap=ref.gaps.find(g=>g.key==='noodle')!;
-  expect(planningReferenceStatus(doc)).toBe('original-layout');expect(gap.rectMm).toEqual([1550,250,900,650]);
+  expect(planningReferenceStatus(doc)).toBe('original-layout');expect(gap.state).toBe('unplaced-reference');expect(gap.rectMm).toEqual([1550,250,900,650]);
   const before=JSON.stringify(doc);
   const markup=panel(doc,'noodle');
   expect(markup).toContain('data-role="noodle-planning-comparison" data-state="source-comparison-only"');
-  expect(markup).toContain('P0　麺ゆで機・未配置');expect(markup).toContain('元仮枠 W 900 × D 650 mm（参考）');
+  expect(markup).toContain('P0　麺ゆで機・元未配置予約');expect(markup).toContain('元仮枠 W 900 × D 650 mm（参考）');
   expect(markup).toContain('未配置予約（5）');expect(markup).toContain('比較のみ・未配置／適合未判定');
   expect(markup).toContain('麺ゆで機：寸法・方式比較（6機種）');
   expect(markup).not.toMatch(/<details[^>]*data-role="noodle-(comparison|synthetic)-details"[^>]*\sopen[= >]/);
@@ -65,7 +65,7 @@ describe('noodle comparison compact disclosure / original reservation stays unpl
   expect(overlay).toContain('data-gap-key="noodle" data-reference-state="unplaced-reference" data-rect-mm="1550,250,900,650"');
   expect(overlay).not.toMatch(/500,650|data-role="noodle|data-fit-extent/);
   expect(panel(doc,null)).not.toContain('data-role="noodle-planning-comparison"');expect(panel(doc,'hood')).not.toContain('data-role="noodle-planning-comparison"');expect(panel(doc,'noodle',false)).not.toContain('data-role="noodle-planning-comparison"');
-  if(id!=='ramen-quick')expect(markup).toContain('参考候補：MREY参考・未登録（登録・配置なし）');
+  if(id!=='ramen-quick'){expect(gap.candidateReference?.state).toBe('unregistered-reference');expect(markup).toContain('参考候補：MREY参考・未登録（元記録：登録・配置なし）');}
   expect(JSON.stringify(doc)).toBe(before);
  });
  it('fails closed edited/missing level reference, no source rows or synthetic examples',async()=>{

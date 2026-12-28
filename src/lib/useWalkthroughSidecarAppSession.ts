@@ -16,6 +16,12 @@ export function walkthroughAppEditLeaseIsCurrent(issued:WalkthroughAppLease,curr
  return walkthroughAppLeaseIsCurrent(issued,current,replacementEpoch)&&checked===issued.document&&expected===accepted;
 }
 const initial=(owner:SidecarOwner):State=>({session:emptyWalkthroughSidecarSession(owner),checked:null,pending:false});
+/** Read-only reference boundary for the separate export scope. No view lease or mutations. */
+export function readWalkthroughAcceptedExportReferenceV4(current:Pick<State,'session'|'checked'|'pending'>,expected:FloorplanDocument,epoch:number,liveEpoch:number){
+ const record=current.session.record;
+ if(liveEpoch!==epoch||current.session.owner.projectId!==expected.project.id||current.session.owner.replacementEpoch!==epoch||current.pending||current.checked!==expected||!record||record.sourceState!=='current')return null;
+ return {record,checkedDocument:expected};
+}
 /** App-lifetime in-memory reference only. Committed layout effect owns
  * generation; replacement epoch is synchronously invalidated before dispatch. */
 export function useWalkthroughSidecarAppSession(document:FloorplanDocument,replacementEpoch:number,replacementRef:{readonly current:number},scope:WalkthroughSidecarScope){
@@ -92,7 +98,12 @@ export function useWalkthroughSidecarAppSession(document:FloorplanDocument,repla
   if(!issued||!stillCurrent(issued)||current.pending||current.checked!==issued.document||!current.session.record)return;
   adopt(issued,{session:clearWalkthroughSidecarRecord(current.session,issued.owner,()=>stillCurrent(issued)),checked:null,pending:false,notice:'cleared'});
  },[adopt,stillCurrent]);
+ /** Read-only export reference, deliberately separate from the view editing lease.
+  * Source hash is rederived by the production package after this exact reference check. */
+ const readAcceptedExportReference=useCallback((expected:FloorplanDocument,epoch:number)=>{
+  return readWalkthroughAcceptedExportReferenceV4(stateRef.current,expected,epoch,replacementRef.current);
+ },[replacementRef]);
  const session=reconcileWalkthroughSidecarSession(state.session,owner);
  const sameOwner=session===state.session;
- return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit};
+ return {scope,owner,session,pending:sameOwner&&(state.pending||!!session.record&&state.checked!==document),notice:sameOwner?state.notice:undefined,onLoad,onSave,onClear,onApplyEdit,readAcceptedExportReference};
 }

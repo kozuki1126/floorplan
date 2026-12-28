@@ -1,4 +1,6 @@
 import type { SamplePlanningGap, SamplePlanningReferenceV1, StoreProject, FloorplanDocument } from '../types';
+import {readPlanningAssetCause} from '../lib/planningAssetCauseReadoutV1';
+import {PlanningAssetCauseReadout} from './PlanningAssetCauseReadout';
 import { drawablePlanningGap, planningGapRect, sanitizePlanningReference, type PlanningReferenceStatus } from '../lib/planningReservationReference';
 import {mbco4ePlanningReference} from '../lib/mbco4ePlanningReference';
 import {Mbco4ePlanningDossier} from './Mbco4ePlanningDossier';
@@ -103,6 +105,7 @@ export function PlanningReservationOverlay({display,project,activeLevelId,scale}
 }
 export function PlanningReservationPanel({reference,status,project,activeLevelId,visible,selectedKey,onToggle,onSelect,nkbTrialControls,checkoutPreviewControls,sar350PreviewControls,mbcoDocument}:{reference:SamplePlanningReferenceV1;status:PlanningReferenceStatus;project:StoreProject;activeLevelId:string;visible:boolean;selectedKey:string|null;onToggle:()=>void;onSelect:(key:string)=>void;nkbTrialControls?:NkbPlacementTrialControls;checkoutPreviewControls?:CheckoutPlacementPreviewControls;sar350PreviewControls?:Sar350PlacementPreviewControls;mbcoDocument?:FloorplanDocument}){
  const selected=reference.gaps.find(g=>g.key===selectedKey);
+ const candidateCauses=visible&&selected&&mbcoDocument?.project.id===project.id?readPlanningAssetCause(mbcoDocument,reference,selected.key,activeLevelId):null;
  const mbcoReference=selected?mbco4ePlanningReference(reference,selected):null;
  const assemblyReadout=selected&&mbcoReference?mbco4eAssemblyPlanningReadout(reference,selected,project,status,activeLevelId):null;
  const catalogComparison=selected&&mbcoReference?mbco5eReservationComparison(reference,selected,project,status,activeLevelId):null;
@@ -138,10 +141,11 @@ export function PlanningReservationPanel({reference,status,project,activeLevelId
     </select>
    </label>
    {selected&&<div data-role="planning-reservation-detail" aria-label="選択した未配置予約の詳細" style={{border:'1px solid var(--border)',borderRadius:6,padding:8,fontSize:12,overflowWrap:'anywhere'}}>
-    <strong>{selected.priority}　{selected.label}・未配置</strong>
+    <strong>{selected.priority}　{selected.label}・元未配置予約</strong>
     {selected.rectMm?<p data-role="planning-reservation-frame" style={{margin:'5px 0'}}>元仮枠 W {selected.rectMm[2]} × D {selected.rectMm[3]} mm（参考）</p>:<p style={{margin:'5px 0'}}>位置・寸法未確定（図示なし）</p>}
     {!!selected.rectMm&&!drawablePlanningGap(selected,reference,project,activeLevelId,status)&&<p>元の位置は現階に図示できません・要確認。</p>}
-    {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（登録・配置なし）</p>}
+    {selected.candidateReference&&!spfReference&&<p>参考候補：{selected.candidateReference.label}（元記録：登録・配置なし）</p>}
+    {candidateCauses&&<PlanningAssetCauseReadout readout={candidateCauses}/>}
     {spfReference&&<Spf120PlanningDossier key={reference.origin.sourceVersion+':'+selected.key} readout={spfReference}/>}
     {noodleReference&&<NoodlePlanningComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={noodleReference}/>}
     {longCheckoutReference&&<CheckoutLongRunComparisonPanel key={reference.origin.sourceVersion+':'+selected.key} readout={longCheckoutReference} customPlateContext={mbcoDocument&&mbcoDocument.project.id===project.id&&JSON.stringify(mbcoDocument.project.planningReference)===JSON.stringify(sanitizePlanningReference(reference))?{document:mbcoDocument,visible,activeLevelId,selectedGapKey:selected.key}:undefined}/>}
