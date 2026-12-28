@@ -1,0 +1,323 @@
+{
+  "terminal": "HOLD_PLANNING_RESERVATION_AND_UNVERIFIED_DOOR_SWEEP",
+  "scope": "fictional source planning only, native placement not adopted; exact original source 21 fixtures unchanged except selected pose",
+  "nativeOriginalSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "candidateSha": "525f010b86f0e471e135539837e119594e723ebdb4eedbbd67ffa2c35b18f483",
+  "candidateBytes": 40329,
+  "fixtureId": "fx-mart-pos",
+  "oldPose": {
+    "x": 0.35,
+    "y": 7.4,
+    "rotation": 0
+  },
+  "newPose": {
+    "x": 0.45,
+    "y": 8.075,
+    "rotation": 90
+  },
+  "centerMm": [
+    1300,
+    8300
+  ],
+  "nominalWdhMm": [
+    1700,
+    450,
+    1380
+  ],
+  "nativeAnchorMm": [
+    450,
+    8075
+  ],
+  "frontNormal": [
+    1,
+    0
+  ],
+  "oldAabbMm": [
+    350,
+    7400,
+    2050,
+    7850
+  ],
+  "newAabbMm": [
+    1075,
+    7450,
+    1525,
+    9150
+  ],
+  "fixturePairsTested": 210,
+  "fixtureOverlapPairs": [],
+  "otherFixtures20": true,
+  "wallRows": [
+    {
+      "id": "wall-mart-back",
+      "conservativeRectMm": [
+        -75,
+        -75,
+        10875,
+        75
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 7375
+    },
+    {
+      "id": "wall-mart-left",
+      "conservativeRectMm": [
+        -75,
+        -75,
+        75,
+        9675
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 1000
+    },
+    {
+      "id": "wall-mart-right",
+      "conservativeRectMm": [
+        10725,
+        -75,
+        10875,
+        9675
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 9200
+    },
+    {
+      "id": "wall-mart-front",
+      "conservativeRectMm": [
+        -75,
+        9525,
+        10875,
+        9675
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 375
+    },
+    {
+      "id": "wall-mart-stock-front",
+      "conservativeRectMm": [
+        -60,
+        2140,
+        3360,
+        2260
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 5190
+    },
+    {
+      "id": "wall-mart-stock-side",
+      "conservativeRectMm": [
+        3240,
+        -60,
+        3360,
+        2260
+      ],
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 5466.01545918048
+    }
+  ],
+  "routes": [
+    {
+      "id": "entry-central",
+      "rectMm": [
+        4350,
+        2600,
+        5900,
+        9500
+      ],
+      "widthMm": 1550,
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 2825,
+      "allFixtureOverlap": []
+    },
+    {
+      "id": "chilled-front",
+      "rectMm": [
+        3450,
+        950,
+        10300,
+        2500
+      ],
+      "widthMm": 1550,
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 5311.1321768526905,
+      "allFixtureOverlap": []
+    },
+    {
+      "id": "stock-staff",
+      "rectMm": [
+        1100,
+        2300,
+        2100,
+        7100
+      ],
+      "widthMm": 1000,
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 350,
+      "allFixtureOverlap": []
+    },
+    {
+      "id": "right-loop",
+      "rectMm": [
+        7400,
+        2800,
+        9250,
+        6750
+      ],
+      "widthMm": 1850,
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 5916.555163268572,
+      "allFixtureOverlap": []
+    },
+    {
+      "id": "front-cross",
+      "rectMm": [
+        2500,
+        7050,
+        8100,
+        8200
+      ],
+      "widthMm": 1150,
+      "candidateOverlapMm2": 0,
+      "candidateNominalGapMm": 975,
+      "allFixtureOverlap": []
+    }
+  ],
+  "queue": {
+    "rectMm": [
+      2400,
+      7150,
+      4000,
+      8400
+    ],
+    "overlapMm2": 0,
+    "nominalGapMm": 875
+  },
+  "checkoutZone": {
+    "rectMm": [
+      0,
+      7200,
+      2350,
+      9400
+    ],
+    "contains": true
+  },
+  "nativeOpenings": [
+    {
+      "id": "opening-mart-receiving",
+      "hostWallId": "wall-mart-back",
+      "operation": "sliding",
+      "kind": "door",
+      "offset": 1.65,
+      "width": 1.1,
+      "height": 2.2
+    },
+    {
+      "id": "opening-mart-entry",
+      "hostWallId": "wall-mart-front",
+      "operation": "sliding",
+      "kind": "door",
+      "offset": 5.4,
+      "width": 2.4,
+      "height": 2.25
+    },
+    {
+      "id": "opening-mart-glass-left",
+      "hostWallId": "wall-mart-front",
+      "operation": "fixed",
+      "kind": "window",
+      "offset": 2.1,
+      "width": 1.8,
+      "height": 1.8
+    },
+    {
+      "id": "opening-mart-glass-right",
+      "hostWallId": "wall-mart-front",
+      "operation": "fixed",
+      "kind": "window",
+      "offset": 8.7,
+      "width": 2.2,
+      "height": 1.8
+    },
+    {
+      "id": "opening-mart-stock",
+      "hostWallId": "wall-mart-stock-front",
+      "operation": "sliding",
+      "kind": "door",
+      "offset": 1.6,
+      "width": 1.1,
+      "height": 2.1
+    }
+  ],
+  "allNativeOpeningOperations": [
+    "sliding",
+    "fixed"
+  ],
+  "sourceStaffPartitionConservativeBoundsMm": [
+    1055,
+    2255,
+    2145,
+    7145
+  ],
+  "staffPartitionOverlapMm2": 0,
+  "staffPartitionGapMm": 305,
+  "generatedStaffDoor": {
+    "pivotRawMm": [
+      1840,
+      7085.6
+    ],
+    "planningOnlyRadiusMm": 500,
+    "conservativeBoxMm": [
+      1340,
+      6585.6,
+      2340,
+      7585.6
+    ],
+    "candidateBoxOverlapMm2": 25086.000000000065,
+    "exactSweepUnknown": true,
+    "note": "raw door leaf is generated staff-zone geometry not native explicit opening; exact sweep/clearance unknown; full circle box is conservative diagnostic only"
+  },
+  "unplacedRegisterCounterReserve": {
+    "rectMm": [
+      350,
+      8150,
+      2050,
+      8800
+    ],
+    "overlapMm2": 292500,
+    "source": "DESIGN_BRIEF.md exact x0.35..2.05 y8.15..8.8",
+    "notNativeFixture": true
+  },
+  "noPhysicalSafetyOperationClaim": true,
+  "noRuntimeOrNativeWrite": true,
+  "sourcePins": {
+    "designBriefSHA": "057e38d39595a620fed818cbb36ff353139bad7d5db43991b17370e55b339e0f",
+    "sourceGeneratorSHA": "aceac31502674f18efd589bd28ed7244e8b81d51f5dcbed514d8a6fa7d275e75",
+    "priorStaticAuditSHA": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+    "registeredCatalogSHA": "7b9e68c897ac9593da25c2e0d1f0c25f93cd6cdf2f9745a951eafb6d2ea5c75d",
+    "rawSHA": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+    "visibilityReceiptSHA": "0335a5d408f2e40e8d81a2bc8e967244bfc2706e5c00f2bbd2d4c80fa844c41f"
+  },
+  "sourceCandidateGit": "d2845183adabfb23c421542de896c4552a9077c4",
+  "nextPlanningOnly": {
+    "posCenterMm": [
+      1300,
+      8450
+    ],
+    "posUnrotatedAnchorMm": [
+      450,
+      8225
+    ],
+    "rotationDeg": 90,
+    "boundsMm": [
+      1075,
+      7600,
+      1525,
+      9300
+    ],
+    "sourceDoorConservativeBoxNominalGapMm": 14.4,
+    "oldReservationOverlapMm2": 292500,
+    "requiresCoDesignOfUnplacedRegisterCounterReserve": true,
+    "sourceDesignNotSolved": true
+  },
+  "nextCamera": "No new actual camera until source holds resolved; after design passes, use east approach and source front +X, full geometric bounds margin4%, prereg actual visibility and occupation thresholds. No hidden geometry."
+}

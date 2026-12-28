@@ -1,0 +1,78 @@
+{
+  "terminal": "SOURCE_ONLY_AST_PARSE_PASS_NO_BLENDER_EXECUTION",
+  "scope": "Separate static geometry gate then one explicitly permitted actual diagnostic frame into private staging only. No renderer/package/video admission, no ledger frame or producer receipt, no quality approval.",
+  "paths": {
+    "offline_v3_benchmark_render.py": {
+      "size": 10317,
+      "sha256": "14f55c8d8fd01f461dddffa25a6777fbd91a93848a975e67c6d6a876ed3019f8",
+      "git": "878f27cd59e0738df2e634f76f98edafc978161e"
+    },
+    "offline_v3_geometry_gate.py": {
+      "size": 11550,
+      "sha256": "0c3de6224111099afe4a9f7a892077bf3e24be86cbf50054cbb179df8db10b18",
+      "git": "5e1db05a73e479e2f5697ab278b5bc3fdcbd1f13"
+    }
+  },
+  "exactArchivedInput": {
+    "archiveSHA256": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+    "sceneSHA256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "preflightSha256": "5a36c7c658f6239b95a23f9a96562e9a86268f0874bd2c625d58ff518c491661",
+    "jobSHA256": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+    "journalSHA256": "4a73ad63deed3922933f54b184df44a5b859da301cfb47cb71b98f380071e045",
+    "handoffRawSHA256": "f75a7deaef4ff4f5e862b54ab837d3b8b0b23f68190ef95b5efedbcc6cc63ce8",
+    "poseSetSHA256": "c5a476416dea7b7e18318b65b546c2c7ee976ff10abfa284a9075cae75c7a982",
+    "ledgerArchiveManifestGit": "826bf9c608863bc176e4d5d11f291373f3d60975",
+    "allPending": 312,
+    "oldFrameCount": 0
+  },
+  "geometryGate": {
+    "staticOnly": true,
+    "rawTriangles": 187018,
+    "oldBrowserHistoricalTriangles": 186954,
+    "sameAsOldGeometryNotAsserted": true,
+    "sourceFixtures": 30,
+    "sampleMarginM": 0.23,
+    "nearFrustumM": 0.35,
+    "maxSegmentM": 0.05,
+    "24fpsFrames": 312,
+    "24fpsNearRays": 1560,
+    "40HzSamples": 522,
+    "40HzSegments": 520,
+    "40HzNearRays": 2610,
+    "closedDoorRays": {
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "leafCount": 2,
+      "widthM": 1.6,
+      "heightM": 2.1,
+      "originsM": [
+        [
+          0.15,
+          -6.15,
+          1.62
+        ],
+        [
+          0.95,
+          -6.15,
+          1.62
+        ]
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "maxDistanceM": 0.8,
+      "firstHitEachDistinctLeaf": true
+    },
+    "criteria": "exact current v3 context/handoff, actual same import raw triangle count/fixture IDs, zero issues on all rays/sample paths, no segment across hard cut, exact static leaves first hits, unchanged imported geometry/material fingerprint and actual input bytes; otherwise HOLD no render. Old geometry witness only method/threshold, not inherited acceptance."
+  },
+  "renderGate": {
+    "scope": "frame120 selected after cut at5s, current planned1280\u00d7720/32spp, CPU1, exact lens26mm source and pose; external one-frame permit file pinned separately after actual static PASS; re-import and recompute entire gate equal before rendering, preserve HOLD on mismatch.",
+    "lighting": "historical W1 neutral three-area fixed reference, no actual lights/energy certification, no source mesh/material edits/hidden geometry.",
+    "output": "fresh private staging directory candidate-frame-000120.png + receipt.json, no ledger file or generic producer/accepted receipt. Only actual RGB8 PNG structural/hash check and source identity; terminal UNVERIFIED... requires independent visual review. No production or video.",
+    "permitFields": "schema floorplan-offline-v3-one-frame-local-permit-v1, action render-one-private-diagnostic-frame, scope exact-frame120-no-ledger-write-no-encoding, exact job/scene/handoff/gateReceipt/benchmarkDriver/blenderBinary hashes, frameIndex 120, settings 1280\u00d7720/32spp/threads1, lightingPreset historical-W1-neutral-three-area-reference-v1. Not created now; actual explicit root grant required."
+  },
+  "geometryCommand": "blender -b -t 1 --python-exit-code 23 --python /tmp/walkthrough-offline-v3-benchmark-render-candidate/offline_v3_geometry_gate.py -- --scripts-root /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts --geometry-helper /tmp/W5-camera-static-lineage/static-bvh-probe.py --native-dir /tmp/W5b-recovered-inputs --producer-dir /tmp/offline-cg-result-pack-sar-header-1227-historical --package /tmp/floorplan-cafe-offline-v3-frozen1227.zip --preflight-receipt /tmp/floorplan-cafe-offline-v3-preflight-receipt.json --ledger-root /tmp/floorplan-cafe-offline-v3-ledger-actual --handoff /tmp/floorplan-cafe-offline-v3-ledger-actual/benchmark-frame120.json --out /tmp/floorplan-cafe-offline-v3-static-geometry.json",
+  "renderCommandTemplate": "blender -b -t 1 --python-exit-code 23 --python /tmp/walkthrough-offline-v3-benchmark-render-candidate/offline_v3_benchmark_render.py -- --scripts-root /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts --geometry-helper /tmp/W5-camera-static-lineage/static-bvh-probe.py --native-dir /tmp/W5b-recovered-inputs --producer-dir /tmp/offline-cg-result-pack-sar-header-1227-historical --package /tmp/floorplan-cafe-offline-v3-frozen1227.zip --preflight-receipt /tmp/floorplan-cafe-offline-v3-preflight-receipt.json --ledger-root /tmp/floorplan-cafe-offline-v3-ledger-actual --handoff /tmp/floorplan-cafe-offline-v3-ledger-actual/benchmark-frame120.json --gate-driver /tmp/walkthrough-offline-v3-benchmark-render-candidate/offline_v3_geometry_gate.py --geometry-receipt /tmp/floorplan-cafe-offline-v3-static-geometry.json --expected-geometry-receipt-sha256 ACTUAL_GATE_SHA --permit FRESH_ROOT_PERMIT_JSON --expected-permit-sha256 ACTUAL_PERMIT_SHA --out /tmp/floorplan-cafe-offline-v3-benchmark-frame120-unverified",
+  "tests": "Syntax AST parse only. Actual static gate and render both not executed. Do not rerun failed thresholds or reinterpret prior old image. No arbitrary frame interpolation/audio."
+}
