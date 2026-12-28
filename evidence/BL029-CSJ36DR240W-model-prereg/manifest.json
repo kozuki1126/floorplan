@@ -1,0 +1,81 @@
+{
+  "terminal": "CSJ36DR240W_CLOSED_OFF_SOURCE_ONLY_PREREG",
+  "scope": "No actual Blender/GLB/test/render executed. Pure synthetic geometry/method sanity only. Existing native, registry, cost and requirement counts unchanged; actual source-model/visual admission pending.",
+  "sourceEvidence": "82d3dc108950b4cdb5faaa6baf0152c28333612b",
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "8d1519701bd553d0dd8027327726d33e586d2bda",
+      "sha256": "0504ff42c7d3bc27f7f2b899d7263042c939dd248133f9dbc31bfa7baec11dd6",
+      "bytes": 8062
+    },
+    {
+      "path": "verify_raw.py",
+      "git": "02125ad709956c5d9a0aabdb05208f4000537500",
+      "sha256": "5f27c59697d3d71b53a92bc5713746fe787f426688c378584f5aead2e8813e28",
+      "bytes": 7854
+    },
+    {
+      "path": "studio.py",
+      "git": "93946b3605fa6fef2ef0a1a2bfdce65be591c993",
+      "sha256": "1eae4bd0421d4688492caf16111ed696c26d0c64334d7a06c800cd85229d7326",
+      "bytes": 4955
+    }
+  ],
+  "assetId": "citizen-csj36dr240w-closed-off-reference",
+  "nominalMm": [
+    278,
+    395,
+    108
+  ],
+  "modeledReferenceMm": [
+    278,
+    397.5,
+    108
+  ],
+  "sourceNominalAndEstimate": "strict nominal shell x±139, y±197.5, z10..108; feet FL0..10 from diagram, actual y-center pitch352 and front30. Estimated x±124 (248 diagram interpretation), radius7.5, drawer panel dimensions and recess, lock centered (source front photo), projection +2.5mm beyond body (example not actual maximum), rear small slot/circular hole shallow visual reference proxies depth1.5 without real fixing; far omits rear shallow details. No open tray/keys/currency/cable/attachment mechanism, operation/safety/physical compatibility not claimed.",
+  "LOD": [
+    {
+      "lod": "near",
+      "triangles": 1092,
+      "draws": 4,
+      "parts": [
+        408,
+        12,
+        192,
+        480
+      ]
+    },
+    {
+      "lod": "mid",
+      "triangles": 756,
+      "draws": 4,
+      "parts": [
+        408,
+        12,
+        96,
+        240
+      ]
+    },
+    {
+      "lod": "far",
+      "triangles": 204,
+      "draws": 4,
+      "parts": [
+        32,
+        12,
+        64,
+        96
+      ]
+    }
+  ],
+  "staticChecks": "All3 AST pass; pure generated analytic arrays fed to independent verifier geometry/ray/winding/closed-manifold/positive-volume/bounds/duplicate predicates only (no Blender/GLB). Exact each16 rays; all synthetic pass. Actual verifier must independently parse byte GLB and pass; no posthocs threshold.",
+  "materialScope": "painted light neutral and metal/rubber visual proxies; no exact material alloy/BRDF; shell and face separate with genuine geometric perimeter recess; actual feet/shell and lock/drawer contact allowed at intended interface, no exact duplicate triangles, no claim coplanar overlap absent where physical surfaces meet.",
+  "commands": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/csj36dr240w-source-v1/generate.py -- /tmp/csj36dr240w-v1",
+    "python /tmp/csj36dr240w-source-v1/verify_raw.py /tmp/csj36dr240w-v1 > /tmp/csj36dr240w-v1/raw-proof.json",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/csj36dr240w-source-v1/studio.py -- /tmp/csj36dr240w-v1 /tmp/csj36dr240w-v1/raw-proof.json front-top",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/csj36dr240w-source-v1/studio.py -- /tmp/csj36dr240w-v1 /tmp/csj36dr240w-v1/raw-proof.json rear-top"
+  ],
+  "gates": "generate output dir must be new; independent raw PASS first; each actual studio 640²48spp CPU1 seed17 fixed world/3 area light no denoise/adaptive. Actual imported triangles1092, 4 mats/draw, exact bounds, body/feet/lock/source identity; visual source shape/white finish, real front seam and center lock, dark feet, rear recess proxy, no actual rear full reference. Stop first HOLD; preserve all exact actual source/outputs; no physical or registration."
+}
