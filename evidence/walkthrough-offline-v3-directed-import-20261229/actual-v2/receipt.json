@@ -1,0 +1,245 @@
+{
+  "terminal": "PRIVATE_DIRECTED_CPU_FRAME_CAPTURED_UNVERIFIED",
+  "stage": "AFTER_RENDER",
+  "pins": {
+    "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "archive": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+    "job": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+    "preflight": "5a36c7c658f6239b95a23f9a96562e9a86268f0874bd2c625d58ff518c491661",
+    "journal": "4a73ad63deed3922933f54b184df44a5b859da301cfb47cb71b98f380071e045",
+    "scene": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "derivative": "acc76d954750dbe97b7a41e637cc6635c6fd4781a94069b92547404b328f7cb3",
+    "rawLineage": "e39ab4317ad334e649ed0b1c7f704afa75d9b5d6d11d6b680a73f220e8dc4c02",
+    "importAudit": "0cf421d417be6dcb6183cf42bc18236479626ae13ca223304bae6b065afaffa8",
+    "handoffFile": "f75a7deaef4ff4f5e862b54ab837d3b8b0b23f68190ef95b5efedbcc6cc63ce8",
+    "handoff": "c38bdb1187a2783619d2da95495caca2abc6656019ff1bafe37565580bfff53a",
+    "plan": "dbcde142c51fd77a2401246fb87e8ea6ad5b21b1c6eb770f39451afa59aa6316",
+    "historicalHeld": "cc1792e537e4798bd69d8e5d90a4184e58fa3d6f9649db2e95583edf167c33cd"
+  },
+  "permitSha256": "36630c7d2c2f094802be8d3cd2d01b0efcd02c6b4ac49247e7fe96638f52133a",
+  "restoredStaticCollisionReceiptSha256": "0c3aed1874cd15aa1e6023f887ee8181c6a718ac5540eafb4d8db6b05e7d4892",
+  "rendererAdmission": false,
+  "packageAdmission": false,
+  "videoAdmission": false,
+  "audio": "none",
+  "video": "none",
+  "scope": "private source-preserved CPU frame diagnostic, prior visual HOLD separate; no physical/quality/producer admission",
+  "configuration": {
+    "render": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 1,
+      "resolution": [
+        1280,
+        720
+      ],
+      "samples": 32,
+      "seed": 17,
+      "denoise": false,
+      "adaptive": false,
+      "maxBounces": 6,
+      "diffuseBounces": 3,
+      "glossyBounces": 3,
+      "transmissionBounces": 4,
+      "viewTransform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0,
+      "pixelAspect": 1,
+      "output": "PNG RGB8",
+      "lightingPreset": "historical-W1-neutral-three-area-reference-v1"
+    },
+    "referenceLights": [
+      {
+        "name": "REFERENCE W1 exterior key",
+        "locationM": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotationEulerRad": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "powerReferenceW": 2600.0,
+        "sizeM": 8.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 overhead fill",
+        "locationM": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotationEulerRad": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "powerReferenceW": 1800.0,
+        "sizeM": 9.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "REFERENCE W1 rear fill",
+        "locationM": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotationEulerRad": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "powerReferenceW": 1100.0,
+        "sizeM": 7.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "worldReferenceColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldReferenceStrength": 0.45,
+    "originalSceneSha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "privateDerivativeSha256": "acc76d954750dbe97b7a41e637cc6635c6fd4781a94069b92547404b328f7cb3",
+    "producerDriverSha256": "8523194254c05370c9d186cd695c341f3d73cbba39cb8bc21729b0dd92fbf507",
+    "blenderBinarySha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "lensAndPosePolicy": "exact verified slot pose, separate hash; no interpolation across cuts"
+  },
+  "configurationSha256": "5765e9a34dccc2176124d5f7b1eebd9caec9fed050c8e780aa331bc3465beebf",
+  "pose": {
+    "index": 120,
+    "shotId": "interior",
+    "levelId": "level_ground",
+    "localFrame": 0,
+    "timeSecondsExact": {
+      "numerator": 5,
+      "denominator": 1
+    },
+    "localTimeSecondsExact": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "firstFrameOfShot": true,
+    "transitionAtFirstFrame": {
+      "kind": "hard-cut",
+      "reason": "closed-door-reference",
+      "openingId": "opening-fictional-cafe-morning-light-entry"
+    },
+    "planEyeMmFL": [
+      5000.0,
+      10950.0,
+      1620.0
+    ],
+    "gltfEyeM": [
+      0.5,
+      1.62,
+      5.2
+    ],
+    "blenderEyeM": [
+      0.5,
+      -5.2,
+      1.62
+    ],
+    "gltfForward": [
+      0.0,
+      -0.052335956243,
+      -0.998629534755
+    ],
+    "blenderForward": [
+      0.0,
+      0.998629534755,
+      -0.052335956243
+    ],
+    "blenderUp": [
+      0.0,
+      0.052335956243,
+      0.998629534755
+    ],
+    "blenderCameraBasisRows": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.052335956243,
+        -0.998629534755
+      ],
+      [
+        0.0,
+        0.998629534755,
+        0.052335956243
+      ]
+    ],
+    "blenderQuaternionWXYZ": [
+      0.725374371012,
+      0.688354575694,
+      0.0,
+      0.0
+    ],
+    "aim": {
+      "kind": "yaw-pitch",
+      "authoredYawUnwrappedDeg": 0.0,
+      "displayYawWrappedDeg": 0.0,
+      "pitchDeg": -3.0
+    },
+    "lens": {
+      "sensorFit": "HORIZONTAL",
+      "focalLengthMm": 26.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightEquivalentMm": 20.25,
+      "nearClipM": 0.05,
+      "horizontalFovDeg": 69.390307062468,
+      "verticalFovDeg": 42.554173413155,
+      "aspect": {
+        "width": 16,
+        "height": 9
+      },
+      "pixelAspect": 1
+    }
+  },
+  "poseSha256": "718bb562560f6c8d25cc5bbb9bcc5ec538ebe0ed5cc9d2bf63648bd09f6dc5bf",
+  "device": {
+    "requested": "CPU",
+    "configured": "CPU",
+    "gpuClaim": false
+  },
+  "freshSourceGeometry": true,
+  "frame": {
+    "index": 120,
+    "path": "candidate-frame-000120.png",
+    "width": 1280,
+    "height": 720,
+    "colorType": 2,
+    "bitDepth": 8,
+    "inflatedScanlineBytes": 2765520,
+    "inflatedScanlinesSha256": "20841d875fc651a470efe30711a62c43643d94f76326a71e864fbf5e832f90d5",
+    "fileBytes": 1378556,
+    "fileSha256": "03db25e3d1ceda65f3377fbd1f56693f642f128741c4144988b17bfbcf0e6308"
+  },
+  "durationSecondsObserved": 138.91504633799923,
+  "sourceGeometryUnchanged": true,
+  "visualQuality": "PENDING independent actual review; coincident inverse-facing surface behavior and collision safety not certified"
+}
