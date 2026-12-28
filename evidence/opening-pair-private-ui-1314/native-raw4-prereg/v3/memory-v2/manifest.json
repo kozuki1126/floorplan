@@ -1,0 +1,110 @@
+{
+  "terminal": "OPENING_PAIR_1314_V3_RAW4_STREAMING_FALLBACK_SOURCE_ONLY",
+  "priorPreregGit": "0b4bca7e3ccc941d18adbe8d303284ab1cbda18c",
+  "source": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "stage": "/tmp/offline-cg-source-opening-pair-private-1314-v3-native-raw4",
+  "sameAlreadyVerifiedStage": true,
+  "outputsUnchanged": true,
+  "oldRunnerRetained": true,
+  "files": {
+    "raw4-streaming.py": {
+      "git": "53faa9b7c3e99e8018968aa3695728d6223a2653",
+      "sha": "42d1d7b11f620bcbd866418b5356ad0253686052e404dc6d69d9bd904acec3ee",
+      "bytes": 16764
+    },
+    "resume.sh": {
+      "git": "4222110a5f1cb6f630503c05cba66cc1dffc332b",
+      "sha": "5ad1e7b8669ef2534d17ac8098b2f9ec3d00321c9757e9e3af9e89f677243c85",
+      "bytes": 1865
+    },
+    "qualification-pins.json": {
+      "git": "baf10db934ed9ac84b795dafe4973a788ba95454",
+      "sha": "f80268a64c550430d37ef4edc10e40be80514973b4aef5efe92c434deda5a4ac",
+      "bytes": 9973
+    },
+    "pins.txt": {
+      "git": "6cf78fd2bc3b845aa75d60bb2fad6d1f0d7954bc",
+      "sha": "2a0c05d0c21e537f5922aba4a877e83ce0034245c63391ec30d0981c752a820f",
+      "bytes": 415
+    }
+  },
+  "originalPureActual": {
+    "count": 27,
+    "logSha": "c50bba2dd6a1d6638f6814c088a0ecd642dbab29283bce1a4510a7953c8b017a",
+    "noRerun": true
+  },
+  "firstHoldsLocalHashes": {
+    "/tmp/opening-pair-private-1314-v3-native-prepare-actual.log": {
+      "bytes": 926,
+      "sha256": "3bfe1074085e02d04943064afdd31d108ff336ad6764207302b3ea9b16a435fe",
+      "git": "869ed432fec205e57b9d8b494158e4c5e4142ff6"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-pure-driver.log": {
+      "bytes": 364,
+      "sha256": "b297d5005c015aa398b735569d6fc36230936b70492dd0522646fc424ef8a788",
+      "git": "4271c48dbce587c678631462176eddfcdd4c2db6"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-pure-driver-resume.log": {
+      "bytes": 364,
+      "sha256": "1c5b58c515fcf2870a608c21da1ec6164bcc4760f44ee629191f02d6428793a9",
+      "git": "9a81cfee093b8022f858e9938f194b83d0366989"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-pure-driver-resume2.log": {
+      "bytes": 464,
+      "sha256": "36687b6fac543f3b1b5fa5f86eb37c8e7a19e744661659d527af12c6c26f6024",
+      "git": "7038b33b01f80d11452d0dbf395459144c9344e4"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-historical-driver.log": {
+      "bytes": 1049,
+      "sha256": "84084c263e7770ab7d0caa45c7d8af745b2108c7407ff05f3bb52bd80a0cb7aa",
+      "git": "3550c634c8af9bba4b6070b94f9502abb334fade"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-historical-driver-resume.log": {
+      "bytes": 1067,
+      "sha256": "bc6e3d92d4757e6a31f0e6f19ba227fb8203e66b72f1ac69cbf04ab8d8c5774f",
+      "git": "8b0875dc326af6d0b127142523779fa92e3fc8a7"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-p0-driver.log": {
+      "bytes": 404,
+      "sha256": "0c37d99479ddfc58f7cc85b3b717595be093aec657284ea5afedf029e61e12e6",
+      "git": "1729823787d53d1fcf06a46545d9c01aca0850b4"
+    },
+    "/tmp/offline-cg-opening-pair-private-1314-v3-pure.log": {
+      "bytes": 2511,
+      "sha256": "c50bba2dd6a1d6638f6814c088a0ecd642dbab29283bce1a4510a7953c8b017a",
+      "git": "9c14b6930d5f6067acab81c6bc94891acccf67eb"
+    }
+  },
+  "changes": [
+    "SHA256 streamed 1MiB; exact bytes compared directly chunk by chunk for raw/worker/dist/ZIP, not replaced by hash only",
+    "Same-file statkey memo only within one preflight; path topology still checked and snapshot stat+inode+directory+literal link exact before worker; memo cleared for actual post-worker raw verification",
+    "Marker counts streamed preserving cross-boundary bytes.count semantics; 2700 synthetic cases exact",
+    "Trace sequence/terminal streamed linewise instead of collecting whole trace",
+    "No repeated preflight across shell/Python; reuse within-preflight source/script inventory maps",
+    "Optional maximum90s bounded resource poll after strict preflight; same4194304KiB required; immediate checks before generator and worker; no threshold change"
+  ],
+  "unchanged": [
+    "all source/asset/raw/admission pins",
+    "literal V2 full HOLD",
+    "V3 full499/5028 and both actual ZIPs etc",
+    "known exact prior1309 aliases and ordinary output8 bytes",
+    "pure actual27 case title check",
+    "all 4 flags unset, CPU1, disk120MiB, unchanged historical actual"
+  ],
+  "rootHistoricalAlreadyPass": true,
+  "rootP0FirstResourceHold": true,
+  "remainingModes": [
+    "p0",
+    "active",
+    "passive"
+  ],
+  "actualFallbackRun": false,
+  "publicActivation": false,
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}

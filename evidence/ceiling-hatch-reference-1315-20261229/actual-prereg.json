@@ -1,0 +1,126 @@
+{
+  "terminal": "CEILING_HATCH_REFERENCE_1315_ROOT_ONLY_ACTUAL_PREREG",
+  "priorSourcePlanGit": "1db7c260bc8a15116a72f4bef0ab64924bc3203f",
+  "base": {
+    "path": "/tmp/opening-pair-private-ui-1314-v3-private",
+    "source": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "fullActual": [
+      499,
+      5028
+    ],
+    "fullReceiptSHA256": "d327f25bec07ede8b4f0c76258e858dfcb0035baccc188255309d4608c398b9f",
+    "fullLogSHA256": "abf6f2402beb56c0f407b2355401ae2e6b4d629c6bcd001b0a9d0809c8faec01",
+    "note": "Full actual PASS only; root native raw4 qualification active, no adoptions inferred here."
+  },
+  "candidate": {
+    "source": [
+      1315,
+      "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+    ],
+    "runtimeImports": 0,
+    "normalScripts57Unchanged": true,
+    "newSourceOnly": "src/lib/ceilingHatchPresentationReferenceV1.ts",
+    "actualStage": "/tmp/ceiling-hatch-reference-1315-actual-private",
+    "sourceOutput": "/tmp/ceiling-hatch-reference-1315-source-actual",
+    "rasterOutput": "/tmp/ceiling-hatch-reference-1315-raster-actual"
+  },
+  "restore": [
+    [
+      "/tmp/ceilingHatchPresentationReferenceV1.ts",
+      "b4a5241b6e3cf47ad0d5e6424c361c326901da38"
+    ],
+    [
+      "/tmp/ceiling-hatch-reference-1315.worker.ts",
+      "05d588f6d9d6bfa5c2fe3bdad6c428c65f8a5863"
+    ],
+    [
+      "/tmp/ceiling-hatch-reference-1315-raster.py",
+      "63e30212cc23f5e32266ecfb32dd79f03a6a48f6"
+    ],
+    [
+      "/tmp/ceiling-hatch-reference-1315-run.py",
+      "9d5bcb8242c1fd9cfada98b2f7f423ad2e7ccf32"
+    ]
+  ],
+  "rootCommands": [
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py pre",
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py stage",
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py tsc",
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py actual",
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py raster",
+    "python -B /tmp/ceiling-hatch-reference-1315-run.py compare"
+  ],
+  "resource": {
+    "minimumMemAvailableKiB": 4194304,
+    "CPU1": true,
+    "eachGateFresh": true,
+    "retainFirstHold": true,
+    "normalSourceNotMutated": true
+  },
+  "actualSource": {
+    "workerTests": [
+      1,
+      1
+    ],
+    "negativeNoArtifact": 10,
+    "priorExpectedFOS6": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86",
+    "priorExpectedMUGI": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190",
+    "ordinaryFOS6SHA": "7b94a153ba55dd7606af6ea72fd70b10a81bdd4512b50f10a7755d942fce3aff",
+    "sealedFOS6ZipSHA": "b15601ace36c27958c789aba073807b782cb4b9da4a187fee352b9dbf4e22452",
+    "priorMugiReceiptSHA": "1565f722faa65033bf58a013b71cc07b5f32a5c5d62b27e6a39fdde2ebb52eb0"
+  },
+  "raster": {
+    "binarySHA": "a1db427b1666d73e477a841b925f2bc44185623cd178cd007f6da3ca8ab4c873",
+    "sourceWidthHeight": [
+      1680,
+      1188
+    ],
+    "cases": 2,
+    "arms": [
+      "A0",
+      "B",
+      "A1",
+      "C-diagnostic"
+    ],
+    "oldFos6PNGSourceSHA": "9b9613a230b3ca0651b714c9ce3cfed363f5dce9b01cc82cbf5698e79c01fec0",
+    "requireDecodedExactA0OldFos6": true,
+    "sourceGeometryGroupsExact": 8,
+    "pixelsOutsideOnlySourceCeilingPlusWarningRectExact": true,
+    "dilated3pxMask": true,
+    "eroded3pxTarget": true,
+    "warningSvgRect": [
+      920,
+      922,
+      1320,
+      957
+    ],
+    "hatchThresholdMaxRgbDN": 8,
+    "areaRatio": [
+      0.35,
+      0.7
+    ],
+    "nonzeroP95ContrastRatio": [
+      0.85,
+      1.15
+    ],
+    "COnlyNoHatchDiagnosticNotDeliverable": true,
+    "visualHumanReviewPending": true
+  },
+  "staticPythonCompilePass": true,
+  "actualTSNotExecuted": true,
+  "actualRasterNotExecuted": true,
+  "browser": false,
+  "publicActivation": false,
+  "adoption": false,
+  "ordinaryChanged": false,
+  "jisCertified": false,
+  "gitPathMap": {
+    "evidence/ceiling-hatch-reference-1315-20261229/ceilingHatchPresentationReferenceV1.ts": "b4a5241b6e3cf47ad0d5e6424c361c326901da38",
+    "evidence/ceiling-hatch-reference-1315-20261229/ceiling-hatch-reference-1315.worker.ts": "05d588f6d9d6bfa5c2fe3bdad6c428c65f8a5863",
+    "evidence/ceiling-hatch-reference-1315-20261229/ceiling-hatch-reference-1315-raster.py": "63e30212cc23f5e32266ecfb32dd79f03a6a48f6",
+    "evidence/ceiling-hatch-reference-1315-20261229/ceiling-hatch-reference-1315-run.py": "9d5bcb8242c1fd9cfada98b2f7f423ad2e7ccf32"
+  }
+}
