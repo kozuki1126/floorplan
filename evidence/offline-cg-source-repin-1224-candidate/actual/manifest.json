@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "scope": "1224 offline private diagnostic source pin, no app, browser, package, render, video admission",
+  "sourceCommit": "0af7f10d8fb20da7a3658e5a4c7283a1abdf5e34",
+  "sourcePinArtifacts": [
+    {
+      "path": "scripts/offline-cg/contract.mjs",
+      "git": "3c0009ab4557e6cf38aa2328d9e08d9f206702f8",
+      "expected": "3c0009ab4557e6cf38aa2328d9e08d9f206702f8",
+      "sha256": "caf13461ab06c5831ad5ab6fc7da0f451fc853c57e517b779998cf3cfb9257d5",
+      "bytes": 16957,
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/README.md",
+      "git": "8694dbb378b4cd6bb648fce32dc501421e4f61fe",
+      "expected": "8694dbb378b4cd6bb648fce32dc501421e4f61fe",
+      "sha256": "fe4cda70051c1ec99d321abe5730c82edd16a5605929189f84cae98abb042550",
+      "bytes": 7546,
+      "ok": true
+    },
+    {
+      "path": "source-transition-intent.json",
+      "git": "4357655636ce68d766fe76c070f2d82af838bc03",
+      "ok": true
+    },
+    {
+      "path": "source-transition-report.json",
+      "git": "0afd705e7254f9e9841882dbc8ba8cc30848894e",
+      "ok": true
+    }
+  ],
+  "priorArchiveManifest": "921363559243cfe8935461cf342951dccca2221e",
+  "sourcePrePostAllFourExact": true,
+  "rawGLBAndReceiptAllEightByteExactVs1221": true,
+  "defaultDiscovery": {
+    "regular": 459,
+    "optin": 1,
+    "unit": 27
+  },
+  "runtime": {
+    "sameLayout": true,
+    "all8ByteExactDirectlyRead": true,
+    "adopted1224": {
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+      },
+      "index.html": {
+        "bytes": 37320487,
+        "sha256": "f164a5154b757ecc57efa4f5aecf828be158b898bdeea4ea6d390ef885e5ae52"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      }
+    },
+    "re-pinCandidate": {
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+      },
+      "index.html": {
+        "bytes": 37320487,
+        "sha256": "f164a5154b757ecc57efa4f5aecf828be158b898bdeea4ea6d390ef885e5ae52"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+      }
+    },
+    "all8Exact": true
+  },
+  "cases": {
+    "historical": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-historical/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-historical/worker/offline-diagnostic.glb",
+          "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "bytes": 10356780,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-historical/worker/receipt.json",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-historical/worker/receipt.json",
+          "sha256": "49ed35403040dc8ec5a99cb254914fb370a53ab2054784c886bdcadb559e63a4",
+          "bytes": 8211033,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1224,
+        "sha256": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 333,
+        "resolved": 333,
+        "rejected": 0,
+        "encodedRgbaBudget": 89653248
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "5f7207a7ce7d0f09581e245fc5ba657a339b6740b3d448b8afa2535d58effc90"
+    },
+    "p0": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-p0/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-p0/worker/offline-diagnostic.glb",
+          "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "bytes": 10284932,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-p0/worker/receipt.json",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-p0/worker/receipt.json",
+          "sha256": "a25e2d791b48883922ea9a24685e6d5d6f8548fadff0549bafa6983150948bfb",
+          "bytes": 8234566,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1224,
+        "sha256": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 339,
+        "resolved": 339,
+        "rejected": 0,
+        "encodedRgbaBudget": 91226112
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "eca83ca0276b66f757091e6896f61b4287bf011f5c64ceb1dd9fa2a6922ba7a3"
+    },
+    "active": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-active/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-active/worker/offline-diagnostic.glb",
+          "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "bytes": 10389808,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-active/worker/receipt.json",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-active/worker/receipt.json",
+          "sha256": "e0ec1d3695412800979d6ebcb5fc8651794f23bff1b298d8c261b154d892fe06",
+          "bytes": 8299382,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1224,
+        "sha256": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "3736e7803b6bd21943ea82866e2ddd33cf437bfb3bf253716a8f765fb63db51f"
+    },
+    "passive": {
+      "rawRefs": [
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-passive/worker/offline-diagnostic.glb",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-passive/worker/offline-diagnostic.glb",
+          "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "bytes": 10389884,
+          "mode": "0o644"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-passive/worker/receipt.json",
+          "retainedExactAlias": "/tmp/offline-cg-result-pack-1221-passive/worker/receipt.json",
+          "sha256": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+          "bytes": 8300763,
+          "mode": "0o644"
+        }
+      ],
+      "sourceInventory": {
+        "files": 1224,
+        "sha256": "6c7a6a52ce3eac05370870065297b32382473778b19a72d1f2236f1c409ca5a1",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "queue": {
+        "maxActive": 1,
+        "active": 0,
+        "enqueued": 341,
+        "resolved": 341,
+        "rejected": 0,
+        "encodedRgbaBudget": 91750400
+      },
+      "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+      "workerExit": {
+        "code": 0,
+        "signal": null,
+        "interrupted": null
+      },
+      "manifestSha": "fe24a5c4f3fee5eed70aa11de09b223c843925d9e2274e1b6d7c6187611690df"
+    }
+  },
+  "archive": {
+    "format": "USTAR+gzip9 mtime0; relative members with exact original paths, modes, hashes and alias records; trace files separate gzip9 mtime0",
+    "small": {
+      "members": [
+        {
+          "path": "/tmp/offline-cg-pack-1224-active.log",
+          "member": "tmp/offline-cg-pack-1224-active.log",
+          "sha256": "7b944288d47aac5ac02357b0bc7ba03fb5d46410d329bae7f35a719a19058025",
+          "bytes": 211,
+          "mode": "0o644",
+          "mtimeNs": 1798425446557209300
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1224-default-source-files.log",
+          "member": "tmp/offline-cg-pack-1224-default-source-files.log",
+          "sha256": "77539527d0aaf4e3134ea1846c4ecfd0c00f889a3b8b33ef4f4d2d27154d7117",
+          "bytes": 18936,
+          "mode": "0o644",
+          "mtimeNs": 1798425358756708000
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1224-historical.log",
+          "member": "tmp/offline-cg-pack-1224-historical.log",
+          "sha256": "5338ed6317fbea7d64e313d62a4c13fde1c8b4fc4c41f96df8d78f531a0292ed",
+          "bytes": 217,
+          "mode": "0o644",
+          "mtimeNs": 1798425405712976000
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1224-optin-files.log",
+          "member": "tmp/offline-cg-pack-1224-optin-files.log",
+          "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee",
+          "bytes": 54,
+          "mode": "0o644",
+          "mtimeNs": 1798425359124710100
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1224-p0.log",
+          "member": "tmp/offline-cg-pack-1224-p0.log",
+          "sha256": "4eff0501e8aac1a43dea7bc613a10c316580631bf5c395272e20b4f66dfefe7d",
+          "bytes": 208,
+          "mode": "0o644",
+          "mtimeNs": 1798425426481094700
+        },
+        {
+          "path": "/tmp/offline-cg-pack-1224-passive.log",
+          "member": "tmp/offline-cg-pack-1224-passive.log",
+          "sha256": "c242688a9bbdd0c0a9d505e54dbc2cfe22f0bca8b5fb6ea0631019c131387887",
+          "bytes": 213,
+          "mode": "0o644",
+          "mtimeNs": 1798425467141327000
+        },
+        {
+          "path": "/tmp/offline-cg-repin1224-pure.log",
+          "member": "tmp/offline-cg-repin1224-pure.log",
+          "sha256": "eed0d379a31f6e3aa8ad2a288345380e7d13d0f013d11f769ed17c1b2aedfc89",
+          "bytes": 2513,
+          "mode": "0o644",
+          "mtimeNs": 1798425357544701200
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-active/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1224-active/manifest.json",
+          "sha256": "3736e7803b6bd21943ea82866e2ddd33cf437bfb3bf253716a8f765fb63db51f",
+          "bytes": 2299,
+          "mode": "0o644",
+          "mtimeNs": 1798425426885097000
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-active/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1224-active/supervisor.json",
+          "sha256": "d03bef79a40038e7dd2d115bab1db3ef97836798b3f92a5ecbd4e1150c69704e",
+          "bytes": 2593,
+          "mode": "0o644",
+          "mtimeNs": 1798425446553209300
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-active/worker.log",
+          "member": "tmp/offline-cg-result-pack-1224-active/worker.log",
+          "sha256": "4c300ff130cde25b178b1b91c994da5a161692674dcae74e90f41c18071d437b",
+          "bytes": 222,
+          "mode": "0o644",
+          "mtimeNs": 1798425446285207800
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-historical/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1224-historical/manifest.json",
+          "sha256": "5f7207a7ce7d0f09581e245fc5ba657a339b6740b3d448b8afa2535d58effc90",
+          "bytes": 2258,
+          "mode": "0o644",
+          "mtimeNs": 1798425384636855300
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-historical/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1224-historical/supervisor.json",
+          "sha256": "2610b6ceda8698900f10f256d3bcbbac7cf3de1c4ca0c5a744bc7c4d32367d1c",
+          "bytes": 2522,
+          "mode": "0o644",
+          "mtimeNs": 1798425405708975900
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-historical/worker.log",
+          "member": "tmp/offline-cg-result-pack-1224-historical/worker.log",
+          "sha256": "a0e06aa743ec5ba4840ba23595ebc12c3ba9b60fdd5b015bf90bf3b53b774ab7",
+          "bytes": 222,
+          "mode": "0o644",
+          "mtimeNs": 1798425405256973300
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-p0/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1224-p0/manifest.json",
+          "sha256": "eca83ca0276b66f757091e6896f61b4287bf011f5c64ceb1dd9fa2a6922ba7a3",
+          "bytes": 2256,
+          "mode": "0o644",
+          "mtimeNs": 1798425406104978000
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-p0/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1224-p0/supervisor.json",
+          "sha256": "ec6c4a338a82efcc6ee1f259e1dfa9faabba2d87766c1402d93e922efd5a99a0",
+          "bytes": 2529,
+          "mode": "0o644",
+          "mtimeNs": 1798425426473094400
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-p0/worker.log",
+          "member": "tmp/offline-cg-result-pack-1224-p0/worker.log",
+          "sha256": "ae3efabfed9be73c61cae8121b4d6906747af090df240ff82f56428b27c240f7",
+          "bytes": 222,
+          "mode": "0o644",
+          "mtimeNs": 1798425426197092900
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-passive/manifest.json",
+          "member": "tmp/offline-cg-result-pack-1224-passive/manifest.json",
+          "sha256": "fe24a5c4f3fee5eed70aa11de09b223c843925d9e2274e1b6d7c6187611690df",
+          "bytes": 2719,
+          "mode": "0o644",
+          "mtimeNs": 1798425446653209900
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-passive/supervisor.json",
+          "member": "tmp/offline-cg-result-pack-1224-passive/supervisor.json",
+          "sha256": "bcfc9fea037b6d384d9648dab907e79728dd9d65afa3c11a54615cfd201f4ef6",
+          "bytes": 2792,
+          "mode": "0o644",
+          "mtimeNs": 1798425467137327000
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-1224-passive/worker.log",
+          "member": "tmp/offline-cg-result-pack-1224-passive/worker.log",
+          "sha256": "e913bbcc8ad4b427677ed1362753464c5602f133b01d64d93e4147ccf547d0fc",
+          "bytes": 222,
+          "mode": "0o644",
+          "mtimeNs": 1798425466873325600
+        },
+        {
+          "path": "/tmp/offline-cg-runtime-repin-1224-dist-proof.json",
+          "member": "tmp/offline-cg-runtime-repin-1224-dist-proof.json",
+          "sha256": "4f813580ef91c8742ebd62c84e044c00506ec27addb41a8786b7f231627fa831",
+          "bytes": 3072,
+          "mode": "0o644",
+          "mtimeNs": 1798425476598652000
+        },
+        {
+          "path": "/tmp/offline-cg-runtime-repin-1224-same-layout-build.log",
+          "member": "tmp/offline-cg-runtime-repin-1224-same-layout-build.log",
+          "sha256": "5aff4edc6112c556b118d6895165b0e509773a4f1d652fbb484563c701c78d40",
+          "bytes": 579,
+          "mode": "0o644",
+          "mtimeNs": 1798425476413378800
+        }
+      ],
+      "bytes": 9941,
+      "sha256": "901bf84d470ccd7053d7d5e2afff0d8621bca03a011d0529ad4e91712b91f1c7",
+      "git": "68868e564afec97ba4cc809f3f2b779d437567d9",
+      "remoteGit": "68868e564afec97ba4cc809f3f2b779d437567d9",
+      "ok": true
+    },
+    "manifestAliases": [
+      {
+        "path": "/tmp/offline-cg-pack-1224-historical.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1224-historical/manifest.json",
+        "sha256": "5f7207a7ce7d0f09581e245fc5ba657a339b6740b3d448b8afa2535d58effc90",
+        "bytes": 2258,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1224-p0.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1224-p0/manifest.json",
+        "sha256": "eca83ca0276b66f757091e6896f61b4287bf011f5c64ceb1dd9fa2a6922ba7a3",
+        "bytes": 2256,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1224-active.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1224-active/manifest.json",
+        "sha256": "3736e7803b6bd21943ea82866e2ddd33cf437bfb3bf253716a8f765fb63db51f",
+        "bytes": 2299,
+        "mode": "0o644"
+      },
+      {
+        "path": "/tmp/offline-cg-pack-1224-passive.manifest.json",
+        "exactAlias": "/tmp/offline-cg-result-pack-1224-passive/manifest.json",
+        "sha256": "fe24a5c4f3fee5eed70aa11de09b223c843925d9e2274e1b6d7c6187611690df",
+        "bytes": 2719,
+        "mode": "0o644"
+      }
+    ],
+    "traces": [
+      {
+        "path": "/tmp/offline-cg-result-pack-1224-historical/worker/trace.jsonl",
+        "rawBytes": 3741021,
+        "rawSha": "01258f3bfd0473e0c94385cd4e19291fc79d2240b4fb766f98de75ba1da90173",
+        "rawMode": "0o644",
+        "compressedBytes": 330413,
+        "compressedSha": "f39584e961868a29ae27c8c94133975ada9e2d4d0b4ae705d1fa269ea280db9a",
+        "git": "6b0bd56f6ad9295bbd4c2050ce3cf0a3490e4e13",
+        "remoteGit": "6b0bd56f6ad9295bbd4c2050ce3cf0a3490e4e13",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1224-p0/worker/trace.jsonl",
+        "rawBytes": 3183890,
+        "rawSha": "5babe514c45c79cf9f7efeafaf701896e058a9af67382f5b05d97974783b784d",
+        "rawMode": "0o644",
+        "compressedBytes": 285521,
+        "compressedSha": "8cb65b04a3b083190592a8c5fc551a1f25ab409851449f715249798733cc951d",
+        "git": "63bef3a1f4811d35887ea361e8a7fc1c85215445",
+        "remoteGit": "63bef3a1f4811d35887ea361e8a7fc1c85215445",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1224-active/worker/trace.jsonl",
+        "rawBytes": 3197921,
+        "rawSha": "3d55883ef6ac612ad8cbaafbc3dde3f310a7e3e44eb42172b4062338ddc5b06c",
+        "rawMode": "0o644",
+        "compressedBytes": 287877,
+        "compressedSha": "f267af0286ef4f0e520bbc5d7f67d3bb1cd58b58b77a7dcb74f6759c90fb0ec1",
+        "git": "941a16caa939019bc03ce5e9cceaa5e2f03acc63",
+        "remoteGit": "941a16caa939019bc03ce5e9cceaa5e2f03acc63",
+        "ok": true
+      },
+      {
+        "path": "/tmp/offline-cg-result-pack-1224-passive/worker/trace.jsonl",
+        "rawBytes": 3198518,
+        "rawSha": "75fb6e178074f086b63c7693bad4d1c34cdbe5da073f5e37443026ed10358152",
+        "rawMode": "0o644",
+        "compressedBytes": 287626,
+        "compressedSha": "8620c4459da19ea3f3850c590358f7fe6b7c07727eb52e866cfc50ddeb977330",
+        "git": "8116e1a5f1a0576ffa7aac9001781d6c76a30cd8",
+        "remoteGit": "8116e1a5f1a0576ffa7aac9001781d6c76a30cd8",
+        "ok": true
+      }
+    ]
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "legacyHoldsRetained": true
+}
