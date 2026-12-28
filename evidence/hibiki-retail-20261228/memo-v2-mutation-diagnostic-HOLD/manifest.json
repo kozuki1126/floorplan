@@ -1,0 +1,66 @@
+{
+  "archive": "tar.zst",
+  "scope": "original instrumented strict HOLD: exact single version mutation across875 source slots, no source admission",
+  "bytes": 176045,
+  "sha256": "b92edc0a7edd7fb6ab820ec8155f2373802a5792a4123e6e6550cf0760c086f6",
+  "files": [
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/canonical-source.json",
+      "bytes": 55800,
+      "sha256": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217"
+    },
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/parsed-source.json",
+      "bytes": 43585,
+      "sha256": "6ec800914c07233f7af5660c29a3acf9e006cf5f26a073d06d6bc065d4660980"
+    },
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/receipt.json",
+      "bytes": 5983497,
+      "sha256": "2ef788f62556c3daa2066f4e5286d4c9e20f435456f64669ad6038a63b7f3487"
+    },
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/source-identity-roster.json",
+      "bytes": 2136900,
+      "sha256": "25df8323bf50bcd8807e964543325e1706236758f357f8681678f1637b4c4e36"
+    },
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/trace.jsonl",
+      "bytes": 236223,
+      "sha256": "7f9a160071133d23cb60a90461f10aeec5efdb678537e088d79c2cdd98d6bfcf"
+    },
+    {
+      "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic.manifest.json",
+      "bytes": 2885,
+      "sha256": "79410fc5981a9b97a8808572f208d08f463f4ced4965b1d0d13c7b16e25b6895"
+    },
+    {
+      "path": "tmp/offline-cg-source-package-hibiki-public-memo-v2-1258/scripts/offline-cg/hibikiMemoV2NativeRawMutationDiagnostic.worker.ts",
+      "bytes": 60770,
+      "sha256": "c5ab444d7591592287180be5962dfec4f25c4cade35d75117b93188df4dcffc1"
+    },
+    {
+      "path": "tmp/offline-cg-source-package-hibiki-public-memo-v2-1258/scripts/offline-cg/vitest.hibiki-memo-v2-native-raw-mutation-diagnostic.config.ts",
+      "bytes": 282,
+      "sha256": "ed4db06eea29c90b09c6ce49c869ae7660aa5b8be373081b1f9995162d18324a"
+    }
+  ],
+  "rawAlias": {
+    "path": "tmp/hibiki-retail-1258-memo-v2-native-raw-mutation-diagnostic/offline-diagnostic.glb",
+    "aliasOf": "tmp/hibiki-retail-1255-A-preencode-B-raw/offline-diagnostic.glb",
+    "sha256": "1620cde65d016947df9df24cb8c11fae547c5c11cbd777ebe5ffe9c1a1784758",
+    "bytes": 12959680,
+    "exactByteComparison": true,
+    "priorActualArchiveSHA256": "63829bdfc6772ed83d0dc420a0f58157147bb3189099f7006f9eff0db1d90504"
+  },
+  "priorBothHoldArchiveGit": "d5cd534723f33ed117f615f9d8e51319573cfc3c",
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 176045,
+      "sha256": "b92edc0a7edd7fb6ab820ec8155f2373802a5792a4123e6e6550cf0760c086f6",
+      "git": "9bd0eaa13cc768bd5bdd4029e9d09743972cf8fd"
+    }
+  ]
+}

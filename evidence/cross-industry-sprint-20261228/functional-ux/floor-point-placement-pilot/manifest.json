@@ -1,0 +1,139 @@
+{
+  "schema": "floor-point-placement-private-pure-pilot-v1",
+  "status": "SOURCE_ONLY_DORMANT_NO_ACTUAL_TEST_OR_UI",
+  "base": {
+    "files": 1264,
+    "sha256": "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f"
+  },
+  "candidate": {
+    "files": 1266,
+    "sha256": "b2779978b471ac37dd8b09245021610aa64da6edda7401833089469307325eaa",
+    "paths": {
+      "src/lib/floorPointPlacementIntentV1.ts": {
+        "pre": null,
+        "post": [
+          12337,
+          "bf640184f2db11a7d3c92a2ea8af1ad6123453b8a9872f70ce170bea2a7c62df"
+        ],
+        "gitSHA": "fbd4bbe97bf28d538c56da2905ffdf857ff84f6b"
+      },
+      "src/lib/floorPointPlacementIntentV1.test.ts": {
+        "pre": null,
+        "post": [
+          8546,
+          "1fdcb2974b7264ef36dc793cfdef87191e766ba40cfc87f218013540a645d402"
+        ],
+        "gitSHA": "257517fbddeb89032375b0b74cc754f858fc9063"
+      }
+    },
+    "remoteExact": [
+      {
+        "path": "src/lib/floorPointPlacementIntentV1.ts",
+        "gitSHA": "fbd4bbe97bf28d538c56da2905ffdf857ff84f6b",
+        "remoteExact": true
+      },
+      {
+        "path": "src/lib/floorPointPlacementIntentV1.test.ts",
+        "gitSHA": "257517fbddeb89032375b0b74cc754f858fc9063",
+        "remoteExact": true
+      }
+    ]
+  },
+  "sourceAudit": {
+    "existing": [
+      "Inspector.tsx add-library + catalog search/category/model filters, keyboard / and result focus, no drag/drop; direct row click handler",
+      "App.handleAddAssetPreset computes host/support or floor center and settleNewFixture; nearest search uses 250mm grid/50mm corner and 450→50mm generic clearance fallback; no floor no-fit commit; surface/wall special cases non-target.",
+      "Editor2D.tsx toMeters pointer mapping, snap guides for existing fixtures, primary background marquee/entity select/move; there is no explicit candidate place-on-plan gesture. Root prior actual UI contrast source/model proxies and source design vs CG not current browser.",
+      "Existing Inspector selected model status metadata, catalogNativeManifest exact registration only, near preview budget counts/proxy internal, no current per-fixture visible proof; don't infer rendered model."
+    ],
+    "pins": {
+      "src/App.tsx": "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b",
+      "src/components/Inspector.tsx": "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47",
+      "src/components/Editor2D.tsx": "8342a5bf6f32863bfa32af5b1c429ed4260f0077eb8cca8fe44af2c0accab58d",
+      "src/lib/catalogSearch.ts": "780485c78ef5422359060fa6eb6ee0ab2f2d6a93be43f2c9d9e66d58163506e4",
+      "src/lib/fixtureAutoPlacement.ts": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+      "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "src/lib/fixtureModelStatus.ts": "d8c54ca6ecb8c67684f56cd816a0656fb68f562a89f4298ea1288bd59c676b85",
+      "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "src/data/architecture.ts": "2242f011f921b349c90677216ab1654b823d4676b52e5fd140efef7ccfca123c",
+      "src/lib/exporters.ts": "e4f0add33aadb472d8b1ed37d47b2ccc9c0c6949b87fe2339f6513086aca0a2b",
+      "src/lib/fixtureCsvPrecisionReference.ts": "bddcd1762ebd85b68c9d1431b9ef5b1c42e2a64615d7f6bb8e047f8d2ec9ab1e",
+      "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+      "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "src/lib/storage.ts": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+    }
+  },
+  "pilot": {
+    "registeredSourceRawNear": [
+      [
+        "tanico-tre-wt150nb",
+        [
+          1500,
+          600,
+          850
+        ],
+        "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd"
+      ],
+      [
+        "hoshizaki-hr120bt-handle683",
+        [
+          1200,
+          683,
+          1910
+        ],
+        "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64"
+      ],
+      [
+        "storeexpress-61-535-29-1-black-board-double",
+        [
+          1226,
+          876,
+          1200
+        ],
+        "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf"
+      ]
+    ],
+    "allThreeLocalRawSHAReadbackExact": true,
+    "phase": "explicit floor only, three pinned registered metadata candidates, rotation0 only (rotate existing fixture after commit), chosen center deci-mm source and exact integer corner. No arbitrary model/ceiling wall/surface support and no nearest or clearance fallback. Existing exact projected-corner geometry planner, authored wall thickness. Ghost id provisional; no persisted fixture/type/asset; confirm recompute exact source canonical and epoch, return intended fixture only; no real native write. Invoked from tests only.",
+    "presence": "catalog no-preset/generic dimension-only/registered metadata candidate/mismatch; current-level exact assetPresetId non-demolish placed count, other levels, selected placed ID separate, linked/unassigned/external/invalid/unknown source and conditions matched, hidden editor setting separate from actual display not observed. Requirements never auto fulfilled; no renderer proxy inferred."
+  },
+  "tests": {
+    "newCases": 7,
+    "targets": [
+      "src/lib/floorPointPlacementIntentV1.test.ts",
+      "src/lib/fixtureAutoPlacement.test.ts",
+      "src/lib/fixturePlacement.test.ts",
+      "src/lib/fixtureModelStatus.test.ts",
+      "src/lib/catalogSearch.test.ts",
+      "src/App.test.ts",
+      "src/lib/fixtureCsvPrecisionReference.test.ts",
+      "src/lib/walkthroughPlanV1.test.ts"
+    ],
+    "notes": "Actual source test not executed. Blank synthetic point exact HR center2260,2500.2mm yields corner1660,2158.7mm; real YORU fridge collision and HIBIKI hypothetical 5000,13500mm TRE point body-only, no operation/aisle claim; old source unchanged. First HOLD preserved if any."
+  },
+  "nextUiIntegration": [
+    "Existing catalog one toggle/button near search, opt-in only and default legacy row click unchanged. When mode active catalog row selection arms an overlay (not selected native fixture). Mouse hover/touch tap uses Editor2D world point and chosen snap; ghost local in component/sidecar, pointer-events none, no document/renderer/export state. Mobile close right drawer using existing affordance and show compact bottom confirmation controls. No hidden coordinate; show center and exact stored unrotated corner (0.1mm).",
+    "When a chosen point overlaps body/wall/obstacle/core or lies outside, ghost red and confirm disabled; no automatic shift, no generic clearance or operating certification. Touch tap chooses point, separate 44px confirm; keyboard numeric 0.1mm x/y center fields and arrow step, Enter only focused confirm, Space normal control, Escape cancels. Existing pan/zoom/marquee/footprint edit/selection not hijacked, mode-specific primary event only. Pointercancel, blur, level switch, mode change, Undo/Redo, import/replacement/lock/source mutation invalidates. Preview changes never write history/autosave, no ghost in CAD or GLB.",
+    "Use monotonic edit lease (not merely equality of final Undo state); at confirm verify current identity/active level/edit mode/no busy and exact source canonical+epoch, allocate one real fixture ID then rerun preview. Existing App fixtureTypeFromFixture, verifiedNativeFixtureMismatch and decideBuiltinPresetAttachment (the only linkage authority) must all agree with expected candidate. If conflict/mismatch/unsupported, no new fixture or fallback; legacy existing add remains available separately. Commit exactly one atomic fixture+type+existing builtin reference patch through current App.commit (await bool and live readback before setSelection). No registry mutation/unknown asset upload or automated requirement/budget claim. Single-flight latch before async confirm; discard session only after terminal/cancel, no duplicate click. Reopen same sample/Undo source exact arrays, no partial write.",
+    "Selected asset row status one short line: 未配置／配置N・リンク確認M or 汎用寸法, not actual display. Existing current selected fixture model detail/status reused; show only selected row, no repeat per all rows. Current renderer proof only from fresh authenticated frame/asset owner and matching source/fixture; historic proxy not same as current. Catalog source-only asset missing vs placed but unassigned stays explicit."
+  ],
+  "endToEndAcceptance": [
+    "Gate0 pure source tests/TSC before any UI wiring. Compare base source/old runtime unchanged. Separate full tests+default8 when later integrating, no heavy in this task.",
+    "Gate1 authorized actual browser fixed1440/390/320. 3 pilot SKUs across actual YORU/HIBIKI/empty source. Pointer hover/tap and numeric center exact, 44px confirm/cancel, no horizontal overflow; actual screenshots of ghost valid/invalid and after commit; no writes pre-confirm/after cancel/stale/locked/or conflict. Existing auto-add path, drag/snap/nudge/selection and generic add unchanged. Force double-click then one new fixture/type and correct existing builtin metadata. Undo/Redo one transaction, recovered native after reload exact; source real samples only independent derivative.",
+    "Gate2 actual public JSON CSV SVG DXF and A3 PDF tied current source; exact source fixture ID and W/D/H/X/Y/rotation, no non-target source changes; geometric DXF polyline metre1:1 and Y reversal verified independently, 0.1mm requested native position and CSV exact. A3 physical page size/scale reference with source ID and actual image readability; no formal JIS claim. Ghost absent all outputs before confirm and after cancel; default ordinary exports exact for old paths.",
+    "Gate3 ordinary GLB/explicit CG GLB actual same live source and one model near/raw manifest; source world fixture pose and material/geometry, no ghost, other fixtures unchanged and correct fallback diagnostics. 3D rendered frame actual freshness required; design placement not equivalent to AAA rendering. CG semantic planning tint/ceiling opt-in rules unchanged, ordinary unchanged.",
+    "Gate4 walkthrough source canonical identity changes on commit, stale previous camera sidecar must require revalidation; no change on cancel/ghost. Fresh source role/route/collision fixed camera before any walkthrough actual frames. MP4 not claimed until actual frame ledger/encoding plus independent visual QA, and full visual quality remains separate."
+  ],
+  "separateDrawingBacklog": {
+    "priority": "P0 source/document consistency before higher precision output promise",
+    "source": "exporters.ts dxfBlob fixturePrecision line1027 explicit fractional XY uses 4 decimal m, fractional width/depth or AGV6; existing integer anchor/profile3; XDATA PLAN_X/Y_MIN/WIDTH still Math.round(mm) and header $LUPREC=3, unitContract PRECISION_MM=1. Raw DXF polyline may be exact 0.1mm but metadata summary integer; old DXF format stays byte unchanged in this pilot.",
+    "future": "Separate explicit precision/export reference candidate, either report summary rounded and vertices authoritative or opt-in exact source metadata profile; no silent change old XDATA readers. Actual quarter-mm and rotated controls, CAD import model geometry and metadata separate; preserve every unaffected entity and old raw export. No standard certification."
+  },
+  "noClaims": [
+    "actual browser or source UI integrated",
+    "physical fit/clearance/avoidance/legal/operation",
+    "renderer or native model admission",
+    "automatic fulfillment, asset registration or walkthrough video"
+  ]
+}
