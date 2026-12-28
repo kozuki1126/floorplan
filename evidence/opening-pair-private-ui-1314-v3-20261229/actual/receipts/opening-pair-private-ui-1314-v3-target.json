@@ -1,0 +1,40 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/components/AppDialog.test.tsx",
+    "src/lib/openingPairPrivateZipV2.test.tsx",
+    "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+    "src/lib/openingLocationReferenceSheetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "ec88af6057f1da783b8bfe3241fad9bcd13a97bfd5479d29387a1cb2e075aae7",
+  "logBytes": 233,
+  "MemAvailableKiBBefore": 4223612,
+  "sourceExact": true,
+  "actualCounts": [
+    6,
+    21
+  ],
+  "expectedCounts": [
+    6,
+    21
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false,
+  "browserAdmission": false
+}

@@ -1,0 +1,25 @@
+{
+  "terminal": "COMPARE_PASS_ONLY",
+  "source": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/tmp/opening-pair-private-zip-1314-v3-compare.py",
+    "/tmp/opening-pair-private-zip-actual-1314-v3"
+  ],
+  "returncode": 0,
+  "logSha256": "534188b393f85d7516865816bd4a9d4fe6c69c01993b4ac0fac2f1de16290e07",
+  "logBytes": 1538,
+  "MemAvailableKiBBefore": 4196824,
+  "sourceExact": true,
+  "compareTerminal": "OPENING_PAIR_PRIVATE_ZIP_ACTUAL_SOURCE_RAW_TARGET_ONLY_PASS",
+  "publicActivation": false,
+  "browserAdmission": false,
+  "adoption": false
+}
