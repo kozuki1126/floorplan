@@ -1,0 +1,69 @@
+{
+  "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+  "scope": "private source diagnostic, no app/browser/package/render/video admission",
+  "manifestSha": "f2389ff8439783458c5c026e06ddd9614ff3b8d4339efedb34c1d0598d1f4ada",
+  "admissionId": "alternate-40-passive",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "startedAt": "2026-12-28T01:35:46.961Z",
+  "preflight": {
+    "admissionId": "alternate-40-passive",
+    "nativeSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+    "sourceInventory": {
+      "files": 1216,
+      "sha256": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "backend": {
+      "node": "24.24.0",
+      "three": "0.185.1",
+      "vitest": "4.1.10",
+      "canvas": "0.1.100",
+      "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+    },
+    "nativeRoster": {
+      "projectId": "business-sample-fictional-cafe-morning-light",
+      "version": 4,
+      "fixtureCount": 40,
+      "assetCount": 14,
+      "ceilingIds": [
+        "ceiling-fictional-cafe-morning-light-reference-v1"
+      ],
+      "assetBytes": 2050464
+    },
+    "controlHashes": {
+      "historicalBrowser": "6d1ad9558e4e65a6e37d961ac97c493c8fa5d6fc9d616aa4c6980f1711cd5d87",
+      "serialHistoricalReceipt": "795f7483d1fb922238e61d37ac8fae5e51974c8951444463c9f43917dfb498d6",
+      "sameSourceActive": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "historicalBrowserPassive": "2a4f33fdc32b8d707c63ed51b82931b21ac0a8aa3908e9bc4293e9a0105567a1"
+    },
+    "scope": "preflight-only; native parser/canonical and real exported evidence pending"
+  },
+  "workerExit": {
+    "code": 0,
+    "signal": null,
+    "interrupted": null
+  },
+  "workerReceiptSha": "60231d0e5607487157fe4601821e7f2ca50917c5aff8b6ee6904da96aee4c446",
+  "verified": {
+    "terminal": "OFFLINE_CG_DIAGNOSTIC_PASS_ONLY",
+    "admissionId": "alternate-40-passive",
+    "sourceSha": "28d550e18ba202a99c0064eac0415dd5b1c18ec9110626aea927bb61039ecbdc",
+    "canonicalSha": "7d1aefd2380409029fa0c3ec4db676f1403a89352b7c7679b179782d6629739b",
+    "outputSha": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+    "outputBytes": 10389884,
+    "fixtureCount": 40,
+    "assetCount": 14,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false
+  },
+  "sourceAfter": {
+    "files": 1216,
+    "sha256": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "finishedAt": "2026-12-28T01:36:09.387Z"
+}

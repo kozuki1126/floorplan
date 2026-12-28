@@ -1,0 +1,35 @@
+✔ four exact sample manifest identities and explicit policies (7.411725ms)
+✔ reject arbitrary native, unapproved source ID, stale canonical or project (2.410212ms)
+✔ reject policy mismatch; passive is only separately admitted 40 source (1.718056ms)
+✔ reject unknown fields, duplicated JSON keys and noncanonical representation (1.707456ms)
+✔ reject old source pins, wrong backend, driver or altered budget (2.960502ms)
+✔ reject missing stale and unexpected control role; paths cannot alias (0.926816ms)
+✔ reject path traversal, relative, nonprivate output/source and unsupported scope (0.742019ms)
+✔ actual pinned file SHA,size and symlink behavior in temporary fixture (2.769535ms)
+✔ fresh output collision including broken symlink cannot be overwritten (1.824495ms)
+✔ source inventory deterministic and symlink fail closed (2.600388ms)
+✔ synthetic roster parser only; exact allowed fixture asset link and duplicate checks (4.60465ms)
+✔ explicit worker env uses only admitted controls and source path (1.103837ms)
+✔ synthetic terminal contract only, no generated artifact: all four pass exact fields (19.140872ms)
+✔ abrupt worker exit and incomplete/unverified receipt fail closed (1.331703ms)
+✔ reject altered output/queue/asset/ceiling/control or admission flags (4.169485ms)
+✔ worker invocation requires exact explicit supervisor manifest/path/env/preflight (1.11121ms)
+✔ worker invocation rejects absent/mismatched supervisor proof and direct/altered env (4.579603ms)
+✔ canonical explicit transition spec, exact add/modify/remove (4.480769ms)
+✔ reject malformed/noncanonical, duplicate and unapproved source scope (1.303691ms)
+✔ reject unsafe roots, source traversal, unordered/duplicate diff paths (1.552687ms)
+✔ reject invalid before/after operation, digest or artificial unchanged modify (1.012205ms)
+✔ compare full set identifies unexpected, missing and hash mismatches independently (1.049384ms)
+✔ synthetic pure proposal only; never edits or approves admission (1.221046ms)
+✔ no candidate pin for stale prior source, unexpected path or unexpected approved hash (1.939941ms)
+✔ critical GLB, lockfile, Vite and backend mismatches refuse candidate (1.223341ms)
+✔ real temp source scan deterministic, non-mutating and compares complete path set (3.183659ms)
+✔ source symlink and symlink root fail closed in temp fixtures (1.409318ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.575898
