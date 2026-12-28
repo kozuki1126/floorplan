@@ -1,0 +1,39 @@
+# Source-bound sample-offset local architecture / no guide consumption
+## Decision
+Installed Open Image Denoise actual CPU RT version2.5.1 (prior log). Exact tagged source [UNetFilter::getWeights](https://raw.githubusercontent.com/RenderKit/oidn/v2.5.1/core/unet_filter.cpp#L381-L446) offers built-in HDR/LDR color, color+albedo, color+albedo+normal. Color+normal without albedo selects no model and rejects; normal-only model for normal buffer prefilter is not beauty guidance. API [albedo/normal ranges](https://raw.githubusercontent.com/RenderKit/oidn/v2.5.1/doc/api.md#L1150-L1203); Blender4.3.2 [RGB input passes](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/properties.py#L276-L280). No invalid albedo, no fake constant, no guide substitution, no filter trial. Existing MUGI B64 beauty/normal original range receipt but only albedo EXR remains locally; complete independent full-guide proof absent. Exact prior HOLD retained.
+
+## Legitimate CPU/distributed checkpoint engineering
+Blender4.3 [sampling manual](https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/sampling.html) documents sample offset distribution and merge. Exact version source [properties](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/properties.py#L439-L458) defines count and number skipped; [sync](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/sync.cpp#L846-L866) maps the two independent background values. [Linear film read normalization](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/film/read.h#L22-L50) divides filtered passes by sample count when present; [pass accessor](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/integrator/pass_accessor.cpp#L242-L256) scales by completed count; [debug sample pass](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/engine.py#L201-L203) records normalized per-pixel completion. Source [sample count conversion](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/film/read.h#L120-L136). Film pass [combined exposure/filter](https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/scene/pass.cpp#L141-L158). Use actual linear EXR RGB output, opaque alpha=1 independent pass and all normalized debug count=1; actual configured and read-back counts plus successful no-time-limit render, not per-sample path telemetry. No alpha edge compositing or nonlinear sRGB averaging. If any alpha/count/extent/sampling mismatch HOLD.
+
+One historical MUGI glass crop, x240:360/y155:190, full camera960×540, same source/fingerprint/15 lights/seed17/current Blender4.3.2, no adaptive/path guiding/animated seeds/denoise/time limit/per-layer count override. Four separate fresh processes:
+A0 64 samples offset0 (same previous actual decoded RGB plus float beauty);
+B0 32 samples offset0 and B1 32 offset32, exact disjoint cover [0,64); same camera/source/sample pattern;
+A1 64 offset0 historical/rollback exact.
+Capture actual beauty FLOAT32 EXR, alpha scalar replicated RGB and normalized Debug Sample Count RGB (always verify exact1), actual PNG display controls. Source geometry/rays/fingerprints exact. No albedo/normal output used despite historical data-pass configuration. Independent weighted linear float merge (32*L0+32*L1)/64 in float64 then f32, not stitching/PNG mean. Strict per-channel numerical equivalence under ideal same nonnegative sample rounding hypothesis: u=2^-24, gamma64=64u/(1-64u); |delta|≤2gamma64*max(abs(control),abs(merge)), zeros exact. This is a preregistered tiny comparison bound, not proof every internal path was identical/nonnegative. No tolerance increase if actual different sample pattern/accumulation semantics. If linear gate PASS, PFM ROI artifact only; measure linear flat highpass MAD, per-channel mean/edge difference vs monolithic; equal total spp does not imply noise gain. Separate display-only Blender AgX roundtrip must exactly match historic A0/A1 decoded, then merged vs same route max<=1DN, flat mean≤3DN, edge≤1px/contrast≥.8, new clip≤1%. Old higher-spp crop and beauty-only strict HOLD retained, no full frame/quality/video admission.
+
+## Restore exact immutable assets
+- /tmp/mugi-sample-offset-driver-v1.py Git8c33d290bee1ba9d7656bf092a18801cb9e3c5d4 SHA22126f890141328a95b78d65f1f8472df140301c777758b2ca9fb58fab0176b9 (8950B; source composition AST PASS).
+- /tmp/mugi-sample-offset-audit-v1.py Git11addc6b301d9ec60ba631bd623dc71b8a293601 SHAefd42e5547d51ebe560363a88f61300ed60ef75376ffb9ee09fe10d4f250f0c7 (10042B).
+- /tmp/test-mugi-sample-offset-v1.py Git13effc951d9861d79218be516a0cbf7c6aaaddfc SHAaa9d0fb2bff5e19106631459405aa1570f6e1cfac5c96bcf7ffb1c358d903594 (2603B;8 authored, AST only).
+- /tmp/mugi-sample-offset-display-v1.py Git9494ac30e7d5fd749a07b828fdcdaa0ed8b83660 SHAaea022c3108d3ee3202ce563b810b9f1d2c9847975fd69ea6f5de691e2a990d5 (4532B; AST only).
+- /tmp/mugi-closure-crop-control-decoder-v1.py existing Gite998069bc25adbf6b9461919477195dc48b8c925 SHAaff4da8298d24955102a59a1ef757b434e615f161f51c959d44fbe7413dbfe6e (prior actual read-only exact crop decoder).
+- prior guide archive Git1a3d607c2bf6849d8442ad1a481aad485af1527f, actual audit SHAac7d7ce00ecbf6d244eaa90ffbf4cf4153911dc8ab5e8ad5a753115ce3517760, capture receipt SHAce011ad283d88893cc6262581790b55b576846ee0d4c2c5807abac650550a1ef.
+No heavy child execution; CPU tests after coordinator release only.
+
+## Root-only after explicit grant
+```bash
+set -euo pipefail
+PYTHONDONTWRITEBYTECODE=1 python /tmp/test-mugi-sample-offset-v1.py -v
+D=/tmp/mugi-xfx-reference-actual/B
+P=/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json
+BASE=/tmp/mugi-sample-offset-crop-actual-v1
+for arm in A0 B0 B1 A1; do
+  awk '/MemAvailable/ {print;exit !($2>=4194304)}' /proc/meminfo
+  test ! -e "$BASE-$arm"
+  MUGI_SAMPLE_OFFSET_ARM="$arm" python /tmp/scene-memory-source-v1/rss-monitor.py "/tmp/mugi-sample-offset-proc-v1-$arm" 90 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/mugi-sample-offset-driver-v1.py -- "$P" "$D/cg-passive.glb" "$D/passive-direct-raw.json" "$D/passive-architecture-raw.json" "$D/cg-passive-ceiling-raw.json" /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual /tmp/mugi-xfx-presentation-actual /tmp/mugi-xfx-B64-guide-actual "$BASE-$arm"
+done
+python /tmp/mugi-sample-offset-audit-v1.py "$BASE" /tmp/mugi-sample-offset-audit-actual-v1.json
+# after exact linear pass only, separate display-only no-render gate:
+nice -n12 blender -b -t1 --python-exit-code 23 --python /tmp/mugi-sample-offset-display-v1.py -- "$BASE" /tmp/mugi-sample-offset-audit-actual-v1.json /tmp/mugi-sample-offset-display-actual-v1
+```
+Each arm start memory4GiB, own stop2GiB existing monitor, no concurrent heavy. If any arm HOLD, archive original; no alternate automatic fallback. Blending only if all expected arms complete exact. Current W5 observed 1280x720 96spp CPU1 962.920s ≈16.05min/frame, 144 frames serial at same rate ≈38.52h before frame packaging or any quality fix (not scheduling promise). Source-bound checkpoint/parallel offload can distribute independent samples or frame jobs, preserve source+frame+sample slot fingerprint, prevent duplicate or overlapping ranges, exact hashes, no partial/failed jobs counted, only approved common device/renderer/asset/scene identity. Same CPU worker serial sum may not save total time and may add import overhead; GPU/offload availability unverified, no visible /dev/dri or /dev/nvidia entries in current read-only listing, not complete hardware capability. GPU actual needs separate same-source device qualification and memory/quality tests.
