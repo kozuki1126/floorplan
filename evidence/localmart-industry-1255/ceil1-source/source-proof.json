@@ -1,0 +1,61 @@
+{
+  "terminal": "LOCALMART_1255_CEIL1_ONE_SOURCE_DELTA_STATIC_ONLY",
+  "sourceInventory": {
+    "files": 1255,
+    "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "originalSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "originalCanonicalSha": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+  "fixtureCount": 21,
+  "assetCount": 10,
+  "wallCount": 6,
+  "openingCount": 5,
+  "zoneCount": 8,
+  "registeredCeiling": {
+    "id": "ceiling-mart-fitout-reference-ceil1",
+    "sourceMaterial": {
+      "baseColor": "#f5f3ed",
+      "category": "ceiling",
+      "id": "mat_ceiling_white",
+      "metalness": 0,
+      "name": "天井・白",
+      "opacity": 1,
+      "roughness": 0.92,
+      "textureScale": 1,
+      "unitCostYen": 6200
+    },
+    "FLmm": [
+      2640,
+      2700
+    ],
+    "xyEnvelopeMm": [
+      0,
+      0,
+      10800,
+      9600
+    ],
+    "areaM2": 103.68,
+    "nominalMaxFixtureHeightMm": 2100,
+    "nominalVerticalResidualMm": 540,
+    "ordinaryLayerOff": true,
+    "referenceOnly": true
+  },
+  "sourceBudgetYen": 18000000,
+  "candidateSourceMaterialRateYenPerM2": 6200,
+  "candidateArithmeticSurfaceReferenceYen": 642816,
+  "costScope": "Unchanged native budget/rate/fixture data. Added ceiling can affect finish quantities; arithmetic only not quote, no claim total cost unchanged. No actual CAD/export or meter pricing test yet.",
+  "candidates": {
+    "CEIL1": {
+      "rawSha": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+      "rawBytes": 40674,
+      "prospectiveOfflineCanonicalSha": "5c1eee47134d7ef826283c9540f33eaa2a96b1fd8a8ef1dd9f23f07aa9184d61",
+      "rawInverseExact": true,
+      "parsedInverseExact": true,
+      "canonicalInverseExact": true
+    }
+  },
+  "priorNativeSameCeilingDifferentProjectSha": "ae5564a9bbc851220c07d8283f5c2d4a3c373b31be3bf3296df51cfe1d61228b",
+  "originalEmissionHoldRetained": true,
+  "noDesignRegistrationOrConstructionAdmission": true
+}

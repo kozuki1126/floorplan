@@ -1,0 +1,73 @@
+{
+  "terminal": "LOCALMART_1255_CEIL1_ONE_DELTA_SOURCE_RUN_RECIPE_ONLY",
+  "sourceInventory": {
+    "files": 1255,
+    "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  },
+  "stageBase": "/tmp/offline-cg-source-localmart-industry-1255",
+  "newPrivateStage": "/tmp/offline-cg-source-localmart-ceil1-industry-1255",
+  "sourceProofSha": "fced0d9affe3dc19bee0fad0882d72fffaec017697a2c6f9e75053604f2cb4f1",
+  "native": {
+    "native": "7f140b31aad89bd1974b0f441d58d496f62258e9",
+    "prospectiveCanonical": "3418efddc324e4e76cb91ddaaa6077345e345b2e",
+    "sourceProof": "1e261e6d91b06715aebb7e9806da0f146cfcd9cf",
+    "sourceGenerator": "6692ae397cb9b77a0d1362db0622a07dee98a336"
+  },
+  "worker": {
+    "rawWorker": {
+      "git": "90ea5a04cae39bf7fe3c29ccf9a3027198c8f100",
+      "sha256": "818ab2b3dbf62176fcdfd1d4cda170a521ebf36e4831d30a27e2c6ac0a836894",
+      "bytes": 45692
+    },
+    "rawSupervisor": {
+      "git": "461ad86bb018715ed55d8934fbe38d068eb2675b",
+      "sha256": "e86d8581a08984e10259f796555d156e6f1d49e98d3dbeab6d708c72d7b82637",
+      "bytes": 10982
+    },
+    "rawConfig": {
+      "git": "f24d32549678d8d9fb005657f2a79208dd12bfb4",
+      "sha256": "4d956d8c54ab1238f55ef6a46671651fa8768333d592953e3549826f56c0b917",
+      "bytes": 273
+    },
+    "cadWorker": {
+      "git": "782dcd0773b49e45727f2a851c6f4a85882c861b",
+      "sha256": "2c88c816a52ba808ef9a46bdbeec30f59967bc9b929bf42e6f50318de4fcc2ce",
+      "bytes": 5330
+    },
+    "cadConfig": {
+      "git": "45e7b552b9b19d266cc638fd220b0a81f2e65468",
+      "sha256": "a9ee806f8ab2c635505e8545a248d9e24e41da75e2806abdb4c248c9147bf995",
+      "bytes": 261
+    },
+    "rawComparator": {
+      "git": "1ac76f06d39bd98ed8dff0a8326a7df2e388996b",
+      "sha256": "c8562ecf5eebe77dca6f9b7a2ed28c0f4cdbd2ce94238559e5dda47501feed26",
+      "bytes": 16105
+    },
+    "cadComparator": {
+      "git": "9bc67794c59028dd9dae4b48a04c841740cfaaf9",
+      "sha256": "3f9fd7cae1aae6813f58209eeaf6e11ceaad9641cc3d3c199c97587c2fb7866c",
+      "bytes": 4674
+    }
+  },
+  "restore": {
+    "native": "/tmp/localmart-ceil1-industry-1255.floorplan.json",
+    "prep": "/tmp/localmart-ceil1-industry-1255-source-proof.json",
+    "rawWorker": "scripts/offline-cg/localmartCeil1PassiveDiscovery.worker.ts",
+    "rawSupervisor": "scripts/offline-cg/localmartCeil1Supervisor-V3.mjs",
+    "rawConfig": "scripts/offline-cg/vitest.localmart-ceil1-passive.config.ts",
+    "cadWorker": "scripts/offline-cg/ordinaryCadCapture.worker.ts",
+    "cadConfig": "scripts/offline-cg/vitest.localmart-checkout-cad.config.ts",
+    "rawComparator": "/tmp/localmart-ceil1-industry-1255-raw-compare.py",
+    "cadComparator": "/tmp/localmart-ceil1-industry-1255-cad-compare.py"
+  },
+  "gates": [
+    "current phase0 exact; historical emission HOLD remains separate source ID",
+    "source private regular source/scripts copy or detached atomic edits only; never write through symlinks/root",
+    "repeat native/CAD A0/B/A1, fixture/zone CSV exact, native inverse, DXF exact 4 lines + one label / other entities exact, SVG role and fixture metadata/common translation; if actual unexpected failure stop",
+    "raw fresh A0/B/A1 one worker, MemAvailable≥4194304 each, unchanged budget; bounded wait90s if transitory; A0/A1 historical bytes exact",
+    "B only 12 triangles/one node and mesh, physical xyz envelope exact, passive emission zero; all non-ceiling root graph dereferenced indices/materials/images/meta EXACT; no project/facade identity remap",
+    "B authored geometry visible in CG only by explicit include-registered, no hidden fill; ordinary view layer OFF unchanged; no installation/load/safety/finish-cost total admission",
+    "Only after B actual raw strict pass derive new B source camera proof using exact original3 camera positions; A0/B/A1 actual renders same exposure/world/lights/camera, no source material changes; exterior roof not invented."
+  ]
+}

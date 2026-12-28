@@ -1,0 +1,59 @@
+{
+  "scope": "private source-only C320Z exact B1 no-ceiling source 1255; no actual execution",
+  "sourceInventory": {
+    "files": 1255,
+    "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  },
+  "nativeB1": {
+    "path": "/tmp/yoru-B1-authority.floorplan.json",
+    "sha256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7"
+  },
+  "nativeC320Z": {
+    "path": "/tmp/yoru-B1-C320Z-private.floorplan.json",
+    "git": "b7e994e9f11738bd52a39863afefbf9cc7fd98ab",
+    "sha256": "5c2c65b3460bf744fcb75ca1079c71e564c68bc832960e2148cadee1feffb53c"
+  },
+  "sourcePlan": {
+    "path": "/tmp/yoru-C320Z-source-plan-receipt.json",
+    "git": "3adba2bcc097de971724dab30fb668151ec7d05c",
+    "sha256": "8216072f6f1b552c12f812b7f45c2890b8b28ed9b7241c5100509e3f5dab31d2"
+  },
+  "scripts": [
+    {
+      "path": "scripts/offline-cg/yoruC320ZDiscoveryContract.mjs",
+      "git": "91b892c10f2d8cb73e26e0b894a10b8d89aac953",
+      "sha256": "3b1765eb8d3edf6cf725fba652c27a400890ca32ad957d41b564588ec3c78533"
+    },
+    {
+      "path": "scripts/offline-cg/yoruC320ZDiscovery.worker.ts",
+      "git": "9af6c47a99617be762073cea693780f9eda3a5fd",
+      "sha256": "21201c28190459f22b0eb81477b65a4cb99cb368567d4ee2768530e4957eb10e"
+    },
+    {
+      "path": "scripts/offline-cg/yoruC320ZDiscovery.config.ts",
+      "git": "749f817cedb7ba0a9ae64f3336e713af5336eba3",
+      "sha256": "4052ca34022457116ce36052d3c9f38db024894373d2906c27dbdf0b9fadea46"
+    },
+    {
+      "path": "scripts/offline-cg/yoruC320ZDiscoverySupervisor.mjs",
+      "git": "68901676e2daf6449d13c3f62bdc566a3c4b6b47",
+      "sha256": "569312e1c56b5550ff2508cf04d96da8beede08261968467176118bd6f247c10"
+    },
+    {
+      "path": "scripts/offline-cg/yoruC320ZCad.worker.ts",
+      "git": "40b674e390fe09f960df09675b5291ed1808138a",
+      "sha256": "d9552ad3e3840952af0b150d2997072f7fb8500528c57634ec93d5f4bc119401",
+      "priorSourceGit": "0e428bdb6724715c4e6e8e6e27f2ca65e3be79aa"
+    },
+    {
+      "path": "scripts/offline-cg/yoruC320ZCad.config.ts",
+      "git": "713b35bc67647821509f5aef13376a6792f4442c",
+      "sha256": "bad0baa71d64184c309854e2146c716a951f0c4104616357b11973c60d01d959"
+    },
+    {
+      "path": "compare-C320Z-raw.py",
+      "git": "2868957cd92c623d234f3d01029b6f7b40ec5e28",
+      "sha256": "9750a6f8d4eb7f88b15896c9597334de91a792fe7d3285031d5fb8004feaf060"
+    }
+  ]
+}
