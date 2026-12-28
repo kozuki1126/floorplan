@@ -1,0 +1,21 @@
+import {it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import type {FloorplanDocument} from '../types';
+import {CHECKOUT_REFERENCE_V1,inspectCheckoutSupportPlanningRefV1,type CheckoutSupportPlanningRefV1} from './checkoutSupportPlanningRefV1';
+it('P0 exact historical native source + actual registered raw, planning-only arithmetic, never native support',async()=>{
+ const native='/tmp/cafe-P0-service-redesign-source.floorplan.json',read=(p:string)=>new Uint8Array(readFileSync(p)),raw=read(native);
+ const sha=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
+ expect(sha(raw)).toBe('6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244');
+ const d=JSON.parse(new TextDecoder().decode(raw)) as FloorplanDocument,before=JSON.stringify(d);
+ expect(d.fixtures.length).toBe(31);expect(d.ceilings.length).toBe(0);
+ const ref:CheckoutSupportPlanningRefV1={app:'floorplan-checkout-support-planning-reference',version:1,source:{projectId:'business-sample-fictional-cafe-morning-light',documentVersion:4,profile:'native-v4-scene-no-view-time-sha256-v1',canonicalSha256:'641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d',rawNativeSha256:'6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244'},host:{...CHECKOUT_REFERENCE_V1.host,fixtureId:'fixture-fictional-cafe-service-redesign-bl005-reference',levelId:'level_ground',pose:{xMm:2950,yMm:3450,rotationDeg:0,widthMm:1200,depthMm:600,heightMm:1100}},role:'staff-main-exposed',device:{...CHECKOUT_REFERENCE_V1.device,envelopeMm:[359,280,419]},poseLocalMm:{centerX:0,centerY:-100,rotationDeg:0},state:'planning-reference-only',limits:{load:'unknown',installation:'unknown',operation:'unknown',electrical:'unknown'}};
+ const bytes={rawNative:raw,hostNear:read('src/assets/builtin/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb'),deviceNear:read('src/assets/builtin/toshibatec-qt300-15-white-max419-v0.1.1-near.glb'),hostCatalog:read('assets/catalog/storeexpress-61-830-18-1-white-smalltop-open-h1100.json'),deviceCatalog:read('assets/catalog/toshibatec-qt300-15-white-max419.json')};
+ const result=await inspectCheckoutSupportPlanningRefV1(JSON.stringify(ref),d,bytes);
+ expect(result).toMatchObject({ok:true,status:'reference-projection-contained-only',nativeAdmission:false,supportAdmission:false,fixtureCreated:false,physicalAdmission:false,rendererAdmission:false,videoAdmission:false,collision:'not-assessed',geometry:{baseFlMm:900,topFlMm:1319,marginsMm:{front:60,rear:60},deviceScreenDirectionPlan:{x:0,y:-1}}});
+ if(!result.ok)throw Error('original P0 reference not current');expect(result.geometry.marginsMm.left).toBeCloseTo(398.3,9);expect(result.geometry.marginsMm.right).toBeCloseTo(398.3,9);
+ const lip=await inspectCheckoutSupportPlanningRefV1(JSON.stringify({...ref,role:'customer-small-top',poseLocalMm:{centerX:0,centerY:200,rotationDeg:0}}),d,bytes);
+ expect(lip).toMatchObject({ok:false,issue:'overhang',geometry:{baseFlMm:1100,topFlMm:1519,marginsMm:{front:-40,rear:-40}},nativeAdmission:false});
+ expect(JSON.stringify(d)).toBe(before);expect(sha(read(native))).toBe(ref.source.rawNativeSha256);
+ console.log(JSON.stringify({scope:'P0 historical original native source planning-only; no fixture placed',source:ref.source,referenceResult:result,lipResult:lip}));
+});
