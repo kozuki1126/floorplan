@@ -1,0 +1,133 @@
+{
+  "terminal": "SOURCE_ONLY_PAIRED_OPENING_DETAIL_PANEL_V2",
+  "base": [
+    1305,
+    "0377c86f2a0b1fca288e77bb7732ef326b441bbea65ae9cdf752d30f26766dc5"
+  ],
+  "candidate": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "paths": [
+    {
+      "path": "src/lib/openingLocationPairedDrawingSetV2.ts",
+      "pre": null,
+      "post": [
+        12872,
+        "ce48ca96d5074be6e3d6007a16670de6fc70ccc99327195f52200ec5249de8c9"
+      ],
+      "git": "7c8997ca3c67557f5960ac1dcc66f28d938f316e"
+    },
+    {
+      "path": "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+      "pre": null,
+      "post": [
+        5030,
+        "a4b397021f2823deebe7470a729e65388f70107400cc204f9b5846bd58a0f933"
+      ],
+      "git": "48e7b3a51dd99d6cc6f22c71e2e7b29c2220107e"
+    }
+  ],
+  "baseStage": "/tmp/offline-cg-source-package-opening-location-paired-1305-v1",
+  "baseActualArchiveGit": "1f22770f4ef96a99f10ad227d82b1baa8c16a173",
+  "basePairSourceManifestGit": "5b2ba36de11ae5c644e8893e2d649c3ef597c267",
+  "sourceScope": {
+    "mainSVGByteExactToV1": true,
+    "ordinaryExportUnchanged": true,
+    "noNewPublicAPIWiring": true,
+    "detailOnlyProfile": "opening-location-detail-panel-v2",
+    "wholeDrawingSetComplete": false,
+    "physicalAdmission": false,
+    "jisCertification": false,
+    "adoption": false
+  },
+  "readOnlyActualSourceEvidence": {
+    "cases": [
+      "fos6",
+      "wallpair"
+    ],
+    "oldPrimaryAndDetailZoneScheduleGroupExact": true,
+    "oldPrimaryAndDetailFooterLegendGroupExact": true,
+    "oldPanelBounds": [
+      854,
+      70,
+      476,
+      706
+    ],
+    "firstActualOldFosPanelBytes": 10524,
+    "firstActualOldFosLegendBytes": 1590,
+    "all5OpeningRowsSourceExact": true,
+    "referencePanelBodyFont": 16,
+    "minimumFont": 14,
+    "reportedActualMaxConservativeRowWidthAt16": 368,
+    "rowLaneWidth": 420,
+    "nameLaneWidth": 370,
+    "rowTop": 145,
+    "rowStep": 116,
+    "rowHeight": 108,
+    "lastRowBottom": 717,
+    "footerSeparator": 727,
+    "footerBaselines": [
+      749,
+      767
+    ],
+    "bottom": 776
+  },
+  "panel": {
+    "scope": "5 opening rows only; main retains exact 8 zone/1 ceiling/5 opening/vertical-empty/phase/footer legends, native data and physical geometry unchanged",
+    "fields": [
+      "MARK",
+      "source name",
+      "Japanese door/window and known operation",
+      "W×H mm exact 0.1mm precision",
+      "wall start→opening centre mm",
+      "sill SL mm",
+      "host wall label from source",
+      "host start XY mm"
+    ],
+    "localizedKnown": [
+      "sliding 1=片引き",
+      "sliding 2=引違い",
+      "fixed window=固定",
+      "exact authored 外周計画 back/front/left/right translated"
+    ],
+    "rawSourceRetained": [
+      "openingId",
+      "hostWallId",
+      "sourceWallName",
+      "wall start and end",
+      "authored and normalized operation/leaf/handing/direction separate",
+      "source values"
+    ],
+    "failurePolicy": "unknown operation, source changed, width or bounds fail means zero files. No string truncation, no font shrink, no main changes."
+  },
+  "tests": {
+    "newAuthored": 3,
+    "targets": [
+      "src/lib/openingLocationReferenceSheetV1.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV1.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV2.test.ts"
+    ],
+    "expected": [
+      3,
+      10
+    ],
+    "appTscAfter": true,
+    "rootOnlyActual": true,
+    "noHeavyChild": true
+  },
+  "actualNext": {
+    "nativeSourcePins": "same exact FOS6 and Wallpair as1305",
+    "gates": [
+      "V1 pair actual source preserved",
+      "V2 main byte exact previous actual V1 main",
+      "V2 detail only inverse exact by removing dedicated panel/legend/meta/profile/identity edits",
+      "all physical groups MARKs geometry 1:50 crosslinks unchanged; old redundant group+legend each exact in primary",
+      "all five dedicated row source and visible labels exact; 0.1mm, no omitted row/name",
+      "independent text bounds and 16px row font/14px footer",
+      "ordinary five outputs + original input exact, no new public source activation",
+      "actual Inkscape 1680×1188 V2 O01 compared prior V1 detail; manual visual review; inherited main hatch unchanged"
+    ],
+    "status": "not executed"
+  }
+}
