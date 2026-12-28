@@ -1,0 +1,21 @@
+--- a/src/components/TenantAuthoredGeometryReference.test.ts
++++ b/src/components/TenantAuthoredGeometryReference.test.ts
+@@ -49,8 +49,16 @@
+    expect(b.facade).toBe(0);expect(b.shellWalls).toBe(0);expect(b.baseboards).toBe(0);expect(b.shellCutRows).toBe(0);expect(b.walls).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredWallIds);expect(b.openingIds).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredOpeningIds);
+    expect(b.floorRows.length).toBeGreaterThan(0);expect(b.floorRows).toEqual(a.floorRows);expect(old.cgEvidence?.tenantAuthoredReference).toBeUndefined();expect(ordinary.cgEvidence).toBeUndefined();expect(loader).not.toHaveBeenCalled();expect(JSON.stringify(s)).toBe(before);
+    await expect(createDetailedExportScene({...common,tenantAuthoredGeometryReference:option})).rejects.toThrow('明示CG専用');
+-   // True actual fixture admission is outside fixtureless scene test; no bypass in candidate.
+-   await expect(createDetailedExportScene({...s,loadGltfScene:async()=>{throw Error('intentional import rejection');},floorMaterialFactory:()=>new THREE.MeshStandardMaterial(),cgOptions:{ceilingPolicy:'include-registered'},tenantAuthoredGeometryReference:option})).rejects.toThrow('原本モデル確認');
++   // Explicit one-native-fixture negative in non-DOM unit harness. The checkout's
++   // kind=counter uses distributed contact policy; unlike floor shelf fixtures,
++   // it never builds the browser Canvas instanced contact-shadow texture.
++   const fixture=s.fixtures.find(f=>f.id==='fx-atelier-checkout')!;
++   expect(fixture.kind).toBe('counter');expect(fixture.assetPresetId).toBe('storeexpress-61-830-18-1-white-smalltop-open-h1100');
++   const type=s.fixtureTypes.find(t=>t.id===fixture.fixtureTypeId)!;
++   const asset=s.assets.find(a=>a.id===type.assetModelId)!;expect(asset.id).toBe('builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900');
++   const rejectLoad=vi.fn(async()=>{throw Error('intentional native asset rejection');});
++   await expect(createDetailedExportScene({...common,fixtures:[fixture],fixtureTypes:[type],assets:[asset],loadGltfScene:rejectLoad,cgOptions:{ceilingPolicy:'include-registered'},tenantAuthoredGeometryReference:option})).rejects.toThrow('CG用GLBの原本モデル確認が完了していません');
++   expect(rejectLoad).toHaveBeenCalledOnce();expect(rejectLoad).toHaveBeenCalledWith(asset);
+   }finally{old.dispose();next.dispose();oldAgain.dispose();ordinary.dispose();}
+  });
+ });
