@@ -1,0 +1,132 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_EXACT_SIX_SOURCE_BLOB_OVERLAY_PENDING_NATIVE_GATE",
+  "base": {
+    "source": [
+      1314,
+      "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+    ],
+    "srcTree": "5dcefcc5b0311392e537efd63ddb6a5d0a11232b"
+  },
+  "candidate": {
+    "source": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "srcTree": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+    "filesModified": 5,
+    "filesAdded": 1
+  },
+  "viteConfigUnchanged": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+  "sourceOverlay": {
+    "src/AppFloorPointPilot.tsx": {
+      "old": {
+        "size": 276055,
+        "sha256": "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e",
+        "git": "80a6e56bb629a53e2cb8ca45d0cae59b42168e2c",
+        "mode": "100644"
+      },
+      "new": {
+        "size": 276711,
+        "sha256": "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+        "git": "d0c1ea427a93d3b024ea4748de70dc0bdafea67a",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "old": {
+        "size": 7042,
+        "sha256": "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+        "git": "3707c02c638a5739734f6891059be9540608cd6e",
+        "mode": "100644"
+      },
+      "new": {
+        "size": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+        "mode": "100644"
+      }
+    },
+    "src/components/Editor2DFloorPointPilot.tsx": {
+      "old": {
+        "size": 322097,
+        "sha256": "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0",
+        "git": "d84239655e542f454f98a1158bba1cd5e57ed2ab",
+        "mode": "100644"
+      },
+      "new": {
+        "size": 322263,
+        "sha256": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+        "git": "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2",
+        "mode": "100644"
+      }
+    },
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": {
+        "size": 6138,
+        "sha256": "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+        "git": "561fa722cbc917b1b78a3c482047b12865b9a8b1",
+        "mode": "100644"
+      },
+      "new": {
+        "size": 6633,
+        "sha256": "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "git": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+        "mode": "100644"
+      }
+    },
+    "src/lib/assetStore.ts": {
+      "old": {
+        "size": 2433,
+        "sha256": "361ae5c36aaf245aba70b9d8df5758989c671d7659746f508fb1aac371deaca9",
+        "git": "a63be8167dc304396a3e555d01b5bde123775e5a",
+        "mode": "100644"
+      },
+      "new": {
+        "size": 2542,
+        "sha256": "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4",
+        "git": "6760630babfea2f10229ead78f3330934e209719",
+        "mode": "100644"
+      }
+    },
+    "src/lib/assetStoreReadLifecycle.test.ts": {
+      "old": null,
+      "new": {
+        "size": 4112,
+        "sha256": "b746a3b84449dc74befd9956353462ef870100470240a0f27329d80a9d9eff7d",
+        "git": "5e813add0c59425b235253bc8753747271a8718b",
+        "mode": "100644"
+      }
+    }
+  },
+  "remoteBlobOIDAllSixVerified": true,
+  "preAdoptionActualEvidence": {
+    "targetTsc": "9619cdcb4528a22e77d951d9deb1a59606d9be9e",
+    "full500_5039": "986c8b3fe04b4afa26257c5f7331492c6271a7d5",
+    "staticFive": "956f41cb451b9e0803d01efe4bc675501c2aaef2",
+    "pure27": "f2ac8f1890221b7a271695f4f96e0a424c9013af",
+    "nativeRaw4": "PENDING_ROOT_ACTUAL"
+  },
+  "rootAdoptionReceiptTemplate": {
+    "terminal": "FILL_ONLY_AFTER_ACTUAL_NATIVE_RAW4_PASS_AND_EXACT_LEASE",
+    "oldRootRef": null,
+    "newRootRef": null,
+    "predecessorSrcTree": "5dcefcc5b0311392e537efd63ddb6a5d0a11232b",
+    "expectedSrcTree": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+    "expectedSourceInventory": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "actualNativeArchive": null,
+    "glbAndWorkerReceiptEightDirectByteExact": null,
+    "nonforceBranchLeaseVerified": null,
+    "onlySixSourcePathsPlusEvidence": null,
+    "allFlagsDefaultOff": true,
+    "browserActual": false,
+    "publicActivation": false,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "packageAdmission": false,
+    "productionDeployment": false
+  },
+  "adoption": false
+}
