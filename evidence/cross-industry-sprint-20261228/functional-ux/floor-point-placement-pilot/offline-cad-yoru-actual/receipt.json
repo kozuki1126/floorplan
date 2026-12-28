@@ -1,0 +1,100 @@
+{
+  "terminal": "OFFLINE_NATIVE_AND_ORDINARY_RAW_EXPORTS_ONLY",
+  "source": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "sourceInput": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+  "target": "private-floor-point-cad-hr-001",
+  "checks": [
+    "source inventory exact",
+    "native parser exact canonical",
+    "one committed fixture/type only; asset list exact",
+    "native position0.1mm exact",
+    "walkthrough canonical stale only on commit",
+    "Undo/Redo native exact",
+    "all 18 ordinary raw files written without exporter source mutation",
+    "A0/A1 ordinary six byte exact",
+    "B native exported and parsed exact"
+  ],
+  "outputs": {
+    "A0.json": {
+      "bytes": 49032,
+      "sha256": "2640b11d202aa6736054c293c279c031c6db4c54a98457831eca8a36f55d4576"
+    },
+    "A0.svg": {
+      "bytes": 73154,
+      "sha256": "b0f8813f32734b153c9b5e749aa013c57476cc30e421c42431851f7b8bd17cc0"
+    },
+    "A0.dxf": {
+      "bytes": 53163,
+      "sha256": "4d5e018364bf1dda9e8f5dfea5e3506920ab00e82c2037b8cc454159e96231f1"
+    },
+    "A0.fixtures.csv": {
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+    },
+    "A0.zones.csv": {
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+    },
+    "A0.specifications.csv": {
+      "bytes": 17563,
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d"
+    },
+    "B.json": {
+      "bytes": 50228,
+      "sha256": "e37f39a54ad750f62be4f0a57b906ce9bc62a0d2c383a5be60be8c61d6bf1d93"
+    },
+    "B.svg": {
+      "bytes": 76165,
+      "sha256": "2cb52cb0cde434796771391c485ec9a92c0c0a2f186204c31d5f6ce850a7ae41"
+    },
+    "B.dxf": {
+      "bytes": 55182,
+      "sha256": "54839cc8cf0f8b66e8c23dc2f8b5252561d9cb264978e3dc4a346c6486c1e0e9"
+    },
+    "B.fixtures.csv": {
+      "bytes": 10334,
+      "sha256": "f55d12fdf2d848e05f386af5ceeecb82d3b23e3011b5071af477245f12de1354"
+    },
+    "B.zones.csv": {
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+    },
+    "B.specifications.csv": {
+      "bytes": 18973,
+      "sha256": "1ccc94aa2e83089bd999491183db92c49aa8c1d0428af419efba71c7bceb2fc3"
+    },
+    "A1.json": {
+      "bytes": 49032,
+      "sha256": "2640b11d202aa6736054c293c279c031c6db4c54a98457831eca8a36f55d4576"
+    },
+    "A1.svg": {
+      "bytes": 73154,
+      "sha256": "b0f8813f32734b153c9b5e749aa013c57476cc30e421c42431851f7b8bd17cc0"
+    },
+    "A1.dxf": {
+      "bytes": 53163,
+      "sha256": "4d5e018364bf1dda9e8f5dfea5e3506920ab00e82c2037b8cc454159e96231f1"
+    },
+    "A1.fixtures.csv": {
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+    },
+    "A1.zones.csv": {
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+    },
+    "A1.specifications.csv": {
+      "bytes": 17563,
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d"
+    }
+  },
+  "scope": "actual source reducer + ordinary exporter functions; no browser/renderer/certification",
+  "canonical": {
+    "A0": "77c68db7ea5863c277b2a33988530a11e67e15412d712d8b8221a0166ade9580",
+    "B": "4e2740bd97a345002149ea568de99f13a0aa0ad47bb00e6871ab60c63638aeea",
+    "A1": "77c68db7ea5863c277b2a33988530a11e67e15412d712d8b8221a0166ade9580"
+  }
+}

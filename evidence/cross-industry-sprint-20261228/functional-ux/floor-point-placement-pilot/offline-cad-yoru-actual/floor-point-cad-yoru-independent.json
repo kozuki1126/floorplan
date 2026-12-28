@@ -1,0 +1,220 @@
+{
+  "terminal": "OFFLINE_NATIVE_CSV_AND_CAD_GEOMETRY_PASS__SVG_DXF_METADATA_PRECISION_HOLD",
+  "checks": [
+    {
+      "name": "exact terminal native/export worker source",
+      "pass": true
+    },
+    {
+      "name": "all 18 original paths recorded",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.json",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.svg",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A0.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.json",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.svg",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash A1.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.dxf",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.json",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.svg",
+      "pass": true
+    },
+    {
+      "name": "raw byte hash B.zones.csv",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact json",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact svg",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact dxf",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact fixtures.csv",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact zones.csv",
+      "pass": true
+    },
+    {
+      "name": "A0/A1 exact specifications.csv",
+      "pass": true
+    },
+    {
+      "name": "one added fixture and immutable original 24 source records",
+      "pass": true
+    },
+    {
+      "name": "native exact authored envelope and linked existing stock",
+      "pass": true
+    },
+    {
+      "name": "all non-target native exact",
+      "pass": true
+    },
+    {
+      "name": "all old fixture CSV rows exact",
+      "pass": true
+    },
+    {
+      "name": "fixture CSV exact authored and projected 0.1mm",
+      "pass": true
+    },
+    {
+      "name": "specification stock match and no entered price",
+      "pass": true
+    },
+    {
+      "name": "DXF all original 24 fixture 4-line groups and metadata exact",
+      "pass": true
+    },
+    {
+      "name": "DXF actual target four contiguous metre vertices exact0.1mm",
+      "pass": true
+    },
+    {
+      "name": "DXF registered stock W/D and identity",
+      "pass": true
+    },
+    {
+      "name": "SVG all 25 source polygons exact identity",
+      "pass": true
+    },
+    {
+      "name": "SVG independent anchor scale equal declared",
+      "pass": true
+    },
+    {
+      "name": "SVG all source body geometry inverse-transform exact numerical witness",
+      "pass": true
+    },
+    {
+      "name": "legacy DXF declared 1mm and LUPREC3 present",
+      "pass": true
+    },
+    {
+      "name": "known legacy projection metadata exact rounded integer witness",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No browser/renderer/JIS/physical compliance",
+    "Legacy source metadata precision stays unchanged; no repair in this audit"
+  ],
+  "sourceReceiptSHA": "1b3d487a0aedeb5629faab13f5e0ddabc2136832434de007f395d334636e71ee",
+  "svgMaxWorldErrorM": 3.972054645195637e-15,
+  "precisionWitness": {
+    "nativeCsvMm": [
+      "4400.1",
+      "1858.7"
+    ],
+    "dxfVerticesM": [
+      [
+        "4.4001",
+        "9.6413",
+        "5.6001",
+        "9.6413"
+      ],
+      [
+        "5.6001",
+        "9.6413",
+        "5.6001",
+        "8.9583"
+      ],
+      [
+        "5.6001",
+        "8.9583",
+        "4.4001",
+        "8.9583"
+      ],
+      [
+        "4.4001",
+        "8.9583",
+        "4.4001",
+        "9.6413"
+      ]
+    ],
+    "dxfXdataProjectedMinMm": [
+      "4400",
+      "1859"
+    ],
+    "svgDataProjectedMinMm": [
+      "4400",
+      "1859"
+    ],
+    "dxfMetadataErrorMm": [
+      "-0.1",
+      "0.3"
+    ],
+    "svgMetadataErrorMm": [
+      "-0.1",
+      "0.3"
+    ],
+    "scope": "Position summary metadata is rounded independently of actual exact geometry. No waiver."
+  }
+}
