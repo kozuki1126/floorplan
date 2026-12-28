@@ -1,0 +1,247 @@
+{
+  "schema": "industry-source-bound-still-plan-v1",
+  "sourceAuthority": "fictional-native-reference-only",
+  "projectId": "fictional-mini-super-hibiki-20261227",
+  "fixtureCount": 28,
+  "expectedRawTriangleCount": 109488,
+  "source": {
+    "nativeSha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "canonicalSha256": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217",
+    "glbSha256": "1620cde65d016947df9df24cb8c11fae547c5c11cbd777ebe5ffe9c1a1784758",
+    "rawReceiptSha256": "b960812a065a76afd3a3553947cb93a1514097949294113ce13319f2e410a170",
+    "expectedRawTerminal": "HIBIKI_RETAIL_A_PREENCODE_RAW_DIAGNOSTIC_ONLY",
+    "sourceInventory": {
+      "files": 1255,
+      "sha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "independentRaw": {
+      "sha256": "095067849de853231e7373a04c1e7262782639568e37cc5f2b0610488d80e78a",
+      "terminal": "HIBIKI_PRIVATE_PREENCODE_RAW_GEOMETRY_AND_DUPLICATE_DISCOVERY_ONLY",
+      "canonicalField": "canonicalSha"
+    },
+    "cameraProof": {
+      "sha256": "777fd9ef233d2ab719aaf277871e164e5eda20283fdac060809bed01559a251b",
+      "terminal": "HIBIKI_FIXED_SOURCE_CAMERA_RAW_WITNESSES_ONLY",
+      "allShotsExact": true
+    }
+  },
+  "shots": [
+    {
+      "id": "HIBIKI-sales-whole",
+      "label": "Source customer view, open top unknown; no merch/installation claims",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        11550,
+        14750,
+        1620
+      ],
+      "aimPlanMmFL": [
+        7200,
+        9000,
+        1100
+      ],
+      "lensMm": 24,
+      "sourceCameraContext": "Source customer view, open top unknown; no merch/installation claims",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-low-4",
+          "pointPlanMmFL": [
+            3692.0000001899903,
+            11597.103018944765,
+            1096.7344816211332
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "pointPlanMmFL": [
+            3715.2412070018145,
+            9025.999987602234,
+            949.8646835273404
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-island-2",
+          "pointPlanMmFL": [
+            10085,
+            10734.715768576521,
+            158.246773448792
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HIBIKI-chilled-detail",
+      "label": "Source cold case and island detail, no actual refrigeration/display product claims",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        10200,
+        12400,
+        1620
+      ],
+      "aimPlanMmFL": [
+        11400,
+        9300,
+        900
+      ],
+      "lensMm": 35,
+      "sourceCameraContext": "Source cold case and island detail, no actual refrigeration/display product claims",
+      "targets": [
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "pointPlanMmFL": [
+            11752.258067284864,
+            8389.99999284744,
+            688.645159629083
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "pointPlanMmFL": [
+            11832.980538590198,
+            9889.999992847443,
+            985.3198912844853
+          ]
+        },
+        {
+          "ownerId": "fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "pointPlanMmFL": [
+            10075.385052997095,
+            8121.499989032745,
+            765.5253655865702
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HIBIKI-storefront",
+      "label": "Exterior source envelope, no invented site or actual road",
+      "levelId": "level_ground",
+      "eyePlanMmFL": [
+        6400,
+        32800,
+        1620
+      ],
+      "aimPlanMmFL": [
+        6400,
+        16400,
+        1500
+      ],
+      "lensMm": 40,
+      "sourceCameraContext": "Exterior source envelope, no invented site or actual road",
+      "targets": [
+        {
+          "ownerId": "opening-fictional-mini-super-hibiki-20261227-show-left",
+          "pointPlanMmFL": [
+            501.0260920185514,
+            16414.399999752644,
+            1500.1053658518485
+          ]
+        },
+        {
+          "ownerId": "opening-fictional-mini-super-hibiki-20261227-show-center",
+          "pointPlanMmFL": [
+            6400,
+            16414.39999975264,
+            1500.1053658518485
+          ]
+        },
+        {
+          "ownerId": "opening-fictional-mini-super-hibiki-20261227-entry",
+          "pointPlanMmFL": [
+            12309.990203004294,
+            16383.799999389055,
+            1499.8814634101639
+          ]
+        }
+      ]
+    }
+  ],
+  "lighting": {
+    "scope": "illustrative-neutral-CG-only-not-photometry",
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "areaLights": [
+      {
+        "id": "CG-neutral-open-top-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          -3,
+          0,
+          7
+        ],
+        "targetWorldM": [
+          -2,
+          0,
+          0.9
+        ],
+        "illustrativeEnergyW": 2000,
+        "sizeM": 8,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-open-top-fill",
+        "shape": "DISK",
+        "locationWorldM": [
+          3,
+          -1,
+          6
+        ],
+        "targetWorldM": [
+          2,
+          -1,
+          1
+        ],
+        "illustrativeEnergyW": 1800,
+        "sizeM": 7,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CG-neutral-storefront-key",
+        "shape": "DISK",
+        "locationWorldM": [
+          0,
+          -13,
+          7
+        ],
+        "targetWorldM": [
+          0,
+          -8.2,
+          1.65
+        ],
+        "illustrativeEnergyW": 2200,
+        "sizeM": 8,
+        "colorRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32
+  },
+  "limitations": [
+    "No authored registered ceiling in HIBIKI; source open top deliberately unchanged, no actual site/roof/lighting claim.",
+    "Existing source preencode raw diagnostic only; no ordinary WebGL/GLB equivalence implied.",
+    "28 fixtures/14 asset roster, empty units with source materials; no invented inventory, product/cooling/installation/clearance claim.",
+    "Five line primitive instances/60 segments are source geometry display lines; line physical render semantics unverified. No private inverse correction expected (raw duplicate scan 0)."
+  ]
+}

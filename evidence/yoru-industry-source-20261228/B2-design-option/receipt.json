@@ -1,0 +1,66 @@
+{
+  "terminal": "YORU_B_EXPLICIT_KITCHEN_FRONT_SOURCE_ONLY",
+  "sourceA": "be3b084033232eb9ff953c89eaea35964f5f0bb9707fea36b7c40e6a5a302660",
+  "sourceB": "ac865e050690d2a13f822dd923932d8bfeebef591e51f8a0c9df59777fdfb5e4",
+  "sourceBBytes": 39603,
+  "nativeProjectIdRetained": "business-sample-fictional-ramen-yoru",
+  "sourceAuthorityZoneId": "zone-fictional-ramen-yoru-kitchen",
+  "wall": {
+    "id": "wall-fictional-ramen-yoru-kitchen-front-authored-v2",
+    "name": "厨房前面 壁（架空意匠参考・施工未確認）",
+    "levelId": "level_ground",
+    "start": {
+      "x": 0,
+      "y": 3.8
+    },
+    "end": {
+      "x": 8,
+      "y": 3.8
+    },
+    "thickness": 0.09,
+    "height": 2.8,
+    "baseOffset": 0,
+    "materialId": "mat_wall_white",
+    "phase": "new",
+    "locked": false
+  },
+  "openings": [
+    {
+      "id": "opening-fictional-ramen-yoru-kitchen-view-fixed-v2",
+      "name": "厨房固定見学窓（受渡・開閉なし）",
+      "kind": "window",
+      "hostWallId": "wall-fictional-ramen-yoru-kitchen-front-authored-v2",
+      "offset": 1.95,
+      "width": 3.3,
+      "height": 1.15,
+      "sillHeight": 0.95,
+      "handing": "left",
+      "operation": "fixed",
+      "locked": false
+    },
+    {
+      "id": "opening-fictional-ramen-yoru-kitchen-passage-v2",
+      "name": "厨房仮定通路 W1400 H2065（使用未確認）",
+      "kind": "passage",
+      "hostWallId": "wall-fictional-ramen-yoru-kitchen-front-authored-v2",
+      "offset": 4.9,
+      "width": 1.4,
+      "height": 2.065,
+      "sillHeight": 0,
+      "handing": "left",
+      "operation": "none",
+      "locked": false
+    }
+  ],
+  "originalBytesRestoredExact": true,
+  "unchangedFixtures": 24,
+  "unchangedAssets": 12,
+  "unchangedUnplacedGaps": 5,
+  "onlySourceWallOpeningAuthorityChanges": true,
+  "renderCandidateNotAdopted": true,
+  "limitations": [
+    "Front authority only: current contract retains legacy back/left/right zone partitions; separate source issue, do not claim all hidden auto walls solved.",
+    "Fixed viewing window is not service/food pass-through and does not fulfill counter reservation. Staff passage is schematic, not route/safety/operation/installation certification.",
+    "No fixture, lighting, price, material changes outside existing authored wall material, no actual CAD/GLB/CG yet."
+  ]
+}

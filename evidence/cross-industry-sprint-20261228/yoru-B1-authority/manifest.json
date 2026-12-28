@@ -1,0 +1,56 @@
+{
+  "terminal": "YORU_B1_PRIVATE_NATIVE_SOURCE_ONLY_EXACT",
+  "sourceAuthorityPlan": "8b358f3faae4c5cc0a2b617359b19a5fa8584b09",
+  "baseSource": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "original": {
+    "path": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+    "git": "304435bc1926646317f9b20b6770f8506897cd1d",
+    "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8"
+  },
+  "artifacts": [
+    {
+      "path": "yoru-B1-authority.floorplan.json",
+      "git": "311e9557544acbb8a3d4a173b89bbc5abd245544",
+      "sha256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+      "bytes": 38949
+    },
+    {
+      "path": "generate-private-native.py",
+      "git": "5e26d7b3b47840e316ac41641b582c878115ed32",
+      "sha256": "02bb924db7b507cf6a4748261fc9b6f68ecdb4059d636e999a7a7116ab6a74ee",
+      "bytes": 5327
+    },
+    {
+      "path": "native-source-receipt.json",
+      "git": "73b629e8dd6909dc48132e17fd5373d4ddcc5d1c",
+      "sha256": "502c64dfbe86a5ea50b468bc869b30cf56db176c38a2ea131d528c8a4e502c03",
+      "bytes": 9139
+    },
+    {
+      "path": "YoruB1AuthorityPrivate.test.ts",
+      "bytes": 6263,
+      "sha256": "209bd0fe823384bf6487a02de135ce69c3f6917949b5c73651b28bc24a8ffe41",
+      "git": "bf5adc2c99a36aba636b6e3a7cf81cd6667e262a"
+    }
+  ],
+  "scope": "B1 nominal legacy portal envelope to explicit native full-height partition + linked passage only; B2 equipment-agent design separate, no runtime/asset edits",
+  "actualReadOnly": {
+    "generatorExit0": true,
+    "inverseExact": true,
+    "nonTargetParsedExact": true,
+    "closedBody24NonintersectionFullBand": true,
+    "minimumAxisGapMm": 105
+  },
+  "nativePrivateTest": {
+    "restoreTo": "private copy src/lib/YoruB1AuthorityPrivate.test.ts",
+    "authoredTests": 5,
+    "command": "YORU_A_NATIVE=<absolute exact original> YORU_B_NATIVE=<absolute exact B1> npx vitest run src/lib/YoruB1AuthorityPrivate.test.ts --maxWorkers=1 --exclude 'evidence/**'",
+    "tsc": "npx tsc -p tsconfig.app.json --noEmit",
+    "actual": false,
+    "notes": "native parser/zone explicit authority/room graph, CAD pure geometry and plan/elevation/CSV/DXF A/B/A1, independent DXF entity/GLB raw actual still required; no real-world certification"
+  },
+  "rawAdmission": "Fresh current ordinary and explicit CG A0/B/A1, original A0/A1 exact, B24/12 all source geometry identity unchanged, existing opening3 unchanged, 3 authored source changes only. Expected old front-left/right two mesh roles, two PortalJamb and PortalHead removed; remaining side/back zones unchanged; new registered wall/portal source IDs and spans exact, other source mesh/material/transform unchanged or HOLD. No case claimed rendered until actual."
+}
