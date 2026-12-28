@@ -1,0 +1,24 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/atelier-authority-candidate-1226-v2
+
+··x···················································································································································································································································································································································································································································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/TenantAuthoredGeometryReference.test.ts > private tenant-authored geometry reference only > creates explicit authored-only fixtureless diagnostic scene; ordinary and absent-policy calls remain unchanged
+AssertionError: expected [Function] to throw error including '原本モデル確認' but got 'document is not defined'
+
+Expected: "原本モデル確認"
+Received: "document is not defined"
+
+ ❯ src/components/TenantAuthoredGeometryReference.test.ts:53:265
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 501 passed (502)
+   Start at  11:39:53
+   Duration  50.01s (transform 8.10s, setup 0ms, import 13.14s, tests 35.29s, environment 1ms)
+
