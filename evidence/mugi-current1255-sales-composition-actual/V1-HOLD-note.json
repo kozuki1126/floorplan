@@ -1,0 +1,17 @@
+{
+  "terminal": "HOLD_INDEPENDENT_AUDIT_STRICT_FLOAT_DICT_EQUALITY",
+  "actualRendererReceiptSHA": "db8a6fc00cb923aacdf36ce9e6d1c9dcd98a9ec1d7ecc3207da4a067a975ec15",
+  "originalIndependentSourceSHA": "8f6f5e910deec8ca398f6e6c2cbc95717dc8c67aa9e1c045719cd5ca8aec0623",
+  "actualConsoleOutcome": "Traceback (most recent call last): File /tmp/mugi-current1255-sales-composition-source/audit.py line29 assert M0==r['compositionVisual']['A']and M1==r['compositionVisual']['B']and v==r['compositionVisual']['gates']; AssertionError. No independent-audit.json produced. This is an exact transcription of the observed command result, not an original log file.",
+  "rawImageAndSourceChecksBeforeFailure": "actual source/masks and prior old mask byte/array identity; actual A0/B/A1 PNG SHA, A0/A1 RGB exact historical packaged B; two fixed metric dictionaries then strict equality fail",
+  "readOnlyDiagnostic": [
+    {"field":"A.wholeLumaMean","independent":128.72489470659724,"renderer":128.7248947065972,"independentHex":"0x1.0173256623c1ep+7","rendererHex":"0x1.0173256623c1dp+7","difference":2.842170943040401e-14,"oneUlp":true},
+    {"field":"A.sourceRoleHighpass.ceiling.rms","independent":36.475968531095916,"renderer":36.47596853109591,"independentHex":"0x1.23cec896d7db6p+5","rendererHex":"0x1.23cec896d7db5p+5","difference":7.105427357601002e-15,"oneUlp":true},
+    {"field":"B.sourceRoleHighpass.ceiling.rms","independent":41.92081905950127,"renderer":41.92081905950126,"independentHex":"0x1.4f5dd66210bb4p+5","rendererHex":"0x1.4f5dd66210bb3p+5","difference":7.105427357601002e-15,"oneUlp":true}
+  ],
+  "allOtherMetricValuesExact": true,
+  "allGateBooleansExact": true,
+  "noRerender": true,
+  "noThresholdOrROIModification": true,
+  "qualityAdmission": false
+}

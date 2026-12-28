@@ -1,0 +1,60 @@
+{
+  "app": "floorplan-kz-optional-shelf-planning-reference",
+  "version": 1,
+  "source": {
+    "projectId": "fiction-localmart",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "canonicalSha256": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+    "rawNativeSha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0"
+  },
+  "shelfSku": "61-27-12-6",
+  "hosts": [
+    {
+      "fixtureId": "fx-mart-gondola1-1",
+      "levelId": "level_ground",
+      "pose": {
+        "xMm": 3025,
+        "yMm": 3175,
+        "rotationDeg": 90,
+        "widthMm": 1226,
+        "depthMm": 876,
+        "heightMm": 1200
+      },
+      "front": {
+        "count": 2,
+        "topFlMm": null
+      },
+      "rear": {
+        "count": 0,
+        "topFlMm": null
+      }
+    },
+    {
+      "fixtureId": "fx-mart-gondola2-1",
+      "levelId": "level_ground",
+      "pose": {
+        "xMm": 6175,
+        "yMm": 3175,
+        "rotationDeg": 90,
+        "widthMm": 1226,
+        "depthMm": 876,
+        "heightMm": 1200
+      },
+      "front": {
+        "count": 0,
+        "topFlMm": null
+      },
+      "rear": {
+        "count": 2,
+        "topFlMm": null
+      }
+    }
+  ],
+  "route": {
+    "axis": "x",
+    "stationMm": 3613,
+    "planningTargetWidthMm": 1550
+  },
+  "state": "planning-reference-only"
+}

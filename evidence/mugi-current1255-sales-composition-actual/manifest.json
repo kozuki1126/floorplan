@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "archive": "mugi-current1255-sales-composition-actual.tar.gz",
+  "archiveBytes": 1806600,
+  "archiveSHA256": "88bdb75d548269404e2005515c231891ccf8c69c38f21cd94846c0d02f86f6af",
+  "memberCount": 11,
+  "members": [
+    {
+      "path": "mugi-current1255-sales-composition-actual-render.log",
+      "bytes": 710136,
+      "sha256": "efd32aad9426dbc17f2c67f62443303a3c6de3b4c263d3d2968f89d7902ccfda"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/A0.png",
+      "bytes": 583287,
+      "sha256": "182aced6c8117f4915df9f70e29e3a834d5ef3af759549496a562fa4ad9ee7f9"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/A1.png",
+      "bytes": 583287,
+      "sha256": "e57c419e2507fe99e929b4b790cdd0f36eefb5bbceb6f275f776035186e5fa23"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/B.png",
+      "bytes": 571491,
+      "sha256": "094b1b3f411dbb4242fd4bb0d13926c1dc0cf1b7adc5846d2adcb6c5452e3bec"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/composition-masks.npz",
+      "bytes": 8984,
+      "sha256": "fff3f3ae6d27dedf4578e2407d63e5a163257c03b3529ba4fff17df8661e0f06"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/independent-audit-v1-HOLD-note.json",
+      "bytes": 1766,
+      "sha256": "7b51cf155ad8ed9108759506a4949e1c16c2d210c05b122200175f3b60fa777b"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/independent-audit-v2.json",
+      "bytes": 2829,
+      "sha256": "1ed0e622adb51293b3011c6ca726dc1a7ef696c0304fa818fff872808acc58c8"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/independent-visual-review.md",
+      "bytes": 2060,
+      "sha256": "465914b869f4d2d2a3fe95b971fde7d4081560036a58ca0104c46c6398f8674c"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/receipt.json",
+      "bytes": 39562,
+      "sha256": "db8a6fc00cb923aacdf36ce9e6d1c9dcd98a9ec1d7ecc3207da4a067a975ec15"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-actual/source-preflight.json",
+      "bytes": 10928,
+      "sha256": "72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3"
+    },
+    {
+      "path": "mugi-current1255-sales-composition-command.log",
+      "bytes": 2647,
+      "sha256": "ef88164fae71023876492a3a0cdb7e3b5f55dbb7e22b8e3455f3e1b3821a8f33"
+    }
+  ],
+  "recipe": "sorted relative paths; USTAR mode0644 uid/gid0 uname/gname empty mtime0; gzip6 mtime0 empty filename",
+  "scope": "MUGI current1255 private camera-only actual A0/B/A1; independent exact V1 arithmetic HOLD and distinct 3 one-ULP V2 local PASS, whole visual HOLD; no source/stock/price changes",
+  "parts": [
+    {
+      "i": 0,
+      "sha": "e639269b9e8ee36e379e24a4fb27d0ff9ccfda27",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part000"
+    },
+    {
+      "i": 1,
+      "sha": "d6684ae077afa1343e99eb77808882eae96f8f93",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part001"
+    },
+    {
+      "i": 2,
+      "sha": "35b0118f9c26922b10bed005c4a07962bb361689",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part002"
+    },
+    {
+      "i": 3,
+      "sha": "0c0b183ed777b327c7d5e37e2a6af1732dd76af6",
+      "bytes": 366600,
+      "path": "raw.tar.gz.part003"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "terminal": "PASS_MUGI_MERCH_CAMERA_INTER_RUNTIME_LOCAL_ONLY_V2",
+  "receiptSHA": "db8a6fc00cb923aacdf36ce9e6d1c9dcd98a9ec1d7ecc3207da4a067a975ec15",
+  "actualMaskSHA": "fff3f3ae6d27dedf4578e2407d63e5a163257c03b3529ba4fff17df8661e0f06",
+  "restoredDecodedExact": true,
+  "sourceGates": {
+    "oldActualMaskExact": true,
+    "primaryShelfAreaAtLeast1p45": true,
+    "sameTrueCheckoutProjectionNotSmaller": true,
+    "actualPackagePixelsAtLeast1p5x": true,
+    "actualVisiblePropsAtLeast20": true,
+    "bothVisibleShelfOwnersAtLeast8": true,
+    "checkoutFirstHitAtLeast80Pct": true,
+    "checkoutNoPropOcclusion": true
+  },
+  "actualPropPixelsA": 982,
+  "actualPropPixelsB": 1606,
+  "sourceCheckoutA": 5691,
+  "sourceCheckoutB": 5435,
+  "wholeFrameA": {
+    "wholeLumaMean": 128.72489470659724,
+    "darkBelow20": 0.002026909722222222,
+    "allChannel250Clip": 0.0,
+    "checkoutLumaMean": 161.2430987172729,
+    "sourceRoleHighpass": {
+      "ceiling": {
+        "eligiblePixels": 39315,
+        "rms": 36.475968531095916
+      },
+      "floor": {
+        "eligiblePixels": 73605,
+        "rms": 28.19331365189864
+      }
+    },
+    "packageBoundaryMedianLumaDN": 30.559600000000003
+  },
+  "wholeFrameB": {
+    "wholeLumaMean": 129.58780383159723,
+    "darkBelow20": 0.0023697916666666667,
+    "allChannel250Clip": 0.0,
+    "checkoutLumaMean": 157.36771679852805,
+    "sourceRoleHighpass": {
+      "ceiling": {
+        "eligiblePixels": 1455,
+        "rms": 41.92081905950127
+      },
+      "floor": {
+        "eligiblePixels": 99936,
+        "rms": 27.70572083257316
+      }
+    },
+    "packageBoundaryMedianLumaDN": 31.675099999999993
+  },
+  "visualGates": {
+    "wholeLumaDriftAtMost20DN": true,
+    "darkFractionIncreaseAtMost2Pct": true,
+    "highlightClipIncreaseAtMostHalfPct": true,
+    "trueCheckoutMeanAtLeast85Pct": true,
+    "ceilingFloorHighpassAtMost1p25": true,
+    "packageBoundaryMedianAtLeast10DNAnd75Pct": true
+  },
+  "scope": "same source camera-only composition, highpass includes source texture, not independent noise/photometry/AAA; whole visual review required",
+  "qualityAdmission": false,
+  "priorIndependentV1HoldSHA": "7b51cf155ad8ed9108759506a4949e1c16c2d210c05b122200175f3b60fa777b",
+  "interRuntimeExactThreeULP": {
+    "A.wholeLumaMean": {
+      "independentHex": "0x1.0173256623c1ep+7",
+      "rendererHex": "0x1.0173256623c1dp+7",
+      "ULPdelta": 1
+    },
+    "A.sourceRoleHighpass.ceiling.rms": {
+      "independentHex": "0x1.23cec896d7db6p+5",
+      "rendererHex": "0x1.23cec896d7db5p+5",
+      "ULPdelta": 1
+    },
+    "B.sourceRoleHighpass.ceiling.rms": {
+      "independentHex": "0x1.4f5dd66210bb4p+5",
+      "rendererHex": "0x1.4f5dd66210bb3p+5",
+      "ULPdelta": 1
+    }
+  },
+  "allOtherMetricValuesExact": true,
+  "allGateBooleansExact": true,
+  "thresholdOrROIChanged": false
+}

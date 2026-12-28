@@ -1,0 +1,2185 @@
+{
+  "scope": "original native samples fixture asset links only; independent historical/current source-specific stills not production UI",
+  "ledgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+  "samples": {
+    "cafe": {
+      "nativePath": "evidence/fictional-store-audit-20261227/cafe.floorplan.json",
+      "nativeSha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "fixtureCount": 30,
+      "assetCount": 12,
+      "linkedCount": 30,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "HR-75BT3": 1,
+        "BS2-126N": 1,
+        "JWE-400TUC": 1,
+        "TRE-WT-180NB": 1,
+        "BSHD-064H": 1,
+        "SSB-48DT": 1,
+        "SANDSBERG 094.203.94": 4,
+        "SANDSBERG 806.054.30": 16,
+        "M26-DT/2CPT(TS)": 1,
+        "MOD-2 (MAGNUM ON DEMAND)": 1,
+        "RT-120MNCG-ML": 1,
+        "TRE-WT-150NB": 1
+      },
+      "fixtureRows": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-fridge",
+          "name": "縦型業務用冷蔵庫",
+          "model": "HR-75BT3",
+          "preset": "hoshizaki-hr75bt3",
+          "typeId": "type-fixture-fictional-cafe-morning-light-fridge",
+          "assetId": "builtin-hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+          "assetStorageKey": "builtin:hoshizaki-hr75bt3-0.1.0-near-705859afede9",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            750,
+            650,
+            1910
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "name": "BS2-126N 二槽シンク（バックガードなし・空槽）",
+          "model": "BS2-126N",
+          "preset": "maruzen-bs2-126n",
+          "typeId": "type-fixture-fictional-cafe-morning-light-sink",
+          "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetStorageKey": "builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-dish",
+          "name": "JWE-400TUC 食器洗浄機（閉扉固定）",
+          "model": "JWE-400TUC",
+          "preset": "hoshizaki-jwe400tuc",
+          "typeId": "type-fixture-fictional-cafe-morning-light-dish",
+          "assetId": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+          "assetStorageKey": "builtin:hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            600,
+            600,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-prep",
+          "name": "ステンレス作業台 1800（バックガードなし）",
+          "model": "TRE-WT-180NB",
+          "preset": "tanico-tre-wt180nb",
+          "typeId": "type-fixture-fictional-cafe-morning-light-prep",
+          "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetStorageKey": "builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1800,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "name": "BSHD-064H 手洗い・消毒器（天板850・全高1250・空槽）",
+          "model": "BSHD-064H",
+          "preset": "maruzen-bshd064h",
+          "typeId": "type-fixture-fictional-cafe-morning-light-wash",
+          "assetId": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+          "assetStorageKey": "builtin:maruzen-bshd064h-0.1.2-near-f597377f2138",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            600,
+            450,
+            1250
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-display",
+          "name": "小形冷蔵ショーケース",
+          "model": "SSB-48DT",
+          "preset": "hoshizaki-ssb48dt",
+          "typeId": "type-fixture-fictional-cafe-morning-light-display",
+          "assetId": "builtin-hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+          "assetStorageKey": "builtin:hoshizaki-ssb48dt-0.1.0-near-b037ca420223",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            485,
+            450,
+            1410
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat0-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat0-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat0-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat0-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat0-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat0-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat1-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat1-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat1-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat1-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat1-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat1-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat2-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat2-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat2-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat2-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat2-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat2-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat3-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat3-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat3-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat3-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat3-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-seat3-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-cafe-morning-light-seat3-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-m26",
+          "name": "M26-DT/2CPT(TS) 2連エスプレッソ機（固定参考・停止）",
+          "model": "M26-DT/2CPT(TS)",
+          "preset": "cimbali-m26dt2cptts-handle600",
+          "typeId": "type-fixture-fictional-cafe-morning-light-m26",
+          "assetId": "builtin-cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+          "assetStorageKey": "builtin:cimbali-m26dt2cptts-handle600-0.1.2-near-e3951d04a35c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            604,
+            600,
+            558
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-mod2",
+          "name": "MOD-2 MAGNUM ON DEMAND（空ホッパー・停止参考）",
+          "model": "MOD-2 (MAGNUM ON DEMAND)",
+          "preset": "cimbali-mod2-empty-hopper",
+          "typeId": "type-fixture-fictional-cafe-morning-light-mod2",
+          "assetId": "builtin-cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+          "assetStorageKey": "builtin:cimbali-mod2-empty-hopper-0.1.1-near-fbb424b1616f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            215,
+            405,
+            625
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "name": "RT-120MNCG-ML 冷蔵コールドテーブル（取手込D626・閉扉）",
+          "model": "RT-120MNCG-ML",
+          "preset": "hoshizaki-rt120mncgml",
+          "typeId": "type-fixture-fictional-cafe-morning-light-cold-table-reference",
+          "assetId": "builtin-hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+          "assetStorageKey": "builtin:hoshizaki-rt120mncgml-0.1.2-near-807cd04e8f52",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            626,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+          "name": "TRE-WT-150NB ステンレス作業台 W1500（バックガードなし・板スノコ4枚）",
+          "model": "TRE-WT-150NB",
+          "preset": "tanico-tre-wt150nb",
+          "typeId": "type-fixture-fictional-cafe-morning-light-pickup-table-reference",
+          "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetStorageKey": "builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            850
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/frame-000250.png",
+      "imageSha": "f46717347dd0368fce36a77bb4dc4cde8dd53931f42a00e2549c0dffe318f3f0",
+      "receiptPath": "/tmp/W5-camera-static-lineage/gaze-v3-three-stills-v2-actual/receipt.json",
+      "receiptSha": "eb8ae2fa84c5aa8d10a9bdbd9cc17786133d805456508cf5c811a4ba35729f73",
+      "planningGapKeys": [
+        "counter",
+        "pastry",
+        "milk",
+        "filtration"
+      ]
+    },
+    "ramen": {
+      "nativePath": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "nativeSha": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtureCount": 24,
+      "assetCount": 12,
+      "linkedCount": 24,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "MGTX-126F": 1,
+        "TRE-WT-180NB": 1,
+        "BS2-126N": 1,
+        "BSHD-064H": 1,
+        "IM-25M-2": 1,
+        "HR-120BT": 1,
+        "MRY-CL06": 1,
+        "MGF-18K": 1,
+        "STIG 104.984.19": 5,
+        "SANDSBERG 094.203.94": 2,
+        "SANDSBERG 806.054.30": 8,
+        "VT-B20": 1
+      },
+      "fixtureRows": [
+        {
+          "id": "fixture-fictional-ramen-yoru-range",
+          "name": "MGTX-126F ガステーブル（公称本体・固定背板込H1000・停止）",
+          "model": "MGTX-126F",
+          "preset": "maruzen-mgtx126f-backguard1000",
+          "typeId": "type-fixture-fictional-ramen-yoru-range",
+          "assetId": "builtin-maruzen-mgtx126f-backguard1000-0.1.3-near-c8457ad295b7",
+          "assetStorageKey": "builtin:maruzen-mgtx126f-backguard1000-0.1.3-near-c8457ad295b7",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1000
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-prep",
+          "name": "ステンレス作業台 1800（バックガードなし）",
+          "model": "TRE-WT-180NB",
+          "preset": "tanico-tre-wt180nb",
+          "typeId": "type-fixture-fictional-ramen-yoru-prep",
+          "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetStorageKey": "builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1800,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-sink",
+          "name": "BS2-126N 二槽シンク（バックガードなし・空槽）",
+          "model": "BS2-126N",
+          "preset": "maruzen-bs2-126n",
+          "typeId": "type-fixture-fictional-ramen-yoru-sink",
+          "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetStorageKey": "builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-wash",
+          "name": "BSHD-064H 手洗い・消毒器（天板850・全高1250・空槽）",
+          "model": "BSHD-064H",
+          "preset": "maruzen-bshd064h",
+          "typeId": "type-fixture-fictional-ramen-yoru-wash",
+          "assetId": "builtin-maruzen-bshd064h-0.1.2-near-f597377f2138",
+          "assetStorageKey": "builtin:maruzen-bshd064h-0.1.2-near-f597377f2138",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            600,
+            450,
+            1250
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-ice",
+          "name": "IM-25M-2 製氷機（旧型・閉扉固定）",
+          "model": "IM-25M-2",
+          "preset": "hoshizaki-im25m2",
+          "typeId": "type-fixture-fictional-ramen-yoru-ice",
+          "assetId": "builtin-hoshizaki-im25m2-0.1.3-near-eadae06f5b3d",
+          "assetStorageKey": "builtin:hoshizaki-im25m2-0.1.3-near-eadae06f5b3d",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            395,
+            450,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-fridge",
+          "name": "HR-120BT 縦型業務用冷蔵庫（4閉扉・取手込参考D683）",
+          "model": "HR-120BT",
+          "preset": "hoshizaki-hr120bt-handle683",
+          "typeId": "type-fixture-fictional-ramen-yoru-fridge",
+          "assetId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetStorageKey": "builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            683,
+            1910
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-noodle-fixed-trial",
+          "name": "MRY-CL06 涼厨自動ゆで麺機（空・籠なし・固定リフト参考H1190）",
+          "model": "MRY-CL06",
+          "preset": "maruzen-mrycl06-fixed-lift1190",
+          "typeId": "type-fixture-fictional-ramen-yoru-noodle-fixed-trial",
+          "assetId": "builtin-maruzen-mrycl06-fixed-lift1190-0.1.0-near-d42920180d00",
+          "assetStorageKey": "builtin:maruzen-mrycl06-fixed-lift1190-0.1.0-near-d42920180d00",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            600,
+            700,
+            1190
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-fryer",
+          "name": "MGF-18K ガスフライヤー（空槽・操作カバー閉・煙突込H1015）",
+          "model": "MGF-18K",
+          "preset": "maruzen-mgf18k-bg-chimney1015",
+          "typeId": "type-fixture-fictional-ramen-yoru-fryer",
+          "assetId": "builtin-maruzen-mgf18k-bg-chimney1015-0.1.2-near-74ccb9defa08",
+          "assetStorageKey": "builtin:maruzen-mgf18k-bg-chimney1015-0.1.2-near-74ccb9defa08",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            430,
+            600,
+            1015
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-stool0",
+          "name": "STIG カウンターチェア（黒・座面高630mm）",
+          "model": "STIG 104.984.19",
+          "preset": "ikea-stig-10498419-black-63",
+          "typeId": "type-fixture-fictional-ramen-yoru-stool0",
+          "assetId": "builtin-ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetStorageKey": "builtin:ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            400,
+            420,
+            900
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-stool1",
+          "name": "STIG カウンターチェア（黒・座面高630mm）",
+          "model": "STIG 104.984.19",
+          "preset": "ikea-stig-10498419-black-63",
+          "typeId": "type-fixture-fictional-ramen-yoru-stool1",
+          "assetId": "builtin-ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetStorageKey": "builtin:ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            400,
+            420,
+            900
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-stool2",
+          "name": "STIG カウンターチェア（黒・座面高630mm）",
+          "model": "STIG 104.984.19",
+          "preset": "ikea-stig-10498419-black-63",
+          "typeId": "type-fixture-fictional-ramen-yoru-stool2",
+          "assetId": "builtin-ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetStorageKey": "builtin:ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            400,
+            420,
+            900
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-stool3",
+          "name": "STIG カウンターチェア（黒・座面高630mm）",
+          "model": "STIG 104.984.19",
+          "preset": "ikea-stig-10498419-black-63",
+          "typeId": "type-fixture-fictional-ramen-yoru-stool3",
+          "assetId": "builtin-ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetStorageKey": "builtin:ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            400,
+            420,
+            900
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-stool4",
+          "name": "STIG カウンターチェア（黒・座面高630mm）",
+          "model": "STIG 104.984.19",
+          "preset": "ikea-stig-10498419-black-63",
+          "typeId": "type-fixture-fictional-ramen-yoru-stool4",
+          "assetId": "builtin-ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetStorageKey": "builtin:ikea-stig-10498419-black-63-0.1.1-near-851bf9cbb55f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            400,
+            420,
+            900
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat0-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat0-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat0-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat0-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat0-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat0-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat0-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat0-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat0-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat0-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat1-t",
+          "name": "4人用テーブル（ブラック・椅子別）",
+          "model": "SANDSBERG 094.203.94",
+          "preset": "ikea-sandsberg-09420394-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat1-t",
+          "assetId": "builtin-ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetStorageKey": "builtin:ikea-sandsberg-09420394-black-0.1.0-near-1cf0bf4f93e2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1100,
+            670,
+            750
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat1-c0n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat1-c0n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat1-c0s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat1-c0s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat1-c1n",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat1-c1n",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-seat1-c1s",
+          "name": "スタッキングチェア（ブラック）",
+          "model": "SANDSBERG 806.054.30",
+          "preset": "ikea-sandsberg-chair-80605430-black",
+          "typeId": "type-fixture-fictional-ramen-yoru-seat1-c1s",
+          "assetId": "builtin-ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetStorageKey": "builtin:ikea-sandsberg-chair-80605430-black-0.1.3-near-3be43f533494",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            390,
+            470,
+            770
+          ]
+        },
+        {
+          "id": "fixture-fictional-ramen-yoru-vtb20-static-ticket-trial",
+          "name": "VT-B20 券売機（閉・空・OFF・固定64口座・D360推定参考）",
+          "model": "VT-B20",
+          "preset": "glory-vtb20-closed-ticket-reference-d360-estimated",
+          "typeId": "type-fixture-fictional-ramen-yoru-vtb20-static-ticket-trial",
+          "assetId": "builtin-glory-vtb20-closed-ticket-reference-d360-estimated-0.1.1-near-4dbde01c0181",
+          "assetStorageKey": "builtin:glory-vtb20-closed-ticket-reference-d360-estimated-0.1.1-near-4dbde01c0181",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            600,
+            360,
+            1600
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/yoru-industry-interior-stills-v1/YORU-customer-interior.png",
+      "imageSha": "eab7b3b6662565cfb00eb0f170a72dcbed82579bf253269d7b066f50ed61738f",
+      "receiptPath": "/tmp/yoru-industry-interior-stills-v1/receipt.json",
+      "receiptSha": "3100329abc489be2862f7a49af1b166a8569018d758bc49db59b5113977f56e3",
+      "planningGapKeys": [
+        "noodle",
+        "counter",
+        "ticket",
+        "soup",
+        "hood"
+      ]
+    },
+    "bakery": {
+      "nativePath": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+      "nativeSha": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "fixtureCount": 17,
+      "assetCount": 14,
+      "linkedCount": 17,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "FRBC121EB": 1,
+        "HR-120BT": 1,
+        "AS25C": 1,
+        "MBKH-4E": 1,
+        "BS2-126N": 1,
+        "TRE-PR-150": 1,
+        "MBRC-620": 2,
+        "TRE-WT-180NB": 1,
+        "TRE-WT-150NB": 1,
+        "TRE-WT-90NB": 1,
+        "NKB-120": 3,
+        "RTS-120STD": 1,
+        "61-830-18-1": 1,
+        "61-809-53-2": 1
+      },
+      "fixtureRows": [
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-blast",
+          "name": "FRBC121EB ブラストチラー・ショックフリーザー（12段型・閉扉・停止）",
+          "model": "FRBC121EB",
+          "preset": "fujimak-frbc121eb-closed",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-blast",
+          "assetId": "builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9",
+          "assetStorageKey": "builtin:fujimak-frbc121eb-closed-0.1.2-near-b723530521a9",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            840,
+            880,
+            1950
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+          "name": "HR-120BT 縦型業務用冷蔵庫（4閉扉・取手込参考D683）",
+          "model": "HR-120BT",
+          "preset": "hoshizaki-hr120bt-handle683",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-fridge",
+          "assetId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetStorageKey": "builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            683,
+            1910
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-mixer",
+          "name": "AS25C スパイラルミキサー（閉ガード・空ボウル）",
+          "model": "AS25C",
+          "preset": "aicohsha-as25c-closed",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-mixer",
+          "assetId": "builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087",
+          "assetStorageKey": "builtin:aicohsha-as25c-closed-0.1.2-near-e14909a9c087",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            566,
+            847,
+            1055
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-proofer",
+          "name": "MBKH-4E 架台ホイロ（左ヒンジ・閉扉取手込D680）",
+          "model": "MBKH-4E",
+          "preset": "maruzen-mbkh4e-handle680-closed",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-proofer",
+          "assetId": "builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d",
+          "assetStorageKey": "builtin:maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            770,
+            680,
+            1000
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-sink",
+          "name": "BS2-126N 二槽シンク（バックガードなし・空槽）",
+          "model": "BS2-126N",
+          "preset": "maruzen-bs2-126n",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-sink",
+          "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetStorageKey": "builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+          "name": "パンラック",
+          "model": "TRE-PR-150",
+          "preset": "tanico-tre-pr-150",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+          "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetStorageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            1850
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "name": "MBRC-620 製菓用ラックカート（20段・空）",
+          "model": "MBRC-620",
+          "preset": "maruzen-mbrc620",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-cart-a",
+          "assetId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+          "assetStorageKey": "builtin:maruzen-mbrc620-0.1.2-near-172f9c90985a",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            495,
+            620,
+            1705
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "name": "MBRC-620 製菓用ラックカート（20段・空）",
+          "model": "MBRC-620",
+          "preset": "maruzen-mbrc620",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-cart-b",
+          "assetId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+          "assetStorageKey": "builtin:maruzen-mbrc620-0.1.2-near-172f9c90985a",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            495,
+            620,
+            1705
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+          "name": "ステンレス作業台 1800（バックガードなし）",
+          "model": "TRE-WT-180NB",
+          "preset": "tanico-tre-wt180nb",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-prep-large",
+          "assetId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetStorageKey": "builtin:tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1800,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+          "name": "TRE-WT-150NB ステンレス作業台 W1500（バックガードなし・板スノコ4枚）",
+          "model": "TRE-WT-150NB",
+          "preset": "tanico-tre-wt150nb",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-prep-mid",
+          "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetStorageKey": "builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+          "name": "TRE-WT-90NB ステンレス作業台 W900（バックガードなし・板スノコ2枚）",
+          "model": "TRE-WT-90NB",
+          "preset": "tanico-tre-wt90nb",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-prep-small",
+          "assetId": "builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb",
+          "assetStorageKey": "builtin:tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            900,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-bread-a",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-bread-a",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-bread-b",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-bread-c",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-bread-c",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-cold",
+          "name": "テーブル形冷蔵ショーケース",
+          "model": "RTS-120STD",
+          "preset": "hoshizaki-rts120std",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-cold",
+          "assetId": "builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2",
+          "assetStorageKey": "builtin:hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            450,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-cash",
+          "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+          "model": "61-830-18-1",
+          "preset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-cash",
+          "assetId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+          "assetStorageKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1100
+          ]
+        },
+        {
+          "id": "fixture-fictional-bakery-mugi-20261227-pack-aux",
+          "name": "木製移動式カウンター 白",
+          "model": "61-809-53-2",
+          "preset": "storeexpress-61-809-53-2-white",
+          "typeId": "type-fixture-fictional-bakery-mugi-20261227-pack-aux",
+          "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetStorageKey": "builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            900,
+            450,
+            920
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/mugi-industry-audit-1255-render-actual/sales.png",
+      "imageSha": "d166c4b80ff01e422246e463693f158f87f21bbbb9d46657dc8b6def172420e1",
+      "receiptPath": "/tmp/mugi-industry-audit-1255-render-actual/receipt.json",
+      "receiptSha": "b27546c4438a7bcf3cbf3569af251695effffecf284a73866663cf99e946dfad",
+      "planningGapKeys": []
+    },
+    "foodretail": {
+      "nativePath": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "nativeSha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtureCount": 28,
+      "assetCount": 14,
+      "linkedCount": 28,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "MPR-3": 2,
+        "TRE-PR-150": 2,
+        "JCMC-310": 1,
+        "HR-120BT": 1,
+        "TRE-WT-150NB": 1,
+        "BS2-126N": 1,
+        "61-535-29-1": 4,
+        "61-651-3-4": 4,
+        "NKB-120": 3,
+        "MRS-060FWSR2-15": 1,
+        "SAR-350TVC": 2,
+        "SAR-ES120FU": 2,
+        "61-838-6-1": 2,
+        "61-809-53-2": 2
+      },
+      "fixtureRows": [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+          "name": "MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）",
+          "model": "MPR-3",
+          "preset": "makitech-mpr3-c-cage-8576561700-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-cage-a",
+          "assetId": "builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+          "assetStorageKey": "builtin:makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            857,
+            656,
+            1700
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+          "name": "パンラック",
+          "model": "TRE-PR-150",
+          "preset": "tanico-tre-pr-150",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-stock-a",
+          "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetStorageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            1850
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+          "name": "パンラック",
+          "model": "TRE-PR-150",
+          "preset": "tanico-tre-pr-150",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-stock-b",
+          "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetStorageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            1850
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+          "name": "JCMC-310 チェストフリーザー（閉蓋・停止）",
+          "model": "JCMC-310",
+          "preset": "jcm-jcmc310-closed",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+          "assetId": "builtin-jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f",
+          "assetStorageKey": "builtin:jcm-jcmc310-closed-0.1.2-near-2cfcdfe81d7f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1104,
+            743,
+            852
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "name": "HR-120BT 縦型業務用冷蔵庫（4閉扉・取手込参考D683）",
+          "model": "HR-120BT",
+          "preset": "hoshizaki-hr120bt-handle683",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "assetId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetStorageKey": "builtin:hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            683,
+            1910
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+          "name": "TRE-WT-150NB ステンレス作業台 W1500（バックガードなし・板スノコ4枚）",
+          "model": "TRE-WT-150NB",
+          "preset": "tanico-tre-wt150nb",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-prep",
+          "assetId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetStorageKey": "builtin:tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            850
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-sink",
+          "name": "BS2-126N 二槽シンク（バックガードなし・空槽）",
+          "model": "BS2-126N",
+          "preset": "maruzen-bs2-126n",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-sink",
+          "assetId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetStorageKey": "builtin:maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            800
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cage-b",
+          "name": "MPR-3 C型 搬入カゴ台車（展開空・閉黄バー・図面外形）",
+          "model": "MPR-3",
+          "preset": "makitech-mpr3-c-cage-8576561700-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-cage-b",
+          "assetId": "builtin-makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+          "assetStorageKey": "builtin:makitech-mpr3-c-cage-8576561700-reference-0.1.1-near-f58200791ab4",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            857,
+            656,
+            1700
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-low-1",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-low-1",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-low-2",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-low-2",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-low-4",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-low-4",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-high-1",
+          "name": "KZ両面ネット本体 黒 H1650（標準床板のみ）",
+          "model": "61-651-3-4",
+          "preset": "storeexpress-61-651-3-4-black-net-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-high-1",
+          "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetStorageKey": "builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            876,
+            1650
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-high-2",
+          "name": "KZ両面ネット本体 黒 H1650（標準床板のみ）",
+          "model": "61-651-3-4",
+          "preset": "storeexpress-61-651-3-4-black-net-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-high-2",
+          "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetStorageKey": "builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            876,
+            1650
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-high-3",
+          "name": "KZ両面ネット本体 黒 H1650（標準床板のみ）",
+          "model": "61-651-3-4",
+          "preset": "storeexpress-61-651-3-4-black-net-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-high-3",
+          "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetStorageKey": "builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            876,
+            1650
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-high-4",
+          "name": "KZ両面ネット本体 黒 H1650（標準床板のみ）",
+          "model": "61-651-3-4",
+          "preset": "storeexpress-61-651-3-4-black-net-double",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-high-4",
+          "assetId": "builtin-storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetStorageKey": "builtin:storeexpress-61-651-3-4-black-net-double-0.1.0-near-efc53dee714c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            876,
+            1650
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-wood-1",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-wood-2",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-wood-3",
+          "name": "NKB-120 木製BOX陳列棚（背面開・2箱棚・閉引違扉）",
+          "model": "NKB-120",
+          "preset": "aichi-display-nkb120-back-open-box-shelf-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-wood-3",
+          "assetId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetStorageKey": "builtin:aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+          "name": "MRS-060FWSR2-15 冷凍リーチイン（閉扉・6棚・背50/前93.5含参考D743.5）",
+          "model": "MRS-060FWSR2-15",
+          "preset": "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+          "assetId": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+          "assetStorageKey": "builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            602,
+            743.5,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "name": "SAR-ES120FU 四面ガラス催事形冷蔵ショーケース（上部開放・空槽・停止）",
+          "model": "SAR-ES120FU",
+          "preset": "panasonic-sar-es120fu-open-glass",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetStorageKey": "builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1170,
+            870,
+            830
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-island-2",
+          "name": "SAR-ES120FU 四面ガラス催事形冷蔵ショーケース（上部開放・空槽・停止）",
+          "model": "SAR-ES120FU",
+          "preset": "panasonic-sar-es120fu-open-glass",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-island-2",
+          "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetStorageKey": "builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1170,
+            870,
+            830
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "name": "61-838-6-1 木製レジカウンター 黒（開口収納・閉引出し・参考H910）",
+          "model": "61-838-6-1",
+          "preset": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "assetId": "builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+          "assetStorageKey": "builtin:storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            910
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "name": "61-838-6-1 木製レジカウンター 黒（開口収納・閉引出し・参考H910）",
+          "model": "61-838-6-1",
+          "preset": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "assetId": "builtin-storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+          "assetStorageKey": "builtin:storeexpress-61-838-6-1-black-flat-open-h910-reference-0.1.2-near-dde04b95c22b",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            910
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "name": "木製移動式カウンター 白",
+          "model": "61-809-53-2",
+          "preset": "storeexpress-61-809-53-2-white",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetStorageKey": "builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            900,
+            450,
+            920
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+          "name": "木製移動式カウンター 白",
+          "model": "61-809-53-2",
+          "preset": "storeexpress-61-809-53-2-white",
+          "typeId": "type-fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+          "assetId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetStorageKey": "builtin:storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            900,
+            450,
+            920
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/hibiki-industry-three-stills-v1/HIBIKI-sales-whole.png",
+      "imageSha": "504c0762833b1f7c09ab7b2e829dc9956c9c2992e5ae973ba37ad8d47647dfd0",
+      "receiptPath": "/tmp/hibiki-industry-three-stills-v1/receipt.json",
+      "receiptSha": "f750f1d9518582944a8462163772b8905b9be56fa0270a6abd2911bfad3d8904",
+      "planningGapKeys": []
+    },
+    "apparel": {
+      "nativePath": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "nativeSha": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "fixtureCount": 13,
+      "assetCount": 8,
+      "linkedCount": 13,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "63Y6AM ZA75": 1,
+        "KALLAX 203.518.84": 1,
+        "61-427-34-1": 2,
+        "61-139-7-1": 1,
+        "61-818-91-2": 5,
+        "61-830-39-2": 1,
+        "CM-691": 1,
+        "61-830-18-1": 1
+      },
+      "fixtureRows": [
+        {
+          "id": "fx-atelier-stock",
+          "name": "63型軽量棚 6段（ネオホワイト）",
+          "model": "63Y6AM ZA75",
+          "preset": "okamura-63y6am-za75",
+          "typeId": "type-fx-atelier-stock",
+          "assetId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+          "assetStorageKey": "builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            450,
+            2100
+          ]
+        },
+        {
+          "id": "fx-atelier-kallax",
+          "name": "KALLAX 203.518.84 白（縦置き8区画・壁固定必須）",
+          "model": "KALLAX 203.518.84",
+          "preset": "ikea-kallax-20351884-white-upright",
+          "typeId": "type-fx-atelier-kallax",
+          "assetId": "builtin-ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+          "assetStorageKey": "builtin:ikea-kallax-20351884-white-upright-0.1.0-near-60439b0b8e0f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            765,
+            390,
+            1465
+          ]
+        },
+        {
+          "id": "fx-atelier-fitting1",
+          "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+          "model": "61-427-34-1",
+          "preset": "storeexpress-61-427-34-1-white-curtainless",
+          "typeId": "type-fx-atelier-fitting1",
+          "assetId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+          "assetStorageKey": "builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            870,
+            900,
+            2100
+          ]
+        },
+        {
+          "id": "fx-atelier-fitting2",
+          "name": "61-427-34-1 木製フィッティングルーム（白・カーテンなし）",
+          "model": "61-427-34-1",
+          "preset": "storeexpress-61-427-34-1-white-curtainless",
+          "typeId": "type-fx-atelier-fitting2",
+          "assetId": "builtin-storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+          "assetStorageKey": "builtin:storeexpress-61-427-34-1-white-curtainless-0.1.3-near-4febfd48ddf8",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            870,
+            900,
+            2100
+          ]
+        },
+        {
+          "id": "fx-atelier-mirror",
+          "name": "61-139-7-1 靴売場用ミラー付きスツール（黒座面）",
+          "model": "61-139-7-1",
+          "preset": "storeexpress-61-139-7-1-shoe-mirror-stool",
+          "typeId": "type-fx-atelier-mirror",
+          "assetId": "builtin-storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+          "assetStorageKey": "builtin:storeexpress-61-139-7-1-shoe-mirror-stool-0.1.1-near-5d3cf7f97c4f",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            760,
+            355,
+            400
+          ]
+        },
+        {
+          "id": "fx-atelier-left1",
+          "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+          "model": "61-818-91-2",
+          "preset": "storeexpress-61-818-91-2-black-min1160",
+          "typeId": "type-fx-atelier-left1",
+          "assetId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetStorageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1250,
+            470,
+            1160
+          ]
+        },
+        {
+          "id": "fx-atelier-left2",
+          "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+          "model": "61-818-91-2",
+          "preset": "storeexpress-61-818-91-2-black-min1160",
+          "typeId": "type-fx-atelier-left2",
+          "assetId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetStorageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1250,
+            470,
+            1160
+          ]
+        },
+        {
+          "id": "fx-atelier-left3",
+          "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+          "model": "61-818-91-2",
+          "preset": "storeexpress-61-818-91-2-black-min1160",
+          "typeId": "type-fx-atelier-left3",
+          "assetId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetStorageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1250,
+            470,
+            1160
+          ]
+        },
+        {
+          "id": "fx-atelier-right1",
+          "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+          "model": "61-818-91-2",
+          "preset": "storeexpress-61-818-91-2-black-min1160",
+          "typeId": "type-fx-atelier-right1",
+          "assetId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetStorageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1250,
+            470,
+            1160
+          ]
+        },
+        {
+          "id": "fx-atelier-right2",
+          "name": "61-818-91-2 スマートエルボーハンガーラック（黒・最低高固定）",
+          "model": "61-818-91-2",
+          "preset": "storeexpress-61-818-91-2-black-min1160",
+          "typeId": "type-fx-atelier-right2",
+          "assetId": "builtin-storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetStorageKey": "builtin:storeexpress-61-818-91-2-black-min1160-0.1.2-near-848a3eb24633",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1250,
+            470,
+            1160
+          ]
+        },
+        {
+          "id": "fx-atelier-windowdisplay",
+          "name": "61-830-39-2 ラテラルショーケース（黒・ガラス棚4枚・閉扉）",
+          "model": "61-830-39-2",
+          "preset": "storeexpress-lateral-showcase-90-180",
+          "typeId": "type-fx-atelier-windowdisplay",
+          "assetId": "builtin-storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+          "assetStorageKey": "builtin:storeexpress-lateral-showcase-90-180-0.1.2-near-4b867f20384e",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            954,
+            419,
+            1800
+          ]
+        },
+        {
+          "id": "fx-atelier-sign",
+          "name": "CM-691 Comabo 18.5型デジタルサイネージ（黄・展開固定・消灯）",
+          "model": "CM-691",
+          "preset": "first-comabo-cm691-yellow-open",
+          "typeId": "type-fx-atelier-sign",
+          "assetId": "builtin-first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+          "assetStorageKey": "builtin:first-comabo-cm691-yellow-open-0.1.2-near-0ad68a4830ea",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            330,
+            380,
+            887
+          ]
+        },
+        {
+          "id": "fx-atelier-checkout",
+          "name": "61-830-18-1 木製レジカウンター 白（小天板・開口収納・閉引出し）",
+          "model": "61-830-18-1",
+          "preset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+          "typeId": "type-fx-atelier-checkout",
+          "assetId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+          "assetStorageKey": "builtin:storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            600,
+            1100
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/atelier-industry-1255-B-stills/interior-side-and-sales.png",
+      "imageSha": "181edba0025163ff67ab8b76ed0f11c0f8d56af112ca82af72638d55b36ebe3d",
+      "receiptPath": "/tmp/atelier-industry-1255-B-stills/receipt.json",
+      "receiptSha": "237c8205b75e8e1722ac466e08747be91b496c902fbeac5e500241b8f64d07db",
+      "planningGapKeys": []
+    },
+    "cvs": {
+      "nativePath": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+      "nativeSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "fixtureCount": 21,
+      "assetCount": 10,
+      "linkedCount": 21,
+      "unusedEmbeddedAssets": [],
+      "modelCounts": {
+        "63Y6AM ZA75": 1,
+        "TRE-PR-150": 1,
+        "SAR-350TVC": 6,
+        "61-535-29-1": 6,
+        "61-26-5-1": 2,
+        "MRS-060FWSR2-15": 1,
+        "SAR-ES120FU": 1,
+        "WebSpeezaSL-S": 1,
+        "61-778-61-2": 1,
+        "PVN901E-C100": 1
+      },
+      "fixtureRows": [
+        {
+          "id": "fx-mart-stock",
+          "name": "63型軽量棚 6段（ネオホワイト）",
+          "model": "63Y6AM ZA75",
+          "preset": "okamura-63y6am-za75",
+          "typeId": "type-fx-mart-stock",
+          "assetId": "builtin-okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+          "assetStorageKey": "builtin:okamura-63y6am-za75-0.1.2-near-563d2489ec9e",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1200,
+            450,
+            2100
+          ]
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "name": "パンラック",
+          "model": "TRE-PR-150",
+          "preset": "tanico-tre-pr-150",
+          "typeId": "type-fx-mart-receiving-rack",
+          "assetId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetStorageKey": "builtin:tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1500,
+            600,
+            1850
+          ]
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled1",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled2",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled3",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled4",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled5",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+          "model": "SAR-350TVC",
+          "preset": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+          "typeId": "type-fx-mart-chilled6",
+          "assetId": "builtin-panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetStorageKey": "builtin:panasonic-sar350tvc-open-three-shelf-glass-sides-0.1.0-near-69496f02330c",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            890,
+            600,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-gondola1-1",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola1-1",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-gondola1-2",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola1-2",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-gondola1-3",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola1-3",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-gondola2-1",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola2-1",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-gondola2-2",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola2-2",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-gondola2-3",
+          "name": "KZ両面ボード本体 黒 W120 H1200（標準床板のみ・単体）",
+          "model": "61-535-29-1",
+          "preset": "storeexpress-61-535-29-1-black-board-double",
+          "typeId": "type-fx-mart-gondola2-3",
+          "assetId": "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetStorageKey": "builtin:storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1226,
+            876,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "name": "KZ片面ボード本体 白 W90 H1200（標準床板のみ・単体）",
+          "model": "61-26-5-1",
+          "preset": "storeexpress-61-26-5-1-white-board-single",
+          "typeId": "type-fx-mart-wall-single1",
+          "assetId": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+          "assetStorageKey": "builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            478,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "name": "KZ片面ボード本体 白 W90 H1200（標準床板のみ・単体）",
+          "model": "61-26-5-1",
+          "preset": "storeexpress-61-26-5-1-white-board-single",
+          "typeId": "type-fx-mart-wall-single2",
+          "assetId": "builtin-storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+          "assetStorageKey": "builtin:storeexpress-61-26-5-1-white-board-single-0.1.0-near-02516fa40faa",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            926,
+            478,
+            1200
+          ]
+        },
+        {
+          "id": "fx-mart-freezer",
+          "name": "MRS-060FWSR2-15 冷凍リーチイン（閉扉・6棚・背50/前93.5含参考D743.5）",
+          "model": "MRS-060FWSR2-15",
+          "preset": "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+          "typeId": "type-fx-mart-freezer",
+          "assetId": "builtin-galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+          "assetStorageKey": "builtin:galilei-mrs060fwsr2-15-closed-rear7435-reference-0.1.0-near-c2494bf24e7d",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            602,
+            743.5,
+            1500
+          ]
+        },
+        {
+          "id": "fx-mart-island",
+          "name": "SAR-ES120FU 四面ガラス催事形冷蔵ショーケース（上部開放・空槽・停止）",
+          "model": "SAR-ES120FU",
+          "preset": "panasonic-sar-es120fu-open-glass",
+          "typeId": "type-fx-mart-island",
+          "assetId": "builtin-panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetStorageKey": "builtin:panasonic-sar-es120fu-open-glass-0.1.2-near-f69eec6328e1",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1170,
+            870,
+            830
+          ]
+        },
+        {
+          "id": "fx-mart-pos",
+          "name": "1人制レーンチェックアウト WebSpeezaSL-S",
+          "model": "WebSpeezaSL-S",
+          "preset": "teraoka-webspeeza-sl-s",
+          "typeId": "type-fx-mart-pos",
+          "assetId": "builtin-teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+          "assetStorageKey": "builtin:teraoka-webspeeza-sl-s-0.1.2-near-67a6dadf195b",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            1700,
+            450,
+            1380
+          ]
+        },
+        {
+          "id": "fx-mart-basket",
+          "name": "61-778-61-2 黒ネットバスケット3段スタンド",
+          "model": "61-778-61-2",
+          "preset": "storeexpress-61-778-61-2-black-net-basket-three-tier",
+          "typeId": "type-fx-mart-basket",
+          "assetId": "builtin-storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+          "assetStorageKey": "builtin:storeexpress-61-778-61-2-black-net-basket-three-tier-0.1.2-near-a0a66e89ded6",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            320,
+            345,
+            900
+          ]
+        },
+        {
+          "id": "fx-mart-cart",
+          "name": "PVN901E-C100 ショッピングカート（2段・かごなし）",
+          "model": "PVN901E-C100",
+          "preset": "yamato-pvn901ec100",
+          "typeId": "type-fx-mart-cart",
+          "assetId": "builtin-yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+          "assetStorageKey": "builtin:yamato-pvn901ec100-0.1.2-near-38cbd1f19218",
+          "assetRecordLinked": true,
+          "sizeMm": [
+            521,
+            571,
+            951
+          ]
+        }
+      ],
+      "actualReviewedImage": "/tmp/localmart-industry1255-stills/LOCALMART-sales-whole.png",
+      "imageSha": "1649f2a48ce425c633673417dde96979841291f92c43b27643f71cae1108d0ca",
+      "receiptPath": "/tmp/localmart-industry1255-stills/receipt.json",
+      "receiptSha": "97e40bb1b8863ccf14ac99873e6dd248881f007f9c168b2f22a71a8875952471",
+      "planningGapKeys": []
+    }
+  }
+}
