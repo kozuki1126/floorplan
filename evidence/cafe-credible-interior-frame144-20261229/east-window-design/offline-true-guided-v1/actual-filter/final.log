@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/filter_east_guided_linear_v1.py", line 66, in <module>
+    need(np.array_equal(A,A1d)and np.array_equal(A,A0)and not np.array_equal(A,B),'AgX bridge raw original RGB exact and B changes')
+  File "/tmp/filter_east_guided_linear_v1.py", line 10, in need
+    if not x:raise ValueError(m)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: AgX bridge raw original RGB exact and B changes

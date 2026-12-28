@@ -1,0 +1,50 @@
+{
+  "terminal": "EAST_OFFLINE_TRUE_GUIDED_FLOAT_PASS_ONLY",
+  "captureReceiptSHA": "e29fa536680b556a6805f43153d5ff63eddc02530d7830653921e49154dc1880",
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "noSyntheticGuides": true,
+  "inputSHA": {
+    "beauty": "13efe1b4c7930be57a610e278247748745b20513a02187f87fa36fac132ef75f",
+    "normal": "561f9af03b95e9276fc79879cca6481aa0e756a22513c22801045f19905cf5da",
+    "albedo": "2f92a8250d8326d164b9cb75fad306eda991d79fc2f00d561f9c48270706e506"
+  },
+  "outputSHA": "0e10e022f5e9df56c062d905ea42b06ebf8feb1d665d2f8909a2f1fa3f5be150",
+  "range": [
+    0.0009368991595692933,
+    5.20363712310791
+  ],
+  "seconds": 1.6773532239967608,
+  "command": [
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise",
+    "--device",
+    "cpu",
+    "--filter",
+    "RT",
+    "--hdr",
+    "/tmp/east-court-offline-guided-v1/beauty.pfm",
+    "--alb",
+    "/tmp/east-court-offline-guided-v1/albedo.pfm",
+    "--nrm",
+    "/tmp/east-court-offline-guided-v1/normal.pfm",
+    "--quality",
+    "high",
+    "--threads",
+    "1",
+    "--affinity",
+    "0",
+    "--type",
+    "float",
+    "--output",
+    "/tmp/east-court-offline-guided-v1/guided.pfm"
+  ],
+  "pins": {
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c",
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise.so.2.5.1": "8f8b88740eb4bec96c0d0aa84ad54758b3732ed4529ee77af7892e7df618ef79",
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_core.so.2.5.1": "34282521f0456c67e1005a1b2c29b65845223af354f173c0e7993c545cab033e",
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_device_cpu.so.2.5.1": "9d43cabeaba31afe9d571c449625d76cf35b72398b7138204c41a688fbb50d11"
+  },
+  "noClamp": true,
+  "cleanAuxFalse": true
+}
