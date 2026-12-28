@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/run-asset-read-lifecycle.py", line 28, in <module>
+    check();n=mem();fresh(rec(a.step));fresh(log(a.step));cwd=S;e=env();post=None
+              ^^^^^
+  File "/tmp/run-asset-read-lifecycle.py", line 23, in mem
+    n=int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M).group(1));assert n>=4194304,('memory gate',n);return n
+                                                                                                        ^^^^^^^^^^
+AssertionError: ('memory gate', 4194068)

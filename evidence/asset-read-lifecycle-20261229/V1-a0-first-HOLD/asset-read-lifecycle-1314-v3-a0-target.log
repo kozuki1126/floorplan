@@ -1,0 +1,76 @@
+
+ RUN  v4.1.10 /tmp/asset-read-lifecycle-1314-v3-a0
+
+ ❯ src/lib/assetStoreReadLifecycle.test.ts (10 tests | 8 failed) 44ms
+     × successful read-hit keeps exact result and closes owned DB once 27ms
+     × successful read-missing keeps exact result and closes owned DB once 3ms
+     × request-error preserves original rejection identity and closes owned DB exactly once 3ms
+     × transaction-abort preserves original rejection identity and closes owned DB exactly once 2ms
+     × transaction-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × store-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × get-throw preserves original rejection identity and closes owned DB exactly once 1ms
+     × request-error-then-abort preserves original rejection identity and closes owned DB exactly once 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > successful read-hit keeps exact result and closes owned DB once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > successful read-missing keeps exact result and closes owned DB once
+AssertionError: expected "vi.fn()" to be called once with arguments: [ [ 'blobs' ], 'readonly' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   [
+    "blobs",
+-   ],
+    "readonly",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/lib/assetStoreReadLifecycle.test.ts:43:25
+     41|   const f=fake(mode);expect(await getAssetBlob(key)).toBe(value);
+     42|   expect(f.open).toHaveBeenCalledExactlyOnceWith('floorplan-assets-v1'…
+     43|   expect(f.transaction).toHaveBeenCalledExactlyOnceWith(['blobs'],'rea…
+       |                         ^
+     44|   expect(f.objectStore).toHaveBeenCalledExactlyOnceWith('blobs');expec…
+     45|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > request-error preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > transaction-abort preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > transaction-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > store-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > get-throw preserves original rejection identity and closes owned DB exactly once
+ FAIL  src/lib/assetStoreReadLifecycle.test.ts > user asset DB read connection lifecycle; no browser or storage write > request-error-then-abort preserves original rejection identity and closes owned DB exactly once
+AssertionError: expected "vi.fn()" to be called once with arguments: [ [ 'blobs' ], 'readonly' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   [
+    "blobs",
+-   ],
+    "readonly",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/lib/assetStoreReadLifecycle.test.ts:48:65
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+   Start at  07:49:31
+   Duration  6.55s (transform 4.52s, setup 0ms, import 6.08s, tests 44ms, environment 0ms)
+
