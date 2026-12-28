@@ -2797,6 +2797,39 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
     // the existing architectural reserve plus headroom for wrapped annotations;
     // if exhausted, the existing unresolved status stays visible to QA.
     const extraRowBudget = Math.max(0, panelH - 116 - detailScheduleReserve - (hasDetailSchedule ? 80 : 0) - baseZoneRows * 38);
+    // Opt-in fallback for otherwise unresolved two-column schedules with no spare
+    // height: repack the rows within the existing zone block, keeping the detail
+    // schedule boundary, actual scale, type size and labels intact.
+    type RepackedRow = { nameLines: string[]; areaLine: 'name'|'dimension'|'separate'; extra: number };
+    const repackWidth = columnWidth - 53;
+    const repackRows = zones.map((zone, zoneIndex): RepackedRow | null => {
+      const nameText = `${zoneIndex + 1}. ${zone.name}`;
+      const areaText = formatArea(zoneArea(zone));
+      const dimensionText = `${zoneKindLabel(zone.kind)} · ${formatZoneDimensions(zone.width,zone.depth)}`;
+      const w = (text: string) => estimateScheduleTextWidth(text, MIN_PRINT_TEXT);
+      if (w(nameText) + w(areaText) + 8 <= repackWidth) return { nameLines: [nameText],areaLine:'name',extra:0 };
+      if (w(nameText)+4 <= repackWidth && w(dimensionText)+w(areaText)+8 <= repackWidth)
+        return { nameLines:[nameText],areaLine:'dimension',extra:0 };
+      if (w(dimensionText)+4>repackWidth || w(areaText)+4>repackWidth) return null;
+      const nameLines: string[]=[];let line='';
+      for(const glyph of Array.from(nameText)){
+        if(w(glyph)+4>repackWidth)return null;
+        if(line && w(line+glyph)+4>repackWidth){nameLines.push(line);line='';}
+        line+=glyph;
+      }
+      if(line)nameLines.push(line);
+      if(nameLines.join('')!==nameText || nameLines.length>4)return null;
+      const areaLine=w(dimensionText)+w(areaText)+8<=repackWidth?'dimension':'separate';
+      return {nameLines,areaLine,extra:(nameLines.length-1+(areaLine==='separate'?1:0))*17};
+    });
+    const repackCandidates = scheduleColumns===2 && extraRowBudget===0 && repackRows.every(row=>row!==null)
+      && repackRows.some(row=>row!.extra>0)
+      ? Array.from({length:zones.length-1},(_,i)=>i+1).filter(split=>{
+          const heights=[repackRows.slice(0,split),repackRows.slice(split)].map(rows=>rows.reduce((n,row)=>n+38+row!.extra,0));
+          return heights.every(height=>height<=baseZoneRows*38);
+        }).sort((a,b)=>Math.abs(a-scheduleRowsPerColumn)-Math.abs(b-scheduleRowsPerColumn)||a-b)
+      : [];
+    const repackedSplit = repackCandidates[0];
     let maximumColumnExtra = 0;
     Array.from({ length: scheduleColumns }, (_, columnIndex) => {
       const columnX = panelX + columnIndex * columnWidth;
@@ -2807,10 +2840,12 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
         `<text x="${columnX + 16}" y="${panelY + 32}" font-size="18" font-weight="bold" fill="#24312d">${columnIndex === 0 ? 'ゾーン表' : `ゾーン表（続き ${columnIndex + 1}）`}</text>`,
         `<line x1="${columnX + 14}" y1="${panelY + 48}" x2="${columnX + columnWidth - 14}" y2="${panelY + 48}" stroke="#d4dad7"/>`,
       );
+      const rowStart = repackedSplit===undefined ? columnIndex*scheduleRowsPerColumn : columnIndex===0?0:repackedSplit;
+      const rowEnd = repackedSplit===undefined ? (columnIndex+1)*scheduleRowsPerColumn : columnIndex===0?repackedSplit:zones.length;
       zones
-        .slice(columnIndex * scheduleRowsPerColumn, (columnIndex + 1) * scheduleRowsPerColumn)
+        .slice(rowStart,rowEnd)
         .forEach((zone, rowIndex) => {
-          const zoneIndex = columnIndex * scheduleRowsPerColumn + rowIndex;
+          const zoneIndex = rowStart + rowIndex;
           const rowY = panelY + 72 + rowIndex * 38 + columnExtra;
           const prefix = `${zoneIndex + 1}. `;
           const nameText = `${prefix}${zone.name}`;
@@ -2833,21 +2868,23 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
           const extraHeight = Math.max(0, candidateLines.length - 1) * 17;
           const wrap = candidateLines.length > 1 && candidateLines.every((line, index) => line.estimatedWidth + (index === 0 ? prefixWidth : 0) + 4 <= usableWidth)
             && columnExtra + extraHeight <= extraRowBudget;
-          const nameLines = wrap ? candidateLines.map((line, index) => (index === 0 ? prefix : '') + line.text) : [nameText];
-          const allocatedExtra = wrap ? extraHeight : 0;
-          const areaLayout = firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : wrap ? 'wrapped-name' : 'unresolved-width';
-          const dimensionY = rowY + 16 + allocatedExtra;
+          const repacked = repackedSplit===undefined ? undefined : repackRows[zoneIndex]!;
+          const nameLines = repacked ? repacked.nameLines : wrap ? candidateLines.map((line, index) => (index === 0 ? prefix : '') + line.text) : [nameText];
+          const allocatedExtra = repacked ? repacked.extra : wrap ? extraHeight : 0;
+          const areaLayout = repacked ? 'repacked-'+repacked.areaLine : firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : wrap ? 'wrapped-name' : 'unresolved-width';
+          const dimensionY = rowY + 16 + (repacked ? (nameLines.length-1)*17 : allocatedExtra);
+          const areaY = repacked ? repacked.areaLine==='name'?rowY:repacked.areaLine==='dimension'?dimensionY:dimensionY+17 : areaBelow||wrap?dimensionY:rowY;
           parts.push(
-            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}"${wrap ? ` data-source-name="${esc(zone.name)}" data-name-line-count="${nameLines.length}" data-extra-height="${allocatedExtra}"` : ''}>`,
+            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}"${wrap || repacked ? ` data-source-name="${esc(zone.name)}" data-name-line-count="${nameLines.length}" data-extra-height="${allocatedExtra}"` : ''}>`,
             `<rect data-print-zone-kind="${esc(zone.kind)}" data-print-zone-swatch="schedule" x="${columnX + 13}" y="${rowY - 16}" width="22" height="20" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="1"/>`,
-            `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${wrap ? nameLines.map((line, index) => `<tspan data-role="zone-schedule-name-line" x="${columnX + 39}" y="${rowY + index * 17}">${esc(line)}</tspan>`).join('') : esc(nameText)}</text>`,
-            `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${areaBelow || wrap ? dimensionY : rowY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
+            `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${wrap || (repacked && nameLines.length>1) ? nameLines.map((line, index) => `<tspan data-role="zone-schedule-name-line"${repacked?' xml:space="preserve"':''} x="${columnX + 39}" y="${rowY + index * 17}">${esc(line)}</tspan>`).join('') : esc(nameText)}</text>`,
+            `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${areaY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
             `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${dimensionY}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionText}</text>`,
             `</g>`,
           );
           columnExtra += allocatedExtra;
       });
-      maximumColumnExtra = Math.max(maximumColumnExtra, columnExtra);
+      if(repackedSplit===undefined)maximumColumnExtra = Math.max(maximumColumnExtra, columnExtra);
       parts.push('</g>');
     });
     const detailY = panelY + 72 + baseZoneRows * 38 + maximumColumnExtra + 16;
