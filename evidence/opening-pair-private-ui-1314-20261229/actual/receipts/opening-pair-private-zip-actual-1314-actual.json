@@ -1,0 +1,31 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1314,
+    "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/opening-pair-private-zip-1314.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSha256": "959e910b0fd71659037a4a18e6d9e234fe2fc65986399af1a4445e8ebc4539b1",
+  "logBytes": 234,
+  "MemAvailableKiBBefore": 4214172,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    1
+  ],
+  "workerReceiptSHA256": "71da4df19d16e546f5a9907e03dcca09ed9042f052c2dfe9680b971b8017cc82",
+  "publicActivation": false,
+  "browserAdmission": false,
+  "adoption": false
+}
