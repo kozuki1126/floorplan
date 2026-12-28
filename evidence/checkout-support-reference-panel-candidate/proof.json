@@ -1,0 +1,43 @@
+{
+  "scope": "standalone unmounted reference UI candidate; no App wiring, no design mutation, no actual browser",
+  "base": "c292bbae8120719d76ec63726c0f4117d4493055 with private pure checkout validator stage",
+  "dependency": {
+    "bytes": 11708,
+    "sha256": "9dae373372e97f9aeddb1655d9a09f594a11adddb2e7958d5e7f9be51f6e2ddc",
+    "git": "8bf95d4f4cbc3793c144700dda0db1d5fafe59be"
+  },
+  "source": {
+    "src/components/CheckoutSupportPlanningReferencePanel.test.tsx": {
+      "bytes": 7323,
+      "sha256": "652bc98a525cdc53b4dd9b135a738393c831ed2257a382a2be04449a1b3ddb32",
+      "git": "14d6739cefe1fc5a8b2f059f983de3ba3dc2c61e"
+    },
+    "src/components/CheckoutSupportPlanningReferencePanel.tsx": {
+      "bytes": 6358,
+      "sha256": "1941fb0a3c773fbf0b3bbcd1d7e00ef1cb6bd590e00245c1373593df96a279fb",
+      "git": "bd4ec237c4e4e78fca47a749bcb0dfca7b43c6b2"
+    }
+  },
+  "contract": {
+    "hostOptions": "caller supplies active-level host candidates; no candidate confers verification; unique nonempty ids/labels only",
+    "selection": "controlled reference host and role only; callbacks must not create native geometry, placement, support, prices or history",
+    "result": "only inspectCheckoutSupportPlanningRefV1 result matching current context key + selected host and role; context key must change on source replacement (even same ID), level, canonical/raw source, pose, evidence; pending/unverified key null; caller discards obsolete async result",
+    "display": "both predefined role labels; current source-bound 2D projection W/D bounding-box residual; edge overhang separate; detail four margins and FL; no zero shown for unknown; signed sub0.1mm displayed as bound rather than false zero",
+    "limits": "load/installation/operation/electrical unknown; collision not assessed; no safety/physical/native admission"
+  },
+  "actualAcceptance": {
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "cases": [
+      "no candidates, duplicate candidates, no selected host, pending/null key, completed matching staff, completed matching customer lip, source stale/assets missing, role/host changes, same-ID replacement with old result, pending async completion after change",
+      "keyboard: native select/arrow and radio groups; details Enter/Space; screen-reader role group/selected name/status/warning; focus and scroll remains reachable",
+      "touch: each label and select/summary hit rect >=44px high; no horizontal overflow at viewport or panel width, no clipped warning/metrics, unit labels visible at 320, no color-only state",
+      "staff exact 796.6/120 mm projected residual, FL900/top1319; customer exact W841/D deficit80 mm, FL1100/top1519; zero boundary contact separate and never safety claim",
+      "native JSON, ordinary export, pricing, fixture count, history/undo unchanged for all reference-only selection, viewer/locked state no native write; no claim of actual UI until real browser"
+    ]
+  },
+  "focusedTest": "12 SSR tests proposed; target both panel and existing validator; app tsc. Do not adopt/mount until independent current validator full and separate browser acceptance."
+}
