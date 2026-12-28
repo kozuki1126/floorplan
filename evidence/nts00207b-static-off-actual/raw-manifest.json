@@ -1,0 +1,106 @@
+{
+  "archive": "nts00207b-raw-20261228.zip",
+  "bytes": 378065,
+  "sha256": "35bff7346cc8996eba25f99cd16e4a0e5e23e52a0becd480de396b945547ff4b",
+  "files": [
+    {
+      "path": "nts00207b-source/README.md",
+      "bytes": 5050,
+      "sha256": "5f95db40cd1c06fa3dc5edc84cea5ec212f3ef5cf678d6b1853c9187bf289f95"
+    },
+    {
+      "path": "nts00207b-source/generate.py",
+      "bytes": 2850,
+      "sha256": "a2ec22b476e0454899c41b97918ae7e2b2b15fa88601d7c73ee9e47f4663a273"
+    },
+    {
+      "path": "nts00207b-source/geometry.py",
+      "bytes": 6456,
+      "sha256": "edd7f69b7a34eaa16584c0460691aab8c416529433ce9e29aa7f40a1883d91d4"
+    },
+    {
+      "path": "nts00207b-source/static-receipt.json",
+      "bytes": 25301,
+      "sha256": "73c777edcfb43490b32fff7d14d861edc8f8da9e1dceb272832a0d06666498df"
+    },
+    {
+      "path": "nts00207b-source/static.py",
+      "bytes": 8528,
+      "sha256": "feed7806524294ac600ed6809940e637abdb402167159a48abd744579acd45d1"
+    },
+    {
+      "path": "nts00207b-source/verify.py",
+      "bytes": 6936,
+      "sha256": "f0ebd41e871c319700c9dd4b871f9b44bfd75ca623ead6ca1e9870e1a5d00530"
+    },
+    {
+      "path": "nts00207b-actual-20261228/near.blend",
+      "bytes": 660364,
+      "sha256": "63fdaab72e36f02d52ced5997f2f4c6239e94113fc22e87985572e54a4ad9c32"
+    },
+    {
+      "path": "nts00207b-actual-20261228/near.glb",
+      "bytes": 104904,
+      "sha256": "76427f446716e12b3a681bd4731b093c8ce40b8eeee26d63b22f2ccae8b398a9"
+    },
+    {
+      "path": "nts00207b-actual-20261228/mid.blend",
+      "bytes": 602764,
+      "sha256": "6845576287fd3947cc55c2bf45ed7fec670ac2f591f6b09b152d6a950b6e14ea"
+    },
+    {
+      "path": "nts00207b-actual-20261228/mid.glb",
+      "bytes": 56628,
+      "sha256": "7b3fc3b1f28882cf8e18ea7e5ca7fe98fd00de51df114c4e81751711d3e14e24"
+    },
+    {
+      "path": "nts00207b-actual-20261228/far.blend",
+      "bytes": 564364,
+      "sha256": "183d5f2c716db1ddc92a50ba4203855182bd41facd3f905b15505b1e0dbf02bc"
+    },
+    {
+      "path": "nts00207b-actual-20261228/far.glb",
+      "bytes": 24068,
+      "sha256": "c99345abbec8dd2360b88f9bf15908ef14d15b2a93d700d8dffdbd32315a0905"
+    },
+    {
+      "path": "nts00207b-actual-20261228/generation.json",
+      "bytes": 18055,
+      "sha256": "b30d3be140dcbc0d10c67b7e3bae7eac45fd4e556d4cc7bfa13e016fc23f12ce"
+    },
+    {
+      "path": "nts00207b-actual-20261228-generate.log",
+      "bytes": 2158,
+      "sha256": "f22b6fa5668df73b4c3a0be3df570b6d3d99b09cf2908f7ce149b45c8c1ef63d"
+    },
+    {
+      "path": "nts00207b-actual-20261228-verify.log",
+      "bytes": 18603,
+      "sha256": "9b02a862268f4f51bb82987e2dab74d4e54768041830584c791b7146e223d9cc"
+    },
+    {
+      "path": "nts00207b-static-root-confirm.json",
+      "bytes": 25301,
+      "sha256": "73c777edcfb43490b32fff7d14d861edc8f8da9e1dceb272832a0d06666498df"
+    }
+  ],
+  "parts": [
+    {
+      "index": 0,
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "4ab2f69d4086f52fe45cacc922bc0296352ba75f980c5eba9285f3de68b3ce96",
+      "git": "c4a4c7c89142ea79848ea5af5811e6f495bfa4a2"
+    },
+    {
+      "index": 1,
+      "path": "part01.bin",
+      "offset": 240000,
+      "bytes": 138065,
+      "sha256": "ad617f51c66cc12fc8c7c25dfd9401ea88b7823b3c6ed2c126ca4df0461927ea",
+      "git": "43a942fcc3ab42d727bbd0fcfecc7bab9974a543"
+    }
+  ],
+  "scope": "Exact actual nominal horizontal OFF raw geometry, approximate optic and arm/plug, no installed/registry claims"
+}
