@@ -1,0 +1,47 @@
+{
+  "terminal": "SOURCE_ONLY_TSC_CORRECTION_NOT_RUN",
+  "prior": {
+    "srcDigest": "42eee3393cae633b9c6030602c980af7a584207b51a8afeab23c6a9f767dbf7f",
+    "adapter": {
+      "size": 26914,
+      "sha256": "98f42834c985c1c4f722b9024bd417416dab62d4ec69b0ae50024a6b6507dbf5",
+      "git": "ce21e6a89fdc6acb6c4bf728f0ee1b5d80d6bd5c"
+    },
+    "worker": {
+      "size": 21964,
+      "sha256": "febd97e5d4c2c5449fb00cd3ea4356094c9a29562d77f68f192400621c474fba",
+      "git": "3907e692fab60270ea5a7086337b7f56c68bc4ac"
+    },
+    "firstActualTscHold": {
+      "size": 481,
+      "sha256": "9b4e4cb6f4924012c5bb26329e37635cc68e234b73688b227077e417b47ff455",
+      "git": "61b23aac1920de9dbd27ad90f972abb73f4e518f"
+    },
+    "syntheticNotStarted": true
+  },
+  "candidate": {
+    "root": "/tmp/offline-cg-source-package-hibiki-public-memo-v2-1258",
+    "srcFiles": 1258,
+    "digest": "dd652a043312e8ffdfcc650f24ca39b6a61ac4fc7a80901e00ef5f56c6a28443",
+    "adapter": {
+      "size": 27200,
+      "sha256": "cc614feb2b6333c32b377e88b9fc8bb2fa971cd86706b21d8c59dcf332bdd767",
+      "git": "0cd13239aa680eedc9d3d7d4ab463ffc7736da15"
+    },
+    "worker": {
+      "size": 21970,
+      "sha256": "4fa6c38e7eb9a27984cf7141bc830775991ac08975b105069a8a3c46b6211f36",
+      "git": "d750833de52077af311ad4203e50bbfcac842aa4"
+    },
+    "config": {
+      "size": 276,
+      "sha256": "36f432e1029d10e77fd394fd4605d3910e555f0cfb8f21f7a70eee0ae115b623",
+      "git": "b72fb2ba19ce176c313022b5ddbdf417e27ff652"
+    }
+  },
+  "delta": "Runtime type guard requires actual object, data in level, Uint8Array (exact prior certified mip type); narrow stored proof data Uint8Array; two property accesses replaced. Throws when level not certified. Worker pins only. No threshold/policy changes.",
+  "originalPrereg": "3c8a05a0f24ab0c446d350ff7d1438e7aed2a751",
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}

@@ -1,0 +1,138 @@
+{
+  "terminal": "PASS_STATIC_C420Z_PRIVATE_GEOMETRY_OPTION_ONLY",
+  "baseSHA256": "5c2c65b3460bf744fcb75ca1079c71e564c68bc832960e2148cadee1feffb53c",
+  "candidateSHA256": "45160f490863fa2a59cccd10b03d27559576cd4dcaa22fac3c3589956fb0b0e8",
+  "candidateBytes": 38955,
+  "fiveStoolsYmm": [
+    5820,
+    5920
+  ],
+  "serviceDepthMm": [
+    2440,
+    2540
+  ],
+  "source24Fixtures12Assets5GapsRetained": true,
+  "plan": {
+    "counterExternalPlanMm": [
+      300,
+      5220,
+      3600,
+      5820
+    ],
+    "counterNativePlaced": false,
+    "counterOriginalGapUnchanged": true,
+    "originalCounterDeltaYmm": 420.0,
+    "deltaFromC320Zmm": 100.0,
+    "staffGoalMm": 1250,
+    "customerGoalMm": 1400,
+    "designExtraMarginTargetMm": 50,
+    "B1NominalRearGapMm": 1375.0,
+    "legacyActualJambRearGapMm": 1359.25,
+    "staffNominalWallMarginMm": 70.4,
+    "staffCounterMarginMm": 54.6,
+    "legacyJambMarginMm": 54.65,
+    "stoolSeatToCounterIdleGapMm": 100.0,
+    "stoolEndYmm": 6340.0,
+    "semanticServiceZoneDepthMm": 2540.0,
+    "semanticServiceZoneAreaM2": 9.398,
+    "zoneDeltaM2FromC320Z": 0.37,
+    "customerBranchGapToStoolsMm": 110.0,
+    "customerBranchGapToQueueZoneMm": 350.0,
+    "sweeps": {
+      "staff_vertical": {
+        "centerlineMm": [
+          [
+            4650,
+            2250
+          ],
+          [
+            4650,
+            4540.4
+          ]
+        ],
+        "widthMm": 1250,
+        "sweptAabbMm": [
+          4025,
+          1625,
+          5275,
+          5165.4
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalGeometricMarginMm": 95.0
+      },
+      "staff_horizontal": {
+        "centerlineMm": [
+          [
+            4650,
+            4540.4
+          ],
+          [
+            950,
+            4540.4
+          ]
+        ],
+        "widthMm": 1250,
+        "sweptAabbMm": [
+          325,
+          3915.4,
+          5275,
+          5165.4
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalGeometricMarginMm": 54.6
+      },
+      "customer_main": {
+        "centerlineMm": [
+          [
+            4500,
+            10660
+          ],
+          [
+            4500,
+            7150
+          ]
+        ],
+        "widthMm": 1400,
+        "sweptAabbMm": [
+          3800,
+          6450,
+          5200,
+          11360
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalGeometricMarginMm": 116.6
+      },
+      "customer_branch": {
+        "centerlineMm": [
+          [
+            4500,
+            7150
+          ],
+          [
+            1000,
+            7150
+          ]
+        ],
+        "widthMm": 1400,
+        "sweptAabbMm": [
+          300,
+          6450,
+          5200,
+          7850
+        ],
+        "positiveNominalRectIntersections": {},
+        "nearestNominalGeometricMarginMm": 110.0
+      }
+    },
+    "floorWitnessMmFL": [
+      0.1,
+      1800
+    ],
+    "limitations": [
+      "50 mm is a self-imposed additional geometric planning margin beyond source width goal, not statutory or installation clearance.",
+      "Service zone containment rear residual zero; generic stool frontClearance900 vs idle counter gap100 unresolved.",
+      "Customer route begins inside closed door, ends behind stools, no human operation/access/egress claim.",
+      "Actual C320Z raw can be used for virtual additional100mm comparison; new C420Z native raw not made. Counter remains external reference only."
+    ]
+  }
+}

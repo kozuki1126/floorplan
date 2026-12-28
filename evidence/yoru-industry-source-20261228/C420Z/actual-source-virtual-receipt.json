@@ -1,0 +1,110 @@
+{
+  "terminal": "PASS_ACTUAL_SOURCE_VIRTUAL_C420Z_50MM_GEOMETRIC_MARGIN_ONLY",
+  "sourcePlanSHA256": "c91b54eb05170cf5c9c3f03ed9405a6d1c13aa3af625979f4a037b30be965748",
+  "sourceC320ZActualReceiptSHA256": "ef7c775df0cc1256f1dd2a82b34654b22f42d8ae7dd472a47c330ad85b6d4440",
+  "actualSourceArms": [
+    {
+      "source": "B1_legacy_A0",
+      "actualRawSHA256": "207ce83f32e6387bf7673358997844918133181e46243b7b72a9d071b4b245a1",
+      "sourceActualTriangles": 130524,
+      "virtualFiveStoolDeltaYmm": 420,
+      "virtualTriangleCountByStool": {
+        "fixture-fictional-ramen-yoru-stool0": 1864,
+        "fixture-fictional-ramen-yoru-stool1": 1864,
+        "fixture-fictional-ramen-yoru-stool2": 1864,
+        "fixture-fictional-ramen-yoru-stool3": 1864,
+        "fixture-fictional-ramen-yoru-stool4": 1864
+      },
+      "exactDisplayLines": [],
+      "sweeps": {
+        "staff_vertical": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+          "externalCounterAabbMarginMm": 428.492893756711,
+          "minOfTwoMm": 94.99999642372131
+        },
+        "staff_horizontal": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 54.64999982118616,
+          "externalCounterAabbMarginMm": 54.600000000000364,
+          "minOfTwoMm": 54.600000000000364
+        },
+        "customer_main": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 85.80000061094688,
+          "externalCounterAabbMarginMm": 660.9841147864297,
+          "minOfTwoMm": 85.80000061094688
+        },
+        "customer_branch": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 110.00000655651093,
+          "externalCounterAabbMarginMm": 630.0,
+          "minOfTwoMm": 110.00000655651093
+        }
+      }
+    },
+    {
+      "source": "C320Z_actual_B",
+      "actualRawSHA256": "e6622e994dada6326df052602d25429c4ff18eddb66d11fbb9294f2484ee96ae",
+      "sourceActualTriangles": 128772,
+      "virtualFiveStoolDeltaYmm": 100,
+      "virtualTriangleCountByStool": {
+        "fixture-fictional-ramen-yoru-stool0": 1864,
+        "fixture-fictional-ramen-yoru-stool1": 1864,
+        "fixture-fictional-ramen-yoru-stool2": 1864,
+        "fixture-fictional-ramen-yoru-stool3": 1864,
+        "fixture-fictional-ramen-yoru-stool4": 1864
+      },
+      "exactDisplayLines": [
+        {
+          "node": 744,
+          "material": 178,
+          "mode": 1,
+          "count": 24
+        },
+        {
+          "node": 746,
+          "material": 180,
+          "mode": 1,
+          "count": 24
+        },
+        {
+          "node": 749,
+          "material": 182,
+          "mode": 1,
+          "count": 24
+        }
+      ],
+      "sweeps": {
+        "staff_vertical": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 94.99999642372131,
+          "externalCounterAabbMarginMm": 428.492893756711,
+          "minOfTwoMm": 94.99999642372131
+        },
+        "staff_horizontal": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 70.39999821186075,
+          "externalCounterAabbMarginMm": 54.600000000000364,
+          "minOfTwoMm": 54.600000000000364
+        },
+        "customer_main": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 85.80000061094688,
+          "externalCounterAabbMarginMm": 660.9841147864297,
+          "minOfTwoMm": 85.80000061094688
+        },
+        "customer_branch": {
+          "inclusiveTriangleAabbCandidates": [],
+          "nearestActualTriangleAabbHorizontalMm": 110.00000655651093,
+          "externalCounterAabbMarginMm": 630.0,
+          "minOfTwoMm": 110.00000655651093
+        }
+      }
+    }
+  ],
+  "C420ZNativeActualProduced": false,
+  "externalCounterNativePlaced": false,
+  "additionalVirtualMarginTargetMm": 50,
+  "scope": "Actual raw source + virtual chair shifts and external concept AABB only, not actual C420Z native/GLB, real person access, door opening, loads, stock, operation, installation, or safety."
+}

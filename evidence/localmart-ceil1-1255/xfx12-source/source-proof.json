@@ -1,0 +1,505 @@
+{
+  "terminal": "LOCALMART_1255_CEIL1_XFX12_NATIVE_OFF_PLANNING_SOURCE_ONLY",
+  "baseNativeSha": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+  "proposedNativeSha": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+  "proposedNativeBytes": 52372,
+  "rawInverseExact": true,
+  "parsedInverseExact": true,
+  "nativeFixtureCountA": 21,
+  "nativeFixtureCountB": 33,
+  "nativeAssetCountA": 10,
+  "nativeAssetCountB": 11,
+  "nativeFixtureTypesAdded": 1,
+  "existingFixturesAndPricesUnchanged": true,
+  "newLightingPrice": "未確認／積算外（既存asset templateに単価なし）",
+  "sourceAssetSha": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+  "sourceRegistryFileSha": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+  "sourceExistingMugiTemplateSha": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+  "sourceOfficialURL": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF",
+  "priorCGOnlyReferenceReceiptSha": "876eaa401126420186b08e1fb510d9b6caa42c59f13470956b6e0a498c95fe0d",
+  "priorCGOnlyActualReceiptSha": "165f28626a8120703517a450ad676cc8cd6e43d2eb16de7640fe7d96c82c7a10",
+  "priorCGOnlyLightLocalGains": {
+    "chilled": 93.92779999999999,
+    "gondola": 66.349,
+    "aisle-floor": 158.0682,
+    "ceiling": 113.62119999999999
+  },
+  "priorCGOnlyActualNotNewNativeProof": true,
+  "fixtures": [
+    {
+      "id": "fixture-fictional-localmart-xfx-stock",
+      "role": "stock",
+      "centerMm": [
+        1650,
+        1100
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        1025,
+        985,
+        2275,
+        1215
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          1650,
+          1100,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-chilled-west",
+      "role": "chilled-west",
+      "centerMm": [
+        5200,
+        1450
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        4575,
+        1335,
+        5825,
+        1565
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          5200,
+          1450,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-chilled-east",
+      "role": "chilled-east",
+      "centerMm": [
+        8900,
+        1450
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        8275,
+        1335,
+        9525,
+        1565
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          8900,
+          1450,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-staff-north",
+      "role": "staff-north",
+      "centerMm": [
+        1650,
+        3650
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        1535,
+        3025,
+        1765,
+        4275
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          1650,
+          3650,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-central-north",
+      "role": "central-north",
+      "centerMm": [
+        5200,
+        3650
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        5085,
+        3025,
+        5315,
+        4275
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          5200,
+          3650,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-east-north",
+      "role": "east-north",
+      "centerMm": [
+        8900,
+        3650
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        8785,
+        3025,
+        9015,
+        4275
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          8900,
+          3650,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-staff-south",
+      "role": "staff-south",
+      "centerMm": [
+        1650,
+        5950
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        1535,
+        5325,
+        1765,
+        6575
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          1650,
+          5950,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-central-south",
+      "role": "central-south",
+      "centerMm": [
+        5200,
+        5950
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        5085,
+        5325,
+        5315,
+        6575
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          5200,
+          5950,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-east-south",
+      "role": "east-south",
+      "centerMm": [
+        8900,
+        5950
+      ],
+      "rotationDeg": 90,
+      "rectMm": [
+        8785,
+        5325,
+        9015,
+        6575
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          8900,
+          5950,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 90,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-checkout",
+      "role": "checkout",
+      "centerMm": [
+        1650,
+        8150
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        1025,
+        8035,
+        2275,
+        8265
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          1650,
+          8150,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-entry",
+      "role": "entry",
+      "centerMm": [
+        5200,
+        8150
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        4575,
+        8035,
+        5825,
+        8265
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          5200,
+          8150,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fixture-fictional-localmart-xfx-frozen",
+      "role": "frozen",
+      "centerMm": [
+        8900,
+        8150
+      ],
+      "rotationDeg": 0,
+      "rectMm": [
+        8275,
+        8035,
+        9525,
+        8265
+      ],
+      "hostId": "ceiling-mart-fitout-reference-ceil1",
+      "hostFLmm": 2640,
+      "fixtureFLmm": [
+        2590,
+        2640
+      ],
+      "analyticCGOnly": {
+        "centerMmFL": [
+          8900,
+          8150,
+          2589
+        ],
+        "sizeMm": [
+          1210,
+          76
+        ],
+        "rotationDeg": 0,
+        "illustrativeEnergyW": 36,
+        "linearRGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "sourceHostFloorFixtureResidualMm": 490,
+  "illustrativeActorsTotalW": 432,
+  "photometryScope": "12 source-anchored analytic CGlights at FL2589 only, ON/OFF CG proxy not electrical consumption, lumens/lux, IES or install/load. Native GLB luminaire OFF and no emission; separate CG renderer contract. Prior local reference actual is different source. No hidden fill, exterior rig untouched",
+  "wallsAndPairFootprintNoOverlap": true,
+  "limits": "Host full containment static source; run actual parser xfxLightNominal/host resolver, negative missing/partial/duplicate host, source registry/AABB, 12 independent support rights, CAD/ordinary outputs, no physical ceiling certification. Native candidate not adopted.",
+  "prospectiveCanonicalSha": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+  "canonicalInverseExact": true
+}
