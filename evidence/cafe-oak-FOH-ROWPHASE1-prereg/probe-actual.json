@@ -1,0 +1,237 @@
+{
+  "terminal": "PASS_P0_OAK_ACTUAL_IMPORTED_MAPPING_ONLY",
+  "sourceGLBSHA": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+  "object": "Shell_Floor",
+  "material": "Material_0",
+  "topTriangleCount": 2,
+  "topUVMaxAbsError": 0.0,
+  "worldTopZRange": [
+    0.0,
+    0.0
+  ],
+  "maps": [
+    {
+      "node": "Image Texture",
+      "image": "Image_1",
+      "imageSHA": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f",
+      "size": [
+        512,
+        512
+      ],
+      "roleCandidates": [
+        "albedo"
+      ],
+      "colorSpace": "sRGB",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "inputLinkCount": 1,
+      "mappingNode": "Mapping",
+      "mappingType": "ShaderNodeMapping",
+      "vectorType": "POINT",
+      "location": [
+        0.0,
+        -5.388888835906982,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        5.0,
+        6.388888835906982,
+        1.0
+      ],
+      "inputUVLinks": [
+        [
+          "ShaderNodeUVMap",
+          "UVMap",
+          "UV"
+        ]
+      ]
+    },
+    {
+      "node": "Image Texture.001",
+      "image": "Image_0",
+      "imageSHA": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372",
+      "size": [
+        512,
+        512
+      ],
+      "roleCandidates": [
+        "metalRough"
+      ],
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "inputLinkCount": 1,
+      "mappingNode": "Mapping.001",
+      "mappingType": "ShaderNodeMapping",
+      "vectorType": "POINT",
+      "location": [
+        0.0,
+        -5.388888835906982,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        5.0,
+        6.388888835906982,
+        1.0
+      ],
+      "inputUVLinks": [
+        [
+          "ShaderNodeUVMap",
+          "UVMap",
+          "UV"
+        ]
+      ]
+    },
+    {
+      "node": "Image Texture.002",
+      "image": "Image_2",
+      "imageSHA": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f",
+      "size": [
+        512,
+        512
+      ],
+      "roleCandidates": [
+        "normal"
+      ],
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "inputLinkCount": 1,
+      "mappingNode": "Mapping.002",
+      "mappingType": "ShaderNodeMapping",
+      "vectorType": "POINT",
+      "location": [
+        0.0,
+        -5.388888835906982,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        5.0,
+        6.388888835906982,
+        1.0
+      ],
+      "inputUVLinks": [
+        [
+          "ShaderNodeUVMap",
+          "UVMap",
+          "UV"
+        ]
+      ]
+    }
+  ],
+  "gates": {
+    "soleFloorMaterial": true,
+    "topTwoTrianglesUV": true,
+    "threePackedSourceImages": true,
+    "mappingExact": true,
+    "roleColorSpace": true
+  },
+  "links": [
+    [
+      "Image Texture",
+      "Color",
+      "Mix",
+      "A"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "Separate Color",
+      "Color"
+    ],
+    [
+      "Image Texture.002",
+      "Color",
+      "Normal Map",
+      "Color"
+    ],
+    [
+      "Mapping",
+      "Vector",
+      "Image Texture",
+      "Vector"
+    ],
+    [
+      "Mapping.001",
+      "Vector",
+      "Image Texture.001",
+      "Vector"
+    ],
+    [
+      "Mapping.002",
+      "Vector",
+      "Image Texture.002",
+      "Vector"
+    ],
+    [
+      "Math",
+      "Value",
+      "Principled BSDF",
+      "Metallic"
+    ],
+    [
+      "Mix",
+      "Result",
+      "Principled BSDF",
+      "Base Color"
+    ],
+    [
+      "Normal Map",
+      "Normal",
+      "Principled BSDF",
+      "Normal"
+    ],
+    [
+      "Principled BSDF",
+      "BSDF",
+      "Material Output",
+      "Surface"
+    ],
+    [
+      "Separate Color",
+      "Blue",
+      "Math",
+      "Value"
+    ],
+    [
+      "Separate Color",
+      "Green",
+      "Principled BSDF",
+      "Roughness"
+    ],
+    [
+      "UV Map",
+      "UV",
+      "Mapping",
+      "Vector"
+    ],
+    [
+      "UV Map.001",
+      "UV",
+      "Mapping.001",
+      "Vector"
+    ],
+    [
+      "UV Map.002",
+      "UV",
+      "Mapping.002",
+      "Vector"
+    ]
+  ],
+  "scope": "exact native imported floor UV and packed images, not renderer visual result. No source mutation or render."
+}
