@@ -1,0 +1,50 @@
+{
+  "terminal": "PASS_SITE2_ANALYTIC_FOREGROUND_REFERENCE_ONLY",
+  "sourceStaticSHA": "592f90f727e808f5e22de6bcc6bea725e4d671fa8e2c2af77f130797653654ed",
+  "descriptorSHA": "f183dc3e9bd110ed9e5c8cde422421337640e9c43ea2373e3e1e42083a63ed5c",
+  "rows": [
+    {
+      "frame": 0,
+      "guaranteedContextFirstBeforeWholeSourceAABB": {
+        "shadow-receiving-ground": 82,
+        "site-apron": 58,
+        "sidewalk": 95,
+        "entrance-approach": 45,
+        "curb": 160,
+        "street": 720
+      },
+      "contextSourcePotentialOverlapUnverified": 680,
+      "noContextIntersection": 1760,
+      "rayCount": 3600
+    },
+    {
+      "frame": 48,
+      "guaranteedContextFirstBeforeWholeSourceAABB": {
+        "shadow-receiving-ground": 70,
+        "site-apron": 50,
+        "sidewalk": 69,
+        "entrance-approach": 23,
+        "curb": 160,
+        "street": 720
+      },
+      "contextSourcePotentialOverlapUnverified": 748,
+      "noContextIntersection": 1760,
+      "rayCount": 3600
+    },
+    {
+      "frame": 95,
+      "guaranteedContextFirstBeforeWholeSourceAABB": {
+        "shadow-receiving-ground": 66,
+        "site-apron": 44,
+        "sidewalk": 121,
+        "entrance-approach": 50,
+        "curb": 100,
+        "street": 700
+      },
+      "contextSourcePotentialOverlapUnverified": 759,
+      "noContextIntersection": 1760,
+      "rayCount": 3600
+    }
+  ],
+  "scope": "80\u00d745 finite analytical context rays and conservative whole-source AABB, not actual pixel raster/BVH or occlusion of source behind exact source AABB; no hidden source or renderer claims"
+}

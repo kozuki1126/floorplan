@@ -1,0 +1,225 @@
+{
+  "schema": "floorplan-fictional-presentation-context-cinematic48-site2-v1",
+  "classification": "explicit fictional CG-only context, not real site or construction/tenant",
+  "source": {
+    "projectSHA256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "cgGLBSHA256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+    "sourceCameraMathSHA256": "c91f3e31fcba6aaec51d03ff8409e9c59a0fe997b901d1393e086ba15a194bff",
+    "frame48CheckpointSHA256": "a5a38d6b148aeff2246530d6b0e83a5ab67114e71b1df8802fb897d22bc9edb6",
+    "coordinateUnit": "mm",
+    "axes": "glTF X right,Y up,Z outward; Blender X,-Z,Y /1000"
+  },
+  "referenceRoleSource": {
+    "priorDescriptorSHA256": "de9c8615e0156572b339ed827fb9c03a5ed34229f232f5fac2881483c9315bbc",
+    "priorActualContextReceiptSHA256": "8f79563ae748377a240f446533d81cdd51b36be2fc1205aa7f0fbc9b6fd45b14",
+    "referenceUse": "same six fictional roles and exact dimensions/materials; fresh raw current parity independent"
+  },
+  "scope": "fictional standalone café cinematic frame48 only; source design untouched; no real site/survey/tenant/accessibility/road safety",
+  "roles": [
+    {
+      "role": "shadow-receiving-ground",
+      "shape": "plane",
+      "boundsMm": [
+        [
+          [
+            -138000,
+            -205,
+            -138000
+          ],
+          [
+            138000,
+            -205,
+            138000
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#343d41",
+        "roughness": 1,
+        "metalness": 0,
+        "sourceEnvMapIntensity": 0.18
+      },
+      "classification": "fictional authored CG-only"
+    },
+    {
+      "role": "site-apron",
+      "shape": "closed-box-parts",
+      "boundsMm": [
+        [
+          [
+            -9500,
+            -205,
+            -10900
+          ],
+          [
+            9500,
+            -160,
+            5750
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#666a66",
+        "roughness": 0.94,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.24
+      },
+      "classification": "fictional authored CG-only"
+    },
+    {
+      "role": "sidewalk",
+      "shape": "closed-box-parts",
+      "boundsMm": [
+        [
+          [
+            -19500,
+            -205,
+            5750
+          ],
+          [
+            -980,
+            -12,
+            8250
+          ]
+        ],
+        [
+          [
+            2080,
+            -205,
+            5750
+          ],
+          [
+            19500,
+            -12,
+            8250
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#a9a69d",
+        "roughness": 0.91,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.32
+      },
+      "classification": "fictional authored CG-only"
+    },
+    {
+      "role": "entrance-approach",
+      "shape": "closed-box-parts",
+      "boundsMm": [
+        [
+          [
+            -980,
+            -205,
+            5750
+          ],
+          [
+            2080,
+            -12,
+            8250
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#c6b49b",
+        "roughness": 0.78,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.42
+      },
+      "classification": "fictional authored CG-only"
+    },
+    {
+      "role": "curb",
+      "shape": "closed-box-parts",
+      "boundsMm": [
+        [
+          [
+            -19500,
+            -205,
+            8250
+          ],
+          [
+            19500,
+            -12,
+            8450
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#d1ccc0",
+        "roughness": 0.86,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.34
+      },
+      "classification": "fictional authored CG-only"
+    },
+    {
+      "role": "street",
+      "shape": "closed-box-parts",
+      "boundsMm": [
+        [
+          [
+            -19500,
+            -205,
+            8450
+          ],
+          [
+            19500,
+            -170,
+            14850
+          ]
+        ]
+      ],
+      "materialInheritedFromB1": {
+        "baseColorSRGB": "#202527",
+        "roughness": 0.97,
+        "metalness": 0.01,
+        "sourceEnvMapIntensity": 0.16
+      },
+      "classification": "fictional authored CG-only"
+    }
+  ],
+  "geometryBudget": {
+    "roles": 6,
+    "materials": 6,
+    "meshObjects": 6,
+    "boxParts": 6,
+    "planeParts": 1,
+    "triangles": 74
+  },
+  "sourceSlabReference": {
+    "nodeIndex": 2,
+    "nodeName": "Shell_Floor",
+    "nominalMinMm": [
+      -4500,
+      -160,
+      -5750
+    ],
+    "nominalMaxMm": [
+      4500,
+      0,
+      5750
+    ]
+  },
+  "entryReference": {
+    "centerX": 550,
+    "clearWidth": 1600,
+    "clearIntervalX": [
+      -250,
+      1350
+    ],
+    "slabFrontZ": 5750,
+    "registeredDoorH": 2100
+  },
+  "notIncluded": [
+    "land survey",
+    "boundaries",
+    "actual roads",
+    "accessibility proof",
+    "drainage",
+    "people",
+    "plants",
+    "vehicles",
+    "tenant shared corridor"
+  ]
+}
