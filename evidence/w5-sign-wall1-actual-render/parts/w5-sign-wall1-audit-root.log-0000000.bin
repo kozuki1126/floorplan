@@ -1,0 +1,43 @@
+/tmp/w5-sign-wall1-source/glyph.py: OK
+/tmp/w5-sign-wall1-source/ink-mask.png: OK
+/tmp/w5-sign-wall1-source/ink-mask-u8.bin: OK
+/tmp/w5-sign-wall1-source/glyph-receipt.json: OK
+/tmp/w5-sign-wall1-source/face-proof.py: OK
+/tmp/w5-sign-wall1-source/face-proof-actual.json: OK
+/tmp/w5-sign-wall1-source/face-proof.log: OK
+/tmp/w5-sign-wall1-source/material.py: OK
+/tmp/w5-sign-wall1-source/actual.py: OK
+/tmp/w5-sign-wall1-source/audit.py: OK
+/tmp/w5-sign-wall1-source/permit-proposal.py: OK
+/tmp/w5-sign-wall1-source/run.sh: OK
+/tmp/w5-sign-wall1-source/PREREG-ja.md: OK
+/tmp/w5-v4-slot48-probe-actual/receipt.json: OK
+/tmp/w5-v4-slot48-probe-actual/source-from-package.glb: OK
+/tmp/w5-v4-slot48-probe-actual/owner-mask-i16le.bin: OK
+/tmp/w5-bread32-presentation-replay-lowres-actual/source-owner-masks.npz: OK
+/tmp/mugi-rimg-sales-bread1-source/actual.py: OK
+/tmp/mugi-rimg-sales-bread1-source/static-support-V2.py: OK
+/tmp/mugi-rimg-fixed-sales-v1.py: OK
+/tmp/mugi-rimg-fixed-sales-render-A0-v1/actual.png: OK
+/tmp/w5-v4-private-job-bridge-source/walkthrough_private_v4_job.py: OK
+/tmp/w5-v4-private-job-bridge-source/verify_handoff_v4_bytes.py: OK
+/tmp/w5-v4-private-job-bridge-source/test_walkthrough_private_v4_job.py: OK
+/tmp/w5-v4-private-job-bridge-source/run.sh: OK
+/tmp/w5-v4-private-job-bridge-source/PREREG-ja.md: OK
+/tmp/w5-default-off-1303-private-stage/scripts/walkthrough_frame_ledger_v1.py: OK
+/tmp/w5-default-off-1303-private-stage/scripts/walkthrough_camera_math_v1.py: OK
+/tmp/w5-default-off-1303-private-stage/scripts/walkthrough_package_preflight_v1.py: OK
+/tmp/presentation-design-seven-20261229/verify_handoff_v4.py: OK
+/tmp/offline-cg-result-mugi-current1255-w5-1301-private/worker/private-w5-diagnostic-only.zip: OK
+/tmp/offline-cg-result-mugi-current1255-w5-1301-private/worker/receipt.json: OK
+/tmp/offline-cg-result-mugi-current1255-w5-1301-private/supervisor.json: OK
+/tmp/mugi-bl039-link-v1.floorplan.json: OK
+/tmp/w5-real-source-mugi-1301-private-prereg/mugi-bl039-3shot.floorplan-walkthrough.json: OK
+Traceback (most recent call last):
+  File "/tmp/w5-sign-wall1-source/audit.py", line 32, in <module>
+    o={'glyphMetrics':rows,'nonTargetSubject':controls,'outsideRectChangedPixels':int(np.any(d[~rect]>0,axis=1).sum()),'gates':g};need(o==r['optical']and all(g.values()),'independent-optical-exact')
+                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-sign-wall1-source/audit.py", line 7, in need
+    if not v:raise ValueError(k)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: independent-optical-exact

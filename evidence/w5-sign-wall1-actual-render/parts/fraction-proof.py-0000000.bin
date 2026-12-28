@@ -1,0 +1,14 @@
+"""Exact rational readback of the one divergent U-glyph contrast, no gate relaxation."""
+from fractions import Fraction
+import hashlib,json,pathlib,numpy as np
+from PIL import Image
+P=pathlib.Path;R=P('/tmp/w5-sign-wall1-render-actual');H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert H(R/'B.png')=='a25f85fb6dced9d0dae7d61f4b680083e22f4eab90555df637a2e316ecb63bd0'and H(R/'owner-glyph-masks.npz')=='09a750eec1ad142f796bd5b12e620cf6e5aa79fb43184d5a9bfa8fedbbe5ee67'
+B=np.asarray(Image.open(R/'B.png')).astype(np.int64);Y=B@np.array([2126,7152,722],dtype=np.int64)
+def med(a):
+ a=np.sort(a);n=len(a);return Fraction(int(a[n//2]),10000)if n%2 else Fraction(int(a[n//2-1])+int(a[n//2]),20000)
+with np.load(R/'owner-glyph-masks.npz',allow_pickle=False)as m:
+ bg=m['rect']&(m['alpha']==0);u=m['glyphId']==1
+ wall=med(Y[bg]);glyph=med(Y[u]);q=wall-glyph
+assert q==Fraction(151063,2500)
+print(json.dumps({'terminal':'PASS_EXACT_RATIONAL_U_CONTRAST_WITNESS_ONLY_ORIGINAL_STRICT_HOLD','BpngSHA':H(R/'B.png'),'maskSHA':H(R/'owner-glyph-masks.npz'),'wallMedianExact':str(wall),'glyphUMedianExact':str(glyph),'contrastExact':str(q),'contrastDecimal':'60.4252','integerLumaWeights':[2126,7152,722],'denominator':10000,'glyphPixels':int(u.sum()),'strictOriginalAuditReclassified':False,'qualityAdmission':False,'scope':'same exact pixel values independently measured with exact rational arithmetic; original float comparator HOLD unchanged'},sort_keys=True,indent=2))

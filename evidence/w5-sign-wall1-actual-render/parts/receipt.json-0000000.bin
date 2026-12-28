@@ -1,0 +1,775 @@
+{
+  "A0A1DecodedExact": true,
+  "actualCameraConfig": {
+    "actualCamera": {
+      "far": 1000.0,
+      "lens": 24.0,
+      "location": [
+        -3.5999999046325684,
+        -5.699999809265137,
+        1.6200000047683716
+      ],
+      "near": 0.05000000074505806,
+      "quaternion": [
+        0.6613886952400208,
+        0.6021336913108826,
+        -0.30106687545776367,
+        -0.33069437742233276
+      ],
+      "sensorFit": "HORIZONTAL",
+      "sensorHeight": 24.0,
+      "sensorWidth": 36.0
+    },
+    "adaptive": false,
+    "aspect": [
+      1.0,
+      1.0
+    ],
+    "bounces": [
+      6,
+      3,
+      3,
+      4
+    ],
+    "compositing": true,
+    "denoise": false,
+    "device": "CPU",
+    "display": [
+      "AgX",
+      "None",
+      0.0,
+      1.0
+    ],
+    "engine": "CYCLES",
+    "filmTransparent": false,
+    "lightingScope": "existing 3 neutral lights plus 12 source-bound 36 illustrative analytic proxies; authored native lights OFF; no physical lux claim; no CG bread props",
+    "output": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "percentage": 100,
+    "rig": [
+      [
+        "DIAGNOSTIC exterior key",
+        [
+          4.800000190734863,
+          -10.880000114440918,
+          6.300000190734863
+        ],
+        [
+          1.1515357494354248,
+          -1.1613559891543446e-08,
+          0.4154921770095825
+        ],
+        2600.0,
+        "DISK",
+        8.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "DIAGNOSTIC overhead fill",
+        [
+          -3.359999895095825,
+          2.559999942779541,
+          9.0
+        ],
+        [
+          0.43882566690444946,
+          2.357214334836044e-08,
+          -2.2218730449676514
+        ],
+        1800.0,
+        "DISK",
+        9.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "DIAGNOSTIC rear fill",
+        [
+          3.8399999141693115,
+          8.960000038146973,
+          6.0
+        ],
+        [
+          1.0968694686889648,
+          7.164330639852778e-08,
+          2.7367007732391357
+        ],
+        1100.0,
+        "DISK",
+        7.0,
+        0.25,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-01",
+        [
+          -3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-02",
+        [
+          0.0,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-01-03",
+        [
+          3.200000047683716,
+          4.900000095367432,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-01",
+        [
+          -3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-02",
+        [
+          0.0,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-02-03",
+        [
+          3.200000047683716,
+          2.5999999046325684,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-01",
+        [
+          -3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-02",
+        [
+          0.0,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-03-03",
+        [
+          3.200000047683716,
+          -0.8500000238418579,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-01",
+        [
+          -3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-02",
+        [
+          0.0,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        "PRESENTATION_ONLY__fixture-fictional-bakery-mugi-xfx-04-03",
+        [
+          3.200000047683716,
+          -4.099999904632568,
+          2.8889999389648438
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        36.0,
+        "RECTANGLE",
+        1.2100000381469727,
+        0.07599999755620956,
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    ],
+    "samples": 32,
+    "seed": 17,
+    "sequencer": true,
+    "size": [
+      640,
+      360
+    ],
+    "slotPose": {
+      "aim": {
+        "blenderTargetM": [
+          0.4,
+          -2.7,
+          1.15
+        ],
+        "gltfTargetM": [
+          0.4,
+          1.15,
+          2.7
+        ],
+        "kind": "target",
+        "planTargetMmFL": [
+          5200.0,
+          9100.0,
+          1150.0
+        ]
+      },
+      "blenderCameraBasisRows": [
+        [
+          0.6,
+          0.074869952024,
+          -0.796488851324
+        ],
+        [
+          -0.8,
+          0.056152464018,
+          -0.597366638493
+        ],
+        [
+          0.0,
+          0.995611064155,
+          0.093587440031
+        ]
+      ],
+      "blenderEyeM": [
+        -3.6,
+        -5.7,
+        1.62
+      ],
+      "blenderForward": [
+        0.796488851324,
+        0.597366638493,
+        -0.093587440031
+      ],
+      "blenderQuaternionWXYZ": [
+        0.661388672425,
+        0.602133726001,
+        -0.301066863,
+        -0.330694336213
+      ],
+      "blenderUp": [
+        0.074869952024,
+        0.056152464018,
+        0.995611064155
+      ],
+      "firstFrameOfShot": true,
+      "gltfEyeM": [
+        -3.6,
+        1.62,
+        5.7
+      ],
+      "gltfForward": [
+        0.796488851324,
+        -0.093587440031,
+        -0.597366638493
+      ],
+      "index": 48,
+      "lens": {
+        "aspect": {
+          "height": 9,
+          "width": 16
+        },
+        "focalLengthMm": 24.0,
+        "horizontalFovDeg": 73.739795291688,
+        "nearClipM": 0.05,
+        "pixelAspect": 1,
+        "sensorFit": "HORIZONTAL",
+        "sensorHeightEquivalentMm": 20.25,
+        "sensorWidthMm": 36.0,
+        "verticalFovDeg": 45.747330381253
+      },
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeSecondsExact": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "planEyeMmFL": [
+        1200.0,
+        12100.0,
+        1620.0
+      ],
+      "shotId": "sales",
+      "timeSecondsExact": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "transitionAtFirstFrame": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      }
+    },
+    "threads": 1,
+    "world": [
+      [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      0.44999998807907104
+    ]
+  },
+  "baseFrameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+  "baseJobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+  "baseSceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+  "frames": [
+    {
+      "decodedRGBSHA": "dd6e7a084645b96c7f2a105e19aa93ca52793a1ca0da9c9fd92559f3e8f6a950",
+      "elapsedS": 85.75906901400595,
+      "pngSHA": "1141975af96fa5263206c17af5985915323c26848dda95e771e93a70fcca4e50",
+      "role": "A0"
+    },
+    {
+      "decodedRGBSHA": "da5d97128fd14276b9699271fec1ad61ff27d127bc603a8f8d7e16c90533dcc9",
+      "elapsedS": 93.9626600890042,
+      "pngSHA": "a25f85fb6dced9d0dae7d61f4b680083e22f4eab90555df637a2e316ecb63bd0",
+      "role": "B"
+    },
+    {
+      "decodedRGBSHA": "dd6e7a084645b96c7f2a105e19aa93ca52793a1ca0da9c9fd92559f3e8f6a950",
+      "elapsedS": 91.4226162959967,
+      "pngSHA": "5536990dcc9b7d24652fc369e0153bcb03e5ee469c42589796483be1c52b3dc5",
+      "role": "A1"
+    }
+  ],
+  "inkSHA": "e6cfbe36d4e45eea122f4504fa636a2b26eda823ec372c0eb5fb1e69fbf5c2cf",
+  "ledgerAdmission": false,
+  "mask": {
+    "allRectFirstHitsExactSourceTarget": true,
+    "alphaSHA": "8bb626763b6db62fc9a8b48d89110e3b361fc4c71dd0d88e5cde3190e75cc14c",
+    "glyphBodyPixels": [
+      64,
+      49,
+      47,
+      21,
+      43,
+      40,
+      46,
+      19,
+      41,
+      28
+    ],
+    "glyphIdSHA": "cdaa82c0600a0e6d420278455c153b7c420a77b6271969e0e393999a37a27f95",
+    "inkBodyTotal": 398,
+    "nativeOwnerSHA": "ab93508eaf6dee1c60380bd2ecc830e011da9e852bc6260ff1b2f7b2449fe247",
+    "rectPixels": 3655,
+    "rectSHA": "808ded037d23c7ccc3b5e06a922cc9bbabb3bbfd31cb64bec92bdd366d46afea"
+  },
+  "maskNPZSHA": "09a750eec1ad142f796bd5b12e620cf6e5aa79fb43184d5a9bfa8fedbbe5ee67",
+  "materialBinding": {
+    "candidateGraphSHA": "36184d10eda7af6c1640a39c68cac0f205dfcd9b48e83a5d3911ae8f0a91513e",
+    "geometryAdded": 0,
+    "imageSHA": "e6cfbe36d4e45eea122f4504fa636a2b26eda823ec372c0eb5fb1e69fbf5c2cf",
+    "inkLinear": [
+      0.017641954123973846,
+      0.03189603239297867,
+      0.028426039963960648,
+      1.0
+    ],
+    "inkSrgb": "#24322f",
+    "newNodes": [
+      "SIGN_WALL1_world_geometry",
+      "SIGN_WALL1_world_xyz",
+      "SIGN_WALL1_u_offset",
+      "SIGN_WALL1_u_scale",
+      "SIGN_WALL1_v_offset",
+      "SIGN_WALL1_v_scale",
+      "SIGN_WALL1_uv",
+      "SIGN_WALL1_ink_mask",
+      "SIGN_WALL1_mask_value",
+      "SIGN_WALL1_sales_face_true_normal",
+      "SIGN_WALL1_normal_gate",
+      "SIGN_WALL1_plane_offset",
+      "SIGN_WALL1_plane_distance",
+      "SIGN_WALL1_source_plane_gate",
+      "SIGN_WALL1_u_lower",
+      "SIGN_WALL1_u_upper",
+      "SIGN_WALL1_range_u",
+      "SIGN_WALL1_v_lower",
+      "SIGN_WALL1_v_upper",
+      "SIGN_WALL1_range_v",
+      "SIGN_WALL1_range_uv",
+      "SIGN_WALL1_face_and_bounds",
+      "SIGN_WALL1_plane_normal",
+      "SIGN_WALL1_ink_only",
+      "SIGN_WALL1_basecolor_ink_only"
+    ],
+    "nonEmitting": true,
+    "planeToleranceM": 1e-05,
+    "planeYM": 1.03,
+    "removedOnlyOriginalBaseColorLink": [
+      "Mix",
+      "Result_Color",
+      "Principled BSDF",
+      "Base Color"
+    ],
+    "sourceMaterialGraphSHA": "ee060210461e58f162a5ad4c43fab3229a7126a15048058a4aeeeac39cc226c3",
+    "sourceMaterialName": "\u58c1\u30fb\u767d\u5857\u88c5.003",
+    "trueNormal": [
+      0,
+      -1,
+      0
+    ],
+    "worldRectXZ": [
+      [
+        -0.45,
+        2.42
+      ],
+      [
+        2.15,
+        2.88
+      ]
+    ]
+  },
+  "mode": "render",
+  "nativePlacementAdmission": false,
+  "nativeRawSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "nonTargetSourceGraphSHA": "a2c65589f80aadef461c6ddad21a301384c79183497e3fe241af1b4282651a62",
+  "optical": {
+    "gates": {
+      "allGlyphChanged80Percent": true,
+      "allGlyphContrast20DN": true,
+      "allNonTargetSubjectMedian1Mean3": true,
+      "clipIncreaseAtMostHalfPercent": true,
+      "inkChangedPixels": true
+    },
+    "glyphMetrics": [
+      {
+        "BContrastToWallMedianDN": 74.9665,
+        "changedLuma20Fraction": 0.984375,
+        "glyph": 0,
+        "pixels": 64
+      },
+      {
+        "BContrastToWallMedianDN": 60.42520000000002,
+        "changedLuma20Fraction": 0.9591836734693877,
+        "glyph": 1,
+        "pixels": 49
+      },
+      {
+        "BContrastToWallMedianDN": 76.8424,
+        "changedLuma20Fraction": 0.9574468085106383,
+        "glyph": 2,
+        "pixels": 47
+      },
+      {
+        "BContrastToWallMedianDN": 79.1272,
+        "changedLuma20Fraction": 1.0,
+        "glyph": 3,
+        "pixels": 21
+      },
+      {
+        "BContrastToWallMedianDN": 67.9868,
+        "changedLuma20Fraction": 1.0,
+        "glyph": 4,
+        "pixels": 43
+      },
+      {
+        "BContrastToWallMedianDN": 69.4573,
+        "changedLuma20Fraction": 0.925,
+        "glyph": 5,
+        "pixels": 40
+      },
+      {
+        "BContrastToWallMedianDN": 64.14240000000001,
+        "changedLuma20Fraction": 0.8913043478260869,
+        "glyph": 6,
+        "pixels": 46
+      },
+      {
+        "BContrastToWallMedianDN": 71.5656,
+        "changedLuma20Fraction": 1.0,
+        "glyph": 7,
+        "pixels": 19
+      },
+      {
+        "BContrastToWallMedianDN": 70.1272,
+        "changedLuma20Fraction": 0.975609756097561,
+        "glyph": 8,
+        "pixels": 41
+      },
+      {
+        "BContrastToWallMedianDN": 61.482200000000006,
+        "changedLuma20Fraction": 0.9285714285714286,
+        "glyph": 9,
+        "pixels": 28
+      }
+    ],
+    "nonTargetSubject": {
+      "bread-b": {
+        "meanAbsDN": 0.00956088233285529,
+        "medianAbsDN": 0.0
+      },
+      "bread-c": {
+        "meanAbsDN": 0.01529051987767584,
+        "medianAbsDN": 0.0
+      },
+      "cash": {
+        "meanAbsDN": 0.0058572014291571484,
+        "medianAbsDN": 0.0
+      }
+    },
+    "outsideRectChangedPixels": 2972
+  },
+  "permitSHA": "493349b99643e67db05b97e6b729de2aaa73d1b8968cba020294ff4eadc5a177",
+  "probeSHA": "31e9918e45679caa2d6fe64e33ec270ce0526054f26e82553b2d3822222f07e0",
+  "qualityAdmission": false,
+  "rawFaceProofSHA": "c6eb8669941c32e58c09a95d2dc849f9aeba3c981dc8b643ff8266bc4a59680c",
+  "rendererAdmission": false,
+  "sourceBinding": {
+    "actualFrontTriangles": [
+      [
+        [
+          -0.7000000476837158,
+          1.0299999713897705,
+          3.0
+        ],
+        [
+          -0.7000000476837158,
+          1.0299999713897705,
+          0.0
+        ],
+        [
+          2.450000047683716,
+          1.0299999713897705,
+          3.0
+        ]
+      ],
+      [
+        [
+          -0.7000000476837158,
+          1.0299999713897705,
+          0.0
+        ],
+        [
+          2.450000047683716,
+          1.0299999713897705,
+          0.0
+        ],
+        [
+          2.450000047683716,
+          1.0299999713897705,
+          3.0
+        ]
+      ]
+    ],
+    "actualMaterialObjectUsers": [
+      "Mesh_820"
+    ],
+    "actualSourceMaterialName": "\u58c1\u30fb\u767d\u5857\u88c5.003",
+    "actualTriangleCount": 12,
+    "selector": "unique raw-owner source box/face; no name guess",
+    "sourceBounds": [
+      [
+        -0.7000000476837158,
+        1.0299999713897705,
+        0.0
+      ],
+      [
+        2.450000047683716,
+        1.1700000762939453,
+        3.0
+      ]
+    ],
+    "sourceOwner": "wall-fictional-bakery-mugi-20261227-partition",
+    "targetName": "Mesh_820"
+  },
+  "sourceGeometrySHA": "bcac80625c113723924bf3bbf4c5896bb46d894d1f09e8b54fa133c2ea77f399",
+  "sourceGraphSHA": "81ebc4ea112ddaf268776a9d039b677aca5a8c9a14d450824b6dc573b750e383",
+  "terminal": "CAPTURED_SIGN_WALL1_LOCAL_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "videoAdmission": false
+}

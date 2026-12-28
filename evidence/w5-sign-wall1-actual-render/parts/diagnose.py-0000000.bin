@@ -1,0 +1,27 @@
+"""Read-only strict audit divergence diagnosis; preserves original HOLD and all gates."""
+import pathlib,hashlib,json,sys,ast
+P=pathlib.Path;D=P('/tmp/w5-sign-wall1-source');s=(D/'audit.py').read_bytes();assert hashlib.sha256(s).hexdigest()=='10bcd6493fbe2a77d182600b9af5338d80e75572327618af6b23f3ab2bfa1ffb'
+old="o={'glyphMetrics':rows,'nonTargetSubject':controls,'outsideRectChangedPixels':int(np.any(d[~rect]>0,axis=1).sum()),'gates':g};need(o==r['optical']and all(g.values()),'independent-optical-exact')"
+cut="print(json.dumps({'terminal':'PASS_SIGN_WALL1_LOCAL_ONLY_VISUAL_HOLD_REVIEW_REQUIRED'"
+t=s.decode();assert t.count(old)==1 and t.count(cut)==1
+# Keep every earlier original assertion; only capture comparator inputs at the exact failure point.
+t=t.split(cut)[0];t=t.replace(old,old.split(';need(')[0]+"\nDIAG_ACTUAL=o;DIAG_EXPECTED=r['optical']\n")
+ast.parse(t);ns={'__name__':'__main__','__file__':str(D/'audit.py')};exec(compile(t,str(D/'audit.py'),'exec'),ns)
+a,b=ns['DIAG_ACTUAL'],ns['DIAG_EXPECTED'];diff=[]
+import math,struct
+def ordered(x):
+ k=struct.unpack('>Q',struct.pack('>d',x))[0];return 0x8000000000000000-k if k>>63 else k+0x8000000000000000
+def cmp(x,y,path):
+ if type(x)!=type(y):diff.append({'path':path,'actual':x,'expected':y,'typeMismatch':True});return
+ if isinstance(x,dict):
+  if x.keys()!=y.keys():diff.append({'path':path,'actualKeys':sorted(x),'expectedKeys':sorted(y)});return
+  for k in x:cmp(x[k],y[k],path+'.'+k)
+ elif isinstance(x,list):
+  if len(x)!=len(y):diff.append({'path':path,'actualLen':len(x),'expectedLen':len(y)});return
+  for i,(u,v)in enumerate(zip(x,y)):cmp(u,v,path+'['+str(i)+']')
+ elif x!=y:
+  q={'path':path,'actual':x,'expected':y,'type':type(x).__name__}
+  if isinstance(x,float)and math.isfinite(x)and math.isfinite(y):q.update(actualHex=x.hex(),expectedHex=y.hex(),absDelta=abs(x-y),ulpDistance=abs(ordered(x)-ordered(y)))
+  diff.append(q)
+cmp(a,b,'optical')
+print(json.dumps({'terminal':'DIAGNOSED_ORIGINAL_STRICT_AUDIT_HOLD_NOT_RECLASSIFIED','originalAuditSourceSHA':hashlib.sha256(s).hexdigest(),'originalAuditError':'independent-optical-exact','actualRecomputed':a,'driverRecorded':b,'exactDivergences':diff,'allIndependentThresholdGates':a['gates'],'originalThresholdGates':b['gates'],'sameGateResults':a['gates']==b['gates'],'allIndependentGatesTrue':all(a['gates'].values()),'strictComparatorPass':a==b,'qualityAdmission':False,'videoAdmission':False,'ledgerAdmission':False,'scope':'read-only comparator inputs from original audit; no tolerance, no rerender, no new admission'},indent=2,sort_keys=True))
