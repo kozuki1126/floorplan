@@ -1,0 +1,66 @@
+{
+  "scope": "Exact local restored six new A0 files plus independently byte-matched historical raw alias",
+  "archive": {
+    "sha256": "2ced3bd367cbe8d3b5503233abf0f929188ebeae11751517e9a1a0b88dcf5532",
+    "size": 562710,
+    "parts": [
+      {
+        "path": "A0-CAS.zip.part-000.bin",
+        "size": 480000,
+        "sha256": "64603d0728a711fde95e86581bb7719e1f2a9fcdab2e959d3dbb3458bae1a4c2",
+        "git": "80bee9e5b08f02671d31d39408984370b86894b2",
+        "exact": true
+      },
+      {
+        "path": "A0-CAS.zip.part-001.bin",
+        "size": 82710,
+        "sha256": "bebf8e73d5d664492c892936071e66bd55cda15a9e01108b7c24343376282113",
+        "git": "3553cfd227e901c2588cf70b8fb470f318764307",
+        "exact": true
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "manifest.json",
+      "size": 1674,
+      "sha256": "3abafd6f8e97d277956376cd31d17b1eaff27b85de33954667386bf886fb8c55"
+    },
+    {
+      "path": "supervisor.json",
+      "size": 1678,
+      "sha256": "2d1fd2270279b19c90fc37489086e60fe6e0c9700272caffd74499a5d6750c16"
+    },
+    {
+      "path": "worker/receipt.json",
+      "size": 4013251,
+      "sha256": "47043777c1da37f8676ea7de8b2746bbca59fbb7da8fc862495f48e0a3566992"
+    },
+    {
+      "path": "worker/trace.jsonl",
+      "size": 2612631,
+      "sha256": "e1ba4fd6f113a68cad45b95d6cc3ab90c812f00287b656b55a6e457362867420"
+    },
+    {
+      "path": "worker.log",
+      "size": 230,
+      "sha256": "8dcd056268e0c0bf6777a00f2774d64f56dafadb388833e3d3694f1e8fba199f"
+    },
+    {
+      "path": "supervisor-stdout.log",
+      "size": 188,
+      "sha256": "0b64d5e25a780f97a9caa52c0b6c594ffa4da2ac79cc7f6e0764417ee8d4429d"
+    }
+  ],
+  "external": [
+    {
+      "path": "worker/offline-diagnostic.glb",
+      "size": 9077852,
+      "sha256": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+      "archiveManifestGit": "7392fa6e997ec649a1dc1a63b49932e1c049aaf7",
+      "archiveSha256": "45b8cef15f984c4b9d385476c9553f70a318ed8c9d6155dca184250fe9938a86",
+      "member": "A0/worker/offline-diagnostic.glb",
+      "byteExactLocalRestore": true
+    }
+  ]
+}
