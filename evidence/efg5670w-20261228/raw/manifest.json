@@ -1,0 +1,92 @@
+{
+  "archive": "efg5670w-nominal-off-raw-20261228.zip",
+  "bytes": 340308,
+  "sha256": "eaab7b9facdf770bcabe8d87ff6979b17103c4c86fc6867019772c11c9dec34a",
+  "files": {
+    "actual/far.blend": {
+      "bytes": 466220,
+      "sha256": "dab6de880a87dc0b00c7c60b4aea0e68f69fd9f77687cad5daaa3706ba58d809"
+    },
+    "actual/far.glb": {
+      "bytes": 12456,
+      "sha256": "225ceab3177058c3e0090866cb8945cd23ce90b84711739e2914c89d0fa0174c"
+    },
+    "actual/generation.json": {
+      "bytes": 2920,
+      "sha256": "f6523f112783d9427e551fd44578e8ed6b4feeed3571f5f61621556ea251a07d"
+    },
+    "actual/mid.blend": {
+      "bytes": 491420,
+      "sha256": "001869735c994d3f1a875f544c26d6f47605bf45b851bf23ba88a96719f1b86e"
+    },
+    "actual/mid.glb": {
+      "bytes": 40456,
+      "sha256": "e0821539cce7a2241cc4cff581d6c2022977d27b5e7c5b20a550e071a9155263"
+    },
+    "actual/near.blend": {
+      "bytes": 527420,
+      "sha256": "b9c0e0eb3bb45cb7a98bd8237a6068d89d84b91368596363c34d0b9536c2e9b6"
+    },
+    "actual/near.glb": {
+      "bytes": 76648,
+      "sha256": "81d3e041e68e80d0143fe8fa4e37727b322ca3ef8f880c5f8a625c57422bfec4"
+    },
+    "actual/raw-receipt.json": {
+      "bytes": 15197,
+      "sha256": "8c51b458762059ec478c4def77c3d228999726266064de16532f9411069fd08d"
+    },
+    "logs/actual.log": {
+      "bytes": 1189,
+      "sha256": "91fe2bfa94506afbd3dd5ed2b90761d29455308f49243f4e5f796e4d4b01300c"
+    },
+    "logs/static.log": {
+      "bytes": 2194,
+      "sha256": "eb309cdf3819b50725e5fc2470548075756dbeac54fd61ed814c85b06d2b1b1f"
+    },
+    "source/README.md": {
+      "bytes": 6601,
+      "sha256": "1bcdcb21edb860ba329c7889e92f85194d4bcdb239e9619b9f6a2d7b20cbb454"
+    },
+    "source/fit-receipt.json": {
+      "bytes": 14878,
+      "sha256": "bda7fcaa5d80202346b465e2191a98a55e201da97cd87f74bdc9004302f8858d"
+    },
+    "source/fit.py": {
+      "bytes": 6692,
+      "sha256": "a01a7484f431ace7cd999cb6a4b52af340165ff949d582a5206f1dab91ffdb53"
+    },
+    "source/generate.py": {
+      "bytes": 2308,
+      "sha256": "927668890152e40f119776a2db3fe85c93b45412b376a1bc2dd96de2e0ab9696"
+    },
+    "source/geometry.py": {
+      "bytes": 3262,
+      "sha256": "6aac79fb5202eee2dc7aa661b02ca56bc2250cb834d53d7fd0eb32b8eae24c15"
+    },
+    "source/static-receipt.json": {
+      "bytes": 2194,
+      "sha256": "eb309cdf3819b50725e5fc2470548075756dbeac54fd61ed814c85b06d2b1b1f"
+    },
+    "source/verify.py": {
+      "bytes": 5061,
+      "sha256": "cd7244231b01305138bfeb8d4be5e74cd99b7010d0e2f897497173fbdd0d393e"
+    }
+  },
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "5df62f4615a226f7e70765fdefee43c84d3015ca0558c30aa0cdb18ec90d8518",
+      "git": "d6993c74ebb4e92a333ddaadd06eb3bb1b798f5d"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 100308,
+      "sha256": "bd5099b2103e535afaee79b9f2db5c8c9fa7719720fa46712f206227c326f70d",
+      "git": "2b96a43acd3969deffa70e14cad7090eca2c62a3"
+    }
+  ],
+  "scope": "actual raw nominal OFF exterior only, source reference; no visual/placement/electrical/photometry/installation or registration"
+}

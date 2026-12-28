@@ -1,0 +1,146 @@
+{
+  "schema": "atelier-tenant-source-function-camera-hold-v1",
+  "scope": "actual pure source functions in Node without browser/renderer; source unchanged; prior real screenshot HOLD unchanged",
+  "sourcePins": {
+    "src/components/ThreePreview.tsx": "19ec2bd27206ed646b18ea458591676ba31d8e5915ddffbbc743f40ed8efffc6",
+    "src/lib/tenantFrontageGeometry.ts": "0762037428f146323529a573e5675cc0c237efdaa6b6bce3107986afc38b9e0b",
+    "src/lib/tenantConceptCorridorCameraV1.ts": "6f68484705d26105407a02bd3277d0137a542b40962fd0b094b6cbf276fd7c8d"
+  },
+  "actual": [
+    {
+      "name": "atelier-v2",
+      "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "geometry": {
+        "ok": false,
+        "issue": "selected-layout-hold",
+        "edgeId": "atelier-e2",
+        "reason": "owner-unconfirmed"
+      },
+      "camera": null
+    },
+    {
+      "name": "atelier-v2-concept",
+      "sha256": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "geometry": {
+        "ok": true,
+        "components": [
+          {
+            "id": "atelier-glass-right",
+            "role": "panel-glass-schematic",
+            "worldCornersM": [
+              [
+                8.1,
+                4.4,
+                10.8
+              ],
+              [
+                5.7,
+                4.4,
+                10.8
+              ],
+              [
+                5.7,
+                6.45,
+                10.8
+              ],
+              [
+                8.1,
+                6.45,
+                10.8
+              ]
+            ]
+          },
+          {
+            "id": "atelier-entry-concept",
+            "role": "entrance-negative",
+            "worldCornersM": [
+              [
+                5.4,
+                4.2,
+                10.8
+              ],
+              [
+                3,
+                4.2,
+                10.8
+              ],
+              [
+                3,
+                6.45,
+                10.8
+              ],
+              [
+                5.4,
+                6.45,
+                10.8
+              ]
+            ]
+          },
+          {
+            "id": "atelier-glass-left",
+            "role": "panel-glass-schematic",
+            "worldCornersM": [
+              [
+                2.7,
+                4.4,
+                10.8
+              ],
+              [
+                0.3000000000000007,
+                4.4,
+                10.8
+              ],
+              [
+                0.3000000000000007,
+                6.45,
+                10.8
+              ],
+              [
+                2.7,
+                6.45,
+                10.8
+              ]
+            ]
+          },
+          {
+            "id": "atelier-sign-concept",
+            "role": "sign-overlay",
+            "worldCornersM": [
+              [
+                5.4,
+                6.58,
+                10.8
+              ],
+              [
+                3,
+                6.58,
+                10.8
+              ],
+              [
+                3,
+                6.9,
+                10.8
+              ],
+              [
+                5.4,
+                6.9,
+                10.8
+              ]
+            ]
+          }
+        ],
+        "triangles": 6
+      },
+      "camera": {
+        "ok": false,
+        "reason": "height-reference-hold",
+        "detail": "atelier-height"
+      }
+    }
+  ],
+  "previousEvidence": {
+    "operationalReceiptSHA": "4f939836e90b571c20082732d659e870e72e65c58ec583b4420f1d665e54ceef",
+    "fontAuditReceiptSHA": "fcab60cdfe6565dce0e74b46bd60f0906257d36a77107adcfe468b96aa9e3ed0"
+  },
+  "terminal": "SOURCE_GUARDS_EXPECTED_HOLD"
+}

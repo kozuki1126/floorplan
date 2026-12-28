@@ -1,0 +1,129 @@
+{
+  "scope": "Separate explicit per-store Node/CJK diagnostics; not production latency, not browser, not JIS verification",
+  "candidateSourceInventory": "e248a7560527297ebbcbe86050cfff1723d2f541690e705a5c42962094cce3ad",
+  "originalCombinedDriverGit": "939635c15b4f26c766fa11484685da41a7575e87",
+  "originalHolds": [
+    "f351ccd33528c651a8cae8540c1932853ed33949",
+    "4292546d8132f0fcc5fccca7f44f41518ba17e7b"
+  ],
+  "newDriverGit": "b7a273b196a1e66bdb5bb7170b3f87ddd1743799",
+  "newDriverSHA256": "2f0ef2c66c8e923de148366ba01e21a576ad41763a320f63b65f35ac764675c4",
+  "changes": [
+    "sequential it.each per store instead of one combined loop",
+    "two diagnostic monotonic timing receipts, not pass thresholds"
+  ],
+  "unchanged": [
+    "default Vitest 5000ms per test case",
+    "20 raw artifact content and all assertions",
+    "source algorithm, accepted source hashes, one store four exports and alpha crop per case",
+    "original combined timing HOLD retained"
+  ],
+  "terminalGate": "both per-store tests pass under existing default 5s; independent existing Python 46/46; every pre-existing artifact byte exact; no overwrite; no rerun/threshold adjustment on HOLD",
+  "expectedArtifacts": {
+    "atelier.A0.pdf": {
+      "size": 487729,
+      "sha256": "c2a338559469f4bcb9c78d7b2ed168189a2e31f830eab17e007cbb5c9ba1d7d4"
+    },
+    "atelier.A1.pdf": {
+      "size": 487729,
+      "sha256": "c2a338559469f4bcb9c78d7b2ed168189a2e31f830eab17e007cbb5c9ba1d7d4"
+    },
+    "atelier.B-title.png": {
+      "size": 185769,
+      "sha256": "af85d6dcf446651357abe77b97b710fc6f364726e1672c0ed2f4717a69cdbe27"
+    },
+    "atelier.B.pdf": {
+      "size": 487356,
+      "sha256": "c6c6ea7f0379e80b5de748d71bbec8a87ce2a1900015aa5ee8934a8ddd528dc3"
+    },
+    "atelier.B.png": {
+      "size": 198890,
+      "sha256": "0fa6915f3e19c924eeb7e73e40c5b9ad3e2f13a974867a687c034d24ce5c0465"
+    },
+    "atelier.dxf": {
+      "size": 40778,
+      "sha256": "c69a98711acafcfc64565c59b134ce7a854efbc461b7e45fa888d1205de872b7"
+    },
+    "atelier.ordinary.pdf": {
+      "size": 496270,
+      "sha256": "8397771cbb31a5201c6061cbcdada503a277475df4db75e7ab18446340184f06"
+    },
+    "atelier.probe-proof.json": {
+      "size": 417,
+      "sha256": "eab54d40800e249ca72ea87b74c7bbad5d441149c863cfdd0025d47dc6437d97"
+    },
+    "atelier.probe.png": {
+      "size": 137530,
+      "sha256": "b26ca264713b56bd53c15c17c0b7aa6779d0be30043059329229c763aab89719"
+    },
+    "atelier.receipt.json": {
+      "size": 7959,
+      "sha256": "f9c69d13394f0a59301fbdb1336294445ba6db093bfe8c852fc4b82e43291314"
+    },
+    "atelier.source.json": {
+      "size": 34692,
+      "sha256": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0"
+    },
+    "atelier.svg": {
+      "size": 70216,
+      "sha256": "4468e30fa35c443fc631e08466d1353c8c7a87efe20e404e1f0f95fbc0ae616f"
+    },
+    "cafe.A0.pdf": {
+      "size": 473687,
+      "sha256": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a"
+    },
+    "cafe.A1.pdf": {
+      "size": 473687,
+      "sha256": "b5f78594198b8cda2d6f1451045bb055848a49171304d0627315fdcbaedb3f3a"
+    },
+    "cafe.B-title.png": {
+      "size": 159195,
+      "sha256": "d5374a2f2995ace7f7da9739eadf6e8ae81ce99b06f9fe076c3ce6746decb685"
+    },
+    "cafe.B.pdf": {
+      "size": 473332,
+      "sha256": "021b16c1016192658c9ae9fc1867ab6c474110217a82fe3fcba7358315867c6a"
+    },
+    "cafe.B.png": {
+      "size": 192256,
+      "sha256": "5ee9974a2be51ee38a0a537cd50f6e73d825510edd2e92525d30b93c458eb16d"
+    },
+    "cafe.dxf": {
+      "size": 59205,
+      "sha256": "8a40ce57184916270b56fae5b15645f80a7ed2ae8b7b34274077f4348fc6755c"
+    },
+    "cafe.ordinary.pdf": {
+      "size": 484727,
+      "sha256": "8a00c8d0ea8e8968fe24daf7b8d4dcdef18208bac9c11a2c43af177296549e87"
+    },
+    "cafe.probe-proof.json": {
+      "size": 417,
+      "sha256": "0501dd28a4be657e7b0c1071b1d3d793ca4700d1340076814732c7bea958331b"
+    },
+    "cafe.probe.png": {
+      "size": 121117,
+      "sha256": "ce2b25260497e6ecba80f294487b4a18bd80273a860328e516e1eea9d8116374"
+    },
+    "cafe.receipt.json": {
+      "size": 8197,
+      "sha256": "6e2ca72d565f3f06c5786bb8a17475e6e4d702a77ce743ae83060b3e8252c9bb"
+    },
+    "cafe.source.json": {
+      "size": 44379,
+      "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7"
+    },
+    "cafe.svg": {
+      "size": 78741,
+      "sha256": "c364e7b719bfe8a2d5906a71a38b17ca042e29ae10c6118e2897ccbbbf8904c9"
+    },
+    "independent-receipt.json": {
+      "size": 7286,
+      "sha256": "1980f4f3e436302d986f8e1923b3dffc699d02035f8dcfc25f444d4066701e56"
+    }
+  },
+  "timingOnlyNewFiles": [
+    "cafe.timing-diagnostic.json",
+    "atelier.timing-diagnostic.json"
+  ],
+  "timingInterpretation": "BmakeMilliseconds is raster+PDF assembly only and excludes probe, parse, UI, browser, and previous controls; no production performance SLA or aggregate recovery claim"
+}

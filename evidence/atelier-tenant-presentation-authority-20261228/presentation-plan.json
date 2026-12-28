@@ -1,0 +1,229 @@
+{
+  "schema": "atelier-commercial-tenant-presentation-reference-v1",
+  "status": "SOURCE_ONLY_PREREG_HOLD_ACTUAL_RAW_NOT_AVAILABLE",
+  "native": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+    "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+    "levelId": "level_ground",
+    "levelElevationMm": 4200,
+    "levelHeightMm": 2800,
+    "fixtures": 13,
+    "assetIds": 8,
+    "fixtureTypes": 13,
+    "ceilingCount": 0,
+    "unknownFrontOwner": true,
+    "unknownFrontHeight": true,
+    "unknownUtility": true
+  },
+  "concept": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2-concept.floorplan.json",
+    "sha256": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+    "scope": "existing independent fictional shared-side scenario; owner reference only; unknown height retained"
+  },
+  "actualPrior": {
+    "screenshot": {
+      "sha256": "adeb41620a1009fc0829701f6ba8280e605b3822f093b059e8cb323cfa05f9a2",
+      "git": "14077a34fbda45ab086a06fb51f714bdf972060c",
+      "terminal": "HOLD_FIRST_SCREENSHOT_TIMEOUT",
+      "finding": "Lightweight 3D screenshot actually shows both long side walls with repeated external-style windows, awning and exterior signage, unframed top; not full canonical output."
+    },
+    "sourceOperationalReceipt": {
+      "path": "/tmp/atelier-operational-cli-actual.YTB7j0/out/operational-reference-audit-receipt.json",
+      "scope": "13 fixtures closed AABB no encroachment in explicit aligned entrance projection x3..5.4 y2.6..10.74; clearance/door operation not certified"
+    },
+    "fontAudit": "/tmp/atelier-frontage-font-v2-actual-03dda062/independent-receipt.json; 90 checks PASS concept drawing FONT ONLY; owner unknown actual reference drawing HOLD"
+  },
+  "tenant": {
+    "id": "tenant-atelier",
+    "frontEdge": "atelier-e2",
+    "edgeStartMm": [
+      8400,
+      10800
+    ],
+    "edgeEndMm": [
+      0,
+      10800
+    ],
+    "stationWorldX": "8400-station",
+    "commonArea": "atelier-common",
+    "commonPolygonMm": [
+      [
+        0,
+        10800
+      ],
+      [
+        8400,
+        10800
+      ],
+      [
+        8400,
+        14000
+      ],
+      [
+        0,
+        14000
+      ]
+    ],
+    "leasePolygonMm": [
+      [
+        0,
+        0
+      ],
+      [
+        8400,
+        0
+      ],
+      [
+        8400,
+        10800
+      ],
+      [
+        0,
+        10800
+      ]
+    ],
+    "frontWall": {
+      "id": "wall-atelier-front",
+      "centerPlaneYmm": 10800,
+      "thicknessMm": 120,
+      "frontFaceYmm": 10860,
+      "tenantFaceYmm": 10740,
+      "heightFlMm": 2800
+    },
+    "openings": [
+      {
+        "id": "opening-atelier-entry",
+        "xMm": [
+          3000,
+          5400
+        ],
+        "flMm": [
+          0,
+          2250
+        ],
+        "type": "passage"
+      },
+      {
+        "id": "opening-atelier-left-glass",
+        "xMm": [
+          300,
+          2700
+        ],
+        "flMm": [
+          200,
+          2250
+        ],
+        "type": "fixed-window"
+      },
+      {
+        "id": "opening-atelier-right-glass",
+        "xMm": [
+          5700,
+          8100
+        ],
+        "flMm": [
+          200,
+          2250
+        ],
+        "type": "fixed-window"
+      }
+    ],
+    "partyWallSourceStatus": "edge roles only, physical construction unknown; no invented outside windows/glazing/awning, no opaque wall dimensions inferred"
+  },
+  "presentation": {
+    "singleChange": "author existing tenant sign using exact sign concept station3000..5400 FL2380..2700, rather than exterior auto-facade. Only after tenant raw role fence passes. Scene separate presentation sidecar; physical mounting and support unknown.",
+    "board": {
+      "hostId": "wall-atelier-front",
+      "conceptElement": "atelier-sign-concept",
+      "xMm": [
+        3000,
+        5400
+      ],
+      "yMm": [
+        10860,
+        10872
+      ],
+      "flMm": [
+        2380,
+        2700
+      ],
+      "boardDepthMm": 12,
+      "finish": "source frame #303932 matte",
+      "letterColor": "#eee9df",
+      "accent": "#a48c67",
+      "text": "ATELIER 8.4",
+      "maxCapHeightMm": 210,
+      "minimumMarginMm": 100,
+      "illumination": "OFF, no inference of halo implementation or electrical load",
+      "font": "existing licensed Noto Sans OFL exact hash before driver"
+    },
+    "corridor": "Only reference floor polygon, y10.86..14m exterior face; avoid coplanar overlap with native lease floor; no fabricated adjacent shops, roadway, exterior sky, facility ceiling, wall ownership or corridor finish claim. Illustrative neutral gray finish only if separately declared in sidecar. No entry traversal."
+  },
+  "camera": [
+    {
+      "id": "corridor-central-crop",
+      "eyeMm": [
+        4200,
+        13700,
+        5820
+      ],
+      "aimMm": [
+        4200,
+        10860,
+        5820
+      ],
+      "horizontalSensorMm": 36,
+      "lensMm": 18,
+      "aspect": 1.7777777777777777,
+      "scope": "mid-storefront crop, not entire 8.4m front",
+      "planeXwindowMm": [
+        1360,
+        7040
+      ],
+      "planeFLwindowMm": [
+        22.5,
+        3217.5
+      ],
+      "targetSignNdcX": [
+        -0.4225352112676056,
+        0.4225352112676056
+      ],
+      "targetSignNdcY": [
+        0.4757433489827856,
+        0.676056338028169
+      ],
+      "hold": "native facility height and ownership unknown, no real viewpoint admission"
+    },
+    {
+      "id": "interior-fixed-cut",
+      "eyeMm": [
+        4200,
+        9200,
+        5820
+      ],
+      "aimMm": [
+        4200,
+        4800,
+        5420
+      ],
+      "horizontalSensorMm": 36,
+      "lensMm": 24,
+      "aspect": 1.7777777777777777,
+      "scope": "hard cut, aisle context only; no route traversal, raw role ray and near-clearance checks pending"
+    }
+  ],
+  "gate": {
+    "priorToRendering": [
+      "exact source parser/canonical/13 fixtures/8 asset inventory",
+      "fresh controlled offline actual audit only, do not add ATELIER to previously admitted café profiles",
+      "enumerate raw role IDs, world triangles, source wall/opening match and duplicate auto facade; source-backed front opening three unique with exact extents",
+      "no semantic exterior side-window, awning or outer-building facade; if baseline generated them, HOLD and separate source authority fix; never delete objects by name or silently hide physical geometry",
+      "no automatic owner resolution, unknown facility height persists; current explicit corridor camera must HOLD",
+      "if actual role fence passes, derive exact sign host raw bounds normals and zero duplicate, corridor floor separate reference and exact lease untouched",
+      "font license/hash, fixed camera/lighting seed and fixed sign/control ROIs; A0/B/A1 raw, pixel and source checks",
+      "no sign if raw host missing, no rendering if automatic shell source authority mismatch, no physical ceiling or real installation/lighting/route admission"
+    ],
+    "actualA0B1": "deferred because actual raw unavailable; old actual 3D HOLD preserved",
+    "wholeQuality": "HOLD"
+  }
+}
