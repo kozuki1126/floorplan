@@ -1,0 +1,109 @@
+{
+  "terminal": "INSPECTOR_DIAGRAM_MEASUREMENT_SOURCE_ONLY_CANDIDATE",
+  "source": {
+    "base": [
+      1242,
+      "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6"
+    ],
+    "candidate": [
+      1245,
+      "c094113b2225a7aa2965277fbeb3b7e12d4e933c404a2092ddbcc99c7b1ab22e"
+    ]
+  },
+  "conditionalSar": {
+    "base": [
+      1244,
+      "b701a32b68e8829090d2ee0cf613f89c01bb05d6bc2f0fee18a4a4546dde22a2"
+    ],
+    "candidate": [
+      1247,
+      "ef6d676ec2735633b10202d8031f15ae2b36a2d576a3d3e68767366af4e7d90e"
+    ]
+  },
+  "delta": [
+    {
+      "path": "src/components/Inspector.tsx",
+      "size": 213298,
+      "sha256": "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47",
+      "git": "ed34e3431d3327cd26dcfdd2f62ae2fc352c964d",
+      "before": {
+        "size": 212449,
+        "sha256": "2c2d0b37b9db7c4bfa22915d9462fd20a9a0cd6c6c7ed394958e46b11eaf74fd"
+      }
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.tsx",
+      "size": 3746,
+      "sha256": "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44",
+      "git": "5e51ab185f69a40d2df71c7df2f28d8fb4b17aa9",
+      "before": null
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.css",
+      "size": 976,
+      "sha256": "18e064f514b89f4b3de2ca1c92fca3fffbb66ddd961c6f7a8e562d3fcb9146f5",
+      "git": "127b0b47d90f6b54d82c0792a859b0b5fbcc0f74",
+      "before": null
+    },
+    {
+      "path": "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "size": 7049,
+      "sha256": "b89d03f9a17b8f76e2e7596728b47fcf6c26ba079025cf63c7e4233c59b21218",
+      "git": "f84d5d3c2f02d93235b6b2ba9d412812be95b722",
+      "before": null
+    }
+  ],
+  "patch": {
+    "size": 2574,
+    "sha256": "8a4a104f2c687ad797f0ff62ca8464922d096e48a4dd80ec65b918d4842611de",
+    "git": "50f7b99ecca30bba13a9603b464f40b6dba041eb",
+    "hunks": 3
+  },
+  "legacyOriginalMeasurementBody": {
+    "size": 4104,
+    "sha256": "a0a556d9a6f21222832e70631401b29999241f1a3422e3d72d8d0738b940ea9b"
+  },
+  "scope": "Selected exactly one eligible floor fixture/wall geometry measurement. Original both UI blocks byte exact inside new native default-closed disclosure; no state callbacks, filters, math, history, source, normal export, safety or lock behavior changes. Keyed by selected fixture ID; closed active summaries expose original precise result numbers and actual source IDs, stale no selection never fabricates result. Original expanded measured result statuses and thumbnail untouched. Summary native Enter/Space only with existing parent Escape/Tab and child select behavior, no App change.",
+  "warnings": "Always visible common caution (diagram only, other obstacles, joints, openings, passage, construction safety unverified, no design change); nominal MGTX warning same exact existing text. Active pair and wall all numeric readouts visible closed and original expanded. No shrinking, no overflow hidden.",
+  "target": {
+    "verify": {
+      "path": "/tmp/inspector-diagram-measurement-verify-stage.py",
+      "name": "verify-stage.py",
+      "sha": "b5e4f19c7a0db5853d52d65a82d43069cd3954beef1a7e606472b2cdf4bba61b",
+      "git": "7f2783f0d58678782d893389da22b4b9b49650fc"
+    },
+    "run": {
+      "path": "/tmp/inspector-diagram-measurement-target-after-grant.sh",
+      "name": "RUN-TARGET-AFTER-GRANT.sh",
+      "sha": "af98e0caed041af2ee7cc57cc0e7cfa012dd678d75379188a72cfa3a450eccc1",
+      "git": "5c59d22bdbbb7fed2ece0c3f5a69da57b6386631"
+    },
+    "current": [
+      "src/components/InspectorDiagramMeasurementDisclosure.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/components/FixturePairMeasurementThumbnail.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/lib/fixturePlacement.test.ts",
+      "src/App.test.ts",
+      "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "src/components/PlanningReservationReference.test.tsx",
+      "src/lib/sar350PlacementTrial.test.ts",
+      "src/lib/planSvgDenseScheduleLegibility.test.ts"
+    ],
+    "ifSarAdoptedAlso": "src/components/Sar350PlacementPreviewPanel.test.tsx"
+  },
+  "responsivePrereg": {
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "baselineBeforeCandidate": "exact adopted fresh A0: screenshot inspector selected real floor fixture with both possible refs, no active target; quantify its two visible blocks and text/controls first reach. Do not claim historical old visual without actual.",
+    "actualTriad": "A0/B/A1 exact source native project. B closed shows counts, warnings and essential active results; open one click/Enter/Space native; measure summary 44px, hit target & no overflow, no font reduction. Use actual real pair/wall selectors with source identity and exact expected values from existing geometry/units; test <0.1mm, touching/overlap, center delta ±, wall len/thickness, visible all collapsed and original cards expanded. Native child select keys and Tab, parent Escape unchanged. Select different fixture in same project, stale target unsupported never displays stale result; active valid new fixture result recalculated. ReadOnly/locked/other scopes same eligible controls; unsupported/multi/no refs no disclosure. JSON/ordinary6 raw unchanged throughout; actual public browser unavailable prior HOLD, never treat SSR as browser."
+  },
+  "execution": "source-only virtual exact independent candidate, no test/build/browser, current parent SAR full already independent proof",
+  "browserAdmission": false,
+  "productionAdmission": false,
+  "physicalAdmission": false
+}

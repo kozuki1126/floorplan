@@ -1,0 +1,32 @@
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -37,6 +37,7 @@
+ import { LengthInput } from './LengthInput';
+ import { FixtureUnitCostInput, fixtureUnitCostReference } from './FixtureUnitCostInput';
+ import { FixturePairMeasurementThumbnail } from './FixturePairMeasurementThumbnail';
++import { InspectorDiagramMeasurementDisclosure } from './InspectorDiagramMeasurementDisclosure';
+ import { BasicFixtureAngleInput } from './BasicFixtureAngleInput';
+ import { formatLengthInput, type LengthInputUnit } from '../lib/units';
+ import { referenceAlignmentWarningMessage, type ReferenceAlignmentPreview } from '../lib/referenceAlignmentPreview';
+@@ -1571,6 +1572,12 @@
+               <small className="hint">0～360°（360°は0°）・小数3桁まで。入力のみでは設計変更なし。中心・寸法・支持ID・FLを保ち、最終の回転外形と同じ支持面の他機器を確認します。回転途中の掃引・荷重・施工条件は未確認です。</small>
+             </fieldset>
+           )}
++          {selectedCount===1&&(measurementReferences.length>0||measurementWalls.length>0)&&(
++            <InspectorDiagramMeasurementDisclosure key={'diagram-measurement-'+fixture.id}
++              fixtureCount={measurementReferences.length} wallCount={measurementWalls.length}
++              pairTarget={measurementReference?{id:measurementReference.id,name:measurementReference.name}:null} pairResult={measurement}
++              wallTarget={measurementWall?{id:measurementWall.id,name:measurementWall.name}:null} wallResult={wallMeasurement}
++              nominalReference={isMgtxNominalReference(fixture)||Boolean(measurementReference&&isMgtxNominalReference(measurementReference))}>
+           {selectedCount===1&&measurementReferences.length>0&&(
+             <div className="property-fields" aria-label="什器間の図面測定">
+               <label className="field"><span>測定対象什器</span>
+@@ -1607,6 +1614,8 @@
+               <small className="hint">同階の床置き什器とFLから立つ基準壁を回転後の矩形外形・有限長で測定。壁端も含む図面値です。壁継手・開口・通行や施工安全性は確認せず、設計データを変更しません。</small>
+             </div>
+           )}
++            </InspectorDiagramMeasurementDisclosure>
++          )}
+           <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-disabled={readOnly || fixture.locked}>
+           <label className="field">
+             <span>概算単価</span>
