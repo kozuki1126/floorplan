@@ -1,0 +1,69 @@
+{
+  "terminal": "INACTIVE_PRIVATE_STAGE_HARDLINK_EXACT_RETENTION_ONLY",
+  "originalSHA256": "2dd7d23ed098ac05d13ead1ec7469bafad4dbe3228114b2ef161a9b8d8a3b852",
+  "originalBytes": 1007275,
+  "gzipSHA256": "82c687c00e21ee17251769d73ce061b24dd322725337542c3e5fe59bb7f059d3",
+  "gzipBytes": 76768,
+  "roundtripExact": true,
+  "stages": [
+    {
+      "stage": "/tmp/opening-pair-private-ui-1314-private",
+      "files": 1378,
+      "bytes": 34908940,
+      "inventoryExact": {
+        "src": [
+          1314,
+          "7ae3bca1eca9e040b35afdf223d2a33308995a6cd8805d91506fefa160df7eeb"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          57,
+          "958542429e0a79d4a3d9bc5582075e2b1dadfc88e023967466082ca4e57ab1fe"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/opening-pair-private-ui-1314-v3-actual-private",
+      "files": 1383,
+      "bytes": 34931906,
+      "inventoryExact": {
+        "src": [
+          1314,
+          "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "033700cf2ea3363a2716b3ca3769464988dd44b9a22df7cdce612abce420ba5e"
+        ]
+      }
+    },
+    {
+      "stage": "/tmp/opening-drawing-six-quarterturn-1309-private",
+      "files": 1378,
+      "bytes": 34908940,
+      "inventoryExact": {
+        "src": [
+          1309,
+          "dfc3eb0e8bf34c01368612b0151bc740aebc6a08525eecf9ef2930e1c4e7e430"
+        ],
+        "assets": [
+          301,
+          "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+        ],
+        "scripts": [
+          58,
+          "3181554816dd43691622c61d9b57515ee7149c2e1b6a5777105e47a96788cdb9"
+        ]
+      }
+    }
+  ],
+  "totalPotentialUniqueBytesFreed": 104749786,
+  "scope": "inactive immutable private scratch stages, not app runtime"
+}

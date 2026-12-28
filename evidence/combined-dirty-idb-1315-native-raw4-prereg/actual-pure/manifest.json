@@ -1,0 +1,69 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_ACTUAL_NODE27_PASS_PARSER_HOLD_PRESERVED_V3_READ_ONLY_WITNESS",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "previousStaticActual": "956f41cb451b9e0803d01efe4bc675501c2aaef2",
+  "v2FullArchive": "986c8b3fe04b4afa26257c5f7331492c6271a7d5",
+  "originals": [
+    {
+      "path": "/tmp/offline-cg-combined-dirty-idb-1315-pure.log",
+      "bytes": 2511,
+      "sha256": "467593d9a9bff1ed63e7bba2dd941231c16f4670dced7157fc03af0e8f87a47e",
+      "git": "9af6bea98c1d8433838f401ccbe8c4f7a1503245"
+    },
+    {
+      "path": "/tmp/combined-dirty-idb-1315-native-pure-driver.log",
+      "bytes": 122,
+      "sha256": "ea02b4806ab57d618e5f5f9c48b56dad2963590c12eb35683c27796afc7d5463",
+      "git": "cca9b6bcc7fad15762c16d4b2f376e1a5c8ec802"
+    },
+    {
+      "path": "/tmp/combined-dirty-idb-1315-native-pure-resume-driver.log",
+      "bytes": 2179,
+      "sha256": "eea7f52df09da8e44d07fa05e91859a003af00bba8c4a978f6b736fd7f520d9a",
+      "git": "c2b3e4a8bc5cda07f5f9efefb81c1e37867d662e"
+    },
+    {
+      "path": "/tmp/combined-dirty-idb-1315-native-prepare-driver.log",
+      "bytes": 132,
+      "sha256": "bb4f976bb80484f9ed14cfd338778b062c9b854af06f23d21e58935fa41d4855",
+      "git": "7d6c59f88a7bd6d24073be8ff090c03fe0b80b94"
+    }
+  ],
+  "v2Runner": "a5a0a31006620d36770f3ae629335b9ee96031ad",
+  "v3Runner": {
+    "git": "5d017d05969d5b1e8613e7836f2400fd9c0136b0",
+    "sha256": "234629e3897e76dae4e0bc36bdbf6f7a2f95b35df72c0451f4834183cd7b7fea",
+    "bytes": 17796,
+    "changes": "Three parser lines, remove four excess backslashes. No other source difference."
+  },
+  "actualPureWitness": {
+    "nodeReturncode": 0,
+    "nameCount27": 27,
+    "expectedNamesExactOrder": true,
+    "uniqueNames": 27,
+    "lines": 35,
+    "counts": {
+      "tests": 27,
+      "suites": 0,
+      "pass": 27,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "allStaticRegexCompile": true,
+    "readOnlyCorrectedPurecheckExit": 0,
+    "noTestRerun": true
+  },
+  "firstResourceHold": {
+    "actualAvailableKiB": 4163592,
+    "requiredKiB": 4194304
+  },
+  "secondParserHold": "exact trace preserved; Node test output retained; no GLB worker",
+  "raw4Actual": false,
+  "browserActual": false,
+  "adoption": false
+}

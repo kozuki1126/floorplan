@@ -1,0 +1,31 @@
+COMBINED_DIRTY_IDB_1315_RAW4_PRECHECK_EXACT_ALL_CURRENT_GATES_AND_KNOWN_ASSETS
+RESOURCE_GATE_EXACT_KIB 4286700
+PRECHECK_PATH_INODE_STAT_TOPOLOGY_STILL_EXACT
+Traceback (most recent call last):
+  File "/tmp/combined-dirty-idb-1315-native-prereg/raw4-streaming-v2.py", line 255, in <module>
+    elif a.mode=='pure':pure()
+                        ^^^^^^
+  File "/tmp/combined-dirty-idb-1315-native-prereg/raw4-streaming-v2.py", line 251, in pure
+    purecheck();print('COMBINED_DIRTY_IDB_1315_PURE_27_EXACT_PASS_ONLY',flush=True)
+    ^^^^^^^^^^^
+  File "/tmp/combined-dirty-idb-1315-native-prereg/raw4-streaming-v2.py", line 239, in purecheck
+    expected.extend(re.findall(r"^test\\('([^']+)'",(STAGE/'scripts/offline-cg'/f).read_text(),re.M))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py", line 217, in findall
+    return _compile(pattern, flags).findall(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/__init__.py", line 307, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/_compiler.py", line 750, in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/_parser.py", line 979, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/re/_parser.py", line 864, in _parse
+    raise source.error("missing ), unterminated subpattern",
+re.error: missing ), unterminated subpattern at position 7
