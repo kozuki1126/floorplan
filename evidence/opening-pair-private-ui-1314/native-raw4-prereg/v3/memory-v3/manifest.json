@@ -1,0 +1,57 @@
+{
+  "terminal": "OPENING_PAIR_1314_V3_RAW4_STREAMING_FINAL_RESOURCE_WAIT_V3_SOURCE_ONLY",
+  "priorStreamingV2ManifestGit": "a75126fbeaf43d500cbec1f9cdc6406d7655943a",
+  "originalV3PreregGit": "0b4bca7e3ccc941d18adbe8d303284ab1cbda18c",
+  "source": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "stage": "/tmp/offline-cg-source-opening-pair-private-1314-v3-native-raw4",
+  "files": {
+    "raw4-streaming.py": {
+      "git": "f53d5cedd5aaae1350b5277664175a2a777c2d94",
+      "sha": "f5aeaa96a572572540d73a5e824a1bdcd47cbba4babdf293ae1ed5fbd458ba70",
+      "bytes": 16861
+    },
+    "resume.sh": {
+      "git": "6bb825ada60a57ff77f6f246748ccba7be455cf9",
+      "sha": "d9630c3b07ec5ffd6fc0e79544ecfa011e06c86044ae92cab3ee33c3116141e2",
+      "bytes": 1865
+    },
+    "qualification-pins.json": {
+      "git": "baf10db934ed9ac84b795dafe4973a788ba95454",
+      "sha": "f80268a64c550430d37ef4edc10e40be80514973b4aef5efe92c434deda5a4ac",
+      "bytes": 9973
+    },
+    "pins.txt": {
+      "git": "b42d947228034b354b914424edad6d4854aa0f82",
+      "sha": "f8ec00c754e662624d7efd6d8ba2861779bf6d58bd49b5a1f18ff47ebb4fff02",
+      "bytes": 415
+    }
+  },
+  "priorActualV2DriverLogs": {
+    "/tmp/opening-pair-private-1314-v3-native-mem-v2-active-driver.log": {
+      "bytes": 1397,
+      "sha256": "ffdffe1ebf798e386c0ba3a98f0471dc9585cb3b9aaed78da12b5d60840f36b0",
+      "git": "4be624e18696087e3ab1e2acd918910ac9e73b41"
+    },
+    "/tmp/opening-pair-private-1314-v3-native-mem-v2-p0-driver.log": {
+      "bytes": 1378,
+      "sha256": "7d9622b32cdce86ac172fa9cf2140a55fd62f7dc5d34e2943b2411d82b7f37b9",
+      "git": "ae2344eca5f56b66732227690ad53ffd08410b77"
+    }
+  },
+  "actualP0": "Root streaming V2 exact raw/receipt PASS; no rerun.",
+  "actualHistorical": "Root original exact raw/receipt PASS; no rerun.",
+  "actualActiveHold": "Root V2 final memory guard before worker failed after manifest producer; source snapshot passed, no output or raw worker. Original log exact.",
+  "onlyPythonChange": "Insert wait_mem(90) after manifest producer has exited, before unchanged verify_snapshot() and final >=4194304 KiB assert, before manifest file write. Exact inverse text diff verified.",
+  "resource": "Same preproducer wait and final-stage optional bounded <=90s; both unchanged thresholds, source inode/stat/link/dir snapshot verified after wait; if changed or memory dips at final guard HOLD. No path/source/manifest/raw expectation/admission changes.",
+  "modePlan": "Only still-pending active/passive individually; no duplicate prior arm.",
+  "sourceOnly": true,
+  "workerRun": false,
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "publicActivation": false
+}

@@ -1,0 +1,22 @@
+/tmp/opening-pair-private-1314-v3-native-prereg/qualification-pins.json: OK
+/tmp/opening-pair-private-1314-v3-native-prereg/raw4.py: OK
+/tmp/opening-pair-private-1314-v3-native-prereg/contract.mjs: OK
+/tmp/opening-pair-private-1314-v3-native-prereg/run.sh: OK
+/tmp/opening-pair-private-1314-v3-native-mem-v2-prereg/raw4-streaming.py: OK
+/tmp/opening-pair-private-1314-v3-native-mem-v2-prereg/resume.sh: OK
+/tmp/opening-pair-private-1314-v3-native-mem-v2-prereg/qualification-pins.json: OK
+/tmp/offline-cg-opening-pair-private-1314-v3-pure.log: OK
+EXACT_ORIGINAL_NODE_SPEC_27_ALL_CASES_PASS_NO_RERUN
+tmpfs                    4984  4350       634      88% /tmp
+OPENING_PAIR_1314_V3_RAW4_PRECHECK_EXACT_ALL_CURRENT_GATES_AND_KNOWN_ASSETS
+RESOURCE_GATE_EXACT_KIB 4194992
+PRECHECK_PATH_INODE_STAT_TOPOLOGY_STILL_EXACT
+PRECHECK_PATH_INODE_STAT_TOPOLOGY_STILL_EXACT
+Traceback (most recent call last):
+  File "/tmp/opening-pair-private-1314-v3-native-mem-v2-prereg/raw4-streaming.py", line 224, in <module>
+    if a.mode!='pre':run(a.mode)
+                     ^^^^^^^^^^^
+  File "/tmp/opening-pair-private-1314-v3-native-mem-v2-prereg/raw4-streaming.py", line 210, in run
+    verify_snapshot();assert available()>=4194304,'resource HOLD immediately before worker launch';mp.write_bytes(raw)
+                             ^^^^^^^^^^^^^^^^^^^^
+AssertionError: resource HOLD immediately before worker launch
