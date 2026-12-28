@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "path": "/tmp/localmart-close-96-actual-v1/B96-LOCALMART-cold-bank-close.png",
+      "zipEntry": "localmart-close-96-actual-v1/B96-LOCALMART-cold-bank-close.png",
+      "bytes": 507174,
+      "sha256": "7387ad740a3576a9a186ebe31cc4558639f9db7a935ab035bce63bb5b2d68710"
+    },
+    {
+      "path": "/tmp/localmart-close-96-actual-v1/receipt.json",
+      "zipEntry": "localmart-close-96-actual-v1/receipt.json",
+      "bytes": 790726,
+      "sha256": "b3187b37e08596c7f4e538e76a16f418414b2fc0aa83b098b2510fd98fa9ea84"
+    },
+    {
+      "path": "/tmp/localmart-close-96-actual-v1-render.log",
+      "zipEntry": "localmart-close-96-actual-v1-render.log",
+      "bytes": 252952,
+      "sha256": "7d8dc1e05ed97084123539ab439aa6a356d6d708d11a933ba150ec15647cedcb"
+    },
+    {
+      "path": "/tmp/localmart-close-96-rois.json",
+      "zipEntry": "localmart-close-96-rois.json",
+      "bytes": 11760,
+      "sha256": "4a6d7a96f23a61d2004fcf89f955a8b37f1784c20d29a5ccb6d705c9752e6d76"
+    },
+    {
+      "path": "/tmp/localmart-close-96-render.py",
+      "zipEntry": "localmart-close-96-render.py",
+      "bytes": 15520,
+      "sha256": "10a7206f7e88d91c98984158a5d319dd1b3b816295726a0990e7f9f8e3399fbf"
+    },
+    {
+      "path": "/tmp/localmart-close-96-audit.py",
+      "zipEntry": "localmart-close-96-audit.py",
+      "bytes": 4888,
+      "sha256": "5757069c38f5f46a26d1fb9b0fb5abcd6917795ae9cdd6b2437843b85ab4d99b"
+    }
+  ],
+  "bytes": 601540,
+  "sha256": "d1e9bf707381e5fad9eb5edeb5abfd4e9418e4f0f0cbef780859156a8062c981",
+  "parts": [
+    {
+      "sha256": "cd7f7637a7e1f2f1a8cb0ca4c774604f37c1449c12471eb18676b009474dee6a",
+      "git": "7d3f6314cd827fa0a739581eb660a8bc153a08d2",
+      "bytes": 180000,
+      "index": 0
+    },
+    {
+      "sha256": "15b4f86dea712bfdd986076c1fc8246c24068e23268d2c36118abc772e392e9a",
+      "git": "dfff81918abfd8e6be54e71b78c6cd38fafe7656",
+      "bytes": 180000,
+      "index": 1
+    },
+    {
+      "sha256": "e38edf665387420a08402759fedef412b4aa2d41bc05c2bdcb86ffbf199d47a9",
+      "git": "c00327cb4aa4c45d3213b3331915c08946b17547",
+      "bytes": 180000,
+      "index": 2
+    },
+    {
+      "sha256": "029739f333830c6cc63ed677cee832191e43f44d0440ac4a6a67eafea4b2acd9",
+      "git": "b84a36ac8f06c525726ce89f8b4307555358e74c",
+      "bytes": 61540,
+      "index": 3
+    }
+  ],
+  "sourcePreregGit": "1fadabe22143212786281319e5d80f3c597aabab",
+  "originalAuditHOLD": {
+    "reportedByRoot": "TypeError: Object of type bool is not JSON serializable, line42",
+    "noOriginalOutputFile": true,
+    "sourceInZip": true
+  },
+  "correctedReadOnlyAuditSourceGit": "36023ee9b750eb8f3c587f0c69aaaee6bc36dd16",
+  "correctedReadOnlyAuditReceiptGit": "81fe0584c8aaf144ad08e410e802c22427f5cd56",
+  "prior32ActualArchiveGit": "00b5a3f0808436fc275e0ab04aada9ce65b9cc3e"
+}

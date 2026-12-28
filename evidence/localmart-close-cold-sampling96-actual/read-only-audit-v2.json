@@ -1,0 +1,75 @@
+{
+  "terminal": "LOCALMART_CLOSE_96_SAMPLE_ONLY_LOCAL_NOISE_EDGE_PASS_HUMAN_REVIEW_PENDING",
+  "qualityAdmission": false,
+  "nativeAdmission": false,
+  "flatRegions": [
+    {
+      "owner": "Wall_Back_Cell_9",
+      "box": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "noise32DN": 21.489399999999982,
+      "noise96DN": 13.961899999999993,
+      "gain": 0.3502889796830063,
+      "medianShiftDN": 6.008600000000001,
+      "strong": true,
+      "pass": true
+    },
+    {
+      "owner": "fx-mart-chilled1",
+      "box": [
+        20,
+        276,
+        44,
+        300
+      ],
+      "noise32DN": 17.995999999999995,
+      "noise96DN": 10.28479999999999,
+      "gain": 0.4284952211602583,
+      "medianShiftDN": 0.10629999999997608,
+      "strong": true,
+      "pass": true
+    },
+    {
+      "owner": "fx-mart-chilled2",
+      "box": [
+        84,
+        276,
+        108,
+        300
+      ],
+      "noise32DN": 17.94040000000004,
+      "noise96DN": 10.0,
+      "gain": 0.44259882722793376,
+      "medianShiftDN": 0.2487000000000137,
+      "strong": true,
+      "pass": true
+    }
+  ],
+  "edgeRegions": [
+    {
+      "id": "outer-top",
+      "contrast32": 30.955299999999994,
+      "contrast96": 32.26174999999998,
+      "ratio": 1.0422044044153984,
+      "shiftPx": 0.33413537307917807,
+      "widthGrowthPx": -0.19990516557088256,
+      "pass": true
+    },
+    {
+      "id": "fascia-opening",
+      "contrast32": 114.60250000000002,
+      "contrast96": 93.79739999999998,
+      "ratio": 0.8184585851093996,
+      "shiftPx": 0.07306543898589268,
+      "widthGrowthPx": 0.06307492076307142,
+      "pass": true
+    }
+  ],
+  "samplingSecondsObserved": 266.5042777350027,
+  "sourceNoChange": true,
+  "scope": "fixed local source plane noise and fascia edge retention only; human whole image visual review required, no whole CG, electrical or physical status"
+}
