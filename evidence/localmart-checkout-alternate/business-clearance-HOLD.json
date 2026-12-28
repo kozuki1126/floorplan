@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "terminal": "HOLD_BUSINESS_WORKING_CLEARANCE_DESIGN_TARGET_NOT_OPERATIONAL_CERTIFICATION",
+  "scope": "comparison only on original LOCAL MART and isolated front-row derivative; no physical claims or native/runtime write",
+  "sourceSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "frontRowCandidateSha": "e8db51a9b2e3f7932b4a08258b2a71eb7e274b35565da8445dae5e3d49f946d2",
+  "frontRowCandidateGit": "79165476c275183d7da09adad779bbfb8e27848f",
+  "frontRowStaticReceiptGit": "47dbea91297c495cb431e8926a2c6c7fb5675912",
+  "priorAlternateHoldReceiptGit": "07bc6ed2e841b3f7e2549eb1734b6da224d7241c",
+  "sourceProjectAisleWidthMm": 1300,
+  "sourceExistingStockRouteMm": 1000,
+  "prospectiveStaffWorkingGapTargetMm": 900,
+  "targetBasis": "project-defined planning goal, not official product requirement, legal or physical claim; not lowered after comparison",
+  "frontRow": {
+    "posRearWallGapMm": 575,
+    "unplacedCounterRearWallGapMm": 375,
+    "queueZoneGapMm": 100,
+    "workingGapTargetPass": false
+  },
+  "sameParallelFrontBandConstraint": {
+    "frontCrossRouteYMaxMm": 8200,
+    "innerFrontWallYMinMm": 9525,
+    "originalQueueZoneYMaxMm": 8400,
+    "earliestNominalFixtureYForCrossRouteMm": 8200,
+    "posDepthMm": 450,
+    "registerReserveDepthMm": 650,
+    "maxRearGapBeforeQueueConstraintMm": {
+      "pos": 875,
+      "reserve": 675
+    },
+    "earliestNominalFixtureYToAvoidQueueMm": 8400,
+    "maxRearGapAfterQueueConstraintMm": {
+      "pos": 675,
+      "reserve": 475
+    },
+    "reason": "cross and queue constraints hold where equipment overlaps their x ranges; this is a conditional same-band bound only, not global layout impossibility"
+  },
+  "leftBandCounterCorridorAlternative": {
+    "conservativeDoorBoxYMaxMm": 7585.6,
+    "earliestProposedFixtureY": 7600,
+    "posDepthMm": 450,
+    "registerReserveDepthMm": 650,
+    "requiredStaffCorridorMm": 900,
+    "endNeededMm": 9600,
+    "innerFrontWallYMm": 9525,
+    "shortfallMm": 75,
+    "maxNominalCorridorIfReserveAgainstInnerWallMm": 825,
+    "sourceActualDoorSweepUnknown": true,
+    "remark": "Alternative staff corridor better than parallel row, but 825mm still below new prospective 900mm target and reserves against wall, actual installation not verified. No source alternative adoption."
+  },
+  "decision": "Retain previous static front-row source as layout diagnostic only. Do not trigger rendering for camera composition alone. Need checkout/queue/service corridor co-design with real missing counter source, actual door and operation geometry; any route changes explicitly audited. Priority practical business use over optics; no auto-rescaling or fake fulfillment.",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}

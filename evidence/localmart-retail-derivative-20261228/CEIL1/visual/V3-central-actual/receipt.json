@@ -1,0 +1,301 @@
+{
+  "terminal": "LOCALMART_CEIL1_CENTRAL_B_STILL_ONLY_VISUAL_REVIEW_PENDING",
+  "scope": "one fixed CEIL1 source still; historical A image reuse, not fresh A render; no browser/production/physical/visual certification",
+  "rendererAdmission": false,
+  "packageAdmission": false,
+  "videoAdmission": false,
+  "audio": "none",
+  "frames": [
+    {
+      "id": "I-central",
+      "file": "I-central.png",
+      "png": {
+        "width": 640,
+        "height": 360,
+        "colorType": 2,
+        "bitDepth": 8,
+        "inflatedScanlineBytes": 691560,
+        "inflatedScanlinesSha256": "3aa62f7f3bc26048ecfe45554a7eb4c5f64fdaad912e4d9c13f06481186e7f34",
+        "fileBytes": 520932,
+        "fileSha256": "198da0ba68365da164fdc7f4649907395bff2c6feabe57e59b2b2cb030f44869"
+      },
+      "elapsedSeconds": 68.76764475600066,
+      "sourceCamera": {
+        "id": "I-central",
+        "title": "中央陳列通路",
+        "eyeMm": [
+          5213,
+          7600,
+          1620
+        ],
+        "targetMm": [
+          5765,
+          550,
+          1130
+        ],
+        "lensMm": 28,
+        "targetFixtureId": "fx-mart-chilled3",
+        "sourceIntent": "central clear aisle 2274mm AABB gap only, source chilled case at back; shelf goods absent"
+      },
+      "actualCamera": {
+        "locationM": [
+          -0.18700000643730164,
+          -2.799999952316284,
+          1.6200000047683716
+        ],
+        "quaternionWXYZ": [
+          0.7305800914764404,
+          0.6817088723182678,
+          -0.026647398248314857,
+          -0.028557732701301575
+        ],
+        "hFovDeg": 65.4704525442152,
+        "vFovDeg": 39.76070472928529
+      },
+      "targetProjection": {
+        "sourceId": "fx-mart-chilled3",
+        "meshObjects": 5,
+        "verticesBehindNear": 0,
+        "bboxBottomLeft": [
+          [
+            0.4504183232784271,
+            0.2709387540817261
+          ],
+          [
+            0.5534278750419617,
+            0.5733219981193542
+          ]
+        ],
+        "projectedSizePx": [
+          65.92611312866211,
+          108.85796785354614
+        ],
+        "fullyWithinImage": true,
+        "scope": "geometric bounds only, not pixel visibility/readability"
+      },
+      "staticTargetHits": 5,
+      "importedFingerprintAfter": "cec62b0135888ed2d6ce67dc57b4e8db20bf8b6c268472a0589228815555f7c5",
+      "visualReview": "PENDING"
+    }
+  ],
+  "importIndexLineage": {
+    "receiptSha": "74468906e37b61e505cabec552c4026545cec0210c3323be5a87f32833f3400f",
+    "freshAAndBFullyExact": true,
+    "declaredNameIndexUses": {
+      "facadeDesignId": 587,
+      "facadeAssemblyId": 579,
+      "facadeElementId": 3,
+      "meshUses": 197,
+      "materialUses": 28,
+      "imageUses": 8
+    },
+    "sourceProofSha": "e12f61c226a4de5c286fee1e5034fcd83b40ba9bdb421e028f767893ece8f4b8",
+    "priorHoldSha": "16e767b0997b57722a60cc4afe9c901e88bc8f6f69a4b193e7ce5ec583183eeb"
+  },
+  "nearestCeilingWitness": {
+    "receiptSha": "7dda44243acb3cff719eb2e153a43934893589c6b8806e9eb3cbb1cedf918db3",
+    "priorV2HoldSha": "b62e0a5d3efbe79b0e77e23e54943da155fa75058870540b4fc76922d2c78dd0",
+    "priorNearest": {
+      "pointM": [
+        -0.18700003623962402,
+        -2.8000001907348633,
+        0.0
+      ],
+      "distanceM": 1.6200000047683716,
+      "role": {
+        "object": "Shell_Floor",
+        "ancestorNames": [
+          "Shell_Floor",
+          "Level_Model_1F_level_ground",
+          "Floorplan_DetailedExportModel"
+        ],
+        "sourceProps": {},
+        "role": "unclassified",
+        "sourceId": null
+      }
+    },
+    "newNearest": {
+      "pointM": [
+        -0.18699979782104492,
+        -2.799999952316284,
+        2.640000104904175
+      ],
+      "distanceM": 1.0200001001358032,
+      "role": {
+        "object": "Ceiling_架空店舗内装天井_FL2640_設計仮定_",
+        "ancestorNames": [
+          "Ceiling_架空店舗内装天井_FL2640_設計仮定_",
+          "Level_Model_1F_level_ground",
+          "Floorplan_DetailedExportModel"
+        ],
+        "sourceProps": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-mart-fitout-reference-ceil1"
+        },
+        "role": "ceiling",
+        "sourceId": "ceiling-mart-fitout-reference-ceil1"
+      }
+    },
+    "allOtherBvhFieldsExact": true
+  },
+  "actualCeiling": {
+    "sourceId": "ceiling-mart-fitout-reference-ceil1",
+    "triangleCount": 12,
+    "boundsBlenderM": [
+      -5.400000095367432,
+      -4.800000190734863,
+      2.640000104904175,
+      5.400000095367432,
+      4.800000190734863,
+      2.700000047683716
+    ],
+    "nonCeilingImportedFingerprintExactAfterExplicitSourceDerivedIndexLineage": true,
+    "centralProbesExactExceptDeclaredCeilingNearest": true
+  },
+  "historicalA": {
+    "freshRender": false,
+    "receiptSha": "f9edc4d2c713772fe69887fd623d1971cb78b070a4fdca8b5fc90dd82ccb5d3e",
+    "pngSha": "557311646c2708145920bfebf1d198fe3be168909ef8c62616d61107948c3969",
+    "sourceRawSha": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b"
+  },
+  "bSource": {
+    "rawSha": "474a85fb4431da6776193060364568b79deee5e088a0f2df55c5a90864a89283",
+    "nativeSha": "ae5564a9bbc851220c07d8283f5c2d4a3c373b31be3bf3296df51cfe1d61228b",
+    "v4Sha": "da0051adb6d9df5b5a0b2a2b31075380e037c53858cc6de0208b8653208adc9f"
+  },
+  "source": {
+    "rawSha": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+    "nativeSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "canonicalSha": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+    "planSha": "f9af0904c1b9f4ec08b28a14254bbab3e80e83b5fd93179e4fde0a904466160d",
+    "compareSha": "9afb121e86441ee0f8bff17e35a37f5cd31f13ac58a3c86001ea245b6090833d",
+    "phase0ReceiptSha": "217cb93ad25025d2dd92f4b1b40bce816b8939ef67a0d78343ea878124a68e34"
+  },
+  "staticReceiptSha": "bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35",
+  "importedFingerprintBefore": "cec62b0135888ed2d6ce67dc57b4e8db20bf8b6c268472a0589228815555f7c5",
+  "meshCount": 976,
+  "triangles": 86702,
+  "fixtureCount": 21,
+  "sourceGeometryAdditionCount": 1,
+  "nativeLimitations": [
+    "架空物理天井のみ追加・実照明・敷地・陳列商品は未登録",
+    "閉扉・冷蔵・会計・荷重・施工・避難・実通行は未確認",
+    "CG照明は電気・照度・設置仕様ではない"
+  ],
+  "settings": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 32,
+    "sourceStaticPlanRenderNote": "16spp initial note superseded by explicitly approved new 32spp technical diagnostic, camera/probe gates unchanged",
+    "engine": "Cycles",
+    "device": "CPU",
+    "threads": 1,
+    "seed": 17,
+    "denoise": false,
+    "adaptive": false,
+    "maxBounces": 6,
+    "diffuseBounces": 3,
+    "glossyBounces": 3,
+    "transmissionBounces": 4,
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1,
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "lights": [
+      {
+        "name": "LM reference exterior key",
+        "locationM": [
+          5.400000095367432,
+          -8.15999984741211,
+          5.670000076293945
+        ],
+        "rotationRad": [
+          1.125503659248352,
+          3.130211467805566e-08,
+          0.5846013426780701
+        ],
+        "powerW": 2600.0,
+        "sizeM": 8.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "LM reference overhead fill",
+        "locationM": [
+          -3.7799999713897705,
+          1.9199999570846558,
+          8.100000381469727
+        ],
+        "rotationRad": [
+          0.48220446705818176,
+          -1.0737410605088371e-07,
+          -2.0407731533050537
+        ],
+        "powerW": 1800.0,
+        "sizeM": 9.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "LM reference rear fill",
+        "locationM": [
+          4.320000171661377,
+          6.71999979019165,
+          5.400000095367432
+        ],
+        "rotationRad": [
+          1.0673612356185913,
+          1.1529800758580677e-07,
+          2.5702552795410156
+        ],
+        "powerW": 1100.0,
+        "sizeM": 7.0,
+        "shape": "DISK",
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "nearClipM": 0.1,
+    "farClipM": 1000
+  },
+  "entry": {
+    "sourceId": "opening-mart-entry",
+    "rawRootNode": 169,
+    "rawLeafNodes": [
+      {
+        "index": 173,
+        "openingDoorLeaf": true,
+        "leafIndex": 0,
+        "sliding": true
+      },
+      {
+        "index": 174,
+        "openingDoorLeaf": true,
+        "leafIndex": 1,
+        "sliding": true
+      }
+    ],
+    "scope": "static source geometry only; no operation or physical passage proof"
+  },
+  "visualReview": "PENDING",
+  "importedFingerprintAfter": "cec62b0135888ed2d6ce67dc57b4e8db20bf8b6c268472a0589228815555f7c5"
+}

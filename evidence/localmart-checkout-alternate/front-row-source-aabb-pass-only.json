@@ -1,0 +1,296 @@
+{
+  "terminal": "CHECKOUT_FRONT_ROW_SOURCE_PLANNING_GATES_PASS_ONLY",
+  "scope": "source-only fictional layout with separate unplaced reserve; no actual operation/installation or render",
+  "sourceSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "candidateSha": "e8db51a9b2e3f7932b4a08258b2a71eb7e274b35565da8445dae5e3d49f946d2",
+  "candidateBytes": 40326,
+  "sourceChangedFixtureFields": {
+    "fx-mart-pos": {
+      "x": [
+        0.35,
+        2.05
+      ],
+      "y": [
+        7.4,
+        8.5
+      ]
+    },
+    "fx-mart-basket": {
+      "x": [
+        3.25,
+        3.8
+      ]
+    }
+  },
+  "sourceChangedZoneFields": {
+    "zone-fiction-localmart-5": {
+      "depth": [
+        2.2,
+        0.95
+      ],
+      "width": [
+        2.35,
+        4
+      ],
+      "y": [
+        7.2,
+        8.45
+      ]
+    }
+  },
+  "posAabbMm": [
+    2050,
+    8500,
+    3750,
+    8950
+  ],
+  "posCenterMm": [
+    2900,
+    8725
+  ],
+  "posFrontNormal": [
+    0,
+    -1
+  ],
+  "posExactWdhMm": [
+    1700,
+    450,
+    1380
+  ],
+  "basketAabbMm": [
+    3800,
+    8600,
+    4120,
+    8945
+  ],
+  "checkoutZoneNewMm": [
+    0,
+    8450,
+    4000,
+    9400
+  ],
+  "originalUnplacedCounterMm": [
+    350,
+    8150,
+    2050,
+    8800
+  ],
+  "newUnplacedCounterMm": [
+    250,
+    8500,
+    1950,
+    9150
+  ],
+  "reserveNativeFixtureCountAdmitted": 0,
+  "reserveQuantityCommitted": 0,
+  "reserveCostYen": null,
+  "reserveFunctionalFulfillment": false,
+  "reserveNativeFixtureOverlapIds": [],
+  "reserveToPOSNominalGapMm": 100,
+  "basketToPOSNominalGapMm": 50,
+  "basketToEntranceNominalGapMm": 80,
+  "queueToPOSNominalGapMm": 100,
+  "frontCrossToPOSNominalGapMm": 300,
+  "allCurrentFixtureOverlapPairs": [],
+  "fixturePairCount": 210,
+  "wallRows": [
+    {
+      "id": "wall-mart-back",
+      "conservativeRectMm": [
+        -75,
+        -75,
+        10875,
+        75
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 8425,
+      "candidateBasketGapMm": 8525
+    },
+    {
+      "id": "wall-mart-left",
+      "conservativeRectMm": [
+        -75,
+        -75,
+        75,
+        9675
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 1975,
+      "candidateBasketGapMm": 3725
+    },
+    {
+      "id": "wall-mart-right",
+      "conservativeRectMm": [
+        10725,
+        -75,
+        10875,
+        9675
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 6975,
+      "candidateBasketGapMm": 6605
+    },
+    {
+      "id": "wall-mart-front",
+      "conservativeRectMm": [
+        -75,
+        9525,
+        10875,
+        9675
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 575,
+      "candidateBasketGapMm": 580
+    },
+    {
+      "id": "wall-mart-stock-front",
+      "conservativeRectMm": [
+        -60,
+        2140,
+        3360,
+        2260
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 6240,
+      "candidateBasketGapMm": 6355.249798395024
+    },
+    {
+      "id": "wall-mart-stock-side",
+      "conservativeRectMm": [
+        3240,
+        -60,
+        3360,
+        2260
+      ],
+      "fixtureIntrusions": [],
+      "reserveOverlapMm2": 0,
+      "candidatePOSGapMm": 6240,
+      "candidateBasketGapMm": 6355.249798395024
+    }
+  ],
+  "routeRows": [
+    {
+      "id": "entry-central",
+      "rectMm": [
+        4350,
+        2600,
+        5900,
+        9500
+      ],
+      "widthMm": 1550,
+      "candidateFixtureIntrusions": [],
+      "unplacedReserveIntrusionMm2": 0
+    },
+    {
+      "id": "chilled-front",
+      "rectMm": [
+        3450,
+        950,
+        10300,
+        2500
+      ],
+      "widthMm": 1550,
+      "candidateFixtureIntrusions": [],
+      "unplacedReserveIntrusionMm2": 0
+    },
+    {
+      "id": "stock-staff",
+      "rectMm": [
+        1100,
+        2300,
+        2100,
+        7100
+      ],
+      "widthMm": 1000,
+      "candidateFixtureIntrusions": [],
+      "unplacedReserveIntrusionMm2": 0
+    },
+    {
+      "id": "right-loop",
+      "rectMm": [
+        7400,
+        2800,
+        9250,
+        6750
+      ],
+      "widthMm": 1850,
+      "candidateFixtureIntrusions": [],
+      "unplacedReserveIntrusionMm2": 0
+    },
+    {
+      "id": "front-cross",
+      "rectMm": [
+        2500,
+        7050,
+        8100,
+        8200
+      ],
+      "widthMm": 1150,
+      "candidateFixtureIntrusions": [],
+      "unplacedReserveIntrusionMm2": 0
+    }
+  ],
+  "staffDoorConservativeBoxMm": [
+    1340,
+    6585.6,
+    2340,
+    7585.6
+  ],
+  "staffDoorNominalGapMm": {
+    "pos": 914.3999999999996,
+    "basket": 1777.8097086021326,
+    "reserve": 914.3999999999996
+  },
+  "staffDoorActualSweepUnknown": true,
+  "nativeOpeningsUnchangedAllSlidingOrFixed": true,
+  "gates": {
+    "pair210NoOverlap": true,
+    "changedAndReserveWallNoOverlap": true,
+    "allRoutesNoNewOrAnyIntrusion": true,
+    "queueAndEntranceNoChangedOrReserveOverlap": true,
+    "staffPartitionAndConservativeDoorBoxClear": true,
+    "reserveNoNativeFixtureOverlap": true,
+    "checkoutZoneContainsPOSAndReserve": true,
+    "oldAndNewReserveSameDimensions": true,
+    "sourceOriginalRosterAndOnlyTwoPoseChangesOneZone": true
+  },
+  "reserveRationale": "move original unplaced W1700 D650 reservation 100mm left+350mm forward parallel to POS along front service row; no fake fulfilled counter; source checkout zone now front-band; basket shifts 550mm right only retaining close entrance position and original customer/stock route rectangles",
+  "operationCaveat": "queue zone is not a physical obstacle, but 100mm geometric gap to POS is not service clearance. Actual staff back access, stock door travel, operation/customer queue/egress, installation and required equipment unknown; source model still unplaced counter and no availability claim",
+  "cameraCandidatePendingActualRaw": {
+    "eyeNativeMm": [
+      2900,
+      6500,
+      1620
+    ],
+    "targetNativeMm": [
+      2900,
+      8725,
+      690
+    ],
+    "lensMm": 22,
+    "sourceFrontNormal": [
+      0,
+      -1
+    ],
+    "intent": "single near-frontal customer-side whole POS, not operation or actual visibility claim"
+  },
+  "originalAlternateHoldPreserved": true,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "sourceCandidateGit": "79165476c275183d7da09adad779bbfb8e27848f",
+  "priorHOLDSourceGit": "d2845183adabfb23c421542de896c4552a9077c4",
+  "priorHOLDReceiptGit": "07bc6ed2e841b3f7e2549eb1734b6da224d7241c",
+  "prospectiveHeuristicsGit": "1fbda0c5c8fae62a902fdede37f4e943e6a83e37",
+  "sourcePins": {
+    "brief": "057e38d39595a620fed818cbb36ff353139bad7d5db43991b17370e55b339e0f",
+    "generator": "aceac31502674f18efd589bd28ed7244e8b81d51f5dcbed514d8a6fa7d275e75",
+    "staticAudit": "aa051e50e86c3750472e16d40db713ae49c67f893d27783da00be68147afcbb9",
+    "registeredCatalog": "7b9e68c897ac9593da25c2e0d1f0c25f93cd6cdf2f9745a951eafb6d2ea5c75d",
+    "oldRaw": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b"
+  }
+}
