@@ -1,0 +1,78 @@
+{
+  "src/App.tsx": [
+    {
+      "old": "import type {NkbPlacementTrialControls} from './components/NkbPlacementTrialPanel';",
+      "new": "import type {NkbPlacementTrialControls} from './components/NkbPlacementTrialPanel';\nimport type {CheckoutPlacementPreviewControls} from './components/CheckoutPlacementPreviewPanel';\nimport {checkoutPlacementTrial,CHECKOUT_TRIAL_ROTATIONS,type CheckoutPlacementTrial,type CheckoutTrialRotation,type CheckoutTrialRequest} from './lib/checkoutPlacementTrial';\nimport {checkoutReservationComparison} from './lib/checkoutReservationComparison';",
+      "count": 1
+    },
+    {
+      "old": "  // UI-only trial ownership. No geometry, type, asset, cost or history changes until",
+      "new": "  // Checkout preview owns only ephemeral view state. No history action or fixture write.\n  const [checkoutRotation,setCheckoutRotation]=useState<CheckoutTrialRotation>(0);\n  const [checkoutDraft,setCheckoutDraft]=useState<{owner:AppHistory;document:typeof documentValue;request:CheckoutTrialRequest;preview:CheckoutPlacementTrial}|null>(null);\n  const checkoutSelected=planningVisible&&rightTab==='view'&&viewMode==='plan'?reference?.gaps.find(g=>g.key===planningUI.selectedKey):undefined;\n  const checkoutReadout=checkoutSelected&&reference&&referenceStatus?checkoutReservationComparison(reference,checkoutSelected,project,referenceStatus,resolvedActiveLevelId):null;\n  const checkoutScope=!!(checkoutReadout?.state==='source-arithmetic-only'&&checkoutReadout.scope==='cvs'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left');\n  const checkoutReadOnly=workspaceReadOnly||appDialog.open||!!dimensionReferenceSession||tenantConceptActive||!!tenantConceptIntent||pendingThreeExports!==0;\n  const checkoutLiveRef=useRef({history,document:documentValue,scope:checkoutScope,readOnly:checkoutReadOnly,rotation:checkoutRotation,activeLevelId:resolvedActiveLevelId});\n  checkoutLiveRef.current={history,document:documentValue,scope:checkoutScope,readOnly:checkoutReadOnly,rotation:checkoutRotation,activeLevelId:resolvedActiveLevelId};\n  const checkoutActiveDraft=checkoutScope&&!checkoutReadOnly&&checkoutDraft?.owner===history&&checkoutDraft.document===documentValue&&checkoutDraft.request.rotationDeg===checkoutRotation&&checkoutDraft.request.activeLevelId===resolvedActiveLevelId?checkoutDraft:null;\n  useEffect(()=>{if(checkoutDraft&&!checkoutActiveDraft)setCheckoutDraft(null);if(!checkoutScope)setCheckoutRotation(0);},[checkoutScope,checkoutDraft,checkoutActiveDraft]);\n  const checkoutPreviewControls:CheckoutPlacementPreviewControls|undefined=checkoutScope?{\n    readOnly:checkoutReadOnly,rotation:checkoutRotation,trial:checkoutActiveDraft?.preview??null,\n    onRotation:angle=>{const live=checkoutLiveRef.current;if(!live.scope||live.readOnly||!CHECKOUT_TRIAL_ROTATIONS.includes(angle))return;setCheckoutRotation(angle);setCheckoutDraft(null);},\n    onPreview:()=>{\n      const live=checkoutLiveRef.current;\n      if(!appMountedRef.current||!live.scope||live.readOnly||interactionModeRef.current!=='editing'||live.history.present!==presentRef.current||activeLevelIdRef.current!==live.activeLevelId)return;\n      const request:CheckoutTrialRequest={activeLevelId:live.activeLevelId,gapKey:'cash',rotationDeg:live.rotation,readOnly:false};\n      const preview=checkoutPlacementTrial(live.document,request);\n      setCheckoutDraft({owner:live.history,document:live.document,request,preview});\n    },\n    onCancel:()=>setCheckoutDraft(null),\n  }:undefined;\n  // UI-only trial ownership. No geometry, type, asset, cost or history changes until",
+      "count": 1
+    },
+    {
+      "old": "planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview}:undefined}",
+      "new": "planningReservationDisplay={planningDisplay?{...planningDisplay,nkbTrial:nkbActiveDraft?.preview,checkoutTrial:checkoutActiveDraft?.preview}:undefined}",
+      "count": 1
+    },
+    {
+      "old": "              nkbTrialControls={nkbControls}\n              mbcoDocument={documentValue}",
+      "new": "              nkbTrialControls={nkbControls}\n              checkoutPreviewControls={checkoutPreviewControls}\n              mbcoDocument={documentValue}",
+      "count": 2
+    }
+  ],
+  "src/components/CheckoutReservationComparison.tsx": [
+    {
+      "old": "import {CHECKOUT_COMPARISON_SOURCES as S,type CheckoutReservationReadout} from '../lib/checkoutReservationComparison';",
+      "new": "import {CHECKOUT_COMPARISON_SOURCES as S,type CheckoutReservationReadout} from '../lib/checkoutReservationComparison';\nimport {CheckoutPlacementPreviewPanel,type CheckoutPlacementPreviewControls} from './CheckoutPlacementPreviewPanel';",
+      "count": 1
+    },
+    {
+      "old": "export function CheckoutReservationComparison({readout:r}:{readout:CheckoutReservationReadout})",
+      "new": "export function CheckoutReservationComparison({readout:r,previewControls}:{readout:CheckoutReservationReadout;previewControls?:CheckoutPlacementPreviewControls})",
+      "count": 1
+    },
+    {
+      "old": "   <details data-role=\"checkout-comparison-details\">",
+      "new": "   {r.scope==='cvs'&&previewControls&&<CheckoutPlacementPreviewPanel controls={previewControls}/>}\n   <details data-role=\"checkout-comparison-details\">",
+      "count": 1
+    }
+  ],
+  "src/components/PlanningReservationReference.tsx": [
+    {
+      "old": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';",
+      "new": "import {CheckoutReservationComparison} from './CheckoutReservationComparison';\nimport type {CheckoutPlacementPreviewControls} from './CheckoutPlacementPreviewPanel';\nimport type {CheckoutPlacementTrial} from '../lib/checkoutPlacementTrial';",
+      "count": 1
+    },
+    {
+      "old": " nkbTrial?:Nkb120PlacementTrial;",
+      "new": " nkbTrial?:Nkb120PlacementTrial;\n checkoutTrial?:CheckoutPlacementTrial;",
+      "count": 1
+    },
+    {
+      "old": " const nkbTrial=display.nkbTrial,nkbCandidate=nkbTrial?.candidate;",
+      "new": " const nkbTrial=display.nkbTrial,nkbCandidate=nkbTrial?.candidate;\n const checkoutTrial=display.checkoutTrial,checkoutCandidate=checkoutTrial?.candidate;",
+      "count": 1
+    },
+    {
+      "old": "  {nkbTrial&&nkbCandidate&&status==='original-layout'",
+      "new": "  {checkoutTrial&&checkoutCandidate&&status==='original-layout'&&checkoutCandidate.levelId===activeLevelId&&checkoutCandidate.gapKey===selectedKey&&(()=>{\n   const c=checkoutCandidate,ready=checkoutTrial.state==='preview-only';\n   const cx=c.centerMm[0]/1000,cy=c.centerMm[1]/1000,nx=c.staffSideNormal[0],ny=c.staffSideNormal[1],color=ready?'#087ea0':'#b45309';\n   return <g data-role=\"checkout-preview-ghost\" data-state={checkoutTrial.state} aria-hidden=\"true\" pointerEvents=\"none\">\n    <polygon data-role=\"checkout-preview-outline\" points={c.outline.map(p=>p.x+','+p.y).join(' ')} fill={color} fillOpacity={0.12} stroke={color} strokeDasharray=\"6 3\" strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n    <line data-role=\"checkout-preview-staff-arrow\" x1={cx} y1={cy} x2={cx+nx*.24} y2={cy+ny*.24} stroke={color} strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n    <polyline points={[[cx+nx*.17-ny*.045,cy+ny*.17+nx*.045],[cx+nx*.24,cy+ny*.24],[cx+nx*.17+ny*.045,cy+ny*.17-nx*.045]].map(p=>p.join(',')).join(' ')} fill=\"none\" stroke={color} strokeWidth={2} vectorEffect=\"non-scaling-stroke\"/>\n   </g>;\n  })()}\n  {nkbTrial&&nkbCandidate&&status==='original-layout'",
+      "count": 1
+    },
+    {
+      "old": "onToggle,onSelect,nkbTrialControls,mbcoDocument}:{",
+      "new": "onToggle,onSelect,nkbTrialControls,checkoutPreviewControls,mbcoDocument}:{",
+      "count": 1
+    },
+    {
+      "old": "nkbTrialControls?:NkbPlacementTrialControls;mbcoDocument?:FloorplanDocument",
+      "new": "nkbTrialControls?:NkbPlacementTrialControls;checkoutPreviewControls?:CheckoutPlacementPreviewControls;mbcoDocument?:FloorplanDocument",
+      "count": 1
+    },
+    {
+      "old": "{checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison}/>}",
+      "new": "{checkoutComparison&&<CheckoutReservationComparison readout={checkoutComparison} previewControls={checkoutComparison.state==='source-arithmetic-only'&&checkoutComparison.scope==='cvs'?checkoutPreviewControls:undefined}/>}",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "terminal": "PASS_PAVE1_STATIC_SOURCE_FOOTPRINT_ONLY",
+  "source": {
+    "geometrySHA": "d1d13a66305cb3b8187d539cb2f4dcfbf7cbf2f55b15438fa623e3b711313e32",
+    "maskSHA": "d82271337c72e58cdb8f2111a05780653de37c091edc3391267c8bc7877f7df3",
+    "poseSHA": "5268a0934b1adc88bb682bb5bb69d88f540e1133fb98a63020c39b92d0539596",
+    "neutralHistorySHA": "63c8d605036f286e73cd23ef4c7889b7fcfca8e4be34d708958de32460de7cb3",
+    "descriptorSHA": "9124a88799e6c1dd6aba4ce0d332c083b5f1d17d5f16224920e4815db670f501"
+  },
+  "sourceSidewalk": {
+    "role": "sidewalk",
+    "actualPartsMm": [
+      [
+        [
+          -19500.0,
+          -204.99999821186066,
+          5750.0
+        ],
+        [
+          -980.0000190734863,
+          -159.9999964237213,
+          8250.0
+        ]
+      ],
+      [
+        [
+          2079.9999237060547,
+          -204.99999821186066,
+          5750.0
+        ],
+        [
+          19500.0,
+          -159.9999964237213,
+          8250.0
+        ]
+      ]
+    ],
+    "triangles": 24,
+    "material": "CINE48_SITE3_sidewalk__mat",
+    "actualLinearBaseColor": [
+      0.3967552185058594,
+      0.38132601976394653,
+      0.33716362714767456,
+      1.0
+    ],
+    "actualRoughness": 0.9100000262260437,
+    "actualMetallic": 0.009999999776482582,
+    "shadowVisibility": true
+  },
+  "candidate": {
+    "role": "sidewalk",
+    "moduleM": 1.25,
+    "anchorGlTFXZ_M": [
+      -19.5,
+      5.75
+    ],
+    "surfaceTopFL_M": -0.16,
+    "linearAlbedoFactorFunction": "0.88 + 0.24 * ((ix*73 + iy*151) modulo 97) / 96",
+    "jointWidthMm": 10,
+    "edgeFadeMm": 4,
+    "jointLinearFactor": 0.8,
+    "topOnlyNormalZGreaterThan": 0.9,
+    "roughnessMetallicAndNormalUnchanged": true
+  },
+  "pureSidewalkPixels": 8291,
+  "planarInteriorPixels": 5332,
+  "screenFootprintMm": {
+    "horizontal": [
+      14.929257616835304,
+      18.30698821695047,
+      23.660053158653156,
+      25.71037783543425
+    ],
+    "vertical": [
+      97.82945170316455,
+      135.714796981076,
+      237.40488047222803,
+      285.234159146736
+    ]
+  },
+  "groups": [
+    {
+      "ij": [
+        9,
+        0
+      ],
+      "count": 168,
+      "factor": 1.0675
+    },
+    {
+      "ij": [
+        9,
+        1
+      ],
+      "count": 210,
+      "factor": 0.96
+    },
+    {
+      "ij": [
+        10,
+        0
+      ],
+      "count": 407,
+      "factor": 1.0075
+    },
+    {
+      "ij": [
+        10,
+        1
+      ],
+      "count": 540,
+      "factor": 0.9
+    },
+    {
+      "ij": [
+        11,
+        0
+      ],
+      "count": 356,
+      "factor": 0.9475
+    },
+    {
+      "ij": [
+        11,
+        1
+      ],
+      "count": 475,
+      "factor": 1.0825
+    },
+    {
+      "ij": [
+        12,
+        0
+      ],
+      "count": 324,
+      "factor": 0.8875
+    },
+    {
+      "ij": [
+        12,
+        1
+      ],
+      "count": 422,
+      "factor": 1.0225
+    },
+    {
+      "ij": [
+        13,
+        0
+      ],
+      "count": 288,
+      "factor": 1.07
+    },
+    {
+      "ij": [
+        13,
+        1
+      ],
+      "count": 378,
+      "factor": 0.9625
+    },
+    {
+      "ij": [
+        14,
+        0
+      ],
+      "count": 220,
+      "factor": 1.01
+    },
+    {
+      "ij": [
+        14,
+        1
+      ],
+      "count": 286,
+      "factor": 0.9025
+    },
+    {
+      "ij": [
+        17,
+        0
+      ],
+      "count": 127,
+      "factor": 1.0725
+    },
+    {
+      "ij": [
+        17,
+        1
+      ],
+      "count": 168,
+      "factor": 0.965
+    },
+    {
+      "ij": [
+        18,
+        0
+      ],
+      "count": 173,
+      "factor": 1.0125
+    },
+    {
+      "ij": [
+        18,
+        1
+      ],
+      "count": 223,
+      "factor": 0.905
+    },
+    {
+      "ij": [
+        19,
+        0
+      ],
+      "count": 155,
+      "factor": 0.9525
+    },
+    {
+      "ij": [
+        19,
+        1
+      ],
+      "count": 203,
+      "factor": 1.0875
+    },
+    {
+      "ij": [
+        20,
+        0
+      ],
+      "count": 143,
+      "factor": 0.8925
+    },
+    {
+      "ij": [
+        20,
+        1
+      ],
+      "count": 35,
+      "factor": 1.0275
+    },
+    {
+      "ij": [
+        21,
+        0
+      ],
+      "count": 31,
+      "factor": 1.075
+    }
+  ],
+  "pairs": [
+    {
+      "a": [
+        9,
+        0
+      ],
+      "b": [
+        9,
+        1
+      ],
+      "factorDelta": 0.10749999999999993
+    },
+    {
+      "a": [
+        10,
+        0
+      ],
+      "b": [
+        10,
+        1
+      ],
+      "factorDelta": 0.10750000000000004
+    },
+    {
+      "a": [
+        10,
+        1
+      ],
+      "b": [
+        11,
+        1
+      ],
+      "factorDelta": -0.1825
+    },
+    {
+      "a": [
+        11,
+        0
+      ],
+      "b": [
+        11,
+        1
+      ],
+      "factorDelta": -0.135
+    },
+    {
+      "a": [
+        12,
+        0
+      ],
+      "b": [
+        13,
+        0
+      ],
+      "factorDelta": -0.1825000000000001
+    },
+    {
+      "a": [
+        12,
+        0
+      ],
+      "b": [
+        12,
+        1
+      ],
+      "factorDelta": -0.135
+    },
+    {
+      "a": [
+        13,
+        0
+      ],
+      "b": [
+        13,
+        1
+      ],
+      "factorDelta": 0.10750000000000004
+    },
+    {
+      "a": [
+        14,
+        0
+      ],
+      "b": [
+        14,
+        1
+      ],
+      "factorDelta": 0.10750000000000004
+    },
+    {
+      "a": [
+        17,
+        0
+      ],
+      "b": [
+        17,
+        1
+      ],
+      "factorDelta": 0.10750000000000004
+    },
+    {
+      "a": [
+        18,
+        0
+      ],
+      "b": [
+        18,
+        1
+      ],
+      "factorDelta": 0.10749999999999993
+    },
+    {
+      "a": [
+        18,
+        1
+      ],
+      "b": [
+        19,
+        1
+      ],
+      "factorDelta": -0.18249999999999988
+    },
+    {
+      "a": [
+        19,
+        0
+      ],
+      "b": [
+        19,
+        1
+      ],
+      "factorDelta": -0.1349999999999999
+    },
+    {
+      "a": [
+        20,
+        0
+      ],
+      "b": [
+        21,
+        0
+      ],
+      "factorDelta": -0.1825
+    },
+    {
+      "a": [
+        20,
+        0
+      ],
+      "b": [
+        20,
+        1
+      ],
+      "factorDelta": -0.13500000000000012
+    }
+  ],
+  "scope": "source planar estimate for previously actual owner-pure sidewalk mask, requires true actual BVH top-cell confirmation. No real site drainage/slip/construction/accessibility or source model claim"
+}

@@ -1,0 +1,51 @@
+import {describe,it,expect} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {buildBusinessSampleDocument,type BusinessSampleManifest} from '../lib/businessSampleDocument';
+import {parseDocument} from '../lib/storage';
+import {checkoutPlacementTrial,CHECKOUT_TRIAL_SAMPLE_IDS,type CheckoutPlacementTrial} from '../lib/checkoutPlacementTrial';
+import {PlanningReservationPanel,PlanningReservationOverlay} from './PlanningReservationReference';
+import {CheckoutPlacementPreviewPanel,type CheckoutPlacementPreviewControls} from './CheckoutPlacementPreviewPanel';
+import linked from '../../assets/samples/business-samples-linked.json?raw';
+import chilled from '../../assets/samples/convenience-open-chilled-trial.json?raw';
+import board from '../../assets/samples/convenience-board-gondola-trial.json?raw';
+import freezer from '../../assets/samples/convenience-mrs060-closed-freezer-trial.json?raw';
+const sources:BusinessSampleManifest[]=[...(JSON.parse(linked)as {scenes:BusinessSampleManifest[]}).scenes,...[chilled,board,freezer].map(x=>JSON.parse(x)as BusinessSampleManifest)];
+const doc=(id:string)=>parseDocument(JSON.stringify(buildBusinessSampleDocument(sources.find(s=>s.id===id)!).document))!;
+const noop=()=>{};
+const controls=(trial:CheckoutPlacementTrial|null=null,readOnly=false):CheckoutPlacementPreviewControls=>({trial,rotation:trial?.candidate?.rotationDeg??0,readOnly,onRotation:noop,onPreview:noop,onCancel:noop});
+const req=(rotationDeg=0)=>({activeLevelId:'level_ground',gapKey:'cash',rotationDeg,readOnly:false});
+describe('checkout source-bounded preview UI only, no history or fixture insertion',()=>{
+ it.each(CHECKOUT_TRIAL_SAMPLE_IDS)('%s controls only in selected original CVS cash; ghost pure SVG',id=>{
+  const d=doc(id),before=JSON.stringify(d),reference=d.project.planningReference!,trial=checkoutPlacementTrial(d,req());
+  expect(trial.state).toBe('preview-only');
+  const html=renderToStaticMarkup(<PlanningReservationPanel reference={reference} status="original-layout" project={d.project} activeLevelId="level_ground" visible selectedKey="cash" onToggle={noop} onSelect={noop} checkoutPreviewControls={controls(trial)}/>);
+  for(const t of ['checkout-placement-preview','checkout-preview-rotation','checkout-preview-result','checkout-preview-cancel','残 +500 / +50 mm','図上の干渉 0件','スタッフ側','候補1台・未計上','未充足','¥93,000'])expect(html).toContain(t);
+  expect(html).not.toContain('この位置で試験追加');expect(html).not.toContain('checkout-preview-commit');
+  const overlay=(level='level_ground',selectedKey='cash',status:'original-layout'|'edited-layout'='original-layout')=>renderToStaticMarkup(<svg><PlanningReservationOverlay display={{reference,status,selectedKey,checkoutTrial:trial}} project={d.project} activeLevelId={level} scale={100}/></svg>);
+  expect(overlay()).toContain('data-role="checkout-preview-ghost" data-state="preview-only" aria-hidden="true" pointer-events="none"');
+  const arrow=overlay().match(/data-role="checkout-preview-staff-arrow" x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/);expect(arrow).not.toBeNull();
+  [1.15,8.075,1.15,7.835].forEach((v,i)=>expect(Number(arrow?.[i+1])).toBeCloseTo(v,12));
+  expect(overlay('other')).not.toContain('checkout-preview-ghost');expect(overlay('level_ground','freezer')).not.toContain('checkout-preview-ghost');expect(overlay('level_ground','cash','edited-layout')).not.toContain('checkout-preview-ghost');
+  expect(JSON.stringify(d)).toBe(before);
+ });
+ it('rotated negative renders warning and no add action; disabled readonly controls and no implicit preview',()=>{
+  const d=doc('convenience'),reference=d.project.planningReference!,bad=checkoutPlacementTrial(d,req(90));
+  expect(bad).toMatchObject({state:'hold',reason:'outside-or-touching-reservation'});
+  const html=renderToStaticMarkup(<CheckoutPlacementPreviewPanel controls={controls(bad)}/>);
+  expect(html).toContain('仮枠超過');expect(html).toContain('残 +1100 / −550 mm');expect(html).not.toContain('図上の干渉 0件');expect(html).not.toContain('試験追加');
+  const ghost=renderToStaticMarkup(<svg><PlanningReservationOverlay display={{reference,status:'original-layout',selectedKey:'cash',checkoutTrial:bad}} project={d.project} activeLevelId="level_ground" scale={100}/></svg>);
+  expect(ghost).toContain('data-role="checkout-preview-ghost" data-state="hold"');expect(ghost).toContain('stroke="#b45309"');
+  const closed=renderToStaticMarkup(<CheckoutPlacementPreviewPanel controls={controls(null,true)}/>);
+  expect(closed).not.toContain('checkout-preview-result');expect(closed).not.toContain('checkout-preview-cancel');
+  expect(closed.match(/disabled=""/g)).toHaveLength(2);
+ });
+ it('café / stale / invisible / unrelated source cannot borrow the CVS controls',()=>{
+  const a=doc('cafe-compact'),d=doc('convenience');
+  const panel=(projectDoc:typeof d,key:string,visible=true,status:'original-layout'|'edited-layout'='original-layout')=>renderToStaticMarkup(<PlanningReservationPanel reference={projectDoc.project.planningReference!} status={status} project={projectDoc.project} activeLevelId="level_ground" visible={visible} selectedKey={key} onToggle={noop} onSelect={noop} checkoutPreviewControls={controls()}/>);
+  expect(panel(a,'counter')).not.toContain('checkout-placement-preview');
+  expect(panel(d,'freezer')).not.toContain('checkout-placement-preview');
+  expect(panel(d,'cash',false)).not.toContain('checkout-placement-preview');
+  expect(panel(d,'cash',true,'edited-layout')).not.toContain('checkout-placement-preview');
+  expect(panel(d,'cash')).toContain('checkout-placement-preview');
+ });
+});

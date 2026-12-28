@@ -1,0 +1,60 @@
+{
+  "scope": "existing registered Checkout white smalltop preview only, UI state/no normal mutation",
+  "base": {
+    "adoptedBranchCommit": "40bd1058 (coordinator)",
+    "sourceCount": 1237,
+    "indexSHA256": "a70f30f82f96540e49163b285d2a4e419f897d199de44fc037c9a444ba89910a",
+    "sourceInventoryIndependentSHA256": "880de564661e0eb4070c84a0534473f35068fca92f772b2d42314345a8f8d4b0",
+    "method": "SHA256(sorted row `${fileSHA256}  ${rootRelativePath}\\n`) all src files",
+    "checkoutPureSource": "d8f8ad06fd72e370ba03cf1270626bdb93eff82d5e97bba21973ecc3e25150e0",
+    "checkoutPureTest": "ad1ee63d0c3edd2401894584c4560568695231078d821e443689a5e6c90cd7f1"
+  },
+  "replacementPatchGit": "bbc3ff37a3ca8dc664c3cc25aefa7c379e2bdde7",
+  "changed": [
+    {
+      "path": "src/App.tsx",
+      "beforeSHA256": "aa7449acbed48c5c6d9a2bacf2d02790fab019fb6a0ce52704f59a9be46554f2",
+      "afterSHA256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d",
+      "afterGit": "e9d70ecf163f7036d1a97426a5651a365cb36b7b",
+      "newline": "CRLF"
+    },
+    {
+      "path": "src/components/CheckoutReservationComparison.tsx",
+      "beforeSHA256": "d77b6833b22e86ac507afffa6ce1b5e1cba91cf220de934608ee18e0704f4893",
+      "afterSHA256": "23674cda42a3afd5b6bd8da70b40abb5b49944d2afded1cfabba2d86f06fcca9",
+      "afterGit": "84f7886861098f7d39c129536e9aca1092ec7168",
+      "newline": "LF"
+    },
+    {
+      "path": "src/components/PlanningReservationReference.tsx",
+      "beforeSHA256": "50495e2a16cadea3afa7dc864818182f71155ce56b890d4f342a718333a02701",
+      "afterSHA256": "bcf981fb607b1158739de53d5bc9242c85acf59e97fb06eff1978e78bf792430",
+      "afterGit": "1d53329990039239a0f971a431d647447a045888",
+      "newline": "LF"
+    }
+  ],
+  "new": [
+    {
+      "path": "src/components/CheckoutPlacementPreviewPanel.tsx",
+      "gitBlob": "2a0b6f880b6ab46b0ca77400cc3a2384b1a03315",
+      "sha256": "80aba8d6467b74b57ae1508abc8b1fd8f51af05746b0ed4fcfb34be1202850e1",
+      "bytes": 3023
+    },
+    {
+      "path": "src/components/CheckoutPlacementPreviewPanel.test.tsx",
+      "gitBlob": "43c586c0ff2b4df236a8aa73d98208016e4ce47f",
+      "sha256": "8dff81928507393a16039c9ff9f2f51442154ded6d73a011e6c70a4788d37131",
+      "bytes": 5682
+    }
+  ],
+  "candidate": {
+    "sourceCount": 1239,
+    "virtualSourceInventoryIndependentSHA256": "b78d3d6ec4e1005d5f788d21aa8b3027efff8ad10bb2dfc81dd3d7bb699bcf16",
+    "stageSuggested": "W/checkout-preview-ui-pure-adopted1239",
+    "exactInverseAll3": true,
+    "preimagesNewAbsent": true,
+    "status": "STATIC ONLY child read-only; no source writes/test/build/browser; root restores exact2 newer blobs and applies ordered replacement patch with count assertion, native line ending preserved, verify post SHA and inverse, detached atomic no root writes"
+  },
+  "targetCommand": "npx vitest run src/components/CheckoutPlacementPreviewPanel.test.tsx src/components/CheckoutReservationComparison.test.tsx src/components/PlanningReservationReference.test.tsx src/lib/checkoutPlacementTrial.test.ts src/lib/nkb120PlacementTrial.test.ts src/lib/nkb120PlacementTransaction.test.ts src/lib/checkoutSmalltopCore.test.ts --maxWorkers=1 && npx tsc --noEmit",
+  "actualGatePlan": "Fresh 1440 then390,320 A0/B/A1 candidate only. Original exact four CVS transactions remain unmodified; select cash then explicit rotation 0/180 +500/+50 vs 90/270 hold +1100/-550; real native noninteractive SVG ghost exact candidate outline/staff arrow direction source, no fixture, source price reference only, no history update. Readonly disabled / other gap, café, edited-source, wrong level, close/toggle, drawer/viewport/view mode/normal history document change immediately invalidates ghost. Escape closes reservation and clears, local cancel leaves original source. 44px control and keyboard/touch, no extra excessive card, native normal existing labels/AX and original viewport unchanged outside intended local UI/ghost regions, no mutation. All ordinary seven raw outputs exact before/preview/cancel, old fixture/BOM/qty/cost/selection/Fit/Undo unchanged. Existing NKB and all other source panels same. No render or model adoption/commit transaction. Separate actual UI proof + full later; no claim until independent tests."
+}
