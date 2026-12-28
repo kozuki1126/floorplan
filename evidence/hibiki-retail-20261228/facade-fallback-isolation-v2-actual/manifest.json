@@ -1,0 +1,84 @@
+{
+  "bytes": 183762,
+  "sha256": "65e0a1121033cf54ba58c48a0d68bbc4b07a1d1be38bc9270f2de687c78b749d",
+  "files": [
+    {
+      "path": "actual/canonical-source.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/canonical-source.json",
+      "bytes": 55800,
+      "sha256": "ddec6440da2409dff107d7d3b1682e0068c53981b97ed88b3ab7d8ed52e51217"
+    },
+    {
+      "path": "actual/parsed-source.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/parsed-source.json",
+      "bytes": 43585,
+      "sha256": "6ec800914c07233f7af5660c29a3acf9e006cf5f26a073d06d6bc065d4660980"
+    },
+    {
+      "path": "actual/receipt.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/receipt.json",
+      "bytes": 5990008,
+      "sha256": "dc9d14a57c6a882f76b748a4f162c6e449109f504c94b5252ada3bc418dd4e46"
+    },
+    {
+      "path": "actual/source-identity-roster.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/source-identity-roster.json",
+      "bytes": 2136900,
+      "sha256": "25df8323bf50bcd8807e964543325e1706236758f357f8681678f1637b4c4e36"
+    },
+    {
+      "path": "actual/trace.jsonl",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/trace.jsonl",
+      "bytes": 240928,
+      "sha256": "36fa5e1b39a84e262730bbe6163ad0ffd4a23dc1bd6d36f99048100552590e5b"
+    },
+    {
+      "path": "source/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2.manifest.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2.manifest.json",
+      "bytes": 3095,
+      "sha256": "f4844e4357cd9ae6cfeef1b127a86be3c9cbf5e3928e6711e5c3108f47e13f45"
+    },
+    {
+      "path": "source/hibiki-facade-fallback-isolation-native-raw-v2-compare.py",
+      "original": "/tmp/hibiki-facade-fallback-isolation-native-raw-v2-compare.py",
+      "bytes": 12743,
+      "sha256": "4fcf28329dcc76ea9327e29a5ecd27d322a5a27b590b338b170d19ca179aa266"
+    },
+    {
+      "path": "source/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2-independent-compare.json",
+      "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2-independent-compare.json",
+      "bytes": 12019,
+      "sha256": "6a93997b9a1c9b797df43fbc2e2d65193be6284cc6cf463b22aa5741f8e3bf86"
+    },
+    {
+      "path": "source/hibikiFacadeFallbackIsolationNativeRaw.worker.ts",
+      "original": "/tmp/offline-cg-source-package-hibiki-facade-fallback-isolation-1258/scripts/offline-cg/hibikiFacadeFallbackIsolationNativeRaw.worker.ts",
+      "bytes": 65347,
+      "sha256": "f6a4dca9e3ecce7c1031dd9cd91e944e955ea273fcfb6a684ff6a2bcb2452d65"
+    },
+    {
+      "path": "source/vitest.hibiki-facade-fallback-isolation-native-raw.config.ts",
+      "original": "/tmp/offline-cg-source-package-hibiki-facade-fallback-isolation-1258/scripts/offline-cg/vitest.hibiki-facade-fallback-isolation-native-raw.config.ts",
+      "bytes": 281,
+      "sha256": "62011ba5c447bd794730b4c7ff246d5b5c77d7627c15eb481465ef836d22e4b0"
+    }
+  ],
+  "rawAlias": {
+    "original": "/tmp/hibiki-retail-1258-facade-fallback-isolation-native-raw-v2/offline-diagnostic.glb",
+    "prior": "/tmp/hibiki-retail-1255-A-preencode-B-raw/offline-diagnostic.glb",
+    "bytes": 12959680,
+    "sha256": "1620cde65d016947df9df24cb8c11fae547c5c11cbd777ebe5ffe9c1a1784758",
+    "exact": true
+  },
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 183762,
+      "sha256": "65e0a1121033cf54ba58c48a0d68bbc4b07a1d1be38bc9270f2de687c78b749d",
+      "git": "08137841becc78a43277e3bfc50ac8864be2d724"
+    }
+  ],
+  "scope": "V2 actual exact native raw PASS, no renderer/public/production admission; V1 and prior holds retained separately",
+  "archiveFormat": "tar.zst"
+}
