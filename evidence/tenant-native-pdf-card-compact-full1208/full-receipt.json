@@ -1,0 +1,109 @@
+{
+  "candidateProofGit": "76dd184dd03178fda8bc22959dde702e2db66cd2",
+  "baseSourceCount": 1208,
+  "baseInventorySHA": "35796a16b1d7df1ab66e4f39ec776d936488ba1924cb692befad9df47ed485d1",
+  "candidateSourceCount": 1208,
+  "candidateInventorySHA": "bc8262074eb0f8ef9dcb28e2426853bc2ff7c09f1afeefd722161b356782ef2b",
+  "inventoryAlgorithm": "SHA256 of sorted relative path lines content SHA256 + two spaces + path + LF",
+  "exactSourceDelta": [
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "git": "1febb504666290f0590469d42ac52bdebaa9c930",
+      "old": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9",
+      "new": "84af420f8581c2b8955616939c74f1b11e96aeb790f77eac76942102665b5196"
+    },
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.test.tsx",
+      "git": "759751aec14c5d9f335a9b0b83d798fdbdcc2233",
+      "old": "1833f8cb1b8be3d30bf7465f567b4eb4bfe933253a76800764f44b64479feb54",
+      "new": "c75a21f5b4e64cc66f31b49fe1a418fc21a8d5591d1775ef5a8af2f42281370e"
+    }
+  ],
+  "adds": [],
+  "deletes": [],
+  "dist": {
+    "count": 8,
+    "baseInventorySHA": "55308d505d7a70020feebcfc1ae5078a8272c79ecb3edf7a04e23c8ed75b0da8",
+    "candidateInventorySHA": "4745190cde815c5f5c159e393288ccd4b21620f1a6b84f58400201889446d213",
+    "onlyChange": "index.html",
+    "oldIndexSHA": "2705cc00da3bd510a429a4090378a8405ffc5c649e4a8414145654aa64a24167",
+    "newIndexSHA": "070d40d6c3892b17d042d6a4af80d327b2d3e52aa4489b7644796df823ba1843"
+  },
+  "prelogs": [
+    {
+      "path": "tenant-native-pdf-card-compact-full1208-doclinks.log",
+      "git": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+      "oid": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+      "sha": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2"
+    },
+    {
+      "path": "tenant-native-pdf-card-compact-full1208-app-tsc.log",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tenant-native-pdf-card-compact-full1208-node-tsc.log",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tenant-native-pdf-card-compact-full1208-vite.log",
+      "git": "a3b7902c96a52772ce53bc53ed0052cb0bd1f9b9",
+      "oid": "a3b7902c96a52772ce53bc53ed0052cb0bd1f9b9",
+      "sha": "e2fb24364a6881b397e800403251f3bb710a0a69edcc7267a4bfe5b7acdb4b71"
+    }
+  ],
+  "target": "15/15 PASS",
+  "doclinks": "610/0",
+  "tsc": "app+node PASS",
+  "vite": "3.60s PASS",
+  "scope": "text-only visible string change, all handler/action/core output/font/CSS source and dist companion unchanged; no current browser/pixel certification",
+  "full": {
+    "status": "PASS",
+    "files": 452,
+    "tests": 4621,
+    "durationSeconds": 517.39,
+    "exit": 0,
+    "git": "a89c4a62ab4767a505e45bf765fc8b2b6fd9409d",
+    "sha256": "0fcbd7e0768966df977b66cf4e1471d6d4e2aa0e610b5bda95a9da5793f6911e"
+  },
+  "postFullComparison": {
+    "src": {
+      "rootCount": 1208,
+      "stageCount": 1208,
+      "changed": {
+        "components/TenantFrontageNativePdfDownload.test.tsx": {
+          "old": "1833f8cb1b8be3d30bf7465f567b4eb4bfe933253a76800764f44b64479feb54",
+          "new": "c75a21f5b4e64cc66f31b49fe1a418fc21a8d5591d1775ef5a8af2f42281370e"
+        },
+        "components/TenantFrontageNativePdfDownload.tsx": {
+          "old": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9",
+          "new": "84af420f8581c2b8955616939c74f1b11e96aeb790f77eac76942102665b5196"
+        }
+      },
+      "added": [],
+      "deleted": [],
+      "rootInventory": "35796a16b1d7df1ab66e4f39ec776d936488ba1924cb692befad9df47ed485d1",
+      "stageInventory": "bc8262074eb0f8ef9dcb28e2426853bc2ff7c09f1afeefd722161b356782ef2b"
+    },
+    "dist": {
+      "rootCount": 8,
+      "stageCount": 8,
+      "changed": {
+        "index.html": {
+          "old": "2705cc00da3bd510a429a4090378a8405ffc5c649e4a8414145654aa64a24167",
+          "new": "070d40d6c3892b17d042d6a4af80d327b2d3e52aa4489b7644796df823ba1843"
+        }
+      },
+      "added": [],
+      "deleted": [],
+      "rootInventory": "55308d505d7a70020feebcfc1ae5078a8272c79ecb3edf7a04e23c8ed75b0da8",
+      "stageInventory": "4745190cde815c5f5c159e393288ccd4b21620f1a6b84f58400201889446d213"
+    }
+  },
+  "noOrdinaryOutputAlgorithmChange": true,
+  "actualBrowserStatus": "HOLD/unavailable; no candidate UI pixel/height claims; prior source acceptance gates preserved",
+  "noBranchMutation": true
+}

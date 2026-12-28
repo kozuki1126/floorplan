@@ -52,13 +52,13 @@ export function TenantFrontageNativePdfDownload(props:TenantElevationDownloadInp
   }
  };
  return <div className="tenant-native-pdf-download" data-role="tenant-native-pdf-download" data-state={prepared.ok?'coverage-ready':'hold'}>
-  <p id={id}><strong>A3概念PDF（ネイティブ文字・試作）</strong><br/>対応文字のみ・施工承認未確認。通常PDFとは別です。PDF専用フォントは保存時だけ読み込みます。</p>
+  <p id={id}><strong>A3概念PDF（ネイティブ文字・試作）</strong><br/>対応文字のみ・施工承認未確認。通常PDFとは別。</p>
   {!prepared.ok&&<p role="status" className="tenant-native-pdf-hold-message">{prepared.issue==='font-glyph-hold'?'PDF未対応文字：'+prepared.missing?.slice(0,8).join('、')+(prepared.missing&&prepared.missing.length>8?' ほか':'')+'。SVGは対応範囲内で引き続き保存できます。':'選択辺のA3概念案を確認してください（PDF出力なし）。'}</p>}
   {prepared.ok&&offline&&!file&&<p role="status" className="tenant-native-pdf-hold-message">単体HTMLのオフライン利用では、PDF用フォントパックを選択してください。SVG・通常機能には不要です。</p>}
   <button type="button" disabled={!prepared.ok||busy||offline&&!file} aria-describedby={id} aria-busy={busy} onClick={()=>void save()}>{busy?'PDF生成中…':'A3概念PDFを保存（試作）'}</button>
   <details open={offline&&!file?true:undefined}>
-   <summary>PDFフォントパック（オフライン用・任意）</summary>
-   <p>同じライセンス済み専用パックのみ利用できます。通常アプリの起動には不要です。</p>
+   <summary aria-label="PDFフォントパック（オフライン用・任意）">フォント（オフライン）</summary>
+   <p>PDF専用フォントは保存時だけ読み込みます。同じライセンス済み専用パックのみ利用できます。通常アプリの起動には不要です。</p>
    <label className="tenant-native-pdf-pack-picker"><span aria-hidden="true">フォントパックを選択</span><input type="file" aria-label="PDF専用フォントパックを選択" data-role="tenant-pdf-font-pack-input" accept=".floorplan-pdf-fontpack.json,application/json" disabled={busy} onChange={e=>{setFile(e.target.files?.[0]??null);setFeedback(null);}}/></label>
    {file&&<p className="tenant-native-pdf-pack-filename">選択中：{file.name}<button type="button" disabled={busy} onClick={()=>{setFile(null);setFeedback(null);}}>選択解除</button></p>}
   </details>

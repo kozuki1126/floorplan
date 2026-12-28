@@ -63,3 +63,26 @@ describe('native PDF explicit lazy action',()=>{
   expect(hold).toContain('role="status" class="tenant-native-pdf-hold-message"');
  });
 });
+
+it('compact native PDF card keeps all essential warnings and original accessible control names; resource detail is progressive',()=>{
+ const before=JSON.stringify(base),html=renderToStaticMarkup(<TenantFrontageNativePdfDownload {...base}/>);
+ // The existing button remains native and names/description are unchanged.
+ const id=html.match(/<p id="([^"]+)">/)?.[1];expect(id).toBeTruthy();
+ const paragraph=html.match(/<p id="[^"]+">([\s\S]*?)<\/p>/)?.[1]??'';
+ expect(paragraph).toContain('A3概念PDF（ネイティブ文字・試作）');
+ expect(paragraph).toContain('対応文字のみ・施工承認未確認。通常PDFとは別。');
+ expect(paragraph).not.toContain('PDF専用フォントは保存時だけ読み込みます');
+ expect(html).toContain('aria-describedby="'+id+'"');
+ expect(html).toContain('>A3概念PDFを保存（試作）</button>');
+ // Native closed details remains keyboard-operable; accessible name exact.
+ expect(html).toContain('<details><summary aria-label="PDFフォントパック（オフライン用・任意）">フォント（オフライン）</summary>');
+ const details=html.match(/<details>([\s\S]*?)<\/details>/)?.[1]??'';
+ expect(details).toContain('PDF専用フォントは保存時だけ読み込みます。');
+ expect(details).toContain('同じライセンス済み専用パックのみ利用できます。通常アプリの起動には不要です。');
+ expect(details).toContain('aria-label="PDF専用フォントパックを選択"');
+ expect(html).not.toContain('AAEAAAA');
+ expect(JSON.stringify(base)).toBe(before);
+ const held=renderToStaticMarkup(<TenantFrontageNativePdfDownload {...base} context={{...context,unitName:'未知😀'}}/>);
+ expect(held).toContain('data-state="hold"');expect(held).toContain('PDF未対応文字：');
+ expect(held).toMatch(/<button[^>]*disabled=""[^>]*>A3概念PDFを保存（試作）<\/button>/);
+});
