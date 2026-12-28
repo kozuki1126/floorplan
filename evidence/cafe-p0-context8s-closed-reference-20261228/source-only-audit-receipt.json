@@ -1,0 +1,69 @@
+{
+  "terminal": "CONTEXT_8S_PLAN_CLOSED_AABB_REFERENCE_PASS_ONLY",
+  "nativeSha256": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+  "planSha256": "6f983f35c4d49d2c028f47269dee84a0b3defdcd89449676203b3226537bcc68",
+  "canonicalSha256": "641ed633a374cdc409e2581ef3ec1819cd9811e68464cd37e5dd1c2f96a3826d",
+  "fixtureCount": 31,
+  "wallCount": 2,
+  "openingCount": 4,
+  "frameCount": 192,
+  "endpointNotRendered": true,
+  "closedPlanSamplesIncludingEndpoint": 193,
+  "segmentMin": [
+    {
+      "segment": 0,
+      "from": [
+        5050,
+        10200
+      ],
+      "to": [
+        5050,
+        6500
+      ],
+      "lengthMm": 3700,
+      "nearest": {
+        "id": "fixture-fictional-cafe-morning-light-seat1-t",
+        "distanceMm": 1500
+      }
+    },
+    {
+      "segment": 1,
+      "from": [
+        5050,
+        6500
+      ],
+      "to": [
+        3550,
+        5400
+      ],
+      "lengthMm": 1860.1075237738273,
+      "nearest": {
+        "id": "fixture-fictional-cafe-morning-light-seat0-c1n",
+        "distanceMm": 908.5496286640945
+      }
+    }
+  ],
+  "closedAabbMinSampleMm": 908.5559275611369,
+  "closedAabbMinWitness": {
+    "frameIncludingEndpoint": 170,
+    "xMm": 3884.5550411522636,
+    "yMm": 5645.34036351166,
+    "nearestFixtureId": "fixture-fictional-cafe-morning-light-seat0-c1n"
+  },
+  "maxSampleStepMm": 46.24571759259197,
+  "routeLengthMm": 5560.107523773828,
+  "wallReference": {
+    "frontInnerY": 11420,
+    "startInsideMarginMm": 1220,
+    "kitchenFrontInnerCustomerY": 3295,
+    "endCustomerSideGapMm": 2105,
+    "openingCrossed": false
+  },
+  "camera": {
+    "eyeHeightMm": 1620,
+    "focalLengthMm": 24,
+    "nearClipMm": 50
+  },
+  "status": "HOLD_ACTUAL_MESH_CAMERA_RAYS_AND_HIGH_QUALITY_SOURCE_PENDING",
+  "disclaimer": "No actual 3D/BVH, no visibility/operation/safety/door/installation claim. Closed static fixtures only; no semantic planning zone as physical object, no source modifications."
+}
