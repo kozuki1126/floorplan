@@ -1,0 +1,42 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/NoodlePlanningComparisonPanel.test.tsx",
+    "src/components/PlanningAssetCauseReadout.test.tsx",
+    "src/components/PlanningReservationReference.test.tsx",
+    "src/lib/planningReservationReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/lib/fixtureModelStatus.test.ts",
+    "src/lib/businessSampleDocument.test.ts"
+  ],
+  "returncode": 0,
+  "logSha256": "c9ff8b6747f3f14a3e65b9c3fea40752907f9a181101dcef187be8734ef2093c",
+  "logBytes": 258,
+  "sourceExact": true,
+  "originalFirstHoldUntouched": true,
+  "expectedCounts": [
+    7,
+    72
+  ],
+  "actualCounts": [
+    7,
+    72
+  ],
+  "failedCounts": [
+    0,
+    0
+  ],
+  "exactCounts": true,
+  "adoption": false,
+  "ordinaryActualAdmission": false,
+  "alternateW5Parity": false
+}

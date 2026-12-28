@@ -1,0 +1,23 @@
+{
+  "oldSha": "0c011089e29e91787858784c1a503f59c683aa344297c71e35371fa8576abbdb",
+  "newSha": "daf0e0f7e08ff23b16021598ea925a574af7fc902e43dd26a16abe038b3d3b07",
+  "oldBytes": 52420,
+  "newBytes": 52416,
+  "diff": [
+    {
+      "line": 857,
+      "before": "      \"y\": 3.0",
+      "after": "      \"y\": 3"
+    },
+    {
+      "line": 1585,
+      "before": "      \"width\": 1.0,",
+      "after": "      \"width\": 1,"
+    }
+  ],
+  "sameJSON": true,
+  "actualErrorMatches": true,
+  "oldExpectedMatches": true,
+  "oldHOLD": "HOLD",
+  "productionCanonicalSource": "src/lib/a3RecoveryCanonicalSource.ts canonicalDocumentJson = JSON.stringify(canonicalJsonValue(document, $, new Set(), shape), null, 2)"
+}

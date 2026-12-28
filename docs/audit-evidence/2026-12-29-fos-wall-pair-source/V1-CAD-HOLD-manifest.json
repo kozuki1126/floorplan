@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "path": "localmart-fos-wallpair-cad-v1/A0/fixtures.csv",
+      "bytes": 17301,
+      "sha256": "93666ae9a9b93d0df9aba6ac4265b4b5a723549768ff1336f8feacd0ff628f29"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1/A0/native.json",
+      "bytes": 52367,
+      "sha256": "9c0415339e3e34e31a72f08839ec429cdf1674806eff62edf32add72b644cb16"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1/A0/plan.dxf",
+      "bytes": 86262,
+      "sha256": "13afdb407b4edec569c4106141cabf7157882657179a3b9e310384d89539fe29"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1/A0/plan.svg",
+      "bytes": 132925,
+      "sha256": "4ab050f504cb1333bd3668b9ba8d2b82bebf7cea63494f1c46b67fe374d08956"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1/A0/zones.csv",
+      "bytes": 1420,
+      "sha256": "4d1e4ffec533ff434722b57cb63900c935f1d2189b37b661236bac1d83136214"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1/receipt.json",
+      "bytes": 1603,
+      "sha256": "bfd5b88c6b24f545ac8c4691358150d6957c83cd1cbbd134ea93d1da94cc9753"
+    },
+    {
+      "path": "localmart-fos-wallpair-cad-v1-command.log",
+      "bytes": 1154,
+      "sha256": "bfcd53bc54e7645a39e45610f1f17920b44b871af4251d8790586fff577a04f1"
+    },
+    {
+      "path": "run-localmart-fos-wallpair-cad-v1.sh",
+      "bytes": 6305,
+      "sha256": "cb615ad1feea07884e074d31a8ab3419a94b98143c5e000aa8926cb6d360a6c2"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/expected-canonical.json",
+      "bytes": 52420,
+      "sha256": "0c011089e29e91787858784c1a503f59c683aa344297c71e35371fa8576abbdb"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/localmart-fos-wallpair-cad-compare.py",
+      "bytes": 6861,
+      "sha256": "ee17f8a0bed9ac94b1d281e51012202de6095c8b51a6b98d986a8f1c8e533343"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/localmartFosWallPairNativeCad.worker.ts",
+      "bytes": 6631,
+      "sha256": "5ab980488a6175de41711fbd042c93b11e11e2703ac34554c6b9d0c53f641fa2"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/native.floorplan.json",
+      "bytes": 52415,
+      "sha256": "91bf8bd6fa56dcffd7c53db7d3d22ba99e2acafb739ad932712c4fbe9aec78df"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/source-proof.json",
+      "bytes": 7826,
+      "sha256": "58aaed9016b799fb07fcd3f7a937ce00fadd839aab6c135328facd175da89de5"
+    },
+    {
+      "path": "fos-wallpair-cad-input-v1/vitest.localmart-fos-wallpair.config.ts",
+      "bytes": 272,
+      "sha256": "ebcc2818b3402cbbe133a11f4aac85a058a3dee7f5d61e6853e95841727a0503"
+    }
+  ],
+  "bytes": 73829,
+  "sha256": "80af5a802c8876e8f24621a1d0244720c18b538bd4835cfedabeeac6dc583a04",
+  "parts": [
+    {
+      "n": 1,
+      "bytes": 73829,
+      "sha256": "80af5a802c8876e8f24621a1d0244720c18b538bd4835cfedabeeac6dc583a04",
+      "git": "073ee1e7e9050880b088779f0bd6f2c032c70ab7"
+    }
+  ],
+  "terminal": "FOS_WALLPAIR_CAD_V1_ACTUAL_HOLD_ORACLE_NUMERIC_ENCODING",
+  "restore": "concatenate parts in ascending n; verify archive sha then extract paths relative to /tmp"
+}

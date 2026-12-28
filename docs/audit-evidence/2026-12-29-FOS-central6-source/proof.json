@@ -1,0 +1,1084 @@
+{
+  "terminal": "FOS_DOUBLE_SIX_NATIVE_VARIANT_STATIC_SOURCE_ONLY",
+  "baseNativeSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+  "baseCanonicalSha256": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+  "baseActualRawReceiptSha256": "24526567ed46de6bece7acc15fe88fe6615cf54e00bcab9a072a4298f60881a5",
+  "newAssetSha256": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+  "newRawReceiptSha256": "f59ceab99ba9436e606ead172f0205b4fa7ac3e60a9ccd842be34c176e046c53",
+  "newAsset": {
+    "id": "asset_private_fos_double_0745b2915d4b",
+    "name": "FOS-double-9999-8181rk1512-near-reference.glb",
+    "mimeType": "model/gltf-binary",
+    "storageKey": "blob_private_fos_double_0745b2915d4b",
+    "byteLength": 32204,
+    "updatedAt": "2026-12-23T00:00:00.000Z"
+  },
+  "nativeSha256": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25",
+  "sourceOnlyChanges": {
+    "fixtures": [
+      "fx-mart-gondola1-1",
+      "fx-mart-gondola1-2",
+      "fx-mart-gondola1-3",
+      "fx-mart-gondola2-1",
+      "fx-mart-gondola2-2",
+      "fx-mart-gondola2-3"
+    ],
+    "fixtureTypes": [
+      "type-fx-mart-gondola1-1",
+      "type-fx-mart-gondola1-2",
+      "type-fx-mart-gondola1-3",
+      "type-fx-mart-gondola2-1",
+      "type-fx-mart-gondola2-2",
+      "type-fx-mart-gondola2-3"
+    ],
+    "assetReplace": [
+      "builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc",
+      "asset_private_fos_double_0745b2915d4b"
+    ]
+  },
+  "sourceReversalRawBytesExact": true,
+  "sourceRosterUnchangedCounts": [
+    33,
+    22,
+    11
+  ],
+  "allOtherSourceFieldsExact": true,
+  "oldRawTriangles": 103406,
+  "expectedBOnlyRawTriangles": 99710,
+  "expectedRawFixtureTriangles": 492,
+  "axisPlanAndRawAABBs": [
+    {
+      "id": "fx-mart-gondola1-1",
+      "centerMm": [
+        3638,
+        3613
+      ],
+      "oldPlanRectMm": [
+        3200,
+        3000,
+        4076,
+        4226
+      ],
+      "newPlanRectMm": [
+        3198,
+        3013,
+        4078,
+        4213
+      ],
+      "newAnchorMm": [
+        3038,
+        3173
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          -2.199999993562699,
+          0,
+          -1.7999999756813048
+        ],
+        "max": [
+          -1.324000006437302,
+          1.2000000476837158,
+          -0.5740000243186949
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          -2.2020000000000004,
+          0,
+          -1.787
+        ],
+        [
+          -1.322,
+          1.5,
+          -0.5869999999999997
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        329,
+        "fx-mart-cart"
+      ],
+      "nearestOtherFloorNew": [
+        327,
+        "fx-mart-cart"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    },
+    {
+      "id": "fx-mart-gondola1-2",
+      "centerMm": [
+        3638,
+        4913
+      ],
+      "oldPlanRectMm": [
+        3200,
+        4300,
+        4076,
+        5526
+      ],
+      "newPlanRectMm": [
+        3198,
+        4313,
+        4078,
+        5513
+      ],
+      "newAnchorMm": [
+        3038,
+        4473
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          -2.199999993562699,
+          0,
+          -0.4999999756813054
+        ],
+        "max": [
+          -1.324000006437302,
+          1.2000000476837158,
+          0.7259999756813045
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          -2.2020000000000004,
+          0,
+          -0.4870000000000001
+        ],
+        [
+          -1.322,
+          1.5,
+          0.7130000000000001
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        799.801,
+        "fx-mart-cart"
+      ],
+      "nearestOtherFloorNew": [
+        810.859,
+        "fx-mart-cart"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    },
+    {
+      "id": "fx-mart-gondola1-3",
+      "centerMm": [
+        3638,
+        6213
+      ],
+      "oldPlanRectMm": [
+        3200,
+        5600,
+        4076,
+        6826
+      ],
+      "newPlanRectMm": [
+        3198,
+        5613,
+        4078,
+        6813
+      ],
+      "newAnchorMm": [
+        3038,
+        5773
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          -2.199999993562699,
+          0,
+          0.8000000243186953
+        ],
+        "max": [
+          -1.324000006437302,
+          1.2000000476837158,
+          2.025999975681305
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          -2.2020000000000004,
+          0,
+          0.8130000000000006
+        ],
+        [
+          -1.322,
+          1.5,
+          2.013
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        1285.292,
+        "fx-mart-pos"
+      ],
+      "nearestOtherFloorNew": [
+        1289.369,
+        "fx-mart-pos"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    },
+    {
+      "id": "fx-mart-gondola2-1",
+      "centerMm": [
+        6788,
+        3613
+      ],
+      "oldPlanRectMm": [
+        6350,
+        3000,
+        7226,
+        4226
+      ],
+      "newPlanRectMm": [
+        6348,
+        3013,
+        7228,
+        4213
+      ],
+      "newAnchorMm": [
+        6188,
+        3173
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          0.9500000064373015,
+          0,
+          -1.7999999756813048
+        ],
+        "max": [
+          1.8259999935626983,
+          1.2000000476837158,
+          -0.5740000243186949
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          0.9479999999999995,
+          0,
+          -1.787
+        ],
+        [
+          1.8279999999999994,
+          1.5,
+          -0.5869999999999997
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        2150,
+        "fx-mart-chilled4"
+      ],
+      "nearestOtherFloorNew": [
+        2163,
+        "fx-mart-chilled4"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    },
+    {
+      "id": "fx-mart-gondola2-2",
+      "centerMm": [
+        6788,
+        4913
+      ],
+      "oldPlanRectMm": [
+        6350,
+        4300,
+        7226,
+        5526
+      ],
+      "newPlanRectMm": [
+        6348,
+        4313,
+        7228,
+        5513
+      ],
+      "newAnchorMm": [
+        6188,
+        4473
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          0.9500000064373015,
+          0,
+          -0.4999999756813054
+        ],
+        "max": [
+          1.8259999935626983,
+          1.2000000476837158,
+          0.7259999756813045
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          0.9479999999999995,
+          0,
+          -0.4870000000000001
+        ],
+        [
+          1.8279999999999994,
+          1.5,
+          0.7130000000000001
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        2116.708,
+        "fx-mart-island"
+      ],
+      "nearestOtherFloorNew": [
+        2126.912,
+        "fx-mart-island"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    },
+    {
+      "id": "fx-mart-gondola2-3",
+      "centerMm": [
+        6788,
+        6213
+      ],
+      "oldPlanRectMm": [
+        6350,
+        5600,
+        7226,
+        6826
+      ],
+      "newPlanRectMm": [
+        6348,
+        5613,
+        7228,
+        6813
+      ],
+      "newAnchorMm": [
+        6188,
+        5773
+      ],
+      "oldActualRawWorldBoxM": {
+        "min": [
+          0.9500000064373015,
+          0,
+          0.8000000243186953
+        ],
+        "max": [
+          1.8259999935626983,
+          1.2000000476837158,
+          2.025999975681305
+        ]
+      },
+      "newExpectedWorldBoxM": [
+        [
+          0.9479999999999995,
+          0,
+          0.8130000000000006
+        ],
+        [
+          1.8279999999999994,
+          1.5,
+          2.013
+        ]
+      ],
+      "nearestOtherFloorOld": [
+        1195.011,
+        "fx-mart-island"
+      ],
+      "nearestOtherFloorNew": [
+        1198.98,
+        "fx-mart-island"
+      ],
+      "all27ForeignRawAABBIntersectionM3": [
+        {
+          "id": "fixture-fictional-localmart-xfx-central-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-central-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-checkout",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-east",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-chilled-west",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-east-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-entry",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-frozen",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-north",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-staff-south",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fixture-fictional-localmart-xfx-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-basket",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-cart",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled2",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled3",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled4",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled5",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-chilled6",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-freezer",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-island",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-pos",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-receiving-rack",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-stock",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single1",
+          "intersectionM3": 0
+        },
+        {
+          "id": "fx-mart-wall-single2",
+          "intersectionM3": 0
+        }
+      ]
+    }
+  ],
+  "centerBankGapMm": [
+    2274,
+    2270
+  ],
+  "endGapMm": [
+    74,
+    100
+  ],
+  "minOtherFloorGapMm": [
+    329,
+    327
+  ],
+  "floorToCeilingUndersideMm": 2640,
+  "topToCeilingMm": [
+    1440,
+    1140
+  ],
+  "topToSourceLightBottomReferenceMm": [
+    1390,
+    1090
+  ],
+  "nominalNotCompliance": true,
+  "sourceSupport": "floor-only, shelf planes CG reference not support/load admission, no assembly or KZ clips",
+  "sourceCostsAndBudgetUnchanged": true,
+  "sourceClearances": "old project front0.9 side0.1 unchanged as design assumptions, NOT FOS catalogue or measured actual clearance",
+  "customAssetGate": "user-import GLB only; no presetId or shapeKey, no built-in authentication spoof, exact bytes + MIME + private worker validation and source fit identity; ordinary Fast will not load arbitrary custom GLB",
+  "sourcePhotoHuman": "studio technical PASS; whole product appearance HOLD",
+  "actualCadRawRender": "NOT RUN",
+  "privateNativeGit": "b88e94e043e3bc17de3bfb5d38b8cbc5c3ea5835",
+  "predictedCanonical": {
+    "sha256": "4806f9d58bf1dccc73e6372500a7c1c00d0727f84e24dca30c7de62682fddd0d",
+    "bytes": 51229,
+    "oid": "192516ea7e5a8171bd5b3e89cb19c100c6632b83"
+  },
+  "rawArchiveGit": "dde30ed23b710c8c06fad05966ac601956f6d36f",
+  "studioArchiveGit": "0f69e61f2acc87ffd38efd74f2d3c5fec78bb3c4",
+  "sourcePlanGit": "0f5e41fc2c215c7d62cf4bbfc209393596649c75",
+  "pendingSteps": [
+    "Freeze A0 XFX12 exact source1255; no wall pair compound until independent proof.",
+    "New private native B file + explicit actual Near GLB sidecar, no registered preset/ordinary app. Verify root original source and exact hash, production parser exact expected canonical, native inverse exact. CAD compare original A0/A1 all 5 outputs and target six rotated boundary/identity only, all27 others strict; if annotation reflow HOLD do not bypass.",
+    "Separate raw worker retains existing builtin authentication for all 27 non-target fixture rows. One new custom asset only: expected asset ID/storage key, exact 32204B Near SHA/actual RAW receipt, standard validateAssetFile(model) check GLB MIME and explicit private source map. No authenticateVerifiedNativeAsset spoof. Require no preset/shapeKey, 6 exact source rows and floor placement; reject changed digest/width/depth/height/angle/center/host/support/adjustment. Use normal detailed fixture requests, assert source AABB1200×880×1500 + target exact actual fitted size/uniform scale1e6, every source triangle492 and correct expected world bounds. Keep all existing raw/backend/encoder/memory limits, non-target graph and source Arnold-equivalent controls exact. Expected whole99710 triangles; verify actual from source rather than accepting this arithmetic alone.",
+    "New camera source proof from actual B raw, cannot reuse prior wide/close route assertions after 300mm height change. Compare original wide customer view and separate predeclared one useful aisle shot. No CG stock until actual shelf surface geometry and role rays validated; hypothetical packaged goods CG-only, no fixture stock/support/price/quantity or native changes."
+  ]
+}
