@@ -1,0 +1,459 @@
+{
+  "terminal": "LOCALMART_CLOSE_32_BASELINE_SOURCE_ROI_FREEZE_PASS_ONLY",
+  "rawSha": "0d75ab973016cc892fe5bdfe5f55c029b017653ebd27f01dfaf15ef90f56808b",
+  "baselineImageSha": "e2fe9a6eb52cd3827de739049202d9757b72469c2f903b16a96c21cbbc308c2e",
+  "baselineDecodedSha": "d8cced5e7696440a9e35c37f4ba4669a46f16372b9761d175581cf0bf135da7c",
+  "baselineSampleCount": 32,
+  "candidateSampleCount": 96,
+  "roiGridCenterStepPx": 32,
+  "roiTileSidePx": 24,
+  "eligibleCandidateCount": 52,
+  "rejectCounts": {
+    "nonuniformOwner": 20,
+    "nonplanar": 42,
+    "stockOrFrame": 95
+  },
+  "selectedFlatRegions": [
+    {
+      "role": "wall",
+      "owner": "Wall_Back_Cell_9",
+      "boxXYXY": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "baselineNoiseDN": 21.489399999999982,
+      "baselineMedianLumaDN": 140.8152,
+      "planeNormal": [
+        2.0060025542700688e-15,
+        -1.0,
+        8.215650382226158e-15
+      ],
+      "planeResidualM": 1.3404655759175092e-15,
+      "actualRawNineFirstHits": [
+        {
+          "distanceM": 3.8378981149011335,
+          "pointM": [
+            -1.543019867992489,
+            4.72000000178814,
+            1.877918808609127
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.8020067567878044,
+          "pointM": [
+            -1.4697570016088037,
+            4.720000001788139,
+            1.877918808609127
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.7671983903346646,
+          "pointM": [
+            -1.3964941352251192,
+            4.72000000178814,
+            1.877918808609127
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.838676974920143,
+          "pointM": [
+            -1.5527731468905448,
+            4.720000001788138,
+            1.8075821499353049
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.802423418337145,
+          "pointM": [
+            -1.4791357806493386,
+            4.720000001788138,
+            1.8075821499353049
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.767260504699576,
+          "pointM": [
+            -1.4054984144081326,
+            4.720000001788138,
+            1.8075821499353049
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.840797060187832,
+          "pointM": [
+            -1.5626266503300956,
+            4.720000001788138,
+            1.736522712856442
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.804188619940698,
+          "pointM": [
+            -1.4886109358766866,
+            4.720000001788138,
+            1.736522712856442
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        },
+        {
+          "distanceM": 3.768678376645749,
+          "pointM": [
+            -1.4145952214232773,
+            4.720000001788139,
+            1.736522712856442
+          ],
+          "coNearestSourceOwners": [
+            "Wall_Back_Cell_9"
+          ],
+          "uniqueSourceOwner": "Wall_Back_Cell_9"
+        }
+      ]
+    },
+    {
+      "role": "cold-body",
+      "owner": "fx-mart-chilled1",
+      "boxXYXY": [
+        20,
+        276,
+        44,
+        300
+      ],
+      "baselineNoiseDN": 17.995999999999995,
+      "baselineMedianLumaDN": 175.8175,
+      "planeNormal": [
+        -0.0,
+        -1.0000000000000002,
+        -6.661338147750939e-16
+      ],
+      "planeResidualM": 4.90058359432377e-16,
+      "actualRawNineFirstHits": [
+        {
+          "distanceM": 3.249415845364379,
+          "pointM": [
+            -1.2875917171043785,
+            3.9499999880790715,
+            0.46885100292801374
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.2176076697000564,
+          "pointM": [
+            -1.2241366094359298,
+            3.949999988079071,
+            0.46885100292801396
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.186745675057641,
+          "pointM": [
+            -1.1606815017674812,
+            3.949999988079071,
+            0.46885100292801374
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.2792213498969662,
+          "pointM": [
+            -1.2971240108680493,
+            3.949999988079071,
+            0.40010799866843705
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.2473386884897355,
+          "pointM": [
+            -1.233302888580962,
+            3.9499999880790706,
+            0.40010799866843727
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.216406492532367,
+          "pointM": [
+            -1.1694817662938755,
+            3.9499999880790715,
+            0.40010799866843705
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.310580170286253,
+          "pointM": [
+            -1.3067669088169447,
+            3.9499999880790715,
+            0.3305673622581409
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.2786331809269735,
+          "pointM": [
+            -1.2425755250059431,
+            3.949999988079071,
+            0.3305673622581411
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        },
+        {
+          "distanceM": 3.247640847410508,
+          "pointM": [
+            -1.1783841411949423,
+            3.9499999880790715,
+            0.3305673622581411
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled1"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled1"
+        }
+      ]
+    },
+    {
+      "role": "cold-body",
+      "owner": "fx-mart-chilled2",
+      "boxXYXY": [
+        84,
+        276,
+        108,
+        300
+      ],
+      "baselineNoiseDN": 17.94040000000004,
+      "baselineMedianLumaDN": 176.85359999999997,
+      "planeNormal": [
+        -0.0,
+        -1.0,
+        -1.1102230246251565e-15
+      ],
+      "planeResidualM": 4.443843930430324e-16,
+      "actualRawNineFirstHits": [
+        {
+          "distanceM": 3.084836284242029,
+          "pointM": [
+            -0.9344502483408383,
+            3.949999988079071,
+            0.46885100292801396
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.0586480576275625,
+          "pointM": [
+            -0.8709951406723897,
+            3.949999988079071,
+            0.46885100292801374
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.0335612869464144,
+          "pointM": [
+            -0.8075400330039413,
+            3.949999988079071,
+            0.46885100292801396
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.1142805288589037,
+          "pointM": [
+            -0.9419455911833912,
+            3.9499999880790715,
+            0.40010799866843705
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.088040621378661,
+          "pointM": [
+            -0.8781244688963039,
+            3.949999988079071,
+            0.40010799866843727
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.062905943289752,
+          "pointM": [
+            -0.8143033466092167,
+            3.949999988079071,
+            0.4001079986684375
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.145333062638439,
+          "pointM": [
+            -0.9495279032600681,
+            3.949999988079071,
+            0.3305673622581411
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.1190507976538626,
+          "pointM": [
+            -0.8853365194490668,
+            3.949999988079071,
+            0.3305673622581413
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        },
+        {
+          "distanceM": 3.0938773002940883,
+          "pointM": [
+            -0.8211451356380657,
+            3.9499999880790715,
+            0.3305673622581413
+          ],
+          "coNearestSourceOwners": [
+            "fx-mart-chilled2"
+          ],
+          "uniqueSourceOwner": "fx-mart-chilled2"
+        }
+      ]
+    }
+  ],
+  "edgeRegions": [
+    {
+      "id": "outer-top",
+      "xSpan": [
+        250,
+        390
+      ],
+      "preRows": [
+        67,
+        76
+      ],
+      "postRows": [
+        86,
+        95
+      ],
+      "crossingWindow": [
+        77,
+        87
+      ],
+      "baselineContrastDN": 30.955299999999994,
+      "baselineLocationPx": 82.21065958076336,
+      "baselineWidthPx": 3.5657321608174612
+    },
+    {
+      "id": "fascia-opening",
+      "xSpan": [
+        250,
+        390
+      ],
+      "preRows": [
+        100,
+        110
+      ],
+      "postRows": [
+        120,
+        130
+      ],
+      "crossingWindow": [
+        111,
+        123
+      ],
+      "baselineContrastDN": 114.60250000000002,
+      "baselineLocationPx": 116.30137265499567,
+      "baselineWidthPx": 1.4574761046062008
+    }
+  ],
+  "gates": {
+    "eachNoiseReduction": 0.25,
+    "atLeastTwoNoiseReduction": 0.35,
+    "maxAbsMedianShiftDN": 10,
+    "edgeContrastRetention": 0.75,
+    "edgeMinContrastDN": 15,
+    "maxEdgeShiftPx": 2,
+    "maxEdgeWidthGrowthPx": 2
+  },
+  "noRender": true,
+  "qualityAdmission": false
+}

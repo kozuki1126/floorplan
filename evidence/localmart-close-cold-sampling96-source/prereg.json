@@ -1,0 +1,72 @@
+{
+  "terminal": "LOCALMART_96SAMPLE_SOURCE_ONLY_READY_NO_ACTUAL",
+  "cameraLocalCorrectedAuditGit": "0144f166d2cdb6f4e6a1c7a5bf7d2533f8272b55",
+  "oldCameraAuditHoldArchiveGit": "00b5a3f0808436fc275e0ab04aada9ce65b9cc3e",
+  "sourceBaselineReceiptSHA": "adeb91a64ef6bc6da6f4cd055a95493aca9ecbbaa547d376ffe65f0acf10cba9",
+  "sourceBaselineImageSHA": "e2fe9a6eb52cd3827de739049202d9757b72469c2f903b16a96c21cbbc308c2e",
+  "earlyROIHOLD": {
+    "generatorGit": "c450bbbffac358f7acaadbd9f77bc7316cd26e21",
+    "error": "at least three distinct plan-eligible flat regions",
+    "cause": "source back wall owners actual Wall_Back_Cell_* (not assumed Shell_*); corrected exact observed owner category before any96 candidate, no ROI min or threshold change"
+  },
+  "finalSourceROIPure": {
+    "generatorGit": "1a9da161de54647559d9db5c22702c21b1a5a307",
+    "receiptGit": "8bb43f4c3cbe651e2de08b6d40de747b1c02f5c7",
+    "selected": [
+      {
+        "owner": "Wall_Back_Cell_9",
+        "box": [
+          20,
+          20,
+          44,
+          44
+        ],
+        "baselineNoiseDN": 21.4894
+      },
+      {
+        "owner": "fx-mart-chilled1",
+        "box": [
+          20,
+          276,
+          44,
+          300
+        ],
+        "baselineNoiseDN": 17.996
+      },
+      {
+        "owner": "fx-mart-chilled2",
+        "box": [
+          84,
+          276,
+          108,
+          300
+        ],
+        "baselineNoiseDN": 17.9404
+      }
+    ],
+    "eachSource9RayPlanar": true,
+    "edgeBaselineContrastDN": [
+      30.9553,
+      114.6025
+    ],
+    "sourceEdgeFirstHits": "outer top Wall_Back_Cell_15/18/22→case3, opening case3→case3 intra-owner"
+  },
+  "restore": {
+    "/tmp/localmart-close-96-rois.json": "8bb43f4c3cbe651e2de08b6d40de747b1c02f5c7",
+    "/tmp/localmart-close-96-render.py": "9b34067523f8a10e31bcabb247204502db1dc2c0",
+    "/tmp/localmart-close-96-audit.py": "9bf319b08ec0a9c0af7dd5b1a0556559b628d113"
+  },
+  "run": "timeout 330s blender -b -t 1 --python /tmp/localmart-close-96-render.py -- --native /tmp/localmart-xfx12-industry-1255.floorplan.json --canonical /tmp/localmart-xfx12-raw-v2/canonical-source.json --glb /tmp/localmart-xfx12-raw-v2/offline-diagnostic.glb --raw-receipt /tmp/localmart-xfx12-raw-v2/receipt.json --plan /tmp/localmart-close-cold-plan-v2.json --expected-plan-sha 86347214e2bc8f44fc7d87aca33e82a44f63b0a771bbdf0c2022914d730f3bd6 --independent-raw-receipt /tmp/localmart-xfx12-off-raw-v2-compare.json --camera-receipt /tmp/localmart-close-cold-camera-v2.json --stock-manifest /tmp/localmart-cold-stock-manifest-v2.json --out /tmp/localmart-close-96-actual-v1",
+  "audit": "python /tmp/localmart-close-96-audit.py /tmp/localmart-close-96-actual-v1 /tmp/localmart-close-96-rois.json /tmp/localmart-close-96-actual-v1-audit.json",
+  "gates": {
+    "eachNoiseReduction": 0.25,
+    "strongAtLeastTwo": 0.35,
+    "medianShiftDN": 10,
+    "edgeContrastRetention": 0.75,
+    "edgeContrastDNmin": 15,
+    "edgeShiftPx": 2,
+    "edgeWidthGrowthPx": 2
+  },
+  "scope": "One CPU1 96spp only (32 actual baseline87.32s→expected262s, timeout330s); same exact source stock geometry rows/actors/camera AgX seed17 world source, no denoise/tone/geometry/light/camera change. Local ROI/edge plus whole image candid human inspection; no full visual or walk/native/photometry admission.",
+  "noActual": true
+}

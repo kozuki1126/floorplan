@@ -1,0 +1,95 @@
+{
+  "schema": "BL030-s200-separate-component-reference-v1",
+  "scope": "source planning only; no native fixture registration, mounting, hydraulic design, stock or budget",
+  "source": {
+    "catalogue2026": "https://iinavi.inax.lixil.co.jp/pdf/catalog/l_jpg/SEWG01_48/SEWG01_48_2604_P1079.jpg",
+    "drawing2026": "https://iinavi.inax.lixil.co.jp/pdf/catalog/l_jpg/SEWG142_46/SEWG142_46_2604_P0601.jpg",
+    "oldOfficialManual": "https://iinavi.inax.lixil.co.jp/pdf/torikousetsu/pmf-1066-08114.pdf#page=1",
+    "newManufacturerManualDealerHosted": "https://www.esco-net.com/wcs/escort/ItemFile/EA4/EA468/EA468HF-1/EA468HF-1_MNL_JPN_MAK_OUT%2801%29.pdf#page=1",
+    "faucet": "https://buhinnavi.lixil.co.jp/faucet/fast-05?code=LF-7K-19-U&hinbanSearch=1&keyword=LF-7K-19-U&page=1&parentCode=LF-7K-19-U&radioValue=&screen=&series_launch_filter=",
+    "floorTrap": "https://iinavi.inax.lixil.co.jp/mt_search/hinban_search.php?strict=ON&textfield=SF-20SAF-P",
+    "setCadBrowserIndex": "https://cad.biz-lixil.com/search-result?category1=%E5%90%84%E7%A8%AE%E6%96%BD%E8%A8%AD%E7%94%A8%E8%A8%AD%E5%82%99%E6%A9%9F%E5%99%A8&category2=%E7%89%B9%E5%AE%9A%E6%96%BD%E8%A8%AD%E5%90%91%E3%81%91%E6%A9%9F%E5%99%A8&category3=%E3%83%90%E3%83%AA%E3%82%A2%E3%83%95%E3%83%AA%E3%83%BC%E5%AF%BE%E5%BF%9C%E5%99%A8%E5%85%B7&drawingClass=2D%2C3D%2CBIM",
+    "cadStatus": "Two official CAD/BIM source options explicitly listed, no files downloaded, no redistribution/license assumption. Can request authorized exact source file later if applicable.",
+    "manualConflict": "PMF-1066(2303H) visually inspected p1; OCR incorrectly says663 for rim, actual image labels (683) in S-200 floor and wall views. Older manual plywood backing>=9mm whereas 2023 manufacturer revision dealer-hosted >=15mm JAS-equivalent; do not normalize or assert building suitability."
+  },
+  "body": {
+    "sku": "S-200/BW1",
+    "nominalMm": [
+      560,
+      460,
+      530
+    ],
+    "material": "ceramic",
+    "referenceBodyBottomFlMm": 353,
+    "referenceFrontRimFlMm": 683,
+    "referenceBackTopFlMm": 883,
+    "referenceArithmeticNote": "353+330=683;353+530=883 per 2026 floor set design sheet. Reference only: actual ceramic tolerance, hanger/FL and joint alignment require site measurement."
+  },
+  "parts": [
+    {
+      "sku": "LF-7K-19-U",
+      "role": "wall faucet",
+      "sourceOutletCenterFromWallMm": 130,
+      "sourceConnectionNominalMm": 20,
+      "referenceWallAxisFlMm": 1000,
+      "priceReferenceYenExTax2026": 12700,
+      "wholeEnvelope": null,
+      "unknown": "body width, height, maximum handle excursion, spout end outer dimensions; nominal20 not actual tube diameter"
+    },
+    {
+      "sku": "SF-20SAF-P",
+      "role": "floor S trap, choose one",
+      "sourcePipeNominal": "VU65/VP65",
+      "finish": "white baked paint cast iron",
+      "referenceFloorDrainCenterFromWallMm": 130,
+      "referenceBowlDrainCenterFromWallMm": 230,
+      "referenceCenterDifferenceMm": 100,
+      "priceReferenceYenExTax2026": 36200,
+      "wholeEnvelope": null
+    },
+    {
+      "sku": "SF-20PA-P",
+      "role": "wall P trap, choose one",
+      "sourcePipeNominal": "VU65/VP65 per official catalogue p1079 and installer adapter",
+      "referenceWallDrainAxisFlMm": 230,
+      "priceReferenceYenExTax2026": 40700,
+      "wholeEnvelope": null
+    },
+    {
+      "sku": "SF-10E",
+      "role": "two wall hanger pieces in pack, source assembly only",
+      "referenceSpacingCenterMm": 200,
+      "referenceOffsetFromBodyTopMm": 110,
+      "referenceAnchorFlMmArithmetic": 773,
+      "priceReferenceYenExTax2026": 1700,
+      "wholeEnvelope": null,
+      "unknown": "actual bracket/slit geometry, required wall/fastener strength, precise installed dimensions; manufacturer says field match after temporary trap and body positioning"
+    },
+    {
+      "sku": null,
+      "role": "gray removable rim cover visible in manufacturer exploded and finished photo",
+      "wholeEnvelope": null,
+      "unknown": "part identity, dimensions, material, exact included/optional supply not independently verified; no geometry or cost claim"
+    }
+  ],
+  "price": {
+    "bodyReferenceYenExTax2026": 80000,
+    "floorSetReferenceArithmeticYenExTax": 130600,
+    "wallSetReferenceArithmeticYenExTax": 135100,
+    "adoptedBudgetYen": 0,
+    "unknown": "actual quotation, tax/delivery/install/pipe/fittings, separate material; no purchase"
+  },
+  "planning": {
+    "frameDatum": "WL wall finish x-depth positive toward room; FL project-specific, not bare GLB local origin",
+    "bodyFootprintOnlyMm": [
+      560,
+      460
+    ],
+    "referenceOutletToBowlDrainHorizMm": 100,
+    "referenceSinkFrontRimToWallAxisVerticalMm": 317,
+    "referenceAssemblyTopHeight": null,
+    "sourceUseRestriction": "no hot water; potable water only; leakage and wall support requires actual professional verification, cleaning equipment not food prep sink.",
+    "modeSelection": "explicit floor S or wall P, never both. No automatic components, routes, loading, stock or canonical geometry; utility/handoff owner unknown."
+  },
+  "status": "SOURCE_COMPONENT_REFERENCE_ONLY_MOUNT_AND_FULL_ENVELOPE_HOLD"
+}
