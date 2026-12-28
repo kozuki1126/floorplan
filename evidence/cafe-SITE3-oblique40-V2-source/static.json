@@ -1,0 +1,628 @@
+{
+  "terminal": "PASS_SITE3_OBLIQUE40_RAW_CAMERA_REFERENCE_ONLY",
+  "gates": {
+    "allSourceFraming": true,
+    "signGlyphFinite": true,
+    "entryLeafFinite": true,
+    "sideDepthFinite": true,
+    "noSiteTargetOcclusionHalfspace": true,
+    "fixedEyeHeight": true,
+    "clearance": true
+  },
+  "pose": {
+    "index": 48,
+    "shotId": "whole-facade-oblique40-private",
+    "gltfEyeM": [
+      -7.2,
+      1.62,
+      19.7
+    ],
+    "gltfForward": [
+      0.38815254316836434,
+      -0.012286843093099313,
+      -0.9215132319824477
+    ],
+    "blenderEyeM": [
+      -7.2,
+      -19.7,
+      1.62
+    ],
+    "blenderForward": [
+      0.38815254316836434,
+      0.9215132319824477,
+      -0.012286843093099313
+    ],
+    "blenderUp": [
+      0.0047695294272995115,
+      0.011323343244667905,
+      0.9999245138943267
+    ],
+    "blenderCameraBasisRows": [
+      [
+        0.9215827986789755,
+        0.0047695294272995115,
+        -0.38815254316836434
+      ],
+      [
+        -0.3881818455041745,
+        0.011323343244667905,
+        -0.9215132319824477
+      ],
+      [
+        0.0,
+        0.9999245138943267,
+        0.012286843093099313
+      ]
+    ],
+    "blenderQuaternionWXYZ": [
+      0.6973508774312869,
+      0.6888346340634318,
+      -0.13915252555432928,
+      -0.14087290474879818
+    ],
+    "aim": {
+      "kind": "target",
+      "gltfTargetM": [
+        -0.25,
+        1.4,
+        3.2
+      ],
+      "blenderTargetM": [
+        -0.25,
+        -3.2,
+        1.4
+      ]
+    },
+    "lens": {
+      "sensorFit": "HORIZONTAL",
+      "focalLengthMm": 40.0,
+      "sensorWidthMm": 36.0,
+      "sensorHeightEquivalentMm": 20.25,
+      "nearClipM": 0.05,
+      "horizontalFovDeg": 48.45549063590834,
+      "verticalFovDeg": 28.409272326265217,
+      "aspect": {
+        "width": 16,
+        "height": 9
+      },
+      "pixelAspect": 1
+    },
+    "scope": "one independent exterior still, not original timeline edit"
+  },
+  "sourceGLBSHA": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "historicalSite3ReceiptSHA": "7fc4b49aa1de6e565c247203f4721cd68d8b6e238b848e1d03cab14d0818e333",
+  "historicalSite3ImageSHA": "2eeb12f5b768f46527f45aafbdaeb97957d2708866650101dba66d6499b478de",
+  "siteDescriptorSHA": "9124a88799e6c1dd6aba4ce0d332c083b5f1d17d5f16224920e4815db670f501",
+  "rawSourceTriangles": 191286,
+  "leftShellCells": 43,
+  "sourceProjection": {
+    "all": {
+      "box": [
+        [
+          0.1548719720692351,
+          0.30363643684156016
+        ],
+        [
+          0.8610481496552742,
+          0.7282461242746137
+        ]
+      ],
+      "minDepthM": 13.545359296438102,
+      "widthFraction": 0.7061761775860391
+    },
+    "sign": {
+      "box": [
+        [
+          0.2695912358446384,
+          0.30363643684156016
+        ],
+        [
+          0.8594411758405232,
+          0.38597643618810046
+        ]
+      ],
+      "minDepthM": 13.545359296438102,
+      "widthFraction": 0.5898499399958848
+    },
+    "entry": {
+      "box": [
+        [
+          0.5571201232321101,
+          0.383112014757216
+        ],
+        [
+          0.7150752689653374,
+          0.6846979868774268
+        ]
+      ],
+      "minDepthM": 14.710903215796783,
+      "widthFraction": 0.15795514573322722
+    },
+    "side": {
+      "box": [
+        [
+          0.16084239564673913,
+          0.30751365986049645
+        ],
+        [
+          0.2728153976972838,
+          0.7060940846557572
+        ]
+      ],
+      "minDepthM": 13.857570768102107,
+      "widthFraction": 0.11197300205054467
+    }
+  },
+  "rawFiniteRays": [
+    {
+      "group": "entry",
+      "targetNode": 174,
+      "targetPointM": [
+        0.082906668767929,
+        1.383583315213521,
+        5.804199999389052
+      ],
+      "hit": {
+        "node": 174,
+        "name": "Opening_DoorSlidingLeaf_0",
+        "role": null,
+        "sourceOpeningId": "opening-fictional-cafe-morning-light-entry",
+        "shellEdgeIndex": null,
+        "pointM": [
+          0.08290666876792852,
+          1.383583315213521,
+          5.804199999389054
+        ],
+        "distanceM": 15.690439128711757
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "entry",
+      "targetNode": 175,
+      "targetPointM": [
+        0.7581866687679288,
+        1.383583315213521,
+        5.733799999389053
+      ],
+      "hit": {
+        "node": 175,
+        "name": "Opening_DoorSlidingLeaf_1",
+        "role": null,
+        "sourceOpeningId": "opening-fictional-cafe-morning-light-entry",
+        "shellEdgeIndex": null,
+        "pointM": [
+          0.7581866687679293,
+          1.383583315213521,
+          5.733799999389053
+        ],
+        "distanceM": 16.076173996348327
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 369,
+      "targetPointM": [
+        -3.8881958955904277,
+        2.653653597831726,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 368,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_0_4d",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -3.8984095672759573,
+          2.6504657889662315,
+          6.178828570044933
+        ],
+        "distanceM": 13.956519478935924
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 371,
+      "targetPointM": [
+        -3.5828043915174645,
+        2.6312536011139556,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 370,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_1_4f",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -3.5938080441528104,
+          2.6281773275149263,
+          6.178259184687294
+        ],
+        "distanceM": 14.030627805719373
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 373,
+      "targetPointM": [
+        -3.3475776612072017,
+        2.653653597831726,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 372,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_2_52",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -3.359175283269635,
+          2.650541809269394,
+          6.17783107593864
+        ],
+        "distanceM": 14.09478638845406
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 375,
+      "targetPointM": [
+        -3.0021972086305833,
+        2.5470974107583366,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 374,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_3_4e",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -3.0154575121402436,
+          2.5441688327234298,
+          6.179843722433477
+        ],
+        "distanceM": 14.183057132857583
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 377,
+      "targetPointM": [
+        -2.839115857452955,
+        2.550879310568174,
+        6.136334177270531
+      ],
+      "hit": {
+        "node": 376,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_4_49",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -2.852570256689714,
+          2.5480073191379438,
+          6.178181419510356
+        ],
+        "distanceM": 14.23379502034041
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 379,
+      "targetPointM": [
+        -2.625834440134163,
+        2.5470974107583366,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 378,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_5_4e",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -2.640095324431244,
+          2.5442069974722603,
+          6.1792853900701505
+        ],
+        "distanceM": 14.298832567297968
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 381,
+      "targetPointM": [
+        -2.5004483065395102,
+        2.568746398886045,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 380,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_6_47",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -2.5149818193437845,
+          2.5658123705285303,
+          6.178944008339197
+        ],
+        "distanceM": 14.34095225300435
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 383,
+      "targetPointM": [
+        -2.119918661766756,
+        2.5553064058224364,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 382,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_8_4c",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -2.135378815265617,
+          2.552459998523078,
+          6.178276123215856
+        ],
+        "distanceM": 14.469170190225158
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 385,
+      "targetPointM": [
+        -1.8511635901498522,
+        2.550879310568174,
+        6.136334177270531
+      ],
+      "hit": {
+        "node": 384,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_9_49",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -1.8665881352364924,
+          2.5481949155342116,
+          6.1754479880121576
+        ],
+        "distanceM": 14.56778415015091
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 387,
+      "targetPointM": [
+        -1.7477227695466697,
+        2.568746398886045,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 386,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_10_47",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -1.7640611596232008,
+          2.565903368700029,
+          6.177643125193324
+        ],
+        "distanceM": 14.604735523413853
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 389,
+      "targetPointM": [
+        -1.5128091647871542,
+        2.653653597831726,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 388,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_11_48",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -1.5283684050187727,
+          2.6508256876892773,
+          6.174106188784112
+        ],
+        "distanceM": 14.703054442525797
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "sign",
+      "targetNode": 391,
+      "targetPointM": [
+        -1.1939318377266124,
+        2.5463463972012206,
+        6.137000000268221
+      ],
+      "hit": {
+        "node": 390,
+        "name": "Facade_SignGlyphReturn_facade-signage-1bngwpt1cb4q70_glyph_12_54",
+        "role": "signage-glyph-return",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -1.2115282136864085,
+          2.543632418765787,
+          6.176736420283749
+        ],
+        "distanceM": 14.818689180455504
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 156,
+      "targetPointM": [
+        -4.579999998211861,
+        2.4273333384195968,
+        -5.137666667779286
+      ],
+      "hit": {
+        "node": 710,
+        "name": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-0e06y7n1feve8c_8625-0-1437-2800_opaque-panel_right-panel",
+        "role": "bay-panel",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.67600000178814,
+          2.3977516577621025,
+          -4.227584191708335
+        ],
+        "distanceM": 24.072905077771892
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 148,
+      "targetPointM": [
+        -4.579999998211861,
+        1.2646666623751324,
+        -3.00700000278155
+      ],
+      "hit": {
+        "node": 754,
+        "name": "Facade_Assembly_reveal_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-0w6aynl01b8579_7187-0-1438-2800_reveal_right-reveal",
+        "role": "assembly-reveal",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.643229839541697,
+          1.273242109146845,
+          -2.4590000003874337
+        ],
+        "distanceM": 22.308711206733776
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 141,
+      "targetPointM": [
+        -4.579999998211861,
+        2.4273333384195968,
+        -0.8256666677792873
+      ],
+      "hit": {
+        "node": 809,
+        "name": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-1qlbydf0tc5byr_5750-0-1437-2800_opaque-panel_left-panel",
+        "role": "bay-panel",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.67600000178814,
+          2.3977516577621025,
+          -0.07358114405123217
+        ],
+        "distanceM": 19.949185068380704
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 133,
+      "targetPointM": [
+        -4.579999998211861,
+        1.2646666623751324,
+        1.30566666173935
+      ],
+      "hit": {
+        "node": 794,
+        "name": "Facade_Assembly_reveal_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-1mdmffp1t4zjad_2875-0-1437-2800_reveal_right-reveal",
+        "role": "assembly-reveal",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.657959515408592,
+          1.2752397980339993,
+          1.852999999612564
+        ],
+        "distanceM": 18.03042535371782
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 128,
+      "targetPointM": [
+        -4.579999998211861,
+        1.2646666623751324,
+        2.742999997218449
+      ],
+      "hit": {
+        "node": 694,
+        "name": "Facade_Assembly_reveal_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-082vjwc1favz0y_1437-0-1438-2800_reveal_right-reveal",
+        "role": "assembly-reveal",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.664670636120511,
+          1.2761499831180232,
+          3.29099999961257
+        ],
+        "distanceM": 16.607269758457406
+      },
+      "targetRoleVisible": true
+    },
+    {
+      "group": "side",
+      "targetNode": 121,
+      "targetPointM": [
+        -4.579999998211861,
+        2.4273333384195968,
+        4.924333332220715
+      ],
+      "hit": {
+        "node": 829,
+        "name": "Facade_Assembly_opaque-panel_facade-element_facade-elevation-1pjavfs114ibp9_facade-cell_facade-elevation-1pjavfs114ibp9_facade-bay-1vomspw1qzb6z1_0-0-1437-2800_opaque-panel_left-panel",
+        "role": "bay-panel",
+        "sourceOpeningId": null,
+        "shellEdgeIndex": null,
+        "pointM": [
+          -4.67600000178814,
+          2.397751657762103,
+          5.46573182534309
+        ],
+        "distanceM": 14.477218797136961
+      },
+      "targetRoleVisible": false
+    }
+  ],
+  "visibleCounts": {
+    "sign": 12,
+    "entry": 2,
+    "side": 5
+  },
+  "visibleSideDepthSpanM": 7.518584191320905,
+  "sourceAabbEyeClearanceM": 13.377201688220964,
+  "nearMinFLM": 1.52711254251459,
+  "frontalAngleDegrees": 27.299572211332805,
+  "scope": "static raw geometric camera-only, not actual Blender/appearance/physical site or video; prior visual HOLD preserved"
+}
