@@ -1,0 +1,1152 @@
+{
+  "terminal": "PASS_STATIC_SAR_V660K_NOMINAL_OFF_SOURCE_ONLY",
+  "results": [
+    {
+      "lod": "near",
+      "triangles": 4332,
+      "draws": 5,
+      "closedComponents": 345,
+      "boundsMM": [
+        [
+          -895,
+          -345,
+          0.0
+        ],
+        [
+          895,
+          325,
+          1650
+        ]
+      ],
+      "bodyWDmm": [
+        1790,
+        650
+      ],
+      "shelfReference": [
+        {
+          "name": "shelf_1_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              572
+            ],
+            [
+              -8,
+              140,
+              583
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_1_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              572
+            ],
+            [
+              876,
+              140,
+              583
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_2_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              752
+            ],
+            [
+              -8,
+              140,
+              763
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_2_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              752
+            ],
+            [
+              876,
+              140,
+              763
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_3_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              947
+            ],
+            [
+              -8,
+              140,
+              958
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_3_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              947
+            ],
+            [
+              876,
+              140,
+              958
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_4_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1142
+            ],
+            [
+              -8,
+              140,
+              1153
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_4_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1142
+            ],
+            [
+              876,
+              140,
+              1153
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_5_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1322
+            ],
+            [
+              -8,
+              140,
+              1333
+            ]
+          ],
+          "planeFLmm": 1330
+        },
+        {
+          "name": "shelf_5_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1322
+            ],
+            [
+              876,
+              140,
+              1333
+            ]
+          ],
+          "planeFLmm": 1330
+        }
+      ],
+      "deckMM": [
+        [
+          -872.5,
+          -240,
+          411
+        ],
+        [
+          872.5,
+          140,
+          425
+        ]
+      ],
+      "scope": "SAR-V660K source nominal D650, canopy D670 modeled, shelves/rails/vent/support/side proxies; no function/installation/placement",
+      "minAreaMM2": 8.921075292618646,
+      "minClosedVolumeMM3": 473.99999999999966,
+      "roleTriangles": {
+        "dark_vent_and_display_approx": 36,
+        "grey_trim_support_approx": 504,
+        "side_transparency_proxy": 24,
+        "white_cabinet_approx": 3636,
+        "white_shelf_approx": 132
+      },
+      "rays": [
+        {
+          "name": "canopy_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "nominal_panel_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "deck",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "left_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "right_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "shelf_1_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_1_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "lower_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "upper_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "off_controller",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "caster_-826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_-826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_-853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    },
+    {
+      "lod": "mid",
+      "triangles": 1900,
+      "draws": 5,
+      "closedComponents": 153,
+      "boundsMM": [
+        [
+          -895,
+          -345,
+          0.0
+        ],
+        [
+          895,
+          325,
+          1650
+        ]
+      ],
+      "bodyWDmm": [
+        1790,
+        650
+      ],
+      "shelfReference": [
+        {
+          "name": "shelf_1_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              572
+            ],
+            [
+              -8,
+              140,
+              583
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_1_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              572
+            ],
+            [
+              876,
+              140,
+              583
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_2_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              752
+            ],
+            [
+              -8,
+              140,
+              763
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_2_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              752
+            ],
+            [
+              876,
+              140,
+              763
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_3_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              947
+            ],
+            [
+              -8,
+              140,
+              958
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_3_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              947
+            ],
+            [
+              876,
+              140,
+              958
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_4_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1142
+            ],
+            [
+              -8,
+              140,
+              1153
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_4_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1142
+            ],
+            [
+              876,
+              140,
+              1153
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_5_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1322
+            ],
+            [
+              -8,
+              140,
+              1333
+            ]
+          ],
+          "planeFLmm": 1330
+        },
+        {
+          "name": "shelf_5_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1322
+            ],
+            [
+              876,
+              140,
+              1333
+            ]
+          ],
+          "planeFLmm": 1330
+        }
+      ],
+      "deckMM": [
+        [
+          -872.5,
+          -240,
+          411
+        ],
+        [
+          872.5,
+          140,
+          425
+        ]
+      ],
+      "scope": "SAR-V660K source nominal D650, canopy D670 modeled, shelves/rails/vent/support/side proxies; no function/installation/placement",
+      "minAreaMM2": 9.0,
+      "minClosedVolumeMM3": 783.0,
+      "roleTriangles": {
+        "dark_vent_and_display_approx": 36,
+        "grey_trim_support_approx": 376,
+        "side_transparency_proxy": 24,
+        "white_cabinet_approx": 1332,
+        "white_shelf_approx": 132
+      },
+      "rays": [
+        {
+          "name": "canopy_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "nominal_panel_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "deck",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "left_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "right_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "shelf_1_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_1_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_L",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_R",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "lower_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "upper_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "off_controller",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "caster_-826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_-826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_-853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    },
+    {
+      "lod": "far",
+      "triangles": 444,
+      "draws": 5,
+      "closedComponents": 37,
+      "boundsMM": [
+        [
+          -895,
+          -345,
+          0
+        ],
+        [
+          895,
+          325,
+          1650
+        ]
+      ],
+      "bodyWDmm": [
+        1790,
+        650
+      ],
+      "shelfReference": [
+        {
+          "name": "shelf_1_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              572
+            ],
+            [
+              -8,
+              140,
+              580
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_1_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              572
+            ],
+            [
+              876,
+              140,
+              580
+            ]
+          ],
+          "planeFLmm": 580
+        },
+        {
+          "name": "shelf_2_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              752
+            ],
+            [
+              -8,
+              140,
+              760
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_2_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              752
+            ],
+            [
+              876,
+              140,
+              760
+            ]
+          ],
+          "planeFLmm": 760
+        },
+        {
+          "name": "shelf_3_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              947
+            ],
+            [
+              -8,
+              140,
+              955
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_3_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              947
+            ],
+            [
+              876,
+              140,
+              955
+            ]
+          ],
+          "planeFLmm": 955
+        },
+        {
+          "name": "shelf_4_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1142
+            ],
+            [
+              -8,
+              140,
+              1150
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_4_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1142
+            ],
+            [
+              876,
+              140,
+              1150
+            ]
+          ],
+          "planeFLmm": 1150
+        },
+        {
+          "name": "shelf_5_left",
+          "boundsMM": [
+            [
+              -876,
+              -160,
+              1322
+            ],
+            [
+              -8,
+              140,
+              1330
+            ]
+          ],
+          "planeFLmm": 1330
+        },
+        {
+          "name": "shelf_5_right",
+          "boundsMM": [
+            [
+              8,
+              -160,
+              1322
+            ],
+            [
+              876,
+              140,
+              1330
+            ]
+          ],
+          "planeFLmm": 1330
+        }
+      ],
+      "deckMM": [
+        [
+          -872.5,
+          -240,
+          411
+        ],
+        [
+          872.5,
+          140,
+          425
+        ]
+      ],
+      "scope": "SAR-V660K source nominal D650, canopy D670 modeled, shelves/rails/vent/support/side proxies; no function/installation/placement",
+      "minAreaMM2": 52.5,
+      "minClosedVolumeMM3": 16940.0,
+      "roleTriangles": {
+        "dark_vent_and_display_approx": 24,
+        "grey_trim_support_approx": 144,
+        "side_transparency_proxy": 24,
+        "white_cabinet_approx": 120,
+        "white_shelf_approx": 132
+      },
+      "rays": [
+        {
+          "name": "canopy_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "nominal_panel_front",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "deck",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "left_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "right_side",
+          "firstRole": "side_transparency_proxy",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 75.0
+        },
+        {
+          "name": "shelf_1_L",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_1_R",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_1_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_L",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_2_R",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_2_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_L",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_3_R",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_3_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_L",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_4_R",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_4_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_L",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_L",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "shelf_5_R",
+          "firstRole": "white_shelf_approx",
+          "distanceMM": 240.0
+        },
+        {
+          "name": "open_above_5_R",
+          "firstRole": "white_cabinet_approx",
+          "distanceMM": 540.0
+        },
+        {
+          "name": "lower_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "upper_vent",
+          "firstRole": "dark_vent_and_display_approx",
+          "distanceMM": 84.0
+        },
+        {
+          "name": "caster_-826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_-826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_-190",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "caster_826.5_205",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_-853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "foot_853",
+          "firstRole": "grey_trim_support_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    }
+  ]
+}
