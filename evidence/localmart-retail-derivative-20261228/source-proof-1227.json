@@ -1,0 +1,73 @@
+{
+  "terminal": "PASS_LOCALMART_FICTIONAL_CEIL1_AND_SEPARATE_FIN1_SOURCE_NATIVE_ONLY",
+  "scope": "Source parser/strict inverse only; no raw render, physical installation, pricing, route approval, native app admission or common site.",
+  "sourceInventory": {
+    "files": 1227,
+    "sha256": "90cf01fae55280367dec556425183478cda26e2c31b29480014e2116b6127bf6"
+  },
+  "originalSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "originalParserCanonicalSha": "a91064d24aa1808bfd0c0b2be04855d395dec584450fdd528b8177a073257ee1",
+  "priorOfflineCanonicalSha": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+  "priorOfflineOnlyNormalization": [
+    "updatedAt epoch",
+    "exposure1",
+    "sectionBox min/max±1000"
+  ],
+  "fixtures": 21,
+  "assets": 10,
+  "walls": 6,
+  "openings": 5,
+  "footprintMm": [
+    10800,
+    9600
+  ],
+  "registeredCeiling": {
+    "sourceMaterial": "mat_ceiling_white",
+    "FLmm": [
+      2640,
+      2700
+    ],
+    "areaM2": 103.68,
+    "nominalMaxFixtureHeightMm": 2100,
+    "nominalGapMm": 540,
+    "ordinaryLayerOff": true
+  },
+  "fin1": {
+    "changedWall": "wall-mart-back",
+    "material": {
+      "baseColor": "#6c8c85",
+      "category": "wall",
+      "id": "mat-wall-localmart-accent-fin1",
+      "metalness": 0,
+      "name": "架空LOCAL MART・背面アクセント塗装（参考色）",
+      "opacity": 1,
+      "roughness": 0.86,
+      "textureScale": 1
+    },
+    "originalPaletteSource": "project.facade.accentColor",
+    "floorFinishUnchanged": "terrazzo",
+    "materialUnitPriceUnknown": true
+  },
+  "candidates": {
+    "CEIL1": {
+      "rawSha": "ae5564a9bbc851220c07d8283f5c2d4a3c373b31be3bf3296df51cfe1d61228b",
+      "canonicalSha": "ae5564a9bbc851220c07d8283f5c2d4a3c373b31be3bf3296df51cfe1d61228b",
+      "prospectiveOfflineCanonicalSha": "67751bb41609b5eb9cbfdc49073a02ec4ee058652303b477b7885fb84701655f",
+      "rawInverseExact": true,
+      "parsedInverseExact": true,
+      "roundtripExact": true
+    },
+    "FIN1": {
+      "rawSha": "355f31d80751244544cdac627845096f8750a0d3524487e557b7679bc59f6939",
+      "canonicalSha": "355f31d80751244544cdac627845096f8750a0d3524487e557b7679bc59f6939",
+      "prospectiveOfflineCanonicalSha": "088d6f41007dd7deed352f05a13aeab5851328b8288a8f841ccb50f00cf0095e",
+      "rawInverseExact": true,
+      "parsedInverseExact": true,
+      "roundtripExact": true
+    }
+  },
+  "sourceAfter": {
+    "files": 1227,
+    "sha256": "90cf01fae55280367dec556425183478cda26e2c31b29480014e2116b6127bf6"
+  }
+}

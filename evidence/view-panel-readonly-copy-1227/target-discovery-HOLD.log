@@ -1,0 +1,24 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/view-panel-copy-candidate-1227
+
+·······················································
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  evidence/viewing-template-priority-CG/source/src/components/ViewPanelViewingTemplatePriority.test.tsx [ evidence/viewing-template-priority-CG/source/src/components/ViewPanelViewingTemplatePriority.test.tsx ]
+Error: Cannot find module '../lib/builtinAssets' imported from /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/viewing-template-priority-CG/source/src/components/ViewPanel.tsx
+ ❯ ../floorplan-recovered-repo/evidence/viewing-template-priority-CG/source/src/components/ViewPanel.tsx:1:1
+      1| import { isBuiltinAssetStorageKey } from '../lib/builtinAssets';
+       | ^
+      2| import './ViewPanelLevelAttributes.css';
+      3| import './ViewPanelFacadeKpiCompact.css';
+ ❯ ../floorplan-recovered-repo/evidence/viewing-template-priority-CG/source/src/components/ViewPanelViewingTemplatePriority.test.tsx:3:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  55 passed (55)
+   Start at  13:11:21
+   Duration  16.18s (transform 4.99s, setup 0ms, import 12.55s, tests 2.01s, environment 1ms)
+

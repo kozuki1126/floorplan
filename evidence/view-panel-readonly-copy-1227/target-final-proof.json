@@ -1,0 +1,53 @@
+{
+  "terminal": "EXPLICIT_TARGET_AND_APP_TSC_PASS",
+  "scope": "Source-only view notice; previous unrelated test-discovery HOLD preserved; no browser or adoption",
+  "baselineCount": 1227,
+  "candidateCount": 1227,
+  "sameLogicalCount": 1225,
+  "exactChanges": {
+    "src/components/ViewPanel.tsx": {
+      "beforeSHA256": "364dd9ff05692d2e7a9e1cea1bec58b53f1acbfeb4141dcc61c784e28c1d8a74",
+      "afterSHA256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+      "afterGit": "0350ec056860f734100656bdea7314d9bdbb6821"
+    },
+    "src/components/ViewPanelViewingTemplatePriority.test.tsx": {
+      "beforeSHA256": "4261b427245f0b633928fa0252ae3c675f99e60c86d69e7dc21e3f422d97d8c8",
+      "afterSHA256": "478b7826dcc257d6f9d113b7cc128e9ab66526b81dd730398466701baa1a0580",
+      "afterGit": "dbc5c66beca0d0e1acfd195a177229d04a3027ab"
+    }
+  },
+  "firstTarget": {
+    "terminal": "HOLD_TEST_DISCOVERY",
+    "srcSuitesPassed": 6,
+    "testsPassed": 55,
+    "evidenceSuiteFailed": 1,
+    "exactFailure": "Cannot find module ../lib/builtinAssets imported from evidence/viewing-template-priority-CG/source/src/components/ViewPanel.tsx",
+    "log": {
+      "size": 1360,
+      "sha256": "f0b0be9dc805766142ff8e463be59083db3e606a054f4923484215cd98242c9f",
+      "git": "61b78a8e95ca59bcbefb20a2328c4250be7c2c2e"
+    }
+  },
+  "explicitTarget": {
+    "terminal": "PASS",
+    "suites": 6,
+    "tests": 55,
+    "durationSeconds": 17.38,
+    "log": {
+      "size": 251,
+      "sha256": "d60fe8ee9b7350e87f2fb01c430449dd4c76ac2c0fb090596c70cfc29ccd35c1",
+      "git": "1610edb69d4feda4e5caaf9cc63452cd7f55019c"
+    },
+    "scope": "six explicit src paths and evidence excluded; no test assertion/timeout changes"
+  },
+  "originalSourceProofGit": "0b390c0aa855ca754ff764805192ee6f88f1b987",
+  "browser": "HOLD actual browser unavailable; historical baseline screenshot only",
+  "appTsc": {
+    "session": 60594,
+    "exit": 0,
+    "logBytes": 0,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "priorObservationGit": "e8767f182dcb0c198046088440f5462d7dc55664",
+  "full": "parent session27745 pending, no claim"
+}

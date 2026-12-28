@@ -1,0 +1,816 @@
+{
+  "terminal": "PASS_LOCALMART_REFERENCE_NEUTRAL_PACKAGE_GEOMETRY_ONLY",
+  "scope": "NO placement, stock, product brand, fill, cooling, shelf support/load, stability, operation or registration. Geometric candidate for separate CG-only visual overlay future. Old 21 native unchanged.",
+  "nativeSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "rawSha": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+  "comparisonSha": "9afb121e86441ee0f8bff17e35a37f5cd31f13ac58a3c86001ea245b6090833d",
+  "sourceFixture": {
+    "assetPresetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+    "color": "#e5e7e6",
+    "depth": 0.6,
+    "fixtureTypeId": "type-fx-mart-chilled3",
+    "height": 1.5,
+    "id": "fx-mart-chilled3",
+    "kind": "fridge",
+    "levelId": "level_ground",
+    "locked": false,
+    "manufacturer": "パナソニック",
+    "model": "SAR-350TVC",
+    "name": "SAR-350TVC 多段ロー冷蔵ショーケース（前開放・側面ガラス・三棚空・停止）",
+    "phase": "new",
+    "placementMode": "floor",
+    "rotation": 180,
+    "shapeKey": "refrigerated-open-three-shelf-glass-sides-reference",
+    "sourceUrl": "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC",
+    "width": 0.89,
+    "x": 5.32,
+    "y": 0.25
+  },
+  "shelfReference": {
+    "supportStatus": "excluded-reference-only",
+    "topFLmm": 920,
+    "nextShelfUnderfaceReferenceFLmm": 1124.8,
+    "headResidualMm": 82.8,
+    "shelfPlanReferenceMm": [
+      5345,
+      394.5,
+      6185,
+      694.5
+    ],
+    "frontResidualMm": 61.5,
+    "sideResidualMm": [
+      107,
+      107
+    ],
+    "packagePitchMm": 80,
+    "bodyGapMm": 14,
+    "leftRightCenterFirstLastMm": [
+      5485,
+      6045
+    ]
+  },
+  "neutralDefinition": {
+    "referenceSource": "https://www.ecoleaf-jemai.jp/upload/label/file/prodobj-873-pdf.pdf#page=1",
+    "historicalManufacturerDeclaration": "Universal Can BC-05-006 350ml aluminum two-piece packaging, 66mm body diameter and 122mm height",
+    "notCurrentProductClaim": true,
+    "originalGeometricEnvelopeId": "neutral-can-dia66-h122-art-only-v1",
+    "outerMm": [
+      66,
+      66,
+      122
+    ],
+    "materialReference": "aluminum envelope",
+    "brandLabel": null,
+    "closedTopInternalDetail": "illustrative no functioning pull tab/content",
+    "scope": "CG-sidecar only; not actual SKU or native asset/stock."
+  },
+  "proposedCGReferenceRow": [
+    {
+      "id": "CG-neutral-can-1",
+      "centerPlanMm": [
+        5485,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5485.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5452.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5518.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5485.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5485.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-2",
+      "centerPlanMm": [
+        5565,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5565.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5532.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5598.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5565.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5565.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-3",
+      "centerPlanMm": [
+        5645,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5645.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5612.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5678.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5645.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5645.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-4",
+      "centerPlanMm": [
+        5725,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5725.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5692.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5758.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5725.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5725.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-5",
+      "centerPlanMm": [
+        5805,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5805.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5772.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5838.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5805.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5805.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-6",
+      "centerPlanMm": [
+        5885,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5885.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5852.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5918.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5885.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5885.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-7",
+      "centerPlanMm": [
+        5965,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5965.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5932.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5998.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5965.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            5965.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    },
+    {
+      "id": "CG-neutral-can-8",
+      "centerPlanMm": [
+        6045,
+        600
+      ],
+      "illustrativeBottomFlMm": 920,
+      "outerReferenceMm": [
+        66,
+        66,
+        122
+      ],
+      "referenceGeometryOnly": true,
+      "sourceShelfRays": [
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            6045.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            6012.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            6078.0,
+            600.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            6045.0,
+            567.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        },
+        {
+          "owner": "fx-mart-chilled3",
+          "node": 873,
+          "name": "Batch_trim",
+          "pointMm": [
+            6045.0,
+            633.0,
+            920.0000166893005
+          ],
+          "distanceMm": 122.00998331069947
+        }
+      ],
+      "openEnvelopeNoTargetTriangleAabbIntersection": true
+    }
+  ],
+  "gondola": {
+    "id": "fx-mart-gondola1-1",
+    "optionalShelvesAbsent": true,
+    "noGoodsPlaced": true
+  },
+  "floor": {
+    "nativeFinish": "terrazzo",
+    "rawMaterial": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7304607400847158,
+          0.6866853124288864,
+          0.6104955708001716,
+          1
+        ],
+        "metallicFactor": 0.015,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                7.2,
+                6.3999999999999995
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                7.2,
+                6.3999999999999995
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0,
+        "scale": 0.09,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              7.2,
+              6.3999999999999995
+            ]
+          }
+        }
+      },
+      "doubleSided": true,
+      "extras": {
+        "architecturalFloorPbrPreserved": true,
+        "architecturalTextureResolution": 512,
+        "normalOnlyMicroRelief": true,
+        "architecturalFloorRoughnessRange": [
+          0.74,
+          0.82
+        ],
+        "architecturalFloorNormalScale": 0.09,
+        "architecturalFloorChipCoverage": 0.001868865391906434,
+        "architecturalMacroResponseProfile": "floor-mineral",
+        "architecturalMacroResponse": {
+          "primaryCyclesPerMeter": [
+            0.46,
+            0.08,
+            0.62
+          ],
+          "secondaryCyclesPerMeter": [
+            0.79,
+            0.03,
+            -0.31
+          ],
+          "phase": 1.17,
+          "albedoAmplitude": 0.052,
+          "roughnessAmplitude": 0.085
+        },
+        "architecturalMacroResponseTextureCost": 0
+      },
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpFactor": 0
+        }
+      }
+    },
+    "textures": [
+      {
+        "index": 1,
+        "sha256": "598daf2ff8940118aa9acf36079a61b26f7becbbb69336aa3148b0a9762a4ec6",
+        "size": [
+          512,
+          512,
+          3
+        ],
+        "median": [
+          244.0,
+          241.0,
+          235.0
+        ],
+        "p05p95": [
+          [
+            243.0,
+            240.0,
+            234.0
+          ],
+          [
+            245.0,
+            242.0,
+            236.0
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "sha256": "4a249e33fe7c3497915be9f20255bdb24a8131a07d5f7b370fea0ae58c21cea9",
+        "size": [
+          512,
+          512,
+          3
+        ],
+        "median": [
+          0.0,
+          189.0,
+          255.0
+        ],
+        "p05p95": [
+          [
+            0.0,
+            189.0,
+            255.0
+          ],
+          [
+            0.0,
+            189.0,
+            255.0
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "sha256": "710c2e0bcb4560df5c2487d9198ac239b5bc53fcf0b6578a533790619ca7c71c",
+        "size": [
+          512,
+          512,
+          3
+        ],
+        "median": [
+          128.0,
+          127.0,
+          255.0
+        ],
+        "p05p95": [
+          [
+            128.0,
+            127.0,
+            255.0
+          ],
+          [
+            128.0,
+            127.0,
+            255.0
+          ]
+        ]
+      }
+    ]
+  }
+}
