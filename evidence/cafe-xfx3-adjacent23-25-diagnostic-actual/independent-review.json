@@ -1,0 +1,70 @@
+{
+  "terminal": "INDEPENDENT_XFX3_THREE_PNG_CONTINUITY_PASS_ONLY",
+  "receiptSha256": "260e1458c3504f9488f6adf986eab57c2bf5d571a83af22222758c6cadb148c2",
+  "allThreeDecodedExact": true,
+  "images": [
+    {
+      "index": 23,
+      "fileSha256": "73820aca66f54c8278f48410d5964a40c7dfe4cbc52b9ff51f7acf65feaeac10",
+      "decodedRgbSha256": "979fb934825c2d49d130652129f4afdaa8b641a27277581be8d47270f36adc8b",
+      "lumaPercentileDN": [
+        12.1954,
+        69.2808,
+        145.2556
+      ],
+      "decodedAllBlackPercent": 0.24479166666666669,
+      "decodedAllWhitePercent": 0.0,
+      "libraryFileId": "libfile_fde3_f-0b3478dfe484819186a48ca661e4c6dc_82339af13d2c81919adf618810d35f9d"
+    },
+    {
+      "index": 24,
+      "fileSha256": "b3dac129c586f1ac0609c264ab6af3177131dc0144b28c04e6e0dbc2639d4f08",
+      "decodedRgbSha256": "72befb4fcc83499f0ecd596acd7e8725271776b35d8e65d82ff295f067311e09",
+      "lumaPercentileDN": [
+        12.1954,
+        69.2086,
+        145.0682
+      ],
+      "decodedAllBlackPercent": 0.2534722222222222,
+      "decodedAllWhitePercent": 0.0,
+      "libraryFileId": "libfile_fde3_f-6c71728091848191b07153f1fa7aa27d_82339af13d2c81919adf618810d35f9d"
+    },
+    {
+      "index": 25,
+      "fileSha256": "e4763cdd71448aa3305fad353df9ba803f3c1bd2fb9bfef5c0190924070d52f8",
+      "decodedRgbSha256": "87f8f89183eb0dc653a4f2adaa9b172c99a61a5262f7a3fab197c6fb6c1614f1",
+      "lumaPercentileDN": [
+        12.1232,
+        69.2086,
+        144.96699999999996
+      ],
+      "decodedAllBlackPercent": 0.2612847222222222,
+      "decodedAllWhitePercent": 0.0,
+      "libraryFileId": "libfile_fde3_f-7662123d123081919bc6aed4de2436aa_82339af13d2c81919adf618810d35f9d"
+    }
+  ],
+  "pairChecks": [
+    {
+      "from": 23,
+      "to": 24,
+      "blockCount": 3600,
+      "meanDN": 1.0611970086805556,
+      "p95DN": 3.74093125,
+      "exactDriverAgreement": true
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "blockCount": 3600,
+      "meanDN": 1.0333895755208333,
+      "p95DN": 3.5053,
+      "exactDriverAgreement": true
+    }
+  ],
+  "visualFidelity": "HOLD_INVERSE_WINDING_AND_LINE_RENDER_SEMANTICS",
+  "visualReview": "HOLD: heavy 32spp undenoised noise, dark/flat checkout front and cropped ceiling/kitchen; path continuity metric is not perceptual quality certification",
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "qualityAdmission": false,
+  "packageAdmission": false
+}
