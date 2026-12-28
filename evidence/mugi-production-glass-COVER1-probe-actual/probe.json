@@ -1,0 +1,91 @@
+{
+  "terminal": "HOLD_COVER1_ACTUAL_SOCKET_OR_PANE_RAYS",
+  "sourceGLBSHA": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "sourceFingerprint": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5",
+  "material": "透明ガラス",
+  "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+  "object": "Mesh_186",
+  "socket": {
+    "alpha": 0.2800000011920929,
+    "alphaLinked": false,
+    "transmission": 0.9047999978065491,
+    "transmissionLinked": false,
+    "roughness": 0.11999999731779099,
+    "roughnessLinked": false,
+    "ior": 1.5,
+    "iorLinked": false,
+    "baseColor": [
+      0.520995557308197,
+      0.8069522380828857,
+      0.8549926280975342,
+      1.0
+    ],
+    "baseColorLinked": false,
+    "metallic": 0.0,
+    "metallicLinked": false,
+    "volumeNodes": [
+      {
+        "name": "Volume Absorption",
+        "color": [
+          0.48514994978904724,
+          0.7304607629776001,
+          0.6938717365264893,
+          1.0
+        ],
+        "density": 0.3125,
+        "colorLinked": false,
+        "densityLinked": false
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Volume Absorption",
+        "Volume",
+        "Material Output",
+        "Volume"
+      ]
+    ],
+    "surfaceRenderMethod": "BLENDED"
+  },
+  "gates": {
+    "singleOwner": false,
+    "importedTwelveTriangles": true,
+    "alphaCoverageExact": true,
+    "physicalTransmissionExact": true,
+    "roughnessExact": true,
+    "metallicExact": true,
+    "iorPhysicalDefaultUnchanged": true,
+    "surfaceTintExact": true,
+    "volumeExact": true,
+    "volumeOutputLinked": true,
+    "allFirstPane": false,
+    "allSecondPane": false,
+    "allOppositeFrontBack": false,
+    "allThicknessWithin0p1mm": false,
+    "noThirdPane": true,
+    "backgroundNativeRoleAtLeast95pct": false,
+    "sourcePristineAfterProbe": true
+  },
+  "sourcePureROI": [
+    65,
+    130,
+    240,
+    160
+  ],
+  "rayCounts": {
+    "total": 5250,
+    "firstNotPane": 5250
+  },
+  "normalThicknessRangeM": [],
+  "entryDistanceRangeM": [],
+  "normalDotRanges": [],
+  "backgroundRoles": [],
+  "backgroundRayRows": [],
+  "scope": "native geometry through-pane straight rays, not refracted optical path or actual transmitted pixel content; no source or material edits, no render, no physical installation certification"
+}
