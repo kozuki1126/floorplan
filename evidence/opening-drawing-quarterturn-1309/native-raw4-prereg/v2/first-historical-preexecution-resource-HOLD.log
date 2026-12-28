@@ -1,0 +1,17 @@
+/tmp/opening-drawing-six-1309-native-v2-prereg/qualification-pins.json: OK
+/tmp/opening-drawing-six-1309-native-v2-prereg/raw4.py: OK
+/tmp/opening-drawing-six-1309-native-v2-prereg/contract.mjs: OK
+/tmp/opening-drawing-six-1309-native-v2-prereg/run.sh: OK
+OPENING_1309_RAW4_V2_PRECHECK_EXACT_KNOWN_ASSET_LINKS_FULL_OFF_ON_REQUIRED
+EXACT_NODE_SPEC_27_ALL_CASE_TITLES_PASS
+MemAvailable:    4213320 kB
+tmpfs                    4984  4322       662      87% /tmp
+OPENING_1309_RAW4_V2_PRECHECK_EXACT_KNOWN_ASSET_LINKS_FULL_OFF_ON_REQUIRED
+Traceback (most recent call last):
+  File "/tmp/opening-drawing-six-1309-native-v2-prereg/raw4.py", line 105, in <module>
+    if a.mode!='pre':run(a.mode)
+                     ^^^^^^^^^^^
+  File "/tmp/opening-drawing-six-1309-native-v2-prereg/raw4.py", line 85, in run
+    assert int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M).group(1))>=4194304
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

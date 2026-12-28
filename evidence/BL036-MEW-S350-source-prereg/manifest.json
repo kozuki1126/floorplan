@@ -1,0 +1,209 @@
+{
+  "status": "SOURCE_ONLY_NOT_GENERATED_NO_ASSET_ADMISSION",
+  "candidate": {
+    "id": "maruzen-mew-s350-closed-off-float-stop-unmounted-reference",
+    "sku": "MEW-S350",
+    "manufacturer": "株式会社マルゼン",
+    "priority": "BL036 parent P0; seven source soup-equipment P1 references, no exact SKU or quantity",
+    "typicalUse": "compact tabletop electric bain-marie for soup/sauce/prepared food warming; two pan types, unlike direct heating or dispensing. Food service/QSR/takeout/ramen planning reference only.",
+    "nominalMm": [
+      350,
+      450,
+      260
+    ],
+    "modeledClosedReferenceMm": [
+      350,
+      475,
+      270
+    ],
+    "modeledLocalBoundsMm": [
+      -175,
+      -250,
+      0,
+      175,
+      225,
+      270
+    ],
+    "heightEstimate": true,
+    "sourceFloatStopInstalledWidthMm": 370,
+    "floatStopInstalled": false,
+    "sourceDrainProjectionMm": 25,
+    "sourceDrainXFromLeftMm": 40,
+    "sourceDrainFLmm": 40,
+    "sourceHoseDiameterMm": 10,
+    "sourceFootCentresMm": [
+      [
+        -149,
+        -174
+      ],
+      [
+        -149,
+        202
+      ],
+      [
+        149,
+        -174
+      ],
+      [
+        149,
+        202
+      ]
+    ],
+    "sourceFootPitchMm": [
+      298,
+      376
+    ],
+    "sourceFootHeightMm": 17,
+    "sourceTankOuterMm": [
+      315,
+      370,
+      160
+    ],
+    "sourcePots": {
+      "count": 2,
+      "hotelPanFraction": "1/3",
+      "outerMm": [
+        176,
+        325,
+        150
+      ],
+      "modelLongAxis": "X, back/front arrangement from top view",
+      "nominalCapacityEachL": 5.5,
+      "notUsableVolumeClaim": true
+    },
+    "sourceWaterMaxLWithPots": 6.3,
+    "bodyMaterial": "SUS430 #4",
+    "tankPan": "SUS304",
+    "sourcePower": "1-phase 100 V 0.9 kW, 50/60 Hz",
+    "sourceWeight": "old exact drawing10.9kg; current catalog rounded11kg; loaded support/load not inferred",
+    "sourceCord": "2m plug with earth adapter; omitted as flexible",
+    "referencePrice": "manufacturer listed tax-exclusive ¥101000 current product/2026.08 catalog; no entry or budget inclusion"
+  },
+  "officialSources": [
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/product/warmer-all/warmer-warmer/item-warmer_020-htm/",
+      "evidence": "exact MEW-S350 row and labeled product photo, current 2026.04.01 revised list"
+    },
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MEW-S350.pdf",
+      "evidence": "visually confirmed exact drawing title MEW-S350, number07088 date2017.12. PDF metadata title MEW-M370 is unrelated filename metadata, do not use that SKU. Top/front/side/float-stop illustration and table exact."
+    },
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/catalog/pdf/41801.pdf#page=4",
+      "evidence": "2026 August edition PDF page4; exact MEW-S350 table/photo and small top/side diagrams. Same oblique product photo family, not an independent rear photo."
+    },
+    {
+      "url": "https://www.maruzen-kitchen.co.jp/maruzen-cms/wp-content/uploads/2025/10/MEW-S350.jpg",
+      "evidence": "official labeled exact front-right/top photo visually observed, twin separate rounded rectangle stainless lids with recessed central grip, lower dark/orange OFF control plate and left green drain valve, feet. No image pixels copied. Rear surface/knob exact profile not photographically known."
+    }
+  ],
+  "duplicateAudit": {
+    "assetLedgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "gapMatrixSha256": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+    "rows": [
+      157,
+      64
+    ],
+    "onlyPriorSourceResearch": "assets/catalog/p0-warmer-grille-variant-source-priority-20261225.json SHA a00727e3397de3897cadf4a3398fa2d503b82e93d386f9912a477e52bef3953d",
+    "noRegisteredOrCandidate": "Exact MEW-S350 search in source/presets/public/catalog/sample, candidate archive names and /tmp model outputs: prior research only, no current exact SKU model evidence in checked source. Distinct MEWS-350 round pot model, MIHL10 existing registered heating, SWD15A already generated unregistered dispenser; no recreating either."
+  },
+  "sampleDemand": {
+    "currentNative": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+    "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+    "role": "soup / BL036 unplaced-reference, no requiredRectMm, no exact warming model placed. Current native YORU prep TRE-WT-180NB [1800,600,850] at x2.65m/y.25m exists; arithmetic candidate W350/D475 leaves1450/125, with float stop source W370 leaves1430. No designated support surface/placement coordinate, water/drain route/thermal support/load/working clearance/operational need unknown. Other MIHL source trial alternatives already recorded and not counted as missing or satisfying.",
+    "sixOtherAlt": [
+      "ramen-mihl10-reference-trial",
+      "ramen-mrycl06-fixed-trial",
+      "ramen-fryer-extension",
+      "ramen-vtb20-estimated-ticket-trial",
+      "ramen-bs096-width-trial",
+      "ramen-hr120bt-cold-access-trial"
+    ],
+    "quantity": "seven generic unplaced requirement alternatives; zero confirmed required MEW-S350 units. This is not new demand or a procurement recommendation.",
+    "preserve": "existing BL036 reference candidate and BL053 source/price/model/requirements unchanged"
+  },
+  "geometryDesign": {
+    "trueGeometry": "Near/Mid five body material groups, two actual hollow tapered pans with flange and two independent closed lids featuring actual cup recess and bridge supports; actual bath tank open, four feet, actual open φ10 outer drain tube proxy and source center, blank unlit controls, no source optical matching, no fake logo/text/warning labels. Far retains two lid recesses/bridge, four feet/outer source envelope/front drain/control silhouette; hidden pans/bath omitted, explicitly exterior-only.",
+    "uncertainty": "Lid top H270, rounded radii, handle details, frame/plate/join positions, front control profiles, tank wall dimensions beyond source envelope, pot taper, drain lever/hose bore, cabinet seams/back shape/finish are analytic estimates. Supplied float-stop not installed in model; W370 source mounted width separate, height/depth unknown. No fitted float-stop use/installation, no thermal plumbing, no liquid/contents, no power cord/hose, no physical mounting/safety/support load."
+  },
+  "staticPreflight": {
+    "scope": "Pure Python analytic mesh arrays and independent predicate definitions on synthetic mm coordinates only; not GLB/Blender or actual actual raw admission.",
+    "triangles": [
+      2808,
+      1740,
+      480
+    ],
+    "draws": [
+      5,
+      5,
+      5
+    ],
+    "componentCounts": [
+      [
+        9,
+        14,
+        8,
+        2,
+        1
+      ],
+      [
+        9,
+        14,
+        8,
+        2,
+        1
+      ],
+      [
+        3,
+        9,
+        8,
+        1,
+        1
+      ]
+    ],
+    "lidCupFloorMm": [
+      261.5,
+      261.5
+    ],
+    "potCavityFloorsMm": [
+      111.2,
+      111.2
+    ],
+    "bathFloorMm": 99,
+    "openHoseTipYmm": -250,
+    "coplanarMaxSyntheticMm2": [
+      4.5570116607247855e-12,
+      4.5570116607247855e-12,
+      5.2799293167873994e-14
+    ],
+    "staticManifoldAndPositiveVolume": true,
+    "ASTAll3": true
+  },
+  "rawGate": "Independent GLB binary all three exact counts/draws<=caps triangle2808/1740/480, AABB nominal body/closed reference ±.025mm, actual raw materials5, identity source extras, no textures/normal flips, duplicate0, per-component closed manifold/positive volume/winding, strict coplanar area<.05mm², two lid source dims and real depression actual ray, Near/Mid two flanged open pots and actual open bath cavity rays, Far omitted internal, 4 feet source centers, open tube no cap center ray + true tip −250, three blank control first hits. First HOLD retains original.",
+  "visualGate": "Two fixed CPU1 640×640 RGB8/48spp native actual views front-top/rear-top same studio neutral ground/light/camera profile. Front exact whole silhouette proportions, 2 independently readable rounded lids/recess/bridge grips, front drain green lever/off switch/knob/lamp arrangement and bottom feet. Rear-top shows both lids, back/side/wall seams and two rear feet; rear exact photo unverified, only drawing/neutral generic surface reference. Strict reject white washout/metal flatness/noise obscuring source form, merged/fake cavity, control confusion/false operation/float-stop, cropped silhouette. Local dimensions vs holistic visual/physical/registration separate; actual source photo labels/logo not reproduced. Even local visual PASS not registration or actual placement. No threshold retune or guessed fit.",
+  "files": [
+    {
+      "path": "generate.py",
+      "git": "e4a1014f794f62cbeb6de2d01c3cc8409a7cdacc",
+      "sha256": "6c1ce7d2fc95f7d87985a97b951e6aeea8e5eff0612d49bdf18ef35e2f30b21c"
+    },
+    {
+      "path": "verify_raw.py",
+      "git": "f2b2eff0af46c6b2632bbfd9e0b2b204a99ae5c1",
+      "sha256": "64087090b1dcdda8900b1359b30bf725ddb3033ebdf855d83918c3cb782f0fd6"
+    },
+    {
+      "path": "studio.py",
+      "git": "fdc6c15e07966b4737374e27df3ad6cae323a678",
+      "sha256": "53d155b00fd1458aeddf93142b9102ba0a8f5e76fcf065c5697a1adb1693304b"
+    }
+  ],
+  "commands": [
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-source-v1/generate.py -- /tmp/mew-s350-v1",
+    "python /tmp/mew-s350-source-v1/verify_raw.py /tmp/mew-s350-v1 > /tmp/mew-s350-v1/raw-proof.json",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-source-v1/studio.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json front-top",
+    "blender -b -t 1 --python-exit-code 23 --python /tmp/mew-s350-source-v1/studio.py -- /tmp/mew-s350-v1 /tmp/mew-s350-v1/raw-proof.json rear-top"
+  ],
+  "admission": "No actual Blender or raw GLB yet; root-only resource grant and preserved actual receipts. No modifications to original assets, ledger counts, active presets, native documents, cost or requirement statuses."
+}
