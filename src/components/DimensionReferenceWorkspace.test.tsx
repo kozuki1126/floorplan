@@ -81,3 +81,19 @@ describe('BL039 scope-specific notice, registered scale is not an unregistered c
   expect(edited).not.toContain('data-role="uds-tabletop-reference"');
  });
 });
+
+describe('RSC provisional nominal reference, not an ordinary product',()=>{
+ it('explicit draft and reference result keep assumed closed pose, unknown price, source and non-admission visible',async()=>{
+  const doc=bakery(),raw=JSON.stringify(doc),draft={...blankReferenceDraft('level_ground'),candidateKey:'rsc-d150kh' as const,xMm:'350',yMm:'5200',frameEnabled:true,frameX:'350',frameY:'5200',frameW:'3500',frameD:'650'};
+  const entry=value(entryFromDraft(draft,'ref:rsc')),version=value(await referenceVersionForEntries(raw,doc,[entry]));
+  const text=renderToStaticMarkup(<DimensionReferenceMeasurementCard measurement={version.measured[0]}/>);
+  for(const t of ['RSC-D150KH','未登録・視覚HOLD','原寸参考 W×D×H','1,500×450×800','閉姿勢は推定','価格未確認','積算対象外','胴部 W×D（資料）','1,460 × 410','系列写真・寸法図（部分開）','元の設備要求は未充足','+2,000 / +200','数量、概算、書類の合計へ追加しません'])expect(text).toContain(t);
+  expect(text).not.toContain('0円');expect(text).not.toContain('>価格資料</a>');expect(text).not.toContain('実寸確認済み');
+  expect((text.match(/data-reference-summary=/g)||[]).length).toBe(4);
+  expect(text.indexOf('価格未確認')).toBeLessThan(text.indexOf('data-reference-details'));
+  expect(text).not.toMatch(/<details[^>]*open=""[^>]*data-reference-details/);
+  const full=renderToStaticMarkup(<DimensionReferenceWorkspaceView doc={doc} draft={draft} version={version} loading={false} stale={false} error="" canUndo={true} confirmClose={false} {...callbacks}/>);
+  for(const t of ['RSC-D150KH 1500×450×800 mm（原寸参考・閉推定）','閉姿勢は推定・視覚HOLD・価格未確認（積算対象外）','data-reference-id="ref:rsc"','寸法参考に追加','参照試験JSONを保存'])expect(full).toContain(t);
+  expect(full).not.toContain('GLB 3Dモデル');expect(pilotDraft(doc,'rsc-d150kh')).toBeNull();expect(JSON.stringify(doc)).toBe(raw);
+ });
+});

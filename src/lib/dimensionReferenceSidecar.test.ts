@@ -25,9 +25,11 @@ async function create(d:FloorplanDocument,entries:unknown){return value(await cr
 async function measure(d:FloorplanDocument,s:DimensionReferenceSidecar){return value(await measureDimensionReferenceSidecar(s,raw(d),d));}
 
 describe('dimension-reference sidecar V1, never normal fixtures',()=>{
- it('uses four exact source-bound readonly candidates, no registration/physical status',()=>{
-  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3','mrs180fwtr2']);
-  expect(catalog.map(x=>[x.nominalMm,x.modelClosedBoundsMm,x.referencePriceExTaxYen,x.visual,x.adoption,x.realOccupiedMm])).toEqual([
+ it('preserves four exact prior candidates and adds one explicit RSC reference, no registration/physical status',async()=>{
+  expect(catalog.map(x=>x.candidateKey)).toEqual(['bw186n','to500-sa1208','hr120b3','mrs180fwtr2','rsc-d150kh']);
+  const priorDigest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(catalog.slice(0,4))));
+  expect(Array.from(new Uint8Array(priorDigest),v=>v.toString(16).padStart(2,'0')).join('')).toBe('988ba275813154b2b949ff3a78e57cddc7a823c5bca0f7ed4f98258baca816c7');
+  expect(catalog.slice(0,4).map(x=>[x.nominalMm,x.modelClosedBoundsMm,x.referencePriceExTaxYen,x.visual,x.adoption,x.realOccupiedMm])).toEqual([
    [[1800,600,800],[-900,-300,0,900,300,800],88000,'HOLD','not-registered',null],
    [[412,570,700],[-206,-285,0,206,285,700],190000,'HOLD','not-registered',null],
    [[1200,800,1910],[-600,-433,0,600,400,1910],1463000,'HOLD','not-registered',null],
@@ -123,5 +125,39 @@ describe('dimension-reference sidecar V1, never normal fixtures',()=>{
   expect(await createDimensionReferenceSidecar(raw(doc),doc,[bwEntry])).toEqual({ok:false,reason:'invalid-comparison'});
   const invalid=base();invalid.project.footprint={schemaVersion:4,coordinateUnit:'m',base:{id:'reference-test-empty-set',regions:[]},levelOverrides:[]};
   expect(await createDimensionReferenceSidecar(raw(invalid),invalid,[bwEntry])).toEqual({ok:false,reason:'invalid-base'});
+ });
+});
+
+describe('RSC-D150KH source-bound provisional nominal reference',()=>{
+ const c=catalog.find(x=>x.candidateKey==='rsc-d150kh')!;
+ const e:ReferenceEntry={id:'ref:rsc',candidateKey:'rsc-d150kh',nearSha256:c.nearSha256,levelId:'level_ground',xMm:350,yMm:5200,rotationDeg:0,frameMm:[350,5200,3500,650]};
+ it('pins exact manufacturer nominal, raw model and visual HOLD, closed pose assumed and unknown price',async()=>{
+  expect(c).toMatchObject({nominalMm:[1500,450,800],sourceBodyWdMm:[1460,410],modelClosedBoundsMm:[-750,-225,0,750,225,800],modelPoseStatus:'assumed-closed',nearSha256:'dfe036fb4d7de71b1fa54f4901d930d830d08e3e697fc96a77bbfb3e5c6b976d',nearByteLength:44720,rawArchiveBlob:'fb7078f90e8b27f42db6d87aeb65d76026de0897',visualHoldArchive:'0e384651b8c50de19e4af8c0ce05606a2aeeb9c7',visual:'HOLD',adoption:'not-registered',realOccupiedMm:null,operatingClearanceMm:null,referencePriceExTaxYen:null,priceSourceUrl:null,priceObservedJst:null});
+  expect(Object.isFrozen(c.sourceBodyWdMm)).toBe(true);
+  const doc=base(),before=raw(doc),s=await create(doc,[e]),[m]=await measure(doc,s);
+  expect(m.modelClosedMm).toEqual([1500,450,800]);expect(m.flBottomMm).toBe(0);expect(m.flTopMm).toBe(800);
+  expect(m.frame?.sizeResidualMm[0]).toBeCloseTo(2000,6);expect(m.frame?.sizeResidualMm[1]).toBeCloseTo(200,6);
+  expect(m.candidateReferencePrice).toEqual({yen:null,dateJst:null,sourceUrl:null,scope:'unknown-not-budget'});
+  expect(m).toMatchObject({fulfillment:false,physicalCertification:false,defaultExport:false});
+  const saved=value(await exportDimensionReferenceSidecar(s,before,doc));expect(value(await parseDimensionReferenceSidecar(saved,before,doc))).toEqual(s);
+  expect(JSON.parse(saved).entries).toEqual([e]);expect(parseDocument(saved)).toBeNull();expect(raw(doc)).toBe(before);
+ });
+ it('keeps prior reference serialization and known price exact alongside new candidate',async()=>{
+  const d=base(),before=raw(d),only=await create(d,[bwEntry]),mix=await create(d,[bwEntry,e]);
+  expect(mix.entries[0]).toEqual(only.entries[0]);expect(mix.base).toEqual(only.base);
+  const onlyJSON=value(await exportDimensionReferenceSidecar(only,before,d));
+  expect(onlyJSON).toBe(JSON.stringify({app:'floorplan-dimension-reference',schemaVersion:1,scope:'dimension-reference-only',base:only.base,entries:[bwEntry]},null,2));
+  const [b]=await measure(d,only);
+  expect(b.candidateReferencePrice).toEqual({yen:88000,dateJst:'2026-12-26',sourceUrl:'https://www.maruzen-kitchen.co.jp/product/work-equipment/cooking-table/item-ct_030/',scope:'manufacturer-ex-tax-reference-not-budget'});
+  expect(raw(d)).toBe(before);
+ });
+ it('fails closed on source, native placement, price and pose overrides; stale source rejected',async()=>{
+  const d=base(),before=raw(d);
+  for(const [patch,reason] of [[{nearSha256:bw.nearSha256},'source-mismatch'],[{candidateKey:'rsc-d150nh'},'unknown-candidate'],[{placementMode:'floor'},'invalid-sidecar'],[{supportFixtureId:'support'},'invalid-sidecar'],[{hostWallId:'wall'},'invalid-sidecar'],[{unitCostYen:0},'invalid-sidecar'],[{modelPoseStatus:'verified'},'invalid-sidecar'],[{fulfillment:true},'invalid-sidecar'],[{levelId:'foreign'},'invalid-level']] as const){
+   expect(await createDimensionReferenceSidecar(before,d,[{...e,...patch}])).toEqual({ok:false,reason});
+  }
+  const s=await create(d,[e]),edited={...d,project:{...d.project,notes:d.project.notes+' edited'}};
+  expect(await parseDimensionReferenceSidecar(JSON.stringify(s),raw(edited),edited)).toEqual({ok:false,reason:'base-mismatch'});
+  expect(raw(d)).toBe(before);
  });
 });
