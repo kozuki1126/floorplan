@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART three independent fixed camera static probes only; no renderer or video admission",
+  "source": {
+    "nativeSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "canonicalSha": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068",
+    "rawGlbSha": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+    "rawComparatorV2Sha": "9afb121e86441ee0f8bff17e35a37f5cd31f13ac58a3c86001ea245b6090833d",
+    "sourceFiles": 1226,
+    "sourceInventory": "7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07",
+    "levelId": "level_ground",
+    "footprintMm": [
+      10800,
+      9600
+    ],
+    "ceilingHeightMm": 2700,
+    "registeredCeilingCount": 0,
+    "fixtureCount": 21,
+    "fixtureTriangles": 46066,
+    "standalone": true
+  },
+  "axis": {
+    "native": "plan x-right y-front, local FL mm",
+    "glTF": "[(x-5400)/1000,FL/1000,(y-4800)/1000]",
+    "blender": "[(x-5400)/1000,(4800-y)/1000,FL/1000]"
+  },
+  "sensorWidthMm": 36,
+  "aspect": [
+    16,
+    9
+  ],
+  "nearClipMm": 100,
+  "eyeMarginMm": 230,
+  "nearFrustumProbeMm": 350,
+  "targetRayHalfOffsetMm": 60,
+  "targetCenterRequired": true,
+  "targetHitsMinimumOf5": 3,
+  "exteriorReferenceNotRendered": {
+    "eyeMm": [
+      5400,
+      24000,
+      1620
+    ],
+    "targetMm": [
+      5400,
+      9600,
+      1650
+    ],
+    "lensMm": 40
+  },
+  "entryTransition": {
+    "kind": "hard-cut",
+    "reason": "closed-door-reference",
+    "openingId": "opening-mart-entry",
+    "expectedRawSlidingLeaves": [
+      0,
+      1
+    ],
+    "sourceOnlyNoDoorMotion": true
+  },
+  "shots": [
+    {
+      "id": "I-central",
+      "title": "中央陳列通路",
+      "eyeMm": [
+        5213,
+        7600,
+        1620
+      ],
+      "targetMm": [
+        5765,
+        550,
+        1130
+      ],
+      "lensMm": 28,
+      "targetFixtureId": "fx-mart-chilled3",
+      "sourceIntent": "central clear aisle 2274mm AABB gap only, source chilled case at back; shelf goods absent"
+    },
+    {
+      "id": "I-refrigeration",
+      "title": "冷蔵壁面",
+      "eyeMm": [
+        5200,
+        2500,
+        1620
+      ],
+      "targetMm": [
+        5765,
+        550,
+        1130
+      ],
+      "lensMm": 28,
+      "targetFixtureId": "fx-mart-chilled3",
+      "sourceIntent": "three nearby registered SAR350 display surfaces; OFF and empty, no cooling claim"
+    },
+    {
+      "id": "I-checkout",
+      "title": "セルフ会計",
+      "eyeMm": [
+        3000,
+        8000,
+        1620
+      ],
+      "targetMm": [
+        1200,
+        7625,
+        1240
+      ],
+      "lensMm": 35,
+      "targetFixtureId": "fx-mart-pos",
+      "sourceIntent": "actual raw WebSpeeza tower vertices FL1050–1380 X960–1440 Y7540–7710; checkout support/operation unverified"
+    }
+  ],
+  "compositionReviewIfLaterRender": {
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 16,
+    "mode": "fixed diagnostic stills only, no extra geometry/ceiling/site/stock; separate neutral light rig prereg if granted",
+    "currentNativeLighting": "none modeled",
+    "sourceMaterialChanges": false
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}

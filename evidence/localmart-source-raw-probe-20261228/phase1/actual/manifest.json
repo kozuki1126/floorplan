@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART source static raw A0/A1 reference only; original comparator HOLD preserved; independent V2 actual PASS; no renderer/video/package admission",
+  "files": [
+    {
+      "path": "A0/manifest.json",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/manifest.json",
+      "bytes": 1372,
+      "sha256": "714b95f0f6898fcdaa3e363ffbe8c565f97bcc6d2432c0073d8d07e449be8734",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/supervisor-stdout.log",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1.log",
+      "bytes": 193,
+      "sha256": "44893b88972c869cd7b0975aac118b168452eb071fe468bd00177082584fb077",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/supervisor.json",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/supervisor.json",
+      "bytes": 1702,
+      "sha256": "391b01c2ede81aad54404f984636b2cd96941f7b3c446e8d322a391f66025274",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/worker.log",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/worker.log",
+      "bytes": 228,
+      "sha256": "9e47d5e7559153f1569144ba2e9595eeb4528366a75538435a4fa5c44d2159f2",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/worker/offline-diagnostic.glb",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/worker/offline-diagnostic.glb",
+      "bytes": 9077852,
+      "sha256": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/worker/receipt.json",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/worker/receipt.json",
+      "bytes": 4013136,
+      "sha256": "66e69be90afc2b263ab950a611f04296e22a7930db0824e719698f9d8b98cd0b",
+      "mode": "0o644"
+    },
+    {
+      "path": "A0/worker/trace.jsonl",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a0-v1/worker/trace.jsonl",
+      "bytes": 2611194,
+      "sha256": "7cd6badc2d3a2e5068ce7708a74b665499fd54891eb91ec47faee5f9ec33c182",
+      "mode": "0o644"
+    },
+    {
+      "path": "A1/manifest.json",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a1-v1/manifest.json",
+      "bytes": 1372,
+      "sha256": "5361d190a8e05eb465b66dcba61a022d107d43bd25d81c8c19b1b3ef11a20b52",
+      "mode": "0o644"
+    },
+    {
+      "path": "A1/supervisor-stdout.log",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a1-v1.log",
+      "bytes": 193,
+      "sha256": "0ecca3663f4721f92a43b46c19ed3968d4693b3fa19599d3d80291fd421b58bc",
+      "mode": "0o644"
+    },
+    {
+      "path": "A1/supervisor.json",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a1-v1/supervisor.json",
+      "bytes": 1702,
+      "sha256": "5a95ea04f5b1061911ee3c9612ee1f0e950e2e127a7d2f0704a4fbaf539f9a33",
+      "mode": "0o644"
+    },
+    {
+      "path": "A1/worker.log",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a1-v1/worker.log",
+      "bytes": 228,
+      "sha256": "dcc9f6418aaecf77bf1af9533bb10316004dd5bf0e103f33900f0704c22a4199",
+      "mode": "0o644"
+    },
+    {
+      "path": "A1/worker/trace.jsonl",
+      "sourcePath": "/tmp/offline-cg-result-localmart-raw-a1-v1/worker/trace.jsonl",
+      "bytes": 2608162,
+      "sha256": "dbc8f26308b13d16a88e376a3df401786667565104c9efc317634455a3d45d0c",
+      "mode": "0o644"
+    },
+    {
+      "path": "comparator/V1-HOLD.log",
+      "sourcePath": "/tmp/localmartRawCompare-v1.log",
+      "bytes": 253,
+      "sha256": "11c6d79a0fce571e0e183e2cd69ce73192b5b9bb34c4fcb090ab8778b6623876",
+      "mode": "0o644"
+    },
+    {
+      "path": "comparator/V2-PASS.log",
+      "sourcePath": "/tmp/localmartRawCompare-v2.log",
+      "bytes": 293342,
+      "sha256": "9afb121e86441ee0f8bff17e35a37f5cd31f13ac58a3c86001ea245b6090833d",
+      "mode": "0o644"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "A1/worker/offline-diagnostic.glb",
+      "exactCopyOf": "A0/worker/offline-diagnostic.glb",
+      "bytes": 9077852,
+      "sha256": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b"
+    },
+    {
+      "path": "A1/worker/receipt.json",
+      "exactDerivedFrom": "A0/worker/receipt.json",
+      "substitutions": [
+        {
+          "before": "\"arm\": \"A0\"",
+          "after": "\"arm\": \"A1\"",
+          "count": 1
+        },
+        {
+          "before": "714b95f0f6898fcdaa3e363ffbe8c565f97bcc6d2432c0073d8d07e449be8734",
+          "after": "5361d190a8e05eb465b66dcba61a022d107d43bd25d81c8c19b1b3ef11a20b52",
+          "count": 1
+        }
+      ],
+      "bytes": 4013136,
+      "sha256": "f0cb7b4809ae3b6e972167773e085f564906ed91f5c1763f526fbc97e052ef2f"
+    }
+  ],
+  "archiveBytes": 1962798,
+  "archiveSha256": "45b8cef15f984c4b9d385476c9553f70a318ed8c9d6155dca184250fe9938a86",
+  "parts": [
+    {
+      "index": 0,
+      "bytes": 480000,
+      "sha256": "a5fa200d0a2ce48b430832d87b1e0ca09e60434ed17c7ff297d2e6c4428bc599",
+      "git": "7e6af25cbbd3a72230c4de22d89f7a43f4c028c2",
+      "remoteGit": "7e6af25cbbd3a72230c4de22d89f7a43f4c028c2",
+      "ok": true
+    },
+    {
+      "index": 1,
+      "bytes": 480000,
+      "sha256": "517ac38e250343d5b807689132331e357b14fbaa252509daeadfb8c1645958ee",
+      "git": "dadebf6860c17d21d19056d36047d83a0919deb4",
+      "remoteGit": "dadebf6860c17d21d19056d36047d83a0919deb4",
+      "ok": true
+    },
+    {
+      "index": 2,
+      "bytes": 480000,
+      "sha256": "e1ed9a6e1282670f5888d9aa57bac29cf51e9e1e6406bbb15354ea5787eb702f",
+      "git": "6725a66b8823793ef53d80f1455994ec0c15e082",
+      "remoteGit": "6725a66b8823793ef53d80f1455994ec0c15e082",
+      "ok": true
+    },
+    {
+      "index": 3,
+      "bytes": 480000,
+      "sha256": "60af585f9ddc0b2312e860e98c9eb6bc1958f399a6e81ba18781cf2ef3ab4a35",
+      "git": "a93afe119bf7f140050b9bbbbd8031d27d005a3d",
+      "remoteGit": "a93afe119bf7f140050b9bbbbd8031d27d005a3d",
+      "ok": true
+    },
+    {
+      "index": 4,
+      "bytes": 42798,
+      "sha256": "16e336196c953fe0aee029afd5af04884b0a60fbf3413db290f03972894b43af",
+      "git": "7496fe0e63b6063e9e5c611da71cca09071e135c",
+      "remoteGit": "7496fe0e63b6063e9e5c611da71cca09071e135c",
+      "ok": true
+    }
+  ],
+  "restoration": {
+    "format": "USTAR/gzip, concatenate parts in numeric order, verify full archive SHA and each source member, restore A1 exact raw copy and exact two receipt substitutions once",
+    "directReadVerification": true,
+    "aliasExactVerified": true
+  },
+  "sourcePreregGit": "de662dae7dd42db136c8b0b0862fdd23a877f028",
+  "phase0ActualProofGit": "04e4a17b156c53f0d81d3ce995b5247b71411074",
+  "comparisonV1": {
+    "sourceGit": "003fe91b9a671029cf4ed5063987ac4da35080ee",
+    "terminal": "HOLD",
+    "error": "PNG IEND",
+    "preserved": true
+  },
+  "comparisonV2": {
+    "sourceGit": "24ee1376205818f31144130c46d7e62237ac9d97",
+    "terminal": "LOCALMART_RAW_A0_A1_STATIC_REFERENCE_PASS_ONLY",
+    "actualSha": "9afb121e86441ee0f8bff17e35a37f5cd31f13ac58a3c86001ea245b6090833d",
+    "rawWholeByteExact": true,
+    "receiptOnlyArmManifestDiffExact": true,
+    "rawFixtureTriangles": 46066,
+    "rawMaxAabbErrorMm": 0.00009536743172944284,
+    "logicalPNG": 343,
+    "uniqueImageViews": 16,
+    "paddingSourceSha": "318c588c527d03528a60610a4fc420018375a5c1bcf520e48f3666c5bc28d90d",
+    "logicalPaddingCounts": {
+      "0": 167,
+      "1": 1,
+      "2": 7,
+      "3": 168
+    },
+    "uniquePaddingCounts": {
+      "0": 6,
+      "1": 1,
+      "2": 5,
+      "3": 4
+    }
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
