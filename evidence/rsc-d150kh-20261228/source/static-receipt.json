@@ -1,0 +1,1253 @@
+{
+  "terminal": "PASS_STATIC_NOMINAL_CLOSED_SOURCE_ONLY",
+  "results": [
+    {
+      "lod": "near",
+      "triangles": 820,
+      "draws": 5,
+      "closedComponents": 17,
+      "boundsMM": [
+        [
+          -750.0,
+          -225.0,
+          0
+        ],
+        [
+          750.0,
+          225.0,
+          800
+        ]
+      ],
+      "bodyWDmm": [
+        1460,
+        410
+      ],
+      "groups": [
+        {
+          "role": "top_light_approx",
+          "name": "top",
+          "triangles": 140,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              794
+            ],
+            [
+              750.0,
+              225.0,
+              800
+            ]
+          ],
+          "minimumAreaMM2": 0.7347267433822865,
+          "signedVolumeMM3": 4048966.819499056
+        },
+        {
+          "role": "top_dark_edge_approx",
+          "name": "edge",
+          "triangles": 140,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              775
+            ],
+            [
+              750.0,
+              225.0,
+              794
+            ]
+          ],
+          "minimumAreaMM2": 0.7347267433822865,
+          "signedVolumeMM3": 12821728.26174701
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_left",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -205,
+              12
+            ],
+            [
+              -712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_right",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -205,
+              12
+            ],
+            [
+              730,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "rear_panel",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              191,
+              30
+            ],
+            [
+              712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 5215.0,
+          "signedVolumeMM3": 14852320.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "lower_deck",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -187,
+              32
+            ],
+            [
+              712,
+              191,
+              50
+            ]
+          ],
+          "minimumAreaMM2": 3402.0,
+          "signedVolumeMM3": 9688896.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "interior_shelf_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -171,
+              350
+            ],
+            [
+              712,
+              191,
+              368
+            ]
+          ],
+          "minimumAreaMM2": 3258.0,
+          "signedVolumeMM3": 9278784.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "bottom_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              46
+            ],
+            [
+              712,
+              -187,
+              57
+            ]
+          ],
+          "minimumAreaMM2": 99.0,
+          "signedVolumeMM3": 281952.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "top_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              760
+            ],
+            [
+              712,
+              -177,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 210.0,
+          "signedVolumeMM3": 598080.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -201,
+              0
+            ],
+            [
+              -712,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              174,
+              0
+            ],
+            [
+              -712,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -201,
+              0
+            ],
+            [
+              730,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              174,
+              0
+            ],
+            [
+              730,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "left_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -710,
+              -200,
+              57
+            ],
+            [
+              8,
+              -192,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "right_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -8,
+              -186,
+              57
+            ],
+            [
+              710,
+              -178,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "left_pull_ring_hypothesis",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              -684.0,
+              -204,
+              401.0
+            ],
+            [
+              -666.0,
+              -200,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 2.3293714059225965,
+          "signedVolumeMM3": 559.0491374214444
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "right_pull_ring_hypothesis",
+          "triangles": 192,
+          "boundsMM": [
+            [
+              666.0,
+              -190,
+              401.0
+            ],
+            [
+              684.0,
+              -186,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 2.3293714059225965,
+          "signedVolumeMM3": 559.0491374214444
+        }
+      ],
+      "scope": "RSC-D150KH exact catalog nominal; closed leaf/shelf/foot/handle/section/finish approximate, no functional or placement claim",
+      "rays": [
+        {
+          "name": "top",
+          "firstRole": "top_light_approx",
+          "distanceMM": 19.999999999999556
+        },
+        {
+          "name": "dark_edge",
+          "firstRole": "top_dark_edge_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "left_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "left_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 46.0
+        },
+        {
+          "name": "right_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "left_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_case_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "side",
+          "firstRole": "white_case_approx",
+          "distanceMM": 50.0
+        },
+        {
+          "name": "under_deck",
+          "firstRole": "white_case_approx",
+          "distanceMM": 42.0
+        },
+        {
+          "name": "left_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "right_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    },
+    {
+      "lod": "mid",
+      "triangles": 500,
+      "draws": 5,
+      "closedComponents": 17,
+      "boundsMM": [
+        [
+          -750.0,
+          -225.0,
+          0
+        ],
+        [
+          750.0,
+          225.0,
+          800
+        ]
+      ],
+      "bodyWDmm": [
+        1460,
+        410
+      ],
+      "groups": [
+        {
+          "role": "top_light_approx",
+          "name": "top",
+          "triangles": 76,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              794
+            ],
+            [
+              750.0,
+              225.0,
+              800
+            ]
+          ],
+          "minimumAreaMM2": 5.709488187275791,
+          "signedVolumeMM3": 4048896.285731691
+        },
+        {
+          "role": "top_dark_edge_approx",
+          "name": "edge",
+          "triangles": 76,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              775
+            ],
+            [
+              750.0,
+              225.0,
+              794
+            ]
+          ],
+          "minimumAreaMM2": 5.709488187275791,
+          "signedVolumeMM3": 12821504.90481702
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_left",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -205,
+              12
+            ],
+            [
+              -712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_right",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -205,
+              12
+            ],
+            [
+              730,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "rear_panel",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              191,
+              30
+            ],
+            [
+              712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 5215.0,
+          "signedVolumeMM3": 14852320.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "lower_deck",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -187,
+              32
+            ],
+            [
+              712,
+              191,
+              50
+            ]
+          ],
+          "minimumAreaMM2": 3402.0,
+          "signedVolumeMM3": 9688896.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "interior_shelf_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -171,
+              350
+            ],
+            [
+              712,
+              191,
+              368
+            ]
+          ],
+          "minimumAreaMM2": 3258.0,
+          "signedVolumeMM3": 9278784.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "bottom_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              46
+            ],
+            [
+              712,
+              -187,
+              57
+            ]
+          ],
+          "minimumAreaMM2": 99.0,
+          "signedVolumeMM3": 281952.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "top_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              760
+            ],
+            [
+              712,
+              -177,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 210.0,
+          "signedVolumeMM3": 598080.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -201,
+              0
+            ],
+            [
+              -712,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              174,
+              0
+            ],
+            [
+              -712,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -201,
+              0
+            ],
+            [
+              730,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              174,
+              0
+            ],
+            [
+              730,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "left_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -710,
+              -200,
+              57
+            ],
+            [
+              8,
+              -192,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "right_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -8,
+              -186,
+              57
+            ],
+            [
+              710,
+              -178,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "left_pull_ring_hypothesis",
+          "triangles": 96,
+          "boundsMM": [
+            [
+              -684.0,
+              -204,
+              401.0
+            ],
+            [
+              -666.0,
+              -200,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 4.499999999999915,
+          "signedVolumeMM3": 539.9999999999983
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "right_pull_ring_hypothesis",
+          "triangles": 96,
+          "boundsMM": [
+            [
+              666.0,
+              -190,
+              401.0
+            ],
+            [
+              684.0,
+              -186,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 4.499999999999915,
+          "signedVolumeMM3": 539.9999999999983
+        }
+      ],
+      "scope": "RSC-D150KH exact catalog nominal; closed leaf/shelf/foot/handle/section/finish approximate, no functional or placement claim",
+      "rays": [
+        {
+          "name": "top",
+          "firstRole": "top_light_approx",
+          "distanceMM": 19.99999999999978
+        },
+        {
+          "name": "dark_edge",
+          "firstRole": "top_dark_edge_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "left_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "left_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 46.0
+        },
+        {
+          "name": "right_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "left_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_case_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "side",
+          "firstRole": "white_case_approx",
+          "distanceMM": 50.0
+        },
+        {
+          "name": "under_deck",
+          "firstRole": "white_case_approx",
+          "distanceMM": 42.0
+        },
+        {
+          "name": "left_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "right_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    },
+    {
+      "lod": "far",
+      "triangles": 372,
+      "draws": 5,
+      "closedComponents": 17,
+      "boundsMM": [
+        [
+          -750.0,
+          -225.0,
+          0
+        ],
+        [
+          750.0,
+          225.0,
+          800
+        ]
+      ],
+      "bodyWDmm": [
+        1460,
+        410
+      ],
+      "groups": [
+        {
+          "role": "top_light_approx",
+          "name": "top",
+          "triangles": 44,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              794
+            ],
+            [
+              750.0,
+              225.0,
+              800
+            ]
+          ],
+          "minimumAreaMM2": 32.14540831866746,
+          "signedVolumeMM3": 4048622.230298701
+        },
+        {
+          "role": "top_dark_edge_approx",
+          "name": "edge",
+          "triangles": 44,
+          "boundsMM": [
+            [
+              -750.0,
+              -225.0,
+              775
+            ],
+            [
+              750.0,
+              225.0,
+              794
+            ]
+          ],
+          "minimumAreaMM2": 40.59292911256304,
+          "signedVolumeMM3": 12820637.062612554
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_left",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -205,
+              12
+            ],
+            [
+              -712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "side_right",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -205,
+              12
+            ],
+            [
+              730,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 3690.0,
+          "signedVolumeMM3": 5630940.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "rear_panel",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              191,
+              30
+            ],
+            [
+              712,
+              205,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 5215.0,
+          "signedVolumeMM3": 14852320.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "lower_deck",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -187,
+              32
+            ],
+            [
+              712,
+              191,
+              50
+            ]
+          ],
+          "minimumAreaMM2": 3402.0,
+          "signedVolumeMM3": 9688896.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "interior_shelf_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -171,
+              350
+            ],
+            [
+              712,
+              191,
+              368
+            ]
+          ],
+          "minimumAreaMM2": 3258.0,
+          "signedVolumeMM3": 9278784.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "bottom_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              46
+            ],
+            [
+              712,
+              -187,
+              57
+            ]
+          ],
+          "minimumAreaMM2": 99.0,
+          "signedVolumeMM3": 281952.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "top_track_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -712,
+              -205,
+              760
+            ],
+            [
+              712,
+              -177,
+              775
+            ]
+          ],
+          "minimumAreaMM2": 210.0,
+          "signedVolumeMM3": 598080.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              -201,
+              0
+            ],
+            [
+              -712,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_left_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -730,
+              174,
+              0
+            ],
+            [
+              -712,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_front",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              -201,
+              0
+            ],
+            [
+              730,
+              -174,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_case_approx",
+          "name": "foot_right_rear",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              712,
+              174,
+              0
+            ],
+            [
+              730,
+              201,
+              12
+            ]
+          ],
+          "minimumAreaMM2": 108.0,
+          "signedVolumeMM3": 5832.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "left_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -710,
+              -200,
+              57
+            ],
+            [
+              8,
+              -192,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "white_sliding_leaf_approx",
+          "name": "right_closed_hypothesis",
+          "triangles": 12,
+          "boundsMM": [
+            [
+              -8,
+              -186,
+              57
+            ],
+            [
+              710,
+              -178,
+              760
+            ]
+          ],
+          "minimumAreaMM2": 2812.0,
+          "signedVolumeMM3": 4038032.0
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "left_pull_ring_hypothesis",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              -684.0,
+              -204,
+              401.0
+            ],
+            [
+              -666.0,
+              -200,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 6.363961030678894,
+          "signedVolumeMM3": 509.11688245431696
+        },
+        {
+          "role": "round_pull_metal_approx",
+          "name": "right_pull_ring_hypothesis",
+          "triangles": 64,
+          "boundsMM": [
+            [
+              666.0,
+              -190,
+              401.0
+            ],
+            [
+              684.0,
+              -186,
+              419.0
+            ]
+          ],
+          "minimumAreaMM2": 6.363961030678894,
+          "signedVolumeMM3": 509.11688245431696
+        }
+      ],
+      "scope": "RSC-D150KH exact catalog nominal; closed leaf/shelf/foot/handle/section/finish approximate, no functional or placement claim",
+      "rays": [
+        {
+          "name": "top",
+          "firstRole": "top_light_approx",
+          "distanceMM": 19.999999999999833
+        },
+        {
+          "name": "dark_edge",
+          "firstRole": "top_dark_edge_approx",
+          "distanceMM": 25.0
+        },
+        {
+          "name": "left_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_door",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "left_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 46.0
+        },
+        {
+          "name": "right_pull_ring",
+          "firstRole": "round_pull_metal_approx",
+          "distanceMM": 60.0
+        },
+        {
+          "name": "left_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 49.99999999999999
+        },
+        {
+          "name": "right_pull_center",
+          "firstRole": "white_sliding_leaf_approx",
+          "distanceMM": 63.99999999999999
+        },
+        {
+          "name": "rear",
+          "firstRole": "white_case_approx",
+          "distanceMM": 45.0
+        },
+        {
+          "name": "side",
+          "firstRole": "white_case_approx",
+          "distanceMM": 50.0
+        },
+        {
+          "name": "under_deck",
+          "firstRole": "white_case_approx",
+          "distanceMM": 42.0
+        },
+        {
+          "name": "left_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        },
+        {
+          "name": "right_foot",
+          "firstRole": "white_case_approx",
+          "distanceMM": 10.0
+        }
+      ],
+      "outsideRaysClear": 3
+    }
+  ]
+}
