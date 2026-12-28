@@ -1,0 +1,806 @@
+{
+  "scope": "source-only next distinct scene plan; no render, no adoption",
+  "pins": {
+    "/tmp/cafe-p0-ceil1-xfx3-native-source/cafe-P0-CEIL1-XFX3-off-reference.floorplan.json": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "/tmp/cafe-xfx3-walkthrough-reference-v1/canonical-native.json": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+    "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/offline-diagnostic.glb": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+    "/tmp/offline-cg-result-xfx3-off-passive-v1/manifest.json": "6c00b634f5fd18d4615fc941ba103285d0785a631c4f163a1c134fe6dc86b61a",
+    "/tmp/offline-cg-result-xfx3-off-passive-v1/supervisor.json": "7e32cd8dec6d8879fdda58a70c46e95d37ff0de2753ebd1114944a6ee6f23bd7",
+    "/tmp/offline-cg-result-xfx3-off-passive-v1/worker/receipt.json": "167c66a2bf38c6f3beb5cdaacd6a4c92dc7ceba19e9429643035625a9bcb5133",
+    "/tmp/cafe-xfx3-cinematography-v3/cinematic-11s-xfx3-off-v3.floorplan-walkthrough.json": "1c325791f08d82dbeec158993df0aa45e2cbec2a6859853bc0cd8cc4e04f2795",
+    "/tmp/cafe-xfx3-cinematography-v3/source-camera-math.json": "c91f3e31fcba6aaec51d03ff8409e9c59a0fe997b901d1393e086ba15a194bff",
+    "/tmp/cafe-xfx3-cinematography-v3/source-receipt.json": "24f964bf7468d8e8e976bca9f2d189f0460e272942cccf5162a9ced342a08da7",
+    "/tmp/cafe-xfx3-cinematic264-static-actual.json": "5142d1e470f6c4be168580bb4b8a45c43f80709b5d397820c0385f4d6e39c645",
+    "/tmp/cafe-xfx3-cinematic264-representative-stills-actual/receipt.json": "8b1010a6ed76db7a1cf55df0a641aac5c9e52ff07c8a85d55dff946530ed6964",
+    "/tmp/cafe-frame144-lighting-actual-v2/receipt.json": "cb1b2caa585877b39cd5426fa652440b52ba9c42e7f33117b02327fea49e77fb",
+    "/tmp/cafe-frame144-lighting-actual-v2/B-dining-reference-rig.png": "d36c1f7186d9b494b852d78cfd9a22eadeeb51078a7911ebae92921238ec97cf",
+    "/tmp/cafe-xfx3-mode-aware-lineage-actual.json": "abb902e2e126b289c3b0d088e43f3df307774e004caead10436d2702e95f3bb8",
+    "/tmp/cafe-xfx3-oak-import-NEW.json": "f39a11de2bfeb7442d9e352ed600a0e313e6aaf21e28af97ee79501b49b03059",
+    "/tmp/cafe-p0-ambient-EFG-actual/receipt.json": "c48d062c3e6b20bdb0e4646b9e3c532ed62347abaaa786aec1dee44647793e87",
+    "/tmp/cafe-xfx3-cov1-frame48-actual-NEW/receipt.json": "86564f58c120d43ba9fac2117fc36c50bb694c23dcd43b4c6615fc59a22df77b",
+    "/tmp/cafe-xfx3-trec1-frame228-restoration-v2-NEW/receipt.json": "89325939fef1dab03f9bb1715a90ca56a7761cc5303197e8cf159d3df82682a5"
+  },
+  "frames": [
+    {
+      "index": 48,
+      "shotId": "whole-facade",
+      "pose": {
+        "index": 48,
+        "shotId": "whole-facade",
+        "levelId": "level_ground",
+        "localFrame": 48,
+        "timeSecondsExact": {
+          "numerator": 2,
+          "denominator": 1
+        },
+        "localTimeSecondsExact": {
+          "numerator": 2,
+          "denominator": 1
+        },
+        "firstFrameOfShot": false,
+        "transitionAtFirstFrame": null,
+        "planEyeMmFL": [
+          4500.0,
+          24750.0,
+          1620.0
+        ],
+        "gltfEyeM": [
+          0.0,
+          1.62,
+          19.0
+        ],
+        "blenderEyeM": [
+          0.0,
+          -19.0,
+          1.62
+        ],
+        "gltfForward": [
+          0.0,
+          -0.01660148535,
+          -0.999862185846
+        ],
+        "blenderForward": [
+          0.0,
+          0.999862185846,
+          -0.01660148535
+        ],
+        "blenderUp": [
+          0.0,
+          0.01660148535,
+          0.999862185846
+        ],
+        "blenderCameraBasisRows": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.01660148535,
+            -0.999862185846
+          ],
+          [
+            0.0,
+            0.999862185846,
+            0.01660148535
+          ]
+        ],
+        "blenderQuaternionWXYZ": [
+          0.712952132106,
+          0.701212704766,
+          0.0,
+          0.0
+        ],
+        "aim": {
+          "kind": "target",
+          "planTargetMmFL": [
+            4500.0,
+            11500.0,
+            1400.0
+          ],
+          "gltfTargetM": [
+            0.0,
+            1.4,
+            5.75
+          ],
+          "blenderTargetM": [
+            0.0,
+            -5.75,
+            1.4
+          ]
+        },
+        "lens": {
+          "sensorFit": "HORIZONTAL",
+          "focalLengthMm": 40.0,
+          "sensorWidthMm": 36.0,
+          "sensorHeightEquivalentMm": 20.25,
+          "nearClipM": 0.05,
+          "horizontalFovDeg": 48.455490635908,
+          "verticalFovDeg": 28.409272326265,
+          "aspect": {
+            "width": 16,
+            "height": 9
+          },
+          "pixelAspect": 1
+        }
+      },
+      "durationSecondsObserved": 45.86257262899744,
+      "actualStaticProjectedTargets": [
+        {
+          "frame": 48,
+          "target": "all-source-mesh-envelope",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.10089762792277762,
+              0.2858738002007827
+            ],
+            [
+              0.8991023720772224,
+              0.7320470440333758
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.10089761582907059,
+              0.28587379031534277
+            ],
+            [
+              0.8991023841709294,
+              0.7320470485364301
+            ]
+          ],
+          "maxAbsNormalizedDrift": 1.2093707035809587e-08,
+          "allInside": true,
+          "widthFraction": 0.7982047441544449,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        },
+        {
+          "frame": 48,
+          "target": "source-signage",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.11108065422943941,
+              0.2858738002007827
+            ],
+            [
+              0.8889193457705606,
+              0.34864714509382094
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.11108064057336903,
+              0.28587379031534277
+            ],
+            [
+              0.8889193594266309,
+              0.34864711825358397
+            ]
+          ],
+          "maxAbsNormalizedDrift": 2.6840236977410115e-08,
+          "allInside": true,
+          "widthFraction": 0.7778386915411213,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        }
+      ],
+      "actualStaticFiniteTargetRays": 0
+    },
+    {
+      "index": 144,
+      "shotId": "dining-establish",
+      "pose": {
+        "index": 144,
+        "shotId": "dining-establish",
+        "levelId": "level_ground",
+        "localFrame": 48,
+        "timeSecondsExact": {
+          "numerator": 6,
+          "denominator": 1
+        },
+        "localTimeSecondsExact": {
+          "numerator": 2,
+          "denominator": 1
+        },
+        "firstFrameOfShot": false,
+        "transitionAtFirstFrame": null,
+        "planEyeMmFL": [
+          1050.0,
+          10550.0,
+          1620.0
+        ],
+        "gltfEyeM": [
+          -3.45,
+          1.62,
+          4.8
+        ],
+        "blenderEyeM": [
+          -3.45,
+          -4.8,
+          1.62
+        ],
+        "gltfForward": [
+          0.82732552519,
+          -0.045126846829,
+          -0.559907173614
+        ],
+        "blenderForward": [
+          0.82732552519,
+          0.559907173614,
+          -0.045126846829
+        ],
+        "blenderUp": [
+          0.037372665097,
+          0.025292611732,
+          0.998981264937
+        ],
+        "blenderCameraBasisRows": [
+          [
+            0.560478152359,
+            0.037372665097,
+            -0.82732552519
+          ],
+          [
+            -0.828169210203,
+            0.025292611732,
+            -0.559907173614
+          ],
+          [
+            0.0,
+            0.998981264937,
+            0.045126846829
+          ]
+        ],
+        "blenderQuaternionWXYZ": [
+          0.638533008332,
+          0.610339801627,
+          -0.323916506427,
+          -0.338879064984
+        ],
+        "aim": {
+          "kind": "target",
+          "planTargetMmFL": [
+            6000.0,
+            7200.0,
+            1350.0
+          ],
+          "gltfTargetM": [
+            1.5,
+            1.35,
+            1.45
+          ],
+          "blenderTargetM": [
+            1.5,
+            -1.45,
+            1.35
+          ]
+        },
+        "lens": {
+          "sensorFit": "HORIZONTAL",
+          "focalLengthMm": 24.0,
+          "sensorWidthMm": 36.0,
+          "sensorHeightEquivalentMm": 20.25,
+          "nearClipM": 0.05,
+          "horizontalFovDeg": 73.739795291688,
+          "verticalFovDeg": 45.747330381253,
+          "aspect": {
+            "width": 16,
+            "height": 9
+          },
+          "pixelAspect": 1
+        }
+      },
+      "durationSecondsObserved": 135.65731704000063,
+      "actualStaticProjectedTargets": [
+        {
+          "frame": 144,
+          "target": "fixture-fictional-cafe-morning-light-seat1-t",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.4507101452905001,
+              0.5765629235196313
+            ],
+            [
+              0.5574116411559126,
+              0.7334423177394689
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.4507101584031004,
+              0.5765629229264382
+            ],
+            [
+              0.5574116571983937,
+              0.73344233098666
+            ]
+          ],
+          "maxAbsNormalizedDrift": 1.6042481121303354e-08,
+          "allInside": true,
+          "widthFraction": 0.1067014958654125,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        },
+        {
+          "frame": 144,
+          "target": "fixture-fictional-cafe-morning-light-seat3-t",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.6955253556156709,
+              0.6058006895076624
+            ],
+            [
+              0.8062855057316217,
+              0.813148776675676
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.6955253544454123,
+              0.6058006868496784
+            ],
+            [
+              0.8062854918638724,
+              0.8131487773801566
+            ]
+          ],
+          "maxAbsNormalizedDrift": 1.3867749282248099e-08,
+          "allInside": true,
+          "widthFraction": 0.11076015011595086,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        }
+      ],
+      "actualStaticFiniteTargetRays": 10
+    },
+    {
+      "index": 228,
+      "shotId": "checkout-medium",
+      "pose": {
+        "index": 228,
+        "shotId": "checkout-medium",
+        "levelId": "level_ground",
+        "localFrame": 36,
+        "timeSecondsExact": {
+          "numerator": 19,
+          "denominator": 2
+        },
+        "localTimeSecondsExact": {
+          "numerator": 3,
+          "denominator": 2
+        },
+        "firstFrameOfShot": false,
+        "transitionAtFirstFrame": null,
+        "planEyeMmFL": [
+          4950.0,
+          8350.0,
+          1620.0
+        ],
+        "gltfEyeM": [
+          0.45,
+          1.62,
+          2.6
+        ],
+        "blenderEyeM": [
+          0.45,
+          -2.6,
+          1.62
+        ],
+        "gltfForward": [
+          0.033035881256,
+          -0.059464586262,
+          -0.997683613943
+        ],
+        "blenderForward": [
+          0.033035881256,
+          0.997683613943,
+          -0.059464586262
+        ],
+        "blenderUp": [
+          0.001967947459,
+          0.059432013276,
+          0.998230415776
+        ],
+        "blenderCameraBasisRows": [
+          [
+            0.99945222884,
+            0.001967947459,
+            -0.033035881256
+          ],
+          [
+            -0.033094444664,
+            0.059432013276,
+            -0.997683613943
+          ],
+          [
+            0.0,
+            0.998230415776,
+            0.059464586262
+          ]
+        ],
+        "blenderQuaternionWXYZ": [
+          0.727727426372,
+          0.685666761135,
+          -0.011348988666,
+          -0.012045166519
+        ],
+        "aim": {
+          "kind": "target",
+          "planTargetMmFL": [
+            5100.0,
+            3820.0,
+            1350.0
+          ],
+          "gltfTargetM": [
+            0.6,
+            1.35,
+            -1.93
+          ],
+          "blenderTargetM": [
+            0.6,
+            1.93,
+            1.35
+          ]
+        },
+        "lens": {
+          "sensorFit": "HORIZONTAL",
+          "focalLengthMm": 30.0,
+          "sensorWidthMm": 36.0,
+          "sensorHeightEquivalentMm": 20.25,
+          "nearClipM": 0.05,
+          "horizontalFovDeg": 61.927513064147,
+          "verticalFovDeg": 37.299077508103,
+          "aspect": {
+            "width": 16,
+            "height": 9
+          },
+          "pixelAspect": 1
+        }
+      },
+      "durationSecondsObserved": 145.91546517000097,
+      "actualStaticProjectedTargets": [
+        {
+          "frame": 228,
+          "target": "fixture-fictional-cafe-service-redesign-bl005-reference",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.08063721148159914,
+              0.5787687961708208
+            ],
+            [
+              0.338236592086256,
+              0.9642778161357162
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.08063723520205296,
+              0.5787688085205294
+            ],
+            [
+              0.3382366230062166,
+              0.9642778149524325
+            ]
+          ],
+          "maxAbsNormalizedDrift": 3.091996059190194e-08,
+          "allInside": true,
+          "widthFraction": 0.25759938060465687,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        },
+        {
+          "frame": 228,
+          "target": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+          "actualProjectedBoundsNormalized": [
+            [
+              0.6320991861780697,
+              0.6396000844831456
+            ],
+            [
+              0.9351510660644724,
+              0.9516337657187196
+            ]
+          ],
+          "rawProjectedBoundsNormalized": [
+            [
+              0.632099131392467,
+              0.6396000706585798
+            ],
+            [
+              0.9351510214905379,
+              0.9516337623263578
+            ]
+          ],
+          "maxAbsNormalizedDrift": 5.478560272109689e-08,
+          "allInside": true,
+          "widthFraction": 0.3030518798864027,
+          "widthGate": true,
+          "scope": "projected source geometry, not pixel visibility"
+        }
+      ],
+      "actualStaticFiniteTargetRays": 10
+    }
+  ],
+  "priorityFrame": 144,
+  "nativeFixtureCount": 34,
+  "nativeAssetCount": 14,
+  "sourceCeilingFLmm": 2740,
+  "sourceNativeXFX3State": "OFF",
+  "referenceRigB": [
+    {
+      "id": "virtual-dining-task-seat0",
+      "locationM": [
+        -1.600000023841858,
+        -1.4850000143051147,
+        2.680000066757202
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "quaternion": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.100000023841858,
+        0.6700000166893005
+      ],
+      "illustrativeEnergyW": 36.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-dining-task-seat1",
+      "locationM": [
+        2.5999999046325684,
+        -0.7850000262260437,
+        2.680000066757202
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "quaternion": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.100000023841858,
+        0.6700000166893005
+      ],
+      "illustrativeEnergyW": 36.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-dining-task-seat2",
+      "locationM": [
+        -1.600000023841858,
+        -4.284999847412109,
+        2.680000066757202
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "quaternion": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.100000023841858,
+        0.6700000166893005
+      ],
+      "illustrativeEnergyW": 36.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-dining-task-seat3",
+      "locationM": [
+        2.5999999046325684,
+        -3.384999990463257,
+        2.680000066757202
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "quaternion": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.100000023841858,
+        0.6700000166893005
+      ],
+      "illustrativeEnergyW": 36.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-east-wall-wash-1",
+      "locationM": [
+        3.5,
+        -1.1749999523162842,
+        2.4000000953674316
+      ],
+      "actualNormal": [
+        0.8376106023788452,
+        0.0,
+        -0.5462677478790283
+      ],
+      "quaternion": [
+        0.6217451095581055,
+        0.33679822087287903,
+        -0.3367982506752014,
+        -0.6217450499534607
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8999999761581421,
+        0.18000000715255737
+      ],
+      "illustrativeEnergyW": 18.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-east-wall-wash-2",
+      "locationM": [
+        3.5,
+        -4.150000095367432,
+        2.4000000953674316
+      ],
+      "actualNormal": [
+        0.8376106023788452,
+        0.0,
+        -0.5462677478790283
+      ],
+      "quaternion": [
+        0.6217451095581055,
+        0.33679822087287903,
+        -0.3367982506752014,
+        -0.6217450499534607
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8999999761581421,
+        0.18000000715255737
+      ],
+      "illustrativeEnergyW": 18.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-ceiling-bounce-1",
+      "locationM": [
+        0.0,
+        -1.25,
+        2.200000047683716
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quaternion": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.2000000476837158,
+        0.25
+      ],
+      "illustrativeEnergyW": 18.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    },
+    {
+      "id": "virtual-ceiling-bounce-2",
+      "locationM": [
+        0.0,
+        -3.75,
+        2.200000047683716
+      ],
+      "actualNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quaternion": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shape": "RECTANGLE",
+      "sizeM": [
+        1.2000000476837158,
+        0.25
+      ],
+      "illustrativeEnergyW": 18.0,
+      "temperatureK": 3500,
+      "spreadRad": 3.1415927410125732,
+      "emissionNodeStrength": 1,
+      "scope": "no native fixture geometry/actual photometry"
+    }
+  ],
+  "referenceRigWorld": [
+    0.65,
+    0.65,
+    0.65
+  ],
+  "referenceRigWorldStrength": 0.45,
+  "historicalLocalLightingThresholds": {
+    "groupMedianGainDN": {
+      "table1": 12,
+      "table3": 12,
+      "wall": 15,
+      "ceiling": 10,
+      "floor": 10
+    },
+    "gainFraction": 0.7,
+    "gainMinDN": 5,
+    "globalMedianGainDN": 20,
+    "globalP95MaxDN": 220,
+    "newNearWhiteFractionMax": 0.01,
+    "kitchenControlMedianDeltaDN": [
+      -3,
+      25
+    ],
+    "windowControlMedianAbsoluteDeltaMaxDN": 12,
+    "a0a1DecodedExact": true
+  },
+  "existingHolds": [
+    "inverse-winding 64 and 36 mode1 line semantics",
+    "whole image quality",
+    "EGF ambient",
+    "COV1 pane",
+    "TREC apron old result not a full adoption"
+  ],
+  "flags": {
+    "rendererAdmission": false,
+    "qualityAdmission": false,
+    "packageAdmission": false,
+    "videoAdmission": false,
+    "audio": "none",
+    "video": "none"
+  }
+}
