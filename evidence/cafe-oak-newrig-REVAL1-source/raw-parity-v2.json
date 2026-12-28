@@ -1,0 +1,443 @@
+{
+  "terminal": "PASS_REVAL1_RAW_FLOOR_EXACT_SOURCE_ONLY",
+  "gates": {
+    "nodeIndex": true,
+    "node": true,
+    "mesh": true,
+    "mat": true,
+    "attributes": true,
+    "indices": true,
+    "exactWorldTransformExpectedUnrelatedRootExtras": true,
+    "exactResolvedTextureBytesAndSampler": true
+  },
+  "oldGLB": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+  "newGLB": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+  "oldNative": "6d79768dc06785927d97f591312f07176808b032731319db66b648f87de9b244",
+  "newNative": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+  "floor": {
+    "nodeIndex": 2,
+    "node": {
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.08,
+        0,
+        1
+      ],
+      "name": "Shell_Floor",
+      "extras": {
+        "footprintSetId": "fps_1ghfjuorqz1nj",
+        "footprintRegionId": "fpr_1xsxb8klk52xk",
+        "footprintSlab": true,
+        "verticalFloorPenetrationIds": [],
+        "verticalFloorPenetrationConnectionIds": []
+      },
+      "mesh": 0
+    },
+    "parentChain": [
+      {
+        "name": "Level_Model_1\u968e_level_ground",
+        "extras": {
+          "levelId": "level_ground",
+          "levelElevation": 0
+        }
+      },
+      {
+        "name": "Floorplan_DetailedExportModel",
+        "extras": {
+          "exportQuality": "detailed",
+          "viewportIndependent": true,
+          "verticalCirculationSafety": "blocked",
+          "verticalCirculationDiagnosticCount": 1,
+          "verticalCirculationDiagnostics": [
+            {
+              "category": "design",
+              "id": "vertical-design:vertical.levels.insufficient:global:all",
+              "code": "vertical.levels.insufficient",
+              "severity": "error",
+              "fatal": true,
+              "message": "At least two levels are required for vertical circulation."
+            }
+          ],
+          "blockedVerticalConnectionIds": [],
+          "generator": "floorplan v3.0",
+          "units": "meters",
+          "projectName": "\u67b6\u7a7a\u5e97\u8217\uff5c\u671d\u706f\u73c8\u7432 Morning Light",
+          "storeType": "cafe",
+          "importedFixtureCount": 34,
+          "cgExport": {
+            "version": 1,
+            "ceilingPolicy": "include-registered",
+            "registeredCeilingIds": [
+              "ceiling-fictional-cafe-P0-service-reference-v1"
+            ],
+            "includedCeilingIds": [
+              "ceiling-fictional-cafe-P0-service-reference-v1"
+            ],
+            "removedPlanningRows": [
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+                "role": "kind-surface"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-kitchen",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-order",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-pickup",
+                "role": "kind-surface"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-pickup",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-queue",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+                "role": "kind-surface"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-dining-west",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+                "role": "kind-surface"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-dining-east",
+                "role": "tint"
+              },
+              {
+                "zoneId": "zone-fictional-cafe-morning-light-entrance",
+                "role": "tint"
+              }
+            ],
+            "passiveCeiling": {
+              "policy": "passive-registered-white",
+              "changedCeilingIds": [
+                "ceiling-fictional-cafe-P0-service-reference-v1"
+              ],
+              "untouchedCeilingIds": []
+            }
+          }
+        }
+      }
+    ],
+    "mesh": {
+      "primitives": [
+        {
+          "mode": 4,
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0
+        }
+      ]
+    },
+    "mat": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8227857543924378,
+          0.6653872982754769,
+          0.46207699964472876,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                5,
+                6.388888888888888
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                5,
+                6.388888888888888
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0,
+        "scale": 0.14,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              5,
+              6.388888888888888
+            ]
+          }
+        }
+      },
+      "doubleSided": true,
+      "extras": {
+        "architecturalFloorPbrPreserved": true,
+        "architecturalTextureResolution": 512,
+        "normalOnlyMicroRelief": true,
+        "architecturalMacroResponseProfile": "floor-mineral",
+        "architecturalMacroResponse": {
+          "primaryCyclesPerMeter": [
+            0.46,
+            0.08,
+            0.62
+          ],
+          "secondaryCyclesPerMeter": [
+            0.79,
+            0.03,
+            -0.31
+          ],
+          "phase": 1.17,
+          "albedoAmplitude": 0.052,
+          "roughnessAmplitude": 0.085
+        },
+        "architecturalMacroResponseTextureCost": 0
+      },
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpFactor": 0
+        }
+      }
+    },
+    "attributes": {
+      "POSITION": {
+        "record": {
+          "bufferView": 0,
+          "componentType": 5126,
+          "count": 24,
+          "max": [
+            4.5,
+            0.07999999821186066,
+            5.75
+          ],
+          "min": [
+            -4.5,
+            -0.07999999821186066,
+            -5.75
+          ],
+          "type": "VEC3"
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 288,
+            "target": 34962,
+            "byteStride": 12
+          },
+          "sha256": "d08868faac248b1060fafe4a9e10225fca6b4d8038977ba18fe43e6eb7599109"
+        }
+      },
+      "NORMAL": {
+        "record": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 24,
+          "max": [
+            1,
+            1,
+            1
+          ],
+          "min": [
+            -1,
+            -1,
+            -1
+          ],
+          "type": "VEC3"
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 288,
+            "byteLength": 288,
+            "target": 34962,
+            "byteStride": 12
+          },
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593"
+        }
+      },
+      "TEXCOORD_0": {
+        "record": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 24,
+          "max": [
+            1,
+            1
+          ],
+          "min": [
+            0,
+            0
+          ],
+          "type": "VEC2"
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 576,
+            "byteLength": 192,
+            "target": 34962,
+            "byteStride": 8
+          },
+          "sha256": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+        }
+      }
+    },
+    "indices": {
+      "record": {
+        "bufferView": 3,
+        "componentType": 5123,
+        "count": 36,
+        "max": [
+          23
+        ],
+        "min": [
+          0
+        ],
+        "type": "SCALAR"
+      },
+      "buffer": {
+        "record": {
+          "buffer": 0,
+          "byteOffset": 768,
+          "byteLength": 72,
+          "target": 34963
+        },
+        "sha256": "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898"
+      }
+    },
+    "textures": {
+      "albedo": {
+        "record": {
+          "sampler": 1,
+          "source": 1
+        },
+        "sampler": {
+          "magFilter": 9729,
+          "minFilter": 9987,
+          "wrapS": 10497,
+          "wrapT": 10497
+        },
+        "image": {
+          "mimeType": "image/png",
+          "bufferView": 3923
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 5977584,
+            "byteLength": 143748
+          },
+          "sha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+        }
+      },
+      "MR": {
+        "record": {
+          "sampler": 0,
+          "source": 0
+        },
+        "sampler": {
+          "magFilter": 9729,
+          "minFilter": 9987,
+          "wrapS": 10497,
+          "wrapT": 10497
+        },
+        "image": {
+          "mimeType": "image/png",
+          "bufferView": 3922
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 5902368,
+            "byteLength": 75216
+          },
+          "sha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+        }
+      },
+      "normal": {
+        "record": {
+          "sampler": 2,
+          "source": 2
+        },
+        "sampler": {
+          "magFilter": 9729,
+          "minFilter": 9987,
+          "wrapS": 10497,
+          "wrapT": 10497
+        },
+        "image": {
+          "mimeType": "image/png",
+          "bufferView": 3924
+        },
+        "buffer": {
+          "record": {
+            "buffer": 0,
+            "byteOffset": 6121332,
+            "byteLength": 157836
+          },
+          "sha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+        }
+      }
+    }
+  },
+  "textureRelocations": {
+    "albedo": {
+      "oldImageView": 3908,
+      "newImageView": 3923,
+      "oldByteOffset": 5909464,
+      "newByteOffset": 5977584,
+      "resolvedBytesSHA": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+    },
+    "MR": {
+      "oldImageView": 3907,
+      "newImageView": 3922,
+      "oldByteOffset": 5834248,
+      "newByteOffset": 5902368,
+      "resolvedBytesSHA": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+    },
+    "normal": {
+      "oldImageView": 3909,
+      "newImageView": 3924,
+      "oldByteOffset": 6053212,
+      "newByteOffset": 6121332,
+      "resolvedBytesSHA": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+    }
+  },
+  "priorV1HOLD": "full parent extras and embedded absolute buffer index/offset equality false; prior log retained",
+  "scope": "raw sole same floor owner, parent chain, material and all buffer views exact; native import graph and current camera first hits require separate actual nonrender proof"
+}

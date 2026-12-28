@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/cafe-oak-newrig-REVAL1-source/raw-parity.py", line 27, in <module>
+    g={k:x[k]==y[k]for k in x};assert all(g.values()),g
+                                      ^^^^^^^^^^^^^^^
+AssertionError: {'nodeIndex': True, 'node': True, 'parentChain': False, 'mesh': True, 'mat': True, 'attributes': True, 'indices': True, 'textures': False}
