@@ -1,0 +1,20 @@
+MemAvailable:    4300456 kB
+mode=historical
+/tmp/floorpoint-quarterturn-1303-native-prereg/qualification-pins.json: OK
+/tmp/floorpoint-quarterturn-1303-native-prereg/raw4.py: OK
+/tmp/floorpoint-quarterturn-1303-native-prereg/contract.mjs: OK
+/tmp/floorpoint-quarterturn-1303-native-prereg/run.sh: OK
+/tmp/offline-cg-quarterturn-1303-pure.log: OK
+EXACT_ACTUAL_NODE_SPEC_27_ALL_CASE_TITLES_PASS_NO_RERUN
+QUARTERTURN_1303_RAW4_PRECHECK_EXACT_FULL_AND_OFF_REQUIRED
+MemAvailable:    4223768 kB
+tmpfs                    4984  4293       692      87% /tmp
+QUARTERTURN_1303_RAW4_PRECHECK_EXACT_FULL_AND_OFF_REQUIRED
+Traceback (most recent call last):
+  File "/tmp/floorpoint-quarterturn-1303-native-prereg/raw4.py", line 63, in <module>
+    if a.mode!='pre':run(a.mode)
+                     ^^^^^^^^^^^
+  File "/tmp/floorpoint-quarterturn-1303-native-prereg/raw4.py", line 44, in run
+    assert int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M).group(1))>=4194304
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,97 @@
+{
+  "terminal": "V2_ACTUAL_PRE_INHERITED_STAGE_GIT_PIN_HOLD_AND_APPEND_ONLY_CORRECTION_SOURCE_ONLY",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "sourceManifestGit": "28d98138c07147fea5e9e70bf4c93be155665104",
+  "firstPreregGit": "a923d8a986b5dd470ef044f285f7ff17c417bca9",
+  "firstPreHold": {
+    "session": 27588,
+    "transcribedToolOutputOnly": true,
+    "rawLocalLogExists": false,
+    "observedStderr": "Traceback (most recent call last):\n  File \"/tmp/opening-location-panel-v2-actual.py\", line 19, in <module>\n    for p,g in PINS.items():pin(p,g)\n                            ^^^^^^^\n  File \"/tmp/opening-location-panel-v2-actual.py\", line 14, in pin\n    def pin(p,g):b=p.read_bytes();assert G(b)==g,str(p);return b\n                                         ^^^^^^^\nAssertionError: /tmp/opening-location-panel-v2-stage.py",
+    "actualWorkerNotExecuted": true,
+    "actualDirectoryNotCreated": true
+  },
+  "cause": {
+    "oldWrapperInheritedStageGit": "522ee0e11c4be37e3eca13e3cc2e3c917cad2d5f",
+    "correctV2StageGit": "b6b4adbd841feadea5fcce5d6b8dfb353ae9ef0d",
+    "restoredStageSHA256": "6970e4ce63b6b2794afa54445510815db250ad179e2fb2d763f9c9dcbd984993",
+    "rootRestoredStageExact": true,
+    "wrapperPinMismatchNotProductFailure": true
+  },
+  "oldWrapperGit": "0e1fe92b3aee81341eeb180c59f51afa04fee20a",
+  "newWrapperGit": "8c7a93ce27691cc304c7375f92e1b6119e499905",
+  "newWrapperSHA256": "45d4a389d38b05772097648ad297d255a04aab8770a4fe9879847de6e0a148b7",
+  "newWrapperBytes": 7515,
+  "exactOnePinReplacement": true,
+  "inverseRestoresOldWrapperExact": true,
+  "pythonSyntaxASTPass": true,
+  "workerGit": "79c5a00fdf3c3707c5052676013ec2aa938730cd",
+  "comparatorGit": "2051d0396d71385dc9ca264a58c300310463309e",
+  "oldOriginals": [
+    {
+      "path": "/tmp/opening-location-panel-v2-stage-driver.log",
+      "git": "ff5770a5a491073df9eeb3e2a983920413d6827e",
+      "sha256": "3adcc3485717e167929faa8df8182306b058a1abea79d3574f07081c9f1c8a97",
+      "bytes": 1784,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-stage.json",
+      "git": "e49cacb8b38572685b26a2775854337a383f311c",
+      "sha256": "1906405d714ea5d750fbab8eb2eac578a022f43ade69da760a9aa2e415cf299b",
+      "bytes": 871,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-target.json",
+      "git": "a2db7fe81cfabfdb5ba9b160631e25ea7f5e036a",
+      "sha256": "af2fe2e05aca9b06702a7d25b9e06e8724926f1fabeb728c9ef6e02e96f5cd6c",
+      "bytes": 758,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-target.log",
+      "git": "a797b5db61e43740e5b35ce2a3d04e91be06c959",
+      "sha256": "3447c9d234f303dfad516aa30826b483a36c039ff98ab6769f9ac33bc7f4eb5d",
+      "bytes": 248,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-app-tsc-resource-first-hold.json",
+      "git": "18d253598e272d671abc00bdd36773c711d602cc",
+      "sha256": "05145b1f955b5d299f05041818d2bf74c022cf9a0368a1dbd8546bf7d0a2969e",
+      "bytes": 118,
+      "remoteExact": true
+    }
+  ],
+  "tscResumeOriginals": [
+    {
+      "path": "/tmp/opening-location-panel-v2-stage-resume.log",
+      "git": "c74763470561479ac9291e8d5bbc0848a9785f9e",
+      "sha256": "2549455242873b8a7a44a1f20cd2a8fd3f799b327432614ae662ce6ac3fa6d03",
+      "bytes": 465,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-app-tsc.json",
+      "git": "8fc4634683cc145acaebeb1fb77bd9d50fcb7361",
+      "sha256": "db66f2a7356d2609670e0a556d9e0537e01c15620bb884f4e41da01bf0102d2c",
+      "bytes": 464,
+      "remoteExact": true
+    },
+    {
+      "path": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2-app-tsc.log",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remoteExact": true
+    }
+  ],
+  "actualSourceUnchanged": true,
+  "allResourceAndGeometryGatesUnchanged": true,
+  "executionAfterRootGrantOnly": true,
+  "adoption": false
+}
