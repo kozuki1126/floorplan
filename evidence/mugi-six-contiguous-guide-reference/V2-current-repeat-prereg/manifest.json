@@ -1,0 +1,30 @@
+{
+  "schema": "mugi-six-frame-current-pipeline-v2-repeat-gated-new-study",
+  "status": "SOURCE_ONLY_NO_ACTUAL",
+  "originalStrictHoldGit": "f101232980be0b5de3264c9e75d2e58d9384d2a2",
+  "originalPlanGit": "aa406fbafe0181f61da45764876c77ebe850b0f3",
+  "newSource": [
+    {
+      "path": "/tmp/mugi-six-current-repeat-driver-v2.py",
+      "bytes": 4282,
+      "sha256": "b87690023e4beb99368d7502813d5d3ae58015c166358a6fcdb6d9094a9458b8",
+      "git": "997429bf1ea07846f5eb3c5613eb6cedf9cf22cc"
+    },
+    {
+      "path": "/tmp/mugi-six-current-repeat-controls-audit-v2.py",
+      "bytes": 4616,
+      "sha256": "04577da5fa9536780369fb51407247c1bfc6b4434ba216a5ae1169ab7f8b44cf",
+      "git": "02b590c32992deaada2ec25b0b2a43a836cb22d5"
+    },
+    {
+      "path": "/tmp/mugi-six-current-repeat-sequence-audit-v2.py",
+      "bytes": 2638,
+      "sha256": "0c8048893de37c938f50d078190ac78240a108cca12d25ba7cfa7af8a6685809",
+      "git": "f1c35ef3cdb92c555f4d970bba9a0ee89c5dc433"
+    }
+  ],
+  "static": "Driver composed AST 38489 chars (original single render loop call), sequence audit composed AST 11373 chars, independent control audit AST PASS; no actual new capture or independent float compare yet.",
+  "scope": "New control hypothesis (two independent current-pipeline identical restores), not relaxation/reclassification of original historic B4 exact HOLD. All original source/geometry/rig/spp/poses/owner/geometry projection/guide range gates unchanged. Only baseline authority is current private A0/A1 exact; old historical B4 compare retained as separate diagnostics, not gate for this different study. Frame0 copied exact from newly accepted A0 into sequence, not historical/V1 partial, no duplicate third render; only frames1–5 after successful current repeat.",
+  "launch": "set -e\nD=/tmp/mugi-xfx-reference-actual/B\nP=/tmp/mugi-xfx-reference-prereg/bakery-D-xfx-OFF-reference.floorplan.json\nrun6() {\n test \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304\n MUGI_SIX_STUDY_ARM=\"$1\" python /tmp/scene-memory-source-v1/rss-monitor.py \"$2\" \"$3\" nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/mugi-six-current-repeat-driver-v2.py -- \"$P\" \"$D/cg-passive.glb\" \"$D/passive-direct-raw.json\" \"$D/passive-architecture-raw.json\" \"$D/cg-passive-ceiling-raw.json\" /tmp/mugi-xfx-scale-alternate-actual/terminal.json /tmp/mugi-xfx-reference-prereg/source-proof.json /tmp/mugi-ceiling-still-actual/receipt.json /tmp/mugi-aisle-clip-actual /tmp/mugi-xfx-presentation-actual /tmp/mugi-xfx-B64-guide-actual \"$4\"\n}\nrun6 A0 /tmp/mugi-six-current-control-A0-proc-v2 90 /tmp/mugi-six-current-control-A0-v2\nrun6 A1 /tmp/mugi-six-current-control-A1-proc-v2 90 /tmp/mugi-six-current-control-A1-v2\npython /tmp/mugi-six-current-repeat-controls-audit-v2.py /tmp/mugi-six-current-repeat-audit-v2.json\n# ONLY after root review and exact control audit PASS\nrun6 sequence /tmp/mugi-six-current-sequence-proc-v2 240 /tmp/mugi-six-current-sequence-v2\npython /tmp/mugi-six-current-repeat-sequence-audit-v2.py /tmp/mugi-six-current-sequence-v2 /tmp/mugi-six-current-sequence-audit-v2.json",
+  "controlGate": "Two entirely fresh Blender imports/processes at fixed frame0, exact source fingerprints/source identity/rig/BVH/poses/owner ray bytes, decoded RGB exact and all three full float EXR semantic arrays byte exact. Old historical B4 decoded comparison report remains; any fresh repeat mismatch STOP before sequence. Guide range separately recorded for both controls; range HOLD blocks filters but does not stop descriptive six-frame study if fresh control exact. New sequence driver revalidates controls audit + per-file receipt SHA and exact copy A0; sequence audit revalidates all original copies and A1 float arrays and strict all6 guide ranges plus pair scope. No quality/video/noise/operation claims."
+}

@@ -1,0 +1,226 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_NATIVE_RAW4_PREREG_SOURCE_ONLY",
+  "sourceBefore": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "sourceAfter": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "configSHA": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+  "priorActualArchive": "d6a94aec39a0b11565ac86d71d1f63e116e2059b",
+  "currentTargetActualArchive": "9619cdcb4528a22e77d951d9deb1a59606d9be9e",
+  "sourceDelta": {
+    "src/AppFloorPointPilot.tsx": {
+      "old": [
+        276055,
+        "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e"
+      ],
+      "new": [
+        276711,
+        "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc"
+      ]
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "old": [
+        7042,
+        "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b"
+      ],
+      "new": [
+        8468,
+        "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32"
+      ]
+    },
+    "src/components/Editor2DFloorPointPilot.tsx": {
+      "old": [
+        322097,
+        "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0"
+      ],
+      "new": [
+        322263,
+        "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735"
+      ]
+    },
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": [
+        6138,
+        "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc"
+      ],
+      "new": [
+        6633,
+        "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a"
+      ]
+    },
+    "src/lib/assetStore.ts": {
+      "old": [
+        2433,
+        "361ae5c36aaf245aba70b9d8df5758989c671d7659746f508fb1aac371deaca9"
+      ],
+      "new": [
+        2542,
+        "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4"
+      ]
+    },
+    "src/lib/assetStoreReadLifecycle.test.ts": {
+      "old": null,
+      "new": [
+        4112,
+        "b746a3b84449dc74befd9956353462ef870100470240a0f27329d80a9d9eff7d"
+      ]
+    }
+  },
+  "criticalSourceExact": {
+    "src/components/ThreePreview.tsx": [
+      1424479,
+      "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154"
+    ],
+    "src/lib/builtinAssets.ts": [
+      58714,
+      "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733"
+    ],
+    "src/lib/cgGlbExportContract.ts": [
+      2859,
+      "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1"
+    ],
+    "src/lib/cgUdsAuthoredSupportV1.ts": [
+      1824,
+      "90b4a14fd9df8be6f01e28eae9a3e1bc226b1cc8dbddb2d691753e4ad6069968"
+    ],
+    "src/lib/exporters.ts": [
+      137025,
+      "62ee292e9acf79429ff202af4dfd98e4ebde30bf8df4d444a5edb27c32c2047d"
+    ],
+    "src/lib/glbImageDedup.ts": [
+      9271,
+      "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49"
+    ],
+    "src/lib/gltfMaterialCompatibility.ts": [
+      4400,
+      "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587"
+    ],
+    "src/lib/planSvg.ts": [
+      285983,
+      "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04"
+    ],
+    "src/lib/planSvg.worker.ts": [
+      12375,
+      "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83"
+    ],
+    "src/lib/planSvgAsync.ts": [
+      19013,
+      "a3bf588febbce6b97d2f14d3d3f1a615587d986f3d64de47db4e4c600a31319a"
+    ],
+    "src/lib/proceduralMaterialMaps.ts": [
+      27178,
+      "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6"
+    ],
+    "src/lib/storage.ts": [
+      60546,
+      "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+    ],
+    "src/lib/threeMaterials.ts": [
+      24609,
+      "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb"
+    ],
+    "src/lib/verifiedImportRegistry.ts": [
+      91324,
+      "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b"
+    ],
+    "src/lib/walkthroughEmbeddedResourcesV4.ts": [
+      2962,
+      "ae429a9a069d5259e93bbc150eb150244024301aaf68b527165012a526b80b7e"
+    ],
+    "src/lib/walkthroughExportLeaseV4.ts": [
+      6301,
+      "9240aedd297793d6d3aaa6c377846d5d1523d6e69997a220753f67763017acca"
+    ],
+    "src/lib/walkthroughPassiveHandoffV4.ts": [
+      10764,
+      "023aa393835bade2bbf93acea0371ce063f9928573a01585f1f7a53885de2ecd"
+    ],
+    "src/lib/walkthroughPlanV1.ts": [
+      13663,
+      "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5"
+    ]
+  },
+  "priorRawAndReceiptExpected": {
+    "active": {
+      "manifest.json": "14d0c28291edc29083fe62039231b76add0d6597f59d88705008c4a2340cf4d8",
+      "supervisor.json": "7dac367da12e37c6395d2f64c649e4b8a0afcee319c266a9aeae393abfc7003a",
+      "worker/offline-diagnostic.glb": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "worker/receipt.json": "aa2ee5d82f8ff8a29f03f49cf8c583a9348a15610a23514babb0f59195fc26f7"
+    },
+    "historical": {
+      "manifest.json": "ca9198f4220823518d2096b17e037cf097185659dc9e7d1c9dad94e43b3fad9e",
+      "supervisor.json": "b95c72b9373c53d13311034e88112c41d61b025996ec307007423feb09c9cf23",
+      "worker/offline-diagnostic.glb": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "worker/receipt.json": "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24"
+    },
+    "p0": {
+      "manifest.json": "12ea0bb3727ad2543105ef58d8bf46be6dad8a5cb29afc1315778c8c6e73889e",
+      "supervisor.json": "f778d9875958cb8b44e522519e254a9ac4b12d66fff5baab809b0be6be75d170",
+      "worker/offline-diagnostic.glb": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "worker/receipt.json": "a235aa2e0bc03a09d3ccca54add23cbc9086c6d930a9e118d1a4514a1185b3d2"
+    },
+    "passive": {
+      "manifest.json": "38d94b0e1828f915fdd753ef6d380f6d2c4f0005e4874e7aaeb8ab90a5823ad8",
+      "supervisor.json": "7eda36b268e8f84669f9c8ee6958f286dd68667d983571c71fb42c4def773cc8",
+      "worker/offline-diagnostic.glb": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+      "worker/receipt.json": "65b8484599bdd4dea5f9d4d2e554700efa7d2109e0a42ae05a4687038fcc3fd6"
+    }
+  },
+  "knownAlias": {
+    "active": {
+      "bytes": 10389808,
+      "literalTarget": "/workspace/scratch/ccdb7c42ce26/retained-quarterturn-native-2032/offline-cg-result-pack-quarterturn-1303-active/worker/offline-diagnostic.glb",
+      "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5"
+    },
+    "historical": {
+      "bytes": 10356780,
+      "literalTarget": "/workspace/scratch/ccdb7c42ce26/retained-quarterturn-native-2032/offline-cg-result-pack-quarterturn-1303-historical/worker/offline-diagnostic.glb",
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701"
+    },
+    "p0": {
+      "bytes": 10284932,
+      "literalTarget": "/workspace/scratch/ccdb7c42ce26/retained-quarterturn-native-2032/offline-cg-result-pack-quarterturn-1303-p0/worker/offline-diagnostic.glb",
+      "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d"
+    },
+    "passive": {
+      "bytes": 10389884,
+      "literalTarget": "/workspace/scratch/ccdb7c42ce26/retained-quarterturn-native-2032/offline-cg-result-pack-quarterturn-1303-passive/worker/offline-diagnostic.glb",
+      "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+    }
+  },
+  "assetInventory": [
+    301,
+    "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+  ],
+  "files": [
+    {
+      "name": "qualification-pins.json",
+      "bytes": 9098,
+      "sha256": "8379792418fc8802af4e027854957c4b5438cf956b8bcaa6adbb650f0cc74abd",
+      "git": "f6fe046177de229e8c3adf6e21d8dba434a3e088"
+    },
+    {
+      "name": "contract.mjs",
+      "bytes": 17072,
+      "sha256": "e5d08f5e29cc4ea669a3c4dfe60e0b8c643d788f128b09690188b37d85e928c1",
+      "git": "4e4f6ff5f49f518746a29b9ede8d5a6079fef947"
+    },
+    {
+      "name": "raw4-streaming.py",
+      "bytes": 17806,
+      "sha256": "cf31f9a46516e34fff92cc117a4a44a3a9079badf93caf56c57c9350d3746352",
+      "git": "999794aba868a8d55aaf8e9245f2e80ccf0b6d20"
+    }
+  ],
+  "restore": "/tmp/combined-dirty-idb-1315-native-prereg",
+  "gateOrder": "actual full500/5039 + docs610/0 + actual TSC target + 5 build receipts + final static proof, prepare, pure27, historical, p0, active, passive, direct exact bytes",
+  "guard": "unchanged 4194304KiB; ≤90s bounded wait at both launch points, no source stat change, 120MiB staging free space, fresh outputs only",
+  "archivePolicy": "retain first HOLD outputs, new traces/manifests/logs/verify, alias raw+receipt only after direct byte comparison to actual prior1314 and durable chain",
+  "actualWorker": false,
+  "browser": false,
+  "adoption": false
+}
