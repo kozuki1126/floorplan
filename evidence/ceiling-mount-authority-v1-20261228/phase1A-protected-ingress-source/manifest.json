@@ -1,0 +1,87 @@
+{
+  "terminal": "CEILING_MOUNT_PROTECTED_INGRESS_PRIVATE_SOURCE_ONLY",
+  "baseSource": "current root runtime source inspected, exact old file SHA guards; no shared root changes",
+  "candidateScope": "reject unsupported descriptor only; protected raw autosave/snapshot recovery; no ceilingMountV1 native integration/renderer/model/placement",
+  "changes": [
+    {
+      "path": "src/lib/ceilingMountIngressProtection.ts",
+      "baseSha256": null,
+      "sha256": "42a130ebfb5b0c58a1f4d1bbd43149ebd79c5b0a3f81b418a14143f101e60d39",
+      "git": "3475b250f82e920329682b2de872e0aa9da1251f",
+      "error": false,
+      "bytes": 2007
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "baseSha256": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "sha256": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+      "git": "001e327352eaea5f70a4947c83482ea4378b45bf",
+      "error": false,
+      "bytes": 60546
+    },
+    {
+      "path": "src/App.tsx",
+      "baseSha256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d",
+      "sha256": "999644af478e5826b596948963406bf5ee0165d6ad95228caa6b6f01c690ef2d",
+      "git": "6dc2d067d3dfc8b6a686ad7f6a9f9b5fad0ca71a",
+      "error": false,
+      "bytes": 262882
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.tsx",
+      "baseSha256": null,
+      "sha256": "2659c664be7d3f2a1c0730db89c4168c1cbbab2877d704479497d962d2a6fbd4",
+      "git": "b1f292aece2bc623672ec5700ee5133693bcae51",
+      "error": false,
+      "bytes": 1630
+    },
+    {
+      "path": "src/lib/ceilingMountIngressProtection.test.ts",
+      "baseSha256": null,
+      "sha256": "167ce42ff8428cc2d97919e00948d79333d1a3477eeb64005e50bb94b3eed182",
+      "git": "4e33cd23fd8d808ebb8af7bb130d4eae8dc1e4ed",
+      "error": false,
+      "bytes": 8586
+    },
+    {
+      "path": "src/components/ProtectedCeilingMountRecoveryPanel.test.tsx",
+      "baseSha256": null,
+      "sha256": "4c71645bd99b8aa030bbe6b41280a0082c827d5f95db2d3393589adf13377201",
+      "git": "d93ea843046dc61eb4582cfd8123ca0e3413ce3a",
+      "error": false,
+      "bytes": 1890
+    },
+    {
+      "path": "src/lib/storage.test.ts",
+      "baseSha256": "1c93e59b286624633280c3b31af82a8897d4705a1a0cb2a6fe74814da81261a2",
+      "sha256": "bb3068bc1663c20e92a55ebefc4095d47fce45bdfbd9b8173e5a480592bcad5b",
+      "git": "ceaf0dbbb92755653430f54a2edc125d6704ee21",
+      "error": false,
+      "bytes": 62926
+    }
+  ],
+  "sourceReview": {
+    "oldStorageTestOnlyChanges": "two test localStorage mocks add getItem returning null to model real Storage read capability; existing quota expectations unchanged",
+    "appLineEndingsPreserved": true,
+    "testsAuthored": {
+      "storageProtection": 13,
+      "protectedStartupPanel": 2
+    },
+    "actualTarget": "NOT_EXECUTED",
+    "typecheck": "NOT_EXECUTED",
+    "full": "NOT_EXECUTED"
+  },
+  "risks": [
+    "synchronous browser localStorage read-before-write cannot guarantee cross-tab atomic CAS; explicit fresh guard and raw protection, no concurrency certification",
+    "malformed JSON follows old ordinary fallback; valid parser-visible unsupported property protected; not generic unknown schema migration",
+    "pre-SKU feature remains entirely disabled and raw descriptor explicitly refused"
+  ],
+  "nextGate": {
+    "stageOnly": true,
+    "commands": [
+      "npx vitest run src/lib/ceilingMountIngressProtection.test.ts src/lib/storage.test.ts src/components/ProtectedCeilingMountRecoveryPanel.test.tsx src/App.test.ts --maxWorkers=1",
+      "npx tsc -p tsconfig.app.json --noEmit"
+    ],
+    "actualPublicLater": "protected startup exact raw readback, no editor/autosave; download original, ordinary import negative and legacy positive, dynamic pre-write, pagehide, snapshots, 1440/390/320, no full until target actual"
+  }
+}
