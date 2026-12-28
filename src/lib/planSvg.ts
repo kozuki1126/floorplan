@@ -2800,7 +2800,7 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
     // Opt-in fallback for otherwise unresolved two-column schedules with no spare
     // height: repack the rows within the existing zone block, keeping the detail
     // schedule boundary, actual scale, type size and labels intact.
-    type RepackedRow = { nameLines: string[]; areaLine: 'name'|'dimension'|'separate'; extra: number };
+    type RepackedRow = { nameLines: string[]; dimensionLines?: string[]; areaLine: 'name'|'dimension'|'separate'; extra: number };
     const repackWidth = columnWidth - 53;
     const repackRows = zones.map((zone, zoneIndex): RepackedRow | null => {
       const nameText = `${zoneIndex + 1}. ${zone.name}`;
@@ -2822,14 +2822,38 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
       const areaLine=w(dimensionText)+w(areaText)+8<=repackWidth?'dimension':'separate';
       return {nameLines,areaLine,extra:(nameLines.length-1+(areaLine==='separate'?1:0))*17};
     });
-    const repackCandidates = scheduleColumns===2 && extraRowBudget===0 && repackRows.every(row=>row!==null)
-      && repackRows.some(row=>row!.extra>0)
+    const repackCandidatesFor = (rows: (RepackedRow | null)[]) => scheduleColumns===2 && extraRowBudget===0 && rows.every(row=>row!==null)
+      && rows.some(row=>row!.extra>0)
       ? Array.from({length:zones.length-1},(_,i)=>i+1).filter(split=>{
-          const heights=[repackRows.slice(0,split),repackRows.slice(split)].map(rows=>rows.reduce((n,row)=>n+38+row!.extra,0));
+          const heights=[rows.slice(0,split),rows.slice(split)].map(column=>column.reduce((n,row)=>n+38+row!.extra,0));
           return heights.every(height=>height<=baseZoneRows*38);
         }).sort((a,b)=>Math.abs(a-scheduleRowsPerColumn)-Math.abs(b-scheduleRowsPerColumn)||a-b)
       : [];
-    const repackedSplit = repackCandidates[0];
+    const repackCandidates = repackCandidatesFor(repackRows);
+    // Otherwise impossible 2-column / no-spare architectural schedule:
+    // wrap the category and dimensions too, preserving all source text.
+    const denseRepackRequired=hasDetailSchedule && scheduleColumns===2 && extraRowBudget===0
+      && repackCandidates.length===0 && repackRows.some(row=>row===null);
+    const denseRepackRows=denseRepackRequired?zones.map((zone,zoneIndex):RepackedRow|null=>{
+      const w=(value:string)=>estimateScheduleTextWidth(value,MIN_PRINT_TEXT);
+      const nameText=`${zoneIndex+1}. ${zone.name}`;
+      const areaText=formatArea(zoneArea(zone));
+      const category=zoneKindLabel(zone.kind);
+      const extent=`· ${formatZoneDimensions(zone.width,zone.depth)}`;
+      const previous=repackRows[zoneIndex];
+      if(previous && w(`${category} ${extent}`)+4<=repackWidth)return previous;
+      const nameLines=wrapScheduleText(nameText,Math.max(1,repackWidth-4),MIN_PRINT_TEXT).map(line=>line.text);
+      const dimensionLines=[category,extent];
+      if(nameLines.length>4 || nameLines.join('').replace(/\s+/gu,'')!==nameText.replace(/\s+/gu,'')
+        || [...nameLines,...dimensionLines].some(line=>w(line)+4>repackWidth) || w(areaText)+4>repackWidth)return null;
+      const areaLine=w(extent)+w(areaText)+8<=repackWidth?'dimension':'separate';
+      return {nameLines,dimensionLines,areaLine,extra:(nameLines.length-1+dimensionLines.length-1+(areaLine==='separate'?1:0))*17};
+    }):[];
+    const denseRepackedSplit=denseRepackRequired?repackCandidatesFor(denseRepackRows)[0]:undefined;
+    if(denseRepackRequired && denseRepackedSplit===undefined)
+      throw new Error('製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）');
+    const repackedSplit=repackCandidates[0]??denseRepackedSplit;
+    const activeRepackRows=denseRepackedSplit===undefined?repackRows:denseRepackRows;
     let maximumColumnExtra = 0;
     Array.from({ length: scheduleColumns }, (_, columnIndex) => {
       const columnX = panelX + columnIndex * columnWidth;
@@ -2868,18 +2892,20 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
           const extraHeight = Math.max(0, candidateLines.length - 1) * 17;
           const wrap = candidateLines.length > 1 && candidateLines.every((line, index) => line.estimatedWidth + (index === 0 ? prefixWidth : 0) + 4 <= usableWidth)
             && columnExtra + extraHeight <= extraRowBudget;
-          const repacked = repackedSplit===undefined ? undefined : repackRows[zoneIndex]!;
+          const repacked = repackedSplit===undefined ? undefined : activeRepackRows[zoneIndex]!;
           const nameLines = repacked ? repacked.nameLines : wrap ? candidateLines.map((line, index) => (index === 0 ? prefix : '') + line.text) : [nameText];
           const allocatedExtra = repacked ? repacked.extra : wrap ? extraHeight : 0;
           const areaLayout = repacked ? 'repacked-'+repacked.areaLine : firstLineFits ? 'name-line' : areaBelow ? 'dimension-line' : wrap ? 'wrapped-name' : 'unresolved-width';
           const dimensionY = rowY + 16 + (repacked ? (nameLines.length-1)*17 : allocatedExtra);
-          const areaY = repacked ? repacked.areaLine==='name'?rowY:repacked.areaLine==='dimension'?dimensionY:dimensionY+17 : areaBelow||wrap?dimensionY:rowY;
+          const dimensionLines=repacked?.dimensionLines;
+          const lastDimensionY=dimensionY+((dimensionLines?.length??1)-1)*17;
+          const areaY = repacked ? repacked.areaLine==='name'?rowY:repacked.areaLine==='dimension'?lastDimensionY:lastDimensionY+17 : areaBelow||wrap?dimensionY:rowY;
           parts.push(
-            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}"${wrap || repacked ? ` data-source-name="${esc(zone.name)}" data-name-line-count="${nameLines.length}" data-extra-height="${allocatedExtra}"` : ''}>`,
+            `<g data-schedule-zone="${zoneIndex + 1}" data-area-layout="${areaLayout}"${wrap || repacked ? ` data-source-name="${esc(zone.name)}" data-name-line-count="${nameLines.length}" data-extra-height="${allocatedExtra}"` : ''}${dimensionLines?` data-source-dimensions="${esc(dimensionText)}" data-dimension-line-count="${dimensionLines.length}"`: ''}>`,
             `<rect data-print-zone-kind="${esc(zone.kind)}" data-print-zone-swatch="schedule" x="${columnX + 13}" y="${rowY - 16}" width="22" height="20" rx="2" fill="${safeColor(zone.color)}" stroke="#59645f" stroke-width="1"/>`,
             `<text data-role="zone-schedule-name" x="${columnX + 39}" y="${rowY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#26332d">${wrap || (repacked && nameLines.length>1) ? nameLines.map((line, index) => `<tspan data-role="zone-schedule-name-line"${repacked?' xml:space="preserve"':''} x="${columnX + 39}" y="${rowY + index * 17}">${esc(line)}</tspan>`).join('') : esc(nameText)}</text>`,
             `<text data-role="zone-schedule-area" x="${columnX + columnWidth - 14}" y="${areaY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#53615b">${areaText}</text>`,
-            `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${dimensionY}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionText}</text>`,
+            `<text data-role="zone-schedule-dimensions" x="${columnX + 39}" y="${dimensionY}" font-size="${MIN_PRINT_TEXT}" fill="#6e7b75">${dimensionLines ? dimensionLines.map((line,index)=>`<tspan data-role="zone-schedule-dimension-line" xml:space="preserve" x="${columnX+39}" y="${dimensionY+index*17}">${esc(line)}</tspan>`).join('') : dimensionText}</text>`,
             `</g>`,
           );
           columnExtra += allocatedExtra;
@@ -2888,6 +2914,8 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
       parts.push('</g>');
     });
     const detailY = panelY + 72 + baseZoneRows * 38 + maximumColumnExtra + 16;
+    if(denseRepackedSplit!==undefined && detailY>=panelY+panelH-90)
+      throw new Error('製図表の収容不可：建具・垂直動線・天井表の続き図面が必要です（出力保留）');
     if (hasDetailSchedule && detailY < panelY + panelH - 90) {
       const wallLength = (phase: ProjectPhase) => walls
         .filter((wall) => wall.phase === phase)
@@ -2985,6 +3013,28 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
           }
         }
       }
+      // No full vertical table exists in the dense zero-connection case.
+      // Keep its explicit absence status, two full-text opening columns,
+      // and all ceiling text within the same original detail boundary.
+      let compactEmptyVertical=false;
+      if(!tableConfig && denseRepackedSplit!==undefined){
+        if(verticalScheduleEntries.length===0 && detailInnerWidth>=416){
+          const openingColumns=2,verticalColumns=1,ceilingColumns=1,rowStep=15;
+          const openingLayout=resolveCompactScheduleLayout(openingScheduleEntries,openingColumns,rowStep);
+          const ceilingLayout=resolveCompactScheduleLayout(ceilingScheduleEntries,ceilingColumns,rowStep);
+          const candidateOpeningRowsY=detailY+57+23;
+          const candidateCeilingHeaderY=candidateOpeningRowsY+openingLayout.advance+22;
+          const finalCeilingBaseline=candidateCeilingHeaderY+23+Math.max(0,...ceilingLayout.entries.map(entry=>entry.offsetY+(entry.lines.length-1)*17));
+          const headerGap=detailInnerWidth-12-estimateScheduleTextWidth('天井表　MARK / 名称 / レベル / 厚さ',MIN_PRINT_TEXT)
+            -estimateScheduleTextWidth('垂直動線なし',MIN_PRINT_TEXT);
+          if(headerGap>=8 && finalCeilingBaseline+12<=detailBottom
+            && [...openingLayout.entries,...ceilingLayout.entries].every(entry=>entry.lines.every(line=>line.estimatedWidth<=entry.wrapWidth+1e-6))){
+            tableConfig={openingColumns,verticalColumns,ceilingColumns,rowStep};
+            compactEmptyVertical=true;
+          }
+        }
+        if(!tableConfig)throw new Error('製図表の収容不可：建具・垂直動線・天井表の続き図面が必要です（出力保留）');
+      }
       const resolvedTableConfig = tableConfig ?? {
         openingColumns: maxTableColumns,
         verticalColumns: maxTableColumns,
@@ -3001,8 +3051,8 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
       const openingHeaderY = detailY + 57;
       const openingRowsY = openingHeaderY + headerToRowsGap;
       const verticalHeaderY = openingRowsY + openingScheduleLayout.advance + 22;
-      const verticalRowsY = verticalHeaderY + headerToRowsGap;
-      const ceilingHeaderY = verticalRowsY + verticalScheduleLayout.advance + 22;
+      const verticalRowsY = compactEmptyVertical ? verticalHeaderY : verticalHeaderY + headerToRowsGap;
+      const ceilingHeaderY = compactEmptyVertical ? verticalHeaderY : verticalRowsY + verticalScheduleLayout.advance + 22;
       const ceilingRowsY = ceilingHeaderY + headerToRowsGap;
       if (observe) observe({
         projectId:project.id,levelId:activeLevelId,revision:document.updatedAt,
@@ -3026,7 +3076,7 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
         }),
       });
       parts.push(
-        `<g id="architectural-schedules" data-detail-top="${detailY}" data-detail-bottom="${detailBottom}" data-row-step="${resolvedTableConfig.rowStep}" data-opening-columns="${resolvedTableConfig.openingColumns}" data-vertical-columns="${resolvedTableConfig.verticalColumns}" data-ceiling-columns="${resolvedTableConfig.ceilingColumns}">`,
+        `<g id="architectural-schedules" data-detail-top="${detailY}" data-detail-bottom="${detailBottom}" data-row-step="${resolvedTableConfig.rowStep}" data-opening-columns="${resolvedTableConfig.openingColumns}" data-vertical-columns="${resolvedTableConfig.verticalColumns}" data-ceiling-columns="${resolvedTableConfig.ceilingColumns}"${compactEmptyVertical?' data-compact-empty-vertical="true"':''}>`,
         `<rect x="${panelX + 16}" y="${detailY}" width="${scheduleW - 32}" height="${detailHeight}" rx="6" fill="#f8faf9" stroke="#cbd4d0"/>`,
         `<text x="${panelX + 30}" y="${detailY + 25}" font-size="16" font-weight="bold" fill="#34413c">建築・設備表</text>`,
         `<text x="${panelX + scheduleW - 30}" y="${detailY + 25}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#65726c">壁 新${wallLength('new').toFixed(1)}m / 既${wallLength('existing').toFixed(1)}m / 撤${wallLength('demolish').toFixed(1)}m</text>`,
@@ -3049,7 +3099,7 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
         `</g>`,
         `<line x1="${panelX + 28}" y1="${verticalHeaderY - 14}" x2="${panelX + scheduleW - 28}" y2="${verticalHeaderY - 14}" stroke="#d4dad7"/>`,
         `<g id="vertical-connection-schedule" aria-label="垂直動線表">`,
-        `<text x="${panelX + 30}" y="${verticalHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53">垂直動線表 MARK/種別・名称/外形W×D/施工仕様</text>`,
+        ...(compactEmptyVertical?[]:[`<text x="${panelX + 30}" y="${verticalHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#315b53">垂直動線表 MARK/種別・名称/外形W×D/施工仕様</text>`]),
         ...(verticalScheduleLayout.entries.length > 0
           ? verticalScheduleLayout.entries.map(({ mark, specificationStatus, text, column, offsetY, lines, wrapWidth, safeRight }) => {
               const rowX = panelX + 30 + column * verticalScheduleLayout.columnWidth;
@@ -3065,9 +3115,11 @@ function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptio
               }).join('');
               return `<text data-vertical-schedule-row="${mark}" data-specification-status="${specificationStatus}" data-source-text="${esc(text)}" data-line-count="${lines.length}" data-wrap-width="${wrapWidth.toFixed(2)}" data-safe-right="${safeRight.toFixed(2)}" data-row-bottom="${rowBottom.toFixed(2)}" aria-label="${esc(text)}" x="${rowX}" y="${rowY}" font-size="${VERTICAL_SCHEDULE_FONT_SIZE}" fill="#486158">${renderedLines}</text>`;
             })
-          : [`<text x="${panelX + 30}" y="${verticalRowsY}" font-size="${MIN_PRINT_TEXT}" fill="#78847f">垂直動線なし</text>`]),
+          : [compactEmptyVertical
+            ? `<text data-role="vertical-schedule-empty-status" x="${panelX + scheduleW - 42}" y="${verticalRowsY}" text-anchor="end" font-size="${MIN_PRINT_TEXT}" fill="#78847f">垂直動線なし</text>`
+            : `<text x="${panelX + 30}" y="${verticalRowsY}" font-size="${MIN_PRINT_TEXT}" fill="#78847f">垂直動線なし</text>`]),
         `</g>`,
-        `<line x1="${panelX + 28}" y1="${ceilingHeaderY - 14}" x2="${panelX + scheduleW - 28}" y2="${ceilingHeaderY - 14}" stroke="#d4dad7"/>`,
+        ...(compactEmptyVertical?[]:[`<line x1="${panelX + 28}" y1="${ceilingHeaderY - 14}" x2="${panelX + scheduleW - 28}" y2="${ceilingHeaderY - 14}" stroke="#d4dad7"/>`]),
         `<g id="ceiling-schedule">`,
         `<text x="${panelX + 30}" y="${ceilingHeaderY}" font-size="${MIN_PRINT_TEXT}" font-weight="bold" fill="#405f70">天井表　MARK / 名称 / レベル / 厚さ</text>`,
         ...(ceilingScheduleLayout.entries.length > 0
