@@ -1,0 +1,64 @@
+{
+  "terminal": "CEILING_MOUNT_PHASE1B_PRIVATE_CLASSIFIER_SOURCE_ONLY",
+  "base": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "candidate": [
+    1259,
+    "a67901cf40854a79d35e305e044e1c168725c605374e3f450f4387da608434d3"
+  ],
+  "changes": [
+    {
+      "path": "src/lib/ceilingMountReferenceV1.ts",
+      "bytes": 14781,
+      "sha256": "84a1ed528cb116601376d23e8b16c6870bd5efff1a0c3362c8e28b6285d207ff",
+      "git": "1dc4f6eb946757977358469da882d7b8928f339e",
+      "before": null
+    },
+    {
+      "path": "src/lib/ceilingMountReferenceV1.test.ts",
+      "bytes": 10241,
+      "sha256": "f6260814afcd40fffdafa683fcbff844bc0fe8480bd47131c661b36ef7094dd2",
+      "git": "8656970ca1fcf285d2082b9e21be33c06c81d700",
+      "before": null
+    },
+    {
+      "path": "src/lib/ceilingMountPrivateIngressV1.ts",
+      "bytes": 9628,
+      "sha256": "3d8a0cd47e7ea5ad3e311cdc2adca7cca24ecb3efe3743ef21273cbbe91fbc39",
+      "git": "aa790b20fd9e15889b19138181f4b0fe0e591dcf",
+      "before": null
+    },
+    {
+      "path": "src/lib/ceilingMountPrivateIngressV1.test.ts",
+      "bytes": 9825,
+      "sha256": "bf6246200139e7ee4760c54aec40f1dbd65b47371ace08c117892c0be8f766da",
+      "git": "8b8e238856e461669fc99470984cc3cc0bcfa27d",
+      "before": null
+    }
+  ],
+  "sourcePlan": "172f36dacdce6cd50625d73329995a3e660addcb",
+  "sourceProof": "c6cbe98e9f970084d1d23749d850a03d5feebbf2",
+  "scope": "Four private new files only: exact prior phase0 resolver and 16 tests, new classifier and private authority with 10 authored tests. No production imports, storage/App/types/asset registry/runtime/exports untouched. Existing Phase1A all explicit mount guard still rejects known structural too; no authority rows packaged for actual products.",
+  "proof": {
+    "allFourAbsentInCurrentRoot": true,
+    "sourceInventoryVirtual": true,
+    "phase0ExistingActual16PassHistoricalOnly": true,
+    "newFileGitAndRemoteReadbackExact": true,
+    "actualTarget": false,
+    "tsc": false,
+    "full": false
+  },
+  "testPlan": {
+    "command": "npx vitest run src/lib/ceilingMountReferenceV1.test.ts src/lib/ceilingMountPrivateIngressV1.test.ts src/lib/ceilingMountIngressProtection.test.ts src/components/ProtectedCeilingMountRecoveryPanel.test.tsx src/lib/storage.test.ts src/lib/fixturePlacement.test.ts src/App.test.ts --maxWorkers=1 --exclude 'evidence/**'",
+    "tsc": "npx tsc --noEmit -p tsconfig.app.json",
+    "gates": "Private stage source exact1259 and root unchanged. Actual source-only 7 focused tests + TSC if pass. First HOLD preserved. No build/renderer/native admission."
+  },
+  "limits": [
+    "JSON parse syntax+bounded independent key tree classification, decode duplicate property identities even overwritten siblings; not general native validation, extension-only protected status",
+    "XFX existing preset nominal 1250x230x50 used only for representability, private synthetic source/model hash authority; no actual source/model registration",
+    "Synthetic suspended range and body test only; FYY unregistered",
+    "Mount occupancy unknown independent of resolved body, no fastener/loads/plenum claim"
+  ]
+}

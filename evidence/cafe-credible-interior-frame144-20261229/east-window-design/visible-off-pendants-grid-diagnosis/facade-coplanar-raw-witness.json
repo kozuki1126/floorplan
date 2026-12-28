@@ -1,0 +1,145 @@
+{
+  "terminal": "EAST_EXISTING_FACADE_COPLANAR_RAW_SOURCE_WITNESS_ONLY",
+  "sourceGLBSHA256": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30",
+  "diagnosticActualSHA256": "4d384a921aedc96f6c5338cb431b6abac195f6975fc397bb05b1e55fa7064605",
+  "nodes": [
+    {
+      "node": 324,
+      "mesh": 294,
+      "material": 175,
+      "materialName": "FacadeMaterial_facade-pbr-v1_timber_frame",
+      "elementId": "facade-element:facade-elevation-0fegmea0gp4pj7:facade-cell:facade-elevation-0fegmea0gp4pj7:facade-bay-0tg97nc0sa0xk0:0-0-500-2800:frame-jamb:right-jamb",
+      "bayId": "facade-bay-0tg97nc0sa0xk0",
+      "segmentId": "facade-cell:facade-elevation-0fegmea0gp4pj7:facade-bay-0tg97nc0sa0xk0:0-0-500-2800",
+      "elevationId": "facade-elevation-0fegmea0gp4pj7",
+      "layer": "trim",
+      "role": "assembly-frame-jamb",
+      "integerStationFlDepthMinMaxMm": [
+        [
+          460,
+          430,
+          106
+        ],
+        [
+          500,
+          2340,
+          186
+        ]
+      ],
+      "boundsBlenderM": [
+        [
+          4.000000000447034,
+          -5.935999999105931,
+          0.43000001668930055
+        ],
+        [
+          4.039999999552965,
+          -5.8560000008940705,
+          2.3399999833106992
+        ]
+      ],
+      "x4PlaneVerticesM": [
+        [
+          4.000000000447034,
+          -5.935999999105931,
+          0.43000001668930055
+        ],
+        [
+          4.000000000447034,
+          -5.935999999105931,
+          2.3399999833106992
+        ],
+        [
+          4.000000000447034,
+          -5.8560000008940705,
+          0.43000001668930055
+        ],
+        [
+          4.000000000447034,
+          -5.8560000008940705,
+          2.3399999833106992
+        ]
+      ],
+      "actualIndependentTriangleMatched": true
+    },
+    {
+      "node": 332,
+      "mesh": 302,
+      "material": 178,
+      "materialName": "FacadeMaterial_facade-pbr-v1_timber_panel",
+      "elementId": "facade-element:facade-elevation-0fegmea0gp4pj7:facade-cell:facade-elevation-0fegmea0gp4pj7:facade-bay-0tg97nc0sa0xk0:0-0-500-2800:opaque-panel:right-panel",
+      "bayId": "facade-bay-0tg97nc0sa0xk0",
+      "segmentId": "facade-cell:facade-elevation-0fegmea0gp4pj7:facade-bay-0tg97nc0sa0xk0:0-0-500-2800",
+      "elevationId": "facade-elevation-0fegmea0gp4pj7",
+      "layer": "envelope-partition",
+      "role": "bay-panel",
+      "integerStationFlDepthMinMaxMm": [
+        [
+          460,
+          320,
+          86
+        ],
+        [
+          500,
+          2800,
+          176
+        ]
+      ],
+      "boundsBlenderM": [
+        [
+          4.000000000447034,
+          -5.92600000178814,
+          0.3199999904632569
+        ],
+        [
+          4.039999999552965,
+          -5.835999998211861,
+          2.800000009536743
+        ]
+      ],
+      "x4PlaneVerticesM": [
+        [
+          4.000000000447034,
+          -5.92600000178814,
+          0.3199999904632569
+        ],
+        [
+          4.000000000447034,
+          -5.92600000178814,
+          2.800000009536743
+        ],
+        [
+          4.000000000447034,
+          -5.835999998211861,
+          0.3199999904632569
+        ],
+        [
+          4.000000000447034,
+          -5.835999998211861,
+          2.800000009536743
+        ]
+      ],
+      "actualIndependentTriangleMatched": true
+    }
+  ],
+  "integerOverlapMinMaxMm": [
+    [
+      460,
+      430,
+      106
+    ],
+    [
+      500,
+      2340,
+      176
+    ]
+  ],
+  "positiveOverlapVolumeMm3": 5348000,
+  "sharedEndFaceOverlapMm2": 133700,
+  "actualA0BDistanceDeltaM": 9.5367431640625e-07,
+  "actualA0BPointDeltaM": 1.0728836059570312e-06,
+  "independentPendantOnlyNoHit": true,
+  "noSourceMutation": true,
+  "noRender": true,
+  "priorCombinedRouteHOLDUnchanged": true
+}

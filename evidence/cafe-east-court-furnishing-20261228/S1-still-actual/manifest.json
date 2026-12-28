@@ -1,0 +1,67 @@
+{
+  "scope": "East S1 actual fixed customer service composition; same current B, no intervention, A0 A1 RGB/IDAT identical and private rollback exact; whole visual HOLD",
+  "archive": {
+    "bytes": 636570,
+    "sha256": "e4df6a2a36c7368e024ebb0001525394de4cc849a300fe95dc1fd3d0affe6e4c"
+  },
+  "files": [
+    {
+      "path": "render_east_S1.py",
+      "bytes": 14130,
+      "sha256": "2c9eb882f5ba2cc74a07ea866602b5d315aa907b66917b9d796a041455eed35b"
+    },
+    {
+      "path": "make_east_S1_permit.py",
+      "bytes": 2033,
+      "sha256": "9cb91b581d91d9f2a460341fd4cedfc603e63074e149077b4efd6f7e231d93b9"
+    },
+    {
+      "path": "east-S1-permit-v1.json",
+      "bytes": 1532,
+      "sha256": "d6b7ef98ea5146f6c96d09dfdfec589a52810ead1a87088690255ba3a3498b2c"
+    },
+    {
+      "path": "east-S1-actual-v1/A0-current-East-B.png",
+      "bytes": 606049,
+      "sha256": "ea86c5bce9b962aff475af139b354b2f34f217fc0f2e4d3f29e91380097af6ba"
+    },
+    {
+      "path": "east-S1-actual-v1/A1-current-East-B.png",
+      "bytes": 606049,
+      "sha256": "4dea817a7b0b2c9c2984ba3ddafcf641060c97c436a02a6c01d561551831aa29"
+    },
+    {
+      "path": "east-S1-actual-v1/receipt.json",
+      "bytes": 17053,
+      "sha256": "4451dfd21cf172eb8de5be14f19680e29a617d4acbedfb0b3f3d3bd292d9b640"
+    },
+    {
+      "path": "east-S1-actual-v1.log",
+      "bytes": 475421,
+      "sha256": "977f5e246094e67ba72e49566f0e45e714bee5a546d273928d67f9d6cff3fbda"
+    }
+  ],
+  "parts": [
+    {
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "28d9a90ec0083c7d1ef460731f9201774b34ea304b91a8706ce2e4c0bfbe34af",
+      "git": "a6763169a0d25f856bb4d0aababfdab7bd804036",
+      "name": "part00.bin"
+    },
+    {
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "4268df0ff56a7d77605b70f582ba72731a547c59cb3e41ca575c5e3aa3fe903a",
+      "git": "599ad7a31fb41d567aeac0129968e85adebbcd16",
+      "name": "part01.bin"
+    },
+    {
+      "offset": 480000,
+      "bytes": 156570,
+      "sha256": "e94391ff5cc195b4f58e3e1d3bc4dbcea3dce81c90bcd7aa64ce33305bf3ea6e",
+      "git": "795b4aeffdc3fbd45a8e12954a989ecf14f429a0",
+      "name": "part02.bin"
+    }
+  ]
+}
