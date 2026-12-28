@@ -1,0 +1,58 @@
+import {describe,it,expect} from 'vitest';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {PROVISIONAL_ASSET_REFERENCES_V1,findProvisionalAssetReferenceV1} from '../data/provisionalAssetReferencesV1';
+import {findAssetPreset,FIXTURE_ASSET_PRESETS,resolveAssetRenderProfile} from '../data/fixtureAssets';
+import {verifiedNativeManifestForPreset} from '../lib/verifiedImportRegistry';
+import {builtinAssetForPreset,builtinManifestForPreset} from '../lib/builtinAssets';
+import {ProvisionalAssetReferencePanelV1} from './ProvisionalAssetReferencePanelV1';
+
+const sha=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
+describe('provisional actual measured source assets, review-only',()=>{
+ it('keeps exact identities out of native catalog, shape, manifest, and built-in loader',()=>{
+  expect(PROVISIONAL_ASSET_REFERENCES_V1.map(r=>r.model)).toEqual(['SCD222U WHT','S-200/BW1']);
+  for(const r of PROVISIONAL_ASSET_REFERENCES_V1){
+   expect(findProvisionalAssetReferenceV1(r.id)).toBe(r);
+   expect(findAssetPreset(r.id)).toBeUndefined();
+   expect(resolveAssetRenderProfile(r.id)).toBeUndefined();
+   expect(FIXTURE_ASSET_PRESETS.some(p=>p.model===r.model||p.id===r.id)).toBe(false);
+   expect(r).toMatchObject({status:'reference-only',appearance:'HOLD',physicalAdmission:false,nativePlacement:false,supportAdmission:false,quantityCommitted:0,budgetEffectYen:0});
+   for(const lod of ['near','mid','far'] as const){
+    expect(verifiedNativeManifestForPreset(r.id,lod)).toBeNull();
+    expect(builtinAssetForPreset(r.id,lod)).toBeNull();
+    expect(builtinManifestForPreset(r.id,lod)).toBeNull();
+   }
+  }
+  for(const bad of ['', 'SCD222U WHT','S-200/BW1','reference-star-scd222u-blk','reference-lixil-s202a']){
+   expect(findProvisionalAssetReferenceV1(bad)).toBeUndefined();
+  }
+ });
+ it('pins exact detached raw GLB and actual preview evidence bytes, no active builtin path',()=>{
+  for(const r of PROVISIONAL_ASSET_REFERENCES_V1){
+   expect([...r.raw.map(x=>x.lod)].sort()).toEqual(['far','mid','near']);
+   for(const f of r.raw){
+    expect(f.file).toMatch(/^assets\/provisional-reference-v1\/[a-z0-9-]+\.glb$/);
+    const b=readFileSync(new URL('../../'+f.file,import.meta.url));
+    expect(b.byteLength).toBe(f.byteLength);expect(sha(b)).toBe(f.sha256);
+    expect(b.subarray(0,4).toString()).toBe('glTF');expect(b.readUInt32LE(4)).toBe(2);expect(b.readUInt32LE(8)).toBe(b.byteLength);
+    expect(f.triangles).toBeLessThanOrEqual(f.lod==='far'?500:f.lod==='mid'?3000:12000);
+   }
+   const b=readFileSync(new URL('../../public/'+r.preview.path,import.meta.url));
+   expect(sha(b)).toBe(r.preview.sha256);expect(b.length).toBe(r.preview.bytes);
+   expect(b.readUInt32BE(16)).toBe(r.preview.width);expect(b.readUInt32BE(20)).toBe(r.preview.height);
+  }
+ });
+ it('separate review disclosure with actual source sizes and status, no mutation action',()=>{
+  const html=renderToStaticMarkup(<ProvisionalAssetReferencePanelV1/>);
+  expect(html).toContain('実寸参考モデル・配置未対応');expect(html).toContain('141×60×79 mm');expect(html).toContain('560×460×530 mm');
+  expect(html.match(/data-role="provisional-asset-reference-card"/g)).toHaveLength(2);
+  expect(html.match(/<summary style="min-height:44px/g)).toHaveLength(3);
+  expect(html.match(/配置未対応・支持未認定/g)).toHaveLength(2);
+  expect(html).toContain('外観HOLD');expect(html).toContain('数量・積算外');
+  expect(html).not.toMatch(/<details[^>]*\bopen(?:=|\s|>)/);
+  expect(html).not.toContain('<button');expect(html).not.toContain('draggable');expect(html).not.toContain('data-asset-preset');
+  expect(html).not.toContain('を追加');expect(html).not.toContain('aria-hidden');expect(html).not.toContain('tabindex');
+  expect(html.match(/loading="lazy"/g)).toHaveLength(2);
+ });
+});

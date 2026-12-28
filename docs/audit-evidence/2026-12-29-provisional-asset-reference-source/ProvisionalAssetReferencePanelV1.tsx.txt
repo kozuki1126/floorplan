@@ -1,0 +1,28 @@
+import {PROVISIONAL_ASSET_REFERENCES_V1} from '../data/provisionalAssetReferencesV1';
+
+/** Separate review-only catalog. Native details can expand/collapse; deliberately
+ * no onAddAssetPreset, fixture factory, selection mutation or drag/drop. */
+export function ProvisionalAssetReferencePanelV1(){
+ return <details className="catalog-disclosure" data-role="provisional-asset-reference-catalog">
+  <summary style={{minHeight:44}}>
+   <span>実寸参考モデル・配置未対応</span><span className="catalog-count">{PROVISIONAL_ASSET_REFERENCES_V1.length}件</span>
+  </summary>
+  <div className="catalog-content" aria-label="配置できない参考モデル">
+   <small>実寸検証済・外観HOLD。数量・積算外。</small>
+   {PROVISIONAL_ASSET_REFERENCES_V1.map(r=><details key={r.id} className="panel-disclosure" data-role="provisional-asset-reference-card" data-reference-id={r.id}>
+    <summary style={{minHeight:44,overflowWrap:'anywhere'}}><span>{r.maker} {r.model}</span><span>{r.dimensionsMm.join('×')} mm</span></summary>
+    <div className="panel-disclosure-content">
+     <strong>{r.label}</strong>
+     <small>{r.dimensionScope}</small>
+     <figure style={{margin:0}}>
+      <img src={import.meta.env.BASE_URL+r.preview.path} alt={r.model+' 検証時の実CG参考画像'} width={r.preview.width} height={r.preview.height} loading="lazy" decoding="async" style={{width:'100%',maxWidth:320,height:'auto',display:'block'}}/>
+      <figcaption>実CG参考・外観HOLD</figcaption>
+     </figure>
+     <small>{r.limitation}</small>
+     <a href={r.sourceUrl} target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',minHeight:44}}>メーカー資料</a>
+     <span role="status">配置未対応・支持未認定</span>
+    </div>
+   </details>)}
+  </div>
+ </details>;
+}

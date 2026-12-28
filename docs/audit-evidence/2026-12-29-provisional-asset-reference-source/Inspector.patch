@@ -1,0 +1,19 @@
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -1,6 +1,7 @@
+ import './InspectorReferenceCompact.css';
+ import './SelectedFixturePlacement.css';
+ import './CatalogThumbnail.css';
++import {ProvisionalAssetReferencePanelV1} from './ProvisionalAssetReferencePanelV1';
+ import {CatalogThumbnail,useCatalogThumbnails} from './CatalogThumbnail';
+ import {SAR_ES90_TRIAL} from '../lib/sarEs90TrialDescriptor';
+ import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
+@@ -2082,6 +2083,8 @@
+           </div>
+         </details>
+ 
++        <ProvisionalAssetReferencePanelV1/>
++
+         <details className="catalog-disclosure">
+           <summary><span>柱・障害物</span><span className="catalog-count">{OBSTACLE_PALETTE.length}</span></summary>
+           <div className="catalog-content">

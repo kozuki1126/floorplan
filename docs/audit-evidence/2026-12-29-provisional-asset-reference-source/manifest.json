@@ -1,0 +1,130 @@
+{
+  "schema": "provisional-real-size-reference-catalog-candidate-v1",
+  "terminal": "SOURCE_ONLY_DORMANT_REFERENCE_PANEL_CANDIDATE",
+  "baseSource": {
+    "count": 1255,
+    "inventorySha256": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  },
+  "expectedVirtualSource": {
+    "count": 1258,
+    "inventorySha256": "0cab88627c80c087d19a7ba3d4329cc8d60bc5f9d66010a562a5465980f8a407"
+  },
+  "sourceAdditions": [
+    {
+      "path": "src/data/provisionalAssetReferencesV1.ts",
+      "git": "08b7a35eefc1a7bf2320c44fc5cf05150c350683",
+      "size": 6006,
+      "sha256": "2feb3e51f06d3024714ed998852aa0c7fb731eb6e27d2d63ff0e9f2f904bd357"
+    },
+    {
+      "path": "src/components/ProvisionalAssetReferencePanelV1.tsx",
+      "git": "27a1b0151ddfc84d1963c2f62bb394249e0e7407",
+      "size": 1821,
+      "sha256": "f23a3ef6fbc770ff3a9ebe4862b895644a1c4bca1e36e7ba967e301d1f1b1444"
+    },
+    {
+      "path": "src/components/ProvisionalAssetReferencePanelV1.test.tsx",
+      "git": "3aec036a0faf9ebbc8918902d7fb0e7bc9f39fee",
+      "size": 3887,
+      "sha256": "4e240163db7ded096ffc53ab03de580797cdefd4f4968e1b6fbef0d418a560b9"
+    }
+  ],
+  "sourcePatch": {
+    "path": "src/components/Inspector.tsx",
+    "patchGit": "94c1617e1ceacfa93fbe2374f6fd394bb04ee51b",
+    "beforeSHA": "3f5bb606b87151a48689c69529deff40de4f34dceefcd65268dc86f3c30d7b47",
+    "afterSHA": "77e1b3f8c433f8a49a38e44759772b483af992e0e9ea4d022b40bb3072879c1f",
+    "afterBytes": 213428,
+    "scope": "one import and separate review-only collapsed disclosure before obstacle section. No fixture catalog change."
+  },
+  "detachedAssetFiles": [
+    {
+      "path": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-far.glb",
+      "git": "634b5092737981b78e66dace5a33823a8815f0d5",
+      "sha256": "97e33ee57699e90b3e02709b4933221c2ed851e366e5dd747f20f2bfa1643a12",
+      "bytes": 16604,
+      "scope": "detached evidence asset; not built-in loader"
+    },
+    {
+      "path": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-mid.glb",
+      "git": "372005419ddca9b2778035a49808b33d330ebef3",
+      "sha256": "9343ac4c4dd9ca52b07f1172069ca8cbe5961f8ef175331c9cbfc8c74aa727f1",
+      "bytes": 22664,
+      "scope": "detached evidence asset; not built-in loader"
+    },
+    {
+      "path": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-near.glb",
+      "git": "55d91d6fe232ee8d526f1139c10b59aac7afd7a4",
+      "sha256": "36643b30c30dcec514b7771beb9dd4fc070bdefc3539b044b9bc22d48af4f2c3",
+      "bytes": 34996,
+      "scope": "detached evidence asset; not built-in loader"
+    },
+    {
+      "path": "assets/provisional-reference-v1/lixil-s200-bw1-body-far.glb",
+      "git": "552befaf1109a3ea0d4b05d000f076eaee57a4fa",
+      "sha256": "4b6117f02718ec8b3eba7f38ffe1797d90fa0fa71b0a2703bffb82e3cefa79c4",
+      "bytes": 8352,
+      "scope": "detached evidence asset; not built-in loader"
+    },
+    {
+      "path": "assets/provisional-reference-v1/lixil-s200-bw1-body-mid.glb",
+      "git": "c4642631b79cf3ae32af23d8b245b2d1489e22aa",
+      "sha256": "be2b1408f297048511af02993279c802851d68a11d19503d43aea1dcd5dd5c7d",
+      "bytes": 15264,
+      "scope": "detached evidence asset; not built-in loader"
+    },
+    {
+      "path": "assets/provisional-reference-v1/lixil-s200-bw1-body-near.glb",
+      "git": "d8413021ae9459f3d8c302963132374b5166ff3d",
+      "sha256": "a13d22757c651f605a57b38ee9d984cfe6926cfe44bee9fc5cfb0f59799710e3",
+      "bytes": 26776,
+      "scope": "detached evidence asset; not built-in loader"
+    }
+  ],
+  "publicPreviewFiles": [
+    {
+      "path": "public/provisional-reference-v1/star-scd222u-wht-off-front.png",
+      "git": "f54177e5aa4002e1c6b612d398419498830a75e8",
+      "sha256": "55191bcb5e619fdd7d0477558633acfe101d6e1bdb32c54395422f5a65e1c07a",
+      "bytes": 340926,
+      "scope": "actual prior Blender diagnostic PNG; no app/browser claim"
+    },
+    {
+      "path": "public/provisional-reference-v1/lixil-s200-bw1-body-circle-high.png",
+      "git": "286bb378049477da84d3afe0c4044e7d41d50aa6",
+      "sha256": "c738bc21f8d61f939393ffc1095d41bdb5072b6de3a01cb1b4853f53abf274ce",
+      "bytes": 645043,
+      "scope": "actual prior Blender diagnostic PNG; no app/browser claim"
+    }
+  ],
+  "candidateLedger": {
+    "path": "evidence/provisional-asset-reference-catalog-20261229/ledger-candidate.csv",
+    "git": "2306f26f70160ad4a88e0cc61415ec67e415e5a1",
+    "noActiveLedgerChanges": true
+  },
+  "registryAudit": {
+    "fixtureAssetsSHA": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "builtinAssetsSHA": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+    "verifiedImportRegistrySHA": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "appSHA": "ae68a2f359519ef15590f9c01e889fc934bbf63c4d1efbc02f051361e232f55b",
+    "reason": "Normal FIXTURE_ASSET_PRESETS all catalog buttons call onAddAssetPreset, createFixtureFromPreset can fall back to generic/floor, surface path may auto find support, wall path may infer mounting. Existing visual HOLD trial preset does not establish safe generic reference-only disposition. Kept entirely separate metadata and disclosure; no native selectable ID."
+  },
+  "gates": {
+    "source": "Exact old inventory, exact before Inspector hash; apply source-only 3 new TS and one patch. Restore 6 binary files only under assets/provisional-reference-v1, and 2 exact PNGs public paths. No active asset registry, source ledger, normal export/import, placement, support graph, fixture type, history/budget change.",
+    "target": "npx vitest run --maxWorkers=1 --exclude 'evidence/**' src/components/ProvisionalAssetReferencePanelV1.test.tsx src/components/Inspector.test.tsx src/components/ReadonlyPanels.test.tsx src/lib/catalogSearch.test.ts src/lib/fixtureModelStatus.test.ts src/data/fixtureAssets.test.ts",
+    "types": "tsc app/node, default one-worker full normal suite, isolated Vite after permission",
+    "actual": "Fresh A0/B/A1 at 1440/390/320, native details keyboard Enter/Space, touch 44px, no overflow, original normal catalog search/focus/count/first screen/warnings preserved. Reference cards expand image and source link, no native add/drag/select, no plan/fixture/JSON/history/budget/cost changes, no ordinary6 export changes. Inspect exact image paths with no missing assets; no actual app screenshot until legitimate browser restored; prior browser EPERM remains HOLD.",
+    "offline": "if adopted, source inventory changed but critical GLB producer unchanged; standard offline exact raw4/receipt4 and same-layout dist compare require repin. Separate UI/assets only; no stage/build/actual here."
+  },
+  "admissions": {
+    "native": false,
+    "registered": false,
+    "placement": false,
+    "support": false,
+    "physical": false,
+    "inventory": false,
+    "budgetYen": 0,
+    "appearance": "HOLD",
+    "actualBrowser": "not-run"
+  }
+}

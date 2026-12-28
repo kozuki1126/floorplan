@@ -1,0 +1,148 @@
+/** Dormant measured source references. Not FixtureAssetPreset or AssetModel.
+ * IDs deliberately outside selectable native asset registry. Files are evidence
+ * only; no automatic import, placement, support/host, inventory or budget. */
+export interface ProvisionalAssetReferenceV1 {
+ readonly id:string;
+ readonly backlogId:string;
+ readonly maker:string;
+ readonly model:string;
+ readonly label:string;
+ readonly dimensionsMm:readonly[number,number,number];
+ readonly dimensionScope:string;
+ readonly sourceUrl:string;
+ readonly sourceDrawingUrl:string;
+ readonly limitation:string;
+ readonly preview:{readonly path:string;readonly sha256:string;readonly bytes:number;readonly width:number;readonly height:number};
+ readonly archiveManifestGit:string;
+ readonly placementReferenceGit:string|null;
+ readonly raw:readonly {readonly lod:'near'|'mid'|'far';readonly file:string;readonly sha256:string;readonly byteLength:number;readonly triangles:number;readonly gitBlob:string}[];
+ readonly status:'reference-only';
+ readonly appearance:'HOLD';
+ readonly physicalAdmission:false;
+ readonly nativePlacement:false;
+ readonly supportAdmission:false;
+ readonly quantityCommitted:0;
+ readonly budgetEffectYen:0;
+}
+export const PROVISIONAL_ASSET_REFERENCES_V1 = [
+  {
+    "id": "reference-star-scd222u-wht-upright-off-v2",
+    "backlogId": "BL-029",
+    "maker": "スター精密",
+    "model": "SCD222U WHT",
+    "label": "カスタマーディスプレイ（消灯）",
+    "dimensionsMm": [
+      141,
+      60,
+      79
+    ],
+    "dimensionScope": "メーカー図面の直立外形（ケーブル除外）",
+    "sourceUrl": "https://star-m.jp/products/s_print/scd222u/index.html",
+    "sourceDrawingUrl": "https://star-m.jp/wp-content/uploads/sp07_02_ill_01.png",
+    "limitation": "卓上支持・配線・視認性・動作未確認。決済端末ではありません。",
+    "preview": {
+      "path": "provisional-reference-v1/star-scd222u-wht-off-front.png",
+      "sha256": "55191bcb5e619fdd7d0477558633acfe101d6e1bdb32c54395422f5a65e1c07a",
+      "bytes": 340926,
+      "width": 640,
+      "height": 640
+    },
+    "archiveManifestGit": "937a1c0a3eb7905e1fff03c9d64e8daaa7cf474c",
+    "placementReferenceGit": "bf352743dba87b6d869f3773b7e5667640adf803",
+    "raw": [
+      {
+        "lod": "far",
+        "file": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-far.glb",
+        "sha256": "97e33ee57699e90b3e02709b4933221c2ed851e366e5dd747f20f2bfa1643a12",
+        "byteLength": 16604,
+        "triangles": 270,
+        "gitBlob": "634b5092737981b78e66dace5a33823a8815f0d5"
+      },
+      {
+        "lod": "mid",
+        "file": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-mid.glb",
+        "sha256": "9343ac4c4dd9ca52b07f1172069ca8cbe5961f8ef175331c9cbfc8c74aa727f1",
+        "byteLength": 22664,
+        "triangles": 414,
+        "gitBlob": "372005419ddca9b2778035a49808b33d330ebef3"
+      },
+      {
+        "lod": "near",
+        "file": "assets/provisional-reference-v1/star-scd222u-wht-upright-off-near.glb",
+        "sha256": "36643b30c30dcec514b7771beb9dd4fc070bdefc3539b044b9bc22d48af4f2c3",
+        "byteLength": 34996,
+        "triangles": 702,
+        "gitBlob": "55d91d6fe232ee8d526f1139c10b59aac7afd7a4"
+      }
+    ],
+    "status": "reference-only",
+    "appearance": "HOLD",
+    "physicalAdmission": false,
+    "nativePlacement": false,
+    "supportAdmission": false,
+    "quantityCommitted": 0,
+    "budgetEffectYen": 0
+  },
+  {
+    "id": "reference-lixil-s200-bw1-ceramic-body-v2",
+    "backlogId": "BL-030",
+    "maker": "LIXIL",
+    "model": "S-200/BW1",
+    "label": "掃除用流し（陶器本体のみ）",
+    "dimensionsMm": [
+      560,
+      460,
+      530
+    ],
+    "dimensionScope": "2026メーカー公称陶器外形（取付FLではない）",
+    "sourceUrl": "https://iinavi.inax.lixil.co.jp/cataloglib/hinlist.php?code=1&complete_match=yes&d=2&hinban=S-200",
+    "sourceDrawingUrl": "https://iinavi.inax.lixil.co.jp/pdf/catalog/l_jpg/SEWG142_46/SEWG142_46_2604_P0601.jpg",
+    "limitation": "水栓・トラップ・支持金具別。排水径推定、取付・給排水・荷重未確認。",
+    "preview": {
+      "path": "provisional-reference-v1/lixil-s200-bw1-body-circle-high.png",
+      "sha256": "c738bc21f8d61f939393ffc1095d41bdb5072b6de3a01cb1b4853f53abf274ce",
+      "bytes": 645043,
+      "width": 800,
+      "height": 800
+    },
+    "archiveManifestGit": "a94cb27a5cdbae370243b3acc02649dedb5b5f06",
+    "placementReferenceGit": null,
+    "raw": [
+      {
+        "lod": "far",
+        "file": "assets/provisional-reference-v1/lixil-s200-bw1-body-far.glb",
+        "sha256": "4b6117f02718ec8b3eba7f38ffe1797d90fa0fa71b0a2703bffb82e3cefa79c4",
+        "byteLength": 8352,
+        "triangles": 384,
+        "gitBlob": "552befaf1109a3ea0d4b05d000f076eaee57a4fa"
+      },
+      {
+        "lod": "mid",
+        "file": "assets/provisional-reference-v1/lixil-s200-bw1-body-mid.glb",
+        "sha256": "be2b1408f297048511af02993279c802851d68a11d19503d43aea1dcd5dd5c7d",
+        "byteLength": 15264,
+        "triangles": 768,
+        "gitBlob": "c4642631b79cf3ae32af23d8b245b2d1489e22aa"
+      },
+      {
+        "lod": "near",
+        "file": "assets/provisional-reference-v1/lixil-s200-bw1-body-near.glb",
+        "sha256": "a13d22757c651f605a57b38ee9d984cfe6926cfe44bee9fc5cfb0f59799710e3",
+        "byteLength": 26776,
+        "triangles": 1408,
+        "gitBlob": "d8413021ae9459f3d8c302963132374b5166ff3d"
+      }
+    ],
+    "status": "reference-only",
+    "appearance": "HOLD",
+    "physicalAdmission": false,
+    "nativePlacement": false,
+    "supportAdmission": false,
+    "quantityCommitted": 0,
+    "budgetEffectYen": 0
+  }
+] as const satisfies readonly ProvisionalAssetReferenceV1[];
+/** Review selection is lookup only, never a Fixture factory. */
+export function findProvisionalAssetReferenceV1(id:string):ProvisionalAssetReferenceV1|undefined {
+ return PROVISIONAL_ASSET_REFERENCES_V1.find(r=>r.id===id);
+}
