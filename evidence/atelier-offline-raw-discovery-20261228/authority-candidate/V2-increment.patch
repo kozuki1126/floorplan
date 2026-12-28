@@ -1,0 +1,37 @@
+--- a/src/components/ThreePreview.tsx
++++ b/src/components/ThreePreview.tsx
+@@ -11307,7 +11307,7 @@
+   const walls=new Set<string>(),openings=new Set<string>();
+   root.traverse(node=>{
+     const u=node.userData;
+-    if(u.facadeDesign||u.facadeAssemblyId||node.name.startsWith('Facade_')||node.name.startsWith('Shell_Wall_'))throw Error('商業テナントCG参照に自動外壁が混在しています');
++    if(u.facadeDesign||u.facadeAssemblyId||u.exteriorShellSolid!==undefined||u.exteriorShellBaseboard!==undefined||u.facadeShellCell!==undefined||u.facadeShellCutIds!==undefined||node.name.startsWith('Facade_')||node.name.startsWith('Shell_Wall_'))throw Error('商業テナントCG参照に自動外壁が混在しています');
+     if(u.selectableType==='wall'&&node instanceof THREE.Mesh&&!u.exportExcluded&&node.geometry.attributes.position?.count)walls.add(u.selectableId);
+     if(u.selectableType==='opening'&&node instanceof THREE.Group){if(openings.has(u.selectableId))throw Error('商業テナントCG参照の開口重複');openings.add(u.selectableId);}
+   });
+--- a/src/components/TenantAuthoredGeometryReference.test.ts
++++ b/src/components/TenantAuthoredGeometryReference.test.ts
+@@ -35,18 +35,18 @@
+   const next=await createDetailedExportScene({...common,cgOptions:{ceilingPolicy:'include-registered'},tenantAuthoredGeometryReference:option});
+   const oldAgain=await createDetailedExportScene({...common,cgOptions:{ceilingPolicy:'include-registered'}});
+   const ordinary=await createDetailedExportScene(common);
+-  const audit=(r:THREE.Group)=>{let facade=0,shellWalls=0;const walls=new Set<string>(),openingIds=new Set<string>(),floorRows:any[]=[];
++  const audit=(r:THREE.Group)=>{let facade=0,shellWalls=0,baseboards=0,shellCutRows=0;const walls=new Set<string>(),openingIds=new Set<string>(),floorRows:any[]=[];
+    r.updateMatrixWorld(true);
+-   r.traverse(o=>{if(o.userData.facadeDesign)facade++;if(o.name.startsWith('Shell_Wall_'))shellWalls++;
++   r.traverse(o=>{if(o.userData.facadeDesign)facade++;if(o.userData.exteriorShellSolid===true)shellWalls++;if(o.userData.exteriorShellBaseboard===true)baseboards++;if(o.userData.facadeShellCutIds!==undefined||o.userData.facadeShellCell!==undefined)shellCutRows++;
+     if(o.userData.selectableType==='wall'&&o instanceof THREE.Mesh&&!o.userData.exportExcluded)walls.add(o.userData.selectableId);
+     if(o.userData.selectableType==='opening'&&o instanceof THREE.Group)openingIds.add(o.userData.selectableId);
+     if(o.name==='Shell_Floor'&&o instanceof THREE.Mesh){const attr=o.geometry.attributes.position;floorRows.push({positions:Array.from(attr.array),indices:o.geometry.index?Array.from(o.geometry.index.array):null,matrix:o.matrixWorld.toArray()});}
+-   });return {facade,shellWalls,walls:[...walls].sort(),openingIds:[...openingIds].sort(),floorRows};
++   });return {facade,shellWalls,baseboards,shellCutRows,walls:[...walls].sort(),openingIds:[...openingIds].sort(),floorRows};
+   };
+   try{
+    const a=audit(old.root),b=audit(next.root),a1=audit(oldAgain.root),n=audit(ordinary.root);
+-   expect(a.facade).toBeGreaterThan(0);expect(a.shellWalls).toBeGreaterThan(0);expect(a1).toEqual(a);expect(n.facade).toBe(a.facade);
+-   expect(b.facade).toBe(0);expect(b.shellWalls).toBe(0);expect(b.walls).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredWallIds);expect(b.openingIds).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredOpeningIds);
++   expect(a.facade).toBeGreaterThan(0);expect(a.shellWalls).toBeGreaterThan(0);expect(a.baseboards).toBeGreaterThan(0);expect(a.shellCutRows).toBeGreaterThan(0);expect(a1).toEqual(a);expect(n.facade).toBe(a.facade);
++   expect(b.facade).toBe(0);expect(b.shellWalls).toBe(0);expect(b.baseboards).toBe(0);expect(b.shellCutRows).toBe(0);expect(b.walls).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredWallIds);expect(b.openingIds).toEqual(next.cgEvidence?.tenantAuthoredReference?.authoredOpeningIds);
+    expect(b.floorRows.length).toBeGreaterThan(0);expect(b.floorRows).toEqual(a.floorRows);expect(old.cgEvidence?.tenantAuthoredReference).toBeUndefined();expect(ordinary.cgEvidence).toBeUndefined();expect(loader).not.toHaveBeenCalled();expect(JSON.stringify(s)).toBe(before);
+    await expect(createDetailedExportScene({...common,tenantAuthoredGeometryReference:option})).rejects.toThrow('明示CG専用');
+    // True actual fixture admission is outside fixtureless scene test; no bypass in candidate.

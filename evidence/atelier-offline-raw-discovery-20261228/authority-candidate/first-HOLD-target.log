@@ -1,0 +1,20 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/atelier-authority-candidate-1226
+
+················································································································································································································································································································································································································································································································x·····
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/TenantAuthoredGeometryReference.test.ts > private tenant-authored geometry reference only > creates explicit authored-only fixtureless diagnostic scene; ordinary and absent-policy calls remain unchanged
+AssertionError: expected 0 to be greater than 0
+ ❯ src/components/TenantAuthoredGeometryReference.test.ts:48:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 501 passed (502)
+   Start at  11:35:23
+   Duration  46.89s (transform 7.98s, setup 0ms, import 12.74s, tests 32.75s, environment 1ms)
+
