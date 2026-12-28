@@ -1,0 +1,101 @@
+{
+  "terminal": "QUARTERTURN_1303_ROOT_RUN_PREREG_SOURCE_ONLY",
+  "adopted": {
+    "commit": "dd5963b13bff9a4ba6be855010c0de96878971c4",
+    "source": [
+      1303,
+      "05bbf436c4bd5dc25f6b8826ad19ab718eb9848661ca02f0e85e7fa1cc8696f1"
+    ],
+    "priorFull": [
+      494,
+      5006
+    ],
+    "distOffProof": {
+      "path": "/tmp/w5-default-off-1303-build-off-proof.json",
+      "sha256": "b3444b84e85c39f3f2b67ce860af6b94c392c5bf230c52fd9392990ebf87bf2a",
+      "indexSHA": "e9176984cd720371f5dcd26f5c62c43f877100c11c0103342c243a5f3a730217"
+    }
+  },
+  "candidate": {
+    "dir": "/tmp/floorpoint-quarterturn-1303-private",
+    "source": [
+      1303,
+      "fcb6685f6591fca3d95ab2ce484141ede8c6428ed85138764e427ed650f99641"
+    ],
+    "sourceRebaseManifestGit": "ac87cbec5f97f04c6749b97ac7abdc522785ef17",
+    "sourcePatch": {
+      "path": "/tmp/stage-floorpoint-quarterturn-1303.py",
+      "git": "5743bacf077e93dcdb30c1021037e46ccf6198cd",
+      "sha256": "207b7c5d7b81707fa6c195ff4da7658bed5afc035fbd284e841be156653d7d39"
+    },
+    "runner": {
+      "path": "/tmp/run-floorpoint-quarterturn-1303.sh",
+      "git": "09348245b7e197b7bc116da28017b2e3c14b417e",
+      "sha256": "5b0d4c7636c2dda0a150bc35192f37c3da7cf31eee4b4c72fff1366718b944fe",
+      "bytes": 6671,
+      "bashSyntaxCheck": "actual read-only bash -n exit0"
+    }
+  },
+  "targets": [
+    [
+      "src/lib/floorPointPlacementIntentV1.test.ts",
+      10
+    ],
+    [
+      "src/AppFloorPointPilot.test.tsx",
+      6
+    ],
+    [
+      "src/lib/fixtureAutoPlacement.test.ts",
+      33
+    ],
+    [
+      "src/components/FixturePlacementModeControls.test.tsx",
+      2
+    ],
+    [
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      1
+    ],
+    [
+      "src/App.test.ts",
+      52
+    ],
+    [
+      "src/lib/walkthroughPrivateFlagV4.test.ts",
+      14
+    ],
+    [
+      "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      2
+    ]
+  ],
+  "expectedTarget": [
+    8,
+    120
+  ],
+  "expectedFull": [
+    494,
+    5011
+  ],
+  "phaseOrder": [
+    "stage",
+    "target",
+    "app-tsc",
+    "node-tsc",
+    "full",
+    "off",
+    "floor-on"
+  ],
+  "resource": "Root grant; separate one CPU process only; MemAvailable >=4194304kB checked before each heavy phase. No retry by default; preserve first HOLD and source/output.",
+  "staticGates": {
+    "off": "same symlink-layout all8 files raw direct byte equality vs adopted W5 OFF. No latent floor marker, no W5 action marker, no catalog marker.",
+    "floorOn": "Private exact flag floor1/W5=0/catalog=0; 8 paths, 7 nonindex exact, changed index, floor markers present, W5 action and catalog markers absent. Static markers not actual behavior."
+  },
+  "additionalBeforeAdoption": "Fresh offline raw4 producer/receipt re-pin ordinary default OFF, source identity and stable exact native outputs. Do not adopt on static runner alone. Private actual browser 1440/390/320 route only via supported harness: real plan click/tap, R and button quarter-turn 0/90/180/270 exact center, ghost orientation, typed mm, rotated box blocking, lock/stale no commit, explicit confirm once, Undo/Redo exact native JSON, cancel no-write, W5/cat absence and ordinary exports unchanged. Prior EPERM HOLD remains.",
+  "testsRun": false,
+  "buildRun": false,
+  "browserRun": false,
+  "adoption": false,
+  "publicActivation": false
+}
