@@ -1,0 +1,103 @@
+{
+  "archive": "bb4025bk-raw-nominal-20261228.zip",
+  "bytes": 577965,
+  "sha256": "f2274b44a3bd759d22ac0a6733e6c78ec4db854bfc3341f6adb322001efdf87c",
+  "files": {
+    "actual/AUTHORED-weave-floor-srgb.png": {
+      "bytes": 38115,
+      "sha256": "36ad893314877d764800b7a6832edfccd484feb3422a5c00ff5ee81cfbaabc55"
+    },
+    "actual/AUTHORED-weave-wall-srgb.png": {
+      "bytes": 14184,
+      "sha256": "a5ee02c5e8c260ddd7ef187111b4f209a72f8438eae9ebe4cc05caf145a438c6"
+    },
+    "actual/far.blend": {
+      "bytes": 436696,
+      "sha256": "6e2d84feef2a78b2b384e4992ec0c2c4f98ae6663ffdc49db73f2be78e4a4327"
+    },
+    "actual/far.glb": {
+      "bytes": 10648,
+      "sha256": "d3ada26c0e74da306b0d61a4552c565b4853edf394aa9f2be6716c1abf9bef5f"
+    },
+    "actual/generation.json": {
+      "bytes": 1481,
+      "sha256": "778985b5d1b660c4d0eb7f3dc869160de7b439e65a9c5c5e5c82bdcf72ebf5c2"
+    },
+    "actual/mid.blend": {
+      "bytes": 540372,
+      "sha256": "3840bd2617d3dbdfc71ad55299fbf8ebb69707b324769c3ddf8360eba356a227"
+    },
+    "actual/mid.glb": {
+      "bytes": 75024,
+      "sha256": "2e58cab5b3f08925c670cf4e2c07b317b43727d9b9920a5ab914082c97f964b0"
+    },
+    "actual/near.blend": {
+      "bytes": 560340,
+      "sha256": "e5a94e0b0211259e13244339095c195c29155268969a962f992959e13ab503c1"
+    },
+    "actual/near.glb": {
+      "bytes": 92052,
+      "sha256": "99382f68c9e5296be0cbc3b1640111c010b43cae3698ed47795461ff10c487f2"
+    },
+    "actual/raw-receipt.json": {
+      "bytes": 3667,
+      "sha256": "980846554a606fe41ca624b7cb96485f8d17257ddbe44bf45c2d77a0d2fe3b6c"
+    },
+    "logs/actual.log": {
+      "bytes": 901,
+      "sha256": "e95031833d6c4a3d5b9db1739b4a70233afe2ce4a0c631852e092fa05d333012"
+    },
+    "logs/static.json": {
+      "bytes": 1352,
+      "sha256": "0894fb12ec13436a8aa305cc1f3448e831ad5f4f8803988d1f003f33bb0e3c8e"
+    },
+    "source/README.md": {
+      "bytes": 8821,
+      "sha256": "980d81f7e23d74b8e19735f843d71af8203bef352074efb8769d6d0306845c81"
+    },
+    "source/fit-receipt.json": {
+      "bytes": 8805,
+      "sha256": "f763dccfac78c090bf3651d2d6db214b74a546657ed4a0120e2ea1edbc8e6c0a"
+    },
+    "source/fit.py": {
+      "bytes": 1643,
+      "sha256": "bfd3829111bacfc2400ddb582b4a31fc9c66ff88ee1c0f210f19ff9e82e3df90"
+    },
+    "source/generate.py": {
+      "bytes": 5077,
+      "sha256": "9bc5b553bb75d5812aed951d8cd797533363adf20c7b6147bfd326aa2bbfa381"
+    },
+    "source/geometry.py": {
+      "bytes": 3202,
+      "sha256": "a174127ef640b9b303f13946a87eeb75837b151146cf86938f74ac675cadedaa"
+    },
+    "source/verify.py": {
+      "bytes": 5013,
+      "sha256": "c9969bcbf90852ce93c0abfe64546750a65f4121005d4d037f698c54fe50cd9e"
+    }
+  },
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "d442bd7b675428ab189fd88e188d42a710975f99d6d2b8cfa03f0e3b70540fad",
+      "git": "19a5a9d618b8432cc8d1afb792011bc00b0d13a5"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "fb1fb61231a6ecc36d7a19289061b86764babccf10625b045268302ea96d0613",
+      "git": "0b4ef517357730e061e31642b4c2563a8072564e"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 480000,
+      "bytes": 97965,
+      "sha256": "d1cc65dca62a9e2de647454973d33cae71d04089aed0642df7f908d8f5ad0ada",
+      "git": "9d4021baefde8e79074b7bc251582492eedcaf05"
+    }
+  ],
+  "scope": "actual raw nominal external only, source original; no visual adoption"
+}
