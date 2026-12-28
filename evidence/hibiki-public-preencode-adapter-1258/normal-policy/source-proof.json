@@ -1,0 +1,56 @@
+{
+  "terminal": "SOURCE_ONLY_NOT_TESTED",
+  "base": {
+    "srcFiles": 1258,
+    "digest": "544d6390d0497ad8dcd40c4737c7971055b1d135b392ecd0d207eed21e5b6b07",
+    "oneMrActual": "1d2049e7638acefafc0b6755ea93a120f4066d86"
+  },
+  "candidate": {
+    "root": "/tmp/offline-cg-source-package-hibiki-public-normal-1258",
+    "srcFiles": 1258,
+    "digest": "6399edd86d62155b55631edb21c2df9da0466ace60c5e8b02cd2e0cf89eebb97",
+    "changed": {
+      "src/lib/exportOpaqueImageStagingAdapter.ts": {
+        "size": 22525,
+        "sha256": "621e076e73315d0d1d111f47ba848d7dfed4dc7e1db2262bcdfc851f87920c34",
+        "git": "49531f291920481bb8f45e357ad5819104c781a4"
+      }
+    }
+  },
+  "optIn": {
+    "scripts/offline-cg/opaquePublicNormal.synthetic.worker.ts": {
+      "size": 23581,
+      "sha256": "e89d29a1a25a6afdf16f64de415166f4c3566862030957e4b37fdb35494ee875",
+      "git": "89ffbf84d80c26bebc98f3aecb5f1af290fddfcb"
+    },
+    "scripts/offline-cg/vitest.opaque-public-normal.config.ts": {
+      "size": 271,
+      "sha256": "348fac8139b5843e49bcea041e518b635780a895cbbf0404c993e471dba5aefc",
+      "git": "584ab9b8a986a41591c99cb9ba41554bb296dae3"
+    }
+  },
+  "actualNativeHoldPreserved": "95ce58fa8900444a37b0418e8074b70bd1efddc6",
+  "rules": [
+    "explicit normal bake flag off by default, no production/runtime wiring",
+    "r185 visible mesh and exact groups materialIndex roster; single tangent convention only; mixed/unknown/non-Mesh/object-space or semantic role conflict stays legacy",
+    "opaque source-approved normal Canvas, full deterministic tangent-normal chain; exact bytes",
+    "R flip when x<0, G flip when hasTangent?y<0:y>0; B/A unchanged; abs(x) output and existing texCoord/UV/sampler/metadata exact; original scale object untouched; private stage signs/slots restored in failure, dispose",
+    "no-flip remains legacy; original legacy writer may increment source version on private derived clone; B accepted path cannot increment original",
+    "same previous read/encode caps; no HIBIKI run until independent census/actual gates"
+  ],
+  "prereg": {
+    "A0": 10,
+    "B": 8,
+    "A1": 10,
+    "logicalTextureCount": 10,
+    "normalDerived": 4,
+    "normalRejected": 4,
+    "normalMixedTangent": 1,
+    "normalUntouched": 5,
+    "rawA0A1Exact": true,
+    "allLogicalExact": true
+  },
+  "rendererAdmission": false,
+  "nativeAdmission": false,
+  "browserAdmission": false
+}
