@@ -1,0 +1,669 @@
+{
+  "terminal": "HOLD_ATELIER_COMMON_FLOOR_SOURCE_CONTEXT",
+  "scope": "Earlier explicit fictional facility alternative source; new camera; one illustrative corridor floor volume only, not real mall or facility construction/lease/height/MEP",
+  "nativeSHA": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "rawSHA": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+  "rawParserSHA": "8b455d89a9f19bda41b5388a87b6a07f024efa0d8db311a4aae4e9441f0b9741",
+  "nativeTriangles": 47624,
+  "sourceCeilingCount": 1,
+  "context": {
+    "role": "CG_ONLY_COMMON_FLOOR",
+    "evidence": {
+      "documentRef": "FIC-A-02",
+      "label": "架空共用資料",
+      "state": "reference"
+    },
+    "boundsBlenderM": [
+      [
+        -4.2,
+        -8.6,
+        4.04
+      ],
+      [
+        4.2,
+        -5.4,
+        4.2
+      ]
+    ],
+    "verticesM": [
+      [
+        -4.2,
+        -8.6,
+        4.04
+      ],
+      [
+        4.2,
+        -8.6,
+        4.04
+      ],
+      [
+        -4.2,
+        -5.4,
+        4.04
+      ],
+      [
+        4.2,
+        -5.4,
+        4.04
+      ],
+      [
+        -4.2,
+        -8.6,
+        4.2
+      ],
+      [
+        4.2,
+        -8.6,
+        4.2
+      ],
+      [
+        -4.2,
+        -5.4,
+        4.2
+      ],
+      [
+        4.2,
+        -5.4,
+        4.2
+      ]
+    ],
+    "triangles": [
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        4,
+        5,
+        7
+      ],
+      [
+        4,
+        7,
+        6
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        2,
+        6,
+        7
+      ],
+      [
+        2,
+        7,
+        3
+      ],
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        0,
+        6,
+        2
+      ],
+      [
+        1,
+        3,
+        7
+      ],
+      [
+        1,
+        7,
+        5
+      ]
+    ],
+    "material": "unverified fictional matte neutral floor, no real material identification",
+    "areaM2": 26.88,
+    "sourceFloorBounds": [
+      [
+        -4.199999809265137,
+        -5.400000095367432,
+        4.0400000017881394
+      ],
+      [
+        4.199999809265137,
+        5.400000095367432,
+        4.199999998211861
+      ]
+    ]
+  },
+  "camera": {
+    "eyePlanMmFL": [
+      1600,
+      13600,
+      1620
+    ],
+    "aimPlanMmFL": [
+      3650,
+      10800,
+      1350
+    ],
+    "eyeM": [
+      -2.6,
+      -8.2,
+      5.82
+    ],
+    "aimM": [
+      -0.5500000000000003,
+      -5.4,
+      5.550000000000001
+    ],
+    "lensMm": 19,
+    "sensorWidthMm": 36,
+    "nearM": 0.05,
+    "projection": {
+      "entry": [
+        [
+          0.41338658291909613,
+          0.08967114206844895
+        ],
+        [
+          0.6738855046854376,
+          0.7719730799669982
+        ]
+      ],
+      "completeRightWindow": [
+        [
+          0.6885563491965158,
+          0.29041241200587714
+        ],
+        [
+          0.8198314862046199,
+          0.7027386204622422
+        ]
+      ],
+      "signConcept": [
+        [
+          0.41235993711255886,
+          0.7361785728565171
+        ],
+        [
+          0.675278156745982,
+          0.9181384178457801
+        ]
+      ]
+    },
+    "partialLeftWindowIntentional": true
+  },
+  "rays": {
+    "five": [
+      [
+        {
+          "owner": "wall-atelier-facility-east-reference",
+          "distanceM": 11.443922662937476,
+          "pointM": [
+            4.140000001341106,
+            1.0058536603683361,
+            4.932292682750197
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "owner": "opening-atelier-left-glass",
+          "distanceM": 3.0957582200372276,
+          "pointM": [
+            -3.018899394752655,
+            -5.410800000280142,
+            4.543831666445735
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "owner": "wall-atelier-front",
+          "distanceM": 2.895981910602028,
+          "pointM": [
+            -2.896107402403882,
+            -5.459999998658896,
+            6.709624429423199
+          ]
+        },
+        null
+      ],
+      [
+        null,
+        {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.9298329104379524,
+          "pointM": [
+            0.9359178837711069,
+            -7.637442071259428,
+            4.2
+          ]
+        }
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "gridSize": [
+      40,
+      24
+    ],
+    "counts": {
+      "nativeFirst": 642,
+      "world": 177,
+      "contextFirst": 141,
+      "contextWasWorld": 125
+    },
+    "forbiddenOcclusion": [
+      {
+        "pixel": [
+          32,
+          16
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 7.467628348200229,
+          "pointM": [
+            4.097215769168381,
+            -5.400000095367432,
+            4.067066851787071
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 6.901323040423717,
+          "pointM": [
+            3.58933446327577,
+            -5.612337230242296,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          29,
+          17
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 6.011091776556797,
+          "pointM": [
+            2.4340757165055797,
+            -5.400000095367432,
+            4.102063283838666
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 5.668409427665729,
+          "pointM": [
+            2.147091428933155,
+            -5.559623435000397,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          26,
+          18
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 5.027714419384123,
+          "pointM": [
+            1.2175780963589857,
+            -5.400000095367432,
+            4.12766129420239
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 4.812805693978108,
+          "pointM": [
+            1.0543964248497018,
+            -5.519685574781606,
+            4.199999999999999
+          ]
+        }
+      },
+      {
+        "pixel": [
+          27,
+          18
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 5.34157172465804,
+          "pointM": [
+            1.5885082386216447,
+            -5.400000095367432,
+            4.045517608224165
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 4.87654666738399,
+          "pointM": [
+            1.2238662598260586,
+            -5.643761703960725,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          23,
+          19
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 4.357197267358543,
+          "pointM": [
+            0.2891009435094771,
+            -5.400000095367432,
+            4.147198667221057
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 4.2196640060028106,
+          "pointM": [
+            0.19790757980215412,
+            -5.488381018940652,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          24,
+          19
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 4.578260370149628,
+          "pointM": [
+            0.574746787967038,
+            -5.400000095367432,
+            4.076024259562883
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 4.2528010153303075,
+          "pointM": [
+            0.34906040104520963,
+            -5.599046477350746,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          20,
+          20
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.903897165353857,
+          "pointM": [
+            -0.4428169445828196,
+            -5.400000095367432,
+            4.162599964662578
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.81580383313176,
+          "pointM": [
+            -0.4914948260729486,
+            -5.463183450710317,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          21,
+          20
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 4.0596980492522325,
+          "pointM": [
+            -0.2162724177331361,
+            -5.400000095367432,
+            4.099828032230451
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.823286835859946,
+          "pointM": [
+            -0.35508568002099805,
+            -5.563054432641209,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          17,
+          21
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.605033877075545,
+          "pointM": [
+            -1.0346186493531724,
+            -5.400000095367432,
+            4.175052883534836
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.5503602653271464,
+          "pointM": [
+            -1.0583590787421122,
+            -5.44246463603511,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          18,
+          21
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.7139934283797005,
+          "pointM": [
+            -0.8506937274277795,
+            -5.400000095367432,
+            4.118919377323727
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.536968955950613,
+          "pointM": [
+            -0.9340729864358093,
+            -5.533459810759368,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          19,
+          21
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.837910622487409,
+          "pointM": [
+            -0.6537725035061754,
+            -5.400000095367432,
+            4.05881942659173
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.5302542523493443,
+          "pointM": [
+            -0.8097868941295068,
+            -5.624454985483625,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          15,
+          22
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.4916363313688707,
+          "pointM": [
+            -1.370831167797865,
+            -5.400000095367432,
+            4.134571631146693
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.3560909270003445,
+          "pointM": [
+            -1.4185475307252464,
+            -5.508696157410201,
+            4.199999999999999
+          ]
+        }
+      },
+      {
+        "pixel": [
+          16,
+          22
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.577828493345641,
+          "pointM": [
+            -1.20888338025336,
+            -5.400000095367431,
+            4.080559914191285
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.3321539537391867,
+          "pointM": [
+            -1.3044055484430264,
+            -5.592264394438255,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          12,
+          23
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.356903319119997,
+          "pointM": [
+            -1.8050136073041596,
+            -5.400000095367432,
+            4.147637281148339
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.251796584360934,
+          "pointM": [
+            -1.8299051266512376,
+            -5.487669837187333,
+            4.2
+          ]
+        }
+      },
+      {
+        "pixel": [
+          13,
+          23
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.415978526022189,
+          "pointM": [
+            -1.6695700169600158,
+            -5.400000095367432,
+            4.098602349553552
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.2147628473413583,
+          "pointM": [
+            -1.7243763042584295,
+            -5.564932010724924,
+            4.199999999999999
+          ]
+        }
+      },
+      {
+        "pixel": [
+          14,
+          23
+        ],
+        "source": {
+          "owner": "Shell_Floor",
+          "distanceM": 3.4840386819210174,
+          "pointM": [
+            -1.5259438928853313,
+            -5.400000095367432,
+            4.0466050778382066
+          ]
+        },
+        "candidate": {
+          "owner": "CG_ONLY_COMMON_FLOOR",
+          "distanceM": 3.1826766808555855,
+          "pointM": [
+            -1.6188474818656222,
+            -5.642194184262515,
+            4.2
+          ]
+        }
+      }
+    ]
+  },
+  "gates": {
+    "near5": true,
+    "sourceNoPositiveVolumeOverlap": true,
+    "entryRightWindowSignMargin5Pct": true,
+    "visibleContextAtLeast5Pct": true,
+    "noNativeOcclusion": false
+  },
+  "unknownHeightAndPowerRetained": true,
+  "sourceMutation": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false
+}
