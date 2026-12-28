@@ -1,0 +1,179 @@
+{
+  "terminal": "OFFLINE_V3_ALL_PENDING_JOURNAL_AND_COLD_HANDOFF_ACTUAL_READBACK_ONLY",
+  "scope": "No actual rendered frame, no producer binding, no render/encode admission. Actual 312 pending and one selected pure camera pose. Tests5/5 include synthetic PNG observations only.",
+  "archive": {
+    "bytes": 15665,
+    "sha256": "9ab278f2215f1b721ed1e69bde39897c8e739a478192dedc89b0472924fece0d",
+    "git": "acb8de443e394bf378f91a0a385e9494f38c4da4",
+    "format": "tar-pax-gzip9-mtime0"
+  },
+  "members": {
+    "actual/ledger.offline-v3.json": {
+      "bytes": 126989,
+      "sha256": "4a73ad63deed3922933f54b184df44a5b859da301cfb47cb71b98f380071e045",
+      "git": "0837f0e6f428e9ddd9830cc1cecaeb3df130101d"
+    },
+    "actual/describe.json": {
+      "bytes": 1591,
+      "sha256": "3b2d5ad1994e8a58fb75194a08b5e4ac92d6deeb0e4cff3b0cc33be6d21a80b3",
+      "git": "0254d8c0b02e1e31bd53d9f3de00a81b60553404"
+    },
+    "actual/benchmark-frame120.json": {
+      "bytes": 2914,
+      "sha256": "f75a7deaef4ff4f5e862b54ab837d3b8b0b23f68190ef95b5efedbcc6cc63ce8",
+      "git": "8c3bc107b41f6817e038ed39422960d78d307d22"
+    },
+    "actual/target.log": {
+      "bytes": 957,
+      "sha256": "0a1fa91c73f97f4d0397e46ce83de6da59f1740726b04c10e12ed2fd0b14113e",
+      "git": "8e522f0637d14e9e8ed384085524097081bfbd3d"
+    },
+    "source/walkthrough_offline_ledger_v3.py": {
+      "bytes": 10026,
+      "sha256": "0e77b446f25bee9697dc256407fd671cc68c3bb7cc82aad298f08802d03f73bb",
+      "git": "fb17043fd3f972d57ac56e8faae5f887e3ce0cf9"
+    },
+    "source/test_walkthrough_offline_ledger_v3.py": {
+      "bytes": 7641,
+      "sha256": "d458a4467fbeffc038c4459e18d0189bc00d8a97f9f7e607861f77787c0320e5",
+      "git": "166a3e7f4e55e8b4ea48dd5745b3f3803686e8bd"
+    },
+    "source/proof.json": {
+      "bytes": 4503,
+      "sha256": "56705132c8e000dcf7b2ee39ab5580efb173923dc62df29f6028415666550940",
+      "git": "bffee94d743ed79b124f7c3a27eeb5a6b68878ed"
+    }
+  },
+  "localReconstructionAll7Exact": true,
+  "priorPreflightReceiptGit": "19df5690ecee9db1dbfa689e54d07550ab39cede",
+  "actualJobSha256": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+  "actualPoseSetSha256": "c5a476416dea7b7e18318b65b546c2c7ee976ff10abfa284a9075cae75c7a982",
+  "allPendingCounts": {
+    "pending": 312,
+    "verified": 0,
+    "missing": 0,
+    "failed": 0
+  },
+  "actualFramesDirectoryEmpty": true,
+  "actualReceiptsDirectoryEmpty": true,
+  "independentPlanSha256": "dbcde142c51fd77a2401246fb87e8ea6ad5b21b1c6eb770f39451afa59aa6316",
+  "candidateIndices": [
+    0,
+    59,
+    119,
+    120,
+    215,
+    311
+  ],
+  "selectedSlot": {
+    "height": 720,
+    "index": 120,
+    "levelId": "level_ground",
+    "localFrame": 0,
+    "localTimeDenominator": 24,
+    "path": "frames/frame-000120.png",
+    "receiptPath": "receipts/frame-000120.json",
+    "shotId": "interior",
+    "width": 1280
+  },
+  "selectedPose": {
+    "aim": {
+      "authoredYawUnwrappedDeg": 0.0,
+      "displayYawWrappedDeg": 0.0,
+      "kind": "yaw-pitch",
+      "pitchDeg": -3.0
+    },
+    "blenderCameraBasisRows": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.052335956243,
+        -0.998629534755
+      ],
+      [
+        0.0,
+        0.998629534755,
+        0.052335956243
+      ]
+    ],
+    "blenderEyeM": [
+      0.5,
+      -5.2,
+      1.62
+    ],
+    "blenderForward": [
+      0.0,
+      0.998629534755,
+      -0.052335956243
+    ],
+    "blenderQuaternionWXYZ": [
+      0.725374371012,
+      0.688354575694,
+      0.0,
+      0.0
+    ],
+    "blenderUp": [
+      0.0,
+      0.052335956243,
+      0.998629534755
+    ],
+    "firstFrameOfShot": true,
+    "gltfEyeM": [
+      0.5,
+      1.62,
+      5.2
+    ],
+    "gltfForward": [
+      0.0,
+      -0.052335956243,
+      -0.998629534755
+    ],
+    "index": 120,
+    "lens": {
+      "aspect": {
+        "height": 9,
+        "width": 16
+      },
+      "focalLengthMm": 26.0,
+      "horizontalFovDeg": 69.390307062468,
+      "nearClipM": 0.05,
+      "pixelAspect": 1,
+      "sensorFit": "HORIZONTAL",
+      "sensorHeightEquivalentMm": 20.25,
+      "sensorWidthMm": 36.0,
+      "verticalFovDeg": 42.554173413155
+    },
+    "levelId": "level_ground",
+    "localFrame": 0,
+    "localTimeSecondsExact": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "planEyeMmFL": [
+      5000.0,
+      10950.0,
+      1620.0
+    ],
+    "shotId": "interior",
+    "timeSecondsExact": {
+      "denominator": 1,
+      "numerator": 5
+    },
+    "transitionAtFirstFrame": {
+      "kind": "hard-cut",
+      "openingId": "opening-fictional-cafe-morning-light-entry",
+      "reason": "closed-door-reference"
+    }
+  },
+  "admissions": {
+    "rendererAdmission": false,
+    "packageAdmission": false,
+    "videoAdmission": false,
+    "audio": "none",
+    "video": "none"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "terminal": "SOURCE_ONLY_AST_PARSE_PASS_TESTS_NOT_RUN",
+  "scope": "Separate frozen offline-v3 private journal and read-only cold handoff API; no actual journal written, no runner/render/encoding, no live-v2 compatibility. Existing generic frame observation code reused only for exact disjoint v3 job.",
+  "paths": {
+    "scripts/test_walkthrough_offline_ledger_v3.py": {
+      "size": 7641,
+      "sha256": "d458a4467fbeffc038c4459e18d0189bc00d8a97f9f7e607861f77787c0320e5",
+      "git": "166a3e7f4e55e8b4ea48dd5745b3f3803686e8bd"
+    },
+    "scripts/walkthrough_offline_ledger_v3.py": {
+      "size": 10026,
+      "sha256": "0e77b446f25bee9697dc256407fd671cc68c3bb7cc82aad298f08802d03f73bb",
+      "git": "fb17043fd3f972d57ac56e8faae5f887e3ce0cf9"
+    }
+  },
+  "dependencies": {
+    "scripts/walkthrough_offline_preflight_v3.py": {
+      "size": 7457,
+      "sha256": "ba47a0c8b2b352bdea08c25b65008b1a8287a6ec37cb3c522074e0c63e9ba173",
+      "git": "9f5ef31cdbddadcb7b40ddb7873d5f30c32a0047"
+    },
+    "scripts/walkthrough_offline_package_v3.py": {
+      "size": 12709,
+      "sha256": "021a5c95f92a0095c87933b0a6273b7f2615aae4c989adb1d66e27a93a1edd61",
+      "git": "6fe77c5a8d1c1e8f35d602d3624552d7e720eef1"
+    },
+    "scripts/walkthrough_frame_ledger_v1.py": {
+      "size": 22591,
+      "sha256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546"
+    },
+    "scripts/walkthrough_camera_math_v1.py": {
+      "size": 18168,
+      "sha256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+    },
+    "scripts/test_walkthrough_frame_ledger_v1.py": {
+      "size": 12332,
+      "sha256": "36e0a533de438656b2b3388a4bea0f072b960a2b6db81c2c32ec08716389adfe",
+      "git": "8801a03bc1439a15e649af18ebeff2d4e3dcb407"
+    }
+  },
+  "actualPreflightReceiptGit": "19df5690ecee9db1dbfa689e54d07550ab39cede",
+  "actualPreflightReceiptSha256": "5a36c7c658f6239b95a23f9a96562e9a86268f0874bd2c625d58ff518c491661",
+  "actualJobSha256": "b7692d5b674ca179f583d08d02b421c9352c3fb641a3ba425fbebbc48e142100",
+  "actualPackageSha256": "8933e28cab98c12364cf8ab03af33b9520095f55af2753003ecbd8fc9ea905e5",
+  "actualPreflightProofGit": "37d1a96cef2195d6ee8aef719c662357e1b809c4",
+  "journal": {
+    "path": "ledger.offline-v3.json",
+    "schema": "floorplan-offline-v3-frame-ledger-v1",
+    "scope": "new outer immutable profile hash wraps generic observation journal. Default ledger.json conflicts are rejected. Full v3 receipt re-verification from exact original raw inputs every operation. Atomic no overwrite init, CAS previous hash for resume/cancel; accepted PNG/receipt digest immutable; cancellation only marks state, no deletion or data acceptance. No actual writes in this task."
+  },
+  "handoff": {
+    "scope": "read-only first/mid/last cold benchmarks only; no calibrated dispatch/batches. Fresh journal expected SHA, actual accepted pair hashes and pending absence, snapshot before/after; source camera pose set hash exact, no hard-cut interpolation. Explicit selection matches current plan hash, returns one pending slot+pose, not an execution lease.",
+    "expectedCandidateIndices": [
+      0,
+      59,
+      119,
+      120,
+      215,
+      311
+    ]
+  },
+  "tests": "1 pure reject root/context +4 opt-in actual source with synthetic PNG observation and private temp journal only. No actual rendering or video, no tests executed.",
+  "rootTestCommand": "FLOORPLAN_OFFLINE_V3_LEDGER_ACTUAL=1 FLOORPLAN_OFFLINE_V3_PRODUCER=/tmp/offline-cg-result-pack-sar-header-1227-historical FLOORPLAN_OFFLINE_V3_NATIVE=/tmp/W5b-recovered-inputs FLOORPLAN_OFFLINE_V3_PACKAGE=/tmp/floorplan-cafe-offline-v3-frozen1227.zip FLOORPLAN_OFFLINE_V3_PREFLIGHT_RECEIPT=/tmp/floorplan-cafe-offline-v3-preflight-receipt.json PYTHONPATH=/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/scripts:/tmp/walkthrough-offline-preflight-v3-candidate:/tmp/walkthrough-offline-package-v3-candidate python -B -m unittest discover -s /tmp/walkthrough-offline-ledger-v3-candidate -p test_walkthrough_offline_ledger_v3.py -v",
+  "nextGate": "After synthetic source/ledger tests pass, separate real source all-pending init and read-only benchmark handoff can be performed with explicit user-approved project-specific output, no renderer. A genuine render requires independent collision/door/geometry/quality and explicit execution admission, no synthetic PNG observation substituted."
+}
