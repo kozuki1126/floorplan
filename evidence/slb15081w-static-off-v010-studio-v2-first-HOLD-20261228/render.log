@@ -1,0 +1,21 @@
+10:13:30 | INFO: Data are loaded, start creating Blender stuff
+10:13:30 | INFO: Blender create Mesh node Globe_Opal_Closed_OFF
+10:13:30 | INFO: Blender create Mesh node Flange_White_95mm_Reference
+10:13:30 | INFO: Blender create Mesh node Cord_White_OD6_Reference
+10:13:30 | INFO: glTF import finished in 0.01s
+Traceback (most recent call last):
+  File "/tmp/slb15081w-static-off-v010-studio-v2-prereg/render-pendant-studio-v2-no-native-denoise.py", line 98, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/tmp/slb15081w-static-off-v010-studio-v2-prereg/render-pendant-studio-v2-no-native-denoise.py", line 91, in main
+    prep=prepare(tag,loc,aim,size,W,Ht);need(tag!="full" or prep==old["pendingPreregisteredProjection"],"full actual projection/role ray witness unchanged vs first HOLD");need(verify_import()==proof,"source before render exact");out["pendingPreregisteredProjection"]=prep;write(a.out/"receipt.json",out)
+                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/slb15081w-static-off-v010-studio-v2-prereg/render-pendant-studio-v2-no-native-denoise.py", line 17, in need
+    if not x:raise ValueError(m)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: full actual projection/role ray witness unchanged vs first HOLD
+
+Error: script failed, file: 'render-pendant-studio-v2-no-native-denoise.py', exiting.
+Blender 4.3.2
+
+Blender quit
