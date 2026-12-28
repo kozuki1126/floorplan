@@ -1,0 +1,358 @@
+{
+  "schema": "dormant1277-raw4-fresh-metadata-cas-alias-v1",
+  "terminal": "DORMANT1277_RAW4_WORKER_RECEIPT_GLB_EXACT_ONLY",
+  "scope": "Actual independent offline source diagnostic, ordinary default runtime exact. No new browser/renderer/video/package or public feature admission.",
+  "sourceSHA": "676d26217b3426fb99c1e8e075c8f45ef69f3a5609d8a8d7d63ecd6de99744dc",
+  "sourceCount": 1277,
+  "sourceManifestGit": "623c8b80f7e5bfdb127e90849db8727019e5b434",
+  "fullDefaultBuildActualGit": "8c468dfb3169e2560df5b3b0f3ae1b381248f5cf",
+  "rawPreregGit": "cfa585c1d2a23d98459e8ec0cf7730f1e8a2213e",
+  "sourceContractGit": "6ed63c230f7c6e6198b4a2334c289a025df4645c",
+  "verification": {
+    "full": [
+      480,
+      4933
+    ],
+    "default8ByteExact": true,
+    "contractTests": 27,
+    "defaultDiscovery": 480,
+    "privateOptinDiscovery": 1,
+    "all4IndividualSupervisorTerminalPass": true,
+    "independentActualWholeRawAndReceiptCmp8": true,
+    "allFreshTraceSequenceAndTerminal": true,
+    "archiveRestoreExact": true
+  },
+  "archive": {
+    "format": "Four deterministic tar.zst archives, no raw duplicate",
+    "freshPaths": 27,
+    "rawAliasPaths": 8,
+    "freshLogicalBytes": 13407943,
+    "freshCompressedBytes": 1374687,
+    "rawAliasLogicalBytes": 74467148,
+    "eachTarEntry": "mtime=uid=gid=0 mode0644, sorted names; direct uncompressed member bytes independently compared after zstd decode",
+    "upload": "Remote create_blob Git SHA exact per archive and global log; no attached commit path readback yet",
+    "restore": "Fetch each <mode>.tar.zst by path/Git, verify compressed bytes+SHA256, zstd -d then tar exact members. For every raw alias restore prior 1264 archive manifest Git3262c70a1c0aac87a59868980e11058bf4260533 and ordered18 part blobs, verify prior archive SHA, extract explicit priorArchiveMember, verify bytes+SHA256+Git SHA and copy exactly to new path. Original 1277 GLB/receipt direct cmp already independently verified."
+  },
+  "arms": [
+    {
+      "mode": "historical",
+      "archive": {
+        "bytes": 379891,
+        "sha256": "f6da6d439452b36f8a80a8939aa86137d0d000ae88c2135701aee0abbfb64626",
+        "gitSHA": "d984adc7d972e0c888e8a6f51afacdba0ee16300",
+        "format": "deterministic tar.zst",
+        "restoreExact": true,
+        "remoteGitSHAExact": true,
+        "path": "historical.tar.zst"
+      },
+      "members": [
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-historical.log",
+          "bytes": 255,
+          "sha256": "8ceaacffdbd93c0c80d6f82b04566bb6a8115b275a6730a98c8616e0d023ca22",
+          "gitSHA": "84f6d407652b9d4ad473369352727c5c97d47144"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-historical.manifest.json",
+          "bytes": 2334,
+          "sha256": "c5e3cdae294c548d5101a9caac6b16975e473f3875790b425625c61486f23c77",
+          "gitSHA": "829c751d65862a9bad9ef91997cd65c82e735336"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-historical.verify.json",
+          "bytes": 695,
+          "sha256": "3ea6c7345817e119a870b620b4ae8603a7a25f7f47f428b752ccd9f06abac761",
+          "gitSHA": "7ba043d37bef05456889ffb05eb421535c7b9cda"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-historical/manifest.json",
+          "bytes": 2334,
+          "sha256": "c5e3cdae294c548d5101a9caac6b16975e473f3875790b425625c61486f23c77",
+          "gitSHA": "829c751d65862a9bad9ef91997cd65c82e735336"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-historical/supervisor.json",
+          "bytes": 2522,
+          "sha256": "2931399b5591b40ae7a761d0189ed5242ce92bc798af51f1bfba0c41f6f2bb3a",
+          "gitSHA": "6d0ec4f0d18599fef3b8cf5a98c91a84d87de484"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-historical/worker/trace.jsonl",
+          "bytes": 3747495,
+          "sha256": "deaf6b65123d95501775efa522f958f9d73dafa8655252ab35337cd84155a581",
+          "gitSHA": "19d2c1f37e38a93121d0d644fedbab48afdb49af"
+        }
+      ],
+      "priorRawAliases": [
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-historical/worker/receipt.json",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-historical/worker/receipt.json",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 8211033,
+          "sha256": "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037",
+          "gitSHA": "78bf7c4ac0457a8bcdaf57626281dd96bd20aec6",
+          "actualByteCmp": true
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-historical/worker/offline-diagnostic.glb",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-historical/worker/offline-diagnostic.glb",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 10356780,
+          "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+          "gitSHA": "3c1229a7a4b8947780d0a89a90f495aa3759ff86",
+          "actualByteCmp": true
+        }
+      ],
+      "traceRows": 16408
+    },
+    {
+      "mode": "p0",
+      "archive": {
+        "bytes": 330931,
+        "sha256": "9b998788f9253b381875b6c68b0e9e5702d3ce44db127caa0406158b65165813",
+        "gitSHA": "cc6f4c60f99fa5a390ee8af1da3d0a6ded20ba5f",
+        "format": "deterministic tar.zst",
+        "restoreExact": true,
+        "remoteGitSHAExact": true,
+        "path": "p0.tar.zst"
+      },
+      "members": [
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-p0.log",
+          "bytes": 246,
+          "sha256": "0ebeb705be4d22d541f8488d12c50829015b15509bbd90e71efc9f9bfb3278be",
+          "gitSHA": "7cbae8adf417536f822e3b9285e1606151dcc828"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-p0.manifest.json",
+          "bytes": 2377,
+          "sha256": "30654d268a042e1cf1fe388b0b3ce7df3cf836f30b151e7f96fe2c072a2e87f5",
+          "gitSHA": "ae98ec04b08a7074737b4a939cca94e89ee98982"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-p0.verify.json",
+          "bytes": 687,
+          "sha256": "89511049d3519ad7fa907f3e1f4bcc022cf87ca731c9e5a55345aa66b4c56a36",
+          "gitSHA": "bc74563a62e97f97871f21ba52d50f00da5087df"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-p0/manifest.json",
+          "bytes": 2377,
+          "sha256": "30654d268a042e1cf1fe388b0b3ce7df3cf836f30b151e7f96fe2c072a2e87f5",
+          "gitSHA": "ae98ec04b08a7074737b4a939cca94e89ee98982"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-p0/supervisor.json",
+          "bytes": 2529,
+          "sha256": "03b8c625c3dd6719ea28aa4172eb1ad115d8cecea374372319d2bd5c703762ac",
+          "gitSHA": "cb1f32a33a473d928cc10817928940eb4cdbc10e"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-p0/worker/trace.jsonl",
+          "bytes": 3189369,
+          "sha256": "8672cd616ddab1f87680b673905f0dcd584a092802302d07451f4bc6aa126a64",
+          "gitSHA": "51cd7365832593860240549b76de86ba69266d5c"
+        }
+      ],
+      "priorRawAliases": [
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-p0/worker/receipt.json",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-p0/worker/receipt.json",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 8234566,
+          "sha256": "45fd66367ee9bbddb6b4435d80548641a4e5873889cba6dd869a6398da8ac342",
+          "gitSHA": "4520823273ea2be823f91c8893cc7a6df3ea8140",
+          "actualByteCmp": true
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-p0/worker/offline-diagnostic.glb",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-p0/worker/offline-diagnostic.glb",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 10284932,
+          "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+          "gitSHA": "1b076cb54bffe900e74017b805b64a8bce0e4225",
+          "actualByteCmp": true
+        }
+      ],
+      "traceRows": 13958
+    },
+    {
+      "mode": "active",
+      "archive": {
+        "bytes": 332538,
+        "sha256": "d6bf5ebf43730f947cf5c7f613e5ba7971f2b36065e055abccd97993f28c4699",
+        "gitSHA": "9d80c753a7618bbbc6d54e5c1ab6de9340805ffa",
+        "format": "deterministic tar.zst",
+        "restoreExact": true,
+        "remoteGitSHAExact": true,
+        "path": "active.tar.zst"
+      },
+      "members": [
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-active.log",
+          "bytes": 249,
+          "sha256": "5062050ca9e3c05cc16dc0c15eb07a3f3f5bcd054711b17687f3afa8501a0d06",
+          "gitSHA": "68af79ff4e75bc577c05f9813b08a3ddb4c689cd"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-active.manifest.json",
+          "bytes": 2420,
+          "sha256": "084f986ecf63d71f9cf704dd5eb578de2b2be7735a2ce893d8151ed5480e7806",
+          "gitSHA": "cf1f3b01f7288ee15de5165c9e4a1033508725a4"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-active.verify.json",
+          "bytes": 691,
+          "sha256": "003476d0a40be8168f6dd7b14fecb053a2436afe54e97c64c29da0268f07da89",
+          "gitSHA": "931cf5a0b6b820db97bb0fc50d11727affc5310b"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-active/manifest.json",
+          "bytes": 2420,
+          "sha256": "084f986ecf63d71f9cf704dd5eb578de2b2be7735a2ce893d8151ed5480e7806",
+          "gitSHA": "cf1f3b01f7288ee15de5165c9e4a1033508725a4"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-active/supervisor.json",
+          "bytes": 2593,
+          "sha256": "d61c754b3c1d7872a592f8e973019d86f8024d301da6d0a4a6d7f328c5b6477c",
+          "gitSHA": "001d83db3f42a96726a11ee35e25751c14736b50"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-active/worker/trace.jsonl",
+          "bytes": 3207094,
+          "sha256": "07eee359c487e23249dadf06ba82214dee2087a6f9252676dc78412a9d356ebd",
+          "gitSHA": "fa6f5e7276f0140d948ed05535be4fee864fbeaf"
+        }
+      ],
+      "priorRawAliases": [
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-active/worker/receipt.json",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-active/worker/receipt.json",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 8299382,
+          "sha256": "1bdd0ac858fdae7cab60a17097afae21bd1389a7f62ddf89452fe5a69bfc5a36",
+          "gitSHA": "a4469fd57ffd5ab02e98b7492556dbc0d9c14cdd",
+          "actualByteCmp": true
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-active/worker/offline-diagnostic.glb",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-active/worker/offline-diagnostic.glb",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 10389808,
+          "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+          "gitSHA": "3d4780d52f192a30d6410847a2b2d4ee34f80d3b",
+          "actualByteCmp": true
+        }
+      ],
+      "traceRows": 14024
+    },
+    {
+      "mode": "passive",
+      "archive": {
+        "bytes": 331327,
+        "sha256": "23420feca24fb05e23148b67fc570cbf481d82ae9e6e47e9ecfed8e1cb2be22b",
+        "gitSHA": "e302f273182824b172b6012aaad2abeb5b011697",
+        "format": "deterministic tar.zst",
+        "restoreExact": true,
+        "remoteGitSHAExact": true,
+        "path": "passive.tar.zst"
+      },
+      "members": [
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-passive.log",
+          "bytes": 251,
+          "sha256": "300efc9389fafad806b9c5522c9f5ac5a57d0c1cdb42cbb0d7ba9277f120628c",
+          "gitSHA": "8383b9ba40407efa7fa163f4b7a120761cdce3cd"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-passive.manifest.json",
+          "bytes": 2840,
+          "sha256": "4c9790c071e830342752c7237216a56a5700c1f920cb6569d1e1da3a42a694cb",
+          "gitSHA": "b5063eab156db6d523e6d4de917e4d47f8035a18"
+        },
+        {
+          "path": "offline-cg-pack-combined-placement-catalog-dormant-v3-1277-passive.verify.json",
+          "bytes": 692,
+          "sha256": "951fcab215267634ccfe24c62cf002cee24608613882a74bbb6a06318664a99e",
+          "gitSHA": "9247b10b7753945ebc8cef6f489501cad0ed778f"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-passive/manifest.json",
+          "bytes": 2840,
+          "sha256": "4c9790c071e830342752c7237216a56a5700c1f920cb6569d1e1da3a42a694cb",
+          "gitSHA": "b5063eab156db6d523e6d4de917e4d47f8035a18"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-passive/supervisor.json",
+          "bytes": 2792,
+          "sha256": "a975cfdc99f51bb368e077b3c02e75c84bccbc692f5c2b8c09671c682375edcd",
+          "gitSHA": "841fad7c85f74e4bd9a15c4550eee320055b7dab"
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-passive/worker/trace.jsonl",
+          "bytes": 3207347,
+          "sha256": "11d759d3bdc77f175233dc0926975d3e260501a464293569155a279823840e36",
+          "gitSHA": "76735cbb7bdacf9a79ce15e5a02caa0668103019"
+        }
+      ],
+      "priorRawAliases": [
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-passive/worker/receipt.json",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-passive/worker/receipt.json",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 8300763,
+          "sha256": "6b8d45d7687be4d5727b28c57f1df2630966e91665af22f2294fcf5f96131e88",
+          "gitSHA": "ac617b915dadd8a4af1e1631b8dbad3b7cb26bb0",
+          "actualByteCmp": true
+        },
+        {
+          "path": "offline-cg-result-pack-combined-placement-catalog-dormant-v3-1277-passive/worker/offline-diagnostic.glb",
+          "priorArchiveMember": "offline-cg-result-pack-combined-dormant-1264-passive/worker/offline-diagnostic.glb",
+          "priorArchiveManifestGit": "3262c70a1c0aac87a59868980e11058bf4260533",
+          "priorMemberMapGit": "1fdf4e944972e310092cf058aea48ff54412fd41",
+          "bytes": 10389884,
+          "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+          "gitSHA": "a9aa9c92066ed4ff0308cdc611432d2864d83ddb",
+          "actualByteCmp": true
+        }
+      ],
+      "traceRows": 14024
+    }
+  ],
+  "globalLogs": [
+    {
+      "path": "contract-pure.log",
+      "bytes": 2508,
+      "sha256": "35f537c5e9c949f4a032f86703844b2010595de66412ce2a015fb8420a6ba88b",
+      "gitSHA": "81fe6020cd0ef049a634225fd2b17598d168dd5c",
+      "uploadExact": true
+    },
+    {
+      "path": "default-files.log",
+      "bytes": 19932,
+      "sha256": "0af40b0ca55e3ae2ba3519a105daa17e3fb89a6f2211457b3558bcec2734721a",
+      "gitSHA": "6d84b91c9b198fee98451c6a624795cae710aee3",
+      "uploadExact": true
+    },
+    {
+      "path": "optin-files.log",
+      "bytes": 54,
+      "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee",
+      "gitSHA": "367f26f653e60f8cd2b1cb3dc81a379c797352ed",
+      "uploadExact": true
+    }
+  ],
+  "browserActual": false,
+  "runtimeAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
