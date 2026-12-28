@@ -1,0 +1,163 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_SOURCE_ONLY_PREREG",
+  "sourceBase": [
+    1314,
+    "7fbb0ac2030a53a36052f594c5d1fcc62d0485fe9f94f49fdd611e9d93632795"
+  ],
+  "dirtyOnly": [
+    1314,
+    "1f33cf367d409f0be273e1fcf2c5d46b073581bdb5862663ca7d6485b668f083"
+  ],
+  "idbOnly": [
+    1315,
+    "12e35f988ccd4ede145d4f9e2975e16696185446fb17f2669dade5dbdb17c6fe"
+  ],
+  "combined": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "dirtyDelta": {
+    "src/AppFloorPointPilot.test.tsx": [
+      [
+        7042,
+        "6e4b676b878a39da44119729f564f0aa2f459938b524da74647b8feb8a997f7b",
+        "3707c02c638a5739734f6891059be9540608cd6e"
+      ],
+      [
+        8468,
+        "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "b479fd9a96cfabd071233fc9218a82c5291f308d"
+      ]
+    ],
+    "src/AppFloorPointPilot.tsx": [
+      [
+        276055,
+        "cb0edda791e4cb01a800876727167f019e54415ba29f25fc69aa044beac1b24e",
+        "80a6e56bb629a53e2cb8ca45d0cae59b42168e2c"
+      ],
+      [
+        276711,
+        "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+        "d0c1ea427a93d3b024ea4748de70dc0bdafea67a"
+      ]
+    ],
+    "src/components/Editor2DFloorPointPilot.tsx": [
+      [
+        322097,
+        "817804b89555dad547c0169654ba49f9f878a378ef886167d2c9451a56d444f0",
+        "d84239655e542f454f98a1158bba1cd5e57ed2ab"
+      ],
+      [
+        322263,
+        "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+        "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2"
+      ]
+    ],
+    "src/components/FloorPointPlacementPilotControls.tsx": [
+      [
+        6138,
+        "d3f3011ef2e97bc54d40a9060fb40f18f838f8a22607f9c34ca43cacc93ceddc",
+        "561fa722cbc917b1b78a3c482047b12865b9a8b1"
+      ],
+      [
+        6633,
+        "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "6294c99d0d3b2a78c98862c79adc70db9752d8ed"
+      ]
+    ]
+  },
+  "idbDelta": {
+    "src/lib/assetStore.ts": [
+      [
+        2433,
+        "361ae5c36aaf245aba70b9d8df5758989c671d7659746f508fb1aac371deaca9",
+        "a63be8167dc304396a3e555d01b5bde123775e5a"
+      ],
+      [
+        2542,
+        "fcf8743d02ecc1ddb889acdbf227f705d287f559ba8650dc1412decdd0f639e4",
+        "6760630babfea2f10229ead78f3330934e209719"
+      ]
+    ],
+    "src/lib/assetStoreReadLifecycle.test.ts": [
+      null,
+      [
+        4112,
+        "b746a3b84449dc74befd9956353462ef870100470240a0f27329d80a9d9eff7d",
+        "5e813add0c59425b235253bc8753747271a8718b"
+      ]
+    ]
+  },
+  "disjoint": true,
+  "configSHA": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+  "actualPredecessorGates": {
+    "asset-read-lifecycle-1314-v3-v2-a0-builtin16-actual.json": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+    "asset-read-lifecycle-1314-v3-v2-a0-builtin16.json": "282240e551bd3e5b0d3adcc5d82596eee191984225bd3c9cd5b1ecb818063839",
+    "asset-read-lifecycle-1314-v3-v2-a0-builtin16.log": "c1628dfec4e37641a9f4c390171c5c127f559231f6f8e13b2ea412873c67941b",
+    "asset-read-lifecycle-1314-v3-v2-b-app-tsc.json": "784e7e0bedc9d5bda0836c632c3d9a8d98a11c7de7bf9de270260f2ea8c4bfc3",
+    "asset-read-lifecycle-1314-v3-v2-b-app-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asset-read-lifecycle-1314-v3-v2-b-builtin16-actual.json": "3e9b9f5536068c619628f6446b3693f273b60f2f5f4d7854940143a889aa7a2f",
+    "asset-read-lifecycle-1314-v3-v2-b-builtin16.json": "365828253e5435bc74467ba947f6ca7aecfbf147ebf6222a71c0c0347f7fe50f",
+    "asset-read-lifecycle-1314-v3-v2-b-builtin16.log": "1ee8ef86474b3d4dc7c545cd4850e50135801de5104daa5dcaea18c9508b8c52",
+    "asset-read-lifecycle-1314-v3-v2-b-node-tsc.json": "849f70ba9b30aec62ee1e511310ceea5856e411792cc3fe7a50ee77ff3259de5",
+    "asset-read-lifecycle-1314-v3-v2-b-node-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asset-read-lifecycle-1314-v3-v2-b-stage.json": "d1323546d50a568abe5146bd10e41d3a5ba19a2ff9edd5c43c67ed55893c9a9f",
+    "asset-read-lifecycle-1314-v3-v2-b-target.json": "1f686e4498558ea499a17f44300edb1fe9a62614045f6e8ce6318e7dac99095b",
+    "asset-read-lifecycle-1314-v3-v2-b-target.log": "e4d15bf72b991f3ce659c29e4e8d8653f88318299d070148b4e106a60691c672",
+    "asset-read-v2-a0-independent.json": "fef3f6a60ec91d82fb7ca3e3c0387618f2b5a4149cb6d7bf40ed0ef2780c0bbe",
+    "floorpoint-dirty-1314-app-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "floorpoint-dirty-1314-build-off-proof.json": "384a9c4b364876ca555d7500185529da77fa56f64e1120bcf24cb42ba396ace9",
+    "floorpoint-dirty-1314-build-off.log": "518bfd507391986d66ba1ed8a743d1e149f139711e69292b378c41df6b257878",
+    "floorpoint-dirty-1314-node-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "floorpoint-dirty-1314-pre.json": "ff4e0ead229a830951fa35ae26345c8b046f4c6f33bf283268bb0e79f113f5c8",
+    "floorpoint-dirty-1314-stage.json": "c766fd85fc886c4fed9e98c91f1cd870226b02bd01f321cdc8f465684dc88710",
+    "floorpoint-dirty-1314-target.log": "844a0f63ce50e0b1dbd1f4fe68f3c0664b7011e45ae79a935a03c48d501a22cf",
+    "opening-pair-private-ui-1314-v3-build-off.json": "50621cecb61a8966ad15991c715d353abe4826d6bedf9d5166822248e0d75a8c",
+    "opening-pair-private-ui-1314-v3-full.json": "d327f25bec07ede8b4f0c76258e858dfcb0035baccc188255309d4608c398b9f",
+    "opening-pair-private-ui-1314-v3-full.log": "abf6f2402beb56c0f407b2355401ae2e6b4d629c6bcd001b0a9d0809c8faec01"
+  },
+  "dirtyEvidence": {
+    "targetTscOffGit": "ee69ae2b693ee55fbe8a0c8955cf00794ca17cff",
+    "sourceRiskWitnessGit": "420abdd8a0afb15b670ac95a0cbbef46021ecacb",
+    "sourcePreregGit": "1eeefd9d69f242993d37c9ff9cfccbdd7718de65",
+    "actualBrowser": false
+  },
+  "idbEvidence": {
+    "actualTarget": [
+      1,
+      10
+    ],
+    "actualTsc": true,
+    "actualBuiltin16Cross": "A0/B actual receipt byte exact 16 linked native dataURL assets, no network or IDB opens, native unchanged; no measured browser/memory improvement. A0 actual six failed close expectation, four passed preserved with actual independent receipt."
+  },
+  "actualVirtualPrecheck": true,
+  "runner": {
+    "git": "f6ca94fd65b623e1daf5d0c6f867d82a36e991ad",
+    "hash": "15186 5adf1be33a6de132fc9a89083577320f2e85d20b59af63b2689a9acbfc8de4e0"
+  },
+  "buildRunner": {
+    "git": "fef551528b61aa74431447876eaf1da40eec5c95",
+    "hash": "5549 bc847d2bbbd60111552f610be386fe2822294a9b9d0f9295f4fca030ab5209d4"
+  },
+  "target": {
+    "files": 11,
+    "tests": 145,
+    "derivation": "dirty actual10/135 + IDB new1/10, no overlap"
+  },
+  "full": {
+    "files": 500,
+    "tests": 5039,
+    "derivation": "adopted499/5028 + one dirty new case in existing file + IDB one new file/10 cases"
+  },
+  "buildPlan": "Only one combined full. Dirty-only OFF8 existing exact; IDB-only fresh OFF index change/other7 exact; combined OFF8 direct exact IDB; private floor A0/A1 exact IDB-only, B combined index change/other7 exact/new dirty marker, all other pilots OFF.",
+  "raw4Requalification": "After combined full and build gates, private offline contract inventory count/digest only (config same); exact source current1315 from clean combined stage, prior1314 V3 raw GLB aliases and regular receipts exact direct byte compare, known301 asset roster and original admissions unchanged. assetStore.ts changed intentionally and is NOT ignored: entire source inventory captures it, combined ordinary raw4 actual must prove same output/worker receipts; no source critical pin mismatch otherwise. No native raw admission yet.",
+  "sourceRoot": "/tmp/combined-dirty-idb-1315-private",
+  "developmentOnly": true,
+  "publicActivation": false,
+  "browserActual": false,
+  "fullRun": false,
+  "buildRun": false,
+  "nativeRaw4Run": false,
+  "sourceWritten": false,
+  "adoption": false
+}
