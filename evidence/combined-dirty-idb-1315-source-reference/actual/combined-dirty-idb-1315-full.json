@@ -1,0 +1,28 @@
+{
+  "terminal": "FULL_PASS_ONLY",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "returncode": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "npm",
+    "test",
+    "--",
+    "--maxWorkers=1"
+  ],
+  "logSHA": "569d4485e114ada520a05b02a584b9be9533caccb02d8829fa78fcd5c868d5bd",
+  "MemAvailableKiB": 4274032,
+  "sourceExact": true,
+  "expectedCounts": [
+    500,
+    5039
+  ],
+  "exactCounts": true,
+  "docsNoBroken": true,
+  "browserActual": false,
+  "adoption": false
+}

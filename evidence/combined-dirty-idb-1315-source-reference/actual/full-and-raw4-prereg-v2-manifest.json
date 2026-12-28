@@ -1,0 +1,61 @@
+{
+  "terminal": "COMBINED_DIRTY_IDB_1315_FULL_ACTUAL_PASS_ONLY_AND_NATIVE_PREREG_REGEX_CORRECTED_SOURCE_ONLY",
+  "source": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "targetActualManifest": "9619cdcb4528a22e77d951d9deb1a59606d9be9e",
+  "fullActual": {
+    "returnCode": 0,
+    "tests": [
+      500,
+      5039
+    ],
+    "docs": [
+      610,
+      0
+    ],
+    "seconds": 763.13,
+    "originals": [
+      {
+        "path": "/tmp/combined-dirty-idb-1315-full.json",
+        "bytes": 531,
+        "sha256": "82779e8ca561d864395166df30786ffcf19d6c43080e9a8be71e5b6a8d742186",
+        "git": "fcb27a2cc0eadea3e94d23caa6d655a57615fa6d"
+      },
+      {
+        "path": "/tmp/combined-dirty-idb-1315-full.log",
+        "bytes": 763,
+        "sha256": "569d4485e114ada520a05b02a584b9be9533caccb02d8829fa78fcd5c868d5bd",
+        "git": "f2f106bdb251558c0aa14b43ab240405f99537c2"
+      }
+    ]
+  },
+  "originalNativePrereg": "f7de6feec5667740bc0a49dc2d3e8b27479a521e",
+  "originalRunner": "999794aba868a8d55aaf8e9245f2e80ccf0b6d20",
+  "V2Runner": {
+    "git": "a5a0a31006620d36770f3ae629335b9ee96031ad",
+    "sha256": "6965ef478a95ecef4b78cb678d137fca769ffa7d00999b7d85db7fe31f423795",
+    "bytes": 17800,
+    "onlyChange": "Remove six excess backslashes from two Python full-log regular expressions. No other source/pin/threshold changes.",
+    "actualReadOnlyPatternTest": "V1 false,false; V2 true,true on actual exact full log; syntax PASS."
+  },
+  "unchangedFiles": [
+    {
+      "name": "qualification-pins.json",
+      "bytes": 9098,
+      "sha256": "8379792418fc8802af4e027854957c4b5438cf956b8bcaa6adbb650f0cc74abd",
+      "git": "f6fe046177de229e8c3adf6e21d8dba434a3e088"
+    },
+    {
+      "name": "contract.mjs",
+      "bytes": 17072,
+      "sha256": "e5d08f5e29cc4ea669a3c4dfe60e0b8c643d788f128b09690188b37d85e928c1",
+      "git": "4e4f6ff5f49f518746a29b9ede8d5a6079fef947"
+    }
+  ],
+  "buildActual": "PENDING_ROOT",
+  "nativeWorkerActual": false,
+  "browserActual": false,
+  "adoption": false
+}
