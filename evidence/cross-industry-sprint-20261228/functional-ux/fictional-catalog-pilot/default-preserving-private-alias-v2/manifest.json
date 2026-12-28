@@ -1,0 +1,215 @@
+{
+  "schema": "fictional-catalog-default-preserving-private-alias-v2-source-only",
+  "status": "SOURCE_ONLY_PROPOSAL_NO_ACTUAL_BUILD",
+  "previousActualHold": "70fc6c107cd44735dbaaa4eb5b74336545b9dd20",
+  "previousCandidate": "1268/b4f5076e6382496b145c31363fbd9c2ae8c4924eb8931d375778f405cb021619",
+  "base": {
+    "files": 1264,
+    "sha256": "4b94dfe83d46832f75f29e3f2df0d400a288dfcecd29155d75ffa8c82d03029f",
+    "ordinaryRuntimeIndexSHA": "3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e"
+  },
+  "candidate": {
+    "files": 1270,
+    "sha256": "bfdf9694af439d95e9eac6410c26be9d4aea4f3b11c2d0824b1a411e3e8566dc",
+    "paths": {
+      "src/lib/fictionalProjectCatalog.ts": {
+        "pre": null,
+        "post": [
+          18732,
+          "ee134174d6615425b604f4f3e6d2704730f3e51e3e97e1d39f68147c1bcf7096"
+        ],
+        "gitSHA": "4d4b925d9050e36a93958dd555982828f93d1ddd"
+      },
+      "src/lib/fictionalProjectCatalog.test.ts": {
+        "pre": null,
+        "post": [
+          5130,
+          "19ea48f7aad24c8fb4853e789fccd26e581fa1eb083d745c91fab30d3c407815"
+        ],
+        "gitSHA": "1c49459d0e26138df21ca70a5ab4c224d7a106b6"
+      },
+      "src/components/FictionalProjectCatalogDetails.tsx": {
+        "pre": null,
+        "post": [
+          2007,
+          "e29f16782f707a043623917b53bf1af55255f466c14ab0885dea85300da1c79e"
+        ],
+        "gitSHA": "17e8e89ab447dafe76a682ca11f46e89e88ef54e"
+      },
+      "src/components/FictionalProjectCatalogDetails.test.tsx": {
+        "pre": null,
+        "post": [
+          4454,
+          "a1346d79782b421f24996707b34bf94306674cc45fde1aa913f1d45ed03c597a"
+        ],
+        "gitSHA": "e1cd564a0bbb1522d35d367d0d9e0af12ac0de92"
+      },
+      "src/components/ExportPanelFictionalCatalogPilot.tsx": {
+        "pre": null,
+        "post": [
+          37886,
+          "fe3366c543df026cc03b8e19e1d119a43766e2abd387e34589c166c57f93c29c"
+        ],
+        "gitSHA": "8c412a34757508a4a32fb294b8978d048c1acadd"
+      },
+      "src/components/ExportPanelFictionalCatalogPilot.css": {
+        "pre": null,
+        "post": [
+          905,
+          "49fdd65a286805d8ed7449a7bfbc23edf54156345abc2f161bbdebc93782cd50"
+        ],
+        "gitSHA": "763a4d7c47caea29bfb2e1094ff11a9f5b359adb"
+      },
+      "vite.config.ts": {
+        "pre": [
+          291,
+          "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98"
+        ],
+        "post": [
+          717,
+          "dc9d885c2e35b045fb6debfe72b83c9f1cf86fa198b9147fd59c2f22c2b89a0b"
+        ],
+        "gitSHA": "cb019e201a30b032a88cb5e84bafdce079511d72"
+      }
+    },
+    "remoteExact": [
+      {
+        "path": "src/lib/fictionalProjectCatalog.ts",
+        "gitSHA": "4d4b925d9050e36a93958dd555982828f93d1ddd",
+        "remoteExact": true
+      },
+      {
+        "path": "src/lib/fictionalProjectCatalog.test.ts",
+        "gitSHA": "1c49459d0e26138df21ca70a5ab4c224d7a106b6",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/FictionalProjectCatalogDetails.tsx",
+        "gitSHA": "17e8e89ab447dafe76a682ca11f46e89e88ef54e",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/FictionalProjectCatalogDetails.test.tsx",
+        "gitSHA": "e1cd564a0bbb1522d35d367d0d9e0af12ac0de92",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/ExportPanelFictionalCatalogPilot.tsx",
+        "gitSHA": "8c412a34757508a4a32fb294b8978d048c1acadd",
+        "remoteExact": true
+      },
+      {
+        "path": "src/components/ExportPanelFictionalCatalogPilot.css",
+        "gitSHA": "763a4d7c47caea29bfb2e1094ff11a9f5b359adb",
+        "remoteExact": true
+      },
+      {
+        "path": "vite.config.ts",
+        "gitSHA": "cb019e201a30b032a88cb5e84bafdce079511d72",
+        "remoteExact": true
+      }
+    ],
+    "dataAdd12": [
+      {
+        "path": "assets/samples/fictional-projects/cafe-original.floorplan.json",
+        "bytes": 44379,
+        "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+        "gitSHA": "08720fcc24e9f986c2f97dfe085a07c21daee7e1"
+      },
+      {
+        "path": "assets/samples/fictional-projects/yoru-original.floorplan.json",
+        "bytes": 38226,
+        "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "gitSHA": "304435bc1926646317f9b20b6770f8506897cd1d"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-original.floorplan.json",
+        "bytes": 38314,
+        "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "gitSHA": "7c6fdc731664a0bf766531d49285487512473183"
+      },
+      {
+        "path": "assets/samples/fictional-projects/hibiki-original.floorplan.json",
+        "bytes": 55795,
+        "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "gitSHA": "17b61029a56ad74f28dd3b4ba02adfa8dd1997da"
+      },
+      {
+        "path": "assets/samples/fictional-projects/atelier-original.floorplan.json",
+        "bytes": 34530,
+        "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+        "gitSHA": "f1fc6a8950142d2610d3a70b67ead901777a2b1a"
+      },
+      {
+        "path": "assets/samples/fictional-projects/localmart-original.floorplan.json",
+        "bytes": 40326,
+        "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+        "gitSHA": "7b1c8d3293eaeb7df165bfa02e536e48fd083772"
+      },
+      {
+        "path": "assets/samples/fictional-projects/east-court.floorplan.json",
+        "bytes": 66223,
+        "sha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+        "gitSHA": "3f96da480f7845b4ccd401604dddbf480bbf7ee2"
+      },
+      {
+        "path": "assets/samples/fictional-projects/yoru-b1.floorplan.json",
+        "bytes": 38949,
+        "sha256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+        "gitSHA": "311e9557544acbb8a3d4a173b89bbc5abd245544"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-ceil1.floorplan.json",
+        "bytes": 38932,
+        "sha256": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+        "gitSHA": "2cd1205750eb140f8b4c3dffa4144ac4d54a0e03"
+      },
+      {
+        "path": "assets/samples/fictional-projects/localmart-ceil1.floorplan.json",
+        "bytes": 40674,
+        "sha256": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+        "gitSHA": "7f140b31aad89bd1974b0f441d58d496f62258e9"
+      },
+      {
+        "path": "assets/samples/fictional-projects/atelier-facility.floorplan.json",
+        "bytes": 36720,
+        "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+        "gitSHA": "7bb3719140880fe0f99b0ddc0133794e8e639757"
+      },
+      {
+        "path": "assets/samples/fictional-projects/mugi-xfx-off.floorplan.json",
+        "bytes": 39314,
+        "sha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+        "gitSHA": "8794e4bfd7d1e49bae83b127488f37985ea8b5d7"
+      }
+    ],
+    "assetsNew": [
+      301,
+      "34ba6ef4ebdd1de247957e28ee116e575017f351dfac2ed9cb36fc0d51df1e28"
+    ],
+    "publicUnchanged": true,
+    "scriptUnchanged": true,
+    "originalExportPanel": [
+      35916,
+      "9e0666955065b6abe9a0cc7b79e31369b2a6e08ae3b6e3037bb3d411c8dac1c7"
+    ],
+    "originalCss": [
+      956,
+      "d7501584d6046a270dcb2a04ae87e629078537687780951f06f18640ecca4d1d"
+    ],
+    "appUnchanged": true
+  },
+  "exactDesign": {
+    "default": "Original App import from './components/ExportPanel', original ExportPanel.tsx/CSS untouched. New catalog and pilot module disconnected from default graph. Vite conditional alias absent if shell env unset/nonliteral 1; new assets remain source data outside public. Runtime byte equality is predicted only, requires actual 8/8.",
+    "enabled": "When process.env VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE==='1', exact regex alias /^\\.\\/components\\/ExportPanel$/ to absolute src/components/ExportPanelFictionalCatalogPilot.tsx for sole existing App import. Separate pilot CSS adds only previous candidate 905B extension, original CSS imported unchanged. Pilot TSX exact previous actual-tested ExportPanel except one new CSS import; library/parser/12 native inputs unchanged; test direct private pilot SSR and static unique App import/config alias. Enabled graph/build actual separate from default; no runtime toggle, no main/deploy.",
+    "maintenance": "Private short-lived source overlay for validation. Not permanent duplicated production UI. Future adoption after actual UI gate should factor tested shared component with explicit source/runtime regression; re-pin alias whenever default ExportPanel changes. No change to public ordinary source/exports or placement."
+  },
+  "stage": "Use fresh private copy of adopted1264, exact source add6 + config replacement (only this private root), 12 exact raw source files in private assets dir and no original Asset/ExportPanel/CSS changes. Candidate source count1270 plus config independently SHA dc9d885c2e35b045fb6debfe72b83c9f1cf86fa198b9147fd59c2f22c2b89a0b. No runtime artifact copy from1268 HOLD. Source test9 unchanged count; old prior target8/135 actual PASS remains distinct.",
+  "gates": [
+    "Root explicit grant only: scoped eight original target tests incl new pilot SSR/alias source witness and existing 27 sample/legacy ExportPanel confirmation/default disclosure; app/node TSC/docs. No normalization changes; preserve first HOLD. Full regression if planning source integration.",
+    "Default OFF shell env unset, build separate fresh `dist-off`. Compare all8 files to adopted1264 by path/bytes/SHA/direct bytes; index exact 3bb77d… mandatory, no fictional catalog IDs/raw source SHA/CG metadata/opt-in CSS present in default. If any diff, HOLD, do not adopt; no CSS stripping/hash exceptions.",
+    "Enabled explicit VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE=1 fresh `dist-enabled`, same source inputs; assert actual built index includes group labels 架空店舗・正本設計例 and CG資料・読み込み不可, known exact raw YORU/East Court source ids, ATELIER CG reference, pilot CSS, all seven small assets unchanged. Byte-identical old enabled HTML not expected due separate entry/module ordering, no user-facing admission from token evidence.",
+    "Supported authorized real browser A/B/A1 across source rows and 1440/390/320 per prior manifest when available; no socket sandbox bypass, same old confirmation/Undo-reset warning and CG-only disabled. Default runtime unchanged; enabled user-facing gate remains unadmitted. No release without ordinary six output controls and actual interactions."
+  ],
+  "rollback": "No default App/ExportPanel/CSS changes to revert; restore exact original Vite config, remove six new src and twelve asset source copies; original source1264 and runtime8 retained. If default build differs or enabled graph fails, keep private evidence only."
+}
