@@ -1,0 +1,132 @@
+{
+  "schema": "private-floor-point-2d-ui-ghost-v2",
+  "terminal": "SOURCE_ONLY_VIRTUAL_EXACT_NOT_EXECUTED",
+  "base": [
+    1266,
+    "b2779978b471ac37dd8b09245021610aa64da6edda7401833089469307325eaa"
+  ],
+  "candidate": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "sourceOnlyDependency": {
+    "pureSource1266ActualManifestGit": "3e689540f7c6bb7a2ab3fb6a4b4108730df6111b",
+    "actualTarget8": 283,
+    "tsc": true,
+    "firstHOLDpreserved": true
+  },
+  "proof": [
+    {
+      "kind": "generate",
+      "gitSHA": "d678c0db85c6f3893e9af6c25a8919a16d6e31ae",
+      "bytes": 32216,
+      "sha256": "1286bfb038bc59b241fc65de9f25e4be982ae53728f1802b0ec89c04ec73b97a",
+      "remoteExact": true
+    },
+    {
+      "kind": "stage",
+      "gitSHA": "737a108de11885aa194657e9522996d960284792",
+      "bytes": 7143,
+      "sha256": "63a4b62fab4dd2d828f899dde112860cdd88697bfcea9bf5ec734fa698b57a19",
+      "remoteExact": true
+    }
+  ],
+  "files": [
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "bytes": 4545,
+      "sha256": "9f07b447b72077430e43bf7d6d07c118632f0717a4da1b10b3ba52fcc4d50715",
+      "gitSHA": "e8ad22411ed5164984e3c175f182b9cf756a3564"
+    },
+    {
+      "path": "src/AppFloorPointPilot.tsx",
+      "bytes": 275399,
+      "sha256": "12a22518dea35ec44b0d7940ca8decdd2e1be2d0887b91441747b0082585dfae",
+      "gitSHA": "b3790f377fd6f67ee9eee742c03f1d03e450749b"
+    },
+    {
+      "path": "src/components/Editor2DFloorPointPilot.tsx",
+      "bytes": 321989,
+      "sha256": "64f0fe5a3256456fc1107263a3ff32dd9597eac3210a93143fbc6e8d101df013",
+      "gitSHA": "7808f27166da73214d02a573d426bec12062feee"
+    },
+    {
+      "path": "src/components/FloorPointPlacementPilotControls.tsx",
+      "bytes": 5253,
+      "sha256": "ddc194497582b3734f6be1c3330bb2386aeafe72e2de462aaee03242a8475a62",
+      "gitSHA": "08c7c06605cf1b9fca09b968472e8a5ec54bc777"
+    },
+    {
+      "path": "src/components/InspectorFloorPointPilot.tsx",
+      "bytes": 214844,
+      "sha256": "7cb74f9533874b078287e7105ea9b98b126bdb344d40d7c22b86495563fb8ee1",
+      "gitSHA": "91576757726d1b5b4bf2a6a925066463165f82be"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 556,
+      "sha256": "8124c29d72112a015d1d02c6db8221bfba841a877058f9667f978155b0bfc9a5",
+      "gitSHA": "003f1e2316d8a5e7d36e4be3ecb5e0d2a3b8727a"
+    }
+  ],
+  "originalVirtualV1": {
+    "generatorGit": "7dc2d977280eeed6cc0e4fd5174107512e9f5e40",
+    "source": [
+      1271,
+      "5e2ebbef5baa6286cc8651994184d981269337044151e88ae6d48b914c5a66f0"
+    ],
+    "supersededSourceOnly": "Keyboard roving focus would traverse disabled unsupported presets. V2 uses original search/focus pipeline over only three admitted rows. V1 never actual run."
+  },
+  "sourceGraph": {
+    "flag": "VITE_FLOOR_POINT_PLACEMENT_PILOT=1",
+    "default": "main ./App resolves unchanged App.tsx; App/Editor2D/Inspector/CSS/ordinary exports exact originals. New source dormant; Vite config explicit alias only true.",
+    "enabled": "AppFloorPointPilot.tsx→Editor2DFloorPointPilot.tsx and InspectorFloorPointPilot.tsx with explicit imports. Existing original App/Editor/Inspector unchanged."
+  },
+  "scope": [
+    "Existing catalog toggle 44px; in explicit mode three registered exact SKUs only, existing search/category/roving focus, current-level placement count and selection metadata (not rendered proxy).",
+    "Desktop hover preview then click chooses exact ghost (grid snap or 0.1mm pointer rounding). Touch pointerdown/up delta≤8px selects one point; no drag placement, pointercancel cancels, mid gesture not accepted. Numeric center x/y exact decimal 0.1mm, explicit preview button, confirmation distinct. Invalid closed body red dashed ghost, no nearest fallback. Selection never changed until reducer receipt and actual fixture readback.",
+    "Owner full AppHistory identity, document identity/canonical, explicit level/mode/replacement generations, current refs, no active gesture, plan/edit unlocked, fixture layer visible, no protected recovery, no app modal/tenant concept/3D export. Cancel on blur/Escape/history/scope. Ctrl-Z/Y cancel draft then ordinary undo/redo. Private App reducer rechecks direct source canonical, fixture ID, pure preview, exact registered asset id/SHA/dims, existing attachment and type; one keyless history commit, no unrelated change. No ghost enters native doc, CAD or CG.",
+    "No topology/plan/requirement/price change, no actual model/render proof or physical installation/operation/clearance admission. Legacy automatic placement remains default of enabled inspector; ordinary disabled graph untouched."
+  ],
+  "target": {
+    "paths": [
+      "src/AppFloorPointPilot.test.tsx",
+      "src/lib/floorPointPlacementIntentV1.test.ts",
+      "src/components/Editor2D.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/App.test.ts",
+      "src/lib/fixtureAutoPlacement.test.ts",
+      "src/lib/fixturePlacement.test.ts",
+      "src/lib/storage.test.ts",
+      "src/lib/walkthroughPlanV1.test.ts"
+    ],
+    "authoredTests": 4,
+    "command": "vitest run --maxWorkers=1 --exclude 'evidence/**' <exact target paths>",
+    "appTsc": "tsc --noEmit -p tsconfig.app.json",
+    "nodeTsc": "tsc --noEmit -p tsconfig.node.json",
+    "noTimeoutRelax": true
+  },
+  "build": {
+    "default": "env -u VITE_FLOOR_POINT_PLACEMENT_PILOT vite build --outDir dist-off",
+    "enabled": "Required marker 図面で配置（試行） and data-floor-point-ghost only enabled; non-index assets exact; separate enabled build not runtime adoption.",
+    "defaultExact8": "adopted1264 index3bb77d02492a727305b4173bfd42085ace94fbfa4c7ae503af0654bc9569bd3e and all seven non-index bytes identical; any difference HOLD"
+  },
+  "actualBrowserAcceptance": {
+    "status": "NOT RUN / requires supported browser independent from prior socket permission HOLD. No browser bypass.",
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "workflow": [
+      "A0 default exact original and six ordinary exports; browser fallback not assumed.",
+      "B enabled open existing catalog with /, toggle, search HR then keyboard result; 3 eligible list and model count exact, no support/automatic fallback.",
+      "Tap/hover/click raw body preview exact center x2260.0/y2500.2 and visible 1200×683×1910; source snapshot and autosave before ghost/negative/cancel identical; no selected fixture changed.",
+      "Selected body blocked original YORU refrigerator point shows red ghost and confirm disabled; outside and wall/obstacle separate. Invalid decimals no stale confirmation; touch movement >8px no selection; pointercancel, Escape, source/level/mode/lock/Undo and dialog stale invalidation no commit; no ordinary export contamination.",
+      "Confirm exact blank HR corner x1660.0,y2158.7 mm, one fixture/type/asset link no unrelated changes; duplicate click no duplicate. Undo restores exact original JSON, redo exact new JSON. Actual save/reload and linked metadata checks; no generic fallback. A1 ordinary six exact legacy files on same original input.",
+      "Check all 44px controls, narrow no horizontal overflow, mobile drawer closes/focus remains usable, keyboard Enter/Space/Tab and Escape; actual screenshot and raw native/CAD/CG exports. New source placement only after actual native and independent raw check, walkthrough stale/current source distinction."
+    ],
+    "limitations": "Current source authoring, not visual or actual UI test. No 3D performance or hardware claim."
+  },
+  "reversible": "Delete private stage and payload only; original source/config/base runtime never mutated. Separate alias graph is temporary pilot; once actual UX accepted, consolidate shared code with regression gates."
+}
