@@ -1,0 +1,100 @@
+{
+  "archive": "efg5670w-radial-normal-actual-20261228.zip",
+  "bytes": 635213,
+  "sha256": "0f81318f422d61f87d0ef6ad4e0119245ebc5f0199ae682c40ac978692c0473f",
+  "files": {
+    "actual/A1.json": {
+      "bytes": 1048,
+      "sha256": "f29f421b82c62d18efe9c1dd1055c2f70878a358c8394a12b78fb0175a39066f"
+    },
+    "actual/A1.log": {
+      "bytes": 5285,
+      "sha256": "8cc76f3c6723004f23f311bf1bde47cd828db6dcbd47d53ba82740860ab8c08f"
+    },
+    "actual/A1.png": {
+      "bytes": 297240,
+      "sha256": "1fa27e81bd4d82280c5ca092f4f8f1ec7364ca41789c87b470c2f35397b9d2f4"
+    },
+    "actual/B.json": {
+      "bytes": 1155,
+      "sha256": "badf7412c864da88003e2ab8c26519865a43b8afe83b249b61539e4d47a4f094"
+    },
+    "actual/B.log": {
+      "bytes": 5284,
+      "sha256": "31a9b99f482c332975df440df1375dcb03efd226a0238cc4c7aa0c9ba493b5b1"
+    },
+    "actual/B.png": {
+      "bytes": 296824,
+      "sha256": "3b3e846fe5c1ea8c2ac79ee1dd6fb9cba3f4c4edabe1719378533193538bb84f"
+    },
+    "actual/compare.log": {
+      "bytes": 1838,
+      "sha256": "6347d509012fa400191bafe6b904dd7dd93aa2f87d90b92a2861e0a636d97a75"
+    },
+    "actual/far.glb": {
+      "bytes": 12456,
+      "sha256": "38b63a30c44e0fa23b2b1cfc99b029d933d175773d5ee49d103a9cffdacb36e2"
+    },
+    "actual/mid.glb": {
+      "bytes": 40456,
+      "sha256": "7725a213f80c1c58f653fa9cd60d370c61817d54e57005e5e55ba2c23f58a3e6"
+    },
+    "actual/near.glb": {
+      "bytes": 76648,
+      "sha256": "1850a91ac359fddcd56c9123c48a6f8c497674bd13953cc962e9422b271e32a4"
+    },
+    "actual/normal-patch-receipt.json": {
+      "bytes": 3815,
+      "sha256": "58c8e6dcd287b3cabf5d4a12069893cdbd0e384110fbd667604ea1470eead028"
+    },
+    "actual/radial-patch.log": {
+      "bytes": 3815,
+      "sha256": "58c8e6dcd287b3cabf5d4a12069893cdbd0e384110fbd667604ea1470eead028"
+    },
+    "source/PREREG.md": {
+      "bytes": 4509,
+      "sha256": "5b763ca05a5567b2edb62ebc4678325b204ae318b77589171de2730982cfba72"
+    },
+    "source/compare.py": {
+      "bytes": 4000,
+      "sha256": "becbe3fd6ea3db28292ba8ec90af0dc7e99c95b679402b4ffd681efc869e34fb"
+    },
+    "source/radial_patch.py": {
+      "bytes": 6406,
+      "sha256": "84c936462743b6d78c9571621fe2fe099cd11b0b0dcbc6b9313fdc617e6a6796"
+    },
+    "source/studio_B.py": {
+      "bytes": 5913,
+      "sha256": "59ce13a316363c02e58160100d4ecbbc5ced035bba2c369108df1d401418c5af"
+    }
+  },
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "d4f6123889f778d54d092fe33edeede04d79617054af124fe385b946c18e30cf",
+      "git": "7c77df74d5403af7b0abc32503b5d2318adb9741"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "fd9f8ad584330f0766c1d614808768f0820ca33c968b622f17ccf69b8847913d",
+      "git": "c156f39a347acf88425ba5b02b69855cee43fbb5"
+    },
+    {
+      "name": "part02.bin",
+      "offset": 480000,
+      "bytes": 155213,
+      "sha256": "94f4098154ba17f032b2e2be11e894da0aa1f225221e1fbab606397e510280f2",
+      "git": "9d8ff3f5d234139c5350f86ace1640218f549048"
+    }
+  ],
+  "sourceOriginalRawManifestGit": "fccc2949f7c80da683a33851e17e48dee1b75b47",
+  "sourceOriginalStudioManifestGit": "686d2bc5a15e0d8c0e7f4b3179ba394681687af4",
+  "historicA0SHA": "b9d97c5e39e1c802934d4ca3ad2955c5785b2f934713d62876fa15be9b0ed372",
+  "firstStaticHoldSourceGit": "c4462995e2c38e26e385887dfa1271b67e2a3edf",
+  "firstStaticHoldStderrGit": "1b321219054934b66094785bfd34f144da24535b",
+  "scope": "actual raw analytic NORMAL-only and local collar visual5/5 PASS; exact A0/A1 image-content/all controls and alpha. Whole source silhouette/finish/diffuser/placement/physical/electric/photometry HOLD."
+}
