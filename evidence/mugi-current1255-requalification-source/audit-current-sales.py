@@ -1,0 +1,18 @@
+"""Compare exact two actual render PNGs from historical browser raw and current1255 private raw. Read unchanged source receipts; no quality gate adjustment."""
+from pathlib import Path
+from PIL import Image
+import numpy as np,hashlib,json
+H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+D=Path('/tmp/mugi-current1255-sales-render-actual');P=Path('/tmp/mugi-current1255-sales-probe-actual');O=Path('/tmp/mugi-industry-audit-1255-render-actual')
+old=O/'sales.png';new=D/'sales.png'
+assert H(old)=='d166c4b80ff01e422246e463693f158f87f21bbbb9d46657dc8b6def172420e1'
+assert H(new)=='565429ec46d1f88cbab9ae5087cf8327e4d04a5ef6c4067c854d666dc9d8d61b'
+r=json.loads((D/'receipt.json').read_text());s=json.loads((P/'source-preflight.json').read_text())
+assert r['terminal']=='MUGI_INDUSTRY_STILLS_CAPTURED_VISUAL_REVIEW_REQUIRED'and r['sourceGLBSHA']=='8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a'
+assert r['sourceFingerprint']=='334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5' and r['frames'][0]['pngSHA']==H(new)
+assert H(P/'source-preflight.json')==H(D/'source-preflight.json')==r['industrySourcePreflightSHA']=='72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3' and s['readyShots']==['sales'] and all(s['results']['sales']['gates'].values())
+a=np.asarray(Image.open(old));b=np.asarray(Image.open(new));assert a.shape==b.shape==(360,640,3)and a.dtype==b.dtype==np.uint8
+diff=abs(a.astype(np.int16)-b.astype(np.int16));m=diff.max(2);coords=np.argwhere(m==m.max());L=np.array([.2126,.7152,.0722]);sha=lambda a:hashlib.sha256(a.tobytes()).hexdigest()
+res={'terminal':'MUGI_CURRENT1255_PRIVATE_FRESH_SALES_DIAGNOSTIC_VISUAL_HOLD','scope':'current1255 private source raw fresh actual Blender same fixed sales view, not public browser renderer or final quality admission','historicalRawSha':'b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6','currentRawSha':r['sourceGLBSHA'],'currentSourceFingerprint':r['sourceFingerprint'],'currentProbeSha256':r['industrySourcePreflightSHA'],'currentRenderReceiptSha256':H(D/'receipt.json'),'historicalPngSha256':H(old),'currentPngSha256':H(new),'historicalRGBSHA':sha(a),'currentRGBSHA':sha(b),'decodedExact':bool(np.array_equal(a,b)),'shape':list(a.shape),'changedPixels':int((m>0).sum()),'changedComponents':int((diff>0).sum()),'pixelCount':640*360,'componentCount':640*360*3,'componentMAE':float(diff.mean()),'componentP95':float(np.percentile(diff,95)),'maxDN':int(m.max()),'countsAboveDN':{str(t):int((m>t).sum())for t in [0,1,2,5,10,20,50]},'maxLocations':[{'xy':[int(x),int(y)],'historicRGB':a[y,x].tolist(),'currentRGB':b[y,x].tolist()}for y,x in coords],'oldLumaMean':float((a@L).mean()),'currentLumaMean':float((b@L).mean()),'cameraSourceComposition':s['results']['sales'],'currentRawImageProofSha256':'9d3a210cb6249156ceb03c2ef697174e8c114f7bbc1daa3c4b5c1be7578bd8ad','interpretation':'geometry/material logical/ancestors and nonimage buffer bytes exact; 14/16 unique image decoded pixels exact, two texture source pixels differ max2/1DN. Rare actual render pixel max79DN not automatically attributable to texture or transport; no independent causal or quality equivalence claim.','visual':'Same empty wooden display shelves, generic white checkout, unadorned wall/window, foreground unutilized, heavy grain; bakery identity and commercial workflow unverified. Whole visual HOLD.','qualityAdmission':False,'rendererAdmission':False,'videoAdmission':False}
+out=D/'independent-pixel-audit.json';assert not out.exists();out.write_text(json.dumps(res,ensure_ascii=False,indent=2)+'\n')
+print(res['terminal'],res['changedPixels'],res['componentMAE'],res['maxDN'])

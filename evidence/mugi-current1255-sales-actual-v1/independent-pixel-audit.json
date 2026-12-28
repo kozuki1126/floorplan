@@ -1,0 +1,175 @@
+{
+  "terminal": "MUGI_CURRENT1255_PRIVATE_FRESH_SALES_DIAGNOSTIC_VISUAL_HOLD",
+  "scope": "current1255 private source raw fresh actual Blender same fixed sales view, not public browser renderer or final quality admission",
+  "historicalRawSha": "b3ff51d1d05c8f04f1559daf1c99e697373e34ef67d6ab5007385090fbcf72b6",
+  "currentRawSha": "8d6ad1d2b52ec053a34c5eaedf9a1449e653539560ec17e8328da1bd8075f69a",
+  "currentSourceFingerprint": "334eef9d01141e7f80a90db5386f2df4ecff6656d9126fa4290a80fb486bb7e5",
+  "currentProbeSha256": "72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3",
+  "currentRenderReceiptSha256": "dadcf6c5d98782bf5a0b12c9a187c8cb1f5ced1f03c4337f2de494d161f5138d",
+  "historicalPngSha256": "d166c4b80ff01e422246e463693f158f87f21bbbb9d46657dc8b6def172420e1",
+  "currentPngSha256": "565429ec46d1f88cbab9ae5087cf8327e4d04a5ef6c4067c854d666dc9d8d61b",
+  "historicalRGBSHA": "f643313b088101ec3bb017561c756ebb5cd52dcdef099f2c4e451fa4927ad4c5",
+  "currentRGBSHA": "122cd5715806c7b47b0b796c2a1a5994a5bc249e76f91a52b391b14c3744d27c",
+  "decodedExact": false,
+  "shape": [
+    360,
+    640,
+    3
+  ],
+  "changedPixels": 9501,
+  "changedComponents": 11907,
+  "pixelCount": 230400,
+  "componentCount": 691200,
+  "componentMAE": 0.019769965277777777,
+  "componentP95": 0.0,
+  "maxDN": 79,
+  "countsAboveDN": {
+    "0": 9501,
+    "1": 142,
+    "2": 77,
+    "5": 40,
+    "10": 17,
+    "20": 5,
+    "50": 2
+  },
+  "maxLocations": [
+    {
+      "xy": [
+        67,
+        317
+      ],
+      "historicRGB": [
+        165,
+        168,
+        159
+      ],
+      "currentRGB": [
+        100,
+        93,
+        80
+      ]
+    }
+  ],
+  "oldLumaMean": 128.52052832812498,
+  "currentLumaMean": 128.51091051822917,
+  "cameraSourceComposition": {
+    "terminal": "PASS_MUGI_STILL_SOURCE_COMPOSITION_ONLY",
+    "gates": {
+      "eyeClearance": true,
+      "fiveNearFrustumClear": true,
+      "sourceProjection": true,
+      "nativeShelvesAndCheckout": true
+    },
+    "eyeClearanceM": 0.6856002807617188,
+    "nearHits": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "actualTargetProjection": {
+      "bread-b": {
+        "actualBox": [
+          [
+            0.05471247384934935,
+            0.16014023769188973
+          ],
+          [
+            0.27052061145855144,
+            0.5851834029140948
+          ]
+        ],
+        "expectedRawBox": [
+          [
+            0.054712501039770656,
+            0.160140217980121
+          ],
+          [
+            0.27052062694265977,
+            0.5851833982011475
+          ]
+        ],
+        "maxDrift": 2.7190421303391332e-08,
+        "minDepthM": 4.133060242980719,
+        "pass": true
+      },
+      "bread-c": {
+        "actualBox": [
+          [
+            0.34574331574252604,
+            0.3035754242489998
+          ],
+          [
+            0.47230085677468814,
+            0.5922033561289086
+          ]
+        ],
+        "expectedRawBox": [
+          [
+            0.34574334058407347,
+            0.30357540881973877
+          ],
+          [
+            0.47230089841969647,
+            0.5922033490299766
+          ]
+        ],
+        "maxDrift": 4.164500833070406e-08,
+        "minDepthM": 6.124282386153936,
+        "pass": true
+      },
+      "cash": {
+        "actualBox": [
+          [
+            0.7821364322806477,
+            0.2467871309107863
+          ],
+          [
+            0.8896791238908691,
+            0.5161779402787284
+          ]
+        ],
+        "expectedRawBox": [
+          [
+            0.7821364928748886,
+            0.2467871069784865
+          ],
+          [
+            0.8896791374468103,
+            0.516177925539215
+          ]
+        ],
+        "maxDrift": 6.059424095816723e-08,
+        "minDepthM": 5.1860186830163,
+        "pass": true
+      }
+    },
+    "firstHitCounts": {
+      "other-native": 3176,
+      "source-fixture": 317,
+      "registered-window": 107
+    },
+    "sourceFixtureFirstHits": {
+      "fixture-fictional-bakery-mugi-xfx-04-02": 3,
+      "fixture-fictional-bakery-mugi-xfx-03-02": 8,
+      "fixture-fictional-bakery-mugi-xfx-04-03": 5,
+      "fixture-fictional-bakery-mugi-xfx-03-03": 2,
+      "fixture-fictional-bakery-mugi-20261227-bread-c": 65,
+      "fixture-fictional-bakery-mugi-20261227-bread-b": 146,
+      "fixture-fictional-bakery-mugi-20261227-cash": 88
+    },
+    "windowApertureRays": 0,
+    "registeredPaneFirstHits": 0,
+    "samePaneExitRays": 0,
+    "straightBehindFixtureCounts": {},
+    "emptyOvenReservationFloorHits": 0,
+    "scope": "synthetic independent fixed camera and source straight-ray visibility only; no physical route, glass optical or operational claim"
+  },
+  "currentRawImageProofSha256": "9d3a210cb6249156ceb03c2ef697174e8c114f7bbc1daa3c4b5c1be7578bd8ad",
+  "interpretation": "geometry/material logical/ancestors and nonimage buffer bytes exact; 14/16 unique image decoded pixels exact, two texture source pixels differ max2/1DN. Rare actual render pixel max79DN not automatically attributable to texture or transport; no independent causal or quality equivalence claim.",
+  "visual": "Same empty wooden display shelves, generic white checkout, unadorned wall/window, foreground unutilized, heavy grain; bakery identity and commercial workflow unverified. Whole visual HOLD.",
+  "qualityAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false
+}

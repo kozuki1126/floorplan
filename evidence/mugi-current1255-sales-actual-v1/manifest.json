@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "archive": "mugi-current1255-sales-actual-v1.tar.gz",
+  "archiveBytes": 619847,
+  "archiveSHA256": "ad2f9e5a56c91933587a8cdbf1fedde54871305c0fa6094df8bf59d2b3975922",
+  "memberCount": 10,
+  "members": [
+    {
+      "path": "mugi-current1255-sales-probe-actual-render.log",
+      "bytes": 46561,
+      "sha256": "dc91edab2b999053506f75ece01779901f81f54a736a07973434403ca47d7f2d"
+    },
+    {
+      "path": "mugi-current1255-sales-probe-actual/receipt.json",
+      "bytes": 26100,
+      "sha256": "08e8f409c4a56753b6de9207ac71340848025048886069cb7b699ec741b16907"
+    },
+    {
+      "path": "mugi-current1255-sales-probe-actual/source-preflight.json",
+      "bytes": 10928,
+      "sha256": "72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3"
+    },
+    {
+      "path": "mugi-current1255-sales-probe-command.log",
+      "bytes": 1571,
+      "sha256": "2778f4bba137122f8e406065d2d8ce23cd71d6a8406f9b7072badb004ee6ca23"
+    },
+    {
+      "path": "mugi-current1255-sales-render-actual-render.log",
+      "bytes": 266791,
+      "sha256": "a960f4f1c0f4e4cd2cbe4f34f740b7ce3edc20b6a4c99ae8519e30d3b3a484b8"
+    },
+    {
+      "path": "mugi-current1255-sales-render-actual/independent-pixel-audit.json",
+      "bytes": 5375,
+      "sha256": "a080c803d833a9b92af4df57a186aadb41bcd492716305b9a7c7e7efd72a8c2c"
+    },
+    {
+      "path": "mugi-current1255-sales-render-actual/receipt.json",
+      "bytes": 28060,
+      "sha256": "dadcf6c5d98782bf5a0b12c9a187c8cb1f5ced1f03c4337f2de494d161f5138d"
+    },
+    {
+      "path": "mugi-current1255-sales-render-actual/sales.png",
+      "bytes": 583620,
+      "sha256": "565429ec46d1f88cbab9ae5087cf8327e4d04a5ef6c4067c854d666dc9d8d61b"
+    },
+    {
+      "path": "mugi-current1255-sales-render-actual/source-preflight.json",
+      "bytes": 10928,
+      "sha256": "72a1ee35c0341b58e4fe2d56f89cbf40021f4e38f95b07711b552cbbbf2d73e3"
+    },
+    {
+      "path": "mugi-current1255-sales-render-command.log",
+      "bytes": 1571,
+      "sha256": "de5c9cbb163aaf5770438dc5365703660ad93e519eeca384b872bb23bd826de9"
+    }
+  ],
+  "recipe": "sorted relative paths; USTAR mode0644 uid/gid0 uname/gname empty mtime0; gzip6 mtime0 empty filename",
+  "scope": "fresh current1255 private raw actual same-view sales probe and render with exact logs/independent pixel audit; whole visual HOLD; no public browser/renderer/video admission",
+  "parts": [
+    {
+      "i": 0,
+      "sha": "970ccc49b6d5a37956b6310bb556a9a55f8c1e48",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part000"
+    },
+    {
+      "i": 1,
+      "sha": "25ad58aa8f898e3b1477fffa0ee09d53d69cdd33",
+      "bytes": 139847,
+      "path": "raw.tar.gz.part001"
+    }
+  ]
+}
