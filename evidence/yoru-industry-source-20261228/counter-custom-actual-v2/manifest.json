@@ -1,0 +1,85 @@
+{
+  "archive": "tar.zst",
+  "bytes": 571403,
+  "sha256": "27a24ab8b197adca091043e3475caaf9231bd685fcdebe190cd635117d69116c",
+  "files": [
+    {
+      "path": "tmp/yoru-counter-custom-actual-v1/verified.json",
+      "bytes": 23765,
+      "sha256": "bd75e65744725dafcb4d7bff27f79b9fa15be7e31007ad7403a50bc3331ede37"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-actual-v1/customer.json",
+      "bytes": 1156,
+      "sha256": "011e50775133ba1d6989d8ecd6e3ae18c41ecc93162773401b81ded5a1846e12"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-actual-v1/customer.png",
+      "bytes": 284677,
+      "sha256": "c5f3c577f1136d882cd4448ce12f0a683c8a56326d1cdbe39bda582dc4634897"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-actual-v1/staff.json",
+      "bytes": 1154,
+      "sha256": "23466d394bb99933508cfba5e02f79b35a2459c0c25d03caba82f217e3efa3c9"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-actual-v1/staff.png",
+      "bytes": 276260,
+      "sha256": "d836c2f5088e709e209049037f70164e73a97b0505a024ec05af2980fad93612"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-actual-v2-verify.log",
+      "bytes": 120,
+      "sha256": "f8b2ca5c7d713a2b2f31c358b42bc405b71db86ba25be14ed4d703891f4ed2bd"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-customer.log",
+      "bytes": 5852,
+      "sha256": "8d6a8a8a72a7787fb85f0cfb828a4f89efaa19bb678d71beaf1f0f2e62dc9408"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-staff.log",
+      "bytes": 5846,
+      "sha256": "f1b9e3cc2ea4dd595659baf385e7a1bae9b08e2085921a571028498317d6fd85"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-source/verify-v2.py",
+      "bytes": 9463,
+      "sha256": "310e1681f13fe68f2f5bf0944d60f484945a3448248dc51af5ed9e419a86cbd4"
+    },
+    {
+      "path": "tmp/yoru-counter-custom-source/studio.py",
+      "bytes": 5212,
+      "sha256": "16840cb78deaf8c30ead26472a5c677d071e02b90642feed5fdb0d394d416ac5"
+    }
+  ],
+  "parts": [
+    {
+      "path": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "5ea32363a60bdc9b022ae593e2972c0986b114b79eacc5d2573b19665d28575c",
+      "git": "a23dad9c28ace23ffff6e6e938fe0664d2e07558"
+    },
+    {
+      "path": "part01.bin",
+      "offset": 240000,
+      "bytes": 240000,
+      "sha256": "5e90fce265750ba646e485ef2e89e45e379da73d7126260a4e7d1f5cfdb0dad1",
+      "git": "a1910b82c22c8fecdec10643aa1f70839ae6fc3e"
+    },
+    {
+      "path": "part02.bin",
+      "offset": 480000,
+      "bytes": 91403,
+      "sha256": "fc60057433ed46d4f517d9a1ad3400eb78658731c78ae02ad8b2e4445ae5f673",
+      "git": "d12ac1667f360b0e6423aced31fb8658004f49e9"
+    }
+  ],
+  "terminal": "V2 raw PASS, two fixed studio captures only, whole AAA visual/operation/support/native adoption remain HOLD",
+  "originalV1RawHOLD": {
+    "git": "668a9a3d74896b5f7d0fb6aba75b5d64d24e2e2d",
+    "archiveSha256": "04686c571830b81585e37120b14d3339ec920ce90dddb1fba4981dd055f29cf4"
+  }
+}

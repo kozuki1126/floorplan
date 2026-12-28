@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "archive": "yoru-official-guided-v1-raw.tar.gz",
+  "archiveBytes": 16452303,
+  "archiveSHA256": "853779958f5fac8ad1c4aa728d6311a0d161d60561c7d14d72cab33b0ea511da",
+  "memberCount": 20,
+  "members": [
+    {
+      "path": "yoru-official-guided-v1-display.log",
+      "size": 28,
+      "sha256": "37e1d2f152a0de9e763c8f947591fc6e587ab6dd9ae72b367c3e7c5b14ce3687"
+    },
+    {
+      "path": "yoru-official-guided-v1-filter.log",
+      "size": 37,
+      "sha256": "f4d977ed740b790153404e587a64ceb1c35b32045c8fa440a360ec5801f0af96"
+    },
+    {
+      "path": "yoru-official-guided-v1-final.log",
+      "size": 40,
+      "sha256": "3b9a6be9cd38149410b8a7ca4035f79ea1a7ec37bf5f190aba843e509fa7dd53"
+    },
+    {
+      "path": "yoru-official-guided-v1/A0.png",
+      "size": 389531,
+      "sha256": "68833cfc1d2261ba796f3ffdf96e4b9728e1ed7dc74b89aee3d88ea81ee2632c"
+    },
+    {
+      "path": "yoru-official-guided-v1/A1.png",
+      "size": 389531,
+      "sha256": "68833cfc1d2261ba796f3ffdf96e4b9728e1ed7dc74b89aee3d88ea81ee2632c"
+    },
+    {
+      "path": "yoru-official-guided-v1/B-guided.png",
+      "size": 190069,
+      "sha256": "1dc3ffa1c1c66362d06d8de7318da0654935e471e56c7711491f946741b3e5b3"
+    },
+    {
+      "path": "yoru-official-guided-v1/albedo.pfm",
+      "size": 2764816,
+      "sha256": "1117ed35aaccff6c149f6f75c4d99bfee7df2e14214a65b9462fc0f1a9b7e0e4"
+    },
+    {
+      "path": "yoru-official-guided-v1/beauty.pfm",
+      "size": 2764816,
+      "sha256": "f612b537591f4977bec5a66640583516236783f6f306c8c3b778a00291910c56"
+    },
+    {
+      "path": "yoru-official-guided-v1/display-receipt.json",
+      "size": 756,
+      "sha256": "3f10ca63c70dcf8dc1f439085fe8ae0ca776911f51313aab78ad832a4bcc1007"
+    },
+    {
+      "path": "yoru-official-guided-v1/filter-receipt.json",
+      "size": 2570,
+      "sha256": "b2c150011ab2f0db5c5a307de97ba564c307dc1eebda589842a37864b561dc09"
+    },
+    {
+      "path": "yoru-official-guided-v1/final-comparison.json",
+      "size": 3589,
+      "sha256": "c5f054f48cced6a31346af67d9ec3758f1a2d62f796c1845425e97d74af6cd09"
+    },
+    {
+      "path": "yoru-official-guided-v1/guided.pfm",
+      "size": 2764816,
+      "sha256": "935c7ae68ae9fdd67fdd7a9a76bd3f03359c49472eb1eedbde4d46ba4937158d"
+    },
+    {
+      "path": "yoru-official-guided-v1/normal.pfm",
+      "size": 2764816,
+      "sha256": "b41e460b9d6190c0963fcfcbef26f587c73a164b9f4dab77f78f4dc628ac0f11"
+    },
+    {
+      "path": "yoru-official-guided-v1/oidn-guided.log",
+      "size": 590,
+      "sha256": "cc4012e0d00eadb5c63b6687342f402517812f882c31f9c1add7bf370e013607"
+    },
+    {
+      "path": "yoru-true-guides-v1.log",
+      "size": 224171,
+      "sha256": "8103d141187dccb86c414242e1157c597dcbc6a7d30e2ca389910dd8145215fd"
+    },
+    {
+      "path": "yoru-true-guides-v1/A0-raw.png",
+      "size": 390207,
+      "sha256": "09dd2a690a095bc1e5409fe4cd85bdc1448509e59e11c3c0819b17a9eb2ff03d"
+    },
+    {
+      "path": "yoru-true-guides-v1/albedo-0001.exr",
+      "size": 2320465,
+      "sha256": "8025c4909378977f91c176264a020158cc947b4ee18726002472a06d563e4e9c"
+    },
+    {
+      "path": "yoru-true-guides-v1/beauty-0001.exr",
+      "size": 2682682,
+      "sha256": "cc7c23956d92620475c90fe4cdf136be69bcee962961c1d44a4f8190e204091b"
+    },
+    {
+      "path": "yoru-true-guides-v1/normal-0001.exr",
+      "size": 1595880,
+      "sha256": "7a90550c175d51a960f755ca88b44f4fc70032ccb8bae98219ff9f3a69b506a8"
+    },
+    {
+      "path": "yoru-true-guides-v1/receipt.json",
+      "size": 612500,
+      "sha256": "a1ae3d7ac03b97f86ade8d92d223095d1a555d3eeda3a8a860d13cdc42a68462"
+    }
+  ],
+  "recipe": "sorted relative paths; file contents only; USTAR mode0644 uid/gid0 uname/gname empty mtime0; gzip6 mtime0 empty filename",
+  "scope": "all original true guides EXR/float PFM/PNG/receipts/logs exact, actual guided visual HOLD retained",
+  "parts": [
+    {
+      "i": 0,
+      "sha": "9042d786c0c5ab9fc670338e0da74345ebdd10a7",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part000"
+    },
+    {
+      "i": 1,
+      "sha": "20da1c0ac90cfafae9bc51a1182d259621f68d8d",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part001"
+    },
+    {
+      "i": 2,
+      "sha": "546de13facf4e04f94f558d8c753748b6bc8ec6f",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part002"
+    },
+    {
+      "i": 3,
+      "sha": "544a1a8c84d013b624730e24cd39057349330c53",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part003"
+    },
+    {
+      "i": 4,
+      "sha": "65e6ac5d128abc7e45edd29d960194430f3d02a2",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part004"
+    },
+    {
+      "i": 5,
+      "sha": "b55cc9e91f59bf51aee311502c15eb54e835c998",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part005"
+    },
+    {
+      "i": 6,
+      "sha": "372901754d97de9047c10910a4e15c204fbce292",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part006"
+    },
+    {
+      "i": 7,
+      "sha": "177f4d8a651fb371808fd3c0481ffa46a868da93",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part007"
+    },
+    {
+      "i": 8,
+      "sha": "ad940212c954854a66dc793b64007605d4aa683d",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part008"
+    },
+    {
+      "i": 9,
+      "sha": "f8e7dd8d28a23f2c1ba3e192411eddaa8ab6512e",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part009"
+    },
+    {
+      "i": 10,
+      "sha": "e921f9933e04a5f7cbbb91ac672c5a6b6a9396e8",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part010"
+    },
+    {
+      "i": 11,
+      "sha": "b4d6e9e38bd7a66c5c6284dff7047cb10fe08d7e",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part011"
+    },
+    {
+      "i": 12,
+      "sha": "d4201175956c7079395c70b4db3b7049d80a26c6",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part012"
+    },
+    {
+      "i": 13,
+      "sha": "386e8e7863c8e145bdce362842af6d58fd77fc27",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part013"
+    },
+    {
+      "i": 14,
+      "sha": "dfd184dbc990f1f2ac985f3be0ee13bcd243653a",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part014"
+    },
+    {
+      "i": 15,
+      "sha": "73456e301362cb5283b77c4f4473828b196ba6c6",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part015"
+    },
+    {
+      "i": 16,
+      "sha": "46ae217f559b5205a382a45b14da23a609f63d82",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part016"
+    },
+    {
+      "i": 17,
+      "sha": "7dfa299cf457aea48966cfeadb93e223b2f5da8c",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part017"
+    },
+    {
+      "i": 18,
+      "sha": "5517c56b95a8dc7ff5d33d1542b04e7990604d15",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part018"
+    },
+    {
+      "i": 19,
+      "sha": "31ea3bf2fb48271a0c03feb6a63c1f61955c3a0b",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part019"
+    },
+    {
+      "i": 20,
+      "sha": "a424ea6eb262475ae681ad8ee334b7343e6839ab",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part020"
+    },
+    {
+      "i": 21,
+      "sha": "ce657923d9dee49694f0d95487e4a856a73d07a0",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part021"
+    },
+    {
+      "i": 22,
+      "sha": "1eb451d9240cd2ac55d776227d111bff22d1cb9d",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part022"
+    },
+    {
+      "i": 23,
+      "sha": "e744f194412d8d391cfc34241424d4f415dcb977",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part023"
+    },
+    {
+      "i": 24,
+      "sha": "88d10113c27e515c3db98d8ced3882cb044378a0",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part024"
+    },
+    {
+      "i": 25,
+      "sha": "6723f951cfb82fe8cddec33be07478f402be667b",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part025"
+    },
+    {
+      "i": 26,
+      "sha": "6c0c9b479ab35d526fc7660fffabb4fea2042cab",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part026"
+    },
+    {
+      "i": 27,
+      "sha": "50378e351d971a66828e9bb4190f37ae556565c5",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part027"
+    },
+    {
+      "i": 28,
+      "sha": "bb27f052e19f95f56a36d73272a3ce4905c15d64",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part028"
+    },
+    {
+      "i": 29,
+      "sha": "c91c4b1fd29e24d773a799a80633513c4b86c016",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part029"
+    },
+    {
+      "i": 30,
+      "sha": "f28f8ea5b0ae71b40ae7197ad770cfd2097fbea0",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part030"
+    },
+    {
+      "i": 31,
+      "sha": "d5ec42bf096e1738284478d246a6be293b07228d",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part031"
+    },
+    {
+      "i": 32,
+      "sha": "eff3889a524c7d2f630c759670ca2f0bddf9421a",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part032"
+    },
+    {
+      "i": 33,
+      "sha": "aace44c92ab86bf890a2da16c388f8c8049e2dc8",
+      "bytes": 480000,
+      "path": "raw.tar.gz.part033"
+    },
+    {
+      "i": 34,
+      "sha": "d9e2135d1ad5d279feabcf1c49e7f9c445e7677d",
+      "bytes": 132303,
+      "path": "raw.tar.gz.part034"
+    }
+  ],
+  "reconstruction": "concatenate raw.tar.gz.part000..034 in order; verify every git blob SHA and archive SHA256/size; decompress tar and verify all 20 member SHA256/size",
+  "independentVisualReview": {
+    "path": "independent-visual-review.md",
+    "gitBlob": "7bf1f227bfd8858c8566fb6fc3a38eac5ffe7d81",
+    "sha256": "646e6296d935ea03e3dd54ed6f379bab6fd0fa446b920cc931bd7afdea9bdf74"
+  }
+}
