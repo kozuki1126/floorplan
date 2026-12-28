@@ -1,0 +1,78 @@
+{
+  "scope": "SAR350 pure preview exact2 rebase after adopted checkout UI; no UI wiring/add/renderer changes",
+  "priorManifest": "881eb3caf308b032d81f991ed49702157033e46d",
+  "sourceDossier": "1003b8c86c515e817145f388ce11c8536309ee9b",
+  "base": {
+    "sourceCount": 1239,
+    "coordinatorSourceHash": "996b4dfe… (coordinator reported)",
+    "independentInventorySHA256": "b78d3d6ec4e1005d5f788d21aa8b3027efff8ad10bb2dfc81dd3d7bb699bcf16",
+    "indexSHA256": "22a23962d6c43a442b052fe17f8ae7c845127aa9ac5eefe469098d11b1024f97",
+    "adoptedCheckoutUICommit": "e9d5d6… (coordinator)",
+    "method": "SHA256(sorted '${fileSHA256}  ${rootRelativePath}\\n') all src regular files",
+    "all15DirectDependencyFilesExactSHAFromPriorManifest": true,
+    "all5SampleSourceFilesIncludingDerived9CaseNegativeExactSHAFromPriorManifest": true,
+    "originalRawArchiveSHA256": "ba22bdedd962fba0aa6b4356731d1c029cf3502b7a00f04dfb41b88134335b05",
+    "originalActualSourceManifestWithinArchiveSHA256": "c8db4cf5c7275a50fbef73f23a402d5dccdfd1d61e473975273234a31737d98d",
+    "originalNearRuntimeSHA256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+    "originalMidArchiveSHA256": "24b784788470c4a5c226bcaab391d379f6b1fefc38c58efbfafb0b25b57b144b",
+    "originalFarRuntimeSHA256": "07f7ffa89cecd5cca0cac37cf83a75b8a52585b3ef79fe452722c54d5ecf3eca"
+  },
+  "newPaths": [
+    {
+      "path": "src/lib/sar350PlacementTrial.ts",
+      "preimage": null,
+      "gitBlob": "d5febbb3b6f8e86f57974db4fdde11a27bd7846e",
+      "sha256": "ac83005ad969f02b9fb97e7b8fffb46c0bc8bbe53015825cd7565f175f871cb4",
+      "bytes": 15211
+    },
+    {
+      "path": "src/lib/sar350PlacementTrial.test.ts",
+      "preimage": null,
+      "gitBlob": "56e64bd47df67ece0ec3c71e8bb04e67d20eca7e",
+      "sha256": "a0b1115310d690146366e65717263565f00bcccb4b6bc9aeb6a289f4e8979a1b",
+      "bytes": 7718
+    }
+  ],
+  "candidate": {
+    "sourceCount": 1241,
+    "virtualInventorySHA256": "870ec1668697c42f74dcedf9d47c13e0d96027f456107351ba7cef7f180d267c",
+    "stageSuggested": "W/sar350-cold-pure-checkout-ui-adopted1241",
+    "status": "STATIC VIRTUAL EXACT; child read-only, no root or stage writes, no CPU heavy/browser/build during PAVE. Both new paths absent verified. Distinct from ViewPanel. Root restore exact2 original blob bytes in safe detached current source copy only after grant."
+  },
+  "target": {
+    "command": "npx vitest run src/lib/sar350PlacementTrial.test.ts src/lib/sar350tvcCore.test.ts src/lib/sar350tvcDrawingReference.test.ts src/lib/bl008ChilledReservationComparison.test.ts src/components/Bl008ChilledReservationComparisonPanel.test.tsx src/lib/nkb120PlacementTrial.test.ts src/lib/checkoutPlacementTrial.test.ts --maxWorkers=1 && npx tsc --noEmit",
+    "expectedFiles": 7,
+    "expectedTests": 62,
+    "perFile": [
+      [
+        "src/lib/sar350PlacementTrial.test.ts",
+        10
+      ],
+      [
+        "src/lib/sar350tvcCore.test.ts",
+        4
+      ],
+      [
+        "src/lib/sar350tvcDrawingReference.test.ts",
+        3
+      ],
+      [
+        "src/lib/bl008ChilledReservationComparison.test.ts",
+        10
+      ],
+      [
+        "src/components/Bl008ChilledReservationComparisonPanel.test.tsx",
+        13
+      ],
+      [
+        "src/lib/nkb120PlacementTrial.test.ts",
+        14
+      ],
+      [
+        "src/lib/checkoutPlacementTrial.test.ts",
+        8
+      ]
+    ],
+    "basis": "Static count parameterized source cases, all old paths exist. Actual pass not claimed."
+  }
+}

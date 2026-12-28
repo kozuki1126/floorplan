@@ -1,0 +1,195 @@
+{
+  "terminal": "VIEW_SAVED_GLB_GROUP_1241_SOURCE_ONLY_REBASE_PROPOSED",
+  "adoptedBranch": "e9d5d6d",
+  "sourceInventories": {
+    "old": [
+      1237,
+      "65a1f559313b14474f65a171112055b88098c7fc4e258926b1be9a41dcdb1574"
+    ],
+    "adopted": [
+      1239,
+      "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34"
+    ],
+    "candidate": [
+      1241,
+      "f0abc7c15b384cf15833f2f7eeb192fe9d81fa54a832d8d9cf04fea99673b04b"
+    ],
+    "checkoutPreviewDelta": {
+      "src/components/PlanningReservationReference.tsx": [
+        [
+          17152,
+          "50495e2a16cadea3afa7dc864818182f71155ce56b890d4f342a718333a02701"
+        ],
+        [
+          18778,
+          "bcf981fb607b1158739de53d5bc9242c85acf59e97fb06eff1978e78bf792430"
+        ]
+      ],
+      "src/components/CheckoutPlacementPreviewPanel.tsx": [
+        null,
+        [
+          3023,
+          "80aba8d6467b74b57ae1508abc8b1fd8f51af05746b0ed4fcfb34be1202850e1"
+        ]
+      ],
+      "src/components/CheckoutPlacementPreviewPanel.test.tsx": [
+        null,
+        [
+          5682,
+          "8dff81928507393a16039c9ff9f2f51442154ded6d73a011e6c70a4788d37131"
+        ]
+      ],
+      "src/components/CheckoutReservationComparison.tsx": [
+        [
+          4054,
+          "d77b6833b22e86ac507afffa6ce1b5e1cba91cf220de934608ee18e0704f4893"
+        ],
+        [
+          4336,
+          "23674cda42a3afd5b6bd8da70b40abb5b49944d2afded1cfabba2d86f06fcca9"
+        ]
+      ],
+      "src/App.tsx": [
+        [
+          257543,
+          "aa7449acbed48c5c6d9a2bacf2d02790fab019fb6a0ce52704f59a9be46554f2"
+        ],
+        [
+          260856,
+          "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d"
+        ]
+      ]
+    },
+    "pins": {
+      "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+      "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+      "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+      "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+      "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+      "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+      "scripts/offline-cg/contract.mjs": "8f6f3cbbcccf8de43c7714215f497f0d3419388e18d60c5c9abcfda78b46a2ba",
+      "scripts/offline-cg/README.md": "9b27b3b46e720854f5c4d25debbc653110f5e40ccf3dc744ed5144620dc3707c",
+      "scripts/offline-cg/admissions.mjs": "72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0"
+    },
+    "detachedRootSymlinkTargets": {
+      "assets": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/assets",
+      "public": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/public",
+      "node_modules": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/node_modules",
+      "artifacts": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/artifacts",
+      "docs": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/docs",
+      "evidence": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence"
+    }
+  },
+  "originalProofGit": "835f57e0d9ed3a8f390d657235eff86717893671",
+  "previousRebaseProofGit": "47e1c5917a359d11dfcbec63fd44ddc9e014d475",
+  "originalCandidate": {
+    "oldInventory": [
+      1235,
+      "964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80"
+    ],
+    "candidateInventory": [
+      1237,
+      "1901a6e5c3e598c36f7c70a55563576b2c38343b6e6417068e783555a061a20e"
+    ],
+    "diff": [
+      {
+        "path": "src/components/ViewPanel.tsx",
+        "before": {
+          "size": 49668,
+          "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+          "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+        },
+        "after": {
+          "size": 51341,
+          "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e",
+          "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.css",
+        "before": null,
+        "after": {
+          "size": 666,
+          "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c",
+          "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+        "before": null,
+        "after": {
+          "size": 6321,
+          "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e",
+          "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+        }
+      }
+    ]
+  },
+  "rebasedCandidate": {
+    "oldInventory": [
+      1239,
+      "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34"
+    ],
+    "candidateInventory": [
+      1241,
+      "f0abc7c15b384cf15833f2f7eeb192fe9d81fa54a832d8d9cf04fea99673b04b"
+    ],
+    "diff": [
+      {
+        "path": "src/components/ViewPanel.tsx",
+        "before": {
+          "size": 49668,
+          "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+          "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+        },
+        "after": {
+          "size": 51341,
+          "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e",
+          "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.css",
+        "before": null,
+        "after": {
+          "size": 666,
+          "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c",
+          "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+        "before": null,
+        "after": {
+          "size": 6321,
+          "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e",
+          "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+        }
+      }
+    ]
+  },
+  "overlap": [],
+  "dependencyPins": "Current root adopted1239 source exact tested pair, prior adopted1237→1239 5 checkout preview paths only. App change adds checkout ephemeral ownership and planning controls/2D preview, does not edit ViewPanel props/calls. All 7 config/lock/package pins unchanged; current offline pair/admissions and 6 shared root dirs exact.",
+  "restore": {
+    "base": "/workspace/scratch/ccdb7c42ce26/checkout-preview-pair-runtime-1239",
+    "stage": "/workspace/scratch/ccdb7c42ce26/view-saved-glb-group-candidate-1241",
+    "instruction": "fresh cp -a each top-level base entry except dist; then three exact blobs on independent detached physical source directories. Keep prior paired offline contract until candidate full actual. No root changes.",
+    "verify": {
+      "path": "/tmp/view-saved-glb-group-1241-verify-stage.py",
+      "name": "verify-stage.py",
+      "sha": "51a6312296756a9e5327ddf1f2fab91491a1c8c138b77ccd8cefc4855834ae30",
+      "git": "070218b2faca93daad0463a8b315e1e1d11e4bd3"
+    },
+    "runAfterGrant": {
+      "path": "/tmp/view-saved-glb-group-1241-target-after-grant.sh",
+      "name": "RUN-TARGET-AFTER-GRANT.sh",
+      "sha": "25c4bf8d7cd0bea316a1ed911be15f2bb720ba06aeb62d42f271c41536640468",
+      "git": "04c53baad4dd7401cfcdcd52c528aa4b34627b99"
+    }
+  },
+  "actualPrereg": "same as original candidate 1440/390/320 A0/B/A1 with read-only plan multi assets default collapsed, 44px native keyboard/touch, original expanded HTML/AX, all old scopes and ordinary6 exact; Checkout preview adopted regression included in target.",
+  "execution": "source-only virtual inventory; no target, TSC, build, browser or renderer executed by child",
+  "browserAdmission": false,
+  "productionAdmission": false
+}
