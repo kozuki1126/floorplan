@@ -3,7 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {createDefaultProject} from './data/templates';
 import {makeDocument} from './lib/storage';
 import {beginFloorPointPlacement,previewFloorPointPlacement,floorPointTicksFromNumeric,type FloorPointQuarterTurn} from './lib/floorPointPlacementIntentV1';
-import {FloorPointPilotControls,FloorPointPilotGhost,parseFloorPointMmText} from './components/FloorPointPlacementPilotControls';
+import {FloorPointPilotControls,FloorPointPilotGhost,parseFloorPointMmText,floorPointDraftMayCommit} from './components/FloorPointPlacementPilotControls';
 import {builtinAssetForPreset} from './lib/builtinAssets';
 import {historyReducer,historyStateFromDocument} from './AppFloorPointPilot';
 const id='hoshizaki-hr120bt-handle683',levelId='level_ground';
@@ -44,11 +44,22 @@ describe('private 2D floor-point UI and native CAS integration',()=>{
  });
  it('rotated ghost and compact accessible turn control remain reference only',()=>{
   const {shown,point}=setup(90);const confirm=vi.fn(),rotate=vi.fn();
-  const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:90 as const,onPoint:vi.fn(),onRotate:rotate,onCancel:vi.fn(),onConfirm:confirm};
+  const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:90 as const,numericDirty:false,onNumericEdit:vi.fn(),onPoint:vi.fn(),onRotate:rotate,onCancel:vi.fn(),onConfirm:confirm};
   const ghost=renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
   expect(ghost).toContain('data-floor-point-rotation="90"');expect(ghost).toContain('rotate(90 2.26 2.5002)');expect(ghost).toContain('width="1.2"');expect(ghost).toContain('height="0.683"');
   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('向き 90°');expect(controls).toContain('配置候補を90度回転、現在 90 度');expect(controls).toContain('aria-keyshortcuts="R"');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);expect(rotate).not.toHaveBeenCalled();expect(confirm).not.toHaveBeenCalled();
   const mismatched=renderToStaticMarkup(<svg><FloorPointPilotGhost session={{...session,rotation:180}} scale={40}/></svg>);expect(mismatched).toContain('data-floor-point-ghost="blocked"');
+ });
+ it('unapplied numeric draft advertises no admitted ghost and disables the panel confirm even for a valid chosen prior point',()=>{
+  const {shown,point}=setup(90);const confirm=vi.fn(),edit=vi.fn();
+  const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:true,rotation:90 as const,numericDirty:true,onNumericEdit:edit,onPoint:vi.fn(),onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
+  expect(floorPointDraftMayCommit(session)).toBe(false);
+  expect(floorPointDraftMayCommit({...session,numericDirty:false})).toBe(true);
+  expect(floorPointDraftMayCommit({...session,numericDirty:false,chosen:false})).toBe(false);
+  expect(floorPointDraftMayCommit({...session,numericDirty:false,rotation:180})).toBe(false);
+  const ghost=renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);expect(ghost).toContain('data-floor-point-ghost="blocked"');expect(ghost).toContain('rotate(90 2.26 2.5002)');
+  const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('座標未確認 · 座標確認を押す');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);
+  expect(confirm).not.toHaveBeenCalled();expect(edit).not.toHaveBeenCalled();
  });
  it('rejects stale full-history identity, forged point, duplicate dispatch and native data mutation',()=>{
   const {state,action}=setup();
@@ -59,7 +70,7 @@ describe('private 2D floor-point UI and native CAS integration',()=>{
   state.present.project.name+=' stale';const changed=historyReducer(state,action);expect(changed.floorPointPilotReceipt?.ok).toBe(false);expect(changed.present).toBe(state.present);
  });
  it('actual SSR markup is only the UI, pointer ghost uses unchanged exact body and does not confirm hover',()=>{
-  const {shown,point}=setup();const confirm=vi.fn();const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:0 as const,onPoint:vi.fn(),onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
+  const {shown,point}=setup();const confirm=vi.fn();const session={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:0 as const,numericDirty:false,onNumericEdit:vi.fn(),onPoint:vi.fn(),onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
   const ghost=renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
   expect(ghost).toContain('data-floor-point-ghost="valid"');expect(ghost).toContain('pointer-events="none"');expect(ghost).toContain('width="1.2"');
   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('配置中心 X');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);expect(confirm).not.toHaveBeenCalled();

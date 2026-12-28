@@ -93,7 +93,7 @@ import {
 import { resolveVerticalPlanDiagnosticMm, resolveVerticalPlanGeometryMm, type VerticalPlanGeometryMm, type VerticalPlanPolygonMm } from '../lib/verticalPlanGeometry2D';
 import { resolveWallJoints } from '../lib/wallJoints2D';
 
-import {FloorPointPilotControls,FloorPointPilotGhost,floorPointPointerSample,type FloorPointPilotCanvasSession} from './FloorPointPlacementPilotControls';
+import {FloorPointPilotControls,FloorPointPilotGhost,floorPointPointerSample,floorPointDraftMayCommit,type FloorPointPilotCanvasSession} from './FloorPointPlacementPilotControls';
 import {floorPointTicksFromNumeric,floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';
 
 interface Editor2DProps {
@@ -2641,15 +2641,16 @@ export function Editor2D({
         className="editor2d-svg"
         onWheel={handleWheel}
         onPointerDownCapture={event=>{if(floorPointPilot){event.preventDefault();event.stopPropagation();if(readOnly||footprintDraft||shellEditMode||footprintCommitPending||rotationFixtureId||dragRef.current||!event.isPrimary||event.button!==0){floorPointPilot.onCancel();return;}svgRef.current?.focus();if(event.pointerType==='touch'){floorPointTapRef.current={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};try{event.currentTarget.setPointerCapture(event.pointerId);}catch{floorPointTapRef.current=null;floorPointPilot.onCancel();}return;}floorPointPilot.onPoint(floorPointPointerSample(event,toMeters,snapEnabled?snapStep:null),true);return;}if(overlapOpen)closeOverlapPanel();}}
-        onPointerMoveCapture={event=>{if(floorPointPilot){event.stopPropagation();const tap=floorPointTapRef.current;if(tap&&tap.id===event.pointerId&&Math.hypot(event.clientX-tap.x,event.clientY-tap.y)>8)tap.moved=true;if(event.pointerType==='mouse'&&event.buttons===0&&!floorPointPilot.chosen)floorPointPilot.onPoint(floorPointPointerSample(event,toMeters,snapEnabled?snapStep:null),false);}}}
+        onPointerMoveCapture={event=>{if(floorPointPilot){event.stopPropagation();const tap=floorPointTapRef.current;if(tap&&tap.id===event.pointerId&&Math.hypot(event.clientX-tap.x,event.clientY-tap.y)>8)tap.moved=true;if(event.pointerType==='mouse'&&event.buttons===0&&!floorPointPilot.chosen&&!floorPointPilot.numericDirty)floorPointPilot.onPoint(floorPointPointerSample(event,toMeters,snapEnabled?snapStep:null),false);}}}
         onPointerUpCapture={event=>{if(floorPointPilot){event.preventDefault();event.stopPropagation();const tap=floorPointTapRef.current;floorPointTapRef.current=null;if(event.pointerType==='touch'&&tap&&tap.id===event.pointerId&&!tap.moved&&Math.hypot(event.clientX-tap.x,event.clientY-tap.y)<=8)floorPointPilot.onPoint(floorPointPointerSample(event,toMeters,snapEnabled?snapStep:null),true);}}}
         onPointerCancelCapture={event=>{if(floorPointPilot){event.stopPropagation();floorPointTapRef.current=null;floorPointPilot.onCancel();}}}
         onKeyDownCapture={event=>{if(!floorPointPilot)return;const key=event.key;if((event.ctrlKey||event.metaKey)&&['z','y'].includes(key.toLowerCase()))return;
           if(key==='Tab')return;
           event.preventDefault();event.stopPropagation();
           if(key==='Escape'){floorPointPilot.onCancel();return;}
-          if(key==='Enter'){if(floorPointPilot.chosen&&floorPointPilot.result?.ok===true)floorPointPilot.onConfirm();return;}
+          if(key==='Enter'){if(floorPointDraftMayCommit(floorPointPilot))floorPointPilot.onConfirm();return;}
           if(floorPointRotateShortcut(event)){floorPointPilot.onRotate();return;}
+          if(floorPointPilot.numericDirty)return; // Unapplied numeric text must not be silently replaced by keyboard nudge.
           const p=floorPointPilot.point;if(!p)return;
           const n=event.shiftKey?10:1;const dx=key==='ArrowLeft'?-n:key==='ArrowRight'?n:0,dy=key==='ArrowUp'?-n:key==='ArrowDown'?n:0;
           if(dx||dy)floorPointPilot.onPoint(floorPointTicksFromNumeric(p.xDeciMm+dx,p.yDeciMm+dy),true);

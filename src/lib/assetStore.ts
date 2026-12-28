@@ -20,9 +20,13 @@ export async function putAssetBlob(key: string, blob: Blob): Promise<void> {
 export async function getAssetBlob(key: string): Promise<Blob | null> {
   if (isReservedBuiltinStorageKey(key)) return getBuiltinAssetBlob(key);
   const db = await openDatabase();
-  const value = await transactionPromise<StoredAsset | undefined>(db, 'readonly', (store) => store.get(key));
-  db.close();
-  return value?.blob ?? null;
+  try {
+    const value = await transactionPromise<StoredAsset | undefined>(db, 'readonly', (store) => store.get(key));
+    return value?.blob ?? null;
+  } finally {
+    // A failed or aborted read still owns this connection. Never retain it.
+    db.close();
+  }
 }
 
 export async function deleteAssetBlob(key: string): Promise<void> {
