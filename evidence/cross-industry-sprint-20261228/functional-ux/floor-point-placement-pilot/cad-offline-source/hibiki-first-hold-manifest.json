@@ -1,0 +1,54 @@
+{
+  "schema": "floor-point-cad-hibiki-first-hold",
+  "terminal": "HOLD_INHERITED_A3_ZONE_SCHEDULE_CONTINUATION_REQUIRED_ORIGINAL_A0",
+  "source": [
+    1271,
+    "5d1c415c754247b6aae0c0fbecabd90b09c1816696526cbbf7e0d95ea1ea0c8f"
+  ],
+  "workerGit": "b34044d6a39fc3961eaaf33f1072585aadcbcca3",
+  "inputSHA": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+  "actualReceipt": {
+    "path": "receipt.json",
+    "bytes": 742,
+    "sha256": "9be8078271b07fa28161808d5112f6b18b011de1852bac47692ed5a655859e08",
+    "gitSHA": "df4175301a7aaa90ac4967d1d70db6985ee08e69",
+    "uploadExact": true
+  },
+  "sourceChecksPassed": 6,
+  "rawOutputs": 0,
+  "firstFailedArm": "A0 original: worker order A0 first, ordinary() evaluates JSON then awaited SVG before any writes; error planSvg.ts2854. B/A1 not executed.",
+  "sourceStatic": {
+    "nativeZones": 9,
+    "authoredOpenings": 7,
+    "ceilings": 0,
+    "verticalConnections": 0,
+    "drawH": 706,
+    "portraitRatio": 1.2812499999999998,
+    "scheduleColumns": 2,
+    "rowsPerColumn": 5,
+    "repackWidthSvgUnits": 185,
+    "extraRowBudget": 0,
+    "detailReserveRangeIf0to2Derived": [
+      364,
+      396
+    ],
+    "offendingDimensionWidths": [
+      [
+        "バックヤード · 7.95×4.2m",
+        184.8
+      ],
+      [
+        "サービスカウンター · 2.8×1.6m",
+        217.84
+      ],
+      [
+        "共用・垂直動線 · 1.8×1.15m",
+        198.8
+      ]
+    ],
+    "allRequireAdditional4UnitMargin": true,
+    "staticScope": "Source formula with known7 authored and possible 0–2 derived; exact generated opening count not observed in actual worker. Literal branch proves two columns/zero extra."
+  },
+  "noWaiver": true,
+  "next": "Separate YORU actual proof not a replacement (manifest Git94ace9b77ec56b79823468f21ca5fe809a6c745f). HIBIKI needs explicit source-bound continuation sheet output, not source name shortening, hidden rows, font shrink or standard SVG auto change."
+}

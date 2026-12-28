@@ -1,0 +1,44 @@
+{
+  "schema": "catalog-alias-v2-first-target-hold-v3-test-only-candidate",
+  "terminal": "TARGET_TIMEOUT_HOLD_134_135",
+  "actual": {
+    "source": [
+      1270,
+      "bfdf9694af439d95e9eac6410c26be9d4aea4f3b11c2d0824b1a411e3e8566dc"
+    ],
+    "tests": 134,
+    "expected": 135,
+    "suitesPassed": 7,
+    "suitesTotal": 8,
+    "failed": "enabled pilot dynamic import SSR test",
+    "timeoutMs": 5000,
+    "observedMs": 5006,
+    "tsc": false,
+    "build": false,
+    "cause": "The log shows timeout at test including awaited dynamic import/SSR, no actual assertion outcome. Import vs render time not independently measured."
+  },
+  "firstRaw": {
+    "path": "target.log",
+    "bytes": 1105,
+    "sha256": "96149e1a955722d8b931f5628e3d8611f6585ec74069bb3cdf0fd5c8272d04d0",
+    "gitSHA": "afe69b23ba232e92ac0e1c1ddf97c73c77f7f5a8",
+    "uploadExact": true
+  },
+  "candidateV3": {
+    "scope": "test only; static direct import pilot, vi.hoisted env before module setup, same strict actual SSR and default5000ms test deadline, afterAll cleanup; no production change; actual not yet run",
+    "source": [
+      1270,
+      "548508aedf34af1ecc076963191d2e24e91cf43ad008ccdb6e13d0826f3d3706"
+    ],
+    "test": {
+      "gitSHA": "00b089ba2da150e68596b284a7473378ca847b64",
+      "bytes": 4691,
+      "sha256": "a7a7e6b2e197fe581573f8cd0d09492366723cd1b090dbc227ff647c4ef2b321"
+    },
+    "combined": [
+      1277,
+      "676d26217b3426fb99c1e8e075c8f45ef69f3a5609d8a8d7d63ecd6de99744dc"
+    ]
+  },
+  "noAdoption": true
+}
