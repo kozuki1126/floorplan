@@ -1,0 +1,99 @@
+{
+  "scope": "actual passive ceiling B-only technical capture; full visual HOLD dark/noise, historic A0 separately preserved exact; no renderer/video/package admission",
+  "archive": "actual.tar.gz",
+  "archiveSha256": "9fbf23a323abac405b7c117caed7a43ab5d78e5b7943525287e906aee139e73e",
+  "bytes": 2155431,
+  "parts": [
+    {
+      "name": "part-000",
+      "git": "4591914d28ad66a5249d108c0259e4c3b0e356e1",
+      "sha256": "9fceb37c7d522c4c9912cc90c7e33aeab2bcb9e31c55069b5258874209149751",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-001",
+      "git": "c8e5ad6487a0f75676f47c4c58bad24827181ba7",
+      "sha256": "c74f876dd7cfff03867ee04244874c8673b5146903ad5f071b787bbade971e0c",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-002",
+      "git": "fab7923253f03f1c7456e727c3f5c82fe065da03",
+      "sha256": "d5d58dd773809a38525e3799c7f31a0e6e69472f106a191e5b8c26f9bac7e062",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-003",
+      "git": "6f700ef57ece6d64443cc92efb31ce1a7cc0b2ae",
+      "sha256": "c448e10de88982b801e5e3684c5c9fcb1d529961fa97c86b7d558d365b1bde0c",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-004",
+      "git": "ac5ff0d34b999b9e2cd925ba2e8f874d3084a14b",
+      "sha256": "ee4372d2fe2474693cfe0454e4a30f2719fea328d0275d90f0d14fdfdf53a0ec",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-005",
+      "git": "2cd6b04f84a812e4c0c89b858b482aea7587aa7e",
+      "sha256": "9317d88297f4277748afaa7a4420ccfb4644e1f6de9c260a9f166ab6e3204f02",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-006",
+      "git": "94e8c6031f83497d655bed4a7dd74924a9113915",
+      "sha256": "72ee010bf2e1f1771c036a830b6b55610cc50851a952a351803575225cf09535",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-007",
+      "git": "b217f97173d54a44d8b0bfabc61f8c0ec2328b13",
+      "sha256": "67cc914ddb2f4ca24e3afb187dd2c34e3bad326069cf06fee03da8002c22ab5b",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-008",
+      "git": "50993e2856684c0ca63452a53b59ec675c331b14",
+      "sha256": "61789660589583f345428c10f24c9bb4ccb21c7cb3fbcb3d9b5dcd105b7745a3",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-009",
+      "git": "69942eca8a1334b5083121973869e6713283046c",
+      "sha256": "049cb089094f45dff3af619dbf8502b1e6d37da0e06924af2dd07bba66f9edd3",
+      "bytes": 200000,
+      "create": true,
+      "fetch": true
+    },
+    {
+      "name": "part-010",
+      "git": "e172abf088d0224d9aa3e95dabe51f919bb24a67",
+      "sha256": "cbee570064ce150b4df6c4fd9d6d6460a09fb3c61e63d37f929670609b69a197",
+      "bytes": 155431,
+      "create": true,
+      "fetch": true
+    }
+  ],
+  "historicalA0Sha256": "8d6c32e3ec68faccf9ab668cad211878769b512e0a5f2d9e0f1046c8c71c2ab2",
+  "actualB": "f76096bc177c8a9a18cd70d562c66051dbe905303f8e2ebdbf88845be92c3200",
+  "restore": "Concatenate exact part bytes in listed order, verify archive SHA, extract and verify per-file file-manifest.json"
+}
