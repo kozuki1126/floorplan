@@ -1,0 +1,103 @@
+{
+  "bytes": 367374,
+  "sha256": "95cc17bf3130eed0c00d913cddc5cb40c50d7a13f5a0910b72675cffb262e9f6",
+  "files": [
+    {
+      "path": "actual/far.blend",
+      "bytes": 506092,
+      "sha256": "edadb77f987a37e0bca88fa8ecfda4440f0125a380f02711b0015056ec5d0500"
+    },
+    {
+      "path": "actual/far.glb",
+      "bytes": 22924,
+      "sha256": "19c30d8e265e511ba7ed66de0dfd795057a5ce818cc75e4c8fecab6f611888ab"
+    },
+    {
+      "path": "actual/generation.json",
+      "bytes": 30667,
+      "sha256": "21d8f096d0b18f1ce8a13fa16f3f629d9f06fbfb1b9c45c68685f7eb1d3f9a69"
+    },
+    {
+      "path": "actual/mid.blend",
+      "bytes": 546996,
+      "sha256": "2db5a908e939e7907755033e3b7bdc494531fb7308f4f50e4d3d06793846e52b"
+    },
+    {
+      "path": "actual/mid.glb",
+      "bytes": 54900,
+      "sha256": "6dba21f9cc2b40b47091bc56b2bceea8a3db1562b6a7af01d2484963dff36aa8"
+    },
+    {
+      "path": "actual/near.blend",
+      "bytes": 585396,
+      "sha256": "0b3b3d55e0af249481c955c5395cb0701c5c6086e66ef0b5e8d58c83c85cb7a5"
+    },
+    {
+      "path": "actual/near.glb",
+      "bytes": 85240,
+      "sha256": "9e87ed423f91666ebfadbfccd159be78916ce4d0c5d62eb68236b6695bcb2174"
+    },
+    {
+      "path": "logs/dh0222-actual-20261228-generate.log",
+      "bytes": 1525,
+      "sha256": "8efb713f2fca15dfdb2ec33ef5679d91fdfc60cef0aca0f703e3d01719e95c7a"
+    },
+    {
+      "path": "logs/dh0222-actual-20261228-verify.log",
+      "bytes": 15607,
+      "sha256": "4c3d976841881d4cc55bc3b2e68419601c009ee276aeaa385fd4235f0305c030"
+    },
+    {
+      "path": "logs/dh0222-static-root-confirm.json",
+      "bytes": 39839,
+      "sha256": "4770e3d9442559b7b77a5ee4cd4b1b72d1845193f4d58deb6c9d186992e7ff3a"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 5556,
+      "sha256": "a4d34f781748571128953f9c2cfdd0a1b214e60636ac259ce1fc2ca9330f8195"
+    },
+    {
+      "path": "source/generate.py",
+      "bytes": 2610,
+      "sha256": "1d4b1ce466737622ea3398063e3226b47cee1809954ba59a7846352e41878498"
+    },
+    {
+      "path": "source/geometry.py",
+      "bytes": 5271,
+      "sha256": "a7ed956525b449a56cce5d14b7841ca4a312147dd155be41cf1a3834d2ab6cea"
+    },
+    {
+      "path": "source/static-receipt.json",
+      "bytes": 39839,
+      "sha256": "4770e3d9442559b7b77a5ee4cd4b1b72d1845193f4d58deb6c9d186992e7ff3a"
+    },
+    {
+      "path": "source/static.py",
+      "bytes": 7523,
+      "sha256": "5ec8765aefb19b7b5e8019b2780ef99bdc08743e89d69167a3f91641d522329a"
+    },
+    {
+      "path": "source/verify.py",
+      "bytes": 6561,
+      "sha256": "cd2750eeffcf03486b04c8c1d9605577fca97063a16615685270730a3a6e023d"
+    }
+  ],
+  "parts": [
+    {
+      "name": "part00.bin",
+      "offset": 0,
+      "bytes": 240000,
+      "sha256": "23cd5a5d4d25178b197d12557e304d4788d851e25aebbd4e76130074a3adbfce",
+      "git": "fd80872b48b7793dd6f7b77ab18a90e70a70549b"
+    },
+    {
+      "name": "part01.bin",
+      "offset": 240000,
+      "bytes": 127374,
+      "sha256": "83573bb65e1788f6405f4f553df552ce02abc34b580307f1b870ee2567ab5c8a",
+      "git": "f98d2795cec8ce0b2b1aedfa71c006627ac1a94d"
+    }
+  ],
+  "scope": "DH0222 bare nominal OFF track source geometry, raw PASS, real mount/electrical/contact/appearance HOLD; unadopted."
+}

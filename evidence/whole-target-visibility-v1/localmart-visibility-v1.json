@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "scope": "static-whole-target-visibility-mask-only",
+  "rawSha": "5158e3c69ebd9ab2c08adc28e720efc1a5e73ed304c815fc4c4737d6619c468b",
+  "nativeSha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+  "importedFingerprint": "311fa408c38c4bbc9e4f90c8f157f05dfca38754490c6ca18d60e63fce967858",
+  "expectedTriangles": 86690,
+  "expectedMeshes": 975,
+  "sourceEvidence": [
+    {
+      "id": "v1Static",
+      "sha256": "bb757db65b663a74f51e5ccf3b7a439dfe8b222c2853f7072ce0b9d9f036da35"
+    },
+    {
+      "id": "v2Hold",
+      "sha256": "24161e21634eedef3fb1f8bfbd5b8fedc8b61b8ce650e35184b8e74f471a37b7"
+    },
+    {
+      "id": "v3Static",
+      "sha256": "af043e82d6c61f9ca2b3e3a3c1e609390789a7b5ff5c70b734991d97c3e70ebf"
+    },
+    {
+      "id": "v1Plan",
+      "sha256": "f9af0904c1b9f4ec08b28a14254bbab3e80e83b5fd93179e4fde0a904466160d"
+    },
+    {
+      "id": "v2Plan",
+      "sha256": "0628d8ac74cfdc56906eba84f000cddf921e7818132c59f6d1b02993d0936193"
+    },
+    {
+      "id": "v3Plan",
+      "sha256": "c43c2bc552fbc4f986d5244450a352ca55d20943abed11b97b5f0c8cd18cae9e"
+    },
+    {
+      "id": "v1Stills",
+      "sha256": "f9edc4d2c713772fe69887fd623d1971cb78b070a4fdca8b5fc90dd82ccb5d3e"
+    },
+    {
+      "id": "v2RefrigerationStill",
+      "sha256": "1b15db21da8be0d63ecf31fd3caadff0b8e6442e10b6ae09219da5ef563a62d7"
+    },
+    {
+      "id": "v3CheckoutStill",
+      "sha256": "b90731acf68167c86b6a9ca602004663f4cdc869957b8747544c47d4aa195ed1"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "I-central",
+      "targetSourceId": "fx-mart-chilled3",
+      "eyeBlenderM": [
+        -0.18700000643730164,
+        -2.799999952316284,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        0.36500000953674316,
+        4.25,
+        1.1299999952316284
+      ],
+      "lensMm": 28,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v1Plan",
+        "v1Static",
+        "v1Stills"
+      ]
+    },
+    {
+      "id": "I-refrigeration",
+      "targetSourceId": "fx-mart-chilled3",
+      "eyeBlenderM": [
+        -0.20000000298023224,
+        2.299999952316284,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        0.36500000953674316,
+        4.25,
+        1.1299999952316284
+      ],
+      "lensMm": 28,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v1Plan",
+        "v1Static",
+        "v1Stills"
+      ]
+    },
+    {
+      "id": "I-checkout",
+      "targetSourceId": "fx-mart-pos",
+      "eyeBlenderM": [
+        -2.4000000953674316,
+        -3.200000047683716,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        -4.199999809265137,
+        -2.825000047683716,
+        1.2400000095367432
+      ],
+      "lensMm": 35,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v1Plan",
+        "v1Static",
+        "v1Stills"
+      ]
+    },
+    {
+      "id": "I-refrigeration-v2",
+      "targetSourceId": "fx-mart-chilled3",
+      "eyeBlenderM": [
+        -0.18700000643730164,
+        1.399999976158142,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        0.36500000953674316,
+        4.25,
+        0.8500000238418579
+      ],
+      "lensMm": 28,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v2Plan",
+        "v2Hold",
+        "v2RefrigerationStill"
+      ]
+    },
+    {
+      "id": "I-checkout-v2",
+      "targetSourceId": "fx-mart-pos",
+      "eyeBlenderM": [
+        -4.199999809265137,
+        0.10000000149011612,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        -4.199999809265137,
+        -2.825000047683716,
+        0.699999988079071
+      ],
+      "lensMm": 28,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v2Plan",
+        "v2Hold",
+        "v2RefrigerationStill"
+      ]
+    },
+    {
+      "id": "I-checkout-v3",
+      "targetSourceId": "fx-mart-pos",
+      "eyeBlenderM": [
+        -0.8999999761581421,
+        -1.7999999523162842,
+        1.6200000047683716
+      ],
+      "targetBlenderM": [
+        -4.199999809265137,
+        -2.825000047683716,
+        0.699999988079071
+      ],
+      "lensMm": 28,
+      "sensorWidthMm": 36,
+      "aspect": [
+        16,
+        9
+      ],
+      "nearClipM": 0.1,
+      "farClipM": 1000,
+      "evidenceIds": [
+        "v3Plan",
+        "v3Static",
+        "v3CheckoutStill"
+      ]
+    }
+  ],
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
