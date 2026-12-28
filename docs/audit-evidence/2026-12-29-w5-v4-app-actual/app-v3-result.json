@@ -1,0 +1,116 @@
+{
+  "runnerVersion": 3,
+  "terminal": "W5_V4_APP_V3_TARGET_TSC_PASS_ONLY",
+  "priorV2ResultSha": "39e2eb7421c9569e3dca98b557b7ff451b87dcc80e323d99a2db5059e1c89496",
+  "priorV2TargetLogSha": "ec427891c34788c6cdf0853b2782e44b18b67b0253c0355fd3dac383f3666fad",
+  "priorV1HoldSha": "ee05733b97556461e9fb937aaa7bd4ac8be8d606fb4502d17f46ae20e8d79ef5",
+  "sourceInventoryBefore": {
+    "files": 1296,
+    "sha256": "c2041baa4033ae9bb332b021a99487b6169c5d3c5a150f41c0d510dde4fda540"
+  },
+  "steps": [
+    {
+      "id": "target",
+      "command": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "src/lib/walkthroughExportLeaseV4.test.ts",
+        "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+        "src/lib/walkthroughPassiveHandoffV4.test.ts",
+        "src/lib/walkthroughSidecarSessionV1.test.ts",
+        "src/lib/walkthroughPlanV1.test.ts",
+        "src/lib/useWalkthroughPackageExportV4.test.ts",
+        "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+        "src/components/ExportPanel.test.ts",
+        "src/components/ExportPanelStandardCompact.test.ts",
+        "src/components/ExportPanelBusinessSamplesDisclosure.test.ts",
+        "src/lib/cgGlbExportContract.test.ts",
+        "src/lib/exporters.test.ts",
+        "--exclude",
+        "evidence/**",
+        "--maxWorkers=1"
+      ],
+      "log": "w5-v4-target.log",
+      "sha256": "7d7461b21be0f0f7b5d732f6afc6e5d83ed28438128a9a201a342c1f730bdf4f",
+      "exitCode": 0,
+      "elapsedSec": 24.578807255005813,
+      "prelaunchMemAvailableKiB": 4266976,
+      "resourceWaitSamples": [
+        {
+          "memAvailableKiB": 4266976,
+          "tmpFreeBytes": 741945344,
+          "elapsedSec": 0.0
+        }
+      ]
+    },
+    {
+      "id": "app-tsc",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.app.json",
+        "--pretty",
+        "false"
+      ],
+      "log": "w5-v4-app-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "elapsedSec": 9.953840329995728,
+      "prelaunchMemAvailableKiB": 4230432,
+      "resourceWaitSamples": [
+        {
+          "memAvailableKiB": 4059388,
+          "tmpFreeBytes": 741937152,
+          "elapsedSec": 0.0
+        },
+        {
+          "memAvailableKiB": 4158780,
+          "tmpFreeBytes": 741937152,
+          "elapsedSec": 5.009
+        },
+        {
+          "memAvailableKiB": 4230432,
+          "tmpFreeBytes": 741920768,
+          "elapsedSec": 10.012
+        }
+      ]
+    },
+    {
+      "id": "node-tsc",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.node.json",
+        "--pretty",
+        "false"
+      ],
+      "log": "w5-v4-node-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "elapsedSec": 0.21754382700601127,
+      "prelaunchMemAvailableKiB": 4194864,
+      "resourceWaitSamples": [
+        {
+          "memAvailableKiB": 4194864,
+          "tmpFreeBytes": 741920768,
+          "elapsedSec": 0.0
+        }
+      ]
+    }
+  ],
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "ordinaryExportActualAdmission": false,
+  "joinedUnitReceiptSha": "5897ab586a850bc61ca9d13ff9706f23418b07d0407df855eb55ebb4f6862537",
+  "sourceInventoryAfter": {
+    "files": 1296,
+    "sha256": "c2041baa4033ae9bb332b021a99487b6169c5d3c5a150f41c0d510dde4fda540"
+  },
+  "targetCounts": {
+    "files": 12,
+    "tests": 123
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "runnerVersion": 3,
+  "terminal": "W5_V4_UNIT_V2_TARGET_V3_TSC_JOINED_PASS_ONLY",
+  "priorV2ResultSha": "39e2eb7421c9569e3dca98b557b7ff451b87dcc80e323d99a2db5059e1c89496",
+  "priorV2TargetLogSha": "ec427891c34788c6cdf0853b2782e44b18b67b0253c0355fd3dac383f3666fad",
+  "priorV1HoldSha": "ee05733b97556461e9fb937aaa7bd4ac8be8d606fb4502d17f46ae20e8d79ef5",
+  "sourceInventoryBefore": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  },
+  "steps": [
+    {
+      "id": "app-tsc",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.app.json",
+        "--pretty",
+        "false"
+      ],
+      "log": "w5-v4-app-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "elapsedSec": 8.430575542006409,
+      "prelaunchMemAvailableKiB": 4343712,
+      "resourceWaitSamples": [
+        {
+          "memAvailableKiB": 4343712,
+          "tmpFreeBytes": 779870208,
+          "elapsedSec": 0.0
+        }
+      ]
+    },
+    {
+      "id": "node-tsc",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.node.json",
+        "--pretty",
+        "false"
+      ],
+      "log": "w5-v4-node-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "elapsedSec": 0.1861204830056522,
+      "prelaunchMemAvailableKiB": 4221168,
+      "resourceWaitSamples": [
+        {
+          "memAvailableKiB": 4221168,
+          "tmpFreeBytes": 779866112,
+          "elapsedSec": 0.0
+        }
+      ]
+    }
+  ],
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "ordinaryExportActualAdmission": false,
+  "targetCounts": {
+    "files": 5,
+    "tests": 28
+  },
+  "sourceInventoryAfter": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  }
+}

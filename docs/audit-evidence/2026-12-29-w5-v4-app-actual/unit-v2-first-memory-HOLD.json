@@ -1,0 +1,55 @@
+{
+  "runnerVersion": 2,
+  "priorV1HoldSha": "ee05733b97556461e9fb937aaa7bd4ac8be8d606fb4502d17f46ae20e8d79ef5",
+  "diagnosisSha": "1dbec3ddead0e3ec2981b1ed8d898465f500b41b892ce5b7cfb24bf69747f370",
+  "terminal": "HOLD_W5_V4_UNIT_PREFLIGHT_OR_AUDIT",
+  "sourceInventoryExpected": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  },
+  "baseInventory": {
+    "files": 1287,
+    "sha256": "cb5735dc4843102efa78d20a476dae45be90b6575db68f209afe230944688012"
+  },
+  "unitPrereqReceiptSha": null,
+  "prelaunchMemAvailableKiB": 4390844,
+  "steps": [
+    {
+      "id": "target",
+      "command": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "src/lib/walkthroughExportLeaseV4.test.ts",
+        "src/lib/walkthroughEmbeddedResourcesV4.test.ts",
+        "src/lib/walkthroughPassiveHandoffV4.test.ts",
+        "src/lib/walkthroughSidecarSessionV1.test.ts",
+        "src/lib/walkthroughPlanV1.test.ts",
+        "--exclude",
+        "evidence/**",
+        "--maxWorkers=1"
+      ],
+      "log": "w5-v4-target.log",
+      "exitCode": 0,
+      "elapsedSec": 4.213652926002396,
+      "sha256": "ec427891c34788c6cdf0853b2782e44b18b67b0253c0355fd3dac383f3666fad",
+      "prelaunchMemAvailableKiB": 4342960
+    }
+  ],
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "ordinaryExportActualAdmission": false,
+  "sourceInventoryBefore": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  },
+  "sourceInventoryAfter": {
+    "files": 1293,
+    "sha256": "f7a4646528535f2b49b68b54aa686bf4dd6ff1766e98727c8df4846a90d9a1f0"
+  },
+  "targetCounts": {
+    "files": 5,
+    "tests": 28
+  },
+  "failure": "MemAvailable below 4 GiB: 4165904"
+}
