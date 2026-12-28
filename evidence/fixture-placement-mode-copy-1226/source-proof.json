@@ -1,0 +1,109 @@
+{
+  "terminal": "SOURCE_ONLY_CANDIDATE_NOT_TESTED",
+  "currentSourceCount": 1226,
+  "paths": {
+    "src/components/FixturePlacementModeControls.test.tsx": {
+      "before": {
+        "size": 2325,
+        "sha256": "5fbef811874ab63e633eaa1f95df2cdae7062f305dd016ccdb53411618a9f0fb",
+        "git": "2d9696e39e6a9d755acb5b5967c0ebf698dff6e9"
+      },
+      "after": {
+        "size": 2978,
+        "sha256": "c9b1af3ba6ed9343e904aa9406c7a04d3915034e7a30ebfec99cecfd246eb081",
+        "git": "c767ccb8edc6a4678dac2d76b09f1094e6a19f43"
+      }
+    },
+    "src/components/FixturePlacementModeControls.tsx": {
+      "before": {
+        "size": 2639,
+        "sha256": "2066fa5512d69f9e2db151b3cfe359341f0bd01fd8378c24d64130b0f2adcf0f",
+        "git": "32f34a554234931db3a4892d38a488d9cf57e97e"
+      },
+      "after": {
+        "size": 3016,
+        "sha256": "bc8639b8bcc246ddad79254babc669df00fee6bf404acf5b5706f6e7c125dcac",
+        "git": "39c889e745407af8b0c2f09e503495606ce7986f"
+      }
+    }
+  },
+  "currentUnchangedDependencies": {
+    "src/components/FixturePlacementModeControls.css": {
+      "size": 1378,
+      "sha256": "d395dc2ece44d1111388cb8233fbbd7408363e5c5e937f34da62262e49d48347",
+      "git": "98cfdd5d25cf4a3b3226142d3adbb58b1ff4fd66"
+    },
+    "src/components/Inspector.tsx": {
+      "size": 212123,
+      "sha256": "122cc8e109fbec597392f087f56bcd9f441104fdb9c4267eed9fb027aa82198f",
+      "git": "3decd68aab543afc228704bb8842e7377b497970"
+    },
+    "src/styles.css": {
+      "size": 99476,
+      "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+      "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849"
+    },
+    "src/lib/units.ts": {
+      "size": 3454,
+      "sha256": "5103d5222d8ba1eb30227f6e82e728c5b5c6137deb49a463380bc86c292d147f",
+      "git": "ddf82eea78223a93f76e5c4e64272a7bff08752e"
+    }
+  },
+  "historicalActual": {
+    "320": {
+      "priorActualManifest": "evidence/selected-placement-W1/manifests/cafe320-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "dd9744adc869d856272c1954e244965e5de60d0f679418a65ae6042eb5c8f323",
+      "capturedTimeUTC": "2026-12-27T11:21:23.194738+00:00",
+      "observedHelpLines": 3
+    },
+    "390": {
+      "priorActualManifest": "evidence/selected-placement-W1/manifests/cafe390-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "9439a9c9661947a18044d70b53128c4a45372d44b31c858ee5bbc38a41a907ee",
+      "capturedTimeUTC": "2026-12-27T11:22:08.065115+00:00",
+      "observedHelpLines": 2
+    },
+    "1440": {
+      "priorActualManifest": "evidence/selected-placement-W1/manifests/cafe1440-v4-PASS.json",
+      "archivePath": "B/01-first-selected-no-forced-scroll.png",
+      "sha256": "de55bef257d17d124f504b3e1dacf5838962a6e80153731fbf10a67dd6f6d97c",
+      "capturedTimeUTC": "2026-12-27T11:20:38.811056+00:00",
+      "observedHelpLines": 2
+    }
+  },
+  "visibleCopy": {
+    "old": "数値のみは選択単位。m・cm・mmと四則演算も可。座標入力はグリッド間隔に依存しません。",
+    "new": "数値のみは選択単位。m/cm/mm・四則演算可。座標はグリッド非依存。",
+    "oldChars": 44,
+    "newChars": 35,
+    "relativeCharReduction": 0.20454545454545456,
+    "oldNotoCJK11pxUnwrappedApproximation": 475.03125,
+    "newNotoCJK11pxUnwrappedApproximation": 362.59375,
+    "limitation": "Offline font advance only. Existing CSS 11px line-height 1.5, no current browser/font metrics, no predicted exact line-break or height acceptance."
+  },
+  "scope": "Only visible numerical advice, complete old visible sentence preserved in screen-reader-only span, tooltip on aria-hidden presentation. No tab stop, all native radios and fieldset/lock inherited styles unchanged, no model/data/export changes.",
+  "targetTests": [
+    "src/components/FixturePlacementModeControls.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/LengthInput.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx"
+  ],
+  "actualFutureGate": {
+    "viewportWidths": [
+      320,
+      390,
+      1440
+    ],
+    "sameSourceFixture": "Cafe W1 selected vertical refrigerator, exact fixture and original layout; then center and mm modes",
+    "criteria": [
+      "same two groups/four native radios, checked value and accessibility names byte exact; Tab/Arrow/Space and touch switch exact modes and no global shortcut",
+      "each choice target at least44px high; no horizontal overflow or clipping at viewport/drawer/field group; no lost focus; open/closed drawer normal",
+      "full old sentence once in AX content, concise text untruncated and all three facts visible; compare B to A0/A1 actual same source and same viewport, B help does not grow and 320 should reduce from three lines to at most two if fresh A0 has three; no hardcoded pixel assumptions",
+      "all five basic numeric inputs, corner/center alternative values, exact numeric expression parsing and invalid reject conditions, safety warnings/lock status intact",
+      "A0/B/A1 native ordinary raw exports exact with no edit, same user edits and undo/redo exact; no changed content outside help block except natural vertical reflow; no fake actual or JIS claim"
+    ]
+  },
+  "largerIssueFollowupSeparately": "Catalog support selector/help currently precedes primary search even when searching floor-standing assets. Consider keeping explicit support state visible while moving primary search to first control after audited keyboard workflow; do not combine with this copy-only candidate."
+}
