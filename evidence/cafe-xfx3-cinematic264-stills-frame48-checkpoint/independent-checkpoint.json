@@ -1,0 +1,211 @@
+{
+  "terminal": "PARTIAL_FRAME48_CAPTURE_ONLY",
+  "sourceReceiptTerminal": "HOLD",
+  "frame": {
+    "index": 48,
+    "shotId": "whole-facade",
+    "file": "candidate-frame-000048.png",
+    "png": {
+      "width": 640,
+      "height": 360,
+      "colorType": 2,
+      "bitDepth": 8,
+      "inflatedScanlineBytes": 691560,
+      "inflatedScanlinesSha256": "3519ab5f271246c83c606d581cc838558b0303d649871bb34712c37552ba22cf",
+      "fileBytes": 252554,
+      "fileSha256": "186745b38d7915b38a105e3f30e5d02a74f5a452a4da980cca66b84fe366281e"
+    },
+    "decodedRgbSha256": "c628f57a8f01598cef47396b02d8eab0fdf380255dbd3e2d190d53a13a5ada39",
+    "durationSecondsObserved": 45.86257262899744,
+    "pose": {
+      "index": 48,
+      "shotId": "whole-facade",
+      "levelId": "level_ground",
+      "localFrame": 48,
+      "timeSecondsExact": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "localTimeSecondsExact": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "firstFrameOfShot": false,
+      "transitionAtFirstFrame": null,
+      "planEyeMmFL": [
+        4500.0,
+        24750.0,
+        1620.0
+      ],
+      "gltfEyeM": [
+        0.0,
+        1.62,
+        19.0
+      ],
+      "blenderEyeM": [
+        0.0,
+        -19.0,
+        1.62
+      ],
+      "gltfForward": [
+        0.0,
+        -0.01660148535,
+        -0.999862185846
+      ],
+      "blenderForward": [
+        0.0,
+        0.999862185846,
+        -0.01660148535
+      ],
+      "blenderUp": [
+        0.0,
+        0.01660148535,
+        0.999862185846
+      ],
+      "blenderCameraBasisRows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.01660148535,
+          -0.999862185846
+        ],
+        [
+          0.0,
+          0.999862185846,
+          0.01660148535
+        ]
+      ],
+      "blenderQuaternionWXYZ": [
+        0.712952132106,
+        0.701212704766,
+        0.0,
+        0.0
+      ],
+      "aim": {
+        "kind": "target",
+        "planTargetMmFL": [
+          4500.0,
+          11500.0,
+          1400.0
+        ],
+        "gltfTargetM": [
+          0.0,
+          1.4,
+          5.75
+        ],
+        "blenderTargetM": [
+          0.0,
+          -5.75,
+          1.4
+        ]
+      },
+      "lens": {
+        "sensorFit": "HORIZONTAL",
+        "focalLengthMm": 40.0,
+        "sensorWidthMm": 36.0,
+        "sensorHeightEquivalentMm": 20.25,
+        "nearClipM": 0.05,
+        "horizontalFovDeg": 48.455490635908,
+        "verticalFovDeg": 28.409272326265,
+        "aspect": {
+          "width": 16,
+          "height": 9
+        },
+        "pixelAspect": 1
+      }
+    },
+    "actualCamera": {
+      "eye": [
+        0.0,
+        -19.0,
+        1.6200000047683716
+      ],
+      "forward": [
+        0.0,
+        0.9998621940612793,
+        -0.016601473093032837
+      ],
+      "up": [
+        0.0,
+        0.016601473093032837,
+        0.9998621940612793
+      ],
+      "horizontalFovDeg": 48.45549063590834,
+      "verticalFovDeg": 28.409272326265217
+    },
+    "sourceFingerprint": "32673ce4b56e8580a563ae0eaafa89a3cf5cf7852b99612ca4ee64afd22b12e1",
+    "actualStaticProjectedTargets": [
+      {
+        "frame": 48,
+        "target": "all-source-mesh-envelope",
+        "actualProjectedBoundsNormalized": [
+          [
+            0.10089762792277762,
+            0.2858738002007827
+          ],
+          [
+            0.8991023720772224,
+            0.7320470440333758
+          ]
+        ],
+        "rawProjectedBoundsNormalized": [
+          [
+            0.10089761582907059,
+            0.28587379031534277
+          ],
+          [
+            0.8991023841709294,
+            0.7320470485364301
+          ]
+        ],
+        "maxAbsNormalizedDrift": 1.2093707035809587e-08,
+        "allInside": true,
+        "widthFraction": 0.7982047441544449,
+        "widthGate": true,
+        "scope": "projected source geometry, not pixel visibility"
+      },
+      {
+        "frame": 48,
+        "target": "source-signage",
+        "actualProjectedBoundsNormalized": [
+          [
+            0.11108065422943941,
+            0.2858738002007827
+          ],
+          [
+            0.8889193457705606,
+            0.34864714509382094
+          ]
+        ],
+        "rawProjectedBoundsNormalized": [
+          [
+            0.11108064057336903,
+            0.28587379031534277
+          ],
+          [
+            0.8889193594266309,
+            0.34864711825358397
+          ]
+        ],
+        "maxAbsNormalizedDrift": 2.6840236977410115e-08,
+        "allInside": true,
+        "widthFraction": 0.7778386915411213,
+        "widthGate": true,
+        "scope": "projected source geometry, not pixel visibility"
+      }
+    ],
+    "actualStaticFiniteTargetRays": 0
+  },
+  "capturedFramesAtCheckpoint": [
+    48
+  ],
+  "receiptCheckpointSha256": "a5a38d6b148aeff2246530d6b0e83a5ab67114e71b1df8802fb897d22bc9edb6",
+  "permitSha256": "a101171fe468efc3a746f5fd322164b4ac2114dd2574452b30b9f8871302cb1b",
+  "visualReview": "actual exterior reference; whole storefront visible and signage readable, but no site/ground context (floating), opaque tan closure and grainy glass, visual quality HOLD",
+  "allAdmissionsFalse": true,
+  "pngIndependentDecodeExact": true
+}
