@@ -1,0 +1,74 @@
+{
+  "scope": "SAR350 preview UI exact5 rebase after adopted planSvg dense schedule drawing, no behavior changes from prior tested83",
+  "priorManifest": "2805fafe7b6c60d20d9f238f386564c7750a4614",
+  "base": {
+    "sourceCount": 1242,
+    "coordinatorSourceHash": "28c946… (reported)",
+    "independentInventorySHA256": "d4085777fe5900e9e039d28781cf73734237fbe258e182cea0273e6ea7fa131f",
+    "indexSHA256": "8b1dc6747fd834ed0b703e986c6debc704797b9bd5ac452cbef2980e2d2e387b",
+    "adoptedDrawingCommit": "0972e28…",
+    "method": "SHA256(sorted '${fileSHA256}  ${rootRelativePath}\\n') all src regular files",
+    "drawingDeltaPreserved": [
+      {
+        "path": "src/lib/planSvg.ts",
+        "sha256": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54",
+        "oldSHA256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+      },
+      {
+        "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+        "sha256": "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4",
+        "oldSHA256": null
+      }
+    ]
+  },
+  "priorCandidateSourceInventory": "555e0bd2004ed2d8a59376b4dd4e08799d62cfe78c759c185260003df07929fe",
+  "fullTreeComparison": "Observed current root1242 vs prior isolated SAR candidate1243 exact7 differing paths: 5 SAR existing/new +2 Drawing, no other src differences. SAR pure source/test unchanged, no overlap. Current SAR modified path preimages exact and both new absent.",
+  "newCandidate": {
+    "sourceCount": 1244,
+    "virtualInventorySHA256": "a49abeb9ff3cc90c9125eeafa69161d9b40973d3a021ab7f06d7bacb06b2d8c2",
+    "stageSuggested": "W/sar350-preview-ui-drawing-adopted1244",
+    "restoreSameFiveBlobs": true,
+    "changed": [
+      {
+        "path": "src/App.tsx",
+        "beforeSHA256": "0137a58505eac71720a54a80fde33daff7965fffc24f74ee351b9923e6e8f50d",
+        "afterSHA256": "ad76a474c3cb3ebbc249398a3cde4162d785a7a7e7b957180cbfb1101c0e6b45",
+        "afterGit": "3df9710846f00a550b912c760217539e05cd99ce"
+      },
+      {
+        "path": "src/components/Bl008ChilledReservationComparisonPanel.tsx",
+        "beforeSHA256": "7e538f683fd02b5701bf324b3a11165fb9410c61f1ae91114be98869b057773b",
+        "afterSHA256": "5ad715540b3d5cae1d5cc2f3c81aeb43b768a9eb29b761cc23d46e2735e05331",
+        "afterGit": "7d346557b04c7d4c65930b8ef50c7358238184ba"
+      },
+      {
+        "path": "src/components/PlanningReservationReference.tsx",
+        "beforeSHA256": "bcf981fb607b1158739de53d5bc9242c85acf59e97fb06eff1978e78bf792430",
+        "afterSHA256": "8a25dafdef271682aa5c6efae9b2abdd6ba1abd13662822c74b6aac20a522c99",
+        "afterGit": "c72c9d5af050908f8339f7e8c9f696ec3c635a70"
+      }
+    ],
+    "new": [
+      {
+        "path": "src/components/Sar350PlacementPreviewPanel.tsx",
+        "gitBlob": "4b1f4df4683cb50dd3a61bbc3f8f21388ccac59d",
+        "sha256": "7768e8fc143c0a3730756a1fdb6d0c1d24dde8f9eee8bd18abdd65af0f66dbf6"
+      },
+      {
+        "path": "src/components/Sar350PlacementPreviewPanel.test.tsx",
+        "gitBlob": "3240c8eb7bb74428f2ef72f2ccac2d273c81a2f3",
+        "sha256": "26c04eb852f3240fa5513bc1996a60cb9fc358af001673ce678bb076514e9678"
+      }
+    ]
+  },
+  "target": {
+    "command": "npx vitest run src/components/Sar350PlacementPreviewPanel.test.tsx src/lib/sar350PlacementTrial.test.ts src/components/Bl008ChilledReservationComparisonPanel.test.tsx src/lib/bl008ChilledReservationComparison.test.ts src/components/CheckoutPlacementPreviewPanel.test.tsx src/components/PlanningReservationReference.test.tsx src/lib/nkb120PlacementTrial.test.ts src/lib/checkoutPlacementTrial.test.ts src/lib/sar350tvcCore.test.ts src/lib/sar350tvcDrawingReference.test.ts src/lib/planSvgDenseScheduleLegibility.test.ts --maxWorkers=1 && npx tsc --noEmit",
+    "expectedFiles": 11,
+    "expectedTests": 88,
+    "priorSarTarget": "10/83 coordinator prior actual pass",
+    "drawingControlTestCases": 5,
+    "expectedFullTests": 4843,
+    "expectedFullBasis": "SAR pure actual4831 + Drawing new5 + SAR preview new7 (assuming no additional changes); do not claim until actual full"
+  },
+  "status": "VIRTUAL STATIC ONLY; no tests/build/stage writes/browser by child during East. Restore exact5 only into detached current1242 stage after grant."
+}

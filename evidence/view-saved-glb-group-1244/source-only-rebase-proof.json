@@ -1,0 +1,185 @@
+{
+  "terminal": "VIEW_SAVED_GLB_GROUP_1244_SOURCE_ONLY_REBASE_PROPOSED",
+  "adoptedBranch": "0972e28",
+  "sourceInventories": {
+    "old": [
+      1239,
+      "996b4dfe8b387a7dfa0e547921a94d4bb11dd5401893fa6b3bf1ff2e2671bd34"
+    ],
+    "sarAdopted": [
+      1241,
+      "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6"
+    ],
+    "adopted": [
+      1242,
+      "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6"
+    ],
+    "candidate": [
+      1244,
+      "46826d43b6587840add90984a9601c58c595f64ce4ceeac3f969cecb992d6fa8"
+    ],
+    "sinceCheckoutPreviewDelta": {
+      "src/lib/planSvgDenseScheduleLegibility.test.ts": [
+        null,
+        [
+          15775,
+          "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4"
+        ]
+      ],
+      "src/lib/sar350PlacementTrial.test.ts": [
+        null,
+        [
+          7718,
+          "a0b1115310d690146366e65717263565f00bcccb4b6bc9aeb6a289f4e8979a1b"
+        ]
+      ],
+      "src/lib/planSvg.ts": [
+        [
+          280716,
+          "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+        ],
+        [
+          285471,
+          "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+        ]
+      ],
+      "src/lib/sar350PlacementTrial.ts": [
+        null,
+        [
+          15211,
+          "ac83005ad969f02b9fb97e7b8fffb46c0bc8bbe53015825cd7565f175f871cb4"
+        ]
+      ]
+    },
+    "pins": {
+      "package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+      "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+      "tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+      "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "tsconfig.node.json": "7bcafaef7cb494b44fc1123b4de6bf3d99d03885d9a16c6eca31bac60bc4a586",
+      "vite.config.ts": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+      "index.html": "b014a7e5d65a005d7a0fab88d0600ef87c3268df0a465be176a81f8596eb58fd",
+      "scripts/offline-cg/contract.mjs": "ef152dcd6641d2a1e5f752899378dc12c5949ec92e42382f9584523b877d4dce",
+      "scripts/offline-cg/README.md": "69b1d2f09746ec0ae554130f7782e7c0f98b0877e5fc305eec5c45f8cac85705",
+      "scripts/offline-cg/admissions.mjs": "72b0685b6757773deb1a0589aa00092e2d454f028bb5c7bfd491eed2880802f0"
+    },
+    "detachedRootSymlinkTargets": {
+      "assets": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/assets",
+      "public": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/public",
+      "node_modules": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/node_modules",
+      "artifacts": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/artifacts",
+      "docs": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/docs",
+      "evidence": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence"
+    }
+  },
+  "originalProofGit": "835f57e0d9ed3a8f390d657235eff86717893671",
+  "previousRebaseProofGit": "7c1ce31bcdefb73fbe6fc38afb8de058328cf800",
+  "originalCandidate": {
+    "oldInventory": [
+      1235,
+      "964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80"
+    ],
+    "candidateInventory": [
+      1237,
+      "1901a6e5c3e598c36f7c70a55563576b2c38343b6e6417068e783555a061a20e"
+    ],
+    "diff": [
+      {
+        "path": "src/components/ViewPanel.tsx",
+        "before": {
+          "size": 49668,
+          "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+          "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+        },
+        "after": {
+          "size": 51341,
+          "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e",
+          "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.css",
+        "before": null,
+        "after": {
+          "size": 666,
+          "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c",
+          "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+        "before": null,
+        "after": {
+          "size": 6321,
+          "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e",
+          "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+        }
+      }
+    ]
+  },
+  "rebasedCandidate": {
+    "oldInventory": [
+      1242,
+      "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6"
+    ],
+    "candidateInventory": [
+      1244,
+      "46826d43b6587840add90984a9601c58c595f64ce4ceeac3f969cecb992d6fa8"
+    ],
+    "diff": [
+      {
+        "path": "src/components/ViewPanel.tsx",
+        "before": {
+          "size": 49668,
+          "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+          "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+        },
+        "after": {
+          "size": 51341,
+          "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e",
+          "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.css",
+        "before": null,
+        "after": {
+          "size": 666,
+          "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c",
+          "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+        }
+      },
+      {
+        "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+        "before": null,
+        "after": {
+          "size": 6321,
+          "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e",
+          "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+        }
+      }
+    ]
+  },
+  "overlap": [],
+  "dependencyPins": "Current root source1242 exact tested dense-schedule pair. Since previous View1241 base Checkout UI1239 only SAR pure 2 additions + planSvg.ts and independent new test; ViewPanel imports neither planSvg nor planSvgAsync and original SHA exact. Package config/lock plus current offline pair/admissions exact, all shared dirs same target. Existing actual drawing archive and SAR unchanged.",
+  "restore": {
+    "base": "/workspace/scratch/ccdb7c42ce26/dense-schedule-pair-runtime-1242",
+    "stage": "/workspace/scratch/ccdb7c42ce26/view-saved-glb-group-candidate-1244",
+    "instruction": "fresh cp -a every top-level except dist, restore 3 original source blobs; no root changes",
+    "verify": {
+      "path": "/tmp/view-saved-glb-group-1244-verify-stage.py",
+      "name": "verify-stage.py",
+      "sha": "c4ea24c909d6baa1b40bdca9dd38fd46077ba9e6e3a4013291fbe058a6aa7c3c",
+      "git": "48da04805f977b26a4adffd4340967efec0f2dd3"
+    },
+    "runAfterGrant": {
+      "path": "/tmp/view-saved-glb-group-1244-target-after-grant.sh",
+      "name": "RUN-TARGET-AFTER-GRANT.sh",
+      "sha": "6d39f524eca589ac4603905f7c7287acfeacf792232245f3df406f6c288d391b",
+      "git": "828bece2a6354e268e66b20704eeb024ef862195"
+    }
+  },
+  "prereg": "Same 1440/390/320 public UI actual if available; actual ordinary6 raw unchanged from source baseline; one/zero/editable/Three/split exact; new target includes checkout, SAR and dense schedule regression. Source-only no tests/build/browser.",
+  "browserAdmission": false,
+  "productionAdmission": false
+}

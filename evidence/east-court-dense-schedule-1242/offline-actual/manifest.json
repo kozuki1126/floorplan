@@ -1,0 +1,430 @@
+{
+  "schema": "floorplan.dense-schedule-1242-offline-repin-actual-archive.v1",
+  "terminal": "DENSE_SCHEDULE_1242_FULL_RAW_AND_PAIR_RUNTIME_PASS_ONLY",
+  "scope": "ordinary A3 schedule visual legibility local actual and developer offline diagnostic re-pin. No browser/physical/JIS certification, renderer/video/package or production deployment admission",
+  "source": {
+    "prior": {
+      "files": 1241,
+      "sha256": "b9e0e86429691e3dd092d1a6c3d709c022661a5d706e8851a1b056953102dcd6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "candidate": {
+      "files": 1242,
+      "sha256": "28c9463654056c085318c6dd892144c0e16e12dbfe476c752fe1d7b79c7dedc6",
+      "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+    },
+    "delta": [
+      {
+        "path": "src/lib/planSvg.ts",
+        "change": "modify",
+        "before": {
+          "size": 280716,
+          "sha256": "9602561cfda659f56f4055710c6a39f9cf39f6aa0fa06b50c4052189f691a50a"
+        },
+        "after": {
+          "size": 285471,
+          "sha256": "3484931f7cd804f9694bb0298420de3c522339e15ab3c7b6b421da8eb23f9c54"
+        }
+      },
+      {
+        "path": "src/lib/planSvgDenseScheduleLegibility.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 15775,
+          "sha256": "f12fefe5a9fb5e3bfaf6b0a16d1891973d58335e6ad54767e78cddc09c7defd4"
+        }
+      }
+    ],
+    "pins": {
+      "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+      "src/lib/threeMaterials.ts": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+      "src/lib/gltfMaterialCompatibility.ts": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+      "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+      "src/lib/storage.ts": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+      "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+      "src/lib/cgGlbExportContract.ts": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+      "src/lib/glbImageDedup.ts": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+      "src/lib/proceduralMaterialMaps.ts": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+      "package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d"
+    }
+  },
+  "sourceProposalGit": "d7a0186d489fd35dc07f6d948a91d8b209ca8934",
+  "nativeActualArchiveGit": "a49398346e7d8589aa3ee265fd114fd507465c18",
+  "contractGit": "4da1c05dbc8a8eec47dbb23bb575896120a4853d",
+  "readmeGit": "098d7f90cb8ae398afc527825d99609759bbb9e5",
+  "actual": {
+    "rootFullSession": 33254,
+    "focusedFiles": 7,
+    "focusedTests": 159,
+    "supplementFiles": 3,
+    "supplementTests": 18,
+    "fullFiles": 467,
+    "fullTests": 4836,
+    "fullSeconds": 563.95,
+    "nativeBuildSeconds": 5.43,
+    "rootRawPairSession": 97707,
+    "pureTests": 27,
+    "defaultDiscovery": 467,
+    "optInDiscovery": 1,
+    "rawArms": 4,
+    "rawGlbAndReceiptDirectCmp": 8,
+    "runtimeAll8DirectByteExact": true,
+    "runtimeExact": {
+      "paths": [
+        "/workspace/scratch/ccdb7c42ce26/plan-svg-dense-schedule-candidate-1242/dist",
+        "/workspace/scratch/ccdb7c42ce26/dense-schedule-pair-runtime-1242/dist"
+      ],
+      "indexSha256": "8b1dc6747fd834ed0b703e986c6debc704797b9bd5ac452cbef2980e2d2e387b",
+      "indexBytes": 37338954
+    }
+  },
+  "archive": {
+    "smallRecords": {
+      "records": [
+        {
+          "path": "/tmp/dense-schedule-1242-pair-runtime-build.log",
+          "member": "dense-schedule-1242-pair-runtime-build.log",
+          "bytes": 579,
+          "sha256": "baf7fd3c2fa70d3951093e0b314956ce06e3b40e22312e4403486ad26210807a"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-pair-runtime-proof.json",
+          "member": "dense-schedule-1242-pair-runtime-proof.json",
+          "bytes": 3269,
+          "sha256": "b00e55c3d484fac2f5c946dbdd772500c7e7c9aee69d68116e7f508472a441c3"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/README.md",
+          "member": "dense-schedule-1242-repin-source/README.md",
+          "bytes": 11227,
+          "sha256": "69b1d2f09746ec0ae554130f7782e7c0f98b0877e5fc305eec5c45f8cac85705"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/RUN-PAIR-RUNTIME-AFTER-GRANT.sh",
+          "member": "dense-schedule-1242-repin-source/RUN-PAIR-RUNTIME-AFTER-GRANT.sh",
+          "bytes": 4463,
+          "sha256": "b2c1b9c395fca6a07365e1f52f3e1fa52bd893f72a3b84505e98dcfffb2bee0c"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/RUN-RAW4-AFTER-GRANT.sh",
+          "member": "dense-schedule-1242-repin-source/RUN-RAW4-AFTER-GRANT.sh",
+          "bytes": 4243,
+          "sha256": "075f7fa308cff7973f4ddcbc651241ac9e2c172c34b9de3d2405da9e4f1250e1"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/contract.mjs",
+          "member": "dense-schedule-1242-repin-source/contract.mjs",
+          "bytes": 16965,
+          "sha256": "ef152dcd6641d2a1e5f752899378dc12c5949ec92e42382f9584523b877d4dce"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/intent.json",
+          "member": "dense-schedule-1242-repin-source/intent.json",
+          "bytes": 1025,
+          "sha256": "fb39f15387c04a2308be18f74642557b301c2b66b15a4db84a32666d6588eb16"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-source/verify-stage.py",
+          "member": "dense-schedule-1242-repin-source/verify-stage.py",
+          "bytes": 1418,
+          "sha256": "202d64e92287b600c6aea10e92f9bbae53ae32ed1411ee43ba88b3b4ccf1829c"
+        },
+        {
+          "path": "/tmp/dense-schedule-1242-repin-transition.json",
+          "member": "dense-schedule-1242-repin-transition.json",
+          "bytes": 10822,
+          "sha256": "805ade20280d809aabcd94f51ad6c18df0180eb167a0cc1da66979c9ae6ba738"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-active.log",
+          "member": "offline-cg-pack-dense-schedule-1242-active.log",
+          "bytes": 226,
+          "sha256": "6acdb944b00dce04eca793fef52f255220caaff14ac1354e11b6901b4e5cd1b1"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-active.manifest.json",
+          "member": "offline-cg-pack-dense-schedule-1242-active.manifest.json",
+          "bytes": 2343,
+          "sha256": "5463eab1bbcd0ad20f240a4eafa99f20838a4422e9e5a401f8907bbb1df0044e"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-default-source-files.log",
+          "member": "offline-cg-pack-dense-schedule-1242-default-source-files.log",
+          "bytes": 19326,
+          "sha256": "732b8e3cd7f2753a18ee6809a204944bd2d04704c5e499d90cbfe3e96408ecae"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-historical.log",
+          "member": "offline-cg-pack-dense-schedule-1242-historical.log",
+          "bytes": 232,
+          "sha256": "e8174c717ff4da2af723d32174ef19a60c9fe59d16f2719dbc510340d0bb5d61"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-historical.manifest.json",
+          "member": "offline-cg-pack-dense-schedule-1242-historical.manifest.json",
+          "bytes": 2288,
+          "sha256": "bb1baa81038095448db63cdb3e4e4e814ba21b37906b34e43a2d5cce6d27626d"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-optin-files.log",
+          "member": "offline-cg-pack-dense-schedule-1242-optin-files.log",
+          "bytes": 54,
+          "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-p0.log",
+          "member": "offline-cg-pack-dense-schedule-1242-p0.log",
+          "bytes": 223,
+          "sha256": "e903e1be3b40988603c66e000abc971f8b848beffa09ee576ca4f214028ac5b1"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-p0.manifest.json",
+          "member": "offline-cg-pack-dense-schedule-1242-p0.manifest.json",
+          "bytes": 2300,
+          "sha256": "80b7f671d3a241a9c27ba02f79e65f4e989c329c19e50c2819ba318c1a47826e"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-passive.log",
+          "member": "offline-cg-pack-dense-schedule-1242-passive.log",
+          "bytes": 228,
+          "sha256": "ef35c5a191148c38924649eb46d7b51a02476751a92e642ef048ee43f8713b54"
+        },
+        {
+          "path": "/tmp/offline-cg-pack-dense-schedule-1242-passive.manifest.json",
+          "member": "offline-cg-pack-dense-schedule-1242-passive.manifest.json",
+          "bytes": 2763,
+          "sha256": "cdb58db63b4c22f7570ff946854d906ee0b585abf8c416b980e6f116d3daf179"
+        },
+        {
+          "path": "/tmp/offline-cg-repin-dense-schedule-pure.log",
+          "member": "offline-cg-repin-dense-schedule-pure.log",
+          "bytes": 2514,
+          "sha256": "d907bd5b738174989bf04149fa59b1f12f732861d23281a1e1e4d921dbfc2842"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/manifest.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-active/manifest.json",
+          "bytes": 2343,
+          "sha256": "5463eab1bbcd0ad20f240a4eafa99f20838a4422e9e5a401f8907bbb1df0044e"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/supervisor.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-active/supervisor.json",
+          "bytes": 2593,
+          "sha256": "9117c5dcbbca027beaa314555bebd3c28b197b76821b3d4899ab03c3f909da71"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/worker.log",
+          "member": "offline-cg-result-pack-dense-schedule-1242-active/worker.log",
+          "bytes": 238,
+          "sha256": "ce080badf42b03a7f1a55ef21a1a8d7981249acfa55f07c4ba661f625d1fe4e6"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/manifest.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-historical/manifest.json",
+          "bytes": 2288,
+          "sha256": "bb1baa81038095448db63cdb3e4e4e814ba21b37906b34e43a2d5cce6d27626d"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/supervisor.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-historical/supervisor.json",
+          "bytes": 2522,
+          "sha256": "7268f2d6465f3f5858928369d9318efba4e986c7fcd2b33f2f7d1d56298cd5d3"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/worker.log",
+          "member": "offline-cg-result-pack-dense-schedule-1242-historical/worker.log",
+          "bytes": 237,
+          "sha256": "d779067e417aec435e43cf7e0401446da5537b97563de2d5bd0e2a246ec36290"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/manifest.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-p0/manifest.json",
+          "bytes": 2300,
+          "sha256": "80b7f671d3a241a9c27ba02f79e65f4e989c329c19e50c2819ba318c1a47826e"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/supervisor.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-p0/supervisor.json",
+          "bytes": 2529,
+          "sha256": "ecb09335f4f70828161c13321b29924be671a2c543b60e4c9738483355851402"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/worker.log",
+          "member": "offline-cg-result-pack-dense-schedule-1242-p0/worker.log",
+          "bytes": 237,
+          "sha256": "4c2416f57350a0504aa8260b1a1d1732b95d6dd9968b03b8ff6df3b79e64fa5a"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/manifest.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-passive/manifest.json",
+          "bytes": 2763,
+          "sha256": "cdb58db63b4c22f7570ff946854d906ee0b585abf8c416b980e6f116d3daf179"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/supervisor.json",
+          "member": "offline-cg-result-pack-dense-schedule-1242-passive/supervisor.json",
+          "bytes": 2792,
+          "sha256": "c2ce653006c4c25ea9f5468fac003efae85450321352da5769418fcb207c4b14"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/worker.log",
+          "member": "offline-cg-result-pack-dense-schedule-1242-passive/worker.log",
+          "bytes": 237,
+          "sha256": "d5338fc249e8c5e454df39b7f3b8906d9043d53a73b5a32a0983daa747c637f2"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-build.log",
+          "member": "plan-svg-dense-1242-build.log",
+          "bytes": 528,
+          "sha256": "277ac1fe3e77707c16570de56bd42286dd1e7be9ab3529ca26c82b3429295a70"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-docs.log",
+          "member": "plan-svg-dense-1242-docs.log",
+          "bytes": 52,
+          "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-full.log",
+          "member": "plan-svg-dense-1242-full.log",
+          "bytes": 273,
+          "sha256": "49cf7f7f5285147108f5b34358b919bc40e62784a3751bfa93f99cc7134fbb94"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-native-supplement.log",
+          "member": "plan-svg-dense-1242-native-supplement.log",
+          "bytes": 259,
+          "sha256": "b14dc7fdb8fb22e2ab892fef0de9efe351f4eb4f47b3dc799373fbd0595f184e"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-node-tsc.log",
+          "member": "plan-svg-dense-1242-node-tsc.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-target.log",
+          "member": "plan-svg-dense-1242-target.log",
+          "bytes": 260,
+          "sha256": "2afa30ee629f6a5d8c2faaf0dbfdee0e5ebe3ed1fa3f5d5abdd496fd3e68467b"
+        },
+        {
+          "path": "/tmp/plan-svg-dense-1242-tsc.log",
+          "member": "plan-svg-dense-1242-tsc.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "aliases": [
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/worker/offline-diagnostic.glb",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-historical/worker/offline-diagnostic.glb",
+          "bytes": 10356780,
+          "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/worker/receipt.json",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-historical/worker/receipt.json",
+          "bytes": 8211033,
+          "sha256": "e2319f2b75ced89e57498d017bd9243ff326b88c21ab9280e378564e5e0d8b6f"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/worker/offline-diagnostic.glb",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-p0/worker/offline-diagnostic.glb",
+          "bytes": 10284932,
+          "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/worker/receipt.json",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-p0/worker/receipt.json",
+          "bytes": 8234566,
+          "sha256": "5788f9a9c2e6eb7b9bcda94528681096d15cbe7c90a45e11e8c0fc19e3e64174"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/worker/offline-diagnostic.glb",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-active/worker/offline-diagnostic.glb",
+          "bytes": 10389808,
+          "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/worker/receipt.json",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-active/worker/receipt.json",
+          "bytes": 8299382,
+          "sha256": "5617ea0a912438af4b9643a4895c5122bca0cdee481206f14507fc0ad1422b29"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/worker/offline-diagnostic.glb",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-passive/worker/offline-diagnostic.glb",
+          "bytes": 10389884,
+          "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce"
+        },
+        {
+          "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/worker/receipt.json",
+          "exactAlias": "/tmp/offline-cg-result-pack-sar350-1241-passive/worker/receipt.json",
+          "bytes": 8300763,
+          "sha256": "ac39f25c35e6552142b140dec96463fb80c92d7f649ed8463ef06689cf71fa63"
+        }
+      ],
+      "tarBytes": 143360,
+      "tarSha256": "e68f7fd66fd7a873c07c38aeff842119a427b660ac46f74c0c22f344138dfcea",
+      "gzipBytes": 25218,
+      "gzipSha256": "a024c5b0853e35e0fff33bbbc3b249de5bc369ab8c3d3a97aa0359bbe3d58498",
+      "git": "d2e3284ed6f37cac5eb0cb7626b2a23249db2bcf",
+      "restore": "gzip decode then USTAR extract relative to /tmp, verify each raw SHA and byte count"
+    },
+    "traces": [
+      {
+        "arm": "historical",
+        "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-historical/worker/trace.jsonl",
+        "rawBytes": 3746121,
+        "rawSha256": "41aeed18e9dd25c2b8d050bfaceb9a2e7e94f77b118ecec820630e881c323786",
+        "gzipBytes": 333456,
+        "gzipSha256": "16678ab75bc25370cbd2731eea63f3a69bb9b9749012f88b4d546c07ffb472c3",
+        "base64Length": 444608,
+        "git": "454b6b5c74829b2d966821631c65031cf7a4d634"
+      },
+      {
+        "arm": "p0",
+        "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-p0/worker/trace.jsonl",
+        "rawBytes": 3185806,
+        "rawSha256": "371cefacd7aed26bb0ea8829302613c3d57193da21a54ab0d7f499df7609036c",
+        "gzipBytes": 288803,
+        "gzipSha256": "b164bfad3b27d104db9bbc18ea9424ce5d7d9c149ffd43e8371fe4c0cac1fdca",
+        "base64Length": 385072,
+        "git": "44b1fe0eb1be302f64fa8198269f2288129c00c0"
+      },
+      {
+        "arm": "active",
+        "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-active/worker/trace.jsonl",
+        "rawBytes": 3205658,
+        "rawSha256": "01d9d2cdb1c0b2e658d5dc9f40c755e38d4991df6f5b6206a747931807171946",
+        "gzipBytes": 290165,
+        "gzipSha256": "8809593a4b41888fc9b79dfdb3cc52320f527540a822afda648d27b5e46fd341",
+        "base64Length": 386888,
+        "git": "cf3d26f7731b31ac29c3b3c635577a2131427139"
+      },
+      {
+        "arm": "passive",
+        "path": "/tmp/offline-cg-result-pack-dense-schedule-1242-passive/worker/trace.jsonl",
+        "rawBytes": 3205177,
+        "rawSha256": "111b7ccdf0d734b99ed2703880e7eef7e228a372f90d07661ce541e722332170",
+        "gzipBytes": 288475,
+        "gzipSha256": "7170be28624ccccbf23eb2fbf89d2601f265f4d7827846c6e71a50ea86558810",
+        "base64Length": 384636,
+        "git": "478c55a0386346e657da95f2f292a3380ea2768c"
+      }
+    ],
+    "traceRestore": "gunzip each separately, validate whole raw SHA and size",
+    "aliasesPriorManifest": "25838a840c4353e214297edbc340cefe4d3cf7e7",
+    "aliasesRestore": "restore prior exact raw/receipt bytes under both paths; direct cmp independently verified"
+  },
+  "browserAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "legalCertification": false,
+  "productionAdmission": false
+}
