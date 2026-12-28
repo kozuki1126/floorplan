@@ -1,0 +1,141 @@
+{
+  "terminal": "PUBLIC_STAGING_ADAPTER_SYNTHETIC_LOGICAL_EXACT_ONLY",
+  "source": [
+    1258,
+    "2cb0c3f224ec3fea4d09ed267fbf2b91c47201e0379f663dfdb80b4b60e74681"
+  ],
+  "actualTest": "1/1 PASS13.87s, TSC exit0 parent-confirmed",
+  "archive": {
+    "records": [
+      {
+        "member": "hibiki-public-adapter-1258-synthetic.log",
+        "original": "/tmp/hibiki-public-adapter-1258-synthetic.log",
+        "bytes": 244,
+        "sha256": "8dc2b8913cb343e3cd6d01920e80883c5f4d8b271c2a6d73c7d428198c0cbe0f"
+      },
+      {
+        "member": "hibiki-public-adapter-1258-synthetic/A0.glb",
+        "original": "/tmp/hibiki-public-adapter-1258-synthetic/A0.glb",
+        "bytes": 12960,
+        "sha256": "43fbc08462f9825b64bb4b40db991e61565e35e8ae39aa7c51177a4a7d314086"
+      },
+      {
+        "member": "hibiki-public-adapter-1258-synthetic/A1.glb",
+        "original": "/tmp/hibiki-public-adapter-1258-synthetic/A1.glb",
+        "bytes": 12960,
+        "sha256": "43fbc08462f9825b64bb4b40db991e61565e35e8ae39aa7c51177a4a7d314086"
+      },
+      {
+        "member": "hibiki-public-adapter-1258-synthetic/B.glb",
+        "original": "/tmp/hibiki-public-adapter-1258-synthetic/B.glb",
+        "bytes": 12712,
+        "sha256": "02d1fc50e4bc7ace9203d03d7d96de849052297de578e0d8f441f081f6ca6d2c"
+      },
+      {
+        "member": "hibiki-public-adapter-1258-synthetic/receipt.json",
+        "original": "/tmp/hibiki-public-adapter-1258-synthetic/receipt.json",
+        "bytes": 2173,
+        "sha256": "772e30fd627e5143dbe9d4429c928c810d6d5cd79278d8fc51502b8147711b51"
+      },
+      {
+        "member": "hibiki-public-adapter-1258-tsc.log",
+        "original": "/tmp/hibiki-public-adapter-1258-tsc.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "tarBytes": 51200,
+    "tarSha256": "128234a157e61ba842b45fe6618901178c30d29048bff7c7c777ce50e50ff6a4",
+    "storedBytes": 3394,
+    "storedSha256": "115b432b0743c494b00a9372fec2cee158f8dbee905456aa3755ffaebc96e82a",
+    "receipt": {
+      "terminal": "PUBLIC_STAGING_ADAPTER_SYNTHETIC_LOGICAL_EXACT_ONLY",
+      "scope": "public staging synthetic only, no browser/native app/renderer admission",
+      "sourceInventory": {
+        "files": 1258,
+        "sha256": "2cb0c3f224ec3fea4d09ed267fbf2b91c47201e0379f663dfdb80b4b60e74681",
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+      },
+      "arms": [
+        {
+          "arm": "A0",
+          "sha256": "43fbc08462f9825b64bb4b40db991e61565e35e8ae39aa7c51177a4a7d314086",
+          "bytes": 12960,
+          "queue": {
+            "maxActive": 1,
+            "active": 0,
+            "enqueued": 25,
+            "resolved": 25,
+            "rejected": 0
+          },
+          "images": 25,
+          "logicalTextures": 25
+        },
+        {
+          "arm": "B",
+          "sha256": "02d1fc50e4bc7ace9203d03d7d96de849052297de578e0d8f441f081f6ca6d2c",
+          "bytes": 12712,
+          "queue": {
+            "maxActive": 1,
+            "active": 0,
+            "enqueued": 19,
+            "resolved": 19,
+            "rejected": 0
+          },
+          "images": 19,
+          "logicalTextures": 25
+        },
+        {
+          "arm": "A1",
+          "sha256": "43fbc08462f9825b64bb4b40db991e61565e35e8ae39aa7c51177a4a7d314086",
+          "bytes": 12960,
+          "queue": {
+            "maxActive": 1,
+            "active": 0,
+            "enqueued": 25,
+            "resolved": 25,
+            "rejected": 0
+          },
+          "images": 25,
+          "logicalTextures": 25
+        }
+      ],
+      "rendererAdmission": false,
+      "videoAdmission": false,
+      "packageAdmission": false,
+      "adapter": {
+        "terminal": "STAGED_OPAQUE_REFERENCE_ONLY",
+        "directReplacements": 5,
+        "packedMaterials": 7,
+        "normalUntouched": 9,
+        "otherUntouchedSlots": 0,
+        "passthrough": 4,
+        "rawReadBytes": 23552,
+        "canonicalSourceCount": 6,
+        "canonicalSnapshotBytes": 6144,
+        "stats": {
+          "calls": 14,
+          "scannedBytes": 14336,
+          "comparedBytes": 7168,
+          "cacheBytes": 6144,
+          "highWaterBytes": 6144,
+          "entries": 6,
+          "reused": 6,
+          "unsupported": 2,
+          "exhausted": false,
+          "disposed": false
+        },
+        "rendererAdmission": false,
+        "nativeAdmission": false
+      },
+      "legacyA0A1RawExact": true,
+      "logicalExact": true,
+      "sourceUntouchedBeforeExport": true,
+      "normalChanges": false
+    },
+    "git": "4a50f9e947607e612cf87b5e72bf76605fbcf8fb",
+    "path": "evidence/hibiki-public-preencode-adapter-1258/actual/records.tar.gz"
+  },
+  "sourceProof": "61a63799e9871a8262478f019f2e71588cbc75e9",
+  "limits": "Synthetic only; actual source HIBIKI no public staging equivalence yet; derived normal remains untouched; no runtime/browser/native/renderer/video/package admission."
+}
