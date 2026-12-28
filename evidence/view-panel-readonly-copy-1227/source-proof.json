@@ -1,0 +1,75 @@
+{
+  "terminal": "SOURCE_ONLY_CANDIDATE_NOT_TESTED",
+  "currentBase": "adopted1227 SAR/header, no overlap with other component/source lanes",
+  "paths": {
+    "src/components/ViewPanel.tsx": {
+      "before": {
+        "size": 49912,
+        "sha256": "364dd9ff05692d2e7a9e1cea1bec58b53f1acbfeb4141dcc61c784e28c1d8a74",
+        "git": "6ffb1b51be0b4f1be1715ed7097a22686af3eb86"
+      },
+      "after": {
+        "size": 49668,
+        "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+        "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+      }
+    },
+    "src/components/ViewPanelViewingTemplatePriority.test.tsx": {
+      "before": {
+        "size": 4569,
+        "sha256": "4261b427245f0b633928fa0252ae3c675f99e60c86d69e7dc21e3f422d97d8c8",
+        "git": "e8e3c24bd0ab8f87bdd7722bae033e884e955a70"
+      },
+      "after": {
+        "size": 5206,
+        "sha256": "478b7826dcc257d6f9d113b7cc128e9ab66526b81dd730398466701baa1a0580",
+        "git": "dbc5c66beca0d0e1acfd195a177229d04a3027ab"
+      }
+    }
+  },
+  "unchangedSharedStylesheet": {
+    "size": 99476,
+    "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+    "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849"
+  },
+  "sourceReversibility": "Inverse replacing readOnly predicate with prior planViewing and restoring original separate legacy notice reproduces exact full old ViewPanel byte-text. No other JSX or source edits, all planViewing order guards/other handlers/lock checks/sidecar exact.",
+  "copy": {
+    "fullAXUnchanged": "閲覧モード中です。表示・カメラ設定だけを変更でき、階・開口・アセットなどの設計データは保護されます。",
+    "compactAlreadyAdoptedForPlan": "閲覧・編集保護｜表示・カメラ設定のみ",
+    "previousVisibleChars": 50,
+    "newVisibleChars": 18,
+    "scope": "Extend exact old plan visual/AX pattern to readOnly 3D/split/omitted; editing and plan existing markup exact."
+  },
+  "historicalActual": {
+    "manifest": "evidence/viewing-template-priority-W900V4/actual/triad1440-three-HOLD-manifest.json",
+    "sourceCommit": "fbe2fa9fc10b80ee57ab6a9ea09c17b750074f30",
+    "archiveSha256": "78f0517d4c28f557a1507bbd715f4a6aa3cacb9189fa675ec15e91025b7f7d3e",
+    "member": "A0/01-first-viewing-template-no-forced-scroll.png",
+    "bytes": 319070,
+    "sha256": "02bb655e29f13831ca7663457f8034f24c25ea637a1714eb06799b14fc92bf70",
+    "capturedUTC": "2026-12-27T13:40:54.604802+00:00",
+    "observed": "3 yellow notice lines from captured actual 1440 3D baseline A0, source old, not current1227 or new candidate. Prior aggregate HOLD remains (B screenshot timeout, no B render success claim).",
+    "sourceOldResult": "HOLD B screenshot capture15s after fonts loaded; no canonical B renderer evidence or A1"
+  },
+  "targetTests": [
+    "src/components/ViewPanelViewingTemplatePriority.test.tsx",
+    "src/components/ViewPanelLevelAttributes.test.tsx",
+    "src/components/ViewPanel.test.ts",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/components/ViewPanelLayerGrid.test.tsx",
+    "src/components/ViewSectionBoxControls.test.tsx"
+  ],
+  "futureActualGate": {
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "criteria": [
+      "A0/B/A1 exact same native sample/render scope, 3D and split read-only modal status once, full old accessible sentence once, visible compact copy untruncated; same yellow styling and no loss of status role; height no greater than baseline and 1440 old 3-line should be materially shorter if fresh reproduces",
+      "existing plan read-only and all editing mode identical UI/content/order; 3D and split previous order exact, no auto-scroll or template prioritization change; user can access all camera/display, layers, section box, walkthrough controls and design-disabled affordances with keyboard/touch, existing 44px controls unchanged",
+      "native project, ordinary export, lock, focus/drawer state, view toggles exact A0/B/A1; no hidden edit or new render admission; separate actual renderer failures never called fixed by copy",
+      "all status/quality/provenance warnings remain, no screenreader/AX claim until actual browser; current browser unavailable"
+    ]
+  }
+}
