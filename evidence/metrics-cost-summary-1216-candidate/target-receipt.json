@@ -1,0 +1,75 @@
+{
+  "scope": "source-only layout target actual8 PASS and app TSC; browser actual HOLD, no full/build or adoption",
+  "base": {
+    "count": 1216,
+    "sha256": "13565659d68af48110b721bf67f16eb048e9417a355e0a054b1232074ed6f33b"
+  },
+  "candidate": {
+    "count": 1216,
+    "sha256": "215196460b4df27253cbccf0916d32c41747db7a61740160df4617aff5e3663d"
+  },
+  "logicalSourceLinks": {
+    "src/data": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/data",
+    "src/assets": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/src/assets"
+  },
+  "algorithm": "sorted relative src path, SHA256 + two spaces + relative path + LF",
+  "exactDelta": {
+    "src/components/MetricsPanel.test.tsx": {
+      "before": {
+        "bytes": 6712,
+        "sha256": "993924dbb95214673fa334b63b0a6a4787f20cf5c195e20f3597c8a8bb44083e",
+        "git": "1527fb310f4b46dc401d9474345ad66dc8fda6e6"
+      },
+      "after": {
+        "bytes": 9280,
+        "sha256": "7f6b883283945f9212d234e73eb2084bf3a2929efa97689817a761be7ef6a57a",
+        "git": "4e1e6363709c898c080c703c628e0a395d7bd576"
+      }
+    },
+    "src/components/MetricsPanel.tsx": {
+      "before": {
+        "bytes": 14441,
+        "sha256": "36ffae8ba9d0783cb9856bdf72acd3e23c79dce58e2e72582e120efbd4c75078",
+        "git": "8350bd7274a05a2f3e96ccd77d932780e9e6091e"
+      },
+      "after": {
+        "bytes": 15057,
+        "sha256": "8fd44c5b8598c038d0ad8bfac6902a74e1506c2fc976f4ca9a81c5ceac82a0f5",
+        "git": "3a0a6bea44153c1dd0423544ff3f95fe3a81604d"
+      }
+    }
+  },
+  "target": {
+    "bytes": 223,
+    "sha256": "e17d5900e8eb1f8b58219603fd3976c761f54f3899680ac323e50828dcc8dfe1",
+    "git": "5cec81f0ecf8dc69d957ada4e5c1ebd0bcf7c71b"
+  },
+  "appTsc": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "tscExitCodeSource": "parent session50306 exit0",
+  "historicalActual": {
+    "archive": "evidence/ui-metrics-20261226/B-v3-PASS.zip",
+    "scope": "historical actual 12/26, not current1216 candidate",
+    "screens": {
+      "B-v3/320/apparel-active-manufacturer.png": {
+        "bytes": 69134,
+        "sha256": "d2b040f8a022a9648a3bf49ba05a593bbec3cece3e368662a54f2534c18a5edb",
+        "git": "3f84382c786eb4d20d671e8e7698eeb47ee4fb31"
+      },
+      "B-v3/390/apparel-active-manufacturer.png": {
+        "bytes": 82810,
+        "sha256": "87da3da619332579eb7d02a7d817695310c5915a46d0bdde2b475a8c0b1e6fd1",
+        "git": "e8ff2815ae341caa2c2cfd89817986c788db0699"
+      },
+      "B-v3/1440/apparel-active-manufacturer.png": {
+        "bytes": 292654,
+        "sha256": "9cc1a21de6a23ce17cd5e62197b461edcf3ee493d6455aa24c9e084a58b871a8",
+        "git": "ce11d696d5f443e7743141eb52e17827eecd9bd1"
+      }
+    }
+  },
+  "actualBrowser": "HOLD_UNAVAILABLE"
+}
