@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-view-1227",
+  "candidateRoot": "/tmp/offline-cg-source-package-kz-1230",
+  "priorInventory": {
+    "files": 1227,
+    "sha256": "460750abec3ea8c0d690cc6163589cb76d22d00d01cf062c0470e93c08a38373",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7792,
+        "sha256": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774"
+      }
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 10394,
+        "sha256": "61ab27b23692773aa44c525da76254b161f6c503d52027e8a6c56091789151a0"
+      }
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 12559,
+        "sha256": "f7c0effc96490efd31a4a5b4770335d2ab1e82f2263edf81fef2598227a40926"
+      }
+    }
+  ]
+}

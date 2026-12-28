@@ -1,0 +1,299 @@
+{
+  "terminal": "SOURCE_REPIN_PROPOSAL_ONLY",
+  "scope": "read-only exact intended diff; never automatic approval/admission",
+  "priorRoot": "/tmp/offline-cg-source-package-view-1227",
+  "candidateRoot": "/tmp/offline-cg-source-package-kz-1230",
+  "priorExpected": {
+    "files": 1227,
+    "sha256": "460750abec3ea8c0d690cc6163589cb76d22d00d01cf062c0470e93c08a38373",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "priorActual": {
+    "files": 1227,
+    "sha256": "460750abec3ea8c0d690cc6163589cb76d22d00d01cf062c0470e93c08a38373",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "newObserved": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "sourceBytes": {
+    "prior": 32245720,
+    "candidate": 32276465
+  },
+  "priorExact": true,
+  "comparison": {
+    "unchanged": 1227,
+    "diff": [
+      {
+        "path": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 7792,
+          "sha256": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774"
+        }
+      },
+      {
+        "path": "src/lib/kzOptionalShelfPlanningV1.test.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 10394,
+          "sha256": "61ab27b23692773aa44c525da76254b161f6c503d52027e8a6c56091789151a0"
+        }
+      },
+      {
+        "path": "src/lib/kzOptionalShelfPlanningV1.ts",
+        "change": "add",
+        "before": null,
+        "after": {
+          "size": 12559,
+          "sha256": "f7c0effc96490efd31a4a5b4770335d2ab1e82f2263edf81fef2598227a40926"
+        }
+      }
+    ],
+    "added": 3,
+    "removed": 0,
+    "modified": 0
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 7792,
+        "sha256": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774"
+      }
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 10394,
+        "sha256": "61ab27b23692773aa44c525da76254b161f6c503d52027e8a6c56091789151a0"
+      }
+    },
+    {
+      "path": "src/lib/kzOptionalShelfPlanningV1.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 12559,
+        "sha256": "f7c0effc96490efd31a4a5b4770335d2ab1e82f2263edf81fef2598227a40926"
+      }
+    }
+  ],
+  "reconciliation": {
+    "exact": true,
+    "unexpected": [],
+    "missing": [],
+    "mismatch": []
+  },
+  "critical": {
+    "prior": {
+      "rows": {
+        "src/components/ThreePreview.tsx": {
+          "expected": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+          "actual": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+          "size": 1424058,
+          "exact": true
+        },
+        "src/lib/threeMaterials.ts": {
+          "expected": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "actual": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "size": 24609,
+          "exact": true
+        },
+        "src/lib/gltfMaterialCompatibility.ts": {
+          "expected": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "actual": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "size": 4400,
+          "exact": true
+        },
+        "src/lib/builtinAssets.ts": {
+          "expected": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "actual": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "size": 58714,
+          "exact": true
+        },
+        "src/lib/verifiedImportRegistry.ts": {
+          "expected": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "actual": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "size": 91324,
+          "exact": true
+        },
+        "src/lib/storage.ts": {
+          "expected": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "actual": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "size": 56752,
+          "exact": true
+        },
+        "src/lib/walkthroughPlanV1.ts": {
+          "expected": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "actual": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "size": 13663,
+          "exact": true
+        },
+        "src/lib/cgGlbExportContract.ts": {
+          "expected": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "actual": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "size": 2859,
+          "exact": true
+        },
+        "src/lib/glbImageDedup.ts": {
+          "expected": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "actual": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "size": 9271,
+          "exact": true
+        },
+        "src/lib/proceduralMaterialMaps.ts": {
+          "expected": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "actual": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "size": 27178,
+          "exact": true
+        },
+        "package-lock.json": {
+          "expected": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "actual": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "size": 77493,
+          "exact": true
+        },
+        "vite.config.ts": {
+          "expected": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "actual": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "size": 291,
+          "exact": true
+        }
+      },
+      "backend": {
+        "exact": true,
+        "value": {
+          "node": "24.24.0",
+          "three": "0.185.1",
+          "vitest": "4.1.10",
+          "canvas": "0.1.100",
+          "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+        }
+      },
+      "exact": true
+    },
+    "candidate": {
+      "rows": {
+        "src/components/ThreePreview.tsx": {
+          "expected": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+          "actual": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+          "size": 1424058,
+          "exact": true
+        },
+        "src/lib/threeMaterials.ts": {
+          "expected": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "actual": "6660f1d71038fb67189fd12ccdcb01620e92cf29e240d77213d8e245bafc4bfb",
+          "size": 24609,
+          "exact": true
+        },
+        "src/lib/gltfMaterialCompatibility.ts": {
+          "expected": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "actual": "fa894dba15af510903c9d82fe39ae4cfdbaf67a201ec09cba80ad482c8f41587",
+          "size": 4400,
+          "exact": true
+        },
+        "src/lib/builtinAssets.ts": {
+          "expected": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "actual": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+          "size": 58714,
+          "exact": true
+        },
+        "src/lib/verifiedImportRegistry.ts": {
+          "expected": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "actual": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+          "size": 91324,
+          "exact": true
+        },
+        "src/lib/storage.ts": {
+          "expected": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "actual": "b3891161b4042d91d0678d9b6e706b1cba278faad0ff3956b415319a1b4e4ae5",
+          "size": 56752,
+          "exact": true
+        },
+        "src/lib/walkthroughPlanV1.ts": {
+          "expected": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "actual": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+          "size": 13663,
+          "exact": true
+        },
+        "src/lib/cgGlbExportContract.ts": {
+          "expected": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "actual": "ae9e8c20852abeb7a4120647b6cb178d89ec8ff39767e51e5d28fce04eb480b1",
+          "size": 2859,
+          "exact": true
+        },
+        "src/lib/glbImageDedup.ts": {
+          "expected": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "actual": "48959829e50866710627396f807b38e1cb31b94e56731116265cfc92ed721c49",
+          "size": 9271,
+          "exact": true
+        },
+        "src/lib/proceduralMaterialMaps.ts": {
+          "expected": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "actual": "5f99743a18d6811fa6a8240dfd10bc2a6d09c157b17677e1070dcacc613567a6",
+          "size": 27178,
+          "exact": true
+        },
+        "package-lock.json": {
+          "expected": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "actual": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+          "size": 77493,
+          "exact": true
+        },
+        "vite.config.ts": {
+          "expected": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "actual": "d2d1dd00bb77530bd35d9ed685e8b1c46a10ba1f7ebe575f79dc64124eac4e98",
+          "size": 291,
+          "exact": true
+        }
+      },
+      "backend": {
+        "exact": true,
+        "value": {
+          "node": "24.24.0",
+          "three": "0.185.1",
+          "vitest": "4.1.10",
+          "canvas": "0.1.100",
+          "nativeBinarySha256": "059a0873c1114a8a59195f6c4bc76eab9c4e928251003cd501b59bc8aaaf3fa0"
+        }
+      },
+      "exact": true
+    },
+    "filesExact": true,
+    "backendExact": true
+  },
+  "candidateInventory": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "candidatePin": {
+    "files": 1230,
+    "sha256": "a34c9c7cc8dfa66124a3fb38f0dfb3035215cc608e7163d7e619944da275965c",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "sourceEdited": false,
+  "admissionApproved": false,
+  "rawExpectedHashesEdited": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false,
+  "requiredNext": [
+    "explicit root review of candidate pin",
+    "fresh isolated source re-pin without raw expectation changes",
+    "17 pure opt-in tests",
+    "default discovery and regular full regression",
+    "all four fresh known-source supervisor raw gates",
+    "no production deployment"
+  ],
+  "specSha": "e01f7174b408f613edddfc01759c09d2b81a1ab528f7f32948d31c7dafda2fc9"
+}
