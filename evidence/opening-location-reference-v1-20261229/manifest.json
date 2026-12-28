@@ -1,0 +1,73 @@
+{
+  "terminal": "SOURCE_ONLY_OPENING_LOCATION_REFERENCE_SHEET_V1",
+  "base": [
+    1301,
+    "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+  ],
+  "candidate": [
+    1303,
+    "ecec28f0e2c1d64754c45681f9ecbd621df65d0e9b81089af3ce5205056c9635"
+  ],
+  "paths": [
+    {
+      "path": "src/lib/openingLocationReferenceSheetV1.test.ts",
+      "pre": null,
+      "post": [
+        3132,
+        "636e7a0a42adcfc88958ccf68b7616c6d4f255d5e33ec31ae783bf54a772a55e"
+      ],
+      "git": "0f98445989af6540e6ec57dee6c0e179721c55d3"
+    },
+    {
+      "path": "src/lib/openingLocationReferenceSheetV1.ts",
+      "pre": null,
+      "post": [
+        7553,
+        "3c4a0a2e5e48cf7070e442797ab5e132793ae819b5e9672a950005aaabe44e4e"
+      ],
+      "git": "7b81b90d69b7d80354fa9c35c5c2edf9216d6e47"
+    }
+  ],
+  "ordinarySourceUnchanged": true,
+  "sourceOnly": true,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "source": [
+    {
+      "n": "generator",
+      "git": "d4924ae37027785ad2c6bb94bca50a32990d43e5",
+      "exact": true
+    },
+    {
+      "n": "module",
+      "git": "7b81b90d69b7d80354fa9c35c5c2edf9216d6e47",
+      "exact": true
+    },
+    {
+      "n": "test",
+      "git": "0f98445989af6540e6ec57dee6c0e179721c55d3",
+      "exact": true
+    }
+  ],
+  "actualPrereg": [
+    {
+      "n": "actualWorker",
+      "git": "4789bd90a632d9792bb3ca006862cdf682d77285",
+      "exact": true
+    },
+    {
+      "n": "independentCompare",
+      "git": "708687fc6066b520a5336a0585386ba1a557b00b",
+      "exact": true
+    }
+  ],
+  "firstFailedApproach": "e927a21e6dae6934a1116c100a318f51581c307c",
+  "scope": "Standalone explicit opening location reference, no ordinary/global renderer fallback. First scope one level, 0/1 ceiling, no vertical, all registered authored openings, 1:50. Read-only presentation clone masks unrelated plan layers; source canonical same, retains actual source walls/openings/dimensions/scale/schedule. No primary plan or full drawing set admitted.",
+  "nextPrimaryLinkage": {
+    "requirement": "Dedicated explicit drawing-set API only; do not add arbitrary hideOpeningLabels option to public PlanSvgOptions. After standalone location sheet source and raw acceptance, generate all required files in memory under sealed private context.",
+    "main": "Preserve ordinary full geometry, zone/fixture/ceiling layers, overall dimensions, layout reserve/scale, all opening schedule rows and source marks. Replace only impossible primary visual MARK callout overlay with visible link to verified FP-01-O01 detail sheet and exact corresponding mark IDs. Never omit a mark unless linked sheet bytes/rows are independently complete. No old default fallback.",
+    "detail": "Regenerate accepted location sheet with linked primary ID/source SHA and no false ungenerated label only after valid primary generated, preserve exact geometry/scale; source original always immutable. Explicit sheet profile, source revision, stable ID, row identity; no hidden layers without visible view scope.",
+    "atomic": "Output both sheets and manifest only after all crossrefs, source identity, native opening geometry and SHA/size complete. Any failure returns HOLD with no downloadable main-only output. Existing single-sheet invalid tag layout remains unadmitted, no default exporter change. Actual all files/raster review required.",
+    "unknown": "Not JIS certification, not complete construction document, no physical fit/operation/budget inference."
+  }
+}
