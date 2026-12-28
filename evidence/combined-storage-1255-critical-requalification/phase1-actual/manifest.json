@@ -1,0 +1,115 @@
+{
+  "scope": "historical critical storage actual technical only",
+  "receiptProof": "full receipt differs from previous only src/lib/storage.ts pin; no browser/other admission",
+  "largeRawRoster": [
+    {
+      "path": "manifest.json",
+      "bytes": 2306,
+      "sha256": "7ee11c735f82b1358dc1964851fb0064010217a22e5c185ff71a0968a9dc3aeb",
+      "priorByteExact": false
+    },
+    {
+      "path": "supervisor.json",
+      "bytes": 2522,
+      "sha256": "d0d41dc6575881464605e85ae4e6b126c5fcb5524980fb2e726122fb847ebc11",
+      "priorByteExact": false
+    },
+    {
+      "path": "worker/offline-diagnostic.glb",
+      "bytes": 10356780,
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "priorByteExact": true
+    },
+    {
+      "path": "worker/receipt.json",
+      "bytes": 8211033,
+      "sha256": "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037",
+      "priorByteExact": false
+    },
+    {
+      "path": "worker/trace.jsonl",
+      "bytes": 3747784,
+      "sha256": "67e5dcb1cc61f7cca2fd8c563a3f20022807381aa833140a09dbacff00e23c23",
+      "priorByteExact": false
+    },
+    {
+      "path": "worker.log",
+      "bytes": 247,
+      "sha256": "badc7f9dc1787b24577d0bccbba2714713d5681c5ba8c86b09695e3ec6f182a4",
+      "priorByteExact": false
+    }
+  ],
+  "largeRawFiles": "retained locally, not embedded; GLB exact prior, receipt single-pin expected; trace unique",
+  "metadata": [
+    {
+      "path": "combined-storage-1255-ordinary-transition-HOLD.json",
+      "bytes": 17690,
+      "sha256": "fe09943745bc60f1a245398caeb0db4a0a7ac014a7957f2dac11eb820c3fde35"
+    },
+    {
+      "path": "combined-storage-1255-phase1-default-files.log",
+      "bytes": 19630,
+      "sha256": "5e922fe920c034b80c09d830bd93534d2f219ca071e31ce464eb8a839e911a2d"
+    },
+    {
+      "path": "combined-storage-1255-phase1-driver.log",
+      "bytes": 58,
+      "sha256": "03e7f288a178b5892ca462c4c9e28424aaa506a1ff6043eb34849753825f05d1"
+    },
+    {
+      "path": "combined-storage-1255-phase1-historical-proof.json",
+      "bytes": 849,
+      "sha256": "6bf80cbcf23b62f952a47beb79089be1e796f0bf2ba2d9c206de0792454843a2"
+    },
+    {
+      "path": "combined-storage-1255-phase1-historical.log",
+      "bytes": 241,
+      "sha256": "9ac9e049d988db5c1ec26207b541d8636d951a470a09abeb38c4c0fbea289120"
+    },
+    {
+      "path": "combined-storage-1255-phase1-optin-files.log",
+      "bytes": 54,
+      "sha256": "308156889d67cb1f4e3830860f56b84ddb3856569283193959ed1c8e753f88ee"
+    },
+    {
+      "path": "combined-storage-1255-phase1-pure.log",
+      "bytes": 2509,
+      "sha256": "3b8686e3c33ac0d1a7c43fb432a3ae9cd77e68c650ef1ca034feb9d19e2a0e53"
+    },
+    {
+      "path": "offline-cg-pack-combined-storage-1255-phase1-historical.manifest.json",
+      "bytes": 2306,
+      "sha256": "7ee11c735f82b1358dc1964851fb0064010217a22e5c185ff71a0968a9dc3aeb"
+    },
+    {
+      "path": "offline-cg-result-pack-combined-storage-1255-phase1-historical/manifest.json",
+      "bytes": 2306,
+      "sha256": "7ee11c735f82b1358dc1964851fb0064010217a22e5c185ff71a0968a9dc3aeb"
+    },
+    {
+      "path": "offline-cg-result-pack-combined-storage-1255-phase1-historical/supervisor.json",
+      "bytes": 2522,
+      "sha256": "d0d41dc6575881464605e85ae4e6b126c5fcb5524980fb2e726122fb847ebc11"
+    },
+    {
+      "path": "offline-cg-result-pack-combined-storage-1255-phase1-historical/worker.log",
+      "bytes": 247,
+      "sha256": "badc7f9dc1787b24577d0bccbba2714713d5681c5ba8c86b09695e3ec6f182a4"
+    },
+    {
+      "path": "view1246-combined1255-corrected-build.log",
+      "bytes": 792,
+      "sha256": "c0845988543bf327d7638c0eb64a7408523a38a171e817c2bab4d5a6e9c52973"
+    },
+    {
+      "path": "view1246-combined1255-corrected-docs.log",
+      "bytes": 52,
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2"
+    }
+  ],
+  "archive": {
+    "bytes": 17006,
+    "sha256": "239d0188de47d7864cd43eb7b931040009a6e949a1ebcd3b23c0d3dde99bb850",
+    "git": "7436d296ae4745d910b44cf132ac03f3905561a6"
+  }
+}

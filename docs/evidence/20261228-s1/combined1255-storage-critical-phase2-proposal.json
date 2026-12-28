@@ -1,0 +1,43 @@
+{
+  "state": "phase1 actual pass; phase2 source-only proposal not executed",
+  "phase1": {
+    "metadataZip": "7436d296ae4745d910b44cf132ac03f3905561a6",
+    "bytes": 17006,
+    "sha256": "239d0188de47d7864cd43eb7b931040009a6e949a1ebcd3b23c0d3dde99bb850",
+    "manifest": "c661643fcf20677c14b69e8c96616ebc4c3a6eee",
+    "ordinaryHold": "4cdb2c55adac691e267a37121d15f9973b45db16",
+    "nativeBuild": "4894f25bf50e9d48b8979b55955a1548debc4f7f",
+    "docs": "0abf5e68db58ec50dd6712d01b8c79dcad56213c",
+    "actualHistoricalReceipt": "/tmp/offline-cg-result-pack-combined-storage-1255-phase1-historical/worker/receipt.json",
+    "actualReceiptSha": "258b4531b867590f87c56cd4702c0545c3a623b6eeaa4c9951bc7bb4c02c5037",
+    "wholeGlbSha": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+    "exactReceiptDiff": "one storage source pin",
+    "session9664Exit": 0
+  },
+  "sourceSha": "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb",
+  "phase2Stage": "/tmp/offline-cg-source-package-combined-storage-1255-phase2",
+  "restore": "Root only cp -a prior actual phase1 stage into new regular phase2 root, same source; replace three scripts below, no other changes. Payload runners in /tmp/combined-storage-1255-requalification-source. Never overwrite phase1.",
+  "files": {
+    "admissions.mjs": {
+      "bytes": 55256,
+      "sha256": "2adea30137d4b97b796556469eb7cfe2e76d18017e61ede48e75a9814bd4b83f",
+      "git": "b2ab279e2ab87ab21071063ce716004d6d5555a2"
+    },
+    "contract.mjs": {
+      "bytes": 16965,
+      "sha256": "4b6d7957e97b475aa330cc12f057fe070c1085d6b05873a5006f913f6cd4466d",
+      "git": "c042b12513024e6145c48c660463c4337e456fcd"
+    },
+    "README.md": {
+      "bytes": 12901,
+      "sha256": "488bd38143dbf9045e343475f58cceac8e7d911ae7ef08d2847332d230ac6810",
+      "git": "3b90eef0bf6e9bd0ff5b45c1d2007e8ec7887ec2"
+    }
+  },
+  "verifyPhase2": "ab2b0e16b04d2791b9468a39b2345992afea28e7",
+  "serialRunner": "d9665633580dabcc7557d8151db64ba4f7c4b76e",
+  "runtime8Runner": "ff0ab51ec17e6480fb3545f1810a82e40bf4e14b",
+  "strictSerial": "Each old/new GLB exact; each receipt whole byte exact except two known tokens (sourcePins.storage and sameBackendControlPredecessor.receiptSha). Prior receipt actual path and SHA only, hold if any other byte changes. Fresh source/default/optin/pure; same current memory gate without relax. Phase2 not executed.",
+  "runtime": "Only after serial all3 terminal; independent build same exact corrected1255 native stage, offline triplet only, exact all8 bytes, browser unverified.",
+  "scope": "No new actual serial, no ordinary placement/price/fixture, no rendering/package/video admission; protected unsupported descriptor is not mounting support."
+}
