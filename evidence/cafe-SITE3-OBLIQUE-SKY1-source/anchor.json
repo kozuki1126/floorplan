@@ -1,0 +1,61 @@
+{
+  "terminal": "PASS_SKY1_FROZEN_SOURCE_RADIANCE_REFERENCE_ONLY",
+  "currentHistorical": {
+    "receipt": "e2c980b113b9977554716a4eef045cd77269a6cba30287c70f7e6e07a66cdf73",
+    "Bpng": "63c8d605036f286e73cd23ef4c7889b7fcfca8e4be34d708958de32460de7cb3",
+    "cameraGeometry": "d1d13a66305cb3b8187d539cb2f4dcfbf7cbf2f55b15438fa623e3b711313e32",
+    "worldColorLinear": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "neutralRadianceReference": 0.29250000000000004
+  },
+  "priorRealRendererEnvironment": {
+    "ENVsha": "749ab9fdf09fde1813880d35cef6ea442f0c6ffe3fd707c1621f2cc2286c53df",
+    "maskSHA": "3ae64c15f5ae44b4f9019eae336141114f9963568fd79b23c7222fec6337ad68",
+    "helperSHA": "b88ec1fab808636d8be98c4e025083dd01c870392f754f9be6b4fa0c1dd2678f",
+    "priorEX1ReceiptSHA": "24d4ca128e94041aedf513585ab99568bf75b94d965341d48bdad9736286ccb1",
+    "actualSky": {
+      "skyType": "NISHITA",
+      "sunDisc": true,
+      "sunElevationRad": 0.6108652353286743,
+      "sunRotationRad": 3.1415927410125732,
+      "sunSizeRad": 0.009512039832770824,
+      "sunIntensity": 1.0,
+      "altitudeM": 0.0,
+      "airDensity": 1.0,
+      "dustDensity": 1.0,
+      "ozoneDensity": 1.0,
+      "worldStrength": 1.0
+    },
+    "upperSkySamples": 380,
+    "linearLuminanceMedian": 6.5244103536129,
+    "linearLuminanceP10P90": [
+      6.389559583053588,
+      6.6723228199386595
+    ],
+    "minAngularDistanceSunDiscDegrees": 135.69507239370148
+  },
+  "fixedCandidate": {
+    "skyType": "NISHITA",
+    "sunDisc": false,
+    "sunElevationDeg": 35.0,
+    "sunRotationDeg": 180.0,
+    "altitudeM": 0.0,
+    "airDensity": 1.0,
+    "dustDensity": 1.0,
+    "ozoneDensity": 1.0,
+    "upperWorldStrength": 0.044831637519247666,
+    "lowerWorldColorLinear": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "lowerWorldStrength": 0.45,
+    "transitionOutwardSinElevation": 0.03489949670250097,
+    "transition": "smoothstep between old neutral lower world and normalized sky over 0\u20132 degrees elevation; all ray types, no Light Path camera-only split"
+  },
+  "scope": "one frozen relative radiance normalization from actual previous sky outside solar disc, not matched hemispheric flux/current camera sky, not electrical/photometric/weather/site certification"
+}
