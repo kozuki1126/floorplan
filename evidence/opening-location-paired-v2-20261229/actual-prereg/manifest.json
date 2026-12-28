@@ -1,0 +1,49 @@
+{
+  "terminal": "SOURCE_ONLY_PANEL_V2_ACTUAL_PREREGISTRATION",
+  "source": [
+    1307,
+    "f718b7cee6b63097d83ee0f821466f46968230069bc7a1e5e17d054dc230a8a9"
+  ],
+  "sourceManifestGit": "28d98138c07147fea5e9e70bf4c93be155665104",
+  "stageRunnerGit": "b6b4adbd841feadea5fcce5d6b8dfb353ae9ef0d",
+  "workerGit": "79c5a00fdf3c3707c5052676013ec2aa938730cd",
+  "comparatorGit": "2051d0396d71385dc9ca264a58c300310463309e",
+  "actualRunnerGit": "0e1fe92b3aee81341eeb180c59f51afa04fee20a",
+  "priorActualArchiveGit": "1f22770f4ef96a99f10ad227d82b1baa8c16a173",
+  "priorReceiptSHA256": "364872c95cc279f5e7159df83c0a343e95b71d1ba3b4b6710622a7e2c8285196",
+  "priorCompareSHA256": "b16c637bcae6c8e0e7e679ef692511ff8ac82156c91f7c66582a31dc3e4ab4ce",
+  "paths": {
+    "sourceStage": "/tmp/offline-cg-source-package-opening-location-panel-1307-v2",
+    "actual": "/tmp/opening-location-panel-actual-v2",
+    "preview": "/tmp/opening-location-panel-actual-v2-preview",
+    "stageRestore": "/tmp/opening-location-panel-v2-stage.py",
+    "actualRunnerRestore": "/tmp/opening-location-panel-v2-actual.py",
+    "workerRestore": "/tmp/opening-location-panel-v2.worker.ts",
+    "comparatorRestore": "/tmp/opening-location-panel-v2-compare.py"
+  },
+  "sequence": [
+    "exact stage and target3 files/10 tests",
+    "app TSC exact",
+    "actual1/1 pinned two native cases, V1 all three prior artifacts exact, V2 deterministic both, five ordinary A0/A1 outputs+input exact",
+    "16 negative zero-artifact, including oversized host label width",
+    "one atomic batch rename",
+    "independent raw inverse detail, primary byte exact V1, source labels/values/14/16 fonts/row bounds/5 marks preserved",
+    "4 actual SVG→PNG 1680×1188 and separate human visual review"
+  ],
+  "resources": {
+    "memoryKiB": 4194304,
+    "oneWorker": true,
+    "sourcePrivateInodes": true,
+    "noTimeoutRelaxation": true,
+    "noRendererBeforeActualPass": true
+  },
+  "status": {
+    "sourceOnly": true,
+    "notExecuted": true,
+    "noPrimaryHatchChange": true,
+    "noPublicActivation": true,
+    "noJISClaim": true,
+    "noWholeDrawingSetClaim": true,
+    "noAdoption": true
+  }
+}
