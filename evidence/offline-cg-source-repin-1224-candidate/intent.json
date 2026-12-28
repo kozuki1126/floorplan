@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1221",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1221,
+    "sha256": "26b6c531061a6551a3f6822ae7dd7d58cfcfd6666d85d2df3878979c28f427b3",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/lib/__fixtures__/bkw62k-service-endpoint-source.json",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 2144,
+        "sha256": "aed930bd453191ffe27f502b8b0c809e8c3f3f2cedd85b29a825bee0e23576e8"
+      }
+    },
+    {
+      "path": "src/lib/__fixtures__/hr120bt-service-endpoint-source.json",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 2375,
+        "sha256": "c70e8b22e85ed9b10597a9d3929d5207e0cae273cd088cab62f8028fd1314ba5"
+      }
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointReferenceV1.ts",
+      "change": "modify",
+      "before": {
+        "size": 8646,
+        "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5"
+      },
+      "after": {
+        "size": 14555,
+        "sha256": "b2391ea91aa5f9f81957af81a49341319b801a8c636567b8451be18c601b389e"
+      }
+    },
+    {
+      "path": "src/lib/equipmentServiceEndpointRegisteredReferenceV1.test.ts",
+      "change": "add",
+      "before": null,
+      "after": {
+        "size": 9973,
+        "sha256": "305e467ee8b5104c15eb6cda13deef9aed8deda99fcefa7833715d857ce2aa0d"
+      }
+    }
+  ]
+}
