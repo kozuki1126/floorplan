@@ -1,0 +1,218 @@
+{
+  "scope": "Pure manufacturer endpoint reference only, no app wiring/native/model/physical/operation/service clearance/render",
+  "sourceOnlyProposal": "9adc92b824e8840a8718d00c5f8e0c9a0e7f62f1",
+  "sourceMap": {
+    "base": {
+      "files": 1216,
+      "sha256": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0"
+    },
+    "candidate": {
+      "files": 1219,
+      "sha256": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779"
+    },
+    "added": {
+      "src/lib/equipmentServiceEndpointReferenceV1.ts": {
+        "size": 8646,
+        "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5",
+        "gitLocal": "024f3079f1b7d58c979bb282373133cf03e14a8c",
+        "git": "024f3079f1b7d58c979bb282373133cf03e14a8c"
+      },
+      "src/lib/equipmentServiceEndpointReferenceV1.test.ts": {
+        "size": 7723,
+        "sha256": "c9a6f1dc4b39590dab9cd50fb23be45cc7be66120156fe46d43f96e55d7b541d",
+        "gitLocal": "08e7c9f262482e90b7102729ecdca23a13fbb743",
+        "git": "08e7c9f262482e90b7102729ecdca23a13fbb743"
+      },
+      "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json": {
+        "size": 3453,
+        "sha256": "e1e7be686af6f2fca8f705db72aa030df25d26949e067b7d5ac1795e240be60e",
+        "gitLocal": "ab1b186b0e244304332b3283fa69e6b51f3f733f",
+        "git": "ab1b186b0e244304332b3283fa69e6b51f3f733f"
+      }
+    }
+  },
+  "target": {
+    "files": 1,
+    "tests": 18,
+    "seconds": 0.392,
+    "logs": [
+      {
+        "name": "target",
+        "path": "/tmp/equipment-service-endpoint-ref-current1216-target.log",
+        "sha256": "911c281310638d4547aed3ba315bf4918e9fbc858c04ccc18643ace7459c5aea",
+        "size": 231,
+        "git": "86b758c4829e225fb6f827fb6f00ffe285261c29"
+      },
+      {
+        "name": "tsc",
+        "path": "/tmp/equipment-service-endpoint-ref-current1216-tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    ]
+  },
+  "full": {
+    "files": 457,
+    "tests": 4726,
+    "durationSeconds": 543.32,
+    "log": {
+      "path": "/tmp/equipment-service-endpoint-ref-current1216-full.log",
+      "size": 9703,
+      "sha256": "4a079618b28565d26bacdaf219dd8fffba08433f0394a52b42d06ad9b02d5221",
+      "git": "95e9a08b03d82ec5862e4644f02d0ed045fa6d1b"
+    }
+  },
+  "logs": [
+    {
+      "name": "doclinks",
+      "path": "/tmp/equipment-service-endpoint-ref-current1216-doclinks.log",
+      "sha256": "d71e564612bf6cd85d1b499f1a9379d97b76170104b596a1bf4871ff4d478ef2",
+      "size": 52,
+      "git": "0abf5e68db58ec50dd6712d01b8c79dcad56213c"
+    },
+    {
+      "name": "node-tsc",
+      "path": "/tmp/equipment-service-endpoint-ref-current1216-node-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "name": "vite",
+      "path": "/tmp/equipment-service-endpoint-ref-current1216-vite.log",
+      "sha256": "892af5215754f36ec3a61b593e59962efd8a03e200a3fbc95bd5e5402320c6c4",
+      "size": 577,
+      "git": "cb8035b86e028448f1a00e5065bc47c3a1750e35"
+    }
+  ],
+  "readback": {
+    "src": {
+      "rootCount": 1216,
+      "rootDigest": "ee4f960a7be936a28beed766d89f390185b1225474693555a59778245fdfcee0",
+      "stageCount": 1219,
+      "stageDigest": "9c0c61ea704c5d03a8af155f8b65e05ab86e9d6fe2bb439c1c237c03db527779",
+      "modified": [],
+      "removed": [],
+      "added": {
+        "src/lib/__fixtures__/mcp31ci-gen2-open-cover-source.json": {
+          "size": 3453,
+          "sha256": "e1e7be686af6f2fca8f705db72aa030df25d26949e067b7d5ac1795e240be60e"
+        },
+        "src/lib/equipmentServiceEndpointReferenceV1.test.ts": {
+          "size": 7723,
+          "sha256": "c9a6f1dc4b39590dab9cd50fb23be45cc7be66120156fe46d43f96e55d7b541d"
+        },
+        "src/lib/equipmentServiceEndpointReferenceV1.ts": {
+          "size": 8646,
+          "sha256": "74e2d2c8b1c13c87398d896efd5b8905bdee063b5bee82c941e0b293770d21b5"
+        }
+      }
+    },
+    "dist": {
+      "rootCount": 8,
+      "rootDigest": "4af43be4dfc967341611616c24a5113dc33359a4cb3ffb31c94239031f85b067",
+      "stageCount": 8,
+      "stageDigest": "4af43be4dfc967341611616c24a5113dc33359a4cb3ffb31c94239031f85b067",
+      "modified": [],
+      "removed": [],
+      "added": {},
+      "allFiles": {
+        "dist/catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+          "root": {
+            "size": 6706,
+            "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          },
+          "stage": {
+            "size": 6706,
+            "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          },
+          "sameBytes": true
+        },
+        "dist/catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+          "root": {
+            "size": 9142,
+            "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          },
+          "stage": {
+            "size": 9142,
+            "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          },
+          "sameBytes": true
+        },
+        "dist/catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+          "root": {
+            "size": 6054,
+            "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          },
+          "stage": {
+            "size": 6054,
+            "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          },
+          "sameBytes": true
+        },
+        "dist/equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+          "root": {
+            "size": 326977,
+            "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          },
+          "stage": {
+            "size": 326977,
+            "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          },
+          "sameBytes": true
+        },
+        "dist/index.html": {
+          "root": {
+            "size": 37314965,
+            "sha256": "a450ad69b64e5973bf348caf90dbdf29c038271929609ee9a7527cf1061d390b"
+          },
+          "stage": {
+            "size": 37314965,
+            "sha256": "a450ad69b64e5973bf348caf90dbdf29c038271929609ee9a7527cf1061d390b"
+          },
+          "sameBytes": true
+        },
+        "dist/opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+          "root": {
+            "size": 69955,
+            "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          },
+          "stage": {
+            "size": 69955,
+            "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          },
+          "sameBytes": true
+        },
+        "dist/tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+          "root": {
+            "size": 314062,
+            "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          },
+          "stage": {
+            "size": 314062,
+            "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          },
+          "sameBytes": true
+        },
+        "dist/tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+          "root": {
+            "size": 317506,
+            "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          },
+          "stage": {
+            "size": 317506,
+            "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          },
+          "sameBytes": true
+        }
+      }
+    }
+  },
+  "nativeUnchanged": true,
+  "rootTargetTscExit0": true,
+  "fullExitState": "root session exit separately required",
+  "rendererAdmission": false,
+  "physicalAdmission": false,
+  "operationAdmission": false
+}
