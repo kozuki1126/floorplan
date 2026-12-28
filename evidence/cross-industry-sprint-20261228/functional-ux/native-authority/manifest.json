@@ -1,0 +1,47 @@
+{
+  "terminal": "PRIVATE_AUTHORITY_DIAGNOSTIC_AND_P0_ACCEPTANCE_PLAN_SOURCE_ONLY",
+  "adoptedSource": [
+    1255,
+    "f128aef2c3f0b6df2e03bab15e7899454b630177875e9ac5304a76b509d0d1eb"
+  ],
+  "sourceAudit": "4c59d7a77c4b692f71e6aa30f36605d6919c6e9c",
+  "plan": "8b358f3faae4c5cc0a2b617359b19a5fa8584b09",
+  "artifacts": [
+    {
+      "path": "diagnostic-v1.py",
+      "git": "4ac9a8aedaf80fda871bcfca0838c006d78af24e",
+      "sha256": "9db950fd4982cf50d087cc729fb11b40ba3e4dd029a1daac87696a300f6a50c6",
+      "bytes": 8529
+    },
+    {
+      "path": "diagnostic-v1-HOLD.log",
+      "git": "cd00e8e53b07bfe3782b80cc2c915324d756178d",
+      "sha256": "7840b40183562dc737fafe0763b717f7454dd66af9391d53c69741aa1fc58b63",
+      "bytes": 74
+    },
+    {
+      "path": "diagnostic-v2.py",
+      "git": "4d9bb1c1f82fbe5256cc31b1a134c120a5576967",
+      "sha256": "603eefcc908f8038df560aa31f23a57d50a6329c6ca4d9f6082d0cace3d10ae2",
+      "bytes": 8529
+    },
+    {
+      "path": "source-authority-actual.json",
+      "git": "76fc306e29ec97c91dff32116b8ef5b667d4d0de",
+      "sha256": "13a6c75ca96ef5b6416a7eade580f22178284d2ca2381d5ad21f3016a855242a",
+      "bytes": 25491
+    }
+  ],
+  "firstHold": "V1 source guard detected copied hash ef suffix vs exact eb; V2 one-character pin correction only, original hold retained",
+  "actual": {
+    "sourceDiagnosticExit0": true,
+    "originals": 4,
+    "enclosedZones": 7,
+    "renderer": false,
+    "connectivity": false,
+    "sourceMutation": false,
+    "tests": false
+  },
+  "nextCommand": "python diagnostic-v2.py --root /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo --sample all",
+  "scope": "Current runtime source predicted ordinary zone partitions, source native wall centerlines/opening references; no physical clear width or room chain, never certifies actual render. Proposed YORU explicit native derivative only after root grant."
+}

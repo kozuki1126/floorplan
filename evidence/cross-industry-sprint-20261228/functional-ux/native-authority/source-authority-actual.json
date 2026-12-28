@@ -1,0 +1,730 @@
+{
+  "terminal": "PRIVATE_READ_ONLY_SOURCE_AUTHORITY_DIAGNOSTIC",
+  "sourcePins": {
+    "src/components/ThreePreview.tsx": "e8f8ab567fec2ba893812d7b3c0294bbffebad400bc83c100b3d0978bd88e878",
+    "src/lib/zoneFrontWallAuthorityV1.ts": "a63f2a5a1e02ec3ef222d7c0b3ce5ee587c8097c88f7cb20e61f686edbad0c96",
+    "src/lib/roomConnectivity.ts": "756d05edbb5e941d2b429a8bba209c64692076c0272f5f097bb0dae5c58bb9a4",
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/lib/validate.ts": "2e387ce514da8cb947a840275cb7b91b29a7b6198db640fa8a5478901c91bfc7",
+    "src/lib/exteriorShellOwnership.ts": "807ffd8f1b824920f8f8c41ad8a717b40549241e0de0dd933db1c3756b62261f",
+    "src/lib/planningReservationReference.ts": "f9d6ad60b4da83904f82c0eb8a035417d71c9f92b3c8ac039e5f2d74323791ad",
+    "src/data/templates.ts": "875a8d81cfe8df5646c1e2594f1d7afab1d9a9c4ef5b79b08182771b2f645a0b"
+  },
+  "samples": {
+    "YORU": {
+      "nativeSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "source": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "result": {
+        "projectId": "business-sample-fictional-ramen-yoru",
+        "levelId": "level_ground",
+        "heightMm": "2800.0",
+        "nativeWallCount": 1,
+        "nativeOpeningCount": 3,
+        "nativeCeilingCount": 0,
+        "nativeFixtureCount": 24,
+        "generatedNativeIdCount": 0,
+        "tenantContextDeclared": false,
+        "enclosedRows": [
+          {
+            "zoneId": "zone-fictional-ramen-yoru-kitchen",
+            "kind": "kitchen",
+            "boundsMm": [
+              "0",
+              "0",
+              "8000",
+              "3800.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "0",
+                "spanMm": [
+                  "0",
+                  "8000"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "3800.0",
+                "spanMm": [
+                  "0",
+                  "8000"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "0",
+                "spanMm": [
+                  "0",
+                  "3800.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "8000",
+                "spanMm": [
+                  "0",
+                  "3800.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "2560.00",
+              "portalNominalSpanMm": [
+                "2560.00",
+                "5440.00"
+              ],
+              "portalNominalWidthMm": "2880.00",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "55.000",
+              "doorAssemblyPredicted": false,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          }
+        ],
+        "scope": "exact native edge centerlines; no room chain, clear width, installation or actual 3D admission"
+      }
+    },
+    "MUGI": {
+      "nativeSHA256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "source": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+      "result": {
+        "projectId": "fictional-bakery-mugi-20261227",
+        "levelId": "level_ground",
+        "heightMm": "3000",
+        "nativeWallCount": 5,
+        "nativeOpeningCount": 6,
+        "nativeCeilingCount": 0,
+        "nativeFixtureCount": 17,
+        "generatedNativeIdCount": 0,
+        "tenantContextDeclared": false,
+        "enclosedRows": [
+          {
+            "zoneId": "zone-fictional-bakery-mugi-20261227-production",
+            "kind": "kitchen",
+            "boundsMm": [
+              "200.0",
+              "200.0",
+              "9400.0",
+              "5200.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "200.0",
+                "spanMm": [
+                  "200.0",
+                  "9400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "5200.0",
+                "spanMm": [
+                  "200.0",
+                  "9400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "200.0",
+                "spanMm": [
+                  "200.0",
+                  "5200.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "9400.0",
+                "spanMm": [
+                  "200.0",
+                  "5200.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "2944.000",
+              "portalNominalSpanMm": [
+                "3144.000",
+                "6456.000"
+              ],
+              "portalNominalWidthMm": "3312.000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "55.000",
+              "doorAssemblyPredicted": false,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          }
+        ],
+        "scope": "exact native edge centerlines; no room chain, clear width, installation or actual 3D admission"
+      }
+    },
+    "HIBIKI": {
+      "nativeSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "source": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "result": {
+        "projectId": "fictional-mini-super-hibiki-20261227",
+        "levelId": "level_ground",
+        "heightMm": "3300.0",
+        "nativeWallCount": 5,
+        "nativeOpeningCount": 7,
+        "nativeCeilingCount": 0,
+        "nativeFixtureCount": 28,
+        "generatedNativeIdCount": 0,
+        "tenantContextDeclared": false,
+        "enclosedRows": [
+          {
+            "zoneId": "zone-fictional-mini-super-hibiki-20261227-receiving",
+            "kind": "receiving",
+            "boundsMm": [
+              "200.0",
+              "200.0",
+              "4650.00",
+              "4400.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "200.0",
+                "spanMm": [
+                  "200.0",
+                  "4650.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "4400.0",
+                "spanMm": [
+                  "200.0",
+                  "4650.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "4450.00",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [
+                  {
+                    "wallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+                    "spanMm": [
+                      "200.0",
+                      "4650.00"
+                    ],
+                    "heightMm": "3300.0",
+                    "baseOffsetMm": "0",
+                    "origin": "native-wall-record"
+                  }
+                ],
+                "nativeOpeningReferences": [
+                  {
+                    "id": "opening-fictional-mini-super-hibiki-20261227-refill",
+                    "kind": "passage",
+                    "nominalSpanMm": [
+                      "900.0",
+                      "2100.0"
+                    ],
+                    "sillMm": "0",
+                    "heightMm": "2300.0",
+                    "candidatePassableDimensionsOnly": true
+                  }
+                ]
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "200.0",
+                "spanMm": [
+                  "200.0",
+                  "4400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "4650.00",
+                "spanMm": [
+                  "200.0",
+                  "4400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "1424.0000",
+              "portalNominalSpanMm": [
+                "1624.0000",
+                "3226.0000"
+              ],
+              "portalNominalWidthMm": "1602.0000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "55.000",
+              "doorAssemblyPredicted": false,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          },
+          {
+            "zoneId": "zone-fictional-mini-super-hibiki-20261227-backstock",
+            "kind": "storage",
+            "boundsMm": [
+              "4650.00",
+              "200.0",
+              "12600.00",
+              "4400.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "200.0",
+                "spanMm": [
+                  "4650.00",
+                  "12600.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "4400.0",
+                "spanMm": [
+                  "4650.00",
+                  "12600.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "7950.00",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [
+                  {
+                    "wallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+                    "spanMm": [
+                      "4650.00",
+                      "12600.00"
+                    ],
+                    "heightMm": "3300.0",
+                    "baseOffsetMm": "0",
+                    "origin": "native-wall-record"
+                  }
+                ],
+                "nativeOpeningReferences": [
+                  {
+                    "id": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+                    "kind": "passage",
+                    "nominalSpanMm": [
+                      "10100.0",
+                      "11500.0"
+                    ],
+                    "sillMm": "0",
+                    "heightMm": "2300.0",
+                    "candidatePassableDimensionsOnly": true
+                  }
+                ]
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "4650.00",
+                "spanMm": [
+                  "200.0",
+                  "4400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "12600.00",
+                "spanMm": [
+                  "200.0",
+                  "4400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "2544.0000",
+              "portalNominalSpanMm": [
+                "7194.0000",
+                "10056.0000"
+              ],
+              "portalNominalWidthMm": "2862.0000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "55.000",
+              "doorAssemblyPredicted": true,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          },
+          {
+            "zoneId": "zone-fictional-mini-super-hibiki-20261227-exit",
+            "kind": "circulation",
+            "boundsMm": [
+              "3700.0",
+              "15000",
+              "5500.0",
+              "16150.00"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "15000",
+                "spanMm": [
+                  "3700.0",
+                  "5500.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "16150.00",
+                "spanMm": [
+                  "3700.0",
+                  "5500.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "3700.0",
+                "spanMm": [
+                  "15000",
+                  "16150.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "5500.0",
+                "spanMm": [
+                  "15000",
+                  "16150.00"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "576.000",
+              "portalNominalSpanMm": [
+                "4276.000",
+                "4924.000"
+              ],
+              "portalNominalWidthMm": "648.000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "35.000",
+              "doorAssemblyPredicted": false,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          }
+        ],
+        "scope": "exact native edge centerlines; no room chain, clear width, installation or actual 3D admission"
+      }
+    },
+    "ATELIER": {
+      "nativeSHA256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "source": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "result": {
+        "projectId": "fiction-atelier",
+        "levelId": "level_ground",
+        "heightMm": "2800.0",
+        "nativeWallCount": 3,
+        "nativeOpeningCount": 4,
+        "nativeCeilingCount": 0,
+        "nativeFixtureCount": 13,
+        "generatedNativeIdCount": 0,
+        "tenantContextDeclared": true,
+        "enclosedRows": [
+          {
+            "zoneId": "zone-fiction-atelier-1",
+            "kind": "storage",
+            "boundsMm": [
+              "0",
+              "0",
+              "2800.0",
+              "2500.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "0",
+                "spanMm": [
+                  "0",
+                  "2800.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "2500.0",
+                "spanMm": [
+                  "0",
+                  "2800.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "2800.0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [
+                  {
+                    "wallId": "wall-atelier-stock-front",
+                    "spanMm": [
+                      "0",
+                      "2800.0"
+                    ],
+                    "heightMm": "2800.0",
+                    "baseOffsetMm": "0",
+                    "origin": "native-wall-record"
+                  }
+                ],
+                "nativeOpeningReferences": [
+                  {
+                    "id": "opening-atelier-stock",
+                    "kind": "door",
+                    "nominalSpanMm": [
+                      "1100.00",
+                      "2200.00"
+                    ],
+                    "sillMm": "0",
+                    "heightMm": "2100.0",
+                    "candidatePassableDimensionsOnly": true
+                  }
+                ]
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "0",
+                "spanMm": [
+                  "0",
+                  "2500.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "2800.0",
+                "spanMm": [
+                  "0",
+                  "2500.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "2500.0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [
+                  {
+                    "wallId": "wall-atelier-stock-side",
+                    "spanMm": [
+                      "0",
+                      "2500.0"
+                    ],
+                    "heightMm": "2800.0",
+                    "baseOffsetMm": "0",
+                    "origin": "native-wall-record"
+                  }
+                ],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "896.000",
+              "portalNominalSpanMm": [
+                "896.000",
+                "1904.000"
+              ],
+              "portalNominalWidthMm": "1008.000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "45.360000",
+              "doorAssemblyPredicted": true,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          },
+          {
+            "zoneId": "zone-fiction-atelier-2",
+            "kind": "fitting",
+            "boundsMm": [
+              "5800.0",
+              "0",
+              "8400.0",
+              "2700.0"
+            ],
+            "frontAuthorityDeclared": false,
+            "edges": [
+              {
+                "edge": "back",
+                "axis": "x",
+                "constantMm": "0",
+                "spanMm": [
+                  "5800.0",
+                  "8400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "front",
+                "axis": "x",
+                "constantMm": "2700.0",
+                "spanMm": [
+                  "5800.0",
+                  "8400.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "left",
+                "axis": "y",
+                "constantMm": "5800.0",
+                "spanMm": [
+                  "0",
+                  "2700.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": false,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              },
+              {
+                "edge": "right",
+                "axis": "y",
+                "constantMm": "8400.0",
+                "spanMm": [
+                  "0",
+                  "2700.0"
+                ],
+                "nativeWallCoverageCenterlineMm": "0",
+                "shellFootprintBoundary": true,
+                "nativeWallRecords": [],
+                "nativeOpeningReferences": []
+              }
+            ],
+            "ordinaryPreviewPrediction": {
+              "state": "legacy-zone-generated-partition-predicted-ordinary-not-observed",
+              "tMm": "90",
+              "frontLeftRightEachMm": "832.000",
+              "portalNominalSpanMm": [
+                "6632.000",
+                "7568.000"
+              ],
+              "portalNominalWidthMm": "936.000",
+              "portalHeadNominalHeightMm": "2120.00",
+              "trimNominalMm": "42.120000",
+              "doorAssemblyPredicted": true,
+              "notNativeOpening": true,
+              "note": "source formula only, not clear passage width or observed raw GLB"
+            }
+          }
+        ],
+        "scope": "exact native edge centerlines; no room chain, clear width, installation or actual 3D admission"
+      }
+    }
+  },
+  "actualRenderer": false,
+  "actualRoomConnectivity": false,
+  "ordinarySourceChanged": false
+}
