@@ -1,0 +1,32 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1315,
+    "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+  ],
+  "returncode": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/ceiling-hatch-reference-1315.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "MemAvailableKiB": 4248788,
+  "logSha256": "5e8aef7f154d61276ab458203ae19abf1ecb8fcd9ea7e75f842c7b3da6eaf157",
+  "logBytes": 233,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    1
+  ],
+  "negativeNoArtifact": 10,
+  "workerReceiptSHA256": "49959683c54d4e5acb1eaf0f50dcc2e670cab5d911a1df467051acf807a51fb4",
+  "humanReviewPending": true,
+  "publicActivation": false,
+  "adoption": false
+}

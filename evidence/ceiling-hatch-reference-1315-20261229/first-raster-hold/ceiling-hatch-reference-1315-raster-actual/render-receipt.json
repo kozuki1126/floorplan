@@ -1,0 +1,30 @@
+{
+  "terminal": "HOLD_IN_PROGRESS",
+  "source": [
+    1315,
+    "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+  ],
+  "records": [
+    {
+      "case": "fos6",
+      "arm": "A0",
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/usr/bin/inkscape",
+        "/tmp/ceiling-hatch-reference-1315-source-actual/cases/fos6/A0.svg",
+        "--export-type=png",
+        "--export-width=1680",
+        "--export-height=1188",
+        "--export-filename=/tmp/ceiling-hatch-reference-1315-raster-actual/fos6/A0.png"
+      ],
+      "svgSHA256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb",
+      "returncode": 0,
+      "logSHA256": "34e0f7a7c41fbc1654cb7c14c4360ddfff4300ef4bf075b176ab9075ce38ef64",
+      "memoryKiB": 4238132,
+      "pngSHA256": "9b9613a230b3ca0651b714c9ce3cfed363f5dce9b01cc82cbf5698e79c01fec0",
+      "pngBytes": 689064
+    }
+  ]
+}

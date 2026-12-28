@@ -1,0 +1,122 @@
+{
+  "terminal": "CEILING_HATCH_REFERENCE_ACTUAL_SOURCE_PASS_ONLY",
+  "source": [
+    1315,
+    "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+  ],
+  "cases": [
+    {
+      "id": "fos6",
+      "sourcePath": "/tmp/opening-location-panel-actual-quarter1309/atomic-pairs/fos6/FP-01.svg",
+      "predictedBExact": true,
+      "semanticInverseExact": true,
+      "outputOnlyReference": true,
+      "files": {
+        "A0.svg": {
+          "bytes": 122446,
+          "sha256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb"
+        },
+        "B.svg": {
+          "bytes": 122889,
+          "sha256": "19267004e0771bfd1cdc08217093f39cb3f31fe605264e84f05fffab2f715b86"
+        },
+        "A1.svg": {
+          "bytes": 122446,
+          "sha256": "064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb"
+        },
+        "C-diagnostic.svg": {
+          "bytes": 122440,
+          "sha256": "a3aec67a2ecb0dda260758b2bee2d82cc6780ae4fc189b9e24d76d6bfbd62282"
+        }
+      },
+      "negativeNoArtifact": 5,
+      "edits": [
+        [
+          "<pattern id=\"plan-ceiling-hatch\" width=\"14\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M -3 3 L 3 -3 M 0 14 L 14 0 M 11 17 L 17 11\" stroke=\"#526b79\" stroke-opacity=\"0.38\" stroke-width=\"1.35\"/><circle cx=\"7\" cy=\"7\" r=\"1.15\" fill=\"#526b79\" fill-opacity=\"0.28\"/></pattern>",
+          "<pattern id=\"plan-ceiling-hatch\" width=\"28\" height=\"28\" patternUnits=\"userSpaceOnUse\"><path d=\"M -3 3 L 3 -3 M 0 28 L 28 0 M 25 31 L 31 25\" stroke=\"#526b79\" stroke-opacity=\"0.38\" stroke-width=\"1.35\"/><circle cx=\"14\" cy=\"14\" r=\"1.15\" fill=\"#526b79\" fill-opacity=\"0.28\"/></pattern>"
+        ],
+        [
+          "data-drawing-profile=\"opening-location-paired-primary-v1\"",
+          "data-drawing-profile=\"ceiling-hatch-sparse-presentation-v1\" data-source-drawing-profile=\"opening-location-paired-primary-v1\" data-source-svg-sha256=\"064162d385ba8fd9100c5654770305b1ab133b623c7a99abce030e11905aedfb\" data-presentation-reference-only=\"true\""
+        ],
+        [
+          "data-drawing-identity=\"floorplan:fiction-localmart:level:level_ground:profile:a3-jis-plan:opening-location-paired-primary-v1\"",
+          "data-drawing-identity=\"floorplan:fiction-localmart:level:level_ground:profile:a3-jis-plan:opening-location-paired-primary-v1:ceiling-hatch-sparse-presentation-v1\" data-source-drawing-identity=\"floorplan:fiction-localmart:level:level_ground:profile:a3-jis-plan:opening-location-paired-primary-v1\""
+        ],
+        [
+          "初期検討用図面（施工・申請用途不可）",
+          "初期検討・天井簡略（施工・申請用途不可）"
+        ],
+        [
+          "data-opening-location-pair-complete=\"true\"",
+          "data-opening-location-pair-complete=\"false\" data-source-opening-location-pair-complete=\"true\""
+        ],
+        [
+          "data-role=\"opening-location-paired-contract\"",
+          "data-role=\"opening-location-paired-contract-source-reference\""
+        ]
+      ]
+    },
+    {
+      "id": "mugi",
+      "sourcePath": "/tmp/mugi-current1255-cad-w5-1303-native/plan.svg",
+      "predictedBExact": true,
+      "semanticInverseExact": true,
+      "outputOnlyReference": true,
+      "files": {
+        "A0.svg": {
+          "bytes": 106361,
+          "sha256": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1"
+        },
+        "B.svg": {
+          "bytes": 106734,
+          "sha256": "aea0715f6ea57252b94a53905cd45ad4d016b4d927834abbdb6cb6befdb8b190"
+        },
+        "A1.svg": {
+          "bytes": 106361,
+          "sha256": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1"
+        },
+        "C-diagnostic.svg": {
+          "bytes": 106355,
+          "sha256": "da849c62c4763f312d37a7c2b7f5d157977f9a4263dec93d336bbf9db31dc053"
+        }
+      },
+      "negativeNoArtifact": 5,
+      "edits": [
+        [
+          "<pattern id=\"plan-ceiling-hatch\" width=\"14\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M -3 3 L 3 -3 M 0 14 L 14 0 M 11 17 L 17 11\" stroke=\"#526b79\" stroke-opacity=\"0.38\" stroke-width=\"1.35\"/><circle cx=\"7\" cy=\"7\" r=\"1.15\" fill=\"#526b79\" fill-opacity=\"0.28\"/></pattern>",
+          "<pattern id=\"plan-ceiling-hatch\" width=\"28\" height=\"28\" patternUnits=\"userSpaceOnUse\"><path d=\"M -3 3 L 3 -3 M 0 28 L 28 0 M 25 31 L 31 25\" stroke=\"#526b79\" stroke-opacity=\"0.38\" stroke-width=\"1.35\"/><circle cx=\"14\" cy=\"14\" r=\"1.15\" fill=\"#526b79\" fill-opacity=\"0.28\"/></pattern>"
+        ],
+        [
+          "data-drawing-profile=\"a3-jis-plan\"",
+          "data-drawing-profile=\"ceiling-hatch-sparse-presentation-v1\" data-source-drawing-profile=\"a3-jis-plan\" data-source-svg-sha256=\"3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1\" data-presentation-reference-only=\"true\""
+        ],
+        [
+          "data-drawing-identity=\"floorplan:fictional-bakery-mugi-20261227:level:level_ground:profile:a3-jis-plan\"",
+          "data-drawing-identity=\"floorplan:fictional-bakery-mugi-20261227:level:level_ground:profile:a3-jis-plan:ceiling-hatch-sparse-presentation-v1\" data-source-drawing-identity=\"floorplan:fictional-bakery-mugi-20261227:level:level_ground:profile:a3-jis-plan\""
+        ],
+        [
+          "初期検討用図面（施工・申請用途不可）",
+          "初期検討・天井簡略（施工・申請用途不可）"
+        ],
+        [
+          "data-drafting-profile=\"jis-aligned\"",
+          "data-drafting-profile=\"reference-only\""
+        ],
+        [
+          "data-role=\"drawing-output-contract\"",
+          "data-role=\"drawing-output-contract-source-reference\""
+        ]
+      ]
+    }
+  ],
+  "negativeNoArtifact": 10,
+  "originalSealedZipExact": true,
+  "originalOrdinarySvgExact": true,
+  "mugiHistoricalSourceExact": true,
+  "wholeDrawingSetComplete": false,
+  "browser": false,
+  "publicExport": false,
+  "physicalAdmission": false,
+  "jisCertification": false
+}

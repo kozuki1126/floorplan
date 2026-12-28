@@ -1,0 +1,68 @@
+{
+  "terminal": "CEILING_HATCH_REFERENCE_LOCAL_RASTER_METRICS_PASS_ONLY",
+  "source": [
+    1315,
+    "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+  ],
+  "cases": [
+    {
+      "case": "fos6",
+      "sourceCeilingRectSvg": [
+        84,
+        74.5,
+        804,
+        714.5
+      ],
+      "maskErodedPixels": 653796,
+      "hatchPixelsA0": 109602,
+      "hatchPixelsB": 54136,
+      "hatchAreaRatio": 0.4939325924709403,
+      "hatchP95A0": 58.0,
+      "hatchP95B": 55.0,
+      "contrastP95Ratio": 0.9482758620689655,
+      "outsideChangedPx": 0,
+      "checks": {
+        "A0A1DecodedExact": true,
+        "outsideTargetZeroPixels": true,
+        "diagnosticOutsideCeilingZeroPixels": true,
+        "hatchContributionBothNonzero": true,
+        "hatchAreaRatio": true,
+        "hatchContrastRatio": true,
+        "oldFos6RasterExactWhenAvailable": true
+      },
+      "humanReadabilityReviewPending": true
+    },
+    {
+      "case": "mugi",
+      "sourceCeilingRectSvg": [
+        284,
+        190.66666666666663,
+        604,
+        617.3333333333334
+      ],
+      "maskErodedPixels": 191268,
+      "hatchPixelsA0": 25908,
+      "hatchPixelsB": 12825,
+      "hatchAreaRatio": 0.4950208429828624,
+      "hatchP95A0": 58.0,
+      "hatchP95B": 53.0,
+      "contrastP95Ratio": 0.9137931034482759,
+      "outsideChangedPx": 0,
+      "checks": {
+        "A0A1DecodedExact": true,
+        "outsideTargetZeroPixels": true,
+        "diagnosticOutsideCeilingZeroPixels": true,
+        "hatchContributionBothNonzero": true,
+        "hatchAreaRatio": true,
+        "hatchContrastRatio": true,
+        "oldFos6RasterExactWhenAvailable": true
+      },
+      "humanReadabilityReviewPending": true
+    }
+  ],
+  "wholeQualityAdmitted": false,
+  "humanReadabilityReviewPending": true,
+  "ordinaryExportChanged": false,
+  "publicActivation": false,
+  "jisCertification": false
+}

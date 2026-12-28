@@ -1,0 +1,24 @@
+{
+  "terminal": "TSC_PASS_ONLY",
+  "source": [
+    1315,
+    "468322e8d1200d4c497bbf6427ac3eb2879d04e783e4284254ac88c0c393a723"
+  ],
+  "returncode": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "MemAvailableKiB": 4219636,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logBytes": 0,
+  "sourceExact": true,
+  "humanReviewPending": true,
+  "publicActivation": false,
+  "adoption": false
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/ceiling-hatch-reference-1315-raster.py", line 95, in <module>
+    elif a=='render':render()
+                     ^^^^^^^^
+  File "/tmp/ceiling-hatch-reference-1315-raster.py", line 59, in render
+    m=mem();src=SRC/'cases'/id/(arm+'.svg');dest=d/(arm+'.png');log=d/(arm+'.log');assert not dest.exists()and not log.exists()
+      ^^^^^
+  File "/tmp/ceiling-hatch-reference-1315-raster.py", line 14, in mem
+    m=int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M)[1]);assert m>=4194304,f'resource HOLD before render: {m}KiB';return m
+                                                                                                  ^^^^^^^^^^
+AssertionError: resource HOLD before render: 4186096KiB
