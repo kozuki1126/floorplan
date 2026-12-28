@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-diagnostic-repin-proposal-only",
+  "priorRoot": "/tmp/offline-cg-source-package-1208",
+  "candidateRoot": "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo",
+  "priorInventory": {
+    "files": 1208,
+    "sha256": "e445159ddbd335dbfad47be3a3edaead0ff4d8ef70f518dc4795d481f0dae981",
+    "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1"
+  },
+  "approvedDiff": [
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.test.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6583,
+        "sha256": "1833f8cb1b8be3d30bf7465f567b4eb4bfe933253a76800764f44b64479feb54"
+      },
+      "after": {
+        "size": 8479,
+        "sha256": "c75a21f5b4e64cc66f31b49fe1a418fc21a8d5591d1775ef5a8af2f42281370e"
+      }
+    },
+    {
+      "path": "src/components/TenantFrontageNativePdfDownload.tsx",
+      "change": "modify",
+      "before": {
+        "size": 6377,
+        "sha256": "53bdcffcc33c87db14a4d18d3c8e668f68a52717d20e21986e71faa46b54a5e9"
+      },
+      "after": {
+        "size": 6418,
+        "sha256": "84af420f8581c2b8955616939c74f1b11e96aeb790f77eac76942102665b5196"
+      }
+    }
+  ]
+}
