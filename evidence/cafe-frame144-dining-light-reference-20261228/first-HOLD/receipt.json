@@ -1,0 +1,182 @@
+{
+  "terminal": "HOLD_CAFE_FRAME144_LIGHTING_REFERENCE_OR_CAPTURE",
+  "scope": "single frame144 lighting-only A0/B/A1; exact historical 64spp raw replay; no geometry, source, stock, photometry, denoise, video or whole quality admission",
+  "visualFidelity": "HOLD_INVERSE_WINDING_AND_LINE_RENDER_SEMANTICS",
+  "permitSha256": "2c8479727dc2be365572005b28e74415b4d9d853fc0441882f8eeaa354e2b5c6",
+  "staticReceiptSha256": "5142d1e470f6c4be168580bb4b8a45c43f80709b5d397820c0385f4d6e39c645",
+  "frames": [],
+  "rendererAdmission": false,
+  "packageAdmission": false,
+  "videoAdmission": false,
+  "qualityAdmission": false,
+  "audio": "none",
+  "video": "none",
+  "source": {
+    "sceneSha256": "88ba7c09f2f5820cac7f1ffb84ff758eb904099a9132c6bcd7a6124c9d8defc0",
+    "nativeSha256": "c6a7a620c9a3081c91dd5becc7720b82d54da035b1cfee9a50133730572029e8",
+    "canonicalSha256": "34112629de16ea6b2b13cc4579c015299db88a5d322f2cb176e4c9645399cb61",
+    "sidecarSha256": "1c325791f08d82dbeec158993df0aa45e2cbec2a6859853bc0cd8cc4e04f2795",
+    "poseSetSha256": "d4e605ad44b842ae9af4fc62a5c88e060686c82fd25edd785ee75d93a9dded22",
+    "mathReceiptSha256": "c91f3e31fcba6aaec51d03ff8409e9c59a0fe997b901d1393e086ba15a194bff",
+    "sourceReceiptSha256": "24f964bf7468d8e8e976bca9f2d189f0460e272942cccf5162a9ced342a08da7",
+    "rawProjectionSha256": "784a255b967f7cc27871bc226d1fb7e2b04e14add9f2084e71720b774648db2b",
+    "rawRaysSha256": "8ef8cbb88a264bbab973bdf39032faf16181d1e8fee3c2c11599e866b75d83da",
+    "prior48StaticSeparateSha256": "8fd49147ba6ee31573f98fbaed7a0d22b7de7f6c452a7f377f1b7ba4217b8a01",
+    "modeAwareLineageSha256": "abb902e2e126b289c3b0d088e43f3df307774e004caead10436d2702e95f3bb8",
+    "prior48DriverSha256": "8de6dd01650d761aa727d260fbaa6db205c41876d6f0c6508a3547681943a5e6"
+  },
+  "importedFingerprint": "32673ce4b56e8580a563ae0eaafa89a3cf5cf7852b99612ca4ee64afd22b12e1",
+  "priorReferenceRig": {
+    "worldColor": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "worldStrength": 0.45,
+    "lights": [
+      {
+        "name": "REFERENCE W1 exterior key",
+        "location": [
+          4.5,
+          -9.774999618530273,
+          5.880000114440918
+        ],
+        "rotation": [
+          1.1450468301773071,
+          5.72661118525275e-09,
+          0.4314342439174652
+        ],
+        "power": 2600.0,
+        "size": 8.0
+      },
+      {
+        "name": "REFERENCE W1 overhead fill",
+        "location": [
+          -3.1500000953674316,
+          2.299999952316284,
+          8.399999618530273
+        ],
+        "rotation": [
+          0.43470168113708496,
+          3.611819110460601e-08,
+          -2.201477527618408
+        ],
+        "power": 1800.0,
+        "size": 9.0
+      },
+      {
+        "name": "REFERENCE W1 rear fill",
+        "location": [
+          3.5999999046325684,
+          8.050000190734863,
+          5.599999904632568
+        ],
+        "rotation": [
+          1.0899852514266968,
+          -8.414269281331599e-09,
+          2.7210655212402344
+        ],
+        "power": 1100.0,
+        "size": 7.0
+      }
+    ],
+    "proxies": [
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitchen-XF",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+        "location": [
+          -3.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      },
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitche",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+        "location": [
+          0.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      },
+      {
+        "name": "CG ONLY kitchen area reference fixture-cafe-P0-CEIL1-kitche.001",
+        "fixtureId": "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+        "location": [
+          3.0,
+          4.125,
+          2.688999891281128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energyIllustrative": 36.0,
+        "sizeX": 1.2100000381469727,
+        "sizeY": 0.07599999755620956,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": "RECTANGLE",
+        "sourceNativeOff": true
+      }
+    ]
+  },
+  "emitterRaysExact": 27,
+  "settings": {
+    "profile": "xfx3-cinematic-frame144-lighting-only-64spp-v1",
+    "width": 640,
+    "height": 360,
+    "samples": 64,
+    "seed": 17,
+    "threads": 1,
+    "denoise": false,
+    "adaptive": false,
+    "motionBlur": false,
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1,
+    "view": "AgX",
+    "encoding": "none"
+  },
+  "stage": "BEFORE_RENDER",
+  "visualAuditPlan": {
+    "48": "whole source façade and sign, blank/floating site risk, glass/white clipping and materials",
+    "144": "far-side tables, seating/ceiling and window light, foreground cropping and noise",
+    "228": "order and pickup fully framed, kitchen relation, counter material/lighting/noise"
+  },
+  "issue": "raw-to-actual-source-role/point:direct virtual-dining-task-seat0 kitchen-control [20, 150] ({'role': 'wall|wall-fictional-cafe-service-redesign-kitchen-front', 'mesh': 'Mesh_832', 'pointM': [-0.4170469045639038, 2.4549994468688965, 2.2170705795288086], 'distanceM': 4.139719486236572}, {'node': 850, 'name': '', 'role': 'wall|wall-fictional-cafe-service-redesign-kitchen-front', 'distanceM': 4.139720165508686, 'pointM': [-0.4170462716594947, 2.4549999982118607, 2.217070697173856]})"
+}
