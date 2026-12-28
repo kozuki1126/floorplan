@@ -1,0 +1,68 @@
+{
+  "oldInventory": [
+    1235,
+    "964e079e5fbf4bbb2f33ccf2f495f1b37c388baf1c45ad0cb4b68452fb71db80"
+  ],
+  "candidateInventory": [
+    1237,
+    "1901a6e5c3e598c36f7c70a55563576b2c38343b6e6417068e783555a061a20e"
+  ],
+  "diff": [
+    {
+      "path": "src/components/ViewPanel.tsx",
+      "before": {
+        "size": 49668,
+        "sha256": "ed63b1a43484769b0139b5a091762c39e80c3e982098b7bb1c52c4402aee132b",
+        "git": "0350ec056860f734100656bdea7314d9bdbb6821"
+      },
+      "after": {
+        "size": 51341,
+        "sha256": "f284ea00dc1ffd30c4a0607c4f32448cefeaf716ee01771c5f8eed839e4ac32e",
+        "git": "f49e9a600f32b2f1f366735c8334ad903629c854"
+      }
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.css",
+      "before": null,
+      "after": {
+        "size": 666,
+        "sha256": "a1cd234d3a5ec6ce8cf2c2d98837ef7477272649ec337b08895e2f8312038c2c",
+        "git": "d87e59b925b1f18b6c74d29e793fedc2d92f68b6"
+      }
+    },
+    {
+      "path": "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "before": null,
+      "after": {
+        "size": 6321,
+        "sha256": "1a60e6468ee6da182dc961abcbe2d88747518b6871b8a72887ef7e2196d1992e",
+        "git": "659b1c1624e6dc4a318ce08abfcace8789bea537"
+      }
+    }
+  ],
+  "baseAdopted": "83459ba",
+  "scope": "only readOnly&&viewMode==='plan'&&modelAssets.length>1; source-only no actual UI or build",
+  "unchanged": "Original savedModelLibrary JSX compared exact after indentation-only extraction; existing individual row source, actions, usage, IDs, metadata, legacy zero/one, editable and Three/split paths unchanged. Import actions/status outside, all underlay controls after original subtree. No App or source/geometry/export/registry changes.",
+  "summary": "Saved GLB count, explicit viewing cannot assign/delete, builtin count and appearance uncertified, protected asset count (current/recovery reference>0, not native quantity), selected fixture identity and assigned GLB name or absent/unconfirmed. Native summary Space/Enter stopPropagation only; Escape untouched, default collapsed. CSS group only 44px; no forced scroll or action callbacks.",
+  "syntax": "In-memory Oxc syntax transform PASS TSX and test. TSC/Vitest/Vite not run. Initial attempt TS7 native package had no old JS parser export (no source effect).",
+  "tests": {
+    "focused": [
+      "src/components/ViewPanelSavedGlbGroup.test.ts",
+      "src/components/ViewPanel.test.ts",
+      "src/components/ModelAssetLibraryRow.test.tsx",
+      "src/components/ViewPanelLevelAttributes.test.tsx",
+      "src/components/ViewPanelLayerGrid.test.tsx",
+      "src/components/ViewSectionBoxControls.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/App.test.ts"
+    ],
+    "scope": "New 11 checks (readonly plan multiple; editable modes; readonly legacy modes; zero/one; stale selection), original tests retained, target one worker --exclude evidence/**; verify actual path for section box if absent, no broad archives.",
+    "full": "After grant source1237 native full and offline repin, all4 raw/8 receipts exact to adopted1235, pair runtime8 exact; no browser claim."
+  },
+  "actualPreregged": {
+    "source": "exact adopted1235 and candidate1237 same-layout fresh dist; actual LOCAL MART native21/10 and café30/12 or alternate source with user-supplied underlay if needed, no fake design writes",
+    "workflow": "fresh A0/B/A1 1440/390/320 through actual public Output import, View mode plan viewing, selected fixture if available. Capture before scrolling original list; natural scroll reach to unchanged underlay controls/footer. B group default closed with all essential messages visible, keyboard Enter/Space and actual touch opens, all original nested rows and disabled actions exact, close; no auto focus or extra scroll. Measure height/actual pointer wheel/touch reach and horizontal overflow. No claim initial compact benefit absent live screenshots.",
+    "nonTarget": "Editing plan plus three/split readonly AND edit contexts same visible markup/layout/available row actions; state transition may remount presentation-only wrapper but no callbacks, native/history unchanged. Exact expanded asset library DOM/AX/usage/assignment protection vs same scope A0, non-target ordinary6 JSON/SVG/DXF/CSV bytes exact; preserve old browser startup EPERM HOLD. No GPU or physical/native device certification."
+  },
+  "noRootWrites": true
+}
