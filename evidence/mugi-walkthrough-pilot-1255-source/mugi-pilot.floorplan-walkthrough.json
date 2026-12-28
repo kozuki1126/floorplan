@@ -1,0 +1,177 @@
+{
+  "app": "floorplan-walkthrough-plan",
+  "version": 1,
+  "id": "mugi-current1255-6s-diagnostic-v1",
+  "title": "麦ノ庭 BAKERY・売場と製造窓の参考撮影計画",
+  "coordinateUnit": "mm",
+  "timeUnit": "seconds",
+  "axis": "plan-x-right-y-down-local-fl",
+  "source": {
+    "projectId": "fictional-bakery-mugi-20261227",
+    "documentVersion": 4,
+    "profile": "native-v4-scene-no-view-time-sha256-v1",
+    "sha256": "33d820d1c4b36588f0524bd23adbcd36a45c2426347c28115373bd1b5db6dd54"
+  },
+  "aspect": {
+    "width": 16,
+    "height": 9
+  },
+  "frameRate": 4,
+  "shots": [
+    {
+      "id": "sales-approach",
+      "title": "売場・陳列棚へ近づく",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 3,
+      "transition": {
+        "kind": "start"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 24.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 1200.0,
+            "yMm": 12100.0
+          },
+          {
+            "timeSeconds": 3,
+            "xMm": 950.0,
+            "yMm": 10150.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 5200.0,
+              "yMm": 9100.0,
+              "flMm": 1150.0
+            },
+            {
+              "timeSeconds": 3,
+              "xMm": 3251.3,
+              "yMm": 9173.2,
+              "flMm": 1020.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "production-window",
+      "title": "製造窓・客側から観察",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 1.5,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 26.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 2350.0,
+            "yMm": 7986.0
+          },
+          {
+            "timeSeconds": 1.5,
+            "xMm": 2350.0,
+            "yMm": 7986.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 2600.0,
+              "yMm": 5300.0,
+              "flMm": 1650.0
+            },
+            {
+              "timeSeconds": 1.5,
+              "xMm": 2600.0,
+              "yMm": 5300.0,
+              "flMm": 1650.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "production-staff",
+      "title": "厨房・独立したスタッフ側参考視点",
+      "levelId": "level_ground",
+      "domain": "interior",
+      "durationSeconds": 1.5,
+      "transition": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      },
+      "eyeHeightMm": 1620,
+      "lens": {
+        "focalLengthMm": 24.0,
+        "sensorWidthMm": 36,
+        "nearClipMm": 50
+      },
+      "position": {
+        "interpolation": "linear",
+        "keys": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4800.0,
+            "yMm": 4900.0
+          },
+          {
+            "timeSeconds": 1.5,
+            "xMm": 4800.0,
+            "yMm": 4900.0
+          }
+        ]
+      },
+      "aim": {
+        "kind": "target",
+        "track": {
+          "interpolation": "linear",
+          "keys": [
+            {
+              "timeSeconds": 0,
+              "xMm": 4800.0,
+              "yMm": 800.0,
+              "flMm": 1150.0
+            },
+            {
+              "timeSeconds": 1.5,
+              "xMm": 4800.0,
+              "yMm": 800.0,
+              "flMm": 1150.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
