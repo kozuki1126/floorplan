@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL MART phase1 independent raw discovery source candidate, no actual execution; no renderer/video/package admission",
+  "sourceCommit": "64ab7e078c45c124f8f34dff5de21e2d7bc766d1",
+  "sourceInventory": {
+    "files": 1226,
+    "sha256": "7e1015248c99e6cfac7ca9e8b62042c447e33e1e5d850673be0eeea2a579aa07"
+  },
+  "native": {
+    "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+    "bytes": 40326,
+    "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+    "canonicalActual": "71c0b53f8dfe0a62960cdffbc367381b9b32fcc7e16e83951a697e21097ac068"
+  },
+  "phase0Actual": {
+    "proofGit": "04e4a17b156c53f0d81d3ce995b5247b71411074",
+    "archiveGit": "cf639eb0c3f2ef594e3225ea607268a7356dd138",
+    "receiptSha": "217cb93ad25025d2dd92f4b1b40bce816b8939ef67a0d78343ea878124a68e34",
+    "supervisorSha": "21d04e8b322a5b0fd556e1d8ab2bee03c2331a25eac4f327f88a5b52e4fecac0",
+    "path": "/tmp/offline-cg-result-localmart-phase0-v1"
+  },
+  "sourceFiles": [
+    {
+      "path": "scripts/offline-cg/localmartRawDiscovery.worker.ts",
+      "bytes": 41027,
+      "sha256": "0537e58b2c86c8ba32bbbf85dc6146496bf0578f5dfce71791a7cdbaf8a77781",
+      "git": "24164b0cc50dce1a87fb6745cf4ebf7ab621d129",
+      "staticSyntax": "unlinked",
+      "remoteGit": "24164b0cc50dce1a87fb6745cf4ebf7ab621d129",
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/vitest.localmart-raw.config.ts",
+      "bytes": 264,
+      "sha256": "e583a2067dab396a0dcc5394338aa35448099b51eb4ce73ffb2171195c013353",
+      "git": "5c7e88e34712a27d4e92208719837f14f9a101f2",
+      "staticSyntax": "unlinked",
+      "remoteGit": "5c7e88e34712a27d4e92208719837f14f9a101f2",
+      "ok": true
+    },
+    {
+      "path": "scripts/offline-cg/localmartRawSupervisor.mjs",
+      "bytes": 8575,
+      "sha256": "5827047928793a198f5b94f27ee20d015ae728e1c16cf05fcbd83f23d6c99c5a",
+      "git": "f18bfe11269bebe912f148fd521d6463fde2edba",
+      "staticSyntax": "unlinked",
+      "remoteGit": "f18bfe11269bebe912f148fd521d6463fde2edba",
+      "ok": true
+    },
+    {
+      "path": "localmartRawCompare.py",
+      "bytes": 9151,
+      "sha256": "dd80b4ebb02f33936e1ec5387bdfdaeca047840f89603cd6e5e2c94207bf97da",
+      "git": "003fe91b9a671029cf4ed5063987ac4da35080ee",
+      "staticSyntax": "compile-only",
+      "remoteGit": "003fe91b9a671029cf4ed5063987ac4da35080ee",
+      "ok": true
+    }
+  ],
+  "officialPrefix": {
+    "sha256": "6488f3bc84dc4abb9f81abd71ebaa8c9556f448fc281b400ff3ef950baeb5e82",
+    "bytes": 13547,
+    "source": "officialSourceDiagnostic.worker.ts before standard test; only imports changed to private discovery, adapter same"
+  },
+  "stage": "/tmp/offline-cg-source-localmart-1226-raw",
+  "commands": {
+    "a0": "node scripts/offline-cg/localmartRawSupervisor.mjs /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json A0 /tmp/offline-cg-result-localmart-raw-a0-v1",
+    "a1": "node scripts/offline-cg/localmartRawSupervisor.mjs /workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json A1 /tmp/offline-cg-result-localmart-raw-a1-v1",
+    "comparison": "python /tmp/localmartRawCompare.py /tmp/offline-cg-result-localmart-raw-a0-v1 /tmp/offline-cg-result-localmart-raw-a1-v1"
+  },
+  "strict": {
+    "phase0ActualCanonicalExact": true,
+    "sourcePrePost": true,
+    "sourceGeometryUnchanged": true,
+    "assets10Fixtures21": true,
+    "fixtureTriangles46066": true,
+    "aabbToleranceMm": 0.1,
+    "openingGroupsExactlyFiveOnce": true,
+    "tenantAuthorityOption": false,
+    "registeredCeilingCount": 0,
+    "proceduralImagesActual": true,
+    "serialQueue": true,
+    "wholeGlbByteExactRequiredA0A1": true,
+    "receiptOnlyArmManifestAllowed": true,
+    "independentRawVertexAabb": true,
+    "rawExpectedSha": null,
+    "normalFourAdmissionUnchanged": true
+  },
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "packageAdmission": false
+}
