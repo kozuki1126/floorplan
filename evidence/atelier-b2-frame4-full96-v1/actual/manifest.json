@@ -1,0 +1,405 @@
+{
+  "terminal": "HOLD_B2_FRAME4_FULL96_LOCAL_QUALITY",
+  "prereg": "b6cc8c0d4d4cc300cb078b693c1b79c0a1087944",
+  "runner": "8380615d377562724335380ca4b9cfc170552651",
+  "independentRunner": "35b3e353ccbaf16d19e0f658d58bec1e50563e04",
+  "contactSource": "e3ccd7e2240c8b7d1281b5168aefefd0720e6e5e",
+  "partialSource": "602a07b73bb6de9e42e14288d58f0cba24089749",
+  "actual": {
+    "passed": 24,
+    "total": 26,
+    "failed": [
+      "floorMeanDeltaDN5",
+      "floorLinearMedian10pct"
+    ],
+    "gates": {
+      "A0A1Historical32DecodedExact": true,
+      "A0A1FloatExact": true,
+      "floorPureOwner": true,
+      "floorHPNoiseReduction30pct": true,
+      "floorMeanDeltaDN5": false,
+      "floorLinearMean5pct": true,
+      "floorLinearMedian10pct": false,
+      "wallPureOwner": true,
+      "wallHPNoiseReduction30pct": true,
+      "wallMeanDeltaDN5": true,
+      "wallLinearMean5pct": true,
+      "wallLinearMedian10pct": true,
+      "clothPureOwner": true,
+      "clothHPNoiseReduction30pct": true,
+      "clothMeanDeltaDN5": true,
+      "clothLinearMean5pct": true,
+      "clothLinearMedian10pct": true,
+      "edge54SourceRowsExact": true,
+      "edgeContrast80to125": true,
+      "edgeShiftAtMost1": true,
+      "edgeWidthGrowthAtMostQuarter": true,
+      "BTimeAtMost3p5x": true,
+      "BRssBound": true,
+      "A1RetentionBound": true,
+      "MemoryPre4GiB": true,
+      "MemoryMin3GiB": true
+    },
+    "roi": {
+      "floor": {
+        "box": [
+          300,
+          230,
+          340,
+          270
+        ],
+        "owner": "Shell_Floor",
+        "beforeHP": 47.15837003921736,
+        "afterHP": 20.01711228560086,
+        "ratio": 0.4244657368130924,
+        "meanDeltaDN": 12.23440637500002,
+        "linMeanAbs": 0.00020301426669489187,
+        "linMedianAbs": 0.16427919547352873
+      },
+      "wall": {
+        "box": [
+          300,
+          45,
+          340,
+          85
+        ],
+        "owner": "wall-atelier-facility-west-reference",
+        "beforeHP": 14.897952368512874,
+        "afterHP": 7.18601204309388,
+        "ratio": 0.4823489742309596,
+        "meanDeltaDN": 1.8372523749999914,
+        "linMeanAbs": 0.00159806171053902,
+        "linMedianAbs": 0.0018983871029978718
+      },
+      "cloth": {
+        "box": [
+          199,
+          110,
+          216,
+          137
+        ],
+        "owner": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+        "beforeHP": 14.075660141846047,
+        "afterHP": 7.960085522608873,
+        "ratio": 0.5655212929547825,
+        "meanDeltaDN": 2.4544400871459686,
+        "linMeanAbs": 0.024425731204614987,
+        "linMedianAbs": 0.040331477603641086
+      }
+    },
+    "edges": {
+      "A0": {
+        "contrastDN": 88.75220462962956,
+        "positionPx": 0.1460472810557783,
+        "widthPx": 2.2165475182203567
+      },
+      "B96": {
+        "contrastDN": 88.80180277777778,
+        "positionPx": 0.18592874992222613,
+        "widthPx": 1.758539571453791
+      },
+      "contrastRatio": 1.0005588384914514,
+      "shiftPx": 0.03988146886644783,
+      "widthGrowth": -0.45800794676656564
+    },
+    "cost": {
+      "renderRatio": 2.634931460903067,
+      "perArm": {
+        "A0": {
+          "seconds": 119.94372161000501,
+          "rssPeakKiB": 483972,
+          "memAvailableMinKiB": 4565168
+        },
+        "B96": {
+          "seconds": 314.8078563140007,
+          "rssPeakKiB": 495708,
+          "memAvailableMinKiB": 4535780
+        },
+        "A1": {
+          "seconds": 119.00583816799917,
+          "rssPeakKiB": 493300,
+          "memAvailableMinKiB": 4542268
+        }
+      }
+    },
+    "scope": "Same exact fixed camera full640 still frame4 only, no interpolation/temporal walkthrough/AAA claim."
+  },
+  "files": {
+    "b2-frame4-hi-owners.npz": {
+      "bytes": 6446,
+      "sha256": "59c78a721a8ea956e89046daf3b665f81df0650d821cdeb2ff99cb375cdc905f",
+      "git": "360538c7a727f1b90bcf3acd25dc34e61bbfd16b",
+      "mode": "100644"
+    },
+    "b2-static-owners.npz": {
+      "bytes": 22148,
+      "sha256": "cd53192038f957f729ccf8e774b5831981395813ff2bba57fc41e65420fd9107",
+      "git": "2106d3bdd8ab1c2cf3e989773d1841bb6ac43e86",
+      "mode": "100644"
+    },
+    "b2-static-proof.json": {
+      "bytes": 608175,
+      "sha256": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+      "git": "0fafbf2288a4ed24286fc608e55a8d858f33f798",
+      "mode": "100644"
+    },
+    "current-pointer-proof.json": {
+      "bytes": 629195,
+      "sha256": "939bf84ec8bb47775222125d635747745d42e1bdc9f64fc77da8a61a32a6b4ec",
+      "git": "38bf4f1d3a9b0d59b31675349bc5e83a0700762c",
+      "mode": "100644"
+    },
+    "prior-pointer-diagnosis.json": {
+      "bytes": 629195,
+      "sha256": "d9321c304555e47a7905e9f19a0f535709a7b83645e10f6c0309263486bef6a7",
+      "git": "add9c2ab9ce4c9b3616acf6413a4b07518225a33",
+      "mode": "100644"
+    },
+    "A0.png": {
+      "bytes": 578545,
+      "sha256": "e76d574718497b8b561a65bb5c40ec38c1cebb974112103db42147339e518f07",
+      "git": "35d15635465d656fe82a8b2d76335c9bc2e20945",
+      "mode": "100644"
+    },
+    "B96.png": {
+      "bytes": 504473,
+      "sha256": "ce66a1261ef1d08f6814f166c378bcea879195a29aae5d8641759e68d0ec954a",
+      "git": "9abbf4398de2d53e78fd42fc143fc497b071deb4",
+      "mode": "100644"
+    },
+    "A1.png": {
+      "bytes": 578545,
+      "sha256": "9c548bfb375737be3376883336842a6bbc338844b0f3787cada3cbe1064c7a59",
+      "git": "2cc285f12f376b9b95193cfd077de1740577a5a8",
+      "mode": "100644"
+    },
+    "receipt.json": {
+      "bytes": 178469,
+      "sha256": "ae7d0b33bb59dafe29ae587e1276d2b2a7aed81d08df82e2fad99f3db53f64e9",
+      "git": "d99a1e3ec28d75d0d1d59f097d2482a9d98b58c3",
+      "mode": "100644"
+    },
+    "independent.json": {
+      "bytes": 3947,
+      "sha256": "399eacd0830e44a879141a4d45c0500a0bd872dbdffa0a19cbda3d3a5a00d5f0",
+      "git": "f5aa4901f0fbb48c712f6bb37c9c7d5fd50e8a1a",
+      "mode": "100644"
+    },
+    "atelier-b2-frame4-full96-v1-root.log": {
+      "bytes": 105576,
+      "sha256": "c814ead5bfe41d640904d28479006d83c0057414ed462b8706e186093fc0aeca",
+      "git": "fa4bac3cd072b1cf9822b5edcf2cf1b03dc37464",
+      "mode": "100644"
+    }
+  },
+  "splitOriginals": [
+    {
+      "path": "A0.exr",
+      "bytes": 2736361,
+      "sha256": "0a7523cfa551ec5ebf4e47528c853cf68b82a61934fe2dd10a139f91a87ec925",
+      "wholeGit": "15199cfee05e4e1799f4fa2820357d73492aca18",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 491520,
+          "sha256": "9982acb9fc75a0b603632da4ebc403d3ab51f8626adbf4aefe4600da219601c8",
+          "git": "4156629a66f45090cd1282c82ba0014e67191c13",
+          "path": "A0.exr.part00",
+          "mode": "100644"
+        },
+        {
+          "offset": 491520,
+          "bytes": 491520,
+          "sha256": "ff7f264acb919ff993565462f373f7ed792c00c77554ba8397ed08f0c8da633b",
+          "git": "f340d8a593927c3e77c1dac9ca7f46708ff303c8",
+          "path": "A0.exr.part01",
+          "mode": "100644"
+        },
+        {
+          "offset": 983040,
+          "bytes": 491520,
+          "sha256": "3a2f73aef1fd2de5b22f0e2e937a5b7c1d26dededee5f1947236905ffe61d399",
+          "git": "373e1f6abe512ab9110bf972403f28e46641780f",
+          "path": "A0.exr.part02",
+          "mode": "100644"
+        },
+        {
+          "offset": 1474560,
+          "bytes": 491520,
+          "sha256": "b15285cdd17c6ba3590b8922b4a7a3f1267771d16ccb7e4ec947a35432f3a34e",
+          "git": "21e59fdd9aa2f31a1166cd0f77a0bf1efe8eaacf",
+          "path": "A0.exr.part03",
+          "mode": "100644"
+        },
+        {
+          "offset": 1966080,
+          "bytes": 491520,
+          "sha256": "73cef9966fca09b77b5784989d2a859bde323dfa7c9f646bbec53472c1c3b661",
+          "git": "ca0d3cfc764416d231d955352f507aadb5ea9c03",
+          "path": "A0.exr.part04",
+          "mode": "100644"
+        },
+        {
+          "offset": 2457600,
+          "bytes": 278761,
+          "sha256": "87d7dc11a154e2e01a0547ab932720c237d56f352d23fa0ea64d16eaac1a87d4",
+          "git": "d34fa5af1d1ece16b53620f5a2fb09ad9c8ea826",
+          "path": "A0.exr.part05",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "B96.exr",
+      "bytes": 2716013,
+      "sha256": "266864fbc79d00e933d9638bd8b1ae23485915b4a081a2001f4f0f0741b9b972",
+      "wholeGit": "ac489d8bd95795fadb20a8ba85718736ba670d83",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 491520,
+          "sha256": "675a71da1583c4c9154482965658a81de41c78cad401ff82975b2dd7d25469b9",
+          "git": "1728732ddaa9360b16303244176bcce12367aebc",
+          "path": "B96.exr.part00",
+          "mode": "100644"
+        },
+        {
+          "offset": 491520,
+          "bytes": 491520,
+          "sha256": "17719b7103a4360fe07a428cb5aa856327825e3e7aac8da549fb2298d9701cc4",
+          "git": "70dfbd099c2ba6043f453250ef6ea64374018305",
+          "path": "B96.exr.part01",
+          "mode": "100644"
+        },
+        {
+          "offset": 983040,
+          "bytes": 491520,
+          "sha256": "3ca0332ff495edea22a867c581200f6726efb96f3880059beadce75cc2490389",
+          "git": "0cf533dc158dbb17d02265443da2eee5acf50d3f",
+          "path": "B96.exr.part02",
+          "mode": "100644"
+        },
+        {
+          "offset": 1474560,
+          "bytes": 491520,
+          "sha256": "c4e6b9cace86027486b50741be36e36adc5564b48d29d3fb179eb7b4bbe6a33e",
+          "git": "9863979a0861663446068f9d413469239f44aa61",
+          "path": "B96.exr.part03",
+          "mode": "100644"
+        },
+        {
+          "offset": 1966080,
+          "bytes": 491520,
+          "sha256": "b74cd230d04ce0acecfbe11ef04bacbc974a91ec4e6a5394141aa3203c081eed",
+          "git": "f7fd62359ebf11dc523ba9633b9bfa9cb342e381",
+          "path": "B96.exr.part04",
+          "mode": "100644"
+        },
+        {
+          "offset": 2457600,
+          "bytes": 258413,
+          "sha256": "bb6c0639998fb035cf5b3211e13c240b497fb6a222d6700c1bced1463ed3b14f",
+          "git": "61b9fcb411e312f2c442d2e556fbb929380b3d33",
+          "path": "B96.exr.part05",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "A1.exr",
+      "bytes": 2736361,
+      "sha256": "3f83f1dd1669c9a23eb5bf93944d8b6acd8913b3d17f0c86b64963682fb9372d",
+      "wholeGit": "7afd1231cbba86f695ce3de2ba9c4af5c1a2c6ce",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 491520,
+          "sha256": "50d4f46a8434fb4372daeaba57cf3f561e77f6d76c2acfdae06518fb11b17ec7",
+          "git": "e3eae6f2634b986839600770ad9e18b72b719a53",
+          "path": "A1.exr.part00",
+          "mode": "100644"
+        },
+        {
+          "offset": 491520,
+          "bytes": 491520,
+          "sha256": "ff7f264acb919ff993565462f373f7ed792c00c77554ba8397ed08f0c8da633b",
+          "git": "f340d8a593927c3e77c1dac9ca7f46708ff303c8",
+          "path": "A1.exr.part01",
+          "mode": "100644"
+        },
+        {
+          "offset": 983040,
+          "bytes": 491520,
+          "sha256": "3a2f73aef1fd2de5b22f0e2e937a5b7c1d26dededee5f1947236905ffe61d399",
+          "git": "373e1f6abe512ab9110bf972403f28e46641780f",
+          "path": "A1.exr.part02",
+          "mode": "100644"
+        },
+        {
+          "offset": 1474560,
+          "bytes": 491520,
+          "sha256": "b15285cdd17c6ba3590b8922b4a7a3f1267771d16ccb7e4ec947a35432f3a34e",
+          "git": "21e59fdd9aa2f31a1166cd0f77a0bf1efe8eaacf",
+          "path": "A1.exr.part03",
+          "mode": "100644"
+        },
+        {
+          "offset": 1966080,
+          "bytes": 491520,
+          "sha256": "73cef9966fca09b77b5784989d2a859bde323dfa7c9f646bbec53472c1c3b661",
+          "git": "ca0d3cfc764416d231d955352f507aadb5ea9c03",
+          "path": "A1.exr.part04",
+          "mode": "100644"
+        },
+        {
+          "offset": 2457600,
+          "bytes": 278761,
+          "sha256": "87d7dc11a154e2e01a0547ab932720c237d56f352d23fa0ea64d16eaac1a87d4",
+          "git": "d34fa5af1d1ece16b53620f5a2fb09ad9c8ea826",
+          "path": "A1.exr.part05",
+          "mode": "100644"
+        }
+      ],
+      "derivedComparison": false
+    },
+    {
+      "path": "atelier-b2-frame4-full96-actual-comparison.png",
+      "bytes": 1221739,
+      "sha256": "a9581f3b09183da00374352e3f459d7dc7ed1ed1f2b9fd1098428bf93ed140af",
+      "wholeGit": "402f86afd6eff025ddb98aa80da872b4d953ddc8",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 491520,
+          "sha256": "547877307b1bbbc7ddc48929fd912b1a9de958306b23896635a057fec02763a8",
+          "git": "170ffaa2f0655a9cddd96d9c71dd8cf79bc64541",
+          "path": "atelier-b2-frame4-full96-actual-comparison.png.part00",
+          "mode": "100644"
+        },
+        {
+          "offset": 491520,
+          "bytes": 491520,
+          "sha256": "c7268472febb48009131417961eb4515d3826a4b53da14fb584614f92b82f5f5",
+          "git": "1a308bb919000ab0440d46352acc313ba3dab975",
+          "path": "atelier-b2-frame4-full96-actual-comparison.png.part01",
+          "mode": "100644"
+        },
+        {
+          "offset": 983040,
+          "bytes": 238699,
+          "sha256": "9cc35ba6e7e6d5c0f19a9e5eb49b6950e086dd1987053c31717ef1608a3c158e",
+          "git": "c32977a20fc9b932e98c3bced4c1e14cd7b6c9f1",
+          "path": "atelier-b2-frame4-full96-actual-comparison.png.part02",
+          "mode": "100644"
+        }
+      ],
+      "derivedComparison": true
+    }
+  ],
+  "sourceProof": "A0 historical frame4 decoded exact independently matched; source semantic/owner/pointer exact retained. A0/A1 float bit exact from independent. A0 and A1 EXR identical parts1–5, different headers part0, all original bytes preserved.",
+  "visual": "Root contact 1340×620 SHA a9581f3b09183da00374352e3f459d7dc7ed1ed1f2b9fd1098428bf93ed140af, native A0/B96 panels independently pixel exact, root Library uploaded. Whole scene still sparse with pronounced floor grain. No AAA/video/runtime/lighting/source change.",
+  "noRetune": true,
+  "noRerender": true,
+  "noBranchMoveByChild": true,
+  "binaryReadback": "All Git create SHA matched expected local bytes; root may attach to branch and binary readback as separately required."
+}

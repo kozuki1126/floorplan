@@ -1,0 +1,142 @@
+{
+  "terminal": "HOLD_V4_A1_RESOURCE_INDEPENDENT_READBACK",
+  "scope": "Read-only prior A0/B verified actual images, all A1 proposals geometry/masks/source exact but no A1 PNG, causal/image quality HOLD. No native/physical/stock/price/video claim.",
+  "crossProcessStaticKeyCount": 14,
+  "arms": {
+    "oldA0": {
+      "receiptSHA": "ff73796b10eb39999027783d49df6a5838a27677528635c48e7da0603373fe73",
+      "terminal": "HOLD_EAST34_DETAIL_RENDER",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": "AssertionError(('RESOURCE_HOLD', 4471428, 1752969216))",
+      "frames": [
+        {
+          "arm": "A0",
+          "bytes": 557377,
+          "pngSha256": "9849aa123a64cbe3de04ae9807242ab49d6cb2067afb7a07c9bdc461a310701b",
+          "decodedRgbSha256": "c33aefb9991ae3f39d6cc8c135e0e0fadb96b77d9b48177e17effa0d8e6de0e7",
+          "seconds": 100.16388434499822
+        }
+      ]
+    },
+    "A0": {
+      "receiptSHA": "eb2b04cb55c809cb044721c901d4df0b7c0956fd563150b290a33c1e7703d044",
+      "terminal": "CAPTURED_EAST34_DETAIL_SEPARATE_ARM_PENDING_INDEPENDENT",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": null,
+      "frames": [
+        {
+          "arm": "A0",
+          "bytes": 557377,
+          "pngSha256": "05813c27506e82ee4525fccb48136896e949b7c0182dfbbe45277c38743a01f5",
+          "decodedRgbSha256": "c33aefb9991ae3f39d6cc8c135e0e0fadb96b77d9b48177e17effa0d8e6de0e7",
+          "seconds": 110.94108452200453
+        }
+      ]
+    },
+    "B": {
+      "receiptSHA": "f657a4fea6837cb5b2d9d012089f2b5ac717b613e4ad52dfc0c23c2576897189",
+      "terminal": "CAPTURED_EAST34_DETAIL_SEPARATE_ARM_PENDING_INDEPENDENT",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": null,
+      "frames": [
+        {
+          "arm": "B",
+          "bytes": 558242,
+          "pngSha256": "60de74f029d14cbb4c1e9ad1b109d88fff5bda2ed47b13255db70056e0e1b983",
+          "decodedRgbSha256": "6cecb4b9c789c43c2f728a018584b79ba72d03982638421641e581fb8e7fd79d",
+          "seconds": 134.31189306500164
+        }
+      ]
+    },
+    "A1V2HOLD": {
+      "receiptSHA": "e81db1adb0ce68c40c661874d21a20309b1e7d5ed34cc0bd6d2ffb34135e2ca5",
+      "terminal": "HOLD_EAST34_DETAIL_RENDER",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": "AssertionError(('RESOURCE_HOLD', 4490620, 1718210560))",
+      "frames": []
+    },
+    "A1V3HOLD": {
+      "receiptSHA": "4be51d5cf7845593e3640ba785801be044b5b40ec0e95eb50c137da44adf60c1",
+      "terminal": "HOLD_EAST34_DETAIL_RENDER",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": "AssertionError(('RESOURCE_HOLD', 4461832, 1704185856))",
+      "frames": []
+    },
+    "A1V4HOLD": {
+      "receiptSHA": "754b4d52ef11462369fb2711a9124bde97847c0dcbddc5258b67e1e881466813",
+      "terminal": "HOLD_EAST34_DETAIL_RENDER",
+      "keysExact": 14,
+      "maskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "error": "AssertionError(('RESOURCE_HOLD', 4497220, 1681797120))",
+      "frames": []
+    }
+  },
+  "oldA0ToV2A0": {
+    "decodedExact": true,
+    "IDATExact": true,
+    "nonVolatileExact": true,
+    "rawExact": false,
+    "predeclaredVolatileDiffs": [
+      "Date",
+      "RenderTime",
+      "cycles.ViewLayer.total_time",
+      "cycles.ViewLayer.render_time",
+      "cycles.ViewLayer.synchronization_time"
+    ]
+  },
+  "scratchRelease": {
+    "scope": "Verification-only Python arrays/BVH/cache references; no scene datablock mutation, no threshold change",
+    "released": [
+      "sb",
+      "so",
+      "st",
+      "pb",
+      "po",
+      "pt",
+      "volume",
+      "overlaps",
+      "lo",
+      "hi",
+      "vv",
+      "dep",
+      "xy",
+      "native",
+      "new",
+      "pix",
+      "host",
+      "protected",
+      "floor",
+      "intercept",
+      "prior",
+      "z",
+      "m",
+      "j",
+      "buf",
+      "mapping",
+      "refs",
+      "lines",
+      "proof0"
+    ],
+    "before": {
+      "memAvailableKiB": 4471660,
+      "processRSSKiB": 575524
+    },
+    "after": {
+      "memAvailableKiB": 4497220,
+      "processRSSKiB": 518140
+    },
+    "gcCollected": 165,
+    "sourceRigCameraGuardExact": true,
+    "staticMaskSHA": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+    "staticReceiptSHA": "80bfbecce3e8e9ab3c56b62b73b4cc4e7d2c2bb4aa0dc367a3f5429de98c178d"
+  },
+  "RSSDeltaKiB": -57384,
+  "RSSPctReduction": 9.970739708509113,
+  "hostMemAvailableDeltaKiB": 25560,
+  "memGateShortfallKiB": 2780
+}

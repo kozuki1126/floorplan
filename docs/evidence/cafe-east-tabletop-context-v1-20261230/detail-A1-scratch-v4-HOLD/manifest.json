@@ -1,0 +1,62 @@
+{
+  "terminal": "HOLD_V4_A1_RESOURCE_INDEPENDENT_READBACK",
+  "scope": "Verification scratch release measured, still A1 prerender memory gate HOLD; no A1 PNG or causal local pass, whole scene quality HOLD. Prior source and V1/V2/V3 HOLDs intact.",
+  "scratchRelease": {
+    "processRSSKiBBefore": 575524,
+    "processRSSKiBAfter": 518140,
+    "processRSSDeltaKiB": -57384,
+    "hostMemAvailableKiBBefore": 4471660,
+    "hostMemAvailableKiBAfter": 4497220,
+    "hostMemAvailableDeltaKiB": 25560,
+    "resourceGateKiB": 4500000,
+    "shortfallKiB": 2780,
+    "gcCollected": 165,
+    "sourceRigCameraGuardExact": true
+  },
+  "members": [
+    {
+      "path": "docs/evidence/cafe-east-tabletop-context-v1-20261230/detail-A1-scratch-v4-HOLD/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1aee0c0b5ce6efd132e3217b8d1575f47ccf519d",
+      "sha256": "754b4d52ef11462369fb2711a9124bde97847c0dcbddc5258b67e1e881466813",
+      "bytes": 15035
+    },
+    {
+      "path": "docs/evidence/cafe-east-tabletop-context-v1-20261230/detail-A1-scratch-v4-HOLD/masks.npz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f11d3f7553708c0fe1d97037189dc82642414b2",
+      "sha256": "c655673d50ee75477211a383177b477712e93ca01f5660b8c193b24b2b8a9c63",
+      "bytes": 25695
+    },
+    {
+      "path": "docs/evidence/cafe-east-tabletop-context-v1-20261230/detail-A1-scratch-v4-HOLD/actual.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68ca12d565efd0ed35d145ab3a39c5bd843a70f7",
+      "sha256": "15ee7545ab380de0f2afd345961d49c49e16531de93b289880b6b08f516bf74e",
+      "bytes": 42369
+    },
+    {
+      "path": "docs/evidence/cafe-east-tabletop-context-v1-20261230/detail-A1-scratch-v4-HOLD/independent.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1ce1817e24c38e86765ae4f771aca52d3131347",
+      "sha256": "208d8a301958dca3e9e8aeda3103f7aaf6a10bc54d95a76968467f625e8e4523",
+      "bytes": 4414
+    },
+    {
+      "path": "docs/evidence/cafe-east-tabletop-context-v1-20261230/detail-A1-scratch-v4-HOLD/independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a00c52424cf008490687b15d9fdac2eff0bacca",
+      "sha256": "2169d2e5eecae6fd8acba8292eab2c42831b0099cb45214c27f2b86cab693cf3",
+      "bytes": 4759
+    }
+  ],
+  "derivedGLB": {
+    "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "bytes": 9963616
+  }
+}

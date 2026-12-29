@@ -1,0 +1,134 @@
+{
+  "terminal": "HOLD_B2_FRAME4_FULL96_LOCAL_QUALITY",
+  "wholeQualityAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "raw": {
+    "A0": {
+      "PNG": "e76d574718497b8b561a65bb5c40ec38c1cebb974112103db42147339e518f07",
+      "EXR": "0a7523cfa551ec5ebf4e47528c853cf68b82a61934fe2dd10a139f91a87ec925",
+      "floatSHA": "9e7e2ebf0858d688e4cdff996eabfeb55e9846580b8afdf0b85a09960721662d"
+    },
+    "B96": {
+      "PNG": "ce66a1261ef1d08f6814f166c378bcea879195a29aae5d8641759e68d0ec954a",
+      "EXR": "266864fbc79d00e933d9638bd8b1ae23485915b4a081a2001f4f0f0741b9b972",
+      "floatSHA": "68ab8b4d7487b7d6a755067797b144329d7e161293c9e59b1509d868bca26634"
+    },
+    "A1": {
+      "PNG": "9c548bfb375737be3376883336842a6bbc338844b0f3787cada3cbe1064c7a59",
+      "EXR": "3f83f1dd1669c9a23eb5bf93944d8b6acd8913b3d17f0c86b64963682fb9372d",
+      "floatSHA": "9e7e2ebf0858d688e4cdff996eabfeb55e9846580b8afdf0b85a09960721662d"
+    }
+  },
+  "roi": {
+    "floor": {
+      "box": [
+        300,
+        230,
+        340,
+        270
+      ],
+      "owner": "Shell_Floor",
+      "beforeHP": 47.15837003921736,
+      "afterHP": 20.01711228560086,
+      "ratio": 0.4244657368130924,
+      "meanDeltaDN": 12.23440637500002,
+      "linMeanAbs": 0.00020301426669489187,
+      "linMedianAbs": 0.16427919547352873
+    },
+    "wall": {
+      "box": [
+        300,
+        45,
+        340,
+        85
+      ],
+      "owner": "wall-atelier-facility-west-reference",
+      "beforeHP": 14.897952368512874,
+      "afterHP": 7.18601204309388,
+      "ratio": 0.4823489742309596,
+      "meanDeltaDN": 1.8372523749999914,
+      "linMeanAbs": 0.00159806171053902,
+      "linMedianAbs": 0.0018983871029978718
+    },
+    "cloth": {
+      "box": [
+        199,
+        110,
+        216,
+        137
+      ],
+      "owner": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+      "beforeHP": 14.075660141846047,
+      "afterHP": 7.960085522608873,
+      "ratio": 0.5655212929547825,
+      "meanDeltaDN": 2.4544400871459686,
+      "linMeanAbs": 0.024425731204614987,
+      "linMedianAbs": 0.040331477603641086
+    }
+  },
+  "edges": {
+    "A0": {
+      "contrastDN": 88.75220462962956,
+      "positionPx": 0.1460472810557783,
+      "widthPx": 2.2165475182203567
+    },
+    "B96": {
+      "contrastDN": 88.80180277777778,
+      "positionPx": 0.18592874992222613,
+      "widthPx": 1.758539571453791
+    },
+    "contrastRatio": 1.0005588384914514,
+    "shiftPx": 0.03988146886644783,
+    "widthGrowth": -0.45800794676656564
+  },
+  "cost": {
+    "renderRatio": 2.634931460903067,
+    "perArm": {
+      "A0": {
+        "seconds": 119.94372161000501,
+        "rssPeakKiB": 483972,
+        "memAvailableMinKiB": 4565168
+      },
+      "B96": {
+        "seconds": 314.8078563140007,
+        "rssPeakKiB": 495708,
+        "memAvailableMinKiB": 4535780
+      },
+      "A1": {
+        "seconds": 119.00583816799917,
+        "rssPeakKiB": 493300,
+        "memAvailableMinKiB": 4542268
+      }
+    }
+  },
+  "scope": "Same exact fixed camera full640 still frame4 only, no interpolation/temporal walkthrough/AAA claim.",
+  "gates": {
+    "A0A1Historical32DecodedExact": true,
+    "A0A1FloatExact": true,
+    "floorPureOwner": true,
+    "floorHPNoiseReduction30pct": true,
+    "floorMeanDeltaDN5": false,
+    "floorLinearMean5pct": true,
+    "floorLinearMedian10pct": false,
+    "wallPureOwner": true,
+    "wallHPNoiseReduction30pct": true,
+    "wallMeanDeltaDN5": true,
+    "wallLinearMean5pct": true,
+    "wallLinearMedian10pct": true,
+    "clothPureOwner": true,
+    "clothHPNoiseReduction30pct": true,
+    "clothMeanDeltaDN5": true,
+    "clothLinearMean5pct": true,
+    "clothLinearMedian10pct": true,
+    "edge54SourceRowsExact": true,
+    "edgeContrast80to125": true,
+    "edgeShiftAtMost1": true,
+    "edgeWidthGrowthAtMostQuarter": true,
+    "BTimeAtMost3p5x": true,
+    "BRssBound": true,
+    "A1RetentionBound": true,
+    "MemoryPre4GiB": true,
+    "MemoryMin3GiB": true
+  }
+}
