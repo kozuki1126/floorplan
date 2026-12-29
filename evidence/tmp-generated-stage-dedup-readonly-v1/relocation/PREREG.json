@@ -1,0 +1,38 @@
+{
+  "terminal": "TWO_GENERATED_TMPFS_STAGE_RELOCATION_COPY_ONLY_SOURCE_PREREG",
+  "priorProof": "902757c321bac73f00d22fca427127c96d4f1265",
+  "sourceMetadata": [
+    {
+      "git": "bd81ba08d7b0d211af99037b6176f15981eb637f",
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1-metadata.json"
+    },
+    {
+      "git": "d8bfb71031de8bb0efa2ad580bec41e3e7263a2f",
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1-metadata.json"
+    }
+  ],
+  "helper": {
+    "git": "7a509e8373ea4311de91d5b881964962d0340812",
+    "sha256": "8c4d3307d8c00d31d8baa16e8305c672a55022f475910ad4414589ca55685d75",
+    "bytes": 8539,
+    "path": "/tmp/relocate-generated-copies-v1-copy-verify.py",
+    "ASTOnly": true
+  },
+  "selectedOnly": [
+    "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1",
+    "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1"
+  ],
+  "destination": "/workspace/scratch/ccdb7c42ce26/relocated-generated-copies-v1",
+  "safety": [
+    "Do not execute during active render/verification or current B2. Root-only explicit copy flag; no move/delete/hardlink/overwrite in helper. Destination root must not exist. Files 2794 total, symlinks 612 all absolute target text, dirs38. All original regular nlink1 and distinct inode from kept A0.",
+    "Exact historical metadata Git pins, actual raw independent Git/SHA receipts, source 1317/1327 digests; A0 and A1 all regular direct compare SHA/Git, source fingerprint, symlink target text (do not follow), prior full metadata stat before/after. Existing A0, current raw output and actual proof untouched.",
+    "Copy symlinks as links, normal files copy2, exact candidate mode/uid/gid/mtime decimal nanosecond for files, symlinks, directories; verify relocated destination separately direct against both old and A0 plus metadata. Cross-filesystem new inode/ctime, atime not restored; originals tracked and retained until separate decision.",
+    "Resource pre-copy requires old regular alloc75,132,928B plus449MiB (400MiB matrix gate +41MiB next mode +8MiB ext4 metadata/absolute symlink overhead); estimated free528MiB passes narrowly, recheck actual. Post-copy free≥441MiB recorded, if lower do not presume future matrix admission. Same-workspace compression+restore would need additional temp copy and risk space, so direct copy chosen.",
+    "Root separately runs verify-existing-only readback, archive/evidence receipts accepted, then only exact named duplicate tmpfs copies may be considered for separate removal. No deletion command supplied. If removed, original path can be restored by fresh copytree(destination, old, symlinks=True) only if absent, apply saved metadata and direct compare to retained destination/A0+Git; no existing path replacement. Never delete old source/actual logs/raw/user files."
+  ],
+  "commands": {
+    "copy": "python -B /tmp/relocate-generated-copies-v1-copy-verify.py --metadata-1319 /tmp/catalog-support-compact1319-native-raw-v2-stage-A1-metadata.json --metadata-1329 /tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1-metadata.json --root-authorized-copy-only",
+    "separateReadback": "python -B /tmp/relocate-generated-copies-v1-copy-verify.py --metadata-1319 /tmp/catalog-support-compact1319-native-raw-v2-stage-A1-metadata.json --metadata-1329 /tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1-metadata.json --verify-existing-only"
+  },
+  "status": "Source-only AST and prior direct/metadata inventory evidence; no copy/move/delete actual, no savings claimed. Root actual B2 ongoing; do not execute now."
+}
