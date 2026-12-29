@@ -1,0 +1,166 @@
+{
+  "terminal": "OBSOLETE_DIST_METADATA_PRECISION_HOLD_RECOVERY_SOURCE_ONLY",
+  "priorPlan": "591009b2cc29d201c00042125354dd5fc8c69285",
+  "priorLossyMap": "be7953a53d75186863c5eab9a19dec04fab64428",
+  "priorHelper": "128c52062707b07a7b7ea97995453b1c946ad06d",
+  "priorActualHOLD": {
+    "source": "Parent observed exit1, verify_old line27 metadata equality before archive copy; no archive/deletion/link/move. No original stdout file provided, parent actual reported status retained.",
+    "cause": "JS JSON Number loss of integer precision for epoch nanoseconds >2^53 in previous metadata transport. All compared file and dir mode/size/uid/gid/dev/inode/nlink unchanged; prior serialized mtime/ctime values rounded. Fresh Python integer exact string values recorded; do not claim filesystem mutation from numeric mismatch alone.",
+    "observedDifferences": [
+      {
+        "kind": "file",
+        "relativePath": "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp",
+        "oldSerializedMtimeNs": "1798555160353292500",
+        "freshExactMtimeNs": "1798555160353292614",
+        "oldSerializedCtimeNs": "1798555160353292500",
+        "freshExactCtimeNs": "1798555160353292614",
+        "deltaMtimeNs": 114
+      },
+      {
+        "kind": "file",
+        "relativePath": "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp",
+        "oldSerializedMtimeNs": "1798555160361292800",
+        "freshExactMtimeNs": "1798555160361292744",
+        "oldSerializedCtimeNs": "1798555160361292800",
+        "freshExactCtimeNs": "1798555160361292744",
+        "deltaMtimeNs": -56
+      },
+      {
+        "kind": "file",
+        "relativePath": "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp",
+        "oldSerializedMtimeNs": "1798555160365746200",
+        "freshExactMtimeNs": "1798555160365746281",
+        "oldSerializedCtimeNs": "1798555160365746200",
+        "freshExactCtimeNs": "1798555160365746281",
+        "deltaMtimeNs": 81
+      },
+      {
+        "kind": "file",
+        "relativePath": "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json",
+        "oldSerializedMtimeNs": "1798555160373293000",
+        "freshExactMtimeNs": "1798555160373292939",
+        "oldSerializedCtimeNs": "1798555160373293000",
+        "freshExactCtimeNs": "1798555160373292939",
+        "deltaMtimeNs": -61
+      },
+      {
+        "kind": "file",
+        "relativePath": "index.html",
+        "oldSerializedMtimeNs": "1798555169629453000",
+        "freshExactMtimeNs": "1798555169629452984",
+        "oldSerializedCtimeNs": "1798555169629453000",
+        "freshExactCtimeNs": "1798555169629452984",
+        "deltaMtimeNs": -16
+      },
+      {
+        "kind": "file",
+        "relativePath": "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json",
+        "oldSerializedMtimeNs": "1798555160381293000",
+        "freshExactMtimeNs": "1798555160381293068",
+        "oldSerializedCtimeNs": "1798555160381293000",
+        "freshExactCtimeNs": "1798555160381293068",
+        "deltaMtimeNs": 68
+      },
+      {
+        "kind": "file",
+        "relativePath": "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json",
+        "oldSerializedMtimeNs": "1798555160397293300",
+        "freshExactMtimeNs": "1798555160397293328",
+        "oldSerializedCtimeNs": "1798555160397293300",
+        "freshExactCtimeNs": "1798555160397293328",
+        "deltaMtimeNs": 28
+      },
+      {
+        "kind": "file",
+        "relativePath": "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json",
+        "oldSerializedMtimeNs": "1798555160413293600",
+        "freshExactMtimeNs": "1798555160413293588",
+        "oldSerializedCtimeNs": "1798555160413293600",
+        "freshExactCtimeNs": "1798555160413293588",
+        "deltaMtimeNs": -12
+      },
+      {
+        "kind": "directory",
+        "relativePath": ".",
+        "oldSerializedMtimeNs": "1798555169629453000",
+        "freshExactMtimeNs": "1798555169629452984",
+        "oldSerializedCtimeNs": "1798555169629453000",
+        "freshExactCtimeNs": "1798555169629452984",
+        "deltaMtimeNs": -16
+      },
+      {
+        "kind": "directory",
+        "relativePath": "catalog-thumbnails",
+        "oldSerializedMtimeNs": "1798555160349292500",
+        "freshExactMtimeNs": "1798555160349292549",
+        "oldSerializedCtimeNs": "1798555160349292500",
+        "freshExactCtimeNs": "1798555160349292549",
+        "deltaMtimeNs": 49
+      },
+      {
+        "kind": "directory",
+        "relativePath": "catalog-thumbnails/v1",
+        "oldSerializedMtimeNs": "1798555160361292800",
+        "freshExactMtimeNs": "1798555160361292744",
+        "oldSerializedCtimeNs": "1798555160361292800",
+        "freshExactCtimeNs": "1798555160361292744",
+        "deltaMtimeNs": -56
+      },
+      {
+        "kind": "directory",
+        "relativePath": "equipment-title-pdf-fonts",
+        "oldSerializedMtimeNs": "1798555160365746200",
+        "freshExactMtimeNs": "1798555160365746281",
+        "oldSerializedCtimeNs": "1798555160365746200",
+        "freshExactCtimeNs": "1798555160365746281",
+        "deltaMtimeNs": 81
+      },
+      {
+        "kind": "directory",
+        "relativePath": "opening-schedule-pdf-fonts",
+        "oldSerializedMtimeNs": "1798555160377293000",
+        "freshExactMtimeNs": "1798555160377293003",
+        "oldSerializedCtimeNs": "1798555160377293000",
+        "freshExactCtimeNs": "1798555160377293003",
+        "deltaMtimeNs": 3
+      },
+      {
+        "kind": "directory",
+        "relativePath": "tenant-pdf-fonts",
+        "oldSerializedMtimeNs": "1798555160397293300",
+        "freshExactMtimeNs": "1798555160397293328",
+        "oldSerializedCtimeNs": "1798555160397293300",
+        "freshExactCtimeNs": "1798555160397293328",
+        "deltaMtimeNs": 28
+      }
+    ]
+  },
+  "freshReadOnlyProof": {
+    "mapGit": "03d0ee75ffaaa238989200850c11847c9be3985e",
+    "sourceGit": "bc614212bcb3e5e838944e1d873a17eb7269ed2e",
+    "currentV3PlanSHA": "272163d0917b87da6dab781201b6f971fecdd3f89148254c04b9f4e18c9c6c24",
+    "selectedOldDir": "/workspace/scratch/ccdb7c42ce26/floor-point-ime-boundary1450-work/dist-off",
+    "protectedCurrentCount": 49,
+    "directOldToProtectedActual8ExactSHA256Git": true,
+    "currentFileCount": 8,
+    "directoryCount": 6,
+    "metadataDecimalStringFields": [
+      "mtimeNs",
+      "ctimeNs",
+      "dev",
+      "ino"
+    ],
+    "noWritesNoPrune": true
+  },
+  "newHelper": {
+    "git": "2f194c1ac886a911aee80c03bafde20ad88d6593",
+    "sha256": "92423fe92b8350c1ef4793778fcb1621dc6b1adf8c6799a819189dab99a00013",
+    "bytes": 8015,
+    "path": "/tmp/floorplan-obsolete-dist-archive-validate-lossless-v1.py",
+    "ASTOnly": true,
+    "strictness": "No mtime or ctime tolerance; compare Python exact current string to saved decimal string. Exact dev/ino strings, old source manifest/receipt/active V3 exclusion, direct byte SHA/Git. New map scoped to one selected old directory. Previously failed broad metadata map remains historical evidence, not an admission."
+  },
+  "command": "python -B /tmp/floorplan-obsolete-dist-archive-validate-lossless-v1.py --map /tmp/floorplan-obsolete-dist-lossless-one-map.json --old-dir /workspace/scratch/ccdb7c42ce26/floor-point-ime-boundary1450-work/dist-off --audit-dir /workspace/scratch/ccdb7c42ce26/dist-prune-audit-ime-off-lossless-v1 --root-authorized-archive-validate",
+  "resource": "Root idle after H1; two copies of old logical bytes+400MiB safety gate remains. Current approximate 659MiB available; recheck. No actual archive/restore run by child. No deletion/link/move, no user source data and no active matrices.",
+  "next": "Parent may choose actual local archive/restore validation separately. Compression/Git artifact readback and separate prune authorization remain required; do not auto-retry old HOLD or generalize this one-dir re-inventory to other old dirs."
+}
