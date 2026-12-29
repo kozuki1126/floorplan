@@ -1,0 +1,33 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1458,
+    "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/floorPointCompactTouchV1.test.ts",
+    "src/lib/floorPointCompactTouchPrivateBuildV1.test.tsx",
+    "src/lib/floorPointImeBoundaryV1.test.ts",
+    "src/lib/floorPointImePrivateBuildV1.test.ts",
+    "src/lib/floorPointKeyboardAnchorV1.test.ts",
+    "src/lib/floorPointKeyboardAnchorPrivateBuildV1.test.ts",
+    "src/lib/floorPointExtendedNativeV2.test.tsx"
+  ],
+  "actualExit": 0,
+  "MemAvailableKiB": 5115732,
+  "logSHA": "28de702add3fb1da805e27e4068764e9b12da89bd6a0708c3bebf6c98097b37e",
+  "browserActual": false,
+  "noAdoption": true
+}
