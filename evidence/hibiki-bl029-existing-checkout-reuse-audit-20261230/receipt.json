@@ -1,0 +1,248 @@
+{
+  "nativeSha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+  "registeredLedgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "nativeFixtureCount": 28,
+  "currentCash": [
+    [
+      7200.0,
+      14200.0,
+      1200.0,
+      600.0
+    ],
+    [
+      9400.0,
+      14200.0,
+      1200.0,
+      600.0
+    ]
+  ],
+  "currentBagging": [
+    [
+      1400.0,
+      14500.0,
+      900.0,
+      450.0
+    ],
+    [
+      2500.0,
+      14500.0,
+      900.0,
+      450.0
+    ]
+  ],
+  "serviceZone": [
+    900.0,
+    14200.0,
+    2800.0,
+    1600.0
+  ],
+  "checkoutZone": [
+    6900.0,
+    14050.0,
+    3900.0,
+    1450.0
+  ],
+  "circulationTargetMm": 1200,
+  "existingGeneratedNSVD": {
+    "nominalMm": [
+      2680,
+      1150,
+      870
+    ],
+    "zoneResidualForTwoSameOrientationMm": -1460,
+    "zoneResidualForOnePlusCurrent1200Mm": 20,
+    "zoneResidualDepthForOneMm": 300,
+    "rotatedDepthResidualMm": -1230
+  },
+  "entranceAwareArithmetic": {
+    "existingCashRightEntranceOverlapMm2": 10000.0,
+    "maxWidthWithoutEntranceMm": 3650,
+    "NSVDPlus1200ResidualMm": -230,
+    "RDO2MaxUnassignedLateralGapMm": 950,
+    "note": "For parallel width boxes spanning entrance Y threshold. Not route width."
+  },
+  "newRDOTwo": {
+    "nominalMm": [
+      1350,
+      1000,
+      870
+    ],
+    "zoneRemainingDepthMm": 450,
+    "maxLateralResidualSplitUnassignedMm": 1200
+  },
+  "existingRCS612N": {
+    "nominalMm": [
+      1825,
+      600,
+      1200
+    ],
+    "zoneTwoWidthResidualMm": -850,
+    "zoneOneDepthResidualMm": 1000,
+    "zoneWidthResidualMm": 975,
+    "retainingMobileCountersNorthGapMm": 250,
+    "provisionalFrontSideDepthInZoneMm": 1000,
+    "sourceRawNearSha256": "8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35"
+  },
+  "scenarios": [
+    {
+      "label": "NSVD solo hypothetical after excluding both cash fixtures",
+      "boxes": [
+        {
+          "boxMm": [
+            7100,
+            14100,
+            2680,
+            1150
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        }
+      ],
+      "pairOverlapMm2": null,
+      "actualPlacement": false
+    },
+    {
+      "label": "NSVD plus existing one generic geometry, no workflow certification",
+      "boxes": [
+        {
+          "boxMm": [
+            6900,
+            14050,
+            2680,
+            1150
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        },
+        {
+          "boxMm": [
+            9600,
+            14050,
+            1200,
+            600
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {
+            "entrance": 12500.0
+          }
+        }
+      ],
+      "pairOverlapMm2": 0,
+      "actualPlacement": false
+    },
+    {
+      "label": "RDO pair +50Y hypothetical",
+      "boxes": [
+        {
+          "boxMm": [
+            7125,
+            14050,
+            1350,
+            1000
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        },
+        {
+          "boxMm": [
+            9325,
+            14050,
+            1350,
+            1000
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {
+            "entrance": 56250.0
+          }
+        }
+      ],
+      "pairOverlapMm2": 0,
+      "actualPlacement": false
+    },
+    {
+      "label": "RDO pair entrance-safe static AABB hypothetical",
+      "boxes": [
+        {
+          "boxMm": [
+            6900,
+            14050,
+            1350,
+            1000
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        },
+        {
+          "boxMm": [
+            9200,
+            14050,
+            1350,
+            1000
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        }
+      ],
+      "pairOverlapMm2": 0,
+      "actualPlacement": false
+    },
+    {
+      "label": "RCS solo in existing bagging zone excluding both mobile counters (hypothetical comparison only)",
+      "boxes": [
+        {
+          "boxMm": [
+            1400,
+            15200,
+            1825,
+            600
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        }
+      ],
+      "pairOverlapMm2": null,
+      "actualPlacement": false
+    },
+    {
+      "label": "RCS add while preserving mobile counters static footprint only",
+      "boxes": [
+        {
+          "boxMm": [
+            1400,
+            15200,
+            1825,
+            600
+          ],
+          "zoneOutsideMm2": 0,
+          "fixtureOverlaps": [],
+          "wallOverlaps": [],
+          "otherZoneOverlaps": {}
+        }
+      ],
+      "pairOverlapMm2": null,
+      "actualPlacement": false
+    }
+  ],
+  "proposedNoNativeEdits": true,
+  "actualRouteVerified": false,
+  "cartInsertionVerified": false,
+  "operationVerified": false,
+  "supportVerified": false,
+  "priceVerified": false
+}
