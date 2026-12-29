@@ -1,0 +1,82 @@
+{
+  "terminal": "INDEPENDENT_RECOMPUTE_ADAPTIVE_COST_HOLD_LOCAL_QUALITY_PASS",
+  "decodedRGBSHA": [
+    "c88230bcc270399d35c2768867b91eac026f3821452472bfe6f939358c4793ab",
+    "2bed53a761f1c3764645b071c448f5054caecac9fea6156c38b0a566b7555012",
+    "c88230bcc270399d35c2768867b91eac026f3821452472bfe6f939358c4793ab"
+  ],
+  "rawCombinedA0A1Exact": true,
+  "sampleCountA0A1Exact": true,
+  "sourceRoleSampleAllocation": [
+    {
+      "role": "floor",
+      "pixels": 64524,
+      "earlyStopPixels": 141,
+      "earlyStopFraction": 0.002185233401525014,
+      "meanSamples": 191.94643853449878
+    },
+    {
+      "role": "wall",
+      "pixels": 103043,
+      "earlyStopPixels": 241,
+      "earlyStopFraction": 0.002338829420727269,
+      "meanSamples": 191.95403860524246
+    },
+    {
+      "role": "cloth",
+      "pixels": 4671,
+      "earlyStopPixels": 99,
+      "earlyStopFraction": 0.02119460500963391,
+      "meanSamples": 191.3320488118176
+    },
+    {
+      "role": "other",
+      "pixels": 58162,
+      "earlyStopPixels": 337,
+      "earlyStopFraction": 0.005794161136136997,
+      "meanSamples": 191.7647948832571
+    }
+  ],
+  "actualFullHistogram": [
+    [
+      80,
+      16
+    ],
+    [
+      96,
+      13
+    ],
+    [
+      112,
+      33
+    ],
+    [
+      128,
+      43
+    ],
+    [
+      144,
+      83
+    ],
+    [
+      160,
+      156
+    ],
+    [
+      176,
+      474
+    ],
+    [
+      192,
+      229582
+    ]
+  ],
+  "sampleMean": 191.89152777777778,
+  "earlyStopFraction": 0.003550347222222222,
+  "failures": [
+    "renderCost",
+    "wallCost"
+  ],
+  "visualReview": "B is visibly cleaner than A0 on floor/walls/ceiling, but noise remains and scene is still sparsely dressed. Count nearly uniform192; no practical adaptive efficiency. A lower threshold number is stricter; test .05/.1 in small same-scene screen, not assume improved efficiency or full visual equivalence. Quality-first near-uniform high sample policy is separate choice.",
+  "wholeVisualAdmission": false
+}

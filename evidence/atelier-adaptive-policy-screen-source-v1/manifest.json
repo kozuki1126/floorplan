@@ -1,0 +1,32 @@
+{
+  "terminal": "ADAPTIVE_POLICY_SMALL_SCREEN_SOURCE_ONLY_AFTER_FULL_COST_HOLD",
+  "map": [
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/render.py",
+      "sha": "6c6371477f97f9bfb0ae4d5b469b139e9bcd40f4"
+    },
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/audit.py",
+      "sha": "ce65699dabab4c270e74831928df64e5d155d32a"
+    },
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/run.py",
+      "sha": "335004c5d05d232210da4839205c7220b31a4b17"
+    },
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/exr-multichannel.py",
+      "sha": "4c0961b8fcb8f739620dc5332b47d0b2919a672d"
+    },
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/pins.txt",
+      "sha": "3a454449b6fb99de1e285ce65bce2bf33a55e583"
+    },
+    {
+      "path": "evidence/atelier-adaptive-policy-screen-source-v1/PREREG.md",
+      "sha": "eb8e0039d875d85183887068fef615afa1c72eea"
+    }
+  ],
+  "checks": "AST4,103 exact pins, prior actual final strict HOLD24/26; source-only reduced screen, no full render or quality claim. C05/C10 fixed max128/min32, select only measured local and cost candidate.",
+  "priorAdaptiveFinalSHA": "2a32c24f6b04a251132efcf1c630815091c92e3a404fd25b12249bf7033889af",
+  "wholeVisualAdmission": false
+}
