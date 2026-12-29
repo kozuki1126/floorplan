@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "PASS_EXISTING_LGH_GENERATED_UNREGISTERED_LEDGER_APPEND_PREVIEW_AND_EXACT_TRANSPORT",
+  "asset": "LGH-N25RX4",
+  "conditionalProposedChild": "BL-067",
+  "originalBacklogRows": 66,
+  "appendPreviewRows": 67,
+  "oldBacklogGitBlob": "95dbe370f397c7d55d13f450fff1b07b09a387ef",
+  "newBacklogGitBlob": "71e9fd462bc4ed0cf3b266a5631ae721aea79741",
+  "newAppendGitReadbackExact": true,
+  "sourcePreregGit": "971c2c8206af0ec0a733d46fac0623844972950e",
+  "actualManifestGit": "ea4e1f600ad495de436aab4deae13dbf209665ce",
+  "transportBinary": {
+    "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/mitsubishi-lgh-n25rx4-reference.zip",
+    "oid": "b3a284e1352a9197bf54a305e49b3177d0db2aac",
+    "sha256": "268bee4354296630980f0216839ed18ae5d3a0e849cfaddc2bbeb294ae6543f2",
+    "bytes": 119711,
+    "gitCreateHashMatchesLocal": true,
+    "base64ChunksExactReadback": true,
+    "postCommitFetchPending": true
+  },
+  "newModelGeneration": false,
+  "nativeAdmission": false,
+  "priceAdmission": false,
+  "physicalAdmission": false,
+  "functionalAirflow": false,
+  "nominalDatumUnknown": true,
+  "wholeVisual": "HOLD",
+  "actualFit": null,
+  "sourceFiles": [
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/materialize.py",
+      "oid": "daa71c0de4c93d12cb01c294de452ccbd47f5c8b",
+      "sha256": "ad283783820227972cdad69b822b6e9003b70f682fc0d261f5d36d567c00ca11",
+      "bytes": 3403,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/materialize-receipt.json",
+      "oid": "73c674d596c6eafb510be285483698c4e60d9495",
+      "sha256": "28e411745fa33ab11c66995f25358779d0ef7734b34c83b7e6cf7378880d808e",
+      "bytes": 1165,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/ledger-candidate.py",
+      "oid": "652f19373017be4b6cab9870e2b97cb9a43ae998",
+      "sha256": "6300e9f6678462bbeffb0e7da76d10e4896629dfec39e77d89463d30022ce61d",
+      "bytes": 5800,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/ledger-candidate-receipt.json",
+      "oid": "e8221f0c4bb9cac4e0ca9750f7c11b88f6ad7a15",
+      "sha256": "94a861f8fcc3797dcb51c8aec300952c10227e9f914d8f830b1263fbf8809a88",
+      "bytes": 1402,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/proposed-BL067-row.csv",
+      "oid": "80bed84dcb0212534235661501e8fc89713d5bf4",
+      "sha256": "3c6cfa62ebd8497c6dc31bbb325a9dd609f4bf8be435958bce34d5ca29f593b0",
+      "bytes": 2739,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/LEDGER-SCOPE.md",
+      "oid": "dfa6d10e8a058794ebf2e9e0599770f2d8d41a37",
+      "sha256": "ba0a7f9f98ae453180a7e48bac602942c2473c9b04021833c29faf1893177762",
+      "bytes": 3587,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/existing-archive-head-proof.json",
+      "oid": "aacb098ccc98e17da23e42b4954611bfee2c58fa",
+      "sha256": "009f6958ab4e96d3d41faf682ce56ceac1af9974cb6feb4018417843b2043676",
+      "bytes": 1618,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/registry-head-proof.json",
+      "oid": "206e61105b1bf0a1fdeebb560130fd6144525fd0",
+      "sha256": "2bd04dac1c15f4b0e8484634823678ce686c243cfa5b7a4ab61c8fb41f52cfc3",
+      "bytes": 777,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/latest-branch-lease-proof.json",
+      "oid": "26cffac4615e44b4f975e784faa7a909dbef7311",
+      "sha256": "dd0d207e3206c899a2acc4ab732d5b08b817de5120dcba2b92053449f18ca4a3",
+      "bytes": 1359,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/transport-chunks-receipt.json",
+      "oid": "da700c2374626d966d2e261203c654b61cd4e335",
+      "sha256": "a6e5099988bd7d305533b676787f856bf552e644eb37e926ddec4b4787c12874",
+      "bytes": 634,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/transport.00.b64",
+      "oid": "8b5f0db67d0c09b99eb97b44dc72eaaa67c5e650",
+      "sha256": "929e6d67bbcb9ae905c136573b4e8ee417a2448add79d2dcb612b03920ca3cef",
+      "bytes": 96000,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/mitsubishi-lgh-n25rx4-ledger-candidate-20261230/transport.01.b64",
+      "oid": "bc3b28be2ec70f150b1beb2a64581abd034253ec",
+      "sha256": "69f87397b0e8a5539bfc3615b900bf7bb3828fe462d44045f5fdfeeb74cbc5b5",
+      "bytes": 63616,
+      "exactReadback": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "terminal": "ACTUAL_BENCHMARK_DATA_COMPARISON_VISUAL_ONLY",
+  "sourceActualBenchmarkManifest": "09f180f6963bb7020d84e7e107f926ec1de8116d",
+  "sourceActualLogSHA": "8ca4a1c3ae9c994373c20dee0d5a41d7c1acf93afaa4611a00e097079f4e3a8c",
+  "sourceRecipe": {
+    "git": "613c8715fb51e8d6d32b64ba37b91b6fb78d3a1a",
+    "path": "floorplan-streaming-exact-pair-benchmark-card.py",
+    "mode": "100644"
+  },
+  "image": {
+    "path": "floorplan-streaming-exact-pair-benchmark-card.png",
+    "git": "12726d26db03aba2afb0b66d8b50b681275e2239",
+    "sha256": "d6fdec247b730558dd8d564a7de716e81f569a9e0edd31d25aa8ac94ef4ef2fe",
+    "bytes": 123483,
+    "width": 1280,
+    "height": 720,
+    "mode": "100644"
+  },
+  "values": {
+    "off": {
+      "wall": [
+        364.528815,
+        116.9198415
+      ],
+      "mem": [
+        86.142578125,
+        17.7421875
+      ],
+      "ratios": [
+        3.1168909382791927,
+        2.1747523170805225,
+        3.601662222338525,
+        2.477680957310703
+      ],
+      "faster": 4
+    },
+    "external": {
+      "wall": [
+        308.6676105,
+        292.3268785
+      ],
+      "mem": [
+        37.12109375,
+        18.06640625
+      ],
+      "ratios": [
+        1.130780778470918,
+        1.7428105571540184,
+        0.9806852855434142,
+        0.6418820762455038
+      ],
+      "faster": 2
+    }
+  },
+  "visualReview": "Actual derived image visually reviewed: chart labels and limits readable, shared bar scales by metric; ext mixed speed and no full build/runtime claim explicit. No screenshot or CG fabricated. In-memory PNG bytes exact Git create readback SHA; root can recreate or attach."
+}

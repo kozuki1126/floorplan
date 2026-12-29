@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LATEST_BRANCH_LEASE_PRECOMMIT_RECHECK",
+  "observedHead": "cfe4ea2ace36787f0afe2947abbf4996e7978975",
+  "sourceFiles": [
+    {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "oid": "95dbe370f397c7d55d13f450fff1b07b09a387ef",
+      "sha256": "fe73d911612afb0b340eed38a69ce71fff875c31be967ff1e229d06282b876f5",
+      "exact": true
+    },
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "oid": "57547f618b1d71590e723a1ed3dfa658500ca176",
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "oid": "22c0d02f92df51374d436310c42b33b17586a728",
+      "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtures.ts",
+      "oid": "1dc38d7c304e291f4ead79d3be8b62cdf4a99c53",
+      "sha256": "be77ee72241d3aaba22ccc40d2261f4df561efdf5c9c9e1a8d22a534e8779364",
+      "exact": true
+    }
+  ],
+  "proposedID": "BL-067",
+  "oldBacklogExpectedOid": "95dbe370f397c7d55d13f450fff1b07b09a387ef",
+  "newAppendGitBlob": "71e9fd462bc4ed0cf3b266a5631ae721aea79741",
+  "newAppendGitReadbackExact": true,
+  "old66RowsAndAllPathsUnchanged": true,
+  "normalRegistryUnchanged": true,
+  "mustRecheckCurrentHeadBeforeActualAppend": true
+}
