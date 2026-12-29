@@ -1,0 +1,386 @@
+{
+  "schema": "validation-imagebitmap-1316-raw4-actual-exact-v1",
+  "terminal": "PURE27_AND_ACTUAL_RAW4_8_DIRECT_BYTE_EXACT_ONLY",
+  "source": [
+    1316,
+    "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+  ],
+  "predecessor": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "predecessorArchiveGit": "a89a444261604be09d20a54c3b67b87f2dcae8d8",
+  "priorPayloadLineage": "1315 prior raw4 exact alias manifest; raw historical 1303 and receipt prior1314 V3 (restore via already reachable predecessor archive lineage). Current8 literal byte exact independent; not reuploaded redundant 74,467,584 bytes.",
+  "raw4Prereg": "2f5fdfaaa6c201e9ce92df90966883c31194ef3d",
+  "targetActual": "ef5875458401c5d6c63bd5ace6dc9d26420ad391",
+  "fullOffActual": "9edc82022062911a6b9febbef6d69eb81c6e8e20",
+  "actual": {
+    "pure": 27,
+    "arms": 4,
+    "directExactFiles": 8,
+    "directExactBytes": 74467584,
+    "items": [
+      {
+        "arm": "historical",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10356780,
+        "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-historical/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "historical",
+        "file": "worker/receipt.json",
+        "bytes": 8211142,
+        "sha256": "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-historical/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "p0",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10284932,
+        "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-p0/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "p0",
+        "file": "worker/receipt.json",
+        "bytes": 8234675,
+        "sha256": "a235aa2e0bc03a09d3ccca54add23cbc9086c6d930a9e118d1a4514a1185b3d2",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-p0/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "passive",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10389884,
+        "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-passive/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "passive",
+        "file": "worker/receipt.json",
+        "bytes": 8300872,
+        "sha256": "65b8484599bdd4dea5f9d4d2e554700efa7d2109e0a42ae05a4687038fcc3fd6",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-passive/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "active",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10389808,
+        "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-active/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "active",
+        "file": "worker/receipt.json",
+        "bytes": 8299491,
+        "sha256": "aa2ee5d82f8ff8a29f03f49cf8c583a9348a15610a23514babb0f59195fc26f7",
+        "actual": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-combined-dirty-idb-1315-active/worker/receipt.json",
+        "byteExact": true
+      }
+    ]
+  },
+  "archiveFormat": "deterministic USTAR 0 mtime 0644 + zstd -6 -T1; exact decompression and each original byte direct verified; ordered parts concatenate as archive",
+  "groups": [
+    {
+      "arm": "historical",
+      "archiveBytes": 341674,
+      "archiveSHA256": "1f9a7a5c112d35ca0ac8a15a47870e697057bc4d6a3c355009fb3517ae8936e2",
+      "uncompressedBytes": 3768320,
+      "files": [
+        {
+          "name": "asset-validation-imagebitmap-1316-native-historical-root.log",
+          "bytes": 773,
+          "sha256": "bdace6d72a10a7965e1291cf0c14062c36fa382243d4f9ea7460c05c072a58d4",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-historical-root.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-historical.log",
+          "bytes": 240,
+          "sha256": "9e180de604f7318a203c67c4dd394a625034ea4bf287bbb898d41cbb6c6ed5ab",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-historical.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-historical.manifest.json",
+          "bytes": 2308,
+          "sha256": "df313937ddaa4bdcc27b80cebca66acd3ef52a0c56e0ea4777a201b88040082d",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-historical.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-historical.verify.json",
+          "bytes": 570,
+          "sha256": "c82d7ca2b8eda02ac4f4c4d48391d6921f178d699750ce8e7945b32169e1440c",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-historical.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-historical/manifest.json",
+          "bytes": 2308,
+          "sha256": "df313937ddaa4bdcc27b80cebca66acd3ef52a0c56e0ea4777a201b88040082d",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-historical/supervisor.json",
+          "bytes": 2522,
+          "sha256": "f5cbe43570923598694ec11d9bcf9f560711b74a033a398509bab029b82580ad",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/trace.jsonl",
+          "bytes": 3748172,
+          "sha256": "f403994a6ec33aa391a6cf30333f4a98e05ad426e95cbbadea97e11710db10c4",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 300000,
+          "sha256": "e368a00cce5ad24c139be87ca270a80edf2bbdc2ebe900a9c2e7056e1eb017db",
+          "git": "fecff04f003d3b8603a304e077b33f04d37f3683",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/historical/part000.bin"
+        },
+        {
+          "offset": 300000,
+          "bytes": 41674,
+          "sha256": "6729afb23ef66a55519c542ef346ea6ca11f3dcefd65eae589fa61ae2eccf49c",
+          "git": "4b7e70645527d9662e69ee403199fcf89dffab00",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/historical/part001.bin"
+        }
+      ]
+    },
+    {
+      "arm": "p0",
+      "archiveBytes": 294600,
+      "archiveSHA256": "8faeda3e2387f6030f3b4cbec36384167b8e9bae70f0d7a017b5f2d54d84eb64",
+      "uncompressedBytes": 3205120,
+      "files": [
+        {
+          "name": "asset-validation-imagebitmap-1316-native-p0-root.log",
+          "bytes": 765,
+          "sha256": "64b8c2ca3a12450f4bc6e8e8c6fbd87fa3686952003ff8f362c757656fdc8224",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-p0-root.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-p0.log",
+          "bytes": 231,
+          "sha256": "6af26e97bda9c72d07cbcf1fc697773aadb83568c3fa7750d26ddd809b7e06bf",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-p0.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-p0.manifest.json",
+          "bytes": 2336,
+          "sha256": "b4890666862b6252707e8eaa0735e3580063348d9277415daef416546b9b4f0b",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-p0.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-p0.verify.json",
+          "bytes": 562,
+          "sha256": "acaf96f422e3501198712f637feaa0d97a5b73e7a6fca655e25aa694cb490fd3",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-p0.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-p0/manifest.json",
+          "bytes": 2336,
+          "sha256": "b4890666862b6252707e8eaa0735e3580063348d9277415daef416546b9b4f0b",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-p0/supervisor.json",
+          "bytes": 2529,
+          "sha256": "1cfa6063d78168dea7febd3e4ac2e332fe81ba4c6421eca732a5f6e1f2dacd7a",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/trace.jsonl",
+          "bytes": 3189308,
+          "sha256": "cb229bf960fd44f39b616d6acf4d6db427b20d48124f53245d31e3e74980a112",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 294600,
+          "sha256": "8faeda3e2387f6030f3b4cbec36384167b8e9bae70f0d7a017b5f2d54d84eb64",
+          "git": "7c0a793504bd92d8b2b0cca84940fcb861766ce8",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/p0/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "passive",
+      "archiveBytes": 298025,
+      "archiveSHA256": "625b4105b1e95c94dda071fa2806323c355bea9c3a2cfde259017de84696b79e",
+      "uncompressedBytes": 3225600,
+      "files": [
+        {
+          "name": "asset-validation-imagebitmap-1316-native-passive-root.log",
+          "bytes": 770,
+          "sha256": "918b20f0951c718c5675b06e3df87f4534a0343b2915fb0868cb777ffeb46b69",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-passive-root.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-passive.log",
+          "bytes": 236,
+          "sha256": "5758bf1bd2f9f17256a56bafd2bc267802d2edb20836a49707be3c927e2e32ae",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-passive.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-passive.manifest.json",
+          "bytes": 2799,
+          "sha256": "7fc0063e036da8ef38d13f9522d6698ac391577c655af291a4b2d1b162ffcd5d",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-passive.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-passive.verify.json",
+          "bytes": 567,
+          "sha256": "024a495d4ac475996aad888b9d07094d3abb5e16442c9113b88d693dee3f1ed7",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-passive.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-passive/manifest.json",
+          "bytes": 2799,
+          "sha256": "7fc0063e036da8ef38d13f9522d6698ac391577c655af291a4b2d1b162ffcd5d",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-passive/supervisor.json",
+          "bytes": 2792,
+          "sha256": "9b8eba41378381836eae1331b004c7222bff1b171eedded6e68dd96f277bbd5c",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/trace.jsonl",
+          "bytes": 3205702,
+          "sha256": "a2e43d78c22a7d37ee094f5f96fc75d2e2df656ef549d73bc13dac5033bfa17e",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 298025,
+          "sha256": "625b4105b1e95c94dda071fa2806323c355bea9c3a2cfde259017de84696b79e",
+          "git": "31858fa4f0e890d93048c078d92fad942bdf2a15",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/passive/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "active",
+      "archiveBytes": 296765,
+      "archiveSHA256": "7aa4df5c64039b0788ce9fcb2259aa90d9c1e2e420055f12e4dc295cf5c94184",
+      "uncompressedBytes": 3225600,
+      "files": [
+        {
+          "name": "asset-validation-imagebitmap-1316-native-active-root.log",
+          "bytes": 769,
+          "sha256": "5d2d9db6dae02e797bf600987471f6465e754c96ae0e7938a296fea3d7aff248",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-active-root.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-active.log",
+          "bytes": 234,
+          "sha256": "33f84994eb922c2f54addcb2e3b5764fc96edffc21d70177c73a8767b243c72b",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-active.log"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-active.manifest.json",
+          "bytes": 2379,
+          "sha256": "b8d371109c6f7ef2c39c5c1bc33ecb5322381ee792c42b935fa956a2f4bb6c0d",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-active.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-validation-imagebitmap-1316-active.verify.json",
+          "bytes": 566,
+          "sha256": "910f3db72db77fb08625b67011944e2f874b63385c5f753c051d43779e468e48",
+          "rootPath": "/tmp/offline-cg-pack-validation-imagebitmap-1316-active.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-active/manifest.json",
+          "bytes": 2379,
+          "sha256": "b8d371109c6f7ef2c39c5c1bc33ecb5322381ee792c42b935fa956a2f4bb6c0d",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-active/supervisor.json",
+          "bytes": 2593,
+          "sha256": "b5a226c7d919e21a5bfb39e60019073e63052d70ae356dab4fb6bfe5346211ad",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-validation-imagebitmap-1316-active/worker/trace.jsonl",
+          "bytes": 3204621,
+          "sha256": "e09f171fdc1b6a5329d627aff44508c7bb828c76d528f88bf1bcef47f9465ee3",
+          "rootPath": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 296765,
+          "sha256": "7aa4df5c64039b0788ce9fcb2259aa90d9c1e2e420055f12e4dc295cf5c94184",
+          "git": "13f06bed1183c4e23803c213b81fb9389d3b6f3e",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/active/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "common",
+      "archiveBytes": 1600,
+      "archiveSHA256": "7874f2e2a297c4fc5703f4c3a9863b379de30908ab8aa8fa7721c8541cf640eb",
+      "uncompressedBytes": 10240,
+      "files": [
+        {
+          "name": "asset-validation-imagebitmap-1316-native-prepare-root.log",
+          "bytes": 140,
+          "sha256": "05ee22646f81961940166e5a91dd87fb3bd3ba436061a0a47b5e5b6eeb5c924d",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-prepare-root.log"
+        },
+        {
+          "name": "asset-validation-imagebitmap-1316-native-pure-root.log",
+          "bytes": 213,
+          "sha256": "b582fe28d7297bbc0eb9836e1f7e12e50ca309553feee268517acf1d10816eb0",
+          "rootPath": "/tmp/asset-validation-imagebitmap-1316-native-pure-root.log"
+        },
+        {
+          "name": "offline-cg-validation-imagebitmap-1316-pure.log",
+          "bytes": 2512,
+          "sha256": "35b84019dae29217d3d7df502c18264805742736a303c92b77947720a02f7192",
+          "rootPath": "/tmp/offline-cg-validation-imagebitmap-1316-pure.log"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 1600,
+          "sha256": "7874f2e2a297c4fc5703f4c3a9863b379de30908ab8aa8fa7721c8541cf640eb",
+          "git": "a291c915b9183cf1a46cfe111d9ad2a87e241f2e",
+          "gitPath": "evidence/asset-validation-imagebitmap-20261229/raw4-actual/common/part000.bin"
+        }
+      ]
+    }
+  ],
+  "limitations": {
+    "adoption": false,
+    "browser": false,
+    "normalZipAdmission": false,
+    "rendererAdmission": false,
+    "videoAdmission": false,
+    "memoryGainMeasured": false
+  }
+}

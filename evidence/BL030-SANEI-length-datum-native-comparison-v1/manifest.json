@@ -1,0 +1,142 @@
+{
+  "scope": "SOURCE_ONLY_DATUM_COMPARISON_NO_NEW_GLB_NO_ADMISSION",
+  "sourceDrawing": {
+    "L2": {
+      "url": "https://www.sanei.ltd/library/products/dl/pdf/a10j-l2-13.pdf",
+      "title": "A10J-L2-13X240",
+      "approval": "2014-11-12",
+      "seatToSpoutAxisMm": 320,
+      "connectionAxisToOutletLipMm": -95,
+      "dimensionsMm": [
+        45,
+        35,
+        240
+      ]
+    },
+    "L3": {
+      "url": "https://www.sanei.ltd/library/products/dl/pdf/a10j-l3-13.pdf",
+      "title": "A10J-L3-13X300",
+      "approval": "2014-11-12",
+      "seatToSpoutAxisMm": 380,
+      "connectionAxisToOutletLipMm": -95,
+      "dimensionsMm": [
+        45,
+        35,
+        300
+      ]
+    },
+    "BS2": {
+      "url": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+      "title": "07276 2018.8",
+      "sizeMm": [
+        1200,
+        600,
+        800
+      ],
+      "bowlsMm": [
+        545,
+        460,
+        250
+      ],
+      "rearBorderMm": 100,
+      "frontBorderMm": 40
+    }
+  },
+  "nativeMugi": {
+    "path": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+    "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+    "fixtureId": "fixture-fictional-bakery-mugi-20261227-sink",
+    "preset": "maruzen-bs2-126n",
+    "positionMm": [
+      6450,
+      350
+    ],
+    "sizeMm": [
+      1200,
+      600,
+      800
+    ],
+    "rotation": 0,
+    "authoredFront": "-Y",
+    "wallId": "wall-fictional-bakery-mugi-20261227-rear",
+    "wallYmm": 0,
+    "wallThicknessMm": 160,
+    "innerFacePlaneYmm": 80,
+    "openingsOnRear": 0,
+    "plumbingFL": null
+  },
+  "hypotheticalSeat": {
+    "orientation": "+Y from rear wall inner face, opposite plan-authored sink front; not an authored pipe or installed device",
+    "seatPlaneYmm": 80,
+    "leftXmm": 6762.5,
+    "rightXmm": 7337.5,
+    "connectionFL": null,
+    "outletLipFL": "connection FL−95; lip-to-nominal-rim FL = connection FL−895. No connection FL known; vertical gate HOLD.",
+    "nominalSourceBowlXmm": [
+      [
+        6490,
+        7035
+      ],
+      [
+        7065,
+        7610
+      ]
+    ],
+    "nominalSourceBowlYmm": [
+      390,
+      850
+    ],
+    "registeredNearRawInteriorMeshBoundsYmm": [
+      420,
+      880
+    ],
+    "boundsCaveat": "registered GLB interior accessor Z±230mm and app fixed180° correction, world center Y650; not an actual bowl mouth ray or fit. Source drawing front40 rear100 differs from modeled centered extent. Treat independent.",
+    "variants": [
+      {
+        "sku": "A10J-L2-13",
+        "outletAxisPlanYmm": 400,
+        "nominalBowlFrontMarginMm": 10,
+        "nominalBowlRearMarginMm": 450,
+        "modeledInteriorYMinSignedMarginMm": -20,
+        "modeledInteriorYMaxMarginMm": 480,
+        "status": "HOLD: outside raw interior mesh projected Y bounds by20mm; source drawing nominal +10mm only, even before radius/vertical/installation uncertainty"
+      },
+      {
+        "sku": "A10J-L3-13",
+        "outletAxisPlanYmm": 460,
+        "nominalBowlFrontMarginMm": 70,
+        "nominalBowlRearMarginMm": 390,
+        "modeledInteriorYMinSignedMarginMm": 40,
+        "modeledInteriorYMaxMarginMm": 420,
+        "status": "HOLD: plan axis overlaps nominal bowl and raw interior bounds, not ray/support/electrical/hygiene or mounting admission"
+      }
+    ]
+  },
+  "otherSourceSinks": [
+    {
+      "source": "YORU original",
+      "positionMm": [
+        4600,
+        250
+      ],
+      "rotation": 0,
+      "reason": "No explicit rear wall at Y0 (only front wall Y11500), no source seat or pipe; no numeric placement conclusion."
+    },
+    {
+      "source": "HIBIKI original",
+      "positionMm": [
+        10050,
+        350
+      ],
+      "rotation": 0,
+      "reason": "Same rear wall geometry but no pipe or placement authority. Avoid duplicate positional inference; reserve independent owner/clearance check."
+    }
+  ],
+  "nextGate": [
+    "Before any user design: explicit wall side/seat orientation and pipe connection elevation from authorized source; no invented FL",
+    "Native sink front reversal/operation access and source-based bowl mouth independent ray; reject if unknown or inconsistent with model",
+    "Check whole dry faucet geometry and designed envelope, wall fixture host, collision/adjacent fixtures, swing range/operation/water and mount/pipe/hygiene separately; no automatic fit, support, placement, price or demand count",
+    "L2 no new GLB; existing L3 raw and visual HOLD remain distinct."
+  ],
+  "ledger": "BL030 source comparison only, not new asset/demand row or registration; source line 3 existing BS2 placed, faucet absent and requirement quantity unknown."
+}

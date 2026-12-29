@@ -1,3 +1,4 @@
+import { Cache, Texture, type Material, type Object3D } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { AssetModel } from '../types';
 
@@ -150,8 +151,27 @@ export function validateGlbStructure(buffer: ArrayBuffer): ValidatedGlbStructure
 
 async function parseGlbWithThree(buffer: ArrayBuffer): Promise<void> {
   const loader = new GLTFLoader();
+  // Validation owns this loader only. Its decoded scenes are never returned or rendered.
+  const dedicatedImages = !Cache.enabled;
   await new Promise<void>((resolve, reject) => {
-    loader.parse(buffer, '', () => resolve(), (error) => {
+    loader.parse(buffer, '', (gltf) => {
+      // A late successful parse after the caller's timeout/abort still owns its images.
+      // Never close possible global-cache resources or duck-typed non-bitmap images.
+      if (dedicatedImages && !Cache.enabled && typeof ImageBitmap !== 'undefined') {
+        const images = new Set<ImageBitmap>();
+        const roots = new Set([gltf.scene, ...gltf.scenes]);
+        for (const root of roots) root.traverse((object) => {
+          const material = (object as Object3D & { material?: Material | Material[] }).material;
+          for (const item of Array.isArray(material) ? material : material ? [material] : []) {
+            for (const value of Object.values(item)) {
+              if (value instanceof Texture && value.source.data instanceof ImageBitmap) images.add(value.source.data);
+            }
+          }
+        });
+        images.forEach((image) => image.close());
+      }
+      resolve();
+    }, (error) => {
       reject(error instanceof Error ? error : new Error('GLTFLoaderがGLBを解析できませんでした'));
     });
   });
