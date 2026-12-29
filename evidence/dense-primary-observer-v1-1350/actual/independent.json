@@ -1,0 +1,94 @@
+{
+  "terminal": "DENSE_PRIMARY_OBSERVER_V1_1350_INDEPENDENT_ACTUAL_HOLD_MISSING_ZONE6_MARK",
+  "source": [
+    1350,
+    "a7c7bfbdb60f4f4f9c27abf3287fda4317782ac8325f5d2672466f67b22f0610"
+  ],
+  "sourceCanonicalSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+  "prefixBytes": 126547,
+  "prefixSHA256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+  "drawingNumber": "FP-01",
+  "scale": {
+    "mode": "jis",
+    "denominator": 100,
+    "label": "1:100",
+    "svgUnitsPerMeter": 33.333333333333336,
+    "physicalMillimetersPerMeter": 10
+  },
+  "plan": {
+    "originX": 230.66666666666663,
+    "originY": 130.66666666666669,
+    "width": 426.66666666666674,
+    "height": 546.6666666666666,
+    "areaWidth": 748
+  },
+  "panel": {
+    "x": 854,
+    "y": 70,
+    "width": 476,
+    "height": 706,
+    "columns": 2,
+    "rowsPerColumn": 5,
+    "detailReserve": 364
+  },
+  "nativeZones": 9,
+  "nativeOpenings": 7,
+  "nativeFixtures": 28,
+  "openingMarks": [
+    "D01",
+    "D02",
+    "W01",
+    "W02",
+    "D03",
+    "P01",
+    "P02"
+  ],
+  "sourceWallPhaseLengthM": {
+    "new": 71.19999999999999,
+    "existing": 0,
+    "demolish": 0
+  },
+  "actualObservationIndependentXMLPassed": false,
+  "actualMissingZoneMarks": [
+    6
+  ],
+  "otherGeometryChecksPassed": true,
+  "originalIndependentHoldPreserved": true,
+  "originalIndependentReadonlyRepeatLogSHA256": "74739785e5cd144f5d8b50616120d0b2f25a65f6475ad441d3b5b4901c54189e",
+  "missingSourceId": "zone-fictional-mini-super-hibiki-20261227-queue",
+  "missingSourceName": "レジ待ち queue",
+  "zoneWidthPx": 130.0,
+  "zoneDepthPx": 35.00000000000001,
+  "minimumDepthPx": 38,
+  "priorV2CanonicalAndDxfRawExact": true,
+  "ordinaryPlanDenseHoldExact": true,
+  "ordinaryConfigUnchanged": true,
+  "validation": [
+    {
+      "gate": "target",
+      "terminal": "TARGET_PASS_ONLY",
+      "receiptSHA256": "af749efa45e5e184536558f35078d4ed7e25b959a1eaf70488227d4883cc45b0",
+      "logSHA256": "2f8050e522a2e6c943c5d949688c96a9075756414deabeb75afc81d58d576bac"
+    },
+    {
+      "gate": "app-tsc",
+      "terminal": "APP-TSC_PASS_ONLY",
+      "receiptSHA256": "74d4440d80ef2ddee31d2cc5e562f8c129279f55cb5b63bca9126a2cbac94496",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "node-tsc",
+      "terminal": "NODE-TSC_PASS_ONLY",
+      "receiptSHA256": "5ac1220588313feef5478a6b530836c6a3a65554a3721891d41d5482e7db0963",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "svgExported": false,
+  "rasterRendered": false,
+  "publicExport": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "adoption": false
+}

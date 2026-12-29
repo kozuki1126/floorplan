@@ -1,0 +1,128 @@
+{
+  "schema": "floorplan-private-actual-proof-v1",
+  "scope": "Dense primary observer1350 actual HOLD missing zone6 mark; diagnostic only",
+  "sourceProof": "7185a07eb5851a323804d1ce2f6d731b83e399e7",
+  "baseCommit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+  "source": [
+    1350,
+    "a7c7bfbdb60f4f4f9c27abf3287fda4317782ac8325f5d2672466f67b22f0610"
+  ],
+  "archive": {
+    "sha256": "7215104e81a39535d334cc94d189357e8027b91d3ba434d846b056d09a75a669",
+    "bytes": 206513,
+    "logicalFiles": 36,
+    "uniqueFiles": 32,
+    "dedupHardlinks": 4
+  },
+  "actualFragment": {
+    "bytes": 126547,
+    "sha256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+    "drawingNumber": "FP-01",
+    "scale": "1:100"
+  },
+  "missingZoneMark": {
+    "row": 6,
+    "id": "zone-fictional-mini-super-hibiki-20261227-queue",
+    "widthSvgPx": 130,
+    "depthSvgPx": 35,
+    "existingMinDepthPx": 38,
+    "geometryPresent": true,
+    "leaderAbsent": true
+  },
+  "target6files21": true,
+  "appNodeTscPass": true,
+  "actualWorker1Pass": true,
+  "independentOriginalHold": true,
+  "readonlyFailureRepeatPreserved": true,
+  "otherSourceGeometryChecksPassed": true,
+  "primaryPlanRendered": false,
+  "svgExported": false,
+  "rasterRendered": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "branchUpdate": false,
+  "adoption": false,
+  "files": [
+    {
+      "name": "part-000.bin",
+      "bytes": 90000,
+      "sha256": "def79481c3bd78c73bf70f8b8544ada7771176f67ab42ab27b7d914b4f5eb0b9",
+      "git": "ef18c86907d1e8b709e6a8f3cccf8d44b8e262e9",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "576ef20b9068140358fc001815387d7dfc162861"
+    },
+    {
+      "name": "part-001.bin",
+      "bytes": 90000,
+      "sha256": "da486b8489f85a5f2f68830ffb2ed045bf9eb081446eae8e4a91c0c55d927d19",
+      "git": "412f9f58d09aaed7f071a3e4a0d2aa0f121527e2",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "293214ae2c7085b3ece29116fa837b137ee11bfe"
+    },
+    {
+      "name": "part-002.bin",
+      "bytes": 26513,
+      "sha256": "c195d30f573482c6e43a80d683210e5b39be92ce2cd98eb80bed3484fef88517",
+      "git": "360c272f4ea1d00aa24fca4a1779065cbd5cb688",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "925c3b17a7018d7d68b081d3a8dd23072abb9c6e"
+    },
+    {
+      "name": "archive-map.json",
+      "bytes": 9324,
+      "sha256": "8cf5140282b5d9cf3a09388920fbfa128db57dae5568957fa15d795bd7147210",
+      "git": "946cccf64ae5d74bea3a55ddd02fef5e30f331a1",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent.json",
+      "bytes": 2793,
+      "sha256": "c03b021ec8027591e8b25182cc891fb2fbe83390ee668123b373b5b7afc4b0c8",
+      "git": "40358cc1948eb900397c42c42b3f146ba94a1ff9",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent-hold-diagnosis.json",
+      "bytes": 1773,
+      "sha256": "e010bc9a938793a2ac56297bdfbceb038fd0bc064cda90e3d012f11cefd559a6",
+      "git": "8e0378145002bdbe55dcbefb12fde9417606fa9a",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "prior-independent-readonly-repeat.log",
+      "bytes": 530,
+      "sha256": "74739785e5cd144f5d8b50616120d0b2f25a65f6475ad441d3b5b4901c54189e",
+      "git": "84ca5b17f501e7a758cb2d9798146beae94d94d7",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent.py",
+      "bytes": 4931,
+      "sha256": "e7646c40ade15dbfbe7c510814998ab279608486ec13ba471513e077013da853",
+      "git": "5f50a38c2be8934c2c13ac0a7f79241c3b777066",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent-hold.py",
+      "bytes": 6646,
+      "sha256": "296e92e58864ecd36b9246bcdcd960df38ee6a71dea5b5cc5fd08bf58b289e31",
+      "git": "cb769d448c8bc7d6f9438183ccac7b9721b31538",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "build-dedup.py",
+      "bytes": 3076,
+      "sha256": "dd306ae50baa80bd7504924316d1543f8f7d03007fdd3cc7dd6c8350cd600441",
+      "git": "174e86e536f5b80ad143941c7f564b7300c220e1",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    }
+  ]
+}

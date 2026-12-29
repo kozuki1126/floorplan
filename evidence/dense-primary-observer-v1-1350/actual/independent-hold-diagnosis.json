@@ -1,0 +1,83 @@
+{
+  "terminal": "DENSE_PRIMARY_OBSERVER_INDEPENDENT_HOLD_MISSING_ZONE6_MARK",
+  "sourceSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+  "prefixBytes": 126547,
+  "prefixSHA256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+  "actualPrimaryNumber": "FP-01",
+  "scale": {
+    "mode": "jis",
+    "denominator": 100,
+    "label": "1:100",
+    "svgUnitsPerMeter": 33.333333333333336,
+    "physicalMillimetersPerMeter": 10
+  },
+  "plan": {
+    "originX": 230.66666666666663,
+    "originY": 130.66666666666669,
+    "width": 426.66666666666674,
+    "height": 546.6666666666666,
+    "areaWidth": 748
+  },
+  "panel": {
+    "x": 854,
+    "y": 70,
+    "width": 476,
+    "height": 706,
+    "columns": 2,
+    "rowsPerColumn": 5,
+    "detailReserve": 364
+  },
+  "nativeZones": 9,
+  "nativeOpenings": 7,
+  "nativeFixtures": 28,
+  "openingMarks": [
+    "D01",
+    "D02",
+    "W01",
+    "W02",
+    "D03",
+    "P01",
+    "P02"
+  ],
+  "otherSourceRowsAndGeometryChecksPassed": true,
+  "allZoneMarksExact": false,
+  "expectedZoneMarks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "actualZoneMarks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+  ],
+  "missingZoneMarks": [
+    6
+  ],
+  "missingSourceId": "zone-fictional-mini-super-hibiki-20261227-queue",
+  "missingSourceName": "レジ待ち queue",
+  "zoneWidthPx": 130.0,
+  "zoneDepthPx": 35.00000000000001,
+  "existingMinimumDepthPx": 38,
+  "queueGeometryPresent": true,
+  "queueLeaderAbsent": true,
+  "originalIndependentHoldRetained": true,
+  "ordinaryPrimaryHold": true,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "svgExported": false,
+  "rasterRendered": false,
+  "jisCertification": false,
+  "physicalAdmission": false
+}

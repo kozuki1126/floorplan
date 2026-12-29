@@ -4,8 +4,33 @@ import {mpr3Identity,mpr3Nominal,vtb20Identity,vtb20Nominal} from '../lib/fixtur
 import { MANUFACTURER_REFERENCE_SCOPE_NOTE, MANUFACTURER_REFERENCE_STATUS_LABEL } from '../lib/manufacturerReferenceBudget';
 const axes={width:'幅',depth:'奥行',height:'高さ'};
 const prices={individual:'個別入力・見積未確認','registered-type':'型の参考単価・見積未確認','category-estimate':'種別概算・見積未確認',unpriced:'未見積',invalid:'価格要確認','ambiguous-type':'型価格要確認'};
+/** Closed-card attention only. The existing audit remains the sole numerical
+ * comparison source; disclosure and read-only summary do not change a fixture,
+ * its manufacturer/source identity, native asset, support, or price. */
+function compactDimensionComparison(a:ReturnType<typeof fixtureSpecificationAudit>):string|null{
+ const unknown=a.dimensions.filter(d=>d.authoredMm===null).map(d=>axes[d.axis]+'未確認');
+ const appendUnknown=(s:string)=>[s,...unknown].join('・');
+ if(a.adjustmentStatus==='invalid-filler-product-link')return appendUnknown('フィラーと登録製品が競合');
+ if(a.adjustment?.kind==='gap-filler'&&!a.claimedPresetId)return appendUnknown('独立フィラー・比較なし');
+ const known=a.dimensions.every(d=>typeof d.registeredMm==='number'&&Number.isFinite(d.registeredMm)&&d.registeredMm>0);
+ if(!known){
+  if(a.referencePresetId)return appendUnknown(a.referenceRole==='adjustment-reference'?'別設計・比較資料未確認':'登録資料未確認');
+  if(a.adjustment)return appendUnknown('別設計・比較資料なし');
+  return unknown.length?unknown.join('・'):null;
+ }
+ const role=a.referenceRole==='adjustment-reference',identityUnconfirmed=a.identityStatus==='unconfirmed';
+ const adjustmentIssue=a.adjustmentStatus==='unknown-adjustment-reference'?'調整資料未確認':a.adjustmentStatus==='reason-required'?'調整理由未入力':'';
+ if(a.dimensionStatus==='match'&&!role&&!identityUnconfirmed&&!adjustmentIssue)return null;
+ const short={width:'W',depth:'D',height:'H'};
+ const signed=(d:number|null)=>typeof d==='number'&&Number.isFinite(d)?(d>0?'+'+d:String(d)):'未確認';
+ const rows=a.dimensions.map(d=>short[d.axis]+signed(d.deltaMm)).join(' / ');
+ const label=role?'別設計・比較差':identityUnconfirmed?'登録ID差':'登録差';
+ const warning=role?'比較のみ':identityUnconfirmed?'製品照合未確認':a.dimensionStatus==='changed'?'原寸保証なし':a.dimensionStatus==='unknown'?'原寸未確認':'';
+ return [label+'（mm） '+rows,warning,adjustmentIssue].filter(Boolean).join('・');
+}
 export function FixtureSpecificationCard({fixture,fixtureTypes,disabled,onUpdate}:{fixture:Fixture;fixtureTypes:readonly FixtureTypeDefinition[];disabled:boolean;onUpdate:(patch:Partial<Fixture>)=>void}){
  const a=fixtureSpecificationAudit(fixture,fixtureTypes);
+ const compactComparison=compactDimensionComparison(a);
  const manufacturerPrice=a.manufacturerReferencePrice,manufacturerReference=manufacturerPrice.reference;
  const vt=vtb20Identity(fixture)&&a.sourceDimensionReference?.scope==='estimated-front-rear-projection-reference'?a.sourceDimensionReference:null;
  const mpr3=mpr3Identity(fixture)&&a.sourceDimensionReference?.scope==='manufacturer-drawn-static-outer-reference'?a.sourceDimensionReference:null;
@@ -13,7 +38,10 @@ export function FixtureSpecificationCard({fixture,fixtureTypes,disabled,onUpdate
  const sourceDims=(v:readonly number[])=>v.join(' × ')+' mm';
  const status=a.dimensionStatus==='match'?'登録寸法一致（実機・施工未確認）':a.dimensionStatus==='changed'?'登録寸法との差あり・既製品原寸保証なし':a.dimensionStatus==='unknown'?'寸法資料要確認':'未登録・別設計参考';
  return <details className="business-specification-card model-reference-card" aria-label="製品寸法・調整・価格根拠">
-  <summary>製品寸法・調整・価格根拠</summary>
+  <summary style={{minHeight:44,boxSizing:'border-box'}} onKeyDown={event=>{if(event.key===' '||event.key==='Enter'||event.code==='Space')event.stopPropagation();}}>
+   製品寸法・調整・価格根拠
+   {compactComparison&&<span data-role="fixture-spec-compact-delta" style={{display:'block',fontSize:12,fontWeight:600,color:'var(--warn)',overflowWrap:'anywhere'}}>{compactComparison}</span>}
+  </summary>
   <strong>{status}</strong>
   <small>{a.referenceManufacturer&&a.referenceModel?`${a.referenceManufacturer} ${a.referenceModel}`:'比較元の登録資料なし'} / {a.referenceRole==='adjustment-reference'?'調整用比較資料':a.referenceRole==='registered-product'?'登録製品資料':'未登録'}</small>
   {a.dimensions.map(d=><div key={d.axis} className="business-spec-dimension"><span>{axes[d.axis]}：資料 {d.registeredMm??'—'} / 入力 {d.authoredMm??'—'} mm</span><small>差 {d.deltaMm===null?'—':d.deltaMm>0?'+'+d.deltaMm:d.deltaMm} mm</small></div>)}

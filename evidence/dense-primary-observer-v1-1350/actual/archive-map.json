@@ -1,0 +1,287 @@
+{
+  "terminal": "EXACT_ORIGINAL_DEDUP_ARCHIVE_LOCAL_VERIFIED",
+  "archiveBytes": 206513,
+  "archiveSHA256": "7215104e81a39535d334cc94d189357e8027b91d3ba434d846b056d09a75a669",
+  "logicalFiles": 36,
+  "uniqueFiles": 32,
+  "dedupHardlinks": 4,
+  "logicalOriginalBytes": 1231907,
+  "originalEveryMemberByteExact": true,
+  "files": [
+    {
+      "name": "actual/A0-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/A1-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/A0-ordinary.dxf"
+    },
+    {
+      "name": "actual/observation.json",
+      "bytes": 10533,
+      "sha256": "325839179bb3820a9b1e118d8d2d40b874c407e15e1b331fcd1a11fcfd5f6943",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/primary-common-prefix.fragment.txt",
+      "bytes": 126547,
+      "sha256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/receipt.json",
+      "bytes": 1161,
+      "sha256": "d0f433fb2a66178255b0d7177a9e2df9c2299b070c0aff6e616cdc239f83412b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/build-dedup.py",
+      "bytes": 3076,
+      "sha256": "dd306ae50baa80bd7504924316d1543f8f7d03007fdd3cc7dd6c8350cd600441",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent-hold-diagnosis.json",
+      "bytes": 1773,
+      "sha256": "e010bc9a938793a2ac56297bdfbceb038fd0bc064cda90e3d012f11cefd559a6",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent-hold.py",
+      "bytes": 6646,
+      "sha256": "296e92e58864ecd36b9246bcdcd960df38ee6a71dea5b5cc5fd08bf58b289e31",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.json",
+      "bytes": 2793,
+      "sha256": "c03b021ec8027591e8b25182cc891fb2fbe83390ee668123b373b5b7afc4b0c8",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.py",
+      "bytes": 4931,
+      "sha256": "e7646c40ade15dbfbe7c510814998ab279608486ec13ba471513e077013da853",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/prior-independent-readonly-repeat.log",
+      "bytes": 530,
+      "sha256": "74739785e5cd144f5d8b50616120d0b2f25a65f6475ad441d3b5b4901c54189e",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/A0-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/A0-ordinary.dxf"
+    },
+    {
+      "name": "prior-full-width/independent-render.json",
+      "bytes": 1278,
+      "sha256": "17d5b32293b92b5d9e10a54197638d2c6c0d334af24c03726dee12cf2530b828",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/manifest.json",
+      "bytes": 36281,
+      "sha256": "2cd1d1b0b8a5ebc2ddb7c9d078a1f73a320c3f19bede04a4c2519147b6278e5b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/source.canonical.json"
+    },
+    {
+      "name": "source-proof/native-hibiki.json",
+      "bytes": 55795,
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/ordinary-planSvg.ts",
+      "bytes": 285983,
+      "sha256": "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/payload/densePrimaryLayoutObservationV1.test.ts",
+      "bytes": 5303,
+      "sha256": "e84b0c65a2562dc15b825a099bd1b7561c809f485e7fcd2e3e717c7af0e00631",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/payload/planSvg.ts",
+      "bytes": 292729,
+      "sha256": "c84d754e84bc3deb82ad8c9a3d6062e9112b8981163fd6cef5b107c29d505ea3",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/PREREG.md",
+      "bytes": 1164,
+      "sha256": "11e0706cfe4499b4b0d5f75353b9506d505ea7002f1e30b0d5cfa27a90ba82db",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.log",
+      "bytes": 229,
+      "sha256": "83346993fbdaae7dcffcb1c42ea4e0ca31bae63de2f919f5e6ec1902abd00f0d",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.test.ts",
+      "bytes": 2640,
+      "sha256": "6f790b3649326ff40f54f33ed0af7afd0b21576020f334ea8c19b5919b14334e",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/independent-observation.py",
+      "bytes": 5290,
+      "sha256": "49d8e8e64201105fe38572ca286959dae5c7cff89c70af3789dd976d2b37e0db",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/planSvg-observer-only.patch",
+      "bytes": 7546,
+      "sha256": "31bfcd1c9a5abc7e08d48e408fcaa86a913572e30c0212332893d09e13e25f78",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/run-actual.py",
+      "bytes": 2232,
+      "sha256": "e4e63ac3b17d572457b52eff72a94442d6fe5558dd14b444a82947b227394785",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/source-pins.json",
+      "bytes": 1078,
+      "sha256": "31ceaba9a32fd133eb5e0801aaeceb22d237ce6d92bdf2c746423b7441fadbf0",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/stage-target-tsc.py",
+      "bytes": 9103,
+      "sha256": "431b951881e7039c40b551f52911143f40b8fddbb9403fa2d9e041b20151e110",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/vite.config.ts",
+      "bytes": 4260,
+      "sha256": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-app-tsc.json",
+      "bytes": 498,
+      "sha256": "74d4440d80ef2ddee31d2cc5e562f8c129279f55cb5b63bca9126a2cbac94496",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-node-tsc.json",
+      "bytes": 500,
+      "sha256": "5ac1220588313feef5478a6b530836c6a3a65554a3721891d41d5482e7db0963",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": "validation/dense-primary-observer-v1-1350-app-tsc.log"
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-stage.json",
+      "bytes": 1243,
+      "sha256": "53c4a004b665390d547a0ca10df556d9c619e4bc1ce105b75388de64e7440f51",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-target.json",
+      "bytes": 929,
+      "sha256": "af749efa45e5e184536558f35078d4ed7e25b959a1eaf70488227d4883cc45b0",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/dense-primary-observer-v1-1350-target.log",
+      "bytes": 232,
+      "sha256": "2f8050e522a2e6c943c5d949688c96a9075756414deabeb75afc81d58d576bac",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    }
+  ],
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "offset": 0,
+      "bytes": 90000,
+      "sha256": "def79481c3bd78c73bf70f8b8544ada7771176f67ab42ab27b7d914b4f5eb0b9",
+      "git": "576ef20b9068140358fc001815387d7dfc162861"
+    },
+    {
+      "name": "part-001.bin",
+      "offset": 90000,
+      "bytes": 90000,
+      "sha256": "da486b8489f85a5f2f68830ffb2ed045bf9eb081446eae8e4a91c0c55d927d19",
+      "git": "293214ae2c7085b3ece29116fa837b137ee11bfe"
+    },
+    {
+      "name": "part-002.bin",
+      "offset": 180000,
+      "bytes": 26513,
+      "sha256": "c195d30f573482c6e43a80d683210e5b39be92ce2cd98eb80bed3484fef88517",
+      "git": "925c3b17a7018d7d68b081d3a8dd23072abb9c6e"
+    }
+  ]
+}
