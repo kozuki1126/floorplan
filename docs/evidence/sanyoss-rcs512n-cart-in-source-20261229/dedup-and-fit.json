@@ -1,0 +1,92 @@
+{
+  "status": "PASS_BOUNDED_DEDUP_AND_HYPOTHETICAL_COMPARISON_ONLY",
+  "nativeSourceSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+  "sourceNativeGit": "17b61029a56ad74f28dd3b4ba02adfa8dd1997da",
+  "fixtures": 28,
+  "explicitBaggingRequirement": true,
+  "serviceZoneMm": [
+    900,
+    14200,
+    2800,
+    1600
+  ],
+  "exitZoneMm": [
+    3700,
+    15000,
+    1800,
+    1150
+  ],
+  "existingMobileCounterIds": [
+    "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+    "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2"
+  ],
+  "rows": [
+    {
+      "sku": "RCS-512N",
+      "trialRectMm": [
+        900,
+        14200,
+        1525,
+        600
+      ],
+      "nominalWDH": [
+        1525,
+        600,
+        1200
+      ],
+      "currentNativeCollisions": [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "areaMm2": 270000.0
+        }
+      ],
+      "overlapsAfterTwoMobileCountersHypotheticallyRemoved": [],
+      "eastResidualToServiceZoneBoundaryMm": 1275,
+      "differenceFromAuthored1200RouteTargetMm": 75,
+      "southResidualToZoneBoundaryMm": 1000,
+      "directExitZoneOverlapMm2": 0,
+      "actualCirculationCertified": false,
+      "placement": false
+    },
+    {
+      "sku": "RCS-612N",
+      "trialRectMm": [
+        900,
+        14200,
+        1825,
+        600
+      ],
+      "nominalWDH": [
+        1825,
+        600,
+        1200
+      ],
+      "currentNativeCollisions": [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "areaMm2": 270000.0
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2",
+          "areaMm2": 67500.0
+        }
+      ],
+      "overlapsAfterTwoMobileCountersHypotheticallyRemoved": [],
+      "eastResidualToServiceZoneBoundaryMm": 975,
+      "differenceFromAuthored1200RouteTargetMm": -225,
+      "southResidualToZoneBoundaryMm": 1000,
+      "directExitZoneOverlapMm2": 0,
+      "actualCirculationCertified": false,
+      "placement": false
+    }
+  ],
+  "boundedDedup": {
+    "gitPathCount": 20712,
+    "pathMatches": [],
+    "runtimeCatalogTextMatches": [],
+    "localPilotZipCount": 166,
+    "localPilotZipUnreadable": [],
+    "memberNameMatches": [],
+    "universalAbsenceNotClaimed": true
+  }
+}

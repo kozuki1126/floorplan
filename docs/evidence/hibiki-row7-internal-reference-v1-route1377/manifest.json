@@ -1,0 +1,238 @@
+{
+  "terminal": "HIBIKI_ROW7_INTERNAL_REFERENCE_V1_ROUTE1377_SOURCE_ONLY_PREREG",
+  "baseCommit": "ff31d8a9408ef472ab75115969ca70933540d934",
+  "baseEvidenceAttachment": "ca87615222d088424d136f55dc1cf5dd6fa40340",
+  "base": [
+    1375,
+    "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+  ],
+  "candidate": [
+    1377,
+    "f44f358e3740aa4a8d0e505158d7236ec3a653f5c4525428ed72f009f93837bf"
+  ],
+  "sourcePins": {
+    "base": [
+      1375,
+      "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+    ],
+    "candidate": [
+      1377,
+      "f44f358e3740aa4a8d0e505158d7236ec3a653f5c4525428ed72f009f93837bf"
+    ],
+    "delta": {
+      "src/lib/hibikiRow7InternalReferenceV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 3048,
+          "sha256": "bdf20a19e2c1054219b931e3f67c13da7c32833ea7d8c636a17916155f063cf3",
+          "git": "6d0cd21a4ecc4c4a3f09e27060a2e4ac47871407",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiRow7InternalReferenceV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 7694,
+          "sha256": "3d9eb6bcff16c43cfa8ff1ce31e534a75817764d98437025d528a10985383fba",
+          "git": "246d99f5569201559fe52fcbfb4a2147fd96b67b",
+          "mode": "100644"
+        }
+      }
+    },
+    "priorActual": "acf3ecee23b4ac513aea2e4172bc95151139eb0a"
+  },
+  "files": {
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/actual-comparison.py": {
+      "bytes": 2311,
+      "sha256": "b9a092ae3d971920818a5bea8f3ac2947bd76907a8354e7b68dcd9e9c974af79",
+      "git": "2fd9bbdd53f4f95e16765e2a4f02399bad0c003c"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/actual-worker.test.ts": {
+      "bytes": 2585,
+      "sha256": "06b8d7369674d4ee54ead6c731a4927a9dc1a1e221f83f6b602623ea91060097",
+      "git": "4849115c4269ea5692c285c216f983203076b4b9"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/independent-raster.py": {
+      "bytes": 7790,
+      "sha256": "3e2b4f81455ef11ef8d8e48f8d496d07f6c720f5098681e2f5508a44cd419438",
+      "git": "c28613e5f3d689cca81e4efa49ecf4fd61b1c5fe"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/run-actual.py": {
+      "bytes": 2470,
+      "sha256": "f12a672d94b384cfda089781c8b154c3470fcde17ccb211c6adbe97a334e5973",
+      "git": "47be67ed0258509c8e53087bc0072c05d6585da2"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/source-pins.json": {
+      "bytes": 871,
+      "sha256": "55837a201ef791145717d1bfc95366b058661effe01b67256f0522d98e3d21df",
+      "git": "10a456bdc6027ba02af91753554d96636cf6425d"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-runners/stage-target-tsc.py": {
+      "bytes": 11266,
+      "sha256": "a32f2ee63024be032bbab51d4919accae5cb01a57eed88c203d37cd7d2f1ba10",
+      "git": "be98fa9c6b60ed1a3d7da5a6dd8c2de8676b8c00"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-payload/hibikiRow7InternalReferenceV1.test.ts": {
+      "bytes": 3048,
+      "sha256": "bdf20a19e2c1054219b931e3f67c13da7c32833ea7d8c636a17916155f063cf3",
+      "git": "6d0cd21a4ecc4c4a3f09e27060a2e4ac47871407"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-payload/hibikiRow7InternalReferenceV1.ts": {
+      "bytes": 7694,
+      "sha256": "3d9eb6bcff16c43cfa8ff1ce31e534a75817764d98437025d528a10985383fba",
+      "git": "246d99f5569201559fe52fcbfb4a2147fd96b67b"
+    }
+  },
+  "baseActualProofFiles": {
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-opening.json": {
+      "bytes": 3368,
+      "sha256": "b89fc7156921bdc01eb8fb9028448126fe32e52a093d45702972bf0296d0d901",
+      "git": "5a4b192a4ff7236c3d83ef474634e115befbcef1"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-opening.json": {
+      "bytes": 382,
+      "sha256": "6ce3aa211761cdad7d32f5458d4ab6f257097a6f4674ed7413fea1980e21ca22",
+      "git": "dbc155b182a9c0ed91bc7a8b37f16d10f82c3315"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-hibiki-v3.json": {
+      "bytes": 384,
+      "sha256": "159862e4b025882a46652378649aaae5486e7571279b7b3ea580f6ae5e4b1775",
+      "git": "31c21eebdd71d60ceddea4069abf1db727ed0891"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-hibiki.json": {
+      "bytes": 381,
+      "sha256": "8f31b6a49c342d909d9b98cf848fe8f2a07f2c4862e641a2e6721da03baca6e6",
+      "git": "1ffc589ed2ced28fdcaa77cfdb8fbc165c40d233"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-hibiki-v1.json": {
+      "bytes": 3370,
+      "sha256": "5f8212227b8101045096a9fca4575f01ab2fd12b65cf92b6dd1f701bf2b62397",
+      "git": "bfb0ef5355039f4520991a5de8ba886e4a03b04c"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-generic-opening.json": {
+      "bytes": 390,
+      "sha256": "6cacfc77ea7c36decdfd63196999ece7f4e3a4e93a1aea4add6c632fb2a46bb9",
+      "git": "ef5fa3431fb6ccbccc26be105facd14261c7a06a"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-hibiki-v1.json": {
+      "bytes": 384,
+      "sha256": "3dd25425cd53653890ff587a40019a86813789ae164819f3dfbab4eccc04a653",
+      "git": "5170424e370c4660a5d1d32da709a9aeb76447a0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-fos.json": {
+      "bytes": 3498,
+      "sha256": "fa66f423538a5a69f9db3d527a68145fdc3ed959c23df85c356e2c001bcc3e21",
+      "git": "18c5ef2cf0c49798882a872868dbbf0412d6f261"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/node-tsc.json": {
+      "bytes": 338,
+      "sha256": "e3b236d2bda7fac06be050c5f08580e2e8647135d8f7c0ff92ef3dd4dd9fd5fd",
+      "git": "131c97c274e4f6e996f79c2c602362fba3dd45fa"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-hibiki-v3.json": {
+      "bytes": 3370,
+      "sha256": "8d697c04c5ed97c099788e262dcfd54fa3b4d27f02043f02ddbc36941a11d9a6",
+      "git": "41d62923b6cb01c510d622284cbe3ea7eb4547ee"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-atelier.json": {
+      "bytes": 3368,
+      "sha256": "9401cffbb2084f50132e0d40fa4149865ff7463ffa4b878200b23509a63fd803",
+      "git": "f1d93a45ec98880d8baea54fad8251e801ce3714"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-off.json": {
+      "bytes": 3364,
+      "sha256": "6d03cc437828b9655e8e394666222999b8e46837819784665feb53785bd12fd0",
+      "git": "b4a65662f7fc2ec99919ca31bf2146f8aa61b34d"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/target.json": {
+      "bytes": 401,
+      "sha256": "b3e80710f5a91e1bb5fc41a52ce4a8231a7852b0e765513d8727a0231f32d201",
+      "git": "a4766a89d39fb666c6f86a53b13f9c4168b2c003"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-hibiki.json": {
+      "bytes": 3367,
+      "sha256": "91fbf0f581cbcbead506812b7cd4c70baab194d247b37845c0a9f43084bb2b59",
+      "git": "53e8ce7e372d6f1a8ed651b8615b3674ecb0953e"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-atelier.json": {
+      "bytes": 382,
+      "sha256": "0adb3bf1d1ca322e9e8800a634990f758eb6eda2df4e915967b080ca67e9ad59",
+      "git": "322eeccdf96c11e5cfae913f85d4e48324521800"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-floor.json": {
+      "bytes": 380,
+      "sha256": "312a1fa5f4b0284c192e7dd081e19d9a02229fb74f0dc53d84b961008e67b4b2",
+      "git": "9a9e0df386ceb188ea5c5d31ec9c704e60f9ac01"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-catalog.json": {
+      "bytes": 382,
+      "sha256": "59111fcb9ceff5e5e1d2907aa0193675eaabf9d25eb41e15f0e8459c1e8b0c7a",
+      "git": "d451ac55ed9089c94f0167c936c46cc7e815f0fe"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-catalog.json": {
+      "bytes": 3368,
+      "sha256": "1d006f13e08b98c8823160765696833d9ae8b9f5c5f5b87a5dd023c93cae6852",
+      "git": "1d93582c889bd681368ad0b5203d23c7622b14ef"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-floor.json": {
+      "bytes": 3366,
+      "sha256": "0864dbf212da93c4940b395aff1fd2832e8d785a5f73804c0120513a407221af",
+      "git": "763b1d8f08f1c78412a44201b3097b6f6a3bbd38"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/transformed-app-tsc.json": {
+      "bytes": 557,
+      "sha256": "06299bcf249d9a8c0f4c07ad086c898aac0a91a8d80c9174833df6890446c9cb",
+      "git": "1b0e7aaf5e26e230d4febe532f095959b66f80bf"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/raw-independent.json": {
+      "bytes": 310,
+      "sha256": "53f1d778033c570224bea105b7351cab65d6a179e25d2f6cc4f287395dab69ea",
+      "git": "49c121f33eb9e24b2e4c5e8dc3fe5c433da68fd7"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-generic-opening.json": {
+      "bytes": 3376,
+      "sha256": "83910bf1bb44dae1e186f24ccda24780e6b81b636bc95c01a628e15446fb8890",
+      "git": "b4a60049e16a4a314068ecb4a1c7a5f93234db17"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/stage.json": {
+      "bytes": 3282,
+      "sha256": "29efce17d58411baddc9623d3e672de7a1cadfb01db02df7643e54927e551030",
+      "git": "4f37c0b472f3517f81a5d3536be19abf0c090ed5"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/build-walkthrough.json": {
+      "bytes": 3372,
+      "sha256": "e32c246c089b9162ba130e28b6fb6dd70c257b85f083c38642e87b136023ac29",
+      "git": "c1e7e1e5f3d4dcceaa60fbeb3c0ac0695686888f"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/conflict-walkthrough.json": {
+      "bytes": 386,
+      "sha256": "baddc43a073e541d6b25f39fcfe572760eabf3fc9b7e5b3b9bb2d18c663098e0",
+      "git": "e0b635d75718081d42d96dde7305a713a11a45b0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/fos-private-reference-route-after-v3-1375-work/app-tsc.json": {
+      "bytes": 337,
+      "sha256": "afc849b082b6dc26c9b410565bf434c952a92aa12e2837479460c07b7bbc379f",
+      "git": "69dc3373ca3fcfcab8c2930b720b311fa3c66568"
+    }
+  },
+  "prior1371PreregGit": "59dc4c97d7e4954870cbd4ddf506e21e52944131",
+  "baseV3ActualManifestGit": "84a3bc88d60ec3c6d15a01ad8b506b5a0fc1fd4c",
+  "priorFrozenRow7SourcePreregGit": "c3be223521e5939be5b15d050b95edd8d924eea9",
+  "priorLinkedPrimaryV3ZipSHA256": "c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f",
+  "scope": "exact row7 local internal number + full linked source name/ID in continuation; preserve complete V3 ZIP and ordinary primary dense HOLD",
+  "gates": [
+    "base adopted route1375 exact",
+    "two unchanged prior source paths exact",
+    "target2/7",
+    "app/node TSC",
+    "actual isolated worker1/1 native source/ordinary guard/A0A1 raw exact",
+    "fixed ROI and U true unoccluded facade glyph exact recovery; geometry/text>=2 and glyph margin>=3",
+    "actual-only same crop before/after comparison Japanese labels generated only after actual PASS",
+    "all other marks geometry scale source identity stable"
+  ],
+  "sourceStageActual": false,
+  "runtimeChanged": false,
+  "adoption": false,
+  "publicDeployment": false,
+  "browserActual": false
+}

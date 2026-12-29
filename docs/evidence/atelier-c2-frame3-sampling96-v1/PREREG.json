@@ -1,0 +1,99 @@
+{
+  "terminal": "C2_FRAME3_SAMPLING96_ABA_SOURCE_PREREG_ONLY",
+  "source": {
+    "priorCaptureReceiptSHA": "44c1e26fdb357f50ef672e6e6f04da42f434046621820cf96b27f16fab365a05",
+    "frame3PNG": "c624d3fbb3b6e17350b9f74d98bb62703dc2f6d942e45d40d7d00cfde3d6e55d",
+    "frame3Receipt": "de17596789322c2adabb895d5875393a2c8968d64d7064561c691e1155e25769",
+    "static": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+    "ownerNPZ": "bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe",
+    "ownerDigest": "78dce0e32eaec2e0166b041261001a13c96707b02495a9edf7155ed65009d8e6",
+    "sourcePlanBlob": "fa8b3c3da72ef38ba4c96a685888ac4213a2615e",
+    "priorPreviewSHA": "8f309ac69d301b87e02c45a9c1237de7aed3abdf8380dce373129ba09cc9673a",
+    "triangles": 68276,
+    "lightCount": 9,
+    "sourceImages": 39
+  },
+  "experiment": {
+    "frame": 3,
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": [
+      32,
+      96,
+      32
+    ],
+    "seed": 17,
+    "cpuThreads": 1,
+    "noDenoiser": true,
+    "noAdaptive": true,
+    "oneVariable": "Cycles sample count",
+    "roi": {
+      "ceiling": [
+        130,
+        5,
+        170,
+        20
+      ],
+      "rearWall": [
+        135,
+        47,
+        170,
+        80
+      ],
+      "floor": [
+        120,
+        122,
+        190,
+        155
+      ]
+    },
+    "historicalNoiseDN": {
+      "ceiling": 22.93,
+      "rearWall": 14.22,
+      "floor": 26.92
+    },
+    "edge": {
+      "rearWallFloor": {
+        "contrastDN": 64.32646585365853,
+        "widthPx": 1.7287006853571052
+      },
+      "stockDoorLeft": {
+        "contrastDN": 59.19651499999998,
+        "widthPx": 1.6916268920632602
+      }
+    },
+    "gates": {
+      "decodedABAAndHistoricalExact": true,
+      "minimumNoiseDropFraction": 0.25,
+      "maxMeanDeltaDN": 5,
+      "contrastRatio": [
+        0.8,
+        1.25
+      ],
+      "maxEdgeShiftPx": 1,
+      "maxEdgeWidthGrowthPx": 1,
+      "preImportMemKiB": 4500000,
+      "preArmMemKiB": 4194304,
+      "minDuringArmMemKiB": 3145728,
+      "rssBound": "max(A0 peak * 1.15, A0 peak + 131072KiB)",
+      "timeRatioToMax32": 4
+    }
+  },
+  "runners": {
+    "runner": {
+      "oid": "f892fedf62b11276930a3e88aeb6b629085b8903",
+      "exact": true
+    },
+    "independent": {
+      "oid": "e404b1023075350a770b88d484d6177d94dc0f9b",
+      "exact": true
+    }
+  },
+  "sourceCheck": "Generated nested runtime Python AST compiled source-only; no Blender or actual output. Historical owner masks and metrics read only. Source-only diagnostic did not execute memory gates; actual runner retains them.",
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "execution": "Root only after current sequential work and memory threshold. No output claimed."
+}

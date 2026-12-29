@@ -1,0 +1,83 @@
+{
+  "terminal": "DORMANT_REPO_NATIVE_SCRIPTS_ONLY_1369_STAGED_NO_ADOPTION",
+  "baseCommit": "e480b51354a5a9f45a81c6919cd0623c31a50297",
+  "baseSourceSHA": "06189158eae86d80517bf5d297a1590e294ba8d40dfdc0da7dcf7c61c1d35896",
+  "newScriptPathsOnly": [
+    {
+      "path": "scripts/README_walkthrough_private_v4_frame_observation_v1.md",
+      "sha256": "06f3a9691771a79bf58fedbd75be0e87d1f9472d6f83219a6732d8a1afcf2ddc",
+      "gitBlob": "8ef4f6f7e1ca8d31f8860feb544fe12c46c47fdb",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/test_walkthrough_private_v4_frame_observation_v1.py",
+      "sha256": "ce059693e464d56e0f8cdded5f91a2295cfc0e013c7f3c7974ef212e331f4420",
+      "gitBlob": "26710714dc5446426d27bf3026e41fcba0179700",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/test_walkthrough_private_v4_raw_exr_diagnostic_v1.py",
+      "sha256": "82f1eef94f0a61b08ed83f68e2141db0d1ca8403393f21d36b7417a1539eb095",
+      "gitBlob": "c79e80cf4902608ff3822bcad5b961da86552884",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_frame_observation_fixture_v1.py",
+      "sha256": "7f5f24911493a7b9783f6874f57c604ae47687ca4aa9788e4c77ea40a8d858d3",
+      "gitBlob": "89a73d7fb22e86627ddaa436709bdd6f4b6155fc",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_frame_observation_v1.py",
+      "sha256": "34cb1c934cd3337410130a2140540757093ae2ec8fb58b72d2237fb23f19062e",
+      "gitBlob": "c53074a652f7f61fa6d95e9c4ccd2778f689efdb",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_raw_exr_diagnostic_v1.py",
+      "sha256": "564b8e62c85a8042394d4c39396c2a198b068d8d23fb2c12485c8567ab920499",
+      "gitBlob": "eb62d96b2019f6ba188121e82053a24f0a04bd9f",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/walkthrough_streamed_exr_v1.py",
+      "sha256": "c2922b1dbc8ea1fa118312f3221041bf081f7e94d342e7af5cfc63bd3f4de2ec",
+      "gitBlob": "b5d5eb25a8c68170c666344a4d88b21bac4091f9",
+      "mode": "100644"
+    }
+  ],
+  "proof": [
+    {
+      "path": "proof.json",
+      "sha256": "3a9c1bc37f2cfd7689f2bac94829063f8f5479352e013f4d5780cba9648a3bfa",
+      "gitBlob": "e59947c6896241f40a699ecc23970a8ff195ede3"
+    },
+    {
+      "path": "actual-fixture.json",
+      "sha256": "b3fffb31102426de946a751535f2d19055a0b2dd2066f45e489bbdf5d42c0fa7",
+      "gitBlob": "662d9980ac0201a8f39b20373e1e9d389944b2df"
+    },
+    {
+      "path": "tests.log",
+      "sha256": "5e3af537cba919d2b1828056bf557b3594ead7ebd1cfc56be555f0600a9b02bb",
+      "gitBlob": "4dce84faba20475177b2cbc16d2e9a39664b365f"
+    },
+    {
+      "path": "raw-tests.log",
+      "sha256": "910e03eb02e9a7ae0814f7e7132b955109ae482d10a1061f15c14c675da05b0e",
+      "gitBlob": "ce1baa785281e6f08448235fdfa44a812dc92199"
+    },
+    {
+      "path": "existing-raw-parity.json",
+      "sha256": "7619aa83cb70a707811684ac2250a237bc10c3c7ae2b69d187a63bd136445876",
+      "gitBlob": "b896fc7d190a430ae3c92d94418c0fe54263896c"
+    }
+  ],
+  "existingLedgerSHA": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+  "priorSourceManifest": "ef1f6965e33a3f546eef930e55ed2f1cd2cc91d6",
+  "integrationConstraints": "Do not attach to active scripts inventory until root coordinates dependent runners; verify all seven target paths absent and dependencies exact on latest commit, requalify script inventory. No App, Vite, normal output or source inventory change. No auto renderer/ledger/native/denoise/video.",
+  "actualFixtureParity": true,
+  "portableTests17": true,
+  "rawTests8": true,
+  "noAdoption": true
+}

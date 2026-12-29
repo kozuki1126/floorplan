@@ -1,0 +1,44 @@
+{
+  "terminal": "1375_SCRIPTS_ONLY_REQUALIFICATION_SOURCE_PLAN_AND_C2_READ_ONLY_COMPATIBILITY",
+  "baseCommit": "ff31d8a9408ef472ab75115969ca70933540d934",
+  "sourceInventory": [
+    1375,
+    "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+  ],
+  "scriptsBase": [
+    66,
+    "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+  ],
+  "scriptsCandidate": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "newPathPayloadManifest": "aa7e9d0979727ca5c539072875b0541fd6ac397b",
+  "files": [
+    {
+      "path": "inventory.json",
+      "sha256": "19a5125fda5eaf4be7286e8036c4621006937e49854221f9376e2943cea51601",
+      "gitBlob": "861be278a87d890951dc2da7252214b2efd4809a"
+    },
+    {
+      "path": "target-run.py",
+      "sha256": "f05dd139df2d33b2510e516ad2d5ef8102162b6005c9936b26e3dd7c5a46dfe9",
+      "gitBlob": "b05399d6d54e28af73851f6b4ba2f76d45174939"
+    },
+    {
+      "path": "c2-compatibility.json",
+      "sha256": "859810ce45d9f71e0f38107ec74b7ba3257c3e89864f7632227c69a6593be3a0",
+      "gitBlob": "9cf12f91e8bc776e450da1ea2d94b3fdc3f806a2"
+    },
+    {
+      "path": "ordinary-boundary.json",
+      "sha256": "12850a76e80c863eb818aa777da58c4c2bddb2e11942b543b627a285f36605b3",
+      "gitBlob": "9a507d926d20116cc668f6bc19e95b522a465feb"
+    }
+  ],
+  "targetNotRun": true,
+  "noAdoption": true,
+  "noRender": true,
+  "noSourceMutation": true,
+  "C2ClipIntegrityObservedNotW5PackageOrFrameCredit": true
+}
