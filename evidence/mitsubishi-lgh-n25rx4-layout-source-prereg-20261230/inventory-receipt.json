@@ -1,0 +1,168 @@
+{
+  "status": "SOURCE_GAP_AND_SKU_DEDUP_REFERENCE_ONLY",
+  "ledgerRows": 157,
+  "ledgerSHA": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlogRows": 64,
+  "backlogSHA": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+  "gapSHA": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+  "sourceDataFilesChecked": 13,
+  "sourceHits": [],
+  "pilotZipListsChecked": 166,
+  "pilotMemberHits": [],
+  "native": {
+    "cafe-original": {
+      "sha": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "fixtureCount": 30,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    },
+    "yoru-original": {
+      "sha": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtureCount": 24,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    },
+    "mugi-original": {
+      "sha": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "fixtureCount": 17,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    },
+    "mugi-ceil1": {
+      "sha": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+      "fixtureCount": 17,
+      "exactFamilyMatches": [],
+      "ceilingCount": 1,
+      "ceilingServiceVolumeVerified": false
+    },
+    "hibiki-original": {
+      "sha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtureCount": 28,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    },
+    "localmart-original": {
+      "sha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "fixtureCount": 21,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    },
+    "localmart-ceil1": {
+      "sha": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+      "fixtureCount": 21,
+      "exactFamilyMatches": [],
+      "ceilingCount": 1,
+      "ceilingServiceVolumeVerified": false
+    },
+    "atelier-original": {
+      "sha": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "fixtureCount": 13,
+      "exactFamilyMatches": [],
+      "ceilingCount": 0,
+      "ceilingServiceVolumeVerified": false
+    }
+  },
+  "BL026": {
+    "existingCandidate": "SPF-120",
+    "modelStatus": "blender_candidate",
+    "sourceRequirements": [
+      {
+        "scene_id": "ramen-quick",
+        "gap_key": "hood",
+        "label": "排気・給気",
+        "backlog_ids": "BL-026",
+        "placement_state": "unplaced",
+        "reserved_rect_mm": ""
+      }
+    ]
+  },
+  "adjacentHVACRegistered": [
+    {
+      "preset_id": "daikin-cassette-multiflow",
+      "preset_model": "大規模店舗用マルチフロー P40-P71相当",
+      "preset_width_mm": "710",
+      "preset_depth_mm": "780",
+      "preset_height_mm": "256"
+    },
+    {
+      "preset_id": "panasonic-cslx903d2",
+      "preset_model": "CS-LX903D2",
+      "preset_width_mm": "799",
+      "preset_depth_mm": "385",
+      "preset_height_mm": "295"
+    },
+    {
+      "preset_id": "panasonic-cs568cg2e",
+      "preset_model": "CS-568CG2E",
+      "preset_width_mm": "790",
+      "preset_depth_mm": "340",
+      "preset_height_mm": "249"
+    },
+    {
+      "preset_id": "mitsubishi-pl-zrp80ea",
+      "preset_model": "PL-ZRP80EA",
+      "preset_width_mm": "840",
+      "preset_depth_mm": "840",
+      "preset_height_mm": "298"
+    },
+    {
+      "preset_id": "mitsubishi-pl-ea7-63",
+      "preset_model": "PL-ZRP63EA7系",
+      "preset_width_mm": "840",
+      "preset_depth_mm": "840",
+      "preset_height_mm": "258"
+    },
+    {
+      "preset_id": "daikin-e-series-f40ztep",
+      "preset_model": "F40ZTEP-W / Eシリーズ",
+      "preset_width_mm": "770",
+      "preset_depth_mm": "233",
+      "preset_height_mm": "285"
+    },
+    {
+      "preset_id": "daikin-f40ztep-w-indoor-closed",
+      "preset_model": "F40ZTEP-W",
+      "preset_width_mm": "770",
+      "preset_depth_mm": "233",
+      "preset_height_mm": "285"
+    },
+    {
+      "preset_id": "fujitsu-as-x404r2",
+      "preset_model": "AS-X404R2W",
+      "preset_width_mm": "798",
+      "preset_depth_mm": "396",
+      "preset_height_mm": "293"
+    },
+    {
+      "preset_id": "mitsubishi-pl-zrp80ea-plp-p160ewf-panel",
+      "preset_model": "PL-ZRP80EA + PLP-P160EWF panel",
+      "preset_width_mm": "950",
+      "preset_depth_mm": "950",
+      "preset_height_mm": "40"
+    },
+    {
+      "preset_id": "daikin-byfp56d-visible8",
+      "preset_model": "BYFP56D フレッシュホワイト",
+      "preset_width_mm": "620",
+      "preset_depth_mm": "620",
+      "preset_height_mm": "8"
+    },
+    {
+      "preset_id": "mitsubishi-gk2509s3-wall-reference",
+      "preset_model": "GK-2509S3",
+      "preset_width_mm": "900",
+      "preset_depth_mm": "215",
+      "preset_height_mm": "153"
+    }
+  ],
+  "generalRoomVentilationCandidateDistinctFromCookingGreaseExhaust": true,
+  "quantity": null,
+  "nativeMutation": false,
+  "physicalAdmission": false,
+  "nativeAdmission": false
+}

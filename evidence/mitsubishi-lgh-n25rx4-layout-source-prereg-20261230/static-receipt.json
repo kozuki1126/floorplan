@@ -1,0 +1,863 @@
+{
+  "status": "PASS_SOURCE_ONLY_NO_BLENDER",
+  "rows": [
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "near",
+      "triangles": 888,
+      "draws": 5,
+      "closedParts": 14,
+      "boundsMm": [
+        [
+          -454,
+          454
+        ],
+        [
+          -446.75,
+          446.75
+        ],
+        [
+          0,
+          289
+        ]
+      ],
+      "partAabbOverlapCount": 0,
+      "rays": [
+        {
+          "name": "body_core_minX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_minY",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -403.25,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxY",
+          "rayAxis": 1,
+          "uvMm": [
+            -120,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 343.0,
+          "role": "cover"
+        },
+        {
+          "name": "body_core_base",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 289.0,
+          "role": "case"
+        },
+        {
+          "name": "nominal_control_Dmax",
+          "rayAxis": 1,
+          "uvMm": [
+            250,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 446.75,
+          "role": "case"
+        },
+        {
+          "name": "EA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "EA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "EA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "OA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "OA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "OA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "RA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "RA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "RA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "SA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "SA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "SA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 389.99999999999994,
+          "role": "case"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    },
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "mid",
+      "triangles": 632,
+      "draws": 5,
+      "closedParts": 14,
+      "boundsMm": [
+        [
+          -454,
+          454
+        ],
+        [
+          -446.75,
+          446.75
+        ],
+        [
+          0,
+          289
+        ]
+      ],
+      "partAabbOverlapCount": 0,
+      "rays": [
+        {
+          "name": "body_core_minX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_minY",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -403.25,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxY",
+          "rayAxis": 1,
+          "uvMm": [
+            -120,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 343.0,
+          "role": "cover"
+        },
+        {
+          "name": "body_core_base",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 289.0,
+          "role": "case"
+        },
+        {
+          "name": "nominal_control_Dmax",
+          "rayAxis": 1,
+          "uvMm": [
+            250,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 446.75,
+          "role": "case"
+        },
+        {
+          "name": "EA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "EA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "EA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "OA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "OA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "OA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "RA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "RA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "RA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "SA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "SA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "SA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 389.99999999999994,
+          "role": "case"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    },
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "far",
+      "triangles": 376,
+      "draws": 5,
+      "closedParts": 14,
+      "boundsMm": [
+        [
+          -454,
+          454
+        ],
+        [
+          -446.75,
+          446.75
+        ],
+        [
+          0,
+          289
+        ]
+      ],
+      "partAabbOverlapCount": 0,
+      "rays": [
+        {
+          "name": "body_core_minX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxX",
+          "rayAxis": 0,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_minY",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": -403.25,
+          "role": "case"
+        },
+        {
+          "name": "body_core_maxY",
+          "rayAxis": 1,
+          "uvMm": [
+            -120,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 343.0,
+          "role": "cover"
+        },
+        {
+          "name": "body_core_base",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "case"
+        },
+        {
+          "name": "body_core_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 289.0,
+          "role": "case"
+        },
+        {
+          "name": "nominal_control_Dmax",
+          "rayAxis": 1,
+          "uvMm": [
+            250,
+            100
+          ],
+          "limitMm": null,
+          "hitMm": 446.75,
+          "role": "case"
+        },
+        {
+          "name": "EA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "EA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "EA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "OA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -454.0,
+          "role": "port"
+        },
+        {
+          "name": "OA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            -454,
+            -390.001
+          ],
+          "empty": true
+        },
+        {
+          "name": "OA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": -390.0,
+          "role": "case"
+        },
+        {
+          "name": "RA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            -225.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "RA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "RA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            -300.75,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 390.0,
+          "role": "case"
+        },
+        {
+          "name": "SA_port_outer_tip",
+          "rayAxis": 0,
+          "uvMm": [
+            304.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 454.0,
+          "role": "port"
+        },
+        {
+          "name": "SA_port_center_open_to_case_not_airflow",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": [
+            390.001,
+            454
+          ],
+          "empty": true
+        },
+        {
+          "name": "SA_closed_case_behind_annulus",
+          "rayAxis": 0,
+          "uvMm": [
+            229.25,
+            174
+          ],
+          "limitMm": null,
+          "hitMm": 389.99999999999994,
+          "role": "case"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            -375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        },
+        {
+          "name": "north_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": -446.75,
+          "role": "bracket"
+        },
+        {
+          "name": "south_hanger_proxy",
+          "rayAxis": 1,
+          "uvMm": [
+            375,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 365.0,
+          "role": "bracket"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    }
+  ]
+}
