@@ -1,0 +1,38 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import JSZip from 'jszip';
+import {parseDocument,makeDocument} from '../src/lib/storage';
+import {captureCanonicalDocument} from '../src/lib/a3RecoveryCanonicalSource';
+import {buildPlanSvg} from '../src/lib/planSvg';
+import {jsonBlob,dxfBlob,fixturesCsvBlob,zonesCsvBlob} from '../src/lib/exporters';
+import {fixtureSpecificationAuditCsvBlob} from '../src/lib/fixtureSpecificationAudit';
+import {captureYoruHierarchyReferenceNativeSourceV1,createYoruHierarchyReferenceActionControllerV1,type YoruHierarchyReferenceScopeV1} from '../src/lib/yoruHierarchyReferenceSessionV1';
+import {YORU_HIERARCHY_MEMBER_NAMES_V1} from '../src/lib/yoruHierarchyReferenceZipV1';
+const H=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
+it('authentic actual YORU private package controller; exact source and ordinary output before/after, save stub only',async()=>{
+ const OUT=process.env.YORU_HIERARCHY_PRIVATE_ACTUAL_OUT!,TRIAL='/tmp/yoru-hierarchy-reference-v1-compact1462-actual',PRIOR='/workspace/scratch/ccdb7c42ce26/floor-point-compact-touch1454-work/raw-B/yoru';
+ expect(OUT).toMatch(/^\/tmp\/yoru-hierarchy-private-v1-[a-z0-9-]+$/);mkdirSync(OUT,{recursive:false});
+ const write=(n:string,v:string|Uint8Array)=>writeFileSync(OUT+'/'+n,v,{flag:'wx'});
+ const raw=readFileSync('assets/samples/fictional-projects/yoru-original.floorplan.json');expect(H(raw)).toBe('c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8');
+ const d=parseDocument(raw.toString('utf8'));expect(d).not.toBeNull();if(!d)throw Error('auth native hold');
+ const source=captureYoruHierarchyReferenceNativeSourceV1(d,'confirmed-import',1,raw.toString('utf8'));expect(source).not.toBeNull();if(!source)throw Error('source capture hold');
+ const live=makeDocument(d.project,d.zones,d.fixtures,d.obstacles,{levels:d.levels,verticalConnections:d.verticalConnections,walls:d.walls,openings:d.openings,ceilings:d.ceilings,fixtureTypes:d.fixtureTypes,materials:d.materials,assets:d.assets,underlays:d.underlays,viewSettings:d.viewSettings});
+ const before=captureCanonicalDocument(d),liveBefore=captureCanonicalDocument(live);
+ const generate=async()=>{const out:Record<string,Buffer>={'ordinary-plan.svg':Buffer.from(buildPlanSvg(d,{levelId:'level_ground',drawingScaleMode:'jis',respectLayerVisibility:false}))};for(const[k,v]of Object.entries({'native.json':jsonBlob(d),'plan.dxf':dxfBlob(d,{levelId:'level_ground'}),'fixtures.csv':fixturesCsvBlob(d,{levelId:'level_ground'}),'zones.csv':zonesCsvBlob(d,{levelId:'level_ground'}),'specification.csv':fixtureSpecificationAuditCsvBlob(d,{levelId:'level_ground'})}))out[k]=Buffer.from(await v.arrayBuffer());return out;};
+ const ordinary=await generate();for(const[k,v]of Object.entries(ordinary)){expect(v).toEqual(readFileSync(PRIOR+'/'+k));write('ordinary-'+k,v);}
+ expect(H(ordinary['native.json']!)).toBe('e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1');expect(H(ordinary['ordinary-plan.svg']!)).toBe('35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296');
+ const scope:YoruHierarchyReferenceScopeV1={source,liveDocument:live,owner:{},presentOwner:{},replacementEpoch:1,levelId:'level_ground',levelGeneration:1,modeGeneration:1,interactionMode:'viewing',viewMode:'plan',scopeAllowed:true,startAllowed:true};
+ const saved:Array<{blob:Blob;filename:string}>=[],consents:Array<{title:string;message:string;impact:string;recovery:string;confirmLabel:string}>=[];
+ const cancel=createYoruHierarchyReferenceActionControllerV1({enabled:true,readScope:()=>scope,stillLive:()=>true,confirm:async()=>false,save:(blob,filename)=>saved.push({blob,filename})});
+ expect(await cancel.request()).toMatchObject({state:'cancelled'});expect(saved).toHaveLength(0);
+ const controller=createYoruHierarchyReferenceActionControllerV1({enabled:true,readScope:()=>scope,stillLive:()=>true,confirm:async c=>{consents.push(c);return true},save:(blob,filename)=>saved.push({blob,filename})});
+ expect(await controller.request()).toMatchObject({state:'saved'});expect(await controller.request()).toMatchObject({state:'saved'});expect(saved).toHaveLength(2);expect(consents).toHaveLength(2);expect(consents[0]!.message).toContain('5 出入口');
+ const a=Buffer.from(await saved[0]!.blob.arrayBuffer()),b=Buffer.from(await saved[1]!.blob.arrayBuffer());expect(a).toEqual(b);expect(saved[0]!.filename).toBe('YORU-FP-01-整理参考図.zip');
+ const zip=await JSZip.loadAsync(a,{checkCRC32:true});expect(Object.keys(zip.files)).toEqual(YORU_HIERARCHY_MEMBER_NAMES_V1);
+ const manifest=JSON.parse(await zip.file('manifest.json')!.async('string'));const original=Buffer.from(await zip.file('source/YORU-FP-01-original.svg')!.async('uint8array')),ref=Buffer.from(await zip.file('reference/YORU-FP-01-hierarchy-reference.svg')!.async('uint8array'));
+ expect(original).toEqual(ordinary['ordinary-plan.svg']);expect(ref).toEqual(readFileSync(TRIAL+'/hierarchy-reference.svg'));expect(manifest.referenceManifest).toEqual(JSON.parse(readFileSync(TRIAL+'/reference-manifest.json','utf8')));expect(manifest.nativePdfProduced).toBe(false);
+ expect(await generate()).toEqual(ordinary);expect(captureCanonicalDocument(d)).toEqual(before);expect(captureCanonicalDocument(live)).toEqual(liveBefore);
+ write('private-yoru-hierarchy-reference.zip',a);write('manifest.json',JSON.stringify(manifest,null,2)+'\n');write('reference-FP-01.svg',ref);write('source-FP-01.svg',original);
+ write('receipt.json',JSON.stringify({terminal:'YORU_HIERARCHY_PRIVATE_ACTUAL_RAW_CONTROLLER_SCOPE_ONLY',archiveBytes:a.length,archiveSHA256:H(a),deterministicRepeat:true,authenticRawSHA256:H(raw),ordinaryBeforeAfterSixDirectExact:true,privateSaveStubOnly:true,consentCancelNoSave:true,nativePdfProduced:false,actualBrowser:false,realDownload:false,publicExport:false,jisCertification:false},null,2)+'\n');
+},60000);
