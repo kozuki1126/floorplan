@@ -1,0 +1,107 @@
+--- a/src/lib/planSvg.ts
++++ b/src/lib/planSvg.ts
+@@ -1299,7 +1299,21 @@
+   const svg=buildPlanSvgInternal(document,options,value=>{observation=value;});
+   return {svg,observation};
+ }
+-function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptions, observe?: (value:PlanOpeningScheduleObservation)=>void): string {
++/** Explicit reference-only seam for isolated linked primary proof. Not a
++ * PlanSvgOptions field, never reachable from the ordinary export functions. */
++export interface HibikiLinkedPrimaryReferenceInputV3 {
++ expectedCommonPrefix:string; correctedCommonPrefix:string; sourceCanonicalSHA256:string;
++ pages:ReadonlyArray<{sheetNumber:string;sheetId:string;kind:'zones'|'openings';sha256:string;rowIds:readonly string[]}>;
++}
++export function buildPrivateHibikiLinkedPrimaryReferenceV3(document:FloorplanDocument,levelId:string,linked:HibikiLinkedPrimaryReferenceInputV3):string {
++ // The original ordinary dense failure is mandatory, not a fallback trigger.
++ let held=false;
++ try{buildPlanSvgInternal(document,{levelId,drawingScaleMode:'jis',respectLayerVisibility:false});}
++ catch(e){if(e instanceof Error&&e.message==='製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）')held=true;else throw e;}
++ if(!held)throw Error('linked-primary-ordinary-not-held');
++ return buildPlanSvgInternal(document,{levelId,drawingScaleMode:'jis',respectLayerVisibility:false},undefined,linked);
++}
++function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptions, observe?: (value:PlanOpeningScheduleObservation)=>void, linked?:HibikiLinkedPrimaryReferenceInputV3): string {
+   const sourceAabbV2=sourceAabbMetadataEnabled(options.fixtureProjectionMetadata);
+ 
+   const {
+@@ -2770,6 +2784,20 @@
+     `</g>`,
+   );
+ 
++  // Isolated reference seam: fresh canonical geometry and all existing marks
++  // must match the previously measured common prefix byte-for-byte.
++  if(linked){
++    const current=parts.join('\n');
++    if(!sidePanelLayout||project.id!=='fictional-mini-super-hibiki-20261227'||resolvedLevelId!=='level_ground'||document.updatedAt!=='2026-12-27T09:00:00.000Z'||drawingNumber!=='FP-01'||drawingScale.mode!=='jis'||drawingScale.denominator!==100||!footprintResolution.ok||verticalConnections.length||verticalDiagnostics.length||ceilings.length||documentVerticalConnections.length||zones.length!==9||openingEntries.length!==7||fixtures.length!==28||current!==linked.expectedCommonPrefix||!linked.correctedCommonPrefix.startsWith(current+'\n')||linked.correctedCommonPrefix.endsWith('</svg>')||linked.correctedCommonPrefix.split('data-zone-label="6"').length!==2||linked.sourceCanonicalSHA256!=='4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c')throw Error('linked-primary-common-prefix-hold');
++    const verifiedMarker="<g data-role=\"narrow-zone-boundary-reference\" data-zone-label=\"6\" data-label-mode=\"boundary-reference\" data-source-zone-id=\"zone-fictional-mini-super-hibiki-20261227-queue\" data-source-name=\"レジ待ち queue\" data-source-row-number=\"6\" data-anchor-role=\"zone-top-boundary\" data-source-scale=\"1:100\" data-display-name=\"6. レジ待ち\">\n<path data-role=\"narrow-zone-boundary-leader\" data-zone-leader=\"6\" d=\"M 580 564 L 580 554\" fill=\"none\" stroke=\"#52675f\" stroke-width=\"1.2\" stroke-linecap=\"butt\"/>\n<rect data-role=\"zone-label-knockout\" x=\"548\" y=\"530\" width=\"94\" height=\"24\" rx=\"4\" fill=\"#fffef9\" stroke=\"#75877f\" stroke-width=\"1.2\"/>\n<text data-role=\"narrow-zone-reference-text\" x=\"595\" y=\"542\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"14\" font-weight=\"bold\" fill=\"#26332d\">6. レジ待ち</text>\n</g>";
++    if(linked.correctedCommonPrefix!==current+'\n'+verifiedMarker)throw Error('linked-primary-marker-content-hold');
++    const [z,o]=linked.pages;
++    if(linked.pages.length!==2||!z||!o||z.sheetNumber!=='FP-01-Z01'||z.kind!=='zones'||z.rowIds.length!==9||o.sheetNumber!=='FP-01-O01'||o.kind!=='openings'||o.rowIds.length!==7||new Set([...z.rowIds,...o.rowIds]).size!==16||z.sheetId===o.sheetId||linked.pages.some(p=>!p.sheetId||!(/^[a-f0-9]{64}$/).test(p.sha256)))throw Error('linked-primary-page-index-hold');
++    const rowId=(role:string,sourceId:string)=>[project.id,resolvedLevelId,role,sourceId].map(encodeURIComponent).join(':');
++    if(JSON.stringify(z.rowIds)!==JSON.stringify(zones.map(v=>rowId('zone-native',v.id)))||JSON.stringify(o.rowIds)!==JSON.stringify(openingEntries.map(v=>rowId(v.exteriorPlan?'opening-derived-reference':'opening-native',v.opening.id))))throw Error('linked-primary-row-lineage-hold');
++    parts.push(verifiedMarker);
++  }
++
+   if (sidePanelLayout) {
+     const panelX = MARGIN + planAreaW + PANEL_GAP;
+     const panelY = plotTop;
+@@ -2777,7 +2805,7 @@
+     const columnWidth = scheduleW / scheduleColumns;
+     const scheduleScaleLead=`尺度 ${drawingScale.label}${drawingScale.mode==='jis'?'（A3 100%）':'（縮尺バー参照）'} · 入口側を下`;
+     const scheduleScaleLevel=activeLevel?`対象階 ${activeLevel.name}`:'既定階';
+-    const scheduleScaleZone=scheduleColumns>1?`${scheduleColumns}列継続`:'全ゾーン';
++    const scheduleScaleZone=linked?'続き表参照':scheduleColumns>1?`${scheduleColumns}列継続`:'全ゾーン';
+     const scheduleScaleFull=`${scheduleScaleLead} · ${scheduleScaleLevel} · ${scheduleScaleZone}`;
+     // Keep the original legal one-line footer byte-for-byte. If it exceeds
+     // this schedule's safe width, use the existing 24-unit vertical footer
+@@ -2790,6 +2818,34 @@
+       while(glyphs.length&&estimateScheduleTextWidth(`${glyphs.join('')}… · ${scheduleScaleZone}`,MIN_PRINT_TEXT)>scheduleScaleSafeWidth)glyphs.pop();
+       scheduleScaleSecond=`${glyphs.join('')}… · ${scheduleScaleZone}`;
+     }
++    if(linked){
++      const wallLength=(phase:ProjectPhase)=>walls.filter(w=>w.phase===phase).reduce((n,w)=>n+Math.hypot(w.end.x-w.start.x,w.end.y-w.start.y),0);
++      const lines=[
++        {y:panelY+35,text:'平面図・続き表（参考）',size:20,bold:true},
++        {y:panelY+67,text:'図番 FP-01｜本図 1:100',size:14,bold:false},
++        {y:panelY+100,text:'続き表 2枚・全16行',size:16,bold:true},
++        {y:panelY+153,text:'FP-01-Z01　ゾーン表',size:18,bold:true},
++        {y:panelY+182,text:'全9件｜平面番号 1〜9｜NTS',size:14,bold:false},
++        {y:panelY+239,text:'FP-01-O01　開口・建具表',size:18,bold:true},
++        {y:panelY+268,text:'正本開口7件・計画由来0件｜NTS',size:14,bold:false},
++        {y:panelY+300,text:'D01・D02・W01・W02・D03・P01・P02',size:14,bold:false},
++        {y:panelY+365,text:'建築・設備情報',size:16,bold:true},
++        {y:panelY+395,text:`壁 新${wallLength('new').toFixed(1)}m / 既${wallLength('existing').toFixed(1)}m / 撤${wallLength('demolish').toFixed(1)}m`,size:14,bold:false},
++        {y:panelY+425,text:'垂直動線なし｜天井なし',size:14,bold:false},
++        {y:panelY+490,text:'本図と続き表は同じ原本・対象階',size:14,bold:false},
++        {y:panelY+521,text:'続き表の寸法・仕様・原本IDは付属記録',size:14,bold:false},
++        {y:panelY+552,text:'参考資料｜施工・申請用途不可',size:14,bold:true},
++      ];
++      const x=panelX+24;
++      if(lines.some(l=>estimateScheduleTextWidth(l.text,l.size)>scheduleW-48||l.y+l.size*.35>panelY+panelH-74))throw Error('linked-primary-index-glyph-hold');
++      parts.push(
++       `<g id="zone-schedule" data-schedule-columns="${scheduleColumns}" data-role="linked-continuation-sheet-index" data-primary-drawing-number="FP-01" data-source-document-sha256="${linked.sourceCanonicalSHA256}" data-reference-page-count="3" data-drawing-certification="none">`,
++       `<rect x="${panelX}" y="${panelY}" width="${scheduleW}" height="${panelH}" rx="8" fill="#ffffff" stroke="#aeb7b4" stroke-width="1.2"/>`,
++       `<metadata data-role="linked-continuation-page-index">${esc(JSON.stringify({profile:'hibiki-linked-primary-reference-v3',primaryDrawingNumber:'FP-01',sourceCanonicalSHA256:linked.sourceCanonicalSHA256,pages:linked.pages,conformityClaim:'not-certified'}))}</metadata>`,
++       ...[panelY+78,panelY+124,panelY+208,panelY+331,panelY+451].map(y=>`<line x1="${x}" y1="${y}" x2="${panelX+scheduleW-24}" y2="${y}" stroke="#d4dad7"/>`),
++       ...lines.map((l,i)=>`<text data-role="linked-index-line" data-index-line="${i}" x="${x}" y="${l.y}" font-size="${l.size}"${l.bold?' font-weight="bold"':''} fill="#34413c">${esc(l.text)}</text>`),
++      );
++    }else{
+     parts.push(
+       `<g id="zone-schedule" data-schedule-columns="${scheduleColumns}">`,
+       `<rect x="${panelX}" y="${panelY}" width="${scheduleW}" height="${panelH}" rx="8" fill="#ffffff" stroke="#aeb7b4" stroke-width="1.2"/>`,
+@@ -3143,6 +3199,7 @@
+         `</g>`,
+       );
+     }
++    } // end ordinary dense table branch; common phase legend remains exact
+     parts.push(
+       `<line x1="${panelX + 16}" y1="${panelY + panelH - 64}" x2="${panelX + scheduleW - 16}" y2="${panelY + panelH - 64}" stroke="#d4dad7"/>`,
+       `<g data-role="phase-legend" font-size="${MIN_PRINT_TEXT}" fill="#59655f" stroke-width="2">`,
+@@ -3154,7 +3211,7 @@
+       ] : []),
+       `</g>`,
+       scheduleScaleWrap?`<text data-role="zone-schedule-scale-footer" data-source-text="${esc(scheduleScaleFull)}" data-safe-right="${panelX+scheduleW-20}" data-line-count="2" x="${panelX+20}" y="${panelY+panelH-24}" font-size="${MIN_PRINT_TEXT}" fill="#697670"><tspan x="${panelX+20}" y="${panelY+panelH-24}">${esc(scheduleScaleLead)}</tspan><tspan x="${panelX+20}" y="${panelY+panelH-8}">${esc(scheduleScaleSecond)}</tspan></text>`:
+-      `<text x="${panelX + 20}" y="${panelY + panelH - 14}" font-size="${MIN_PRINT_TEXT}" fill="#697670">尺度 ${drawingScale.label}${drawingScale.mode === 'jis' ? '（A3 100%）' : '（縮尺バー参照）'} · 入口側を下 · ${activeLevel ? `対象階 ${esc(activeLevel.name)}` : '既定階'} · ${scheduleColumns > 1 ? `${scheduleColumns}列継続` : '全ゾーン'}</text>`,
++      `<text x="${panelX + 20}" y="${panelY + panelH - 14}" font-size="${MIN_PRINT_TEXT}" fill="#697670">尺度 ${drawingScale.label}${drawingScale.mode === 'jis' ? '（A3 100%）' : '（縮尺バー参照）'} · 入口側を下 · ${activeLevel ? `対象階 ${esc(activeLevel.name)}` : '既定階'} · ${scheduleScaleZone}</text>`,
+       `</g>`,
+     );
+   }

@@ -1,0 +1,108 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI linked FP-01 row7 internal compact mark scoped quality diagnostic V1",
+  "baseCommit": "ec17638bf55e94405656c945bdb384dad113097c",
+  "base": [
+    1354,
+    "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+  ],
+  "candidate": [
+    1356,
+    "fb833b00cc2b4f9063844272d1b61aa2ed823e8dba66ccc65bb6fbe1f7164d58"
+  ],
+  "priorCompleteV3Actual": "acf3ecee23b4ac513aea2e4172bc95151139eb0a",
+  "expectedTargets": [
+    2,
+    7
+  ],
+  "sourcePrimarySHA": "d2a4486ed577c112e7aaffdaabeff13bc841658b2533b7bf146aa7548272f9ae",
+  "markerBox": [
+    312.5,
+    634,
+    348.5,
+    652
+  ],
+  "fixedMasks": [
+    [
+      187,
+      740,
+      415,
+      773
+    ],
+    [
+      296,
+      648,
+      306,
+      744
+    ],
+    [
+      310,
+      632,
+      351,
+      654
+    ]
+  ],
+  "sourceGeometryMin": 2,
+  "glyphMin": 3,
+  "zeroOutsidePixels": true,
+  "unoccludedFacadeGlyphRestoration": true,
+  "oldOtherEightRawExact": true,
+  "ordinaryPrimaryHold": true,
+  "diagnosticOnly": true,
+  "primaryReplacementAdmitted": false,
+  "rasterActual": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/hibikiRow7InternalReferenceV1.test.ts",
+      "bytes": 3048,
+      "sha256": "bdf20a19e2c1054219b931e3f67c13da7c32833ea7d8c636a17916155f063cf3",
+      "git": "6d0cd21a4ecc4c4a3f09e27060a2e4ac47871407"
+    },
+    {
+      "name": "payload/hibikiRow7InternalReferenceV1.ts",
+      "bytes": 7694,
+      "sha256": "3d9eb6bcff16c43cfa8ff1ce31e534a75817764d98437025d528a10985383fba",
+      "git": "246d99f5569201559fe52fcbfb4a2147fd96b67b"
+    },
+    {
+      "name": "runners/PRIVATE-COMPLETE-ACTION-PLAN.md",
+      "bytes": 5378,
+      "sha256": "1583ccbb92b53628c0733f5dac1bdad9cb5ff1b8bdca9cc6293c7fe331adc145",
+      "git": "98660077dd1d313dfad68b9c3d63bd68e71bb353"
+    },
+    {
+      "name": "runners/actual-worker.test.ts",
+      "bytes": 2580,
+      "sha256": "05f8f8f9575b5599862f9d9b7cd8ead7afc4722cb635e0c68cf36dce32971e97",
+      "git": "1d3c337e1af3ef254ca331be7b16d486ea960f5c"
+    },
+    {
+      "name": "runners/independent-raster.py",
+      "bytes": 7785,
+      "sha256": "112d93fa219bcddffcf92f1f9929655f1530d542c90ab05b96e0f17c9d41806d",
+      "git": "2745366db10ac62c2f45114cf245fb23cf40cf8e"
+    },
+    {
+      "name": "runners/run-actual.py",
+      "bytes": 2262,
+      "sha256": "f46acea0f84c8dafec454fd5d4424225ca1fc906fe7db7010bc3862080c00b47",
+      "git": "7d3b55f9faf2bd64979f834a5e7361d5ca719987"
+    },
+    {
+      "name": "runners/source-pins.json",
+      "bytes": 871,
+      "sha256": "5f39e2a71e39f7f78164a54af93af0fc910fa4526de7ec73053431801e41739b",
+      "git": "131ad96e1d70195624bf72905a3a02ac663e3713"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 10097,
+      "sha256": "0590a8f7c027763b8a8fc53c1977f0d767813dc8528508daf299c06c63baa067",
+      "git": "bdd49bb0326e1a2f1d326ce9f1dacf047244bd91"
+    }
+  ]
+}
