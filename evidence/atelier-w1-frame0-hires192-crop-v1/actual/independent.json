@@ -1,0 +1,251 @@
+{
+  "terminal": "HOLD_W1_FRAME0_HIRES192_CROP_LOCAL_DETAIL",
+  "gates": {
+    "A0A1Historical192DecodedExact": true,
+    "A0A1Historical192FloatBitExact": true,
+    "CG_ONLY_ATELIER_RIGHT2_COAT_clothNormalizedArea85to115": true,
+    "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_leftVisibleSupportAtLeast4xPixelCount": true,
+    "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_rightVisibleSupportAtLeast4xPixelCount": true,
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_clothNormalizedArea85to115": true,
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_leftVisibleSupportAtLeast4xPixelCount": true,
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_rightVisibleSupportAtLeast4xPixelCount": true,
+    "rightCoatBothPureOwner": true,
+    "rightCoatMeanDN5": true,
+    "rightCoatLinearMean5pct": true,
+    "rightCoatLinearMedian10pct": true,
+    "rightJacketBothPureOwner": true,
+    "rightJacketMeanDN5": true,
+    "rightJacketLinearMean5pct": true,
+    "rightJacketLinearMedian10pct": true,
+    "eastWallBothPureOwner": true,
+    "eastWallMeanDN5": true,
+    "eastWallLinearMean5pct": true,
+    "eastWallLinearMedian10pct": true,
+    "floorBothPureOwner": true,
+    "floorMeanDN5": true,
+    "floorLinearMean5pct": true,
+    "floorLinearMedian10pct": true,
+    "highResCoatEdgeSourceRowsAtLeast60": false,
+    "coatContrast80to125": true,
+    "coatEdgeShiftLowPx1": true,
+    "coatEdgeWidthReductionAtLeastQuarterLowPx": true,
+    "preArmAvailable4GiB": true,
+    "minDuringArm3GiB": true,
+    "BpeakRSSBound": true,
+    "A1retentionBound": true,
+    "cropTimeWithin4xFull320": true
+  },
+  "raw": {
+    "A0": {
+      "PNG": "96757646c4140138ca22ba40e655eed53ef7bc58111dc03994530d12bc4117e6",
+      "EXR": "80b5f9f185e6921fb281efb1fae0ca59bb6f0f5fa38930d995160f5c6cc9f690",
+      "decodedPNG": "8b5873bc9e8c51c94a8ea65f530939d842e85ce77bcc7a59ae371a27affa199d",
+      "decodedFloat": "c45dbc8e1ec5e2ae2445590ff01f9f6ed9e851ed37ff94070e020e32fb5167a8",
+      "exrHeader": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      }
+    },
+    "B-hires": {
+      "PNG": "12dd8f589d2c24b8bbbd7ec784e3fcf92f3b45887c0e9d364435193249212544",
+      "EXR": "53e72e6e198b5a6abf2a52e4be52437e41064b6dfcfc13239b37e46af3cb6fd6",
+      "decodedPNG": "07354abccc27fb1a824c23bfa9631e950c596503394ef6124e8c6dbef93effa6",
+      "decodedFloat": "f2f762ebda408c34190e7daade750339f960d099f03fa5ba4568fa4e565b2ae5",
+      "exrHeader": {
+        "dataWindow": [
+          0,
+          0,
+          159,
+          269
+        ],
+        "displayWindow": [
+          0,
+          0,
+          159,
+          269
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      }
+    },
+    "A1": {
+      "PNG": "bebcfd231b10e8becca019f010b0c59440d243cd6cf89d7056dab1a1bdbb17aa",
+      "EXR": "da71b3d68135346645634a12484e1ac7ed6ff9f494b95a85b4d1489c9416d47f",
+      "decodedPNG": "8b5873bc9e8c51c94a8ea65f530939d842e85ce77bcc7a59ae371a27affa199d",
+      "decodedFloat": "c45dbc8e1ec5e2ae2445590ff01f9f6ed9e851ed37ff94070e020e32fb5167a8",
+      "exrHeader": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      }
+    }
+  },
+  "sourceOwnerCoverage": {
+    "CG_ONLY_ATELIER_RIGHT2_COAT_cloth": {
+      "low320Pixels": 429,
+      "high1280CropPixels": 6784,
+      "normalizedAreaRatio": 0.9883449883449883
+    },
+    "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_left": {
+      "low320Pixels": 1,
+      "high1280CropPixels": 41,
+      "normalizedAreaRatio": 2.5625
+    },
+    "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_right": {
+      "low320Pixels": 3,
+      "high1280CropPixels": 21,
+      "normalizedAreaRatio": 0.4375
+    },
+    "CG_ONLY_ATELIER_RIGHT2_COAT_hook": {
+      "low320Pixels": 0,
+      "high1280CropPixels": 5,
+      "normalizedAreaRatio": null
+    },
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth": {
+      "low320Pixels": 348,
+      "high1280CropPixels": 5609,
+      "normalizedAreaRatio": 1.0073635057471264
+    },
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_left": {
+      "low320Pixels": 3,
+      "high1280CropPixels": 40,
+      "normalizedAreaRatio": 0.8333333333333334
+    },
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_right": {
+      "low320Pixels": 2,
+      "high1280CropPixels": 27,
+      "normalizedAreaRatio": 0.84375
+    },
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_hook": {
+      "low320Pixels": 0,
+      "high1280CropPixels": 10,
+      "normalizedAreaRatio": null
+    }
+  },
+  "analytical4xAreaAverageROI": {
+    "rightCoat": {
+      "box": [
+        294,
+        104,
+        299,
+        114
+      ],
+      "sourceOwner": "CG_ONLY_ATELIER_RIGHT2_COAT_cloth",
+      "meanDeltaDN": 0.14111225000000616,
+      "linearMeanRelativeAbsDrift": 0.009407697313080539,
+      "linearMedianRelativeAbsDrift": 0.06106438691636018
+    },
+    "rightJacket": {
+      "box": [
+        282,
+        104,
+        288,
+        112
+      ],
+      "sourceOwner": "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth",
+      "meanDeltaDN": 0.3805177083333291,
+      "linearMeanRelativeAbsDrift": 0.007765764056034621,
+      "linearMedianRelativeAbsDrift": 0.03278623524405919
+    },
+    "eastWall": {
+      "box": [
+        304,
+        98,
+        308,
+        104
+      ],
+      "sourceOwner": "wall-atelier-facility-east-reference",
+      "meanDeltaDN": 0.17898124999999254,
+      "linearMeanRelativeAbsDrift": 0.0055137151925610944,
+      "linearMedianRelativeAbsDrift": 0.011477864460646046
+    },
+    "floor": {
+      "box": [
+        283,
+        138,
+        293,
+        144
+      ],
+      "sourceOwner": "Shell_Floor",
+      "meanDeltaDN": 1.2170050000000003,
+      "linearMeanRelativeAbsDrift": 0.028025038905371426,
+      "linearMedianRelativeAbsDrift": 0.06907042732275608
+    }
+  },
+  "coatEdge": {
+    "low320": {
+      "contrastDN": 119.38409,
+      "positionLowPixel": -0.7943056733144099,
+      "widthLowPixel": 1.9067142909253663
+    },
+    "highCrop1280": {
+      "contrastDN": 117.40740054347827,
+      "positionLowPixel": -0.17138084787970045,
+      "widthLowPixel": 1.337411897777048
+    },
+    "contrastRatio": 0.9834426056560659,
+    "shiftLowPx": 0.6229248254347095,
+    "widthReductionLowPx": 0.5693023931483183,
+    "highRows": 46
+  },
+  "costSeparate": {
+    "A0": {
+      "seconds": 182.03827598099815,
+      "rssPeakKiB": 461524,
+      "memAvailableMinKiB": 4748792
+    },
+    "B-hires": {
+      "seconds": 118.15000385299936,
+      "rssPeakKiB": 471012,
+      "memAvailableMinKiB": 4784764
+    },
+    "A1": {
+      "seconds": 182.14299726699755,
+      "rssPeakKiB": 471764,
+      "memAvailableMinKiB": 4766864
+    }
+  },
+  "sourceScope": "B true high-res fixed camera crop only, source rays/no denoise. A0/A1 full320 exact historical. Area means analytical only. No full1280 render, no video temporal or AAA, no source/material adoption.",
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false
+}

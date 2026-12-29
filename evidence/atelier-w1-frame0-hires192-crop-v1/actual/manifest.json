@@ -1,0 +1,279 @@
+{
+  "terminal": "HOLD_W1_FRAME0_HIRES192_CROP_LOCAL_DETAIL",
+  "prereg": "c471b8d113414cf8cc964493b60cc7e46564b25a",
+  "preregTreeMap": "6ae37119e840b7b882b9ec3e92b85cba49bef459",
+  "prior192": "b273c78ab82d78748a665cc7108b584d425e97bf",
+  "priorGuidedHOLD": "afd7953e4b8be0e32281ef0217a798b1b09ef6cc",
+  "priorSemanticHybridHOLD": "71688d69105ad091500e53003d9ef8a66ec2ccf4",
+  "comparisonSource": {
+    "path": "atelier-w1-frame0-hires192-crop-contact.py",
+    "git": "bbac1ddf0fc4969a3c486f5bafe3119e98e7cb42",
+    "mode": "100644",
+    "exactReadback": true
+  },
+  "actual": {
+    "passed": 32,
+    "total": 33,
+    "failed": [
+      "highResCoatEdgeSourceRowsAtLeast60"
+    ],
+    "gates": {
+      "A0A1Historical192DecodedExact": true,
+      "A0A1Historical192FloatBitExact": true,
+      "CG_ONLY_ATELIER_RIGHT2_COAT_clothNormalizedArea85to115": true,
+      "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_leftVisibleSupportAtLeast4xPixelCount": true,
+      "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_rightVisibleSupportAtLeast4xPixelCount": true,
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_clothNormalizedArea85to115": true,
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_leftVisibleSupportAtLeast4xPixelCount": true,
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_rightVisibleSupportAtLeast4xPixelCount": true,
+      "rightCoatBothPureOwner": true,
+      "rightCoatMeanDN5": true,
+      "rightCoatLinearMean5pct": true,
+      "rightCoatLinearMedian10pct": true,
+      "rightJacketBothPureOwner": true,
+      "rightJacketMeanDN5": true,
+      "rightJacketLinearMean5pct": true,
+      "rightJacketLinearMedian10pct": true,
+      "eastWallBothPureOwner": true,
+      "eastWallMeanDN5": true,
+      "eastWallLinearMean5pct": true,
+      "eastWallLinearMedian10pct": true,
+      "floorBothPureOwner": true,
+      "floorMeanDN5": true,
+      "floorLinearMean5pct": true,
+      "floorLinearMedian10pct": true,
+      "highResCoatEdgeSourceRowsAtLeast60": false,
+      "coatContrast80to125": true,
+      "coatEdgeShiftLowPx1": true,
+      "coatEdgeWidthReductionAtLeastQuarterLowPx": true,
+      "preArmAvailable4GiB": true,
+      "minDuringArm3GiB": true,
+      "BpeakRSSBound": true,
+      "A1retentionBound": true,
+      "cropTimeWithin4xFull320": true
+    },
+    "sourceOwnerCoverage": {
+      "CG_ONLY_ATELIER_RIGHT2_COAT_cloth": {
+        "low320Pixels": 429,
+        "high1280CropPixels": 6784,
+        "normalizedAreaRatio": 0.9883449883449883
+      },
+      "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_left": {
+        "low320Pixels": 1,
+        "high1280CropPixels": 41,
+        "normalizedAreaRatio": 2.5625
+      },
+      "CG_ONLY_ATELIER_RIGHT2_COAT_hanger_right": {
+        "low320Pixels": 3,
+        "high1280CropPixels": 21,
+        "normalizedAreaRatio": 0.4375
+      },
+      "CG_ONLY_ATELIER_RIGHT2_COAT_hook": {
+        "low320Pixels": 0,
+        "high1280CropPixels": 5,
+        "normalizedAreaRatio": null
+      },
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth": {
+        "low320Pixels": 348,
+        "high1280CropPixels": 5609,
+        "normalizedAreaRatio": 1.0073635057471264
+      },
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_left": {
+        "low320Pixels": 3,
+        "high1280CropPixels": 40,
+        "normalizedAreaRatio": 0.8333333333333334
+      },
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_hanger_right": {
+        "low320Pixels": 2,
+        "high1280CropPixels": 27,
+        "normalizedAreaRatio": 0.84375
+      },
+      "CG_ONLY_ATELIER_RIGHT2_JACKET_hook": {
+        "low320Pixels": 0,
+        "high1280CropPixels": 10,
+        "normalizedAreaRatio": null
+      }
+    },
+    "analytical4xAreaAverageROI": {
+      "rightCoat": {
+        "box": [
+          294,
+          104,
+          299,
+          114
+        ],
+        "sourceOwner": "CG_ONLY_ATELIER_RIGHT2_COAT_cloth",
+        "meanDeltaDN": 0.14111225000000616,
+        "linearMeanRelativeAbsDrift": 0.009407697313080539,
+        "linearMedianRelativeAbsDrift": 0.06106438691636018
+      },
+      "rightJacket": {
+        "box": [
+          282,
+          104,
+          288,
+          112
+        ],
+        "sourceOwner": "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth",
+        "meanDeltaDN": 0.3805177083333291,
+        "linearMeanRelativeAbsDrift": 0.007765764056034621,
+        "linearMedianRelativeAbsDrift": 0.03278623524405919
+      },
+      "eastWall": {
+        "box": [
+          304,
+          98,
+          308,
+          104
+        ],
+        "sourceOwner": "wall-atelier-facility-east-reference",
+        "meanDeltaDN": 0.17898124999999254,
+        "linearMeanRelativeAbsDrift": 0.0055137151925610944,
+        "linearMedianRelativeAbsDrift": 0.011477864460646046
+      },
+      "floor": {
+        "box": [
+          283,
+          138,
+          293,
+          144
+        ],
+        "sourceOwner": "Shell_Floor",
+        "meanDeltaDN": 1.2170050000000003,
+        "linearMeanRelativeAbsDrift": 0.028025038905371426,
+        "linearMedianRelativeAbsDrift": 0.06907042732275608
+      }
+    },
+    "coatEdge": {
+      "low320": {
+        "contrastDN": 119.38409,
+        "positionLowPixel": -0.7943056733144099,
+        "widthLowPixel": 1.9067142909253663
+      },
+      "highCrop1280": {
+        "contrastDN": 117.40740054347827,
+        "positionLowPixel": -0.17138084787970045,
+        "widthLowPixel": 1.337411897777048
+      },
+      "contrastRatio": 0.9834426056560659,
+      "shiftLowPx": 0.6229248254347095,
+      "widthReductionLowPx": 0.5693023931483183,
+      "highRows": 46
+    },
+    "costSeparate": {
+      "A0": {
+        "seconds": 182.03827598099815,
+        "rssPeakKiB": 461524,
+        "memAvailableMinKiB": 4748792
+      },
+      "B-hires": {
+        "seconds": 118.15000385299936,
+        "rssPeakKiB": 471012,
+        "memAvailableMinKiB": 4784764
+      },
+      "A1": {
+        "seconds": 182.14299726699755,
+        "rssPeakKiB": 471764,
+        "memAvailableMinKiB": 4766864
+      }
+    }
+  },
+  "failureDiagnosis": {
+    "sourceOnlyReadback": true,
+    "predeclaredRows": 80,
+    "actualValid": 46,
+    "actualExcluded": 34,
+    "excludedRowsYInclusive": [
+      53,
+      86
+    ],
+    "allExcludedReason": "Insufficient 28px horizontal sampling margin to same fixed crop boundary; no adjacent owner mismatch, no missing coat. Existing gate not relaxed; HOLD retained."
+  },
+  "comparisonVerification": "Root output SHA798ea47e247b3525434253dbb339a9536d35fe314612c3db2840d5cd0958a36d; separate independent read-only PIL comparison confirms A0 panel nearest 40×67 crop exact at698,150 and B physical160×270 full crop nearest2× exact at1042,150; complete original raw PNG/EXR saved. Full frame panel carries deliberate displayed scope rectangle only.",
+  "files": {
+    "hires-crop-owner.npy": {
+      "bytes": 86528,
+      "sha256": "767623da348d19366c3bd93704aa0ecad5dd5c1185b07e58140066401afaa17e",
+      "git": "11eb6490d9e9f9756526915e077322f730363b00",
+      "mode": "100644"
+    },
+    "A0.png": {
+      "bytes": 121931,
+      "sha256": "96757646c4140138ca22ba40e655eed53ef7bc58111dc03994530d12bc4117e6",
+      "git": "7db8c04d5974fb782bd937d764995f2f6639648c",
+      "mode": "100644"
+    },
+    "A0.exr": {
+      "bytes": 682476,
+      "sha256": "80b5f9f185e6921fb281efb1fae0ca59bb6f0f5fa38930d995160f5c6cc9f690",
+      "git": "e91f48ceedab95e658856dcbd1c2341e9e363a41",
+      "mode": "100644"
+    },
+    "B-hires.png": {
+      "bytes": 87472,
+      "sha256": "12dd8f589d2c24b8bbbd7ec784e3fcf92f3b45887c0e9d364435193249212544",
+      "git": "79cd801adbc482743918a7d129c278129658c58f",
+      "mode": "100644"
+    },
+    "B-hires.exr": {
+      "bytes": 515360,
+      "sha256": "53e72e6e198b5a6abf2a52e4be52437e41064b6dfcfc13239b37e46af3cb6fd6",
+      "git": "20839b2ccfea8ceab9d02f9ef8a0677070f7d29e",
+      "mode": "100644"
+    },
+    "A1.png": {
+      "bytes": 121931,
+      "sha256": "bebcfd231b10e8becca019f010b0c59440d243cd6cf89d7056dab1a1bdbb17aa",
+      "git": "7304895c63db931939ea4ecb6587a0ea146c78ca",
+      "mode": "100644"
+    },
+    "A1.exr": {
+      "bytes": 682476,
+      "sha256": "da71b3d68135346645634a12484e1ac7ed6ff9f494b95a85b4d1489c9416d47f",
+      "git": "8fca525dd6917c739340db804d8f3e36997c19e5",
+      "mode": "100644"
+    },
+    "receipt.json": {
+      "bytes": 135897,
+      "sha256": "4d57ed6157f776189102f1798b4fb6c312960d854e5f22d5f61ac2ffa8e2359e",
+      "git": "edc23635f76ce4b897d4780825695b20c05d335d",
+      "mode": "100644"
+    },
+    "independent.json": {
+      "bytes": 7372,
+      "sha256": "24d408fbdcffafae860b633b4af03ef5c5924765ec338840eef0c36c6d3f9b29",
+      "git": "6f875aa9c99a3cb18c5150fb6dab89832cfcc5ed",
+      "mode": "100644"
+    },
+    "atelier-w1-frame0-hires192-crop-v1-actual.log": {
+      "bytes": 104507,
+      "sha256": "946e52b1c09f5eeef19ca7adfe1543505aa8b9a431c4edb8312ab42aede65eef",
+      "git": "7118f45b5e9edaf66e8700b7a83601fdd2ed3811",
+      "mode": "100644"
+    },
+    "atelier-w1-hires192-crop-actual-comparison.png": {
+      "bytes": 409784,
+      "sha256": "798ea47e247b3525434253dbb339a9536d35fe314612c3db2840d5cd0958a36d",
+      "git": "de61fb115ab7ce4170f407faa674c8b0c9a7b25c",
+      "derivedComparison": true,
+      "mode": "100644"
+    },
+    "static-proof.json": {
+      "bytes": 396066,
+      "sha256": "f4a628d4c5fcc4cdfd550ca0f6684ca4a2f10558fa64ec3ffb4e8721f30518e1",
+      "git": "c4c309e0491647df5024a59e5fcfdb0abfe1f994",
+      "mode": "100644",
+      "derivedComparison": false,
+      "exactAliasOf": "b273c78ab82d78748a665cc7108b584d425e97bf:static-proof.json"
+    },
+    "successor-owners.npz": {
+      "bytes": 23794,
+      "sha256": "12aea56c927905b94eab4315db5980228f9d675a1a4df80ed42fd04cde1632f1",
+      "git": "d66c1703411eb8581f25ccd133283a91eb3f9ee9",
+      "mode": "100644",
+      "derivedComparison": false,
+      "exactAliasOf": "b273c78ab82d78748a665cc7108b584d425e97bf:successor-owners.npz"
+    }
+  },
+  "scope": "W1 frame0 true fixed-camera physical crop at1280×720 frustum only. 192spp all three; no denoise, no source mutation. No AAA, whole visual, full1280, video, or placement admission. Branch not updated by child."
+}
