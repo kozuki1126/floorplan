@@ -7,6 +7,7 @@ import {RCS612N_TRIAL} from '../lib/rcs612nTrialDescriptor';
 import {W900_TRIAL} from '../lib/w900TrialDescriptor';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+import { CatalogSupportPlacementDisclosure } from './CatalogSupportPlacementDisclosure';
 import { FixturePlacementModeControls } from './FixturePlacementModeControls';
 import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
@@ -2014,14 +2015,12 @@ export function Inspector({
               </label>
               <small id="asset-catalog-scope" className="asset-catalog-scope">内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。</small>
             </div>
-            <label className="field">
-              <span>卓上設置先</span>
-              <select aria-label="卓上設置先" aria-describedby="asset-catalog-support-scope" style={{minHeight:44,minWidth:0}} value={explicitCatalogSupport?.id ?? ''} disabled={readOnly} onChange={event=>setCatalogSupportId(event.target.value)}>
-                <option value="">自動（{selectedCatalogSupport ? selectedCatalogSupport.name : '支持台未選択'}）</option>
-                {catalogSupports.map(support=><option key={support.id} value={support.id}>{supportOptionLabel(support,catalogSupports)}</option>)}
-              </select>
-            </label>
-            <p className="hint" id="asset-catalog-support-scope">卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。</p>
+            <CatalogSupportPlacementDisclosure
+              options={catalogSupports.map(support=>({id:support.id,label:supportOptionLabel(support,catalogSupports)}))}
+              explicitId={explicitCatalogSupport?.id??''}
+              automaticName={selectedCatalogSupport?.name??'支持台未選択'}
+              automaticSummary={selectedCatalogSupport?supportOptionLabel(selectedCatalogSupport,catalogSupports):'支持台未選択'}
+              readOnly={readOnly} onChange={setCatalogSupportId}/>
             <div
               ref={assetPresetListRef}
               id="asset-preset-results"
