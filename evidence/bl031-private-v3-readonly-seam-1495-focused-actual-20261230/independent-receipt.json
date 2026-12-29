@@ -1,0 +1,68 @@
+{
+  "status": "PASS_FOCUSED_13_AND_3TSC_SSR_ONLY_NO_BROWSER",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1495,
+    "7d7d4a4e4aa6cd407e755d2009165d21f68ba8fb745bb3278580eb9f50062305"
+  ],
+  "transformedSource": [
+    1495,
+    "4e0dd72200563bfa730992bf1098b6b0dc24cbfb06f58b7736a6123f766d2b9c"
+  ],
+  "identicalBaseFiles": 1490,
+  "additions": {
+    "src/components/ArchiveBL031PlanComparisonCardV1.tsx": [
+      4647,
+      "71d2acc08f63d206e1cd7d70412787c6f77c340e4689bbbbbe9e3015d4db099a"
+    ],
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx": [
+      7537,
+      "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6"
+    ],
+    "src/lib/archiveBL031PlanComparisonV1.ts": [
+      7223,
+      "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6"
+    ],
+    "src/lib/archiveBL031PrivateLegacyTransformV1.ts": [
+      1708,
+      "faed79ec53e687ade758343785c51cacececb8b4877ae0a8d02628adbe54088c"
+    ],
+    "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx": [
+      7071,
+      "16f0d3528f451a19a7ef349254217e3f2673062b5bae41e2bb67e85b52cc35cb"
+    ]
+  },
+  "scriptsExact": true,
+  "candidateViteExact": true,
+  "baseAppAndPanelExactRestored": true,
+  "target": "3 files/13 tests actual PASS including normal import exact source and existing selected controller lease, SSR readout and stale/switch hide",
+  "appTsc": "PASS exit0",
+  "nodeTsc": "PASS exit0",
+  "physicalTransformedAppTsc": "PASS exit0",
+  "actualSSRFragmentSHA256": "235690c05852d6f18e2fb5269818b881f2d955962040a98d3bc9f2bc63381231",
+  "actualSSRFragmentBytes": 1435,
+  "logHashes": {
+    "stage.json": "cb14b7818296b586283576889558b71e7f3a0482b59bec182c5595176988c490",
+    "target.json": "4b407c3215061ad5363a662fc37bc46ab8c83862970f55d6d62248acc824aead",
+    "target.log": "2eda44071e619bbadf2bf7d0ab0dc3f104df0dd727154cedb7dfd41be0ce0cb5",
+    "app-tsc.json": "844892f7da85e781eda55b8deb14cf29fe8cd62bcbe6ef7341daf8d02503e694",
+    "app-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-tsc.json": "1e9d85e8ece670d663b16afdb0102293f2ec828c71aada2d3bdcdf46b3c2834a",
+    "node-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transform-stage.json": "5affd463494eef0636af9775b31944d1c96a8f609c4b52c0787ba399cdee0a59",
+    "transformed-app-tsc.json": "5c32a3bfc57596bd9c80ee207431cb1d46d4d7233a508de19c9ab12f90c6a3c3",
+    "transformed-app-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "restored-source.json": "7e3f01d8f515d37b041e8483bceca11a53fbcd0576e4881792cebc7ab669f73d",
+    "terminal.json": "252a6288b7fe632cf7a33ebc44b5ef8e3e8788293c1310e2c90ccadb630a6e2d",
+    "comparison-ssr-actual.html": "235690c05852d6f18e2fb5269818b881f2d955962040a98d3bc9f2bc63381231",
+    "transformed-v1-panel.tsx": "65b8fab9ecb20ee29abbdbae2d12c9a50906d00992907f7e07a927a91b5b069b",
+    "transformed-v3-App.tsx": "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602"
+  },
+  "privateBuildActual": false,
+  "browserActual": false,
+  "runtimeAdopted": false,
+  "nativeAdmission": false
+}
