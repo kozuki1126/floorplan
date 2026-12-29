@@ -1,0 +1,69 @@
+{
+  "terminal": "PASS_V4B_NEAREST_TYPED_OWNER_ONLY",
+  "priorRouteBlob": "049dc255325ebfebe7a68ef3a1d1d9745bf69048",
+  "originalHoldReceiptSHA256": "f34f8c2abf08ba7737ce52e6de0c9b424b2e1a58f0941f5a66d14fcc58242a2a",
+  "diagnosticBlob": "dc288b81f4b46d50f61088762ffc0d00ad7157d2",
+  "gates": {
+    "all225SameDistances": true,
+    "all225ActualOwnerDistanceAgreement": true,
+    "all65SameSampleGeometry": true,
+    "samePlan": true,
+    "sameStaticGates": true,
+    "sameCounts": true,
+    "sameVisual": true,
+    "exactFourCorrectedOwners": true
+  },
+  "maxDistanceErrorM": 0.000006179011987406113,
+  "correctedOwners": [
+    {
+      "arc": 0.625,
+      "ndc": [
+        0.4,
+        0.4
+      ],
+      "previousOwner": "wall-atelier-stock-front",
+      "correctedOwner": "opening-atelier-stock",
+      "actualOwner": "opening-atelier-stock",
+      "object": "Opening_DoorSlidingLeaf_0",
+      "distanceErrorM": 0.0000011264474721883744
+    },
+    {
+      "arc": 0.875,
+      "ndc": [
+        0.8,
+        0
+      ],
+      "previousOwner": "wall-atelier-stock-front",
+      "correctedOwner": "opening-atelier-stock",
+      "actualOwner": "opening-atelier-stock",
+      "object": "Opening_DoorSlidingLeaf_0",
+      "distanceErrorM": 4.4113863761907623e-7
+    },
+    {
+      "arc": 0.875,
+      "ndc": [
+        0.8,
+        0.4
+      ],
+      "previousOwner": "wall-atelier-stock-front",
+      "correctedOwner": "opening-atelier-stock",
+      "actualOwner": "opening-atelier-stock",
+      "object": "Opening_DoorSlidingLeaf_0",
+      "distanceErrorM": 4.402444861995036e-7
+    },
+    {
+      "arc": 0.875,
+      "ndc": [
+        0.8,
+        0.8
+      ],
+      "previousOwner": "wall-atelier-stock-front",
+      "correctedOwner": "opening-atelier-stock",
+      "actualOwner": "opening-atelier-stock",
+      "object": "Opening_DoorSlidingLeaf_0",
+      "distanceErrorM": 5.481732676670958e-7
+    }
+  ],
+  "geometryMutation": false,
+  "renderExecuted": false
+}
