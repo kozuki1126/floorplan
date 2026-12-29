@@ -1,0 +1,245 @@
+{
+  "scope": "SOURCE_ONLY_EXISTING_GENERATED_UNREGISTERED_NO_REGENERATION",
+  "priority": "P0 BL-050 linked historical BL-022 need; exact native YORU already used separate gas auto MRY, not missing link.",
+  "ledger": {
+    "assetLedgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "candidate": "MREY-06",
+    "candidateStatus": "generated_unregistered",
+    "existingPlacementCountOfExactSku": 0,
+    "relatedExistingNative": "MRY-CL06 gas automatic, not same SKU/functional class",
+    "newDemandCount": 0
+  },
+  "source": {
+    "drawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MREY-06.pdf",
+    "drawingNo": "06782 2024.10",
+    "product": "https://www.maruzen-kitchen.co.jp/product/warmer-all/boiled-noodle-machine/item-noodle_ddy_020/",
+    "nominalMm": [
+      450,
+      600,
+      800
+    ],
+    "publishedBackGuardTopMm": 950,
+    "sourceDoorFrontProjectionMm": 430,
+    "source6Baskets": 6,
+    "tankL": 40,
+    "heatSource": "3-phase 200V 9kW manufacturer datum; actual facility unknown",
+    "modelEstimatedFaucetTopMm": 1040,
+    "installedMax": null,
+    "sourcePrice": "Historical 2026-12-25 source catalog 449000 tax-excluded; do not enter budget or quote."
+  },
+  "raw": {
+    "archivePath": "assets/pilots/BL050-MREY06-v0.1.2-candidate.zip",
+    "archiveGit": "9bf74a43cde5718c294ec86e8db03086ed7623f8",
+    "archiveSha256": "83a5bbb0a6644f6732a5737d6d05e951cd12f420579986b4b454577addac3d79",
+    "archiveMembers": {
+      "sourceManifest": {
+        "name": "v012/source-manifest.json",
+        "sha": "5cd71a337fb008ce963bd32e05031fa4bca73ae4b90270339be76affc24d4752"
+      },
+      "rawVerification": {
+        "name": "v012/verify.log",
+        "sha": "a4f4dc381f1d148a5718150e9bda0a1a383d7aae2712312bb5bbf33f93f75b30"
+      },
+      "coplanar": {
+        "name": "v012/coplanar-verification.json",
+        "sha": "a5fea2510204abb238209c38ab6b4ef6dcd1be9d6b38e7a627d1bd6ed18bf7ea"
+      },
+      "normals": {
+        "name": "v012/normals-verification.json",
+        "sha": "51d67575771309711fd9efa24deddec96be70ef1bf846de270e40d7b6f1fb707"
+      },
+      "actualStudio": {
+        "name": "v012/mrey06-v012-actual-four.jpg",
+        "sha": "9730e4cf812924127cc61ffdd5fcf27046825e1a66a34d9d0d2c6e06eef2f67e",
+        "bytes": 95874,
+        "visualAudit": "Actual four views show 6 closed circular shutters, front fascia, legs and pipes. Noise, simplified weak stainless/door/feet, bare rear; baskets omitted, model static. Whole likeness HOLD, no regen needed for reference envelope."
+      }
+    },
+    "lods": [
+      {
+        "lod": "Near",
+        "triangles": 2074,
+        "bytes": 98772,
+        "sha256": "b66c062ce6058eb4d1f8dc432205225ae1a9b1b67c833229331e9e37a334ede8"
+      },
+      {
+        "lod": "Mid",
+        "triangles": 1498,
+        "bytes": 74616,
+        "sha256": "a0b836b97e1ea95a47460fb63a219f15dc3f5ee906376acaeaf3dca33ccb1c80"
+      },
+      {
+        "lod": "Far",
+        "triangles": 402,
+        "bytes": 25888,
+        "sha256": "c8fd43d97228d5074476e8c7bb6994fdbd63ddf13e8fe1fd4568e162ca7d85e5"
+      }
+    ],
+    "allDraws": 5,
+    "modelBoundsMm": [
+      -225,
+      -300,
+      0,
+      225,
+      300,
+      1040
+    ],
+    "notedEarlierHolds": "v010 duplicate contact planes, v011 far faucet winding; archive v012 corrects those actual raw only, past HOLD preserved."
+  },
+  "referenceAlreadyExists": {
+    "source": "src/lib/noodlePlanningComparison.ts",
+    "sha256": "d1a7f62a1431f366bed05f489a6f049cc42970fe7f4c9a1bf9081d6ef63536b2",
+    "scope": "Seven original 7×11m ramen reference layouts, 900×650 nominal frame, current source comparison manual-reference-hold; synthetic automatic minimum6 scenario rejects manual by class. No reimplement."
+  },
+  "native": {
+    "source": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+    "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+    "sourceFootprintMm": [
+      8000,
+      11500
+    ],
+    "gapKey": "noodle",
+    "gapRectMm": [
+      1600,
+      250,
+      900,
+      650
+    ],
+    "state": "unplaced-reference",
+    "existingSeparateFixture": {
+      "id": "fixture-fictional-ramen-yoru-noodle-fixed-trial",
+      "preset": "maruzen-mrycl06-fixed-lift1190",
+      "positionMm": [
+        2100,
+        2950
+      ],
+      "dimensionsMm": [
+        600,
+        700,
+        1190
+      ],
+      "rotation": 0,
+      "sourceNote": "separate registered trial only; existing candidate not automatically replaced."
+    },
+    "frameCenterMm": [
+      2050,
+      575
+    ],
+    "sourceRows": [
+      {
+        "id": "fixture-fictional-ramen-yoru-range",
+        "rectMm": [
+          300,
+          250,
+          1200,
+          600
+        ],
+        "rotation": 0
+      },
+      {
+        "id": "fixture-fictional-ramen-yoru-prep",
+        "rectMm": [
+          2650,
+          250,
+          1800,
+          600
+        ],
+        "rotation": 0
+      }
+    ],
+    "readOnlyDoorProxy": {
+      "definition": "Full-body-width rectangular 430mm projected forward strip, not actual swing area. Candidate is center of gap; plan front local -Y; exact mm arithmetic, no physical placement.",
+      "variants": [
+        {
+          "rotation": 0,
+          "closedAabb": [
+            1825,
+            275,
+            2275,
+            875
+          ],
+          "projectedStripAabb": [
+            1825,
+            -155,
+            2275,
+            275
+          ],
+          "footprintOutsideMm": 155
+        },
+        {
+          "rotation": 90,
+          "closedAabb": [
+            1750,
+            350,
+            2350,
+            800
+          ],
+          "projectedStripAabb": [
+            2350,
+            350,
+            2780,
+            800
+          ],
+          "prepOverlapMm2": 58500
+        },
+        {
+          "rotation": 180,
+          "closedAabb": [
+            1825,
+            275,
+            2275,
+            875
+          ],
+          "projectedStripAabb": [
+            1825,
+            875,
+            2275,
+            1305
+          ],
+          "frameOutsideMm": 405
+        },
+        {
+          "rotation": 270,
+          "closedAabb": [
+            1750,
+            350,
+            2350,
+            800
+          ],
+          "projectedStripAabb": [
+            1320,
+            350,
+            1750,
+            800
+          ],
+          "rangeOverlapMm2": 81000
+        }
+      ],
+      "status": "All routes are descriptive negative comparison or unknown; no automatic fit. 180 no rectangle conflict with shown neighbors but no operation/no corridor/power/hood support validation."
+    }
+  },
+  "recommendation": {
+    "first": "Reuse exact v012 as read-only separate DimensionReferenceWorkspace sidecar data, not ordinary registry. Use nominal body800/BG950/model highest1040 estimate clearly distinct, visual HOLD visible. Independent raw image proof available; no new GLB/thumbnail; compare exact source native YORU frame using pure arithmetic separate, not source-guarded seven original rows. Existing seven original comparisons untouched.",
+    "files": [
+      "src/lib/dimensionReferenceSidecar.ts",
+      "src/lib/dimensionReferenceSidecar.test.ts",
+      "src/components/DimensionReferenceWorkspace.tsx",
+      "src/components/DimensionReferenceWorkspace.test.tsx"
+    ],
+    "preimages": {
+      "sidecar": "c4326f2ead0433d05cd02336d19682d2674f034ed521595cf56c40b56cc12ed0",
+      "workspace": "453a8ae7383cc34628685f88027c0b887dff7bf5f52b02a40a2435a87ecbfebb"
+    },
+    "tests": [
+      "exact archive identity and near bytes, no import/registry addition",
+      "native sidecar exact source/version guard; 90° rectangle and 0° projected negative; source dimensions distinct from model",
+      "reject source mismatch, invalid candidate, edited source and functional automatic requirement",
+      "all existing normal placements/cost/exports/assets/manifest byte exact; normal production flag unchanged"
+    ],
+    "normalAdmissionPrerequisites": [
+      "Manufacturer or measured full fixed installed envelope and supply/door/cabling; exact functional class and user choice; native actual support/route/hood/electrical/service/hygiene/physical conditions, no inferred certification",
+      "If only design-reference okay, explicit unverified faucet extent and closed static limitation always visible; separate development registration gate, exact GLB/mixed viewer/A-B-A/normal exports. Do not auto-fulfill old requirement."
+    ]
+  }
+}

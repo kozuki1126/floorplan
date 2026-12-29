@@ -1,0 +1,2753 @@
+{
+  "terminal": "PASS_XFX6_FIXED_CAMERA_SOURCE_ROLES_ONLY",
+  "gates": {
+    "sourceFloorVisibleAtLeast10": true,
+    "sourceWallsVisibleAtLeast10": true,
+    "sourceClothVisibleAtLeast1Coarse": true
+  },
+  "sourceNativeProposalSHA": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+  "style": "same historical facility interior-side-and-sales source camera, not old CG1 unknown-wall source",
+  "camera": {
+    "id": "interior-side-and-sales",
+    "cameraWorldM": [
+      0.3499999940395355,
+      -3.9000000953674316,
+      5.820000171661377
+    ],
+    "aimWorldM": [
+      -2.5,
+      1.600000023841858,
+      5.400000095367432
+    ],
+    "lens": 24,
+    "quaternion": [
+      0.7098563313484192,
+      0.6633568406105042,
+      0.16166216135025024,
+      0.17299425601959229
+    ],
+    "nearestM": 1.1199994087219238,
+    "floorBelow": {
+      "owner": "Shell_Floor",
+      "object": "Shell_Floor",
+      "pointM": [
+        0.3499999940395355,
+        -3.9000000953674316,
+        4.199999809265137
+      ],
+      "distanceM": 1.6200004816055298
+    },
+    "grid": [
+      {
+        "ndc": [
+          -0.8,
+          -0.8
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -3.581085443496704,
+            -1.538250207901001,
+            4.199999809265137
+          ],
+          "distanceM": 4.863711833953857
+        }
+      },
+      {
+        "ndc": [
+          -0.4,
+          -0.8
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -2.5139806270599365,
+            -0.9852967262268066,
+            4.199999809265137
+          ],
+          "distanceM": 4.395711421966553
+        }
+      },
+      {
+        "ndc": [
+          0,
+          -0.8
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -1.4468766450881958,
+            -0.4323432445526123,
+            4.199999809265137
+          ],
+          "distanceM": 4.228216171264648
+        }
+      },
+      {
+        "ndc": [
+          0.4,
+          -0.8
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -0.37977275252342224,
+            0.12061071395874023,
+            4.199999809265137
+          ],
+          "distanceM": 4.395711421966553
+        }
+      },
+      {
+        "ndc": [
+          0.8,
+          -0.8
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            0.6873311996459961,
+            0.6735649108886719,
+            4.199999809265137
+          ],
+          "distanceM": 4.863711357116699
+        }
+      },
+      {
+        "ndc": [
+          -0.8,
+          -0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.140000343322754,
+            -1.170691728591919,
+            4.745817184448242
+          ],
+          "distanceM": 5.363123416900635
+        }
+      },
+      {
+        "ndc": [
+          -0.4,
+          -0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.14000129699707,
+            0.6993889808654785,
+            4.348500728607178
+          ],
+          "distanceM": 6.593921184539795
+        }
+      },
+      {
+        "ndc": [
+          0,
+          -0.4
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -2.7647743225097656,
+            2.1109681129455566,
+            4.199999809265137
+          ],
+          "distanceM": 6.961174964904785
+        }
+      },
+      {
+        "ndc": [
+          0.4,
+          -0.4
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            -0.936424732208252,
+            3.058384895324707,
+            4.199999809265137
+          ],
+          "distanceM": 7.259366512298584
+        }
+      },
+      {
+        "ndc": [
+          0.8,
+          -0.4
+        ],
+        "actual": {
+          "owner": "Shell_Floor",
+          "object": "Shell_Floor",
+          "pointM": [
+            0.8919246196746826,
+            4.005801677703857,
+            4.199999809265137
+          ],
+          "distanceM": 8.088249206542969
+        }
+      },
+      {
+        "ndc": [
+          -0.8,
+          0
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.140000343322754,
+            -1.139258861541748,
+            5.5137434005737305
+          ],
+          "distanceM": 5.279733180999756
+        }
+      },
+      {
+        "ndc": [
+          -0.4,
+          0
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.140000343322754,
+            0.728823184967041,
+            5.401285648345947
+          ],
+          "distanceM": 6.462308406829834
+        }
+      },
+      {
+        "ndc": [
+          0,
+          0
+        ],
+        "actual": {
+          "owner": "wall-atelier-stock-front",
+          "object": "Mesh_1",
+          "pointM": [
+            -3.142545700073242,
+            2.8400001525878906,
+            5.305309295654297
+          ],
+          "distanceM": 7.608572959899902
+        }
+      },
+      {
+        "ndc": [
+          0.4,
+          0
+        ],
+        "actual": {
+          "owner": "wall-atelier-stock-side",
+          "object": "Mesh_11",
+          "pointM": [
+            -1.3399999141693115,
+            5.08107328414917,
+            5.226626873016357
+          ],
+          "distanceM": 9.157940864562988
+        }
+      },
+      {
+        "ndc": [
+          0.8,
+          0
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-rear-reference",
+          "object": "Mesh_41",
+          "pointM": [
+            0.936089277267456,
+            5.339999675750732,
+            5.282040596008301
+          ],
+          "distanceM": 9.27418327331543
+        }
+      },
+      {
+        "ndc": [
+          -0.8,
+          0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.139999866485596,
+            -1.1081576347351074,
+            6.273578643798828
+          ],
+          "distanceM": 5.306619644165039
+        }
+      },
+      {
+        "ndc": [
+          -0.4,
+          0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-west-reference",
+          "object": "Mesh_45",
+          "pointM": [
+            -4.14000129699707,
+            0.7578363418579102,
+            6.43893575668335
+          ],
+          "distanceM": 6.499125003814697
+        }
+      },
+      {
+        "ndc": [
+          0,
+          0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-stock-front",
+          "object": "Mesh_1",
+          "pointM": [
+            -3.1425459384918213,
+            2.8400001525878906,
+            6.577646255493164
+          ],
+          "distanceM": 7.628859996795654
+        }
+      },
+      {
+        "ndc": [
+          0.4,
+          0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-stock-side",
+          "object": "Mesh_11",
+          "pointM": [
+            -1.339999794960022,
+            4.929296016693115,
+            6.680019855499268
+          ],
+          "distanceM": 9.030625343322754
+        }
+      },
+      {
+        "ndc": [
+          0.8,
+          0.4
+        ],
+        "actual": {
+          "owner": "wall-atelier-facility-rear-reference",
+          "object": "Mesh_41",
+          "pointM": [
+            0.8896157741546631,
+            5.340000629425049,
+            6.614032745361328
+          ],
+          "distanceM": 9.289740562438965
+        }
+      },
+      {
+        "ndc": [
+          -0.8,
+          0.8
+        ],
+        "actual": {
+          "owner": "ceiling-atelier-facility-fitout-reference",
+          "object": "Ceiling_架空内装_天井FL2740_設計仮定_",
+          "pointM": [
+            -3.821714401245117,
+            -1.2774708271026611,
+            6.939999580383301
+          ],
+          "distanceM": 5.053242206573486
+        }
+      },
+      {
+        "ndc": [
+          -0.4,
+          0.8
+        ],
+        "actual": {
+          "owner": "ceiling-atelier-facility-fitout-reference",
+          "object": "Ceiling_架空内装_天井FL2740_設計仮定_",
+          "pointM": [
+            -2.713026762008667,
+            -0.7029693126678467,
+            6.939999580383301
+          ],
+          "distanceM": 4.567005157470703
+        }
+      },
+      {
+        "ndc": [
+          0,
+          0.8
+        ],
+        "actual": {
+          "owner": "ceiling-atelier-facility-fitout-reference",
+          "object": "Ceiling_架空内装_天井FL2740_設計仮定_",
+          "pointM": [
+            -1.604339361190796,
+            -0.12846779823303223,
+            6.939999580383301
+          ],
+          "distanceM": 4.392982482910156
+        }
+      },
+      {
+        "ndc": [
+          0.4,
+          0.8
+        ],
+        "actual": {
+          "owner": "ceiling-atelier-facility-fitout-reference",
+          "object": "Ceiling_架空内装_天井FL2740_設計仮定_",
+          "pointM": [
+            -0.49565210938453674,
+            0.4460330009460449,
+            6.939999580383301
+          ],
+          "distanceM": 4.567004680633545
+        }
+      },
+      {
+        "ndc": [
+          0.8,
+          0.8
+        ],
+        "actual": {
+          "owner": "ceiling-atelier-facility-fitout-reference",
+          "object": "Ceiling_架空内装_天井FL2740_設計仮定_",
+          "pointM": [
+            0.6130350828170776,
+            1.0205349922180176,
+            6.939999580383301
+          ],
+          "distanceM": 5.053241729736328
+        }
+      }
+    ],
+    "changedRays": [
+      {
+        "ndc": [
+          -0.8,
+          -0.4
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 5.363123261269553
+      },
+      {
+        "ndc": [
+          -0.4,
+          -0.4
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 6.5939193761603
+      },
+      {
+        "ndc": [
+          -0.8,
+          0
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 5.279733232848462
+      },
+      {
+        "ndc": [
+          -0.4,
+          0
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 6.462307585928151
+      },
+      {
+        "ndc": [
+          0.8,
+          0
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-rear-reference",
+        "oldDistance": null,
+        "newDistance": 9.274184672004223
+      },
+      {
+        "ndc": [
+          -0.8,
+          0.4
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 5.306620190494043
+      },
+      {
+        "ndc": [
+          -0.4,
+          0.4
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-west-reference",
+        "oldDistance": null,
+        "newDistance": 6.499123268151182
+      },
+      {
+        "ndc": [
+          0.8,
+          0.4
+        ],
+        "old": null,
+        "new": "wall-atelier-facility-rear-reference",
+        "oldDistance": null,
+        "newDistance": 9.289740189789155
+      },
+      {
+        "ndc": [
+          -0.8,
+          0.8
+        ],
+        "old": null,
+        "new": "ceiling-atelier-facility-fitout-reference",
+        "oldDistance": null,
+        "newDistance": 5.05324499901207
+      },
+      {
+        "ndc": [
+          -0.4,
+          0.8
+        ],
+        "old": null,
+        "new": "ceiling-atelier-facility-fitout-reference",
+        "oldDistance": null,
+        "newDistance": 4.567007861348594
+      },
+      {
+        "ndc": [
+          0,
+          0.8
+        ],
+        "old": null,
+        "new": "ceiling-atelier-facility-fitout-reference",
+        "oldDistance": null,
+        "newDistance": 4.392985249327952
+      },
+      {
+        "ndc": [
+          0.4,
+          0.8
+        ],
+        "old": null,
+        "new": "ceiling-atelier-facility-fitout-reference",
+        "oldDistance": null,
+        "newDistance": 4.567007861348594
+      },
+      {
+        "ndc": [
+          0.8,
+          0.8
+        ],
+        "old": null,
+        "new": "ceiling-atelier-facility-fitout-reference",
+        "oldDistance": null,
+        "newDistance": 5.0532449990120725
+      }
+    ]
+  },
+  "sourceTrianglesExpectedBeforeRender": 59736,
+  "gridShape": [
+    20,
+    12
+  ],
+  "gridCounts": {
+    "ceiling": 51,
+    "XFX-OFF-housing": 1,
+    "wall": 104,
+    "other-source": 12,
+    "garment-cloth": 6,
+    "floor": 66
+  },
+  "grid": [
+    {
+      "pixelCell": [
+        0,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.531316108638996
+    },
+    {
+      "pixelCell": [
+        1,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.390710280964946
+    },
+    {
+      "pixelCell": [
+        2,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.261834760105892
+    },
+    {
+      "pixelCell": [
+        3,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.145783632757259
+    },
+    {
+      "pixelCell": [
+        4,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.0436612114449755
+    },
+    {
+      "pixelCell": [
+        5,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.9565461847888086
+    },
+    {
+      "pixelCell": [
+        6,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.8854481193170844
+    },
+    {
+      "pixelCell": [
+        7,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.8312588165716495
+    },
+    {
+      "pixelCell": [
+        8,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.794702729770396
+    },
+    {
+      "pixelCell": [
+        9,
+        0
+      ],
+      "role": "XFX-OFF-housing",
+      "firstHitOwner": "fixture-fictional-atelier-facility-xfx6-main-left-rear",
+      "depthM": 3.7351237715621384
+    },
+    {
+      "pixelCell": [
+        10,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.7762919843692355
+    },
+    {
+      "pixelCell": [
+        11,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.794702729770396
+    },
+    {
+      "pixelCell": [
+        12,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.8312588165716495
+    },
+    {
+      "pixelCell": [
+        13,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.8854481193170844
+    },
+    {
+      "pixelCell": [
+        14,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 3.9565461847888086
+    },
+    {
+      "pixelCell": [
+        15,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.043661211444975
+    },
+    {
+      "pixelCell": [
+        16,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.145783632757257
+    },
+    {
+      "pixelCell": [
+        17,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.261834760105892
+    },
+    {
+      "pixelCell": [
+        18,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.390710280964946
+    },
+    {
+      "pixelCell": [
+        19,
+        0
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.531316108638996
+    },
+    {
+      "pixelCell": [
+        0,
+        1
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.168669030832043
+    },
+    {
+      "pixelCell": [
+        1,
+        1
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.325210300670695
+    },
+    {
+      "pixelCell": [
+        2,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.374223365595664
+    },
+    {
+      "pixelCell": [
+        3,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.222699953470359
+    },
+    {
+      "pixelCell": [
+        4,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.089233337600981
+    },
+    {
+      "pixelCell": [
+        5,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.975276903351626
+    },
+    {
+      "pixelCell": [
+        6,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.882197016242186
+    },
+    {
+      "pixelCell": [
+        7,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.811205491941605
+    },
+    {
+      "pixelCell": [
+        8,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.763290040075142
+    },
+    {
+      "pixelCell": [
+        9,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.73915064816197
+    },
+    {
+      "pixelCell": [
+        10,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.73915064816197
+    },
+    {
+      "pixelCell": [
+        11,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.763290040075141
+    },
+    {
+      "pixelCell": [
+        12,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.811205491941605
+    },
+    {
+      "pixelCell": [
+        13,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.882197016242186
+    },
+    {
+      "pixelCell": [
+        14,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 4.975276903351627
+    },
+    {
+      "pixelCell": [
+        15,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.08923333760098
+    },
+    {
+      "pixelCell": [
+        16,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.222699953470359
+    },
+    {
+      "pixelCell": [
+        17,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.374223365595664
+    },
+    {
+      "pixelCell": [
+        18,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.542322789458811
+    },
+    {
+      "pixelCell": [
+        19,
+        1
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 5.725538416751701
+    },
+    {
+      "pixelCell": [
+        0,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.114860756558756
+    },
+    {
+      "pixelCell": [
+        1,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.265978854371775
+    },
+    {
+      "pixelCell": [
+        2,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.453538941812414
+    },
+    {
+      "pixelCell": [
+        3,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.687300569235609
+    },
+    {
+      "pixelCell": [
+        4,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.980177865706443
+    },
+    {
+      "pixelCell": [
+        5,
+        2
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.349544772715655
+    },
+    {
+      "pixelCell": [
+        6,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.6914229674837
+    },
+    {
+      "pixelCell": [
+        7,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.590690498700885
+    },
+    {
+      "pixelCell": [
+        8,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.522671323642226
+    },
+    {
+      "pixelCell": [
+        9,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.488394344486461
+    },
+    {
+      "pixelCell": [
+        10,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.488394344486461
+    },
+    {
+      "pixelCell": [
+        11,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.522671323642226
+    },
+    {
+      "pixelCell": [
+        12,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.590690498700885
+    },
+    {
+      "pixelCell": [
+        13,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.6914229674837
+    },
+    {
+      "pixelCell": [
+        14,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.823420068892971
+    },
+    {
+      "pixelCell": [
+        15,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 6.984909560622462
+    },
+    {
+      "pixelCell": [
+        16,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 7.173900036261973
+    },
+    {
+      "pixelCell": [
+        17,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 7.388281391310484
+    },
+    {
+      "pixelCell": [
+        18,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 7.625912544134685
+    },
+    {
+      "pixelCell": [
+        19,
+        2
+      ],
+      "role": "ceiling",
+      "firstHitOwner": "ceiling-atelier-facility-fitout-reference",
+      "depthM": 7.884691647179199
+    },
+    {
+      "pixelCell": [
+        0,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.076360894797658
+    },
+    {
+      "pixelCell": [
+        1,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.223534867708741
+    },
+    {
+      "pixelCell": [
+        2,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.406724795352856
+    },
+    {
+      "pixelCell": [
+        3,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.6356604702128585
+    },
+    {
+      "pixelCell": [
+        4,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.923232152834832
+    },
+    {
+      "pixelCell": [
+        5,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.286800133862429
+    },
+    {
+      "pixelCell": [
+        6,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.75023491280909
+    },
+    {
+      "pixelCell": [
+        7,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 7.347233195787505
+    },
+    {
+      "pixelCell": [
+        8,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 8.126975137943203
+    },
+    {
+      "pixelCell": [
+        9,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.7893682479917645
+    },
+    {
+      "pixelCell": [
+        10,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.4951858205103665
+    },
+    {
+      "pixelCell": [
+        11,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.261663673381755
+    },
+    {
+      "pixelCell": [
+        12,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.081804084855006
+    },
+    {
+      "pixelCell": [
+        13,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-side",
+      "depthM": 7.658141520949562
+    },
+    {
+      "pixelCell": [
+        14,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.400586956674614
+    },
+    {
+      "pixelCell": [
+        15,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.322877982085448
+    },
+    {
+      "pixelCell": [
+        16,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.286264776481438
+    },
+    {
+      "pixelCell": [
+        17,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.28429967456483
+    },
+    {
+      "pixelCell": [
+        18,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.31125245308788
+    },
+    {
+      "pixelCell": [
+        19,
+        3
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.362095924728465
+    },
+    {
+      "pixelCell": [
+        0,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.053711830104805
+    },
+    {
+      "pixelCell": [
+        1,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.198515095304652
+    },
+    {
+      "pixelCell": [
+        2,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.379110577887475
+    },
+    {
+      "pixelCell": [
+        3,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.6052303889737765
+    },
+    {
+      "pixelCell": [
+        4,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.889781323644004
+    },
+    {
+      "pixelCell": [
+        5,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.250163057180764
+    },
+    {
+      "pixelCell": [
+        6,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.710323091759765
+    },
+    {
+      "pixelCell": [
+        7,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 7.304100133046995
+    },
+    {
+      "pixelCell": [
+        8,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 8.080936337769767
+    },
+    {
+      "pixelCell": [
+        9,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.751634577156841
+    },
+    {
+      "pixelCell": [
+        10,
+        4
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.473672048620283
+    },
+    {
+      "pixelCell": [
+        11,
+        4
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.240358842550652
+    },
+    {
+      "pixelCell": [
+        12,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.046093730037962
+    },
+    {
+      "pixelCell": [
+        13,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-side",
+      "depthM": 7.661422833794116
+    },
+    {
+      "pixelCell": [
+        14,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.35661229966513
+    },
+    {
+      "pixelCell": [
+        15,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.281896693348964
+    },
+    {
+      "pixelCell": [
+        16,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.248449840472142
+    },
+    {
+      "pixelCell": [
+        17,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.249725946282677
+    },
+    {
+      "pixelCell": [
+        18,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.27991623738139
+    },
+    {
+      "pixelCell": [
+        19,
+        4
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.333933457355203
+    },
+    {
+      "pixelCell": [
+        0,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.0473220207647485
+    },
+    {
+      "pixelCell": [
+        1,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.191400219510137
+    },
+    {
+      "pixelCell": [
+        2,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.371262445657572
+    },
+    {
+      "pixelCell": [
+        3,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.596677364765197
+    },
+    {
+      "pixelCell": [
+        4,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.8806112008353315
+    },
+    {
+      "pixelCell": [
+        5,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.240559077716849
+    },
+    {
+      "pixelCell": [
+        6,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.700622421651948
+    },
+    {
+      "pixelCell": [
+        7,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 7.294892968507152
+    },
+    {
+      "pixelCell": [
+        8,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 8.073243378279871
+    },
+    {
+      "pixelCell": [
+        9,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.751105988617468
+    },
+    {
+      "pixelCell": [
+        10,
+        5
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.4717873902216665
+    },
+    {
+      "pixelCell": [
+        11,
+        5
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.237690879256609
+    },
+    {
+      "pixelCell": [
+        12,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.043119646643096
+    },
+    {
+      "pixelCell": [
+        13,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-side",
+      "depthM": 7.69977299534645
+    },
+    {
+      "pixelCell": [
+        14,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.353114107612765
+    },
+    {
+      "pixelCell": [
+        15,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.279187018944375
+    },
+    {
+      "pixelCell": [
+        16,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.246739079013068
+    },
+    {
+      "pixelCell": [
+        17,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.249151057317532
+    },
+    {
+      "pixelCell": [
+        18,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.280554931436749
+    },
+    {
+      "pixelCell": [
+        19,
+        5
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.33581718448568
+    },
+    {
+      "pixelCell": [
+        0,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.05745011850499
+    },
+    {
+      "pixelCell": [
+        1,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.202494889866094
+    },
+    {
+      "pixelCell": [
+        2,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.383539945397954
+    },
+    {
+      "pixelCell": [
+        3,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.610426448404408
+    },
+    {
+      "pixelCell": [
+        4,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.896225040738813
+    },
+    {
+      "pixelCell": [
+        5,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.258585058367232
+    },
+    {
+      "pixelCell": [
+        6,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.721842505801673
+    },
+    {
+      "pixelCell": [
+        7,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 7.320458776548454
+    },
+    {
+      "pixelCell": [
+        8,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 8.104914610871786
+    },
+    {
+      "pixelCell": [
+        9,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.7888836043809
+    },
+    {
+      "pixelCell": [
+        10,
+        6
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.5068089743598
+    },
+    {
+      "pixelCell": [
+        11,
+        6
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.270363892929803
+    },
+    {
+      "pixelCell": [
+        12,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.073783264440494
+    },
+    {
+      "pixelCell": [
+        13,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-side",
+      "depthM": 7.774704607917643
+    },
+    {
+      "pixelCell": [
+        14,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.391130030138257
+    },
+    {
+      "pixelCell": [
+        15,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.315690171448999
+    },
+    {
+      "pixelCell": [
+        16,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.281981775369028
+    },
+    {
+      "pixelCell": [
+        17,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.2833382842037
+    },
+    {
+      "pixelCell": [
+        18,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.313852593404032
+    },
+    {
+      "pixelCell": [
+        19,
+        6
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.368359116654764
+    },
+    {
+      "pixelCell": [
+        0,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.084195759142569
+    },
+    {
+      "pixelCell": [
+        1,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.231916104632538
+    },
+    {
+      "pixelCell": [
+        2,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.416081401312054
+    },
+    {
+      "pixelCell": [
+        3,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.646642410168234
+    },
+    {
+      "pixelCell": [
+        4,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.936820783507943
+    },
+    {
+      "pixelCell": [
+        5,
+        7
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+      "depthM": 4.595446321321444
+    },
+    {
+      "pixelCell": [
+        6,
+        7
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+      "depthM": 4.215893897019747
+    },
+    {
+      "pixelCell": [
+        7,
+        7
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+      "depthM": 4.191726866456531
+    },
+    {
+      "pixelCell": [
+        8,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 8.17641513582464
+    },
+    {
+      "pixelCell": [
+        9,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.865530262043656
+    },
+    {
+      "pixelCell": [
+        10,
+        7
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.579258203124758
+    },
+    {
+      "pixelCell": [
+        11,
+        7
+      ],
+      "role": "other-source",
+      "firstHitOwner": "opening-atelier-stock",
+      "depthM": 7.3388586719229725
+    },
+    {
+      "pixelCell": [
+        12,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-front",
+      "depthM": 7.138525849774792
+    },
+    {
+      "pixelCell": [
+        13,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-stock-side",
+      "depthM": 7.887296162315868
+    },
+    {
+      "pixelCell": [
+        14,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.471168338007669
+    },
+    {
+      "pixelCell": [
+        15,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.391870753511212
+    },
+    {
+      "pixelCell": [
+        16,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.354602075446058
+    },
+    {
+      "pixelCell": [
+        17,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.352674526020825
+    },
+    {
+      "pixelCell": [
+        18,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.380162019980258
+    },
+    {
+      "pixelCell": [
+        19,
+        7
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-rear-reference",
+      "depthM": 9.431880971924663
+    },
+    {
+      "pixelCell": [
+        0,
+        8
+      ],
+      "role": "other-source",
+      "firstHitOwner": "fx-atelier-left3",
+      "depthM": 2.6438651904240102
+    },
+    {
+      "pixelCell": [
+        1,
+        8
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.279591197010154
+    },
+    {
+      "pixelCell": [
+        2,
+        8
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.468801375135358
+    },
+    {
+      "pixelCell": [
+        3,
+        8
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.7052265269148155
+    },
+    {
+      "pixelCell": [
+        4,
+        8
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 6.002286978196372
+    },
+    {
+      "pixelCell": [
+        5,
+        8
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+      "depthM": 4.6515328047458855
+    },
+    {
+      "pixelCell": [
+        6,
+        8
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+      "depthM": 4.268088940682603
+    },
+    {
+      "pixelCell": [
+        7,
+        8
+      ],
+      "role": "garment-cloth",
+      "firstHitOwner": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+      "depthM": 4.248927694153124
+    },
+    {
+      "pixelCell": [
+        8,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.809609530454333
+    },
+    {
+      "pixelCell": [
+        9,
+        8
+      ],
+      "role": "other-source",
+      "firstHitOwner": "fx-atelier-left1",
+      "depthM": 6.281748411330332
+    },
+    {
+      "pixelCell": [
+        10,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.772804727017293
+    },
+    {
+      "pixelCell": [
+        11,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.809609530454333
+    },
+    {
+      "pixelCell": [
+        12,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.882628722453939
+    },
+    {
+      "pixelCell": [
+        13,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.990727601043264
+    },
+    {
+      "pixelCell": [
+        14,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 7.132311318203588
+    },
+    {
+      "pixelCell": [
+        15,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 7.305433263982951
+    },
+    {
+      "pixelCell": [
+        16,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 7.5079120730192965
+    },
+    {
+      "pixelCell": [
+        17,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 7.737443395903842
+    },
+    {
+      "pixelCell": [
+        18,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 7.991696628400615
+    },
+    {
+      "pixelCell": [
+        19,
+        8
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 8.26839148703726
+    },
+    {
+      "pixelCell": [
+        0,
+        9
+      ],
+      "role": "other-source",
+      "firstHitOwner": "fx-atelier-left3",
+      "depthM": 2.6734604988472523
+    },
+    {
+      "pixelCell": [
+        1,
+        9
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.345265570666663
+    },
+    {
+      "pixelCell": [
+        2,
+        9
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.5414003937954766
+    },
+    {
+      "pixelCell": [
+        3,
+        9
+      ],
+      "role": "wall",
+      "firstHitOwner": "wall-atelier-facility-west-reference",
+      "depthM": 5.78582870967425
+    },
+    {
+      "pixelCell": [
+        4,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.738595406176085
+    },
+    {
+      "pixelCell": [
+        5,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.605920409121149
+    },
+    {
+      "pixelCell": [
+        6,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.497475488939778
+    },
+    {
+      "pixelCell": [
+        7,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.4147166675702545
+    },
+    {
+      "pixelCell": [
+        8,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.358834122186415
+    },
+    {
+      "pixelCell": [
+        9,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.3306731684312245
+    },
+    {
+      "pixelCell": [
+        10,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.3306731684312245
+    },
+    {
+      "pixelCell": [
+        11,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.358834122186413
+    },
+    {
+      "pixelCell": [
+        12,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.4147166675702545
+    },
+    {
+      "pixelCell": [
+        13,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.497475488939778
+    },
+    {
+      "pixelCell": [
+        14,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.605920409121149
+    },
+    {
+      "pixelCell": [
+        15,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.738595406176082
+    },
+    {
+      "pixelCell": [
+        16,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.893864399411162
+    },
+    {
+      "pixelCell": [
+        17,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.069993789287121
+    },
+    {
+      "pixelCell": [
+        18,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.26522452636767
+    },
+    {
+      "pixelCell": [
+        19,
+        9
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 6.477829794776224
+    },
+    {
+      "pixelCell": [
+        0,
+        10
+      ],
+      "role": "other-source",
+      "firstHitOwner": "fx-atelier-left3",
+      "depthM": 2.7176276085779167
+    },
+    {
+      "pixelCell": [
+        1,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.187190720054333
+    },
+    {
+      "pixelCell": [
+        2,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.029862501429495
+    },
+    {
+      "pixelCell": [
+        3,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.88804816345152
+    },
+    {
+      "pixelCell": [
+        4,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.763133607303429
+    },
+    {
+      "pixelCell": [
+        5,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.656479090653299
+    },
+    {
+      "pixelCell": [
+        6,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.569363427242988
+    },
+    {
+      "pixelCell": [
+        7,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.502920783960848
+    },
+    {
+      "pixelCell": [
+        8,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.458075581559131
+    },
+    {
+      "pixelCell": [
+        9,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.43548295487959
+    },
+    {
+      "pixelCell": [
+        10,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.43548295487959
+    },
+    {
+      "pixelCell": [
+        11,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.458075581559131
+    },
+    {
+      "pixelCell": [
+        12,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.502920783960848
+    },
+    {
+      "pixelCell": [
+        13,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.569363427242988
+    },
+    {
+      "pixelCell": [
+        14,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.656479090653299
+    },
+    {
+      "pixelCell": [
+        15,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.763133607303429
+    },
+    {
+      "pixelCell": [
+        16,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.88804816345152
+    },
+    {
+      "pixelCell": [
+        17,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.029862501429495
+    },
+    {
+      "pixelCell": [
+        18,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.187190720054332
+    },
+    {
+      "pixelCell": [
+        19,
+        10
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 5.35866655027306
+    },
+    {
+      "pixelCell": [
+        0,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.598818118969429
+    },
+    {
+      "pixelCell": [
+        1,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.456117717488428
+    },
+    {
+      "pixelCell": [
+        2,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.325322366599465
+    },
+    {
+      "pixelCell": [
+        3,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.207542451364634
+    },
+    {
+      "pixelCell": [
+        4,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.103898735008458
+    },
+    {
+      "pixelCell": [
+        5,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.0154859751356495
+    },
+    {
+      "pixelCell": [
+        6,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.9433287775630332
+    },
+    {
+      "pixelCell": [
+        7,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.8883322288020876
+    },
+    {
+      "pixelCell": [
+        8,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.851231574089495
+    },
+    {
+      "pixelCell": [
+        9,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.8325465679004167
+    },
+    {
+      "pixelCell": [
+        10,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.8325465679004167
+    },
+    {
+      "pixelCell": [
+        11,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.851231574089495
+    },
+    {
+      "pixelCell": [
+        12,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.8883322288020876
+    },
+    {
+      "pixelCell": [
+        13,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 3.9433287775630332
+    },
+    {
+      "pixelCell": [
+        14,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.015485975135649
+    },
+    {
+      "pixelCell": [
+        15,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.103898735008456
+    },
+    {
+      "pixelCell": [
+        16,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.207542451364634
+    },
+    {
+      "pixelCell": [
+        17,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.3253223665994645
+    },
+    {
+      "pixelCell": [
+        18,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.456117717488426
+    },
+    {
+      "pixelCell": [
+        19,
+        11
+      ],
+      "role": "floor",
+      "firstHitOwner": "Shell_Floor",
+      "depthM": 4.598818118969428
+    }
+  ],
+  "physicalPhotometryAdmission": false,
+  "rendered": false,
+  "wholeVisualAdmission": false
+}

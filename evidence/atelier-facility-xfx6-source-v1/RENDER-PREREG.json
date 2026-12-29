@@ -1,0 +1,20 @@
+{
+ "scope":"Separate fictional facility native XFX6 OFF reference and analytic CG B-only experiment. No source geometry or light fixture changes across render arms. No user purchase or installation/IES/lux claim.",
+ "nativeCandidateSHA":"241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+ "priorFacilityNativeSHA":"464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+ "priorFacilityRawSHA":"044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+ "staticV2ReceiptSHA":"ba126d5f3aaa3128a5a2759e5c449912d9c8a64f5599d5707e339c481d5f7693",
+ "fixedCameraStaticSHA":"b1fe22e53031801dfb89a376579bfba35334f8855334ab99172fd3ed235f1e16",
+ "priorCg1RecipeSHA":"229127714805e42f100a915631cb024a20533b56ad9869336e4a5d903d11ba98",
+ "rawCandidateActualRequiredBeforeAnyBlender":true,
+ "nativeRawExpectedTriangles":55976,
+ "wholePresentationExpectedTriangles":59736,
+ "camera":{"id":"interior-side-and-sales","eyeWorldM":[0.3499999940395355,-3.9000000953674316,5.820000171661377],"aimWorldM":[-2.5,1.600000023841858,5.400000095367432],"lensMm":24,"resolution":[640,360],"profile":"same existing facility actual proof, exact quaternion/sensor/near from receipt"},
+ "renderProfile":{"engine":"Cycles","device":"CPU","threads":1,"samples":32,"seed":17,"adaptive":false,"denoise":false,"viewTransform":"AgX","exposure":0,"gamma":1,"noNewWorld":true,"sameOldExternalLights":3},
+ "arms":{"A0":"same fresh source candidate OFF objects6 + existing cg1 garment4; no added analytic actors","B":"A0 identical geometry/material/camera/world/exterior 3 lights; add six source-associated analytic area actors, native fixture emission stays zero","A1":"remove only six B analytic actors; A0 decode exact"},
+ "analytic":{"count":6,"energyReferenceEach":36,"energyReferenceTotal":216,"sizeM":[1.21,0.076],"colorRGB":[1,1,1],"offsetBelowSourceDiffuserM":0.001,"IES":null,"realPower":null,"lux":null},
+ "sourceRoleMaskPrereg":{"resolution":[640,360],"actualNativeGeometryAndCg1Triangles":59736,"maskIdenticalAllArms":true,"floorMinPixels":3000,"wallMinPixels":3000,"clothMinPixels":500,"eachMaskInteriorErodePixels":2,"unknownWorldNotUsedAsVisualProxy":true,"nativeOFFBodyGeometryRetained":true},
+ "opticalGates":{"floorMedianLumaIncreaseDN":8,"wallMedianLumaIncreaseDN":8,"clothMedianLumaIncreaseDN":5,"BMedianLumaFloorMinDN":45,"BMedianLumaWallMinDN":50,"BMedianLumaClothMinDN":40,"eachRoleNearWhite250DNMaxShare":0.02,"decodedA0A1Exact":true,"cameraAndAllSourceMaterialsExact":true,"newFixtureGeometryNoNativeEmission":true},
+ "wholeVisualAdmission":false,
+ "noThresholdRelaxation":true
+}

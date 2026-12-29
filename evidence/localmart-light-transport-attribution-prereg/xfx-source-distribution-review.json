@@ -1,0 +1,46 @@
+{
+  "schema": "XFX450DEN-physical-source-aperture-v2",
+  "terminal": "HOLD_NUMERICAL_DIFFUSION_PROFILE_NOT_AUTHORIZED",
+  "priorPlanGit": "64c28f261f1f2278dd0fe759214386498184f715",
+  "priorActualGit": "f224f3d34ce82e8e430580eb62e098f0a28cb024",
+  "sources": {
+    "assembly": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/image/preview/doc/XFX450DENLE9.pdf",
+    "component": "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/07/16/2026071600200603.PDF",
+    "componentDrawing": "NEL4500ENLE9-K2, exact drawing visually inspected, dated source 2026-07-16",
+    "distribution": "https://www2.panasonic.biz/jp/lighting/lighting_export/haiko/pdf/a015/a015ol.pdf",
+    "distributionIdentity": "XFX450DEN LED5000_85_5200 K0192925(0)DB1, BZ5; visual chart inspection one page only"
+  },
+  "sourceInterpretation": {
+    "assemblyWDLmm": [
+      230,
+      1250,
+      50
+    ],
+    "barLwidthmm": [
+      1218,
+      78
+    ],
+    "barCrossSection": "drawing visibly shows nonplanar rounded cover, frame and power components distinct, 20/26 transverse sectional dimensions; these are not a directly measured luminous aperture or diffuser thickness",
+    "cover": "opal polycarbonate",
+    "assemblyCatalogElectrical": "31.9W listed (component drawing 33.0W at100V,31.9W at200/242V); not radiant energy",
+    "photometry": "5200 lumen,5000K,Ra83. PDF two polar profiles nearly overlap at nadir, differ off-axis, broad downward distribution and nonzero trace around horizontal; labels insufficient to establish exact C-plane orientation/upward percentage or reconstruct certified numerical table. Do not claim Lambertian exactly, numerical angular coefficient, IES, diffusion BRDF or beam angle from chart image.",
+    "cgActor": "1210×76 rectangular plane, 36 CG reference units each, 12 identical fixed positions at FL2589 1mm below own OFF underside. Exact geometry proof 36 source-witness rays; 1250×230 fixture envelope unrelated to luminous aperture."
+  },
+  "comparison": {
+    "deltaFromBarEnvelopeMm": [
+      -8,
+      -2
+    ],
+    "cgPlanAreaMm2": 91960,
+    "barEnvelopeAreaMm2": 95004,
+    "cgAreaOverBarEnvelope": 0.9679592438213128,
+    "cgAreaOverAssemblyEnvelope": 0.31986086956521737,
+    "conclusion": "CG is already close to bar bounding projection (96.80%); could be reasonable inset, no evidence actual luminous coverage or planar diffuser. Do not expand to 1218×78 or 1250×230 to address noise."
+  },
+  "conditionalOneVariable": {
+    "scope": "Only angular emission profile attached to existing 12 analytic emitter objects, preserve their aperture and transforms and same integrated CG energy; no source/native/GLB/material appearance changes. No implementation until exact machine-readable angular samples, source orientation and units available and Cycles API supports full-angle normalized planar distribution without double weighting or silent truncation.",
+    "math": "Use physically documented measured directional intensity I(θ,φ), identify absolute vs relative units and photometric symmetry; first compare independent integral ∫ I sinθ dθdφ (lm only if I candela). For same-energy CG distribution normalize relative shape integral separately; do not convert electrical or luminous watts. Preserve no duplicate light/source emission. If Blender IES node is intensity multiplier over native Lambertian area profile, validate its true kernel normalization and built-in cosine factor; cannot double multiply cosθ or assume support at θ≥90. Exact chart nonzero around horizon makes a single downward AREA potentially incapable of representing full profile; HOLD unless model can represent without geometry/energy change.",
+    "preflight": "Per-light cycles.use_multiple_importance_sampling defaults True in installed-version source and original actor constructor does not override; NO valid proposed MIS toggle unless actual readback contradicts. Current light tree ON. No arbitrary spread/cosine exponent, no hidden fill. Readback may be folded into any existing render/import to avoid standalone heavy.",
+    "futureGates": "If exact source table arrives, pure profile finite nonnegative, monotonic angular grids, correct C symmetry/orientation, full sphere coverage, angular sample integration, fixed total normalized reference energy error≤0.1% numerical, no unsupported upward clipping, independent kernel test. One source-bound 32spp A0/B/A1 only after pure gates and root grant, original historical control decoded exact, fixed geometry/camera/material, all12 own source IDs; maintain prior noise and edges/cost gate separately from physical source representation, whole visual HOLD if not accepted."
+  }
+}

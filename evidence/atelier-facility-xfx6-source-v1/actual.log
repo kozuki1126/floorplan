@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/atelier-facility-xfx6-source-v1/static.py", line 64, in <module>
+    e=o+np.array([dx,0,.055]);h=ray.ray(tf,mi,mrows,e,np.array([0,0,-1]));assert h and h['name']=='Material batch White powder-coated steel housing'and abs(h['pointM'][2]-6.94)<=2e-6
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
