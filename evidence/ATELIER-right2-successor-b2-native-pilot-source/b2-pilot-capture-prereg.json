@@ -1,0 +1,80 @@
+{
+  "terminal": "B2_10_NATIVE_FRAME_WALKTHROUGH_PILOT_SOURCE_PREREG",
+  "currentOriginalSource71516": true,
+  "currentStaticArchive": "faa6249f3b6267adc4bdae11ac59bc177cab333f",
+  "actualSingleFrame4Archive": "363f21d5d19dfc5e183cbc23d2b2014114dd5e5a",
+  "actualPointerDiagnosisArchive": "34327899f5fe053afd4c663f0d99ee013823f867",
+  "originalV1PreviewHOLD": "5f2c8f60dd4dd0d44bed19bc77b2e4ccf2f6b97e",
+  "originalB1HOLD": "6f3f9f4dfe683244ea6360b2588dcc889ef0d9ae",
+  "priorW1ActualVideoArchive": "85ebc6942d8b1bb96056e1aa505aa852ea3829c2",
+  "priorW1UserDelivered": true,
+  "sourcePlan": "ba97d8edd517cb147535992e295b6f4aa517e883",
+  "sourceTriangles": 71516,
+  "sourceImages": 39,
+  "materialLinks": 55,
+  "sourceCamera": {
+    "start": [
+      0.6,
+      -1.8,
+      5.82
+    ],
+    "end": [
+      0.2,
+      -1.6,
+      5.82
+    ],
+    "fixedAim": [
+      -2.4,
+      0.05,
+      4.55
+    ],
+    "eyeFLm": 1.62,
+    "lensMm": 28,
+    "distanceM": 0.4472135955,
+    "travelSeconds": 2.25,
+    "clipDurationSeconds": 2.5,
+    "fps": 4,
+    "nativeFrameCount": 10,
+    "frameTimes": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      1.75,
+      2,
+      2.25
+    ],
+    "noInterpolation": true,
+    "noAudio": true
+  },
+  "render": {
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": 32,
+    "seed": 17,
+    "CPUThreads": 1,
+    "noDenoise": true,
+    "noAdaptive": true
+  },
+  "requiredBeforeRender": [
+    "Root serial permit, mem≥4,500,000KiB and tmp≥50MiB. No new source creation, no source alterations, no knit/SAFELEFT/identity, no native/cost/stock changes.",
+    "Exact original B2 source raw/native/current source full 71516. Recompute all accepted original 271 actual body+60 projection+10 dense/coarse/balance gates, no B1/B2 threshold relax. Prior actual pointer diagnosis log/marker SHA pinned and independently verified; fresh session explicit bijective 39 image pointer mapping/55 material links, canonical all other fields/owner NPZ identical; preserve actual prior/old V1/B1 HOLD separately.",
+    "Validate exact prior fixed actual V2 frame4 receipt and PNG/owner proof, but do not reuse or downscale its frame: all ten actual native images freshly generated at exact 320×180 poses.",
+    "Before/after each actual frame exact source pose/quaternion, dense owner full uint16 bytes and role counts from accepted B2 original actual mask, explicit source geometry fingerprints and all39 image rows/55 material links same per session. New Render Result runtime only. Each exact PNG+individual receipt committed atomically and immutable ordered prefix; no image file overwrite. No rescue of unrecorded frame if interrupted; preserve partial HOLD and authorized rerun later in distinct path.",
+    "All ten native PNG distinct SHA, correct dimensions and t0..2.25 order before terminal. Separate actual FFmpeg encoder after independent capture pass, 2.5s4fps silent H264, no interpolation/audio, exact decoded nearest source order, stream metadata and quality gate MAE≤8DN / PSNR≥28dB; no production movie or temporal quality claim."
+  ],
+  "expectedSerialSeconds": "~7–10min full static proof and ten native images; root may report verified prefix while running",
+  "actualRender": false,
+  "actualVideo": false,
+  "wholeVisualAdmission": false,
+  "productionVideoAdmission": false,
+  "inAppAdmission": false,
+  "nativeMutation": false,
+  "exteriorAdmission": false,
+  "checkoutCutIncluded": false
+}

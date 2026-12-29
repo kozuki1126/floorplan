@@ -1,0 +1,32 @@
+{
+  "terminal": "B2_PILOT_SILENT_MP4_ENCODING_SOURCE_ONLY_PREREG",
+  "capturePrereg": "3e2f5aa67832ad1768d0b0d28cd51923fb455247",
+  "sourcePlan": "ba97d8edd517cb147535992e295b6f4aa517e883",
+  "acceptedB2StaticSHA": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+  "originalStaticMaskSHA": "cd53192038f957f729ccf8e774b5831981395813ff2bba57fc41e65420fd9107",
+  "priorActualDiagnosisSHA": "d9321c304555e47a7905e9f19a0f535709a7b83645e10f6c0309263486bef6a7",
+  "canonicalSemanticSHA": "48951e1154206eebe98909d6b9c88cebbd54e6845fe524f685b628a105dc1066",
+  "inputOnly": "Fresh exact final top capture receipt SHA supplied by root after all10 successful native PNG receipts verified, each 320×180,32spp, t0..2.25 every.25, low owner mask & pose/semantic hash exact. No 640 still, prior W1, synthetic or reconstructed frames.",
+  "ffmpeg": {
+    "inputFramerate": 4,
+    "frameCount": 10,
+    "threads": 1,
+    "audio": false,
+    "codec": "libx264",
+    "crf": 17,
+    "preset": "fast",
+    "pixelFormat": "yuv420p",
+    "colorMatrix": "BT709",
+    "faststart": true,
+    "interpolation": false
+  },
+  "strictIndependentVerification": [
+    "PNG source hash/size/dimensions and immutable sidecars ordered exactly, source static accepted/owner full SHA, pointer proof canonical exact; source data changes or partial capture HOLD.",
+    "ffprobe one H264 video stream only, no audio, 320x180 4fps, ten frames PTS 0..2.25s, per-frame .25s and duration2.5s. Codec decode unique actual RGB hashes, nearest original source index individually exactly0..9 (no ambiguity), each maxMAE≤8DN and PSNR≥28dB. Preserve no interpolation.",
+    "Output valid silent low-res diagnostic only; whole quality/lighting/noise/temporal smoothness, production24fps/exterior/checkout story/in-app export explicitly HOLD/unverified. Record actual evidence and review representative frames before report."
+  ],
+  "minMemAvailableKiB": 4500000,
+  "actualEncode": false,
+  "videoAdmission": false,
+  "wholeVisualAdmission": false
+}
