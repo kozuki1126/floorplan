@@ -1,0 +1,176 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "ATELIER source-only client reference action flag transform",
+  "branchUpdate": false,
+  "baseCommit": "a60d26e70cfdff10b436c35d4460e32cc391b04b",
+  "sourceCount": 1333,
+  "sourceSHA256": "af7fad9a1c91d27b8fdf519ec91331c8b9dd0e2d3ab72a57294e7860469bcd44",
+  "sourceStatus": "STAGED_PREREG_ONLY",
+  "runtimeBrowser": "HOLD_NOT_EXECUTED",
+  "prereg": {
+    "terminal": "ATELIER_PRIVATE_UI_1333_SOURCE_ONLY_PREREG",
+    "baseCommit": "a60d26e70cfdff10b436c35d4460e32cc391b04b",
+    "base": [
+      1327,
+      "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+    ],
+    "candidate": [
+      1333,
+      "af7fad9a1c91d27b8fdf519ec91331c8b9dd0e2d3ab72a57294e7860469bcd44"
+    ],
+    "normalAppPanelSourceUnchanged": true,
+    "viteConfigOnlyCompanionChange": true,
+    "privateTransforms": {
+      "AppSourceSHA": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+      "PanelSourceSHA": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+      "AppTransformedSHA": "274498a3cd0e80fb83a5b90eb7cb1302ed1c1281c8142b51b42f405c0fe55dd9",
+      "PanelTransformedSHA": "bb3585378761709dd6733ce06d93ecb12b7b658d84c14c933712aa2d82e1b79a",
+      "transformedSource": [
+        1333,
+        "68a77295031046d482a8e401d7b53f204ea3eb37aeb7adbb31d23cc863239830"
+      ],
+      "inverseExact": true
+    },
+    "sourceAuthenticity": {
+      "observedAppHazard": "makeDocument generates updatedAt=new Date().toISOString(); historyStateFromDocument excludes original updatedAt. Therefore the live ordinary export doc cannot be used as archival exact source, even when geometry matches.",
+      "solution": "Only private App transform captures actual original parsed native document at initial restoration, confirmed raw import (reparse and compare full capture), or confirmed snapshot restoration. Source revision actual 2026-12-27T09:40:00.000Z remains untouched. Unknown origin/source/revision fails closed. Actual replacement clears captured source, then approved import/restore may register a new source under replacement epoch.",
+      "liveAuthority": "Compare complete canonical design excluding updatedAt only; view settings and all other fields must equal original. Source captured raw shape+canonical unchanged, exact known canonical SHA and independently generated ordinary SHA must both match before ready. Same-looking different source revision rejected. Undo exact design can requalify source under new current owner; stale in-flight attempt cannot become valid again.",
+      "noSyntheticRevision": true
+    },
+    "action": "Plan export tab, authentic current source exact preflight, native app consent, explicit local SVG only. Shared synchronous ordinary/private output lease in transformed Panel, private controller lease serializes duplicate consent; owner full history and present object, replacement epoch, active level+generation, interaction mode+generation, view/panel/topology/gesture/tenant/session scope checked before/after consent, producer, digest and download. Current user-view read-only mode allowed because no edits; mode switch invalidates. Unverified/modified source disabled; canceled/stale/error never downloads.",
+    "ui": "Compact one 44px action, final reference SVG only; visible JIS/施工/申請未認証 label; source-check pending or reimport status. Space/Enter stop parent propagation; conditional safe focus attempt, actual focus/mobile/browser still HOLD.",
+    "privateFlag": {
+      "name": "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE",
+      "literal": "1",
+      "defaultOff": true,
+      "conflicts": [
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT",
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE",
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE",
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE",
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE"
+      ],
+      "noOtherFlagBehaviorChange": true
+    },
+    "rootExecution": [
+      "stage --payload /tmp/atelier-drawing-ui-1333-payload",
+      "target 8 files 22 tests",
+      "app-tsc",
+      "node-tsc",
+      "verify",
+      "transformed-typecheck.py (distinct physical transform-only 2-source copy; exact pinned/inverse check)",
+      "build-gates.py default-off (all 8 direct byte exact to chain default)",
+      "build-gates.py private-on (7 non-index byte exact, index changed with private markers and all ordinary labels)",
+      "build-gates.py conflict --index 0..4 (each combined private flag config refusal/no dist)",
+      "raw-gate.py A0 / B / A1 (each 14 ordinary raw artifacts, exact historical compact baseline, ordinary HIBIKI SVG HOLD, B private action simulated consent/save stub and ordinary outputs before/after exact)",
+      "verify"
+    ],
+    "fullRegressionPrereg": {
+      "priorChainExpected": [
+        507,
+        5072
+      ],
+      "candidateExpected": [
+        510,
+        5081
+      ],
+      "notRun": true
+    },
+    "browserActualSeparateGate": "After static/raw pass, actual real browser 1440/390/320, native import A0 and B exact, viewing/editing, edit/undo, mode/level transitions, close drawer, stale consent, right-side action focus, one download only; ordinary exports still exact and active other flags not combined. Actual PNG/PDF/GLB/ZIP ordinary runtime outputs remain distinct verification. No real Browser/download claim in this source-only candidate.",
+    "actualUnitRun": false,
+    "actualTscRun": false,
+    "actualBuildRun": false,
+    "actualRawRun": false,
+    "browserActual": false,
+    "adoption": false,
+    "publicDeployment": false,
+    "physicalAdmission": false,
+    "jisCertification": false
+  },
+  "files": [
+    {
+      "name": "payload/atelierDrawingReferencePrivateBuildTransformV1.test.ts",
+      "bytes": 3066,
+      "sha256": "b008e790d315a3cff2ddd9b8062295282b7b338e2562cccc60483e5e7f425795",
+      "git": "d536c950074f71a642afba1c71400d2e28b4ee62"
+    },
+    {
+      "name": "payload/atelierDrawingReferencePrivateBuildTransformV1.ts",
+      "bytes": 10578,
+      "sha256": "eab4e0499d21d59a4a6f4747c2b38b5179a8e328cadee7959e3018d9951df219",
+      "git": "dd7dbf82c6840de1b4d0a120e38ef88443238dc1"
+    },
+    {
+      "name": "payload/atelierDrawingReferenceSessionV1.test.ts",
+      "bytes": 7853,
+      "sha256": "a1bd4848ee677ca739a38025b7141c7001d8723853e5ba5e1a67028e351e3ee7",
+      "git": "35234aaed294a38fb2784457b83abe15fbfc2599"
+    },
+    {
+      "name": "payload/atelierDrawingReferenceSessionV1.ts",
+      "bytes": 9909,
+      "sha256": "f40efc9345d67396d507f838c979a0dc4c8f5806cadd6cf79b4f4b380aac1d3d",
+      "git": "c502ca8e00c5cb483d84bbf0dfea472218e8bc9c"
+    },
+    {
+      "name": "payload/useAtelierDrawingReferenceAppActionV1.test.tsx",
+      "bytes": 1698,
+      "sha256": "11b877825f3ebcb33a02559a2d3ac4c51fcdba3f206a4bde94e6951238c93bf4",
+      "git": "579cfe9611493631c1fcb6fbe0064ff0f392af5b"
+    },
+    {
+      "name": "payload/useAtelierDrawingReferenceAppActionV1.tsx",
+      "bytes": 4231,
+      "sha256": "7541fefa0115b6e11c53c932fbe0a1f6dd9512bb8d23331891218c3b0b7fcbdf",
+      "git": "92616d9e5370688c937869b6b0397c37f99e64c5"
+    },
+    {
+      "name": "payload/vite.config.ts",
+      "bytes": 3234,
+      "sha256": "edf8b35b9a2935199937591456c740175d4fde25f060fb24fc88acf4396dc389",
+      "git": "9e4560bc8762b5bc6b8fff34c4b711c9a511014c"
+    },
+    {
+      "name": "runner/PREREG.json",
+      "bytes": 4793,
+      "sha256": "8ecd5f96f1eaebd66646353bf11a8686b0a1eb40bcbaa8f1dc2ba6799a2c03f4",
+      "git": "47b0d1dd21d94b52b445cc0fc306622a9df1efde"
+    },
+    {
+      "name": "runner/build-gates.py",
+      "bytes": 4089,
+      "sha256": "b5b165c65f14e52d025adb5f41344f9f2e75d7b14bd7f26c58c709145df215fd",
+      "git": "fa99364c64e709cee057a619649f3fc16be221df"
+    },
+    {
+      "name": "runner/raw-gate.py",
+      "bytes": 1516,
+      "sha256": "b210f00e7792922b5e74ca22474f11a97319168460cdeaf59cb6f2a972c4920f",
+      "git": "361f5fcea186a534036a3e098f8f3e77ef11bbce"
+    },
+    {
+      "name": "runner/raw-worker-B.test.ts",
+      "bytes": 5970,
+      "sha256": "bd87cdb96d490ca0cb82ee4523e97c20cfba32a046086213826a21e879def101",
+      "git": "c11ca3233ed573b104d61b74b23b004ac8a9b233"
+    },
+    {
+      "name": "runner/raw-worker-common.test.ts",
+      "bytes": 4343,
+      "sha256": "4501a0ff76f684967ca36fe82d9ef1811b1bb989c3e08ed3034435720a5ee457",
+      "git": "d589dbccdf4281aa74e88a7fdf59274262a18492"
+    },
+    {
+      "name": "runner/stage-target-tsc.py",
+      "bytes": 10474,
+      "sha256": "43cad0479210265ea3081ace74b360c4bb82b59ef781dd4102e1fd956ee9629b",
+      "git": "5a80c664ba83f2ea1961146d1b3b86c477cd6292"
+    },
+    {
+      "name": "runner/transformed-typecheck.py",
+      "bytes": 2596,
+      "sha256": "4cddd9d1ed3d4c020737cf9b557129958059c889d19f98bd8612ac9d42f21fc4",
+      "git": "7a12929c91f4de5403cf530b7b48c5bf5a9ab991"
+    }
+  ]
+}
