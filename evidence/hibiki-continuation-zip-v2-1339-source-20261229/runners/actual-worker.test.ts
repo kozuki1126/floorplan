@@ -1,0 +1,36 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import JSZip from 'jszip';
+import {parseDocument} from '../src/lib/storage';
+import {buildPlanSvg} from '../src/lib/planSvg';
+import {dxfBlob} from '../src/lib/exporters';
+import {captureCanonicalDocument} from '../src/lib/a3RecoveryCanonicalSource';
+import {prepareContinuationScheduleReferenceZipV1,ORDINARY_CONTINUATION_HOLD_V1} from '../src/lib/continuationScheduleReferenceZipV1';
+import {prepareContinuationScheduleReferenceZipV2} from '../src/lib/continuationScheduleReferenceZipV2';
+const OUT='/tmp/hibiki-continuation-zip-v2-1339-actual';
+const OLD='/tmp/hibiki-continuation-zip-1319-actual',TABLE='/tmp/hibiki-continuation-table-v2-actual';
+const sha=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex');
+it('actual V2 full-width ZIP, source/old ZIP/V2 pages/ordinary raw parity; no primary',async()=>{
+ expect(existsSync(OUT)).toBe(false);
+ const raw=readFileSync('assets/samples/fictional-projects/hibiki-original.floorplan.json','utf8');expect(sha(raw)).toBe('1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd');
+ const d=parseDocument(raw);if(!d)throw Error('native');const before=captureCanonicalDocument(d)!;
+ expect(sha(before.canonicalText)).toBe('4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c');
+ expect(()=>buildPlanSvg(d,{levelId:'level_ground'})).toThrow(ORDINARY_CONTINUATION_HOLD_V1);
+ const dx=await dxfBlob(d,{levelId:'level_ground'}).text();
+ const old=await prepareContinuationScheduleReferenceZipV1(d,'level_ground',true);if(!old.ok)throw Error(old.issue);expect(Buffer.from(old.archive)).toEqual(readFileSync(OLD+'/continuation-reference.zip'));
+ const b=await prepareContinuationScheduleReferenceZipV2(d,'level_ground',true);if(!b.ok)throw Error(b.issue);
+ const again=await prepareContinuationScheduleReferenceZipV2(d,'level_ground',true);expect(again).toEqual(b);
+ const oldAgain=await prepareContinuationScheduleReferenceZipV1(d,'level_ground',true);expect(oldAgain).toEqual(old);
+ const dx1=await dxfBlob(d,{levelId:'level_ground'}).text();expect(dx1).toBe(dx);expect(Buffer.from(dx)).toEqual(readFileSync(TABLE+'/A0-ordinary.dxf'));
+ expect(()=>buildPlanSvg(d,{levelId:'level_ground'})).toThrow(ORDINARY_CONTINUATION_HOLD_V1);expect(captureCanonicalDocument(d)).toEqual(before);
+ const zip=await JSZip.loadAsync(b.archive,{checkCRC32:true});
+ for(const f of b.manifest.continuationFiles)expect(Buffer.from(await zip.file(f.path)!.async('uint8array'))).toEqual(readFileSync(TABLE+'/'+f.path));
+ expect(b.manifest.continuationSourceManifest).toEqual(JSON.parse(readFileSync(TABLE+'/manifest.json','utf8')));
+ mkdirSync(OUT);mkdirSync(OUT+'/sheets');
+ const outputs:Record<string,{bytes:number;sha256:string}>={};
+ function save(name:string,data:string|Uint8Array){const buf=Buffer.from(data);writeFileSync(OUT+'/'+name,buf,{flag:'wx'});outputs[name]={bytes:buf.length,sha256:sha(buf)};}
+ save('continuation-full-width-v2.zip',b.archive);save('source.canonical.json',before.canonicalText);save('A0-ordinary.dxf',dx);save('A1-ordinary.dxf',dx1);save('A0-old-reference.zip',old.archive);
+ for(const name of b.memberNames)save(name,await zip.file(name)!.async('uint8array'));
+ writeFileSync(OUT+'/receipt.json',JSON.stringify({terminal:'HIBIKI_FULL_WIDTH_V2_ZIP_RAW_PENDING_INDEPENDENT',sourceSHA:sha(before.canonicalText),archiveSHA256:b.archiveSha256,memberProofs:b.memberProofs,outputs,ordinaryHold:ORDINARY_CONTINUATION_HOLD_V1,dxRawExact:true,oldZipRawExact:true,priorFullWidthPagesDirectExact:true,primaryPlanRendered:false,drawingSetComplete:false,jisCertification:false,physicalAdmission:false},null,2)+'\n',{flag:'wx'});
+},30000);

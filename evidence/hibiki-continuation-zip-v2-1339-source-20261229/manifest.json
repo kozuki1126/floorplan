@@ -1,0 +1,72 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "Pure HIBIKI full-width reference ZIP V2; no runtime wiring",
+  "baseSourceProof": "1ddbbbe1fe83c8af8c2770b2c6abe59e53780b30",
+  "priorTableActual": "9d660e892963106c3752a9c8ea11471877d5312b",
+  "base": [
+    1337,
+    "5782fae5a4ad8afd6d6185a7e7a487fc62d9e5db72ab6c0963c4c5825df8a3ea"
+  ],
+  "candidate": [
+    1339,
+    "5fd9e04e0cbc375ae46b78963c474ba115d662e1894f17260ebc8e55d16a594f"
+  ],
+  "expectedTargets": [
+    5,
+    18
+  ],
+  "privateResolver": {
+    "default": "off",
+    "enabledOnlyExact1": true,
+    "conflicts7": true,
+    "viteWiring": false
+  },
+  "priorV1AndNormalPrimaryHold": true,
+  "archiveActualGate": "stdlib ZIP CRC, SHA each raw member, full V2 pages direct exact prior actual, no rerender",
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/continuationScheduleReferenceZipV2.test.ts",
+      "bytes": 8100,
+      "sha256": "1297b2af24e71a9ebf1edb4d742f0d11fa138d84a65f66306eec024cdc268cb0",
+      "git": "80e5d3766202eaa1e580ba81e9e04279f4195dad"
+    },
+    {
+      "name": "payload/continuationScheduleReferenceZipV2.ts",
+      "bytes": 12025,
+      "sha256": "fe0e72e75b9a766a459a13864ff3cae459b6de88964ffc8351d21e80403c9820",
+      "git": "d063b3000fcfd00cd944c5cda52d1890094b4778"
+    },
+    {
+      "name": "runners/actual-worker.test.ts",
+      "bytes": 3766,
+      "sha256": "26153292e060ff6fb3bb3abce6044b60a1919bb451d2b6d255e5707404929acd",
+      "git": "ed6e69b8885b7a17577d2f01863c7e2f703a1df7"
+    },
+    {
+      "name": "runners/build-gates.py",
+      "bytes": 2715,
+      "sha256": "b217881d58eda12a027c7acf2e1266b9c3dcabd885e05584109691ae9ce9264a",
+      "git": "b97bd3e541cf0ab1456d008398a07e777960ebcf"
+    },
+    {
+      "name": "runners/independent-zip.py",
+      "bytes": 2985,
+      "sha256": "07fd6180362145040d0b27cbf8da045bdce6d9b8579898bed1d58bd971bc3bcf",
+      "git": "ce7ae5b537a9f975f5ade50c1273da2e98cda83d"
+    },
+    {
+      "name": "runners/run-actual.py",
+      "bytes": 2227,
+      "sha256": "2f335cdf6b89adb7dbf0a83a777f420f31f3ad1b76b814217847c394b2579a94",
+      "git": "c15a0c4b838b11fa876483242110ed278ebb4570"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 8873,
+      "sha256": "94957ac62b21f98ad7c84895a3704d4ed560260bb4aba70f806e9a3c81286172",
+      "git": "063d04a8ea9d6125ad545eb9751888dc66e9e704"
+    }
+  ]
+}
