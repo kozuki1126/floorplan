@@ -1,0 +1,52 @@
+{
+  "terminal": "PASS_COMBINED1504_INITIAL_MODE_ONLY",
+  "mode": "off",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "expectedFiles": 7,
+  "expectedTests": 27,
+  "flags": {},
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/InspectorCompactWallGapDisclosureV1.test.tsx",
+    "src/lib/inspectorCompactWallGapBuildV1.test.tsx",
+    "src/lib/tenantHandoffCoverageV1.test.tsx",
+    "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts",
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx",
+    "src/components/ArchiveGeneratedReferencePanelV1.test.tsx",
+    "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx"
+  ],
+  "actualExit": 0,
+  "resourceBefore": {
+    "MemAvailableKiB": 4707064,
+    "workspaceFreeBytes": 452476928,
+    "tmpFreeBytes": 1460916224,
+    "beforeStage": false
+  },
+  "logSHA": "942b7a73570a19c7bbb8cf958e3af1760104e2c02c10c18b65707d4fd9eabe73",
+  "checks": {
+    "sourceAndRootAuditExact": true,
+    "exactTargetCount": true
+  },
+  "error": null,
+  "rootAuditSvgOriginalUnchanged": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "browserActual": false,
+  "noAdoption": true
+}

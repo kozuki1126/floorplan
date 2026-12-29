@@ -1,0 +1,53 @@
+{
+  "terminal": "PASS_COMBINED1504_INITIAL_MODE_ONLY",
+  "mode": "compact-extended",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "expectedFiles": 2,
+  "expectedTests": 6,
+  "flags": {
+    "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+    "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+    "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+    "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+    "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+  },
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/InspectorCompactWallGapDisclosureV1.test.tsx",
+    "src/lib/inspectorCompactWallGapBuildV1.test.tsx"
+  ],
+  "actualExit": 0,
+  "resourceBefore": {
+    "MemAvailableKiB": 4701716,
+    "workspaceFreeBytes": 452476928,
+    "tmpFreeBytes": 1460899840,
+    "beforeStage": false
+  },
+  "logSHA": "1f67e29e8fc8a8485a5e3760f7df3b52929b85a66b24be2147e9c1dad82cb58d",
+  "checks": {
+    "sourceAndRootAuditExact": true,
+    "exactTargetCount": true
+  },
+  "error": null,
+  "rootAuditSvgOriginalUnchanged": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "browserActual": false,
+  "noAdoption": true
+}
