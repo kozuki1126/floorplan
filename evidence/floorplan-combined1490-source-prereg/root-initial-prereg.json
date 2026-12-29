@@ -1,0 +1,53 @@
+{
+  "terminal": "PASS_COMBINED1504_BASE_SOURCE_PREFLIGHT_ONLY_ROOT_INITIAL_PENDING",
+  "sourceManifest": "44588e65bb0457e3082f494f03b6a79419bd0aa5",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "runner": {
+    "path": "evidence/floorplan-combined1490-source-prereg/run-initial.py",
+    "git": "3beb8a5afdc3da58a3aa70c994c464fd874e473b",
+    "sha256": "5cd4b5bf00b8929447a750c15f9d96ea9060ca0d8b15b54d5515192ac5ec8777"
+  },
+  "rootCommands": [
+    "python -B /tmp/floorplan-combined1490-source-prereg/run-initial.py --root-authorized-combined1504-initial stage",
+    "python -B /tmp/floorplan-combined1490-source-prereg/run-initial.py --root-authorized-combined1504-initial initial"
+  ],
+  "exactStage": "/tmp/floorplan-combined1504-initial-actual",
+  "rootAuditSvgExcludedAndPreserved": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "resourceGates": {
+    "MemAvailableKiB": 4194304,
+    "workspaceDiskBytes": 419430400,
+    "tmpPreStageBytes": 471859200,
+    "tmpPostStageAndRunBytes": 419430400
+  },
+  "target": [
+    {
+      "mode": "off",
+      "files": 7,
+      "tests": 27
+    },
+    {
+      "mode": "compact",
+      "files": 2,
+      "tests": 6
+    },
+    {
+      "mode": "compact-extended",
+      "files": 2,
+      "tests": 6
+    }
+  ],
+  "stripOldBL031SSROutputEnv": true,
+  "primary131AndOptional9Later": true,
+  "noStageRun": true,
+  "noActualTests": true,
+  "noTscOrBuild": true,
+  "noBrowser": true,
+  "noAdoption": true
+}
