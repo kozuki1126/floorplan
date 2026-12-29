@@ -1,0 +1,249 @@
+{
+  "terminal": "P01_ROUTE_ONLY_DIAGNOSTIC_SOURCE_CANDIDATE_WHOLE_VISUAL_HOLD",
+  "upstreamActualZone7Archive": "9e9bf87d5036b9f193fce481e8b9180a42257f41",
+  "base": [
+    1321,
+    "8f506e20a03fce3a0521d8d7abc022aa52c5697da7135806f128c872e8cac6f9"
+  ],
+  "candidate": [
+    1323,
+    "0bddeab7424bdc0a30ba171bb0af3227d2934b2f289733695cde46320def5f9f"
+  ],
+  "sourceAddOnly": true,
+  "map": [
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/atelierP01LeaderReferenceV1.test.ts",
+      "target": "src/lib/atelierP01LeaderReferenceV1.test.ts",
+      "size": 3381,
+      "sha256": "f16db80726fe80d287d00c9a0a6f25c73653c89426ac3a02e09de44c93908211",
+      "git": "3dcab22226639305e7c1203a001ca1fd2a72e58a",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/atelierP01LeaderReferenceV1.ts",
+      "target": "src/lib/atelierP01LeaderReferenceV1.ts",
+      "size": 5405,
+      "sha256": "657e32a995aa194f27d4e786186ab86f6a964e03b6bf6563cc40c793aafd6f5a",
+      "git": "113d404755465d57a1ad77c77e149e4780dd9bfe",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/runners/raster-compare.py",
+      "target": null,
+      "size": 8570,
+      "sha256": "104df2a7697bcd1001798f2f2857d69d72faaa4a5ea29cb01650793d36aa93af",
+      "git": "ad05bd5750ab16aacd4cca24ff99c58eb0799f0c",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/runners/stage-target-tsc.py",
+      "target": null,
+      "size": 8186,
+      "sha256": "5eb41b7248a1340198087db736f5ea6d7716f30ddd14296bde609fd1bef26152",
+      "git": "f5f9f010bffbad50a60193bccba54ab1eb345975",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/runners/source-worker.mjs",
+      "target": null,
+      "size": 4103,
+      "sha256": "5c466cc297eff0e27e76f0544c70bca5bd4bbe4c72c4f50a03c669cd0816006b",
+      "git": "1bffb903de2ee01e4f5f8b995c7de427f7bd81f9",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/diagnosis/diagnosis.json",
+      "target": null,
+      "size": 2051,
+      "sha256": "b17b8988babf62b818a5b2f7d3a775a4d98e129ca4032d4f29707b9db9125403",
+      "git": "7ee56e15b520e1e7e5141f2a1455ab99751f3b66",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/diagnosis/glyph-query.json",
+      "target": null,
+      "size": 3024,
+      "sha256": "016ecfb22fd9f2925796521a67168c05edbfe8693f0653ec92025821202e570b",
+      "git": "3213f886a2fe149ec6f17da8b4ee1b4e6d37e8f3",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/diagnosis/control-pins.json",
+      "target": null,
+      "size": 869,
+      "sha256": "390a0b1f4813156eaaf20de4d2a35060e32a090e7a65af9e2a4b985f5ffb51fe",
+      "git": "99d49cf3de9f2807cf2c64bb8e3e86c83a4b4336",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/diagnosis/source-micro.mjs",
+      "target": null,
+      "size": 1581,
+      "sha256": "b14c756437ce815f3eaeef0e78ef51683229682606289fdbb920542fc82c6d48",
+      "git": "e8855f4f9c7c0ccb2767715e11276f458bbe4718",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-p01-leader-reference-v1-1323-20261229/diagnosis/source-micro.json",
+      "target": null,
+      "size": 3904,
+      "sha256": "5e7f26d5a81d8d34d473b23d114467df2aa429b2cadc5e97ea3a4a2a0422b51d",
+      "git": "616d3df303052241833063136bd96721d3cd8b15",
+      "readbackExact": true
+    }
+  ],
+  "diagnosis": {
+    "terminal": "P01_LEADER_ACTUAL_QUERY_AND_SOURCE_ONLY_DETOUR_PREREG",
+    "oldRoute": [
+      [
+        447,
+        584
+      ],
+      [
+        448.3214285714286,
+        745.0000000000001
+      ]
+    ],
+    "newRoute": [
+      [
+        447,
+        584
+      ],
+      [
+        447,
+        596
+      ],
+      [
+        431,
+        598
+      ],
+      [
+        338,
+        633
+      ],
+      [
+        226,
+        649
+      ],
+      [
+        226,
+        671
+      ],
+      [
+        448.3214285714286,
+        745.0000000000001
+      ]
+    ],
+    "oldLengthSVG": 161.00542280764776,
+    "newLengthSVG": 496.94310620105483,
+    "oldPathIntersectsGlyphBoxes": [
+      "facade1",
+      "facade2",
+      "street",
+      "dimension"
+    ],
+    "newPredictedClearanceAfterKnockoutRadius2_5": {
+      "facade1": 6.753345528325372,
+      "facade2": 2.050485516865267,
+      "street": 47.457989228450316,
+      "dimension": 8.462817768837995,
+      "dimension-knockout": 3.057115293515338,
+      "W01": 2.7323560498685486,
+      "W02": 189.76523486387438,
+      "W01-leader": 18.391649256684993,
+      "W02-leader": 166.87509722222205
+    },
+    "minPredictedClearanceSVG": 2.050485516865267,
+    "candidateMask": {
+      "coordinate": "pixel center (x+0.5,y+0.5)",
+      "distanceToOldOrNewSegmentMaxSVG": 4.5,
+      "outsideChangedTolerance": 0,
+      "noPanelOrZone7Widening": true
+    },
+    "fixedGlyphROIsHalfOpen": {
+      "facade1": [
+        368,
+        631,
+        606,
+        645
+      ],
+      "facade2": [
+        231,
+        652,
+        744,
+        667
+      ],
+      "street": [
+        437,
+        675,
+        536,
+        689
+      ],
+      "dimension": [
+        443,
+        607,
+        531,
+        623
+      ]
+    },
+    "independentDiagnosticLeaderOffControl": "remove exactly two original P01 path elements from each pinned upstream SVG; never deliver as output; candidate pixels within fixed glyph ROIs must equal unoccluded control; source ordinary/inverse exact and old actual historical decoded exact; candidate retains continuous route and both stroke elements",
+    "sameGeometryAndLabels": true,
+    "longLeaderVisualHold": true,
+    "mixedLanguageCodesHold": true,
+    "actualCandidateRaster": false
+  },
+  "sourceActualMicro": {
+    "A0A1": "007070ceb67e2f793ff1439cb2a7a9241a1f0220a8da900ee53cabe645252a5a",
+    "B": "121e0ef1e8740576ca72e1f9e33f5217e01fc29fdae75ea7b996ae8acff0d455",
+    "inverseExactAll3": true,
+    "actualRaster": false,
+    "actualUnitRun": false
+  },
+  "preregisteredGate": {
+    "fixedStrokeDistanceRadiusSVG": 4.5,
+    "outsideChangedTolerance": 0,
+    "minMarginSVG": 1.5,
+    "fixedGlyphROIsHalfOpen": {
+      "facade1": [
+        368,
+        631,
+        606,
+        645
+      ],
+      "facade2": [
+        231,
+        652,
+        744,
+        667
+      ],
+      "street": [
+        437,
+        675,
+        536,
+        689
+      ],
+      "dimension": [
+        443,
+        607,
+        531,
+        623
+      ]
+    },
+    "diagnosticLeaderOffControlNotProductOutput": true,
+    "everySegmentMidpointVisible": true,
+    "actualUnitExpected": [
+      3,
+      6
+    ],
+    "sourceBaseSyntaxPass": true
+  },
+  "wholeVisualHold": true,
+  "longLeaderVisualHold": true,
+  "notProductDirection": true,
+  "preferNearbyTagAlternative": true,
+  "mixedLanguageCodesHold": true,
+  "adoption": false,
+  "publicExport": false,
+  "physicalAdmission": false,
+  "jisCertification": false
+}

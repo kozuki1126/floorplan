@@ -1,0 +1,100 @@
+{
+  "terminal": "P01_LEADER_ACTUAL_QUERY_AND_SOURCE_ONLY_DETOUR_PREREG",
+  "oldRoute": [
+    [
+      447,
+      584
+    ],
+    [
+      448.3214285714286,
+      745.0000000000001
+    ]
+  ],
+  "newRoute": [
+    [
+      447,
+      584
+    ],
+    [
+      447,
+      596
+    ],
+    [
+      431,
+      598
+    ],
+    [
+      338,
+      633
+    ],
+    [
+      226,
+      649
+    ],
+    [
+      226,
+      671
+    ],
+    [
+      448.3214285714286,
+      745.0000000000001
+    ]
+  ],
+  "oldLengthSVG": 161.00542280764776,
+  "newLengthSVG": 496.94310620105483,
+  "oldPathIntersectsGlyphBoxes": [
+    "facade1",
+    "facade2",
+    "street",
+    "dimension"
+  ],
+  "newPredictedClearanceAfterKnockoutRadius2_5": {
+    "facade1": 6.753345528325372,
+    "facade2": 2.050485516865267,
+    "street": 47.457989228450316,
+    "dimension": 8.462817768837995,
+    "dimension-knockout": 3.057115293515338,
+    "W01": 2.7323560498685486,
+    "W02": 189.76523486387438,
+    "W01-leader": 18.391649256684993,
+    "W02-leader": 166.87509722222205
+  },
+  "minPredictedClearanceSVG": 2.050485516865267,
+  "candidateMask": {
+    "coordinate": "pixel center (x+0.5,y+0.5)",
+    "distanceToOldOrNewSegmentMaxSVG": 4.5,
+    "outsideChangedTolerance": 0,
+    "noPanelOrZone7Widening": true
+  },
+  "fixedGlyphROIsHalfOpen": {
+    "facade1": [
+      368,
+      631,
+      606,
+      645
+    ],
+    "facade2": [
+      231,
+      652,
+      744,
+      667
+    ],
+    "street": [
+      437,
+      675,
+      536,
+      689
+    ],
+    "dimension": [
+      443,
+      607,
+      531,
+      623
+    ]
+  },
+  "independentDiagnosticLeaderOffControl": "remove exactly two original P01 path elements from each pinned upstream SVG; never deliver as output; candidate pixels within fixed glyph ROIs must equal unoccluded control; source ordinary/inverse exact and old actual historical decoded exact; candidate retains continuous route and both stroke elements",
+  "sameGeometryAndLabels": true,
+  "longLeaderVisualHold": true,
+  "mixedLanguageCodesHold": true,
+  "actualCandidateRaster": false
+}
