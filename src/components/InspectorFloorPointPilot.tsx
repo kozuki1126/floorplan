@@ -9,6 +9,7 @@ import {W900_TRIAL} from '../lib/w900TrialDescriptor';
 import { InspectorOperationGuide } from './InspectorOperationGuide';
 import { CatalogPresetIdentity } from './CatalogPresetIdentity';
 import { CatalogSupportPlacementDisclosure } from './CatalogSupportPlacementDisclosure';
+import { CatalogSearchResultStatus, CatalogSearchEmptyState } from './CatalogSearchResultStatus';
 import { FixturePlacementModeControls } from './FixturePlacementModeControls';
 import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';
 import { FixtureSpecificationCard } from './FixtureSpecificationCard';
@@ -1972,13 +1973,7 @@ export function Inspector({
                   </button>
                 )}
               </div>
-              <div className="asset-filter-meta">
-                <span id="asset-result-count" className="asset-result-count" role="status" aria-live="polite" aria-atomic="true">
-                  {filteredPresets.length} / {floorPointMode?Object.keys(FLOOR_POINT_PILOT_PRESETS).length:FIXTURE_ASSET_PRESETS.length}件
-                </span>
-                <span>{readOnly?'閲覧専用':'↓で結果へ'}</span>
-                {filteredPresets.length>0&&(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')&&<button type="button" className="asset-reset-filter" aria-label="検索・カテゴリ・3Dモデル絞り込みを解除" onClick={resetCatalogFilters}>全解除</button>}
-              </div>
+              <CatalogSearchResultStatus resultCount={filteredPresets.length} totalCount={floorPointMode?Object.keys(FLOOR_POINT_PILOT_PRESETS).length:FIXTURE_ASSET_PRESETS.length} activeFilters={Boolean(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')} readOnly={readOnly} onReset={resetCatalogFilters}/>
               <div
                 className="asset-category-tabs"
                 role="toolbar"
@@ -2069,12 +2064,7 @@ export function Inspector({
                   })}
                 </div>
               ))}
-              {filteredPresets.length === 0 && (
-                <div className="asset-empty" role="status">
-                  <p className="empty">一致するプリセットがありません</p>
-                  <button type="button" className="secondary" onClick={resetCatalogFilters}>絞り込みを解除</button>
-                </div>
-              )}
+              {filteredPresets.length === 0 && <CatalogSearchEmptyState/>}
             </div>
           </div>
         </details>
