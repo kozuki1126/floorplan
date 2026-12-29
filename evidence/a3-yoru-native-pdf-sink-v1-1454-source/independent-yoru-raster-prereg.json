@@ -1,0 +1,147 @@
+{
+  "terminal": "YORU_NATIVE_RASTER_SOURCE_PREREG_ONLY",
+  "sourceSvgSHA256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+  "sourceBaselinePngSHA256": "ffd83d48032cab59f0fdd1decd11147b52d4d536670a4c0c287ad699a07f6336",
+  "geometryRois": {
+    "scaleBarGeometry": {
+      "roi": [
+        452,
+        33,
+        622,
+        44
+      ],
+      "axis": "xy"
+    },
+    "frontageDimensionLineInterior": {
+      "roi": [
+        390,
+        611,
+        440,
+        617
+      ],
+      "axis": "y"
+    },
+    "depthDimensionLineInterior": {
+      "roi": [
+        321,
+        250,
+        327,
+        310
+      ],
+      "axis": "x"
+    }
+  },
+  "centralRois": {
+    "service": {
+      "roi": [
+        363,
+        351,
+        578,
+        375
+      ],
+      "bounds": [
+        359.4933333333333,
+        347.9,
+        582.1733333333334,
+        377.9
+      ]
+    },
+    "D01": {
+      "roi": [
+        484,
+        555,
+        524,
+        572
+      ],
+      "bounds": [
+        479.66666666666663,
+        551.3333333333333,
+        527.6666666666666,
+        576.3333333333333
+      ]
+    },
+    "W01": {
+      "roi": [
+        437,
+        528,
+        477,
+        545
+      ],
+      "bounds": [
+        432.99999999999994,
+        524.3333333333333,
+        480.99999999999994,
+        549.3333333333333
+      ]
+    },
+    "W02": {
+      "roi": [
+        554,
+        555,
+        594,
+        572
+      ],
+      "bounds": [
+        549.6666666666666,
+        551.3333333333333,
+        597.6666666666666,
+        576.3333333333333
+      ]
+    }
+  },
+  "mixedRowsRois": {
+    "D01Schedule": {
+      "roi": [
+        969,
+        414,
+        1289,
+        451
+      ],
+      "bounds": [
+        966,
+        412,
+        1288,
+        452
+      ]
+    },
+    "W01Schedule": {
+      "roi": [
+        969,
+        452,
+        1289,
+        489
+      ],
+      "bounds": [
+        966,
+        450,
+        1288,
+        490
+      ]
+    },
+    "W02Schedule": {
+      "roi": [
+        969,
+        490,
+        1289,
+        527
+      ],
+      "bounds": [
+        966,
+        488,
+        1288,
+        528
+      ]
+    }
+  },
+  "criteria": {
+    "darkThresholdRgbMax": 100,
+    "geometryLineCenterShiftMaxSvgPixels": 1,
+    "centralGlyphInkCentroidShiftMaxSvgPixels": 2,
+    "centralGlyphInkCountRatioMin": 0.65,
+    "centralGlyphInkCountRatioMax": 1.35,
+    "minimumGlyphCardInsetSvgPixels": 1.5,
+    "visualReviewRequired": true
+  },
+  "sourceOnly": true,
+  "rasterActual": false
+}

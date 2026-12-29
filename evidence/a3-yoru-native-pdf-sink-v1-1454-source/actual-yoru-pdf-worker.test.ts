@@ -1,0 +1,22 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {buildA3YoruNativeVectorPdfCandidateV1} from '../src/lib/a3YoruNativeVectorPdfSinkV1';
+const H=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
+it('exact actual YORU separate PDF source proof, deterministic repeat',async()=>{
+ const T='/tmp/yoru-native-vector-v1-1452-actual',out=process.env.YORU_NATIVE_PDF_OUT!;
+ expect(out).toMatch(/^\/tmp\/yoru-native-pdf-v1-[a-z0-9-]+$/);mkdirSync(out,{recursive:false});
+ const src=readFileSync(T+'/source-FP-01.svg'),native=readFileSync(T+'/source-native.json'),tape=readFileSync(T+'/actual-tape.json'),receipt=readFileSync(T+'/independent-tape.json'),font=readFileSync('src/lib/a3NativeVectorFontPackV1.json');
+ expect(H(src)).toBe('35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296');expect(H(native)).toBe('e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1');
+ expect(H(tape)).toBe('a9ca893cfe4a4affd8a8fc712d695d14fffc01d2dbbe3ad722993762bb729e66');
+ expect(JSON.parse(receipt.toString()).terminal).toBe('YORU_NATIVE_TAPE_EXACT_XML_SCOPE_ONLY');
+ expect(H(font)).toBe('4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071');
+ const buf=new Uint8Array(font).buffer,write=(name:string,data:string|Uint8Array)=>writeFileSync(out+'/'+name,data,{flag:'wx'});
+ write('source-FP-01.svg',src);write('source-native.json',native);
+ const a=await buildA3YoruNativeVectorPdfCandidateV1(src.toString('utf8'),buf,true);
+ write('actual-result.json',JSON.stringify(a.ok?{...a,buffer:undefined}:a,null,2)+'\n');expect(a.ok,a.ok?'':a.issue+':'+a.reason).toBe(true);if(!a.ok)throw Error(a.issue+':'+a.reason);
+ expect(a.manifest).toMatchObject({nativeGeometryOps:212,nativeTextRuns:71,nativeHaloPaths:8,clipApplications:21,logicalTextLines:68,mixedStyledLines:3,declaredImageOps:0,scale:'1:100'});
+ const b=await buildA3YoruNativeVectorPdfCandidateV1(src.toString('utf8'),buf,true);expect(b.ok).toBe(true);if(!b.ok)throw Error(b.issue);
+ const pdf=new Uint8Array(a.buffer);expect(H(new Uint8Array(b.buffer))).toBe(H(pdf));
+ write('FP-01-native-trial.pdf',pdf);write('actual-receipt.json',JSON.stringify({terminal:'YORU_NATIVE_PDF_CANDIDATE_PENDING_INDEPENDENT',deterministicRepeat:true,sourceTapeReceiptSHA256:H(receipt),pdfSHA256:H(pdf),pdfBytes:pdf.length,jisCertification:false,physicalPrintTested:false},null,2)+'\n');
+});

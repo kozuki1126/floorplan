@@ -1,0 +1,82 @@
+{
+  "terminal": "YORU_NATIVE_PDF_SINK_1454_SOURCE_PREREG_ONLY",
+  "baseCommit": "a759fd30aa5c9d5920451a1942e44d92f6dc851a",
+  "base": [
+    1450,
+    "50e509e923ac322bb4627b0a6c4c3664676ac8f99027fe2d693bb6730736ff55"
+  ],
+  "candidate": [
+    1454,
+    "2c5b7803bc7912516f0296fd651d105ce78666062b7d41ee4d3948574a1a9be4"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "priorActualGrammarGit": "9280006347c7b513c4759f95d43cd9596eaf3165",
+  "priorGrammarPreregGit": "7fd33755432869ccd4435c879ed20d442c581c40",
+  "priorSourceBaselinePngSHA256": "ffd83d48032cab59f0fdd1decd11147b52d4d536670a4c0c287ad699a07f6336",
+  "priorSourceBaselineSupplementGit": "89b8b7f18c6a67765a3705c4a4ecc1c2d4c127d4",
+  "sourceGrammarAdditions": {
+    "src/lib/a3YoruNativeVectorGrammarV1.ts": "f4775195f8c7a6b8bd53cb3f587c3686b1516174",
+    "src/lib/a3YoruNativeVectorGrammarV1.test.ts": "3559cd744c909c736ff4fde940dce5743ef02f9e"
+  },
+  "files": {
+    "a3YoruNativeVectorPdfSinkV1.test.ts": {
+      "bytes": 2079,
+      "sha256": "6c63661bb2ffe913952dba2a10937155fffed5c134607fc829c1d7ad3d66911d",
+      "git": "5380230b469e6a3aed013302e2f8487952508e39"
+    },
+    "a3YoruNativeVectorPdfSinkV1.ts": {
+      "bytes": 14199,
+      "sha256": "df55ecbfc58dd30b47956ba65b0a6b88bca6e3a73e8f69b286580f5a3b14f392",
+      "git": "c1a6e4eaf118da753d4a22345d5638d6c12e8bc8"
+    },
+    "actual-yoru-pdf-worker.test.ts": {
+      "bytes": 2451,
+      "sha256": "dd18c504b88de3cc5418aa622fcab2548aaeac7cfd5c12cd60a1550ac459575b",
+      "git": "03081335847c06d26cd4afe67a8555e1ccc20b46"
+    },
+    "independent-yoru-pdf.py": {
+      "bytes": 17431,
+      "sha256": "153395ac70ee4c9c0e7c992a00203b117536082ea37eabfaa35aae68fa6e6486",
+      "git": "4211cdb6949b6da699f19b44c0b79eb866371877"
+    },
+    "independent-yoru-raster-prereg.json": {
+      "bytes": 2514,
+      "sha256": "d1e8c30620b2f3f511b1631e185ca939ae6309028ba51cff26a9b3ff8c3df59a",
+      "git": "742afd3eedc0bf65746a8b7ede950b6e4d38d8d8"
+    },
+    "independent-yoru-raster.py": {
+      "bytes": 4587,
+      "sha256": "38362da8c652c1f2015962f69ca3ca6ff077ea5585a75416fc651268c1ec7d5a",
+      "git": "8e3c207b6515577791a87f9f736960b7d15bdc70"
+    },
+    "stage-incremental.py": {
+      "bytes": 6988,
+      "sha256": "bffa0078ccacf371b680588908c0f2250f69857d72fcd58d0fe10d7e2619a822",
+      "git": "6f805f7bdf4a46c6c201556b41714a2e5f74ae66"
+    }
+  },
+  "target": [
+    2,
+    6
+  ],
+  "nativeGeometry": 212,
+  "nativeTextRuns": 71,
+  "logicalLines": 68,
+  "mixedStyleLines": 3,
+  "haloPaths": 8,
+  "clipApplications": 21,
+  "physicalScaleWitnessMm": [
+    80,
+    115,
+    50
+  ],
+  "sourceOnly": true,
+  "nativePdfProduced": false,
+  "ordinarySourceUnchanged": true,
+  "hibikiSourceUnchanged": true,
+  "adoption": false,
+  "jisCertification": false
+}
