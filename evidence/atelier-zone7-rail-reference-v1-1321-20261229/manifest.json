@@ -1,0 +1,297 @@
+{
+  "terminal": "ZONE7_PRIVATE_RAIL_REFERENCE_SOURCE_ONLY_PREREG",
+  "upstreamActualV2Archive": "d645a0a554405134fa2dfb55266770b1e7bef694",
+  "upstreamV2Source": "6531b265721862f44c9645e0f28ce212d26bfa74",
+  "rootAdopted": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "base": [
+    1319,
+    "478da6383ab3fc40387c8db8ce0a4dc5d9a2cf41f269a265406f67400630a601"
+  ],
+  "candidate": [
+    1321,
+    "8f506e20a03fce3a0521d8d7abc022aa52c5697da7135806f128c872e8cac6f9"
+  ],
+  "sourceAddOnly": true,
+  "map": [
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/atelierZone7RailReferenceV1.test.ts",
+      "target": "src/lib/atelierZone7RailReferenceV1.test.ts",
+      "size": 3253,
+      "sha256": "4fa7977635b54efc0f7496259c71d927e7542720c585dab4799b597cb2975f96",
+      "git": "3d6aea69a0cdc257fdad05f25aa4c3ddb7843bc0",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/atelierZone7RailReferenceV1.ts",
+      "target": "src/lib/atelierZone7RailReferenceV1.ts",
+      "size": 7826,
+      "sha256": "0ca2a0816249cf1d75a653a5b58dbddac9daf9f58f89b4c4856106aa77b4db9c",
+      "git": "e6dce78989e76c9072b8e09491be0f199c1195b1",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/runners/raster-compare.py",
+      "target": null,
+      "size": 8745,
+      "sha256": "36bae213bd0c9fe2fcf5479d283e9611f2107b32ca4a270189ab33f1971214f3",
+      "git": "fb7844c6a319a7f55ffb31010a28314d18e6ff53",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/runners/stage-target-tsc.py",
+      "target": null,
+      "size": 8153,
+      "sha256": "aff9888e64942a01cbf4db497f0e0ba61539a5bf6b317960ed74c288eb0fc72d",
+      "git": "107fb4235a4f22b83db56c6f9e57d5f79bbf00e1",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/runners/source-worker.mjs",
+      "target": null,
+      "size": 3485,
+      "sha256": "34f2edf6a5b08f819ba715259df0f088854ea9762ba67e8defcdea8f2b99a811",
+      "git": "db70a7b6aa5457ac157beb36f3f5256a700ddf4b",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/diagnosis/diagnosis.json",
+      "target": null,
+      "size": 3145,
+      "sha256": "f9205d2b8d978876ca4212785f5997227fb720981b0e3eb7c4fa48b939603857",
+      "git": "106c3dcad4f05066922284806032c29701429549",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/diagnosis/glyph-query.json",
+      "target": null,
+      "size": 7281,
+      "sha256": "5063eb10381f7324f8019c585bc6528f6d6476d6a6a30872279ec040b0b36aa0",
+      "git": "ae4648d8449860221f0418f31c74bdd65dd3e6a1",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/diagnosis/source-micro.mjs",
+      "target": null,
+      "size": 1591,
+      "sha256": "a18288f39bd9e75ee73349ce2559f8a9f086ca7fa905194526e97eb552b8e7ce",
+      "git": "cac1f1527f3ca59b8189d82e3fb3fc0030d1c829",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-zone7-rail-reference-v1-1321-20261229/diagnosis/source-micro.json",
+      "target": null,
+      "size": 3446,
+      "sha256": "a8ceeea58fcc9998f95a4907f0cc5f455770ceadf23f6e4e06b4cc5cfc81b008",
+      "git": "d10f79de4795d4423399e381e7a23898cf52ff9b",
+      "readbackExact": true
+    }
+  ],
+  "diagnosis": {
+    "terminal": "ZONE7_B_ACTUAL_SOURCE_DIAGNOSIS_AND_PREREG",
+    "oldBCardGlyphBBox": [
+      415.1559444444444,
+      638.9519930555555,
+      551.3960763888888,
+      670.1520125
+    ],
+    "oldBTextGlyphBBox": [
+      426.8346527777777,
+      648.9717638888887,
+      538.6387499999998,
+      662.2017243055554
+    ],
+    "facadeGlyphBBoxes": [
+      [
+        368.6563055555555,
+        631.3496319444444,
+        605.5545208333332,
+        644.6396527777777
+      ],
+      [
+        231.1549930555555,
+        652.8602569444444,
+        743.0690624999999,
+        666.6962895833333
+      ]
+    ],
+    "oldBCardOverlapsBothFacadeGlyphBoxes": true,
+    "oldAnchorWorld": [
+      4.2,
+      9.72
+    ],
+    "oldBLeaderSVG": 91.55,
+    "proposedAnchorWorld": [
+      4.2,
+      9.72
+    ],
+    "proposedEndWorld": [
+      4.2,
+      9.39
+    ],
+    "proposedLeaderSVG": 11,
+    "zone7Canonical": {
+      "color": "#7fb7a8",
+      "depth": 1.8,
+      "id": "zone-fiction-atelier-7",
+      "kind": "entrance",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "共用通路側入口",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.4,
+      "x": 3,
+      "y": 9
+    },
+    "projectedCoordinateOrigin": [
+      347,
+      224
+    ],
+    "scaleSVGPerM": 33.333333333333336,
+    "predictedCardStrokeBox": [
+      421.4,
+      506.4,
+      552.6,
+      537.6
+    ],
+    "predictedCardClearanceToFixturesSVG": {
+      "fixture-fx-atelier-stock": 259.71806277765467,
+      "fixture-fx-atelier-kallax": 260.4664402777778,
+      "fixture-fx-atelier-fitting1": 241.79955694444448,
+      "fixture-fx-atelier-fitting2": 244.24363433788017,
+      "fixture-fx-atelier-mirror": 200.0066690175193,
+      "fixture-fx-atelier-left1": 141.1335361111112,
+      "fixture-fx-atelier-left2": 69.46673055555567,
+      "fixture-fx-atelier-left3": 2.799668055555685,
+      "fixture-fx-atelier-right1": 141.1335361111112,
+      "fixture-fx-atelier-right2": 69.46673055555567,
+      "fixture-fx-atelier-windowdisplay": 30.333221527777823,
+      "fixture-fx-atelier-sign": 9.552793202675042,
+      "fixture-fx-atelier-checkout": 5.467104166666559,
+      "fixture-fixture-fictional-atelier-facility-xfx6-main-left-front": 134.63351736111122,
+      "fixture-fixture-fictional-atelier-facility-xfx6-main-right-front": 134.63351736111122,
+      "fixture-fixture-fictional-atelier-facility-xfx6-main-left-rear": 74.63307291666672,
+      "fixture-fixture-fictional-atelier-facility-xfx6-main-right-rear": 74.63307291666672,
+      "fixture-fixture-fictional-atelier-facility-xfx6-entry-seasonal": 2.9670145833333663,
+      "fixture-fixture-fictional-atelier-facility-xfx6-entry-cashier": 2.966791666666495
+    },
+    "predictedMinimumFixtureDistance": 2.799668055555685,
+    "predictedCardTextWidthSVG": 111.80409722222214,
+    "fixedMaskUnionHalfOpen": [
+      [
+        419,
+        505,
+        555,
+        540
+      ],
+      [
+        482,
+        534,
+        492,
+        644
+      ],
+      [
+        413,
+        637,
+        554,
+        672
+      ]
+    ],
+    "fixedFacadeRecoveryRoiHalfOpen": [
+      228,
+      630,
+      746,
+      669
+    ],
+    "sourceA0BFacadeRoiChangedPixels": 3659,
+    "sourceP01CrossingSameBoth": true,
+    "wholeVisualHold": true,
+    "mixedLanguageCodesHold": true,
+    "actualNewRender": false
+  },
+  "sourceActualMicro": {
+    "A0A1": "efb0201dfd4797a36252cba765cb12e81a652cd9e7a094d0f7140584633f8eef",
+    "B": "1ce1bac3a345a6d7cd920c4da138cfa02f3c77f28dfbc559cc4553d89e5b8cc4",
+    "inverseExactAll3": true,
+    "A0A1MetadataOnly": true,
+    "BCardLeaderOnly": true,
+    "oldUnresolvedRouteFlagPreserved": true,
+    "actualRaster": false,
+    "actualUnitRun": false
+  },
+  "preregisteredGate": {
+    "fixedMaskUnionHalfOpen": [
+      [
+        419,
+        505,
+        555,
+        540
+      ],
+      [
+        482,
+        534,
+        492,
+        644
+      ],
+      [
+        413,
+        637,
+        554,
+        672
+      ]
+    ],
+    "outsideChangedTolerance": 0,
+    "minMarginSVG": 1.5,
+    "fixture19MarginsActualB": true,
+    "facadeRecoveryRoiHalfOpen": [
+      228,
+      630,
+      746,
+      669
+    ],
+    "facadeRecoveryRequiresA0ExactDecoded": true,
+    "frontageDimensionRoiHalfOpen": [
+      438,
+      605,
+      535,
+      625
+    ],
+    "frontageDimensionRequiresA0ExactDecoded": true,
+    "fullV2PanelRoiHalfOpen": [
+      938,
+      68,
+      1333,
+      851
+    ],
+    "panelExact": true,
+    "historicalV2DecodedExactBeforeComparison": true,
+    "A0A1FullFrameExact": true,
+    "canonicalAndSafetyPreserved": true,
+    "allSourceRowsPreserved": true,
+    "actualUnitExpected": [
+      2,
+      4
+    ],
+    "sourceBaseSyntaxPass": true
+  },
+  "execution": [
+    "stage --payload /tmp/atelier-zone7-rail-v1-payload",
+    "target",
+    "app-tsc",
+    "node-tsc",
+    "verify",
+    "node source-worker.mjs",
+    "python raster-compare.py",
+    "verify"
+  ],
+  "wholeVisualHold": true,
+  "p01LeaderCrossingHold": true,
+  "mixedLanguageCodesHold": true,
+  "adoption": false,
+  "publicExport": false,
+  "physicalAdmission": false,
+  "jisCertification": false
+}
