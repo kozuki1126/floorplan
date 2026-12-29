@@ -1,0 +1,59 @@
+{
+  "schema": "east34-v4-lean-fixed-still-prereg",
+  "state": "SOURCE_ONLY_AFTER_ACCEPTED_V3_ACTUAL_FULL_STATIC_PASS",
+  "staticAccepted": {
+    "receiptSHA256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+    "archiveManifestGit": "e64645532c56f156fa7c4c34b36f249ce835e799",
+    "maskSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "privateDerivativeSHA256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "all7Pass": true,
+    "paneRollback": true,
+    "frames": 0
+  },
+  "v3GuardedSourceRetained": "cbde55bb145d9ae1dd146d62a89c02e95ddb73e9",
+  "v4Runner": {
+    "git": "7ae44373c5a8c131aa5d1efc2f725ad429f702d0",
+    "sha256": "df7a0a78a45cfc59374d6c18ff713ea7d2b0a5e437ad85e79f38c7707c22da14",
+    "path": "actual-stills-v4-lean.py"
+  },
+  "independentImageAudit": {
+    "git": "6c8a2c6fd6fdec2cefa725ca81213343da5c35ae",
+    "sha256": "3538eed80a56a47f39c6c90f4d628750307918f1b5e07daa1aad3ba4076f958b",
+    "path": "visual-audit-v4-lean.py"
+  },
+  "scope": "Separate V4 lean still candidate; actual V3 full proof remains immutable. No repeat of body183/near915/owner33/closed-door direct rays or dense masks, use previous actual V3 proof only after fresh exact source reimport/camera equivalence. Historical first-hit masks only overlay for per-role descriptive stats, not fresh opacity/visual quality proof. No video, no source geometry/lighting/camera change.",
+  "freshChecks": [
+    "Verify exact immutable V3 actual receipt SHA runtime env and all7+pane rollback; historical mask exact bytes, accepted private derivative read-only bytes exact",
+    "Fresh original raw+deterministic derivative build and compare bytes to accepted private derivative; reimport actual and compare previous native per-node positions/faces/line endpoints/material source, same accepted private pane precision correction and rollback",
+    "Fresh exact native189990+oldSite90+court720=190800 tris/987 meshes, no native design/stock mutation; exact base source geometry/material fingerprints and supplemental materials/links, all14 reference lights, live neutral world and historical render settings",
+    "All18 camera transforms exact against accepted V3 actual receipt, selected anchor index only. Fixed 640×36032spp CPU1 seed17, no denoise, no persistent data; exact camera matrix/lens/source/rig/settings/live world before+after, no resetting camera during guard.",
+    "PNG RGB8 exact dimensions and raw/decoded hashes, single immutable requested frame, exact rollback; independent audit after actual."
+  ],
+  "resourcePolicy": {
+    "unchangedInitialInProcessMemAvailableKiB": 4500000,
+    "unchangedPreRenderInProcessMemAvailableKiB": 4500000,
+    "diskBytes": 314572800,
+    "leanChanges": [
+      "Do not build BVH or 3 dense owner masks in V4; rely solely on immutable complete V3 accepted proof after fresh exact source/camera equivalence.",
+      "Rebuild private derivative bytes and verify accepted file exact; read-only reuse accepted V3 private GLB path, no additional tmpfs copy. Source archive reproduces hash; not claim remote direct binary.",
+      "Release verification-only refs/buffers and GC before pre-render threshold; no scene datablock deletion. Record before/after MemAvailable/RSS; memory improvement not measured yet."
+    ],
+    "onFail": "HOLD, no render; retain actual logs and original V3/V1/V2 proof, never lower threshold."
+  },
+  "serial": {
+    "oneProcessPerAnchor": true,
+    "indices": [
+      2,
+      8,
+      14
+    ],
+    "exactCommandTemplate": "EAST34_ENTRY_STATIC_SHA=9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43 blender -b -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/actual-stills-v4-lean.py -- 2",
+    "freshOutput": "actual-stills-v4-lean-{2|8|14}",
+    "noCombinedHeavyProcesses": true
+  },
+  "nonClaims": [
+    "No actual V4 image today until root executes and verifies.",
+    "No repeated body/mask proof in V4.",
+    "No native placement, price, real site, optical/physical access, AAA, video."
+  ]
+}
