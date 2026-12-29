@@ -1,0 +1,78 @@
+{
+  "terminal": "SOURCE_ONLY_EAST34_V5_FRAME14_EXTERNAL_OIDN32_V1_PREREG",
+  "actual": false,
+  "priorIntegratedOIDNHOLD": {
+    "receipt": "becb389149a8caa70960f6c1b6600f3541874afd",
+    "log": "ba5308754048acd68eea6432fda2fbf76791cd03",
+    "reason": "compiled _cycles.with_openimagedenoise=false before any render; zero frames; retained"
+  },
+  "source": {
+    "snapshotSHA": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "historicalPngSHA": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+    "historicalDecodedSHA": "423fe59567ec1543c3276f286e080b216a1f5084efaa264a0b7a46fa58d55105",
+    "staticMaskSHA": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "sourceFingerprint": "e922a08b5cfa7d2fac70da0e155315bafd005a9c8f35e09f5b1ffa075759953f",
+    "same32FixedCPU1": true
+  },
+  "arms": "A0 one fresh exact raw OFF render and same Render Result EXR; B external official OIDN CPU HDR beauty only; A1 immutable float PFM and historical PNG copy, expressly not another render. Display A0,B,A1 exact saved snapshot AgX, no rays. Actual A0 replay max2DN per RGB channel qualification before comparison; if replay fails B result unusable. No source/material/lighting/camera/geometry or tone/clamp changes. No guides/no input scale, no simulated guide claim.",
+  "oidn": {
+    "version": "2.5.1",
+    "receiptSHA": "78aeb2f248e332ca552e5eacff0f8f79201cf627b1225ac8c10cd0065c81461d",
+    "archiveSHA": "743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6",
+    "cliSHA": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c",
+    "localVerifiedOfficialDocs": "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/doc/README.md",
+    "cli": "-d cpu -f RT --hdr A0.pfm -o B.pfm --threads 1 --affinity 0 -q high"
+  },
+  "gates": {
+    "priorV1ExactROIOwnersAndThresholds": "d3bd749700da40b4abc1d0cff348f47cb4466d6f",
+    "noiseHPReductionMin": 0.35,
+    "displayMeanDeltaAbsDN": 3,
+    "displayMedianDeltaAbsDN": 5,
+    "filteredLinearMeanDeltaAbsRelative": 0.05,
+    "hotspotMeanMedianP95AbsDN": [
+      2,
+      3,
+      3
+    ],
+    "hotspotLinearMeanDeltaAbsRelative": 0.05,
+    "globalChannelMeanAbsDN": 3,
+    "nearWhiteClipIncreaseMax": 0.001,
+    "edgeContrastRatio": [
+      0.85,
+      1.15
+    ],
+    "edgeShiftMaxPx": 0.75,
+    "edgeWidthGrowthMaxPx": 0.5,
+    "resourcePreMemAvailableKiB": 4500000,
+    "resourcePreDiskEachMiB": 300,
+    "actualTraceMinMemAvailableKiB": 3145728,
+    "renderPlusMeasuredFilterAndDisplaySaveAtMost1p25x": true,
+    "postprocessSeparateProcessPeakAtMost1p25xAnd128MiBExtra": true,
+    "excludeProcessStartupFromTimeMetric": true,
+    "noTotalTimeOrMemorySavingsClaim": true
+  },
+  "sourceFiles": [
+    [
+      "east34-external-oidn32-v1-fresh.py",
+      "71133e57eecb6e361af8a8ad5917b4cef944d045"
+    ],
+    [
+      "east34-external-oidn32-v1-filter.py",
+      "3110814986bf86aaca8322d0536183fc727e734a"
+    ],
+    [
+      "east34-external-oidn32-v1-display.py",
+      "5aadabad7c2814ce8765284e343af1d5f7e84d21"
+    ],
+    [
+      "east34-external-oidn32-v1-audit.py",
+      "3e999da00cdcdb949705bb163eefebef45897d96"
+    ],
+    [
+      "run-east34-external-oidn32-v1.sh",
+      "c5d771d4f0040997f6e8a8cececc8b17ebe14e4b"
+    ]
+  ],
+  "sourceValidation": "all 4 AST plus generated source AST parsed; shell bash-n PASS; no actual execution",
+  "scope": "Single still only, postprocess not Cycles integration or native/radiometric convergence; local visual review and whole CG/video/physical HOLD separate. Prior W1 and MUGI OIDN HOLDs retained."
+}
