@@ -1,0 +1,84 @@
+{
+  "schema": "a3-worker-raster-imagebitmap-1317-execution-prereg",
+  "terminal": "SOURCE_ONLY_NO_EXECUTION",
+  "sourcePrereg": "56248d455fdaa62922083163c72a14fb2ac70719",
+  "adoptedBase": {
+    "commit": "e28ddbc0e9da879f2ad949da225b880ad34903b7",
+    "source": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ],
+    "proofLocal": "/tmp/asset-validation-imagebitmap-1316-root-adoption-proof.json",
+    "proofSHA": "e4abf4e995aa3e655d9daf9eb29694cbf76bb61ee455d43e752c635ee59949fb",
+    "fullActual": [
+      501,
+      5046
+    ],
+    "raw4ActualArchive": "4b57cc8f84e96f8c1212210efaa6ddc9aac4e830"
+  },
+  "runner": {
+    "git": "8d07dfc241457b981758ab76b01d3a16019689fe",
+    "sha256": "cc1664e64634a8c25c5a7ac9624068827cdba42640468046d9e4093a8f0641f6",
+    "bytes": 11878,
+    "path": "/tmp/run-a3-worker-raster-imagebitmap-1316.py",
+    "command": "python /tmp/run-a3-worker-raster-imagebitmap-1316.py <verify|stage|target|app-tsc|node-tsc|full|off-build> [--arm a0|b]",
+    "payload": "/tmp/a3-worker-raster-imagebitmap-v1-payload",
+    "a0Expected": "5 failed exact first close at88:31 +5 pass",
+    "bTargetExpected": [
+      3,
+      41
+    ],
+    "fullExpected": [
+      502,
+      5056
+    ],
+    "offExpected": "old 7 non-index files byte direct exact unchanged; new index; default flags off"
+  },
+  "parity": {
+    "status": "PRIVATE SOURCE-BOUND ACTUAL CPU WORKER REQUALIFICATION NOT LAUNCHED",
+    "priorOldA3": {
+      "first": "b1f9a41985e2b16c1ca23f33fde1bba940c5346c7c445e1af5c3c274ad4be9ce",
+      "cjk": "88fe147d54aa038e49fe46018a29dce6d292b5f7c50d841fcd469aee38d71533",
+      "source": "/tmp/main-plan-pdf-physical-audit-native",
+      "scope": "older cafe/atelier Skia direct assembly, not actual worker; retain old artifact/quality hold, not claim cross-source PDF exact"
+    },
+    "input": {
+      "path": "/tmp/mugi-bl039-link-v1.floorplan.json",
+      "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "fixtures": 30,
+      "assets": 16,
+      "underlays": 0
+    },
+    "syntheticPrivatePNG": {
+      "bytes": 93,
+      "sha256": "1cee8dbc707c91d53cc048c3d5cc0de166d9a1d059e0faa2efa7c067860c33a9",
+      "geometry": "8x8 four RGB quadrants, original generic test data, no physical/source/layout claim",
+      "onlyPrivateDerivedInput": true
+    },
+    "files": [
+      {
+        "name": "scripts/offline-cg/a3WorkerRasterParity.worker.ts",
+        "git": "960a3f97f73894a397e418de89f981ff44815677",
+        "sha256": "73b526688a13e7132b275636b5a697bd5d39de8a58da1f8ce6c5983401f700d9",
+        "bytes": 7750
+      },
+      {
+        "name": "scripts/offline-cg/vitest.a3-worker-raster-parity.config.ts",
+        "git": "58599ce7ffaeaa494b6c67daa47b3418e6ff231b",
+        "sha256": "5b0ff785aa04ea78ef08de0e988aedaea021ed1774c32f5fdcb5713134f10524",
+        "bytes": 211
+      },
+      {
+        "name": "compare.py",
+        "git": "a8857ffd4b3bb9f3aa5adacfc532898c391b7481",
+        "sha256": "7f9110a78f79980af5d920ede02005710a4368c2826df3628931a2b5ca1a9fd1",
+        "bytes": 3134
+      }
+    ],
+    "stage": "Fresh `/tmp/a3-worker-raster-parity-stage-{a0,b,a1}`; src symlink to exact `/tmp/a3-worker-raster-imagebitmap-1316-{a0,b,a0}/src` only; node_modules/public symlink from corresponding stage; copy package.json/lock/config only; restore 2 scripts under private scripts/offline-cg (never modify adopted source, normal unit stage scripts57 or default included test list); actual script independently exact source inventory and Skia backend binary pins. Create fresh output dirs `/tmp/a3-worker-raster-parity-{a0,b,a1}`. Separate processes, all VITE_ flags / NODE_OPTIONS unset, preserve existing NODE_PATH for pinned native backend, no browser. Root only launch if >=4GiB and CPU1 free.",
+    "command": "cd <private-stage>; FLOORPLAN_A3_WORKER_ARM=<a0|b|a1> FLOORPLAN_A3_WORKER_OUT=/tmp/a3-worker-raster-parity-<arm> taskset -c 0 node node_modules/vitest/vitest.mjs run --config scripts/offline-cg/vitest.a3-worker-raster-parity.config.ts",
+    "compare": "python /tmp/a3-worker-raster-parity-compare.py --out /tmp/a3-worker-raster-parity-independent.json",
+    "strictExpected": "All 9 files each exact byte A0/B/A1 including original JSON, private derived input, PNG, ordinary SVG/DXF/PDF and private-underlay SVG/DXF/PDF. Actual worker module onmessage direct on Node native CPU Skia, decode one PNG (actual C.loadImage), instrument synthetic close called once on wrapper (does not release real browser memory), actual native PDF image pixel extraction 3360x2376 RGB and underlay changes >0 decoded pixels. No masks/byte normalization, stop first HOLD. No native browser, old archive direct parity only if exact source/renderer inputs match, no publication."
+  },
+  "raw4Separate": "After full/off and CPU parity, prepare fresh raw4 source repin 1317 against actual adopted1316 using same 4 GLB/worker receipts and exact source2-path diff; no direct adoption from these source gates. Existing browser public A3 ZIP/UX/live native memory gate remains HOLD pending supported browser. Do not repeat fallback or relax thresholds."
+}

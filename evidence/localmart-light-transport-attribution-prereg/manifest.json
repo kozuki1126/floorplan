@@ -1,0 +1,42 @@
+{
+  "schema": "localmart-close-light-transport-attribution-prereg-v1",
+  "status": "SOURCE_ONLY_DIAGNOSTIC_PLAN_NO_RENDER",
+  "priority": "After source-preserving sampling and RR attempts failed, measure which existing illumination group contributes source-linear spatial variation before modifying lighting. Do not assume external rig is waste or native source light is noisy.",
+  "priorActual": {
+    "minBounceArchiveGit": "5709cd70421f5f661ac7d648d2f40a4fc3beb024",
+    "adaptiveArchiveGit": "b26aab0021aeffab7886d7dbffa9334eddc8f744",
+    "mugiGuideArchiveGit": "00b1abdeb567c915227561c56fed97c0564bf70c",
+    "fixedLocalmart32ReceiptSHA": "adeb91a64ef6bc6da6f4cd055a95493aca9ecbbaa547d376ffe65f0acf10cba9",
+    "localmartFixed96ReceiptSHA": "b3187b37e08596c7f4e538e76a16f418414b2fc0aa83b098b2510fd98fa9ea84",
+    "priorLocalmartGuideWideScope": "true source sales-wide guide ranges valid but direct→reconstructed display strict HOLD, separate from close view",
+    "currentSource": "raw0d75ab973016cc892fe5bdfe5f55c029b017653ebd27f01dfaf15ef90f56808b, 103406tri native+10920 CG prop tris, 126 fictional packaged props, 15 lamps, neutral world. Fixed 640×360 close camera,32spp seed17 min0 max6 diffuse3 glossy3 transmission4 adaptive/guiding/denoise=false. Real XFX native OFF fixtures, associated analytic lights are CG only, 3 external large illustrative lamps."
+  },
+  "officialPrimary": [
+    "https://docs.blender.org/manual/en/4.3/render/layers/passes.html",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/sync.cpp#L696-L707",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/engine.py#L236-L248"
+  ],
+  "exactFourGroups": [
+    {
+      "id": "SOURCE_XFX12",
+      "scope": "12 existing named source-linked analytic area objects, exact sourceOwnerId and rig prior receipt, no energy change. Native physical models remain OFF."
+    },
+    {
+      "id": "EXTERNAL_RIG3",
+      "scope": "three existing illustrative area lamps, exact previous positions/energy/orientation."
+    },
+    {
+      "id": "NEUTRAL_WORLD",
+      "scope": "existing constant world shader color .65/.65/.65 strength .45."
+    },
+    {
+      "id": "MESH_EMISSION",
+      "scope": "all existing imported mesh objects+18 private stock meshes only for lightgroup attribution metadata, non-emissive objects contribute zero; no material change or emission created."
+    }
+  ],
+  "capturePlan": "Reuse exact close32 source producer (existing minbounce32 A0 wrapper or old close96 source composition, min0 preimage). Before capture exact native/import/material/source digest, camera/BVH, all15 lights and stock rows; assert original Object/World lightgroup assignments empty and no preexisting groups; assign only four unique named attribution groups. Blender actual API readback Object/World lightgroup and ViewLayer lightgroups exact; if unsupported HOLD no fallback. Add five genuine 32-bit RGB ZIP EXRs from compositor Image plus Combined_SOURCE_XFX12, Combined_EXTERNAL_RIG3, Combined_NEUTRAL_WORLD, Combined_MESH_EMISSION (official socket names). All outputs same source/pose/samples/seed. Identity PNG direct compare against historical32 decoded exact; if mismatch retain independent historical pixel HOLD and do not label product/source-equivalent output; this predeclared attribution-only scope can independently report closure if source exact, but not claiming render replacement. No denoising albedo or normal, no filters, no changing per-group color/intensity, no actual relight or finished image. Restore all lightgroup properties in private scene, original native/GLB untouched.",
+  "linearClosure": "Read actual FLOAT32 RGB EXRs independently and verify exact dimensions/channels/hash/full finite nonnegative range; add group arrays in float64, compare raw Combined linear per-channel, alpha opaque. Predeclared nonnegative roundoff hypothesis bound 2*gamma_(32*32+4)*max(sum groups,abs(Combined)) + one smallest normal float32 (u=2^-24); 32 contributions/sample is conservative *hypothesis* not proven per-path count; no threshold increase, record all residuals and count outside. If closure fails or unassigned source exists no quantitative attribution admissible. No independent group AGX conversion/PNG summing (nonlinear).",
+  "roiAnalysis": "Frozen exact prior source planar3 boxes (wall/chilled1/chilled2) SHA4a6d7a96f23a61d2004fcf89f955a8b37f1784c20d29a5ccb6d705c9752e6d76. For each group compute mean linear luma, fraction of total linear mean, median absolute x/y adjacent differences; for common exact ROI compute signed covariance of adjacent-difference vectors with total / variance(total), plus group covariance matrix; record closure and any negative covariance; not pure MC variance (real texture/spatial signal). Source boundaries and owner ROI fixed independently. If negligible mean but high covariance measured, inspect further source transport; do not automatically dim/delete, and no inference cause from light-group only. One more orthogonal future split diffuse direct/indirect/glossy/transmission only if attribution supports need; don't pack both into first capture.",
+  "resource": "One 640×360 32spp CPU1 fresh pass, 5 × 640×360×3×4 ≈13.8MB uncompressed linear buffers; actual peak RSS and elapsed separately with monitor, start4GiB/stop2GiB, cap240s. No performance gain claim, measurement overhead expected; no heavy now.",
+  "decision": "No sufficiently source-proven light transport modification yet because 3 exterior lights are illustrative but may legitimately contribute through glass/indirect and all 12 XFX analytic lights are source-linked reference, not measured photometry. The next high-value action is attribution (not light optimization). After actual validated decomposition, choose fixed one-variable source-supported intervention or HOLD if not actionable."
+}
