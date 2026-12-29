@@ -1,0 +1,212 @@
+{
+  "schema": "east34-v5-materialized-actual-pass",
+  "terminal": "MATERIALIZED_EAST34_V5_SNAPSHOT_PENDING_FRESH_REOPEN",
+  "scope": "Exact disk-backed compressed Blender snapshot materialized from verified prior source; no actual render in this stage. No measured renderer memory improvement from stage1, no body/near/mask repeat, no native design, physical entry, optical, real property, AAA or video claim.",
+  "sourcePrereg": "9e77d250602a3e40a9cc3ab59d025e54521a703a",
+  "sourceFiles": [
+    {
+      "name": "v5-scene-contract.py",
+      "oid": "68da9d78be0e0538762b4ad191f002577538b483",
+      "sha256": "b407027746e006fd69620de9c2ab671e0e7285e178c6013952ffdc8aa5dbdb9d"
+    },
+    {
+      "name": "v5-materialize-scene-compressed-cap.py",
+      "oid": "121bd40eede00886b90a5dd48f9b8692194783a5",
+      "sha256": "45b1fadb0e30ea677abace1559e6bcd31da88da07247b6fe8d6194c5a8c24928"
+    },
+    {
+      "name": "v5-fresh-reopen-render-capped.py",
+      "oid": "2864535bacd7a7ea7e69d0332164dcc72f7b68c3",
+      "sha256": "c5008fae8f5fef262d61b4daf2d915d6cd3bda88e7d37dcc95d15c30550f11b6"
+    }
+  ],
+  "acceptedV3ReceiptSha256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+  "acceptedV3ArchiveManifestGit": "e64645532c56f156fa7c4c34b36f249ce835e799",
+  "priorV4ResourceHoldSha256": "57489badb474a40b16b030a22958cfec4ab6652da83296199420542e86f00837",
+  "snapshot": {
+    "file": "east34-accepted-v5.blend",
+    "bytes": 4284153,
+    "sha256": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "compressed": true,
+    "magic": "28 b5 2f fd",
+    "diskBacked": true,
+    "sourceCameraFrame": 14,
+    "capBytes": 104857600,
+    "reserveBytes": 314572800
+  },
+  "receiptSha256": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+  "logSha256": "721098402d8d2c7af8ca5c7fdadb96f24cfdad7564a2eb9e09d3adf178e3d67e",
+  "actual": {
+    "preSaveSourceCameraRigExact": true,
+    "postSaveSourceCameraRigExact": true,
+    "privatePrecisionA1Exact": true,
+    "routeBodyNearMasksRepeated": false,
+    "all18ActualCameraTransformsExact": true,
+    "perNodeGeometryMaterialExact": true,
+    "sourceRosterObjects": 1164,
+    "meshObjects": 987,
+    "emptyObjects": 177,
+    "triangles": 190800,
+    "nativeTriangles": 189990,
+    "referenceLights": 14,
+    "uniquePackedImageEntries": 293,
+    "logicalPackedBytes": 14917068,
+    "preSaveMemAvailableKiB": 4348668,
+    "postSaveMemAvailableKiB": 4360932,
+    "preSaveRSSKiB": 602884,
+    "postSaveRSSKiB": 595768,
+    "postSaveFreeDiskBytes": 433549312,
+    "frames": 0
+  },
+  "independentCheck": "All nine V3 substantive fields exact (actualTriangleRoster, sourceFingerprint, priorContextFingerprint, newContextFingerprint, combinedSourceFingerprint, sourceSupplementalFingerprint, rig, settings, cameraTransforms), actual snapshot raw digest/size/cap, packed names unique and packed files closure, all21 archive parts exact readback of raw base64 generated from local files. Snapshot file is compressed zstd header, actual fresh reopen/render is separate evidence.",
+  "restore": "Decode each ordered base64 text blob independently; concatenate in part-number order; verify each raw length/SHA256 and entire file exact SHA/length. All parts raw≤294912 bytes. Do not treat materialization receipt as render proof.",
+  "files": [
+    {
+      "name": "east34-accepted-v5.blend",
+      "bytes": 4284153,
+      "sha256": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+      "parts": [
+        {
+          "name": "east34-accepted-v5.blend.part-00.base64",
+          "oid": "4d0a0f0b2da6e0eb6315cb74a2e8bd43493efce3",
+          "rawBytes": 294912,
+          "rawSHA256": "0f141e7ed47734f7311877013794df6a90dc3fd5790c4f3e0716683786aa1e87"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-01.base64",
+          "oid": "a1684c07b5e8b0b59db16fa7a75bf7d2c4ff71d8",
+          "rawBytes": 294912,
+          "rawSHA256": "13e31f8aec875e8167d15764ca6c020b603666ae10ecb46311184709d64e2c53"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-02.base64",
+          "oid": "d15404f438f3d75cbe69fb4a0cf808cd37cd3d8c",
+          "rawBytes": 294912,
+          "rawSHA256": "194cb55fcf7529f4653b4bc7cbb247419406d4469a7978f831dfe6f44d766653"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-03.base64",
+          "oid": "9edc3c6bae9437e12a060733c62ac24370d069dd",
+          "rawBytes": 294912,
+          "rawSHA256": "d24e034504ba1f03b9b42a54af354f7a646604a15c0fb309fe2a218f2b984a3e"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-04.base64",
+          "oid": "1739dbbed7e5f28458d3d10c87b3412066f227d3",
+          "rawBytes": 294912,
+          "rawSHA256": "8b85056d47807875cde50b0f2ffdf3ebfc7812402c1e241de0ea4f3e8efcb88f"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-05.base64",
+          "oid": "8c0dccfbae29be6760b49c8133af43811ad8690c",
+          "rawBytes": 294912,
+          "rawSHA256": "300829af72c66d8fe0dfed3a3e50d65dcfb1ccc8d299de2fd3e55d4838ebd007"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-06.base64",
+          "oid": "e0c163152f727a9cf430d7164b48be6c0cbcf322",
+          "rawBytes": 294912,
+          "rawSHA256": "ef0dc954e284238b244afe4b7b9bad9958e100a43219ee5c4d045f6edb902e08"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-07.base64",
+          "oid": "1760f0de6c9ed50edd56000685760090233252e9",
+          "rawBytes": 294912,
+          "rawSHA256": "d249d71d70e4dcc24d50b81aa352ded1db4fe70fbd566a92c7544f41624c5246"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-08.base64",
+          "oid": "9f6f4d0a081e9bf1d5b52481180c0be96f5bb725",
+          "rawBytes": 294912,
+          "rawSHA256": "6b83a793a62299227098b9ff840c4f7ca7429e4fb6dd4abdd779cdf5c65c501a"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-09.base64",
+          "oid": "76a9fc38b09ebed7055b9419b909370da47e3a65",
+          "rawBytes": 294912,
+          "rawSHA256": "9e051c8d33e914372c330eb5c12c65bccffd6866d9b539a1eedd884034efebfe"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-10.base64",
+          "oid": "6971899bc1e2e6c9918d095b93741560e0557945",
+          "rawBytes": 294912,
+          "rawSHA256": "cf882874206f3f19973a8ab8171a346d37545e0eee1682eb377e37ed6569d200"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-11.base64",
+          "oid": "9a32576573dc70aa84ff53cf7a8f0443e2e3591f",
+          "rawBytes": 294912,
+          "rawSHA256": "aaf392ef758c6dd72c6e87392c6ed100ddb352b7181b793eca83663b511d0d61"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-12.base64",
+          "oid": "81ca908fb352c292c81d858c6138b89d37c6e221",
+          "rawBytes": 294912,
+          "rawSHA256": "1997601033a59715808864873a4c7a8683be43a9acf84fc5364e4eb4c72a046f"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-13.base64",
+          "oid": "d6e907a83608f63f411e122341f757e4f32d802b",
+          "rawBytes": 294912,
+          "rawSHA256": "c1e7d0d59f1738dc6b363e8177259c4c20268f0be3e779ab1e4782dbd6640238"
+        },
+        {
+          "name": "east34-accepted-v5.blend.part-14.base64",
+          "oid": "06521c15fd756f2cb14f317d3fa5b7396d6c9e12",
+          "rawBytes": 155385,
+          "rawSHA256": "0bd2d0d902159a67f8783ea9c6bc1b1687a8a9417a32d62df99e84d17afca32b"
+        }
+      ]
+    },
+    {
+      "name": "receipt.json",
+      "bytes": 1330193,
+      "sha256": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+      "parts": [
+        {
+          "name": "receipt.json.part-00.base64",
+          "oid": "b171a86da3953fedd5e62675d47ef13d3a603dd4",
+          "rawBytes": 294912,
+          "rawSHA256": "4fbae559f559ae3e432a8d9e3f7a97348d79b7fc0c059dcd3181b40f3e7227cd"
+        },
+        {
+          "name": "receipt.json.part-01.base64",
+          "oid": "e2111a3cda0b6d007f9465ce97f60582538bc7fc",
+          "rawBytes": 294912,
+          "rawSHA256": "3819007df3ef0763458f7c71a67d378e527eb3e1a820e8f0b0caa96caaf6d81f"
+        },
+        {
+          "name": "receipt.json.part-02.base64",
+          "oid": "37ce7568b7f8392d35eeb111c30a80a24bac6870",
+          "rawBytes": 294912,
+          "rawSHA256": "78d9938b1a1f70d15c625889a8cca2a929422ef044f2bd60cb7c7609243d3692"
+        },
+        {
+          "name": "receipt.json.part-03.base64",
+          "oid": "7ff968ba3247c7d7aa282fb55dd634e96e303527",
+          "rawBytes": 294912,
+          "rawSHA256": "6b2066d15769e30f1a437035dc11c025e7afc1a805a58f32436110d64c48e391"
+        },
+        {
+          "name": "receipt.json.part-04.base64",
+          "oid": "44c14723164bc2f42b85dbb8d56d1f864a9f9c96",
+          "rawBytes": 150545,
+          "rawSHA256": "bc2539daa0f1b13f81669127ffedb3a91bc68fbbdd01f9990b03c5dc669f1b16"
+        }
+      ]
+    },
+    {
+      "name": "v5-materialize-compressed-cap-root.log",
+      "bytes": 42434,
+      "sha256": "721098402d8d2c7af8ca5c7fdadb96f24cfdad7564a2eb9e09d3adf178e3d67e",
+      "parts": [
+        {
+          "name": "v5-materialize-compressed-cap-root.log.part-00.base64",
+          "oid": "66240d0e107b10617702019f36b99f56d52fe769",
+          "rawBytes": 42434,
+          "rawSHA256": "721098402d8d2c7af8ca5c7fdadb96f24cfdad7564a2eb9e09d3adf178e3d67e"
+        }
+      ]
+    }
+  ]
+}

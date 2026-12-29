@@ -1,0 +1,88 @@
+{
+  "terminal": "ATELIER_ZONE3_INDEXED_EXISTING_PRIVATE_EXPORT_APP1508_SOURCE_ONLY_PREREG",
+  "baseSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "candidateSource": [
+    1508,
+    "b25f7f9e872dd7ea85d4939f34a16085b568de774f7cb4dc584d8228683db467"
+  ],
+  "physicalSource": [
+    1508,
+    "caa0d30fa48799e847cc8ebab217a5eb4f5f6595705114883ad6e8038f193d6c"
+  ],
+  "files": {
+    "actual-worker.test.ts": {
+      "bytes": 4802,
+      "sha256": "7e7a33140aaa04b0e233ece3ef14aaeafea983f435a9298a5cad496085521fc0",
+      "git": "3ec5de148545e63c6f6df2e320ec647159443868"
+    },
+    "payload/src/lib/atelierZone3IndexedPrivateBuildV1.test.ts": {
+      "bytes": 2666,
+      "sha256": "24f6e74b4cc600d73a8eb7a1a5f5f45b109e245eb2e8de88132a20b75d52ef20",
+      "git": "768a37e908f230b303ab9141c6a8f45fc09cb0b7"
+    },
+    "payload/src/lib/atelierZone3IndexedPrivateBuildV1.ts": {
+      "bytes": 7188,
+      "sha256": "0d31299d971a07e943baedfb80106133cd1fc72559c6debdf5562becc257d1e9",
+      "git": "d724e2d7095b4e59b72d5f9fbfb6e41f1a0c0213"
+    },
+    "payload/src/lib/atelierZone3IndexedReferenceV1.test.ts": {
+      "bytes": 3733,
+      "sha256": "a05cf520a228764c99baa4f61b1a4913201874f270e79bec3cb3369d8a67161f",
+      "git": "1d0c5dde71939c6a49646e94c0d15f897b304f04"
+    },
+    "payload/src/lib/atelierZone3IndexedReferenceV1.ts": {
+      "bytes": 15519,
+      "sha256": "a1c315fd528a2b6739104d393826679facd7514b61490f99049601bc68fca775",
+      "git": "c3972f706776a820d12c967e2adc2fd9ee63b9e4"
+    },
+    "payload/vite.config.ts": {
+      "bytes": 21417,
+      "sha256": "37cf4b7e1643dbda4184680637a6f21a66b414d1f8b5b7a92bb314d50758e42c",
+      "git": "19579fdd4c0c0842e15b9398249d8893e388d807"
+    },
+    "plan.json": {
+      "bytes": 18267,
+      "sha256": "be1a4c1348d63bf2b182a205cfb6a1b1444e996bdeacffbab3c772b0bddda6c4",
+      "git": "15b8a8e4b4eb3c063bec2aec4629edc5de6f9452"
+    },
+    "stage.py": {
+      "bytes": 7369,
+      "sha256": "96d8a7142b901ea70bc22161a8139d3ae4226ce0bc407ca37cc20db21f0827c7",
+      "git": "d7a1d957a15b99063d7791ca98573d3c2b38a7d5"
+    },
+    "transform-proof.json": {
+      "bytes": 7934,
+      "sha256": "aa92cbc62916e415fc4ec6c11844bcdc48f9107926320b002c093517e198e975",
+      "git": "07eeb16de0f191a4e357e63a7a454f60d0bfac61"
+    }
+  },
+  "all4NewSourcePaths": [
+    "src/lib/atelierZone3IndexedPrivateBuildV1.test.ts",
+    "src/lib/atelierZone3IndexedReferenceV1.test.ts",
+    "src/lib/atelierZone3IndexedPrivateBuildV1.ts",
+    "src/lib/atelierZone3IndexedReferenceV1.ts"
+  ],
+  "newVite": {
+    "bytes": 21417,
+    "sha256": "37cf4b7e1643dbda4184680637a6f21a66b414d1f8b5b7a92bb314d50758e42c",
+    "git": "19579fdd4c0c0842e15b9398249d8893e388d807"
+  },
+  "prior131StaticExactRequired": true,
+  "newPairedFlagOnly": true,
+  "newPositive1Negative24Prereg": true,
+  "sourceReadOnlyPreflightPass": true,
+  "actualNotRun": true,
+  "ordinaryAppPlanUnchanged": true,
+  "oldAtelierV1Unchanged": true,
+  "noBrowser": true,
+  "noPublic": true,
+  "noAdoption": true,
+  "archive": {
+    "bytes": 21096,
+    "sha256": "ba36ceb9ec95718ca63f61ae6845fc78276d8b9d2d0bafc47cb08807e552cee5",
+    "git": "6bcda7e3756f9b38e4eab5b3be6a468ce2b973b9"
+  }
+}
