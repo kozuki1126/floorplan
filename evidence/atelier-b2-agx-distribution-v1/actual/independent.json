@@ -1,0 +1,57 @@
+{
+  "terminal": "B2_AGX_OBSERVED_DISTRIBUTION_MAPPING_DECOMPOSITION_PASS_ONLY",
+  "priorB2HOLDUnchanged": true,
+  "noRender": true,
+  "wholeQualityAdmission": false,
+  "radiometricConvergenceProved": false,
+  "nativeReplayDifferences": {
+    "A0": {
+      "maxDN": 2,
+      "differentPixels": 162371,
+      "nativeDecodeExact": false
+    },
+    "B96": {
+      "maxDN": 2,
+      "differentPixels": 162990,
+      "nativeDecodeExact": false
+    },
+    "A1": {
+      "maxDN": 2,
+      "differentPixels": 162371,
+      "nativeDecodeExact": false
+    }
+  },
+  "roiMeanDisplayDN": {
+    "native32": 129.84456899999998,
+    "native96": 142.078975375,
+    "replayRaw32": 129.41979487499998,
+    "replayRaw96": 141.6468475,
+    "meanRGBPatch32": 145.40740000000002,
+    "meanRGBPatch96": 145.40740000000002
+  },
+  "decomposition": {
+    "native32To96DeltaDN": 12.23440637500002,
+    "sameReplayRawDeltaDN": 12.227052625000027,
+    "mappedMeanRGBDeltaDN": 0.0,
+    "distributionMappingGap32DN": -15.987605125000044,
+    "distributionMappingGap96DN": -3.760552500000017,
+    "distributionGapDeltaDN": 12.227052625000027,
+    "distributionFractionOfReplayDelta": 1.0,
+    "arithmeticClosureExact": true
+  },
+  "scope": "Exact same AgX pipeline decomposition for these two observed RGB pixel distributions only; not proof of true radiometric convergence, rendering sampling causation, denoiser validity, new scene or whole quality.",
+  "gates": {
+    "PriorW1ExactDisplayConfigOnlyResolutionChanged": true,
+    "FloorOwnerPureAll1600": true,
+    "ActualRawAndConstructedPatchFloatShaAllExact": true,
+    "A0A1ReplayDecodedExact": true,
+    "A0NativeReplayMax2DN": true,
+    "B96NativeReplayMax2DN": true,
+    "A1NativeReplayMax2DN": true,
+    "A0PatchOutsideDecodedExact": true,
+    "B96PatchOutsideDecodedExact": true,
+    "ReplayFloorMeanDeltaMatchesNativeWithin1DN": true,
+    "ConstantMeanRGBPatchDisplayDeltaAtMost2DN": true,
+    "DistributionGapSameSignAndAtLeast80pctOfRawDelta": true
+  }
+}
