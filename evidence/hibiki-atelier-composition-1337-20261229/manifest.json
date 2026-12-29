@@ -1,0 +1,61 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "Combined dormant HIBIKI 4 additions on ATELIER 1333",
+  "baseSourceProof": "2e57dcbcf51d37b6f3eb9778f983e485144db4a2",
+  "baseActualProof": "1cea291e9368fa7d504d23467c12b5fe2c851c43",
+  "base": [
+    1333,
+    "af7fad9a1c91d27b8fdf519ec91331c8b9dd0e2d3ab72a57294e7860469bcd44"
+  ],
+  "candidate": [
+    1337,
+    "5782fae5a4ad8afd6d6185a7e7a487fc62d9e5db72ab6c0963c4c5825df8a3ea"
+  ],
+  "expectedTargets": [
+    12,
+    37
+  ],
+  "defaultAndPrivateBuildAll8Exact1333": true,
+  "hibikiRuntimeWiring": false,
+  "normalPrimaryHold": true,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/continuationScheduleReferenceZipV1.test.ts",
+      "bytes": 6015,
+      "sha256": "ea5e373a8b9f9647723ada9d1be53d84729b2f5f03703add0f348acdce30aad1",
+      "git": "8e0059713aff02905f05acce8be0bdb20aa172e7"
+    },
+    {
+      "name": "payload/continuationScheduleReferenceZipV1.ts",
+      "bytes": 10255,
+      "sha256": "0430aef1872375f69f3639e76b47e11323ffd5cf814d33e822454aa0174dfac6",
+      "git": "286be6c7a95686c0580d4df4922d543b64ebf924"
+    },
+    {
+      "name": "payload/continuationScheduleTableReferenceV2.test.ts",
+      "bytes": 7161,
+      "sha256": "b62b2e6a516f8b1c4d65bb8d04f1b12b0b8bd6865e1057a23a2dcc470332158c",
+      "git": "75bb39ecd1746ee1327c296c9148bfef2bb41a9f"
+    },
+    {
+      "name": "payload/continuationScheduleTableReferenceV2.ts",
+      "bytes": 14404,
+      "sha256": "0b7b41459932f01b22dd6049e279644f38ee0cdf672f9d4d4aefb5f74cdd211a",
+      "git": "2a69af39b76916aa5d684275c6ab400b2354717b"
+    },
+    {
+      "name": "runners/build-gates.py",
+      "bytes": 2704,
+      "sha256": "2f3599dd9fa004d317178f986841a5c60085b556db83239b33f7ca8328f65860",
+      "git": "2358bc53a7038474a0f64bde483aedaf60b7f752"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 9751,
+      "sha256": "0c5dbdfdb71289e32577bb576a52546e0fe67b0a3b306397233ca5e5a001b4b7",
+      "git": "651cb0e35713387098027022f1261072f0542aee"
+    }
+  ]
+}
