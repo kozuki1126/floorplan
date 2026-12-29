@@ -1,0 +1,41 @@
+{
+  "terminal": "SOURCE_ONLY_ROOT_WALL_GAP1494_TMP_INITIAL_PREREG",
+  "sourceManifest": "d26ffb68b4b3c95fe3055e8a48299fde8fa97f44",
+  "source": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "runner": {
+    "path": "evidence/inspector-wall-gap-disclosure1490-requal/run-initial.py",
+    "git": "f148933ffbee3dfd509371c06255b56b2679f810",
+    "sha256": "9e230330749590eea04b686356223e9ca1e814aa9f5b05371ac535ea56ed1161"
+  },
+  "rootCommands": [
+    "python -B /tmp/inspector-wall-gap-disclosure1490-requal/run-initial.py --root-authorized-wall-gap-initial stage",
+    "python -B /tmp/inspector-wall-gap-disclosure1490-requal/run-initial.py --root-authorized-wall-gap-initial initial"
+  ],
+  "exactStage": "/tmp/inspector-wall-gap-disclosure1494-initial-actual",
+  "rootAuditSvgExcludedAndPreserved": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "resourceGates": {
+    "MemAvailableKiB": 4194304,
+    "workspaceDiskBytes": 419430400,
+    "tmpPreStageBytes": 471859200,
+    "tmpPostStageAndRunBytes": 419430400
+  },
+  "initialModes": [
+    "off",
+    "compact",
+    "compact-extended"
+  ],
+  "expectedEachFiles": 2,
+  "expectedEachTests": 6,
+  "noStageRun": true,
+  "noActualTests": true,
+  "noTscOrBuild": true,
+  "noBrowser": true,
+  "noAdoption": true
+}

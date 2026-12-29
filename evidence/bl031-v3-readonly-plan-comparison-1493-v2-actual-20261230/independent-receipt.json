@@ -1,0 +1,47 @@
+{
+  "status": "PASS_TARGET_AND_2TSC_ONLY_UNMOUNTED",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1493,
+    "731879f594e90c453420b71696c1b598c65a3c4a4b0d99f0e5d3a75ae6eaf7a2"
+  ],
+  "identicalBaseFiles": 1490,
+  "additions": {
+    "src/components/ArchiveBL031PlanComparisonCardV1.tsx": [
+      4159,
+      "261383e6d53a9c95afc4ee1b66c18604ba2e665492e19349bce00134ea124637"
+    ],
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx": [
+      7537,
+      "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6"
+    ],
+    "src/lib/archiveBL031PlanComparisonV1.ts": [
+      7223,
+      "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6"
+    ]
+  },
+  "scriptsExact": true,
+  "viteExact": true,
+  "appExact": true,
+  "target": "2 files/10 tests actual PASS",
+  "appTsc": "PASS exit0",
+  "nodeTsc": "PASS exit0",
+  "priorV1HoldPreserved": true,
+  "logHashes": {
+    "stage.json": "85c6df158c91da6efcc5fe899fc9baa70205db1576d6aabb2a5fce24cb28b4d3",
+    "target.json": "5bb91bee9bddf7cfcf5ecaf372bd38469c435eee359bc05f1569b7a9c060efad",
+    "target.log": "39c98f974abe956467b19e9e05757d0f8682db7084ba518e71ab4d2f10ab7c04",
+    "app-tsc.json": "cbb86d351dcb24f79647bfe49f4bbef2e1ec8082ae14ec8827f17b7cd39676ca",
+    "app-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-tsc.json": "653505bb70130a3204b26b42376b4be49625a051c6f58cfa9d40c1251c0451bf",
+    "node-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "terminal.json": "00fbccafbe98d7a7735e75f7371af10748210e7c967b5de0512bb04c90c75529"
+  },
+  "runtimeIntegrated": false,
+  "browserActual": false,
+  "SSRHtmlExported": false,
+  "nativeAdmission": false
+}
