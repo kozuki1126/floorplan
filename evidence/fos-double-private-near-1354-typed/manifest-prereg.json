@@ -1,0 +1,120 @@
+{
+  "terminal": "FOS_DOUBLE_PRIVATE_NEAR_TYPED_1354_CORRECTED_TEST_LITERAL_ONLY_ORIGINAL_HOLD_PRESERVED",
+  "priorPreregManifestGit": "211285869d9aeb1e943ec61e8615ce769bc3ca36",
+  "originalTarget5_23Pass": true,
+  "originalProjectAppTscHold": true,
+  "originalSource": [
+    1354,
+    "cbd6590a1e1101b6e66ffa71232f8723de8850deca82f6be3320bf4089b81ab0"
+  ],
+  "baseCommit": "86492f33eda8ab3da9a9085f59d031610f2a8e97",
+  "base": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "typedSource": [
+    1354,
+    "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+  ],
+  "correctedTestSourceGit": "e9e227ab2ca676166355132037009644db762bfa",
+  "correction": "one test-only literal mimeType image/png as const, no runtime or assertion changes, +9 bytes",
+  "emittedJsSHA": "6e57a1bd6c7668834a960e5105da27ce2f6736223c1966bf91bbdbfe63562e8b",
+  "emittedJsByteExact": true,
+  "otherThreePurePathsUnchangedGit": [
+    "1fc4a60e200c52f7c969e2ed102f8e18052831eb",
+    "21ee9a73ac2af31af0ae3cd84326f738d65ed885",
+    "a48ac4b116dfa10e5b3621d78bf7f8d239e74df0"
+  ],
+  "files": [
+    {
+      "path": "original-hold/target.json",
+      "git": "ef3bfd80af6ec2028a2530b25ba0cb2669fb91aa",
+      "sha256": "5174c6b93b175fa090ae2baaa54c3fbd990dd9ddcdbbed97d022545a6ee40304",
+      "bytes": 403,
+      "readbackExact": true
+    },
+    {
+      "path": "original-hold/target.log",
+      "git": "381a586ac74f58988800e6c80359c9554a9cbd3c",
+      "sha256": "572a908486e9a69da59b8e1d7f897b9263dd27ce5862522ecda2984731cc5b9b",
+      "bytes": 243,
+      "readbackExact": true
+    },
+    {
+      "path": "original-hold/app-tsc.json",
+      "git": "bfa63fd19a0a80b7b85c63ea29b3473fb11bcf01",
+      "sha256": "8d0f600b304d0e6aaf500acf954d43ee3fcb0c1a29fc95eb6ce68af284e17965",
+      "bytes": 327,
+      "readbackExact": true
+    },
+    {
+      "path": "original-hold/app-tsc.log",
+      "git": "3ccef90e099c5f11fe2645c44ec1d59781ff006e",
+      "sha256": "5aa9eef56c1f6153a663d06aa9894214797a3f5274f635bdd41e66c07a0e3a64",
+      "bytes": 670,
+      "readbackExact": true
+    },
+    {
+      "path": "payload/fosDoublePrivateNear.test.ts",
+      "git": "e9e227ab2ca676166355132037009644db762bfa",
+      "sha256": "1b08bedd1064e2a592e6dd9b5dcaae2826ef9ffc9b310d5e89443248c353f98c",
+      "bytes": 7304,
+      "readbackExact": true
+    },
+    {
+      "path": "type-only-proof.json",
+      "git": "c21694d5432b8ec5c1d42dd9c9e95357cc6beb4f",
+      "sha256": "7d45e23419c4b20fb120b6171029d371c73aeb9896df96c681203be801d6daa6",
+      "bytes": 568,
+      "readbackExact": true
+    },
+    {
+      "path": "stage.py",
+      "git": "564a3698c49979fd36377a2111ed27165bdd4c2e",
+      "sha256": "37928fb695aac4df26cc1af3d1c62d2ff03ecd4ba5391104d39439e86a4ee043",
+      "bytes": 8564,
+      "readbackExact": true
+    },
+    {
+      "path": "stage.json",
+      "git": "a1c40b06942cc615d3908b13ce1f34229cc20273",
+      "sha256": "e8c98b27aaba089cf5f2fd6d44103616d74c7aa1dd7a2c732181aafc6042443f",
+      "bytes": 3039,
+      "readbackExact": true
+    },
+    {
+      "path": "build-gates.py",
+      "git": "17e24c8d280bb726b4549f593a6e8abe895e8f97",
+      "sha256": "1e84b010b49d4df474608d0740db09b46a5a2080e778d48ec19b8416c1ad791f",
+      "bytes": 2251,
+      "readbackExact": true
+    },
+    {
+      "path": "raw-gates.py",
+      "git": "97551d95f2353e2d08f3c6d04fc4c6fd8f5015f6",
+      "sha256": "ade0d5785f262e0e209ba47a05d86023386acaaeefa45b84cc53184ac23424ee",
+      "bytes": 4478,
+      "readbackExact": true
+    },
+    {
+      "path": "raw.worker.ts",
+      "git": "ce23fa093dee5e76cff653a045e3eeba69c9ba44",
+      "sha256": "116b3854105d689baf9c93451fd1e768829a509013e3124326ffedd0f57f09b1",
+      "bytes": 7599,
+      "readbackExact": true
+    }
+  ],
+  "actualStageOnly": true,
+  "rootTypedActualSequenceLaunched": true,
+  "plannedTargetCounts": [
+    5,
+    23
+  ],
+  "plannedAppNodeTsc": true,
+  "plannedFourBuildsAll8Exact": true,
+  "plannedRaw18ABA54Exact": true,
+  "normalRegistryAdmission": false,
+  "runtimeAdmission": false,
+  "publicActivation": false,
+  "adoption": false
+}

@@ -1,0 +1,4 @@
+src/lib/fosDoublePrivateNear.test.ts(42,174): error TS2322: Type '{ name: string; mimeType: "application/pdf" | "image/jpeg" | "image/png" | "image/svg+xml" | "model/gltf-binary"; storageKey: string; byteLength: number; updatedAt: string; id: string; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'AssetModel'.
+  Type '{ id: string; name: string; storageKey: string; byteLength: number; updatedAt: string; mimeType: string; }' is not assignable to type 'AssetModel'.
+    Types of property 'mimeType' are incompatible.
+      Type 'string' is not assignable to type '"application/pdf" | "image/jpeg" | "image/png" | "image/svg+xml" | "model/gltf-binary"'.
