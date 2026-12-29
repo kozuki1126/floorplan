@@ -1,0 +1,68 @@
+{
+  "terminal": "SOURCE_ONLY_COMPACT_WALL_GAP1490_REBASE_RESOURCE_HOLD",
+  "baseCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+  "base": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidate": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "earlierSourceManifest": "faff08bc50c162e7e60f78e6deaa0d07834c5a8e",
+  "aliasExactFourSource": [
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/payload/src/components/InspectorCompactWallGapDisclosureV1.test.tsx",
+      "git": "54f5c6f3bc960a9e9277ca7e25513e56b7f371b7"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/payload/src/components/InspectorCompactWallGapDisclosureV1.tsx",
+      "git": "d4ccb3173d60bdd82271790af30375b37cf8396c"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/payload/src/lib/inspectorCompactWallGapBuildV1.test.tsx",
+      "git": "5d64cd4aa8ef8dae05bab08cf77e7b6a973b7eab"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/payload/src/lib/inspectorCompactWallGapBuildV1.ts",
+      "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+    }
+  ],
+  "entries": [
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/payload/vite.config.ts",
+      "bytes": 19213,
+      "sha256": "f1f33fcee3be11c70a7d5553555a83b33ec4c61637a0f3b2b0c53bb137ab48cb",
+      "git": "50194f911b31f15d40d772ac297f034695e1aba0"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/source-proof.json",
+      "bytes": 7916,
+      "sha256": "83be302fd0179c0c7725a0081d8608e1fa85c075c820f396ac611b7ba8c64fe2",
+      "git": "b4f6b84f744388507d5068206c913bd12589013a"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/test-plan.json",
+      "bytes": 52629,
+      "sha256": "e07dcca60a868b53c41aaa217b35357cc3c843b03bcfb7b5c684c6cc3931b95c",
+      "git": "9f8128143f46cb38dc82daf815b01daecdd0ae6c"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/TEST-PLAN.md",
+      "bytes": 4873,
+      "sha256": "499142850fd6c6ca33455e67f071d6269ed0cb241b1a75104fe14923e0362ef1",
+      "git": "1965052557d942e71b4648fc7e63c7d57daeeb37"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/rebase.py",
+      "bytes": 5902,
+      "sha256": "aa89722bc40bb95f68fd38075694e5d4998885bdacf53b543618337f5d9a61d5",
+      "git": "be78837f32639fec69f9dbd2269d09d11d4549b0"
+    }
+  ],
+  "expectedOnlyTwoCompactPositiveModesChanged": true,
+  "allH1NineExact": true,
+  "noStageOrActual": true,
+  "noBrowser": true,
+  "noAdoption": true
+}

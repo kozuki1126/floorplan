@@ -1,0 +1,1220 @@
+{
+  "terminal": "SOURCE_ONLY_1494_INITIAL_6_AND_LATER104_PLAN",
+  "sourceProof": {
+    "bytes": 7916,
+    "sha256": "83be302fd0179c0c7725a0081d8608e1fa85c075c820f396ac611b7ba8c64fe2",
+    "git": "b4f6b84f744388507d5068206c913bd12589013a"
+  },
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "initialOnly": {
+    "paths": [
+      "src/components/InspectorCompactWallGapDisclosureV1.test.tsx",
+      "src/lib/inspectorCompactWallGapBuildV1.test.tsx"
+    ],
+    "modes": [
+      "off",
+      "compact",
+      "compact-extended"
+    ],
+    "expectedFilesEach": 2,
+    "expectedTestsEach": 6,
+    "cpu1": true,
+    "rootAuthorizationRequired": true,
+    "stopAfterInitial": true
+  },
+  "prior1490StaticArchive": {
+    "bytes": 118164,
+    "sha256": "c1b96a1cde7865265ae42148280198fb147704ab9b90d9c5f4857aac35155371",
+    "git": "f13842f7166517a7f709c64bb540741305c6a61d"
+  },
+  "prior1490StaticManifest": {
+    "bytes": 154656,
+    "sha256": "615144378161874d3dacfe95e2975f0c8340bcd24aee8c4a62aed54426538562",
+    "git": "7ac6113694e1ab3b17ce739292dfc9543e46b259"
+  },
+  "prior1490StaticIndependent": {
+    "bytes": 65088,
+    "sha256": "c463da85b49e2be2ae5966c9c6d3dac6dd57db397fd22f9bc0247decdd28f4b5",
+    "git": "d17a7b00f78ba42f9bf4969486789fd446b01adc"
+  },
+  "prior1490RawIndependent": {
+    "bytes": 29280,
+    "sha256": "ed6a7dda16975ae897d71d116f10ca5159cf57e9a31a64cccf520e1701b1cd11",
+    "git": "1cccb86908885ef8b3814e58a675f3fb241aa924"
+  },
+  "prior1490RawArchive": {
+    "bytes": 6614,
+    "sha256": "7d6b94a27af83fec1cc3c43b19c0c8a3fb55bb2b9eb6a88397f13b94a079c55a",
+    "git": "74438486d03c7cbb24b8325a59167065d1272366"
+  },
+  "modeExpectations": {
+    "off": {
+      "flags": {},
+      "priorManifestSHA256": "b2b31c40990e9f0a02385b3e71623e42924bf43c8c0d535e7c52440a91421ad2",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "external": {
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorManifestSHA256": "4956703f88c7c9a9dc3929246dd3888a05ed173a1dc2c24d287792c5e35b552a",
+      "expected": "all-exact",
+      "priorArtifactCount": 259,
+      "expectedExactError": null
+    },
+    "floor": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1"
+      },
+      "priorManifestSHA256": "4b351e789a4377eac01220c918bb8da09dcf205fc8141a7206a1ad1bebd79fef",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1"
+      },
+      "priorManifestSHA256": "6f5cafd7a2146bf5fd308aff5445c27449e0643cb783f4e523d7529609cc878f",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "catalog": {
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1"
+      },
+      "priorManifestSHA256": "61663d790c0667cc05c7fe4d7843524e8281cd8934232b2ed30c062784874d65",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "walkthrough": {
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "6d4a9a7cec69cf7188d1402c177debb2c3b99c9cdc7eafa01f4a1c8eedf4450b",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "opening": {
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "69051a7fcb1e9d1b55e25990e6a9b5641eb4e75f9ac5c0f3153760d1a29e4157",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "generic-opening": {
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "c629b7e3733d153249c55d8a4fd2d1a5cc7b9b379c3dc2f8bbea5edf25e3cdfd",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "atelier": {
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "edf91543288cd328f31de56f71798e36d46e2a32b4d0efa3538229592a1b8176",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "hibiki-v1": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "20fefc012d347dec3e991e08a40cf58d4f93cc34bda921853d624a9d600e81c1",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "hibiki": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "c8982fcccc028abe56f35904c3972a95991402b2f7b22135040ecba657097f0a",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "hibiki-v3": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "a00e362be3785ba79990fc64031a92a07bd4df7b77720cbaa4079c25ca1611ab",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "v4": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "b33b445eb381ead7fb9ba1a07c44598a8295fab716afc9c03e47dfecbdf65782",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "fos": {
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1"
+      },
+      "priorManifestSHA256": "46f0b82b784e6bf2846558bae5d0fcd7b68318e36690629100f6fed19db5f836",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "archive": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1"
+      },
+      "priorManifestSHA256": "a78fa81ab889e8c0f1f57dd32eefeb65a519e6204277406d190e74d1af3c8929",
+      "expected": "all-exact",
+      "priorArtifactCount": 10,
+      "expectedExactError": null
+    },
+    "archive-v2": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1"
+      },
+      "priorManifestSHA256": "adfbefc86241629c9048ab67fe808bb6c7e5433958ccc3409f86111a65e576d0",
+      "expected": "all-exact",
+      "priorArtifactCount": 12,
+      "expectedExactError": null
+    },
+    "modifier": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1"
+      },
+      "priorManifestSHA256": "de17f26913cf8ab525e2eeedac05a6c8e49c69afac6041920d404ce29e33c764",
+      "expected": "all-exact",
+      "priorArtifactCount": 9,
+      "expectedExactError": null
+    },
+    "keyboard": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorManifestSHA256": "9d7edb058a6c9f1213dcd714300b5fcad9a90f5f9f6f7d1708fb70d26a61061a",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "keyboard-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorManifestSHA256": "4296e693f7930a93c47ccd36ec241c1e770d257c1ad2fc799caa28311f95e37d",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "full": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "priorManifestSHA256": "4c9a1a4d51dc6fce7121362ca780d6ca204fdad9fbde11cd665df4deed27c1a8",
+      "expected": "all-exact",
+      "priorArtifactCount": 9,
+      "expectedExactError": null
+    },
+    "ime": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorManifestSHA256": "713ca3cc3bd438d0cb69205de61fd608444408c8376fee608d1b449bd099409c",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "ime-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorManifestSHA256": "0a7931448a1819638c1e6ef5ff4fae5782b88ec4eaf13445289b03e3f3bfb1b5",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "compact": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "79de51a1093c90cced1ab53dcabbec3e9c5b4fc99719b85508a677033e397325",
+      "expected": "index-only",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "compact-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "b76cac95124cf786009919309cfa9ed8e905ca1c67ff43228ee40a686b8ba7e3",
+      "expected": "index-only",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "yoru": {
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "ccb68271934ff10eaec49e6e88c3db6aef85893589b0d28a4564eea48c4163a2",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "keyboard-alone": {
+      "flags": {
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorManifestSHA256": "41d87a5725247a40b74832011d82c6a4b40e8a4ed7259e3c5dc466541dac141a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Keyboard anchor requires the private floor-point pilot."
+    },
+    "keyboard-external-conflict": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorManifestSHA256": "0ea3c8c71969ae7f68e86a703d0c970250493edf899235181860f0e179b1fe3f",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "External builtin delivery V1 cannot combine with another pilot."
+    },
+    "ime-alone": {
+      "flags": {
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorManifestSHA256": "67c323d7ac2d8852862b64285fed4f9e731dff314dd5aa2b0f609fcb36dbd2b5",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "IME boundary requires the private floor-point and keyboard anchor pilots."
+    },
+    "ime-floor-alone": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorManifestSHA256": "702e2d1409efe105c9f882a33cdea879ff29722a3a19dc7cf67b8f0a8581ab33",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "IME boundary requires the private floor-point and keyboard anchor pilots."
+    },
+    "ime-external-conflict": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorManifestSHA256": "376a7384bf5cfe94f94c4c860eb356672c8f8085f691eaf864802b1281237a15",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "External builtin delivery V1 cannot combine with another pilot."
+    },
+    "ime-full-conflict": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "priorManifestSHA256": "f8151b364dddb63560c24f4ecf9649284c4bdb419133706f116f0b712816efe7",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI linked primary V4 reference cannot be combined with another private UI pilot."
+    },
+    "compact-alone": {
+      "flags": {
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "20deeab1ae186bb6f88731857c395a7114c669ee024c28bf7df9bffb6803de1d",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Compact touch requires the private floor-point, keyboard and IME pilots."
+    },
+    "compact-no-ime": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "f06cbe4f11d232b41ac9c03c8b9e8fb8a521e6945de855e8d00c851e360b8a7f",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Compact touch requires the private floor-point, keyboard and IME pilots."
+    },
+    "compact-external-conflict": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "d3b8aa47b2059f6a9c5762b8f3fdad02469fbc7a298b20dbe7f5175cff400913",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "External builtin delivery V1 cannot combine with another pilot."
+    },
+    "compact-full-conflict": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorManifestSHA256": "8cbb4f0b9c407765ba9a44a02851fc072c26fdabac4aaf540adda85c497dfa83",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI linked primary V4 reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-00": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "49d6f669f616bbbfabd7ab383cb140935ee8f57162ee2e30e74f86de997954ac",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-01": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "aa9c6c4f387fe8e661de94704d54f853d786b620f25d36ba700e13538245cfe2",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-02": {
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "2db9929987f099a037470d48d7895a8f290718f17737856fa6d66175e0655cd8",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-03": {
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "19ba57394a9ff791385eb9473608af4d8c156bea7a23cff16e10e82289ff2c4c",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-04": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "8f19cdb7c74665d48cb0769c453278a93532f435230c0a83a457c51c90e0f1d5",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-05": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "7650f5aa765ddd1dd09960bb5a493a2e35f4d97e2aa1c7bc716958f64d8d816d",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-06": {
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "9d383ab40bef400b1bd548d62780a4eb4850c144fd238e31468d498365d84a43",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-07": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "74d4feeb3da9fa3cbb34db15f76773b8c6aa94705c91f4e98ffd81e730f9646a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-08": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "bc666230dce51e8285c1e4d00c631c6af906e452dc080d37961c66326d23b9d2",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-09": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "f8fb3b727b7616c0669648e5791854ab76d845114bb8cf62a8a36fdb8c2b1578",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-10": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "7b544ff9236ecd62af0f5953e275cfb335f2786a80dc9c9aa9fcf7fad3c91843",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-11": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "d95e5b709315057a0b487de98ddc84f39c556df624894667c646324716a50866",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-12": {
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "3b31f17af080ae46baea17a90ce74067bba8b79854768bf513f2314e42fa4e11",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-13": {
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "47faf53d8e2caf0b73326d35ca4ac6ce22c66528dfc31b96aa732e366911178a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-14": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "c52d26e8cedf84cf57bd93adfb74082e106b7f63497ab5c4d8f05af6bf162121",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-15": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "ea57e66a325795062d93fcd8c12353bf1b0473bbdb3b9e72cd898cb869c8bd6a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-16": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "94a1a57f0a53fcf737b4c1da9823c82df7b713ea266a04a10ef54cadc084f093",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-17": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "4df680896c017cfd190afe3e0169a8a9899179d87dd170326b27c10135c71142",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-18": {
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "fb5489c0c6f4e9f8aea7fa8ea5e8a9adabb37b280eab9e01e2c399904daaa0b3",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "yoru-conflict-19": {
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "8e9099bc3f465fa9bc16f662b0f5dadc6ec949922b012346853f359cc4053b89",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private YORU drawing reference cannot be combined with another private UI pilot."
+    },
+    "archive-v3": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "4d4a8eb62d8e49f5a50f1f151766f78d6c71b73cfb952d7bba9d6d8830511b16",
+      "expected": "all-exact",
+      "priorArtifactCount": 14,
+      "expectedExactError": null
+    },
+    "v3-alone": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "b4ee92e8097f272a528d46ed5f6fb163fd83e6d1bd3db1a28b6114f3b6c0b689",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private archive V3 requires V1+V2 flags."
+    },
+    "v3-no-v2": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "ebe45b2e6e0318da970a04df58d5deb066c4ad26b636c2747a8b634d9e1f8775",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private archive V3 requires V1+V2 flags."
+    },
+    "v3-no-v1": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "552a97a92b30028efda8830a32826d1de0cbeb8f1211c413ce3aad868d69feaf",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private archive V2 requires V1 flag."
+    },
+    "v3-conflict-external": {
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "499f61def92e6e011f5c4fae296bbd1af4e5ff49885ff4078850a1d3cc0917c0",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private archive V3 cannot combine with another private pilot."
+    },
+    "v3-conflict-floor": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "d57105ef4d88222f15f0e9cf557a8dc9eb31661091e32fb3c1df9a1dff868b66",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "b7ed60e5e79d917eeda12d856a9ed103fbc19e1d04cb3e75a9bd819032d01584",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-catalog": {
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "47e8a6a739e5e960274b7fed6814cc85253fd4a868d89713d3c40daa13c1e535",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-walkthrough": {
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "906e767374e06fcb3ce127415008b4b000c132f35ff885863cbf1f57fd30e8f8",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-opening": {
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "a092b833f0fd3f8629033f8b4ce11e92f11acac921d0a06d4d26c36b1f6295f7",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-generic-opening": {
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "db3c4416fde121e0f08f4cfe51713c363075016655a159674839c6887075cf91",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-atelier": {
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "90d79bf571e1f422bb3f6583067958a6cef9b51205b5dbe43f0cd9098efc8515",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-hibiki-v1": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "f323a0d96069a6f1b3296bc1dfa211f03bd219a8235b0b95cf6a1fe3ec804657",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-hibiki": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "5bc95b35e1728e7b0541d8a702d6360da1eb8d2278fc0eeb6028f65188d26b7c",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-hibiki-v3": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "60799ef67bc7298ee2e37e870fd0b36ea92ab555eccdb8949b89b28352c005a8",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-v4": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "1c4843e02bb466d73c4d76b640859d2887bf47548d88e0ef3b7d3210f95eed91",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI linked primary V4 reference cannot be combined with another private UI pilot."
+    },
+    "v3-conflict-fos": {
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "75fe11505176e2a1b4cbae383601d01d3728e6883f27d1ccfdad6484d24cf1b0",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-modifier": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "dfbb7cc6c2411a200ce40f35545803cc952ebe339d6d292843cb770e743f3591",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI linked primary V4 reference cannot be combined with another private UI pilot."
+    },
+    "v3-conflict-keyboard": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "2ea7bcefe69bb23268305fafab1efc6434c8539224eb394417d06aeff681dd37",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-keyboard-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "1f64bb84f46e5cf28bba473019937e9cc3a6cf197b58ee793a41aff957a15953",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-full": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "2560a566a0240d989c43e688f7b535c0c9bc9882297eb3814667acac174420e7",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI linked primary V4 reference cannot be combined with another private UI pilot."
+    },
+    "v3-conflict-ime": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "6cb6498bd9caf835077e1d29abaa2cc14b77af7d8eb5084bc4bf7853c29a43a3",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-ime-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "bd8bb275c82a83d997c5ef826e03a3922d8eccfbe0ddb4deae1fcafbd90c54df",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-compact": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "e3b4b8e3390604ece31f0fd64e7e04831bce1a898367dd19d047e8eea728e042",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-compact-extended": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "eafd6082a29cc00e5969c99238826d54b38161c8cc5b3528ee72509956dece9e",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private generated archive reference cannot be combined with another private pilot."
+    },
+    "v3-conflict-yoru": {
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorManifestSHA256": "b5c8823050696f464bfdeffb3ea6dc844a9d336c08d0c8c6053ff9ab7d46d3c3",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private archive V3 cannot combine with another private pilot."
+    },
+    "h1": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "1a52b1a1cd07ac7102f393bd39ed658f8d9b501428e3a1e12fc2cfce9eb02baa",
+      "expected": "all-exact",
+      "priorArtifactCount": 8,
+      "expectedExactError": null
+    },
+    "h1-alone": {
+      "flags": {
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "317b35feeb3220fd53a2ffb7e7713c7f684051e68359ec53097e73eb0ea44925",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference requires HIBIKI V4 flag."
+    },
+    "h1-conflict-00": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "8f3322b1b3610fa3ebfe20e09e26b80dec4c131e441cdda36cbc8a806a8cbf6d",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-01": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "af9eb400514110a6a16003b6e81bf87347b25b96b84bad9a30bb5d33835b824a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-02": {
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "846ec3782c54e0bd4b678478a54c21dcff23e06ee7a11926034ccb31fe5c11d3",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-03": {
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "7d76384fabf3f467fcb18d1c885d0683ea720547df11a3b9eee5050fa59e9285",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-04": {
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "83daee7e7031006a8212e77ad576f543b97fe0765442d80e26fbc81bd0ec3f87",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-05": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "293f195843a3a232674c32f72bdcf96c108db47f9b298c1b645060d4bcb586c4",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-06": {
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "6315be131e9eb32a075e0fb7223a2d497ed2940641dc6660618c823817cb69a4",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-07": {
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "945731b229d23502cd0e123b0f931a316f22358cc2e69523330d5d44f6019cd3",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-08": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "f69cca1b9c9563d6d4bf46d61b1d050c66019cae86ca65c8fd804a7fbef067b4",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-09": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "26a32413a11eb05bd48fcc9c370d23199c118224d5f43a72f59951c6914b3131",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-10": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "11f2123ab6be543261fbc46d04785aa6df2d23db97c00f39657a932975fb3a96",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-11": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "43ffc501e1817e3ddff0ec408ca919b06aa6a8bdaffacb543cc5ff95aadf5e6a",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-12": {
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "33083cd767e7d3bb14e0ad8840b899e5e3378e30d0dd90a8f22e90979f60c502",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-13": {
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "e1d3c911810def0b052571b35ddc7726da9084725ceac25080acf3cc54d2b28f",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-14": {
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "ff219120c0a437ae351cd47b170959fb0485663ad06f277ae69d31820e6574a6",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-15": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "7f740cac68bcc787d213be760e1f61245b22b4a03b9d95815701d3e17a715d47",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-16": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "b0b4dfd73c11c5be70fba1d08749656863100d8bae5b2e9a05225cc9963dec5d",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-17": {
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "1b5aff25384b861185d9817b7c6feef02d65614ea9c73b0015e111c422b48d10",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-18": {
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "503afdc74cff8bc0469b31fa0cc25dda64a13c8c725df67169c2d3b048ad89e9",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-19": {
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "b66b9b2863a68fbdc30bcb7335771f238c42bdac690412ae01718c1a2533fc32",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    },
+    "h1-conflict-20": {
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorManifestSHA256": "39aa23dec0526b1e1e9b85ee6a85b9c6cf3176c1d55a07e24bcece484de95c11",
+      "expected": "exact-error-no-dist",
+      "priorArtifactCount": 0,
+      "expectedExactError": "Private HIBIKI H1 reference cannot combine with another private pilot."
+    }
+  },
+  "requiredMemKiB": 4194304,
+  "requiredDiskBytesAfterStageAndBeforeRun": 419430400,
+  "currentResourceHoldStage": true,
+  "noStageOrTestsRun": true,
+  "noBrowserActual": true,
+  "noAdoption": true
+}
