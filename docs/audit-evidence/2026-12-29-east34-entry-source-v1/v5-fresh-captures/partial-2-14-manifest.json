@@ -1,0 +1,154 @@
+{
+  "schema": "east34-v5-fresh-captures-partial-2-14",
+  "terminal": "ACTUAL_CAPTURED_TWO_OF_THREE_STATIC_ANCHORS_WHOLE_VISUAL_HOLD",
+  "scope": "Two actual current 640×36032spp V5 stills, frame2 exterior and frame14 interior. Original frame8 resource HOLD by 44KiB; closed-door hard cut maintained, no actual video or three-anchor whole completion. Historical V3 masks used only overlay, no repeated route/body/mask proof. No native mutation, real property/physical access, optics, AAA or video claim.",
+  "stage1ArchiveManifestGit": "d711c5098752f61653c0081f726e446ac3b380e0",
+  "stage1ReceiptSHA256": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+  "snapshotSHA256": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+  "acceptedV3StaticSHA256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+  "historicalV3MaskSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+  "sourceRenderGit": "2864535bacd7a7ea7e69d0332164dcc72f7b68c3",
+  "validator": [
+    {
+      "name": "visual-audit-v5-fresh.py",
+      "oid": "49135e74d39b0e5d4a430a638e66011ff7f733e3",
+      "sha256": "d8223286901a9d946e35b0d90d4b20fcd96c5ecd1c83a5b203890fd811d98216"
+    },
+    {
+      "name": "v5-actual-audit-2-14.json",
+      "oid": "48414017b127899a9fb15b99e81fdffd2603b77b",
+      "sha256": "98a4fc883091d7f4afa305c897fe31556cbaa42317973c9cd1fe0673a89316a0"
+    }
+  ],
+  "actual": {
+    "frame2": {
+      "pngSHA256": "1cc45ad6c9b07ea8d21465226107fddda49f0daa1e796fb2573d4ca398587027",
+      "receiptSHA256": "49892fb9f48249aaf94b496549bcd1c82bc9045aa777782c7363a0bf30e320f4",
+      "renderSeconds": 73.59,
+      "resourceFreshOpenKiB": 4607852,
+      "resourceBeforeRenderKiB": 4504556,
+      "resourceBeforeRenderRSSKiB": 465612,
+      "previewVisual": "Actual MORNING LIGHT text readable at native640, whole facade/closed door visible; flat virtual street, plain box-like facade, blank opaque door, severe grain especially glazing/through windows. Overall HOLD."
+    },
+    "frame14": {
+      "pngSHA256": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+      "receiptSHA256": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6",
+      "renderSeconds": 105.368,
+      "resourceFreshOpenKiB": 4622692,
+      "resourceBeforeRenderKiB": 4507264,
+      "resourceBeforeRenderRSSKiB": 465008,
+      "previewVisual": "Wide bare warm room, severe floor/ceiling/wall grain, uneven bright ceiling hotspot, generic empty tables, plain counter. MedianRGB155/105/60, floor residual10.58/p9031.45, ceiling p95luma213.31; literal all-channel nearwhite0%. Overall HOLD."
+    }
+  },
+  "originalFrame8Hold": {
+    "receiptSHA256": "b66e31c985f789ed5feafdde1bf996eb922127fc1ea3994872f12770be5ae297",
+    "logSHA256": "52ed5e26f42795b55f3b88b1362330be53af7037cf835529122609b0cf9196c0",
+    "observedPrecheckKiB": 4500188,
+    "actualGateKiB": 4499956,
+    "requiredKiB": 4500000,
+    "frames": 0,
+    "retry": "Await root adequate headroom, exact source/path-only fresh output. Existing HOLD stays."
+  },
+  "resourceComparison": {
+    "priorV4PreRenderKiB": 4247136,
+    "priorV4PreRenderRSSKiB": 528616,
+    "frame14FreshV5PreRenderKiB": 4507264,
+    "frame14FreshV5RSSKiB": 465008,
+    "frame2FreshV5PreRenderKiB": 4504556,
+    "frame2FreshV5RSSKiB": 465612,
+    "scope": "Observed process states across different shell/process memory contexts, not controlled causal memory reduction. Fresh V5 stage2 both unchanged in-process gates pass for frames2/14."
+  },
+  "files": [
+    {
+      "name": "render-14/receipt.json",
+      "bytes": 24881,
+      "sha256": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6",
+      "parts": [
+        {
+          "name": "render-14/receipt.json.part-00.base64",
+          "oid": "75c8ec6befbcace1c42863d3ffb39f2a89a3955c",
+          "rawBytes": 24881,
+          "rawSHA256": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6"
+        }
+      ]
+    },
+    {
+      "name": "render-14/anchor-14.png",
+      "bytes": 589378,
+      "sha256": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+      "parts": [
+        {
+          "name": "render-14/anchor-14.png.part-00.base64",
+          "oid": "214045e6b630212a2896e2cc82b5e8bcb77c6fe2",
+          "rawBytes": 294912,
+          "rawSHA256": "c1ff6ae52b6331c2e82873e9658432cb493c08505e196ed72311dfb1131c8caf"
+        },
+        {
+          "name": "render-14/anchor-14.png.part-01.base64",
+          "oid": "b52ece7d2072b5ba842a534713a9fbca6e0bc36d",
+          "rawBytes": 294466,
+          "rawSHA256": "963a971f3468411b8add7370e9dd743cc189727a3b92a97bc4658cac59cf613f"
+        }
+      ]
+    },
+    {
+      "name": "render-14/v5-fresh-reopen-14-root.log",
+      "bytes": 195671,
+      "sha256": "f8cfcec0e4789737f3e09e2f1be9feaf4e910c813733de67d24392b5afb8abbf",
+      "parts": [
+        {
+          "name": "render-14/v5-fresh-reopen-14-root.log.part-00.base64",
+          "oid": "fd28158bda19f362afbe5110423784b00fee8386",
+          "rawBytes": 195671,
+          "rawSHA256": "f8cfcec0e4789737f3e09e2f1be9feaf4e910c813733de67d24392b5afb8abbf"
+        }
+      ]
+    },
+    {
+      "name": "render-2/receipt.json",
+      "bytes": 24996,
+      "sha256": "49892fb9f48249aaf94b496549bcd1c82bc9045aa777782c7363a0bf30e320f4",
+      "parts": [
+        {
+          "name": "render-2/receipt.json.part-00.base64",
+          "oid": "32a356aacca40d361fa2c2bd35a1b663eb878936",
+          "rawBytes": 24996,
+          "rawSHA256": "49892fb9f48249aaf94b496549bcd1c82bc9045aa777782c7363a0bf30e320f4"
+        }
+      ]
+    },
+    {
+      "name": "render-2/anchor-02.png",
+      "bytes": 385338,
+      "sha256": "1cc45ad6c9b07ea8d21465226107fddda49f0daa1e796fb2573d4ca398587027",
+      "parts": [
+        {
+          "name": "render-2/anchor-02.png.part-00.base64",
+          "oid": "604a4ca99790b067d732767a66bd965222c124a6",
+          "rawBytes": 294912,
+          "rawSHA256": "7c7ca444c970bb46f0fbcea7fa1699123911a4c87396a12ed0d339f3173f1816"
+        },
+        {
+          "name": "render-2/anchor-02.png.part-01.base64",
+          "oid": "4c93b9e7fd3d3b512231990122310da76ad87a1d",
+          "rawBytes": 90426,
+          "rawSHA256": "eace4588bda0a6c3fa4f8afe2b33118898d7559a14b1cd2ef4d9d48d1e7a2fc7"
+        }
+      ]
+    },
+    {
+      "name": "render-2/v5-fresh-reopen-2-root.log",
+      "bytes": 195540,
+      "sha256": "f32bb65450a2504447d2e34ec8faeeafe21ee5c2e764027a56efac750e862613",
+      "parts": [
+        {
+          "name": "render-2/v5-fresh-reopen-2-root.log.part-00.base64",
+          "oid": "5ae930f126a980f9a93088b62a7775d5a2b411ab",
+          "rawBytes": 195540,
+          "rawSHA256": "f32bb65450a2504447d2e34ec8faeeafe21ee5c2e764027a56efac750e862613"
+        }
+      ]
+    }
+  ],
+  "restore": "Decode each ordered part base64 text independently then concatenate and verify exact raw length/SHA256 and complete SHA. No source replay or image synthesis."
+}
