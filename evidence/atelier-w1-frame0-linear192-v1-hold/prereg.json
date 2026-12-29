@@ -1,0 +1,149 @@
+{
+  "terminal": "W1_FRAME0_LINEAR192_H32_ABA_SOURCE_PREREG_ONLY",
+  "source": {
+    "W1CaptureReceiptSHA": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+    "W1CaptureTerminal": "CAPTURED_ALL_8_W1_RIGHT2_SUCCESSOR_FRAMES_PENDING_INDEPENDENT_ENCODE_AND_VISUAL_REVIEW",
+    "historicalFrame0PNG": "0e0efbca7e68bf8d197b177e4380ac0caa2f468b030e2c46918162944d9214aa",
+    "historicalFrame0Receipt": "9530a2eec5e719b9290d038c28a62ff4906515608dc07fa4f46f574db959cfbc",
+    "staticSHA": "f4a628d4c5fcc4cdfd550ca0f6684ca4a2f10558fa64ec3ffb4e8721f30518e1",
+    "ownerNPZSHA": "12aea56c927905b94eab4315db5980228f9d675a1a4df80ed42fd04cde1632f1",
+    "ownerDigest": "31481c4e2fd398a17c6e842f8bac059fce92c3c7103dab18409488abe0244e47",
+    "sourcePlanGit": "449a2c1c4cb45baf4b9876c16dd986b57d420ee0",
+    "sourceCurrentRight2": "afe896e7e6b154d3453caebaf28bf918136d91ee",
+    "sourcePermit": "3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c",
+    "W1PreviewGit": "e91daec870762bcf07e75e12d64e034df1994346",
+    "W1PreviewSHA": "fce7594b746e8454ba9f431e09eb224b35f44f3b4ea7ab70ab39621b03378dad",
+    "triangles": 71516,
+    "priorC2Hold": "9c7a9c3b1dbe204974ea4fdd913242b6aab06908",
+    "priorC2LocalConvergence": "da5d6813cfce0d35cba4776e433ef9fe8139c5dc"
+  },
+  "experiment": {
+    "frame0": {
+      "position": [
+        -0.25,
+        -4.8,
+        5.82
+      ],
+      "aim": [
+        -0.2,
+        0.6,
+        5.3
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62
+    },
+    "resolution": [
+      320,
+      180
+    ],
+    "sampleSequence": [
+      32,
+      96,
+      192,
+      96
+    ],
+    "seed": 17,
+    "threads": 1,
+    "noDenoising": true,
+    "noAdaptive": true,
+    "sameRenderResultEXR": true,
+    "oneVariable": "Samples only; no scene/camera/material/light/geometry/renderer/clamp/dither/AgX changes",
+    "historicalW1Frame0HPDN": [
+      22.57,
+      15.58,
+      26.27
+    ],
+    "ROI": [
+      [
+        "ceiling",
+        130,
+        5,
+        170,
+        20
+      ],
+      [
+        "rearWall",
+        135,
+        47,
+        170,
+        80
+      ],
+      [
+        "floor",
+        120,
+        122,
+        190,
+        155
+      ]
+    ],
+    "edge": [
+      {
+        "label": "rearWallFloor",
+        "rowsOrCols": [
+          135,
+          175
+        ],
+        "edgeY": 103,
+        "baseline32ContrastDN": 59.75390243902439
+      },
+      {
+        "label": "stockDoorLeft",
+        "rows": [
+          58,
+          82
+        ],
+        "xSearch": [
+          65,
+          89
+        ],
+        "baseline32ContrastDN": 60.66861399999999
+      },
+      {
+        "label": "right2CoatRightSilhouette",
+        "rows": [
+          100,
+          119
+        ],
+        "sourceOwner": "CG_ONLY_ATELIER_RIGHT2_COAT_cloth",
+        "outside": "wall-atelier-facility-east-reference",
+        "profilePolarity": -1,
+        "baseline32ContrastDN": 114.29014499999997
+      }
+    ],
+    "gates": {
+      "H32HistoricalDecodedExact": true,
+      "A0A1PNGDecodedExact": true,
+      "A0A1EXRFloatBitExact": true,
+      "allEXRFiniteNonnegative": true,
+      "local96to192NoiseDropMin": 0.25,
+      "localDisplayMeanDeltaMaxDN": 5,
+      "linearMeanRelativeMax": 0.05,
+      "linearMedianRelativeMax": 0.1,
+      "edgeContrastRatio": [
+        0.8,
+        1.25
+      ],
+      "edgeShiftWidthGrowthMaxPx": 1,
+      "preImportMemKiB": 4500000,
+      "preArmMemKiB": 4194304,
+      "minDuringMemKiB": 3145728,
+      "diskMiB": 50,
+      "BPeakRSSBound": "max(A0 peak×1.15,A0 peak+131072KiB)",
+      "BTimeRatioToMax96": 4
+    },
+    "secondaryH32to192": "Separate W1 historical32 display/linear parity diagnosis, no replacement of primary 96→192 or prior C2 HOLD; no whole-video claim.",
+    "estimatedCPU1": "5–6min render plus source preflight; one serial Blender process; no simultaneous heavy work."
+  },
+  "runners": {
+    "render": {
+      "oid": "a937068e89760c00ad5e2741e79c1ddc2fb1e809",
+      "exact": true
+    },
+    "independent": {
+      "oid": "9bed1482773927b6691f7ad99b7861333c5d5ecf",
+      "exact": true
+    }
+  },
+  "existingEXRParser": "d5280404a83540c9aa30ee4c0e4ff902375ad4d0",
+  "proof": "Exact terminal W1 8 frames and sidecars verified by source-only wrapper. Generated nested runtime AST and independent AST PASS. Historical ROI/edge owner proof read-only actual. New render and quality outcome not executed by author; no admission."
+}

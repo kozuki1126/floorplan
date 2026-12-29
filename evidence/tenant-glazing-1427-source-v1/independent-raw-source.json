@@ -1,0 +1,71 @@
+{
+  "terminal": "INDEPENDENT_RAW_ATELIER_SOURCE_MATH_ONLY",
+  "sourceRawSHA256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "projectId": "fiction-atelier-facility-reference-v1",
+  "edgeId": "atelier-e2",
+  "edgeOwner": "shared",
+  "edgeLengthMm": 8400.0,
+  "wallId": "wall-atelier-front",
+  "wallPhase": "new",
+  "wallOwner": "unknown",
+  "layoutId": "frontage-atelier",
+  "negativeUnpairedConceptKinds": [
+    "entrance",
+    "sign"
+  ],
+  "negativeNativeKind": "passage",
+  "rows": [
+    {
+      "explicitScenarioPair": [
+        "atelier-glass-right",
+        "opening-atelier-right-glass"
+      ],
+      "conceptRectMm": {
+        "bottomFlMm": 200,
+        "endStationMm": 2700,
+        "startStationMm": 300,
+        "topFlMm": 2250
+      },
+      "nativeProjectedRectMm": {
+        "startStationMm": 300.0000000000007,
+        "endStationMm": 2700.0,
+        "bottomFlMm": 200.0,
+        "topFlMm": 2250.0
+      },
+      "deltaMm": {
+        "startStationMm": 0,
+        "endStationMm": 0,
+        "bottomFlMm": 0,
+        "topFlMm": 0
+      }
+    },
+    {
+      "explicitScenarioPair": [
+        "atelier-glass-left",
+        "opening-atelier-left-glass"
+      ],
+      "conceptRectMm": {
+        "bottomFlMm": 200,
+        "endStationMm": 8100,
+        "startStationMm": 5700,
+        "topFlMm": 2250
+      },
+      "nativeProjectedRectMm": {
+        "startStationMm": 5700.0,
+        "endStationMm": 8100.0,
+        "bottomFlMm": 200.0,
+        "topFlMm": 2250.0
+      },
+      "deltaMm": {
+        "startStationMm": 0,
+        "endStationMm": 0,
+        "bottomFlMm": 0,
+        "topFlMm": 0
+      }
+    }
+  ],
+  "pairSelectionScenarioOnly": true,
+  "notPhysicalOrSourceApproval": true,
+  "candidateTestsRun": false,
+  "rendererOrExportAdmission": false
+}

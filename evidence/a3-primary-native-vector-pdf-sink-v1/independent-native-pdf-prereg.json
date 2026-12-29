@@ -1,0 +1,67 @@
+{
+  "terminal": "PRIMARY_NATIVE_PDF_QA_PREREG_ONLY",
+  "mustFirstPass": "PRIMARY_NATIVE_TAPE_EXACT_XML_SCOPE_ONLY",
+  "sourceSvgSHA256": "0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d",
+  "expected": {
+    "pdfHeader": "%PDF-1.4",
+    "pages": 1,
+    "paperMm": [420, 297],
+    "mediaBoxPt": [0, 0, 1190.551181102362, 841.8897637795276],
+    "scale": "1:100",
+    "nativeGeometryDrawOps": 421,
+    "embeddedCidTextRuns": 64,
+    "nativeGlyphHaloPathOps": 8,
+    "embeddedCidTrueTypeFonts": 2,
+    "sourceUnicodeCodepoints": 212,
+    "sourceFixtures": 28,
+    "sourceWallIds": 5,
+    "sourceOpeningIds": 7,
+    "sourceZoneMarks": 9,
+    "imageXObjects": 0,
+    "nativeStrokeFirstHaloNoDuplicateTj": true,
+    "deterministicRepeatByteExact": true,
+    "pdfGeometryCoordinateToleranceMm": 0.01,
+    "curveDeclaredRadialBoundMm": 0.02,
+    "physicalDimensionWitnessMm": {
+      "frontage12800mm": 128,
+      "depth16400mm": 164,
+      "scaleBar5m": 50
+    },
+    "textNativeAdvanceToleranceSvg": 0.000001,
+    "textColorChannelToleranceDn": 2,
+    "centralBaselineCandidateFraction": 0.436
+  },
+  "independentOperators": [
+    "Decode actual ContentStream with pypdf; every q/Q leaf in same actual XML/tape order, no images, shading, external forms, raster fallback or unaccounted operators.",
+    "Compare every source shape point/control point, evenodd fill/clip rule, stroke width, miter(default4), dash, cap, join, fill/stroke colors and independent alpha ExtGState to source tape already independently XML-validated.",
+    "For all circle/ellipse/rounded-rect cubic segments independently compare quarter arc coordinates and bound radial deviation; not mathematically exact circular PDF arc claim.",
+    "For every Tj, decode embedded CID ToUnicode and verify exact Unicode string, font weight, glyph mapping, source anchor, actual TrueType hmtx advance, physical point size, CTM, baseline and source path. All 64 runs, no duplicate halo Tj.",
+    "For 8 halo paths independently parse same pinned font with fontTools; compare source contour/glyph IDs and exact quadratic to cubic path coordinates, stroke-first order, never replace text with outlines.",
+    "External pdffonts and pdftotext -raw exact decoded character multiset excluding whitespace; if external extraction is altered, HOLD.",
+    "Source reference IDs and full source path map hash exact with companion manifest. No claim invisible IDs are human printed.",
+    "Actual pdfinfo, raw PDF and SVG rasterize independently at 1400x990; preserve originals and make side-by-side visual comparison. No global pixel exactness claim across different rasterizers."
+  ],
+  "fixedRasterRoisSvg": {
+    "scaleBarGeometry": [489, 32, 659, 44],
+    "frontageDimensionLineInterior": [235, 691, 652, 700],
+    "depthDimensionLineInterior": [196, 136, 205, 672],
+    "zone6CentralGlyphInsideCard": [551, 533, 639, 551],
+    "zone7CentralGlyphInsideCard": [317, 636, 344, 650],
+    "facadeTwoLines": [180, 718, 705, 769]
+  },
+  "fixedRasterCriteria": {
+    "darkThresholdRgbMax": 100,
+    "geometryLineCenterShiftMaxSvgPixels": 1,
+    "centralGlyphInkCentroidShiftMaxSvgPixels": 2,
+    "centralGlyphInkCountRatioMin": 0.65,
+    "centralGlyphInkCountRatioMax": 1.35,
+    "minimumGlyphCardInsetSvgPixels": 1.5,
+    "visualReviewRequired": true,
+    "ifAnyGateFails": "Preserve actual HOLD. Do not change thresholds/ROIs. Diagnose measured baseline/outline/alpha or renderer difference; fresh candidate only."
+  },
+  "primaryReferenceApproved": false,
+  "actualBrowser": false,
+  "physicalPrintTested": false,
+  "jisCertification": false,
+  "publicExport": false
+}

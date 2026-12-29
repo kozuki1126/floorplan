@@ -1,0 +1,92 @@
+{
+  "terminal": "A3_PRIMARY_NATIVE_PDF_SINK_SOURCE1433_PREREG_ONLY",
+  "baseCommit": "24cb736050d70da34c441548c648854a08323d39",
+  "baseSource": [
+    1427,
+    "512903cb35da33816fce3a536409e86eec12d132f064d4755209b29e1213a1c3"
+  ],
+  "grammarSourcePendingActual": [
+    1429,
+    "c8a765d25f249f1d9fcc88a1ca8e0bf6959d2726aeac1f85a74de80ccab45523"
+  ],
+  "candidate": [
+    1433,
+    "81d4d835a6db2104fc0c3e0b45576f077feb7d18a3ad57d846ce811fdcdc5d8d"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "grammarPrereg": "dce8c5f2aada360f6dcbf84be35192e48c8ea3c6",
+  "sourceDelta": [
+    {
+      "path": "src/lib/a3PrimaryTrueTypeOutlineV1.ts",
+      "mode": "100644",
+      "n": "a3PrimaryTrueTypeOutlineV1.ts",
+      "sha": "12f617cfafffdf0a3ed751d8b0cb41227ca77ac7",
+      "sha256": "81fefe4ef64d5243787a9c591c1b3f79e3313432064aa94223faa32c991ebfb5",
+      "bytes": 7092,
+      "actual": "12f617cfafffdf0a3ed751d8b0cb41227ca77ac7",
+      "match": true
+    },
+    {
+      "path": "src/lib/a3PrimaryTrueTypeOutlineV1.test.ts",
+      "mode": "100644",
+      "n": "a3PrimaryTrueTypeOutlineV1.test.ts",
+      "sha": "081358ad532b11580bac143bc756ac4eb1b2b2ca",
+      "sha256": "5ce7f1cebad12a5f08f9aa4ce9dd21c2e7f8ec64b40299047aeb7e6e90126d00",
+      "bytes": 1411,
+      "actual": "081358ad532b11580bac143bc756ac4eb1b2b2ca",
+      "match": true
+    },
+    {
+      "path": "src/lib/a3PrimaryNativeVectorPdfSinkV1.ts",
+      "mode": "100644",
+      "n": "a3PrimaryNativeVectorPdfSinkV1.ts",
+      "sha": "ab2baef35a3b7ba074593aca44d31c48ccc72b5f",
+      "sha256": "1c213647d2df690ac4a3af665e89937777b414c1cbb857fffbf3d01a05e635e9",
+      "bytes": 13290,
+      "actual": "ab2baef35a3b7ba074593aca44d31c48ccc72b5f",
+      "match": true
+    },
+    {
+      "path": "src/lib/a3PrimaryNativeVectorPdfSinkV1.test.ts",
+      "mode": "100644",
+      "n": "a3PrimaryNativeVectorPdfSinkV1.test.ts",
+      "sha": "f138fe82f7340072599177599b4ea16e7ca90a67",
+      "sha256": "416e727377eac83af6d3c282b2db3043aa94d0a242d8e5214e739861f975e37d",
+      "bytes": 1524,
+      "actual": "f138fe82f7340072599177599b4ea16e7ca90a67",
+      "match": true
+    }
+  ],
+  "runners": [
+    {
+      "n": "actual-primary-pdf-worker.test.ts",
+      "sha": "a6e0a5e80f418cbd057e7cc8e63dc021c7f592b7",
+      "sha256": "b8a5489e24065064b99505f9f96ba7b14e1950c174a52a190e2f52a57a38d066",
+      "bytes": 2616,
+      "actual": "a6e0a5e80f418cbd057e7cc8e63dc021c7f592b7",
+      "match": true
+    },
+    {
+      "n": "independent-native-pdf-prereg.json",
+      "sha": "c42a1c081abc8c44b1e03d6540c309d73822f549",
+      "sha256": "2f33cca79d0e9e2c9d18ff81f206599f45cbf3cedc28f71864417373cb7c52c1",
+      "bytes": 3631,
+      "actual": "c42a1c081abc8c44b1e03d6540c309d73822f549",
+      "match": true
+    }
+  ],
+  "sourcePdfNeverOutput": true,
+  "sourceOnly": true,
+  "nativePdfActual": false,
+  "independentTapeActualRequiredFirst": true,
+  "independentPdfOperatorQaImplementationPending": true,
+  "primaryReferenceApproved": false,
+  "ordinaryExportUntouched": true,
+  "jisCertification": false,
+  "physicalPrintTested": false,
+  "browserActual": false,
+  "adoption": false
+}

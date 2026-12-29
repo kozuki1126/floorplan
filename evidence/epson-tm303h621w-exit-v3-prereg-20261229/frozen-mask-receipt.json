@@ -1,0 +1,46 @@
+{
+  "status": "PASS_SOURCE_ANALYTIC_FROZEN_TARGET_AND_CONTROLS",
+  "sourceActualImageSHA": "afed7750e0e7f7649f4bd670d992d611528ec241738970597fa8394d71908d0c",
+  "sourceNearSHA": "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+  "rows": {
+    "target": {
+      "pixels": 175,
+      "maskSHA256": "cb42820cf4e9966a0c3877130be8553a24142adc8532b2669c3d203168344e46",
+      "historicalA0MedianDN": 212.9278
+    },
+    "cover_control": {
+      "pixels": 27222,
+      "maskSHA256": "e6d8224a0863b347540f7fd0e849c850377d88cea27e379ca2db321f59368a63",
+      "historicalA0MedianDN": 226.99999999999997
+    },
+    "shell_control": {
+      "pixels": 67401,
+      "maskSHA256": "8c000b1dcca09e9650150798e07b0c5f47ce86e8894fe47bb5bac6cbf840db0e",
+      "historicalA0MedianDN": 206.7874
+    },
+    "LED_control": {
+      "pixels": 80,
+      "maskSHA256": "7108492ff9b4539cd606185f36e07066f959094802193de116dacd89e83160ae",
+      "historicalA0MedianDN": 153.1109
+    },
+    "fascia_control": {
+      "pixels": 4106,
+      "maskSHA256": "606725c92d015e730ba87e4b27b21be0487fe88c184e7a8f600c18b62adac31b",
+      "historicalA0MedianDN": 226.0
+    },
+    "controls_control": {
+      "pixels": 1615,
+      "maskSHA256": "e80ff46a5a7dc6fa08a19b4914f954a804cfc3df6dcebde467b26639790b1638",
+      "historicalA0MedianDN": 223.0
+    },
+    "background_control": {
+      "pixels": 9000,
+      "maskSHA256": "c79b4d284402677a8c17c341b5209c1fef68cc720819f13f5b2f2eb2c82f5ba8",
+      "historicalA0MedianDN": 189.36419999999998
+    }
+  },
+  "actualBRendered": false,
+  "targetCoverageThreshold": 0.6666666666666666,
+  "controlsExcludedTargetMarginPx": 4,
+  "geometryProposalOnly": true
+}

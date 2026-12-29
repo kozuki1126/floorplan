@@ -1,0 +1,59 @@
+{
+  "terminal": "HOLD_W1_FRAME0_LINEAR192_V1",
+  "prereg": "b42aecee90575588dba4bf2badfd5272bae04071",
+  "cause": "Runtime H32 same Render Result EXR code assigned rr, shadowing inherited groups() right-owner set rr; post-frame dense() groups() TypeError: 'Image' object is not iterable. No completed frame receipt, no arms continued, no quality outcome.",
+  "actualFiles": {
+    "H32.exr": {
+      "bytes": 687877,
+      "sha256": "430afb7e57fece52c1fda30795c95b504fc1cd3b4d33da7e5dc905315c54a3e9",
+      "git": "9d76355ce21d78b96f7d8d08d96dd410cc5ce6ba",
+      "unreceipted": true
+    },
+    "H32.png": {
+      "bytes": 147710,
+      "sha256": "dfc46be994a334aa1e3a1bd5d0560a3eb92ddce47bcf474cf2e791f9988f88db",
+      "git": "02e1d11a9f8156b67c2f52f4ce9aff159778f7f1",
+      "unreceipted": true
+    },
+    "receipt.json": {
+      "bytes": 2331,
+      "sha256": "fc2299fcf12305353441dfc5e60c609909737bf22685f0184f1a0d3aa042b6fe",
+      "git": "804b72a8e55cbd4ceafc559d493cc7f9af1a00fe"
+    },
+    "static-proof.json": {
+      "bytes": 396066,
+      "sha256": "f4a628d4c5fcc4cdfd550ca0f6684ca4a2f10558fa64ec3ffb4e8721f30518e1",
+      "git": "c4c309e0491647df5024a59e5fcfdb0abfe1f994",
+      "alias": "exact previous W1 static"
+    },
+    "successor-owners.npz": {
+      "bytes": 23794,
+      "sha256": "12aea56c927905b94eab4315db5980228f9d675a1a4df80ed42fd04cde1632f1",
+      "git": "d66c1703411eb8581f25ccd133283a91eb3f9ee9",
+      "alias": "exact previous W1 owner"
+    },
+    "atelier-w1-frame0-linear192-v1-actual.log": {
+      "bytes": 36494,
+      "sha256": "4b8b2b765d0785ee6451a4992e3d3445d625bf198788ea11c0d0f91889c2118b",
+      "git": "742f44008154806cce31c6385dce305af32d915a"
+    }
+  },
+  "V2SourceRecovery": {
+    "runners": {
+      "render": {
+        "oid": "1eb3520a014823f755883092d8ecc947b2a88193",
+        "exact": true
+      },
+      "independent": {
+        "oid": "d6ccb0dea47db2c0f7dc4c6cd1d6f950091f615f",
+        "exact": true
+      }
+    },
+    "onlyCodeFix": "rr -> render_result_image in EXR save; isolated new output/terminal identifiers, all source/memory/quality gates identical.",
+    "sourceAST": "Generated main rr assignments checked: role set in main, vector rr local to nested basis only; no new assignment from Image.",
+    "actualStatus": "Root V2 started; no result at archive creation."
+  },
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false
+}
