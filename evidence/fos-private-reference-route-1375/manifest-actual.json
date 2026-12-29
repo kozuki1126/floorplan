@@ -1,0 +1,1182 @@
+{
+  "scope": "actual FOS private reference route1375 source/config development adopted, default off; actual static isolated route built, browser/normal registry/native placement/stock/price/physical support not admitted",
+  "base": [
+    1369,
+    "06189158eae86d80517bf5d297a1590e294ba8d40dfdc0da7dcf7c61c1d35896"
+  ],
+  "baseCommit": "e480b51354a5a9f45a81c6919cd0623c31a50297",
+  "source": [
+    1375,
+    "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+  ],
+  "adoptedCommit": "ff31d8a9408ef472ab75115969ca70933540d934",
+  "configGit": "9983d9f2af12754fc7b2f05d8d87f2b3b0a023c3",
+  "configSHA": "878d20546d329940053bb7979e0af2a1d68d2c9d3fabcb46d36dc4389642cace",
+  "prereg": "b6117f1d0b15cba7e1820ef59b3ca2d57c1ee39d",
+  "sourceDelta": [
+    {
+      "name": "payload/src/components/FosDoublePrivateReferenceAppPanel.test.tsx",
+      "sha256": "7eb28076a92a4af5d1f0882ba7a2f41fd050ded9c37a7cd5f85960110c71c0e1",
+      "git": "8c9221f18a150bf114761451f6b0463e78138260",
+      "bytes": 4202,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/components/FosDoublePrivateReferenceAppPanel.tsx",
+      "sha256": "bf74633633eb32e85de107d0a18deed7639be0cbd51d04e3515de0a3e6a9cc27",
+      "git": "f4b86bf2c5bb621139e3901313901ed9436b8aa8",
+      "bytes": 4285,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/components/FosDoublePrivateReferencePlacementSession.tsx",
+      "sha256": "180c94da8c2f173cd9386bbf9fa621f3bb2b6066ebbdb99c8fc52081cd0b55fe",
+      "git": "efde03d4df482513013976dc0c83c070acff722f",
+      "bytes": 16167,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosPrivateReferenceBuildTransformV1.test.ts",
+      "sha256": "0f5be75a23031fa7dbadb19d7afc1044e80133b08147c701c79ea3e16f99c465",
+      "git": "a047ee332691b01dd0e04b6707221a7cdbfa5505",
+      "bytes": 2648,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosPrivateReferenceBuildTransformV1.ts",
+      "sha256": "a4d705ec7e65ac52e241ff5a1b068915d2c08cf09cea78df29eaceae447d9af8",
+      "git": "654d132a28cb2a73f48d400694c9f076e19769d3",
+      "bytes": 4475,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosPrivateReferenceMapV1.test.ts",
+      "sha256": "e140075d16de435eeafb1d33cbb78ee0f584962d99f0f27bf4c707425a50f925",
+      "git": "8f96fd7d8d82cd2606669c3cb286ae3f5caa5605",
+      "bytes": 3836,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosPrivateReferenceMapV1.ts",
+      "sha256": "e7066e258d3a2fdb49860fd998e9b4541122a125f4c39f85ed145b8fcdcaf7b3",
+      "git": "c064506243415179a8a8adf2061b777af3ed7293",
+      "bytes": 3948,
+      "exactRemote": true
+    }
+  ],
+  "gates": {
+    "targetTests43": true,
+    "targetFiles10": true,
+    "appTsc": true,
+    "nodeTsc": true,
+    "transformedAppTsc": true,
+    "oldStaticModes10": true,
+    "oldArtifactsPerMode8": true,
+    "oldStaticDirectByteExact": true,
+    "privateFosBuild": true,
+    "privateFosGLBExactOnce": true,
+    "privateFosGLBAbsentDefault": true,
+    "privateFosNonIndex7DirectExact": true,
+    "privateFosMapGhostControlsPresent": true,
+    "privateConflicts9": true,
+    "previousV3Standalone8Exact": true,
+    "raw18Each": true,
+    "raw54DirectExact": true,
+    "actualBrowser": false,
+    "ordinaryRuntimeActivation": false,
+    "ordinaryPlacement": false,
+    "stockOrBudget": false
+  },
+  "privateIndex": {
+    "path": "dist-fos/index.html",
+    "bytes": 37475228,
+    "sha256": "fbc3359e678c72c6dcc95613634cfe68aa92e46ba2c0a5396eb49df077c7d8c5",
+    "baselineBytes": 37402951,
+    "baselineSHA": "6acd14a862a33e6746d5c4293adb89f2baae66b9425a9812496ad5a216e886dc",
+    "deltaBytes": 72277,
+    "sourceGLBBytes": 32204,
+    "sourceGLBSHA": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc"
+  },
+  "rawAliases": [
+    {
+      "arm": "A0",
+      "relative": "atelier/fixtures.csv",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "bytes": 5417,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/fixtures.csv",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "bytes": 5417,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/fixtures.csv",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "bytes": 5417,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/native.json",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "bytes": 36719,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/native.json",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "bytes": 36719,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/native.json",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "bytes": 36719,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/ordinary-plan.svg",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "bytes": 73739,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/ordinary-plan.svg",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "bytes": 73739,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/ordinary-plan.svg",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "bytes": 73739,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/plan.dxf",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "bytes": 42606,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/plan.dxf",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "bytes": 42606,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/plan.dxf",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "bytes": 42606,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/specification.csv",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "bytes": 10736,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/specification.csv",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "bytes": 10736,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/specification.csv",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "bytes": 10736,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/zones.csv",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "bytes": 1318,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/zones.csv",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "bytes": 1318,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/zones.csv",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "bytes": 1318,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/fixtures.csv",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "bytes": 15520,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/fixtures.csv",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "bytes": 15520,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/fixtures.csv",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "bytes": 15520,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/native.json",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "bytes": 55794,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/native.json",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "bytes": 55794,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/native.json",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "bytes": 55794,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/plan.dxf",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "bytes": 82672,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/plan.dxf",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "bytes": 82672,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/plan.dxf",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "bytes": 82672,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/specification.csv",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "bytes": 30821,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/specification.csv",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "bytes": 30821,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/specification.csv",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "bytes": 30821,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/zones.csv",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "bytes": 1616,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/zones.csv",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "bytes": 1616,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/zones.csv",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "bytes": 1616,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "private-continuation-reference.zip",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "bytes": 89453,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/private-continuation-reference.zip",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "private-continuation-reference.zip",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "bytes": 89453,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/private-continuation-reference.zip",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "private-continuation-reference.zip",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "bytes": 89453,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/private-continuation-reference.zip",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/fixtures.csv",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "bytes": 9795,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/fixtures.csv",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "bytes": 9795,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/fixtures.csv",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "bytes": 9795,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/fixtures.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/native.json",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "bytes": 49032,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/native.json",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "bytes": 49032,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/native.json",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "bytes": 49032,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/native.json",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/ordinary-plan.svg",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "bytes": 73154,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/ordinary-plan.svg",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "bytes": 73154,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/ordinary-plan.svg",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "bytes": 73154,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/ordinary-plan.svg",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/plan.dxf",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "bytes": 53163,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/plan.dxf",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "bytes": 53163,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/plan.dxf",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "bytes": 53163,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/plan.dxf",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/specification.csv",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "bytes": 17563,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/specification.csv",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "bytes": 17563,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/specification.csv",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "bytes": 17563,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/specification.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/zones.csv",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "bytes": 860,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/zones.csv",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "bytes": 860,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/zones.csv",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "bytes": 860,
+      "aliasPath": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/zones.csv",
+      "priorHistoricalBranchReadbackExact": true,
+      "currentLocalHashExact": true,
+      "directByteExactAdopted1369": true
+    }
+  ],
+  "priorHistoricalProof": "18e96111971cb5c055b648a7c71e3ece42c14470",
+  "files": [
+    {
+      "name": "stage.json",
+      "sha256": "29efce17d58411baddc9623d3e672de7a1cadfb01db02df7643e54927e551030",
+      "git": "4f37c0b472f3517f81a5d3536be19abf0c090ed5",
+      "bytes": 3282,
+      "exactRemote": true
+    },
+    {
+      "name": "target.json",
+      "sha256": "b3e80710f5a91e1bb5fc41a52ce4a8231a7852b0e765513d8727a0231f32d201",
+      "git": "a4766a89d39fb666c6f86a53b13f9c4168b2c003",
+      "bytes": 401,
+      "exactRemote": true
+    },
+    {
+      "name": "target.log",
+      "sha256": "d155a303e257d57d4a8b90413ec3718a23358a5b60096a7e1a666441aff7c150",
+      "git": "7f40188308840b98cfcad9fcbdce9cfce2392399",
+      "bytes": 288,
+      "exactRemote": true
+    },
+    {
+      "name": "app-tsc.json",
+      "sha256": "afc849b082b6dc26c9b410565bf434c952a92aa12e2837479460c07b7bbc379f",
+      "git": "69dc3373ca3fcfcab8c2930b720b311fa3c66568",
+      "bytes": 337,
+      "exactRemote": true
+    },
+    {
+      "name": "app-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "exactRemote": true
+    },
+    {
+      "name": "node-tsc.json",
+      "sha256": "e3b236d2bda7fac06be050c5f08580e2e8647135d8f7c0ff92ef3dd4dd9fd5fd",
+      "git": "131c97c274e4f6e996f79c2c602362fba3dd45fa",
+      "bytes": 338,
+      "exactRemote": true
+    },
+    {
+      "name": "node-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "exactRemote": true
+    },
+    {
+      "name": "transformed-app-tsc.json",
+      "sha256": "06299bcf249d9a8c0f4c07ad086c898aac0a91a8d80c9174833df6890446c9cb",
+      "git": "1b0e7aaf5e26e230d4febe532f095959b66f80bf",
+      "bytes": 557,
+      "exactRemote": true
+    },
+    {
+      "name": "transformed-app-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "exactRemote": true
+    },
+    {
+      "name": "build-off.json",
+      "sha256": "6d03cc437828b9655e8e394666222999b8e46837819784665feb53785bd12fd0",
+      "git": "b4a65662f7fc2ec99919ca31bf2146f8aa61b34d",
+      "bytes": 3364,
+      "exactRemote": true
+    },
+    {
+      "name": "build-off.log",
+      "sha256": "42327280fc959136b985ceb4b2f7b5201ae0f966066b3873754d3409558afa39",
+      "git": "e6396948ba521033f1ef75158f11dc6dd74215b5",
+      "bytes": 1333,
+      "exactRemote": true
+    },
+    {
+      "name": "build-floor.json",
+      "sha256": "0864dbf212da93c4940b395aff1fd2832e8d785a5f73804c0120513a407221af",
+      "git": "763b1d8f08f1c78412a44201b3097b6f6a3bbd38",
+      "bytes": 3366,
+      "exactRemote": true
+    },
+    {
+      "name": "build-floor.log",
+      "sha256": "d14c1792a41c1a7408fa87f20e8c6530705eda6e820e945afcde3016123ebdb2",
+      "git": "f08b072d53dce879aeacf73140676a2fb14ac87b",
+      "bytes": 1702,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-catalog.json",
+      "sha256": "be94e6a504631b363b825fc78839ff62a460193eae07a828bde14ef0bafa6206",
+      "git": "2acb891ec14ae6bb1a5aa494d7edbda4cc022f8f",
+      "bytes": 1717,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-catalog.log",
+      "sha256": "dd5e395e52a7ff759032c6d610820d9fd6cbbc4c4ca6df0e151deb0fd137eacc",
+      "git": "af578c5c37d565511e3b7b9d125a81a4ca9e55ad",
+      "bytes": 875,
+      "exactRemote": true
+    },
+    {
+      "name": "build-catalog.json",
+      "sha256": "1d006f13e08b98c8823160765696833d9ae8b9f5c5f5b87a5dd023c93cae6852",
+      "git": "1d93582c889bd681368ad0b5203d23c7622b14ef",
+      "bytes": 3368,
+      "exactRemote": true
+    },
+    {
+      "name": "build-catalog.log",
+      "sha256": "a836f8e7c851e2049af5c9b2062b784357ae6b6fc2ec1e585fb199daf785f87c",
+      "git": "d7bde01afa8afac4348a0fc2af7a6110fa7dc3c5",
+      "bytes": 1292,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-walkthrough.json",
+      "sha256": "9da1eb91649829695e4902fabacb4eb7b439d766c6c6922ddf209104d561f27a",
+      "git": "bc51093ce4beecdf9c13f04d6034f0533fc34183",
+      "bytes": 1721,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-walkthrough.log",
+      "sha256": "48c4123e7a12f645d22746aa359246edf654b23bcc33bb58b3f93a0e316f7900",
+      "git": "31f834127a9819e7d3134d6603820952faa16b85",
+      "bytes": 1399,
+      "exactRemote": true
+    },
+    {
+      "name": "build-walkthrough.json",
+      "sha256": "e32c246c089b9162ba130e28b6fb6dd70c257b85f083c38642e87b136023ac29",
+      "git": "c1e7e1e5f3d4dcceaa60fbeb3c0ac0695686888f",
+      "bytes": 3372,
+      "exactRemote": true
+    },
+    {
+      "name": "build-walkthrough.log",
+      "sha256": "57c58fc587240cb48c2feace7fe68d1f2c47ee73c01e6a2187d863a6dc500fef",
+      "git": "d4aab57c0cf8a32b4c0dc1c0d251ce2fb9aa8eca",
+      "bytes": 736,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-opening.json",
+      "sha256": "737048f381559519f5798fec2c0f1d22007c03481d5d0b00524494969e8b14f3",
+      "git": "11dd68953c3b54587d10445a91dec188e233d354",
+      "bytes": 1717,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-opening.log",
+      "sha256": "f62efbd0c52264a10ea3766829e275d6ebee1eb97102296ca630b969c203b597",
+      "git": "288925cd8ef4162df50a5cc8c6d217e07cfe2840",
+      "bytes": 1417,
+      "exactRemote": true
+    },
+    {
+      "name": "build-opening.json",
+      "sha256": "b89fc7156921bdc01eb8fb9028448126fe32e52a093d45702972bf0296d0d901",
+      "git": "5a4b192a4ff7236c3d83ef474634e115befbcef1",
+      "bytes": 3368,
+      "exactRemote": true
+    },
+    {
+      "name": "build-opening.log",
+      "sha256": "0e56dcba71ed5d7f62299bde4a9c92cc19e8ccf71e3b1cc8c112768e8250e812",
+      "git": "ed93a00703f39a7bec5eac1474e2d70c218b80cc",
+      "bytes": 1140,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-generic-opening.json",
+      "sha256": "ef6a9ed11538bbdc376ef2cdddf19a0ab2b645928266bb524adc525c2e64fb2e",
+      "git": "40505b998491de6a5156a8f771c1991c46bce382",
+      "bytes": 1725,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-generic-opening.log",
+      "sha256": "a14b5c0e80aba58c4a77994daa3755653419a06c0b48d370b4eedd32310f4e4c",
+      "git": "df7dbc3629cf98c7295fcc0f1d9bda810f5bd25b",
+      "bytes": 913,
+      "exactRemote": true
+    },
+    {
+      "name": "build-generic-opening.json",
+      "sha256": "83910bf1bb44dae1e186f24ccda24780e6b81b636bc95c01a628e15446fb8890",
+      "git": "b4a60049e16a4a314068ecb4a1c7a5f93234db17",
+      "bytes": 3376,
+      "exactRemote": true
+    },
+    {
+      "name": "build-generic-opening.log",
+      "sha256": "d80802664fa1bb845b8ec899671d283e24efeb1cd5e6ac6c6ce80f260be80db6",
+      "git": "cbcb681397a64a665cfa4429f8b4e4effd6ba910",
+      "bytes": 963,
+      "exactRemote": true
+    },
+    {
+      "name": "build-atelier.json",
+      "sha256": "9401cffbb2084f50132e0d40fa4149865ff7463ffa4b878200b23509a63fd803",
+      "git": "f1d93a45ec98880d8baea54fad8251e801ce3714",
+      "bytes": 3368,
+      "exactRemote": true
+    },
+    {
+      "name": "build-atelier.log",
+      "sha256": "da28aceddc87ca18bda5d7bd30b6bf176b0952385545220cb5e922589e6f9d79",
+      "git": "fb4215461c513abf8c8db953056d600f4c9833ec",
+      "bytes": 1063,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-hibiki-v1.json",
+      "sha256": "2d724ec652cb98cf96557d230dd4b8d118740464467dba2ecf7982669bc3d325",
+      "git": "2df705a0eed074d90dd9f4b10e4480a4735be274",
+      "bytes": 1719,
+      "exactRemote": true
+    },
+    {
+      "name": "baseline-build-hibiki-v1.log",
+      "sha256": "e275b433cf9181c443c698dc7cd7232d4f9c55da1e6d9366739483106b1060ba",
+      "git": "6162d212df5a9e42ac0422a04a6978825f585446",
+      "bytes": 879,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki-v1.json",
+      "sha256": "5f8212227b8101045096a9fca4575f01ab2fd12b65cf92b6dd1f701bf2b62397",
+      "git": "bfb0ef5355039f4520991a5de8ba886e4a03b04c",
+      "bytes": 3370,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki-v1.log",
+      "sha256": "b4fbc80a969bb8a091a84b8646b4888006852db811036e85db2ec93b99e95a19",
+      "git": "658d541e01c5021ed4d792151c6699b35c1e9b9f",
+      "bytes": 1424,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki.json",
+      "sha256": "91fbf0f581cbcbead506812b7cd4c70baab194d247b37845c0a9f43084bb2b59",
+      "git": "53e8ce7e372d6f1a8ed651b8615b3674ecb0953e",
+      "bytes": 3367,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki.log",
+      "sha256": "52de00698f184022732d25fcf91593a4099e66edd23b3d5a2c00d8f750ff96a0",
+      "git": "25282d7afbc954ea7dac412fce9e90af1addd52a",
+      "bytes": 817,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki-v3.json",
+      "sha256": "8d697c04c5ed97c099788e262dcfd54fa3b4d27f02043f02ddbc36941a11d9a6",
+      "git": "41d62923b6cb01c510d622284cbe3ea7eb4547ee",
+      "bytes": 3370,
+      "exactRemote": true
+    },
+    {
+      "name": "build-hibiki-v3.log",
+      "sha256": "bd5e2088e99529159b8bc3f1f44d161602da9608a20c69b9fa27ca8b21fb4306",
+      "git": "1d013ebc8fab76e2a94eb79c198044d94465c5eb",
+      "bytes": 987,
+      "exactRemote": true
+    },
+    {
+      "name": "build-fos.json",
+      "sha256": "fa66f423538a5a69f9db3d527a68145fdc3ed959c23df85c356e2c001bcc3e21",
+      "git": "18c5ef2cf0c49798882a872868dbbf0412d6f261",
+      "bytes": 3498,
+      "exactRemote": true
+    },
+    {
+      "name": "build-fos.log",
+      "sha256": "7515cf8e292e4c9f18812c4c294db7922bdacde778d9f6481646a7ef05181fa9",
+      "git": "ec32905d032384f3770f691d4d9571c9de065f6d",
+      "bytes": 1361,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-floor.json",
+      "sha256": "312a1fa5f4b0284c192e7dd081e19d9a02229fb74f0dc53d84b961008e67b4b2",
+      "git": "9a9e0df386ceb188ea5c5d31ec9c704e60f9ac01",
+      "bytes": 380,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-floor.log",
+      "sha256": "6e853e79db3e55425cce656176559df3901de4940e1d5f2dcc264d4b3fc0e45a",
+      "git": "a895df2ab55ceb5eb334d986b49a05d16adf0931",
+      "bytes": 1552,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-catalog.json",
+      "sha256": "59111fcb9ceff5e5e1d2907aa0193675eaabf9d25eb41e15f0e8459c1e8b0c7a",
+      "git": "d451ac55ed9089c94f0167c936c46cc7e815f0fe",
+      "bytes": 382,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-catalog.log",
+      "sha256": "69c55c5a22ac38a4b41259423f26f575eaa43f3b8b1cd27996671cb669239cf3",
+      "git": "0f0e6b0ab6998fb5dcdd001245ba8a014f04b592",
+      "bytes": 1550,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-walkthrough.json",
+      "sha256": "baddc43a073e541d6b25f39fcfe572760eabf3fc9b7e5b3b9bb2d18c663098e0",
+      "git": "e0b635d75718081d42d96dde7305a713a11a45b0",
+      "bytes": 386,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-walkthrough.log",
+      "sha256": "4e978e5b327b3952281f8166e8f7cdc4986c60bf49573858787f3ad4130c72a2",
+      "git": "c14d41d18ff22cf5d76f029fa971224189eaf6cb",
+      "bytes": 1550,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-opening.json",
+      "sha256": "6ce3aa211761cdad7d32f5458d4ab6f257097a6f4674ed7413fea1980e21ca22",
+      "git": "dbc155b182a9c0ed91bc7a8b37f16d10f82c3315",
+      "bytes": 382,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-opening.log",
+      "sha256": "4d356511c5f143b8bdf305e49425164e358bdb33720e9357849d1aa1c6823ebd",
+      "git": "e1c7b99236b2805fd60bcf3e494a63561a3a28c4",
+      "bytes": 1550,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-generic-opening.json",
+      "sha256": "6cacfc77ea7c36decdfd63196999ece7f4e3a4e93a1aea4add6c632fb2a46bb9",
+      "git": "ef5fa3431fb6ccbccc26be105facd14261c7a06a",
+      "bytes": 390,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-generic-opening.log",
+      "sha256": "bd3808b7c63650a523d7286f20c6164c348f567dcafd4e9576d498582c88dd2a",
+      "git": "94c5858d26ccc801431727be2fd7c0a8246e1704",
+      "bytes": 1550,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-atelier.json",
+      "sha256": "0adb3bf1d1ca322e9e8800a634990f758eb6eda2df4e915967b080ca67e9ad59",
+      "git": "322eeccdf96c11e5cfae913f85d4e48324521800",
+      "bytes": 382,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-atelier.log",
+      "sha256": "dc5ca1839384c09f330a5abaa952e1d113502443e6b30c8d01ac559938343bff",
+      "git": "384e045816536bfb37bd799c4dcff4c1e9cdcc81",
+      "bytes": 1552,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki-v1.json",
+      "sha256": "3dd25425cd53653890ff587a40019a86813789ae164819f3dfbab4eccc04a653",
+      "git": "5170424e370c4660a5d1d32da709a9aeb76447a0",
+      "bytes": 384,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki-v1.log",
+      "sha256": "683981051c9a7d8a2aaa28ca4ca469b73102a74fef7c289d60b4bf5a1044d285",
+      "git": "58f6d6d9fea1b538561b2cf485ac44fc492d4586",
+      "bytes": 1552,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki.json",
+      "sha256": "8f31b6a49c342d909d9b98cf848fe8f2a07f2c4862e641a2e6721da03baca6e6",
+      "git": "1ffc589ed2ced28fdcaa77cfdb8fbc165c40d233",
+      "bytes": 381,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki.log",
+      "sha256": "bb7f0f9d6c7237db6b892c5135abdb99115552ee007a2398264cb9203237893d",
+      "git": "b8f2d921cc92f71b78f1dcd5a9e47eccb72a9d8c",
+      "bytes": 1550,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki-v3.json",
+      "sha256": "159862e4b025882a46652378649aaae5486e7571279b7b3ea580f6ae5e4b1775",
+      "git": "31c21eebdd71d60ceddea4069abf1db727ed0891",
+      "bytes": 384,
+      "exactRemote": true
+    },
+    {
+      "name": "conflict-hibiki-v3.log",
+      "sha256": "edaabfa8d80df45d1e2653b2c4f39c18afcb2cf7a7e1d2d6b5d59719104d301c",
+      "git": "4f6366a0973c9b4dfc2a3e67e22d73cc0133b372",
+      "bytes": 1580,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-A0/receipt.json",
+      "sha256": "c034ec66467e105a47065292243ac4e76a8dd2051ebe932b3d3a3888557329a4",
+      "git": "7eed53f711ab14dcb2b3c8323551767ba1ed88b5",
+      "bytes": 3455,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-A0.log",
+      "sha256": "05c04659785c8bac1c1b20d2bf7f5468a3b5e5590d4dc820e289a4cf80314502",
+      "git": "b5a072ee783045494fe17f0076c80098d49f934f",
+      "bytes": 279,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-launcher-A0.json",
+      "sha256": "4c4782fa2e8e181ffd18c1cefac94da299147eed2439b2d41daf201e9b44733a",
+      "git": "d2dfa688933b3b7bdf53a217fe5e1b6d31c20b30",
+      "bytes": 517,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-B/receipt.json",
+      "sha256": "e3dbad95d8a00e23879fb223ad283c977511225daf3ca590b082d4098debff97",
+      "git": "29a0782a54cd62fedaa73b1710e1d19918941cf6",
+      "bytes": 3453,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-B.log",
+      "sha256": "2972d9e988ffb85fdcc945103de0b18c9527cbcf323abcd89a08a18ac4e589c6",
+      "git": "50689f3ddb185d1032cd0db019323ed5a2927b5e",
+      "bytes": 279,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-launcher-B.json",
+      "sha256": "d24fe77fa0798bf11fc8e5a643131a522ebf556569c2a2f604f3ec0bd4d28895",
+      "git": "d333b2d363c66aee1a47ce95d7001be97662ba3a",
+      "bytes": 516,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-A1/receipt.json",
+      "sha256": "4ce9f3eff1d0c8ea0db208377b5d362376da7d9f2b2804f12af1e38b1112698c",
+      "git": "f9ab18b3bdc2590111ad2202ad459830986f648f",
+      "bytes": 3455,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-A1.log",
+      "sha256": "079e7fecef9b3e40aeef8dcceb4f9e773eb388bc9ad35bef3e1c11f01b6c4710",
+      "git": "dc2b186c0f33adf221a6d91b7afaa789e9513324",
+      "bytes": 279,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-launcher-A1.json",
+      "sha256": "43464533787eefd665179ea40fac8ff29858d49487efa451e7bd91ddb0d6df9c",
+      "git": "7273c81c0028ee8d891d121543e718a9aea02511",
+      "bytes": 517,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-independent.json",
+      "sha256": "53f1d778033c570224bea105b7351cab65d6a179e25d2f6cc4f287395dab69ea",
+      "git": "49c121f33eb9e24b2e4c5e8dc3fe5c433da68fd7",
+      "bytes": 310,
+      "exactRemote": true
+    }
+  ]
+}
