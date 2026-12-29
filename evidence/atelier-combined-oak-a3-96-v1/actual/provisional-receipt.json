@@ -1,0 +1,4775 @@
+{
+  "terminal": "HOLD_COMBINED_OAK_A3_96_V1",
+  "rawFinalReceiptSHA": "3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c",
+  "rawSHA": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+  "nativeSHA": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+  "preregSHA": "8afd87182fb70b267108a1eda43f4cea1b147dc0e1ee355f38511b68cec19aaf",
+  "nativeMutation": false,
+  "physicalInstallationAdmission": false,
+  "luxAdmission": false,
+  "videoAdmission": false,
+  "wholeVisualAdmission": false,
+  "frames": [],
+  "sourceComboBlob": "58e3b25f29944b488b6dd578a330ef17d99e30e6",
+  "sourceScope": "CG-only composed representative stills; no canonical place/price/physical support/stock/operation/video",
+  "deviceSourceSHA": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+  "physicalSupportAdmission": false,
+  "nativePlacementAdmission": false,
+  "qualityAdmission": false,
+  "priceContribution": 0,
+  "stockContribution": 0,
+  "scope": "One current combined 96spp A3 still only; no A/B causal or temporal claim",
+  "combinedOakStaticBlob": "d4b8890195f7f61e8f22355f79c6c2627c894467",
+  "preflight": {
+    "terminal": "PASS_COMBINED_OAK_MATERIAL_GRAPH_SOURCE_COMPATIBILITY_ONLY",
+    "combinedFingerprintBefore": "48dded47ba0d5a4556287201f4cb6c984af7fead7d152505f325bd9c949c4703",
+    "nonFloorDigestBefore": "75c4a36546b1d1beb541ce710f7e13b5b26712c5b92c78cf886845f6fe841f2d",
+    "nonFloorDigestAfter": "75c4a36546b1d1beb541ce710f7e13b5b26712c5b92c78cf886845f6fe841f2d",
+    "geometryDigestBefore": "68dbb88fa9ed87bb7ca1f9dd2397b9956ac9d4d052bc13dad0c3ff319411a20d",
+    "geometryDigestAfter": "68dbb88fa9ed87bb7ca1f9dd2397b9956ac9d4d052bc13dad0c3ff319411a20d",
+    "floorGraphBefore": {
+      "nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "sockets": [
+            [
+              "Base Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              true,
+              0.0
+            ],
+            [
+              "Roughness",
+              true,
+              0.5
+            ],
+            [
+              "IOR",
+              true,
+              1.5
+            ],
+            [
+              "Alpha",
+              true,
+              1.0
+            ],
+            [
+              "Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              true,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              true,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              true,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              true,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              true,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              true,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              true,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              true,
+              0.0
+            ],
+            [
+              "Tangent",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              true,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              true,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              true,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              true,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              true,
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              true,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              true,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              true,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              true,
+              1.3300000429153442
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "sockets": [
+            [
+              "Surface",
+              true,
+              null
+            ],
+            [
+              "Volume",
+              true,
+              null
+            ],
+            [
+              "Displacement",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              true,
+              0.0
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Mix": {
+          "type": "ShaderNodeMix",
+          "sockets": [
+            [
+              "Factor_Float",
+              true,
+              1.0
+            ],
+            [
+              "Factor_Vector",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5
+              ]
+            ],
+            [
+              "A_Float",
+              false,
+              0.0
+            ],
+            [
+              "B_Float",
+              false,
+              0.0
+            ],
+            [
+              "A_Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B_Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "A_Color",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "B_Color",
+              true,
+              [
+                0.8227857351303101,
+                0.6653872728347778,
+                0.46207699179649353,
+                1.0
+              ]
+            ],
+            [
+              "A_Rotation",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B_Rotation",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {
+            "data_type": "RGBA",
+            "blend_type": "MULTIPLY"
+          },
+          "image": null
+        },
+        "Image Texture": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_1"
+        },
+        "Mapping": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Math": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.0
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "Separate Color": {
+          "type": "ShaderNodeSeparateColor",
+          "sockets": [
+            [
+              "Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Image Texture.001": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_0"
+        },
+        "Mapping.001": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map.001": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Normal Map": {
+          "type": "ShaderNodeNormalMap",
+          "sockets": [
+            [
+              "Strength",
+              true,
+              0.14000000059604645
+            ],
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Image Texture.002": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_2"
+        },
+        "Mapping.002": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map.002": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        }
+      },
+      "links": [
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A_Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result_Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ]
+    },
+    "floorGraphAfter": {
+      "nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "sockets": [
+            [
+              "Base Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              true,
+              0.0
+            ],
+            [
+              "Roughness",
+              true,
+              0.5
+            ],
+            [
+              "IOR",
+              true,
+              1.5
+            ],
+            [
+              "Alpha",
+              true,
+              1.0
+            ],
+            [
+              "Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              true,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              true,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              true,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              true,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              true,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              true,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              true,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              true,
+              0.0
+            ],
+            [
+              "Tangent",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              true,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              true,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              true,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              true,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              true,
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              true,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              true,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              true,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              true,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              true,
+              1.3300000429153442
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "sockets": [
+            [
+              "Surface",
+              true,
+              null
+            ],
+            [
+              "Volume",
+              true,
+              null
+            ],
+            [
+              "Displacement",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              true,
+              0.0
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Mix": {
+          "type": "ShaderNodeMix",
+          "sockets": [
+            [
+              "Factor_Float",
+              true,
+              1.0
+            ],
+            [
+              "Factor_Vector",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5
+              ]
+            ],
+            [
+              "A_Float",
+              false,
+              0.0
+            ],
+            [
+              "B_Float",
+              false,
+              0.0
+            ],
+            [
+              "A_Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B_Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "A_Color",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "B_Color",
+              true,
+              [
+                0.8227857351303101,
+                0.6653872728347778,
+                0.46207699179649353,
+                1.0
+              ]
+            ],
+            [
+              "A_Rotation",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B_Rotation",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {
+            "data_type": "RGBA",
+            "blend_type": "MULTIPLY"
+          },
+          "image": null
+        },
+        "Image Texture": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_1"
+        },
+        "Mapping": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Math": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.0
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "Separate Color": {
+          "type": "ShaderNodeSeparateColor",
+          "sockets": [
+            [
+              "Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "Image Texture.001": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_0"
+        },
+        "Mapping.001": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map.001": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Normal Map": {
+          "type": "ShaderNodeNormalMap",
+          "sockets": [
+            [
+              "Strength",
+              true,
+              0.14000000059604645
+            ],
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "Image Texture.002": {
+          "type": "ShaderNodeTexImage",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": "Image_2"
+        },
+        "Mapping.002": {
+          "type": "ShaderNodeMapping",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Location",
+              true,
+              [
+                0.0,
+                -5.0,
+                0.0
+              ]
+            ],
+            [
+              "Rotation",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              true,
+              [
+                4.666666507720947,
+                6.0,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "vector_type": "POINT"
+          },
+          "image": null
+        },
+        "UV Map.002": {
+          "type": "ShaderNodeUVMap",
+          "sockets": [],
+          "properties": {
+            "uv_map": "UVMap"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_MappedUV": {
+          "type": "ShaderNodeSeparateXYZ",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_TopDownV": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              1.0
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "SUBTRACT"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_RowsPerTile": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              12.0
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_GlobalRow": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              false,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "FLOOR"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_JointPhase": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              3.0
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "FLOORED_MODULO"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_Phase1": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              1.0
+            ],
+            [
+              "Value_002",
+              true,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "COMPARE"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_Phase2": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              2.0
+            ],
+            [
+              "Value_002",
+              true,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "COMPARE"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_Add032": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.3199999928474426
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_Add048": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.47999998927116394
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_JointOffsets": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "ADD"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_JointOffset": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.36000001430511475
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "ADD"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_ShiftToExistingJoint": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "SUBTRACT"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_GlobalBoard": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              false,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "FLOOR"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_BoardKey": {
+          "type": "ShaderNodeCombineXYZ",
+          "sockets": [
+            [
+              "X",
+              true,
+              0.0
+            ],
+            [
+              "Y",
+              true,
+              0.0
+            ],
+            [
+              "Z",
+              true,
+              17.0
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_BoardTone": {
+          "type": "ShaderNodeTexWhiteNoise",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "W",
+              false,
+              0.0
+            ]
+          ],
+          "properties": {
+            "noise_dimensions": "3D"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_TopFace": {
+          "type": "ShaderNodeNewGeometry",
+          "sockets": [],
+          "properties": {},
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_TrueNormal": {
+          "type": "ShaderNodeSeparateXYZ",
+          "sockets": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          "properties": {},
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_TopOnly": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.9800000190734863
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "GREATER_THAN"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_CenteredNoise": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "SUBTRACT"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_ToneSpan": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.36000001430511475
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_TopTone": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "MULTIPLY"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_LinearColorMultiplier": {
+          "type": "ShaderNodeMath",
+          "sockets": [
+            [
+              "Value",
+              true,
+              1.0
+            ],
+            [
+              "Value_001",
+              true,
+              0.5
+            ],
+            [
+              "Value_002",
+              false,
+              0.5
+            ]
+          ],
+          "properties": {
+            "operation": "ADD"
+          },
+          "image": null
+        },
+        "CG_ONLY_OAK_BOARD_MultiplyBase": {
+          "type": "ShaderNodeMixRGB",
+          "sockets": [
+            [
+              "Fac",
+              true,
+              1.0
+            ],
+            [
+              "Color1",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "Color2",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ]
+          ],
+          "properties": {
+            "blend_type": "MULTIPLY"
+          },
+          "image": null
+        }
+      },
+      "links": [
+        [
+          "CG_ONLY_OAK_BOARD_Add032",
+          "Value",
+          "CG_ONLY_OAK_BOARD_JointOffsets",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_Add048",
+          "Value",
+          "CG_ONLY_OAK_BOARD_JointOffsets",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_BoardKey",
+          "Vector",
+          "CG_ONLY_OAK_BOARD_BoardTone",
+          "Vector"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_BoardTone",
+          "Value",
+          "CG_ONLY_OAK_BOARD_CenteredNoise",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_CenteredNoise",
+          "Value",
+          "CG_ONLY_OAK_BOARD_ToneSpan",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_GlobalBoard",
+          "Value",
+          "CG_ONLY_OAK_BOARD_BoardKey",
+          "X"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_GlobalRow",
+          "Value",
+          "CG_ONLY_OAK_BOARD_BoardKey",
+          "Y"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_GlobalRow",
+          "Value",
+          "CG_ONLY_OAK_BOARD_JointPhase",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_JointOffset",
+          "Value",
+          "CG_ONLY_OAK_BOARD_ShiftToExistingJoint",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_JointOffsets",
+          "Value",
+          "CG_ONLY_OAK_BOARD_JointOffset",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_JointPhase",
+          "Value",
+          "CG_ONLY_OAK_BOARD_Phase1",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_JointPhase",
+          "Value",
+          "CG_ONLY_OAK_BOARD_Phase2",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_LinearColorMultiplier",
+          "Value",
+          "CG_ONLY_OAK_BOARD_MultiplyBase",
+          "Color2"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_MappedUV",
+          "X",
+          "CG_ONLY_OAK_BOARD_ShiftToExistingJoint",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_MappedUV",
+          "Y",
+          "CG_ONLY_OAK_BOARD_TopDownV",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_MultiplyBase",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_Phase1",
+          "Value",
+          "CG_ONLY_OAK_BOARD_Add032",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_Phase2",
+          "Value",
+          "CG_ONLY_OAK_BOARD_Add048",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_RowsPerTile",
+          "Value",
+          "CG_ONLY_OAK_BOARD_GlobalRow",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_ShiftToExistingJoint",
+          "Value",
+          "CG_ONLY_OAK_BOARD_GlobalBoard",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_ToneSpan",
+          "Value",
+          "CG_ONLY_OAK_BOARD_TopTone",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_TopDownV",
+          "Value",
+          "CG_ONLY_OAK_BOARD_RowsPerTile",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_TopFace",
+          "True Normal",
+          "CG_ONLY_OAK_BOARD_TrueNormal",
+          "Vector"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_TopOnly",
+          "Value",
+          "CG_ONLY_OAK_BOARD_TopTone",
+          "Value"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_TopTone",
+          "Value",
+          "CG_ONLY_OAK_BOARD_LinearColorMultiplier",
+          "Value_001"
+        ],
+        [
+          "CG_ONLY_OAK_BOARD_TrueNormal",
+          "Z",
+          "CG_ONLY_OAK_BOARD_TopOnly",
+          "Value"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A_Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "CG_ONLY_OAK_BOARD_MappedUV",
+          "Vector"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result_Color",
+          "CG_ONLY_OAK_BOARD_MultiplyBase",
+          "Color1"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ]
+    },
+    "addedNodes": 23,
+    "addedImages": 0,
+    "linearMultiplierRange": [
+      0.82,
+      1.18
+    ],
+    "sourceImagesBefore": {
+      "rows": [
+        {
+          "name": "Image_0",
+          "pointer": 139918711480840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+        },
+        {
+          "name": "Image_1",
+          "pointer": 139918711479048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+        },
+        {
+          "name": "Image_10",
+          "pointer": 139918674572552,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_11",
+          "pointer": 139918674574344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_12",
+          "pointer": 139918674579720,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_13",
+          "pointer": 139918674581512,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_14",
+          "pointer": 139918674586888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_15",
+          "pointer": 139918674588680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_16",
+          "pointer": 139918674594056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_17",
+          "pointer": 139918717149192,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_18",
+          "pointer": 139918717163528,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_19",
+          "pointer": 139918717165320,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_2",
+          "pointer": 139918711482632,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+        },
+        {
+          "name": "Image_20",
+          "pointer": 139918717170696,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_21",
+          "pointer": 139918717172488,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_22",
+          "pointer": 139918717440008,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_23",
+          "pointer": 139918717441800,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_24",
+          "pointer": 139918717447176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_25",
+          "pointer": 139918717448968,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_26",
+          "pointer": 139918717454344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_27",
+          "pointer": 139918717456136,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_28",
+          "pointer": 139918675674888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_29",
+          "pointer": 139918675676680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_3",
+          "pointer": 139918711918088,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_30",
+          "pointer": 139918675682056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_31",
+          "pointer": 139918675683848,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_32",
+          "pointer": 139918675689224,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_33",
+          "pointer": 139918675691016,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_34",
+          "pointer": 139918675696392,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_35",
+          "pointer": 139918675698184,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_36",
+          "pointer": 139918701930248,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_37",
+          "pointer": 139918701932040,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_38",
+          "pointer": 139918701953544,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+        },
+        {
+          "name": "Image_4",
+          "pointer": 139918711916296,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+        },
+        {
+          "name": "Image_5",
+          "pointer": 139918711914504,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_6",
+          "pointer": 139918711927048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_7",
+          "pointer": 139918711928840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_8",
+          "pointer": 139918711941384,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_9",
+          "pointer": 139918674567176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        }
+      ],
+      "materialImageLinks": [
+        [
+          "Material_0",
+          "Image Texture",
+          "Image_1",
+          139918711479048
+        ],
+        [
+          "Material_0",
+          "Image Texture.001",
+          "Image_0",
+          139918711480840
+        ],
+        [
+          "Material_0",
+          "Image Texture.002",
+          "Image_2",
+          139918711482632
+        ],
+        [
+          "Neutral charcoal carpet stage",
+          "Image Texture",
+          "Image_38",
+          139918701953544
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.001",
+          "Image_3",
+          139918711918088
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.002",
+          "Image_5",
+          139918711914504
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.001",
+          "Image_6",
+          139918711927048
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.002",
+          "Image_7",
+          139918711928840
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.001",
+          "Image_8",
+          139918711941384
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.002",
+          "Image_9",
+          139918674567176
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.001",
+          "Image_10",
+          139918674572552
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.002",
+          "Image_11",
+          139918674574344
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.001",
+          "Image_12",
+          139918674579720
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.002",
+          "Image_13",
+          139918674581512
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.001",
+          "Image_14",
+          139918674586888
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.002",
+          "Image_15",
+          139918674588680
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.001",
+          "Image_16",
+          139918674594056
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.002",
+          "Image_17",
+          139918717149192
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.001",
+          "Image_18",
+          139918717163528
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.002",
+          "Image_19",
+          139918717165320
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.001",
+          "Image_20",
+          139918717170696
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.002",
+          "Image_21",
+          139918717172488
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.001",
+          "Image_22",
+          139918717440008
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.002",
+          "Image_23",
+          139918717441800
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.001",
+          "Image_24",
+          139918717447176
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.002",
+          "Image_25",
+          139918717448968
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.001",
+          "Image_26",
+          139918717454344
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.002",
+          "Image_27",
+          139918717456136
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.001",
+          "Image_28",
+          139918675674888
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.002",
+          "Image_29",
+          139918675676680
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.001",
+          "Image_30",
+          139918675682056
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.002",
+          "Image_31",
+          139918675683848
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.001",
+          "Image_32",
+          139918675689224
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.002",
+          "Image_33",
+          139918675691016
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.001",
+          "Image_34",
+          139918675696392
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.002",
+          "Image_35",
+          139918675698184
+        ],
+        [
+          "天井・白",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "天井・白",
+          "Image Texture.001",
+          "Image_36",
+          139918701930248
+        ],
+        [
+          "天井・白",
+          "Image Texture.002",
+          "Image_37",
+          139918701932040
+        ]
+      ]
+    },
+    "sourceImagesAfter": {
+      "rows": [
+        {
+          "name": "Image_0",
+          "pointer": 139918711480840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+        },
+        {
+          "name": "Image_1",
+          "pointer": 139918711479048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+        },
+        {
+          "name": "Image_10",
+          "pointer": 139918674572552,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_11",
+          "pointer": 139918674574344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_12",
+          "pointer": 139918674579720,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_13",
+          "pointer": 139918674581512,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_14",
+          "pointer": 139918674586888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_15",
+          "pointer": 139918674588680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_16",
+          "pointer": 139918674594056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_17",
+          "pointer": 139918717149192,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_18",
+          "pointer": 139918717163528,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_19",
+          "pointer": 139918717165320,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_2",
+          "pointer": 139918711482632,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+        },
+        {
+          "name": "Image_20",
+          "pointer": 139918717170696,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_21",
+          "pointer": 139918717172488,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_22",
+          "pointer": 139918717440008,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_23",
+          "pointer": 139918717441800,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_24",
+          "pointer": 139918717447176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_25",
+          "pointer": 139918717448968,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_26",
+          "pointer": 139918717454344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_27",
+          "pointer": 139918717456136,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_28",
+          "pointer": 139918675674888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_29",
+          "pointer": 139918675676680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_3",
+          "pointer": 139918711918088,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_30",
+          "pointer": 139918675682056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_31",
+          "pointer": 139918675683848,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_32",
+          "pointer": 139918675689224,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_33",
+          "pointer": 139918675691016,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_34",
+          "pointer": 139918675696392,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_35",
+          "pointer": 139918675698184,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_36",
+          "pointer": 139918701930248,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_37",
+          "pointer": 139918701932040,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_38",
+          "pointer": 139918701953544,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+        },
+        {
+          "name": "Image_4",
+          "pointer": 139918711916296,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+        },
+        {
+          "name": "Image_5",
+          "pointer": 139918711914504,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_6",
+          "pointer": 139918711927048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_7",
+          "pointer": 139918711928840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_8",
+          "pointer": 139918711941384,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_9",
+          "pointer": 139918674567176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        }
+      ],
+      "materialImageLinks": [
+        [
+          "Material_0",
+          "Image Texture",
+          "Image_1",
+          139918711479048
+        ],
+        [
+          "Material_0",
+          "Image Texture.001",
+          "Image_0",
+          139918711480840
+        ],
+        [
+          "Material_0",
+          "Image Texture.002",
+          "Image_2",
+          139918711482632
+        ],
+        [
+          "Neutral charcoal carpet stage",
+          "Image Texture",
+          "Image_38",
+          139918701953544
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.001",
+          "Image_3",
+          139918711918088
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.002",
+          "Image_5",
+          139918711914504
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.001",
+          "Image_6",
+          139918711927048
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.002",
+          "Image_7",
+          139918711928840
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.001",
+          "Image_8",
+          139918711941384
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.002",
+          "Image_9",
+          139918674567176
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.001",
+          "Image_10",
+          139918674572552
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.002",
+          "Image_11",
+          139918674574344
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.001",
+          "Image_12",
+          139918674579720
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.002",
+          "Image_13",
+          139918674581512
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.001",
+          "Image_14",
+          139918674586888
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.002",
+          "Image_15",
+          139918674588680
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.001",
+          "Image_16",
+          139918674594056
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.002",
+          "Image_17",
+          139918717149192
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.001",
+          "Image_18",
+          139918717163528
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.002",
+          "Image_19",
+          139918717165320
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.001",
+          "Image_20",
+          139918717170696
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.002",
+          "Image_21",
+          139918717172488
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.001",
+          "Image_22",
+          139918717440008
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.002",
+          "Image_23",
+          139918717441800
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.001",
+          "Image_24",
+          139918717447176
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.002",
+          "Image_25",
+          139918717448968
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.001",
+          "Image_26",
+          139918717454344
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.002",
+          "Image_27",
+          139918717456136
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.001",
+          "Image_28",
+          139918675674888
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.002",
+          "Image_29",
+          139918675676680
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.001",
+          "Image_30",
+          139918675682056
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.002",
+          "Image_31",
+          139918675683848
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.001",
+          "Image_32",
+          139918675689224
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.002",
+          "Image_33",
+          139918675691016
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.001",
+          "Image_34",
+          139918675696392
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.002",
+          "Image_35",
+          139918675698184
+        ],
+        [
+          "天井・白",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "天井・白",
+          "Image Texture.001",
+          "Image_36",
+          139918701930248
+        ],
+        [
+          "天井・白",
+          "Image Texture.002",
+          "Image_37",
+          139918701932040
+        ]
+      ]
+    },
+    "sameLights": true,
+    "masks": [
+      {
+        "key": "V6-A3",
+        "pixels": 230400,
+        "ownerDigest": "a2ab9225739e85a18d9d5f80e65ca9fae9b47510283f77edbbfe74ec70da261b",
+        "floorPixels": 85521,
+        "ownerExact": true
+      },
+      {
+        "key": "V6-C1",
+        "pixels": 230400,
+        "ownerDigest": "a383ca948f89785b55e0d6506006d28cd4d2f605e8a9f5aca712a42ebbe286dd",
+        "floorPixels": 49065,
+        "ownerExact": true
+      },
+      {
+        "key": "V4b-key-0.0",
+        "pixels": 230400,
+        "ownerDigest": "25956f55d330b591451278e2229efa67bb1b1582ea21f180b9154c31fa41bb5a",
+        "floorPixels": 64524,
+        "ownerExact": true
+      },
+      {
+        "key": "V4b-key-0.5",
+        "pixels": 230400,
+        "ownerDigest": "9d2b3ac829e1918f6330e0af990babf8a0b064263ca7d189941661a4eb9f017b",
+        "floorPixels": 63738,
+        "ownerExact": true
+      },
+      {
+        "key": "V4b-key-1.0",
+        "pixels": 230400,
+        "ownerDigest": "e190868d772ff3b6cdba33648c135c7240d327712d670738aec4e1b230c6166d",
+        "floorPixels": 107629,
+        "ownerExact": true
+      }
+    ],
+    "triangles": 64516,
+    "actualRender": false,
+    "frames": 0,
+    "nativeMutation": false,
+    "qualityAdmission": false,
+    "videoAdmission": false
+  },
+  "maskSHA": "7cfd4122fc841730d04da784c7c2977b29ff441874d1002c360e697c7f9704b2",
+  "freeze": {
+    "terminal": "SOURCE_ONLY_COMBINED_A3_BOARD_AND_CONTROL_FREEZE",
+    "sourceCombinedFingerprint": "48dded47ba0d5a4556287201f4cb6c984af7fead7d152505f325bd9c949c4703",
+    "sourceTriangles": 64516,
+    "camera": "V6-A3",
+    "cameraSourceSHA": "7bb09984568e162977bec5bc8e7eac34a63ab8760041a7d6b3322ca97b9b077e",
+    "position": [
+      -0.95,
+      -3.95,
+      5.82
+    ],
+    "aim": [
+      -2.4,
+      -0.8,
+      5.05
+    ],
+    "lensMm": 35,
+    "viewPixelGroups": {
+      "floor": 85521,
+      "wall": 108819,
+      "oldCloth": 10824,
+      "newCloth": 3094,
+      "rack": 6361,
+      "checkout": 0,
+      "qt": 0,
+      "screen": 0,
+      "outerGlass": 0,
+      "unknown": 0
+    },
+    "ownerMaskSHA": "7c4fed4ba21d17ab935017560e5dc2174a8e92854ce9abfa51fc79c9f51938e3",
+    "boardGroups": [
+      {
+        "row": 31,
+        "board": 0,
+        "pixels": 2238,
+        "bboxXYXY": [
+          251,
+          293,
+          528,
+          353
+        ]
+      },
+      {
+        "row": 30,
+        "board": 0,
+        "pixels": 2001,
+        "bboxXYXY": [
+          166,
+          287,
+          418,
+          344
+        ]
+      },
+      {
+        "row": 26,
+        "board": -1,
+        "pixels": 1897,
+        "bboxXYXY": [
+          22,
+          305,
+          219,
+          357
+        ]
+      },
+      {
+        "row": 27,
+        "board": 0,
+        "pixels": 1827,
+        "bboxXYXY": [
+          116,
+          313,
+          326,
+          358
+        ]
+      },
+      {
+        "row": 25,
+        "board": -1,
+        "pixels": 1708,
+        "bboxXYXY": [
+          2,
+          314,
+          156,
+          358
+        ]
+      },
+      {
+        "row": 32,
+        "board": 0,
+        "pixels": 1655,
+        "bboxXYXY": [
+          302,
+          297,
+          586,
+          351
+        ]
+      },
+      {
+        "row": 35,
+        "board": 0,
+        "pixels": 1639,
+        "bboxXYXY": [
+          330,
+          270,
+          589,
+          318
+        ]
+      },
+      {
+        "row": 28,
+        "board": 0,
+        "pixels": 1625,
+        "bboxXYXY": [
+          210,
+          320,
+          394,
+          358
+        ]
+      },
+      {
+        "row": 34,
+        "board": 0,
+        "pixels": 1622,
+        "bboxXYXY": [
+          284,
+          271,
+          537,
+          319
+        ]
+      },
+      {
+        "row": 29,
+        "board": 0,
+        "pixels": 1601,
+        "bboxXYXY": [
+          267,
+          319,
+          462,
+          358
+        ]
+      },
+      {
+        "row": 33,
+        "board": 1,
+        "pixels": 1503,
+        "bboxXYXY": [
+          450,
+          308,
+          638,
+          349
+        ]
+      },
+      {
+        "row": 29,
+        "board": -1,
+        "pixels": 1310,
+        "bboxXYXY": [
+          80,
+          281,
+          260,
+          323
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "role": "wall",
+        "boxXYXY": [
+          244,
+          92,
+          268,
+          116
+        ]
+      },
+      {
+        "role": "wall",
+        "boxXYXY": [
+          292,
+          96,
+          316,
+          120
+        ]
+      },
+      {
+        "role": "oldCloth",
+        "boxXYXY": [
+          304,
+          180,
+          316,
+          192
+        ]
+      },
+      {
+        "role": "newCloth",
+        "boxXYXY": [
+          388,
+          116,
+          396,
+          124
+        ]
+      }
+    ],
+    "boardMaskSHA": "3e4939938107d97e26d3bc89bf53060eb3e66fb6cca03d4e2bf8433ef672f765",
+    "noImageSelection": true,
+    "wholeVisualAdmission": false
+  },
+  "preRenderInvariant": {
+    "sourceImagesExact": true,
+    "runtimeOnly": false,
+    "allImageRows": {
+      "rows": [
+        {
+          "name": "Image_0",
+          "pointer": 139918711480840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+        },
+        {
+          "name": "Image_1",
+          "pointer": 139918711479048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+        },
+        {
+          "name": "Image_10",
+          "pointer": 139918674572552,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_11",
+          "pointer": 139918674574344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_12",
+          "pointer": 139918674579720,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_13",
+          "pointer": 139918674581512,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_14",
+          "pointer": 139918674586888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_15",
+          "pointer": 139918674588680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_16",
+          "pointer": 139918674594056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_17",
+          "pointer": 139918717149192,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_18",
+          "pointer": 139918717163528,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_19",
+          "pointer": 139918717165320,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_2",
+          "pointer": 139918711482632,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+        },
+        {
+          "name": "Image_20",
+          "pointer": 139918717170696,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_21",
+          "pointer": 139918717172488,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_22",
+          "pointer": 139918717440008,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_23",
+          "pointer": 139918717441800,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_24",
+          "pointer": 139918717447176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_25",
+          "pointer": 139918717448968,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_26",
+          "pointer": 139918717454344,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_27",
+          "pointer": 139918717456136,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_28",
+          "pointer": 139918675674888,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_29",
+          "pointer": 139918675676680,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_3",
+          "pointer": 139918711918088,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_30",
+          "pointer": 139918675682056,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_31",
+          "pointer": 139918675683848,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_32",
+          "pointer": 139918675689224,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_33",
+          "pointer": 139918675691016,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_34",
+          "pointer": 139918675696392,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_35",
+          "pointer": 139918675698184,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_36",
+          "pointer": 139918701930248,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_37",
+          "pointer": 139918701932040,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_38",
+          "pointer": 139918701953544,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+        },
+        {
+          "name": "Image_4",
+          "pointer": 139918711916296,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "sRGB",
+          "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+        },
+        {
+          "name": "Image_5",
+          "pointer": 139918711914504,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_6",
+          "pointer": 139918711927048,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_7",
+          "pointer": 139918711928840,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        },
+        {
+          "name": "Image_8",
+          "pointer": 139918711941384,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+        },
+        {
+          "name": "Image_9",
+          "pointer": 139918674567176,
+          "type": "IMAGE",
+          "source": "FILE",
+          "size": [
+            256,
+            256
+          ],
+          "colorSpace": "Non-Color",
+          "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+        }
+      ],
+      "materialImageLinks": [
+        [
+          "Material_0",
+          "Image Texture",
+          "Image_1",
+          139918711479048
+        ],
+        [
+          "Material_0",
+          "Image Texture.001",
+          "Image_0",
+          139918711480840
+        ],
+        [
+          "Material_0",
+          "Image Texture.002",
+          "Image_2",
+          139918711482632
+        ],
+        [
+          "Neutral charcoal carpet stage",
+          "Image Texture",
+          "Image_38",
+          139918701953544
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.001",
+          "Image_3",
+          139918711918088
+        ],
+        [
+          "壁・白塗装",
+          "Image Texture.002",
+          "Image_5",
+          139918711914504
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.001",
+          "Image_6",
+          139918711927048
+        ],
+        [
+          "壁・白塗装.001",
+          "Image Texture.002",
+          "Image_7",
+          139918711928840
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.001",
+          "Image_8",
+          139918711941384
+        ],
+        [
+          "壁・白塗装.002",
+          "Image Texture.002",
+          "Image_9",
+          139918674567176
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.001",
+          "Image_10",
+          139918674572552
+        ],
+        [
+          "壁・白塗装.003",
+          "Image Texture.002",
+          "Image_11",
+          139918674574344
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.001",
+          "Image_12",
+          139918674579720
+        ],
+        [
+          "壁・白塗装.004",
+          "Image Texture.002",
+          "Image_13",
+          139918674581512
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.001",
+          "Image_14",
+          139918674586888
+        ],
+        [
+          "壁・白塗装.005",
+          "Image Texture.002",
+          "Image_15",
+          139918674588680
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.001",
+          "Image_16",
+          139918674594056
+        ],
+        [
+          "壁・白塗装.006",
+          "Image Texture.002",
+          "Image_17",
+          139918717149192
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.001",
+          "Image_18",
+          139918717163528
+        ],
+        [
+          "壁・白塗装.007",
+          "Image Texture.002",
+          "Image_19",
+          139918717165320
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.001",
+          "Image_20",
+          139918717170696
+        ],
+        [
+          "壁・白塗装.008",
+          "Image Texture.002",
+          "Image_21",
+          139918717172488
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.001",
+          "Image_22",
+          139918717440008
+        ],
+        [
+          "壁・白塗装.009",
+          "Image Texture.002",
+          "Image_23",
+          139918717441800
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.001",
+          "Image_24",
+          139918717447176
+        ],
+        [
+          "壁・白塗装.010",
+          "Image Texture.002",
+          "Image_25",
+          139918717448968
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.001",
+          "Image_26",
+          139918717454344
+        ],
+        [
+          "壁・白塗装.011",
+          "Image Texture.002",
+          "Image_27",
+          139918717456136
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.001",
+          "Image_28",
+          139918675674888
+        ],
+        [
+          "壁・白塗装.012",
+          "Image Texture.002",
+          "Image_29",
+          139918675676680
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.001",
+          "Image_30",
+          139918675682056
+        ],
+        [
+          "壁・白塗装.013",
+          "Image Texture.002",
+          "Image_31",
+          139918675683848
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.001",
+          "Image_32",
+          139918675689224
+        ],
+        [
+          "壁・白塗装.014",
+          "Image Texture.002",
+          "Image_33",
+          139918675691016
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.001",
+          "Image_34",
+          139918675696392
+        ],
+        [
+          "壁・白塗装.015",
+          "Image Texture.002",
+          "Image_35",
+          139918675698184
+        ],
+        [
+          "天井・白",
+          "Image Texture",
+          "Image_4",
+          139918711916296
+        ],
+        [
+          "天井・白",
+          "Image Texture.001",
+          "Image_36",
+          139918701930248
+        ],
+        [
+          "天井・白",
+          "Image Texture.002",
+          "Image_37",
+          139918701932040
+        ]
+      ]
+    }
+  }
+}

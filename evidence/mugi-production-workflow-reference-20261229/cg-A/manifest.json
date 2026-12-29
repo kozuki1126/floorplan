@@ -1,0 +1,261 @@
+{
+  "evidence": "MUGI A horizontal independent Blender diagnostic after exact native/CG archive restoration",
+  "terminal": "ACTUAL_CG_SCHEMATIC_SOURCE_REFERENCE_RENDERED_NOT_ADOPTED",
+  "priorLayoutManifest": "5cff8b3990ad819cd045df9f849b8f2620da43d0",
+  "source": {
+    "revision": "a38b6210cc023e87990c640d1ae7da37d8535aa8",
+    "nativeProjectSHA256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "ordinaryGLBSHA256": "eafc530c986e460435454ac937c46a74f4b2ae6216576aa8263fa66276163305",
+    "priorCgGLBSHA256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "ordinaryGzipSHA256": "5b3b8592fcb1fce4506a09295a07e2c47818a7f4aa36d937eabb7917c42df940",
+    "cgGzipSHA256": "3a585840d50afac2fd4bdd5c761087c53d10389f792baa52147398989786488a",
+    "archivePaths": [
+      "evidence/industry-inventory-audit-20261229/mugi-bl039/raw-v2/raw-exact-split-manifest.json",
+      "evidence/industry-inventory-audit-20261229/mugi-bl039/cg-link-v1/raw-exact-split-manifest.json"
+    ],
+    "all26SourceGitPartsSHAExact": true
+  },
+  "sources": [
+    {
+      "path": "reference.py",
+      "git": "aef34e9ead1652a4e4e7dc079dc476df73ecf699",
+      "SHA256": "8f44087c06bd59c091ae139e74458b7a4996483fab553b575c67c680dc208143",
+      "exact": true
+    },
+    {
+      "name": "probe.py",
+      "local": "49384e312d689a113bea8f81328c28bd8179f53629cada3d2efa379043c7431a  probe.py\nc27cf14b1083befc2e79fbce3789fb3a804a1238\n",
+      "git": "c27cf14b1083befc2e79fbce3789fb3a804a1238",
+      "exact": true
+    },
+    {
+      "name": "report-image.py",
+      "local": "7cd09b937061cd13b5c140cf057ede31470c1c8e047087ab2f114d11274cbf85  report-image.py\neb72a7c58a2bfc15c5c24d94f0ca8ecdb143f7a1\n",
+      "git": "eb72a7c58a2bfc15c5c24d94f0ca8ecdb143f7a1",
+      "exact": true
+    }
+  ],
+  "images": [
+    {
+      "path": "mugi-A-independent-reference-raw.png",
+      "SHA256": "45bf6f32172a52f762c03fef8cf0991111880177579f3e8428e96832e27785dc",
+      "size": [
+        960,
+        640
+      ],
+      "bytes": 794657,
+      "localReconstructionCmpExact": true
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png",
+      "SHA256": "9544d725c8022c3a4ee156c270e3ceb58f98a1f6f446a494bff2dc79b110a96e",
+      "size": [
+        1080,
+        880
+      ],
+      "bytes": 833444,
+      "localReconstructionCmpExact": true
+    }
+  ],
+  "sourceReceiptSHA256": "8ab12ef04b3c802240be4edf4b9df63e854e462a911b004699c5f3d1a99f0aa0",
+  "visualReviewSHA256": "0195e439d67a3e84039b0269c6e35e6192d1f3cea895e421e3e832b74cb9f3a0",
+  "actualLogSHA256": "be091d45fb82359247f3909a82617fbc7eaf439907acaf805efa5ae34f107021",
+  "codec": "Concatenate ordered UTF-8 base64 parts for each PNG then decode once; verify exact SHA",
+  "gitReadback": [
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-aa",
+      "sha": "ff09d6ae7cfbbdd5f4df3af5023aaf6c05dc8415",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ab",
+      "sha": "d4b54fcf4bc14ebaa51e2f0d9fe7930bae5c6162",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ac",
+      "sha": "44f024272466f4afa1e54c6616999d7668ae9a6b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ad",
+      "sha": "56ae99a221d297f1a4bf8cf7b2fe3b54d9d48797",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ae",
+      "sha": "78d2cc222282ba83c8fd796a47020da735d80e4f",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-af",
+      "sha": "3357bfd5054ba02982eb95eb6ac6813fcdca6e6c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ag",
+      "sha": "b11cc3ec9c4940d84bb14826871564eaca54ad52",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ah",
+      "sha": "6b03e56ba217260bfc580ec2087e100e6686a797",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ai",
+      "sha": "a0650172488dc4bbdfd01a2dc8f5cdba82450bdc",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-aj",
+      "sha": "74d2b2bce2f48a241a43635cd7153b62998367f1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-ak",
+      "sha": "fb1ac2c5b9579a76854ec346fe2700aceea527ba",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-explained.png.b64.part-al",
+      "sha": "a4e28b3a0811d5c85153847e77c30c40f3d2e2d8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 55260
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-aa",
+      "sha": "3db8b02691ef9f9127c5f69ade7c2c24e868e17e",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ab",
+      "sha": "086f8847a22f05742d6923fcb536771b17c21cb6",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ac",
+      "sha": "f66d3da9b61e2c67ec0887f5e62d7a85815323aa",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ad",
+      "sha": "ebff53dda3f5ceaf842a241046cda1d504f93ed2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ae",
+      "sha": "15259a11849ac5ffbb338e523b49210b8aa2dd17",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-af",
+      "sha": "5ca5484eba0743d2db7a4ed776d731adecae6c86",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ag",
+      "sha": "d4c7aee76b55b90ef82b0b652c564816641f2724",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ah",
+      "sha": "7cddac4833526cac244af3a365b459969abd3ca9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ai",
+      "sha": "70b19ab0f092fba1f6075c6b41582405ea2aa467",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-aj",
+      "sha": "feeb70025543e7d174777bbb8309c513d2edfd69",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-ak",
+      "sha": "e28627a98c29f9bf24cbe9cc4bba26133c425eb9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-A-independent-reference-raw.png.b64.part-al",
+      "sha": "fd65abb97f6eb393f7d2b30e1bd3228ace2474bc",
+      "shaExact": true,
+      "exact": true,
+      "chars": 3544
+    },
+    {
+      "path": "reference-receipt.json",
+      "sha": "f72f9e056331ff8c5b8df49cb2e25b042d79339c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 8716
+    },
+    {
+      "path": "visual-review.json",
+      "sha": "82773403d3cffa963c2c41230110fc8e65c83d36",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1908
+    },
+    {
+      "path": "reference.log",
+      "sha": "42db6da902a4043a3bef5fa3112ef431970e502c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 78509
+    }
+  ],
+  "registration": false,
+  "placement": false,
+  "operatorSafety": false,
+  "sourceAssembly": false,
+  "wholeQuality": "HOLD",
+  "actualRenderer": "Blender4.3.2 Cycles CPU1 32spp 67.8449s; peak reported Cycles211.39MB not process peak or app memory comparison"
+}

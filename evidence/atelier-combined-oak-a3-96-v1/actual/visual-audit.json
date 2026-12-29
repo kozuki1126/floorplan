@@ -1,0 +1,152 @@
+{
+  "terminal": "PASS_SINGLE_CURRENT_ASSEMBLED_A3_STILL_SOURCE_EXACT_WHOLE_VISUAL_HOLD",
+  "sourceTerminal": "CAPTURED_COMBINED_OAK_A3_96_V1_STILL_PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "receiptSHA256": "2e514fe1a8f5f6785d6f00d5f5acee74682108ca9576547e7907f4f6334ec2d0",
+  "frames": [
+    {
+      "name": "A3",
+      "fileSHA256": "8b935681bf5bb459f2f4dedee9391f291e68824dfa47eff84eac5424c944519e",
+      "decodedRGBSHA256": "427dcba0c047317842c77a82ab9834255b850110fbbb1d70cbd9906f3ce6773b",
+      "renderSeconds": 287.85314175999974,
+      "samples": 96,
+      "bytes": 499322,
+      "metrics": {
+        "Shell_Floor": {
+          "lumaDN": {
+            "n": 78025,
+            "median": 133.1816,
+            "mean": 130.53287303043896,
+            "p90": 156.83259999999999
+          },
+          "absolute3x3MedianResidualDN": {
+            "n": 78025,
+            "median": 7.922600000000017,
+            "mean": 11.84520146619673,
+            "p90": 29.37260000000003
+          }
+        },
+        "wall-atelier-facility-west-reference": {
+          "lumaDN": {
+            "n": 66849,
+            "median": 173.6756,
+            "mean": 172.78654230579366,
+            "p90": 181.753
+          },
+          "absolute3x3MedianResidualDN": {
+            "n": 66849,
+            "median": 3.502600000000001,
+            "mean": 4.43780062828165,
+            "p90": 10.072199999999981
+          }
+        },
+        "wall-atelier-stock-front": {
+          "lumaDN": {
+            "n": 21588,
+            "median": 175.4722,
+            "mean": 172.77938064665554,
+            "p90": 185.40400000000002
+          },
+          "absolute3x3MedianResidualDN": {
+            "n": 21588,
+            "median": 3.6377999999999986,
+            "mean": 4.802773438947564,
+            "p90": 10.990800000000007
+          }
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "lumaDN": {
+            "n": 280,
+            "median": 150.76420000000002,
+            "mean": 148.30415357142857,
+            "p90": 167.33006
+          },
+          "absolute3x3MedianResidualDN": {
+            "n": 280,
+            "median": 5.5112000000000165,
+            "mean": 7.611124285714287,
+            "p90": 18.69431999999998
+          }
+        }
+      },
+      "currentBoardMediansDN": [
+        146.1627,
+        125.969,
+        126.33919999999999,
+        141.0412,
+        131.9776,
+        137.19480000000001,
+        137.0504,
+        141.9822,
+        149.84179999999998,
+        146.5478,
+        141.40739999999997,
+        121.4034
+      ]
+    }
+  ],
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "method": "Source exact graph/owner/images, decoded RGB8 and descriptive within-current-frame 3x3 median luma residual. No A/B causal claim: prior combined32 differs by both material and sample count.",
+  "sourceExact": {
+    "triangles": 64516,
+    "floorAddedNodes": 23,
+    "addedImages": 0,
+    "nonFloorExact": true,
+    "geometryUVExact": true,
+    "lightsExact": true,
+    "sourceImages": 39,
+    "sourcePackedRowsExact": true,
+    "fiveOwnerMasksExact": true
+  },
+  "ownerMask": {
+    "sha256": "7cfd4122fc841730d04da784c7c2977b29ff441874d1002c360e697c7f9704b2",
+    "groups": {
+      "floor": 85521,
+      "wall": 108819,
+      "oldCloth": 10824,
+      "newCloth": 3094,
+      "rack": 6361,
+      "checkout": 0,
+      "qt": 0,
+      "screen": 0,
+      "outerGlass": 0,
+      "unknown": 0
+    },
+    "groupPct": {
+      "floor": 37.11848958333333,
+      "wall": 47.23046875,
+      "oldCloth": 4.697916666666667,
+      "newCloth": 1.3428819444444444,
+      "rack": 2.7608506944444446,
+      "checkout": 0,
+      "qt": 0,
+      "screen": 0,
+      "outerGlass": 0,
+      "unknown": 0
+    },
+    "priorCombinedMaskExact": true,
+    "frozenBoardGroups": 12,
+    "frozenControlRegions": 4
+  },
+  "postRenderImageInvariant": {
+    "39SourceRowsAndLinksExact": true,
+    "runtimeRenderResultOnly": true
+  },
+  "visualReview": {
+    "status": "CURRENT_ASSEMBLED_VISUAL_PROGRESS_WHOLE_STORE_QUALITY_HOLD",
+    "notes": [
+      "Current 96spp assembled scene clearly shows two merchandise rack rows, eight CG garment references, dark rail silhouettes and floor with some board-oriented tonal variation. Compared qualitatively to the prior combined32 frame, visible speckle is less aggressive and clothing/rack boundaries read better; both sampling and floor material changed so causality is not isolated.",
+      "Floor still appears grainy and broadly banded rather than convincingly natural plank seams/wood fiber; plain white walls, staff door in center, cropped foreground empty rack, repeated identical garment types/colors and rigid cloth surface remain conspicuous. Store identity, realistic lighting, checkout view, exterior/tenant frontage and motion not established in this single A3 shot.",
+      "No new image textures, no new native fixture or support, no product stock/cost or operation claim. Single-frame current metrics descriptive only; no comparison/causal or video claim."
+    ],
+    "recommendedNext": [
+      "Further improve procedural floor/fabric detail and lighting/material response using separately validated same-camera tests; maintain geometry and source accuracy.",
+      "Store context: varied source-backed display/product dressing and meaningful front/checkout compositions, avoid repeated identical props and preserve unknown tenant boundary."
+    ]
+  },
+  "nativeMutation": false,
+  "nativePlacementAdmission": false,
+  "physicalSupportAdmission": false,
+  "priceContribution": 0,
+  "stockContribution": 0
+}
