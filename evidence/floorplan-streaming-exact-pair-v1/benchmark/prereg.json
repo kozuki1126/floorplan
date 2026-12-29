@@ -1,0 +1,70 @@
+{
+  "terminal": "EXACT_PAIR_COMPARATOR_BENCHMARK_SOURCE_ONLY_PREREG",
+  "priorValidation": "afa20631b68dae96946cf2d2e056ed7ca550a2f2",
+  "helper": "662a217ab6736f2351e3f119d93095ce21ab5c8f",
+  "benchmark": {
+    "path": "/tmp/floorplan-streaming-exact-pair-v1-benchmark.py",
+    "git": "11db64a09cfbb42c41572eda59c56a68fd7425b5",
+    "sha256": "37e795a250b1fe06c497fac16e2f2e2a3f9c8a55385eefff93ea6b48579f0e0f",
+    "bytes": 7662
+  },
+  "source": "Same exact compact current and old build plan/verify pins as prior actual root helper proof. Existing OFF and EXTERNAL positive actual independent receipts required; no new builds.",
+  "modes": {
+    "off": {
+      "files": 8,
+      "pairSetBytes": 38453353,
+      "oldLogicalBytesPerRun": 153813412,
+      "newLogicalBytesPerRun": 76906706
+    },
+    "external": {
+      "files": 259,
+      "pairSetBytes": 32049924,
+      "oldLogicalBytesPerRun": 128199696,
+      "newLogicalBytesPerRun": 64099848
+    }
+  },
+  "matrix": {
+    "warmups": {
+      "off": [
+        "old",
+        "new"
+      ],
+      "external": [
+        "new",
+        "old"
+      ],
+      "excluded": true
+    },
+    "measuredPairsPerMode": 4,
+    "order": [
+      [
+        "old",
+        "new"
+      ],
+      [
+        "new",
+        "old"
+      ],
+      [
+        "new",
+        "old"
+      ],
+      [
+        "old",
+        "new"
+      ]
+    ],
+    "measuredArms": 16,
+    "warmupArms": 4,
+    "eachFreshChild": true,
+    "oneCPU": true,
+    "noCacheDrop": true,
+    "noForcedGC": true,
+    "noNewVite": true
+  },
+  "verification": "Each arm actual direct byte equality plus exact old/new manifests SHA256/Git against exact plan. Same all path sets, per-mode content digest, no new Vite. Existing off/external build log and independent receipt pinned. Streaming helper extra metadata/late mutation negative tests previously actual13/13; no gate changes.",
+  "resources": "Same 4GiB per arm prelaunch, one CPU, 90s timeout arm. Proc RSS high-water incl shared interpreter/preflight measured; host MemAvailable only before/after, not true minimum. No disk writes by source script except stdout via root redirect. Old method peak allocation may exceed 74MB due full source buffers, new bounded chunks, actual result mandatory.",
+  "timing": "perf_counter_ns/process_time_ns inside comparison only, fresh child imports and preflight excluded. Median paired old/new wall ratio, range, CPU times and HWM separate. Natural warm cache only; no cold-cache or VM/per-production inference, do not extrapolate to Vite runtime or entire app speed. Report observed numbers and variability. No admission threshold, no adoption by benchmark.",
+  "command": "CPU=$(sed -nE 's/^Cpus_allowed_list:[[:space:]]*([0-9]+).*/\\1/p' /proc/self/status); taskset -c \"$CPU\" python -B /tmp/floorplan-streaming-exact-pair-v1-benchmark.py --helper /tmp/floorplan-streaming-exact-pair-v1.py --plan /tmp/floor-point-compact-touch1454-prereg/plan.json --verify /tmp/floor-point-compact-touch1454-prereg/verify.py --work /workspace/scratch/ccdb7c42ce26/floor-point-compact-touch1454-work",
+  "status": "Source exact readback and AST only. No actual benchmark, no speed claim, no source/runtime changes, no branch update."
+}

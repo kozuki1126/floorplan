@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "status": "PASS_ISOLATED_EXACT_REFERENCE_PROVIDER_AND_CPU_THREE_DECODE_ONLY",
+  "assets": [
+    {
+      "reservation": "BL-065",
+      "sku": "M-10-USB-WHT",
+      "profile": "hierarchical-exact-extras-v1",
+      "transportCommit": "e6faf515763d412905a77bd86674655a2a390835",
+      "transportOid": "1da2320d16be9b70bd8ea289b93da121756e2b13"
+    },
+    {
+      "reservation": "BL-066",
+      "sku": "MBK-4M",
+      "profile": "flat-exact-translations-v1",
+      "transportCommit": "6c8896aa1e1ec53151b9e0dabe5668a0c41c7991",
+      "transportOid": "4c95ba60be129d45d384a8ab52fe9cb1b41774dd"
+    }
+  ],
+  "actualBinAndThreeParses": 6,
+  "actualThreeRevision": 185,
+  "tests": 103,
+  "priorInitialMBKNoUVHoldPreserved": true,
+  "existingSourceExactBranchHead": "4d17fd6238ee77681e69d6985c6ccfdb4bcec586",
+  "appIntegration": false,
+  "actualWebGL": false,
+  "actualBrowser": false,
+  "normalRegistryMutation": false,
+  "nativeAdmission": false,
+  "wholeVisual": "HOLD",
+  "sourceFiles": [
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/PLAN.md",
+      "oid": "539e1c9ce5eaea260272073613dca48c8c1b5c33",
+      "sha256": "6ae87fbfabc4c00113e8c65d432a06ce8ad831ed4b6c76e2fb87dcd5a31780a2",
+      "bytes": 7250,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/generate-pins.py",
+      "oid": "e7ec1d40af17c11fd00bfde5d682dd347c74575e",
+      "sha256": "05446be1121ac4eaf5460b89a0d91993381f32c23f02de7fdadaf85887191936",
+      "bytes": 7004,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/pins.json",
+      "oid": "1cc3d334ab221073c3080c76402156cf7ceeb696",
+      "sha256": "e8609e99329138954b110c1671f1d4a7d68fbe0f3d8d034145d4c8ff8f30ccac",
+      "bytes": 47967,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/pins-receipt.json",
+      "oid": "737c6fd9be3bedcfb652f1c493d547c5f36e307b",
+      "sha256": "4a4ba65fe562a58363cae34c6bda49402692537bfcd180241a03be7f59d1586d",
+      "bytes": 1847,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/reference-equipment-v3.mjs",
+      "oid": "f6d3c1063ddbe274119839724beef436e4740350",
+      "sha256": "071c3931609597efa3caac3feb39cc3b022e1291fac4e99fcabffd40bfc160d6",
+      "bytes": 12707,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/decoded-equipment-v3.mjs",
+      "oid": "21a6c343b3b9c1d2e9fe5a1b4ca3a1b8b2400628",
+      "sha256": "c72500be74cb5231afce5d0f836f272fb9ff779b9a7d63c914c4c51fc7d5ef80",
+      "bytes": 3345,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/panel-readout-v3.mjs",
+      "oid": "241f431271ef754456f3d2e010d19012e9ad4cf8",
+      "sha256": "2b3169fd12c5d19a3214fbfcf74e68d66571f52fdb70e357ed421b7b2b22338b",
+      "bytes": 1824,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/reference-equipment-v3.d.mts",
+      "oid": "f6cfb8121621f50358e9f60abd461b9827b7f1b6",
+      "sha256": "6bcb41af3b69cd523fdfd5f5728d66384458658eadc84ad2c5f310fc6ff4bffa",
+      "bytes": 2971,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/decoded-equipment-v3.d.mts",
+      "oid": "5eb5379cadb93b2373ef5a25832e3262a4787ae8",
+      "sha256": "f485a4967e65f0a37c90e220e9b4d200cff8739b3fd3599bfef5ffb2aacf07a9",
+      "bytes": 311,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/panel-readout-v3.d.mts",
+      "oid": "fdf61b7959d17ea12fe24211c2ee25220edcc4f4",
+      "sha256": "690da455ec25ea1a14239a7291f7c11b3da0c173b957b4da6f4ec496f6aae758",
+      "bytes": 1221,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/test-reference-v3.mjs",
+      "oid": "825acda2ac390cbed8627efeac4db94f710b487d",
+      "sha256": "dda4bf207ec79edacf319d57ced6e1d50c67c4b61ce1a2ea9917154519a96dea",
+      "bytes": 7350,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/test-receipt.json",
+      "oid": "95408080bf0f5e34d0daa049960ea38d94aca268",
+      "sha256": "09f19723213932e57d20b6a32a702d703554878734c315ce19db4a248de0757a",
+      "bytes": 8530,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/existing-v2-source-proof.json",
+      "oid": "1cdf7d445fca9ca974a9285dc67af6f288009f31",
+      "sha256": "881f17a493198b01bc499876b0e51dc2aee562cd2725d1c9d8dc1882b2b7f65a",
+      "bytes": 1872,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/smoke.mjs",
+      "oid": "66e0bd365141e56c14b922619b301490cc6603ca",
+      "sha256": "d1e3bf31e49c9143b0eb01861dc4a1cb845702f31dcabc4aca7faf8e53909095",
+      "bytes": 1111,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/initial-smoke-HOLD.log",
+      "oid": "681efea3fa7929565294a886054d03aa685c88f0",
+      "sha256": "f76f699260f6738c53e9d7a46fade4cefba6a4d7704b787b1efcb9fab88753d3",
+      "bytes": 2163,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/reference-equipment-v3-initial-HOLD.mjs",
+      "oid": "988162dd66f3405020da30e55d414e1b8211b106",
+      "sha256": "327fda45e8151afb12756ca48b1778cb6a4e181c28f27b76c3c8bbf1d03d6e08",
+      "bytes": 12130,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/decoded-equipment-v3-initial-HOLD.mjs",
+      "oid": "ddf3ce9a58cac89268716d7862eb8a4dc499931a",
+      "sha256": "fea898298bb008bdfbf6f7b7986b5293249bb23948f83852d3dab8047ffe76c1",
+      "bytes": 3140,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-reference-v3-source-prereg-20261230/pins-initial-HOLD.json",
+      "oid": "e08a17b6328360884a7ff0a8960090be82012267",
+      "sha256": "623bb664650b2bad46607148f4593599e393fa16f06f22e35c383c0d2165cb68",
+      "bytes": 30107,
+      "exactReadback": true
+    }
+  ]
+}

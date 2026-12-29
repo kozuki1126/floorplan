@@ -1,0 +1,427 @@
+{
+  "terminal": "EXACT_PAIR_COMPARATOR_WARM_CACHE_PAIRED_BENCHMARK_ONLY",
+  "sourceModeStats": {
+    "off": {
+      "warmupExcluded": [
+        {
+          "mode": "off",
+          "algorithm": "old",
+          "paths": 8,
+          "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+          "directAll": true,
+          "wallNs": 855361618,
+          "processCpuNs": 813203548,
+          "processPeakRSSKiB": 88208,
+          "preCompareProcessHwmKiB": 15360,
+          "hostMemAvailableBeforeKiB": 5138312,
+          "hostMemAvailableAfterKiB": 5053968,
+          "logicalBytesRead": 153813412,
+          "cpuAffinity": [
+            0
+          ]
+        },
+        {
+          "mode": "off",
+          "algorithm": "new",
+          "paths": 8,
+          "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+          "directAll": true,
+          "wallNs": 199796868,
+          "processCpuNs": 199755786,
+          "processPeakRSSKiB": 18176,
+          "preCompareProcessHwmKiB": 15360,
+          "hostMemAvailableBeforeKiB": 5053968,
+          "hostMemAvailableAfterKiB": 5048424,
+          "logicalBytesRead": 76906706,
+          "cpuAffinity": [
+            0
+          ]
+        }
+      ],
+      "measuredPairs": [
+        [
+          {
+            "mode": "off",
+            "algorithm": "old",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 363310147,
+            "processCpuNs": 363287000,
+            "processPeakRSSKiB": 88280,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5067408,
+            "hostMemAvailableAfterKiB": 5062000,
+            "logicalBytesRead": 153813412,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "off",
+            "algorithm": "new",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 116561713,
+            "processCpuNs": 116554818,
+            "processPeakRSSKiB": 18168,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5062000,
+            "hostMemAvailableAfterKiB": 5062000,
+            "logicalBytesRead": 76906706,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "off",
+            "algorithm": "new",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 117277970,
+            "processCpuNs": 117270372,
+            "processPeakRSSKiB": 18168,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5062000,
+            "hostMemAvailableAfterKiB": 5062000,
+            "logicalBytesRead": 76906706,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "off",
+            "algorithm": "old",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 255050537,
+            "processCpuNs": 254892787,
+            "processPeakRSSKiB": 88208,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5072900,
+            "hostMemAvailableAfterKiB": 5065148,
+            "logicalBytesRead": 153813412,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "off",
+            "algorithm": "new",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 114566623,
+            "processCpuNs": 114559011,
+            "processPeakRSSKiB": 18164,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5065148,
+            "hostMemAvailableAfterKiB": 5065148,
+            "logicalBytesRead": 76906706,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "off",
+            "algorithm": "old",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 412630278,
+            "processCpuNs": 412325005,
+            "processPeakRSSKiB": 88212,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5065144,
+            "hostMemAvailableAfterKiB": 5065396,
+            "logicalBytesRead": 153813412,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "off",
+            "algorithm": "old",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 365747483,
+            "processCpuNs": 365725385,
+            "processPeakRSSKiB": 88208,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5081128,
+            "hostMemAvailableAfterKiB": 5065396,
+            "logicalBytesRead": 153813412,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "off",
+            "algorithm": "new",
+            "paths": 8,
+            "expectedManifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+            "directAll": true,
+            "wallNs": 147616860,
+            "processCpuNs": 147514052,
+            "processPeakRSSKiB": 18168,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5065396,
+            "hostMemAvailableAfterKiB": 5065396,
+            "logicalBytesRead": 76906706,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ]
+      ],
+      "medianWallNsOldNew": [
+        364528815.0,
+        116919841.5
+      ],
+      "medianCpuNsOldNew": [
+        364506192.5,
+        116912595.0
+      ],
+      "medianProcessPeakRSSKiBOldNew": [
+        88210.0,
+        18168.0
+      ],
+      "pairedWallRatioOldDivNew": [
+        3.1168909382791927,
+        2.1747523170805225,
+        3.601662222338525,
+        2.477680957310703
+      ],
+      "pairedWallRatioMedian": 2.797285947794948,
+      "pairedWallRatioMinMax": [
+        2.1747523170805225,
+        3.601662222338525
+      ],
+      "allSampleHashesAndDirectCompareExact": true
+    },
+    "external": {
+      "warmupExcluded": [
+        {
+          "mode": "external",
+          "algorithm": "new",
+          "paths": 259,
+          "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+          "directAll": true,
+          "wallNs": 1076942180,
+          "processCpuNs": 568481074,
+          "processPeakRSSKiB": 18496,
+          "preCompareProcessHwmKiB": 15360,
+          "hostMemAvailableBeforeKiB": 5065396,
+          "hostMemAvailableAfterKiB": 5101880,
+          "logicalBytesRead": 64099848,
+          "cpuAffinity": [
+            0
+          ]
+        },
+        {
+          "mode": "external",
+          "algorithm": "old",
+          "paths": 259,
+          "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+          "directAll": true,
+          "wallNs": 321411951,
+          "processCpuNs": 321388375,
+          "processPeakRSSKiB": 38012,
+          "preCompareProcessHwmKiB": 15360,
+          "hostMemAvailableBeforeKiB": 5101880,
+          "hostMemAvailableAfterKiB": 5101080,
+          "logicalBytesRead": 128199696,
+          "cpuAffinity": [
+            0
+          ]
+        }
+      ],
+      "measuredPairs": [
+        [
+          {
+            "mode": "external",
+            "algorithm": "old",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 331287917,
+            "processCpuNs": 330522302,
+            "processPeakRSSKiB": 38012,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5092872,
+            "hostMemAvailableAfterKiB": 5099004,
+            "logicalBytesRead": 128199696,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "external",
+            "algorithm": "new",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 292972717,
+            "processCpuNs": 292908347,
+            "processPeakRSSKiB": 18504,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5099004,
+            "hostMemAvailableAfterKiB": 5099004,
+            "logicalBytesRead": 64099848,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "external",
+            "algorithm": "new",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 260007422,
+            "processCpuNs": 259979940,
+            "processPeakRSSKiB": 18492,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5099004,
+            "hostMemAvailableAfterKiB": 5099004,
+            "logicalBytesRead": 64099848,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "external",
+            "algorithm": "old",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 453143680,
+            "processCpuNs": 449913687,
+            "processPeakRSSKiB": 38016,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5098876,
+            "hostMemAvailableAfterKiB": 5098876,
+            "logicalBytesRead": 128199696,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "external",
+            "algorithm": "new",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 291681040,
+            "processCpuNs": 291657521,
+            "processPeakRSSKiB": 18500,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5098876,
+            "hostMemAvailableAfterKiB": 5087332,
+            "logicalBytesRead": 64099848,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "external",
+            "algorithm": "old",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 286047304,
+            "processCpuNs": 286037551,
+            "processPeakRSSKiB": 38012,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5101428,
+            "hostMemAvailableAfterKiB": 5091408,
+            "logicalBytesRead": 128199696,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "mode": "external",
+            "algorithm": "old",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 282363209,
+            "processCpuNs": 281363135,
+            "processPeakRSSKiB": 38012,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5098048,
+            "hostMemAvailableAfterKiB": 5098048,
+            "logicalBytesRead": 128199696,
+            "cpuAffinity": [
+              0
+            ]
+          },
+          {
+            "mode": "external",
+            "algorithm": "new",
+            "paths": 259,
+            "expectedManifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+            "directAll": true,
+            "wallNs": 439898884,
+            "processCpuNs": 409927396,
+            "processPeakRSSKiB": 18500,
+            "preCompareProcessHwmKiB": 15360,
+            "hostMemAvailableBeforeKiB": 5098048,
+            "hostMemAvailableAfterKiB": 5096812,
+            "logicalBytesRead": 64099848,
+            "cpuAffinity": [
+              0
+            ]
+          }
+        ]
+      ],
+      "medianWallNsOldNew": [
+        308667610.5,
+        292326878.5
+      ],
+      "medianCpuNsOldNew": [
+        308279926.5,
+        292282934.0
+      ],
+      "medianProcessPeakRSSKiBOldNew": [
+        38012.0,
+        18500.0
+      ],
+      "pairedWallRatioOldDivNew": [
+        1.130780778470918,
+        1.7428105571540184,
+        0.9806852855434142,
+        0.6418820762455038
+      ],
+      "pairedWallRatioMedian": 1.055733032007166,
+      "pairedWallRatioMinMax": [
+        0.6418820762455038,
+        1.7428105571540184
+      ],
+      "allSampleHashesAndDirectCompareExact": true
+    }
+  },
+  "measuredCount": 16,
+  "warmupCount": 4,
+  "actualViteNewBuildCount": 0,
+  "sourceOrRuntimeChange": false,
+  "cacheDropOrForce": false,
+  "scope": "Wall/CPU times measured inside fresh one-CPU child only, interpreter/import/preflight excluded. Natural warm page cache, ordinary filesystem state. HWM is full child process including preflight/import; host memory before/after snapshots are not min/VRAM. No full workflow speed extrapolation, no runtime adoption."
+}

@@ -1,0 +1,5 @@
+import type {EquipmentId,EquipmentLod,EquipmentLease,EquipmentRead,EquipmentMetadata} from './reference-equipment-v3.mjs';
+export type EquipmentRow=Readonly<{selectionId:EquipmentId;reservation:EquipmentMetadata['reservation'];label:string;sku:EquipmentMetadata['sku'];classification:'生成済・未登録';verification:'未照合'}>;
+export type EquipmentReadout=Readonly<{selectionId:EquipmentId;reservation:EquipmentMetadata['reservation'];sku:EquipmentMetadata['sku'];label:string;maker:string;classification:'生成済・未登録／隔離参考';sourceWDH:readonly[number,number,number];lods:readonly Readonly<{lod:EquipmentLod;triangles:number;draws:number;verified:true}>[];sourceUrls:readonly string[];sourceArchiveSHA:string;sourceGuard:string;specialReadout:EquipmentMetadata['specialReadout'];visual:'HOLD';physical:'HOLD';operation:'HOLD';native:'未登録';pricing:'未計上';requirementFulfillment:'未確定';actualPlacement:null;actualFit:null;viewerOnly:true;normalPlacementEnabled:false;downloadEnabled:false;estimateEnabled:false}>;
+export function listRows():readonly EquipmentRow[];
+export function readout(selected:EquipmentId,lease:EquipmentLease|null,read:EquipmentRead):EquipmentReadout|null;

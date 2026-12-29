@@ -1,0 +1,65 @@
+{
+  "terminal": "EXACT_PAIR_BENCHMARK_INDEPENDENT_RECALCULATION_ONLY",
+  "actualLogSHA": "8ca4a1c3ae9c994373c20dee0d5a41d7c1acf93afaa4611a00e097079f4e3a8c",
+  "stats": {
+    "off": {
+      "paths": 8,
+      "manifestSHA": "b532efa90a8b641d88bbe1d0d8519d1b9b7c24d7d71d27628b052f8400e39f5e",
+      "cpu": [
+        0
+      ],
+      "wallMsOldNew": [
+        364.528815,
+        116.9198415
+      ],
+      "cpuMsOldNew": [
+        364.5061925,
+        116.912595
+      ],
+      "hwmKiBOldNew": [
+        88210,
+        18168
+      ],
+      "pairedSpeedRatios": [
+        3.1168909382791927,
+        2.1747523170805225,
+        3.601662222338525,
+        2.477680957310703
+      ],
+      "medianRatio": 2.797285947794948,
+      "wallMedianReduction": 0.6792576150667267,
+      "hwmReduction": 0.7940369572610815,
+      "allTenExact": true
+    },
+    "external": {
+      "paths": 259,
+      "manifestSHA": "316e4568815062217bc50661aed3d097150b093cf0913de752ae250b0cc69dfd",
+      "cpu": [
+        0
+      ],
+      "wallMsOldNew": [
+        308.6676105,
+        292.3268785
+      ],
+      "cpuMsOldNew": [
+        308.2799265,
+        292.282934
+      ],
+      "hwmKiBOldNew": [
+        38012,
+        18500
+      ],
+      "pairedSpeedRatios": [
+        1.130780778470918,
+        1.7428105571540184,
+        0.9806852855434142,
+        0.6418820762455038
+      ],
+      "medianRatio": 1.055733032007166,
+      "wallMedianReduction": 0.052939574623752095,
+      "hwmReduction": 0.5133115858150058,
+      "allTenExact": true
+    }
+  },
+  "scope": "Existing exact output pairs, warm cache; no new Vite, no speed claim for full workflow, no runtime adoption."
+}
