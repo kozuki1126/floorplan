@@ -1,0 +1,123 @@
+{
+  "terminal": "LOCAL_MART_MIN_BOUNCE2_CROP_SOURCE_ONLY_PREREG",
+  "decision": "Do not schedule prior proposed adaptive .01/max192/min32. Previous exact ATELIER .02 full actual HOLD (early stop .355%, mean191.8915, cost fixed96 ratio2.077), and .05/.1 small screen both HOLD. New distinct fixed96 initial light path sampling only. No prior verdict changed.",
+  "existingCapability": {
+    "blenderVersionWorkingActual": "4.3.2",
+    "priorCapabilityPath": "/tmp/atelier-denoise-capability-v1.json",
+    "sha256": "7027375e4109d22659d141570f7ceb4791841675b128a71e4dade28ae23cd658",
+    "nativeOIDN": false,
+    "pathGuiding": false,
+    "lightTreeActualPrior": true,
+    "indirectClampPrior": 10,
+    "installedCyclesPropertiesSHA": "412e647aff369ffbec469e80ffb44adb1a241d738a1c81d8477f484c952dc5a6",
+    "installedCyclesEngineSHA": "4da94017b332fceee8cd5d9d439dee9a37148e9c9345e6b196e26a53c49cf49a",
+    "minLightBouncesProperty": "Installed stable Cycles property, default0, minimum 0; intended to reduce first bounce noise, possible cost increase. No actual runtime RNA check performed here. Root actual requires property current exact0 and max_bounces≥2 before rendering; mismatch HOLD. Light Sampling Threshold UI inactive with Light Tree ON. No lower clamp (potential bias), no altered caustics/sampling pattern/renderer, no unsupported path guiding/native denoiser.",
+    "sampleCountCapability": "Prior ATELIER actual Debug Sample Count FLOAT ZIP pass and normalized integer decoding established; on new crop every actual pass must decode and fixed cap all exact. Existing stream parser Git915de84c… SHAa8967584…"
+  },
+  "source": {
+    "store": "LOCAL MART E5C private adjacent seven CG-only",
+    "sourceTriangles": 110778,
+    "sourceLights": 15,
+    "actualCurrentB32PNG": "42278f0fef030e3385a0a3dd5bc7245d53a7dd34d0695cf5458b86901a517241",
+    "priorTriadReceipt": "b474b24d43aaeb31984544d92b4ae8cd7687dc7b642be0980019d8468c424d95",
+    "priorIndependent": "6ed0cab9510ac0ebdf6302c478868aa275dd077650cbd4e04512f42b9c130741",
+    "sourceStatic": "f762f55c5ec09310871c151f1b17989c35456144b6b3e15766551eb8ae5d09d1",
+    "sourceMask": "96d2482755d29f30fbfc49c96deeeec25b264ca152127bb1a358bf00282b69f9",
+    "existingCropSourceMaskReadback": "7c5aadffd0f0fb5693e6c95c6b132283973b6e63",
+    "oldAdaptiveFullHOLD": "2a32c24f6b04a251132efcf1c630815091c92e3a404fd25b12249bf7033889af",
+    "oldAdaptiveScreenHOLD": "a3c74c9b9b4c1f36a522bcc0215bdcdbdb82eb5df6d4aae990d07609e5788691",
+    "priorWholeVisualHOLD": true
+  },
+  "matrix": {
+    "sameCameraOpticalResolution": [
+      640,
+      360
+    ],
+    "cropFullXYXY": [
+      400,
+      90,
+      600,
+      225
+    ],
+    "output": [
+      200,
+      135
+    ],
+    "binaryBorder": [
+      0.625,
+      0.9375,
+      0.375,
+      0.75
+    ],
+    "sampleSequence": [
+      32,
+      96,
+      96,
+      96
+    ],
+    "minLightBounceSequence": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "arms": [
+      "H32 fixed existing policy",
+      "A0 96 fixed existing policy",
+      "B-min2 96 fixed new property2 only",
+      "A1 96 fixed restored policy"
+    ],
+    "seed": 17,
+    "cpuThreads": 1,
+    "denoise": false,
+    "adaptive": false,
+    "sourceCameraLightsMaterialsGeometryColorAndMaxTransportUnchanged": true,
+    "sourcePreflightActualMask": "Full640 candidate mask byte-identical before and after each, crop all27,000 known owner SHA669b3cf0…",
+    "actualPNGAndCombinedFloatDebugCountEXR": "same Render Result; all four actual fixed cap counts exact, strict FLOAT ZIP five-channel schema; if first H32 fails count pass no further renders. Capture raw partial receipt and preserve HOLD. Old full B32 crop pixel parity diagnostic, never infer new exact crop parity from prior full."
+  },
+  "gates": {
+    "allActualFixedSampleCountsExact": true,
+    "A0A1DecodedFloatCountExact": true,
+    "threeSourcePureOwnerROIs": true,
+    "hpNoiseVsFixed96MaxRatio": 0.85,
+    "hpNoiseVsH32MaxRatio": 0.7,
+    "displayMeanDeltaDNmax": 5,
+    "linearMeanRelativeAbsMax": 0.05,
+    "linearMedianRelativeAbsMax": 0.1,
+    "edgeSourceRows": 55,
+    "edgeRefMinContrastDN": 10,
+    "edgeContrastRatio": [
+      0.8,
+      1.25
+    ],
+    "edgeShiftMaxPx": 1,
+    "edgeWidthGrowthMaxPx": 0.25,
+    "renderAndCaptureCostMaxVsMeanA0A1": 1.25,
+    "memoryPreImportKiB": 4500000,
+    "memoryPerArmBeforeKiB": 4194304,
+    "memoryDuringMinKiB": 3145728,
+    "freeTmpMiB": 50,
+    "maxBPeakRSS": "max(1.15 × A0 peak, A0 peak+131072KiB)",
+    "A1RetentionBoundSame": true,
+    "sourceIndependentVisualReviewRequired": true
+  },
+  "metrics": "3 source mask ROIs shelfBack, tan carton, blue package; HP high-pass std on luminance, proxy includes true surface detail. Objective brightness/linear/edge anti-blur controls. Scope one fixed still crop, no temporal conclusion. Original full 32 image severe grain and sparse context HOLD.",
+  "resourceEstimate": "Historical full B32 199.78s CPU1. Crop 27,000/230,400 pixels 11.7%; crude linear H32~23s, three96~70s each + rechecking source masks/static/EXR => approximately5–8 min CPU1 if no slowdown. Actual unknown; B min bounce may cost more; gate ≤1.25, no resource promise.",
+  "failurePolicy": "Any source or actual RNA/passes/gate failure => HOLD and retain raw outputs. No threshold adjustment or automatic retry. If initial path variance strategy fails, honest higher fixed spp as quality-cost fallback; no arbitrary clamp/lighting changes. No whole frame/video/AAA claim.",
+  "entries": [
+    {
+      "git": "3a44030bf2b8c5447d25be5faec1fc028d227436",
+      "path": "/tmp/localmart-min-bounce2-crop-v1.py",
+      "bytes": 12850,
+      "sha256": "16198775cdd378e937ea405426851f67d8c43296a1b0a7769c606c8db348069c"
+    },
+    {
+      "git": "05230d03a78c1f1edaad822651c7de058bf2509e",
+      "path": "/tmp/localmart-min-bounce2-crop-v1-independent.py",
+      "bytes": 8237,
+      "sha256": "922ab26066910fd0e98dd5f9fb14e6af38a1a957ec56ea048d18d210ac5d152f"
+    }
+  ],
+  "command": "blender -b -t 1 --python /tmp/localmart-min-bounce2-crop-v1.py -- --root-authorized-preflight --out /tmp/localmart-min-bounce2-crop-v1-actual && python -B /tmp/localmart-min-bounce2-crop-v1-independent.py",
+  "verification": "Outer/generated tail AST and independent AST source only; installed capability source, previous actual evidence and owner mask ROIs independently read-only. No current actual root RNA preflight, no renderer launch, no branch move."
+}
