@@ -1,0 +1,257 @@
+{
+  "terminal": "GENERIC_1324_VM_RESET_RECOVERY_SOURCE_AND_HISTORICAL_INPUTS_ONLY",
+  "scope": "source-only; no raw current actual reconstructed, no adoption or deployment",
+  "baseCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "baseSource": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1324,
+    "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+  ],
+  "preResetRootObservation": {
+    "target": [
+      9,
+      57
+    ],
+    "appTsc": "PASS",
+    "nodeTsc": "PASS",
+    "actualAction": [
+      1,
+      1
+    ],
+    "terminal": "GENERIC_PRIVATE_UI_1324_CURRENT_ACTION_RAW_PASS_ONLY",
+    "cases": 2,
+    "negativeNoBlobPerCase": 13,
+    "ordinaryFiveExactPerCase": 5,
+    "prelaunchResourceHoldsKiB": [
+      4187248,
+      4096120,
+      4093928
+    ],
+    "rawArchiveStatus": "lost before this subagent could upload; historical root console observation only, no new current artifact or revision claimed",
+    "freshRerunRequired": true
+  },
+  "sourceDelta": {
+    "src/lib/genericOpeningDetailPrivateActionV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 6762,
+        "sha256": "2c56a0909354fff38570f3eb2da25f89744ffef681daccebc2c039bbf9f42c72",
+        "git": "12721fc9a6398094c14f5131c4c7f9e026b5e6b3",
+        "mode": "100644"
+      }
+    },
+    "src/components/GenericOpeningDetailPrivateDownload.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4290,
+        "sha256": "ed817bf4bbd30435119043b17cc4346f299f15c955e30ea8614656a7a2ec1672",
+        "git": "7346849a10a178db88844a8072f774fee7fddcff",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateActionV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4659,
+        "sha256": "18b39e223e8007fceeda663ec914e08fe623997846215ae6409f790d54eacef3",
+        "git": "e90a572f2835575a1d77af40b8fb6603d86fc64e",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 2296,
+        "sha256": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+        "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 3095,
+        "sha256": "a999c76eb196daab61bc7a7d2a6a0466c48fc5c6f17de4c17bfb61a1b8650d8e",
+        "git": "024ce322c152db6fc0480fab1f11c433de06035b",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5367,
+        "sha256": "e108619256372e528014013855edff2dcb858d592443a7a502183df2e565ff67",
+        "git": "cbcbe2ccddaa481a1f36277ea56a1c8002281278",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 16822,
+        "sha256": "ccad900223ab25fcab182a06081f670e7a6b4f8f3a7bf471f1908b211012d0d4",
+        "git": "5e68d586adba623721435f4bbacc76153955ad16",
+        "mode": "100644"
+      }
+    }
+  },
+  "historicalExternalInputs": [
+    {
+      "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/input.floorplan.json",
+      "bytes": 36720,
+      "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "git": "7bb3719140880fe0f99b0ddc0133794e8e639757"
+    },
+    {
+      "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/reference.svg",
+      "bytes": 27164,
+      "sha256": "e534c1d558cb64345ab37374ca3b892efd83f6d1e861af7695ae4941cc0881d2",
+      "git": "c34b5839f740d5576d18061b52236592c27bb081"
+    },
+    {
+      "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/mugi/input.floorplan.json",
+      "bytes": 52252,
+      "sha256": "86671fdaf5554d081d5b67d19bb2076a744294341c46115627da7ff663749850",
+      "git": "475d1457260631a0d1f6b1b49f626e3666869971"
+    },
+    {
+      "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/mugi/reference.svg",
+      "bytes": 44322,
+      "sha256": "71fc2c94ccd719a760001b4f00fcf9a5dd312dabfd594843c55a0c8306175e4b",
+      "git": "117420b703bd53e289f9c974238337d83f8bc32c"
+    },
+    {
+      "path": "/tmp/generic-opening-app-projection-1317-v1-actual/receipt.json",
+      "bytes": 2390,
+      "sha256": "0918af55363710ae8ec691c789595cbd12f34e6da90def091959ac9ab32b1c47",
+      "git": "7feb80782a344ec3b868fb229e513eb80176f6dc"
+    }
+  ],
+  "runnerFiles": [
+    {
+      "git": "1c6c242a3f275bea403a6c2b328fd2adf39c6f61",
+      "sha256": "d5fba884aa05a6d2df97331f8846864839a127e14c2efbb8bbc5399dde82686c",
+      "path": "/tmp/run-generic-opening-private-ui-1324.py",
+      "bytes": 9285
+    },
+    {
+      "git": "46f6a9c9344201d70917ac886a17b26716859e93",
+      "sha256": "cede35f05cc30dd43c5d1422b79c320c4f68237c1be8ff21392e7115b5c6186a",
+      "path": "/tmp/generic-opening-private-ui-1324-action-worker.ts",
+      "bytes": 10338
+    },
+    {
+      "git": "9ba240668db1f7825ec4ec00c82693c66cafb234",
+      "sha256": "e5bae0b87941b30602859d6564412903b1a18763e2f251d4ab740e45695f9806",
+      "path": "/tmp/build-generic-opening-private-ui-1324.py",
+      "bytes": 11068
+    }
+  ],
+  "independentGitFetchReadback": "all five historical inputs and three runner files delivered exact byte length, SHA256 and git blob SHA1 in process arguments checked by Python; no files written to current read-only child environment",
+  "adoptionProof": {
+    "path": "/tmp/a3-raster-imagebitmap-1317-root-adoption-proof.json",
+    "git": "216ecc8a45a20cfad530f68c936f8a751d081330",
+    "sha256": "ed0ba44837e213b91522ccfaf50fea090542ae24071f3028306752b9073e3a2e"
+  },
+  "oldOffReceipt": {
+    "name": "a3-worker-raster-imagebitmap-1316-b-off-build.json",
+    "bytes": 2473,
+    "sha256": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423",
+    "git": "60c45d811171bdbb722c09f8d5a497d47608d0b2",
+    "rootPath": "/tmp/a3-worker-raster-imagebitmap-1316-b-off-build.json",
+    "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/full-off-actual/a3-worker-raster-imagebitmap-1316-b-off-build.json"
+  },
+  "oldOffDistManifest": {
+    "index.html": [
+      37399734,
+      "adedd8dd45f7ec6036c556f4371c7f825870edad0a44e37ab6910dbcf761dbb0"
+    ],
+    "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+      317506,
+      "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+    ],
+    "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+      314062,
+      "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+    ],
+    "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+      69955,
+      "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+    ],
+    "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+      326977,
+      "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+    ],
+    "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+      6054,
+      "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+    ],
+    "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+      9142,
+      "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+    ],
+    "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+      6706,
+      "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+    ]
+  },
+  "oldOffRawArchiveStatus": "exact digest retained and source regeneration; raw index not uploaded",
+  "restoreGate": "physical fresh A & B SRC inventories exact known fingerprint and delta; scripts57, assets301, byte-exact project files, same symlink paths A and B, no actual tests in staged ordinary source. Rebuild adopted OFF8 to match exact prior size/digest; prior index payload absent. If new VM cannot reproduce same expected bytes, retain HOLD, do not loosen. Preserve old original runner. If VM layout prevents matching, explicitly prereg new recovery runner preserving all logical gates.",
+  "freshStageThen": [
+    "base",
+    "stage",
+    "verify",
+    "target",
+    "app-tsc",
+    "node-tsc",
+    "fresh actual separate stage copy, worker scripts temporary path, only valid current clock/revision and independent SVG action comparison",
+    "pre",
+    "private-copy",
+    "private-transform",
+    "private-app-tsc",
+    "private-node-tsc",
+    "off",
+    "generic-on",
+    "pair-a0",
+    "pair-b",
+    "pair-a1",
+    "conflict-floor",
+    "conflict-catalog",
+    "conflict-w5",
+    "conflict-pair",
+    "final"
+  ],
+  "freshActualArchiveRequired": {
+    "totalFiles": 27,
+    "priorInputOnly": true,
+    "receiptAndRootLog": "archive terminal receipt + root execution log before next gate",
+    "caseFiles": [
+      "current-canonical.json",
+      "private-action-manifest.json",
+      "private-action.svg",
+      "ordinary-A0/* 5",
+      "ordinary-A1/* 5"
+    ],
+    "actualBrowser": false,
+    "uiEventActual": false,
+    "publicActivation": false,
+    "adoption": false
+  }
+}
