@@ -1,0 +1,16 @@
+{
+  "terminal": "HOLD_EAST34_V5_PREIMPORT_ALIAS_ARM",
+  "scope": "Fresh saved immutable scene reopen, exact source/geometry/material/rig/world and camera equivalence, one still only; prior V3 route/body/mask proof historical, no repeated masks, no geometry/natural site/native/physical/video/AAA admission.",
+  "frames": [],
+  "nativeMutation": false,
+  "routeBodyNearMasksRepeated": false,
+  "memoryImprovementClaim": false,
+  "resourceAtFreshOpen": {
+    "MemAvailableKiB": 4442276,
+    "processRSSKiB": 352200,
+    "tmpFreeBytes": 1526382592,
+    "stageFreeBytes": 367972352
+  },
+  "error": "AssertionError(('RESOURCE_HOLD', {'MemAvailableKiB': 4442276, 'processRSSKiB': 352200, 'tmpFreeBytes': 1526382592, 'stageFreeBytes': 367972352}))",
+  "traceback": "Traceback (most recent call last):\n  File \"<east34-v5-preimport-alias-fresh-render>\", line 18, in <module>\n  File \"/tmp/east34-entry-source-v1/v5-scene-contract.py\", line 20, in require_resource\n    r=resource(d);assert r['MemAvailableKiB']>=4500000 and min(r['tmpFreeBytes'],r['stageFreeBytes'])>=300*1024**2,('RESOURCE_HOLD',r);return r\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('RESOURCE_HOLD', {'MemAvailableKiB': 4442276, 'processRSSKiB': 352200, 'tmpFreeBytes': 1526382592, 'stageFreeBytes': 367972352})\n"
+}
