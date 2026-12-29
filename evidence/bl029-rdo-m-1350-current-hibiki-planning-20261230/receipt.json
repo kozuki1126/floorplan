@@ -1,0 +1,235 @@
+{
+  "status": "PLANNING_ONLY_HOLD_NO_MODEL_GENERATION",
+  "nativeSha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+  "ledgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlogSha256": "050c29335fcffb2006e4011b91a12771d7fd74f7f70c2612dc3e18ec7adc11b3",
+  "gapMatrixSha256": "2c1d1ac8b4f02e540da2fb93e0606a1d6b48861a29d8da0355179b529440a8cf",
+  "registeredRows": 157,
+  "backlogRows": 67,
+  "nativeFixtureCount": 28,
+  "projectPlanningReferencePresent": false,
+  "oldReservationRows": [
+    {
+      "scene_id": "mini-super",
+      "gap_key": "checkout",
+      "label": "コンベヤーレジ",
+      "backlog_ids": "BL-005|BL-029",
+      "placement_state": "unplaced",
+      "reserved_rect_mm": "[500, 14000, 2800, 800]",
+      "size_basis": "設計仮予約寸法（製品寸法ではない）"
+    }
+  ],
+  "currentZonesMm": {
+    "checkout": [
+      6900.0,
+      14050.0,
+      3900.0,
+      1450.0
+    ],
+    "queue": [
+      6900.0,
+      13000,
+      3900.0,
+      1050.0
+    ]
+  },
+  "existingStaticCheckouts": [
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+      "assetPresetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+      "model": "61-838-6-1",
+      "height": 0.91,
+      "rotation": 180,
+      "x": 7.2,
+      "y": 14.2,
+      "width": 1.2,
+      "depth": 0.6
+    },
+    {
+      "id": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+      "assetPresetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+      "model": "61-838-6-1",
+      "height": 0.91,
+      "rotation": 180,
+      "x": 9.4,
+      "y": 14.2,
+      "width": 1.2,
+      "depth": 0.6
+    }
+  ],
+  "sourceCandidate": {
+    "maker": "INTRAC",
+    "family": "RONDO",
+    "variant": "RDO-M L1350; R/L unresolved",
+    "nominalMm": [
+      1350,
+      1000,
+      870
+    ],
+    "sectionsVSCNMm": [
+      400,
+      550,
+      400
+    ],
+    "lowerBaseDepthMm": 500,
+    "publishedSource": "https://www.intrac.it/hubfs/assets/documents_low/brochure/LIN_RONDO_34905006EN.pdf#page=6",
+    "oldReservationResidualMm": [
+      1450,
+      -200
+    ],
+    "otherPublishedVariantsLmm": [
+      1480,
+      1610,
+      2030
+    ],
+    "existingGeneratedNSVD2680NominalMm": [
+      2680,
+      1150,
+      870
+    ],
+    "oldNSVDResidualMm": [
+      120,
+      -350
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "same existing centers unrotated",
+      "boxes": [
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "arithmeticBoxMm": [
+            7125.0,
+            14000.0,
+            1350,
+            1000
+          ],
+          "outsideZoneMm2": 67500.0,
+          "queueOverlapMm2": 67500.0,
+          "otherFixtureOverlap": []
+        },
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "arithmeticBoxMm": [
+            9325.0,
+            14000.0,
+            1350,
+            1000
+          ],
+          "outsideZoneMm2": 67500.0,
+          "queueOverlapMm2": 67500.0,
+          "otherFixtureOverlap": []
+        }
+      ],
+      "twoBoxOverlapMm2": 0.0,
+      "twoBoxGapAlongXMm": 850.0,
+      "actualFit": false
+    },
+    {
+      "name": "centers shifted +50 Y solely arithmetic",
+      "boxes": [
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "arithmeticBoxMm": [
+            7125.0,
+            14050.0,
+            1350,
+            1000
+          ],
+          "outsideZoneMm2": 0.0,
+          "queueOverlapMm2": 0.0,
+          "otherFixtureOverlap": []
+        },
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "arithmeticBoxMm": [
+            9325.0,
+            14050.0,
+            1350,
+            1000
+          ],
+          "outsideZoneMm2": 0.0,
+          "queueOverlapMm2": 0.0,
+          "otherFixtureOverlap": []
+        }
+      ],
+      "twoBoxOverlapMm2": 0.0,
+      "twoBoxGapAlongXMm": 850.0,
+      "actualFit": false
+    },
+    {
+      "name": "90 degrees same centers",
+      "boxes": [
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "arithmeticBoxMm": [
+            7300.0,
+            13825.0,
+            1000,
+            1350
+          ],
+          "outsideZoneMm2": 225000.0,
+          "queueOverlapMm2": 225000.0,
+          "otherFixtureOverlap": []
+        },
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "arithmeticBoxMm": [
+            9500.0,
+            13825.0,
+            1000,
+            1350
+          ],
+          "outsideZoneMm2": 225000.0,
+          "queueOverlapMm2": 225000.0,
+          "otherFixtureOverlap": []
+        }
+      ],
+      "twoBoxOverlapMm2": 0.0,
+      "twoBoxGapAlongXMm": 1200.0,
+      "actualFit": false
+    },
+    {
+      "name": "90 degrees shifted +225 Y solely arithmetic",
+      "boxes": [
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "arithmeticBoxMm": [
+            7300.0,
+            14050.0,
+            1000,
+            1350
+          ],
+          "outsideZoneMm2": 0.0,
+          "queueOverlapMm2": 0.0,
+          "otherFixtureOverlap": []
+        },
+        {
+          "existingId": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "arithmeticBoxMm": [
+            9500.0,
+            14050.0,
+            1000,
+            1350
+          ],
+          "outsideZoneMm2": 0.0,
+          "queueOverlapMm2": 0.0,
+          "otherFixtureOverlap": []
+        }
+      ],
+      "twoBoxOverlapMm2": 0.0,
+      "twoBoxGapAlongXMm": 1200.0,
+      "actualFit": false
+    }
+  ],
+  "nativeWrite": false,
+  "registryWrite": false,
+  "estimate": false,
+  "modelGenerated": false,
+  "actualFit": false,
+  "workflowVerified": false,
+  "installationVerified": false,
+  "priceVerified": false,
+  "routeSafety": false,
+  "sourceSpecificVisualVerified": false
+}

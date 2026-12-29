@@ -1,0 +1,35 @@
+{
+  "terminal": "RELEASED_ONLY_EXACT_OBSOLETE_GENERATED_A1_DUPLICATES",
+  "candidates": [
+    "/tmp/atelier-drawing-ui-1333-raw-stage-A1",
+    "/tmp/catalog-support-compact-frozen1337-raw-stage-A1",
+    "/tmp/fixture-spec-compact-delta1350-raw-stage-A1"
+  ],
+  "keeperA0": [
+    "/tmp/atelier-drawing-ui-1333-raw-stage-A0",
+    "/tmp/catalog-support-compact-frozen1337-raw-stage-A0",
+    "/tmp/fixture-spec-compact-delta1350-raw-stage-A0"
+  ],
+  "allocatedBytes": 113315840,
+  "allPairMetadataAndGitExact": true,
+  "rawOutputsUntouched": true,
+  "visibleProcessCheck": {
+    "hits": [],
+    "uninspectableProcessCount": 0,
+    "scope": "Visible current process namespace only; external root no-active-consumer attestation required."
+  },
+  "currentRunnerReferenceCheck": {
+    "scanned": 1021,
+    "exactStageReferences": [],
+    "scope": "Explicit current recorded runner references; dynamic references and future uses require root attestation; historical restore before any reuse."
+  },
+  "noActiveConsumerAttested": true,
+  "remoteMapReadbackAttested": true,
+  "noMutation": false,
+  "actualTmpFreeBeforeBytes": 1295007744,
+  "actualTmpFreeAfterBytes": 1408323584,
+  "allKeeperBytesAndRawActualReceiptsExactAfter": true,
+  "restore": "use exact keeper A0 and remote metadata map; if VM reset, recreate keeper regular paths from pinned commit tree and remote worker Git, symlink texts from map, then restore with --key and explicit attestation. Historical runners need restoration before reuse.",
+  "ctimeAtimeInodeNotRestorable": true,
+  "actualTmpFreeDeltaBytes": 113315840
+}
