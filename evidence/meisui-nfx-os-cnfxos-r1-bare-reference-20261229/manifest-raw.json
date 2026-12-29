@@ -1,0 +1,148 @@
+{
+  "evidence": "NFX-OS CNFXOS R1 actual bare-unit 3LOD reference, current MUGI source dependency",
+  "terminal": "PASS_NFXOS_BARE_RAW_ONLY_NO_HANGER_OR_PLUMBING",
+  "priorSourceManifest": "16da81487ea305242a662ac56b42f33d26fb188d",
+  "archive": {
+    "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip",
+    "sha256": "f4f3ca921cdbf7e14593957e2e354752772de98e91fa57b64074c3f691241d64",
+    "localZIPEveryFileCmpExact": true,
+    "base64ReconstructionCmpExact": true,
+    "codec": "concatenate ordered b64 parts decode once then verify SHA and archive-local.json"
+  },
+  "gitExactReadback": [
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-aa",
+      "sha": "0fe31575ed7bf74c4427dc1f5ebd72cadd7472f0",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-ab",
+      "sha": "4a2d49a59659b43643d10bc990b26e1fffb72b9e",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-ac",
+      "sha": "b68c0609a3554a4937c89afcce049aefc82df3ea",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-ad",
+      "sha": "b4504b411559839fc95b9017e6fa3462dafadb6e",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-ae",
+      "sha": "2a3e41812d9bf204ba1dbcdeb0ca6a30e98f2cf0",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-bare-raw-reference-exact.zip.b64.part-af",
+      "sha": "a24627daba0cb1e607b0af9425db248bd07532a9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 20968
+    },
+    {
+      "path": "raw-receipt.json",
+      "sha": "ca7a31a8e7742751cc0b0d813b2adaccf0de829a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 10108
+    },
+    {
+      "path": "generate-5m-gate.py",
+      "sha": "b57f9b535a2ce224a7820f2900b0582d84231669",
+      "shaExact": true,
+      "exact": true,
+      "chars": 2530
+    },
+    {
+      "path": "archive-local.json",
+      "sha": "b8389b73120119fe0cbe64d1323e771fd583690d",
+      "shaExact": true,
+      "exact": true,
+      "chars": 3501
+    },
+    {
+      "path": "generate.log",
+      "sha": "725e5fc254e8902c87c3dc0d826d8a3cadb2b1e5",
+      "shaExact": true,
+      "exact": true,
+      "chars": 2202
+    }
+  ],
+  "sourceRunnerMemoryGateOnlyChange": "generate-5m-gate.py ≥5,000,000KiB each LOD; geometry unchanged",
+  "actualMemAvailableKiB": [
+    5585272,
+    5547928,
+    5544736
+  ],
+  "independentRawMemAvailableKiB": 5471324,
+  "actualModelNominalBareMm": [
+    104,
+    104,
+    415
+  ],
+  "maxBoundsErrorMm": 0.000008345,
+  "actualTriangles": [
+    2432,
+    1216,
+    608
+  ],
+  "draws": [
+    3,
+    3,
+    3
+  ],
+  "actualSourcePortCentersMm": [
+    [
+      0,
+      0
+    ],
+    [
+      35,
+      0
+    ]
+  ],
+  "portSourceProjection27": true,
+  "blindRays": [
+    [
+      388,
+      408
+    ],
+    [
+      388,
+      408
+    ]
+  ],
+  "rimRays": [
+    [
+      388,
+      415
+    ],
+    [
+      388,
+      415
+    ]
+  ],
+  "rawRendererNotExecuted": true,
+  "sourceHousingBareOnly": true,
+  "sourceHangerAndClampAbsent": true,
+  "symbolicNoThreadHydraulicFunction": false,
+  "physicalSupport": false,
+  "installedEnvelope": false,
+  "registry": false,
+  "placement": false,
+  "estimate": false,
+  "sourcePDFPhotoBytes": false
+}

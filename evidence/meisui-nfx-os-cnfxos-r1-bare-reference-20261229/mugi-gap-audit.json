@@ -1,0 +1,373 @@
+{
+  "terminal": "MUGI_UTILITY_REQUIREMENT_CLASSIFICATION_SOURCE_ONLY",
+  "inputSHA": {
+    "currentNative": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "historicalPlan": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "layoutAudit": "be564f4a41bacc695606c86698ddc1023300ae6ccd88ea6d6a8c10fc40a02200",
+    "assetLedger": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlog": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0"
+  },
+  "inventoryCounts": {
+    "native30": 30,
+    "resolvedLinks": 30,
+    "registeredAssetsNative": 16,
+    "ledgerRows": 157,
+    "backlogRows": 64,
+    "nativeFloorAndSurface": 18,
+    "nativeCeiling": 12
+  },
+  "historicalFiveGapSourceUnchanged": [
+    [
+      "oven",
+      "焼成オーブン独立枠",
+      "P0",
+      [
+        "BL-024"
+      ],
+      [
+        4950,
+        300,
+        1200,
+        1200
+      ],
+      "候補機種・焼成容量・排気・必要設置外形未確定"
+    ],
+    [
+      "hood",
+      "排気・給気／防火設備",
+      "P0",
+      [
+        "BL-026"
+      ],
+      null,
+      "建物側容量・設置情報なし"
+    ],
+    [
+      "bread",
+      "パン陳列量・衛生カバー",
+      "P0",
+      [
+        "BL-028"
+      ],
+      null,
+      "NKB既登録3台の資料参考配置のみ、食品陳列能力・背面作業未確認"
+    ],
+    [
+      "weight",
+      "秤・トレー・包装什器",
+      "P1",
+      [
+        "BL-039"
+      ],
+      null,
+      "載置先・荷重・回転率未確定"
+    ],
+    [
+      "checkout",
+      "販売カウンター構成",
+      "P0",
+      [
+        "BL-005"
+      ],
+      null,
+      "既登録1台の参考配置。POS搭載、収納/作業幅、求める販売量未確認"
+    ]
+  ],
+  "noNativePlanningReference": true,
+  "noNativeExplicitUtilityHandoff": true,
+  "nativeFloorAndSurfaceRows": [
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-blast",
+      "model": "FRBC121EB",
+      "placementMode": "floor",
+      "assetPresetId": "fujimak-frbc121eb-closed",
+      "assetModelId": "builtin-fujimak-frbc121eb-closed-0.1.2-near-b723530521a9",
+      "rectMm": [
+        400.0,
+        350.0,
+        840.0,
+        880.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "model": "HR-120BT",
+      "placementMode": "floor",
+      "assetPresetId": "hoshizaki-hr120bt-handle683",
+      "assetModelId": "builtin-hoshizaki-hr120bt-handle683-0.1.0-near-53735430e539",
+      "rectMm": [
+        1500.0,
+        350.0,
+        1200.0,
+        683.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-mixer",
+      "model": "AS25C",
+      "placementMode": "floor",
+      "assetPresetId": "aicohsha-as25c-closed",
+      "assetModelId": "builtin-aicohsha-as25c-closed-0.1.2-near-e14909a9c087",
+      "rectMm": [
+        2950.0,
+        350.0,
+        566.0,
+        847.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "model": "MBKH-4E",
+      "placementMode": "floor",
+      "assetPresetId": "maruzen-mbkh4e-handle680-closed",
+      "assetModelId": "builtin-maruzen-mbkh4e-handle680-closed-0.1.2-near-887f7805105d",
+      "rectMm": [
+        3800.0,
+        350.0,
+        770.0,
+        680.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-sink",
+      "model": "BS2-126N",
+      "placementMode": "floor",
+      "assetPresetId": "maruzen-bs2-126n",
+      "assetModelId": "builtin-maruzen-bs2-126n-0.1.1-near-53d8110509d3",
+      "rectMm": [
+        6450.0,
+        350.0,
+        1200.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-ingredient-rack",
+      "model": "TRE-PR-150",
+      "placementMode": "floor",
+      "assetPresetId": "tanico-tre-pr-150",
+      "assetModelId": "builtin-tanico-tre-pr-150-0.1.0-near-cd173f5ecf9c",
+      "rectMm": [
+        7950.0,
+        350.0,
+        1500.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "model": "MBRC-620",
+      "placementMode": "floor",
+      "assetPresetId": "maruzen-mbrc620",
+      "assetModelId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+      "rectMm": [
+        400.0,
+        3650.0,
+        495.0,
+        620.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "model": "MBRC-620",
+      "placementMode": "floor",
+      "assetPresetId": "maruzen-mbrc620",
+      "assetModelId": "builtin-maruzen-mbrc620-0.1.2-near-172f9c90985a",
+      "rectMm": [
+        400.0,
+        4350.0,
+        495.0,
+        620.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "model": "TRE-WT-180NB",
+      "placementMode": "floor",
+      "assetPresetId": "tanico-tre-wt180nb",
+      "assetModelId": "builtin-tanico-tre-wt180nb-0.1.0-near-6da7a17a2970",
+      "rectMm": [
+        1650.0,
+        3650.0,
+        1800.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "model": "TRE-WT-150NB",
+      "placementMode": "floor",
+      "assetPresetId": "tanico-tre-wt150nb",
+      "assetModelId": "builtin-tanico-tre-wt150nb-0.1.0-near-3e21cdca239a",
+      "rectMm": [
+        4000.0,
+        3650.0,
+        1500.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "model": "TRE-WT-90NB",
+      "placementMode": "floor",
+      "assetPresetId": "tanico-tre-wt90nb",
+      "assetModelId": "builtin-tanico-tre-wt90nb-0.1.0-near-0d9cbbe8d6eb",
+      "rectMm": [
+        6050.0,
+        3650.0,
+        900.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-a",
+      "model": "NKB-120",
+      "placementMode": "floor",
+      "assetPresetId": "aichi-display-nkb120-back-open-box-shelf-reference",
+      "assetModelId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "rectMm": [
+        500.0,
+        7000.0,
+        1200.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-b",
+      "model": "NKB-120",
+      "placementMode": "floor",
+      "assetPresetId": "aichi-display-nkb120-back-open-box-shelf-reference",
+      "assetModelId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "rectMm": [
+        3000.0,
+        7000.0,
+        1200.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-bread-c",
+      "model": "NKB-120",
+      "placementMode": "floor",
+      "assetPresetId": "aichi-display-nkb120-back-open-box-shelf-reference",
+      "assetModelId": "builtin-aichi-display-nkb120-back-open-box-shelf-reference-0.1.1-near-a5844ca1e882",
+      "rectMm": [
+        5500.0,
+        7000.0,
+        1200.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cold",
+      "model": "RTS-120STD",
+      "placementMode": "floor",
+      "assetPresetId": "hoshizaki-rts120std",
+      "assetModelId": "builtin-hoshizaki-rts120std-0.1.1-near-3bd7ec16ccb2",
+      "rectMm": [
+        500.0,
+        9400.0,
+        1200.0,
+        450.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-cash",
+      "model": "61-830-18-1",
+      "placementMode": "floor",
+      "assetPresetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "assetModelId": "builtin-storeexpress-61-830-18-1-white-smalltop-open-h1100-0.1.0-near-aa53d4ee1900",
+      "rectMm": [
+        7050.0,
+        10700.0,
+        1200.0,
+        600.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-pack-aux",
+      "model": "61-809-53-2",
+      "placementMode": "floor",
+      "assetPresetId": "storeexpress-61-809-53-2-white",
+      "assetModelId": "builtin-storeexpress-61-809-53-2-white-0.1.0-near-0ac46a5af954",
+      "rectMm": [
+        8500.0,
+        10700.0,
+        900.0,
+        450.0
+      ],
+      "nativeMetadataResolved": true
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1",
+      "model": "UDS-211W-10",
+      "placementMode": "surface",
+      "assetPresetId": "yamato-uds211w10-min168",
+      "assetModelId": "builtin-yamato-uds211w10-min168-0.1.2-near-7327b6714950",
+      "rectMm": [
+        2426.0,
+        3815.0,
+        248.0,
+        270.0
+      ],
+      "nativeMetadataResolved": true
+    }
+  ],
+  "diagnosticClassification": [
+    {
+      "scope": "BL024 baking oven",
+      "class": "generated but unregistered and unplaced",
+      "evidence": "Exact source 4ME, 4M/5M stand candidate archives; assembly source dimension guard, host/installation not admitted; historical gap rectangle still present as separate plan."
+    },
+    {
+      "scope": "BL026 exhaust/air supply/fire safety",
+      "class": "generated SPF120/140 candidate but unregistered and unplaced; building interfaces unknown; 160 source comparison only",
+      "evidence": {
+        "ledger": "raw_candidate_studio_reference_only_not_integrated",
+        "archive": "assets/pilots/santa-spf120-d700-h850-unmachined-reference-v0.1.0-candidate.zip",
+        "sourceWidthHeightProposals": "SPF120 D700/H850 & D850/H700 separate candidates; SPF140 actual archived; SPF160 exact generated archive not established"
+      },
+      "next": "Existing candidates before model creation; determine building side utility handoff, mounting, heat/airflow/fire requirements. Never claim hood fits actual MUGI."
+    },
+    {
+      "scope": "NFX-OS water softener",
+      "class": "genuinely missing exact SKU in inspected ledger/tree, new source-only dependency",
+      "evidence": "Maruzen MBCO4ME explicitly requires water softener; current catalog p31 lists NFX-OS option. Existing MP02-2 is active carbon purifier, not equivalent hardness treatment. No native explicit gap ID/quantity; NFX-OS not mandated unique SKU. Both proposed A/B depend on real source utility planning."
+    },
+    {
+      "scope": "worktables + sink + mixer + scale",
+      "class": "native placed and linked, not missing",
+      "evidence": "TRE-WT180NB, WT150NB, WT90NB, BS2-126N, AS25C, UDS211W actual raw source. Physical use/load, clearance, hygiene, operation not known."
+    },
+    {
+      "scope": "baking tray/food/work props",
+      "class": "not native as stock or operational equipment; earlier CG-only dressing present, actual tray choice, capacity/hygiene unknown",
+      "evidence": "Original BL039 weight/trays/packing demand still partial; real 400x300 tray source catalog option distinct from 450x350/600x400. Do not infer stock, count, compatibility or duplicate props."
+    },
+    {
+      "scope": "bread/checkout",
+      "class": "placed and linked supports; missing functional context/props/selection, exact total demand unknown",
+      "evidence": "NKB-120×3, existing counter & cold display present, no proof of food display quantity, POS mounted, hygiene or sales capacity."
+    }
+  ],
+  "noNativeMutation": true,
+  "noNewRegistration": true,
+  "noPriceEstimateChange": true,
+  "priority": "NFX-OS bare physical-reference geometry as high-value cross-industry source candidate; heat/hood and utility handoff remain separate design requirements."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "floorplan-private-actual-proof-v1",
+  "scope": "HIBIKI FP-01 actual missing zone6 crop only, annotated reporting image",
+  "priorOriginalHold": "07b51aaec0059f6f9a19ddfb431fcba0d5d75ac1",
+  "sourcePrefixSHA256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+  "archive": {
+    "sha256": "bcf1aa9eef172c0aa9f76a5bbfd467842fbfd79efa99304ed213707f4d78818e",
+    "bytes": 151406,
+    "logicalFiles": 6
+  },
+  "rawCropPNG": {
+    "sha256": "bfb574f470827b390a87ac9c875dab95a236acec1412f87f28e71793337ebcf7",
+    "size": [
+      940,
+      600
+    ]
+  },
+  "annotatedReportPNG": {
+    "sha256": "e9239f94f50d341b939c65b9dd071e9b022d8bbc68e4d2d643e8514c05e638dd",
+    "size": [
+      1000,
+      760
+    ],
+    "overlay": "red dashed exact native queue boundary"
+  },
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "publicExport": false,
+  "branchUpdate": false,
+  "files": [
+    {
+      "name": "part-000.bin",
+      "bytes": 80000,
+      "sha256": "d433dc7d5f36e925a7b55f1b2d98911c843ef1e9e51d65418d9ddb6a0821e639",
+      "git": "e0bda9e7dd59cf88abc8fbbde7cf770c1add3dac",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "57877cc0834c84cf16cf7d0e2df25b01f03e85c3"
+    },
+    {
+      "name": "part-001.bin",
+      "bytes": 71406,
+      "sha256": "261b69c7759825f168b017a676fbbbd64c4eb6d957a2ab52b54aedd82a551ee0",
+      "git": "03ea9556e44d4bc283a3cab6d3017702c6d2f63e",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "8fef36c081732c4683a405523575ebf18c8120ab"
+    },
+    {
+      "name": "archive-map.json",
+      "bytes": 1672,
+      "sha256": "636d7815b1940f57681d7cea11df24c9b07f814aba05f45c44868aa752e24b3c",
+      "git": "9b4391ac862a05580fff145497f6e4993241ea69",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "receipt.json",
+      "bytes": 1125,
+      "sha256": "a10315ecdcf68a837291a6bf89a6f221be1e58da94f3ff79e163b1f6d671ecd0",
+      "git": "196422fa5ae1c8f92d87f857feb81d8d19af0d2a",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "reproduce-crop.py",
+      "bytes": 2684,
+      "sha256": "8e8f7a06af9d587d7767491804e3fc73424e82ed5f721a7913f3bf25ba04cf95",
+      "git": "8f1da15a2f0b1fe691223c2f6c72dd71fe659a31",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    }
+  ]
+}

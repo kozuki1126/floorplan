@@ -1,0 +1,273 @@
+{
+  "terminal": "PASS_NFXOS_SOURCE_GEOMETRY_ONLY_NO_RAW",
+  "rows": [
+    {
+      "lod": "near",
+      "parts": 4,
+      "sourceAabbMm": [
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          0,
+          415
+        ]
+      ],
+      "portCentersXYmm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          35.0,
+          0.0
+        ]
+      ],
+      "sourcePortBoundsMm": [
+        [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ],
+        [
+          [
+            25.0,
+            45.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ]
+      ],
+      "topology": [
+        {
+          "triangles": 768,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 640,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 512,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 512,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        }
+      ],
+      "triangles": 2432,
+      "checks": {
+        "sourceBareAABB": true,
+        "source2PortCenterPitchAndHeight": true,
+        "threeMaterialFourPart": true,
+        "manifoldNoDegenerateSource": true,
+        "noClampHangerInternalOrFunctionalParts": true,
+        "noPhysicalAdmission": true
+      }
+    },
+    {
+      "lod": "mid",
+      "parts": 4,
+      "sourceAabbMm": [
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          0,
+          415
+        ]
+      ],
+      "portCentersXYmm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          35.0,
+          0.0
+        ]
+      ],
+      "sourcePortBoundsMm": [
+        [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ],
+        [
+          [
+            25.0,
+            45.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ]
+      ],
+      "topology": [
+        {
+          "triangles": 384,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 320,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 256,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 256,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        }
+      ],
+      "triangles": 1216,
+      "checks": {
+        "sourceBareAABB": true,
+        "source2PortCenterPitchAndHeight": true,
+        "threeMaterialFourPart": true,
+        "manifoldNoDegenerateSource": true,
+        "noClampHangerInternalOrFunctionalParts": true,
+        "noPhysicalAdmission": true
+      }
+    },
+    {
+      "lod": "far",
+      "parts": 4,
+      "sourceAabbMm": [
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          -52.0,
+          52.0
+        ],
+        [
+          0,
+          415
+        ]
+      ],
+      "portCentersXYmm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          35.0,
+          0.0
+        ]
+      ],
+      "sourcePortBoundsMm": [
+        [
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ],
+        [
+          [
+            25.0,
+            45.0
+          ],
+          [
+            -10.0,
+            10.0
+          ],
+          [
+            388,
+            415
+          ]
+        ]
+      ],
+      "topology": [
+        {
+          "triangles": 192,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 160,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 128,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        },
+        {
+          "triangles": 128,
+          "degenerate": 0,
+          "edgeNonmanifold": 0
+        }
+      ],
+      "triangles": 608,
+      "checks": {
+        "sourceBareAABB": true,
+        "source2PortCenterPitchAndHeight": true,
+        "threeMaterialFourPart": true,
+        "manifoldNoDegenerateSource": true,
+        "noClampHangerInternalOrFunctionalParts": true,
+        "noPhysicalAdmission": true
+      }
+    }
+  ],
+  "scope": "Exact bare diameter and port centers/top height/source projection; profile and unthreaded socket size approximations. No Blender or actual raw, clamp/hanger or plumbing. No mounting or native placement."
+}

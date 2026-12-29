@@ -1,0 +1,83 @@
+{
+  "evidence": "MEISUI NFX-OS CNFXOS R1 exact bare-unit source candidate and MUGI utility classification",
+  "terminal": "PASS_NFXOS_SOURCE_GEOMETRY_ONLY_NO_RAW",
+  "sourceDrawingURL": "https://www.lucky-coffee-machine.co.jp/assets/pdf/approved/dc3a7b5ca9f7cf0e1c96b9b30d34eb7023e2f19e.pdf#page=1",
+  "manufacturerCatalogURL": "https://www.meisui.co.jp/common/pdf/c05.pdf#page=2",
+  "ovenCatalogURL": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=28",
+  "ovenOptionsURL": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32",
+  "assetClass": "genuinely missing exact SKU in audited current 157 ledger /64 backlog/native30; prior source-only proposal only, mandatory softener requirement not unique product, no auto placement",
+  "sourceBareMm": [
+    104,
+    104,
+    415
+  ],
+  "portNominalG1_2Pitch35Projection27": true,
+  "sourceHangerHoleOffset70ButMountEnvelopeConflict": true,
+  "bareCandidateExcludesHangerClamp": true,
+  "symbolicBlindNonfunctionalPorts": true,
+  "plannedTriangles": [
+    2432,
+    1216,
+    608
+  ],
+  "plannedDraws": 3,
+  "sourceGates": "6x3 all PASS",
+  "gitExactReadback": [
+    {
+      "path": "source.json",
+      "local": "82c7d3372fcf66c4e233c4a08a11ae18c78198c17d62cebe36802b1339081d48  source.json\n5d42b7d5cf5727b3d1752f61c1fe3d4aad2fb80f\n",
+      "git": "5d42b7d5cf5727b3d1752f61c1fe3d4aad2fb80f",
+      "exact": true
+    },
+    {
+      "path": "mugi-audit.json",
+      "local": "afa92f0b0e326ad78b2c978db2b9e004e9d45b0de249c25dcb5507ff9eb4dba9  mugi-audit.json\ndf34fc8992e31905dbe5272387a86c10ed5c0364\n",
+      "git": "df34fc8992e31905dbe5272387a86c10ed5c0364",
+      "exact": true
+    },
+    {
+      "path": "audit-mugi.py",
+      "local": "0d5b3806b47ecc0518f9a0131420dca242f215072987f3c30da83694071bca6b  audit-mugi.py\nb46a8f3b9492964df6a555306b992462eded4952\n",
+      "git": "b46a8f3b9492964df6a555306b992462eded4952",
+      "exact": true
+    },
+    {
+      "path": "geometry.py",
+      "local": "ff99e56ec4fe167166a002a5848b5f03b503be2306344d96b1255beb93bad1e2  geometry.py\n242a51d2eb88f0a523b0850e06af4dbecdb8e0a9\n",
+      "git": "242a51d2eb88f0a523b0850e06af4dbecdb8e0a9",
+      "exact": true
+    },
+    {
+      "path": "generate.py",
+      "local": "24a4e1b77ee3997bb8fb3ff1cd7c7fbd8d883248ab4636564593534180be861b  generate.py\nd4ac55f1c4daa0ea57dab0e3beb278f857887440\n",
+      "git": "d4ac55f1c4daa0ea57dab0e3beb278f857887440",
+      "exact": true
+    },
+    {
+      "path": "verify-source.py",
+      "local": "d26afd8a94d07cb4c0252c27088d15c5195a3b91c0f520a25604a88a3adb8ab7  verify-source.py\n8762a5f3bd6a31f51dd413ec6f9ef1b9749d0169\n",
+      "git": "8762a5f3bd6a31f51dd413ec6f9ef1b9749d0169",
+      "exact": true
+    },
+    {
+      "path": "source-receipt.json",
+      "local": "3dd978adf8f8d61fc264c6c7cb9006ed4b1c6b60455c3af8f1d155b15b5b91e0  source-receipt.json\n9655bd9da565adcf14877d6bfc42e8ffc8a52c4f\n",
+      "git": "9655bd9da565adcf14877d6bfc42e8ffc8a52c4f",
+      "exact": true
+    },
+    {
+      "path": "verify-raw.py",
+      "local": "9d39d03f1827aea710f25ea0aa3ca4f3cd9303f1cf634c6115c8e5cafc3097e8  verify-raw.py\n24e35965583ebb3961328727c6d122b5d8680b48\n",
+      "git": "24e35965583ebb3961328727c6d122b5d8680b48",
+      "exact": true
+    }
+  ],
+  "exactRunner": "blender -b -t 1 --python-exit-code 2 --python /tmp/nfxos-ref/generate.py -- /tmp/nfxos-ref/raw --bare-reference-only; python /tmp/nfxos-ref/verify-raw.py /tmp/nfxos-ref/raw (run only after root memory approval)",
+  "rawGenerated": false,
+  "rendered": false,
+  "placement": false,
+  "registry": false,
+  "physicalSupport": false,
+  "waterPressureFlowFunction": false,
+  "thirdPartyPdfPhotoBytes": false
+}
