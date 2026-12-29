@@ -1,0 +1,286 @@
+{
+  "schema": "east34-seat0-single-tabletop-cg-only-delta-v1",
+  "state": "SOURCE_ONLY_BLOCKED_UNTIL_COMPLETE_EAST34_V3_STATIC_AND_BASELINE_FRAME14_ACTUAL_VISUAL",
+  "sourceNative": {
+    "path": "assets/samples/fictional-projects/east-court.floorplan.json",
+    "sha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "fixtureCount": 34
+  },
+  "host": {
+    "id": "fixture-fictional-cafe-morning-light-seat0-t",
+    "assetPresetId": "ikea-sandsberg-09420394-black",
+    "nativePositionPlanM": [
+      2.35,
+      6.9
+    ],
+    "dimensionsMm": [
+      1100,
+      670,
+      750
+    ],
+    "rotation": 0,
+    "topCenterBlenderM": [
+      -1.6,
+      -1.485,
+      0.75
+    ],
+    "topPlanBoundsBlenderM": [
+      [
+        -2.15,
+        -1.82
+      ],
+      [
+        -1.05,
+        -1.15
+      ]
+    ],
+    "nativeHeightM": 0.75,
+    "actualSupport": "UNPROVEN_FOR_THIS_PROPOSED_POSITION"
+  },
+  "recipe": {
+    "existingSourcePath": "/tmp/cafe-tabletop-context-v1/fictional-tabletop-recipe.json",
+    "sha256": "08d0c77383d8dcd6d9d054c28a183628cce491eabc6d6f9490922cf9e7ec16f4",
+    "priorSeat2LocalPixelOnlyPassSHA": "d4b5967c2bb59c04de1e2f25d3b8099b1f5f02e5afef58116eee70d013bb947c",
+    "existingRoles": [
+      {
+        "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+        "triangles": 240
+      },
+      {
+        "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+        "triangles": 448
+      },
+      {
+        "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+        "triangles": 512
+      },
+      {
+        "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+        "triangles": 144
+      }
+    ],
+    "triangleCount": 1344,
+    "newTextureImages": 0,
+    "localMeshBoundsM": [
+      [
+        -0.14,
+        -0.095,
+        0
+      ],
+      [
+        0.14,
+        0.095,
+        0.097
+      ]
+    ],
+    "preserveExactVerticesFacesMaterials": true,
+    "noDuplicateAssetRegistration": true
+  },
+  "placement": {
+    "operation": "CG_ONLY_APPEND_ONE_RECIPE_INSTANCE",
+    "collection": "CG_ONLY_EAST34_SEAT0_SINGLE_TABLETOP_V1",
+    "nameNamespace": "CG_ONLY_EAST34_SEAT0_V1_",
+    "transformBlenderM": {
+      "translation": [
+        -1.73,
+        -1.655,
+        0.75
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "relativeToHostTopCenterMm": [
+      -130,
+      -170,
+      0
+    ],
+    "candidateEnvelopeWorldM": [
+      [
+        -1.87,
+        -1.75,
+        0.75
+      ],
+      [
+        -1.59,
+        -1.56,
+        0.847
+      ]
+    ],
+    "minimumHorizontalPlanEnvelopeMarginMm": 70,
+    "referenceHostId": "fixture-fictional-cafe-morning-light-seat0-t",
+    "nativeMutation": false,
+    "priceStockRegistration": false,
+    "actualGeometrySupportOrVisibility": false
+  },
+  "sourcePriorMasks": {
+    "sha256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "terminal": "V1 actual six local gates true, final rig HOLD; masks are first-hit owner data, no optical appearance.",
+    "frame": 14,
+    "previousOriginalOffsetMm": [
+      -130,
+      0,
+      0
+    ],
+    "originalSilhouetteUpperBound": 303,
+    "originalNonHost43": 43,
+    "originalDisposition": "SOURCE_REJECT_PROJECTION_NONHOST_RISK; no actual candidate rendered or physical support confirmed.",
+    "finiteOffsetResults": [
+      {
+        "y": -0.15,
+        "upper": 328,
+        "nonhost": 7
+      },
+      {
+        "y": -0.075,
+        "upper": 318,
+        "nonhost": 25
+      },
+      {
+        "y": 0,
+        "upper": 303,
+        "nonhost": 43
+      },
+      {
+        "y": 0.075,
+        "upper": 293,
+        "nonhost": 57
+      },
+      {
+        "y": 0.15,
+        "upper": 261,
+        "nonhost": 67
+      }
+    ],
+    "edgeSweepResults": [
+      {
+        "y": -0.19,
+        "upper": 333,
+        "nonhost": 0
+      },
+      {
+        "y": -0.18,
+        "upper": 346,
+        "nonhost": 0
+      },
+      {
+        "y": -0.17,
+        "upper": 344,
+        "nonhost": 0
+      }
+    ],
+    "selectedUpperBound": {
+      "table": "fixture-fictional-cafe-morning-light-seat0-t",
+      "offsetYfromPriorM": -0.17,
+      "baseBlenderM": [
+        -1.7299999999999995,
+        -1.6550000000000002,
+        0.75
+      ],
+      "actualPriorHostMaskPixels": 3386,
+      "projectedUnionPixelsUpperBound": 344,
+      "projectedUnionOnPriorHostOwner": 344,
+      "projectedUnionOnNonHost": 0,
+      "projectionBoundsPx": [
+        [
+          78.08122007607619,
+          222.17711847932873
+        ],
+        [
+          119.73423073233327,
+          236.2742434381956
+        ]
+      ],
+      "marginPx": 78.08122007607619,
+      "byProp": [
+        {
+          "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+          "upperBoundProjectedPixels": 267,
+          "projectedPixelsOnPriorHostOwner": 267
+        },
+        {
+          "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+          "upperBoundProjectedPixels": 96,
+          "projectedPixelsOnPriorHostOwner": 96
+        },
+        {
+          "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+          "upperBoundProjectedPixels": 115,
+          "projectedPixelsOnPriorHostOwner": 115
+        },
+        {
+          "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+          "upperBoundProjectedPixels": 47,
+          "projectedPixelsOnPriorHostOwner": 47
+        }
+      ],
+      "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+    },
+    "reason": "Select y=-170 over y=-180 (344 vs346 projected upper-bound pixels), preserves70mm vs60mm horizontal envelope edge. Source mask has no projected nonhost pixels; depth and support remain unproven."
+  },
+  "retainedScene": {
+    "runtime": "1504 dormant adopted runtime separate; scene uses exact prior East34 native/raw/current CG context",
+    "rawGlbSha256": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30",
+    "privateDerivativeSha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "baseCombinedSourceFingerprint": "e922a08b5cfa7d2fac70da0e155315bafd005a9c8f35e09f5b1ffa075759953f",
+    "baseSupplementalFingerprint": "a332100ee52a11bddbb920e0a2b8522a5d8492ece4737d94b59883478d6836b3",
+    "baseTriangles": 190800,
+    "baseMeshObjects": 987,
+    "base14LightRig": true,
+    "expectedCandidateTriangles": 192144,
+    "expectedCandidateMeshObjects": 991,
+    "newMaterials": 4,
+    "newTextureImages": 0,
+    "routeSidecarSha256": "a4d0d171014493759189e400bd281a776d83617550733f1798feef65267b6e14",
+    "routeMathSha256": "c763a710f40fba476b2feee60b41d74496810b218eab86523cbcb4a0aa20df5a",
+    "poseSetSha256": "c5a971e8115444ea35751bc13982b96b4b73a845ea0fdacf0f55692be9d9e66c",
+    "rawRouteProofSha256": "207babb15bfe643acf0a89c9678527ee5791b128a243bc21745daee13acbd31a",
+    "v3AcceptedActualStaticSha256": null,
+    "actualBaselineFrame14PngSha256": null,
+    "actualBaselineVisual": "PENDING_ROOT_ACTUAL"
+  },
+  "pairedAudit": {
+    "requiredBeforeExecution": "V3 actual complete PASS and genuine frame14 baseline with exact static SHA, camera/masks/live rig/material/source; human native-resolution visual review finds empty tabletop local context useful. No auto-execution or source admission from this recipe.",
+    "geometryChecks": [
+      "Exact recipe raw triangle geometry, four material roles and no texture data; one host only, no design data changes.",
+      "9 actual downward support rays at recipe offset [-100,0,+100] x [-60,0,+60] mm from z+.10, source host owner top FL750 at ≤2e-5 m, no positive volume overlap; only coplanar legitimate table contact. Geometric contact not installation/load proof.",
+      "Actual silhouette/owner mask intersection, actual target depth not projection upper bound. sameTableOnly, host retention >=90%, frame margin>=12px, visible union>=100px, tray>=30/saucer>=10/cup>=20/napkin>=8px. Prior source/static gate retained without relaxation.",
+      "Revalidate 183 source camera body/915 near rays on base+candidate, 33 exact source-owner first hits/distances and both closed doors retained where applicable. All18 pose transforms, original camera/rig/source unchanged; if CG-only candidate blocks a witness, HOLD rather than recoding owner. No new route or exterior claim."
+    ],
+    "frame": 14,
+    "settings": {
+      "width": 640,
+      "height": 360,
+      "samples": 32,
+      "seed": 17,
+      "threads": 1,
+      "device": "CPU",
+      "referenceLights": 14,
+      "denoise": false,
+      "persistentData": false
+    },
+    "arms": [
+      "A0 exact root baseline source, candidate absent",
+      "B exactly same camera, rig/source, only one four-object CG append visible",
+      "A1 exact restored candidate absent, source unchanged"
+    ],
+    "gates": [
+      "Actual A0 decoded RGB matches prior root baseline frame14 or HOLD; A0/A1 decoded exact and nonvolatile PNG chunks exact, only historical render-time text differences allowed.",
+      "Target mask median max channel change>=15DN and >=45% target pixels change>=20DN; protected/floor pixels change>=20DN <=2%. Keep original details of previous test; do not lower to approve small target.",
+      "Actual human visual review: adds a recognizable small coffee-serving context at native image size without unrealistic scale/float/repeated stock. If grain overwhelms object, HOLD visual even when local metrics pass. No whole AAA, install, actual stock, cost, native placement or video admission."
+    ]
+  },
+  "walkthroughFuture": {
+    "phase1": "Actual complete baseline anchors 2,8,14 and visual audits; source-only tabletop variant isolated, no mix with lighting or new camera. If baseline severe grain, prioritize same-camera sample/noise A/B separate.",
+    "phase2": "18 unique actual native captured frames, 4fps,4.5s, original 3 hard cuts start frames0,6,12 (2 editorial cuts), no interpolation/music/audio. Actual per-frame receipts and FFmpeg silent decode/order/PTS gate only after all exact frames.",
+    "phase3": "Separate 24fps 108 actual planned poses, smoothstep within each shot, cut at exterior-to-interior closed door, no interpolated images. Fixed source, frame sequence temporal denoise/exposure flicker/geometry continuity/optics audit on contiguous sample windows before full sequence; resource budget and per-frame resumable immutable output; no 24fps or AAA claim based on pilot.",
+    "motion": "Within 1.25s traveled350/400/450mm, smoothstep peak0.42/0.48/0.54m/s; virtual camera, no exterior accessibility."
+  }
+}
