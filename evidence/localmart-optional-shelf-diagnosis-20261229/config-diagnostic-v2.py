@@ -1,0 +1,32 @@
+"""Read-only current LOCAL MART KZ optional shelf requirement/configuration arithmetic; no native changes."""
+import hashlib,json,pathlib
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+R=P('/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo')
+N=P('/tmp/localmart-xfx12-industry-1255.floorplan.json');C=P('/tmp/localmart-xfx12-raw-v2/canonical-source.json');RAW=P('/tmp/localmart-xfx12-raw-v2/receipt.json')
+LIB=R/'src/lib/kzOptionalShelfPlanningV1.ts';HOST=R/'src/assets/builtin/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb';SHELF=R/'src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb'
+pins={N:'29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7',C:'4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629',RAW:'24526567ed46de6bece7acc15fe88fe6615cf54e00bcab9a072a4298f60881a5',LIB:'f7c0effc96490efd31a4a5b4770335d2ab1e82f2263edf81fef2598227a40926',HOST:'e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf',SHELF:'2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774',R/'src/data/fixtureAssets.ts':'e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2',R/'src/lib/verifiedImportRegistry.ts':'ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b',R/'src/lib/builtinAssets.ts':'379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733'}
+for p,h in pins.items():assert H(p.read_bytes())==h,p
+assert HOST.stat().st_size==61876 and SHELF.stat().st_size==7792
+d=json.loads(N.read_bytes());raw=json.loads(RAW.read_bytes());assert raw['nativeSha']==pins[N]and raw['canonicalSha']==pins[C]and len(d['fixtures'])==33 and d['project']['id']=='fiction-localmart'
+assert all('61-27-12-6'not in (R/f).read_text()for f in ('src/data/fixtureAssets.ts','src/lib/verifiedImportRegistry.ts','src/lib/builtinAssets.ts'))
+lib=LIB.read_text()
+for token in ('61-27-12-6','shelfPlateMm:Object.freeze([1199,405,27]','actualMountDatum:null','HOLD_UNVERIFIED_INTERFACE','catalogCompatibleOnly:true','hostSlitIsSurfaceMark:true','volumeMm3PerBracket:2362.1','quantityCommitted:0','budgetEffectYen:0'):
+ assert token in lib,token
+fs={q['id']:q for q in d['fixtures']};ts={q['id']:q for q in d['fixtureTypes']};assets={q['id']:q for q in d['assets']}
+ids=[f'fx-mart-gondola{side}-{k}'for side in (1,2)for k in (1,2,3)]
+assert len([f for f in d['fixtures']if f.get('assetPresetId')=='storeexpress-61-535-29-1-black-board-double'])==6
+def host(fid,side):
+ f=fs[fid];assert [f['width'],f['depth'],f['height'],f['rotation']]==[1.226,.876,1.2,90]and f['assetPresetId']=='storeexpress-61-535-29-1-black-board-double'and f['shapeKey']=='gondola-double-board-empty-static'and f['model']=='61-535-29-1'and f['manufacturer']=='ストア・エキスプレス'and f['sourceUrl']=='https://www.store-express.com/shop/g/g61-535-29-1/'
+ t=ts[f['fixtureTypeId']];a=assets[t['assetModelId']]
+ assert t['assetModelId']=='builtin-storeexpress-61-535-29-1-black-board-double-0.1.0-near-e59d895709fc'and a['byteLength']==61876 and a['mimeType']=='model/gltf-binary'and not any(q.get('supportFixtureId')==fid for q in fs.values())
+ return {'fixtureId':fid,'levelId':f['levelId'],'pose':{'xMm':round(f['x']*1000,1),'yMm':round(f['y']*1000,1),'rotationDeg':90,'widthMm':1226,'depthMm':876,'heightMm':1200},'front':{'count':2 if side==1 else 0,'topFlMm':None},'rear':{'count':0 if side==1 else 2,'topFlMm':None}}
+requests=[];arith=[];target=round(d['project']['aisleWidth']*1000,1)
+for k in (1,2,3):
+ west,east=host(f'fx-mart-gondola1-{k}',1),host(f'fx-mart-gondola2-{k}',2)
+ # Exact same cardinal arithmetic as read-only TS source, not actual TS invocation.
+ station=west['pose']['yMm']+438;assert station==east['pose']['yMm']+438
+ req={'app':'floorplan-kz-optional-shelf-planning-reference','version':1,'source':{'projectId':d['project']['id'],'documentVersion':4,'profile':'native-v4-scene-no-view-time-sha256-v1','canonicalSha256':pins[C],'rawNativeSha256':pins[N]},'shelfSku':'61-27-12-6','hosts':[west,east],'route':{'axis':'x','stationMm':station,'planningTargetWidthMm':target},'state':'planning-reference-only'}
+ requests.append(req);bare=east['pose']['xMm']-west['pose']['xMm']-876;over=40+405-438;worst=bare-2*over;assert bare==2274 and over==7 and worst==2260 and target==1300
+ arith.append({'pair':k,'stationMm':station,'westFacing':'front','eastFacing':'rear','requestedReferenceKitCount':4,'plateCount':4,'bracketCount':8,'grossPlateAreaMm2':4*1199*405,'bareNominalRouteMm':bare,'conditionalWorstAndStationRouteMm':worst,'conditionalResidualVsNativeTargetMm':worst-target,'catalogReferenceSumExTaxYenObserved20261228':4*2880,'actualMountDatum':None,'actualRouteClearanceMm':None,'quantityCommitted':0,'budgetEffectYen':0})
+out={'terminal':'PASS_LOCALMART_OPTIONAL_SHELF_REQUIREMENT_REFERENCE_ARITHMETIC_ONLY_MOUNT_HOLD','sourceNativeSHA':pins[N],'sourceCanonicalSHA':pins[C],'registeredHostCount':6,'nativeOptionalShelvesInstalled':0,'registeredHostAssetSHA':pins[HOST],'existingComponent':{'sku':'61-27-12-6','sourceUrl':'https://www.store-express.com/shop/g/g61-27-12-6/','sourceDossierGit':'ca2e28d313d9bfcf151dd38af23fa5703e85ede1','unmountedFixturePath':'src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb','assetSHA':pins[SHELF],'bytes':7792,'runtimeRegistered':False,'plateDimensionsMm':[1199,405,27],'combinedModelEnvelopeMm':[1199,416.5,105],'catalogSlitCenterSpanMm':1188,'catalogPlateAndBracketsPerKit':[1,2],'catalogFamilyCompatibleOnly':True,'actualMountDatum':None,'actualClawProfile':None,'hostSlits':'surface marks not functional openings','sourceAnalyticModelInterferenceMm3PerBracket':2362.1,'sourceAnalyticModelInterferenceMm3PerPair':4724.2},'referenceRequests':requests,'referenceArithmetic':arith,'summary':{'candidateRequestedKits':12,'candidateRequestedPlates':12,'candidateRequestedBrackets':24,'grossPlateAreaMm2':sum(x['grossPlateAreaMm2']for x in arith),'catalogReferenceSumExTaxYenObserved20261228':34560,'quantityCommitted':0,'budgetEffectYen':0},'actualNativeConfigurationChange':False,'runtimeTsInvoked':False,'sourceAuthority':'frozen existing source dossier and current repo code, no current quote or manufacturer mount verification','physicalMount':'HOLD_UNVERIFIED_INTERFACE','fixtureCreated':False,'nativeAdmission':False,'physicalAdmission':False,'supportAdmission':False,'scope':'read-only source-native planning reference requests, not placed/approved stock, shelves, quote or route certification; no native sample edits'}
+print(json.dumps(out,sort_keys=True,indent=2,ensure_ascii=False))

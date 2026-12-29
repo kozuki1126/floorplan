@@ -1,0 +1,294 @@
+{
+  "actualNativeConfigurationChange": false,
+  "existingComponent": {
+    "actualClawProfile": null,
+    "actualMountDatum": null,
+    "assetSHA": "2bf1bac7f24815ab4c803f972a12662655f6c372b8433f4dc501354ba691f774",
+    "bytes": 7792,
+    "catalogFamilyCompatibleOnly": true,
+    "catalogPlateAndBracketsPerKit": [
+      1,
+      2
+    ],
+    "catalogSlitCenterSpanMm": 1188,
+    "combinedModelEnvelopeMm": [
+      1199,
+      416.5,
+      105
+    ],
+    "hostSlits": "surface marks not functional openings",
+    "plateDimensionsMm": [
+      1199,
+      405,
+      27
+    ],
+    "runtimeRegistered": false,
+    "sku": "61-27-12-6",
+    "sourceAnalyticModelInterferenceMm3PerBracket": 2362.1,
+    "sourceAnalyticModelInterferenceMm3PerPair": 4724.2,
+    "sourceDossierGit": "ca2e28d313d9bfcf151dd38af23fa5703e85ede1",
+    "sourceUrl": "https://www.store-express.com/shop/g/g61-27-12-6/",
+    "unmountedFixturePath": "src/lib/__fixtures__/kz-61-27-12-6-unmounted-near.glb"
+  },
+  "fixtureCreated": false,
+  "nativeAdmission": false,
+  "nativeOptionalShelvesInstalled": 0,
+  "physicalAdmission": false,
+  "physicalMount": "HOLD_UNVERIFIED_INTERFACE",
+  "referenceArithmetic": [
+    {
+      "actualMountDatum": null,
+      "actualRouteClearanceMm": null,
+      "bareNominalRouteMm": 2274.0,
+      "bracketCount": 8,
+      "budgetEffectYen": 0,
+      "catalogReferenceSumExTaxYenObserved20261228": 11520,
+      "conditionalResidualVsNativeTargetMm": 960.0,
+      "conditionalWorstAndStationRouteMm": 2260.0,
+      "eastFacing": "rear",
+      "grossPlateAreaMm2": 1942380,
+      "pair": 1,
+      "plateCount": 4,
+      "quantityCommitted": 0,
+      "requestedReferenceKitCount": 4,
+      "stationMm": 3613.0,
+      "westFacing": "front"
+    },
+    {
+      "actualMountDatum": null,
+      "actualRouteClearanceMm": null,
+      "bareNominalRouteMm": 2274.0,
+      "bracketCount": 8,
+      "budgetEffectYen": 0,
+      "catalogReferenceSumExTaxYenObserved20261228": 11520,
+      "conditionalResidualVsNativeTargetMm": 960.0,
+      "conditionalWorstAndStationRouteMm": 2260.0,
+      "eastFacing": "rear",
+      "grossPlateAreaMm2": 1942380,
+      "pair": 2,
+      "plateCount": 4,
+      "quantityCommitted": 0,
+      "requestedReferenceKitCount": 4,
+      "stationMm": 4913.0,
+      "westFacing": "front"
+    },
+    {
+      "actualMountDatum": null,
+      "actualRouteClearanceMm": null,
+      "bareNominalRouteMm": 2274.0,
+      "bracketCount": 8,
+      "budgetEffectYen": 0,
+      "catalogReferenceSumExTaxYenObserved20261228": 11520,
+      "conditionalResidualVsNativeTargetMm": 960.0,
+      "conditionalWorstAndStationRouteMm": 2260.0,
+      "eastFacing": "rear",
+      "grossPlateAreaMm2": 1942380,
+      "pair": 3,
+      "plateCount": 4,
+      "quantityCommitted": 0,
+      "requestedReferenceKitCount": 4,
+      "stationMm": 6213.0,
+      "westFacing": "front"
+    }
+  ],
+  "referenceRequests": [
+    {
+      "app": "floorplan-kz-optional-shelf-planning-reference",
+      "hosts": [
+        {
+          "fixtureId": "fx-mart-gondola1-1",
+          "front": {
+            "count": 2,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 3025.0,
+            "yMm": 3175.0
+          },
+          "rear": {
+            "count": 0,
+            "topFlMm": null
+          }
+        },
+        {
+          "fixtureId": "fx-mart-gondola2-1",
+          "front": {
+            "count": 0,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 6175.0,
+            "yMm": 3175.0
+          },
+          "rear": {
+            "count": 2,
+            "topFlMm": null
+          }
+        }
+      ],
+      "route": {
+        "axis": "x",
+        "planningTargetWidthMm": 1300.0,
+        "stationMm": 3613.0
+      },
+      "shelfSku": "61-27-12-6",
+      "source": {
+        "canonicalSha256": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+        "documentVersion": 4,
+        "profile": "native-v4-scene-no-view-time-sha256-v1",
+        "projectId": "fiction-localmart",
+        "rawNativeSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7"
+      },
+      "state": "planning-reference-only",
+      "version": 1
+    },
+    {
+      "app": "floorplan-kz-optional-shelf-planning-reference",
+      "hosts": [
+        {
+          "fixtureId": "fx-mart-gondola1-2",
+          "front": {
+            "count": 2,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 3025.0,
+            "yMm": 4475.0
+          },
+          "rear": {
+            "count": 0,
+            "topFlMm": null
+          }
+        },
+        {
+          "fixtureId": "fx-mart-gondola2-2",
+          "front": {
+            "count": 0,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 6175.0,
+            "yMm": 4475.0
+          },
+          "rear": {
+            "count": 2,
+            "topFlMm": null
+          }
+        }
+      ],
+      "route": {
+        "axis": "x",
+        "planningTargetWidthMm": 1300.0,
+        "stationMm": 4913.0
+      },
+      "shelfSku": "61-27-12-6",
+      "source": {
+        "canonicalSha256": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+        "documentVersion": 4,
+        "profile": "native-v4-scene-no-view-time-sha256-v1",
+        "projectId": "fiction-localmart",
+        "rawNativeSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7"
+      },
+      "state": "planning-reference-only",
+      "version": 1
+    },
+    {
+      "app": "floorplan-kz-optional-shelf-planning-reference",
+      "hosts": [
+        {
+          "fixtureId": "fx-mart-gondola1-3",
+          "front": {
+            "count": 2,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 3025.0,
+            "yMm": 5775.0
+          },
+          "rear": {
+            "count": 0,
+            "topFlMm": null
+          }
+        },
+        {
+          "fixtureId": "fx-mart-gondola2-3",
+          "front": {
+            "count": 0,
+            "topFlMm": null
+          },
+          "levelId": "level_ground",
+          "pose": {
+            "depthMm": 876,
+            "heightMm": 1200,
+            "rotationDeg": 90,
+            "widthMm": 1226,
+            "xMm": 6175.0,
+            "yMm": 5775.0
+          },
+          "rear": {
+            "count": 2,
+            "topFlMm": null
+          }
+        }
+      ],
+      "route": {
+        "axis": "x",
+        "planningTargetWidthMm": 1300.0,
+        "stationMm": 6213.0
+      },
+      "shelfSku": "61-27-12-6",
+      "source": {
+        "canonicalSha256": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+        "documentVersion": 4,
+        "profile": "native-v4-scene-no-view-time-sha256-v1",
+        "projectId": "fiction-localmart",
+        "rawNativeSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7"
+      },
+      "state": "planning-reference-only",
+      "version": 1
+    }
+  ],
+  "registeredHostAssetSHA": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+  "registeredHostCount": 6,
+  "runtimeTsInvoked": false,
+  "scope": "read-only source-native planning reference requests, not placed/approved stock, shelves, quote or route certification; no native sample edits",
+  "sourceAuthority": "frozen existing source dossier and current repo code, no current quote or manufacturer mount verification",
+  "sourceCanonicalSHA": "4171a157c4703e3cff8413a77e83a20b3adaa348d76cce6731785f19c5c05629",
+  "sourceNativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+  "summary": {
+    "budgetEffectYen": 0,
+    "candidateRequestedBrackets": 24,
+    "candidateRequestedKits": 12,
+    "candidateRequestedPlates": 12,
+    "catalogReferenceSumExTaxYenObserved20261228": 34560,
+    "grossPlateAreaMm2": 5827140,
+    "quantityCommitted": 0
+  },
+  "supportAdmission": false,
+  "terminal": "PASS_LOCALMART_OPTIONAL_SHELF_REQUIREMENT_REFERENCE_ARITHMETIC_ONLY_MOUNT_HOLD"
+}
