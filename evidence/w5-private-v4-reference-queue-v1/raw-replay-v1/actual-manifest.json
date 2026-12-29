@@ -1,0 +1,70 @@
+{
+  "terminal": "PASS_EXACT_W5_REFERENCE_QUEUE_RAW_REPLAY_ONLY_ARCHIVE",
+  "entries": [
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/raw-replay-v1/actual/A0.queue.json",
+      "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb",
+      "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+      "bytes": 71719
+    },
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/raw-replay-v1/actual/A1.queue.json",
+      "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb",
+      "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+      "bytes": 71719,
+      "aliasOf": "A0.queue.json"
+    },
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/raw-replay-v1/actual/cancel.queue.json",
+      "git": "d07ee2f7bb3a622f68bcf807cea4c35fd634efec",
+      "sha256": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+      "bytes": 71747
+    },
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/raw-replay-v1/actual/independent.json",
+      "git": "61b1a8dcf82ae675f55b56989650fe1e06bc1eec",
+      "bytes": 1178,
+      "sha256": "dfe473908cc21cdeb990921278f900f702a233e8b98610128a49a8057403d810"
+    }
+  ],
+  "priorActualTestManifestGit": "ba92bb9e2208736095ee072342b6016f6218e13b",
+  "preregGit": "b0d26212c9dd864ffbe92eace6d83b283e90e9d9",
+  "replaySourceGit": "09960aab288d41e1b86c4488957505639ff1effa",
+  "actual": {
+    "terminal": "PASS_EXACT_W5_REFERENCE_QUEUE_RAW_REPLAY_ONLY",
+    "priorKnownQueueSHA": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+    "priorKnownCancelSHA": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+    "A0A1Exact": true,
+    "all144SlotsExact": true,
+    "originalObservationOnly": true,
+    "noLiveZipWitnessClaim": true,
+    "noRendererOrDispatch": true,
+    "preAvailableKiB": 4647360,
+    "preDiskFreeBytes": [
+      1420521472,
+      349990912
+    ],
+    "minimumAvailableKiB": 4461608,
+    "peakHwmKiB": 125568,
+    "elapsedSeconds": 6.261796589002188,
+    "raw": {
+      "A0.queue.json": {
+        "size": 71719,
+        "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+        "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb"
+      },
+      "A1.queue.json": {
+        "size": 71719,
+        "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+        "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb"
+      },
+      "cancel.queue.json": {
+        "size": 71747,
+        "sha256": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+        "git": "d07ee2f7bb3a622f68bcf807cea4c35fd634efec"
+      }
+    }
+  },
+  "restore": "Direct exact raw Git blobs, A1 same blob as A0 (exact actual bytes); restore under fresh /tmp/w5-private-reference-queue-v1-raw-replay after full remote readback. No new raw queue regeneration needed. Child read-only, original actual replay outputs emitted base64 and archived, no local filesystem writes. Distinct new replay matching earlier discarded output hashes exactly.",
+  "scope": "No live App ZIP witness, no renderer/video/dispatch or quality admission, no native/ordinary output change. Root branch and restore only."
+}

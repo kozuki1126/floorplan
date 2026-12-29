@@ -1,0 +1,35 @@
+{
+  "terminal": "PASS_EXACT_W5_REFERENCE_QUEUE_RAW_REPLAY_ONLY",
+  "priorKnownQueueSHA": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+  "priorKnownCancelSHA": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+  "A0A1Exact": true,
+  "all144SlotsExact": true,
+  "originalObservationOnly": true,
+  "noLiveZipWitnessClaim": true,
+  "noRendererOrDispatch": true,
+  "preAvailableKiB": 4647360,
+  "preDiskFreeBytes": [
+    1420521472,
+    349990912
+  ],
+  "minimumAvailableKiB": 4461608,
+  "peakHwmKiB": 125568,
+  "elapsedSeconds": 6.261796589002188,
+  "raw": {
+    "A0.queue.json": {
+      "size": 71719,
+      "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+      "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb"
+    },
+    "A1.queue.json": {
+      "size": 71719,
+      "sha256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+      "git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb"
+    },
+    "cancel.queue.json": {
+      "size": 71747,
+      "sha256": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+      "git": "d07ee2f7bb3a622f68bcf807cea4c35fd634efec"
+    }
+  }
+}
