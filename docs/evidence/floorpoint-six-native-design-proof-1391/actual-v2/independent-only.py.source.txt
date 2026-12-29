@@ -1,0 +1,14 @@
+"""Independent audit only. Original V2 worker/render untouched; no rerender."""
+from pathlib import Path as P
+import runpy,hashlib,re,json,os
+D=P('/tmp/floorpoint-six-native-design-proof/v2'); W=P('/workspace/scratch/ccdb7c42ce26/floorpoint-six-native-design-proof-run-v2'); H=lambda b:hashlib.sha256(b).hexdigest()
+PIN={'actual/fixtures.csv':'fac8288bc86b8c02e140f42f4e693f81c0f4491b74907297551f27b30020584b','actual/native.json':'2367b09976cf212544dc95a33e1301a586f97f280a8c065fac8bef9d6c3a34e7','actual/plan.dxf':'c97ffad1ac8af267e48eb5f0521493319a0529b9f7bbda4a011ade1f4960f87b','actual/plan.png':'c6a1e6f92a48cbc1889eb6f662f83fd57810f3b38590c94d1d42a791d0e47acd','actual/plan.svg':'4df8e671bc785d3666e6752ddc48decd19b6a30398f590e81034faa8a7a7bdd7','actual/receipt.json':'839b3fd733ed178c00c9cc7bc91f28763a27768ded0ac63de63dd5dbb7c8fbfc','target.log':'3a071924b83021154b5a01be3bff264429e621d5d93cdb218a978503f6e637b2','raster.log':'66a52fe86a30b2638177b700e627ba9b7e5d6731d672aaeaf072ae960ec3ddf1'}
+for k,v in PIN.items():assert H((W/k).read_bytes())==v
+source=(D/'runner.py').read_bytes();assert H(source)=='91487a49b62df5c7c32d288aff9d162b24ed69b4588715ccfa4a2330dbf0fb3b'
+# Original audit executed every assertion successfully, then failed writing proof because
+# local W width Decimal shadows global work-tree Path W. The sole correction is to use
+# explicit output path at the final write; geometry/thresholds unchanged verbatim.
+s=source.decode();old="(W/'independent.json').write_text(json.dumps(result,indent=2)+'\\n');print(result['terminal'])";new="(O.parent/'independent-v2-fixed.json').write_text(json.dumps(result,indent=2)+'\\n');print(result['terminal'])";assert s.count(old)==1 and not (W/'independent-v2-fixed.json').exists();s=s.replace(old,new)
+ns={'__name__':'audit_only'};exec(compile(s,str(D/'runner.py'),'exec'),ns);ns['gate']();ns['audit']();ns['gate']()
+for k,v in PIN.items():assert H((W/k).read_bytes())==v
+print('V2_ORIGINAL_ACTUAL_BYTES_UNCHANGED',len(PIN))

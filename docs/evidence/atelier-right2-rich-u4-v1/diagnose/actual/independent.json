@@ -1,0 +1,27 @@
+{
+  "terminal": "PASS_INDEPENDENT_RIGHT2_TRIAD_TYPE_ONLY_DIAGNOSTIC",
+  "gates": {
+    "terminal": true,
+    "rawEight": true,
+    "typesOnly": true,
+    "canonical": true,
+    "mask": true,
+    "fingerprint": true,
+    "originalAccepted": true,
+    "noAdmission": true
+  },
+  "diagnosticSHA": "f06b3ae4e3f59e7f9c2ba5035c069d502ca975b3f300736e4b0bcdca394894c2",
+  "acceptedCanonicalSHA": "e363a0bffd0dd6cc49f3dcefe72b189d0298039b2e247da1b8dcb7e51c7c912a",
+  "maskSHA": "9a20155ee182fee99715e1d7f523c0ed4c64a15def9c3bc5159d79e8432bb809",
+  "onlyTypePaths": [
+    "root.supports[0].direction",
+    "root.supports[1].direction",
+    "root.supports[2].direction",
+    "root.supports[3].direction",
+    "root.supports[4].direction",
+    "root.supports[5].direction",
+    "root.supports[6].direction",
+    "root.supports[7].direction"
+  ],
+  "actualRender": false
+}

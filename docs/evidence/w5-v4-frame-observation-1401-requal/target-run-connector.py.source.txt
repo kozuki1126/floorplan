@@ -1,0 +1,51 @@
+"""Root-only bounded pure Python candidate-target requalification. No renderer or npm."""
+import argparse,json,hashlib,os,subprocess,sys,time,pathlib,shutil,re
+P=pathlib.Path
+def H(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def inventory(root):
+ rows=[{'path':p.relative_to(root).as_posix(),'bytes':p.stat().st_size,'sha256':H(p)}for p in sorted((root/'scripts').rglob('*'))if p.is_file()and '__pycache__'not in p.parts]
+ h=hashlib.sha256(''.join(r['path']+'\0'+str(r['bytes'])+'\0'+r['sha256']+'\n'for r in rows).encode()).hexdigest()
+ return rows,[len(rows),h]
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--stage',required=True,type=P);p.add_argument('--inventory',required=True,type=P);p.add_argument('--expected-inventory-sha',required=True);p.add_argument('--fixture-dir',required=True,type=P);p.add_argument('--out',required=True,type=P);p.add_argument('--root-authorized-target',action='store_true');p.add_argument('--candidate-root',required=True,type=P);p.add_argument('--connector-proof',required=True,type=P);p.add_argument('--expected-connector-proof-sha',required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args()
+ assert (a.root_authorized_target != a.preflight_only) and not a.out.exists()
+ assert H(a.inventory)==a.expected_inventory_sha
+ proof=json.loads(a.inventory.read_text());assert proof['terminal']=='SOURCE_ONLY_W5_SCRIPTS_OVERLAY_1401_CANDIDATE_PRECHECK_NOT_ADOPTED'and proof['sourceCandidateBaseCommit']=='a36dc165395fdc35ca6f178a84dd44df1875879f'
+ assert H(a.connector_proof)==a.expected_connector_proof_sha
+ c=json.loads(a.connector_proof.read_text())
+ assert c['terminal']=='PASS_1401_ADOPTED_CONNECTOR_DELTA_READBACK_AND_PHYSICAL_EQUIVALENT_PREFLIGHT_ONLY' and c['adoptedHead']=='a426760df3ee958bec7cd919cd159e7e62b13068' and c['rootReportedHeadTree']=='711cd31e3449c791c209ff0326db2d53e9c1ffd7' and c['connectorTreeDirectlyReturned']is False and c['localAdoptedCommitUnavailable']is True
+ assert c['sourceInventory']==proof['sourceInventoryBeforeAfter']and c['scriptsBase']==proof['scriptsBase']and c['scriptsCandidate']==proof['scriptsCandidate']
+ cmp=c['compare'];assert cmp['base']==proof['sourceCandidateBaseCommit'] and cmp['head']==c['adoptedHead'] and cmp['status']=='ahead'and cmp['behind_by']==0 and cmp['total_commits']==4 and cmp['merge_base_commit']['sha']==cmp['base'] and cmp['too_large']is not True and len(cmp['files'])==83
+ changed=[q['filename']for q in cmp['files'] if any(k.startswith('src/')or k.startswith('scripts/')or k=='vite.config.ts' for k in (q['filename'],q.get('previous_filename')or''))]
+ expected={'src/lib/hibikiRow7InternalReferenceV2.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.tsx', 'src/lib/hibikiLinkedPrimaryPrivateAppTransformV4.ts', 'src/lib/hibikiLinkedPrimaryPrivateTransformsV4.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.ts', 'vite.config.ts', 'src/lib/hibikiRow7InternalReferenceV2.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceV4.ts', 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.test.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx', 'src/lib/hibikiLinkedPrimaryReferenceV4.test.ts'}
+ assert len(changed)==11 and set(changed)==expected and all(k.startswith('src/')or k=='vite.config.ts'for k in changed)
+ assert len(c['readback'])==11 and {q['path']for q in c['readback']}==expected
+ for q in c['readback']:
+  p=a.candidate_root/q['path'];assert not p.is_symlink();data=p.read_bytes();assert q['exact']and q['bytes']==len(data)and q['sha256']==H(p)and q['git']==hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()==q['connectorBlob']
+ def physical(sub):
+  rows=[]
+  for p in sorted((a.candidate_root/sub).rglob('*')):
+   if p.is_file()and '__pycache__'not in p.parts:
+    assert not p.is_symlink();b=p.read_bytes();rows.append({'path':p.relative_to(a.candidate_root).as_posix(),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'git':hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest(),'mode':'100644'})
+  d=hashlib.sha256(''.join(q['path']+'\0'+str(q['bytes'])+'\0'+q['sha256']+'\n'for q in rows).encode()).hexdigest()
+  td=hashlib.sha256(''.join(q['path']+'\0'+q['mode']+'\0'+q['git']+'\n'for q in rows).encode()).hexdigest()
+  return rows,[len(rows),d],td
+ src,si,sd=physical('src');base,bi,bd=physical('scripts')
+ assert si==proof['sourceInventoryBeforeAfter']and sd==proof['sourceCandidateTreeDigest'] and bi==proof['scriptsBase']and bd==proof['scriptsBaseGitTreeDigest']and base==proof['baseScripts'] and all(q['path']not in {x['path']for x in base}for q in proof['newFiles'])
+ before,b=inventory(a.stage);assert b==proof['scriptsCandidate']==[73,'b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1']
+ assert before==[{k:v for k,v in row.items()if k in ('path','bytes','sha256')}for row in proof['candidateScripts']]
+ if a.preflight_only:
+  print(json.dumps({'terminal':'PASS_CONNECTOR_EQUIVALENT_1401_TARGET_PREFLIGHT_ONLY','adoptedHead':c['adoptedHead'],'rootReportedHeadTree':c['rootReportedHeadTree'],'connectorTreeDirectlyReturned':False,'connectorProofSHA':a.expected_connector_proof_sha,'physicalSource':si,'baseScripts':bi,'overlayScripts':b,'noTestRun':True,'noRefUpdate':True,'noRenderer':True,'noAdoption':True},indent=2));return 0
+ k=int(next(l.split()[1]for l in P('/proc/meminfo').read_text().splitlines()if l.startswith('MemAvailable:')));assert k>=3*1024**2 and shutil.disk_usage(a.out.parent).free>=128*1024**2,'resource prelaunch HOLD'
+ a.out.mkdir()
+ env={k:v for k,v in os.environ.items()if not k.startswith('FLOORPLAN_')};env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONPATH']=str(a.stage/'scripts')
+ jobs=[('new-observation-actual-fixture',['test_walkthrough_private_v4_frame_observation_v1.py','--fixture-dir',str(a.fixture_dir)]),('new-raw-portable',['test_walkthrough_private_v4_raw_exr_diagnostic_v1.py']),('existing-frame-ledger-portable',['test_walkthrough_frame_ledger_v1.py']),('existing-camera-math-portable',['test_walkthrough_camera_math_v1.py']),('existing-offline-v3-ledger-portable',['test_walkthrough_offline_ledger_v3.py'])]
+ results=[]
+ for name,args in jobs:
+  start=time.monotonic();cmd=[sys.executable,'-B',str(a.stage/'scripts'/args[0]),*args[1:]];q=subprocess.run(cmd,capture_output=True,env=env,cwd=a.stage,timeout=90);log=a.out/(name+'.log');log.write_bytes(q.stdout+q.stderr)
+  results.append({'name':name,'returncode':q.returncode,'seconds':time.monotonic()-start,'logSHA':H(log)})
+  if q.returncode!=0:break
+ after,b2=inventory(a.stage);same=before==after and b==b2
+ out={'terminal':'PASS_W5_DORMANT_1401_TARGET_ONLY'if len(results)==len(jobs)and all(x['returncode']==0 for x in results)and same else'HOLD_W5_DORMANT_1401_TARGET','scriptsInventoryBeforeAfter':[b,b2],'scriptsUnchanged':same,'verifiedAdoptedHead':c['adoptedHead'],'rootReportedHeadTree':c['rootReportedHeadTree'],'connectorTreeDirectlyReturned':False,'connectorProofSHA':a.expected_connector_proof_sha,'verificationProfile':'authorized connector complete-delta/readback + local base/physical exact inventory; no local adopted commit','sourceInventoryUnchangedMetadataOnly':proof['sourceInventoryBeforeAfter'],'results':results,'rendererAdmission':False,'videoAdmission':False,'qualityAdmission':False,'ordinaryOutputRebuilt':False,'noAdoption':True}
+ (a.out/'target-receipt.json').write_text(json.dumps(out,indent=2)+'\n');print(out['terminal']);return 0 if out['terminal'].startswith('PASS')else 2
+if __name__=='__main__':raise SystemExit(main())

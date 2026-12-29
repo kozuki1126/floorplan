@@ -1,0 +1,33 @@
+"""Model-only relative-height diagnostic, not fit decision/installation."""
+import pathlib,hashlib,zipfile,struct,json,math
+P=pathlib.Path('/tmp/bagging-private-transport-v2')
+pins=json.loads((P/'pins.json').read_text())
+def actual_role_bounds(id):
+ p=pins[id];source=P/'isolated-actual'/(id+'.zip');archive=source.read_bytes()
+ assert hashlib.sha256(archive).hexdigest()==p['transport']['sha256']
+ with zipfile.ZipFile(source)as z:b=z.read('near.glb')
+ assert hashlib.sha256(b).hexdigest()==p['lods']['near']['sha256']
+ n=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+n]);off=28+n;out={}
+ for m in j['meshes']:
+  lo=[float('inf')]*3;hi=[-float('inf')]*3
+  for q in m['primitives']:
+   a=j['accessors'][q['attributes']['POSITION']];v=j['bufferViews'][a['bufferView']]
+   assert a['componentType']==5126 and a['type']=='VEC3'
+   for i in range(a['count']):
+    f=struct.unpack_from('<fff',b,off+v.get('byteOffset',0)+a.get('byteOffset',0)+12*i)
+    assert all(math.isfinite(x)for x in f)
+    for k,x in enumerate(f):lo[k]=min(lo[k],x);hi[k]=max(hi[k],x)
+  # glTF Y is height
+  out[m['name']]={'actualGlbBoundsM':[lo,hi],'actualHeightMm':[x[1]*1000 for x in [lo,hi]]}
+ return out
+station=actual_role_bounds('archive-rcs512n-cart-in-v001');cart=actual_role_bounds('archive-sc-rgin705m-empty-v001')
+tlo,thi=station['worktop']['actualHeightMm'];ulo,uhi=cart['upper_wire']['actualHeightMm'];llo,lhi=cart['lower_wire']['actualHeightMm']
+assert abs(tlo-770)<.001 and abs(thi-800)<.001
+# Source p220 depicts upper tray bottom above worktop with handle remaining outside.
+# No horizontal pose, contact, swept volume, floor slope, loaded basket or clearance model.
+assert ulo<tlo<uhi<thi
+rows=[]
+for delta in [0,-25,-50,-75,-100,-125,-150,-175]:
+ y=thi+delta
+ rows.append({'deltaFromInferredTopMm':delta,'arithmeticTopMm':y,'upperWireLowestMinusTopMm':ulo-y,'lowerWireHighestToArithmeticUndersideMm':y-(thi-tlo)-lhi,'actualAdjustmentStopAllowed':None,'actualFit':None,'modelOnly':True})
+print(json.dumps({'status':'HOLD_MODEL_RELATIVE_DATUM_MISMATCH_NOT_PHYSICAL_FIT','actualRawRoleBounds':{'station':station,'cart':cart},'modelTopThicknessMm':thi-tlo,'inferredTopMinusUpperWireLowestMm':thi-ulo,'upperWireMaxMinusTopUndersideMm':uhi-tlo,'modelTopAboveEntireUpperWireMaxMm':thi-uhi,'sourceOfficialPitchMm':25,'sourceAllowedAdjustmentRange':None,'sourceTopAbsoluteDatum':None,'sourceSectionSemantic':'upper tray/basket bottom above top; handle stays outside, 30 slab family side drawing and 300 cabinet section under top, not clear open-N height or cart-body dimensions','sensitivity':rows,'fitAdmitted':False,'installationAdmitted':False,'placementAdmitted':False,'sourceGeometryChanged':False,'nativeChanged':False},indent=2))

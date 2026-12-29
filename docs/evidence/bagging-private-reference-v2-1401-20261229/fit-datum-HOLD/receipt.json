@@ -1,0 +1,240 @@
+{
+  "status": "HOLD_MODEL_RELATIVE_DATUM_MISMATCH_NOT_PHYSICAL_FIT",
+  "actualRawRoleBounds": {
+    "station": {
+      "frame": {
+        "actualGlbBoundsM": [
+          [
+            -0.762499988079071,
+            0.0,
+            -0.30000001192092896
+          ],
+          [
+            0.762499988079071,
+            1.2000000476837158,
+            0.30000001192092896
+          ]
+        ],
+        "actualHeightMm": [
+          0.0,
+          1200.0000476837158
+        ]
+      },
+      "rear_panels": {
+        "actualGlbBoundsM": [
+          [
+            -0.7274900078773499,
+            0.06001000106334686,
+            -0.2849999964237213
+          ],
+          [
+            0.7274900078773499,
+            1.1799900531768799,
+            -0.27399998903274536
+          ]
+        ],
+        "actualHeightMm": [
+          60.01000106334686,
+          1179.9900531768799
+        ]
+      },
+      "worktop": {
+        "actualGlbBoundsM": [
+          [
+            -0.762499988079071,
+            0.7699999809265137,
+            -0.25
+          ],
+          [
+            0.762499988079071,
+            0.800000011920929,
+            0.30000001192092896
+          ]
+        ],
+        "actualHeightMm": [
+          769.9999809265137,
+          800.000011920929
+        ]
+      }
+    },
+    "cart": {
+      "frame": {
+        "actualGlbBoundsM": [
+          [
+            -0.2280000001192093,
+            0.07199999690055847,
+            -0.28714683651924133
+          ],
+          [
+            0.2280000001192093,
+            0.9397104382514954,
+            0.26899999380111694
+          ]
+        ],
+        "actualHeightMm": [
+          71.99999690055847,
+          939.7104382514954
+        ]
+      },
+      "lower_wire": {
+        "actualGlbBoundsM": [
+          [
+            -0.215977281332016,
+            0.11624471843242645,
+            -0.20999999344348907
+          ],
+          [
+            0.215977281332016,
+            0.16699999570846558,
+            0.25999999046325684
+          ]
+        ],
+        "actualHeightMm": [
+          116.24471843242645,
+          166.99999570846558
+        ]
+      },
+      "polymer": {
+        "actualGlbBoundsM": [
+          [
+            -0.2160000056028366,
+            0.08900000154972076,
+            -0.29499998688697815
+          ],
+          [
+            0.2160000056028366,
+            0.949999988079071,
+            0.29499998688697815
+          ]
+        ],
+        "actualHeightMm": [
+          89.00000154972076,
+          949.999988079071
+        ]
+      },
+      "upper_wire": {
+        "actualGlbBoundsM": [
+          [
+            -0.23999999463558197,
+            0.6510000228881836,
+            -0.17599999904632568
+          ],
+          [
+            0.23999999463558197,
+            0.7760000228881836,
+            0.25099998712539673
+          ]
+        ],
+        "actualHeightMm": [
+          651.0000228881836,
+          776.0000228881836
+        ]
+      },
+      "wheel": {
+        "actualGlbBoundsM": [
+          [
+            -0.2280000001192093,
+            0.0,
+            -0.25200000405311584
+          ],
+          [
+            0.2280000001192093,
+            0.07800000160932541,
+            0.2720000147819519
+          ]
+        ],
+        "actualHeightMm": [
+          0.0,
+          78.00000160932541
+        ]
+      }
+    }
+  },
+  "modelTopThicknessMm": 30.000030994415283,
+  "inferredTopMinusUpperWireLowestMm": 148.99998903274536,
+  "upperWireMaxMinusTopUndersideMm": 6.000041961669922,
+  "modelTopAboveEntireUpperWireMaxMm": 23.99998903274536,
+  "sourceOfficialPitchMm": 25,
+  "sourceAllowedAdjustmentRange": null,
+  "sourceTopAbsoluteDatum": null,
+  "sourceSectionSemantic": "upper tray/basket bottom above top; handle stays outside, 30 slab family side drawing and 300 cabinet section under top, not clear open-N height or cart-body dimensions",
+  "sensitivity": [
+    {
+      "deltaFromInferredTopMm": 0,
+      "arithmeticTopMm": 800.000011920929,
+      "upperWireLowestMinusTopMm": -148.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 602.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -25,
+      "arithmeticTopMm": 775.000011920929,
+      "upperWireLowestMinusTopMm": -123.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 577.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -50,
+      "arithmeticTopMm": 750.000011920929,
+      "upperWireLowestMinusTopMm": -98.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 552.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -75,
+      "arithmeticTopMm": 725.000011920929,
+      "upperWireLowestMinusTopMm": -73.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 527.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -100,
+      "arithmeticTopMm": 700.000011920929,
+      "upperWireLowestMinusTopMm": -48.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 502.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -125,
+      "arithmeticTopMm": 675.000011920929,
+      "upperWireLowestMinusTopMm": -23.99998903274536,
+      "lowerWireHighestToArithmeticUndersideMm": 477.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -150,
+      "arithmeticTopMm": 650.000011920929,
+      "upperWireLowestMinusTopMm": 1.0000109672546387,
+      "lowerWireHighestToArithmeticUndersideMm": 452.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    },
+    {
+      "deltaFromInferredTopMm": -175,
+      "arithmeticTopMm": 625.000011920929,
+      "upperWireLowestMinusTopMm": 26.00001096725464,
+      "lowerWireHighestToArithmeticUndersideMm": 427.9999852180481,
+      "actualAdjustmentStopAllowed": null,
+      "actualFit": null,
+      "modelOnly": true
+    }
+  ],
+  "fitAdmitted": false,
+  "installationAdmitted": false,
+  "placementAdmitted": false,
+  "sourceGeometryChanged": false,
+  "nativeChanged": false
+}
