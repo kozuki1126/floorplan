@@ -1,0 +1,482 @@
+{
+  "terminal": "MBRC_MT18_STATIC_REFERENCE_ONLY_MUGI_EXISTING_CART_SLOT_COMPARISON",
+  "sourceCurrentNativeSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "sourceOriginalPlanSha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+  "fixtureCount": 30,
+  "floor17Ceiling12Surface1": "Floor rectangle analysis uses other15 floor records; ceiling/surface support, vertical and actual service still unverified",
+  "sourceModel": "MBRC-MT18",
+  "manufacturerSource": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32",
+  "manufacturerDrawingMirror": "https://www.epoch88.com/wp-content/item_spec/MBRC-MT18.pdf (04187 2014.11 maker title block)",
+  "sourceNominalMm": [
+    400,
+    420,
+    1625
+  ],
+  "interpretedFixedReferenceMm": [
+    400,
+    488,
+    1625
+  ],
+  "protrusionsSeparateMm": {
+    "front": 18,
+    "rear": 50,
+    "datumInterpretation": "drawing plan visible dimensions, part assignment and actual fixed/operating maximum not guaranteed"
+  },
+  "sourceShelfTray": {
+    "levels": 18,
+    "pitchMm": 75,
+    "trayMm": [
+      400,
+      300
+    ],
+    "rackMassKg": 50,
+    "manufacturerPriceExTaxYen": 72000,
+    "railMaterial": "SUS430 t1.2",
+    "postMaterial": "SUS430 t1.5",
+    "handleMaterial": "SUS304 phi12",
+    "casters": "4 urethane phi100, 2 stopper source; pitch290x275"
+  },
+  "oldTrayIncompatibility": "MUGI existing MBRC-620 supports source 600x400/ six-tori, not same as 400x300; current MBKH-4E 450x350 also distinct; MBCO-4ME 400x300 and MBKH-5ME 400x300 source comparison only, current bake capacity still unknown",
+  "rows": [
+    {
+      "existingFixtureId": "fixture-fictional-bakery-mugi-20261227-cart-a",
+      "oldClosedRectMm": [
+        400.0,
+        3650.0,
+        495.0,
+        620.0
+      ],
+      "oldNominalSourceCenterMm": [
+        647.5,
+        3960.0
+      ],
+      "candidateNominalBodyRectMm": [
+        447.5,
+        3750.0,
+        400,
+        420
+      ],
+      "candidateStaticProjectionRectMm": [
+        447.5,
+        3732.0,
+        400,
+        488
+      ],
+      "nominalResidualWDMm": [
+        95.0,
+        200.0
+      ],
+      "staticReferenceResidualWDMm": [
+        95.0,
+        132.0
+      ],
+      "insideOldSlot": true,
+      "sourceOther15FloorFixtureOverlapMm2": {},
+      "sourceSixRouteOverlapMm2": {},
+      "sourceFiveWallOverlapMm2": {}
+    },
+    {
+      "existingFixtureId": "fixture-fictional-bakery-mugi-20261227-cart-b",
+      "oldClosedRectMm": [
+        400.0,
+        4350.0,
+        495.0,
+        620.0
+      ],
+      "oldNominalSourceCenterMm": [
+        647.5,
+        4660.0
+      ],
+      "candidateNominalBodyRectMm": [
+        447.5,
+        4450.0,
+        400,
+        420
+      ],
+      "candidateStaticProjectionRectMm": [
+        447.5,
+        4432.0,
+        400,
+        488
+      ],
+      "nominalResidualWDMm": [
+        95.0,
+        200.0
+      ],
+      "staticReferenceResidualWDMm": [
+        95.0,
+        132.0
+      ],
+      "insideOldSlot": true,
+      "sourceOther15FloorFixtureOverlapMm2": {},
+      "sourceSixRouteOverlapMm2": {},
+      "sourceFiveWallOverlapMm2": {}
+    }
+  ],
+  "betweenCurrentSlotDepthGapMm": 80.0,
+  "betweenCandidateStaticProjectionDepthGapMm": 212.0,
+  "selfOverlapMm2": 0.0,
+  "fitScope": "Nominal static reference inside old two slots; no replacement demanded, no support/tray/caster/turning/aisle or workflow approval; fixed projection assignment approximate. 212mm between carts is not walking/access route. No quantity/price/registry/project mutation.",
+  "sourceConflict": "Retailer MBRC-MT18 description 400x600 contradicts exact source drawing and official catalog; reject retailer tray claim. Main retailer image is explicitly MBRC-620, not exact MT18 likeness.",
+  "mbco4meNewDrawingEvidence": {
+    "status": "EXISTING_GENERATED_UNREGISTERED_NOMINAL_REFERENCE_DIMENSION_HOLD_DO_NOT_REGENERATE",
+    "official": "https://maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_090/",
+    "drawingMirror": "https://www.epoch88.com/wp-content/item_spec/MBCO-4ME(L).pdf",
+    "drawingId": "06928 2017.2 standard (page1), L separate page2",
+    "sourceNominalMm": [
+      700,
+      700,
+      580
+    ],
+    "frontHandleProjectionMm": 75,
+    "aboveBodyExhaustProjectionMm": 120,
+    "closedFixedReferenceEstimateMm": [
+      700,
+      775,
+      700
+    ],
+    "doorOpenReferenceFrontProjectionMm": 540,
+    "actualFullInstalledEnvelopeUnknown": true,
+    "shelfLevels": 4,
+    "pitchMm": 80,
+    "feetCentersMm": [
+      536,
+      444
+    ],
+    "ovenInsideMm": [
+      450,
+      330,
+      350
+    ],
+    "sourceTrayMm": [
+      400,
+      300
+    ],
+    "oldArchiveSha256": "6cb3cd78a05cac815cd17fdc5c0fc58b238199b60ba1d2bba58e6791da84a5fc",
+    "oldRawRecords": [
+      {
+        "lod": "near",
+        "triangles": 2128,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -388.0000114440918,
+            349.9999940395355
+          ],
+          [
+            0.0,
+            634.9999904632568
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ]
+        ]
+      },
+      {
+        "lod": "mid",
+        "triangles": 1372,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -388.0000114440918,
+            349.9999940395355
+          ],
+          [
+            0.0,
+            634.9999904632568
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ]
+        ]
+      },
+      {
+        "lod": "far",
+        "triangles": 444,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -388.0000114440918,
+            349.9999940395355
+          ],
+          [
+            0.0,
+            634.9999904632568
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            239.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            325.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            -292.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ],
+          [
+            142.2,
+            411.1,
+            [
+              -309.0,
+              4.0,
+              10.0,
+              14.0
+            ]
+          ]
+        ]
+      }
+    ],
+    "priorVsDrawing": "old nominal model proxy D738 H635; drawing-based reference D775 H700, deficits37/65mm; old rail ray pitch86 vs source80. No source exact visual/fit claim, historical raw stays HOLD for real geometry; not altered.",
+    "mugiOvenReservationNominalMm": [
+      4950,
+      300,
+      1200,
+      1200
+    ],
+    "fitArithmetic": "centred nominal 700D in 1200D, +75 front closed reference leaves 175mm front and 250 rear (orientation explicit front toward production aisle if later trial). Source 540 open front measure makes 700+540=1240 > 1200 reserved by40mm; not equal to actual sweep clearance or installed extent. In assumed +Y orientation body front y1250+540=1790 vs source kitchen route y1800 only10mm nominal margin; operational HOLD.",
+    "otherHold": "Rear flexible cords, connectors, regulator/softener, heat clearance, actual swing and support/stacking unverified. No adoption."
+  },
+  "sc45FutureFitGuard": {
+    "sourceOfficial": "https://heaterkiki.co.jp/foodshowcase/sc/",
+    "sourceDrawing": "https://heaterkiki.co.jp/wp/wp-content/uploads/2021/09/sc45l_3.pdf",
+    "drawingId": "R26022 / 2019.10.23",
+    "sourceManual": "https://heaterkiki.co.jp/wp/wp-content/uploads/2021/09/sc_manual.pdf (printed pp1,4; indexed PDF p1,p4)",
+    "manualActualConditions": "indoor; sturdy level support; avoid high temperature/humidity, strong HVAC air, nearby heat-producing or freezing equipment; cords protected; no stacking",
+    "nominalDepthMm": 456,
+    "nominalTopDepthExampleMm": 450,
+    "depthDeficitMm": 6,
+    "doorOpeningMm": 496,
+    "doorOpeningDimension": "vertical opening height, not horizontal plan sweep",
+    "drawingRear32Mm": "dimension in plan drawing, not an access or clearance requirement",
+    "qualification": "closed chassis distinct from usable top support and allowable protrusion/feet, rear double swinging doors plus handle/cord; heat/airflow restrictions and sturdy level supporting surface need separate manufacturer/manual verification and site conditions; no operation or automatic fit/registry inference. Existing SC45 V3 geometry retained."
+  }
+}

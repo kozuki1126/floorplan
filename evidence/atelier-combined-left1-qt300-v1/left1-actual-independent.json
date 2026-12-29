@@ -1,0 +1,102 @@
+{
+  "terminal": "PASS_LEFT1_LOCAL_DENSITY_ONLY_WHOLE_VISUAL_HOLD",
+  "gates": {
+    "restorationExact": true,
+    "cloth1VisibleSignal": true,
+    "cloth2VisibleSignal": true,
+    "cloth3VisibleSignal": true,
+    "cloth4VisibleSignal": true,
+    "allClothVisibleSignal": true,
+    "control1Median": true,
+    "control2Median": true,
+    "control3Median": true,
+    "control5Median": true,
+    "control6Median": true,
+    "renderCost": true,
+    "childWallCost": true,
+    "peakRssCost": true
+  },
+  "propSignal": [
+    {
+      "prop": 1,
+      "pixels": 425,
+      "maxRGBDeltaGe15Fraction": 0.7647058823529411
+    },
+    {
+      "prop": 2,
+      "pixels": 580,
+      "maxRGBDeltaGe15Fraction": 0.9948275862068966
+    },
+    {
+      "prop": 3,
+      "pixels": 467,
+      "maxRGBDeltaGe15Fraction": 0.9935760171306209
+    },
+    {
+      "prop": 4,
+      "pixels": 528,
+      "maxRGBDeltaGe15Fraction": 0.9943181818181818
+    }
+  ],
+  "controls": [
+    {
+      "boxXYXY": [
+        360,
+        296,
+        384,
+        320
+      ],
+      "role": "floor",
+      "medianDriftDN": -2.4927999999999884
+    },
+    {
+      "boxXYXY": [
+        312,
+        296,
+        336,
+        320
+      ],
+      "role": "floor",
+      "medianDriftDN": 0.0
+    },
+    {
+      "boxXYXY": [
+        268,
+        148,
+        292,
+        172
+      ],
+      "role": "wall",
+      "medianDriftDN": -0.3890999999999849
+    },
+    {
+      "boxXYXY": [
+        200,
+        228,
+        212,
+        240
+      ],
+      "role": "cloth",
+      "medianDriftDN": 0.0
+    },
+    {
+      "boxXYXY": [
+        224,
+        232,
+        236,
+        244
+      ],
+      "role": "cloth",
+      "medianDriftDN": 0.0
+    }
+  ],
+  "renderRatio": 0.9307428380546875,
+  "wallRatio": 0.9482923524636301,
+  "rssRatio": 1.0627643355955543,
+  "historicalParity": false,
+  "priorSamplingHOLD": true,
+  "wholeVisualAdmission": false,
+  "physicalSupportVerified": false,
+  "stockContribution": 0,
+  "priceContribution": 0
+}

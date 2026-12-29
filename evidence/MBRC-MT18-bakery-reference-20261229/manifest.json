@@ -1,0 +1,546 @@
+{
+  "terminal": "ACTUAL_BLENDER_MBRC_MT18_STATIC_RAW_PASS_WHOLE_VISUAL_AND_PHYSICAL_HOLD",
+  "sourceCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "sourceInventorySha": "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5",
+  "classification": "new independent actual SKU raw candidate, formerly no exact registry/source tree path; remote prior aliases not exhaustively provable. Existing MBRC-620 separate tray format, no duplication or replacement.",
+  "registryChecks": [
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "exactSkuMatch": false
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "exactSkuMatch": false
+    },
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+      "exactSkuMatch": false
+    }
+  ],
+  "sourceOfficial": {
+    "catalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32",
+    "individualDrawing": "https://www.epoch88.com/wp-content/item_spec/MBRC-MT18.pdf",
+    "drawingId": "04187 2014.11 maker authored mirror; actual screenshot visually inspected",
+    "sourceNominalMm": [
+      400,
+      420,
+      1625
+    ],
+    "fixedReferenceMm": [
+      400,
+      488,
+      1625
+    ],
+    "drawingPlanProjectionsMm": [
+      18,
+      50
+    ],
+    "projectionInterpretation": "front handle and rear stopper-like reference assignment inferred; actual fixed/accessory/swivel envelope unknown",
+    "pitchMm": 75,
+    "levels": 18,
+    "trayMm": [
+      400,
+      300
+    ],
+    "catalogMassKg": 50,
+    "sourcePriceExTaxJPY": 72000,
+    "retailerConflict": "product page claims 400x600 rejected vs official 400x300; retailer main photo expressly MBRC-620 not this SKU, so overall exact visual evidence absent"
+  },
+  "v1Hold": [
+    {
+      "lod": "near",
+      "triangles": 1500,
+      "maxBoundErrorMm": 0.00196683406829834,
+      "checks": {
+        "closedReferenceBounds1um": false,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    },
+    {
+      "lod": "mid",
+      "triangles": 1292,
+      "maxBoundErrorMm": 0.00196683406829834,
+      "checks": {
+        "closedReferenceBounds1um": false,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    },
+    {
+      "lod": "far",
+      "triangles": 500,
+      "maxBoundErrorMm": 0.0000095367431640625,
+      "checks": {
+        "closedReferenceBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    }
+  ],
+  "v2Raw": [
+    {
+      "lod": "near",
+      "sha256": "24536e8852fdf42017a0993bc9c0468c89330a982dbfe6db166042e51d599f72",
+      "bytes": 83164,
+      "triangles": 1516,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -200.00000298023224,
+          200.00000298023224
+        ],
+        [
+          -228.0000001192093,
+          259.99999046325684
+        ],
+        [
+          0,
+          1625
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000095367431640625,
+      "checks": {
+        "closedReferenceBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    },
+    {
+      "lod": "mid",
+      "sha256": "1d42a7ac3f9a3fd723985de4a802bae2da827d5300e2ad868ffe67733190c235",
+      "bytes": 72568,
+      "triangles": 1300,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -200.00000298023224,
+          200.00000298023224
+        ],
+        [
+          -228.0000001192093,
+          259.99999046325684
+        ],
+        [
+          0,
+          1625
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000095367431640625,
+      "checks": {
+        "closedReferenceBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    },
+    {
+      "lod": "far",
+      "sha256": "c4a85de43d49fd4bac800983258f63d8cc0793b521389ecb0a905dcd7fcdfed2",
+      "bytes": 34720,
+      "triangles": 500,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -200.00000298023224,
+          200.00000298023224
+        ],
+        [
+          -228.0000001192093,
+          259.99999046325684
+        ],
+        [
+          0,
+          1625
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000095367431640625,
+      "checks": {
+        "closedReferenceBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "18PairedRails": true,
+        "railLocalSupportRayPitch": true,
+        "centerOpenNoTray": true,
+        "four100mmWheelAndPitch": true,
+        "bodyNominalFrame": true
+      }
+    }
+  ],
+  "transition": "only handle vertical midpoint ring appended to resolve 0.00197mm front projection bound error under existing 1um gate; no tolerance loosened; Far unchanged geometry",
+  "visualAudit": "actual 560x680,24spp Cycles CPU1, no denoise. Tall outline, 18 rail pairs & empty center, 4 wheels recognisable. Steel too white, visible rendering noise, handle/stopper profile and caster fork under-resolved, exact MT18 product photo absent; whole visual HOLD. Not AAA.",
+  "actualPNG": [
+    {
+      "path": "front-oblique.png",
+      "sha256": "6125812343d59d4c58e252fea3056ac5355dba759760d2c2a5928d23b4f02ce1",
+      "size": [
+        560,
+        680
+      ],
+      "bytes": 612203
+    },
+    {
+      "path": "rear-oblique.png",
+      "sha256": "cbc9ecc9ec97f98e8c7ec79183976401c25e7ba9176e7d21256174fd1653d554",
+      "size": [
+        560,
+        680
+      ],
+      "bytes": 610164
+    }
+  ],
+  "fitSummary": {
+    "sourceCurrentNativeSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "sourceOriginalPlanSha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "rows": [
+      {
+        "existingFixtureId": "fixture-fictional-bakery-mugi-20261227-cart-a",
+        "oldClosedRectMm": [
+          400,
+          3650,
+          495,
+          620
+        ],
+        "oldNominalSourceCenterMm": [
+          647.5,
+          3960
+        ],
+        "candidateNominalBodyRectMm": [
+          447.5,
+          3750,
+          400,
+          420
+        ],
+        "candidateStaticProjectionRectMm": [
+          447.5,
+          3732,
+          400,
+          488
+        ],
+        "nominalResidualWDMm": [
+          95,
+          200
+        ],
+        "staticReferenceResidualWDMm": [
+          95,
+          132
+        ],
+        "insideOldSlot": true,
+        "sourceOther15FloorFixtureOverlapMm2": {},
+        "sourceSixRouteOverlapMm2": {},
+        "sourceFiveWallOverlapMm2": {}
+      },
+      {
+        "existingFixtureId": "fixture-fictional-bakery-mugi-20261227-cart-b",
+        "oldClosedRectMm": [
+          400,
+          4350,
+          495,
+          620
+        ],
+        "oldNominalSourceCenterMm": [
+          647.5,
+          4660
+        ],
+        "candidateNominalBodyRectMm": [
+          447.5,
+          4450,
+          400,
+          420
+        ],
+        "candidateStaticProjectionRectMm": [
+          447.5,
+          4432,
+          400,
+          488
+        ],
+        "nominalResidualWDMm": [
+          95,
+          200
+        ],
+        "staticReferenceResidualWDMm": [
+          95,
+          132
+        ],
+        "insideOldSlot": true,
+        "sourceOther15FloorFixtureOverlapMm2": {},
+        "sourceSixRouteOverlapMm2": {},
+        "sourceFiveWallOverlapMm2": {}
+      }
+    ],
+    "betweenCurrentSlotDepthGapMm": 80,
+    "betweenCandidateStaticProjectionDepthGapMm": 212,
+    "fitScope": "Nominal static reference inside old two slots; no replacement demanded, no support/tray/caster/turning/aisle or workflow approval; fixed projection assignment approximate. 212mm between carts is not walking/access route. No quantity/price/registry/project mutation."
+  },
+  "archives": [
+    {
+      "path": "raw-v1-HOLD-proof.zip",
+      "sha256": "658efeca6f78ddb20646a801c6052d6efadad0fecf5a29e28ad54c6df0625205",
+      "bytes": 47204,
+      "localReconstructByteExact": true,
+      "zipCRCValid": true
+    },
+    {
+      "path": "raw-v2-proof.zip",
+      "sha256": "d4434549bfb9fb613009644e788da0fc3412ba2d0b65a1b518ec703105577f88",
+      "bytes": 409315,
+      "localReconstructByteExact": true,
+      "zipCRCValid": true
+    },
+    {
+      "path": "studio-original-png.zip",
+      "sha256": "f992239581843e20d5b66296cdaedb3ea537099e0b4e44c34aea4665d69b98fe",
+      "bytes": 1236043,
+      "localReconstructByteExact": true,
+      "zipCRCValid": true
+    }
+  ],
+  "v1ArchiveScope": "actual GLBs, parts, source, generator log and HOLD receipt; V2 full Blender/GLBs; original PNG exact archive",
+  "noNormalRegistryPlacementBudgetSourceOrBranchMutation": true,
+  "modelActual": "Blender4.3.2; no Astra claim",
+  "githubPartBlobs": [
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-aa",
+      "sha": "5361ee39b7b8cf795c6cb37a258b819f93e01ed8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 62940
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-aa",
+      "sha": "e266534642ac407c4bc3dd577cd132eb689cec2c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ab",
+      "sha": "55aeb94b15aea987d5b47e49ad11e08e3bd19572",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ac",
+      "sha": "41924dd7a95cb383f8d641b2fabce0c02f5eb908",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ad",
+      "sha": "f08ad6daa61a2258fd96a11e7af51648e7284b0a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ae",
+      "sha": "864d413d521f88d7de2e0c565db32b0c3de2c280",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-af",
+      "sha": "38f1eb6c565e6953ceca4495553db3499dd3e44e",
+      "shaExact": true,
+      "exact": true,
+      "chars": 65756
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-aa",
+      "sha": "c250619f7117307b3f49bda19d4d0f93f864153b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ab",
+      "sha": "60aa7109e4eada7b99158461d9573624ccf4898b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ac",
+      "sha": "837ba7ca215e4cdb52a637288ccdee590ce43e9b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ad",
+      "sha": "11fcbfdd5790d9b2f202ccd83341c4040f048170",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ae",
+      "sha": "978497218c9a54efa559b074271b010232b50315",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-af",
+      "sha": "27d40abb19a0585224ec5955998c87c5e2b5d0fa",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ag",
+      "sha": "d6a2f74e7c13c086dbafa12101ce3e13649c5b75",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ah",
+      "sha": "002c6adaebc745b94451635965dfd568ce54264d",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ai",
+      "sha": "52cb181d51507c4d671975bf8050d12a1e0d85f3",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-aj",
+      "sha": "641685bbf65a98a21e134b7fe2f85923e9a24018",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ak",
+      "sha": "771d72ea33763426bffc043ea0fac23ea899571b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-al",
+      "sha": "5252f8049138cf1a1748516db31d4b03ca71e6f8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-am",
+      "sha": "0c23d9420b9d0d2990a2f40c325da9a7409f6f21",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-an",
+      "sha": "eb6c3092c3551f3b66dc3b2e6289d429a976525a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ao",
+      "sha": "ef9305e6a59d9b6a89c2695da37a6d03a604f69a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ap",
+      "sha": "ec5bf20e70b10676606cb468aa39c865160427db",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-aq",
+      "sha": "c19fed160f5fcb5d645f65b46ec2b6fe93d8fdc5",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-original-png.zip.b64.part-ar",
+      "sha": "cf82b3363c067c2da0aea120b7476894749be9ec",
+      "shaExact": true,
+      "exact": true,
+      "chars": 16060
+    }
+  ],
+  "sourceFitArtifactGit": [
+    {
+      "path": "source-fit.py",
+      "sha": "e4afbfc34e4c8c76ffcc6055be468c129016c307",
+      "exact": true
+    },
+    {
+      "path": "source-fit.json",
+      "sha": "1627c2587cb4452bf5e02534de0e2f623dee9288",
+      "exact": true
+    },
+    {
+      "path": "sc45-fit-guard.json",
+      "sha": "7a9b2f1013e980183f538b4e49268edfbfaaac56",
+      "exact": true
+    },
+    {
+      "path": "mbco4me-new-drawing-guard.json",
+      "sha": "827444cf74a59a51d84ca23038191893779ffec2",
+      "exact": true
+    }
+  ],
+  "reconstruction": "Per archive concatenate text parts aa..last in order, base64 decode, SHA256 verify. All 25 Git blob hashes match local hash-object and UTF8 readback exact; local reconstructed archived bytes and member CRC checked."
+}
