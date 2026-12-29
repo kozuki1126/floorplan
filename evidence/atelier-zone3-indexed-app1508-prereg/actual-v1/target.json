@@ -1,0 +1,34 @@
+{
+  "terminal": "HOLD",
+  "actualExit": 1,
+  "source": [
+    1508,
+    "b25f7f9e872dd7ea85d4939f34a16085b568de774f7cb4dc584d8228683db467"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/atelierZone3IndexedReferenceV1.test.ts",
+    "src/lib/atelierZone3IndexedPrivateBuildV1.test.ts",
+    "src/lib/atelierDrawingReferenceChainV1.test.ts",
+    "src/lib/atelierDrawingReferenceSessionV1.test.ts",
+    "src/lib/atelierDrawingReferencePrivateBuildTransformV1.test.ts",
+    "--maxWorkers=1"
+  ],
+  "planSHA256": "be1a4c1348d63bf2b182a205cfb6a1b1444e996bdeacffbab3c772b0bddda6c4",
+  "before": {
+    "memKiB": 4818380,
+    "workspaceFreeBytes": 431910912,
+    "tmpFreeBytes": 1619054592
+  },
+  "after": {
+    "memKiB": 4764988,
+    "workspaceFreeBytes": 431910912,
+    "tmpFreeBytes": 1619050496
+  },
+  "logSHA": "3ef1575f4ab6252e80529cb78eb30d7df5260b9aa3e988aad5a88689c4d0e343",
+  "noAdoption": true
+}

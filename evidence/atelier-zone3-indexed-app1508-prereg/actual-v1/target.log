@@ -1,0 +1,23 @@
+
+ RUN  v4.1.10 /tmp/atelier-zone3-indexed-app1508-work/candidate
+
+ ❯ src/lib/atelierZone3IndexedReferenceV1.test.ts (3 tests | 2 failed) 1356ms
+     × exact a0 canonical and old Japanese reference yield actual indexed bytes with reversible edits 922ms
+     × exact b canonical and old Japanese reference yield actual indexed bytes with reversible edits 427ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/atelierZone3IndexedReferenceV1.test.ts > exact scoped indexed reference pure stage, old private and ordinary preserved > exact a0 canonical and old Japanese reference yield actual indexed bytes with reversible edits
+ FAIL  src/lib/atelierZone3IndexedReferenceV1.test.ts > exact scoped indexed reference pure stage, old private and ordinary preserved > exact b canonical and old Japanese reference yield actual indexed bytes with reversible edits
+Error: source-row-or-geometry-hold
+ ❯ src/lib/atelierZone3IndexedReferenceV1.test.ts:25:161
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 15 passed (17)
+   Start at  06:09:20
+   Duration  15.08s (transform 3.54s, setup 0ms, import 5.70s, tests 6.53s, environment 2ms)
+
