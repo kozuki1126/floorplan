@@ -1,0 +1,244 @@
+{
+  "schema": "ELEVEN_OBSOLETE_RETAINED_DIST_DUPLICATES_RELEASE_V1_PREREG",
+  "terminal": "READ_ONLY_EXACT_ELEVEN_DUPLICATE_PHYSICAL_DIST_COPIES_SOURCE_GUARD_NO_RELEASE",
+  "candidateCount": 11,
+  "expectedWorkspaceAllocatedRecoveryBytes": 423559168,
+  "proofFiles": [
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/verify-retained-dist-duplicates11.py",
+      "restore": "/tmp/verify-retained-dist-duplicates11.py",
+      "git": "b51420b49add9c0756cdbbe4fd90098b2cce8185"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/retained-dist-duplicates11-exact-map.json",
+      "restore": "/tmp/retained-dist-duplicates11-exact-map.json",
+      "git": "a7eb9670e6f6a6de84e9ef2b0faa946355f0e143"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipt-remote-readback.json",
+      "restore": "/tmp/build-receipt-remote-readback.json",
+      "git": "75154aa1edb4b8fe7e53e419e564da5e9e95f9ce"
+    }
+  ],
+  "guard": {
+    "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/guard-retained-dist-duplicates11.py",
+    "restore": "/tmp/guard-retained-dist-duplicates11.py",
+    "git": "84b07441623b10d5d227c2b5ec1e9a30c9561624",
+    "syntax": "AST PASS",
+    "actualNotExecuted": true
+  },
+  "buildReceiptExactRemoteReadbackCount": 20,
+  "newConnectorReceiptBlobsToConnect": [
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/generic-opening-private-ui-1324-v2-build-pair-a1.json",
+      "git": "f70468eb3caf710ae953bebd47c99862722a4dbf"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/generic-opening-private-ui-1324-v2-build-pair-a0.json",
+      "git": "04ac6b8f9bdc8ef9e7c9ec6e9199ba94c069defa"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/generic-opening-private-ui-1324-v2-build-pair-b.json",
+      "git": "cf41f32ee9b7264798a5f356f56ab18f2170b362"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/floor-point-ghost-precision1317-v2-resource-retry-build-floor-a1.json",
+      "git": "9c2cfefbaf1fea0836e62f6276d43c08233cea23"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/floor-point-ghost-precision1317-v2-resource-retry-build-floor-a0.json",
+      "git": "b68c2d3047428cfd9322e28373260878cc6c1cc8"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/catalog-support-compact1319-count-retry-v2-build-off-a1.json",
+      "git": "5c92a8b0fa3409a35a1450389c8eae6312e94e87"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/catalog-support-compact1319-count-retry-v2-build-off-a0.json",
+      "git": "ad2016de807f5cdd97af2f4f13f35ac72cb78a31"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/catalog-support-compact1319-count-retry-v2-build-floor-a1.json",
+      "git": "b5d0c29193afa52200e1fe92dcf210744bc31ec8"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/catalog-support-compact1319-count-retry-v2-build-floor-a0.json",
+      "git": "1f5161f17c61b066f641b49b2c9e48993fc19e3e"
+    },
+    {
+      "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/build-receipts/catalog-support-compact1319-count-retry-v2-build-off-b.json",
+      "git": "57d828a33895aec9f6e45694596f079d6914583e"
+    }
+  ],
+  "pairs": [
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/generic-opening-private-ui-1324-v2-dist-pair-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/generic-opening-private-ui-1324-v2-dist-pair-a0",
+      "candidateAlias": "/tmp/generic-opening-private-ui-1324-v2-dist-pair-a1",
+      "keeperAlias": "/tmp/generic-opening-private-ui-1324-v2-dist-pair-a0",
+      "bytes": 38526976
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/generic-opening-private-ui-1324-v2-dist-pair-b",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/generic-opening-private-ui-1324-v2-dist-pair-a0",
+      "candidateAlias": "/tmp/generic-opening-private-ui-1324-v2-dist-pair-b",
+      "keeperAlias": "/tmp/generic-opening-private-ui-1324-v2-dist-pair-a0",
+      "bytes": 38526976
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/floor-point-ghost-precision1317-v2-resource-retry-dist-floor-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/floor-point-ghost-precision1317-v2-resource-retry-dist-floor-a0",
+      "candidateAlias": "/tmp/floor-point-ghost-precision1317-v2-resource-retry-dist-floor-a1",
+      "keeperAlias": "/tmp/floor-point-ghost-precision1317-v2-resource-retry-dist-floor-a0",
+      "bytes": 38498304
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact1319-count-retry-v2-dist-off-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact1319-count-retry-v2-dist-off-a0",
+      "candidateAlias": "/tmp/catalog-support-compact1319-count-retry-v2-dist-off-a1",
+      "keeperAlias": "/tmp/catalog-support-compact1319-count-retry-v2-dist-off-a0",
+      "bytes": 38494208
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact1319-count-retry-v2-dist-floor-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact1319-count-retry-v2-dist-floor-a0",
+      "candidateAlias": "/tmp/catalog-support-compact1319-count-retry-v2-dist-floor-a1",
+      "keeperAlias": "/tmp/catalog-support-compact1319-count-retry-v2-dist-floor-a0",
+      "bytes": 38498304
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-chain-combined1329-dist-off-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-chain-combined1329-dist-off-a0",
+      "candidateAlias": "/tmp/catalog-support-compact-chain-combined1329-dist-off-a1",
+      "keeperAlias": "/tmp/catalog-support-compact-chain-combined1329-dist-off-a0",
+      "bytes": 38494208
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-chain-combined1329-dist-floor-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-chain-combined1329-dist-floor-a0",
+      "candidateAlias": "/tmp/catalog-support-compact-chain-combined1329-dist-floor-a1",
+      "keeperAlias": "/tmp/catalog-support-compact-chain-combined1329-dist-floor-a0",
+      "bytes": 38498304
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-off-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-off-a0",
+      "candidateAlias": "/tmp/catalog-support-compact-frozen1337-dist-off-a1",
+      "keeperAlias": "/tmp/catalog-support-compact-frozen1337-dist-off-a0",
+      "bytes": 38490112
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-floor-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-floor-a0",
+      "candidateAlias": "/tmp/catalog-support-compact-frozen1337-dist-floor-a1",
+      "keeperAlias": "/tmp/catalog-support-compact-frozen1337-dist-floor-a0",
+      "bytes": 38494208
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-atelier-a1",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-atelier-a0",
+      "candidateAlias": "/tmp/catalog-support-compact-frozen1337-dist-atelier-a1",
+      "keeperAlias": "/tmp/catalog-support-compact-frozen1337-dist-atelier-a0",
+      "bytes": 38539264
+    },
+    {
+      "candidate": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact1319-count-retry-v2-dist-off-b",
+      "keeper": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/catalog-support-compact-frozen1337-dist-off-b",
+      "candidateAlias": "/tmp/catalog-support-compact1319-count-retry-v2-dist-off-b",
+      "keeperAlias": "/tmp/catalog-support-compact-frozen1337-dist-off-b",
+      "bytes": 38498304
+    }
+  ],
+  "historicalRetentionReceiptSHA256": "b5f9f94a94d5a32c30f4f2352a2602e98c4f9fd761724bfdf8e4137257cf62b4",
+  "referenceAudit": {
+    "activeNamedExactReferences": 0,
+    "filesScanned": 1092,
+    "historicalReceiptReferences": [
+      {
+        "candidates": [
+          "catalog-support-compact-chain-combined1329-dist-floor-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact-chain-combined1329-dist-off-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact-frozen1337-dist-atelier-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact-frozen1337-build-atelier-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact-frozen1337-dist-floor-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact-frozen1337-build-floor-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact-frozen1337-dist-off-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact-frozen1337-build-off-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact1319-count-retry-v2-dist-floor-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact1319-count-retry-v2-build-floor-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact1319-count-retry-v2-dist-off-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact1319-count-retry-v2-build-off-a1.json"
+      },
+      {
+        "candidates": [
+          "catalog-support-compact1319-count-retry-v2-dist-off-b"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/catalog-support-compact1319-count-retry-v2-build-off-b.json"
+      },
+      {
+        "candidates": [
+          "floor-point-ghost-precision1317-v2-resource-retry-dist-floor-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/floor-point-ghost-precision1317-v2-resource-retry-build-floor-a1.json"
+      },
+      {
+        "candidates": [
+          "generic-opening-private-ui-1324-v2-dist-pair-a1"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/generic-opening-private-ui-1324-v2-build-pair-a1.json"
+      },
+      {
+        "candidates": [
+          "generic-opening-private-ui-1324-v2-dist-pair-b"
+        ],
+        "historicalReceiptOnly": true,
+        "path": "/tmp/generic-opening-private-ui-1324-v2-build-pair-b.json"
+      }
+    ],
+    "scope": "Recorded current/later runners only, root no active consumer and restore old paths before historical rerun."
+  },
+  "verifyCommand": "python -B /tmp/guard-retained-dist-duplicates11.py --verify-only",
+  "rootOnlyReleaseCommand": "python -B /tmp/guard-retained-dist-duplicates11.py --root-authorized-release-eleven-obsolete-retained-dist-copies --no-active-consumer-attested --map-and-receipt-proof-remote-readback-attested",
+  "rootRestoreCommand": "python -B /tmp/guard-retained-dist-duplicates11.py --root-authorized-restore-retained-dist-copy --name <candidate basename> --no-active-consumer-attested --map-and-receipt-proof-remote-readback-attested",
+  "receipt": "/workspace/scratch/ccdb7c42ce26/floorplan-derived-dist-retention-20261229/eleven-obsolete-retained-dist-release-receipt-v1.json",
+  "scope": "Exact 11 physical generated duplicates 88 files/66 dirs, keeper copies and old /tmp absolute aliases retained; after release old candidate alias temporarily unresolved until restore. Source/raw/build logs/receipts and all current dependencies remain. Existing remote archive bytes not claimed; exact keeper physical bytes are restoration authority, remote build/source receipts are structured proof only. User's VM-safety preference means keeper backup separately if retiring VM; do not delete keeper.",
+  "restoreMetadata": "Fresh staged copies and no-clobber rename, bytes, SHA/Git, original alias metadata/text, mode/uid/gid/mtimeNs verified; ctime/atime/inode not restorable for removed physical candidate.",
+  "noActualByChild": true
+}
