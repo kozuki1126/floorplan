@@ -1,0 +1,41 @@
+"""Root-granted serial execution only; actual per-phase 5M preflight unchanged."""
+import time,subprocess,resource,json,sys,shutil,os
+from pathlib import Path
+D=Path(__file__).parent
+GATE=5_000_000
+def mem():
+ with open('/proc/meminfo') as f:
+  for line in f:
+   if line.startswith('MemAvailable:'):return int(line.split()[1])
+ raise RuntimeError('MemAvailable missing')
+jobs=[
+ ('station','studio-prereg-v3.py','/tmp/rcs512n-ref/actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-near.glb','-v3'),
+ ('cart','studio-prereg-v3.py','/tmp/sc-rgin705m-ref/actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-near.glb','-v3')]
+assert sys.argv[1:]==['--root-granted']
+records=[]
+for kind,script,glb,suffix in jobs:
+ for phase in ('probe','render'):
+  out=D/(kind+'-front-'+phase+suffix);avail=mem();tmp=shutil.disk_usage('/tmp').free
+  if avail<GATE or tmp<80*1024*1024:
+   records.append({'kind':kind,'phase':phase,'status':'HOLD_PREFLIGHT','availableKiB':avail,'tmpBytes':tmp})
+   (D/'serial-front-v3-receipt.json').write_text(json.dumps(records,indent=2)+'\n');raise SystemExit(4)
+  assert not out.exists(),out
+  argv=['blender','-b','-t','1','--python-exit-code','1','--python',str(D/script),'--',kind,'front',phase,glb,str(out)]
+  log=D/(kind+'-front-'+phase+suffix+'.log');s=time.monotonic();trace=[]
+  with log.open('wb')as f:
+   p=subprocess.Popen(argv,stdout=f,stderr=subprocess.STDOUT)
+   while p.poll()is None:
+    trace.append([round(time.monotonic()-s,4),mem()])
+    time.sleep(.2)
+   code=p.wait()
+  trace.append([round(time.monotonic()-s,4),mem()])
+  q={'kind':kind,'phase':phase,'status':'EXIT0' if code==0 else 'HOLD_EXIT','argv':argv,'exit':code,'preGateKiB':GATE,'availableInitialKiB':avail,'availableObservedMinKiB':min(x[1]for x in trace),'seconds':time.monotonic()-s,'childMaxRssKiBProcessCumulative':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'trace':trace}
+  records.append(q);(D/'serial-front-v3-receipt.json').write_text(json.dumps(records,indent=2)+'\n')
+  if code!=0:raise SystemExit(code)
+  if phase=='probe':
+   assert json.load(open(out/'probe.json'))['status']=='PASS_EXACT_SOURCE_CAMERA_FRAME_ONLY'
+  else:
+   a=json.load(open(out/'probe.json'));b=json.load(open(D/(kind+'-front-probe'+suffix)/'probe.json'))
+   assert a==b,'render-time probe differs'
+ print(kind,'front complete',flush=True)
+print('SERIAL_FRONTS_COMPLETED',flush=True)

@@ -1,0 +1,16 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+20:07:08 | INFO: Data are loaded, start creating Blender stuff
+20:07:08 | INFO: Blender create Mesh node frame
+20:07:08 | INFO: Blender create Mesh node rear_panels
+20:07:08 | INFO: Blender create Mesh node worktop
+20:07:08 | INFO: glTF import finished in 0.04s
+Traceback (most recent call last):
+  File "/tmp/bagging-cart-studio-protocol/studio-prereg.py", line 27, in <module>
+    s.world.color=(.25,.25,.25)
+    ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'color' and no __dict__ for setting new attributes
+
+Error: script failed, file: '/tmp/bagging-cart-studio-protocol/studio-prereg.py', exiting.
+Blender 4.3.2
+
+Blender quit

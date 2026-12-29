@@ -1,0 +1,115 @@
+[
+  {
+    "kind": "station",
+    "phase": "probe",
+    "status": "HOLD_EXIT",
+    "argv": [
+      "blender",
+      "-b",
+      "-t",
+      "1",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "/tmp/bagging-cart-studio-protocol/studio-prereg.py",
+      "--",
+      "station",
+      "front",
+      "probe",
+      "/tmp/rcs512n-ref/actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-near.glb",
+      "/tmp/bagging-cart-studio-protocol/station-front-probe"
+    ],
+    "exit": 1,
+    "preGateKiB": 5000000,
+    "availableInitialKiB": 5063076,
+    "availableObservedMinKiB": 4917864,
+    "seconds": 4.077376532997732,
+    "childMaxRssKiBProcessCumulative": 234968,
+    "trace": [
+      [
+        0.0009,
+        5063076
+      ],
+      [
+        0.2021,
+        5062500
+      ],
+      [
+        0.4031,
+        5058732
+      ],
+      [
+        0.6034,
+        5050524
+      ],
+      [
+        0.8038,
+        5014728
+      ],
+      [
+        1.0045,
+        4988940
+      ],
+      [
+        1.2049,
+        4982784
+      ],
+      [
+        1.4053,
+        4975140
+      ],
+      [
+        1.6058,
+        4951200
+      ],
+      [
+        1.8208,
+        4942844
+      ],
+      [
+        2.0368,
+        4943164
+      ],
+      [
+        2.2426,
+        4948636
+      ],
+      [
+        2.4429,
+        4936060
+      ],
+      [
+        2.6432,
+        4949652
+      ],
+      [
+        2.8436,
+        4935512
+      ],
+      [
+        3.0439,
+        4934764
+      ],
+      [
+        3.2442,
+        4931572
+      ],
+      [
+        3.4446,
+        4923656
+      ],
+      [
+        3.646,
+        4922196
+      ],
+      [
+        3.8477,
+        4917864
+      ],
+      [
+        4.0672,
+        5061836
+      ]
+    ]
+  }
+]

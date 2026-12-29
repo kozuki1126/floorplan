@@ -1,0 +1,132 @@
+{
+  "terminal": "C2_FRAME3_LINEAR192_LOCAL_CONVERGENCE_PASS_ONLY",
+  "prereg": "a29128478274a8d71b4beaa9a1be7737393ac159",
+  "previousSamplingHoldArchive": "9c7a9c3b1dbe204974ea4fdd913242b6aab06908",
+  "actual": {
+    "all27GatesPass": true,
+    "noiseDrop": [
+      0.3713823522909002,
+      0.2851855966043617,
+      0.4335091844424961
+    ],
+    "displayMeanDeltaDN": [
+      2.4598049999999887,
+      0.29201922077922404,
+      2.184568138528107
+    ],
+    "linearMeanRelativeAbsDrift": [
+      0.013169331325352711,
+      0.008786343328112638,
+      0.006184843582116754
+    ],
+    "linearMedianRelativeAbsDrift": [
+      0.047299307448697245,
+      0.005724753124217771,
+      0.0070658983685161735
+    ],
+    "seconds": [
+      72.95980766400135,
+      121.21350993299893,
+      68.43716421800127
+    ],
+    "sampledPeakRSSKiB": [
+      422300,
+      447140,
+      448472
+    ],
+    "BMinHostAvailableKiB": 4679012,
+    "linearFloatA0A1BitExact": true,
+    "A0A1LinearRange": [
+      0,
+      1.5858306884765625
+    ],
+    "BLinearRange": [
+      0,
+      1.3301957845687866
+    ],
+    "A0A1PNGDecodedHistorical96Exact": true,
+    "sourceExact": true,
+    "priorSamplingHoldRetained": true
+  },
+  "visual": {
+    "actualB192ImageReviewed": true,
+    "wholeVisualAdmission": false,
+    "videoAdmission": false,
+    "aaa": false,
+    "issues": [
+      "reduced but still conspicuous ceiling/floor grain at 320x180",
+      "sparse racks and large blank back wall",
+      "weak material texture and lighting detail",
+      "single frame only, no temporal quality or complete video claim"
+    ]
+  },
+  "files": {
+    "A0.exr": {
+      "bytes": 684618,
+      "sha256": "cfb67a52063d2c6ccc5aa98dea7bf48742491047687e587b6e57fe9baf65c018",
+      "git": "31cb822eacc561f8915fd969e2ae361aa739a1fe",
+      "mode": "100644"
+    },
+    "A0.png": {
+      "bytes": 132484,
+      "sha256": "2182e2024e13dab7712d569019e6232e420f0caa8a30543a18ae127eae370dc6",
+      "git": "84534cc59caf3e8b38b14006560db96268992a11",
+      "mode": "100644"
+    },
+    "A1.exr": {
+      "bytes": 684618,
+      "sha256": "865dc99dcdc57462dd3672e4b0e7ae3b0f5ae671d7a011aabe345f5beab813a8",
+      "git": "1cbe4ac809e9734b6e454f396d4f000de0d50099",
+      "mode": "100644"
+    },
+    "A1.png": {
+      "bytes": 132484,
+      "sha256": "1107cb42340b5de66981ede5bd188458efe1437c4f5453371f46981a0fa8a611",
+      "git": "fa37d29d003807bd55141db4730e57eb1913f59c",
+      "mode": "100644"
+    },
+    "B192.exr": {
+      "bytes": 682095,
+      "sha256": "d76a30f2d990b4cabeee94cd993cf554711f2db49d29eb9719828a7f00032219",
+      "git": "ecfb202cdbd74fc032651cc9efd927166b60fb87",
+      "mode": "100644"
+    },
+    "B192.png": {
+      "bytes": 122278,
+      "sha256": "b3080fa15f529bc328843a8364b75d81bb0e52f758c84f399dbc58df9fb10aa1",
+      "git": "48273630aa12c90ee4dbccbfcdc3fca958335ec0",
+      "mode": "100644"
+    },
+    "independent.json": {
+      "bytes": 15395,
+      "sha256": "8d3e01fe83828b3fc7191462dcbd8690be2fa35d3380262bc9d88bca90bb8f26",
+      "git": "3d7e9f62004b0f4bcd2276aca9a38d81ede4cf45",
+      "mode": "100644"
+    },
+    "pilot-owners.npz": {
+      "bytes": 15538,
+      "sha256": "bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe",
+      "git": "a6f34632882b4f8c72eaaf5e0ec9d71ad23ce082",
+      "mode": "100644"
+    },
+    "receipt.json": {
+      "bytes": 84851,
+      "sha256": "42698296ab78164139336f494bc1b55b602bbd074ba7970515037f8f59b496b9",
+      "git": "a0664827b1c105316c1a7544d26de628c54c9014",
+      "mode": "100644"
+    },
+    "static-proof.json": {
+      "bytes": 300436,
+      "sha256": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+      "git": "ad951975b37b66b686c019b63fd2a08725d4fdfb",
+      "mode": "100644"
+    },
+    "atelier-c2-frame3-linear192-v1.log": {
+      "bytes": 99534,
+      "sha256": "27fae750c77ec24bffd2357211cf505f101a8e63fdae3c52fbaef6300b8c9b79",
+      "git": "4b80f1a3ec110ec81300b509e373bfd9c80c5613",
+      "mode": "100644"
+    }
+  },
+  "archiveVerification": "New raw PNG, EXR, JSON, log create_blob Git OID exact; historical owner/static alias bytes local exact. Binary connector path readback follows parent attachment. Independent EXR decode and linear ROI recalculation read-only PASS. No branch or public updates by author."
+}
