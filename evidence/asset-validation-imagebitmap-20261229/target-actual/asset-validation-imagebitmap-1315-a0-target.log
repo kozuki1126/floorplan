@@ -1,0 +1,55 @@
+
+ RUN  v4.1.10 /tmp/asset-validation-imagebitmap-1315-a0
+
+ ❯ src/lib/assetValidationImageBitmapLifecycle.test.ts (7 tests | 3 failed) 255ms
+     × closes unique native-class images once across all returned scenes before exact original Blob store 20ms
+     × late successful native parse after abort still closes unique returned images; never stores 56ms
+     × late successful native parse after timeout still closes unique returned images; original timeout preserved 158ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/assetValidationImageBitmapLifecycle.test.ts > validation-owned GLTF ImageBitmap lifecycle; no real browser or GPU > closes unique native-class images once across all returned scenes before exact original Blob store
+AssertionError: promise rejected "AssertionError: expected "vi.fn()" to be … { …(4) }" instead of resolving
+ ❯ src/lib/assetValidationImageBitmapLifecycle.test.ts:59:83
+     57|       expect(first.close).toHaveBeenCalledTimes(1); expect(second.clos…
+     58|     });
+     59|     await expect(validateAndStoreAssetFile(file, 'model', 'private-mod…
+       |                                                                                   ^
+     60|     expect(parse).toHaveBeenCalledOnce(); expect(store).toHaveBeenCall…
+     61|     expect(first.close).toHaveBeenCalledTimes(1); expect(second.close)…
+
+Caused by: AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/lib/assetValidationImageBitmapLifecycle.test.ts:57:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/assetValidationImageBitmapLifecycle.test.ts > validation-owned GLTF ImageBitmap lifecycle; no real browser or GPU > late successful native parse after abort still closes unique returned images; never stores
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/lib/assetValidationImageBitmapLifecycle.test.ts:74:25
+     72|     controller.abort(); await rejected;
+     73|     finish!();
+     74|     expect(first.close).toHaveBeenCalledTimes(1); expect(second.close)…
+       |                         ^
+     75|     expect(nonBitmap.close).not.toHaveBeenCalled(); expect(store).not.…
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/assetValidationImageBitmapLifecycle.test.ts > validation-owned GLTF ImageBitmap lifecycle; no real browser or GPU > late successful native parse after timeout still closes unique returned images; original timeout preserved
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/lib/assetValidationImageBitmapLifecycle.test.ts:85:25
+     83|     await vi.waitFor(() => expect(finish).toBeTypeOf('function'), { in…
+     84|     await rejected; finish!();
+     85|     expect(first.close).toHaveBeenCalledTimes(1); expect(second.close)…
+       |                         ^
+     86|     expect(store).not.toHaveBeenCalled();
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  09:33:11
+   Duration  1.06s (transform 225ms, setup 0ms, import 364ms, tests 255ms, environment 0ms)
+

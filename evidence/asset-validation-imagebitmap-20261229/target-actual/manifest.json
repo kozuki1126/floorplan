@@ -1,0 +1,137 @@
+{
+  "schema": "asset-validation-imagebitmap-target-actual-v1",
+  "terminal": "A0_EXPECTED3_FAIL_B18_PASS_APP_NODE_TSC_ONLY",
+  "sourcePrereg": "2b47c5377bef55f4d9652930509e0f60ad0a62c1",
+  "runner": "cc364a7351ee14f18e2207adfe668983eedd036c",
+  "sourceBase": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "sourceA0": [
+    1316,
+    "c1a47eef42b5e77b3d86dbbb5af4c45d33e31c23125596a01c4ba8e8a6890e90"
+  ],
+  "sourceB": [
+    1316,
+    "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+  ],
+  "actual": {
+    "a0": {
+      "failed": 3,
+      "passed": 4,
+      "otherFailures": 0,
+      "locations": [
+        [
+          57,
+          27
+        ],
+        [
+          74,
+          25
+        ],
+        [
+          85,
+          25
+        ]
+      ],
+      "expectedCloseZero": true
+    },
+    "b": {
+      "files": 2,
+      "passed": 18
+    },
+    "appTsc": true,
+    "nodeTsc": true
+  },
+  "limitations": {
+    "mockImageBitmapAndNativeThreeSceneTypes": true,
+    "realBrowser": false,
+    "memoryBytes": false,
+    "fullThisArchive": false,
+    "offBuildThisArchive": false,
+    "raw4": false,
+    "adoption": false
+  },
+  "files": [
+    {
+      "name": "asset-validation-imagebitmap-1315-a0-stage.json",
+      "bytes": 391,
+      "sha256": "ac1b107aad441775a5f57957b24ec051976d0d48ba24244af0cd15a52f120f25",
+      "git": "e6d54fcc68724faad28da591b0aa7439eb633381",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-a0-stage.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-a0-stage.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-a0-target.json",
+      "bytes": 1495,
+      "sha256": "4e1c4715f9f0fcfe7b365a3e1b9723727713bb2900542e093385a2463b4fc05c",
+      "git": "6ca369e596f4d579d6e860a74b239e69c4eacabf",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-a0-target.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-a0-target.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-a0-target.log",
+      "bytes": 3291,
+      "sha256": "581f1f6dc2fc7ddc1fa166798bc7b88c63bdac2fe34854daf269c26e8f103786",
+      "git": "5cae2f6d291c99f78d42375dc57c6a947c246dea",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-a0-target.log",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-a0-target.log"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-stage.json",
+      "bytes": 389,
+      "sha256": "459345ae3c837bb759e84e1b0a1b1ea9446f7561941acfd44c8cf3dd0f0db70f",
+      "git": "8bf3c6287bc369af13cb643efee6995a7dbd38bb",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-stage.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-stage.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-target.json",
+      "bytes": 675,
+      "sha256": "85e5608ba23aaf2a3be5bfa92c066c3d08aaa6beca1d6e83d00060b1317a392a",
+      "git": "570f8c4855aa431bcfabcaee6d489c7f9215d050",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-target.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-target.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-target.log",
+      "bytes": 227,
+      "sha256": "934196f0f40483046ed300c3d46bc01c6507a14c079e879380d60960eb4101ff",
+      "git": "da2300e9632648afe4f52ee2cc54fa8a50ed781f",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-target.log",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-target.log"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-app-tsc.json",
+      "bytes": 574,
+      "sha256": "b772ee795537e46db923fcd28c8c82d832fbf3e8df13170b474205d68040c9fb",
+      "git": "535ef5eca1f8b0c5112d9cd67d0aa1af2f052ce2",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-app-tsc.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-app-tsc.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-app-tsc.log",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-app-tsc.log"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-node-tsc.json",
+      "bytes": 577,
+      "sha256": "7e8f69b57c2fe9c209285606b88a872cc82b99d77510a60a39deeb00a60f21cd",
+      "git": "679e445ea01522f9896bcc7fb57dace939c40cba",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-node-tsc.json",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-node-tsc.json"
+    },
+    {
+      "name": "asset-validation-imagebitmap-1315-b-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "rootPath": "/tmp/asset-validation-imagebitmap-1315-b-node-tsc.log",
+      "gitPath": "evidence/asset-validation-imagebitmap-20261229/target-actual/asset-validation-imagebitmap-1315-b-node-tsc.log"
+    }
+  ]
+}

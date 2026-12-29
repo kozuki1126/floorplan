@@ -1,0 +1,49 @@
+{
+  "terminal": "A0_EXPECTED_CLOSE_FAILURES_PASS_ONLY",
+  "arm": "a0",
+  "step": "target",
+  "source": [
+    1316,
+    "c1a47eef42b5e77b3d86dbbb5af4c45d33e31c23125596a01c4ba8e8a6890e90"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=1",
+    "src/lib/assetValidationImageBitmapLifecycle.test.ts"
+  ],
+  "cwd": "/tmp/asset-validation-imagebitmap-1315-a0",
+  "MemAvailableKiB": 4512096,
+  "actualExit": 1,
+  "logSHA": "581f1f6dc2fc7ddc1fa166798bc7b88c63bdac2fe34854daf269c26e8f103786",
+  "logBytes": 3291,
+  "adoption": false,
+  "actualBrowser": false,
+  "sourceExact": true,
+  "expectedFailureNames": [
+    "closes unique native-class images once across all returned scenes before exact original Blob store",
+    "late successful native parse after abort still closes unique returned images; never stores",
+    "late successful native parse after timeout still closes unique returned images; original timeout preserved"
+  ],
+  "sourceMatcherLocations": {
+    "closes unique native-class images once across all returned scenes before exact original Blob store": [
+      57,
+      27
+    ],
+    "late successful native parse after abort still closes unique returned images; never stores": [
+      74,
+      25
+    ],
+    "late successful native parse after timeout still closes unique returned images; original timeout preserved": [
+      85,
+      25
+    ]
+  },
+  "failed": 3,
+  "passed": 4,
+  "otherFailures": 0
+}
