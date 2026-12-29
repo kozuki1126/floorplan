@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/hibiki-h1-raw-stage-disposable-cleanup-prereg/cleanup-own-copies.py", line 37, in <module>
+    if a.phase=='preflight':q,s=check_all();print(json.dumps({'terminal':'PASS_READONLY_THREE_STAGE_RESTORABILITY_PRECHECK_ONLY','protected':q,'stages':s,'noDelete':True}))
+                                ^^^^^^^^^^^
+  File "/tmp/hibiki-h1-raw-stage-disposable-cleanup-prereg/cleanup-own-copies.py", line 21, in check_all
+    assert not active_refs(),'ACTIVE_STAGE_REFERENCE_HOLD';assert set(x.name for x in R.iterdir())=={'A0','B','A1','full'},'UNEXPECTED_STAGE_ROOT_CONTENT_HOLD';q=protected();st={a:verify_stage(a)for a in ARMS};assert not active_refs();return q,st
+                                                                                                                                                                  ^^^^^^^^^^^
+  File "/tmp/hibiki-h1-raw-stage-disposable-cleanup-prereg/cleanup-own-copies.py", line 17, in protected
+    base,_=meaningful(B);cand,_=meaningful(C);raw,_=meaningful(RAW);full,_=meaningful(R/'full');assert base==M['baseMeaningful'] and cand==M['candidateMeaningful'] and raw==M['rawMeaningful'] and full==M['fullMeaningful'],'PROTECTED_SOURCE_OR_RAW_CHANGED_HOLD';assert sha(W)==proof['workerSHA256'] and G(W.read_bytes())==proof['workerGit'];assert sha(REMOTE)==proof['remoteReadbackSHA256']and G(REMOTE.read_bytes())==proof['remoteReadbackGit'];rr=json.loads(REMOTE.read_text());assert rr['terminal']=='H1_RAW76_REMOTE_COMMIT_BYTE_READBACK_PASS' and rr['all19ArchiveMembersVerified'] and rr['commit']==proof['remoteRawEvidenceCommit'];return {'base':fp(base),'candidate':fp(cand),'raw':fp(raw),'full':fp(full),'workerSHA256':sha(W),'remoteRawReadbackSHA256':sha(REMOTE)}
+                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PROTECTED_SOURCE_OR_RAW_CHANGED_HOLD
