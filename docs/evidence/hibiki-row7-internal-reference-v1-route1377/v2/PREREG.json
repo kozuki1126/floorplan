@@ -1,0 +1,94 @@
+{
+  "terminal": "HIBIKI_ROW7_ROUTE1377_INDEPENDENT_V2_PARSER_INVENTORY_PREREG_NO_RASTER",
+  "source": [
+    1377,
+    "f44f358e3740aa4a8d0e505158d7236ec3a653f5c4525428ed72f009f93837bf"
+  ],
+  "sourcePreregGit": "b5c55320e05ea67d0b97713b11e51572ca8d8e98",
+  "originalV1HoldPreserved": true,
+  "originalV1ReproducedError": "float(None) generic bbox attribute missing on unchanged special narrow zone6; actual rect + leader present",
+  "correction": "explicit narrow zone6 actual rect x548/y530/w94/h24/stroke1.2 and existing leader M580 564 L580 554; exact source ID; validate all8 zone cards and7 opening cards, all8 zone leaders and7 opening leaders; include own service only if exact source polygon bounds",
+  "unchangedThresholds": {
+    "insideChangedPixelsPositive": true,
+    "outsideChangedPixelsMax": 0,
+    "minGeometryGapSvg": 2,
+    "minOtherGlyphGapSvg": 2,
+    "minMarkerGlyphMarginSvg": 3,
+    "fixedMaskXYXY": [
+      [
+        187,
+        740,
+        415,
+        773
+      ],
+      [
+        296,
+        648,
+        306,
+        744
+      ],
+      [
+        310,
+        632,
+        351,
+        654
+      ]
+    ],
+    "rasterSize": [
+      1400,
+      990
+    ],
+    "facadeUnoccludedExact": true,
+    "A0A1DecodedExact": true
+  },
+  "preflightActualRawInventory": {
+    "counts": {
+      "polygons": 48,
+      "cards": 15,
+      "leaders": 15
+    },
+    "minimumGeometryMarginSvg": [
+      3.061045573002726,
+      "D02-leader-0"
+    ],
+    "rawA0BA1U_SHA256": {
+      "a0": "d2a4486ed577c112e7aaffdaabeff13bc841658b2533b7bf146aa7548272f9ae",
+      "b": "5874c2d2f2d798be6345346da7314fbbe41dd322be9e30ba4c89b9e516562ea5",
+      "a1": "d2a4486ed577c112e7aaffdaabeff13bc841658b2533b7bf146aa7548272f9ae",
+      "u": "114271f02aa80512de629522079f850a8bf72177356e4312878562f7f6609269"
+    }
+  },
+  "newOutputDirectory": "/tmp/hibiki-row7-internal-reference-v1-route1377-independent-v2-actual",
+  "files": {
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-independent-v2-runners/actual-comparison-v2.py": {
+      "bytes": 2326,
+      "sha256": "b06e357f2cb65823602991aa4fb4fe590a2bfd6d6d4477bb8351b4ebd15b60cf",
+      "git": "e75e72e2c4f8f029974dbf68c63dda0a9d289cc3"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-independent-v2-runners/independent-raster-v2.py": {
+      "bytes": 10520,
+      "sha256": "7182b8d0e04c8ebaa90d9c9d07c49da19091899d16c65f3a8deb67fe2c553641",
+      "git": "985d495ba25691fbaa713b988cd0f084b7dc253c"
+    },
+    "/tmp/hibiki-row7-route1377-v2-inventory-preflight.json": {
+      "bytes": 15322,
+      "sha256": "723c8a0f446d2e47a894da2788066a867ef7735461c12eb8364dfb96c9fac48d",
+      "git": "65dcf3986479eaf572bc2748435f4a594ea1578f"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-v1-hold-archive/manifest-local.json": {
+      "bytes": 6301,
+      "sha256": "c60be3c9b6acee4fa8db8fdc2da335cb95fa15f0297b3747dca66e3207ee9385",
+      "git": "6198fa45925d81770eccf8861dd640fcf795b955"
+    },
+    "/tmp/hibiki-row7-internal-reference-v1-route1377-v1-hold-archive/actual-v1-hold-dedup.tar.gz": {
+      "bytes": 76902,
+      "sha256": "369b2dc37c8d3edc5d753b25d71422892dc58622ae3f64c23a36b6543017ad0e",
+      "git": "e1051fb09993c6f0d7d6560bf995f1ba5d354f13"
+    }
+  },
+  "actualRasterExecuted": false,
+  "sourceMutated": false,
+  "ordinaryExportChanged": false,
+  "adoption": false,
+  "jisCertification": false
+}

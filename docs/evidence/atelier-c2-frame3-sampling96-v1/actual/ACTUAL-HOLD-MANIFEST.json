@@ -1,0 +1,104 @@
+{
+  "terminal": "HOLD_C2_FRAME3_SAMPLING96_LOCAL_NOISE_MEMORY",
+  "prereg": "d0e6c3f33ac13691c3144d77fc20361c8f179c44",
+  "sourceRunner": "f892fedf62b11276930a3e88aeb6b629085b8903",
+  "actualIndependentRunner": "e404b1023075350a770b88d484d6177d94dc0f9b",
+  "actual": {
+    "captureTerminal": "CAPTURED_C2_FRAME3_SAMPLING96_ABA_PENDING_INDEPENDENT_NOISE_MEMORY_REVIEW",
+    "correction": "Initial invocation lacked required inherited source receipt CLI permit; exact original failure log retained. Correct argv includes -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c; no source/threshold change.",
+    "noiseDrop": [
+      0.40818683098046327,
+      0.39875422260186133,
+      0.36298203712920973
+    ],
+    "meanDeltaDN": [
+      5.617536000000001,
+      3.479676363636372,
+      8.525031861471902
+    ],
+    "failedGates": [
+      "ceilingMeanDNWithin5",
+      "floorMeanDNWithin5"
+    ],
+    "edgesAllPass": true,
+    "memoryAllPass": true,
+    "timeAllPass": true,
+    "baselineRssPeakKiB": 438784,
+    "candidateRssPeakKiB": 445568,
+    "baselineSeconds": 20.667457895000553,
+    "candidateSeconds": 67.8710421099986,
+    "restoredSeconds": 23.083755062998534,
+    "A0A1HistoricalDecodedExact": true,
+    "PNGContainerBytesDistinct": true,
+    "sourceStaticOwnerExact": true
+  },
+  "files": {
+    "A0.png": {
+      "bytes": 148299,
+      "sha256": "2246b281ed44a643d26e7a4788a8d170381c8059d02cc9d5767012412c40a7b6",
+      "git": "941a32da8d5a5c89c0d4a42548dd17e71d496897",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "A1.png": {
+      "bytes": 148299,
+      "sha256": "2897914a8fda7c67c14ef10dab646d9088487eb8ef5512de4e969607d46c272f",
+      "git": "0e241d4949d1066e69ce99db88f72b4be997b963",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "B96.png": {
+      "bytes": 132484,
+      "sha256": "c213d2e3116c3f873b4fafb888f45fa483fe99fcbf6bbef2fc8b790008f35393",
+      "git": "33a50732b23774c0255f9786b844f077edd9d345",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "independent.json": {
+      "bytes": 10120,
+      "sha256": "fe5bd5d4807bf57b5ebcf726bdabc0b6c796f5fac73f13ee809b2e7c282f16dd",
+      "git": "c1efbfe32047b8d660c4b69c02ee5c5129e6ef04",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "pilot-owners.npz": {
+      "bytes": 15538,
+      "sha256": "bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe",
+      "git": "a6f34632882b4f8c72eaaf5e0ec9d71ad23ce082",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "receipt.json": {
+      "bytes": 49965,
+      "sha256": "8861db2a0e4751d37b4c6392d2144dab64674373e646eca72f24fd3341b0e31a",
+      "git": "b19d2008c3dd5474b5b9dc3a91de53cc869a60ae",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "static-proof.json": {
+      "bytes": 300436,
+      "sha256": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+      "git": "ad951975b37b66b686c019b63fd2a08725d4fdfb",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "atelier-c2-frame3-sampling96-v1.log": {
+      "bytes": 620,
+      "sha256": "ffe75604568e2556b55039ab729f89d751877a673c61418bf23e78bb642c03af",
+      "git": "b360ff6982b9865942a596f86a5c05c5259fef08",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    },
+    "atelier-c2-frame3-sampling96-v1-correct-argv.log": {
+      "bytes": 98877,
+      "sha256": "f3450e901846a4c020b415247e4e99be69a42b897d64536b1f724b1420ec701d",
+      "git": "63cef21f03334a7facf57bca9a0d7af277ea088c",
+      "mode": "100644",
+      "storage": "exact existing alias or create_blob returned matching expected git OID"
+    }
+  },
+  "binaryReadback": "Exact Git object ID creation verified for new PNGs and NPZ. Parent branch attachment + path/base64 readback remains separate. JSON receipt & independent fetched SHA256 exact. Existing static blob fetched; source sha known.",
+  "nativeMutation": false,
+  "qualityAdmission": false,
+  "videoAdmission": false
+}
