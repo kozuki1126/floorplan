@@ -1,0 +1,42 @@
+{
+  "terminal": "OAK_V2_SOURCE_RUNTIME_INVARIANT_CORRECTION_SOURCE_ONLY",
+  "map": [
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/render.py",
+      "sha": "50fd0fc69d00125c4fac3f19b4a6f0584d744c80"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/audit.py",
+      "sha": "b03f913c38029f9bf91e06eead41e0f2176c4928"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/run.py",
+      "sha": "a1b067d58574f1ab888fdbe2723311d93796479d"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/board-freeze.json",
+      "sha": "f8d83e1f8025901aa16c2a6c8db601596fba0915"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/pins.txt",
+      "sha": "003df849be05cc74a338517eb742849eba6f12a5"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/PREREG.md",
+      "sha": "a5cb6f7743f523856ac24461e82c8416eeb6a678"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v2/board-mask.npz",
+      "sha": "5416b05ba0ade1db866dfd4f72da1029d5e9c2df"
+    }
+  ],
+  "checks": "AST3,85 exact pins; actual 64x36/1spp metadata probe proves only Render Result added, source 39 packed rows and all other components exact; no full render. Original source counts and threshold unchanged.",
+  "priorOakA0Hold": "4194df90181c4269a3e22a61bf1d750212a03be8",
+  "probeReceiptSHA": "b5d2a686ee38eba76233aaa409900f5df419710fe9cc22bc26269a888c45f573",
+  "wholeVisualAdmission": false,
+  "priorSamplingHOLD": true
+}
