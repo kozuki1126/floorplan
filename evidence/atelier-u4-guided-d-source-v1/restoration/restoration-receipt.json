@@ -1,0 +1,27 @@
+{
+  "terminal": "PASS_EXACT_OFFICIAL_OIDN_RESTORATION_CPU_METADATA_ONLY",
+  "archiveSHA256": "743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6",
+  "archiveBytes": 66613458,
+  "cliSHA256": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c",
+  "coreLibrarySHA256": "8f8b88740eb4bec96c0d0aa84ad54758b3732ed4529ee77af7892e7df618ef79",
+  "priorAcquisitionGit": "551c2d9f231e944bd570ab32b549ee476860e3d3",
+  "all56ManifestEntriesExact": true,
+  "ldd": "\tlinux-vdso.so.1 (0x00007f413d3ae000)\n\tlibOpenImageDenoise.so.2 => /tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/../lib/libOpenImageDenoise.so.2 (0x00007f413cc00000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f413c99a000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f413d293000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f413d266000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f413c7a6000)\n\tlibOpenImageDenoise_core.so.2.5.1 => /tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/../lib/../lib/libOpenImageDenoise_core.so.2.5.1 (0x00007f4139400000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f413d3b0000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f413d25f000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f413d25a000)\n",
+  "cpuDeviceList": "Device 0\n  Name: AMD EPYC 9V74 80-Core Processor                \n  Type: CPU\n",
+  "help": "Intel(R) Open Image Denoise\nusage: oidnDenoise [-d/--device [0-9]+|default|cpu|sycl|cuda|hip|metal]\n                   [-f/--filter RT|RTLightmap]\n                   [--hdr color.pfm] [--ldr color.pfm] [--srgb] [--dir directional.pfm]\n                   [--alb albedo.pfm] [--nrm normal.pfm] [--clean_aux]\n                   [--is/--input_scale value]\n                   [-o/--output output.pfm]\n                   [-r/--ref reference_output.pfm] [--maxerror e]\n                   [-t/--type float|half]\n                   [-q/--quality default|h|high|b|balanced|f|fast]\n                   [-w/--weights weights.tza]\n                   [--threads n] [--affinity 0|1] [--maxmem MB] [--inplace]\n                   [--buffer host|device|managed]\n                   [-n times_to_run] [-v/--verbose 0-3]\n                   [--ld|--list_devices] [-h/--help]\n",
+  "safety": [
+    {
+      "MemAvailableKiB": 5411092,
+      "tmpFreeBytes": 1791119360
+    },
+    {
+      "MemAvailableKiB": 5303012,
+      "tmpFreeBytes": 1722626048
+    },
+    {
+      "MemAvailableKiB": 5194760,
+      "tmpFreeBytes": 1610563584
+    }
+  ],
+  "noFilter": true
+}

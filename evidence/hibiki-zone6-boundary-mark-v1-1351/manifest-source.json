@@ -1,0 +1,98 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI narrow row6 boundary marker append-only diagnostic candidate",
+  "baseActualProof": "814cebef2ada03cf518563f6dd1e2e70c594b635",
+  "priorObserverHold": "07b51aaec0059f6f9a19ddfb431fcba0d5d75ac1",
+  "baseCommit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+  "base": [
+    1349,
+    "bd1642a479598b93e63b049448d8f24bc1074ed19765672bb86a40c6d37b32cd"
+  ],
+  "candidate": [
+    1351,
+    "0611d3104b8fe8bb93561c59b9bb992b225adf02c140c6cc5c40d350b82c81e9"
+  ],
+  "expectedTargets": [
+    2,
+    7
+  ],
+  "sourcePrefixSHA256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+  "actualMissingRow": 6,
+  "ordinaryMinDepthPx": 38,
+  "zoneDepthPx": 35,
+  "fixedROI": [
+    544,
+    526,
+    646,
+    566
+  ],
+  "card": [
+    548,
+    530,
+    642,
+    554
+  ],
+  "boundaryAnchor": [
+    580,
+    564
+  ],
+  "leaderEnd": [
+    580,
+    554
+  ],
+  "minGeometryMargin": 2,
+  "minGlyphMargin": 3,
+  "zeroOutsidePixels": true,
+  "appendOnlyOriginal8RawExact": true,
+  "ordinaryPrimaryHold": true,
+  "diagnosticOnly": true,
+  "primaryPlanRendered": false,
+  "svgExported": false,
+  "rasterActual": false,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/hibikiZone6BoundaryMarkReferenceV1.test.ts",
+      "bytes": 3583,
+      "sha256": "c0afb9b93327abd04d80d5d89aafa1cdadc361964f921ec6109f898eaa8bc027",
+      "git": "6cf58890cc1d235fe505e4e0b2a167d6accb3fec"
+    },
+    {
+      "name": "payload/hibikiZone6BoundaryMarkReferenceV1.ts",
+      "bytes": 6404,
+      "sha256": "7b18b26054d90e6e853c66ba52a4d1cf763168dbee6995026e1e428170297d75",
+      "git": "30904016a40577ece109ea3d4eae2d393460b993"
+    },
+    {
+      "name": "runners/actual-worker.test.ts",
+      "bytes": 2779,
+      "sha256": "d92579b0669799403904cfb570408a9beb393e57816deec67842bfbc3bdc6b69",
+      "git": "73aa379e05fb5d2cd8e7d072dd4133eadee106a7"
+    },
+    {
+      "name": "runners/independent-crop.py",
+      "bytes": 7217,
+      "sha256": "fc059717bf0f363cf0e3811505556d471b5b0ad5002e13ad4e6ca93905832d24",
+      "git": "e01e97ce4c3c125965681a15991585ea2e93c5f9"
+    },
+    {
+      "name": "runners/run-actual.py",
+      "bytes": 2242,
+      "sha256": "bee6576eb58941c93742efb2662e4dad0c740661db4f8805555fd7a885e1b6a7",
+      "git": "029a2f6d34706437e94e221bd85edf22b80bb54f"
+    },
+    {
+      "name": "runners/source-pins.json",
+      "bytes": 879,
+      "sha256": "b4a642ca68faab5b446a0c4655d8e49b251d58d8a20b5d34eb65be3cbed721b2",
+      "git": "7c0ff2460a3985d97581080f5b9a589346eddf99"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 9323,
+      "sha256": "95ccc01de7c57bf7bb03843fbe7df47b74c845aa25b14465644831915934d65c",
+      "git": "0826d39b380acd669e85d97582950efc6cfa519f"
+    }
+  ]
+}

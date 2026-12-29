@@ -1,0 +1,328 @@
+{
+  "terminal": "OFFICIAL_OIDN_2_5_1_ISOLATED_ACQUISITION_CPU_METADATA_PASS_ONLY",
+  "source": "https://github.com/RenderKit/oidn/releases/tag/v2.5.1",
+  "sourceAssetMetadata": "https://github.com/RenderKit/oidn/releases/expanded_assets/v2.5.1",
+  "url": "https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x86_64.linux.tar.gz",
+  "officialSHA256": "743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6",
+  "actualSHA256": "743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6",
+  "archiveBytes": 66613458,
+  "entries": 56,
+  "unpackedRegularFileBytes": 111984016,
+  "safeExtraction": "single root, no traversal or setuid/device/absolute/escaping symlink; Python tarfile data filter, private /tmp; all regular extracted bytes compared exact to archive and symlinks matched",
+  "normalSandbox": "HEAD official exact URL succeeded content-length66613458, mkdir read-only failure; separate authorized isolated write only",
+  "cliSha256": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c",
+  "coreLibrarySha256": "8f8b88740eb4bec96c0d0aa84ad54758b3732ed4529ee77af7892e7df618ef79",
+  "cliHelpExit": 1,
+  "cliHelpStdout": "Intel(R) Open Image Denoise\nusage: oidnDenoise [-d/--device [0-9]+|default|cpu|sycl|cuda|hip|metal]\n                   [-f/--filter RT|RTLightmap]\n                   [--hdr color.pfm] [--ldr color.pfm] [--srgb] [--dir directional.pfm]\n                   [--alb albedo.pfm] [--nrm normal.pfm] [--clean_aux]\n                   [--is/--input_scale value]\n                   [-o/--output output.pfm]\n                   [-r/--ref reference_output.pfm] [--maxerror e]\n                   [-t/--type float|half]\n                   [-q/--quality default|h|high|b|balanced|f|fast]\n                   [-w/--weights weights.tza]\n                   [--threads n] [--affinity 0|1] [--maxmem MB] [--inplace]\n                   [--buffer host|device|managed]\n                   [-n times_to_run] [-v/--verbose 0-3]\n                   [--ld|--list_devices] [-h/--help]\n",
+  "cliHelpStderr": "",
+  "deviceListExit": 0,
+  "deviceListStdout": "Device 0\n  Name: AMD EPYC 9V74 80-Core Processor                \n  Type: CPU\n",
+  "deviceListStderr": "",
+  "fileManifest": [
+    {
+      "path": "oidn-2.5.1.x86_64.linux",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/bin",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/bin/oidnBenchmark",
+      "type": "file",
+      "size": 246640,
+      "sha256": "6247471d771c7c555074894d2d1616c551b4756c538275df89b62d5df221573b"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/bin/oidnDenoise",
+      "type": "file",
+      "size": 95336,
+      "sha256": "1cb3a28ebc99b90d7548b0b8b16f70c163cb59abe8582458a254aa303338269c"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/bin/oidnTest",
+      "type": "file",
+      "size": 1213864,
+      "sha256": "6f4fdf12a4f8e23de7c589f464c8fb92c8b328307b3193b81450c7ec5aa3741d"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/CHANGELOG.md",
+      "type": "file",
+      "size": 20985,
+      "sha256": "3191d1cbb6442dd23cd4b86b527f60c4e8858d5240adb8efae0d0a0c1922c1a8"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/LICENSE.txt",
+      "type": "file",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/README.md",
+      "type": "file",
+      "size": 123520,
+      "sha256": "410e567b58c1b7e097e88e5a8a6d8fb57049fd02ee7ef937860b456219230cc8"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/readme.pdf",
+      "type": "file",
+      "size": 3193212,
+      "sha256": "2112cf88c55b62df9826a3d6c23a1dde772a137317552e71fa94fc462ba3235c"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/third-party-programs-DPCPP.txt",
+      "type": "file",
+      "size": 6006,
+      "sha256": "9063626e7d3dfff306d6033d84b51adadbe459c7482f0296e92f597190ad33ea"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/third-party-programs-oneTBB.txt",
+      "type": "file",
+      "size": 11631,
+      "sha256": "1634857eb058dce5278c57a832b8974190785145f4be9acdbdb511f3a0c4091c"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/doc/third-party-programs.txt",
+      "type": "file",
+      "size": 34574,
+      "sha256": "43905db59c86bc1de8cee0f24878d9a127c319d87c57f53f68d904043eefe98f"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/include",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/include/OpenImageDenoise",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/include/OpenImageDenoise/config.h",
+      "type": "file",
+      "size": 2207,
+      "sha256": "6610766cac81b9cc952b3d6ca049eb889750bc503d814d9c9761e20ea759bed9"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/include/OpenImageDenoise/oidn.h",
+      "type": "file",
+      "size": 24768,
+      "sha256": "f59758986a79ed60739a9a7a13a39a99cc6c4b35a04d9135769480124fa1f0af"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/include/OpenImageDenoise/oidn.hpp",
+      "type": "file",
+      "size": 38715,
+      "sha256": "5bb445d4600b32a204115b80d0d27a58033cac8386a1a7df245c5db6727beeed"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake/OpenImageDenoise-2.5.1",
+      "type": "directory"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake/OpenImageDenoise-2.5.1/OpenImageDenoiseConfig.cmake",
+      "type": "file",
+      "size": 1352,
+      "sha256": "b0b139c808bf117dee1aeaf241bfd0f768e950344db298bf6766f5b040b1fd90"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake/OpenImageDenoise-2.5.1/OpenImageDenoiseConfigVersion.cmake",
+      "type": "file",
+      "size": 2762,
+      "sha256": "56e10a8a9be21ab88805683a9b3966c419eca063eeb84dc184635291a24499d9"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake/OpenImageDenoise-2.5.1/OpenImageDenoiseTargets-release.cmake",
+      "type": "file",
+      "size": 1514,
+      "sha256": "6657c25bac7ccc46b01d29a7b463836d7e655c5436bb7a3387a8e7465524bf71"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/cmake/OpenImageDenoise-2.5.1/OpenImageDenoiseTargets.cmake",
+      "type": "file",
+      "size": 4628,
+      "sha256": "6b2c217d3b0c5ac9cc7adf62039f8a9a304f64c365463a46074a779ff45cbbca"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise.so",
+      "type": "symlink",
+      "target": "libOpenImageDenoise.so.2"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise.so.2",
+      "type": "symlink",
+      "target": "libOpenImageDenoise.so.2.5.1"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise.so.2.5.1",
+      "type": "file",
+      "size": 124496,
+      "sha256": "8f8b88740eb4bec96c0d0aa84ad54758b3732ed4529ee77af7892e7df618ef79"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_core.so.2.5.1",
+      "type": "file",
+      "size": 50659544,
+      "sha256": "34282521f0456c67e1005a1b2c29b65845223af354f173c0e7993c545cab033e"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_device_cpu.so.2.5.1",
+      "type": "file",
+      "size": 694744,
+      "sha256": "9d43cabeaba31afe9d571c449625d76cf35b72398b7138204c41a688fbb50d11"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_device_cuda.so.2.5.1",
+      "type": "file",
+      "size": 3424344,
+      "sha256": "c66a2a012c66ca014af87bccbcba24784879396b5c9f2b8cff0506e3b5965109"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_device_hip.so.2.5.1",
+      "type": "file",
+      "size": 12831328,
+      "sha256": "4a27a257d2351594b106c68638ee67e4961d8294ed4a5d2a4b59180b8e55fa58"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libOpenImageDenoise_device_sycl.so.2.5.1",
+      "type": "file",
+      "size": 1069216,
+      "sha256": "e3e44d6ec62ba3ecb1a3a5deee0d1a3a9dbfdb22cb32101f9ab5941a76243d18"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libsycl.so.9",
+      "type": "symlink",
+      "target": "libsycl.so.9.0.0-0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libsycl.so.9.0.0-0",
+      "type": "file",
+      "size": 5485176,
+      "sha256": "ba81b8c34b4d29278fb85061989a32e991e1b83b2fed561ea8066b44f1862b0b"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbb.so",
+      "type": "symlink",
+      "target": "libtbb.so.12"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbb.so.12",
+      "type": "symlink",
+      "target": "libtbb.so.12.19"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbb.so.12.19",
+      "type": "file",
+      "size": 4462408,
+      "sha256": "2c1fcbc65a33771a5e02a201734774252528e10f57cef9e2f902fe209c0319e1"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind.so.3",
+      "type": "symlink",
+      "target": "libtbbbind.so.3.19"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind.so.3.19",
+      "type": "file",
+      "size": 613704,
+      "sha256": "2c221d17eadf66b81caa801b71539ee62228d7745e2aaa47d56f767ad33e5910"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind_2_0.so.3",
+      "type": "symlink",
+      "target": "libtbbbind_2_0.so.3.19"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind_2_0.so.3.19",
+      "type": "file",
+      "size": 233872,
+      "sha256": "5e87e4187fb4bdb253d356d09878028244faabf26660969a3aae7db58330fb5b"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind_2_5.so.3",
+      "type": "symlink",
+      "target": "libtbbbind_2_5.so.3.19"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libtbbbind_2_5.so.3.19",
+      "type": "file",
+      "size": 238440,
+      "sha256": "35a1edeb2cae8d1d33ec1c0230edc0502a293d4047c9ea3605b0f8c70f68e10b"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libumf.so",
+      "type": "symlink",
+      "target": "libumf.so.1"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libumf.so.1",
+      "type": "symlink",
+      "target": "libumf.so.1.1.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libumf.so.1.1.0",
+      "type": "file",
+      "size": 813760,
+      "sha256": "415e6849dc33be5834d05794221a7254c78d96b9beda13ea2c01bfb220f3fd01"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero.so",
+      "type": "symlink",
+      "target": "libur_adapter_level_zero.so.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero.so.0",
+      "type": "symlink",
+      "target": "libur_adapter_level_zero.so.0.12.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero.so.0.12.0",
+      "type": "file",
+      "size": 2983808,
+      "sha256": "d2d04f413ac9c45389457961a07a6b35af2a38425b345fa6b1ebedd3e71ad1f7"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero_v2.so",
+      "type": "symlink",
+      "target": "libur_adapter_level_zero_v2.so.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero_v2.so.0",
+      "type": "symlink",
+      "target": "libur_adapter_level_zero_v2.so.0.12.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_adapter_level_zero_v2.so.0.12.0",
+      "type": "file",
+      "size": 2879376,
+      "sha256": "4dcb1bdaa2e2d3225a361ffec7652ba7924c6d759ed30e6ca8f077e11cab3aed"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_loader.so",
+      "type": "symlink",
+      "target": "libur_loader.so.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_loader.so.0",
+      "type": "symlink",
+      "target": "libur_loader.so.0.12.0"
+    },
+    {
+      "path": "oidn-2.5.1.x86_64.linux/lib/libur_loader.so.0.12.0",
+      "type": "file",
+      "size": 20436728,
+      "sha256": "aa1160cef8c7b0cf07f7d87a14ff85ac4aba6f3c83e426b49db8ddbba2ab0594"
+    }
+  ],
+  "scope": "No installation/global PATH, no source or image inputs, no render/denoise invocation; metadata only, CPU device listing confirms availability but no actual filter performance or validity yet. Reacquire official pinned archive after VM change; third-party binary not duplicated into repository."
+}

@@ -1,0 +1,77 @@
+{
+  "terminal": "PASS_IDENTITY_B32_CAPTURE_AND_SOURCE_READABILITY_HOLD_WHOLE_VISUAL_HOLD",
+  "sourceGates": {
+    "terminal": true,
+    "Bhash": true,
+    "historicalA0hash": true,
+    "size": true,
+    "staticExact": true,
+    "maskSHA": true,
+    "oldDense": true,
+    "changeExact": true,
+    "ownerCounts": true,
+    "oldCloth": true,
+    "support": true,
+    "sameGeometry": true,
+    "priorImageRoster": true,
+    "currentImageRoster": true,
+    "runtimeOnly": true,
+    "noAdmission": true
+  },
+  "readabilityGates": {
+    "titleContrastAtLeast25": true,
+    "numberContrastAtLeast25": true,
+    "patchDescriptiveDeltaAtLeast40Pct": true,
+    "manualNativeTitleUnambiguous": false,
+    "manualNativeNumberUnambiguous": true
+  },
+  "frame": {
+    "name": "U4-identity-B",
+    "path": "U4-identity-B.png",
+    "sha256": "e787f1fc9151cf5da8038a3549f4ad51012801f918cfaf5036b5681369755d52",
+    "seconds": 91.05452558999968,
+    "samples": 32
+  },
+  "historicalA0SHA": "fd0874fb7ac053241b74598e00cebeb4814c6ab15c854a32f7e94ae3dee65627",
+  "maskSHA": "406ff0497b0b1f2b63b1afdb7e810c03e67fff89391f30624603dcb9f608b73b",
+  "ownerCounts": {
+    "CG_ONLY_ATELIER_IDENTITY_ACCENT": 13,
+    "CG_ONLY_ATELIER_IDENTITY_BG": 1278,
+    "CG_ONLY_ATELIER_IDENTITY_NUMBER": 152,
+    "CG_ONLY_ATELIER_IDENTITY_TITLE": 155
+  },
+  "sourceClothPx": 8842,
+  "medianRec709DN": {
+    "CG_ONLY_ATELIER_IDENTITY_ACCENT": 81.82639999999999,
+    "CG_ONLY_ATELIER_IDENTITY_BG": 40.1691,
+    "CG_ONLY_ATELIER_IDENTITY_NUMBER": 158.1212,
+    "CG_ONLY_ATELIER_IDENTITY_TITLE": 141.9788
+  },
+  "contrastToBackgroundMedianDN": {
+    "CG_ONLY_ATELIER_IDENTITY_TITLE": 101.8097,
+    "CG_ONLY_ATELIER_IDENTITY_NUMBER": 117.95209999999999
+  },
+  "descriptiveRGB": {
+    "patch": {
+      "pixels": 1598,
+      "meanAbsRgbDN": 85.91197329995829,
+      "maxChannelDeltaGe20Fraction": 0.8591989987484355,
+      "exactRGBFraction": 0
+    },
+    "nonNew": {
+      "pixels": 228802,
+      "meanAbsRgbDN": 0.2102035821365198,
+      "maxChannelDeltaGe20Fraction": 0.002923925490161799,
+      "exactRGBFraction": 0.9505467609548868
+    },
+    "oldCloth": {
+      "pixels": 8842,
+      "meanAbsRgbDN": 0.03777425921737163,
+      "maxChannelDeltaGe20Fraction": 0.00033928975344944584,
+      "exactRGBFraction": 0.9884641483827188
+    }
+  },
+  "maxSupportYErrorM": 1.5258789076710855e-7,
+  "OCRNativeUncroppedPsm11": "a\n\nae\n\n3s\n\noF\n\noS\n\nee\n\noe\n\noe\n\neae\n\na\n\noo\n\nSb\n\nze\n\noe\n\nER]\n\n8.4\n\nie\n\ncoe\n\n5\n\nShe\n\n.\n\nJ\n\n5\n\nBeenie\n\n2c\n\n.\n\n—\n\noe\n\nSe\n\nBey",
+  "visual": "Actual small dark brand graphic on left wall clearly present. Number 8.4 readable. Title ATELIER only inferred with source knowledge; native image heavily grainy and title not reliably unambiguous, OCR did not detect ATELIER. Contrast gate and local coverage do not imply legibility. Whole spatial visual remains unfinished: empty near right rack, repeated garments, plain wall, grain. No causal A/B/A1 claim, no actual install/native/price/stock/video."
+}
