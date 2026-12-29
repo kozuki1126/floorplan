@@ -1,0 +1,205 @@
+{
+  "terminal": "SOURCE_ONLY_HEADER_BODY_SPACING_V2_ACTUAL_GLYPH_WITNESS_PREREG",
+  "base": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "source": [
+    1317,
+    "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+  ],
+  "v1": [
+    1317,
+    "b77f30e81336a2d045c38a3808644b1b58b14660acf1c4f6e5e1ebc42c564dcb"
+  ],
+  "firstActualSourcePass": "c809c78e7c0860619f762c02c8034eb0c3985331b55cd1f896fe51132023c101",
+  "firstActualRasterGlyphHold": "88cb0466d0d31aca0afeb0d4fd0e21a8e3d354a40d040ae1e020a6d2bb43cbd6",
+  "v1RunnerManifest": "d360ee221f745843ac476b917e47188c093fbc7e",
+  "files": [
+    {
+      "path": "genericOpeningDetailReferenceV1.ts",
+      "bytes": 16822,
+      "sha256": "ccad900223ab25fcab182a06081f670e7a6b4f8f3a7bf471f1908b211012d0d4",
+      "git": "5e68d586adba623721435f4bbacc76153955ad16",
+      "exact": true
+    },
+    {
+      "path": "generic-opening-detail-1317-v2-run.py",
+      "bytes": 10112,
+      "sha256": "e28976fb5228f9f8b00526185d013c4e9f34da6011ffa73aab6a914b4fa94aac",
+      "git": "a55214ae2bc4a57fa4dc964cd5321986bddfe29c",
+      "exact": true
+    },
+    {
+      "path": "generic-opening-detail-1317-v2.worker.ts",
+      "bytes": 12659,
+      "sha256": "113c4a2f1a197329061ff85675ca6e414aafbeaaf051cf6315433d2e1f87d094",
+      "git": "d45c54087535c236dda448070ff523ebe2452cf3",
+      "exact": true
+    },
+    {
+      "path": "generic-opening-detail-1317-v2-raster.py",
+      "bytes": 16652,
+      "sha256": "532367a40f136af2a2dc370668edaa65becba21f631d3a6a0f18ba2fb42b84cc",
+      "git": "038eae1e7236b48b9a415a66d6e9c9f48d4a8ba0",
+      "exact": true
+    }
+  ],
+  "unchangedTest": {
+    "git": "cbcbe2ccddaa481a1f36277ea56a1c8002281278",
+    "sha256": "e108619256372e528014013855edff2dcb858d592443a7a502183df2e565ff67",
+    "bytes": 5367
+  },
+  "fourExactSourceEdits": [
+    [
+      "  const manifest={profile:PROFILE,source,scaleDenominator:",
+      "  const rowLayout={revision:'header-separated-v2',rowTop:145,pitch:model.rows.length<=4?140:model.rows.length===5?120:104,height:model.rows.length<=4?124:model.rows.length===5?112:100,bodyStep:model.rows.length<=4?18:model.rows.length===5?17:16,firstBodyBaseline:46};\n  assert(rowLayout.rowTop+(model.rows.length-1)*rowLayout.pitch+rowLayout.height<=776,'panel-row-layout-hold');\n  const manifest={profile:PROFILE,source,rowLayout,scaleDenominator:"
+    ],
+    [
+      "const y=145+i*96;return '<g data-opening-detail-row=",
+      "const y=rowLayout.rowTop+i*rowLayout.pitch;return '<g data-opening-detail-row="
+    ],
+    [
+      "width=\"448\" height=\"88\" rx=\"5\" fill=\"'",
+      "width=\"448\" height=\"'+rowLayout.height+'\" rx=\"5\" fill=\"'"
+    ],
+    [
+      "t(s,j===0?936:882,y+23+j*15,16,j===0)",
+      "t(s,j===0?936:882,y+(j===0?23:rowLayout.firstBodyBaseline+(j-1)*rowLayout.bodyStep),16,j===0)"
+    ]
+  ],
+  "inverseSourceByteExact": true,
+  "staticActualGlyphPrediction": {
+    "queryGit": "682b6801a0e9f0a6124698903f7fc02b67681fc3",
+    "proofGit": "fd6799b23f981e6f956c41d0b02a044945a7dd63",
+    "cases": [
+      {
+        "case": "atelier",
+        "oldActualGlyphOverlap": [
+          [
+            "qa-row-D01-3",
+            "qa-row-D01-4",
+            4.456053164741125,
+            0.02469444444446367
+          ]
+        ],
+        "oldBadgeRectIntersection": [
+          [
+            "qa-row-D01-2",
+            226.5149575091652
+          ],
+          [
+            "qa-row-P01-2",
+            226.62561515191305
+          ],
+          [
+            "qa-row-W01-2",
+            225.32034351080458
+          ],
+          [
+            "qa-row-W02-2",
+            225.3347256481524
+          ]
+        ],
+        "predictedMinRowMargin": 9.400090277777736,
+        "predictedMinBodyBadgeGap": 2.5437708333332694,
+        "predictedGlyphOverlap": [],
+        "predictedBadgeRectIntersection": [],
+        "layout": {
+          "rowTop": 145,
+          "pitch": 140,
+          "height": 124,
+          "firstBodyBaseline": 46,
+          "bodyStep": 18
+        }
+      },
+      {
+        "case": "mugi",
+        "oldActualGlyphOverlap": [
+          [
+            "qa-row-D02-1",
+            "qa-row-D02-2",
+            7.412676364634471,
+            0.05565069444446635
+          ]
+        ],
+        "oldBadgeRectIntersection": [
+          [
+            "qa-row-D01-2",
+            226.5149575091652
+          ],
+          [
+            "qa-row-W01-2",
+            225.34249200231596
+          ],
+          [
+            "qa-row-W02-2",
+            225.32034351080458
+          ],
+          [
+            "qa-row-D02-2",
+            226.52158878762225
+          ],
+          [
+            "qa-row-W03-2",
+            225.3125771566387
+          ],
+          [
+            "qa-row-P01-2",
+            226.6100394487896
+          ]
+        ],
+        "predictedMinRowMargin": 3.9356909722223463,
+        "predictedMinBodyBadgeGap": 2.543958333333194,
+        "predictedGlyphOverlap": [],
+        "predictedBadgeRectIntersection": [],
+        "layout": {
+          "rowTop": 145,
+          "pitch": 104,
+          "height": 100,
+          "firstBodyBaseline": 46,
+          "bodyStep": 16
+        }
+      }
+    ]
+  },
+  "readOnlyV2StagePreActualPass": true,
+  "gitPathMap": [
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/genericOpeningDetailReferenceV1.ts",
+      "sha": "5e68d586adba623721435f4bbacc76153955ad16"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/generic-opening-detail-1317-v2-run.py",
+      "sha": "a55214ae2bc4a57fa4dc964cd5321986bddfe29c"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/generic-opening-detail-1317-v2.worker.ts",
+      "sha": "d45c54087535c236dda448070ff523ebe2452cf3"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/generic-opening-detail-1317-v2-raster.py",
+      "sha": "038eae1e7236b48b9a415a66d6e9c9f48d4a8ba0"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/actual-v1-glyph-translation.py",
+      "sha": "682b6801a0e9f0a6124698903f7fc02b67681fc3"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/spacing-v2/actual-v1-glyph-translation.json",
+      "sha": "fd6799b23f981e6f956c41d0b02a044945a7dd63"
+    }
+  ],
+  "targetExpected": [
+    3,
+    28
+  ],
+  "ordinaryAndSourceGeometryUnchanged": true,
+  "rasterOldThresholdsRetained": true,
+  "rasterNewBadgeRectangleGate": "all body glyph intersection0 and vertical gap≥1.5SVG",
+  "rootSequence": "pre/stage/target/app-tsc/node-tsc/prepare-actual/actual then raster pre/render/compare, exact independent source group inverse and ordinary files V1, new paths",
+  "actualV2TestsRun": false,
+  "actualV2Raster": false,
+  "wholeQualityAdmitted": false,
+  "publicActivation": false
+}

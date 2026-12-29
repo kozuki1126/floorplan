@@ -1,0 +1,36 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1317,
+    "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/genericOpeningDetailReferenceV1.test.ts",
+    "src/lib/openingGeometry2D.test.ts",
+    "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSHA": "37e1a640091caac11cac0a259c4313cebc5913b296cfb9b67de0b96b3f4c828e",
+  "logBytes": 230,
+  "MemAvailableKiB": 4681100,
+  "sourceExact": true,
+  "actualCounts": [
+    3,
+    28
+  ],
+  "expectedCounts": [
+    3,
+    28
+  ],
+  "exactCounts": true,
+  "publicActivation": false,
+  "adoption": false
+}

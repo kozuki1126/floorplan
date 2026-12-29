@@ -1,0 +1,34 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1317,
+    "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/generic-opening-detail-1317-v2.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 1,
+  "logSHA": "5ecf3aafdea26d0f67affae0c4e223c97f637c8e4d08b6f00de2d37713eedac7",
+  "logBytes": 2111,
+  "MemAvailableKiB": 4573900,
+  "sourceExact": true,
+  "actualCounts": [
+    null,
+    null
+  ],
+  "expectedCounts": [
+    1,
+    1
+  ],
+  "exactCounts": false,
+  "publicActivation": false,
+  "adoption": false
+}
