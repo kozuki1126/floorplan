@@ -1,0 +1,92 @@
+{
+  "terminal": "INDEPENDENT_U4_STILL_CAPTURE_PASS_WHOLE_VISUAL_HOLD",
+  "gates": {
+    "terminal": true,
+    "imageSHA": true,
+    "imageSize": true,
+    "maskSHA": true,
+    "allDenseRoles": true,
+    "rawRays": true,
+    "exactStaticAllProofFields": true,
+    "preflightExactAllNonPointers": true,
+    "sourceRosterPrior": true,
+    "sourceRosterCurrent": true,
+    "runtimeOnly": true,
+    "sameGeometry": true,
+    "noAdmissions": true
+  },
+  "frame": {
+    "name": "U4",
+    "path": "U4.png",
+    "sha256": "dce12df04d6cbcb994cb46f4f6edfc26fb04f361311f7283a36773d2fb8a87c7",
+    "seconds": 89.97447199599992,
+    "samples": 32
+  },
+  "maskSHA": "720aa560d58d24a62fc89f8115f34b9dbe389dd48466b8451670d7ade9662a7e",
+  "groups": {
+    "floor": 83184,
+    "wall": 70520,
+    "left": 1754,
+    "right": 1522,
+    "cloth": 6942,
+    "fitting": 11308,
+    "unknown": 0,
+    "outerGlass": 0
+  },
+  "rawDistanceMaxM": 0.000006566816823649901,
+  "actualPathPoints": 30,
+  "minActualBodyNearestM": 0.35000038146972656,
+  "right1Visible": 659,
+  "right2Visible": 863,
+  "projection": {
+    "left1": {
+      "full": true,
+      "margin": 0.40378898348577896,
+      "ndc": [
+        -0.596211016514221,
+        -0.3936983627459608,
+        -0.30843497026320543,
+        0.06387937552694739
+      ]
+    },
+    "left2": {
+      "full": false,
+      "margin": 0.01982138958711166,
+      "ndc": [
+        -0.9801786104128883,
+        -0.7273436264386803,
+        -0.5292708804804099,
+        -0.021724994427868724
+      ]
+    },
+    "right1": {
+      "full": true,
+      "margin": 0.1498585019501627,
+      "ndc": [
+        0.5118554047096948,
+        -0.4603408974996629,
+        0.8501414980498373,
+        0.04649507228585012
+      ]
+    },
+    "right2": {
+      "full": false,
+      "margin": -0.2812306553409665,
+      "ndc": [
+        0.7013295925873366,
+        -0.8926941674983302,
+        1.2812306553409665,
+        -0.06285992053320255
+      ]
+    }
+  },
+  "floorGraphAddedNodes": 23,
+  "sourceRows": 39,
+  "sourceLinks": 55,
+  "visual": {
+    "observed": "Architecture-wide master shows left/right rack zones and fitting enclosures. Bare right racks, broad blank wall, repeated low-poly garments, partly cut foreground racks and extremely visible grain. Not completed commercial design or walkthrough.",
+    "next": "Source-backed existing registered rack support and CG-only garment dressing on fully visible right1; no inventory or pricing; separately assess right2 crop and later sampling."
+  },
+  "video": false,
+  "nativeMutation": false
+}

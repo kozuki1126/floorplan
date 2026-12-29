@@ -1,0 +1,53 @@
+{
+  "blenderVersion": "4.3.2",
+  "rendered": false,
+  "cycles": {
+    "debug_bvh_type": {
+      "value": "DYNAMIC_BVH",
+      "type": "ENUM",
+      "description": "Choose between faster updates, or faster render"
+    },
+    "debug_use_hair_bvh": {
+      "value": "True",
+      "type": "BOOLEAN",
+      "description": "Use special type BVH optimized for curves (uses more ram but renders faster)"
+    },
+    "debug_use_compact_bvh": {
+      "value": "False",
+      "type": "BOOLEAN",
+      "description": "Use compact BVH structure (uses less ram but renders slower)"
+    },
+    "debug_bvh_time_steps": {
+      "value": "0",
+      "type": "INT",
+      "description": "Split BVH primitives by this number of time steps to speed up render time in cost of memory"
+    },
+    "use_auto_tile": {
+      "value": "True",
+      "type": "BOOLEAN",
+      "description": "Render high resolution images in tiles to reduce memory usage, using the specified tile size. Tiles are cached to disk while rendering to save memory"
+    },
+    "tile_size": {
+      "value": "2048",
+      "type": "INT",
+      "description": ""
+    },
+    "debug_bvh_layout": {
+      "value": "EMBREE",
+      "type": "ENUM",
+      "description": ""
+    }
+  },
+  "render": {
+    "use_render_cache": {
+      "value": "False",
+      "type": "BOOLEAN",
+      "description": "Save render cache to EXR files (useful for heavy compositing, Note: affects indirectly rendered scenes)"
+    },
+    "use_persistent_data": {
+      "value": "False",
+      "type": "BOOLEAN",
+      "description": "Keep render data around for faster re-renders and animation renders, at the cost of increased memory usage"
+    }
+  }
+}

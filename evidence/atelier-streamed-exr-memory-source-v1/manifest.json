@@ -1,0 +1,36 @@
+{
+  "terminal": "STREAMED_EXR_SOURCE_ONLY_OFFLINE_DIAGNOSTIC_ADAPTER",
+  "map": [
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/stream-exr.py",
+      "sha": "915de84c7b673aa556b95227f9c525f5f401f379"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/reference-full.py",
+      "sha": "dbad69ad19f38d9ce0e1a5cad203623d0f526aae"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/benchmark.py",
+      "sha": "539eb3dd7b8030110e309c7097265b36bcb95506"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/synthetic-scale.py",
+      "sha": "3af6fb35b2725c78cd8d2263accfa79bac7f1e40"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/renderer-settings-readonly.py",
+      "sha": "a2c6d1fdcd019d1d3f2d2145c5082c337c319ff5"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/presentation-exr-analysis.py",
+      "sha": "cff330002ed93c5ae7c1c367efc4ac0ae1590e7d"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-source-v1/INTEGRATION-PLAN.md",
+      "sha": "b6c448e659a7f1d6f4aaaf3dba0fc2e04ab77a17"
+    }
+  ],
+  "checks": "AST6; actual existing640 and synthetic1080 exact NPY output and histogram, source-bound adapter stream+explicit full-reference parity, invalid hash rejection, malformed size/channel rejected. No renderer invocation by benchmark, no app/renderer/video admission.",
+  "sourceActualBManifestGit": "d4408def325dbe57da274b88446b3b9f56a44a59",
+  "wholeVisualAdmission": false
+}

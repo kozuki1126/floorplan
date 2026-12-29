@@ -1,0 +1,6496 @@
+{
+  "terminal": "PASS_ASSEMBLED_INTERIOR_MASTER_CAMERA_ONLY_SOURCE",
+  "sourceMasterBlob": "a640083ba188d8e4dc7677c40d8043d2f7ab8af1",
+  "chosen": "U4",
+  "row": {
+    "id": "U4",
+    "position": [
+      0.3,
+      -4.6,
+      5.82
+    ],
+    "aim": [
+      -0.3,
+      0.6,
+      5.3
+    ],
+    "lens": 24,
+    "leftRack": 6,
+    "rightRack": 5,
+    "cloth": 17,
+    "fitting": 25,
+    "floor": 186,
+    "wall": 156,
+    "roles": {
+      "Shell_Floor": 186,
+      "fx-atelier-right2": 3,
+      "fx-atelier-left2": 4,
+      "wall-atelier-facility-west-reference": 41,
+      "CG_ONLY_ATELIER_GARMENT_1_cloth": 3,
+      "CG_ONLY_ATELIER_GARMENT_4_cloth": 4,
+      "fx-atelier-right1": 2,
+      "wall-atelier-facility-east-reference": 28,
+      "CG_ONLY_ATELIER_GARMENT_2_cloth": 2,
+      "CG_ONLY_ATELIER_GARMENT_3_cloth": 4,
+      "fx-atelier-left1": 2,
+      "wall-atelier-stock-front": 27,
+      "opening-atelier-stock": 16,
+      "wall-atelier-stock-side": 7,
+      "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": 2,
+      "wall-atelier-facility-rear-reference": 53,
+      "fx-atelier-fitting1": 10,
+      "fx-atelier-fitting2": 15,
+      "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": 1,
+      "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": 1,
+      "ceiling-atelier-facility-fitout-reference": 109,
+      "fixture-fictional-atelier-facility-xfx6-main-right-front": 3,
+      "fixture-fictional-atelier-facility-xfx6-main-right-rear": 4
+    },
+    "projections": {
+      "left1": {
+        "ndc": [
+          -0.5962110938496142,
+          -0.3936983688411283,
+          -0.3084350059885191,
+          0.06387933899703896
+        ],
+        "margin": 0.40378890615038576,
+        "minDepth": 6.088926699486533,
+        "full": true
+      },
+      "left2": {
+        "ndc": [
+          -0.9801787482789013,
+          -0.727343570272854,
+          -0.5292709416543465,
+          -0.021724989330085175
+        ],
+        "margin": 0.01982125172109872,
+        "minDepth": 3.9635589069961727,
+        "full": false
+      },
+      "right1": {
+        "ndc": [
+          0.511855460055724,
+          -0.4603408856823595,
+          0.8501415989188538,
+          0.0464950467379733
+        ],
+        "margin": 0.14985840108114623,
+        "minDepth": 5.5450768341710965,
+        "full": true
+      },
+      "right2": {
+        "ndc": [
+          0.7013296659378482,
+          -0.8926940666678033,
+          1.2812308031986293,
+          -0.06285989029426994
+        ],
+        "margin": -0.28123080319862925,
+        "minDepth": 3.419709091380327,
+        "full": false
+      }
+    },
+    "rankMargin": 0.14985840108114623,
+    "bodyConflicts": [],
+    "canonicalConflicts": [],
+    "pathSamples": [
+      {
+        "point": [
+          -0.95,
+          -3.95,
+          5.82
+        ],
+        "nearest": 1.1734138174498991,
+        "canonicalNearest": 1.1734138229968145,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.9068965517241379,
+          -3.972413793103448,
+          5.82
+        ],
+        "nearest": 1.2083552212202846,
+        "canonicalNearest": 1.2083552268849056,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.8637931034482758,
+          -3.9948275862068967,
+          5.82
+        ],
+        "nearest": 1.2442127089318002,
+        "canonicalNearest": 1.244212714703258,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.8206896551724138,
+          -4.017241379310345,
+          5.82
+        ],
+        "nearest": 1.280909348952377,
+        "canonicalNearest": 1.2809093548208392,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.7775862068965517,
+          -4.039655172413793,
+          5.82
+        ],
+        "nearest": 1.318375070360823,
+        "canonicalNearest": 1.3003448275862075,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.7344827586206897,
+          -4.062068965517241,
+          5.82
+        ],
+        "nearest": 1.356546152113269,
+        "canonicalNearest": 1.2779310344827595,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.6913793103448276,
+          -4.084482758620689,
+          5.82
+        ],
+        "nearest": 1.3546285640906688,
+        "canonicalNearest": 1.2555172413793114,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.6482758620689655,
+          -4.106896551724138,
+          5.82
+        ],
+        "nearest": 1.3509047469218332,
+        "canonicalNearest": 1.2331034482758625,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.6051724137931034,
+          -4.129310344827586,
+          5.82
+        ],
+        "nearest": 1.3489215301901913,
+        "canonicalNearest": 1.2106896551724144,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.5620689655172413,
+          -4.151724137931034,
+          5.82
+        ],
+        "nearest": 1.3486865924722693,
+        "canonicalNearest": 1.1882758620689664,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.5189655172413793,
+          -4.174137931034482,
+          5.82
+        ],
+        "nearest": 1.3502008463807829,
+        "canonicalNearest": 1.1658620689655184,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.4758620689655172,
+          -4.196551724137931,
+          5.82
+        ],
+        "nearest": 1.3534584209237497,
+        "canonicalNearest": 1.1434482758620694,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.4327586206896551,
+          -4.218965517241379,
+          5.82
+        ],
+        "nearest": 1.3584467746365878,
+        "canonicalNearest": 1.1210344827586214,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.3896551724137931,
+          -4.241379310344827,
+          5.82
+        ],
+        "nearest": 1.3651469344436131,
+        "canonicalNearest": 1.0986206896551733,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.346551724137931,
+          -4.2637931034482754,
+          5.82
+        ],
+        "nearest": 1.3735338497722396,
+        "canonicalNearest": 1.0762068965517253,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.3034482758620689,
+          -4.286206896551724,
+          5.82
+        ],
+        "nearest": 1.3835768468244218,
+        "canonicalNearest": 1.0537931034482764,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.2603448275862068,
+          -4.308620689655172,
+          5.82
+        ],
+        "nearest": 1.3952401644219468,
+        "canonicalNearest": 1.0313793103448283,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.21724137931034482,
+          -4.3310344827586205,
+          5.82
+        ],
+        "nearest": 1.4084835506717357,
+        "canonicalNearest": 1.0089655172413803,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.17413793103448272,
+          -4.3534482758620685,
+          5.82
+        ],
+        "nearest": 1.4232628988906606,
+        "canonicalNearest": 0.9865517241379322,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.13103448275862062,
+          -4.375862068965517,
+          5.82
+        ],
+        "nearest": 1.4395309017015023,
+        "canonicalNearest": 0.9641379310344833,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.08793103448275863,
+          -4.3982758620689655,
+          5.82
+        ],
+        "nearest": 1.457237703772979,
+        "canonicalNearest": 0.9417241379310353,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.04482758620689653,
+          -4.4206896551724135,
+          5.82
+        ],
+        "nearest": 1.4763315360685947,
+        "canonicalNearest": 0.9193103448275872,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          -0.0017241379310344307,
+          -4.443103448275862,
+          5.82
+        ],
+        "nearest": 1.4967593174030607,
+        "canonicalNearest": 0.8968965517241392,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.04137931034482767,
+          -4.4655172413793105,
+          5.82
+        ],
+        "nearest": 1.451592913373302,
+        "canonicalNearest": 0.8744827586206902,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.08448275862068977,
+          -4.4879310344827585,
+          5.82
+        ],
+        "nearest": 1.4037094524151197,
+        "canonicalNearest": 0.8520689655172422,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.12758620689655187,
+          -4.510344827586207,
+          5.82
+        ],
+        "nearest": 1.3558757458530735,
+        "canonicalNearest": 0.8296551724137942,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.17068965517241375,
+          -4.532758620689655,
+          5.82
+        ],
+        "nearest": 1.3080972518642526,
+        "canonicalNearest": 0.8072413793103461,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.21379310344827585,
+          -4.555172413793104,
+          5.82
+        ],
+        "nearest": 1.2603802494589074,
+        "canonicalNearest": 0.7848275862068972,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.25689655172413794,
+          -4.577586206896552,
+          5.82
+        ],
+        "nearest": 1.2127319971314747,
+        "canonicalNearest": 0.7624137931034491,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      },
+      {
+        "point": [
+          0.30000000000000004,
+          -4.6,
+          5.82
+        ],
+        "nearest": 1.1651609293380896,
+        "canonicalNearest": 0.7400000000000011,
+        "down": {
+          "role": "Shell_Floor",
+          "distance": 1.6200000017881395
+        },
+        "up": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 1.1200000006705524
+        },
+        "pass0": true
+      }
+    ],
+    "gates": {
+      "physical": true,
+      "knownView": true,
+      "architecture": true,
+      "leftRack": true,
+      "rightRack": true,
+      "cloth": true,
+      "fitting": true,
+      "wholeStockedLeft": true,
+      "wholeRight": true
+    },
+    "passed": true,
+    "rays": [
+      {
+        "ndc": [
+          -0.95,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.204419891645598
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.121144967591892
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.042071201648494
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.9674497969261764
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.8975364936980808
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.83258895329677
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.7728636321502327
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.718612163874662
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.6700773017031483
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.6274885130461896
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.591057359710754
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5609728369967684
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5373968773054267
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5204602434847736
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5102590390153385
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5068520431672368
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.510259039015338
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5204602434847736
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.5373968773054267
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.56097283699677
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.591057359710754
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.6274885130461896
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.6700773017031483
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.718612163874661
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.772863632150233
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.8325889532967685
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.8975364936980808
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.9674497969261764
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.042071201648494
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.121144967591892
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.204419891645598
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.619444113551413
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.52581480321052
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.436866919011972
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.352887454370345
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.274169279887653
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.2010081629514335
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.1336991722381615
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.072532482039769
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.017788632731216
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.969733352086508
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.928612094030212
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.894644501540744
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.868019042188302
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.848888091047815
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.837363740045597
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.8335145909142447
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.8373637400455958
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.848888091047815
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.868019042188302
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.894644501540744
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.928612094030212
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 3.969733352086508
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.017788632731215
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.072532482039769
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.133699172238163
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.2010081629514335
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.274169279887652
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.352887454370345
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.436866919011971
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.525814803210518
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.8312499999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.619444113551413
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.145841511415456
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.039390916294305
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.938219398376232
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.842657836190343
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.753044611928111
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.669722188759055
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.593032944585215
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.523314273024626
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.460893012357297
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.40607932242427
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.359160193883444
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.320392837350308
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.289998253468695
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.268155319707537
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.2549957372690415
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.250600156196107
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.254995737269041
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.268155319707535
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.289998253468695
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.320392837350308
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.359160193883444
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.40607932242427
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.460893012357298
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.523314273024626
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.593032944585215
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.669722188759053
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.753044611928112
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-right2",
+          "distance": 4.480148220589387
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.93821939837623
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.039390916294305
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.145841511415456
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.831719905368895
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left2",
+          "distance": 5.327438775588918
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left2",
+          "distance": 5.186559718126275
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left2",
+          "distance": 5.063135209193381
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.378412657010297
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.282160870915385
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left2",
+          "distance": 4.712652541011052
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.1129439849031275
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.04076067296827
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.977355107780148
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.923066454270331
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.878199103644062
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.843014909520798
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.817726026903449
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.8024887781420365
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.7973989406211155
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.802488778142036
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.81772602690345
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.8430149095207975
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.878199103644062
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.923066454270331
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.977355107780148
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.04076067296827
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.1129439849031275
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.193539059329944
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.282160870915385
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.378412657010295
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.48189252807483
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.592199246007951
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.708937104414121
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.831719905368896
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.739728363537851
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6129466209604635
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.475641013240451
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.345857804406027
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.224067579630674
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.110748269939454
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.006379343832367
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.911434888938041
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.8263756565279365
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.751640231838086
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.687635593346786
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.634727424605534
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.593230629715519
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.56340056309661
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.545425501657124
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.539420852768304
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.545425501657124
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.56340056309661
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.593230629715519
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.634727424605533
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.687635593346786
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.751640231838086
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.8263756565279365
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 5.911434888938041
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.006379343832369
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.110748269939455
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.224067579630672
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.3458578044060285
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.475641013240449
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6129466209604635
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.475
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.757316087891161
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.69673138027258
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+          "distance": 5.064430078518563
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.248353419963012
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.570183474964792
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+          "distance": 4.555106928063
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+          "distance": 4.784902311366617
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.159777101734772
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.04493753660429
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.94203104044746
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.851595315119338
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.774129839436491
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.710083838870555
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.659844479531718
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6237259289749995
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6019599511472125
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.594688660935937
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6019599511472125
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.6237259289749995
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.659844479531718
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.7100838388705535
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.774129839436491
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.851595315119338
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 6.942031040447458
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.044937536604289
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.159777101734773
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.285985501093477
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.422982865500399
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.570183474964792
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-right1",
+          "distance": 6.811442499500505
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 7.892871737340789
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.977568547463108
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.664603563952957
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+          "distance": 5.0256637440632685
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_2_cloth",
+          "distance": 4.8460313455027615
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+          "distance": 4.6612432308869245
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+          "distance": 4.95462796947997
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+          "distance": 4.753109161175969
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left1",
+          "distance": 7.053893033211408
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.548280961018037
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.373296097007724
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.231551574972922
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.090843043931171
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.970200857313443
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.847338424775422
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.986247969572218
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.20879410875428
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.199640938498007
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.20879410875428
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.23619258631065
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.281655288463242
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.344886980320151
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.42548761265219
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.522964431865665
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.636746048251736
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.766197596243755
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 8.910636155182226
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 9.069345703133415
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 9.24159102509419
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-right2",
+          "distance": 4.265030301503408
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-right1",
+          "distance": 6.754943049994397
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.44927675235083
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.952372220092473
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.643456410731531
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+          "distance": 4.998059043923141
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_2_cloth",
+          "distance": 4.8167918290396505
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+          "distance": 4.678045832798226
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+          "distance": 4.891992806714563
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+          "distance": 4.731685400382731
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-left1",
+          "distance": 7.010991205399973
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.47576882793443
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.301696703820582
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth",
+          "distance": 6.569982937906542
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.0207587748712
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.900847584608075
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.7788471200236655
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.934961577332924
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.185928550900005
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.118166856167765
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.073785071816907
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.052323595938713
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.053184945544213
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.07564476864626
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.118866719708256
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.181920232136415
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.086664071094651
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.17488236033676
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.516011124835545
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.394617567996987
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.524170081398985
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-right2",
+          "distance": 4.23549456863477
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.03559698618343
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.436089179310926
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          -0.11875000000000002
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.940198667591758
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.63334886626298
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.88299340887659
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.17297515211671
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.512255845661885
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.91248686303234
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.389085531050785
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.61201290957305
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth",
+          "distance": 7.007551985862092
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth",
+          "distance": 6.516217021305457
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth",
+          "distance": 6.548899196872953
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.970248984259321
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.851138020679814
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.729981993885094
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.903528090990018
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.12228920742696
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.0552010706729
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.011397959734097
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.990423803462287
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.991684702032812
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.014459928702234
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.057916801009393
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.121128452700471
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.032919722843316
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.121152022577323
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.523303008134318
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.34074477195778
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.470147601363161
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.774870623137906
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.037661494630779
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.437512717477453
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.941183048525403
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.634285511369407
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.883935402518964
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.173890920176215
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.51309867885935
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.913187844584052
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.389542585317875
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.576237467652986
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.387973844902474
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.216194897893638
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.077093649677192
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.939081413985468
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.820842130083273
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.700515978348025
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.891858442635572
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.084489129405817
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.017954496011264
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.97455609935859
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.95384280307802
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.955226750653502
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.977994239648643
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.021320426468467
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.084286905819296
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 8.999992913826006
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.087829217881541
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.550856040411698
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.306405806212746
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.435204114897529
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.796422865617677
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.056162978884679
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.453631141342985
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.11874999999999991
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.955396043279979
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.646216071859256
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.896800063217329
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.187776736484538
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.5281000622285426
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.929405892637992
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.407083129532461
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.558851010057785
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.372101248389715
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.201701290115262
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.063812617788338
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.926895709465004
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.809598524515376
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.690088493818849
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.899719532881577
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.072050557841662
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.005953439222884
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.962791237175098
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.942119100998104
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.94335759044902
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.965803310093381
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.008643291956854
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.070972198092774
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 8.987519054053685
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.074560043798085
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.598717494450387
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.291268926751279
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.419019104017998
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.836531347477571
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.091112967652778
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.48445209247696
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.23750000000000004
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 7.982842731286745
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.669036284779794
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.921468853994094
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.214497428824763
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.55710533508216
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.960963367101315
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.441502205083228
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.559400027564509
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.374332416226187
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.20545758911783
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 8.068938243450875
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.933208967837992
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "opening-atelier-stock",
+          "distance": 7.816920176298309
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.698211272722378
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.926738832609821
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.084322166736708
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.018550896408183
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.975463240862837
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.954621895169563
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.95545804713565
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.977281669431067
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.01929543811334
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.08061138962932
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 8.995007037709863
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting1",
+          "distance": 9.080870298489677
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.66680834117477
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.294895033933676
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fx-atelier-fitting2",
+          "distance": 9.421171203193653
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.89511000110293
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.142434837655392
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.529907671429532
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.35624999999999996
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.023463091260162
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.702590075920828
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.957764663368415
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.2538514862369565
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.599884561370094
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.00759703217025
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.492497287038983
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.577333961416567
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.3941038299144
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.226888433098118
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 8.076035461992985
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.941840755138939
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.824536276325816
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-front",
+          "distance": 7.72427876951781
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-stock-side",
+          "distance": 7.972413984905469
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.120493320978083
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.054940782443987
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.011774163050818
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.990564840895546
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 9.990756619514828
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.01167558960134
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.052543460876278
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.112493527426643
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.190588307598606
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.285837878864136
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.397217998662702
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.523687242040767
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-rear-reference",
+          "distance": 10.664202568190909
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.97197287899964
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 9.209966853578539
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.589856953397101
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.47499999999999987
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.077134088789293
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.746672930322839
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.0054557900922605
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.305575774101067
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 7.656138113609438
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 8.068964674858485
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.45220480373453
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.31039736547142
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.18143384242188
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.065930329599194
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.964472453596702
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.8776029262957605
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.805808816695214
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.749509127637725
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.709043337147253
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.684661583102986
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.676517122872435
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.684661583102984
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.709043337147253
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.749509127637726
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.805808816695214
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.877602926295759
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.9644724535967
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.065930329599194
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.18143384242188
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.310397365471422
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.452204803734524
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.606221280831793
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.771803716633285
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 8.948310073403318
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.664090270740546
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.59375
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-east-reference",
+          "distance": 8.143673226851105
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "wall-atelier-facility-west-reference",
+          "distance": 6.801036276061787
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.923670714162524
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.784670131085743
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.65337712355844
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.530256598333868
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.415779069062756
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.310414932245975
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.214627736425629
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.12886652805696
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.053557438917362
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.989094768406573
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.9358319008195215
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.894072471200788
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.864062241134186
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.84598215624825
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.839943022461665
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.84598215624825
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.864062241134187
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.894072471200788
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.9358319008195215
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.989094768406571
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.053557438917361
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-front",
+          "distance": 5.886592272546087
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-front",
+          "distance": 5.948717293193944
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-front",
+          "distance": 6.029032420767742
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.415779069062753
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.530256598333866
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.65337712355844
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.784670131085743
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 6.923670714162526
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.7124999999999999
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 7.069924275393979
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.718242838097302
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.602342500279123
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.492237130611339
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.388281987864728
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.2908396059678955
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.200276104675506
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.116956738833061
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.041240704704404
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.973475273075912
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.913989378750828
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.863086860267236
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.821039605726261
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.788080912318429
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.764399399639412
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.750133822231767
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.745369099699774
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.750133822231767
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.764399399639412
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.788080912318428
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.82103960572626
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.863086860267236
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.913989378750828
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.973475273075911
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.041240704704403
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.116956738833062
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.200276104675507
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.290839605967896
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.388281987864728
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.492237130611337
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.602342500279123
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.83125
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 5.718242838097302
+        }
+      },
+      {
+        "ndc": [
+          -0.95,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.822628178321722
+        }
+      },
+      {
+        "ndc": [
+          -0.8866666666666666,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.727108699858828
+        }
+      },
+      {
+        "ndc": [
+          -0.8233333333333333,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.636408108188051
+        }
+      },
+      {
+        "ndc": [
+          -0.76,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.5508145427511435
+        }
+      },
+      {
+        "ndc": [
+          -0.6966666666666667,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.470621347286215
+        }
+      },
+      {
+        "ndc": [
+          -0.6333333333333333,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.3961240690589785
+        }
+      },
+      {
+        "ndc": [
+          -0.5700000000000001,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.327616873264159
+        }
+      },
+      {
+        "ndc": [
+          -0.5066666666666667,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.265388393149463
+        }
+      },
+      {
+        "ndc": [
+          -0.44333333333333336,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.209717075828279
+        }
+      },
+      {
+        "ndc": [
+          -0.38,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.160866129074423
+        }
+      },
+      {
+        "ndc": [
+          -0.31666666666666665,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.119078222259182
+        }
+      },
+      {
+        "ndc": [
+          -0.2533333333333334,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.084570140119212
+        }
+      },
+      {
+        "ndc": [
+          -0.19000000000000006,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.05752762522569
+        }
+      },
+      {
+        "ndc": [
+          -0.1266666666666667,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.038100667496826
+        }
+      },
+      {
+        "ndc": [
+          -0.06333333333333346,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.026399501249165
+        }
+      },
+      {
+        "ndc": [
+          -1.1102230246251565e-16,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.022491548522289
+        }
+      },
+      {
+        "ndc": [
+          0.06333333333333324,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.0263995012491645
+        }
+      },
+      {
+        "ndc": [
+          0.12666666666666648,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.038100667496826
+        }
+      },
+      {
+        "ndc": [
+          0.18999999999999995,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.057527625225691
+        }
+      },
+      {
+        "ndc": [
+          0.2533333333333332,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.084570140119212
+        }
+      },
+      {
+        "ndc": [
+          0.31666666666666665,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.119078222259183
+        }
+      },
+      {
+        "ndc": [
+          0.3799999999999999,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.160866129074423
+        }
+      },
+      {
+        "ndc": [
+          0.44333333333333313,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.209717075828279
+        }
+      },
+      {
+        "ndc": [
+          0.5066666666666666,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.265388393149463
+        }
+      },
+      {
+        "ndc": [
+          0.5699999999999998,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-rear",
+          "distance": 4.164928511085305
+        }
+      },
+      {
+        "ndc": [
+          0.6333333333333331,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-rear",
+          "distance": 4.216850000317174
+        }
+      },
+      {
+        "ndc": [
+          0.6966666666666665,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-rear",
+          "distance": 4.276977682832879
+        }
+      },
+      {
+        "ndc": [
+          0.7599999999999998,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-rear",
+          "distance": 4.347692962060269
+        }
+      },
+      {
+        "ndc": [
+          0.823333333333333,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.63640810818805
+        }
+      },
+      {
+        "ndc": [
+          0.8866666666666665,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.72710869985883
+        }
+      },
+      {
+        "ndc": [
+          0.95,
+          0.95
+        ],
+        "kind": "grid",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.822628178321722
+        }
+      },
+      {
+        "ndc": [
+          -1,
+          -1
+        ],
+        "kind": "corner",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.120634888827149
+        }
+      },
+      {
+        "ndc": [
+          -1,
+          1
+        ],
+        "kind": "corner",
+        "hit": {
+          "role": "ceiling-atelier-facility-fitout-reference",
+          "distance": 4.603722605659455
+        }
+      },
+      {
+        "ndc": [
+          1,
+          -1
+        ],
+        "kind": "corner",
+        "hit": {
+          "role": "Shell_Floor",
+          "distance": 4.120634888827149
+        }
+      },
+      {
+        "ndc": [
+          1,
+          1
+        ],
+        "kind": "corner",
+        "hit": {
+          "role": "fixture-fictional-atelier-facility-xfx6-main-right-rear",
+          "distance": 4.524757888284759
+        }
+      }
+    ]
+  }
+}

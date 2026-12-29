@@ -1,0 +1,78 @@
+{
+  "terminal": "STREAMED_EXR_EXISTING_ACTUAL_AND_SYNTHETIC_BENCHMARK_RECEIPTS_ONLY",
+  "map": [
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/full-receipt.json",
+      "sha": "2f9e4ac67a197319da4e898a2b564f3ae321a23a"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/stream-receipt.json",
+      "sha": "db9c793a7cfc08d7d6edffd49704231af0621b67"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/synthetic-1080p-fixture.json",
+      "sha": "35b0bb61a25f3adb3bf84dcd058871aba109cd19"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/synth-full-receipt.json",
+      "sha": "e9f3156b298ecb83680b3700afb25db436c2f319"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/synth-stream-receipt.json",
+      "sha": "3080e96a29c0d8936b4807391fabf231d4d1c966"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/renderer-settings-readonly.json",
+      "sha": "275249b10998d70bf940ae3bea4efdb01e12ca54"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/renderer-settings-readonly.log",
+      "sha": "8730608580dbf90b40eb295ed0ea226556ed0d95"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/adapter-stream/receipt.json",
+      "sha": "734f59a627f57f42bb4e045f4df0dd9e16cf57cb"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/adapter-full/receipt.json",
+      "sha": "31adee223ba06d5310e4027cf2767601db84ece6"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/adapter-negative.json",
+      "sha": "16a7200694dc9817460c70c4610dc5ada578a161"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/adapter-v2-stream/receipt.json",
+      "sha": "015a29338d062d0bc99009f76ec4cdfa019a1585"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/adapter-v2-full/receipt.json",
+      "sha": "b9292166aa94980a5dc7841a690464fa2bedd808"
+    },
+    {
+      "path": "evidence/atelier-streamed-exr-memory-actual-v1/summary.json",
+      "sha": "ba10ddde91b973f1d976084dffebde721296877d"
+    }
+  ],
+  "sourceActualBManifestGit": "d4408def325dbe57da274b88446b3b9f56a44a59",
+  "syntheticFixture": {
+    "terminal": "SYNTHETIC_EXACT_CHANNEL_REPEAT_FIXTURE_ONLY",
+    "sourceSHA256": "c71a680b64d2cee29eab27cb512eadc036b2889215bf105f87742198b489e8aa",
+    "syntheticSHA256": "92440021934a8a96c74d2318279a31535a32166dedf6debd85112b367ec6a5bf",
+    "width": 1920,
+    "height": 1080,
+    "channels": [
+      "ViewLayer.Combined.A",
+      "ViewLayer.Combined.B",
+      "ViewLayer.Combined.G",
+      "ViewLayer.Combined.R",
+      "ViewLayer.Debug Sample Count.X"
+    ],
+    "scale": 3,
+    "uncompressedChannelBytes": 41472000,
+    "rendered": false,
+    "qualityClaim": false
+  },
+  "notes": "All receipts exact UTF8 readback; actual original EXR and decoded derivative NPY already preserved in prior B raw archive, exact aliases only. Synthetic fixture generated from known source channel repeat, exact hash+generator retained, no synthetic render/quality claim; large synthetic regenerated data not duplicated.",
+  "rendererRssImprovementClaim": false
+}

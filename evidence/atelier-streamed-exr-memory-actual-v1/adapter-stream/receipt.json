@@ -1,0 +1,84 @@
+{
+  "terminal": "PASS_STREAMED_EXR_DERIVATIVE_ONLY",
+  "scope": "captured-frame diagnostic only; no accepted CG package/job/frame admission",
+  "backend": "stream",
+  "sourceReceiptSHA256": "708dc877b53c3bdc45db942fb1b458d5cf569c5863f0092ca927e7fb4e6a79b1",
+  "sourceEXRSHA256": "c71a680b64d2cee29eab27cb512eadc036b2889215bf105f87742198b489e8aa",
+  "sourceRawSHA": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+  "sourceNativeSHA": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+  "sourceFrame": "B",
+  "result": {
+    "header": {
+      "dataWindow": [
+        0,
+        0,
+        639,
+        359
+      ],
+      "displayWindow": [
+        0,
+        0,
+        639,
+        359
+      ],
+      "width": 640,
+      "height": 360,
+      "channels": [
+        "ViewLayer.Combined.A",
+        "ViewLayer.Combined.B",
+        "ViewLayer.Combined.G",
+        "ViewLayer.Combined.R",
+        "ViewLayer.Debug Sample Count.X"
+      ],
+      "fileBytes": 2740664,
+      "peakDecodedBlockBytes": 204800,
+      "selectedChannels": [
+        "ViewLayer.Combined.R",
+        "ViewLayer.Combined.G",
+        "ViewLayer.Combined.B",
+        "ViewLayer.Debug Sample Count.X"
+      ]
+    },
+    "combinedSHA256": "0ce0edcc45a5f0eee6da4264ccb1a34c064d336478582b6b8db446a9c2903fff",
+    "sampleCountSHA256": "e22628d5f286a024319b37308b8dc5909af686030e1ec412c2c091404133bec8",
+    "histogram": [
+      [
+        80,
+        16
+      ],
+      [
+        96,
+        13
+      ],
+      [
+        112,
+        33
+      ],
+      [
+        128,
+        43
+      ],
+      [
+        144,
+        83
+      ],
+      [
+        160,
+        156
+      ],
+      [
+        176,
+        474
+      ],
+      [
+        192,
+        229582
+      ]
+    ]
+  },
+  "peakRssKiB": 26080,
+  "seconds": 0.11530256500009273,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "qualityAdmission": false
+}

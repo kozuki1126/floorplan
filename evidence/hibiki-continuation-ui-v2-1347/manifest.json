@@ -1,0 +1,119 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI full-width V2 reference ZIP private action source-only",
+  "baseActualProof": "756cd0231964871becdc26cd59daa32e7aa4ea39",
+  "base": [
+    1341,
+    "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+  ],
+  "candidate": [
+    1347,
+    "452c9abcd542ebcd2b2da52a9d0aa4f8298e0135e416826a8ee036db71973038"
+  ],
+  "transformed": [
+    1347,
+    "627a0b8957e88ffb07858a976b7a6dbf3aaaf82dc1c18ef82975b9a1ca11a1ef"
+  ],
+  "expectedTargets": [
+    8,
+    28
+  ],
+  "privateFlag": "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE",
+  "defaultOffExistingPilotsExact": true,
+  "sevenConflicts": true,
+  "ordinaryRaw3x14": true,
+  "privateExactArchiveSHA": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+  "browserActual": false,
+  "realDownload": false,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/hibikiContinuationReferencePrivateBuildTransformV2.test.ts",
+      "bytes": 3466,
+      "sha256": "30b91e5436b11da23cacd5a4408b3c6ff1b2266bac5ce0e41d253089f2003b58",
+      "git": "e4a7be2d48c7a5ad9f0e6643689cf2eb351a96e2"
+    },
+    {
+      "name": "payload/hibikiContinuationReferencePrivateBuildTransformV2.ts",
+      "bytes": 11568,
+      "sha256": "cd274e371baf43485cf2281e42da3d0c1aba25f978a58fd5604cd1d7d3aca566",
+      "git": "f7018dc70650cfbb34104c7c94068bf884d7c771"
+    },
+    {
+      "name": "payload/hibikiContinuationReferenceSessionV2.test.ts",
+      "bytes": 9149,
+      "sha256": "607f10618ce179138056389b843a3417f87913257d247b05451a72d1d47cfc28",
+      "git": "ad4964077d7220184a564e7ce8c82ecc9916c154"
+    },
+    {
+      "name": "payload/hibikiContinuationReferenceSessionV2.ts",
+      "bytes": 11532,
+      "sha256": "5ddd2ef8019866fcf4fff023af5f0609ffac62769c26cbb21938fd5398dddf70",
+      "git": "15e8c91d50bf4642f440ea6da7646be359d8dd79"
+    },
+    {
+      "name": "payload/useHibikiContinuationDrawingReferenceAppActionV2.test.tsx",
+      "bytes": 1813,
+      "sha256": "df719ab5eb8242fe38ad7a24a82f16c1172d1fb77325ade3eb5f1de9b8d540be",
+      "git": "3a4456920ba7862fd437b30a1bee242720a97cb4"
+    },
+    {
+      "name": "payload/useHibikiContinuationDrawingReferenceAppActionV2.tsx",
+      "bytes": 4543,
+      "sha256": "a6b674a920725f42c7d363f14e7a3d8637453b14b2a74fbaed7f5fd2cc990bdc",
+      "git": "f18d2b2dec92ba42c78378a7c218fe0a81ccb905"
+    },
+    {
+      "name": "payload/vite.config.ts",
+      "bytes": 4260,
+      "sha256": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+      "git": "acf2be6af04624cb8a029ff99ee26f14f3df1902"
+    },
+    {
+      "name": "runners/build-gates.py",
+      "bytes": 4220,
+      "sha256": "a245ce927c847119d59685cd1d4ef0a66885c5dbe3b41c72b8c24f16cd366bb8",
+      "git": "41609a21bd6245a0ad2f0b039bcb2e24f7b86c2b"
+    },
+    {
+      "name": "runners/raw-gate.py",
+      "bytes": 1544,
+      "sha256": "ae12031a1a992e3552213f6ff39827136e7286ff818dc9f5d346b090cdb2771f",
+      "git": "e1bdf7ec7ee490be795bc90757e2e7bb60270160"
+    },
+    {
+      "name": "runners/raw-worker-B.test.ts",
+      "bytes": 6359,
+      "sha256": "3271fdebe8ab21ca15f1ff8e3eb242c447945b0664b66374fc1b3c7237883930",
+      "git": "0e1591223f5e11c916ad387c138f329c7f3f8c2e"
+    },
+    {
+      "name": "runners/raw-worker-common.test.ts",
+      "bytes": 4468,
+      "sha256": "ec75b6c1ca6cbf91a0d196f4d9ec2fa4c3a61924c3092aa4fdeac1374b74989b",
+      "git": "1dd1fbac9f8a346ea137b34d3b3db0a2f4b59c58"
+    },
+    {
+      "name": "runners/source-pins.json",
+      "bytes": 3145,
+      "sha256": "d99891929453afcf5fc39aaba414fd37429cbc02e83dba0ae9ff715c31d88b7f",
+      "git": "b870f44d74ee8cbdf26347075c6d89b6f2bd0689"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 10510,
+      "sha256": "7670f291b71b56e2a0bfc18226925ed4d8ba1aa25481abd269de9224dadeae43",
+      "git": "380fe8fc745bd63749b2971207bdfe46ad123780"
+    },
+    {
+      "name": "runners/transformed-typecheck.py",
+      "bytes": 2637,
+      "sha256": "b5172824cfbf6b18a853277e479a554fef1bcbb0e6e685487ecb4a036bf4b791",
+      "git": "b7ef382c6b4134df27d8398d2f84dc0a0a91b42f"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+--- a/src/lib/planSvg.ts
++++ b/src/lib/planSvg.ts
+@@ -1299,7 +1299,47 @@
+   const svg=buildPlanSvgInternal(document,options,value=>{observation=value;});
+   return {svg,observation};
+ }
+-function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptions, observe?: (value:PlanOpeningScheduleObservation)=>void): string {
++/** Diagnostic only: captures the actual common primary geometry prefix before a
++ * known dense table HOLD. This is not a complete SVG, export, or drawing admission. */
++export interface DensePrimaryLayoutObservationV1 {
++ projectId:string;levelId:string;revision:string;drawingNumber:string;drawingIdentity:string;
++ paperMm:readonly [number,number];viewBox:readonly [number,number];scale:PlanDrawingScaleResolution;
++ plan:{originX:number;originY:number;width:number;height:number;areaWidth:number};
++ panel:{x:number;y:number;width:number;height:number;columns:number;rowsPerColumn:number;detailReserve:number};
++ footprintOk:boolean;layersAllVisible:boolean;verticalCount:number;ceilingCount:number;verticalDiagnosticCount:number;
++ wallPhaseLengthM:Readonly<Record<ProjectPhase,number>>;
++ zoneRows:ReadonlyArray<{sourceId:string;rowNumber:number;name:string;kind:string;widthM:number;depthM:number;areaM2:number}>;
++ openingRows:ReadonlyArray<{
++  sourceId:string;hostWallId:string;mark:string;origin:'registered'|'derived';name:string;kind:Opening['kind'];
++  widthM:number;heightM:number;offsetM:number;sillM:number;placedWidthM:number;placedCenterOffsetM:number;wallLengthM:number;
++  operation:string;variant:string;handing:string;opensToward:string;leafCount:number;
++  derivedZoneId:string|null;derivedBoundaryEdgeId:string|null;derivedRole:'entrance'|'receiving'|null;
++ }>;
++ allPlanOpeningIds:readonly string[];fixtureIds:readonly string[];wallIds:readonly string[];obstacleIds:readonly string[];
++ commonPrefix:string;commonPrefixPartCount:number;
++}
++const DENSE_PRIMARY_HOLD_V1='製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）';
++/** Existing main renderer, real source and normal dense exception; no primary
++ * SVG is returned even for ordinary-fitting sources, no catch-to-SVG fallback. */
++export function observeDensePrimaryLayoutV1(document:FloorplanDocument,levelId:string):
++ {ok:true;terminal:'DENSE_PRIMARY_LAYOUT_OBSERVATION_ONLY';observation:DensePrimaryLayoutObservationV1;ordinaryHold:string;primaryPlanRendered:false;drawingSetComplete:false}|
++ {ok:false;issue:string;primaryPlanRendered:false;drawingSetComplete:false}{
++ const fail=(issue:string)=>({ok:false as const,issue,primaryPlanRendered:false as const,drawingSetComplete:false as const});
++ if(document.levels.filter(l=>l.id===levelId).length!==1)return fail('level-unconfirmed');
++ let observation:DensePrimaryLayoutObservationV1|null=null;
++ try{buildPlanSvgInternal(document,{levelId,drawingScaleMode:'jis',respectLayerVisibility:false},undefined,value=>{observation=value;});return fail('ordinary-single-sheet-not-held');}
++ catch(e){
++  if(!(e instanceof Error)||e.message!==DENSE_PRIMARY_HOLD_V1)return fail('ordinary-plan-other-hold');
++  const o=observation as DensePrimaryLayoutObservationV1|null;
++  if(!o||o.projectId!==document.project.id||o.levelId!==levelId||o.revision!==document.updatedAt||!o.footprintOk||!o.layersAllVisible||o.scale.mode!=='jis'||o.scale.denominator===null||o.scale.physicalMillimetersPerMeter===null||o.verticalCount||o.ceilingCount||o.verticalDiagnosticCount||document.verticalConnections.length||o.drawingNumber!=='FP-01')return fail('unsupported-primary-layout');
++  if(o.openingRows.length!==o.allPlanOpeningIds.length||new Set(o.openingRows.map(r=>r.mark)).size!==o.openingRows.length||new Set(o.allPlanOpeningIds).size!==o.allPlanOpeningIds.length||JSON.stringify(o.openingRows.map(r=>r.sourceId))!==JSON.stringify(o.allPlanOpeningIds))return fail('opening-geometry-lineage-unconfirmed');
++  if(o.openingRows.some(r=>![r.widthM,r.heightM,r.offsetM,r.sillM,r.placedWidthM,r.placedCenterOffsetM,r.wallLengthM].every(Number.isFinite)||Math.abs(r.widthM-r.placedWidthM)>1e-9||Math.abs(r.offsetM-r.placedCenterOffsetM)>1e-9))return fail('opening-authored-placed-disagreement');
++  if(new Set(o.zoneRows.map(r=>r.sourceId)).size!==o.zoneRows.length||new Set(o.zoneRows.map(r=>r.kind)).size>10||o.zoneRows.some((r,i)=>r.rowNumber!==i+1||![r.widthM,r.depthM,r.areaM2].every(Number.isFinite)))return fail('zone-layout-lineage-unconfirmed');
++  if(!o.commonPrefix.startsWith('<svg ')||o.commonPrefix.endsWith('</svg>')||o.commonPrefix.includes('id="zone-schedule"'))return fail('common-prefix-unconfirmed');
++  return {ok:true,terminal:'DENSE_PRIMARY_LAYOUT_OBSERVATION_ONLY',observation:o,ordinaryHold:DENSE_PRIMARY_HOLD_V1,primaryPlanRendered:false,drawingSetComplete:false};
++ }
++}
++function buildPlanSvgInternal(document: FloorplanDocument, options: PlanSvgOptions, observe?: (value:PlanOpeningScheduleObservation)=>void, denseObserve?: (value:DensePrimaryLayoutObservationV1)=>void): string {
+   const sourceAabbV2=sourceAabbMetadataEnabled(options.fixtureProjectionMetadata);
+ 
+   const {
+@@ -2770,6 +2810,30 @@
+     `</g>`,
+   );
+ 
++  // Diagnostic observation only, before the original dense schedule branch.
++  // All preceding primary plan geometry/marks and later HOLD are untouched.
++  if(denseObserve&&sidePanelLayout){
++    const wallLength=(phase:ProjectPhase)=>walls.filter(wall=>wall.phase===phase).reduce((total,wall)=>total+Math.hypot(wall.end.x-wall.start.x,wall.end.y-wall.start.y),0);
++    denseObserve({
++     projectId:project.id,levelId:resolvedLevelId,revision:document.updatedAt,drawingNumber,drawingIdentity,
++     paperMm:[SHEET_WIDTH_MM,SHEET_HEIGHT_MM],viewBox:[VIEW_W,VIEW_H],scale:{...drawingScale},
++     plan:{originX,originY,width:planW,height:planH,areaWidth:planAreaW},
++     panel:{x:MARGIN+planAreaW+PANEL_GAP,y:plotTop,width:scheduleW,height:drawH,columns:scheduleColumns,rowsPerColumn:scheduleRowsPerColumn,detailReserve:detailScheduleReserve},
++     footprintOk:footprintResolution.ok,layersAllVisible:showSpaces&&showFixtures&&showObstacles&&showWalls&&showOpenings&&showCeilings&&showAnnotations,
++     verticalCount:verticalConnections.length,ceilingCount:ceilings.length,verticalDiagnosticCount:verticalDiagnostics.length,
++     wallPhaseLengthM:{new:wallLength('new'),existing:wallLength('existing'),demolish:wallLength('demolish')},
++     zoneRows:zones.map((z,i)=>({sourceId:z.id,rowNumber:i+1,name:z.name,kind:z.kind,widthM:z.width,depthM:z.depth,areaM2:zoneArea(z)})),
++     openingRows:openingEntries.map(({opening:o,geometry:g,mark,exteriorPlan:d})=>({
++      sourceId:o.id,hostWallId:o.hostWallId,mark,origin:d?'derived':'registered',name:o.name,kind:o.kind,
++      widthM:o.width,heightM:o.height,offsetM:o.offset,sillM:o.sillHeight,placedWidthM:g.placement.placedWidthM,placedCenterOffsetM:g.placement.centerOffsetM,wallLengthM:g.placement.frame.lengthM,
++      operation:g.semantics.operation,variant:g.semantics.variant,handing:g.semantics.handing,opensToward:g.semantics.opensToward,leafCount:g.semantics.leafCount,
++      derivedZoneId:d?.zoneId??null,derivedBoundaryEdgeId:d?.gap.boundaryEdgeId??null,derivedRole:d?.role??null,
++     })),
++     allPlanOpeningIds:planOpenings.map(o=>o.id),fixtureIds:fixtures.map(f=>f.id),wallIds:walls.map(w=>w.id),obstacleIds:obstacles.map(o=>o.id),
++     commonPrefix:parts.join('\n'),commonPrefixPartCount:parts.length,
++    });
++  }
++
+   if (sidePanelLayout) {
+     const panelX = MARGIN + planAreaW + PANEL_GAP;
+     const panelY = plotTop;
