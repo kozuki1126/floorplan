@@ -1,0 +1,226 @@
+{
+  "schema": "THREE_OBSOLETE_RAW_A1_STAGE_RELEASE_V1_PREREG",
+  "terminal": "READONLY_EXACT_DUPLICATES_VERIFIED_ROOT_GUARD_SOURCE_ONLY",
+  "stageCount": 3,
+  "estimatedTmpAllocatedBytes": 113315840,
+  "scope": "Only three historical root-generated A1 raw physical test-stage copies; exact A0 keeper retained. Never delete A0/B stage, raw actual A0/A1/B outputs/log/receipts, source directories, Git repo, symlink target, user data or active future dependencies.",
+  "maps": [
+    {
+      "path": "evidence/obsolete-three-raw-a1-stage-release-v1/atelier1333-metadata.json.gz",
+      "restore": "/tmp/atelier1333-obsolete-stage-metadata.json.gz",
+      "git": "12786dc0932528fab3579210afa841cba1a04395",
+      "sha256": "45e65bd5ac456fa209327b97e8cff290b0817d1cdce4cef180d9a729488a95ac",
+      "bytes": 175732,
+      "rawMetadataBytes": 1119965,
+      "rawMetadataSHA256": "2db3753925b13354cffd7f28c3a516be3aefaa4f29969eda0513c4330a84d567",
+      "summary": {
+        "terminal": "EXACT_HISTORICAL_A1_GENERATED_STAGE_DUPLICATE_READONLY",
+        "key": "atelier1333",
+        "candidate": "/tmp/atelier-drawing-ui-1333-raw-stage-A1",
+        "keeper": "/tmp/atelier-drawing-ui-1333-raw-stage-A0",
+        "baseCommit": "a60d26e70cfdff10b436c35d4460e32cc391b04b",
+        "baseTree": "1e7456ef3f768ab1f82e837344c528ab62622de3",
+        "source": [
+          1327,
+          "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+        ],
+        "workerGit": "d589dbccdf4281aa74e88a7fdf59274262a18492",
+        "candidateAllocatedBytes": 37675008,
+        "fileCount": 1402,
+        "dirCount": 20,
+        "linkCount": 306,
+        "allRegularCommitTreeOrWorkerGitExact": true,
+        "allRegularDirectPairByteExact": true,
+        "allSymlinkTextsExact": true,
+        "allMetadataSeparateExact": true,
+        "sourceCanonicalFingerprintExact": true,
+        "rawActualA0A1Untouched": {
+          "A0": {
+            "outputDir": "/tmp/atelier-drawing-ui-1333-raw-A0",
+            "receiptSHA256": "ef224a809bac9ceea1f93c3fed4e14847452eb0a43faa960ae7140df78be732c",
+            "receiptGit": "776c195641ac2afba019ee75f02b555ab5cea22e",
+            "logSHA256": "aa5a28058ad5891c6d522cae8b12467adad0e3dc66b8fc751c4decd4a37808bc",
+            "logGit": "1777488aa9f21406e6862fd0f5447604523204e9",
+            "terminal": "ATELIER_UI_NATIVE_RAW_A0_PASS_ONLY",
+            "notToDelete": true
+          },
+          "A1": {
+            "outputDir": "/tmp/atelier-drawing-ui-1333-raw-A1",
+            "receiptSHA256": "0dd85c88273cdf7ed99ec874b10d89db0993aae8e3ba2591dbd599b7163f9983",
+            "receiptGit": "b768e9e066088518f1ceb3b4f2509d6924944bc9",
+            "logSHA256": "d74a7ade0c748d50af583870679f956c1b51121c3721174a7c0a193c108308e7",
+            "logGit": "0a7ae9e070526f37da6c9d68df96f1e85d234f25",
+            "terminal": "ATELIER_UI_NATIVE_RAW_A1_PASS_ONLY",
+            "notToDelete": true
+          }
+        },
+        "noWrite": true
+      }
+    },
+    {
+      "path": "evidence/obsolete-three-raw-a1-stage-release-v1/compact1337-metadata.json.gz",
+      "restore": "/tmp/compact1337-obsolete-stage-metadata.json.gz",
+      "git": "e253b5b75e99a3fbd4e0e8053dc69bbd068c0510",
+      "sha256": "1db4e4095b1f73d3d33108e206aba6c1beaecb5fa926fb1e64ab32c7a303ba9b",
+      "bytes": 172207,
+      "rawMetadataBytes": 1129934,
+      "rawMetadataSHA256": "a17787560f7e58989874d8ce4cc2f8e8c17580fb89f6440ef5d29109c98ef4a3",
+      "summary": {
+        "terminal": "EXACT_HISTORICAL_A1_GENERATED_STAGE_DUPLICATE_READONLY",
+        "key": "compact1337",
+        "candidate": "/tmp/catalog-support-compact-frozen1337-raw-stage-A1",
+        "keeper": "/tmp/catalog-support-compact-frozen1337-raw-stage-A0",
+        "baseCommit": "9004ccd86fe1ef93eb4dc0aedf5594d6df8b2616",
+        "baseTree": "44033f024d069fd7eefcc61495bd124dbd2cd9e2",
+        "source": [
+          1337,
+          "5782fae5a4ad8afd6d6185a7e7a487fc62d9e5db72ab6c0963c4c5825df8a3ea"
+        ],
+        "workerGit": "f3a673c6352feec026cb3c6b943bd9d00a0004c2",
+        "candidateAllocatedBytes": 37769216,
+        "fileCount": 1412,
+        "dirCount": 20,
+        "linkCount": 306,
+        "allRegularCommitTreeOrWorkerGitExact": true,
+        "allRegularDirectPairByteExact": true,
+        "allSymlinkTextsExact": true,
+        "allMetadataSeparateExact": true,
+        "sourceCanonicalFingerprintExact": true,
+        "rawActualA0A1Untouched": {
+          "A0": {
+            "outputDir": "/tmp/catalog-support-compact-frozen1337-raw-A0",
+            "receiptSHA256": "d87941cc2ea62a762f26bd93fb686968f1e1c7bac52f9a2909c122f7573ff78d",
+            "receiptGit": "8ba2b96efd5fc0b579665afab07ff8e903e990b2",
+            "logSHA256": "0816e5c352d7944a21a63d3232fadb3055a8ce6107829112f964ae68b180d739",
+            "logGit": "4014210899d279ea9231a86c58b387ff37a72699",
+            "terminal": "FROZEN_COMPACT_RAW_A0_PASS_ONLY",
+            "notToDelete": true
+          },
+          "A1": {
+            "outputDir": "/tmp/catalog-support-compact-frozen1337-raw-A1",
+            "receiptSHA256": "3ccf6c599dcdb6f67a9d926c5d65f2a82fda766f32ae0a3bd57e630d0c14670b",
+            "receiptGit": "56c27545faf348a8df85ba01629c129d5f6686c3",
+            "logSHA256": "51907c351e09b115677d8a9bf9a78e0272d656476e29bf91d1dc0d0073e96fce",
+            "logGit": "5bda3a4877706b049abed13f3a5a83e051118eff",
+            "terminal": "FROZEN_COMPACT_RAW_A1_PASS_ONLY",
+            "notToDelete": true
+          }
+        },
+        "noWrite": true
+      }
+    },
+    {
+      "path": "evidence/obsolete-three-raw-a1-stage-release-v1/fixture1350-metadata.json.gz",
+      "restore": "/tmp/fixture1350-obsolete-stage-metadata.json.gz",
+      "git": "ec0a09dbe6ca1d7463f2b863e658ede8819612b7",
+      "sha256": "84d9c5ebe00e816336cb35566758038af07eb1d5e4cce75f5377d08c7276e2e3",
+      "bytes": 178331,
+      "rawMetadataBytes": 1137739,
+      "rawMetadataSHA256": "a63de8cb1e3c3ae6d1d1aa0abfa2a23e1726b1126f526ac54851660543a7dd93",
+      "summary": {
+        "terminal": "EXACT_HISTORICAL_A1_GENERATED_STAGE_DUPLICATE_READONLY",
+        "key": "fixture1350",
+        "candidate": "/tmp/fixture-spec-compact-delta1350-raw-stage-A1",
+        "keeper": "/tmp/fixture-spec-compact-delta1350-raw-stage-A0",
+        "baseCommit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+        "baseTree": "be2716393945a060da18c483e003967f47fad259",
+        "source": [
+          1349,
+          "bd1642a479598b93e63b049448d8f24bc1074ed19765672bb86a40c6d37b32cd"
+        ],
+        "workerGit": "fcc33a6fffeba62fadea1783fdcfd1abe00fa4d3",
+        "candidateAllocatedBytes": 37871616,
+        "fileCount": 1424,
+        "dirCount": 20,
+        "linkCount": 306,
+        "allRegularCommitTreeOrWorkerGitExact": true,
+        "allRegularDirectPairByteExact": true,
+        "allSymlinkTextsExact": true,
+        "allMetadataSeparateExact": true,
+        "sourceCanonicalFingerprintExact": true,
+        "rawActualA0A1Untouched": {
+          "A0": {
+            "outputDir": "/tmp/fixture-spec-compact-delta1350-raw-A0",
+            "receiptSHA256": "29fad90f637fe162e570c206f23033249a485d579c80ed819cdb46407ec8be9c",
+            "receiptGit": "0571cd1d2ebaaab5f0f46f75c7f9bc5b197665d6",
+            "logSHA256": "e08a03eec83c342345becea4dc4dbdf25ffc8ced10d71c754cbd91fd8d9a2e54",
+            "logGit": "7adfdaad7765cf6eacbba8afb989dcb00d1dc878",
+            "terminal": "FIXTURE_SPEC_COMPACT_DELTA_1350_RAW_A0_PASS_ONLY",
+            "notToDelete": true
+          },
+          "A1": {
+            "outputDir": "/tmp/fixture-spec-compact-delta1350-raw-A1",
+            "receiptSHA256": "7f74d5004ac2921a0b464cca876ff15248ad828882670bd1f58074ced197cc43",
+            "receiptGit": "290c8cc6f0add294ba64cbfdcb31004c8c758de2",
+            "logSHA256": "87ce0e74c16594295083be2c4145c115467db8c7be50ae830de1ec002b3e4861",
+            "logGit": "c16f7b75ec666f0ccc0b6436d9dc16173536d0f2",
+            "terminal": "FIXTURE_SPEC_COMPACT_DELTA_1350_RAW_A1_PASS_ONLY",
+            "notToDelete": true
+          }
+        },
+        "noWrite": true
+      }
+    }
+  ],
+  "readOnlyAudit": {
+    "path": "evidence/obsolete-three-raw-a1-stage-release-v1/verify-current-three-stages-readonly.py",
+    "restore": "/tmp/verify-current-three-stages-readonly.py",
+    "git": "3800649dd0dbe81722869c424bd11da35c0e7e26",
+    "actualDirectReadOnlyCompleted": true
+  },
+  "guard": {
+    "path": "evidence/obsolete-three-raw-a1-stage-release-v1/guard-three-obsolete-raw-a1-stages.py",
+    "restore": "/tmp/guard-three-obsolete-raw-a1-stages.py",
+    "git": "5cbee364ac8a685e694dc9e1c95f3a189548c58a",
+    "sourceASTPass": true,
+    "noActualExecution": true
+  },
+  "remoteSourcePins": [
+    {
+      "commit": "a60d26e70cfdff10b436c35d4460e32cc391b04b",
+      "tree": "1e7456ef3f768ab1f82e837344c528ab62622de3",
+      "workerGit": "d589dbccdf4281aa74e88a7fdf59274262a18492",
+      "workerSHA256": "4501a0ff76f684967ca36fe82d9ef1811b1bb989c3e08ed3034435720a5ee457",
+      "remoteCommitSHAExact": true,
+      "localCommitObjectHashExact": true,
+      "remoteWorkerTextExact": true
+    },
+    {
+      "commit": "9004ccd86fe1ef93eb4dc0aedf5594d6df8b2616",
+      "tree": "44033f024d069fd7eefcc61495bd124dbd2cd9e2",
+      "workerGit": "f3a673c6352feec026cb3c6b943bd9d00a0004c2",
+      "workerSHA256": "482c8c347e6b76d4bb47c15f91ecd63b851955f064c51a2beb1e30afaaeb5093",
+      "remoteCommitSHAExact": true,
+      "localCommitObjectHashExact": true,
+      "remoteWorkerTextExact": true
+    },
+    {
+      "commit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+      "tree": "be2716393945a060da18c483e003967f47fad259",
+      "workerGit": "fcc33a6fffeba62fadea1783fdcfd1abe00fa4d3",
+      "workerSHA256": "a029fb8a103247b2802616f0693095ce989435663beab7057e1581e0b022f734",
+      "remoteCommitSHAExact": true,
+      "localCommitObjectHashExact": true,
+      "remoteWorkerTextExact": true
+    }
+  ],
+  "explicitCurrentFutureReferences": {
+    "filesScanned": 1014,
+    "exactStagePathHits": 0,
+    "prefixOnly": [
+      "/tmp/combined1504-raw76-h1-prereg/raw-worker-full.test.ts",
+      "/tmp/combined1504-raw76-h1-v3-requal-prereg/raw-worker-full.test.ts",
+      "/tmp/hibiki-h1-private-export-v1-1490-safe-raw-prereg/raw-worker-full.test.ts"
+    ],
+    "actualReferencedPath": "/tmp/catalog-support-compact-frozen1337-raw-B",
+    "keepReferencedRaw": true,
+    "rootAttestationRequiredForDynamicOrFutureUse": true,
+    "restoreBeforeHistoricalRerun": true
+  },
+  "verifyCommand": "python -B /tmp/guard-three-obsolete-raw-a1-stages.py --verify-only",
+  "rootReleaseCommand": "python -B /tmp/guard-three-obsolete-raw-a1-stages.py --root-authorized-release-exact-obsolete-generated-stages --no-active-consumer-attested --remote-map-readback-attested",
+  "rootRestoreCommand": "python -B /tmp/guard-three-obsolete-raw-a1-stages.py --root-authorized-restore-exact-obsolete-generated-stages --no-active-consumer-attested --remote-map-readback-attested --key <atelier1333|compact1337|fixture1350>",
+  "rootReceipt": "/tmp/obsolete-three-raw-a1-stage-release-v1-actual.json",
+  "physicalRestore": "Use exact A0 keeper, metadata maps, stage copy and safe no-clobber rename; verify original path file bytes SHA/Git and symlink texts + mode/uid/gid/mtimeNs. ctime/atime/inode not restorable. If VM reset keeper absent, reconstruct regular source from pinned commit tree + exact remote worker blob, recreate symlink texts from map in authorized environment; then restore using byte-exact recreated keeper, no old inode assertion for keeper restore. Remote source workers directly verified; remote metadata binary readback still required after connect.",
+  "noDeleteByAgent": true
+}
