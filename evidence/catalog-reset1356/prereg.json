@@ -1,0 +1,223 @@
+{
+  "schema": "catalog-stable-reset1356-source-prereg-v1",
+  "terminal": "CATALOG_RESET_1356_SOURCE_ONLY_PREREG",
+  "base": {
+    "source": [
+      1354,
+      "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+    ],
+    "devCommit": "ec17638bf55e94405656c945bdb384dad113097c",
+    "fosPureDelta": [
+      "src/lib/__fixtures__/fos-double-9999-8181rk1512-unadopted-near.glb",
+      "src/lib/fosDoublePrivateNear.test.ts",
+      "src/lib/fosDoublePrivateNear.ts",
+      "src/lib/fosDoublePrivateTrialDescriptor.ts"
+    ],
+    "sourceStage": "/tmp/fos-near-reuse-rebase-20261229-typed/candidate-private",
+    "viteSHA": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+    "noOverlap": true
+  },
+  "candidate": [
+    1356,
+    "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+  ],
+  "isolatedOriginal": {
+    "base": [
+      1350,
+      "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+    ],
+    "candidate": [
+      1352,
+      "3eaaa030764506531c5a1c827481e1a90ff59bfd8d7318a4e0f11cc787ab314b"
+    ],
+    "preregGit": "b0df80364b8e3af3c719f3f42eaa8f32ca9517d6",
+    "payloadUnchanged": true
+  },
+  "sourceDelta": {
+    "src/components/Inspector.tsx": {
+      "old": {
+        "bytes": 211420,
+        "sha256": "a73757377afb519fe50007105d407d9fa2acd80c09e6e41aaeacfe9966f94de3",
+        "git": "d7629abdd6ac49be20e6209314c3dbf8ce232e82",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 210833,
+        "sha256": "4bdd884e91f7935c1c74782f51422900ab78bf8967e32ca83b6645b1b50d6e8c",
+        "git": "a228c7708fef3ac0e1ce4247ad04105cc8016dc7",
+        "mode": "100644"
+      }
+    },
+    "src/components/InspectorFloorPointPilot.tsx": {
+      "old": {
+        "bytes": 212966,
+        "sha256": "629994f56d9b583865d5da2f4d5b4a6586d8746fc752bd2a4b9953b386f4b5dc",
+        "git": "8ce0f1112a8fddb6824a30d5282407cf585c44f7",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 212379,
+        "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+        "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSearchResultStatus.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 1621,
+        "sha256": "1a51ac033feebf5982bdf2e57b0dc96ead3aa7deb542e7b60d03b37e9e22e11d",
+        "git": "f2c8467aa9fcfffed46459aeee2d75e004e57380",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSearchResultStatus.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4298,
+        "sha256": "2f03229b7a7e069962a359060373b77f7b7a7fddaa1f59864546ac0ab72ad658",
+        "git": "780008020db125002e3594cbdbe9b720ffc888df",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourceReadback": [
+    {
+      "path": "src/components/Inspector.tsx",
+      "bytes": 210833,
+      "sha256": "4bdd884e91f7935c1c74782f51422900ab78bf8967e32ca83b6645b1b50d6e8c",
+      "git": "a228c7708fef3ac0e1ce4247ad04105cc8016dc7",
+      "mode": "100644",
+      "readbackExact": true
+    },
+    {
+      "path": "src/components/InspectorFloorPointPilot.tsx",
+      "bytes": 212379,
+      "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+      "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4",
+      "mode": "100644",
+      "readbackExact": true
+    },
+    {
+      "path": "src/components/CatalogSearchResultStatus.tsx",
+      "bytes": 1621,
+      "sha256": "1a51ac033feebf5982bdf2e57b0dc96ead3aa7deb542e7b60d03b37e9e22e11d",
+      "git": "f2c8467aa9fcfffed46459aeee2d75e004e57380",
+      "mode": "100644",
+      "readbackExact": true
+    },
+    {
+      "path": "src/components/CatalogSearchResultStatus.test.tsx",
+      "bytes": 4298,
+      "sha256": "2f03229b7a7e069962a359060373b77f7b7a7fddaa1f59864546ac0ab72ad658",
+      "git": "780008020db125002e3594cbdbe9b720ffc888df",
+      "mode": "100644",
+      "readbackExact": true
+    }
+  ],
+  "historicalActualVisual": {
+    "desktopCatalogFocusedGit": "8d4bca721bdfa156c24a1155f44245d54181c586",
+    "desktopSelectedCatalogGit": "6895b7a1c0b8b56599f700a8f43a9e07fb5fdd49",
+    "mobile390EditDrawerGit": "0548555029f2d3b3e4ab66c7d7929a44d8a220ae",
+    "mobile390ReadOnlyDrawerGit": "94d74ee58ebcb685171d86e192a9bcc3f0f201bd",
+    "actualNewBrowser": false
+  },
+  "finding": {
+    "oldResetDisappearsAtZero": true,
+    "oldResetMinHeight26": true,
+    "oldImpossibleKeyboardHintAtZero": true,
+    "oldRecoveryBottomRequiresScroll": true,
+    "activeFiltersResetNowSameTopLocation": true,
+    "reset44px": true,
+    "emptyDuplicateRemoved": true,
+    "compactKeyboardHintOnlyNavigable": true,
+    "readOnlyBrowseAllowed": true,
+    "parentSearchFocusCallbackExact": true,
+    "measurementsSupportPlacementSafetyUnchanged": true
+  },
+  "sourcePrecheck": {
+    "actualExit": 0,
+    "terminal": "CATALOG_RESET_1356_SOURCE_BASE_EXACT_ONLY",
+    "readOnly": true
+  },
+  "stageRunner": {
+    "git": "c72ac86f9b0afd221640863e8d836e08da77cec9",
+    "path": "/tmp/run-catalog-reset1356.py",
+    "sha256": "b02f47b9fc913934f133f3320d537821d82be98bd9514cdd48a057374956ec90",
+    "payloadTree": "four exact repo-relative paths",
+    "dependency": "/tmp/run-fixture-spec-compact-delta1350.py",
+    "dependencySHA": "3d8f8726181feee1101aeb81cc2789d0a426dce14b0106278f890975b40a17a5"
+  },
+  "target": {
+    "expected": [
+      7,
+      135
+    ],
+    "derivation": "prior count proof Inspector55 + Readonly28 + support3 + identity17 + search23 + basic4 + five new SSR/source=135",
+    "priorCountProof": "10c536af676f05fee3ce6ee9126edd996ec5e344",
+    "files": [
+      "src/components/Inspector.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+      "src/components/CatalogPresetIdentity.test.tsx",
+      "src/lib/catalogSearch.test.ts",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/components/CatalogSearchResultStatus.test.tsx"
+    ]
+  },
+  "static": {
+    "modes": [
+      "off",
+      "floor",
+      "atelier",
+      "hibiki"
+    ],
+    "nonIndex7ExactEach": true,
+    "indexIntentionalSearchStatusOnly": true,
+    "newStatusMarkerOnceOldAbsent": true,
+    "oldVerboseHintAbsent": true,
+    "stableOriginalMeasurementsWarningsPrivateMarkersCount": true
+  },
+  "raw": {
+    "workerGit": "c7815110e7e894b0a61525fa77efeb81b6263de9",
+    "workerSha256": "b4753b3d53f854f3eed6185a4f65570c261471f299b6989bc4ef41dd5510f074",
+    "workerPath": "/tmp/catalog-reset1356-raw.worker.ts",
+    "launcherGit": "c579cc22f76544b0ad818ad9ad50652f271216cb",
+    "launcherPath": "/tmp/run-catalog-reset1356-raw.py",
+    "independentGit": "564b3846a2986e8ae631fb80bdbee3b062cc2682",
+    "independentPath": "/tmp/verify-catalog-reset1356-raw.py",
+    "modes": [
+      "A0",
+      "B",
+      "A1"
+    ],
+    "allEightFlagsAbsent": true,
+    "perArm": {
+      "ordinary14": true,
+      "specCsv3": true,
+      "privateZipStub1": true,
+      "total18": true
+    },
+    "raw54DirectByteExactHistorical1350AndFOS1354": true,
+    "actualBrowser": false,
+    "realDownload": false,
+    "privateControllerConsentStubOnly": true
+  },
+  "fullDirectExpected": {
+    "count": [
+      521,
+      5128
+    ],
+    "sourceTests": 518,
+    "scriptsTests": 3,
+    "derived": "previous expected519/5117 + FOS1/6 + new1/5",
+    "notExecuted": true
+  },
+  "actualNewTests": false,
+  "actualNewBuild": false,
+  "actualNewRaw": false,
+  "actualBrowser": false,
+  "publicActivation": false,
+  "adoption": false,
+  "branchChanged": false
+}
