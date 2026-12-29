@@ -1,0 +1,15 @@
+{
+  "terminal": "PARTIAL_A0_DIRECT_RENDERER_PASS_B_PRE_RESOURCE_HOLD_A1_NOT_RUN",
+  "parentAuthorizedSingleChain": true,
+  "observedCommandExit": 1,
+  "observedTerminalOutput": "PASS_FOCUSED_DIRECT_RENDERER_NATIVE_ONLY\nTraceback (most recent call last):\n  File \"/tmp/east34-exterior-rail-renderer1504-focused-prereg/run.py\", line 51, in <module>\n    else:run(sys.argv[2])\n         ^^^^^^^^^^^^^^^^\n  File \"/tmp/east34-exterior-rail-renderer1504-focused-prereg/run.py\", line 35, in run\n    assert arm in ['a0','b','a1'];before=snapshot(True);gate(before);a=W/arm;assert not a.exists();assert (W/'stage.json').is_file()\n                                                        ^^^^^^^^^^^^\n  File \"/tmp/east34-exterior-rail-renderer1504-focused-prereg/run.py\", line 18, in gate\n    def gate(s,pre=True):assert s['memKiB']>=4500000 and s['tmpFreeBytes']>=(450 if pre else 400)*1024**2,'RESOURCE_HOLD_FOCUSED_4_5M'\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: RESOURCE_HOLD_FOCUSED_4_5M",
+  "terminalOutputProvenance": "Observed tool output transcribed; failed before B stage/receipt; exact failed resource reading was not emitted, do not infer numerical value.",
+  "a0ReceiptSHA256": "4c97f5aad208f6a8017d8898ceff74c4502cdaf34d5836eb25feb690550999bc",
+  "a0ExactSourceAndOutput": true,
+  "oldOriginalAndPriorReferenceDirectExact": true,
+  "bDirectoryAbsent": true,
+  "a1DirectoryAbsent": true,
+  "fullOriginal400MiBGateUnchanged": true,
+  "noRetry": true,
+  "noAdoption": true
+}
