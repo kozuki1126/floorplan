@@ -1,0 +1,61 @@
+{
+  "terminal": "PASS_INDEPENDENT_KEYBOARD1436_MODE_SPECIFIC_AND_TRANSFORMED_TSC_ONLY",
+  "source": [
+    1436,
+    "be6518b0b846dd9c3704e9dcbcbe345de5c01181cd828ba846d8ef3b801e7915"
+  ],
+  "priorDefaultWrapperHoldRetained": true,
+  "distinctTestsExecuted": 39,
+  "explicitExtendedMode10": true,
+  "TSC4Passed": true,
+  "transformedProfiles": {
+    "keyboard": {
+      "source": [
+        1436,
+        "7cff72758ad0981ba5dfd8e7ea44b7b804e97a5318fa7b1c2ce8051e825ce789"
+      ],
+      "changedPaths": [
+        "src/components/Editor2DFloorPointPilot.tsx",
+        "src/components/FloorPointPlacementPilotControls.tsx"
+      ],
+      "keyboardTransformSHAExact": true
+    },
+    "keyboard-extended": {
+      "source": [
+        1436,
+        "f50fe57fb7bcf3f13c2ec0f9a183914768e4978b52617801b7f1facd2841d04b"
+      ],
+      "changedPaths": [
+        "src/components/Editor2DFloorPointPilot.tsx",
+        "src/components/FloorPointPlacementPilotControls.tsx",
+        "src/components/InspectorFloorPointPilot.tsx",
+        "src/lib/floorPointPlacementIntentV1.ts"
+      ],
+      "keyboardTransformSHAExact": true
+    }
+  },
+  "actualProofs": {
+    "extended-mode-target": {
+      "receiptSHA": "10756533484c5c34abd0e30e0ec0edefe782ea5e727db9b09121b247122e15eb",
+      "logSHA": "726c08800ee1be0615e6ceb0718e5f40859584b178cb996aea1f8530f4862e12"
+    },
+    "app-tsc": {
+      "receiptSHA": "7c1cc1d192dd23d3d27cdf337f4269386a27af852f90a9ca7c55cb9680bc84ef",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "node-tsc": {
+      "receiptSHA": "d6695ba7be70127b0625e2a95f4ea6a295115cb6bd1bf3d41970db3592e2ee28",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck-keyboard": {
+      "receiptSHA": "a8886f1e2fad6784b87a3ff25dbddb027f817b733d4474606fa042b6923ba8a9",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck-keyboard-extended": {
+      "receiptSHA": "0629347f775fbdb84881b7ced7ffd0e56a998511e02a0a27fbf63141e8bf1043",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "browserActual": false,
+  "noAdoption": true
+}
