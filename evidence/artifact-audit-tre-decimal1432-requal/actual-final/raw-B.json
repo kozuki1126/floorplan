@@ -1,0 +1,25 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1432,
+    "4cc0d930c1b3c88675d7af20bd6e5ac47f23ba72e98e559e692e206fe66d7fa1"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "private-raw-worker/actual.test.ts",
+    "--maxWorkers=1"
+  ],
+  "actualExit": 0,
+  "MemAvailableKiB": 4968876,
+  "logSHA": "789571037aad9eb42d0fc9b8c57cb2bbfdc6bdb7a7c359ec314bf52759dab860",
+  "browserActual": false,
+  "noAdoption": true
+}

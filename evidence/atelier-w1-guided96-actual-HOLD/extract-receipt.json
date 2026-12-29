@@ -1,0 +1,100 @@
+{
+  "terminal": "PASS_W1_GENUINE_GUIDE96_INPUTS_ONLY",
+  "noFilter": true,
+  "noQualityAdmission": true,
+  "gates": {
+    "historical96DecodedPNGExact": true,
+    "ownerExact": true,
+    "staticExact": true,
+    "combined96FloatBitExact": true,
+    "opaqueAlphaExact": true,
+    "optionalNoisyRGBAExact": true,
+    "beautyExactValidRange": true,
+    "beautySignalNonEmpty": true,
+    "albedoExactValidRange": true,
+    "albedoSignalNonEmpty": true,
+    "normalExactValidRange": true,
+    "normalSignalNonEmpty": true,
+    "normalNonZeroAtLeast99pct": true
+  },
+  "stats": {
+    "beauty": {
+      "min": 0.0,
+      "max": 1.4353582859039307,
+      "badComponents": 0,
+      "badPixels": 0,
+      "badOwnerPixels": {},
+      "std": 0.17688368260860443
+    },
+    "albedo": {
+      "min": 0.052865590900182724,
+      "max": 0.9092071056365967,
+      "badComponents": 0,
+      "badPixels": 0,
+      "badOwnerPixels": {},
+      "std": 0.27315473556518555
+    },
+    "normal": {
+      "min": -0.9999808669090271,
+      "max": 0.9999668002128601,
+      "badComponents": 0,
+      "badPixels": 0,
+      "badOwnerPixels": {},
+      "std": 0.565865695476532
+    }
+  },
+  "channels": [
+    "ViewLayer.Combined.A",
+    "ViewLayer.Combined.B",
+    "ViewLayer.Combined.G",
+    "ViewLayer.Combined.R",
+    "ViewLayer.Denoising Albedo.B",
+    "ViewLayer.Denoising Albedo.G",
+    "ViewLayer.Denoising Albedo.R",
+    "ViewLayer.Denoising Depth.Z",
+    "ViewLayer.Denoising Normal.X",
+    "ViewLayer.Denoising Normal.Y",
+    "ViewLayer.Denoising Normal.Z"
+  ],
+  "guideEXRSHA": "db79c0766d1eb55b45e15ba1b9b938ad4feb6d155dfd8ea65bb234c4b13644be",
+  "sourceCaptureReceiptSHA": "658063db0af40dea991a964d81cee2b237511922099a4026c3fe8111df591170",
+  "captureSeconds": 75.67223935199945,
+  "capturePeakRssKiB": 464628,
+  "captureHostMinKiB": 4560576,
+  "inputs": {
+    "beauty": {
+      "pfmSHA": "ed2119b65b3547fa88cea74f3d25dd9c9687925c419ab36d05b92cf1e7296f25",
+      "topOriginFloatSHA": "f30f1363d82c2069284efa43046e972f83b16ab5d762bca7e86a178e62af85a7",
+      "range": [
+        0.0,
+        1.4353582859039307
+      ]
+    },
+    "albedo": {
+      "pfmSHA": "982141748d8d9107259ac222b74d430b80b7e3a4c50cde7c51f7d53abe0c5709",
+      "topOriginFloatSHA": "9ae5f15291a73f0b82fd4f45b0546e3ef102e50d4669e31e65c87cc41349a387",
+      "range": [
+        0.052865590900182724,
+        0.9092071056365967
+      ]
+    },
+    "normal": {
+      "pfmSHA": "1c6c5532806aff4b6eea183f47be0b3e9bb43a994e64837289babd1e0670fa6b",
+      "topOriginFloatSHA": "fe239f158a7afdc3bb609bf5e305c11e1e2830753aefbcb107c3760688541c35",
+      "range": [
+        -0.9999808669090271,
+        0.9999668002128601
+      ]
+    },
+    "ref192": {
+      "pfmSHA": "ec7fc3a32d2e4434fa12eee5c5676afa0c1cb9bca80210c0c64b66d0a2b6099d",
+      "topOriginFloatSHA": "c45dbc8e1ec5e2ae2445590ff01f9f6ed9e851ed37ff94070e020e32fb5167a8",
+      "range": [
+        0.0007173074409365654,
+        1.2447092533111572
+      ]
+    }
+  },
+  "orientation": "EXR top-origin -> PFM bottom-up reversed exact",
+  "depthUnused": true
+}

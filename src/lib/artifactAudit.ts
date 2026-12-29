@@ -33,6 +33,8 @@ export interface GlbAuditDetails {
   semanticNodeCount: number;
   semanticIdentifierCount: number;
   integerMillimetreValueCount: number;
+  /** Only present when a recognized source-reference decimal field was inspected. */
+  sourceReferenceDecimalMillimetreValueCount?: number;
   semanticSha256: string | null;
 }
 
@@ -211,6 +213,49 @@ function collectSemanticIdentifiers(value: unknown, key: string, result: Set<str
   }
   const record = recordOf(value);
   if (record) Object.entries(record).forEach(([childKey, child]) => collectSemanticIdentifiers(child, childKey, result));
+}
+
+/** Narrow authored reference schema, not a general relaxation of mm authority.
+ * The producer profile is recognized from serialized metadata, not authenticated
+ * asset provenance by this audit. Numeric semantic hashing is unchanged. */
+const TRE_REFERENCE_SOURCE_PINS:Readonly<Record<string,Readonly<Record<string,string>>>>={
+  'tanico-tre-wt90nb':{near:'0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f',far:'c4e4b7fd2b1309b94892d9aad59f74d39bace16f2c4f3d9fa52648e496d5ad97'},
+  'tanico-tre-wt150nb':{near:'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd',far:'02ff33d56489c28d9b6b3dae6bac6fc8e1a75d0ded76925273cce58364be8ab1'},
+};
+type SourceReferenceDecimalShape='positive-scalar'|number;
+function sourceReferenceDecimalShape(extras:JsonRecord,key:string):SourceReferenceDecimalShape|null {
+  const preset=extras.importedAssetVerifiedPresetId,lod=extras.importedAssetVerifiedLod;
+  if (typeof preset==='string'&&Object.hasOwn(TRE_REFERENCE_SOURCE_PINS,preset)&&typeof lod==='string'&&Object.hasOwn(TRE_REFERENCE_SOURCE_PINS[preset],lod)
+      &&extras.importedAssetVerifiedSha256===TRE_REFERENCE_SOURCE_PINS[preset][lod]
+      &&extras.importedAssetTransformAuditVersion==='imported-fixture-transform-v1'
+      &&extras.importedAssetDimensionScope==='static-no-backguard-removable-solid-panel-reference'
+      &&extras.importedAssetTargetUnit==='mm'&&extras.importedAssetBackguardState==='absent') {
+    if(key==='importedAssetReferenceWorktopSheetThicknessMm')return 'positive-scalar';
+    if(key==='importedAssetReferenceSlatPanelGapMm'&&extras.importedAssetReferenceSlatPanelGapStatus==='independent-estimate')return 'positive-scalar';
+    if(key==='importedAssetReferenceSlatPanelVisualWidthsMm'&&extras.importedAssetReferenceSlatPanelVisualWidthStatus==='independent-estimate')return preset==='tanico-tre-wt90nb'?2:4;
+  }
+  const nativePreset=extras.assetId;
+  if(key==='worktopSheetThicknessMm'&&typeof nativePreset==='string'&&Object.hasOwn(TRE_REFERENCE_SOURCE_PINS,nativePreset)
+      &&extras.revision==='0.1.0'&&typeof extras.lod==='string'&&Object.hasOwn(TRE_REFERENCE_SOURCE_PINS[nativePreset],extras.lod)
+      &&extras.placementMode==='floor'&&extras.manufacturerEndorsement===false&&extras.backguardIncluded===false)return 'positive-scalar';
+  return null;
+}
+function positiveDeciMillimetre(value:unknown):boolean {
+  if(typeof value!=='number'||!Number.isFinite(value)||value<=0)return false;
+  const ticks=value*10;
+  return Number.isSafeInteger(ticks)&&ticks/10===value;
+}
+function inspectSourceReferenceDecimal(
+ value:unknown,shape:SourceReferenceDecimalShape,key:string,path:string,
+ issue:(code:string,path:string,message:string)=>void,
+):number {
+ const invalid=(where:string,item:unknown)=>issue('GLB_SEMANTIC_SOURCE_DECIMAL_INVALID',where,`${key} reference requires a finite positive exact 0.1 mm value with safe deci-mm ticks; received ${String(item)}.`);
+ if(shape==='positive-scalar'){if(!positiveDeciMillimetre(value))invalid(path,value);return 1;}
+ if(!Array.isArray(value)||value.length!==shape){
+   issue('GLB_SEMANTIC_SOURCE_DECIMAL_SHAPE_INVALID',path,`${key} reference requires exactly ${shape} numeric values.`);return 1;
+ }
+ value.forEach((item,index)=>{if(!positiveDeciMillimetre(item))invalid(`${path}[${index}]`,item);});
+ return value.length;
 }
 
 function inspectIntegerSemanticValues(
@@ -616,12 +661,18 @@ export async function auditGlbArtifact(
       if (Object.keys(semantics).length > 0) {
         details.semanticNodeCount += 1;
         let nodeIntegerValueCount = 0;
+        let nodeSourceDecimalValueCount = 0;
         Object.entries(semantics).forEach(([key, value]) => {
           collectSemanticIdentifiers(value, key, semanticIdentifiers);
-          nodeIntegerValueCount += inspectIntegerSemanticValues(value, key, `${path}.extras.${key}`, issue);
+          // Only direct node extras with exact producer profile classify as decimal;
+          // other and nested Mm/Ppm fields retain the existing integer authority.
+          const decimalShape=sourceReferenceDecimalShape(extras,key);
+          if(decimalShape!==null)nodeSourceDecimalValueCount+=inspectSourceReferenceDecimal(value,decimalShape,key,`${path}.extras.${key}`,issue);
+          else nodeIntegerValueCount += inspectIntegerSemanticValues(value, key, `${path}.extras.${key}`, issue);
         });
         details.integerMillimetreValueCount += nodeIntegerValueCount;
-        if (nodeIntegerValueCount > 0 && semantics.sourceGeometryUnit !== undefined && semantics.sourceGeometryUnit !== 'mm') {
+        if(nodeSourceDecimalValueCount>0)details.sourceReferenceDecimalMillimetreValueCount=(details.sourceReferenceDecimalMillimetreValueCount??0)+nodeSourceDecimalValueCount;
+        if (nodeIntegerValueCount + nodeSourceDecimalValueCount > 0 && semantics.sourceGeometryUnit !== undefined && semantics.sourceGeometryUnit !== 'mm') {
           issue('GLB_SEMANTIC_UNIT_INVALID', `${path}.extras.sourceGeometryUnit`, `sourceGeometryUnit must be "mm"; received ${String(semantics.sourceGeometryUnit)}.`);
         }
         semanticRecords.push(JSON.stringify({

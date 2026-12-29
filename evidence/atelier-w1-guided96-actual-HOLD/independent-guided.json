@@ -1,0 +1,603 @@
+{
+  "terminal": "HOLD_W1_GUIDED96_LOCAL_REFERENCE192",
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false,
+  "gates": {
+    "A0QA1DecodedExact": true,
+    "BNotIdenticalInput": true,
+    "ceilingReferenceMeanDN5": true,
+    "ceilingReferenceMedianDN5": true,
+    "ceilingReferenceLinearMean5pct": true,
+    "ceilingReferenceLinearMedian10pct": true,
+    "ceilingNoiseDrop25": true,
+    "ceilingReferenceRaw96Error10pctLower": true,
+    "rearWallReferenceMeanDN5": true,
+    "rearWallReferenceMedianDN5": true,
+    "rearWallReferenceLinearMean5pct": true,
+    "rearWallReferenceLinearMedian10pct": true,
+    "rearWallNoiseDrop25": true,
+    "rearWallReferenceRaw96Error10pctLower": true,
+    "floorReferenceMeanDN5": true,
+    "floorReferenceMedianDN5": true,
+    "floorReferenceLinearMean5pct": true,
+    "floorReferenceLinearMedian10pct": true,
+    "floorNoiseDrop25": true,
+    "floorReferenceRaw96Error10pctLower": true,
+    "floorCoarseDetailReferenceStd80to125": true,
+    "floorCoarseDetailReferenceErrorNotWorse": true,
+    "rightCoatReferenceMeanDN5": true,
+    "rightCoatReferenceMedianDN5": true,
+    "rightCoatReferenceLinearMean5pct": false,
+    "rightCoatReferenceLinearMedian10pct": false,
+    "rightCoatGarmentReferenceErrorNotWorse": true,
+    "rightCoatCoarseDetailReferenceStd80to125": false,
+    "rightCoatCoarseDetailReferenceErrorNotWorse": false,
+    "rightJacketReferenceMeanDN5": true,
+    "rightJacketReferenceMedianDN5": true,
+    "rightJacketReferenceLinearMean5pct": true,
+    "rightJacketReferenceLinearMedian10pct": true,
+    "rightJacketGarmentReferenceErrorNotWorse": true,
+    "rightJacketCoarseDetailReferenceStd80to125": false,
+    "rightJacketCoarseDetailReferenceErrorNotWorse": true,
+    "rearWallFloorContrast80to125": true,
+    "rearWallFloorShift1px": true,
+    "rearWallFloorWidthGrowth1px": true,
+    "stockDoorLeftContrast80to125": true,
+    "stockDoorLeftShift1px": true,
+    "stockDoorLeftWidthGrowth1px": true,
+    "right2CoatSilhouetteContrast80to125": true,
+    "right2CoatSilhouetteShift1px": true,
+    "right2CoatSilhouetteWidthGrowth1px": true,
+    "perFramePipelineWithin80pctReference192": true,
+    "capturePeakRSSBound": true,
+    "captureHostMin3GiB": true,
+    "filterPeakRSS512MiB": true,
+    "filterHostBefore4GiB": true
+  },
+  "roi": {
+    "ceiling": {
+      "roi": [
+        130,
+        5,
+        170,
+        20
+      ],
+      "owner": "ceiling-atelier-facility-fitout-reference",
+      "meanDeltaDN": 0.8116100000000017,
+      "medianDeltaDN": 0.9724999999999966,
+      "linearMeanAbsDrift": 0.009913438813118446,
+      "linearMedianAbsDrift": 0.012686934422474844,
+      "AHighPassMedianDN": 11.760824999999997,
+      "BHighPassMedianDN": 0.16175000000001205,
+      "AReferenceRMSEDN": 19.07672129231156,
+      "BReferenceRMSEDN": 10.976573561927234,
+      "AReferenceLinearRMSE": 0.09902133822371065,
+      "BReferenceLinearRMSE": 0.05772987531922194,
+      "coarseBlockSize": 5,
+      "referenceBlockStd": 2.3754096791505708,
+      "BReferenceBlockStdRatio": 0.5153751539484077,
+      "AReferenceBlockRMSE": 4.848375570564095,
+      "BReferenceBlockRMSE": 2.420877627258345
+    },
+    "rearWall": {
+      "roi": [
+        135,
+        47,
+        170,
+        80
+      ],
+      "owner": "wall-atelier-facility-rear-reference",
+      "meanDeltaDN": 0.3316136796536995,
+      "medianDeltaDN": -0.2807999999999993,
+      "linearMeanAbsDrift": 0.007086306071400713,
+      "linearMedianAbsDrift": 0.003799212190963851,
+      "AHighPassMedianDN": 9.203999999999994,
+      "BHighPassMedianDN": 0.2332500000000266,
+      "AReferenceRMSEDN": 16.16417439936084,
+      "BReferenceRMSEDN": 9.587043052308804,
+      "AReferenceLinearRMSE": 0.06785178772288675,
+      "BReferenceLinearRMSE": 0.03925633170795404,
+      "coarseBlockSize": 5,
+      "referenceBlockStd": 11.442784616403147,
+      "BReferenceBlockStdRatio": 1.0557370941168274,
+      "AReferenceBlockRMSE": 3.199085228868314,
+      "BReferenceBlockRMSE": 2.182388274989099
+    },
+    "floor": {
+      "roi": [
+        120,
+        122,
+        190,
+        155
+      ],
+      "owner": "Shell_Floor",
+      "meanDeltaDN": 1.5516662337662694,
+      "medianDeltaDN": 2.49339999999998,
+      "linearMeanAbsDrift": 0.0036383285491429574,
+      "linearMedianAbsDrift": 0.051322410355919335,
+      "AHighPassMedianDN": 15.499075000000005,
+      "BHighPassMedianDN": 0.5895500000000027,
+      "AReferenceRMSEDN": 22.117384271551654,
+      "BReferenceRMSEDN": 11.325294948616577,
+      "AReferenceLinearRMSE": 0.12196710977861552,
+      "BReferenceLinearRMSE": 0.06177371648263494,
+      "coarseBlockSize": 5,
+      "referenceBlockStd": 6.840149233131975,
+      "BReferenceBlockStdRatio": 0.8932703665406192,
+      "AReferenceBlockRMSE": 4.436465861256513,
+      "BReferenceBlockRMSE": 2.3124161071227602
+    },
+    "rightCoat": {
+      "roi": [
+        294,
+        103,
+        300,
+        116
+      ],
+      "owner": "CG_ONLY_ATELIER_RIGHT2_COAT_cloth",
+      "meanDeltaDN": 2.8089256410256382,
+      "medianDeltaDN": 3.9277999999999977,
+      "linearMeanAbsDrift": 0.09462496432207451,
+      "linearMedianAbsDrift": 0.13654978020049482,
+      "AHighPassMedianDN": 4.363825000000002,
+      "BHighPassMedianDN": 0.2952750000000002,
+      "AReferenceRMSEDN": 6.348408338174625,
+      "BReferenceRMSEDN": 4.829142158624565,
+      "AReferenceLinearRMSE": 0.007865701322641278,
+      "BReferenceLinearRMSE": 0.005675157958268676,
+      "coarseBlockSize": 2,
+      "referenceBlockStd": 3.0258642056168585,
+      "BReferenceBlockStdRatio": 0.6319257703328732,
+      "AReferenceBlockRMSE": 3.178654414847229,
+      "BReferenceBlockRMSE": 3.32963294930287
+    },
+    "rightJacket": {
+      "roi": [
+        280,
+        103,
+        290,
+        113
+      ],
+      "owner": "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth",
+      "meanDeltaDN": 1.9549999999999983,
+      "medianDeltaDN": 2.0341000000000093,
+      "linearMeanAbsDrift": 0.028925555471554724,
+      "linearMedianAbsDrift": 0.04187251397489252,
+      "AHighPassMedianDN": 6.896775000000005,
+      "BHighPassMedianDN": 0.23375000000000057,
+      "AReferenceRMSEDN": 12.418814862908619,
+      "BReferenceRMSEDN": 6.741699526439903,
+      "AReferenceLinearRMSE": 0.052033144532734325,
+      "BReferenceLinearRMSE": 0.02705670403650975,
+      "coarseBlockSize": 2,
+      "referenceBlockStd": 3.546821918944342,
+      "BReferenceBlockStdRatio": 0.4648190384027316,
+      "AReferenceBlockRMSE": 7.212299388641602,
+      "BReferenceBlockRMSE": 3.75819653959183
+    }
+  },
+  "edges": {
+    "rearWallFloor": {
+      "reference192": [
+        55.82173292682927,
+        -0.1439660387946431,
+        1.4635176287689626
+      ],
+      "B": [
+        54.17779146341472,
+        -0.2239585701007345,
+        1.3242400592286343
+      ],
+      "contrastRatio": 0.9705501535473753,
+      "shiftPx": 0.07999253130609141,
+      "widthGrowthPx": -0.13927756954032833,
+      "coords": [
+        [
+          103,
+          135
+        ],
+        [
+          103,
+          136
+        ],
+        [
+          103,
+          137
+        ],
+        [
+          103,
+          138
+        ],
+        [
+          103,
+          139
+        ],
+        [
+          103,
+          140
+        ],
+        [
+          103,
+          141
+        ],
+        [
+          103,
+          142
+        ],
+        [
+          103,
+          143
+        ],
+        [
+          103,
+          144
+        ],
+        [
+          103,
+          145
+        ],
+        [
+          103,
+          146
+        ],
+        [
+          103,
+          147
+        ],
+        [
+          103,
+          148
+        ],
+        [
+          103,
+          149
+        ],
+        [
+          103,
+          150
+        ],
+        [
+          103,
+          151
+        ],
+        [
+          103,
+          152
+        ],
+        [
+          103,
+          153
+        ],
+        [
+          103,
+          154
+        ],
+        [
+          103,
+          155
+        ],
+        [
+          103,
+          156
+        ],
+        [
+          103,
+          157
+        ],
+        [
+          103,
+          158
+        ],
+        [
+          103,
+          159
+        ],
+        [
+          103,
+          160
+        ],
+        [
+          103,
+          161
+        ],
+        [
+          103,
+          162
+        ],
+        [
+          103,
+          163
+        ],
+        [
+          103,
+          164
+        ],
+        [
+          103,
+          165
+        ],
+        [
+          103,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          103,
+          168
+        ],
+        [
+          103,
+          169
+        ],
+        [
+          103,
+          170
+        ],
+        [
+          103,
+          171
+        ],
+        [
+          103,
+          172
+        ],
+        [
+          103,
+          173
+        ],
+        [
+          103,
+          174
+        ],
+        [
+          103,
+          175
+        ]
+      ],
+      "profilePolarity": 1
+    },
+    "stockDoorLeft": {
+      "reference192": [
+        61.573121999999984,
+        -0.3862779326226611,
+        1.3440208148347152
+      ],
+      "B": [
+        60.04914599999999,
+        -0.43126532254775996,
+        1.289632060889685
+      ],
+      "contrastRatio": 0.9752493303815261,
+      "shiftPx": 0.044987389925098875,
+      "widthGrowthPx": -0.05438875394503029,
+      "coords": [
+        [
+          58,
+          78
+        ],
+        [
+          59,
+          78
+        ],
+        [
+          60,
+          78
+        ],
+        [
+          61,
+          78
+        ],
+        [
+          62,
+          78
+        ],
+        [
+          63,
+          78
+        ],
+        [
+          64,
+          78
+        ],
+        [
+          65,
+          78
+        ],
+        [
+          66,
+          78
+        ],
+        [
+          67,
+          78
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          70,
+          78
+        ],
+        [
+          71,
+          78
+        ],
+        [
+          72,
+          78
+        ],
+        [
+          73,
+          78
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          76,
+          78
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          78,
+          78
+        ],
+        [
+          79,
+          78
+        ],
+        [
+          80,
+          78
+        ],
+        [
+          81,
+          78
+        ],
+        [
+          82,
+          78
+        ]
+      ],
+      "profilePolarity": 1
+    },
+    "right2CoatSilhouette": {
+      "reference192": [
+        119.21714750000001,
+        -0.7953002894658737,
+        1.9055100197126738
+      ],
+      "B": [
+        116.75706749999999,
+        -0.7837765793405308,
+        1.8531936974163092
+      ],
+      "contrastRatio": 0.9793647134528192,
+      "shiftPx": 0.011523710125342923,
+      "widthGrowthPx": -0.052316322296364515,
+      "coords": [
+        [
+          100,
+          302
+        ],
+        [
+          101,
+          303
+        ],
+        [
+          102,
+          303
+        ],
+        [
+          103,
+          303
+        ],
+        [
+          104,
+          303
+        ],
+        [
+          105,
+          303
+        ],
+        [
+          106,
+          303
+        ],
+        [
+          107,
+          303
+        ],
+        [
+          108,
+          303
+        ],
+        [
+          109,
+          303
+        ],
+        [
+          110,
+          303
+        ],
+        [
+          111,
+          303
+        ],
+        [
+          112,
+          303
+        ],
+        [
+          113,
+          303
+        ],
+        [
+          114,
+          303
+        ],
+        [
+          115,
+          303
+        ],
+        [
+          116,
+          303
+        ],
+        [
+          117,
+          303
+        ],
+        [
+          118,
+          303
+        ],
+        [
+          119,
+          302
+        ]
+      ],
+      "profilePolarity": -1
+    }
+  },
+  "efficiency": {
+    "guideCaptureSeconds": 75.67223935199945,
+    "officialFilterSeconds": 0.4311144589992182,
+    "BMatchedDisplaySeconds": 0.17362763100027223,
+    "pipelineSeconds": 76.27698144199894,
+    "reference192RenderSeconds": 146.15248172299835,
+    "ratio": 0.5219000084211098,
+    "sourceSetupAndValidationReplayExcludedForBoth": true,
+    "captureRssPeakKiB": 464628,
+    "filterRssPeakKiB": 46932,
+    "captureMinAvailableKiB": 4560576
+  },
+  "matchedNativePNGParity": {
+    "raw96": false,
+    "reference192": false,
+    "max96DN": 2,
+    "max192DN": 2,
+    "historicalParityNotRelaxed": true
+  },
+  "priorGuidedHoldRetained": true,
+  "priorW1Historical32HoldRetained": true,
+  "scope": "single W1 frame0, controlled matched-display and raw linear reference comparison; no full-video temporal fidelity, AAA, source or renderer adoption"
+}

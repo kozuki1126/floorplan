@@ -1,0 +1,27 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1432,
+    "4cc0d930c1b3c88675d7af20bd6e5ac47f23ba72e98e559e692e206fe66d7fa1"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/artifactAudit.test.ts"
+  ],
+  "actualExit": 0,
+  "MemAvailableKiB": 4981080,
+  "logSHA": "a9f08e269e4cad8b891063d03f4efac6eb28eeebe9090cdaad3029b9e39876a4",
+  "browserActual": false,
+  "noAdoption": true
+}

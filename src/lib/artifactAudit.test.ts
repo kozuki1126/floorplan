@@ -230,6 +230,68 @@ describe('independent GLB artifact audit', () => {
     ]));
   });
 
+  // Synthetic production-export fixture for the reference schema. The separate
+  // exact actual TRE90 GLB re-audit retains the previously observed HOLD.
+  const treReference={
+    importedAssetVerifiedPresetId:'tanico-tre-wt90nb',
+    importedAssetVerifiedLod:'near',
+    importedAssetVerifiedSha256:'0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f',
+    importedAssetTransformAuditVersion:'imported-fixture-transform-v1',
+    importedAssetDimensionScope:'static-no-backguard-removable-solid-panel-reference',
+    importedAssetTargetUnit:'mm',
+    importedAssetBackguardState:'absent',
+    importedAssetReferenceWorktopSheetThicknessMm:1.2,
+    importedAssetReferenceSlatPanelVisualWidthStatus:'independent-estimate',
+    importedAssetReferenceSlatPanelVisualWidthsMm:[348.8,348.8],
+    importedAssetReferenceSlatPanelGapStatus:'independent-estimate',
+    importedAssetReferenceSlatPanelGapMm:1.2,
+  };
+  const treNativeReference={assetId:'tanico-tre-wt90nb',revision:'0.1.0',lod:'near',placementMode:'floor',manufacturerEndorsement:false,backguardIncluded:false,worktopSheetThicknessMm:1.2};
+  async function withReference(extras:Record<string,unknown>):Promise<Uint8Array>{
+    return rewriteGlbJson(await productionGlb(),document=>{
+      const node=(document.nodes as Array<{name?:string;extras?:Record<string,unknown>}>).find(n=>n.name==='Authored_Fixture')!;
+      Object.assign(node.extras!,extras);
+    });
+  }
+  it('accepts only the direct scoped TRE imported reference decimal fields and retains legacy count',async()=>{
+    const a=await auditGlbArtifact(await withReference(treReference),{requireSemanticNodes:true});
+    expect(a.ok,a.issues.map(x=>x.message).join('\n')).toBe(true);
+    expect(a.details.integerMillimetreValueCount).toBe(5);
+    expect(a.details.sourceReferenceDecimalMillimetreValueCount).toBe(4);
+    const native=await auditGlbArtifact(await withReference(treNativeReference),{requireSemanticNodes:true});
+    expect(native.ok).toBe(true);expect(native.details.sourceReferenceDecimalMillimetreValueCount).toBe(1);
+    const original=await auditGlbArtifact(await productionGlb());expect(original.details.sourceReferenceDecimalMillimetreValueCount).toBeUndefined();
+  });
+  it('retains fractional exact numeric semantics in the digest without rounding',async()=>{
+    const first=await auditGlbArtifact(await withReference(treReference));
+    const second=await auditGlbArtifact(await withReference({...treReference,importedAssetReferenceSlatPanelGapMm:1.3}),{expectedSemanticSha256:first.details.semanticSha256!});
+    expect(second.issues.map(x=>x.code)).toEqual(['GLB_SEMANTIC_SHA256_MISMATCH']);
+    expect(second.details.semanticSha256).not.toBe(first.details.semanticSha256);
+  });
+  it('rejects off-grid, unsafe, nonfinite serialized null, zero/negative and nonnumeric reference values',async()=>{
+    for(const bad of [1.25,1.2000000000000002,Number.MAX_SAFE_INTEGER,Infinity,NaN,0,-1.2,'1.2']){
+      const x=await auditGlbArtifact(await withReference({...treReference,importedAssetReferenceSlatPanelGapMm:bad}));
+      expect(x.issues.map(i=>i.code)).toContain('GLB_SEMANTIC_SOURCE_DECIMAL_INVALID');
+    }
+  });
+  it('rejects malformed reference vector shape and invalid leaves, never recursively relaxes records',async()=>{
+    for(const bad of [[],[348.8],[348.8,348.8,348.8],{widthMm:348.8},348.8]){
+      const x=await auditGlbArtifact(await withReference({...treReference,importedAssetReferenceSlatPanelVisualWidthsMm:bad}));
+      expect(x.issues.map(i=>i.code)).toContain('GLB_SEMANTIC_SOURCE_DECIMAL_SHAPE_INVALID');
+    }
+    const x=await auditGlbArtifact(await withReference({...treReference,importedAssetReferenceSlatPanelVisualWidthsMm:[{widthMm:348.8},348.81]}));
+    expect(x.issues.filter(i=>i.code==='GLB_SEMANTIC_SOURCE_DECIMAL_INVALID')).toHaveLength(2);
+  });
+  it('keeps unrelated, nested, unrecognized provenance and Ppm integer validation strict',async()=>{
+    const a=await auditGlbArtifact(await withReference({...treReference,centerXMm:1250.1,unrelatedMm:1.2,accuracyPpm:1.2,footprintRectMm:{worktopSheetThicknessMm:1.2}}));
+    expect(a.issues.filter(i=>i.code==='GLB_SEMANTIC_INTEGER_INVALID')).toHaveLength(4);
+    const b=await auditGlbArtifact(await withReference({...treReference,importedAssetVerifiedSha256:'0'.repeat(64)}));
+    expect(b.issues.filter(i=>i.code==='GLB_SEMANTIC_INTEGER_INVALID')).toHaveLength(4);
+    const c=await auditGlbArtifact(await withReference({...treNativeReference,assetId:'unrelated-asset'}));
+    expect(c.issues.map(i=>i.code)).toContain('GLB_SEMANTIC_INTEGER_INVALID');
+    const d=await auditGlbArtifact(await withReference({...treReference,importedAssetReferenceSlatPanelGapStatus:'unknown'}));
+    expect(d.issues.map(i=>i.code)).toEqual(['GLB_SEMANTIC_INTEGER_INVALID']);
+  });
   it('binds semantic extras to the serialized node transform in the semantic digest', async () => {
     const valid = await productionGlb();
     const baseline = await auditGlbArtifact(valid, { requireSemanticNodes: true });

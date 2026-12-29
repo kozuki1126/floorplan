@@ -1,0 +1,32 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1432,
+    "4cc0d930c1b3c88675d7af20bd6e5ac47f23ba72e98e559e692e206fe66d7fa1"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/artifactAudit.test.ts",
+    "src/components/treWtNbNativeReference.test.ts",
+    "src/lib/externalBuiltinDeliveryV1.test.ts",
+    "src/lib/dxfFixtureCoordinatePrecision.test.ts",
+    "src/lib/fixtureCsvPrecisionReference.test.ts",
+    "src/lib/floorPointPlacementIntentV1.test.ts"
+  ],
+  "actualExit": 0,
+  "MemAvailableKiB": 4984032,
+  "logSHA": "efb5c3ede24970383aca94db98d6f87bfd7394152f6eae748148e9189e88085c",
+  "browserActual": false,
+  "noAdoption": true
+}
