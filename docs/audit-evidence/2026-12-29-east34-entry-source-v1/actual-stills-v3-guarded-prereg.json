@@ -1,0 +1,93 @@
+{
+  "schema": "east34-entry-v3-guarded-anchor-stills-prereg",
+  "state": "SOURCE_ONLY_BLOCKED_UNTIL_ACTUAL_STATIC_V3_COMPLETE_PASS",
+  "sourceRunner": {
+    "path": "actual-stills-v3-guarded.py",
+    "sha256": "346f787999699577dc8f46ad553338d4b5627d324cb85c1e148a62e0dabf8d51",
+    "git": "cbde55bb145d9ae1dd146d62a89c02e95ddb73e9"
+  },
+  "acceptedStatic": {
+    "version": "actual-static-v3",
+    "coreV2Sha256": "f7dc0ff4fcd5747f4e6f547409cad2df997b13a419a7532c64257f25521c3c6d",
+    "receiptPath": "/tmp/east34-entry-source-v1/actual-static-v3/receipt.json",
+    "actualReceiptSha256": null,
+    "permitEnv": "EAST34_ENTRY_STATIC_SHA",
+    "allExactGateNames": [
+      "body183All",
+      "near915All",
+      "sourceOwnerDistanceAll",
+      "bothClosedDoorRays",
+      "all18ActualCameraTransforms",
+      "threeActualAnchorMasks",
+      "sourceRigGeometryExact"
+    ],
+    "requiresPaneRollbackExact": true,
+    "actualReceiptUnknownFailsClosed": true
+  },
+  "preservedHolds": [
+    {
+      "v": 1,
+      "receiptSHA256": "b1b4f1f229819d343d6d3743741fda0c075b796f3c97a29041815889a7635597",
+      "reason": "Six gates passed, final rig lexical shadow TypeError, no image"
+    },
+    {
+      "v": 2,
+      "receiptSHA256": "f6d41015ffae1db6ac132ee30fffb2ae43ca90988dec83f003db0b9028647489",
+      "reason": "pre-import resource available4484600KiB<4500000KiB, no geometry result"
+    }
+  ],
+  "profile": {
+    "width": 640,
+    "height": 360,
+    "samples": 32,
+    "threads": 1,
+    "device": "CPU",
+    "seed": 17,
+    "denoise": false,
+    "persistentData": false,
+    "geometryUnchanged": true,
+    "referenceLights": 14,
+    "rawNativeTriangles": 189990,
+    "contextTotalTriangles": 190800,
+    "meshObjects": 987
+  },
+  "anchors": [
+    {
+      "index": 2,
+      "domain": "exterior",
+      "focalMm": 30,
+      "target": "native full facade and closed-door leaves, fictional street, sign glyph; legibility not guaranteed"
+    },
+    {
+      "index": 8,
+      "domain": "exterior",
+      "focalMm": 18,
+      "target": "native closed-door portal on fictional central approach"
+    },
+    {
+      "index": 14,
+      "domain": "interior",
+      "focalMm": 22,
+      "target": "entry interior, two tables/counter/pickup; exact closed-door hard edit, no physical entry"
+    }
+  ],
+  "serialStrategy": {
+    "preferred": "one Blender process per predeclared anchor 2,8,14; fresh import + full static proof each; after each immutable PNG receipt exit process and release memory before next anchor",
+    "alternate": "same process 2 8 14 only if resource remains safe; retain independent frame receipts and stop on resource gate",
+    "minimumAfterImportReleaseKiB": 4500000,
+    "diskBytes": 314572800,
+    "unconditionalThresholdRelaxation": false,
+    "visibilityMaskRequirement": "repeat complete actual static receipt canonical semantic equality except explicit terminal/rollback fields; exact NPZ bytes and decoded arrays; no new thresholds; retain 3×640x360 source owner map",
+    "sourceScratchRelease": "delete BVH, triangle scratch, owner map arrays, mapping and gc only; preserve all scene source objects/materials/camera/rig",
+    "postCapture": "validate PNG RGB8 640x360, raw/decoded hashes, exact requested index order, actual source camera pose. Source geometry/material/link fingerprints, 14 lights and world live values, matrix/lens strict before and after, no re-setting camera during guard.",
+    "firstImagePriority": "2 exterior, then 8 closed portal, then 14 interior, unless root prioritizes 14 to provide interior contrast; only actual completed frames shared"
+  },
+  "nonClaims": [
+    "No B2/C2 duplicate",
+    "No actual exterior site or landlord common area claim",
+    "No physical route across closed door",
+    "No product price/stock/installation",
+    "No video, interpolation or audio",
+    "Whole visual quality pending strict actual image review, not AAA"
+  ]
+}
