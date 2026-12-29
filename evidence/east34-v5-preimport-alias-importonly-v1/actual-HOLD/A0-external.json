@@ -1,0 +1,42 @@
+{
+  "terminal": "HOLD_EAST34_EXTERNAL_IMPORT_ONLY_ARM",
+  "arm": "A0",
+  "command": [
+    "/usr/bin/blender",
+    "-b",
+    "-t",
+    "1",
+    "--python-exit-code",
+    "23",
+    "--python",
+    "/tmp/east34-preimport-alias-importonly-v1-worker.py",
+    "--",
+    "A0",
+    "/tmp/east34-entry-source-v1/actual-static-v3/private-import-only.glb",
+    "/tmp/east34-preimport-alias-importonly-v1/A0-internal.json"
+  ],
+  "sourceSHA": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+  "noRenderNoSave": true,
+  "trace": [
+    4603584,
+    4607504,
+    4615800,
+    4607136,
+    4607524,
+    4613780,
+    4605744,
+    4609988,
+    4592420,
+    4591360,
+    4589016,
+    4573432,
+    4570352,
+    4558940,
+    4564040,
+    4452464,
+    4466504,
+    4470660
+  ],
+  "prelaunchAvailableKiB": 4603584,
+  "error": "AssertionError()"
+}

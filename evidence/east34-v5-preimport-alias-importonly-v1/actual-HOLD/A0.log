@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/east34-preimport-alias-importonly-v1-worker.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/east34-preimport-alias-importonly-v1-worker.py", line 37, in main
+    r['mem']['beforeImport']=mem();save();assert r['mem']['beforeImport']['MemAvailableKiB']>=4500000 and min(shutil.disk_usage('/tmp').free,shutil.disk_usage('/workspace/scratch/ccdb7c42ce26').free)>=300*1024**2
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/tmp/east34-preimport-alias-importonly-v1-worker.py', exiting.
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+Blender 4.3.2
+
+Blender quit
