@@ -1,0 +1,115 @@
+{
+  "terminal": "EXACT_B2_ACTUAL_STATIC_PASS_CONTACT_AND_FIXED_STILL_PREREG",
+  "dir": "evidence/ATELIER-right2-successor-b2-browse-static-actual/",
+  "directSources": {
+    "b2-browse-static.py": "6bcaafa2a5d408c3fe6feadbbffd7abf71346115",
+    "b2-browse-plan.json": "ba97d8edd517cb147535992e295b6f4aa517e883",
+    "b2-browse-static-prereg.json": "e1b73741837be7d5b010892ee525180129a98d89",
+    "independent-static-audit.py": "286429ee224a1d04a2facf56e6925a225e238130",
+    "independent-static-audit.json": "6363892c84f176e4be615488033ba8fe4c872adc",
+    "make-actual-owner-contact.py": "532622acd1ccf451ddcf88a11bda9d4447f3c160",
+    "b2-preview.py": "5c32c0a41a8f85973ec62a185c53deb79d94caa0",
+    "b2-preview-prereg.json": "b3dfacd67fa49c946fb8210789111992073b3c5d"
+  },
+  "log": {
+    "path": "b2-browse-static-actual.log",
+    "bytes": 612380,
+    "sha256": "70a428e41f060ccfa380b72ce77f7dd66716d1e6dd724a9c06b1d269aa719f8b",
+    "encoding": "base64 text chunks",
+    "chunks": [
+      {
+        "bytes": 98304,
+        "sha256": "6ddb9d5b00e609f490e75400ba724b458cefcfc39c1283f911eb55c6a3dcb395",
+        "gitBlob": "f6e581b29ceecd844e4ea368fb2e0dd02d112380",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-00.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "c1097f2b05e832c0949e5325922eab796bee2cd4587357b68df33b4b4d3f50d4",
+        "gitBlob": "b466e3980642553c8dd14e292e99a7fbd772ad68",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-01.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "1a405744c86177cc302d3ab9e41eaa543794acdc46b72dbe523e9974d4c5fa90",
+        "gitBlob": "7a340e1ab80c5c36b260ef37927714d9de908976",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-02.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "321f5e212239fd931ae203a8e09b0b58560359434ccb6c0938f13e8aa7777d16",
+        "gitBlob": "0e46a174fdbd0aec5b845e285fc0a311dd3130f9",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-03.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "a20ba29db94a1dd7a6b77f7d0eb9a3ec448be2dd4704b29ee7518c73bd7d0361",
+        "gitBlob": "a14f4ccd03cae0630e10bc624d37e6b9167a88a0",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-04.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "7050e4a430e261670304c8bd5ac334785c87c655a2de8648dd27e2c220b73b32",
+        "gitBlob": "3443a30d3bdb8d8bb99be512d8e987cad526f211",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-05.b64"
+      },
+      {
+        "bytes": 22556,
+        "sha256": "6ec649201764015901bfa16886291a5e4a0683108d2a3471ee1cf13b4c8563e1",
+        "gitBlob": "cb6ad2c4626d7290c76590f1fcb766990adfd147",
+        "repoPath": "chunks/b2-browse-static-actual.log.part-06.b64"
+      }
+    ]
+  },
+  "markerReceipt": {
+    "path": "b2-static-marker-exact.json",
+    "source": "b2-browse-static-actual.log",
+    "offsetBytes": 4190,
+    "bytes": 608175,
+    "sha256": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+    "suffix": "Blender 4.3.2\n\n",
+    "restore": "Decode and verify original log chunks and SHA. Slice exact marker JSON bytes using offset and length, verify SHA; no regeneration/canonicalization."
+  },
+  "ownerMask": {
+    "path": "b2-owners.npz",
+    "repoPath": "chunks/b2-owners.npz.b64",
+    "bytes": 22148,
+    "sha256": "cd53192038f957f729ccf8e774b5831981395813ff2bba57fc41e65420fd9107",
+    "gitBlob": "30d9f88eedde7bdae7fd960073fd8c7923fc9f3f",
+    "encoding": "base64 text"
+  },
+  "contactImage": {
+    "path": "atelier-b2-actual-owner-contact.png",
+    "bytes": 94177,
+    "sha256": "42cca0353c30cdd777d3613eb919a2d85e2aa3a760541e8161d14038dc9467c4",
+    "encoding": "base64 text chunks",
+    "chunks": [
+      {
+        "bytes": 94177,
+        "sha256": "42cca0353c30cdd777d3613eb919a2d85e2aa3a760541e8161d14038dc9467c4",
+        "gitBlob": "76e24fe235fd2bd3074484204b931ff53723f09f",
+        "repoPath": "chunks/b2-actual-owner-contact.png.part-00.b64"
+      }
+    ]
+  },
+  "contactSourceFrames": [
+    0,
+    4,
+    9
+  ],
+  "priorB1ActualHOLD": "6f3f9f4dfe683244ea6360b2588dcc889ef0d9ae",
+  "currentB2SourceArchive": "2b8d5eee9eb995cc0bd32b95128ed3f48e404f40",
+  "sourceTriangles": 71516,
+  "body271Pass": true,
+  "productionProjection60Pass": true,
+  "diagnosticDense10Pass": true,
+  "diagnosticGrid10Pass": true,
+  "minimumDenseBalanceRatio": 0.7552213868003341,
+  "minimumActualRackClothProjectionMarginPx": 32.46910572052002,
+  "thresholdRelaxation": false,
+  "contactIsActualOwnerMaskNotCG": true,
+  "actualRender": false,
+  "actualVideo": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false
+}

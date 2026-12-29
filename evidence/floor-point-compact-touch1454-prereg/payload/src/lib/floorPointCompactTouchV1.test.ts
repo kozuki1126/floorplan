@@ -1,0 +1,21 @@
+import {describe,it,expect} from 'vitest';
+import {floorPointUncoveredRectV1,floorPointCompactCenterV1,floorPointCompactDisclosureV1,type FloorPointScreenRectV1 as R} from './floorPointCompactTouchV1';
+const rect=(left:number,top:number,width:number,height:number):R=>({left,top,width,height});
+const svg=rect(0,0,320,440),toolbar=rect(0,0,320,88),tray=rect(0,300,320,140),compact=rect(0,360,320,80);
+const safe=(occluders:readonly (R|null)[],s=svg,p=svg,v=svg)=>floorPointUncoveredRectV1(s,p,v,occluders);
+const status=rect(10,409,300,31);
+const place=(a:readonly(R|null)[]=[toolbar,tray,status],g:number|null=null,dirty=false,view={x:0,y:0,scale:40})=>floorPointCompactCenterV1(dirty,svg,svg,svg,a,view,g);
+describe('private compact tray visibility geometry',()=>{
+ it('no occlusion exact legacy midpoint',()=>expect(safe([])).toEqual(svg));
+ it('expanded tray and toolbar yield correct unoccluded center',()=>{expect(safe([toolbar,tray])).toEqual(rect(0,88,320,212));expect(place()).toEqual({xDeciMm:40000,yDeciMm:48500,snap:'point-0.1mm',gridDeciMm:null});});
+ it('compact fixture gains 60 pixels of available height (not actual UI)',()=>expect(safe([toolbar,compact])).toEqual(rect(0,88,320,272)));
+ it('largest uncovered whole rectangle, not per-strip sum',()=>expect(safe([rect(0,0,80,100),rect(240,0,80,100)])).toEqual(rect(0,100,320,340)));
+ it('deterministic equal-area top then left',()=>{expect(safe([rect(0,200,320,40)])).toEqual(rect(0,0,320,200));expect(safe([rect(140,0,40,440)])).toEqual(rect(0,0,140,440));});
+ it('intersects parent and viewport, clips external overlay',()=>expect(safe([rect(-100,-100,500,180)],svg,rect(20,40,280,350),rect(40,50,240,300))).toEqual(rect(40,80,240,270)));
+ it('fail closed missing/invalid/unsupported geometry',()=>{expect(safe([null])).toBeNull();expect(safe([rect(0,0,0,10)])).toBeNull();expect(safe([],rect(0,0,NaN,10))).toBeNull();expect(safe([rect(0,0,Infinity,10)])).toBeNull();expect(safe([toolbar,tray,toolbar,status])).toBeNull();expect(floorPointUncoveredRectV1(null,svg,svg,[])).toBeNull();});
+ it('third visual status overlay conservatively excluded',()=>expect(safe([toolbar,rect(0,360,100,80),rect(100,400,220,40)])).toEqual(rect(0,88,320,272)));
+ it('full cover and <44 reject, exact 44 admitted',()=>{expect(safe([svg])).toBeNull();expect(safe([rect(0,43,320,397)])).toBeNull();expect(safe([rect(0,44,320,396)])).toEqual(rect(0,0,320,44));});
+ it('snap remains same source quantizer and strict visibility',()=>{expect(place([toolbar,tray,status],0.1)).toEqual({xDeciMm:40000,yDeciMm:49000,snap:'grid',gridDeciMm:1000});expect(place([toolbar,tray,status],10)).toBeNull();});
+ it('invalid view, dirty/composition or missing known overlay never selects',()=>{expect(place([toolbar,tray,status],null,true)).toBeNull();expect(place([toolbar,null])).toBeNull();expect(place([toolbar])).toBeNull();expect(place([toolbar,tray])).toBeNull();expect(place([toolbar,tray,status],null,false,{x:0,y:0,scale:0})).toBeNull();expect(place([toolbar,tray,status],null,false,{x:1e6,y:0,scale:1})).toBeNull();});
+ it('disclosure state is local, forced open and locked for uncommitted coordinate/IME',()=>{expect(floorPointCompactDisclosureV1(false,false,false)).toEqual({open:false,mayToggle:true});expect(floorPointCompactDisclosureV1(true,false,false)).toEqual({open:true,mayToggle:true});expect(floorPointCompactDisclosureV1(false,true,false)).toEqual({open:true,mayToggle:false});expect(floorPointCompactDisclosureV1(false,false,true)).toEqual({open:true,mayToggle:false});});
+});
