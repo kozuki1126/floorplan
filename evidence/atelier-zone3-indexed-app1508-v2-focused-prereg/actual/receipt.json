@@ -1,0 +1,34 @@
+{
+  "terminal": "PASS_FOCUSED_NATIVE_TS_HELPER_ONLY",
+  "exit": 0,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "focused.test.mjs"
+  ],
+  "before": {
+    "pinsExact": 20,
+    "tmpFreeBytes": 1524264960,
+    "workspaceObservedFreeBytes": 355921920,
+    "memAvailableKiB": 4717060
+  },
+  "after": {
+    "pinsExact": 20,
+    "tmpFreeBytes": 1524215808,
+    "workspaceObservedFreeBytes": 355921920,
+    "memAvailableKiB": 4587384
+  },
+  "logSHA256": "98989e910d0ddbcb08725e2a3aaeaced87cee3d866ba0be4680cf5ea14fc1b93",
+  "planSHA256": "fbccfa81eb645f393ee4c9f3b35a33afe21e949fcb3ab11fa155f048b78f3835",
+  "fullV2GateUnchanged": true,
+  "fullV2Actual": false,
+  "vitestActual": false,
+  "appTscActual": false,
+  "controllerActual": false,
+  "ordinaryExportActual": false,
+  "noWorkspaceWritesByRunner": true,
+  "noAdoption": true
+}
