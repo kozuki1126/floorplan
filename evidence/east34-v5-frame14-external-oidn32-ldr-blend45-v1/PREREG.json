@@ -1,0 +1,18 @@
+{
+  "terminal": "SOURCE_ONLY_EAST34_EXTERNAL_OIDN32_LDR_BLEND45_V1",
+  "actual": false,
+  "priorActualV1HOLDReceiptSHA": "1c23c0086b45dda9dac3b97b1283f255a4e2395e90645c522747e9d73beaeab4",
+  "priorV1Gates": "28/36; four mean, two median, global RGB, table width fail preserved",
+  "fixedWeightFiltered": 0.45,
+  "fixedWeightOriginal": 0.55,
+  "rationale": "Analytic transfer of V1 observed worst mean5.5786 DN and RGB5.4253 DN to ~2.51 and ~2.44, approximate high-frequency residual reduction if negligible correlated high-frequency B about44.5%, edge width increase heuristic 0.373px; actual nonlinear median and edge and full actual gates can still HOLD. 45% fixed before actual blend; no per-region adaptation/iteration.",
+  "heldout": "First row-major 40x40 pure wall owner224 nonoverlapping any old noise or hotspot boxes, y80..319/x10..589 10px grid, source-only geometry yields (80,80,120,120), no color image evaluated. Same threshold noise/mean/median as existing four; not independent new scene.",
+  "gates": "All V1 LDR display thresholds preserved, no scene-linear claim; filtered-PFM input verified from exact prior actual, 4.5M/300MiB pre, 4.5M post, <=30s/512MiB blend-only, original snapshot/PFM/PNG remain intact.",
+  "source": {
+    "path": "east34-external-oidn32-ldr-blend45-v1.py",
+    "git": "ec6be75cfbcc6c251bfbe50b5e01062493b69455",
+    "sha256": "1d27083416d5a12a8ec770ca5733386e451516f395265f377d86ec0a4d32eaf7"
+  },
+  "scope": "Single frame diagnostic, SDR-only, B45 = 0.55 original normalized PFM+0.45 prior external actual filtered PFM, float32 then nearest 8-bit quantization only. No new render or filter, no HDR, no gate relaxation, no true convergence or whole-scene/video/physical admission.",
+  "sourceValidation": "AST PASS; root actual only"
+}
