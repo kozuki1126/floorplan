@@ -1,0 +1,31 @@
+{
+  "terminal": "PASS_DEFAULT_FULL_SOURCE_VITEST_ONLY",
+  "actualExit": 0,
+  "source": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "runtimeCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--exclude",
+    "evidence/**",
+    "--maxWorkers=1"
+  ],
+  "initialMemAvailableKiB": 4830164,
+  "minimumMemAvailableKiB": 3105424,
+  "elapsedSeconds": 1455.9828375029974,
+  "logSHA": "59c29e3adb163fea468709a5314c91316d3128f859259df4e47b1b1d7f2eb74f",
+  "summaryLines": [
+    " Test Files  572 passed | 2 skipped (574)",
+    "      Tests  5293 passed | 4 skipped (5297)"
+  ],
+  "docLinkScriptNotRun": true,
+  "browserNotRun": true,
+  "defaultPrivateFlagsOff": true,
+  "sourceUnchanged": true
+}
