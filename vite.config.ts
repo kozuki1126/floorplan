@@ -13,6 +13,7 @@ import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPri
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
 import {resolveFosPrivateReferenceBuildV1,transformFosPrivateReferenceAppV1} from './src/lib/fosPrivateReferenceBuildTransformV1';
 import {resolveHibikiLinkedPrimaryPrivateBuildV4,transformHibikiLinkedPrimaryPrivateAppV4,transformHibikiLinkedPrimaryPrivatePanelV4} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV4';
+import {resolveTenantHandoffCoveragePrivateBuildV1,transformTenantHandoffCoveragePrivateAppV1} from './src/lib/tenantHandoffCoveragePrivateBuildV1';
 import {resolveHibikiHierarchyReferenceBuildV1,transformHibikiHierarchyReferenceAppV1,transformHibikiHierarchyReferencePanelV1} from './src/lib/hibikiHierarchyReferencePrivateBuildV1';
 import {resolveHibikiNativeContinuationPdfBuildV1,transformHibikiNativeContinuationPdfAppV1,transformHibikiNativeContinuationPdfPanelV1} from './src/lib/hibikiNativeContinuationPdfPrivateBuildV1';
 import {resolveHibikiFullNativePdfBuildV2,transformHibikiFullNativePdfAppV2,transformHibikiFullNativePdfPanelV2} from './src/lib/hibikiFullNativePdfPrivateBuildV2';
@@ -20,14 +21,17 @@ import {A3_NATIVE_VECTOR_FONT_SPEC_V1} from './src/lib/a3NativeVectorFontSpecV1'
 import {resolveArchiveGeneratedPrivateBuildV1,transformArchiveGeneratedPrivateAppV1} from './src/lib/archiveGeneratedPrivateBuildTransformV1';
 import {resolveArchiveGeneratedPrivateBuildV2,transformArchiveGeneratedPrivateAppV2,BAGGING_PRIVATE_TRANSPORTS_V2,baggingPrivateTransportFileV2} from './src/lib/archiveGeneratedPrivateBuildTransformV2';
 import {resolveArchiveGeneratedPrivateBuildV3,transformArchiveGeneratedPrivateAppV3,EQUIPMENT_PRIVATE_TRANSPORTS_V3,equipmentPrivateTransportFileV3} from './src/lib/archiveGeneratedPrivateBuildTransformV3';
+import {transformArchiveBL031PrivateLegacyV1} from './src/lib/archiveBL031PrivateLegacyTransformV1';
 import {resolveExternalBuiltinDeliveryPrivateV1,transformExternalBuiltinDeliveryV1,EXTERNAL_BUILTIN_DELIVERY_PINS_V1,EXTERNAL_BUILTIN_TRANSFORM_SHA_V1,externalBuiltinFileV1} from './src/lib/externalBuiltinDeliveryBuildV1';
 import {resolveFloorPointExtendedPrivateBuildV2,transformFloorPointExtendedIntentV2,transformFloorPointExtendedInspectorV2} from './src/lib/floorPointExtendedPrivateBuildV2';
 import {resolveFloorPointKeyboardAnchorBuildV1,transformFloorPointKeyboardEditorV1,transformFloorPointKeyboardControlsV1} from './src/lib/floorPointKeyboardAnchorPrivateBuildV1';
 import {resolveFloorPointImeBuildV1,transformFloorPointImeAppV1,transformFloorPointImeEditorV1,transformFloorPointImeControlsV1} from './src/lib/floorPointImePrivateBuildV1';
 import {resolveFloorPointCompactTouchBuildV1,transformFloorPointCompactEditorV1,transformFloorPointCompactControlsV1} from './src/lib/floorPointCompactTouchPrivateBuildV1';
+import {transformInspectorCompactWallGapV1} from './src/lib/inspectorCompactWallGapBuildV1';
 
 // Private source pilots only. Neither alias participates in the ordinary graph
 // unless its exact developer flag is explicitly set to the literal value 1.
+const tenantHandoffCoveragePrivate=resolveTenantHandoffCoveragePrivateBuildV1(process.env);
 const hibikiHierarchyReferencePrivate=resolveHibikiHierarchyReferenceBuildV1(process.env);
 const floorPointPilot=process.env.VITE_FLOOR_POINT_PLACEMENT_PILOT==='1';
 const fictionalCatalogPilot=process.env.VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE==='1';
@@ -51,6 +55,9 @@ const floorPointCompactTouch=resolveFloorPointCompactTouchBuildV1(process.env);
 const yoruHierarchyReferencePrivate=resolveYoruHierarchyReferencePrivateBuildV1(process.env);
 const openingPairPanelPath=fileURLToPath(new URL('./src/components/ExportPanel.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\/g,'/');
+const tenantHandoffCoveragePlugin:Plugin={name:'floorplan-private-tenant-handoff-coverage-v1',enforce:'pre',transform(code,id){
+  const path=id.replace(/\\/g,'/');return path===openingPairAppPath?{code:transformTenantHandoffCoveragePrivateAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
+}};
 const openingPairPlugin:Plugin={name:'floorplan-private-opening-pair-v2',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
   if(path===openingPairAppPath)return {code:transformOpeningPairPrivateApp(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
@@ -105,8 +112,10 @@ const fosPrivateReferencePlugin:Plugin={name:'floorplan-private-fos-reference-v1
   const path=id.replace(/\\/g,'/');
   return path===openingPairAppPath?{code:transformFosPrivateReferenceAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
 }};
+const archiveBL031LegacyPanelPath=fileURLToPath(new URL('./src/components/ArchiveGeneratedReferencePanelV1.tsx',import.meta.url)).replace(/\\/g,'/');
 const archiveGeneratedPrivatePlugin:Plugin={name:'floorplan-private-generated-archive-reference-v1',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
+  if(archiveGeneratedV3Private&&path===archiveBL031LegacyPanelPath)return {code:transformArchiveBL031PrivateLegacyV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   return path===openingPairAppPath?{code:(archiveGeneratedV3Private?transformArchiveGeneratedPrivateAppV3:archiveGeneratedV2Private?transformArchiveGeneratedPrivateAppV2:transformArchiveGeneratedPrivateAppV1)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
 }};
 const baggingPrivateTransportPlugin:Plugin={name:'floorplan-private-bagging-transport-v2',apply:'build',buildStart(){for(const p of BAGGING_PRIVATE_TRANSPORTS_V2){const source=readFileSync(new URL('./src/lib/archiveBaggingReferenceV2/transport/'+p.id+'.zip',import.meta.url));if(source.length!==p.bytes||createHash('sha256').update(source).digest('hex')!==p.sha256)throw Error('Private bagging transport mismatch');this.emitFile({type:'asset',fileName:baggingPrivateTransportFileV2(p.id),source});}}};
@@ -140,6 +149,7 @@ const floorPointCompactTouchPlugin:Plugin={name:'floorplan-private-floor-point-c
  const path=id.replace(/\\/g,'/');
  if(path===floorPointKeyboardEditorPath)return {code:transformFloorPointCompactEditorV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
  if(path===floorPointKeyboardControlsPath)return {code:transformFloorPointCompactControlsV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+ if(path===floorPointInspectorPath)return {code:transformInspectorCompactWallGapV1(code,createHash('sha256').update(code,'utf8').digest('hex'),floorPointExtended),map:null};
  return null;
 }};
 const pilotAliases=[
@@ -150,7 +160,7 @@ export default defineConfig({
   assetsInclude: ['**/*.glb'],
   define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...(yoruHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_YORU_HIERARCHY_REFERENCE_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_HIBIKI_HIERARCHY_V1__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(yoruHierarchyReferencePrivate?[yoruHierarchyReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(archiveGeneratedV3Private?[equipmentPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(tenantHandoffCoveragePrivate?[tenantHandoffCoveragePlugin]:[]),...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(yoruHierarchyReferencePrivate?[yoruHierarchyReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(archiveGeneratedV3Private?[equipmentPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },

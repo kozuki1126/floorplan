@@ -1,0 +1,143 @@
+{
+  "scope": "Dormant development-only source adoption; default OFF; no public/native/browser/installation/JIS/video approval",
+  "priorRuntime": {
+    "sha": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+    "tree": "ffab6407b3b9ef6ecfdde0390edc5d0787978cb8",
+    "source": [
+      1490,
+      "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+    ],
+    "vite": "261fe0e35d44ae911cd508f891f18d8a4c368ace"
+  },
+  "source": {
+    "files": 1504,
+    "sha256": "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511",
+    "base1490Exact": true
+  },
+  "parent": {
+    "sha": "b52798098de7bf1fe3291c528fbf84c2d189199a",
+    "tree": "5e7216c9fea6cfab0deec81d1dc48c0a659ee6ee"
+  },
+  "sourceChanges": [
+    {
+      "path": "src/components/InspectorCompactWallGapDisclosureV1.test.tsx",
+      "sha": "54f5c6f3bc960a9e9277ca7e25513e56b7f371b7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/components/InspectorCompactWallGapDisclosureV1.tsx",
+      "sha": "d4ccb3173d60bdd82271790af30375b37cf8396c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/inspectorCompactWallGapBuildV1.test.tsx",
+      "sha": "5d64cd4aa8ef8dae05bab08cf77e7b6a973b7eab",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/inspectorCompactWallGapBuildV1.ts",
+      "sha": "68741136ca82fe1b60b2c3ec112df30e1a92bb89",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts",
+      "sha": "ef241848663b5abe638625c1c6a59bbfe7164031",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/tenantHandoffCoveragePrivateBuildV1.ts",
+      "sha": "71fcc35ab2e03359de0bb21a168ccff140f3416e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/tenantHandoffCoverageV1.ts",
+      "sha": "21e71c4f0de5fda69f22017caad347217b10e214",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/components/TenantHandoffCoveragePanelV1.tsx",
+      "sha": "38bbb7ea2896859326fc3b86a65d613dbb8dfcd1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/tenantHandoffCoverageV1.test.tsx",
+      "sha": "ef5b71b64d1549b00faa34feb04cfcd962c9df1d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx",
+      "sha": "ed044257268504455600e2fc37971519c79ae4fb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/archiveBL031PrivateLegacyTransformV1.ts",
+      "sha": "873904ad0833c0bdaee73615f17d798a0a5e2d21",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/archiveBL031PlanComparisonV1.ts",
+      "sha": "a1bfc3fd681c470c554aa39ad2ada9679f78d1b7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/lib/archiveBL031PlanComparisonV1.test.tsx",
+      "sha": "41696c95809ddca5574dcfa1b9e43e09b18f94a9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/components/ArchiveBL031PlanComparisonCardV1.tsx",
+      "sha": "3c8b270d1e79816a7104e0fcdf087609a7fc584d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha": "9cb656f8779c57198ef1ed1ef859a2503ad383e7",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "actual": {
+    "focusedTests": 39,
+    "physicalTsc": 6,
+    "staticMatrix": {
+      "total": 131,
+      "positive": 28,
+      "negative": 103,
+      "allPass": true
+    },
+    "directRaw": {
+      "total": 83,
+      "ordinary": 54,
+      "inherited": 22,
+      "h1": 7,
+      "bytesCompared": 4596932,
+      "finalSha256": "bb79a74a38d83765f4d33a7d9baf518eee7cee9ec6bdfb6a8dbd45fe54c8c199",
+      "archive": "b52798098de7bf1fe3291c528fbf84c2d189199a",
+      "actualGlb": false,
+      "actualBrowser": false
+    },
+    "previousFailuresPreserved": true
+  },
+  "guards": [
+    "compact-only wall-gap disclosure",
+    "tenant private exclusive mode",
+    "BL031 V3 archive-only comparison",
+    "no default activation",
+    "main untouched",
+    "ordinary primary HOLD retained"
+  ]
+}
