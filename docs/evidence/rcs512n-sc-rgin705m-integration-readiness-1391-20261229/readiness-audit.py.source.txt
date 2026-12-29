@@ -1,0 +1,71 @@
+"""Read-only source inventory and sanitized transport preflight, no runtime/native or file export."""
+import io,zipfile,hashlib,json,struct,re,csv
+from pathlib import Path
+C=Path('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/candidate-private')
+META=C.parent/'stage.json';s=json.loads(META.read_text());assert s['source'][0]==1391 and s['sourceExact']
+sha=lambda b:hashlib.sha256(b).hexdigest()
+paths=['assets/catalog/business-asset-backlog.csv','assets/catalog/asset-ledger.csv','assets/samples/fictional-projects/hibiki-original.floorplan.json','src/lib/archiveGeneratedReferenceSourceV1.ts','src/lib/archiveGeneratedPrivateLoaderV1.ts','src/components/ArchiveGeneratedReferencePanelV1.tsx','src/lib/rcs612nTrialContract.ts','src/lib/rcs612nTrialDescriptor.ts','src/lib/rcs612nTrialRoles.ts','src/lib/verifiedImportRegistry.ts','src/lib/fixturePlacement.ts','src/components/ThreePreview.tsx','src/data/fixtureAssets.ts','vite.config.ts']
+pins={p:sha((C/p).read_bytes()) for p in paths}
+ledger=list(csv.DictReader((C/paths[1]).open()));backlog=list(csv.DictReader((C/paths[0]).open()))
+new=re.compile(r'RCS-512N|SC-RGIN705M',re.I)
+assert not any(new.search(str(r.get('preset_id',''))+str(r.get('preset_model','')))for r in ledger)
+for f in [C/'src/data/fixtureAssets.ts',C/'src/lib/builtinAssets.ts',C/'src/lib/verifiedImportRegistry.ts']:
+ assert not new.search(f.read_text())
+p=json.loads((C/paths[2]).read_bytes());assert len(p['fixtures'])==28
+assert '専用袋詰台' in p['project']['notes'] and '袋詰め～出口 1200mm' in p['project']['notes']
+mobile=[f['id'] for f in p['fixtures'] if f.get('model')=='61-809-53-2'];assert len(mobile)==2
+assert not any(new.search(f.get('model',''))for f in p['fixtures'])
+configs=[
+ {'selectionId':'archive-rcs512n-cart-in-v001','assetRootId':'sanyoss-rcs512n-white-open-cart-in-reference','sku':'RCS-512N','sourceWDH':[1525,600,1200],'relatedRequirementFamily':['BL-029','BL-057'],'function':'dedicated-cart-in-bagging-station','sourceZip':'/tmp/rcs512n-ref/RCS512N-actual-raw-exact.zip','archiveSha':'ca815a532d2d16b591bf218551dba839acf4ed142f0c3df17d36449ae268f886','archiveBytes':172380,'archiveManifestGit':'b565af14679ccf4a774a11cb87186d6f35d882ce','studioHoldManifestGit':'40fce44baaa53870ccf89ddab38953b10b4fda3c','rawReceipt':'raw-verification-receipt.json','expectedNearTriangles':2828,'sourceGuard':'天板高さFL800推定・調整範囲・載置・カート挿入未確認'},
+ {'selectionId':'archive-sc-rgin705m-empty-v001','assetRootId':'sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED','sku':'SC-RGIN705M','sourceWDH':[480,590,950],'relatedRequirementFamily':['BL-029','BL-057'],'function':'dedicated-basket-cart-companion','sourceZip':'/tmp/sc-rgin705m-ref/SC-RGIN705M-actual-raw-exact.zip','archiveSha':'c7d7257648fbc256c9f6b3ccfeaafbd30f5a03a03cd52274ed0377fef7880958','archiveBytes':220973,'archiveManifestGit':'0d60a950f400ec9996f4ed9646122ee008716653','studioHoldManifestGit':'492bc2def0b067041fed34e694f4b6a8fbe699d3','rawReceipt':'raw-receipt.json','expectedNearTriangles':3264,'sourceGuard':'部材形状・車輪寸法推定、材質記載矛盾、挿入・移動・支持未確認'}
+]
+def glb_contract(b,c,lod):
+ magic,v,total=struct.unpack_from('<4sII',b);assert magic==b'glTF' and v==2 and total==len(b)
+ l,t=struct.unpack_from('<I4s',b,12);assert t==b'JSON';j=json.loads(b[20:20+l]);q,t=struct.unpack_from('<I4s',b,20+l);assert t==b'BIN\0' and 28+l+q==len(b)
+ def closed(o):
+  if isinstance(o,dict):return all(k not in {'uri','images','textures','extensions','extensionsUsed','extensionsRequired','sparse'}and closed(v)for k,v in o.items())
+  if isinstance(o,list):return all(closed(v)for v in o)
+  return True
+ assert closed(j) and j['buffers']==[{'byteLength':q}]
+ nodes=j['nodes'];mesh=j['meshes'];r=nodes[-1];assert r['name']==c['assetRootId']and r['extras']['assetId']==c['assetRootId']and r['extras']['model']==c['sku']and r['extras']['lod']==lod
+ assert j['scenes'][j['scene']]['nodes']==[len(nodes)-1]and r['children']==list(range(len(mesh)))and len(nodes)==len(mesh)+1
+ assert all(not any(k in x for k in ['matrix','translation','rotation','scale'])for x in nodes)
+ roles=[];tri=0;lo=[float('inf')]*3;hi=[-float('inf')]*3
+ for i,m in enumerate(mesh):
+  assert nodes[i]['mesh']==i and nodes[i]['name']==m['name']and nodes[i]['extras']['referenceRole']==m['name']
+  rr=[]
+  for f in m['primitives']:
+   a=j['accessors'][f['attributes']['POSITION']];n=j['accessors'][f['indices']]['count']//3
+   assert (f.get('mode',4)==4 and n>0 and a['type']=='VEC3'and a['componentType']==5126)
+   for k in range(3):lo[k]=min(lo[k],a['min'][k]);hi[k]=max(hi[k],a['max'][k])
+   rr.append({'material':j['materials'][f['material']]['name'],'triangles':n});tri+=n
+  roles.append({'node':nodes[i]['name'],'primitives':rr})
+ dim=[(hi[0]-lo[0])*1000,(hi[2]-lo[2])*1000,(hi[1]-lo[1])*1000]
+ assert max(abs(a-b)for a,b in zip(dim,c['sourceWDH']))<.001
+ assert lo[1]==0
+ return {'bytes':len(b),'sha256':sha(b),'sceneRoot':r['name'],'roles':roles,'triangles':tri,'draws':sum(len(x['primitives'])for x in roles),'glbWorldBoundsM':[lo,hi],'embeddedBINBytes':q,'externalResourcePaths':0}
+res=[]
+for c in configs:
+ src=Path(c['sourceZip']).read_bytes();assert len(src)==c['archiveBytes']and sha(src)==c['archiveSha']
+ with zipfile.ZipFile(io.BytesIO(src))as z:
+  original={k:z.read('actual-NEW/'+(c['rawReceipt']if k=='raw'else c['assetRootId']+'-'+k+'.glb'))for k in ['raw','near','mid','far']}
+  raw=json.loads(original['raw']);assert raw['status']in {'RAW_GEOMETRY_PASS_ONLY','PASS_RAW_EXTERIOR_PROXY_ONLY'}
+  for k,b in original.items():
+   if k!='raw':assert sha(b)==(raw.get('result',raw.get('rows'))[k]['sha256'])
+   else:assert b'/tmp/'not in b and b'/workspace/'not in b
+  # Planned build-time transport: deterministic ZIP_STORED, four sanitized names only.
+  # Never delivers private Blend or logs; does not create durable duplicate file here.
+ mem=io.BytesIO()
+ with zipfile.ZipFile(mem,'w',compression=zipfile.ZIP_STORED)as z:
+  for k in ['raw','near','mid','far']:
+   name='raw.json' if k=='raw'else k+'.glb'
+   info=zipfile.ZipInfo(name,(2026,12,29,0,0,0));info.external_attr=0o100644<<16
+   z.writestr(info,original[k],compress_type=zipfile.ZIP_STORED)
+ transport=mem.getvalue();assert len(transport)<1_000_000
+ with zipfile.ZipFile(io.BytesIO(transport))as z:
+  assert z.testzip()is None and z.namelist()==['raw.json','near.glb','mid.glb','far.glb']
+  assert all(z.read('raw.json'if k=='raw'else k+'.glb')==v for k,v in original.items())
+ lods={k:glb_contract(original[k],c,k)for k in ['near','mid','far']}
+ assert lods['near']['triangles']==c['expectedNearTriangles']
+ res.append({k:v for k,v in c.items() if k not in {'sourceZip','rawReceipt','expectedNearTriangles'}}|{'nativeAssetPresetId':None,'priceReferenceYen':None,'referenceMode':'private-archive-metadata-and-viewer-only','visual':'HOLD','actualPlacement':None,'actualFit':None,'sourceDimensionsExactNominalOnly':True,'individualPartDimensionsInferred':True,'rawReceiptSha256':sha(original['raw']),'rawReceiptBytes':len(original['raw']),'lods':lods,'privateTransportPreflight':{'type':'ephemeral build-time ZIP_STORED from exact source archive; no artifact written','bytes':len(transport),'sha256':sha(transport),'members':['raw.json','near.glb','mid.glb','far.glb'],'exactSourceMembersPreserved':True,'privateLogsOrBlendExcluded':True},'admission':{'registry':False,'placement':False,'estimate':False,'quantity':False,'requirementFulfillment':False,'installation':False,'operation':False,'physicalFit':False,'modelDownloadEnabled':False}})
+print(json.dumps({'status':'PASS_READINESS_PREFLIGHT_ONLY','base1391':s['source'],'stageSHA256':sha(META.read_bytes()),'currentFilePins':pins,'ledgerRows':len(ledger),'backlogRows':len(backlog),'currentRcs612Rows':[r for r in ledger if r.get('preset_model')=='RCS-612N'],'newSkuOrdinaryPresetCount':0,'nativeHibikiCount':len(p['fixtures']),'nativeMobileCounterIds':mobile,'records':res,'noNativeOrBuildWrites':True},ensure_ascii=False,indent=2))

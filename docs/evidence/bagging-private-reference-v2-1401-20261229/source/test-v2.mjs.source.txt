@@ -1,0 +1,47 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import JSZip from 'jszip';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {ids,metadata,verifyRoleGlb,openLease,leaseCurrent,copyNear,closeLease,fetchPrivate} from './reference-v2.mjs';
+import {verifyDecoded,disposeReferenceScene} from './decoded-role-v2.mjs';
+const yes=(value,msg)=>{assert.ok(value,msg);counts.push(msg)},counts=[],actual=[];
+const raw=Object.fromEntries(ids.map(id=>[id,new Uint8Array(fs.readFileSync(new URL('./isolated-actual/'+id+'.zip',import.meta.url)))]));
+const s={owner:{},present:{},levelId:'demo',enabled:true,mode:'editing',replacementEpoch:0,levelGeneration:0,modeGeneration:0,selectionGeneration:0};
+let now=s;const read=()=>now;let request=true;
+const ac=new AbortController();
+for(const id of ids){
+ const p=metadata(id),other=ids.find(x=>x!==id);
+ yes(p.visual==='HOLD'&&p.nativePresetId===null&&p.actualPlacement===null&&p.actualFit===null&&Object.values(p.authority).every(x=>x===false),'authority '+id);
+ yes(!(await openLease(id,raw[other],s,read)).ok,'wrong archive '+id);
+ const corrupt=raw[id].slice();corrupt[100]^=1;yes(!(await openLease(id,corrupt,s,read)).ok,'corrupt archive '+id);
+ const z=await JSZip.loadAsync(raw[id]);const r=await openLease(id,raw[id],s,read,()=>request);yes(r.ok,'lease '+id);
+ yes(leaseCurrent(r.lease,read),'lease current '+id);const near=copyNear(r.lease,read);yes(near instanceof ArrayBuffer,'fresh copy '+id);new Uint8Array(near)[0]^=1;yes((new Uint8Array(copyNear(r.lease,read)))[0]===0x67,'copy no mutation '+id);
+ for(const k of ['owner','present','levelId','replacementEpoch','levelGeneration','modeGeneration','selectionGeneration','mode','enabled']){
+  now={...s,[k]:k==='levelId'?'other':k==='mode'?'viewing':k==='enabled'?false:['owner','present'].includes(k)?{}:1};
+  yes(!leaseCurrent(r.lease,read)&&copyNear(r.lease,read)===null,'stale '+k+' '+id);
+ }
+ now=s;request=false;yes(!leaseCurrent(r.lease,read)&&copyNear(r.lease,read)===null,'request revoked '+id);request=true;
+ closeLease(r.lease);yes(!leaseCurrent(r.lease,read)&&copyNear(r.lease,read)===null,'closed '+id);
+ const pending=openLease(id,raw[id],s,read);now={...s,selectionGeneration:1};yes(!(await pending).ok,'inflight stale '+id);now=s;
+ for(const lod of ['near','mid','far']){
+  const b=await z.file(lod+'.glb').async('uint8array'),receipt=await verifyRoleGlb(id,lod,b);yes(receipt?.actualBINVerified,'raw BIN '+id+' '+lod);
+  yes(!(await verifyRoleGlb(other,lod,b)),'cross SKU '+id+' '+lod);
+  const gltf=await new Promise((res,rej)=>new GLTFLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'',res,rej));
+  yes(verifyDecoded(id,lod,gltf),'actual decoded roles '+id+' '+lod);
+  yes(!verifyDecoded(other,lod,gltf),'actual decoded wrong id '+id+' '+lod);
+  const model=gltf.scene.children[0],orig=model.children[0].userData.referenceRole;model.children[0].userData.referenceRole='wrong';yes(!verifyDecoded(id,lod,gltf),'decoded altered role '+id+' '+lod);model.children[0].userData.referenceRole=orig;
+  model.position.x=.001;yes(!verifyDecoded(id,lod,gltf),'decoded shifted envelope '+id+' '+lod);model.position.x=0;
+  actual.push({id,lod,triangles:receipt.triangles,draws:receipt.draws,roles:receipt.roles,bounds:receipt.bounds,decodedVerified:true});
+  disposeReferenceScene(gltf.scene);yes(gltf.scene.children.length===0,'disposed '+id+' '+lod);
+ }
+ const base='https://private.invalid/app/',target=base+id+'.zip';
+ const fake=async url=>{const response=new Response(raw[id],{headers:{'content-length':String(raw[id].length)}});Object.defineProperty(response,'url',{value:url});return response};
+ const got=await fetchPrivate(id,target,base,ac.signal,fake);yes(got.length===raw[id].length,'bounded fetch '+id);
+ for(const url of ['https://untrusted.invalid/'+id+'.zip',target+'?x=1',target+'#x',base+other+'.zip']){
+  await assert.rejects(()=>fetchPrivate(id,url,base,ac.signal,fake));counts.push('unsafe URL rejected '+url)
+ }
+ const aborted=new AbortController();aborted.abort();await assert.rejects(()=>fetchPrivate(id,target,base,aborted.signal,fake));counts.push('abort fetch '+id);
+}
+yes(metadata('__proto__')===null,'prototype reject');
+yes(!(await openLease('__proto__',raw[ids[0]],s,read)).ok,'prototype lease reject');
+console.log(JSON.stringify({status:'PASS_SOURCE_AND_ACTUAL_THREE_DECODE_ONLY',checks:counts.length,checksPassed:counts,actual,threeVersion:'0.185.1',browserRuntime:false,visual:'HOLD',defaultBuildEmitted:false,nativeChanged:false},null,2));

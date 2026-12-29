@@ -1,0 +1,36 @@
+"""Private source-only conditional scenario. Cannot create/edit fixtures."""
+import json,hashlib,sys
+from pathlib import Path
+PIN='1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd'
+EXPECTED_MOBILE=['fixture-fictional-mini-super-hibiki-20261227-bag-aux-1','fixture-fictional-mini-super-hibiki-20261227-bag-aux-2']
+FALSE={'nativeWrite':False,'registration':False,'placementCommitted':False,'actualFit':False,'operation':False,'cartInsertion':False,'estimate':False,'requirementFulfillment':False,'support':False,'renderAdmission':False,'quantityMutation':False}
+def rect(f):
+ x,y,w,d=[round(f[k]*1000,6)for k in ['x','y','width','depth']];a=f.get('rotation',0)%360
+ if a in (90,270):return [x+(w-d)/2,y+(d-w)/2,d,w]
+ if a not in (0,180):raise ValueError('unsupported rotated fixture')
+ return[x,y,w,d]
+def area(a,b):return round(max(0,min(a[0]+a[2],b[0]+b[2])-max(a[0],b[0]))*max(0,min(a[1]+a[3],b[1]+b[3])-max(a[1],b[1])),5)
+def reference(request,native):
+ # Strict canonical object, no placement override/dynamic mutation.
+ assert type(request)==dict and set(request)=={'schema','sourceSHA256','selectionId','mode'}
+ assert request['schema']=='hibiki-bagging-reference-v1'and request['sourceSHA256']==PIN and request['mode']=='isolated-dimensional-comparison'
+ assert hashlib.sha256(native).hexdigest()==PIN
+ p=json.loads(native)
+ assert len(p['fixtures'])==28 and '専用袋詰台' in p['project']['notes']
+ mob=[f for f in p['fixtures'] if f['id']in EXPECTED_MOBILE]
+ assert len(mob)==2 and all(f['model']=='61-809-53-2' and f['placementMode']=='floor'for f in mob)
+ z=next(z for z in p['zones'] if z['kind']=='service');Z=rect(z);assert Z==[900,14200,2800,1600]
+ if request['selectionId']=='archive-rcs512n-cart-in-v001':
+  r=[900,14200,1525,600]
+  collisions=[{'id':f['id'],'areaMm2':area(r,rect(f))}for f in p['fixtures']if area(r,rect(f))>0]
+  assert collisions==[{'id':EXPECTED_MOBILE[0],'areaMm2':270000.0}]
+  return {**FALSE,'status':'HOLD_CURRENT_LAYOUT_CONFLICT_ISOLATED_ALTERNATIVE_ONLY','selectionId':request['selectionId'],'sourceWDH':[1525,600,1200],'actualPosition':None,'hypotheticalRectMm':r,'currentCollisions':collisions,'illustrativeExclusionIds':EXPECTED_MOBILE,'hypotheticalRemainingCollisionCount':0,'currentFixtureCount':28,'hypotheticalReferenceCountNotNative':27,'eastNominalResidualMm':1275,'differenceFromDocumented1200RouteTargetMm':75,'southNominalResidualMm':1000,'routeActualGeometry':None,'confirmedCustomerAccess':None,'topFLSource':None,'topFLModelEstimated':800}
+ if request['selectionId']=='archive-sc-rgin705m-empty-v001':
+  return {**FALSE,'status':'UNLOCATED_CART_ENVELOPE_REFERENCE_ONLY','selectionId':request['selectionId'],'sourceWDH':[480,590,950],'actualPosition':None,'hypotheticalRectMm':None,'currentFixtureCount':28,'cartInProfile':None,'actualHeightAdjustment':None,'actualMovementPath':None,'sourceGuard':'dedicated cart recommendation not proof of insertion; H950 vs approximate under-top770 does not settle fit because handle can remain outside'}
+ raise ValueError('unknown selection')
+if __name__=='__main__':
+ p=Path('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/candidate-private/assets/samples/fictional-projects/hibiki-original.floorplan.json').read_bytes()
+ q=lambda id:{'schema':'hibiki-bagging-reference-v1','sourceSHA256':PIN,'selectionId':id,'mode':'isolated-dimensional-comparison'}
+ a=reference(q('archive-rcs512n-cart-in-v001'),p);b=reference(q('archive-sc-rgin705m-empty-v001'),p)
+ assert all(not x[k] for x in [a,b]for k in FALSE)
+ print(json.dumps({'status':'PASS_READ_ONLY_COMPARISON_ONLY','records':[a,b]},indent=2))

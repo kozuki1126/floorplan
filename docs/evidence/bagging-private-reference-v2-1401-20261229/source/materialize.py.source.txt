@@ -1,0 +1,42 @@
+"""Explicit isolated build-time transport. Cannot target ordinary public/dist/src."""
+import argparse,hashlib,io,json,zipfile
+from pathlib import Path
+PIN=json.loads(Path(__file__).with_name('pins.json').read_text())
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def exact(b,p):return len(b)==p['bytes'] and sha(b)==p['sha256']
+def build(id,archive):
+ p=PIN[id];assert exact(archive,p['sourceArchive'])
+ folder='actual-NEW/'
+ raw='raw-verification-receipt.json' if p['sku']=='RCS-512N' else 'raw-receipt.json'
+ original={};expected={'raw.json':p['raw'],**{k+'.glb':v for k,v in p['lods'].items()}}
+ with zipfile.ZipFile(io.BytesIO(archive)) as z:
+  assert z.testzip() is None
+  for k,v in expected.items():
+   n=folder+(raw if k=='raw.json' else p['assetRootId']+'-'+k)
+   assert z.namelist().count(n)==1
+   b=z.read(n);assert exact(b,v)
+   if k=='raw.json':
+    assert b'/tmp/' not in b and b'/workspace/' not in b
+   original[k]=b
+ out=io.BytesIO()
+ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_STORED) as z:
+  for k,b in original.items():
+   info=zipfile.ZipInfo(k,(2026,12,29,0,0,0));info.external_attr=0o100644<<16
+   z.writestr(info,b,compress_type=zipfile.ZIP_STORED)
+ b=out.getvalue();assert exact(b,p['transport']) and len(b)<1_000_000
+ with zipfile.ZipFile(io.BytesIO(b))as z:
+  assert z.testzip()is None and z.namelist()==list(expected)
+  assert all(z.read(k)==v for k,v in original.items())
+ return b
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--private-reference-only',action='store_true');a.add_argument('--station-source',type=Path,required=True);a.add_argument('--cart-source',type=Path,required=True);a.add_argument('--output',type=Path,required=True);q=a.parse_args()
+ assert q.private_reference_only
+ root=Path('/tmp/bagging-private-transport-v2');out=q.output.resolve()
+ # local private evidence only; cannot write to application, production, existing directory or symlink.
+ assert out.parent==root and out.name.startswith('isolated-') and not out.exists()
+ data={id:build(id,path.read_bytes()) for id,path in zip(PIN,[q.station_source,q.cart_source])}
+ out.mkdir(mode=0o700)
+ for id,b in data.items():
+  path=out/(id+'.zip');path.write_bytes(b);assert exact(path.read_bytes(),PIN[id]['transport'])
+ print(json.dumps({'status':'PASS_PRIVATE_TRANSPORT_ONLY','artifacts':{id:{'bytes':len(b),'sha256':sha(b),'members':['raw.json','near.glb','mid.glb','far.glb']}for id,b in data.items()},'ordinaryBuildWrites':False,'runtimeMutated':False},indent=2))
+if __name__=='__main__':main()

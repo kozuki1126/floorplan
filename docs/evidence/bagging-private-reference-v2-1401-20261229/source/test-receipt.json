@@ -1,0 +1,465 @@
+{
+  "status": "PASS_SOURCE_AND_ACTUAL_THREE_DECODE_ONLY",
+  "checks": 94,
+  "checksPassed": [
+    "authority archive-rcs512n-cart-in-v001",
+    "wrong archive archive-rcs512n-cart-in-v001",
+    "corrupt archive archive-rcs512n-cart-in-v001",
+    "lease archive-rcs512n-cart-in-v001",
+    "lease current archive-rcs512n-cart-in-v001",
+    "fresh copy archive-rcs512n-cart-in-v001",
+    "copy no mutation archive-rcs512n-cart-in-v001",
+    "stale owner archive-rcs512n-cart-in-v001",
+    "stale present archive-rcs512n-cart-in-v001",
+    "stale levelId archive-rcs512n-cart-in-v001",
+    "stale replacementEpoch archive-rcs512n-cart-in-v001",
+    "stale levelGeneration archive-rcs512n-cart-in-v001",
+    "stale modeGeneration archive-rcs512n-cart-in-v001",
+    "stale selectionGeneration archive-rcs512n-cart-in-v001",
+    "stale mode archive-rcs512n-cart-in-v001",
+    "stale enabled archive-rcs512n-cart-in-v001",
+    "request revoked archive-rcs512n-cart-in-v001",
+    "closed archive-rcs512n-cart-in-v001",
+    "inflight stale archive-rcs512n-cart-in-v001",
+    "raw BIN archive-rcs512n-cart-in-v001 near",
+    "cross SKU archive-rcs512n-cart-in-v001 near",
+    "actual decoded roles archive-rcs512n-cart-in-v001 near",
+    "actual decoded wrong id archive-rcs512n-cart-in-v001 near",
+    "decoded altered role archive-rcs512n-cart-in-v001 near",
+    "decoded shifted envelope archive-rcs512n-cart-in-v001 near",
+    "disposed archive-rcs512n-cart-in-v001 near",
+    "raw BIN archive-rcs512n-cart-in-v001 mid",
+    "cross SKU archive-rcs512n-cart-in-v001 mid",
+    "actual decoded roles archive-rcs512n-cart-in-v001 mid",
+    "actual decoded wrong id archive-rcs512n-cart-in-v001 mid",
+    "decoded altered role archive-rcs512n-cart-in-v001 mid",
+    "decoded shifted envelope archive-rcs512n-cart-in-v001 mid",
+    "disposed archive-rcs512n-cart-in-v001 mid",
+    "raw BIN archive-rcs512n-cart-in-v001 far",
+    "cross SKU archive-rcs512n-cart-in-v001 far",
+    "actual decoded roles archive-rcs512n-cart-in-v001 far",
+    "actual decoded wrong id archive-rcs512n-cart-in-v001 far",
+    "decoded altered role archive-rcs512n-cart-in-v001 far",
+    "decoded shifted envelope archive-rcs512n-cart-in-v001 far",
+    "disposed archive-rcs512n-cart-in-v001 far",
+    "bounded fetch archive-rcs512n-cart-in-v001",
+    "unsafe URL rejected https://untrusted.invalid/archive-rcs512n-cart-in-v001.zip",
+    "unsafe URL rejected https://private.invalid/app/archive-rcs512n-cart-in-v001.zip?x=1",
+    "unsafe URL rejected https://private.invalid/app/archive-rcs512n-cart-in-v001.zip#x",
+    "unsafe URL rejected https://private.invalid/app/archive-sc-rgin705m-empty-v001.zip",
+    "abort fetch archive-rcs512n-cart-in-v001",
+    "authority archive-sc-rgin705m-empty-v001",
+    "wrong archive archive-sc-rgin705m-empty-v001",
+    "corrupt archive archive-sc-rgin705m-empty-v001",
+    "lease archive-sc-rgin705m-empty-v001",
+    "lease current archive-sc-rgin705m-empty-v001",
+    "fresh copy archive-sc-rgin705m-empty-v001",
+    "copy no mutation archive-sc-rgin705m-empty-v001",
+    "stale owner archive-sc-rgin705m-empty-v001",
+    "stale present archive-sc-rgin705m-empty-v001",
+    "stale levelId archive-sc-rgin705m-empty-v001",
+    "stale replacementEpoch archive-sc-rgin705m-empty-v001",
+    "stale levelGeneration archive-sc-rgin705m-empty-v001",
+    "stale modeGeneration archive-sc-rgin705m-empty-v001",
+    "stale selectionGeneration archive-sc-rgin705m-empty-v001",
+    "stale mode archive-sc-rgin705m-empty-v001",
+    "stale enabled archive-sc-rgin705m-empty-v001",
+    "request revoked archive-sc-rgin705m-empty-v001",
+    "closed archive-sc-rgin705m-empty-v001",
+    "inflight stale archive-sc-rgin705m-empty-v001",
+    "raw BIN archive-sc-rgin705m-empty-v001 near",
+    "cross SKU archive-sc-rgin705m-empty-v001 near",
+    "actual decoded roles archive-sc-rgin705m-empty-v001 near",
+    "actual decoded wrong id archive-sc-rgin705m-empty-v001 near",
+    "decoded altered role archive-sc-rgin705m-empty-v001 near",
+    "decoded shifted envelope archive-sc-rgin705m-empty-v001 near",
+    "disposed archive-sc-rgin705m-empty-v001 near",
+    "raw BIN archive-sc-rgin705m-empty-v001 mid",
+    "cross SKU archive-sc-rgin705m-empty-v001 mid",
+    "actual decoded roles archive-sc-rgin705m-empty-v001 mid",
+    "actual decoded wrong id archive-sc-rgin705m-empty-v001 mid",
+    "decoded altered role archive-sc-rgin705m-empty-v001 mid",
+    "decoded shifted envelope archive-sc-rgin705m-empty-v001 mid",
+    "disposed archive-sc-rgin705m-empty-v001 mid",
+    "raw BIN archive-sc-rgin705m-empty-v001 far",
+    "cross SKU archive-sc-rgin705m-empty-v001 far",
+    "actual decoded roles archive-sc-rgin705m-empty-v001 far",
+    "actual decoded wrong id archive-sc-rgin705m-empty-v001 far",
+    "decoded altered role archive-sc-rgin705m-empty-v001 far",
+    "decoded shifted envelope archive-sc-rgin705m-empty-v001 far",
+    "disposed archive-sc-rgin705m-empty-v001 far",
+    "bounded fetch archive-sc-rgin705m-empty-v001",
+    "unsafe URL rejected https://untrusted.invalid/archive-sc-rgin705m-empty-v001.zip",
+    "unsafe URL rejected https://private.invalid/app/archive-sc-rgin705m-empty-v001.zip?x=1",
+    "unsafe URL rejected https://private.invalid/app/archive-sc-rgin705m-empty-v001.zip#x",
+    "unsafe URL rejected https://private.invalid/app/archive-rcs512n-cart-in-v001.zip",
+    "abort fetch archive-sc-rgin705m-empty-v001",
+    "prototype reject",
+    "prototype lease reject"
+  ],
+  "actual": [
+    {
+      "id": "archive-rcs512n-cart-in-v001",
+      "lod": "near",
+      "triangles": 2828,
+      "draws": 5,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "edge",
+              "triangles": 2520
+            },
+            {
+              "material": "white",
+              "triangles": 144
+            }
+          ]
+        },
+        {
+          "node": "rear_panels",
+          "primitives": [
+            {
+              "material": "white",
+              "triangles": 24
+            }
+          ]
+        },
+        {
+          "node": "worktop",
+          "primitives": [
+            {
+              "material": "edge",
+              "triangles": 70
+            },
+            {
+              "material": "white",
+              "triangles": 70
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.762499988079071,
+          0,
+          -0.30000001192092896
+        ],
+        [
+          0.762499988079071,
+          1.2000000476837158,
+          0.30000001192092896
+        ]
+      ],
+      "decodedVerified": true
+    },
+    {
+      "id": "archive-rcs512n-cart-in-v001",
+      "lod": "mid",
+      "triangles": 236,
+      "draws": 4,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "white",
+              "triangles": 144
+            }
+          ]
+        },
+        {
+          "node": "rear_panels",
+          "primitives": [
+            {
+              "material": "white",
+              "triangles": 24
+            }
+          ]
+        },
+        {
+          "node": "worktop",
+          "primitives": [
+            {
+              "material": "edge",
+              "triangles": 34
+            },
+            {
+              "material": "white",
+              "triangles": 34
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.762499988079071,
+          0,
+          -0.30000001192092896
+        ],
+        [
+          0.762499988079071,
+          1.2000000476837158,
+          0.30000001192092896
+        ]
+      ],
+      "decodedVerified": true
+    },
+    {
+      "id": "archive-rcs512n-cart-in-v001",
+      "lod": "far",
+      "triangles": 212,
+      "draws": 4,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "white",
+              "triangles": 144
+            }
+          ]
+        },
+        {
+          "node": "rear_panels",
+          "primitives": [
+            {
+              "material": "white",
+              "triangles": 24
+            }
+          ]
+        },
+        {
+          "node": "worktop",
+          "primitives": [
+            {
+              "material": "edge",
+              "triangles": 22
+            },
+            {
+              "material": "white",
+              "triangles": 22
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.762499988079071,
+          0,
+          -0.30000001192092896
+        ],
+        [
+          0.762499988079071,
+          1.2000000476837158,
+          0.30000001192092896
+        ]
+      ],
+      "decodedVerified": true
+    },
+    {
+      "id": "archive-sc-rgin705m-empty-v001",
+      "lod": "near",
+      "triangles": 3264,
+      "draws": 5,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "frame",
+              "triangles": 568
+            }
+          ]
+        },
+        {
+          "node": "lower_wire",
+          "primitives": [
+            {
+              "material": "lower_wire",
+              "triangles": 424
+            }
+          ]
+        },
+        {
+          "node": "polymer",
+          "primitives": [
+            {
+              "material": "polymer",
+              "triangles": 112
+            }
+          ]
+        },
+        {
+          "node": "upper_wire",
+          "primitives": [
+            {
+              "material": "upper_wire",
+              "triangles": 1856
+            }
+          ]
+        },
+        {
+          "node": "wheel",
+          "primitives": [
+            {
+              "material": "wheel",
+              "triangles": 304
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.23999999463558197,
+          0,
+          -0.29499998688697815
+        ],
+        [
+          0.23999999463558197,
+          0.949999988079071,
+          0.29499998688697815
+        ]
+      ],
+      "decodedVerified": true
+    },
+    {
+      "id": "archive-sc-rgin705m-empty-v001",
+      "lod": "mid",
+      "triangles": 1736,
+      "draws": 5,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "frame",
+              "triangles": 456
+            }
+          ]
+        },
+        {
+          "node": "lower_wire",
+          "primitives": [
+            {
+              "material": "lower_wire",
+              "triangles": 272
+            }
+          ]
+        },
+        {
+          "node": "polymer",
+          "primitives": [
+            {
+              "material": "polymer",
+              "triangles": 80
+            }
+          ]
+        },
+        {
+          "node": "upper_wire",
+          "primitives": [
+            {
+              "material": "upper_wire",
+              "triangles": 752
+            }
+          ]
+        },
+        {
+          "node": "wheel",
+          "primitives": [
+            {
+              "material": "wheel",
+              "triangles": 176
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.23999999463558197,
+          0,
+          -0.29499998688697815
+        ],
+        [
+          0.23999999463558197,
+          0.949999988079071,
+          0.29499998688697815
+        ]
+      ],
+      "decodedVerified": true
+    },
+    {
+      "id": "archive-sc-rgin705m-empty-v001",
+      "lod": "far",
+      "triangles": 492,
+      "draws": 5,
+      "roles": [
+        {
+          "node": "frame",
+          "primitives": [
+            {
+              "material": "frame",
+              "triangles": 152
+            }
+          ]
+        },
+        {
+          "node": "lower_wire",
+          "primitives": [
+            {
+              "material": "lower_wire",
+              "triangles": 48
+            }
+          ]
+        },
+        {
+          "node": "polymer",
+          "primitives": [
+            {
+              "material": "polymer",
+              "triangles": 36
+            }
+          ]
+        },
+        {
+          "node": "upper_wire",
+          "primitives": [
+            {
+              "material": "upper_wire",
+              "triangles": 144
+            }
+          ]
+        },
+        {
+          "node": "wheel",
+          "primitives": [
+            {
+              "material": "wheel",
+              "triangles": 112
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.23999999463558197,
+          0,
+          -0.29499998688697815
+        ],
+        [
+          0.23999999463558197,
+          0.949999988079071,
+          0.29499998688697815
+        ]
+      ],
+      "decodedVerified": true
+    }
+  ],
+  "threeVersion": "0.185.1",
+  "browserRuntime": false,
+  "visual": "HOLD",
+  "defaultBuildEmitted": false,
+  "nativeChanged": false
+}

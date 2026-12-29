@@ -1,0 +1,538 @@
+{
+  "status": "PASS_READINESS_PREFLIGHT_ONLY",
+  "base1391": [
+    1391,
+    "dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0"
+  ],
+  "stageSHA256": "aa6e01d499864ef45f0d0e406d9aeb1d0ebd6692b23a05df61ba1abef28ebb4e",
+  "currentFilePins": {
+    "assets/catalog/business-asset-backlog.csv": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "assets/catalog/asset-ledger.csv": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "assets/samples/fictional-projects/hibiki-original.floorplan.json": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "src/lib/archiveGeneratedReferenceSourceV1.ts": "01191b18a39224b674cf53953050817312853eda653d7610c49ee305ee35cf2c",
+    "src/lib/archiveGeneratedPrivateLoaderV1.ts": "1067859db6b87462b717b4038c1d44c60c007decdd80773187d7ea76bef4bfda",
+    "src/components/ArchiveGeneratedReferencePanelV1.tsx": "b2e9061422d922345fca5499a6fb1c9106e39cd0124eb79c4e6371f15dd9a147",
+    "src/lib/rcs612nTrialContract.ts": "785c7be3f4ecd0524081f193b7ebc5778b275cfb0abeb8c151ab92bf01deb4d1",
+    "src/lib/rcs612nTrialDescriptor.ts": "1a004f7b361b09264333773e8a5cf2f46e8d13cc894e9c903c93217de6190de6",
+    "src/lib/rcs612nTrialRoles.ts": "44cbcd26416fd761f5c41652ad665b203f9cedeb659ee346fb6eba7eaaa9a271",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+    "src/components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "vite.config.ts": "3ec591097f03fb8d341d8154d3393cc42dae1697c28cc986e5e2c506b74227f8"
+  },
+  "ledgerRows": 157,
+  "backlogRows": 64,
+  "currentRcs612Rows": [
+    {
+      "preset_id": "sanyoss-rcs612n-white-open-cart-in-reference",
+      "category": "pos",
+      "preset_manufacturer": "三洋スーパースタンド株式会社",
+      "preset_model": "RCS-612N",
+      "preset_width_mm": "1825",
+      "preset_depth_mm": "600",
+      "preset_height_mm": "1200",
+      "preset_source_url": "https://www.sanyoss.jp/products/register/checker/checker-sacker/cart-in.html",
+      "independent_source_review": "Official current SKU W1825×D600×H1200 (back panel top, not worktop height), shared W1525/1825 drawing; top D550 and variable 25mm pitch are source facts, static worktop FL800 estimated, T30 family drawing and 3 uprights/feet, 2 rear panels/2 open bays and edge approximated. Other width SKUs and KN cabinet, optional upper shelf/cart excluded. No measured adjustment range, cart passage, operation, support, load, stability, fitting, ergonomics, installation or physical safety admission. Manufacturer reference price unknown; retailer inclusive-tax quotes source-only, not budget. Official source review Git blob 44618590490e3d4d12aa6c3fa72cfb08b39497a7; raw source archive Git blob 6b6579fd5022d6e6e1906c0300a5618d79f47284 SHA256 a8326ec4dbe44e06d2311e3da3a1f9ed889e3218e169aa79ce7861a725698c08. Near GLB SHA256 8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35; Mid 2ee53f56a52fb4d0b1d9b8bcc1f94af9721b54248fe9bf1a63ed686e607ef92d; Far 16554bc79455aa10b1131103af3d59cdf41b8656621937f1735269de2d67c910.",
+      "model_revision": "0.1.0",
+      "source_archive": "assets/pilots/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-candidate.zip",
+      "lod_triangles": "2828/236/212 raw tri,5/4/4 draws,2 materials",
+      "app_and_export_evidence": "26th mini-super independent RCS trial63 fixtures, original61 fixtures and 9 gaps / 8 zones retained, source manifest five routes unchanged; original60 sample retained. Two exact RCS trial floor refs at X3100/5275 Y18075 separate adjacent planning frame, original required bagging reservation remains empty. Public actual 2D40/40, generic envelope plan SVG/DXF, A3 PDF420x297, both equipment drawing outputs and specification CSV/JSON, no support; original manufacturer subtotal exact and unknown +2. Actual Near export independent raw 2 units each2828tri/5draw exact source/native envelope. Separate isolated application loader runtime PASS (exact source, two roots, scale1). Evidence Git blob b3869faa7208fee6cb393d573062d59bcc24fc8f SHA256 78effc24a3930a6b3148bae575147b101dd5bb6d185a2093458cda723e4ced93. No full or production claim from this ledger candidate.",
+      "viewport_quality": "Raw all3LOD PASS; three fixed studio source-reference images, visual AAA HOLD (not physically measured). Studio proof Git blob 44755a65acce20c39c9abc372e456caf777047ee SHA256 5e614fd15c3653ed5264ffcb1dff0a26c25d4a9fc96f142dc66f3a5d19c26e76. Isolated software app loader only, ordinary mixed Detailed UI untested/HOLD; no native GPU certification, no bypass or fake whole-scene acceptance.",
+      "appearance_certification": "illustrative-unverified",
+      "installation_certification": "unverified",
+      "release": "development-only / no production deployment"
+    }
+  ],
+  "newSkuOrdinaryPresetCount": 0,
+  "nativeHibikiCount": 28,
+  "nativeMobileCounterIds": [
+    "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+    "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2"
+  ],
+  "records": [
+    {
+      "selectionId": "archive-rcs512n-cart-in-v001",
+      "assetRootId": "sanyoss-rcs512n-white-open-cart-in-reference",
+      "sku": "RCS-512N",
+      "sourceWDH": [
+        1525,
+        600,
+        1200
+      ],
+      "relatedRequirementFamily": [
+        "BL-029",
+        "BL-057"
+      ],
+      "function": "dedicated-cart-in-bagging-station",
+      "archiveSha": "ca815a532d2d16b591bf218551dba839acf4ed142f0c3df17d36449ae268f886",
+      "archiveBytes": 172380,
+      "archiveManifestGit": "b565af14679ccf4a774a11cb87186d6f35d882ce",
+      "studioHoldManifestGit": "40fce44baaa53870ccf89ddab38953b10b4fda3c",
+      "sourceGuard": "天板高さFL800推定・調整範囲・載置・カート挿入未確認",
+      "nativeAssetPresetId": null,
+      "priceReferenceYen": null,
+      "referenceMode": "private-archive-metadata-and-viewer-only",
+      "visual": "HOLD",
+      "actualPlacement": null,
+      "actualFit": null,
+      "sourceDimensionsExactNominalOnly": true,
+      "individualPartDimensionsInferred": true,
+      "rawReceiptSha256": "0efb84e1c46214736f28351317d56bc2a859fb89aa331de2384800c770c64c1c",
+      "rawReceiptBytes": 3659,
+      "lods": {
+        "near": {
+          "bytes": 156028,
+          "sha256": "e9aa5ed62481e03bf159a11d9af7cd0b1fc520bab310286f6adf6b54d9b50b57",
+          "sceneRoot": "sanyoss-rcs512n-white-open-cart-in-reference",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "edge",
+                  "triangles": 2520
+                },
+                {
+                  "material": "white",
+                  "triangles": 144
+                }
+              ]
+            },
+            {
+              "node": "rear_panels",
+              "primitives": [
+                {
+                  "material": "white",
+                  "triangles": 24
+                }
+              ]
+            },
+            {
+              "node": "worktop",
+              "primitives": [
+                {
+                  "material": "edge",
+                  "triangles": 70
+                },
+                {
+                  "material": "white",
+                  "triangles": 70
+                }
+              ]
+            }
+          ],
+          "triangles": 2828,
+          "draws": 5,
+          "glbWorldBoundsM": [
+            [
+              -0.762499988079071,
+              0,
+              -0.30000001192092896
+            ],
+            [
+              0.762499988079071,
+              1.2000000476837158,
+              0.30000001192092896
+            ]
+          ],
+          "embeddedBINBytes": 151896,
+          "externalResourcePaths": 0
+        },
+        "mid": {
+          "bytes": 16020,
+          "sha256": "0ca9c45f4957de5e3acd0f09e25f69d6726f617495492b2129b4f62b7be0b0fb",
+          "sceneRoot": "sanyoss-rcs512n-white-open-cart-in-reference",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "white",
+                  "triangles": 144
+                }
+              ]
+            },
+            {
+              "node": "rear_panels",
+              "primitives": [
+                {
+                  "material": "white",
+                  "triangles": 24
+                }
+              ]
+            },
+            {
+              "node": "worktop",
+              "primitives": [
+                {
+                  "material": "edge",
+                  "triangles": 34
+                },
+                {
+                  "material": "white",
+                  "triangles": 34
+                }
+              ]
+            }
+          ],
+          "triangles": 236,
+          "draws": 4,
+          "glbWorldBoundsM": [
+            [
+              -0.762499988079071,
+              0,
+              -0.30000001192092896
+            ],
+            [
+              0.762499988079071,
+              1.2000000476837158,
+              0.30000001192092896
+            ]
+          ],
+          "embeddedBINBytes": 12504,
+          "externalResourcePaths": 0
+        },
+        "far": {
+          "bytes": 14912,
+          "sha256": "22808c9d44797842c2362d531d9b7de32422e5395eeba3fde2c09119a7bf3899",
+          "sceneRoot": "sanyoss-rcs512n-white-open-cart-in-reference",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "white",
+                  "triangles": 144
+                }
+              ]
+            },
+            {
+              "node": "rear_panels",
+              "primitives": [
+                {
+                  "material": "white",
+                  "triangles": 24
+                }
+              ]
+            },
+            {
+              "node": "worktop",
+              "primitives": [
+                {
+                  "material": "edge",
+                  "triangles": 22
+                },
+                {
+                  "material": "white",
+                  "triangles": 22
+                }
+              ]
+            }
+          ],
+          "triangles": 212,
+          "draws": 4,
+          "glbWorldBoundsM": [
+            [
+              -0.762499988079071,
+              0,
+              -0.30000001192092896
+            ],
+            [
+              0.762499988079071,
+              1.2000000476837158,
+              0.30000001192092896
+            ]
+          ],
+          "embeddedBINBytes": 11400,
+          "externalResourcePaths": 0
+        }
+      },
+      "privateTransportPreflight": {
+        "type": "ephemeral build-time ZIP_STORED from exact source archive; no artifact written",
+        "bytes": 191005,
+        "sha256": "e2adb804bf20dcb2adff63977ec8409d7b9a8d47b450d799d17cdb5fdc1a981e",
+        "members": [
+          "raw.json",
+          "near.glb",
+          "mid.glb",
+          "far.glb"
+        ],
+        "exactSourceMembersPreserved": true,
+        "privateLogsOrBlendExcluded": true
+      },
+      "admission": {
+        "registry": false,
+        "placement": false,
+        "estimate": false,
+        "quantity": false,
+        "requirementFulfillment": false,
+        "installation": false,
+        "operation": false,
+        "physicalFit": false,
+        "modelDownloadEnabled": false
+      }
+    },
+    {
+      "selectionId": "archive-sc-rgin705m-empty-v001",
+      "assetRootId": "sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED",
+      "sku": "SC-RGIN705M",
+      "sourceWDH": [
+        480,
+        590,
+        950
+      ],
+      "relatedRequirementFamily": [
+        "BL-029",
+        "BL-057"
+      ],
+      "function": "dedicated-basket-cart-companion",
+      "archiveSha": "c7d7257648fbc256c9f6b3ccfeaafbd30f5a03a03cd52274ed0377fef7880958",
+      "archiveBytes": 220973,
+      "archiveManifestGit": "0d60a950f400ec9996f4ed9646122ee008716653",
+      "studioHoldManifestGit": "492bc2def0b067041fed34e694f4b6a8fbe699d3",
+      "sourceGuard": "部材形状・車輪寸法推定、材質記載矛盾、挿入・移動・支持未確認",
+      "nativeAssetPresetId": null,
+      "priceReferenceYen": null,
+      "referenceMode": "private-archive-metadata-and-viewer-only",
+      "visual": "HOLD",
+      "actualPlacement": null,
+      "actualFit": null,
+      "sourceDimensionsExactNominalOnly": true,
+      "individualPartDimensionsInferred": true,
+      "rawReceiptSha256": "038b3842e5f13c956222d3310fdf09dd3155300a64aefbbf23c0abd8377a5485",
+      "rawReceiptBytes": 11259,
+      "lods": {
+        "near": {
+          "bytes": 172528,
+          "sha256": "24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816",
+          "sceneRoot": "sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "frame",
+                  "triangles": 568
+                }
+              ]
+            },
+            {
+              "node": "lower_wire",
+              "primitives": [
+                {
+                  "material": "lower_wire",
+                  "triangles": 424
+                }
+              ]
+            },
+            {
+              "node": "polymer",
+              "primitives": [
+                {
+                  "material": "polymer",
+                  "triangles": 112
+                }
+              ]
+            },
+            {
+              "node": "upper_wire",
+              "primitives": [
+                {
+                  "material": "upper_wire",
+                  "triangles": 1856
+                }
+              ]
+            },
+            {
+              "node": "wheel",
+              "primitives": [
+                {
+                  "material": "wheel",
+                  "triangles": 304
+                }
+              ]
+            }
+          ],
+          "triangles": 3264,
+          "draws": 5,
+          "glbWorldBoundsM": [
+            [
+              -0.23999999463558197,
+              0,
+              -0.29499998688697815
+            ],
+            [
+              0.23999999463558197,
+              0.949999988079071,
+              0.29499998688697815
+            ]
+          ],
+          "embeddedBINBytes": 167328,
+          "externalResourcePaths": 0
+        },
+        "mid": {
+          "bytes": 97112,
+          "sha256": "be6f16670d344f8230095e8e0680fabfc4c291448bb6a4460c4fda5c02fafc58",
+          "sceneRoot": "sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "frame",
+                  "triangles": 456
+                }
+              ]
+            },
+            {
+              "node": "lower_wire",
+              "primitives": [
+                {
+                  "material": "lower_wire",
+                  "triangles": 272
+                }
+              ]
+            },
+            {
+              "node": "polymer",
+              "primitives": [
+                {
+                  "material": "polymer",
+                  "triangles": 80
+                }
+              ]
+            },
+            {
+              "node": "upper_wire",
+              "primitives": [
+                {
+                  "material": "upper_wire",
+                  "triangles": 752
+                }
+              ]
+            },
+            {
+              "node": "wheel",
+              "primitives": [
+                {
+                  "material": "wheel",
+                  "triangles": 176
+                }
+              ]
+            }
+          ],
+          "triangles": 1736,
+          "draws": 5,
+          "glbWorldBoundsM": [
+            [
+              -0.23999999463558197,
+              0,
+              -0.29499998688697815
+            ],
+            [
+              0.23999999463558197,
+              0.949999988079071,
+              0.29499998688697815
+            ]
+          ],
+          "embeddedBINBytes": 91920,
+          "externalResourcePaths": 0
+        },
+        "far": {
+          "bytes": 32120,
+          "sha256": "92dfbf97c2021f2953362b1455494a93ccc7be0e0a3e1e65f6b0f906d5637e6a",
+          "sceneRoot": "sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED",
+          "roles": [
+            {
+              "node": "frame",
+              "primitives": [
+                {
+                  "material": "frame",
+                  "triangles": 152
+                }
+              ]
+            },
+            {
+              "node": "lower_wire",
+              "primitives": [
+                {
+                  "material": "lower_wire",
+                  "triangles": 48
+                }
+              ]
+            },
+            {
+              "node": "polymer",
+              "primitives": [
+                {
+                  "material": "polymer",
+                  "triangles": 36
+                }
+              ]
+            },
+            {
+              "node": "upper_wire",
+              "primitives": [
+                {
+                  "material": "upper_wire",
+                  "triangles": 144
+                }
+              ]
+            },
+            {
+              "node": "wheel",
+              "primitives": [
+                {
+                  "material": "wheel",
+                  "triangles": 112
+                }
+              ]
+            }
+          ],
+          "triangles": 492,
+          "draws": 5,
+          "glbWorldBoundsM": [
+            [
+              -0.23999999463558197,
+              0,
+              -0.29499998688697815
+            ],
+            [
+              0.23999999463558197,
+              0.949999988079071,
+              0.29499998688697815
+            ]
+          ],
+          "embeddedBINBytes": 26952,
+          "externalResourcePaths": 0
+        }
+      },
+      "privateTransportPreflight": {
+        "type": "ephemeral build-time ZIP_STORED from exact source archive; no artifact written",
+        "bytes": 313405,
+        "sha256": "fc18b8b7c028ed8c33cc7caefefee84c67958952c91698c8b890f78e54950496",
+        "members": [
+          "raw.json",
+          "near.glb",
+          "mid.glb",
+          "far.glb"
+        ],
+        "exactSourceMembersPreserved": true,
+        "privateLogsOrBlendExcluded": true
+      },
+      "admission": {
+        "registry": false,
+        "placement": false,
+        "estimate": false,
+        "quantity": false,
+        "requirementFulfillment": false,
+        "installation": false,
+        "operation": false,
+        "physicalFit": false,
+        "modelDownloadEnabled": false
+      }
+    }
+  ],
+  "noNativeOrBuildWrites": true
+}

@@ -1,0 +1,22 @@
+import unittest,importlib.util, pathlib
+S=importlib.util.spec_from_file_location('reference','placement-reference.py');m=importlib.util.module_from_spec(S);S.loader.exec_module(m)
+P=pathlib.Path('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/candidate-private/assets/samples/fictional-projects/hibiki-original.floorplan.json').read_bytes()
+Q={'schema':'hibiki-bagging-reference-v1','sourceSHA256':m.PIN,'selectionId':'archive-rcs512n-cart-in-v001','mode':'isolated-dimensional-comparison'}
+class Gate(unittest.TestCase):
+ def test_station_conflict(self):
+  a=m.reference(Q,P);self.assertEqual(a['status'],'HOLD_CURRENT_LAYOUT_CONFLICT_ISOLATED_ALTERNATIVE_ONLY');self.assertEqual(a['currentFixtureCount'],28);self.assertEqual(a['differenceFromDocumented1200RouteTargetMm'],75);self.assertIsNone(a['actualPosition'])
+ def test_cart_unlocated(self):
+  a=m.reference({**Q,'selectionId':'archive-sc-rgin705m-empty-v001'},P);self.assertIsNone(a['hypotheticalRectMm']);self.assertIsNone(a['actualPosition']);self.assertFalse(a['cartInsertion'])
+ def test_wrong_bytes(self):
+  with self.assertRaises(AssertionError):m.reference(Q,P+b' ')
+ def test_wrong_digest(self):
+  with self.assertRaises(AssertionError):m.reference({**Q,'sourceSHA256':'wrong'},P)
+ def test_wrong_mode(self):
+  with self.assertRaises(AssertionError):m.reference({**Q,'mode':'native-placement'},P)
+ def test_hidden_placement(self):
+  with self.assertRaises(AssertionError):m.reference({**Q,'placement':True},P)
+ def test_wrong_model(self):
+  with self.assertRaises(ValueError):m.reference({**Q,'selectionId':'sanyoss-rcs612n-white-open-cart-in-reference'},P)
+ def test_no_authority(self):
+  for k in m.FALSE:self.assertFalse(m.reference(Q,P)[k])
+if __name__=='__main__':unittest.main(verbosity=2)
