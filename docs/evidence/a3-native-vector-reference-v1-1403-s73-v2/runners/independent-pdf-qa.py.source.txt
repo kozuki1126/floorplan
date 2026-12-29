@@ -1,0 +1,157 @@
+"""Independent actual PDF QA (no renderer implementation imported).
+Exact source SVG grammar/row IDs, native PDF operator geometry, embedded Unicode
+mapping, text order/advance, paper dimensions; independent SVG/PDF raster views.
+"""
+from pathlib import Path as P
+from lxml import etree as E
+from pypdf import PdfReader
+from pypdf.generic import ContentStream,ArrayObject
+from PIL import Image,ImageDraw,ImageFont
+from collections import Counter
+import hashlib,json,math,re,subprocess
+W=P('/workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-v2-work');B=P('/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/raw-B')
+arms={a:W/('raw-'+a)for a in ('A0','B','A1')};A=arms['B']/'native-vector-reference';Q=W/'independent-pdf-qa';assert A.is_dir()and not Q.exists();Q.mkdir()
+H=lambda b:hashlib.sha256(b).hexdigest()
+r=json.loads((A/'actual-receipt.json').read_bytes());assert r['terminal']=='A3_VECTOR_TWO_NATIVE_NTS_PDFS_RAW_PENDING_INDEPENDENT'and not r['actualBrowser']and not r['jisCertification']and len(r['records'])==2
+for a,d in arms.items():
+ j=json.loads((d/'receipt.json').read_bytes());assert j['terminal']=='A3_VECTOR_REFERENCE_1403_RAW_'+a+'_PASS_ONLY'and len(j['cases'])==3
+n=0
+for case in ('yoru','atelier','hibiki'):
+ files=['plan.dxf','native.json','fixtures.csv','zones.csv','specification.csv']+([]if case=='hibiki'else['ordinary-plan.svg'])
+ for k in files:assert len({(d/case/k).read_bytes()for d in arms.values()}|{(B/case/k).read_bytes()})==1;n+=1
+ assert all((d/case/'ordinary-plan.svg').exists()==(case!='hibiki')for d in arms.values())
+assert n==17
+assert len({(d/'private-continuation-reference.zip').read_bytes()for d in arms.values()}|{(B/'private-continuation-reference.zip').read_bytes()})==1
+control=[(d/'ordinary-raster-assembly-control.pdf').read_bytes()for d in arms.values()];assert control[0]==control[1]==control[2]
+assert not any((arms[a]/'native-vector-reference').exists()for a in ('A0','A1'))
+N={'s':'http://www.w3.org/2000/svg'};K=.3*72/25.4
+def sha(p):return H(p.read_bytes())
+def approx(a,b,tol=.01*72/25.4):return abs(a-b)<=tol
+def refops(svg):
+ t=E.parse(str(svg));root=t.getroot();a=root.attrib;assert a['width']=='420mm'and a['height']=='297mm'and a['viewBox']=='0 0 1400 990'and a['data-scale-label']=='NTS'
+ rows=[];ops=[]
+ def walk(x,fill='#000000',row=None,cell=None):
+  tag=E.QName(x).localname;v=x.attrib;fill=v.get('fill',fill)
+  if tag in ('svg','g'):
+   if v.get('data-role')=='continuation-row':row={'id':v['data-row-id'],'sourceId':v['data-source-id'],'role':v['data-source-role'],'mark':v['data-primary-mark'],'y':float(v['data-y']),'height':float(v['data-height'])};rows.append(row)
+   elif v.get('data-role')=='table-cell':cell={'column':int(v['data-column']),'sourceValue':v['data-value'],'x':float(v['data-x']),'width':float(v['data-width'])}
+   for c in x:walk(c,fill,row,cell)
+  elif tag=='rect':
+   # Actual source SVG's only omitted rect x/y is its first full-paper white background.
+   background=x is root[0] and dict(v)=={'width':'1400','height':'990','fill':'#fff'}
+   xywh=[0.,0.,1400.,990.]if background else[float(v[k])for k in ('x','y','width','height')]
+   ops.append({'kind':'rect','xywh':xywh,'fill':fill,'stroke':v.get('stroke')})
+  elif tag=='line':ops.append({'kind':'line','xyxy':[float(v[k])for k in ('x1','y1','x2','y2')],'stroke':v['stroke']})
+  elif tag=='text':ops.append({'kind':'text','text':''.join(x.itertext()),'x':float(v['x']),'y':float(v['y']),'size':float(v['font-size']),'bold':v.get('font-weight')=='bold','right':v.get('text-anchor')=='end','fill':fill,'row':row,'cell':cell})
+  else:raise AssertionError(tag)
+ walk(root);return a,rows,ops
+def textbytes(s):
+ if hasattr(s,'original_bytes'):return s.original_bytes
+ if isinstance(s,bytes):return bytes(s)
+ raise AssertionError(type(s))
+def cmap(raw):
+ text=raw.decode('ascii');m={}
+ for b in re.findall(r'beginbfchar(.*?)endbfchar',text,re.S):
+  for s,d in re.findall(r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>',b):
+   k=int(s,16);v=bytes.fromhex(d).decode('utf-16-be');assert k not in m;m[k]=v
+ for b in re.findall(r'beginbfrange(.*?)endbfrange',text,re.S):
+  for s,e,d in re.findall(r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(<[^>]+>|\[[^\]]+\])',b,re.S):
+   lo,hi=int(s,16),int(e,16)
+   if d.startswith('['):values=[bytes.fromhex(v).decode('utf-16-be')for v in re.findall(r'<([0-9A-Fa-f]+)>',d)];assert len(values)==hi-lo+1
+   else:
+    x=d[1:-1];values=[(int(x,16)+i).to_bytes(len(x)//2,'big').decode('utf-16-be')for i in range(hi-lo+1)]
+   for k,v in zip(range(lo,hi+1),values):assert k not in m;m[k]=v
+ assert m and len(set(m.values()))==len(m),'ToUnicode mapping missing/aliased'
+ return m
+def widths(cid):
+ w=cid.get('/W',[]);m={};i=0
+ while i<len(w):
+  first=int(w[i]);n=w[i+1];i+=2
+  if isinstance(n,ArrayObject):
+   for j,x in enumerate(n):m[first+j]=float(x)
+  else:
+   last=int(n);value=float(w[i]);i+=1
+   for j in range(first,last+1):m[j]=value
+ return m,float(cid.get('/DW',1000))
+def rgb(hex):
+ if len(hex)==4:hex='#'+''.join(c*2 for c in hex[1:])
+ return tuple(int(hex[k:k+2],16)/255 for k in (1,3,5))
+def colorclose(a,b):return a is not None and all(abs(x-y)<=2/255 for x,y in zip(a,b))
+def verify_pdf(pdf,svg,manifest,expected):
+ rr=PdfReader(pdf);assert len(rr.pages)==1;page=rr.pages[0];box=list(map(float,page.mediabox));assert len(box)==4 and all(approx(a,b)for a,b in zip(box,[0,0,420*72/25.4,297*72/25.4]));assert int(page.get('/Rotate',0))%360==0 and float(page.get('/UserUnit',1))==1
+ crop=list(map(float,page.cropbox));assert all(approx(a,b)for a,b in zip(crop,box))
+ res=page['/Resources'].get_object();assert not res.get('/XObject'),'unexpected PDF image or external graphic'
+ fonts={}
+ for alias,ref in res['/Font'].get_object().items():
+  f=ref.get_object();assert f['/Subtype']=='/Type0'and f['/Encoding']=='/Identity-H'and '/ToUnicode'in f
+  cid=f['/DescendantFonts'][0].get_object();fd=cid['/FontDescriptor'].get_object();assert cid['/Subtype']=='/CIDFontType2'and '/FontFile2'in fd and len(fd['/FontFile2'].get_object().get_data())>0
+  unicode=cmap(f['/ToUnicode'].get_object().get_data());w,d=widths(cid);name=str(f['/BaseFont']);fonts[str(alias)]={'name':name,'map':unicode,'width':w,'default':d,'bold':'Bold'in name}
+ assert len(fonts)==2 and {x['bold']for x in fonts.values()}=={False,True}
+ a,rows,ops=refops(svg);assert manifest['rows']==rows and manifest['sourceSvgSHA256']==sha(svg)and manifest['scale']=='NTS'and manifest['paperMm']==[420,297]and manifest['declaredImageOps']==0
+ # Native source order: draw op positions exactly and text content exactly from ToUnicode.
+ stream=ContentStream(page.get_contents(),rr).operations;seen=[];active=None;size=None;pos=None;stroke=None;fill=None;lw=None;lineStart=None;margins=[]
+ for operands,op in stream:
+  if op==b'w':lw=float(operands[0])
+  elif op==b'RG':stroke=tuple(map(float,operands))
+  elif op==b'rg':fill=tuple(map(float,operands))
+  elif op==b'G':stroke=(float(operands[0]),)*3
+  elif op==b'g':fill=(float(operands[0]),)*3
+  elif op==b're':seen.append(('rect',list(map(float,operands)),stroke,fill,lw))
+  elif op==b'm':lineStart=list(map(float,operands))
+  elif op==b'l':assert lineStart is not None;seen.append(('line',lineStart+list(map(float,operands)),stroke,None,lw));lineStart=None
+  elif op==b'BT':active=None;size=None;pos=None
+  elif op==b'Tf':active=str(operands[0]);size=float(operands[1])
+  elif op in (b'Td',b'TD'):pos=list(map(float,operands))
+  elif op==b'Tm':assert list(map(float,operands[:4]))==[1,0,0,1];pos=list(map(float,operands[4:]))
+  elif op==b'Tj':
+   assert active in fonts and size is not None and pos is not None
+   raw=textbytes(operands[0]);assert len(raw)%2==0
+   glyphs=[int.from_bytes(raw[i:i+2],'big')for i in range(0,len(raw),2)];f=fonts[active];assert all(k in f['map']for k in glyphs)
+   text=''.join(f['map'][k]for k in glyphs);advance=sum(f['width'].get(k,f['default'])for k in glyphs)*size/1000
+   seen.append(('text',text,pos,size,f['bold'],advance,fill))
+  elif op in (b'TJ',b'Do',b'BI',b'ID',b'EI'):raise AssertionError('unexpected image or unsupported text operator '+str(op))
+ assert len(seen)==len(ops),(len(seen),len(ops))
+ for op,s in zip(ops,seen):
+  assert op['kind']==s[0]
+  if op['kind']=='rect':
+   x,y,w,h=op['xywh'];want=[x*K,(990-y)*K,w*K,-h*K];assert all(approx(a,b)for a,b in zip(s[1],want)),(s,want)
+   assert colorclose(s[3],rgb(op['fill']))
+   if op['stroke']:assert approx(s[4],K)and colorclose(s[2],rgb(op['stroke']))
+  elif op['kind']=='line':
+   x,y,x2,y2=op['xyxy'];want=[x*K,(990-y)*K,x2*K,(990-y2)*K];assert all(approx(a,b)for a,b in zip(s[1],want)),(s,want)
+   assert approx(s[4],K)and colorclose(s[2],rgb(op['stroke']))
+  else:
+   _,txt,pos,size,bold,advance,paint=s;assert txt==op['text']and bold==op['bold'],(txt,op['text'])
+   assert approx(size,op['size']*K)and approx(pos[1],(990-op['y'])*K)and colorclose(paint,rgb(op['fill']))
+   assert approx(pos[0]+(advance if op['right']else 0),op['x']*K),(txt,pos[0],advance,op['x']*K)
+   if op['row']and op['cell']:
+    left=pos[0]/K;right=(pos[0]+advance)/K;margin=min(left-op['cell']['x'],op['cell']['x']+op['cell']['width']-right);assert margin>=3,(txt,margin);margins.append(margin)
+ assert len(rows)==expected and margins
+ for tool,args in [('pdffonts',[str(pdf)]),('pdftotext',['-raw',str(pdf),'-']),('pdfinfo',[str(pdf)])]:
+  result=subprocess.check_output([tool,*args]);(Q/(svg.stem+'-'+tool+'.txt')).write_bytes(result)
+  if tool=='pdffonts':
+   lines=[x for x in result.decode().splitlines()[2:]if x.strip()];assert len(lines)==2 and all(re.search(r'\byes\s+(?:yes|no)\s+yes\s+\d+\s+\d+\s*$',x)for x in lines),lines
+  elif tool=='pdftotext':
+   wanted=Counter(c for o in ops if o['kind']=='text'for c in o['text']if not c.isspace());actual=Counter(c for c in result.decode('utf8')if not c.isspace());assert actual==wanted,('external extraction mismatch',wanted-actual,actual-wanted)
+ return {'sheet':svg.stem,'rows':len(rows),'sourceIdRows':[x['id']for x in rows],'nativeShapeOps':sum(o['kind']!='text'for o in ops),'nativeTextOps':sum(o['kind']=='text'for o in ops),'images':0,'embeddedFontCount':len(fonts),'allTextOperatorsExactUnicode':True,'minActualCidAdvanceCellMarginSvg':min(margins),'paperPt':box,'paperMm':[420,297],'sourceSvgSHA256':sha(svg),'pdfSHA256':sha(pdf)}
+results=[]
+for rec in r['records']:
+ sheet=rec['sheet'];svg=A/(sheet+'.svg');pdf=A/(sheet+'_A3-native-vector-reference.pdf');manifest=json.loads((A/(sheet+'-manifest.json')).read_bytes());assert sha(pdf)==rec['pdfSHA']and sha(svg)==rec['sourceSHA']
+ q=verify_pdf(pdf,svg,manifest,9 if sheet.endswith('Z01')else 7);results.append(q)
+ # Actual unchanged source raster vs native PDF independently rendered; visual
+ # comparison, not invented pixel equality between two renderers.
+ with (Q/(sheet+'-svg-render.log')).open('xb')as log:assert subprocess.run(['inkscape',str(svg),'--export-type=png','--export-filename='+str(Q/(sheet+'-source.png')),'--export-width=1400','--export-height=990'],stdout=log,stderr=subprocess.STDOUT).returncode==0
+ with (Q/(sheet+'-pdf-render.log')).open('xb')as log:assert subprocess.run(['pdftoppm','-png','-singlefile','-scale-to-x','1400','-scale-to-y','990',str(pdf),str(Q/(sheet+'-native'))],stdout=log,stderr=subprocess.STDOUT).returncode==0
+ for p in (Q/(sheet+'-source.png'),Q/(sheet+'-native.png')):assert Image.open(p).size==(1400,990)
+font='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc';f=lambda n:ImageFont.truetype(font,n,index=0)
+thumb=(700,495);out=Image.new('RGB',(1448,1132),'#f0f3f6');d=ImageDraw.Draw(out)
+d.text((20,12),'ひびき市場｜A3続き表のネイティブベクターPDF実測',font=f(25),fill='#1b3145')
+d.text((20,50),'左：正本SVGの比較画像　右：PDFの実レンダリング（NTS・参考）',font=f(17),fill='#42586b')
+for i,q in enumerate(results):
+ y=90+i*515;sheet=q['sheet'];d.text((24,y-6),sheet+'｜'+str(q['rows'])+'行',font=f(17),fill='#20374b')
+ for x,tag in [(20,'source'),(728,'native')]:
+  im=Image.open(Q/(sheet+'-'+tag+'.png')).convert('RGB');out.paste(im.resize(thumb,Image.Resampling.LANCZOS),(x,y+14));d.rectangle((x-1,y+13,x+700,y+509),outline='#99aab7')
+out.save(Q/'actual-vector-pdf-comparison.png')
+receipt={'terminal':'A3_VECTOR_TWO_NATIVE_NTS_PDFS_INDEPENDENT_SCOPE_ONLY','ordinary17DirectExactAllArms':True,'ordinaryV2ZipDirectExactAllArms':True,'ordinarySyntheticRasterPdfAssemblyBytesExactAllArms':True,'ordinarySyntheticRasterPdfSHA256':H(control[0]),'ordinaryWholeBrowserRasterNotRun':True,'sourceV4ArchiveSHA256':r['linkedV4ArchiveSHA'],'fontSHA256':r['fontSHA'],'pages':results,'comparisonSHA256':sha(Q/'actual-vector-pdf-comparison.png'),'wholePrimaryPlanNativeNotImplemented':True,'visualReviewRequired':True,'jisCertification':False,'physicalPrintActual':False,'actualBrowser':False,'adoption':False}
+(Q/'independent-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+print(receipt['terminal'],[(x['sheet'],x['rows'],x['nativeTextOps'],x['minActualCidAdvanceCellMarginSvg'])for x in results])

@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-work/candidate-private
+
+ ❯ src/lib/a3ContinuationVectorReferenceV1.test.ts (2 tests | 2 failed) 43ms
+     × compiles actual Z01/O01 complete exact row/shape/text inventory and glyph source coverage 22ms
+     × default disabled, source change, mismatched sheet, missing/unconfirmed font all fail closed 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/a3ContinuationVectorReferenceV1.test.ts > A3 NTS continuation native-vector source contract (source diagnostic only) > compiles actual Z01/O01 complete exact row/shape/text inventory and glyph source coverage
+Error: svg-vector-grammar-hold
+ ❯ src/lib/a3ContinuationVectorReferenceV1.test.ts:10:95
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/a3ContinuationVectorReferenceV1.test.ts > A3 NTS continuation native-vector source contract (source diagnostic only) > default disabled, source change, mismatched sheet, missing/unconfirmed font all fail closed
+AssertionError: expected { ok: false, …(5) } to match object { ok: false, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issue": "font-integrity-hold",
++   "issue": "svg-vector-grammar-hold",
+    "ok": false,
+  }
+
+ ❯ src/lib/a3ContinuationVectorReferenceV1.test.ts:24:125
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 15 passed (17)
+   Start at  20:51:38
+   Duration  12.88s (transform 7.05s, setup 0ms, import 9.82s, tests 2.12s, environment 1ms)
+

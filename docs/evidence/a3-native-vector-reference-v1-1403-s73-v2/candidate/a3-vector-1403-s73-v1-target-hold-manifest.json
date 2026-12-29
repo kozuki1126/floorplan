@@ -1,0 +1,49 @@
+{
+  "terminal": "A3_VECTOR_1403_S73_ACTUAL_TARGET_HOLD_BACKGROUND_RECT_DEFAULTS",
+  "source": [
+    1403,
+    "59f8c26785915000149d44eb3f7fb3aabfa93c604fe062c3b0909f8b68285f32"
+  ],
+  "preregGit": "e224d241aa2ebaab3eef5bb0008de0988a863d15",
+  "actualExit": 1,
+  "testsPassed": 15,
+  "testsFailed": 2,
+  "originalTargetLogSHA256": "7ffd67e4f5641cec430d1b86042873643afd14d3ab12efb49acdf98547be6d95",
+  "cause": "exact actual SVG first root background rect omits x/y because standard defaults 0; compiler required explicit attrs and threw invalid-number; missing-font test therefore hit grammar HOLD before font verification",
+  "fontPackGenerated": false,
+  "pdfActual": false,
+  "ordinaryExportChanged": false,
+  "sourceAdopted": false,
+  "files": {
+    "/workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-work/evidence-stage.json": {
+      "bytes": 1151,
+      "sha256": "5d31f9fd82072c1c9c200ef95c3979108b32d9cea532085d47fc185858a8ee82",
+      "git": "9070b1f6f132cafbc40bcb523eb450279b841576"
+    },
+    "/workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-work/evidence-target.json": {
+      "bytes": 713,
+      "sha256": "d0f0060c5a749d3ace557e3242818f1ae84233b0f215bf0856da008410104b4b",
+      "git": "2a6b05c7e2890313026529e364a3eb82a7d34bb9"
+    },
+    "/workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-work/evidence-target.log": {
+      "bytes": 1674,
+      "sha256": "7ffd67e4f5641cec430d1b86042873643afd14d3ab12efb49acdf98547be6d95",
+      "git": "d626b787b6e75dd31073ae2182d25acf2bf6777c"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-runners/source-pins.json": {
+      "bytes": 1403,
+      "sha256": "3bd1c5d89bb157c6d6400ca6e555d5dac5d01e631191c30225982e7536c55369",
+      "git": "365f5fc6d593b3833243e46abbc1823a414cd597"
+    },
+    "/tmp/a3-native-vector-reference-v1-source/a3ContinuationVectorReferenceV1.ts": {
+      "bytes": 15458,
+      "sha256": "bba77dcff163eecebcda150d891df25a386bd0f315bc3685f1478416413885b8",
+      "git": "3f63c9802eac05986efa97122ee9ce3053e058bd"
+    },
+    "/tmp/a3-native-vector-reference-v1-source/a3ContinuationVectorReferenceV1.test.ts": {
+      "bytes": 2493,
+      "sha256": "87ca966ba3123369fda7d7d36aa0a50ee2a5961cbb98e667e5600a4e97e3af1a",
+      "git": "b4bd180fca0e44af0738e576e1e863b549271a85"
+    }
+  }
+}

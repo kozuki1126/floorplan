@@ -1,0 +1,32 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1403,
+    "59f8c26785915000149d44eb3f7fb3aabfa93c604fe062c3b0909f8b68285f32"
+  ],
+  "actualExit": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/a3ContinuationVectorReferenceV1.test.ts",
+    "src/lib/round14ExportContract.test.ts",
+    "src/lib/exactA3RepeatCache.test.ts"
+  ],
+  "logSHA": "7ffd67e4f5641cec430d1b86042873643afd14d3ab12efb49acdf98547be6d95",
+  "MemAvailableKiB": 4952112,
+  "sourceExact": true,
+  "expectedCounts": [
+    3,
+    17
+  ],
+  "exactCounts": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

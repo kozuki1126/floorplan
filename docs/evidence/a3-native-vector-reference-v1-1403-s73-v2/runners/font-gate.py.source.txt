@@ -1,0 +1,17 @@
+"""Root-only: generate bounded actual licensed pack twice; no repository/source mutation."""
+from pathlib import Path as P
+import importlib.util,json,subprocess
+D=P('/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners');spec=importlib.util.spec_from_file_location('gate',D/'stage-target-tsc.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+g.stagegate();[g.prior(k)for k in ('target','app-tsc','node-tsc')]
+recipe=P('/tmp/a3-native-vector-reference-v1-v2-source/build-a3-vector-font-v1.py');vocab=P('/tmp/a3-native-vector-actual-vocabulary.json')
+for mode in ('A0','A1'):
+ out=g.B.parent/('fontpack-'+mode);log=g.B.parent/('fontpack-'+mode+'.log')
+ g.fresh(out);g.fresh(log);g.mem()
+ with log.open('xb')as f:r=subprocess.run(['taskset','-c',g.cpu(),'python',str(recipe),str(g.B),str(out),'--vocabulary',str(vocab)],stdout=f,stderr=subprocess.STDOUT)
+ assert r.returncode==0,log.read_text()
+ g.stagegate()
+a=g.B.parent/'fontpack-A0';b=g.B.parent/'fontpack-A1';files=['a3-native-vector-fontpack-v1.json','font-proof.json','a3NativeVectorFontSpecV1.ts']
+assert all(g.exact(a/k,b/k)for k in files)
+p=json.loads((a/'font-proof.json').read_bytes());assert p['terminal']=='A3_NATIVE_VECTOR_FONT_PACK_SOURCE_ONLY_LICENSED' and p['packSHA256']==g.sha(a/files[0])and p['packBytes']==(a/files[0]).stat().st_size
+assert all(x['codepoints']==332 and x['unicodeToGlyphOneToOne'] and x['allAdvanceMetricsExact']for x in p['proof'].values())
+g.write(g.B.parent/'font-gate.json',{'terminal':'A3_VECTOR_FONT_ACTUAL_DETERMINISTIC_PACK_ONLY','source':g.CANDIDATE,'sameBytesAcrossTwoBuilds':True,'packSHA256':p['packSHA256'],'packBytes':p['packBytes'],'fontProof':p,'fontFiles':{k:[(a/k).stat().st_size,g.sha(a/k)]for k in files},'sourceExact':True,'pdfActual':False,'adoption':False})

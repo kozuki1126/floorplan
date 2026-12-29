@@ -1,0 +1,164 @@
+{
+  "terminal": "A3_VECTOR_REFERENCE_1403_S73_V2_SOURCE_ONLY_PREREG",
+  "baseCommit": "f87d81efc31fe017d2f37ac1bc02801caa8f4b8d",
+  "base": [
+    1401,
+    "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+  ],
+  "candidate": [
+    1403,
+    "256fd6299bd7b94d56a8616ed1c2b6d5f176b2f3526bc4ffcdb5967d72278a6b"
+  ],
+  "scripts": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "sourcePins": {
+    "base": [
+      1401,
+      "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+    ],
+    "candidate": [
+      1403,
+      "256fd6299bd7b94d56a8616ed1c2b6d5f176b2f3526bc4ffcdb5967d72278a6b"
+    ],
+    "delta": {
+      "src/lib/a3ContinuationVectorReferenceV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 15901,
+          "sha256": "2f24c2a2867e9354ead137df8b54a841e0e6381485713cafd74dd4098ed4f755",
+          "git": "de4f47575e969f0f316332a303e60aecd51ddcb7",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3ContinuationVectorReferenceV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2615,
+          "sha256": "1f55ad686a8a9c36fb02daa28baa0285c2d54e773c332a0160d214b96af6814a",
+          "git": "e64a395d828431af91910c65a1860451b33de211",
+          "mode": "100644"
+        }
+      }
+    },
+    "baseCommit": "f87d81efc31fe017d2f37ac1bc02801caa8f4b8d",
+    "baseTree": "8a6273dfbd677d53a0ac575a91b2f93f1e5827d3",
+    "scripts": [
+      73,
+      "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+    ],
+    "vite": {
+      "bytes": 9029,
+      "sha256": "d6fc18733077305dd4ebf771246f65417c209853e2c3800eaf6ca9044f9f72c9",
+      "git": "219551c10b7d6653c8bdd31815e1c273a253b099",
+      "mode": "100644"
+    },
+    "oldPhysicalScripts": [
+      66,
+      "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+    ],
+    "scriptsOverlayRoot": "/tmp/w5-v4-frame-observation-1375-stage"
+  },
+  "files": {
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/build-gate.py": {
+      "bytes": 1738,
+      "sha256": "40092191aeeef3108201b49ee84246f629157176c13d9de2bf424fc10a2ca367",
+      "git": "494d76c33c835b5c726e891a96c607cfdb7ccfb7"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/font-gate.py": {
+      "bytes": 1791,
+      "sha256": "b586e78ed327575277e65564cc15b5846fd027b00636faa27442b6a07ab5f8c0",
+      "git": "766e3d46a335a39c7d523a975c05d2db8a1740d4"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/independent-pdf-qa.py": {
+      "bytes": 13034,
+      "sha256": "d6afc5feda03e355bd803d420f62f61d346faf7155e4f7368091a56045d52f88",
+      "git": "05ded0f1ac1004dd6a06ac2df8aadf11dfe0840f"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/raw-gate.py": {
+      "bytes": 1622,
+      "sha256": "dd7209d1fdd98708929495c2fd528cedc298d8d0bf9712432ec725da2dfc9be7",
+      "git": "8852d89ec77702b47892593e00d434cef28e87cf"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/raw-worker-B.test.ts": {
+      "bytes": 12354,
+      "sha256": "f5d974de8c38171c27892f346e3bbb138e51083038f245b7e1f88087f5004a71",
+      "git": "0cb8d0314046f57153b964311ccc4568c9b25506"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/raw-worker-common.test.ts": {
+      "bytes": 9575,
+      "sha256": "5cc263cf3f96120336ce0c4095dcb20e9e16d4e88ed9de4db6fa38ea43365560",
+      "git": "95cd93dcb7eb4d4f0df7e7eec910b603ce2f30d7"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/source-pins.json": {
+      "bytes": 1403,
+      "sha256": "21a13c433fa89c887c0a4e49f1c43b38910d919312251ed5612f1b1c2fba7077",
+      "git": "590895be33419d5e87cef45d9ad55b6c06d4e7c8"
+    },
+    "/tmp/a3-native-vector-reference-v1-1403-s73-v2-runners/stage-target-tsc.py": {
+      "bytes": 10826,
+      "sha256": "f53a1c22068c674447a9d94c465bf8b98ca9a13349884f13fd2b199b0351a704",
+      "git": "67e3e265bf0e41a13066cca42f0ca3a5dda3b54a"
+    },
+    "/tmp/a3-native-vector-reference-v1-v2-source/A3-NATIVE-VECTOR-ROADMAP.md": {
+      "bytes": 9394,
+      "sha256": "f6205311bb006eb4317a3abe11e032347d56b08b5a0bc3fa97ad759d4c9ce38c",
+      "git": "b4fbf810ecee110ade1ce0ddf4eef80c9218d258"
+    },
+    "/tmp/a3-native-vector-reference-v1-v2-source/a3ContinuationVectorReferenceV1.test.ts": {
+      "bytes": 2615,
+      "sha256": "1f55ad686a8a9c36fb02daa28baa0285c2d54e773c332a0160d214b96af6814a",
+      "git": "e64a395d828431af91910c65a1860451b33de211"
+    },
+    "/tmp/a3-native-vector-reference-v1-v2-source/a3ContinuationVectorReferenceV1.ts": {
+      "bytes": 15901,
+      "sha256": "2f24c2a2867e9354ead137df8b54a841e0e6381485713cafd74dd4098ed4f755",
+      "git": "de4f47575e969f0f316332a303e60aecd51ddcb7"
+    },
+    "/tmp/a3-native-vector-reference-v1-v2-source/build-a3-vector-font-v1.py": {
+      "bytes": 4483,
+      "sha256": "226c84bcddbf6122ae41c4213b44665a414871f8e128b96a3ddf618dadf794b2",
+      "git": "03800c40711d197c83b0a70fa96a8a3c6cd46e09"
+    },
+    "/tmp/a3-vector-1403-s73-v2-background-inventory.json": {
+      "bytes": 1214,
+      "sha256": "77f300e19373b37433a9edae4a4956f523efa90717076b3dffd54cde8184c86c",
+      "git": "924eacb1902ffb98918799a2d8b8c757d662a36a"
+    },
+    "/tmp/a3-vector-1403-s73-v1-target-hold-manifest.json": {
+      "bytes": 2333,
+      "sha256": "9ccd9fad0ff2077f3ba94a3e5c83e367f4c4530d6093cb6738d77c69d84fa046",
+      "git": "a5f69c0410312ed4126a80ef02101e331b3debf9"
+    },
+    "/tmp/a3-native-vector-actual-vocabulary.json": {
+      "bytes": 7002,
+      "sha256": "200b64048000e07b83d7dfbd2b88dd7f18935efe804d560e1e0cef84b0c485ee",
+      "git": "a62bf11c0a28e52731468b7aa3af277a31dfdb8b"
+    },
+    "/tmp/a3-native-vector-primary-inventory.json": {
+      "bytes": 14459,
+      "sha256": "4e0e84ef69c5e092318f036d896ca0e11ceb7611c33d92d9936eabb9de1b907d",
+      "git": "21f0832b359c5b380cac5d7be34974b1f17f76fb"
+    }
+  },
+  "originalTargetHoldManifestGit": "a5f69c0410312ed4126a80ef02101e331b3debf9",
+  "originalS73PreregGit": "e224d241aa2ebaab3eef5bb0008de0988a863d15",
+  "backgroundActualInventoryGit": "924eacb1902ffb98918799a2d8b8c757d662a36a",
+  "correction": "exact first root full-paper white background with omitted x/y SVG standard defaults0/0; only when rect attrs width1400,height990,fill#fff, no stroke or other attrs. All other rect coordinates explicitly required. Independent XML QA same narrow background rule. Diagnostic reason preserves fixed source grammar error.",
+  "unchangedGates": [
+    "source SVG exact SHA, row/cell IDs and counts9/7",
+    "rect11/9, line41/73, text61/97; no unknown geometry or external source",
+    "target3/17; app/node TSC; ordinary off and V4 static8 exact",
+    "font pack generated twice from pinned local OFL Noto TTCs only, no download; exact332 glyphs and CMap/metrics",
+    "raw A0/B/A1 ordinary17/V2 ZIP and synthetic old raster assembly exact; B actual two NTS PDFs only",
+    "PDF exact media size, native path coordinates/stroke/color, image count0, embedded font unicode exact Tj/advance/cell margin>=3, external extraction, actual visual QA"
+  ],
+  "stageActual": false,
+  "fontPackGenerated": false,
+  "pdfActual": false,
+  "ordinaryExportChanged": false,
+  "browserActual": false,
+  "adoption": false,
+  "jisCertification": false
+}
