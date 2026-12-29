@@ -1,0 +1,53 @@
+{
+  "terminal": "SOURCE_ONLY_TWO_ORDINARY_DUPLICATE_STAGE_RELEASE_PREREG",
+  "files": {
+    "audit.py": {
+      "bytes": 8550,
+      "sha256": "e4a2002ffda8beba9c44701e945e0ced781d5edefe905f42d3c41ecfe94abb79",
+      "git": "2a2a2158f394adbe8608c75a9c025b96fe177262"
+    },
+    "remote-actual-receipt.json": {
+      "bytes": 923,
+      "sha256": "c34bf31cc2479b7ed23ebcef92ad2705c381635b27d554f0c7575e73cdbc81b5",
+      "git": "3afe3531a1786b5dc2c14ffcb531f384f92bd684"
+    },
+    "snapshot-meta.json": {
+      "bytes": 1074,
+      "sha256": "33ec69f9c545220e8b58ca7a05f6a3aa9d2b4da2692ecf957079368c23181e62",
+      "git": "7ef6c9ef5edec019bfd64f1e82a86eb29aee7bb4"
+    },
+    "snapshot.json.xz": {
+      "bytes": 123200,
+      "sha256": "c3d2fb278157ae10c2daa8995ea83f4028cfd3a91a39c38fc2d12740c917678e",
+      "git": "24e33c07a4c63dd71e8389dc0683cfb1115ebb31"
+    }
+  },
+  "whitelist": [
+    "/tmp/combined1504-raw76-h1-v3-stages/base",
+    "/tmp/combined1504-raw76-h1-v3-stages/candidate"
+  ],
+  "keepFullH1AndAllActual": true,
+  "possibleAllocatedBytes": 79945728,
+  "exactRemoteRaw109MemberProof": true,
+  "noCleanupByChild": true,
+  "noPhysicalMemoryGainClaimUntilActual": true,
+  "archive": {
+    "bytes": 129557,
+    "sha256": "3b349850859f499e71a29f6ab96ee5a25de28600c271ecf75beb97a7b36b5e60",
+    "git": "2078e32e6791b4e01b70585a70b1704091b6cff2"
+  },
+  "parts": [
+    {
+      "path": "prereg.tar.gz.part-000",
+      "bytes": 70000,
+      "sha256": "908f7f76f0d490fdee4b0bb4afd67a391634ab80f0215a1a86aafecc53e63d74",
+      "git": "b9624cdbf85e908faac4074d262a4c3083a81814"
+    },
+    {
+      "path": "prereg.tar.gz.part-001",
+      "bytes": 59557,
+      "sha256": "c08284ff84801088345a1b0b8ecd3b78d356e7dc978d6d45aaa948a52b9c8c02",
+      "git": "bcbc0bae029de1aed39a0580af88026e2f77ff14"
+    }
+  ]
+}
