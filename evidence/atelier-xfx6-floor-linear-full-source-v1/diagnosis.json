@@ -1,0 +1,56 @@
+{
+  "terminal": "ACTUAL_CROP_PNG_PARITY_HOLD_RAW_EXR_DECODER_EXACT",
+  "cropDecodedRGBSHA": "c6e820c62eead1b7eefb0f48c28c45c746867f31333716879cb881b86006ad6a",
+  "priorFullCropRGBSHA": "fd5fefd8ec73e1d73ed246ca7c34312bb6a044b97b47f53d61fbc49e0c5347d5",
+  "pixelMaxDiffCounts": {
+    "0": 30782,
+    "1": 54640,
+    "2": 978
+  },
+  "channelDiffCounts": {
+    "-2": 597,
+    "-1": 49675,
+    "0": 158971,
+    "1": 49348,
+    "2": 609
+  },
+  "channelMeanSignedDiff": [
+    -0.002002314814814815,
+    -0.0013541666666666667,
+    -0.00015046296296296297
+  ],
+  "meanAbsoluteChannelDN": 0.39133873456790125,
+  "actualCropIndependentEXRHeader": {
+    "dataWindow": [
+      0,
+      0,
+      319,
+      269
+    ],
+    "displayWindow": [
+      0,
+      0,
+      319,
+      269
+    ],
+    "channels": [
+      "B",
+      "G",
+      "R"
+    ],
+    "codec": "ZIP",
+    "floatBits": 32
+  },
+  "independentEXRNativeFloatArrayBitExact": true,
+  "currentBlenderDefaultsObserved": {
+    "ditherIntensity": 1.0,
+    "useBorder": false,
+    "useCropToBorder": false,
+    "sampleClampDirect": 0.0,
+    "sampleClampIndirect": 10.0
+  },
+  "cause": "NOT_ESTABLISHED; crop-dependent output dither/rounding plausible given symmetric <=2DN differences, but historical full linear absent. Do not relax old decoded exact gate.",
+  "priorCropHOLD": true,
+  "priorSamplingHOLD": true,
+  "wholeVisualAdmission": false
+}

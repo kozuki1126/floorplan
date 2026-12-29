@@ -1,0 +1,41 @@
+{
+  "terminal": "FLOOR_LINEAR_FULL_DIAGNOSTIC_SOURCE_ONLY",
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/render.py",
+      "sha": "0c2324863c057c81bd4f7e849169d0799a7fada9"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/audit.py",
+      "sha": "ce80b2b9946cc51925a77cd82d00df5878b2cadc"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/run.py",
+      "sha": "d15e0eb481f106a8996d74bef6e6f03f318cd8f9"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/PREREG.md",
+      "sha": "cba4d48301711bda7622d2372efe66178d9ebd6d"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/pins.txt",
+      "sha": "b9749b071a8f3046a5ac01aab6bc2ce75dadd780"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/diagnosis.json",
+      "sha": "89de76de3f12f436a143e18b20e780574aafaef5"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-full-source-v1/exr-zip.py",
+      "sha": "9c603390050f7c5084fb685c5192d2268f65864b"
+    }
+  ],
+  "checks": "AST4, all78 exact file pins, actual prior crop EXR independent decoder/native float array exact, actual crop pixel discrepancy diagnostic. No new render.",
+  "priorCropHoldManifest": "5329e4f7adb22b619129488f6add7ad39ec63eb4",
+  "priorSHOLD": true,
+  "wholeVisualAdmission": false
+}
