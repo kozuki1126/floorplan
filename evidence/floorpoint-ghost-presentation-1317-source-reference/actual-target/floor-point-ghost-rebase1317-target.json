@@ -1,0 +1,42 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1317,
+    "9952c8e3822372d5884ec5028b9a8cd0cb83666d20c36f80bd32142400dbde9b"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/AppFloorPointPilot.test.tsx",
+    "src/lib/fixtureAutoPlacement.test.ts",
+    "src/components/FixturePlacementModeControls.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/App.test.ts",
+    "src/lib/walkthroughPrivateFlagV4.test.ts",
+    "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+    "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+    "src/lib/openingPairPrivateZipV2.test.tsx",
+    "src/lib/assetStoreReadLifecycle.test.ts",
+    "src/lib/assetValidationImageBitmapLifecycle.test.ts",
+    "src/lib/planSvgRasterImageLifecycle.test.ts"
+  ],
+  "logSHA": "5bf862d031b6bea7cc3f35da65319e29708609f374b2326dda462ef1314637ba",
+  "MemAvailableKiB": 4219892,
+  "sourceExact": true,
+  "expectedCounts": [
+    13,
+    163
+  ],
+  "exactCounts": true,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

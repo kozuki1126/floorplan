@@ -1,0 +1,86 @@
+{
+  "terminal": "GHOST_1317_TARGET_TSC_ACTUAL_PASS_STATIC_PRECHECK_PASS_ONLY",
+  "source": [
+    1317,
+    "9952c8e3822372d5884ec5028b9a8cd0cb83666d20c36f80bd32142400dbde9b"
+  ],
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "priorRebase": "66b094a71f12c4667aec746cdb6d967864a35dfc",
+  "executionPrereg": "aad91e5354cad4d15b27856cdab451f3b2316d7a",
+  "prior1316Actual": "87e84724adf8d9eb232cfaaf195ca30968ab8d44",
+  "originals": [
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-stage.json",
+      "bytes": 1338,
+      "sha256": "ad3e077335833c370d3e49697e237f1b8770564a7dfb336ed5548fa167a06d73",
+      "git": "6e86641fc15fe361d48f5334fb821bd1dd336031"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-target.json",
+      "bytes": 1234,
+      "sha256": "f3990db90a4f3c57865bc2c24d6ef96650b6ebd1403ab902f50812905cf6830d",
+      "git": "7b40b01d3548c031c2857f90e6b08af08235a0a5"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-target.log",
+      "bytes": 235,
+      "sha256": "5bf862d031b6bea7cc3f35da65319e29708609f374b2326dda462ef1314637ba",
+      "git": "1341087ade020f982b24443eb444f5a859c57e9d"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-app-tsc.json",
+      "bytes": 498,
+      "sha256": "2ba0c0212944ec0de1ed398c2fc4ac8852cbcb9d5cf16d3629f20ea8a3962b11",
+      "git": "5e2774b348bb620a1c296126c48b02c71fb5fb2e"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-node-tsc.json",
+      "bytes": 500,
+      "sha256": "21af6fbea58aeb380a62456e0023446e37a6844f52e56d58b90f29d9e812ddd8",
+      "git": "afd38b68c0fee0b74765394fefae2eeeaa901582"
+    },
+    {
+      "path": "/tmp/floor-point-ghost-rebase1317-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "targetActual": {
+    "files": 13,
+    "tests": 163,
+    "durationSeconds": 36.48,
+    "exit": 0
+  },
+  "tscActual": {
+    "appExit": 0,
+    "nodeExit": 0,
+    "firstNodeResourceHold": {
+      "source": "root console observed prelaunch shell traceback, no local receipt",
+      "availableKiB": 4178596,
+      "minimumKiB": 4194304,
+      "workerLaunched": false
+    },
+    "retry": {
+      "availableKiB": 4303432,
+      "exit": 0
+    }
+  },
+  "staticRunner": "44cc7030b9d2bd69bd64de3cd5df430063a0918f",
+  "independentStaticPrecheckActualExit": 0,
+  "staticBuildsActual": false,
+  "fullRegression": false,
+  "nativeAdmission": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
