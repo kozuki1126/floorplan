@@ -1,0 +1,16 @@
+import json,pathlib,hashlib,math,numpy as np
+P=pathlib.Path;p=P('/tmp/atelier-short-pilot-v1/plan.json');b=p.read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()=='dd47727d959053f5d854ce5a12e783bf34b13bb8';old=json.loads(b);assert all(old['gates'].values())
+a=np.array(old['frames'][0]['position']);u=np.array(old['frames'][-1]['position']);delta=u-a
+def candidate(id,lo,hi,target):
+ aim=np.array(target);length=float(np.linalg.norm(delta)*(hi-lo))
+ def pose(t):
+  v=t/1.75;q=lo+(hi-lo)*v*v*(3-2*v);pos=a+delta*q
+  if q==0:pos=a.copy()
+  if q==1:pos=u.copy()
+  f=aim-pos;f/=np.linalg.norm(f);return dict(timeSeconds=t,q=q,position=pos.tolist(),aim=aim.tolist(),lens=24,eyeFLm=1.62,yawDeg=math.degrees(math.atan2(f[0],f[1])),pitchDeg=math.degrees(math.asin(f[2])))
+ c=[pose(i/40)for i in range(71)];frames=[dict(frame=i,presentationTimeSeconds=i/4,**pose(i/4))for i in range(8)]
+ step=max(math.dist(x['position'],y['position'])for x,y in zip(c,c[1:]));yaw=max(abs(x['yawDeg']-y['yawDeg'])*40 for x,y in zip(c,c[1:]));pitch=max(abs(x['pitchDeg']-y['pitchDeg'])*40 for x,y in zip(c,c[1:]));spd=length*1.5/1.75
+ g=dict(priorLine=all(np.linalg.norm(np.cross(np.array(x['position'])-a,delta))<1e-10 and 0<=x['q']<=1 for x in c),maxStep=step<=.05,maxSpeed=spd<=1.25,maxYaw=yaw<=25,stableAim=all(x['aim']==target and x['lens']==24 and x['position'][2]==5.82 for x in c))
+ return dict(id=id,terminal='PASS_V2_CAMERA_SOURCE_MATH_ONLY' if all(g.values())else 'HOLD_V2_CAMERA_SOURCE_MATH',gates=g,frames=frames,continuous=c,segments=70,cameraTravelM=length,maxStepM=step,maxAnalyticSpeedMps=spd,maxSampledYawRateDegPerSec=yaw,maxSampledPitchRateDegPerSec=pitch,actualStatic=False)
+rows=[candidate('C0',0,1,[0,.6,5.3]),candidate('C1',.4,1,[0,.6,5.3]),candidate('C2',0,.6,[-.3,.6,5.3]),candidate('C3',.1,.5,[0,.6,5.3])];assert all(all(x['gates'].values())for x in rows)
+print(json.dumps(dict(terminal='PASS_PREDECLARED_V2_CANDIDATE_CAMERA_MATH_ONLY',prereg='5242df501a5aab755278faffaab393da29f4c813',priorHold='fb2151de0a9852127f7ba5212990084be82bd620',sourceV1='dd47727d959053f5d854ce5a12e783bf34b13bb8',selectionOrder=['C0','C1','C2','C3'],candidates=rows),indent=2,allow_nan=False))
