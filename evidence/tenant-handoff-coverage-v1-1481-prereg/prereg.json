@@ -1,0 +1,298 @@
+{
+  "terminal": "TENANT_HANDOFF_COVERAGE_V1_READONLY_SOURCE_ONLY_PREREG",
+  "baseCommit": "3ae62517a846803c3c1c804b638fd9b83810377d",
+  "baseTree": "1d229c28b1f03a52cfbdd5fb294d89fd0386e0d4",
+  "baseSource": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "candidateSource": [
+    1484,
+    "8c09dcd7ae47f3b3528da3aadd64339cadc6e2217e75b943f6bb91eb9a758870"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "sourceDelta": {
+    "src/lib/tenantHandoffCoverageV1.test.tsx": {
+      "bytes": 5242,
+      "sha256": "18e43f7a6f83cbaf066284a8b4316e806d079d6907d3ed963f59050a2077ff13",
+      "git": "ef5b71b64d1549b00faa34feb04cfcd962c9df1d"
+    },
+    "src/components/TenantHandoffCoveragePanelV1.tsx": {
+      "bytes": 4008,
+      "sha256": "63208115b7538045764e1f419b2e13ee462d6a22ef129e925b74eab817815c03",
+      "git": "38bbb7ea2896859326fc3b86a65d613dbb8dfcd1"
+    },
+    "src/lib/tenantHandoffCoverageV1.ts": {
+      "bytes": 7510,
+      "sha256": "bdf1c3a83ecaf3152717bb07efa8d89b913c39d0c40c2c729ed427938008a77d",
+      "git": "21e71c4f0de5fda69f22017caad347217b10e214"
+    }
+  },
+  "existingSourcePins": {
+    "src/lib/tenantContextV1.ts": {
+      "bytes": 9082,
+      "sha256": "cd43ac1ae727a9eaab76003d813ec5a235d5516c47fde2611adb37fc74550814",
+      "git": "9d5471acf8713a42b715fca44392a781e6625e9a"
+    },
+    "src/lib/tenantConstraintAuditV1.ts": {
+      "bytes": 26213,
+      "sha256": "2176810c0a901373a201c7438592a52d139a98fe8f661f2a665e2908217b83c1",
+      "git": "3c48452cc855bf52f78d0b219bd2eda1284e1277"
+    },
+    "src/components/TenantConstraintAuditPanel.tsx": {
+      "bytes": 14930,
+      "sha256": "93973a5ad63fc2d98c60b3a57a6525d935c3191a89680e1a4d48d9ade6daed78",
+      "git": "d2a47a72657a741c81c239f61fd506b4372bedd5"
+    },
+    "src/components/TenantContextReference.tsx": {
+      "bytes": 12744,
+      "sha256": "806b703182345bf188a430811805a73623bb80a70fca60258b3c37457e234367",
+      "git": "12f3e3e07f8ed3a3b6b30b18d9f119e2b5514b8b"
+    },
+    "src/components/TenantFrontageAuthoring.tsx": {
+      "bytes": 16325,
+      "sha256": "27ee9c5af7aff8136dff384609f83cc569a4a7a833e5fc46d1de7593a1fc8992",
+      "git": "9437bbc358a9d681857d52aacb42f3f117b45490"
+    },
+    "src/components/TenantFrontageOpeningComparison.tsx": {
+      "bytes": 9849,
+      "sha256": "f72f30f3565bb62f4e880cf59b875edfdfbf39d91397e5ee04bea1735f7d1562",
+      "git": "283966261da14b3d5aa1f3f21fe3f8d8188ccce2"
+    },
+    "src/components/TenantServiceReferencePanel.tsx": {
+      "bytes": 31992,
+      "sha256": "a20ce9047f34d6b3f89886fd7d5d45c36739603ce46d77b9a7b9d3f3512c5b1e",
+      "git": "d7f34418de8fed9a99c4f1fe195c15f80ae29a26"
+    },
+    "src/lib/tenantFrontageLayoutsV1.ts": {
+      "bytes": 8120,
+      "sha256": "07d88e4d9a756a01a00b37d97cdedf274963dd0fdc8b11fdcb7bb4b6ebd9964d",
+      "git": "af690ba25a3460fc0ce36cd13ffb1d35cbc0385e"
+    },
+    "src/lib/tenantServiceReferenceMetadataV1.ts": {
+      "bytes": 6630,
+      "sha256": "491488b9ce86d4c81490c5846f3b0656404c6a5d252a5b88d9083fa126458d43",
+      "git": "2dafefe9d3dd14816cb73b3f75e5cb77413aa849"
+    },
+    "src/lib/tenantServiceReferenceCoordinationV1.ts": {
+      "bytes": 17374,
+      "sha256": "5e8b75530fea047c9dfc3b917e968effdd0df5c0edfd4f4e206df471d9cd039b",
+      "git": "204fb3c378c622e6491dd134439b316bcc4c3218"
+    },
+    "src/App.tsx": {
+      "bytes": 268491,
+      "sha256": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+      "git": "2df9ccbda1fe764f08089416ed5d7a529f1feb8b"
+    },
+    "vite.config.ts": {
+      "bytes": 18416,
+      "sha256": "ea9322bf6daf0d9d847373b5edcae5f077dc68782249e4102097f2488d276293",
+      "git": "1998796a5df73135d0fbee2b534818bf340ea682"
+    }
+  },
+  "actualReadOnlyNativeAudit": {
+    "atelier-facility": {
+      "rawSHA256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "fixtureCount": 13,
+      "tenantContextPresent": true,
+      "frontageLayouts": [
+        [
+          "frontage-atelier",
+          2800,
+          "reference",
+          [
+            [
+              "atelier-glass-right",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-entry-concept",
+              "entrance",
+              "reference"
+            ],
+            [
+              "atelier-glass-left",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-sign-concept",
+              "sign",
+              "reference"
+            ]
+          ]
+        ]
+      ],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0,
+      "contextId": "tenant-atelier",
+      "contextEvidenceState": "reference",
+      "primaryFrontEdge": "atelier-e2",
+      "edgeOwners": [
+        [
+          "atelier-e0",
+          "service",
+          "landlord",
+          "reference"
+        ],
+        [
+          "atelier-e1",
+          "party-wall",
+          "landlord",
+          "reference"
+        ],
+        [
+          "atelier-e2",
+          "mall-front",
+          "shared",
+          "reference"
+        ],
+        [
+          "atelier-e3",
+          "party-wall",
+          "landlord",
+          "reference"
+        ]
+      ],
+      "commonCount": 1,
+      "fixedCount": 1,
+      "heightLimits": [
+        [
+          "atelier-height",
+          null,
+          "unknown"
+        ]
+      ],
+      "utilityHandoffs": [
+        [
+          "atelier-power",
+          "power",
+          null,
+          null,
+          "unknown"
+        ]
+      ]
+    },
+    "atelier-original": {
+      "rawSHA256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "fixtureCount": 13,
+      "tenantContextPresent": true,
+      "frontageLayouts": [
+        [
+          "frontage-atelier",
+          2800,
+          "reference",
+          [
+            [
+              "atelier-glass-right",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-entry-concept",
+              "entrance",
+              "reference"
+            ],
+            [
+              "atelier-glass-left",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-sign-concept",
+              "sign",
+              "reference"
+            ]
+          ]
+        ]
+      ],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0,
+      "contextId": "tenant-atelier",
+      "contextEvidenceState": "reference",
+      "primaryFrontEdge": "atelier-e2",
+      "edgeOwners": [
+        [
+          "atelier-e0",
+          "service",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e1",
+          "party-wall",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e2",
+          "mall-front",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e3",
+          "party-wall",
+          "unknown",
+          "reference"
+        ]
+      ],
+      "commonCount": 1,
+      "fixedCount": 1,
+      "heightLimits": [
+        [
+          "atelier-height",
+          null,
+          "unknown"
+        ]
+      ],
+      "utilityHandoffs": [
+        [
+          "atelier-power",
+          "power",
+          null,
+          null,
+          "unknown"
+        ]
+      ]
+    },
+    "hibiki-original": {
+      "rawSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtureCount": 28,
+      "tenantContextPresent": false,
+      "frontageLayouts": [],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0
+    },
+    "yoru-original": {
+      "rawSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtureCount": 24,
+      "tenantContextPresent": false,
+      "frontageLayouts": [],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0
+    }
+  },
+  "gap": "Fixture-independent facility reference coverage is not consolidated in current check tab; existing detailed panels and geom fixture scope are not replaced. Actual ATELIER has incomplete height/utility source records despite explicit boundary/common/frontage concept references.",
+  "targetSpec": {
+    "test": "src/lib/tenantHandoffCoverageV1.test.tsx",
+    "files": 1,
+    "tests": 6,
+    "readOnlyActualInputFixtures": true,
+    "expectedATELIERFacilityReviewGroups": 4,
+    "expectedOriginalOwnerUnknownCount": 4,
+    "standaloneSSRNoUI": true,
+    "existingAppNoChange": true
+  },
+  "actualTestNotRun": true,
+  "noRuntimeImports": true,
+  "noNormalExportChanges": true,
+  "noPublicActivation": true,
+  "noJISCertification": true,
+  "noPhysicalApproval": true,
+  "adoption": false
+}
