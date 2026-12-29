@@ -1,0 +1,81 @@
+{
+  "terminal": "THREE_DISPOSABLE_RAW_STAGE_COPY_CLEANUP_PREREG_NOT_EXECUTED",
+  "snapshotSHA256": "7e6a0efe2f507253dc3493aa841b1a0f85309777f0a9cde332c0cd624e53f18c",
+  "logicalRestoreProofOnly": true,
+  "noDeleteYet": true,
+  "sourceRawRemoteProofGit": "9678c822b462035a40acd1b6d4059f2d73d4cfeb",
+  "entries": {
+    "audit-inventory.py": {
+      "bytes": 7127,
+      "sha256": "ee77588f7038f9a3a2fbe81f7142d2eb2f3f7d2a7b2960dcf72f41e48b672f45",
+      "git": "820a685629d8d7e02c5f040fbc8046f31024b0fe"
+    },
+    "audit-summary.json": {
+      "bytes": 4829,
+      "sha256": "a0b57311baca2f57c1705b979f1624b554f8211bb3887795a9992531ec237781",
+      "git": "7fa60968b9a0ea25d61198afd74e7e862c274b49"
+    },
+    "cleanup-own-copies.py": {
+      "bytes": 7151,
+      "sha256": "a5a97504d735c442057201db0e8ea787ec826d19202d9919b17c58d0b4aedc31",
+      "git": "b093e3d57dc9665a62f6c5b72aa71c0ab0e2e5fc"
+    },
+    "snapshot.json": {
+      "bytes": 4237509,
+      "sha256": "7e6a0efe2f507253dc3493aa841b1a0f85309777f0a9cde332c0cd624e53f18c",
+      "git": "530b6e232d182adb31d38455ca9fe62d2dae7469"
+    }
+  },
+  "pack": {
+    "bytes": 229524,
+    "sha256": "e6e36f6559b6681039b93a8fc98cff2be2694a79b382b8a4138705043d364427",
+    "git": "65af00337ad55188b9cac22582d87a86f5edd83d"
+  },
+  "chunks": [
+    {
+      "name": "prereg.tar.xz.part-000",
+      "bytes": 50000,
+      "sha256": "b9b3542e0e90a260d380d994626ab544aa348ee518cace1be7aba9be886a8620",
+      "git": "d27a7945aa138fbb3077db4f88f10f5952c27f38"
+    },
+    {
+      "name": "prereg.tar.xz.part-001",
+      "bytes": 50000,
+      "sha256": "c06fa3875d05c115c923fefa17792c401aa51e84882906926b53d66c2a580122",
+      "git": "d8ec13889c68f3d33a7be779c22a47223521a948"
+    },
+    {
+      "name": "prereg.tar.xz.part-002",
+      "bytes": 50000,
+      "sha256": "06c0ba0b3bd460687140cf6bc60430075312f15e5910229b6a9783441bab16f6",
+      "git": "2d04c3a0f8603c2726dbea23de84e0b0ce10d158"
+    },
+    {
+      "name": "prereg.tar.xz.part-003",
+      "bytes": 50000,
+      "sha256": "9009abcc3be503ee7603b774e010f4949d0c6613b610c5ff7a0d08cb168067ec",
+      "git": "ffff9ee5e8adc4aec76e06f50a27782edf8f785e"
+    },
+    {
+      "name": "prereg.tar.xz.part-004",
+      "bytes": 29524,
+      "sha256": "0b18c83d676af7cd2c6917d56813d00cdb54dcb5823d343007741595898f03ba",
+      "git": "969200b51345f30dda9a96fc960d8da8b45e3f96"
+    }
+  ],
+  "eligibleStagePaths": [
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A0",
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/B",
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A1"
+  ],
+  "keepFullStagePath": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/full",
+  "keepRawOutputPath": "/workspace/scratch/ccdb7c42ce26/hibiki-h1-private-export-v1-1490-inherited-raw-actual",
+  "restoreRecipeMeaningfulFingerprints": {
+    "A0": "1484ffad5389f3f97a446aa3b41115b0e59bab1702da14a3f327793365e5e459",
+    "B": "f608fccf539af71dc25cc8a217191511eb94961092b09365cb7379e4d9b983d7",
+    "A1": "8a068691adda78b17fd71a474aabdb0e1dcd3e8ed7e7d5223d61c86883e65b25"
+  },
+  "reclaimAllocatedBytesEstimate": 119586816,
+  "kernelMetadataRecreationNotClaimed": true,
+  "explicitRootAuthorizationRequired": true
+}

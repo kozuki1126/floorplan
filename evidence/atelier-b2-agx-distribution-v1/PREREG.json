@@ -1,0 +1,92 @@
+{
+  "terminal": "B2_AGX_DISTRIBUTION_DISPLAY_ONLY_SOURCE_PREREG",
+  "priorActualHOLD": "c3d2766e7f81a270f62482ec50de98c99f732b92",
+  "priorRemoteExact": "e715f54bc52bf122fa8f87ed88c1124fc5a3f067",
+  "numericReadOnlyAudit": {
+    "git": "76c0561a4b1be405adb2eb18ac347536f4090377",
+    "sourceGit": "9a702e7c3a3785323733d1ffdbc2eb1cee244774",
+    "floor": {
+      "mean32": 0.3322073819921815,
+      "mean96": 0.33213993915413575,
+      "relativeMean": -0.00020301426669489187,
+      "median32": 0.2748835504703223,
+      "median96": 0.320041198990494,
+      "relativeMedian": 0.16427919547352873,
+      "std32": 0.23441338080077123,
+      "std96": 0.11149936488264836,
+      "cv32": 0.7056236360403578,
+      "cv96": 0.3356999617890127,
+      "RGBMeanRelative": [
+        -0.002478019460421012,
+        0.0009560302182094147,
+        0.00343368544518978
+      ],
+      "top10Energy32": 0.24169006697763826,
+      "top10Energy96": 0.16470851997079558,
+      "nativeDisplayMeanDeltaDN": 12.23440637500002
+    },
+    "interpretation": "Mean radiance nearly stable, broad/skewed low sample distribution contracts; direction compatible with nonlinear display mapping but no causal statement, no proof of actual physical convergence or sampling-prefix identity."
+  },
+  "source": {
+    "actualB2ReceiptSHA": "ae7d0b33bb59dafe29ae587e1276d2b2a7aed81d08df82e2fad99f3db53f64e9",
+    "actualIndependentHOLD_SHA": "399eacd0830e44a879141a4d45c0500a0bd872dbdffa0a19cbda3d3a5a00d5f0",
+    "priorW1DisplayConfigSHA": "9bdd7b643e7b4894373864950f225d7b9b6a90ed2f284a7355cc22adb22b4841",
+    "priorW1ReplayQualificationSHA": "30cd5ffe48ed523825238b1dadc391642a7a2a4d602e5c5dba1bd5bfdb9608fc",
+    "originalNativeRendererSourceSHA": "e5312fdce5c4ad53dbfe9abff7c620e28f00c3e8c13bfac4c4b6e3a4245c1c97",
+    "stateDigestAllActualArms": "817d56ac1debf44c2435fd03a7ad9a79ffc2c6d17b01fe64d93b67c2ac1545b7",
+    "ownerExact": "59c78a721a8ea956e89046daf3b665f81df0650d821cdeb2ff99cb375cdc905f",
+    "floorROI": [
+      300,
+      230,
+      340,
+      270
+    ],
+    "pureFloorPixels": 1600
+  },
+  "experiment": {
+    "noNewRender": true,
+    "noSceneImport": true,
+    "noMaterialLightingCameraChange": true,
+    "noDenoiseOrClampOrTransformAdjustment": true,
+    "actualEXR": "A0/B96/A1 existing exact full640 float RGB",
+    "displayPipeline": "Blender4.3.2 factory AgX, sRGB, look None, exposure0, gamma1, curve false, dither1, Linear Rec.709 image float buffer exact set/get, original640×360. Prior W1 generated image replay display config same except resolution.",
+    "displayOutputs": [
+      "A0 native linear replay",
+      "B96 native linear replay",
+      "A0 full RGB input with only observed floor ROI replaced by its exact float32 RGB mean",
+      "B96 same floor ROI constant mean patch",
+      "A1 native linear replay"
+    ],
+    "patchScope": "Analytical constant patch only, not generated presentation or actual source; same full raster coordinates/dither; outside ROI exact source float and independent displayed pixels."
+  },
+  "gates": {
+    "actualInputAndConstructedPatchFloatHashesExact": true,
+    "pureFloorOwner1600": true,
+    "priorDisplayConfigExactExcept640Dimensions": true,
+    "A0A1ReplayDecodedExact": true,
+    "nativeReplayMax2DNAll3": true,
+    "outsidePatchDecodedExactBothArms": true,
+    "floorRawReplayDeltaWithin1DNOfNative": true,
+    "constantMeanRGBPatchDisplayDeltaAtMost2DN": true,
+    "distributionGapSameSignAndAtLeast80pctOfReplayRawDelta": true,
+    "arithmeticDecompositionClosureExact": true
+  },
+  "decomposition": "raw display delta = mapped mean RGB patch delta + [(B96 raw display mean − B96 mean-patch display mean) − (A0 raw display mean − A0 mean-patch display mean)]. If all gates pass, only distribution-dependent mapping explains at least80% of observed display difference under qualified replay. Do not conclude physical sampling cause/unbiased convergence, do not remove floor median or display HOLD, and do not claim future high spp quality. If any fails retain HOLD without transform adjustment.",
+  "resources": "No Cycles render; same 4GiB per output preflight, /tmp 50MiB. Five 640 PNG output plus existing EXRs read, no scene file. Actual display-only likely seconds to tens seconds, no performance claim. Wait root full Vitest/heavy terminal and explicit authorization. No thresholds relaxed.",
+  "entries": [
+    {
+      "git": "313b8a7079ea305539ebc0b597ba50f3fdfcd25d",
+      "sha256": "31e9394b0c49c06082d5eaa8d3dbeb18964e8d973bfc06402c2967c900c8e5d8",
+      "bytes": 6046,
+      "path": "/tmp/atelier-b2-agx-distribution-v1.py"
+    },
+    {
+      "git": "a8b4f3015d95879d621d3ae22e61c3a50ee78a7a",
+      "sha256": "b4beecdf58de84f2c1455ee14c4faa30b2034eedbde98c74f9bcf995447e5689",
+      "bytes": 5943,
+      "path": "/tmp/atelier-b2-agx-distribution-v1-independent.py"
+    }
+  ],
+  "command": "blender -b -t 1 --python /tmp/atelier-b2-agx-distribution-v1.py -- --root-authorized-b2-agx-replay && python -B /tmp/atelier-b2-agx-distribution-v1-independent.py",
+  "verification": "Current actual EXR read-only numerical audit, source exact and AST for new replay/independent runner only. No new replay/render by child. Prior actual B2 HOLD preserved."
+}
