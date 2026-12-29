@@ -1,0 +1,12 @@
+# SAFELEFT local 5-garment candidate — separate modest scope only
+
+Parent 13-garment actual W1 candidate failed explicit unrelated native owner intercept: frame0 fitting2 200, mirror27, stock opening142 pixels. Exact 52 native support rays max error 4.7684e-7m, 52 geometry overlap checks zero pairs; actual physical route/density terminal not reached. Original min3456/median4032 targets remain HOLD. Source per-candidate projection strongly localized stock opening to left1 slots04/05/07/08, fitting2 and mirror to right1 slots. Full silhouette (including hook/hangers) screen 96 variants, 44 clean (left1 12, left2 32, right1 zero). Even union all clean alternatives, mutually exclusive included, gave optimistic worst3370/median3894 total pixels below parent targets. This is conservative source-screen limit only, not global impossibility.
+
+Separate scope 5 anonymous garments (3 left1, 2 left2), four distinct source silhouettes; 20 meshes, source73136+4704=77840 triangles, source existing garment X clearance minimum42mm. Projected full silhouettes avoid all unrelated native owner masks across all8 existing W1 frames, projected old loss under4%, projected non-old cloth gain330–516 pixels and median 3556.5 total cloth pixels. These are source-only forecasts, no actual admission.
+- Separate net total cloth gain target≥250 every frame and median≥300 relative to accepted knit source, old clothing ≥95% each frame. Every new cloth≥20px one fixed frame. Original whole density gates explicitly reported separately and HOLD; no threshold changes or relabeling 6/7 achieved.
+- Same no-unrelated-native-owner guard as original, 20 native rack support rays≤2e-5m, source unchanged, exact cross- and prior actual geometry intersection checks, fixed camera 8 frames and all71 body/near-frustum/path clearance, exact old garment geometry/source. No physical support/load/install/stock/price/native asset inventory change. If any gate fails, preserve original.
+- No render, no native/branch mutation. Root-only Blender CPU1, MemAvailable≥4500000 KiB, fresh actual-prior-preflight + actual-static:
+```
+blender -b -t 1 --python-exit-code 1 --python /tmp/atelier-w1-multirack-safe-left-v2/static.py -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c
+```
+Source recipe Git97994ef913e3f404f9ed0fe70a8954f95b31f214, static script8437a4fcf01803e2d6d56f96d62bbfce7f2f83f7, source projected selection28d9f851503965a321643710a42afc71c17687c8. Future S2/S3 lateral aisle story camera separate, read NEXT-CAMERA-SCENE.md. Original W1 camera retained.

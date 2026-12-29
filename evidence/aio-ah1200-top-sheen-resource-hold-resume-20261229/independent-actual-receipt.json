@@ -1,0 +1,136 @@
+{
+  "status": "PASS_EXACT_ACTUAL_AVAILABLE_OUTPUTS_ONLY",
+  "runnerStatus": "HOLD",
+  "rawRows": [
+    {
+      "lod": "near",
+      "A_SHA": "9259061ea57173aeaaf48d517beacedc645c46931c5d6bb1933772de6d3efe20",
+      "B_SHA": "eda4de5fb2889a9cd806d38b2932b257835fa0a551f160f51ca9138d82704ec2",
+      "length": 46700,
+      "changedBytes": 9,
+      "BINExact": true,
+      "allNonTargetJsonExact": true
+    },
+    {
+      "lod": "mid",
+      "A_SHA": "7ac483cad173e462d189304c9629cd95ee01c3989b30a72118e4e53902abb816",
+      "B_SHA": "f1aa574c8efa37890be489b82cc36cbe88784fdd4b50ac8a0f0e102fb38cbce5",
+      "length": 34504,
+      "changedBytes": 9,
+      "BINExact": true,
+      "allNonTargetJsonExact": true
+    },
+    {
+      "lod": "far",
+      "A_SHA": "cf6a30dbefeb76f3780708fd1a125cf36bd1e9a23f177ebf3d66730368099e67",
+      "B_SHA": "7f828dfd60fe7a29c3ac65d4529af188c46061d94722a85b8fd2a93fac431b0b",
+      "length": 29120,
+      "changedBytes": 9,
+      "BINExact": true,
+      "allNonTargetJsonExact": true
+    }
+  ],
+  "actualStills": [
+    {
+      "variant": "A0",
+      "imageSHA": "8371375e9b6bc56e4e8cb965ceed7b1275a83a4d59e9f8b971e0145b976d810a",
+      "imageBytes": 375082
+    }
+  ],
+  "runPhases": [
+    {
+      "phase": "patch",
+      "initialMemAvailableKiB": 5012260,
+      "tmpFreeKiB": 1304104,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/aio-ah1200-material/patch.py",
+        "--write",
+        "/tmp/aio-ah1200-material/raw-B"
+      ],
+      "exitCode": 0,
+      "elapsedS": 0.15233716699731303,
+      "minMemAvailableKiB": 5012260,
+      "finalMemAvailableKiB": 5010496,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A0-probe",
+      "initialMemAvailableKiB": 5010496,
+      "tmpFreeKiB": 1303980,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/aio-ah1200-material/studio-ab.py",
+        "--",
+        "probe",
+        "/tmp/aio-ah1200-model/actual-NEW/aio-ah1200-serving-table-reference-UNADOPTED-near.glb",
+        "/tmp/aio-ah1200-model/actual-run/raw-receipt.json",
+        "A0",
+        "/tmp/aio-ah1200-material/actual-ab/A0-probe"
+      ],
+      "exitCode": 0,
+      "elapsedS": 4.344941576000565,
+      "minMemAvailableKiB": 4888212,
+      "finalMemAvailableKiB": 5021824,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A0-render",
+      "initialMemAvailableKiB": 5021824,
+      "tmpFreeKiB": 1303960,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/aio-ah1200-material/studio-ab.py",
+        "--",
+        "render",
+        "/tmp/aio-ah1200-model/actual-NEW/aio-ah1200-serving-table-reference-UNADOPTED-near.glb",
+        "/tmp/aio-ah1200-model/actual-run/raw-receipt.json",
+        "A0",
+        "/tmp/aio-ah1200-material/actual-ab/A0-render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 38.50732073499967,
+      "minMemAvailableKiB": 4595704,
+      "finalMemAvailableKiB": 4944820,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "B-probe",
+      "initialMemAvailableKiB": 4944820,
+      "tmpFreeKiB": 1303220,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/aio-ah1200-material/studio-ab.py",
+        "--",
+        "probe",
+        "/tmp/aio-ah1200-material/raw-B/aio-ah1200-serving-table-reference-UNADOPTED-top-sheen-near.glb",
+        "/tmp/aio-ah1200-model/actual-run/raw-receipt.json",
+        "B",
+        "/tmp/aio-ah1200-material/actual-ab/B-probe"
+      ],
+      "status": "HOLD_RESOURCE_PRE_GATE"
+    }
+  ],
+  "wholeVisual": "HOLD",
+  "manufacturerFinishCertified": false,
+  "physicalAdmission": false,
+  "nativeAdmission": false
+}

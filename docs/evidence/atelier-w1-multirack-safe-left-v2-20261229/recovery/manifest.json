@@ -1,0 +1,46 @@
+{
+  "terminal": "PARENT_HOLD_AND_SAFELEFT_REVISION_SOURCE_RECOVERY",
+  "codec": "ordered base64 text parts gzip UTF8 JSON file -> base64 bytes",
+  "rawJSON": {
+    "bytes": 412585,
+    "sha256": "04beb0fbde497b8f193b0224afa45010def4a3f005fa8949ced72f9b4710874e",
+    "git": "26b1e46cf9323696a1b15052cc1db51ddab86e24"
+  },
+  "gzip": {
+    "bytes": 90273,
+    "sha256": "d6844a3d8808f78fee24f9fc8f6c305606eeb1b8ddf0476a13bb3e2699ddc874",
+    "git": "0549be88c3e7329d2b9095bc6f55d781bd550ac4"
+  },
+  "parts": [
+    {
+      "filename": "part-01.gz.b64",
+      "bytes": 55001,
+      "sha256": "730b2b32bed6d614a56ba474b0fc27316747f4fea0af1c5143d133d8dde4f0b5",
+      "git": "67465dbcd9a4a5d32cb0a4359a101079b10e03ac"
+    },
+    {
+      "filename": "part-02.gz.b64",
+      "bytes": 55001,
+      "sha256": "92aa579782134e4dae043fbf6abde9e96c3ef9cde624a9115e25de4636c6c40d",
+      "git": "fc4e4fd232511e4d7d44bcd9dbc94b8c00a24bea"
+    },
+    {
+      "filename": "part-03.gz.b64",
+      "bytes": 10365,
+      "sha256": "65cb425a12118c04d96355d5fcdc9f725391c46b7a7329c3276a881c4ae89ef2",
+      "git": "c64ddde6cd379892b3cc8f4384355b74e595aa2a"
+    }
+  ],
+  "files": {
+    "parent-rejected-owner-audit.json": {
+      "bytes": 107763,
+      "sha256": "8d6a758079c3393e1889342bfef3679a78bf27af5e13e512bc8214e1ff726867",
+      "git": "c7d5e1821e3982112b190275b72f879f8e1a3f57"
+    },
+    "mesh-recipe.json": {
+      "bytes": 201407,
+      "sha256": "1db5f7c757dee40831f7a7d0a17ba8b0032e02a5ff18b10328a99f80c97c58ee",
+      "git": "97994ef913e3f404f9ed0fe70a8954f95b31f214"
+    }
+  }
+}

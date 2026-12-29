@@ -1,0 +1,74 @@
+{
+  "terminal": "SOURCE_ONLY_MULTI_RACK_RECIPE_AND_UNADMITTED_PROJECTIONS",
+  "codec": "ordered base64 text parts, gzip JSON path -> raw base64 and hashes",
+  "rawJSON": {
+    "bytes": 810409,
+    "sha256": "bd4ccaca127ebabdcdf39220c1ef0b9e6d1adb836d28f207cee5f8711be52226",
+    "git": "7c015bab566cb89419ecedf5b5c3d22a917746a8"
+  },
+  "gzip": {
+    "bytes": 221134,
+    "sha256": "e1d595ecc896d3e90604ef46c848cb067d41f0765ed505c507ef3c2c1ecd18c7",
+    "git": "1b6eec5e0e925b55cb25f990a9c3adcdac0942b8"
+  },
+  "parts": [
+    {
+      "filename": "part-01.gz.b64",
+      "bytes": 55001,
+      "sha256": "7f7c6a6c71f9154432f98978c6ad0fa79b2b915ba373a4b174719f181c8a2ddb",
+      "git": "2a0d941cbcdd259333e5d8493e120054d9f03b87"
+    },
+    {
+      "filename": "part-02.gz.b64",
+      "bytes": 55001,
+      "sha256": "c4ba02f2585337dce849090a36035fd3d1168310dd79cca5a9873ca622cc3c42",
+      "git": "fd4e163e4e18d9380b5d0bd751b7ff6201694362"
+    },
+    {
+      "filename": "part-03.gz.b64",
+      "bytes": 55001,
+      "sha256": "07c8136ad8e7589db6216100ad9070e617059331db13515a0bf72c979bc39421",
+      "git": "ae4ee8ba464f319cdb7c7ca552430f08f65eee52"
+    },
+    {
+      "filename": "part-04.gz.b64",
+      "bytes": 55001,
+      "sha256": "d71694927e0f92e64e7154477b362740e497641aff029bcb555042c32ae195c1",
+      "git": "fed38d47e939a90dbc84788e0542e8170d62b25f"
+    },
+    {
+      "filename": "part-05.gz.b64",
+      "bytes": 55001,
+      "sha256": "18989f98c05d47e9a070ca226a62ca29d12c53f20746f3cf1cdf2e8446fe3156",
+      "git": "85cce5e7336ea856b37220b05fd0b300d0c09862"
+    },
+    {
+      "filename": "part-06.gz.b64",
+      "bytes": 19849,
+      "sha256": "d17c497b33ccb63bd8dba76cacf924794c6e539e8b21a2238a8e8573ca466ae6",
+      "git": "fbc3f94a55f0e948de7fee5ebd1e8b4a8d8c38a3"
+    }
+  ],
+  "files": {
+    "projection-plan.json": {
+      "bytes": 68007,
+      "sha256": "04a818cdb1af8aae9ad521cb7460e05436315f449470344450a75e1ded2b016f",
+      "git": "5b535bd018f8382a580446d88cf47db7ae23d5b1"
+    },
+    "depth-plan.json": {
+      "bytes": 5419,
+      "sha256": "ca19d5323a4147970b77ad5d830703ace310ecf455fcfe15e638b2d7bda23487",
+      "git": "3dfd47e342ea48224e195f5b093e643779eb7c66"
+    },
+    "depth-plan-v2.json": {
+      "bytes": 7672,
+      "sha256": "fc6d3e448849ddb616f33d4a24494b3dfc2be0f6c329dc1e9087ea5a1e297c8e",
+      "git": "1277c3389258a62be655a38414c38c1c6b07c75e"
+    },
+    "mesh-recipe.json": {
+      "bytes": 526192,
+      "sha256": "eb05522d5ea976211e7e27435d97cfec0e1ffb35db3f4c1234c7d492ae7ffc5b",
+      "git": "00f24ffe51408842fb4e0e330afa21f874c49012"
+    }
+  }
+}
