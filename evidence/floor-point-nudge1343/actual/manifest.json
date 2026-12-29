@@ -1,0 +1,690 @@
+{
+  "schema": "floor-point-nudge1343-actual-proof-v1",
+  "terminal": "FLOOR_POINT_NUDGE_1343_TARGET_TSC_STATIC_ACTUAL_PASS_ONLY",
+  "base": {
+    "source": [
+      1341,
+      "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+    ],
+    "devCommit": "05c9a13f3e30cb393df88a17c9c9bd2510c67f56"
+  },
+  "candidate": [
+    1343,
+    "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+  ],
+  "sourceDelta": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": {
+        "bytes": 8730,
+        "sha256": "41a7a9efc7ce2f56c5cb4a3b388bc2c70097cdb64f58f424e97ea7316055a371",
+        "git": "d649bc902af3172ca9b137d5079f5987c5f0051d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 9995,
+        "sha256": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+        "git": "4d8bb73814a231432f586b4fdc164c806ec59956",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.tsx": {
+      "old": {
+        "bytes": 276711,
+        "sha256": "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+        "git": "d0c1ea427a93d3b024ea4748de70dc0bdafea67a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 277520,
+        "sha256": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+        "git": "c48c4b4f3f1c281d57e612909e07f50080724256",
+        "mode": "100644"
+      }
+    },
+    "src/lib/floorPointNudgeIntentV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 1465,
+        "sha256": "91b83a0b7d7fa96fa7117a13d4239f293955d6cd597e56a6704851c5b4209f2a",
+        "git": "1655afb35afc54ce6af8dd48eff8538f87024714",
+        "mode": "100644"
+      }
+    },
+    "src/lib/floorPointNudgeIntentV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 8328,
+        "sha256": "bb315e49330f538be1a7d13509b170519e5744441414c66f622fb7bcb71d5919",
+        "git": "ba3b50796ed2cf6699d652b6688a4e8cef5dca9b",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourcePreregGit": "d0634bb3f19009afef2261224e094303dc9b3e08",
+  "runnerGit": "157b0ca88753d3f52620a7e8d4d98a6194469176",
+  "actual": {
+    "target": [
+      15,
+      174
+    ],
+    "sixNewTestsPassed": true,
+    "normalAppTsc": true,
+    "normalNodeTsc": true,
+    "ordinaryOff8ByteExact": true,
+    "ATELIERPrivate8ByteExact": true,
+    "floorPrivate7NonIndexExact": true,
+    "floorIndexOnlyChangeBytes": 1413,
+    "threeNewDirectionMarkersOnce": true,
+    "existingWarningRetained": true,
+    "actualBrowser": false,
+    "publicActivation": false
+  },
+  "independentReadOnlyAudit": {
+    "terminal": "FLOOR_POINT_NUDGE_1343_READONLY_INDEPENDENT_STATIC_EXACT_ONLY",
+    "testCounts": [
+      15,
+      174
+    ],
+    "normalAppNodeTSCEmptyLogs": true,
+    "builds": {
+      "off": {
+        "directExact": {
+          "index.html": true,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "actualArtifactHashesValidated": true,
+        "markers": {
+          "data-floor-point-nudge": 0,
+          "配置候補の方向調整": 0,
+          "配置候補の移動量": 0,
+          "施工・通路未確認": 0,
+          "atelier-private-reference-action": 0
+        },
+        "indexBeforeBytes": 37400750,
+        "indexAfterBytes": 37400750
+      },
+      "floor": {
+        "directExact": {
+          "index.html": false,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "actualArtifactHashesValidated": true,
+        "markers": {
+          "data-floor-point-nudge": 1,
+          "配置候補の方向調整": 1,
+          "配置候補の移動量": 1,
+          "施工・通路未確認": 1,
+          "atelier-private-reference-action": 0
+        },
+        "indexBeforeBytes": 37403201,
+        "indexAfterBytes": 37404614
+      },
+      "atelier": {
+        "directExact": {
+          "index.html": true,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "actualArtifactHashesValidated": true,
+        "markers": {
+          "data-floor-point-nudge": 0,
+          "配置候補の方向調整": 0,
+          "配置候補の移動量": 0,
+          "施工・通路未確認": 0,
+          "atelier-private-reference-action": 1
+        },
+        "indexBeforeBytes": 37443906,
+        "indexAfterBytes": 37443906
+      }
+    }
+  },
+  "receiptOriginals": [
+    {
+      "name": "stage",
+      "git": "1d97021949277b95e5043e9f5a9f7601da88940a",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "FLOOR_POINT_NUDGE_1343_STAGE_EXACT_ONLY",
+        "base": [
+          1341,
+          "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+        ],
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "delta": {
+          "src/components/FloorPointPlacementPilotControls.tsx": {
+            "old": {
+              "bytes": 8730,
+              "sha256": "41a7a9efc7ce2f56c5cb4a3b388bc2c70097cdb64f58f424e97ea7316055a371",
+              "git": "d649bc902af3172ca9b137d5079f5987c5f0051d",
+              "mode": "100644"
+            },
+            "new": {
+              "bytes": 9995,
+              "sha256": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+              "git": "4d8bb73814a231432f586b4fdc164c806ec59956",
+              "mode": "100644"
+            }
+          },
+          "src/AppFloorPointPilot.tsx": {
+            "old": {
+              "bytes": 276711,
+              "sha256": "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+              "git": "d0c1ea427a93d3b024ea4748de70dc0bdafea67a",
+              "mode": "100644"
+            },
+            "new": {
+              "bytes": 277520,
+              "sha256": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+              "git": "c48c4b4f3f1c281d57e612909e07f50080724256",
+              "mode": "100644"
+            }
+          },
+          "src/lib/floorPointNudgeIntentV1.ts": {
+            "old": null,
+            "new": {
+              "bytes": 1465,
+              "sha256": "91b83a0b7d7fa96fa7117a13d4239f293955d6cd597e56a6704851c5b4209f2a",
+              "git": "1655afb35afc54ce6af8dd48eff8538f87024714",
+              "mode": "100644"
+            }
+          },
+          "src/lib/floorPointNudgeIntentV1.test.tsx": {
+            "old": null,
+            "new": {
+              "bytes": 8328,
+              "sha256": "bb315e49330f538be1a7d13509b170519e5744441414c66f622fb7bcb71d5919",
+              "git": "ba3b50796ed2cf6699d652b6688a4e8cef5dca9b",
+              "mode": "100644"
+            }
+          }
+        },
+        "sourceExact": true,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "target",
+      "git": "320e1b9bbb7911e4f7617e218a2e5072816880b5",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "TARGET_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vitest",
+          "run",
+          "--maxWorkers=1",
+          "--exclude",
+          "evidence/**",
+          "src/lib/floorPointPlacementIntentV1.test.ts",
+          "src/AppFloorPointPilot.test.tsx",
+          "src/lib/fixtureAutoPlacement.test.ts",
+          "src/components/FixturePlacementModeControls.test.tsx",
+          "src/components/InspectorBasicPlacementOrder.test.tsx",
+          "src/App.test.ts",
+          "src/lib/walkthroughPrivateFlagV4.test.ts",
+          "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+          "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+          "src/lib/openingPairPrivateZipV2.test.tsx",
+          "src/lib/assetStoreReadLifecycle.test.ts",
+          "src/lib/assetValidationImageBitmapLifecycle.test.ts",
+          "src/lib/planSvgRasterImageLifecycle.test.ts",
+          "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+          "src/lib/floorPointNudgeIntentV1.test.tsx"
+        ],
+        "logSHA": "c5cf80cc88ed0f3fe005ffba9ae0bcdc489474c48ba38e160ff383df5443f297",
+        "MemAvailableKiB": 5100020,
+        "sourceExact": true,
+        "expectedCounts": [
+          15,
+          174
+        ],
+        "exactCounts": true,
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "app-tsc",
+      "git": "258b7db49df9248b5f249560b5c77fd26b00fbef",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "APP-TSC_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/tsc",
+          "--noEmit",
+          "-p",
+          "tsconfig.app.json"
+        ],
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MemAvailableKiB": 5065492,
+        "sourceExact": true,
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "node-tsc",
+      "git": "2295c686fa1a869fba9de1ce704cc42261797bac",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "NODE-TSC_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/tsc",
+          "--noEmit",
+          "-p",
+          "tsconfig.node.json"
+        ],
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MemAvailableKiB": 5026436,
+        "sourceExact": true,
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-off",
+      "git": "f834ba4c679f3b9821cb3e2344f449a04fabec5e",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "FLOOR_POINT_NUDGE_1343_OFF_STATIC_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "base": [
+          1341,
+          "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/floor-point-nudge1343-dist-off"
+        ],
+        "logSHA": "7c81b674f58a84be7f135798a186fd73f8ef718cd8dd7b668f33d22e3f9b2485",
+        "MemAvailableKiB": 5061676,
+        "artifacts": {
+          "index.html": [
+            37400750,
+            "521c84833a75023a0dd28ab8e1b652a80e0a2e6f7ef48ea6bca5add8d51ac70f"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "nudgeOnlyFloor": true,
+          "floorExpected": true,
+          "atelierExpected": true,
+          "normalLabels": true,
+          "floorWarningRetained": true,
+          "otherPrivateAbsent": true,
+          "all8DirectExactLatestAdopted": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "data-floor-point-nudge": 0,
+          "配置候補の方向調整": 0,
+          "配置候補の移動量": 0,
+          "図面で配置（試行）": 0,
+          "data-floor-point-ghost": 0,
+          "data-floor-point-rotation": 0,
+          "data-floor-point-commit-state": 0,
+          "候補点をクリック・タップ": 0,
+          "点を選択済み・未配置": 0,
+          "atelier-private-reference-action": 0,
+          "ATELIER-FP-01-private-japanese-reference.svg": 0,
+          "source-ordinary-not-pinned": 0,
+          "SVG図面": 3,
+          "PNG画像": 2,
+          "DXF": 53,
+          "A3設計図PDF": 4,
+          "ZIP一括": 3,
+          "GLB 3Dモデル": 3,
+          "catalog-support-placement-disclosure": 1,
+          "施工・通路未確認": 0,
+          "opening-pair-private-download": 0,
+          "walkthrough-input-package-v4": 0,
+          "generic-opening-detail-private-download": 0
+        },
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-floor",
+      "git": "53af64485dc1f6bc21dbcc76eff060b6ce487d08",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "FLOOR_POINT_NUDGE_1343_FLOOR_STATIC_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "base": [
+          1341,
+          "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/floor-point-nudge1343-dist-floor"
+        ],
+        "logSHA": "0d90400961d982eb1b2f15834d575f8f34b6135733c9928506f6177132ccdd21",
+        "MemAvailableKiB": 5013932,
+        "artifacts": {
+          "index.html": [
+            37404614,
+            "470e705497455c65cb807f89223e8b0b1365614cd3856de3ba894e2a21d60036"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "nudgeOnlyFloor": true,
+          "floorExpected": true,
+          "atelierExpected": true,
+          "normalLabels": true,
+          "floorWarningRetained": true,
+          "otherPrivateAbsent": true,
+          "indexIntentionalPrivateOnly": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "data-floor-point-nudge": 1,
+          "配置候補の方向調整": 1,
+          "配置候補の移動量": 1,
+          "図面で配置（試行）": 1,
+          "data-floor-point-ghost": 1,
+          "data-floor-point-rotation": 1,
+          "data-floor-point-commit-state": 1,
+          "候補点をクリック・タップ": 1,
+          "点を選択済み・未配置": 1,
+          "atelier-private-reference-action": 0,
+          "ATELIER-FP-01-private-japanese-reference.svg": 0,
+          "source-ordinary-not-pinned": 0,
+          "SVG図面": 3,
+          "PNG画像": 2,
+          "DXF": 53,
+          "A3設計図PDF": 4,
+          "ZIP一括": 3,
+          "GLB 3Dモデル": 3,
+          "catalog-support-placement-disclosure": 1,
+          "施工・通路未確認": 1,
+          "opening-pair-private-download": 0,
+          "walkthrough-input-package-v4": 0,
+          "generic-opening-detail-private-download": 0
+        },
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-atelier",
+      "git": "52f5afb11bdff8b4546ea2f8243919425b2dccf1",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "FLOOR_POINT_NUDGE_1343_ATELIER_STATIC_PASS_ONLY",
+        "source": [
+          1343,
+          "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+        ],
+        "base": [
+          1341,
+          "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/floor-point-nudge1343-dist-atelier"
+        ],
+        "logSHA": "9b81abbfd1b8289119a8d26c0fc8484cd6693420ea66fc20d7f25216baace252",
+        "MemAvailableKiB": 4894776,
+        "artifacts": {
+          "index.html": [
+            37443906,
+            "21d501ca4e30baa5944f99b53e4790085f76ee39deeefbc327d98fc67666f5b3"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "nudgeOnlyFloor": true,
+          "floorExpected": true,
+          "atelierExpected": true,
+          "normalLabels": true,
+          "floorWarningRetained": true,
+          "otherPrivateAbsent": true,
+          "all8DirectExactLatestAdopted": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "data-floor-point-nudge": 0,
+          "配置候補の方向調整": 0,
+          "配置候補の移動量": 0,
+          "図面で配置（試行）": 0,
+          "data-floor-point-ghost": 0,
+          "data-floor-point-rotation": 0,
+          "data-floor-point-commit-state": 0,
+          "候補点をクリック・タップ": 0,
+          "点を選択済み・未配置": 0,
+          "atelier-private-reference-action": 1,
+          "ATELIER-FP-01-private-japanese-reference.svg": 2,
+          "source-ordinary-not-pinned": 1,
+          "SVG図面": 3,
+          "PNG画像": 2,
+          "DXF": 53,
+          "A3設計図PDF": 4,
+          "ZIP一括": 3,
+          "GLB 3Dモデル": 3,
+          "catalog-support-placement-disclosure": 1,
+          "施工・通路未確認": 0,
+          "opening-pair-private-download": 0,
+          "walkthrough-input-package-v4": 0,
+          "generic-opening-detail-private-download": 0
+        },
+        "browserActual": false,
+        "publicActivation": false,
+        "adoption": false
+      }
+    }
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/floor-point-nudge1343/actual/stage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d97021949277b95e5043e9f5a9f7601da88940a"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/target.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "320e1b9bbb7911e4f7617e218a2e5072816880b5"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/app-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "258b7db49df9248b5f249560b5c77fd26b00fbef"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/node-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2295c686fa1a869fba9de1ce704cc42261797bac"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/build-off.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f834ba4c679f3b9821cb3e2344f449a04fabec5e"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/build-floor.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53af64485dc1f6bc21dbcc76eff060b6ce487d08"
+    },
+    {
+      "path": "evidence/floor-point-nudge1343/actual/build-atelier.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52f5afb11bdff8b4546ea2f8243919425b2dccf1"
+    }
+  ],
+  "sourceBlobsAll4ReadbackExact": true,
+  "rawBuildLogBodiesNotArchived": true,
+  "rawBuildLogsHashRecorded": true,
+  "physicalDistArchiveNotSaved": true,
+  "directFull515_5101NotRun": true,
+  "privateFlagDefaultOff": true,
+  "actualBrowser": false,
+  "physicalTouchKeyboardVisualNotRun": true,
+  "publicActivation": false,
+  "adoption": false,
+  "branchChanged": false
+}
