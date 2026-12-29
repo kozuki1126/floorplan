@@ -26,6 +26,7 @@ import {useTenantAuthoredCeilingPreparation} from '../lib/useTenantAuthoredCeili
 import {deriveTenantDepthAuthoredCeilingAdmission,type TenantDepthAuthoredCeilingAdmission,type TenantDepthAuthoredCeilingChoice,type TenantDepthAuthoredCeilingSource} from '../lib/tenantDepthAuthoredCeilingAdmission';
 import {deriveTenantDepthRosterAdmission,type TenantDepthRosterAdmission,type TenantDepthRosterSource} from '../lib/tenantDepthFixtureRosterAdmission';
 import { ThreeFastBuiltinBudgetStatus } from './ThreeFastBuiltinBudgetStatus';
+import { ThreePreviewQualityControl } from './ThreePreviewQualityControl';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -7404,26 +7405,10 @@ export const ThreePreview = forwardRef<SceneExportHandle, ThreePreviewProps>(fun
           <RotateCw size={15} />
         </button>
         <span className="tool-separator" aria-hidden="true" />
-        <button
-          className={effectiveLod === 'detailed' ? 'icon-tool active' : 'icon-tool'}
-          type="button"
-          aria-label={interactionMode === 'editing' ? '3D描画品質、編集モードは軽量描画固定' : '3D描画品質'}
-          aria-pressed={effectiveLod === 'detailed'}
-          aria-busy={qualitySwitchPending}
-          aria-disabled={interactionMode === 'editing' || webglRendererClass === 'software' || fixtures.length > RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum}
-          disabled={interactionMode === 'editing' || webglRendererClass === 'software' || fixtures.length > RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum}
-          title={interactionMode === 'editing'
-            ? '編集モードは操作性能を優先し、軽量3D描画に固定されます'
-            : webglRendererClass === 'software'
-              ? 'この描画環境では高品質を安全に準備できないため、軽量3D表示を継続します'
-            : fixtures.length > RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum
-              ? `什器${fixtures.length}件のため軽量3D表示へ自動切替`
-              : effectiveLod === 'detailed' ? '詳細3D表示' : '軽量3D表示'}
-          onClick={() => setRenderLod((lod) => (lod === 'detailed' ? 'fast' : 'detailed'))}
-        >
-          <Layers3 size={15} />
-        </button>
         </div>
+        <ThreePreviewQualityControl interactionMode={interactionMode} effectiveLod={effectiveLod}
+          rendererClass={webglRendererClass} fixtureCount={fixtures.length} detailedLodMaximum={RENDERING_FIXTURE_THRESHOLDS.detailedLodMaximum}
+          phase={qualitySwitchPhase} onToggle={()=>setRenderLod((lod) => (lod === 'detailed' ? 'fast' : 'detailed'))}/>
       </div>
       <div id={overlap3DPanelId} ref={overlap3DPanelRef} role="region" aria-label="同じ位置の什器候補" tabIndex={-1}
         hidden={!overlap3DPanel} className="fixture-overlap-panel three-overlap-panel" data-three-overlap-open={!!overlap3DPanel}
