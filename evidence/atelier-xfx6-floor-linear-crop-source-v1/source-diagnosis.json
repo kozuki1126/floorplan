@@ -1,0 +1,521 @@
+{
+  "terminal": "READ_ONLY_ACTUAL_DISPLAY_DISTRIBUTIONS_SOURCE_AND_RACK_PROPOSAL",
+  "priorSamplingHOLD": true,
+  "floorNativeFinish": "oak",
+  "floorNativeMaterial": {
+    "baseColor": "#b8895d",
+    "category": "floor",
+    "id": "mat_floor_oak",
+    "metalness": 0.01,
+    "name": "オーク調床",
+    "opacity": 1,
+    "roughness": 0.68,
+    "textureScale": 1.2,
+    "unitCostYen": 8900
+  },
+  "floorRawMaterial": {
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.8227857543924378,
+        0.6653872982754769,
+        0.46207699964472876,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1,
+      "metallicRoughnessTexture": {
+        "index": 0,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              4.666666666666667,
+              6
+            ]
+          }
+        }
+      },
+      "baseColorTexture": {
+        "index": 1,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              4.666666666666667,
+              6
+            ]
+          }
+        }
+      }
+    },
+    "normalTexture": {
+      "index": 2,
+      "texCoord": 0,
+      "scale": 0.14,
+      "extensions": {
+        "KHR_texture_transform": {
+          "scale": [
+            4.666666666666667,
+            6
+          ]
+        }
+      }
+    },
+    "doubleSided": true,
+    "extras": {
+      "architecturalFloorPbrPreserved": true,
+      "architecturalTextureResolution": 512,
+      "normalOnlyMicroRelief": true,
+      "architecturalMacroResponseProfile": "floor-mineral",
+      "architecturalMacroResponse": {
+        "primaryCyclesPerMeter": [
+          0.46,
+          0.08,
+          0.62
+        ],
+        "secondaryCyclesPerMeter": [
+          0.79,
+          0.03,
+          -0.31
+        ],
+        "phase": 1.17,
+        "albedoAmplitude": 0.052,
+        "roughnessAmplitude": 0.085
+      },
+      "architecturalMacroResponseTextureCost": 0
+    },
+    "extensions": {
+      "EXT_materials_bump": {
+        "bumpFactor": 0
+      }
+    }
+  },
+  "actualEmbeddedTextures": [
+    {
+      "texture": 0,
+      "sha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "channelMean": [
+        0.0,
+        164.88611602783203,
+        255.0,
+        255.0
+      ],
+      "channelStd": [
+        0.0,
+        6.757864463052298,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "texture": 1,
+      "sha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "channelMean": [
+        178.28668975830078,
+        146.73145294189453,
+        108.78954696655273,
+        255.0
+      ],
+      "channelStd": [
+        6.2582575205090825,
+        5.438622658843259,
+        4.155959277361093,
+        0.0
+      ]
+    },
+    {
+      "texture": 2,
+      "sha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "channelMean": [
+        127.89270401000977,
+        127.39083862304688,
+        254.68208694458008,
+        255.0
+      ],
+      "channelStd": [
+        1.2237058158700551,
+        9.149011710297975,
+        0.9360186128655846,
+        0.0
+      ]
+    }
+  ],
+  "roiDisplayStats": [
+    {
+      "role": "floor",
+      "boxXYXY": [
+        360,
+        296,
+        384,
+        320
+      ],
+      "A0": {
+        "mean": 131.13250833333333,
+        "median": 124.01769999999999,
+        "std": 38.898570720795945,
+        "q05_25_75_95": [
+          77.53705,
+          95.8581,
+          171.4597,
+          186.39389999999997
+        ]
+      },
+      "B96": {
+        "mean": 140.68028645833334,
+        "median": 143.58589999999998,
+        "std": 20.529549136561936,
+        "q05_25_75_95": [
+          97.62,
+          133.1908,
+          155.00725,
+          168.35739999999998
+        ]
+      },
+      "meanDrift": 9.547778125000008,
+      "medianDrift": 19.56819999999999
+    },
+    {
+      "role": "floor",
+      "boxXYXY": [
+        312,
+        296,
+        336,
+        320
+      ],
+      "A0": {
+        "mean": 131.303340625,
+        "median": 131.1948,
+        "std": 40.50418792797357,
+        "q05_25_75_95": [
+          73.8908,
+          91.8253,
+          171.1478,
+          186.49795
+        ]
+      },
+      "B96": {
+        "mean": 143.54131979166667,
+        "median": 145.73489999999998,
+        "std": 20.4125933248332,
+        "q05_25_75_95": [
+          96.3962,
+          134.60495,
+          158.07644999999997,
+          170.25109999999998
+        ]
+      },
+      "meanDrift": 12.237979166666662,
+      "medianDrift": 14.540099999999995
+    },
+    {
+      "role": "wall",
+      "boxXYXY": [
+        268,
+        148,
+        292,
+        172
+      ],
+      "A0": {
+        "mean": 158.16458159722222,
+        "median": 159.54039999999998,
+        "std": 15.447633644946425,
+        "q05_25_75_95": [
+          131.1473,
+          149.9066,
+          168.28654999999998,
+          181.06805
+        ]
+      },
+      "B96": {
+        "mean": 161.42201631944442,
+        "median": 162.0358,
+        "std": 8.607299187524106,
+        "q05_25_75_95": [
+          146.06689999999998,
+          155.86159999999998,
+          167.4,
+          174.91474999999997
+        ]
+      },
+      "meanDrift": 3.2574347222222,
+      "medianDrift": 2.495400000000018
+    },
+    {
+      "role": "wall",
+      "boxXYXY": [
+        280,
+        196,
+        304,
+        220
+      ],
+      "A0": {
+        "mean": 165.86931180555555,
+        "median": 166.18939999999998,
+        "std": 11.719054060630137,
+        "q05_25_75_95": [
+          146.6126,
+          157.30385,
+          173.8364,
+          183.25045
+        ]
+      },
+      "B96": {
+        "mean": 166.32492534722223,
+        "median": 166.1533,
+        "std": 6.64474122470141,
+        "q05_25_75_95": [
+          155.45415,
+          161.87965,
+          170.6881,
+          176.70415
+        ]
+      },
+      "meanDrift": 0.4556135416666791,
+      "medianDrift": -0.03609999999997626
+    },
+    {
+      "role": "cloth",
+      "boxXYXY": [
+        200,
+        228,
+        212,
+        240
+      ],
+      "A0": {
+        "mean": 113.28553055555557,
+        "median": 113.4156,
+        "std": 22.163229154168338,
+        "q05_25_75_95": [
+          75.45301,
+          101.94055,
+          128.80885,
+          144.59717
+        ]
+      },
+      "B96": {
+        "mean": 114.20655972222221,
+        "median": 113.8683,
+        "std": 15.100515090544645,
+        "q05_25_75_95": [
+          89.40596,
+          105.60354999999998,
+          124.1524,
+          136.8434
+        ]
+      },
+      "meanDrift": 0.9210291666666421,
+      "medianDrift": 0.4527000000000072
+    },
+    {
+      "role": "cloth",
+      "boxXYXY": [
+        224,
+        232,
+        236,
+        244
+      ],
+      "A0": {
+        "mean": 164.5928888888889,
+        "median": 166.4381,
+        "std": 13.626309106809554,
+        "q05_25_75_95": [
+          144.02573999999998,
+          155.64640000000003,
+          173.20614999999998,
+          186.21851
+        ]
+      },
+      "B96": {
+        "mean": 165.52131666666668,
+        "median": 166.5424,
+        "std": 9.399595385248713,
+        "q05_25_75_95": [
+          148.99005999999997,
+          160.38905,
+          172.0309,
+          178.88317
+        ]
+      },
+      "meanDrift": 0.9284277777777845,
+      "medianDrift": 0.10429999999999495
+    }
+  ],
+  "causeEstablished": false,
+  "sourceRackProposal": {
+    "sourceId": "fx-atelier-left2",
+    "targetId": "fx-atelier-left1",
+    "sharedMeshIndices": [
+      62,
+      63,
+      64,
+      65
+    ],
+    "sourceAssetSha": "848a3eb24633b44eed3e432ae0b89621d77e141fb57de3e04c6b7d1fcd42fde6",
+    "translationBlenderWorldM": [
+      0.0,
+      2.150000000000001,
+      0.0
+    ],
+    "props": [
+      {
+        "candidateId": "CG_ONLY_ATELIER_LEFT1_GARMENT_1",
+        "targetHost": "fx-atelier-left1",
+        "translatedBodyAabbM": [
+          [
+            -2.96,
+            1.2200000000000004,
+            4.7
+          ],
+          [
+            -2.91,
+            1.6100000000000005,
+            5.29
+          ]
+        ],
+        "projectedBodyEnvelopeNoOcclusionAssumedPx": [
+          [
+            279.14210398566604,
+            186.2866006321141
+          ],
+          [
+            296.2355773640644,
+            229.49103443874384
+          ]
+        ],
+        "translationWorldM": [
+          0.0,
+          2.150000000000001,
+          0.0
+        ],
+        "stockContribution": 0,
+        "costContribution": 0,
+        "requiredFreshSupportRays": 4,
+        "candidateOnly": true
+      },
+      {
+        "candidateId": "CG_ONLY_ATELIER_LEFT1_GARMENT_2",
+        "targetHost": "fx-atelier-left1",
+        "translatedBodyAabbM": [
+          [
+            -2.7225,
+            1.2000000000000006,
+            4.64
+          ],
+          [
+            -2.6675000000000004,
+            1.6300000000000003,
+            5.29
+          ]
+        ],
+        "projectedBodyEnvelopeNoOcclusionAssumedPx": [
+          [
+            292.7013154977339,
+            186.79333972450513
+          ],
+          [
+            310.9541517588295,
+            235.41792913334163
+          ]
+        ],
+        "translationWorldM": [
+          0.0,
+          2.150000000000001,
+          0.0
+        ],
+        "stockContribution": 0,
+        "costContribution": 0,
+        "requiredFreshSupportRays": 4,
+        "candidateOnly": true
+      },
+      {
+        "candidateId": "CG_ONLY_ATELIER_LEFT1_GARMENT_3",
+        "targetHost": "fx-atelier-left1",
+        "translatedBodyAabbM": [
+          [
+            -2.48,
+            1.2150000000000005,
+            4.68
+          ],
+          [
+            -2.43,
+            1.6150000000000004,
+            5.29
+          ]
+        ],
+        "projectedBodyEnvelopeNoOcclusionAssumedPx": [
+          [
+            308.40782454667175,
+            187.50889944919436
+          ],
+          [
+            324.7540168159786,
+            233.92191223791133
+          ]
+        ],
+        "translationWorldM": [
+          0.0,
+          2.150000000000001,
+          0.0
+        ],
+        "stockContribution": 0,
+        "costContribution": 0,
+        "requiredFreshSupportRays": 4,
+        "candidateOnly": true
+      },
+      {
+        "candidateId": "CG_ONLY_ATELIER_LEFT1_GARMENT_4",
+        "targetHost": "fx-atelier-left1",
+        "translatedBodyAabbM": [
+          [
+            -2.24,
+            1.2050000000000005,
+            4.66
+          ],
+          [
+            -2.1900000000000004,
+            1.6250000000000004,
+            5.29
+          ]
+        ],
+        "projectedBodyEnvelopeNoOcclusionAssumedPx": [
+          [
+            323.6196055770543,
+            188.11216857726998
+          ],
+          [
+            340.0693435033921,
+            237.09571142448613
+          ]
+        ],
+        "translationWorldM": [
+          0.0,
+          2.150000000000001,
+          0.0
+        ],
+        "stockContribution": 0,
+        "costContribution": 0,
+        "requiredFreshSupportRays": 4,
+        "candidateOnly": true
+      }
+    ],
+    "physicalSupportVerified": false,
+    "cameraOcclusionVerified": false,
+    "sourceMutation": false
+  },
+  "wholeVisualAdmission": false
+}

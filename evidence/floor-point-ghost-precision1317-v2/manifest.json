@@ -1,0 +1,168 @@
+{
+  "schema": "floor-point-ghost-precision1317-v2-prereg-source-only",
+  "terminal": "FLOOR_POINT_GHOST_PRECISION_V2_POINT_BINDING_SOURCE_ONLY",
+  "baseCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "predecessorGhost": [
+    1317,
+    "9952c8e3822372d5884ec5028b9a8cd0cb83666d20c36f80bd32142400dbde9b"
+  ],
+  "predecessorManifest": "66b094a71f12c4667aec746cdb6d967864a35dfc",
+  "candidate": [
+    1317,
+    "c70aba0eb49005fb1e50b2869d450c227c74355ac690c5c11bd5f24326faa6ce"
+  ],
+  "delta": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "base": {
+        "bytes": 6633,
+        "sha256": "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "git": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+        "mode": "100644"
+      },
+      "prior": {
+        "bytes": 7514,
+        "sha256": "fa2b579b60b9fe1fba1d7dc666a77214a3b5e3ce829904b74ece8ef3a1d5a028",
+        "git": "842146aee4d3b03f9080936400912d9deaf10cec",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 8730,
+        "sha256": "41a7a9efc7ce2f56c5cb4a3b388bc2c70097cdb64f58f424e97ea7316055a371",
+        "git": "d649bc902af3172ca9b137d5079f5987c5f0051d",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "base": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+        "mode": "100644"
+      },
+      "prior": {
+        "bytes": 10742,
+        "sha256": "c92041d75ac5ebc87d4010db9445b15d120d2f048ad02562f5736f8bce8fd79e",
+        "git": "6c98b1364395bb333879bc3c4233c56d4f3cb20b",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 15557,
+        "sha256": "935ae45f4e507090155629675c8e91356a267ddff727993a83254ca172f9304b",
+        "git": "b17a730d54436c69abacf391dbf136b017ff248c",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourceInspection": {
+    "basePhysical": "/tmp/a3-worker-raster-imagebitmap-1316-b",
+    "computedBasePriorAndCandidateInventoryFingerprints": true,
+    "observedExistingGuard": "Previously valid preview and matching rotation sufficient for selected/confirmable; exact point/snap/preset/body/corner not compared by UI guard. Native reducer already performs independent exact lease/preview revalidation; no observed browser error or actual incorrect commit claim.",
+    "ordinaryAppPanelUnchanged": true,
+    "privateAppEditorUnchanged": true,
+    "geometryAndNativeReducerUnchanged": true,
+    "registryAndAssetFilesUnchanged": true,
+    "existingGhostPresentationPreserved": true,
+    "privateFlagDefaultOff": true
+  },
+  "change": [
+    "One shared floorPointPreviewMatches checks candidate point lattice, snap/grid acquisition provenance, expected preset ID (canvas or App lease), canonical W/D/H, corner and ghost pose, rotation, and dirty state. Hover/selected/commit require matching result; mismatches blocked before actual CAS. Existing native prepareFloorPointConfirmation remains authority.",
+    "Existing selected/hover visual distinction and safety wording retained; no new persistent project data or placement authority, no change to actual event handlers, keyboard modifiers, touch thresholds, or numeric snap."
+  ],
+  "unitProspective": [
+    "Prior ghost and all original tests preserved; +2 test cases.",
+    "Same coordinate different input snap mode and grid precision, +1 deci-mm point, wrong preset/lease, altered corner/dimensions/ghost x all blocked; private SSR verifies blocked state and disabled confirmation; no callback invoked or browser event.",
+    "Actual existing floorPointPointerSample function invoked with deterministic coordinate conversion; one-tick numeric nudge on same lattice as ArrowRight; stale prior preview blocked; refreshed preview allowed; one atomic native history commit with exact source-dimension/link/point, exact before state and Undo/Redo. Not keyboard or touch event execution."
+  ],
+  "counts": {
+    "target": [
+      13,
+      165
+    ],
+    "full": [
+      502,
+      5059
+    ]
+  },
+  "runnerFiles": [
+    {
+      "path": "/tmp/run-floor-point-ghost-precision1317-v2.py",
+      "bytes": 8374,
+      "sha256": "e5dc562233aff6ee362fcba489095c37057f59d13d7187708ca6c55d1c92f8ee",
+      "git": "7a6ed4082cd5eb136737415eb1c91c52e067ac8c"
+    },
+    {
+      "path": "/tmp/build-floor-point-ghost-precision1317-v2.py",
+      "bytes": 8306,
+      "sha256": "93a810b06447f055b755267b033d2cc066c13e4f5260b758528430712029d883",
+      "git": "b9a97384c617276516492a64c15c7da87fa74fdb"
+    }
+  ],
+  "restoredScriptInventory": [
+    66,
+    "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+  ],
+  "rootRun": {
+    "stage": "python -B /tmp/run-floor-point-ghost-precision1317-v2.py stage --payload <fresh two exact files in src relative paths>; verify; target; app-tsc; node-tsc; full separately",
+    "static": "python -B /tmp/build-floor-point-ghost-precision1317-v2.py pre; off; floor-a0; floor-b; floor-a1; final; exact adopted OFF8, floor A0/A1 all8, B7 and existing ghost markers",
+    "resourceGateKiB": 4194304,
+    "serialOnly": true,
+    "priorRaw4Separate": true
+  },
+  "actualBrowserExecutionGate": {
+    "state": "PROSPECTIVE_ONLY",
+    "prereqs": [
+      "Fresh measured exact floor-only B distribution and corresponding A0/A1; no other private flags; supported actual browser with fresh isolated test profile. Refuse local browser if launch preflight denied, do not alter flags or circumvent.",
+      "Existing project browser harness scripts/lib/browser-harness.mjs may be used only if environment supports actual browser. Use CDP Input.dispatchMouseEvent/Input.dispatchTouchEvent/Input.dispatchKeyEvent or supported browser genuine user actions. Read DOM and getScreenCTM for target coordinates; do not use DOM click or fabricated events to count real E2E. Test only project copies.",
+      "Use existing fixture data with exact documented positive point and registry; no automatic relocation or free-space fallback. If screen position unreachable, record HOLD instead of changing target."
+    ],
+    "locators": {
+      "mode": "button text 図面で配置（試行）",
+      "preset": "[data-asset-preset='hoshizaki-hr120bt-handle683'] or known TRE qualified sample",
+      "canvas": ".editor2d-svg",
+      "controls": "[data-floor-point-controls]",
+      "ghost": "[data-floor-point-ghost]",
+      "state": "[data-floor-point-commit-state]",
+      "rotation": "[data-floor-point-rotation]",
+      "centerX": "[aria-label='配置中心 X ミリメートル']",
+      "centerY": "[aria-label='配置中心 Y ミリメートル']"
+    },
+    "checks": [
+      {
+        "name": "mouse-hover-then-click",
+        "expected": "Mouse move valid hover blue dashed; click chooses selected green solid; no native history/data mutation before explicit confirmation; once only."
+      },
+      {
+        "name": "touch-tap-vs-drag",
+        "expected": "One primary touch start/end within8 CSS pixels chooses point; moved >8 then returning within8 does not choose; pointercancel and nonprimary/unsupported interaction fail closed. Touch must use genuine supported touch input, not synthesized JS."
+      },
+      {
+        "name": "keyboard-numeric-precision",
+        "expected": "Tab reachability, typed decimal coordinates with invalid/dirty draft blocked, coordinate confirmation rechecks source. ArrowRight +0.1mm, Shift+ArrowRight +1mm, R exact centre quarter turn, Escape cancels, Enter only selected admitted point; record actual focus/controls/marker and native project before/after."
+      },
+      {
+        "name": "undo-redo",
+        "expected": "Explicit confirm commits 1 fixture with exact preset/model/unchanged W×D×H and selected centre/rotation; single Undo returns original, single Redo restores exact committed native state. Repeated/duplicate dispatch not second fixture. Independent native JSON export and canonical comparison, no timestamp-only false equality; source after each event."
+      },
+      {
+        "name": "blocked-collision",
+        "expected": "Known collision/outside, stale owner or lock, changed level/mode, or numeric dirty state no valid confirmation/no write; no nearest fallback."
+      },
+      {
+        "name": "responsive-visual",
+        "expected": "1440/390/320 actual bounds, 44px inputs/actions, no horizontal overflow, focus keyboard/touch, actual ghost screenshot in each tested state. Screenshot is only browser viewport evidence; source or SSR is not physical/device certification."
+      }
+    ],
+    "alternatives": "If actual browser cannot run, root can execute target13/165 and app/node TSC, static flag gates, pointer-intent math and CAS/Undo unit and SSR separately. Report as source/reducer/UI markup only; no real touch, keyboard, visual, browser or physical admission."
+  },
+  "testsExecuted": false,
+  "buildExecuted": false,
+  "browserActual": false,
+  "uiEventActual": false,
+  "nativeAdmission": false,
+  "publicActivation": false,
+  "adoption": false
+}

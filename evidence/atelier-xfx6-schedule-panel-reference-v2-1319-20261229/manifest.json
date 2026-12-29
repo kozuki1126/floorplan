@@ -1,0 +1,173 @@
+{
+  "terminal": "V1_ACTUAL_HOLD_CAUSE_CONFIRMED_V2_SOURCE_ONLY",
+  "previousSourceManifest": "18c701f9476022ec75bcedcc399844ceb84d44a5",
+  "previousRunnerManifest": "6429389b014dbbb7c7395d12ff3e7c82cab8325d",
+  "recoveryManifest": "976df98650c831bfc50fa606340153990002a9d7",
+  "oldActualRasterReceiptSHA": "a0686b58ed84510c401c0ec26fa8f0ef2e83a05cf3bd2ef40b9247a03f07328e",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "478da6383ab3fc40387c8db8ce0a4dc5d9a2cf41f269a265406f67400630a601"
+  ],
+  "sourceAddOnly": true,
+  "oldHoldsPreserved": true,
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/atelierSchedulePanelReferenceV2.test.ts",
+      "target": "src/lib/atelierSchedulePanelReferenceV2.test.ts",
+      "size": 4507,
+      "sha256": "228be02ceb0d33a7633e55485392b43dd97c83d7c2af577b1e21a54fa2085189",
+      "git": "2ee073b83427cf5427ca417614b04af789b0c043",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/atelierSchedulePanelReferenceV2.ts",
+      "target": "src/lib/atelierSchedulePanelReferenceV2.ts",
+      "size": 8394,
+      "sha256": "4ea541760c65d381520868c020864b2950acba891fa36762fe96658896521abb",
+      "git": "fbf67976e23c1f82b7f10178ead29ff04de45609",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/runners/raster-compare.py",
+      "target": null,
+      "size": 8203,
+      "sha256": "90eb1b6e8fcddf60669254f5d7c242cf8dde8da3948c1aa96509ff87d52420dd",
+      "git": "c94fe47d6c295820ed1d3c1021fe8da5c354efcf",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/runners/stage-target-tsc.py",
+      "target": null,
+      "size": 7565,
+      "sha256": "572ff4c3b2b6855eeddf205af3cc9553266bde871759777c96c8a89d7a442ef4",
+      "git": "2d3c4d4b12334187ac501f6e7f9730e51015bd0b",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/runners/source-worker.mjs",
+      "target": null,
+      "size": 3694,
+      "sha256": "f57b87797071ca7cc294f808e78b8a1dcf91e04a23be099dad2c73d1088360d6",
+      "git": "83a8a461e4cc780fb621df6d8474372e74fbd8af",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/diagnosis/pixel-diagnosis.py",
+      "target": null,
+      "size": 2873,
+      "sha256": "4e6f0097ae1b12b97304ccef3898dcb83af8e5bf40e721013cd6b485f2e7193a",
+      "git": "b38840128c7c204ea9341e61eb0a916b2b31e4eb",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/diagnosis/pixel-diagnosis.json",
+      "target": null,
+      "size": 14616,
+      "sha256": "9fdaca3ac06d00dc8de442ed224b0aa212af7f70cd55a88c3d8e3ebd565a2c8f",
+      "git": "27986ea37d5ba33fdd967c3812c920d8c43f6cc4",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/diagnosis/glyph-query.json",
+      "target": null,
+      "size": 2313,
+      "sha256": "706aac777297defc509bc846f61a0e28938f6fc1e8a5fcd8492cc714ac0f16ab",
+      "git": "192f2e9c12b10c7be3543d992e36cd4cd49b606d",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/diagnosis/v2-source-micro.mjs",
+      "target": null,
+      "size": 1605,
+      "sha256": "7c6462c47f3d2cf9296c667989c8f6c9d7bb6b7c81338acac50580b7498fa75b",
+      "git": "de07d114a6f58c26cb1b5a356fe897239bc3baf7",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-v2-1319-20261229/diagnosis/v2-source-micro.json",
+      "target": null,
+      "size": 3904,
+      "sha256": "b32443c783b582a19f5e7629a96332ccdc7cf5eb81b8c828db573a41b9a35d5e",
+      "git": "4c925c1892dd7236926b3037836d54d1ce42b8ad",
+      "readbackExact": true
+    }
+  ],
+  "diagnosis": {
+    "actualArms": [
+      "A0",
+      "B",
+      "A1"
+    ],
+    "allChangedPerArm": 55130,
+    "outsideChangedPerArm": 22,
+    "outsideMaxRGBA": [
+      34,
+      29,
+      31,
+      0
+    ],
+    "componentBoxesHalfOpen": [
+      [
+        955,
+        694,
+        959,
+        698
+      ],
+      [
+        1311,
+        694,
+        1315,
+        698
+      ]
+    ],
+    "eachComponent11Exact": true,
+    "cause": "Old detail rectangle bottom y700 rx6 was extended to y772; old rounded corners start y694, producing genuine outside pixels, not scaling or renderer drift.",
+    "phaseFooterGlyphGapSVG": 0.7841368055554767,
+    "thresholdUnchanged": 1.5,
+    "queryOnlyNoRaster": true
+  },
+  "v2Design": {
+    "oldDetailRectByteExact": true,
+    "oldDetailBottom": 700,
+    "panelBottom": 848,
+    "newCeilingCardTop": 703,
+    "newCeilingCardBottom": 772,
+    "ceilingGroupTranslationY": 4,
+    "childRowsAndSourceTextByteExact": true,
+    "phaseTranslationY": 68,
+    "footerTranslationY": 72,
+    "predictedCeilingTitleInnerMarginSVG": 2.530423611111,
+    "predictedPhaseFooterGapSVG": 4.784136805555477,
+    "oldDetailCardToNewCardInnerGapSVG": 2,
+    "nonTargetMaskSame": true,
+    "expectedOutputA0A1": "83d5158e6d3548fc90a8c9a6f4a8123fc1fff7d6974a97b9e1b4ce7be0db9212",
+    "expectedOutputB": "daa11650386f83be0fc093a07e4a0bfc1a93c38b3e0857bd84f3097bc6578c9a",
+    "sourceInverseExactAll3": true
+  },
+  "gate": {
+    "fixedMaskHalfOpen": [
+      938,
+      698,
+      1333,
+      851
+    ],
+    "outsideTargetPixelTolerance": 0,
+    "minGlyphMarginSVG": 1.5,
+    "oldCornerPixelsMustBeZero": true,
+    "sourceOnlyMicro": true,
+    "stageBaseSyntaxPass": true,
+    "actualUnitRun": false,
+    "actualTsc": false,
+    "actualV2Raster": false,
+    "BEntranceCollisionSeparateHold": true
+  },
+  "adoption": false,
+  "publicExport": false,
+  "physicalAdmission": false,
+  "jisCertification": false,
+  "wholeDrawingSetComplete": false
+}

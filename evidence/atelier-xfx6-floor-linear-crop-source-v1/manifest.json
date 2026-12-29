@@ -1,0 +1,53 @@
+{
+  "terminal": "FLOOR_LINEAR_DIAGNOSTIC_AND_PROP_PLAN_SOURCE_ONLY",
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/render.py",
+      "sha": "3872bbb71ae42a6e74ad19a6ba1009f8be52248c"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/audit.py",
+      "sha": "a36c24d1de5b5195b27b29669bf7acd67da9dac4"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/run.py",
+      "sha": "7737fb6a537162a0fc0f67b7707e77a338e80353"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/PREREG.md",
+      "sha": "380eb2e1938f79f6b30013d8e67e3e2d9560b245"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/pins.txt",
+      "sha": "7b8ef8d5fb90e84741b58087eea5207bd322460a"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/source-diagnosis.py",
+      "sha": "6bf5baaabbdad0df9c45a6d6f46b4a090ecb533b"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/source-diagnosis.json",
+      "sha": "0c4c2002ba05718fc73f2c75925b64c5bdb70c11"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/PROPS-MATERIAL-PLAN.md",
+      "sha": "64c56ead01317b1027431f1f9476644c06760672"
+    },
+    {
+      "path": "evidence/atelier-xfx6-floor-linear-crop-source-v1/exr-zip.py",
+      "sha": "bfca90a749a66fa761f829ece083e335a7d113a1"
+    }
+  ],
+  "checks": "AST all source, all exact file pins, synthetic FLOAT ZIP + uncompressed fallback decode exact, read-only source-diagnosis actual PNG/GLB/native. No new render.",
+  "priorSManifest": [
+    "9df13e3b7b28516e7e7fc85060759a97cafa5bec",
+    "f3efbeb1b4e201536df1ebc54b6239a6220ead58",
+    "d1e8f861f6b030e9fe8df880b07ec43613525767"
+  ],
+  "priorSHOLD": true,
+  "wholeVisualAdmission": false
+}
