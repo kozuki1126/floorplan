@@ -1,0 +1,30 @@
+{
+  "schema": "B2_WEST_WALL_BASEBOARD_V1_RETRY_PROCESS_EXIT_GUARD_SOURCE_ONLY",
+  "terminal": "SOURCE_ONLY_NOT_EXECUTED",
+  "initialActualHoldGit": "00f41e32ebb83b7d76576608dd2ef1ebdc9f38b0",
+  "originalPreregGit": "d7e2501a67794f8ea9c9aafbffb83560bef98baf",
+  "unchangedRunnerGit": "dd79a24d6473d59024b9281da0638c19825da03f",
+  "unchangedAuditGit": "10ebdad4cb8b55a7fc7b6c61381c867a18423d65",
+  "guard": {
+    "path": "evidence/atelier-b2-west-wall-baseboard-v1/retry-process-guard/run-b2-west-wall-baseboard-v1-retry.sh",
+    "restore": "/tmp/run-b2-west-wall-baseboard-v1-retry.sh",
+    "git": "d2d948036c76480d1a477a192242fa29de32aa42",
+    "sha256": "df9dc4eb3c8acef2565f89d8b9f52a06a700b4c10a0fed50dc50e65a51543a15",
+    "bytes": 2255,
+    "syntax": "bash -n PASS"
+  },
+  "rootCommand": "bash /tmp/run-b2-west-wall-baseboard-v1-retry.sh > /tmp/b2-west-wall-baseboard-v1-retry-root.log 2>&1",
+  "rootOnly": true,
+  "firstLogExactBeforeRetry": true,
+  "sameOutputFreshOnly": true,
+  "changes": "Reject external insufficient memory; Blender --python-exit-code 23; receipt actual capture terminal three exact arm files required before independent audit. Initial launch eventual failure no actual result; audit absence not code quality.",
+  "thresholdsUnchanged": {
+    "externalAndExistingInnerPreimportKiB": 4500000,
+    "perArmKiB": 4194304,
+    "minActualKiB": 3145728,
+    "tmpFreeMiB": 50
+  },
+  "recommendation": "Allow additional launch headroom above4.5m observed root initial4.569m still failed in Blender; practical >4.7m if available, no lowered gate and no actual promise. No retry until memory recovery result and root request.",
+  "priorB2HOLDUnchanged": true,
+  "noExecution": true
+}

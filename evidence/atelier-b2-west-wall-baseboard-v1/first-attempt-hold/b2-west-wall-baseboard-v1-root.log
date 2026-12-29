@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/run-b2-west-wall-baseboard-v1.py", line 6, in <module>
+    assert int(next(x.split()[1] for x in P('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))>=4500000
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Blender 4.3.2
+
+Blender quit

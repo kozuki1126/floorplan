@@ -1,0 +1,22 @@
+{
+  "schema": "B2_WEST_WALL_BASEBOARD_V1_FIRST_ACTUAL_RESOURCE_HOLD",
+  "terminal": "HOLD_PRE_IMPORT_MEMORY_GATE",
+  "priorPreregGit": "d7e2501a67794f8ea9c9aafbffb83560bef98baf",
+  "sourceGit": "dd79a24d6473d59024b9281da0638c19825da03f",
+  "log": {
+    "path": "evidence/atelier-b2-west-wall-baseboard-v1/first-attempt-hold/b2-west-wall-baseboard-v1-root.log",
+    "git": "3d1650d07ef89c37aa7a3e43acff4948273e359c",
+    "bytes": 406,
+    "sha256": "07e8a151a7d65713c84b75f78d2058d4b63d98f728a61cd8800b8ac1af09f26b"
+  },
+  "observedFailure": "line6 assertion process available memory>=4500000 KiB failed; actual instant memory not printed, no speculation of exact failed value",
+  "rootReportedLaunchMemoryKiB": 4569364,
+  "postExitObservationMemoryKiB": 4559864,
+  "actualOutputDirectoryAbsent": true,
+  "sceneImport": false,
+  "BVH": false,
+  "render": false,
+  "sourceChange": false,
+  "thresholdChange": false,
+  "priorB2QualityHOLDUnchanged": true
+}
