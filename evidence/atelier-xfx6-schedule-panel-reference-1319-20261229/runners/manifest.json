@@ -1,0 +1,81 @@
+{
+  "terminal": "RUNNERS_PREPARED_NOT_EXECUTED_SOURCE_ONLY",
+  "sourceManifestGit": "18c701f9476022ec75bcedcc399844ceb84d44a5",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "efa62bbac2d829f8a976a5ad596687b11e40cda89d531602204b4865c33e19c0"
+  ],
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/runners/raster-compare.py",
+      "size": 7652,
+      "sha256": "6cd83948b25dfdbef49acda38d683324a7b1270d97e245fb796237c45841c246",
+      "git": "6cef077220ab3e47173ed438f6a8ea1d5d1b46b8",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/runners/source-worker.mjs",
+      "size": 3679,
+      "sha256": "a0cf4486135fb7326e90626ecb1ed0bf259ae4a4f2a5e70aa62e382085598ca9",
+      "git": "db784acbcea6c694f29400fc1a46a357f7e5e754",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/runners/stage-target-tsc.py",
+      "size": 7163,
+      "sha256": "4f781e3566e1cb29190af70d98de43655b1bb2abb00b6401e52a3f38bc081c61",
+      "git": "c7aa622cf2e03e2037eb8c52085a22b617b75898",
+      "readbackExact": true
+    }
+  ],
+  "preparedChecks": {
+    "pythonSyntax": true,
+    "nodeSyntax": true,
+    "adoptedBaseReadOnlyGate": true,
+    "queryMicroSupportsTspan": true,
+    "actualStage": false,
+    "actualUnitRun": false,
+    "actualTsc": false,
+    "actualNewRaster": false
+  },
+  "commands": [
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py stage --payload /tmp/atelier-xfx6-schedule-panel-1319-payload",
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py target",
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py app-tsc",
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py node-tsc",
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py verify",
+    "node /tmp/atelier-schedule-panel-1319-runners/source-worker.mjs",
+    "python /tmp/atelier-schedule-panel-1319-runners/raster-compare.py",
+    "python /tmp/atelier-schedule-panel-1319-runners/stage-target-tsc.py verify"
+  ],
+  "gate": {
+    "scriptsCopyExact57": true,
+    "assetLinkInventoryExact301": true,
+    "noNormalAppPanelConfigChanges": true,
+    "freeMemKibMin": 4194304,
+    "cpu1": true,
+    "stageFreshOnly": true,
+    "actualSourceAdapterNoSourceRewrite": true,
+    "sourceInverseExact": true,
+    "actual1400x990Inkscape": true,
+    "fixedMaskHalfOpen": [
+      938,
+      698,
+      1333,
+      851
+    ],
+    "outsideChangeTolerance": 0,
+    "minGlyphClearanceSVG": 1.5,
+    "nativeA0BAndA1": true,
+    "BEntranceCollisionHold": true
+  },
+  "physicalAdmission": false,
+  "publicExport": false,
+  "jisCertification": false,
+  "wholeDrawingSetComplete": false,
+  "adoption": false
+}

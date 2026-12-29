@@ -1,0 +1,138 @@
+{
+  "status": "ISOLATED_SOURCE_REFERENCE_ONLY_PASS_NO_RUNTIME_ADMISSION",
+  "sourceSnapshotCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "priorEvidenceBlob": "b2b809e0cc090f63fd233bc463470a37cbc636eb",
+  "checks": {
+    "vitest": "1 file 5/5 PASS (isolated, actual archive extracted Near + original four exact gap records)",
+    "tsc": "single source --strict --noUncheckedIndexedAccess PASS",
+    "sourceSkuAbsence": [
+      {
+        "path": "src/data/fixtureAssets.ts",
+        "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+        "skuMatch": false
+      },
+      {
+        "path": "src/lib/builtinAssets.ts",
+        "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+        "skuMatch": false
+      },
+      {
+        "path": "assets/catalog/asset-ledger.csv",
+        "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+        "skuMatch": false
+      }
+    ],
+    "binaryBlobVerification": "local git hash-object exactly equals create_blob SHA; fetch_blob text API returned UTF8 decode 400; no false readback claim",
+    "normalBuildRuntimeBrowserIntegration": "NOT RUN / NO SOURCE MODIFICATION TO ADOPTED SNAPSHOT",
+    "sourceBacked": "manufacturer current SKU 610x456x622, 36.5kg, 100V350W, 398000 yen before tax only; no budget inclusion"
+  },
+  "rawArchive": {
+    "path": "evidence/20261226-sc60l3/raw-v010-proof.zip",
+    "sha256": "2023695822ac24aa7288ef2d27fbfe00dc750045a295dcff1ceaa91cee53c628",
+    "nearMember": "sc60l3-raw-v010/nipponheater-sc60l3-closed-chassis610456622-reference-near.glb",
+    "chassisRawStatus": "PASS_STATIC_CHASSIS_ONLY"
+  },
+  "files": [
+    {
+      "path": "src/lib/sc60l3ReferenceOnlyV1.ts",
+      "sha256": "4f7b43f17bb4d35187dc79d5ed890703d13c323d65c1b51693b1a6a180495c17",
+      "bytes": 7517,
+      "gitBlob": "5a44dd4855abb2fda429d7d074126e145b845838",
+      "readback": "exact UTF8"
+    },
+    {
+      "path": "src/lib/sc60l3ReferenceOnlyV1.test.ts",
+      "sha256": "f5c78a739a78f4a5f14464ac1e64f506d89f7d8eae52d7f9311627c857fd7d40",
+      "bytes": 3960,
+      "gitBlob": "b578c8ec8392d67012d5ed9eead5ed15b484e765",
+      "readback": "exact UTF8"
+    },
+    {
+      "path": "src/lib/__fixtures__/sc60l3-original-gap-rows.json",
+      "sha256": "ee7a0de32a8bddaab63b847819e1f1322f247a619009bcfb9ab797867799409b",
+      "bytes": 2274,
+      "gitBlob": "682aa7f691ff0441af92d27d3790b4d95e32b3e6",
+      "readback": "exact UTF8"
+    },
+    {
+      "path": "src/lib/__fixtures__/sc60l3-closed-unadopted-near.glb",
+      "sha256": "871b83f28a355e773923553998c3d05e785f46a781edd097b3301ae146582bd9",
+      "bytes": 149064,
+      "gitBlob": "692feae272e1acf60cbb52d62e1e437bbd705451",
+      "readback": "create_blob match local Git SHA only"
+    }
+  ],
+  "originalGapRows": [
+    {
+      "path": "assets/samples/business-samples.json",
+      "sha256": "20a34a0237ca52dc677b633edeb32b7a3034066022ed8a5dce4b955bd7b4112e",
+      "sceneId": "convenience",
+      "gap": {
+        "key": "warmer",
+        "label": "カウンターフーズ",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-023"
+        ]
+      }
+    },
+    {
+      "path": "assets/samples/convenience-open-chilled-trial.json",
+      "sha256": "e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a",
+      "sceneId": "convenience-open-chilled-trial",
+      "gap": {
+        "key": "warmer",
+        "label": "カウンターフーズ",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-023"
+        ]
+      }
+    },
+    {
+      "path": "assets/samples/convenience-board-gondola-trial.json",
+      "sha256": "ed330ea305667fdc95e9059fc49e746bb877ea0fc5bf53e9d68cd915bca951f8",
+      "sceneId": "convenience-board-gondola-trial",
+      "gap": {
+        "key": "warmer",
+        "label": "カウンターフーズ",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-023"
+        ]
+      }
+    },
+    {
+      "path": "assets/samples/convenience-mrs060-closed-freezer-trial.json",
+      "sha256": "be1d94e3789073aa79e39459c2af8a7a4143e8653d75b4ffa9cea961297eca44",
+      "sceneId": "convenience-mrs060-closed-freezer-trial",
+      "gap": {
+        "key": "warmer",
+        "label": "カウンターフーズ",
+        "priority": "P0",
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "placementState": "unplaced",
+        "backlogIds": [
+          "BL-023"
+        ]
+      }
+    }
+  ],
+  "authorityExclusions": [
+    "not registered; no viewer import / no default export",
+    "no placement, support, fulfillment, quantities, budget change",
+    "fixed tong and cord protrusions not dimensioned, true fixed envelope unknown",
+    "temperature, heat, electrical, cleaning, operation, installation, visual HOLD",
+    "no branch change"
+  ]
+}
