@@ -1,0 +1,33 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1377,
+    "4f2fd50fc50cabb28a9101891417ba4c0c64123712949f87d4a03628db2618fb"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/ThreePreviewQualityControl.test.tsx",
+    "src/components/ThreeQualityFallbackStatus.test.tsx",
+    "src/components/ThreeOperationGuide.test.tsx",
+    "src/components/ThreeFastBuiltinBudgetStatus.test.tsx"
+  ],
+  "logSHA": "28306a8bbe3dae0f8773c6c405d7266cc144695c0f00a18d8daf535fc670429d",
+  "MemAvailableKiB": 4799980,
+  "sourceExact": true,
+  "expectedCounts": [
+    4,
+    18
+  ],
+  "exactCounts": true,
+  "filteredScope": false,
+  "browserActual": false,
+  "adoption": false
+}

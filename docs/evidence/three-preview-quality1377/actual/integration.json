@@ -1,0 +1,35 @@
+{
+  "terminal": "INTEGRATION_PASS_ONLY",
+  "source": [
+    1377,
+    "4f2fd50fc50cabb28a9101891417ba4c0c64123712949f87d4a03628db2618fb"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "src/components/ThreePreview.test.ts",
+    "--testNamePattern",
+    "keeps warning outside mobile disclosure, links all secondary controls and preserves desktop control order|locks the LOD control in edit mode and exposes effective mode and quality in the overlay"
+  ],
+  "logSHA": "00bc07b3bbc7ace5bb2f6e72318b9beccb95cd1ab114930bd276d204be32b29b",
+  "MemAvailableKiB": 4800860,
+  "sourceExact": true,
+  "skippedTests": 458,
+  "filterPredeclared": [
+    "keeps warning outside mobile disclosure, links all secondary controls and preserves desktop control order",
+    "locks the LOD control in edit mode and exposes effective mode and quality in the overlay"
+  ],
+  "expectedCounts": [
+    1,
+    2
+  ],
+  "exactCounts": true,
+  "filteredScope": true,
+  "browserActual": false,
+  "adoption": false
+}

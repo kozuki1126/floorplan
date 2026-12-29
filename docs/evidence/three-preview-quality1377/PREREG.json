@@ -1,0 +1,94 @@
+{
+  "terminal": "THREE_PREVIEW_QUALITY_1377_SOURCE_PREREG_ONLY",
+  "base": {
+    "commit": "ff31d8a9408ef472ab75115969ca70933540d934",
+    "inventory": [
+      1375,
+      "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+    ],
+    "viteGit": "9983d9f2af12754fc7b2f05d8d87f2b3b0a023c3",
+    "viteSha256": "878d20546d329940053bb7979e0af2a1d68d2c9d3fabcb46d36dc4389642cace"
+  },
+  "candidate": [
+    1377,
+    "4f2fd50fc50cabb28a9101891417ba4c0c64123712949f87d4a03628db2618fb"
+  ],
+  "transformed": {
+    "v3": [
+      1377,
+      "fcec07e913ae671a749909ce7c9ab9c91d5894432da2af6c4eea33e647ea846c"
+    ],
+    "fos": [
+      1377,
+      "d6d4a193d3a332997f41ab9780808352021fa9b0294d81d8704c970376ca6070"
+    ]
+  },
+  "source": {
+    "largeExpectedGit": "f1e3fe982ec0ee72d43da7b523335cb44b0c754d",
+    "largeMaterializeForwardInverseRecipe": "4e052e767cadf0b73bfff4a1ac56373a67154cda",
+    "component": "33bae0004dff356c2aea63ed4f64a1bf84798595",
+    "test": "c191847ea3bb6b6b8ef7e1ebb1854843a5067bd7"
+  },
+  "frozen1371": "91ce82057684c14527c3a8acc168b1ee05dbb95a",
+  "checks": {
+    "sourceBasePreActual": "THREE_PREVIEW_QUALITY_1377_SOURCE_BASE_EXACT_ONLY",
+    "focused": [
+      4,
+      18
+    ],
+    "selectedIntegration": [
+      1,
+      2
+    ],
+    "normalTypescript": true,
+    "transformedTypeScript": [
+      "v3",
+      "fos"
+    ],
+    "modes": [
+      "off",
+      "floor",
+      "atelier",
+      "hibiki",
+      "hibiki-v3",
+      "fos"
+    ],
+    "fosSourceAuthority": {
+      "bytes": 32204,
+      "sha256": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+      "normalAdmission": false
+    },
+    "ordinaryRaw": {
+      "cases": [
+        "YORU",
+        "ATELIER",
+        "HIBIKI"
+      ],
+      "positiveSvg": 2,
+      "negativeSvg": 1,
+      "perArm": 17,
+      "privateV2PerArm": 1,
+      "privateV3BOnly": 1,
+      "totalFiles": 55,
+      "realBrowser": false,
+      "realDownload": false
+    }
+  },
+  "runners": {
+    "stage": "511ddb7f29f85abfaf96b6ec476804fce8892daa",
+    "raw": "e63d156f4085c57d7a49eb1db20e774c61833cb3",
+    "raw-worker-common.test.ts": {
+      "oid": "3005680ea05262c91b68eecdf6f26ab0088dbc1a",
+      "exact": true
+    },
+    "raw-worker-B.test.ts": {
+      "oid": "bab3f03045f9068ce34b35d7c12c230b527eb77b",
+      "exact": true
+    },
+    "independent-raw.py": {
+      "oid": "e3786cb632e22fa9f66be2fb3cefb0cacae9c7db",
+      "exact": true
+    }
+  },
+  "execution": "No new candidate target, TSC, builds, or raw actual run by author. Source recipe/base pre only; root sequential execution required. Browser real/visual/mobile reachability and full unrelated tests not claimed. No branch/public adoption."
+}

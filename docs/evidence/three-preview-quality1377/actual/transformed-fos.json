@@ -1,0 +1,26 @@
+{
+  "terminal": "TRANSFORMED-FOS_PASS_ONLY",
+  "source": [
+    1377,
+    "4f2fd50fc50cabb28a9101891417ba4c0c64123712949f87d4a03628db2618fb"
+  ],
+  "transformedSource": [
+    1377,
+    "d6d4a193d3a332997f41ab9780808352021fa9b0294d81d8704c970376ca6070"
+  ],
+  "actualExit": 0,
+  "sourceExact": true,
+  "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "MemAvailableKiB": 4812484,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "privateTransformInverseExact": true,
+  "adoption": false
+}

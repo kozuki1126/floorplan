@@ -1,0 +1,28 @@
+{
+  "terminal": "THREE_PREVIEW_QUALITY_1377_RAW_A1_LAUNCHER_PASS_ONLY",
+  "source": [
+    1375,
+    "6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "private-raw-worker/actual.test.ts",
+    "--maxWorkers=1"
+  ],
+  "logSHA": "799e1e63ea24bd61910adac4899478c49357f6a7404a4f74318f53910a00e775",
+  "MemAvailableKiB": 4800612,
+  "checks": {
+    "sourceExact": true,
+    "oneActualTest": true,
+    "workerPass": true,
+    "fosSourceAuthority": true,
+    "artifactCount": true
+  },
+  "browserActual": false,
+  "adoption": false
+}

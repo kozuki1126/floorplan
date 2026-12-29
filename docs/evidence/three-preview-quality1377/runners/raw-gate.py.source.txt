@@ -1,0 +1,37 @@
+"""Separate physical raw source stages; private consent/save stub, no browser."""
+from pathlib import Path as P
+import importlib.util,json,subprocess,shutil,sys,os,argparse,hashlib,re
+D=P('/tmp/three-preview-quality1377-raw-runners');R=P('/tmp/run-three-preview-quality1377.py')
+H=lambda b:hashlib.sha256(b).hexdigest()
+assert H(R.read_bytes())=='97442c48e2858024ae3a7017cae8ea08e9aad1414de63b740a473d69ea8ede05'
+spec=importlib.util.spec_from_file_location('quality',R);g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+SH={"raw-worker-common.test.ts":"506ff012657a6a6ca5b782349e8eb82a24882cc0898ddd5fcc00f2e32368ba53","raw-worker-B.test.ts":"e33a625933676d961455041ace790c5ab70bbb2617dbd0e928807e0b2750b0b5","independent-raw.py":"c72d1c3fc6924635995898007d578914e10063a45e98b47824c226341e9af021"}
+def run(mode):
+ g.stagegate();g.transformedGate('v3');g.transformedGate('fos');[g.prior(k)for k in ('target','integration','app-tsc','node-tsc','transformed-v3','transformed-fos')]
+ for n in g.VITE_FLAGS:
+  p=g.rec('build-'+n);j=json.loads(p.read_bytes());assert j['terminal']=='THREE_PREVIEW_QUALITY_1377_'+n.upper()+'_STATIC_PASS_ONLY' and j['actualExit']==0 and j['source']==g.CANDIDATE and all(j['gates'].values()) and j['artifacts']==g.g.inv(g.PREFIX/('dist-'+n),'')
+ if mode!='A0':
+  j=json.loads((g.PREFIX/'raw-A0/receipt.json').read_bytes());assert j['terminal']=='THREE_PREVIEW_QUALITY_1377_RAW_A0_PASS_ONLY'
+ if mode=='A1':
+  j=json.loads((g.PREFIX/'raw-B/receipt.json').read_bytes());assert j['terminal']=='THREE_PREVIEW_QUALITY_1377_RAW_B_PASS_ONLY'
+ S=g.T if mode=='B'else g.A;W=g.PREFIX/('raw-stage-'+mode);OUT=g.PREFIX/('raw-'+mode);LOG=P(str(OUT)+'.log');RECEIPT=P(str(OUT)+'-launcher.json')
+ for p in (W,OUT,LOG,RECEIPT):g.fresh(p)
+ for n,h in SH.items():assert H((D/n).read_bytes())==h
+ mm=g.g.mem();assert shutil.disk_usage(g.PREFIX).free>=140*1024*1024
+ shutil.copytree(S,W,symlinks=True)
+ def gates():
+  assert g.g.inv(S,'src')==g.g.inv(W,'src') and g.g.inv(S,'scripts')==g.g.inv(W,'scripts') and g.g.assets(S)==g.g.assets(W)
+  for k in ['package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','index.html','README.md','vite.config.ts']:assert g.g.sha(S/k)==g.g.sha(W/k)
+  for k in ['public','node_modules','docs','evidence','artifacts']:assert os.readlink(S/k)==os.readlink(W/k)
+ gates();extra=W/'private-raw-worker';extra.mkdir();worker='raw-worker-B.test.ts'if mode=='B'else'raw-worker-common.test.ts';shutil.copy2(D/worker,extra/'actual.test.ts');assert H((extra/'actual.test.ts').read_bytes())==SH[worker]
+ env=g.g.env();env['HIBIKI_CONTINUATION_PRIVATE_RAW_ARM']=mode;cmd=['taskset','-c',g.g.cpu(),'./node_modules/.bin/vitest','run','private-raw-worker/actual.test.ts','--maxWorkers=1']
+ with LOG.open('xb')as f:r=subprocess.run(cmd,cwd=W,env=env,stdout=f,stderr=subprocess.STDOUT)
+ ok=r.returncode==0;checks={}
+ try:
+  gates();checks['sourceExact']=True;content=LOG.read_text();checks['oneActualTest']=bool(re.search(r'Test Files\s+1 passed \(1\)',content) and re.search(r'Tests\s+1 passed \(1\)',content));j=json.loads((OUT/'receipt.json').read_bytes());checks['workerPass']=j['terminal']=='THREE_PREVIEW_QUALITY_1377_RAW_'+mode+'_PASS_ONLY' and sum(len(c['filesHash'])for c in j['cases'])==17 and (not j['actualBrowser']) and (not j['realDownload']);checks['fosSourceAuthority']=j['fosSourceAuthority']=={'bytes':32204,'sha256':'0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc','normalAdmission':False};checks['artifactCount']=sum(1 for p in OUT.rglob('*')if p.is_file()and p.name!='receipt.json')==(19 if mode=='B'else 18)
+  ok=ok and all(checks.values())
+ except Exception as e:ok=False;checks['error']=str(e)
+ g.write(RECEIPT,{'terminal':'THREE_PREVIEW_QUALITY_1377_RAW_'+mode+'_LAUNCHER_PASS_ONLY'if ok else'HOLD','source':g.TRANSFORMED if mode=='B'else g.BASE,'actualExit':r.returncode,'argv':cmd,'logSHA':g.g.sha(LOG),'MemAvailableKiB':mm,'checks':checks,'browserActual':False,'adoption':False})
+ if not ok:sys.exit(r.returncode or 2)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['A0','B','A1']);run(p.parse_args().mode)

@@ -1,0 +1,111 @@
+"""Root-only exact 3D preview quality toolbar candidate on adopted V3 1369; no renderer changes."""
+from pathlib import Path as P
+import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,base64
+R=P('/tmp/fos-private-reference-route-after-v3-1375/stage.py')
+assert hashlib.sha256(R.read_bytes()).hexdigest()=='8ea51713e9c41eb0a9c0ee5d11181655f1a0658d96403ce7e165b7a2d3cf1bbf'
+spec=importlib.util.spec_from_file_location('v3',R);g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+A=g.B;PREFIX=P('/workspace/scratch/ccdb7c42ce26/three-preview-quality1377-work');B=PREFIX/'candidate-private';T=PREFIX/'transformed-v3';TF=PREFIX/'transformed-fos';OLDT=P('/tmp/hibiki-complete-ui-v3-fos1369-ninth-transformed-typecheck');OLDF=g.WORK/'transformed-typecheck'
+BASE=[1375,"6c74018f18255ddd8c349db876c907ab7df660c0166cfbe6a320c9883527d9f1"];CANDIDATE=[1377,"4f2fd50fc50cabb28a9101891417ba4c0c64123712949f87d4a03628db2618fb"];TRANSFORMED=[1377,"fcec07e913ae671a749909ce7c9ab9c91d5894432da2af6c4eea33e647ea846c"];FOS_TRANSFORMED=[1377,"d6d4a193d3a332997f41ab9780808352021fa9b0294d81d8704c970376ca6070"]
+DELTA=json.loads("{\"src/components/ThreePreview.tsx\":{\"old\":{\"bytes\":1424479,\"sha256\":\"b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154\",\"git\":\"bd82fb70cd4e53fa4b2fba2b4badd007f8a81635\",\"mode\":\"100644\"},\"new\":{\"bytes\":1423533,\"sha256\":\"368d59d20b21adeb34e4c5f904e7ee7ea330393e70350d0d6a62fc3877ec1c95\",\"git\":\"f1e3fe982ec0ee72d43da7b523335cb44b0c754d\",\"mode\":\"100644\"}},\"src/components/ThreePreviewQualityControl.tsx\":{\"old\":null,\"new\":{\"bytes\":2998,\"sha256\":\"4e82de7880056d71a3b66a0e6c15e2e48795dc9075c21d7ccf90b5bd4dfe9c5b\",\"git\":\"33bae0004dff356c2aea63ed4f64a1bf84798595\",\"mode\":\"100644\"}},\"src/components/ThreePreviewQualityControl.test.tsx\":{\"old\":null,\"new\":{\"bytes\":4770,\"sha256\":\"61d717a0f4204921d3845f8046f08f0c890777542ad36a6148d729b22748bb05\",\"git\":\"c191847ea3bb6b6b8ef7e1ebb1854843a5067bd7\",\"mode\":\"100644\"}}}")
+TRANSFORM_PATHS=json.loads("{\"src/App.tsx\":{\"ordinary\":[268491,\"cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601\"],\"transformed\":[272084,\"59fdebe0ed143c911299538890869213bf6b47eb2a75cf78dd53695f2a05cecf\"]},\"src/components/ExportPanel.tsx\":{\"ordinary\":[37919,\"19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd\"],\"transformed\":[40882,\"e0773dfe3927d43bd14a75aea63e2e172ec3232842bac9ef3a4e5f7721b860ae\"]},\"src/lib/planSvg.ts\":{\"ordinary\":[285983,\"d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04\"],\"transformed\":[299588,\"513b4af51b009b83143ec65782195353ce0587093d73cf5fcee6980dc63fba4a\"]}}")
+TARGET=['src/components/ThreePreviewQualityControl.test.tsx','src/components/ThreeQualityFallbackStatus.test.tsx','src/components/ThreeOperationGuide.test.tsx','src/components/ThreeFastBuiltinBudgetStatus.test.tsx'];EXPECTED=[4,18]
+INTEGRATION=['keeps warning outside mobile disclosure, links all secondary controls and preserves desktop control order','locks the LOD control in edit mode and exposes effective mode and quality in the overlay']
+VITE_FLAGS={n:g.FLAGS[n] for n in ('off','floor','atelier','hibiki','hibiki-v3','fos')}
+def rec(n):return PREFIX/(n+'.json')
+def log(n):return PREFIX/(n+'.log')
+def fresh(p):assert not os.path.lexists(p),str(p)
+def write(p,v):
+ with p.open('x')as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+def exact(a,b):return a.read_bytes()==b.read_bytes()
+def basegate():
+ g.gate();[g.prior(n)for n in ('target','app-tsc','node-tsc','transformed-app-tsc')]
+ for n in VITE_FLAGS:
+  r=json.loads((g.WORK/('build-'+n+'.json')).read_bytes());assert r['source']==BASE and r['actualExit']==0 and r['sourceExact'] and all(r['checks'].values()) and r['artifacts']==g.inv(g.WORK/('dist-'+n),'')
+ r=json.loads((g.WORK/'raw-independent.json').read_bytes());assert r['terminal']=='FOS_PRIVATE_REFERENCE_ROUTE_1375_RAW18_ABA_DIRECT_EXACT_ADOPTED1369' and r['raw18PerArm'] and r['actualFiles54'] and not r['sourceMutation']
+ a=g.inv(A,'src');assert [len(a),g.fp(a)]==BASE and g.sha(A/'vite.config.ts')=='878d20546d329940053bb7979e0af2a1d68d2c9d3fabcb46d36dc4389642cace'
+ for k,v in DELTA.items():g.blob(A/k,v['old'])
+ return a
+def stagegate():
+ a=basegate();b=g.inv(B,'src');assert [len(b),g.fp(b)]==CANDIDATE
+ assert {k for k in set(a)|set(b)if a.get(k)!=b.get(k)}==set(DELTA)
+ for k,v in DELTA.items():g.blob(B/k,v['new'])
+ assert all(not os.path.samefile(A/k,B/k)for k in a)
+ assert g.inv(A,'scripts')==g.inv(B,'scripts')and g.assets(A)==g.assets(B)
+ for k in ['package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','index.html','README.md','vite.config.ts']:assert g.sha(A/k)==g.sha(B/k)
+ for k in ['public','node_modules','docs','evidence','artifacts']:assert os.readlink(A/k)==os.readlink(B/k)
+def stage(payload):
+ basegate();pload=P(payload)
+ for k,v in DELTA.items():g.blob(pload/k,v['new'])
+ fresh(PREFIX);g.mem();assert shutil.disk_usage(PREFIX.parent).free>=140*1024*1024
+ PREFIX.mkdir();shutil.copytree(A,B,symlinks=True)
+ for k in DELTA:shutil.copy2(pload/k,B/k)
+ stagegate();write(rec('stage'),{'terminal':'THREE_PREVIEW_QUALITY_1377_STAGE_EXACT_ONLY','base':BASE,'source':CANDIDATE,'delta':DELTA,'sourceExact':True,'adoption':False})
+def prior(n):
+ r=json.loads(rec(n).read_bytes());assert r['terminal']==n.upper()+'_PASS_ONLY'and r['source']==CANDIDATE and r['sourceExact']and r['actualExit']==0 and r['logSHA']==g.sha(log(n));return r
+def transformedGate(kind='v3'):
+ stagegate();p,old,fp,oldfp,paths=(T,OLDT,TRANSFORMED,[1369,'88e894e4a8a58af1e04ab9b3aa653a6ef14dc58f3648cc64d44b090467b6149e'],TRANSFORM_PATHS)if kind=='v3'else(TF,OLDF,FOS_TRANSFORMED,[1375,'16eefca09ace9bba70de3cfccca481b4f03a1b19d8434a8105983dd48cc7b227'],{'src/App.tsx':{'ordinary':[268491,'cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601'],'transformed':[270222,'755654c5cbbfd1a9bbec86134493e2087b4121ff9d9fd708654cb5c06412ca17']}})
+ a,b=g.inv(B,'src'),g.inv(p,'src');assert [len(b),g.fp(b)]==fp
+ assert {k for k in set(a)|set(b)if a.get(k)!=b.get(k)}==set(paths)
+ d=g.inv(old,'src');assert [len(d),g.fp(d)]==oldfp
+ for k,v in paths.items():assert a[k]==v['ordinary'] and b[k]==v['transformed'] and exact(p/k,old/k)
+ assert g.inv(B,'scripts')==g.inv(p,'scripts') and g.assets(B)==g.assets(p) and g.sha(B/'vite.config.ts')==g.sha(p/'vite.config.ts')
+def transformed(kind):
+ stagegate();[prior(n)for n in ['target','integration','app-tsc','node-tsc']]
+ if kind=='v3':
+  q=json.loads(P('/tmp/hibiki-complete-ui-v3-fos1369-ninth-transformed-tsc.json').read_bytes());assert q['terminal']=='TRANSFORMED_APP_TSC_PASS_ONLY' and q['actualExit']==0 and q['appPanelInverseExact'] and q['ordinarySourceUntouched'];p,old,paths=T,OLDT,TRANSFORM_PATHS
+ else:
+  q=json.loads((g.WORK/'transformed-app-tsc.json').read_bytes());assert q['terminal']=='TRANSFORMED-APP-TSC_PASS_ONLY' and q['actualExit']==0 and q['source']==BASE and q['sourceExact'];p,old,paths=TF,OLDF,['src/App.tsx']
+ n='transformed-'+kind;fresh(p);fresh(rec(n));fresh(log(n));mm=g.mem();assert shutil.disk_usage(PREFIX.parent).free>=140*1024*1024
+ shutil.copytree(B,p,symlinks=True)
+ for k in paths:shutil.copy2(old/k,p/k)
+ transformedGate(kind)
+ cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json']
+ with log(n).open('xb')as f:r=subprocess.run(cmd,cwd=p,env=g.env(),stdout=f,stderr=subprocess.STDOUT)
+ transformedGate(kind);write(rec(n),{'terminal':n.upper()+'_PASS_ONLY'if r.returncode==0 else'HOLD','source':CANDIDATE,'transformedSource':TRANSFORMED if kind=='v3'else FOS_TRANSFORMED,'actualExit':r.returncode,'sourceExact':True,'logSHA':g.sha(log(n)),'MemAvailableKiB':mm,'argv':cmd,'privateTransformInverseExact':True,'adoption':False})
+ if r.returncode:raise SystemExit(r.returncode)
+def run(n):
+ stagegate();fresh(rec(n));fresh(log(n));want=None;filtered=False
+ if n=='target':cmd=['./node_modules/.bin/vitest','run','--maxWorkers=1','--exclude','evidence/**',*TARGET];want=EXPECTED
+ elif n=='integration':prior('target');cmd=['./node_modules/.bin/vitest','run','--maxWorkers=1','src/components/ThreePreview.test.ts','--testNamePattern','|'.join(INTEGRATION)];want=[1,2];filtered=True
+ elif n in ['app-tsc','node-tsc']:prior('target');prior('integration');cmd=['./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json'if n=='app-tsc'else'tsconfig.node.json']
+ else:raise ValueError(n)
+ cmd=['taskset','-c',g.cpu(),*cmd];mm=g.mem()
+ with log(n).open('xb')as f:r=subprocess.run(cmd,cwd=B,env=g.env(),stdout=f,stderr=subprocess.STDOUT)
+ ok=r.returncode==0;extra={}
+ try:stagegate();extra['sourceExact']=True
+ except Exception as e:ok=False;extra.update(sourceExact=False,error=str(e))
+ if want:
+  text=log(n).read_text();good=bool(re.search(r'Test Files\s+'+str(want[0])+r' passed \('+str(want[0])+r'\)',text))
+  if filtered:
+   match=re.search(r'Tests\s+2 passed\s*\|\s*(\d+) skipped\s*\((\d+)\)',text);good=good and bool(match and int(match.group(1))+2==int(match.group(2)));extra['skippedTests']=int(match.group(1))if match else None;extra['filterPredeclared']=INTEGRATION
+  else:good=good and bool(re.search(r'Tests\s+'+str(want[1])+r' passed \('+str(want[1])+r'\)',text))
+  ok=ok and good;extra.update(expectedCounts=want,exactCounts=good,filteredScope=filtered)
+ write(rec(n),{'terminal':n.upper()+'_PASS_ONLY'if ok else'HOLD','source':CANDIDATE,'actualExit':r.returncode,'argv':cmd,'logSHA':g.sha(log(n)),'MemAvailableKiB':mm,**extra,'browserActual':False,'adoption':False})
+ if not ok:raise SystemExit(r.returncode or 2)
+def build(name):
+ stagegate()
+ for n in ['target','integration','app-tsc','node-tsc','transformed-v3','transformed-fos']:prior(n)
+ n='build-'+name;ref=g.WORK/('dist-'+name);out=PREFIX/('dist-'+name)
+ for p in [out,rec(n),log(n)]:fresh(p)
+ assert shutil.disk_usage(PREFIX.parent).free>=140*1024*1024
+ cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/vite','build','--outDir',str(out)];mm=g.mem()
+ with log(n).open('xb')as f:r=subprocess.run(cmd,cwd=B,env=g.env(VITE_FLAGS[name]),stdout=f,stderr=subprocess.STDOUT)
+ ok=r.returncode==0;extra={};art={};gates={}
+ try:stagegate();extra['sourceExact']=True
+ except Exception as e:ok=False;extra.update(sourceExact=False,error=str(e))
+ if r.returncode==0:
+  old,art=g.inv(ref,''),g.inv(out,'');raw=(out/'index.html').read_bytes();priorRaw=(ref/'index.html').read_bytes()
+  stable=['fos-private-reference-plan-svg','fos-private-reference-ghost','原本を照合（参考）','data-quality-switch-feedback','data-quality-retained-notice','data-quality-fallback-notice','data-three-operation-guide','data-direct-ceiling-unconfirmed-count','data-visualization-staging','3D描画品質、編集モードは軽量描画固定','現在の視点をリセット','選択什器の正面にフォーカス','施工・通路未確認','catalog-search-result-status','fixture-spec-compact-delta','data-floor-point-nudge','atelier-private-reference-action','hibiki-continuation-private-reference-action','hibiki-linked-primary-private-reference-action','FP-01-平面図・続き表-参考.zip','SVG図面','PNG画像','DXF','A3設計図PDF','ZIP一括','GLB 3Dモデル']
+  marker={k:[priorRaw.count(k.encode()),raw.count(k.encode())]for k in stable}
+  gates={'nonIndex7Exact':len(art)==len(old)==8 and set(art)==set(old)and all(exact(ref/k,out/k)for k in old if k!='index.html'),'indexIntentionalQualityControlOnly':art['index.html']!=old['index.html'],'newQualityMarkerOnceOldAbsent':priorRaw.count(b'data-three-preview-quality-control')==0 and raw.count(b'data-three-preview-quality-control')==1,'screenOnlyScopePresent':'CG・動画出力のレンダリング品質とは別です。'.encode()in raw,'stableExistingSafetyCameraAndPrivateMarkerCounts':all(a==b for a,b in marker.values())}
+  token=base64.b64encode((A/'src/lib/__fixtures__/fos-double-9999-8181rk1512-unadopted-near.glb').read_bytes());gates['fosExactSourceToken']=priorRaw.count(token)==raw.count(token)==(1 if name=='fos'else 0);ok=ok and all(gates.values());extra['markers']=marker
+ write(rec(n),{'terminal':'THREE_PREVIEW_QUALITY_1377_'+name.upper()+'_STATIC_PASS_ONLY'if ok else'HOLD','base':BASE,'source':CANDIDATE,'actualExit':r.returncode,'argv':cmd,'logSHA':g.sha(log(n)),'MemAvailableKiB':mm,'artifacts':art,'gates':gates,**extra,'browserActual':False,'adoption':False})
+ if not ok:raise SystemExit(r.returncode or 2)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['pre','stage','verify','target','integration','app-tsc','node-tsc','transformed-v3','transformed-fos','build-off','build-floor','build-atelier','build-hibiki','build-hibiki-v3','build-fos']);p.add_argument('--payload');a=p.parse_args()
+ if a.mode=='pre':basegate();print('THREE_PREVIEW_QUALITY_1377_SOURCE_BASE_EXACT_ONLY')
+ elif a.mode=='stage':assert a.payload;stage(a.payload)
+ elif a.mode=='verify':stagegate();print('THREE_PREVIEW_QUALITY_1377_SOURCE_EXACT_ONLY')
+ elif a.mode in ('transformed-v3','transformed-fos'):transformed(a.mode.split('-')[1])
+ elif a.mode.startswith('build-'):build(a.mode[6:])
+ else:run(a.mode)
