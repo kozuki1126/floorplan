@@ -9,6 +9,7 @@ import {resolveAtelierDrawingReferencePrivateBuildV1,transformAtelierReferencePr
 import {resolveHibikiContinuationDrawingReferencePrivateBuildV2,transformHibikiContinuationReferencePrivateAppV2,transformHibikiContinuationReferencePrivatePanelV2} from './src/lib/hibikiContinuationReferencePrivateBuildTransformV2';
 import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPrivateAppV3,transformHibikiLinkedPrimaryPrivatePanelV3} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV3';
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
+import {resolveFosPrivateReferenceBuildV1,transformFosPrivateReferenceAppV1} from './src/lib/fosPrivateReferenceBuildTransformV1';
 
 // Private source pilots only. Neither alias participates in the ordinary graph
 // unless its exact developer flag is explicitly set to the literal value 1.
@@ -19,6 +20,7 @@ const openingPairPrivate=resolveOpeningPairPrivateBuild(process.env);
 const atelierReferencePrivate=resolveAtelierDrawingReferencePrivateBuildV1(process.env);
 const hibikiContinuationPrivate=resolveHibikiContinuationDrawingReferencePrivateBuildV2(process.env);
 const hibikiLinkedPrimaryPrivate=resolveHibikiLinkedPrimaryPrivateBuildV3(process.env);
+const fosPrivateReference=resolveFosPrivateReferenceBuildV1(process.env);
 const openingPairPanelPath=fileURLToPath(new URL('./src/components/ExportPanel.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairPlugin:Plugin={name:'floorplan-private-opening-pair-v2',enforce:'pre',transform(code,id){
@@ -47,6 +49,10 @@ const hibikiLinkedPrimaryPlugin:Plugin={name:'floorplan-private-hibiki-linked-pr
   if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   return null;
 }};
+const fosPrivateReferencePlugin:Plugin={name:'floorplan-private-fos-reference-v1',enforce:'pre',transform(code,id){
+  const path=id.replace(/\\/g,'/');
+  return path===openingPairAppPath?{code:transformFosPrivateReferenceAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
+}};
 const pilotAliases=[
   ...(floorPointPilot?[{find:/^\.\/App$/,replacement:fileURLToPath(new URL('./src/AppFloorPointPilot.tsx',import.meta.url))}]:[]),
   ...(fictionalCatalogPilot?[{find:/^\.\/components\/ExportPanel$/,replacement:fileURLToPath(new URL('./src/components/ExportPanelFictionalCatalogPilot.tsx',import.meta.url))}]:[]),
@@ -55,7 +61,7 @@ export default defineConfig({
   assetsInclude: ['**/*.glb'],
   define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },

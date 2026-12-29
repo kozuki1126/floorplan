@@ -1,5 +1,5 @@
 import {useEffect,useId,useRef,useState} from 'react';
-import type {CSSProperties} from 'react';
+import type {CSSProperties,ReactNode} from 'react';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {assertOpaqueTrialRoles} from '../lib/rcs612nTrialRoles';
@@ -110,10 +110,10 @@ export const mountFosDoublePrivateNearViewer:ViewerMount=async(host,bytes,live)=
 };
 const control:CSSProperties={minHeight:44,minWidth:0,width:'100%',boxSizing:'border-box'};
 const grid:CSSProperties={display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:6,minWidth:0};
-type Props={scope:FosReferenceScope;readScope:FosReferenceReadScope;loadSource:SourceLoader;planPoint?:{generation:number;point:FloorPointTicks}|null;onReferencePreview?:(scope:FosReferenceScope,preview:FosReferencePreview|null)=>void;mountViewer?:ViewerMount};
+type Props={scope:FosReferenceScope;readScope:FosReferenceReadScope;loadSource:SourceLoader;planPoint?:{generation:number;point:FloorPointTicks}|null;onReferencePreview?:(scope:FosReferenceScope,preview:FosReferencePreview|null)=>void;mountViewer?:ViewerMount;renderPlan?:(preview:FosReferencePreview|null,choosePoint:(point:FloorPointTicks)=>void)=>ReactNode};
 /** Source-only isolated product selection + reference placement UI.
  * Its parent may display the reference polygon, but has no native Fixture payload. */
-export function FosDoublePrivateReferencePlacementSession({scope,readScope,loadSource,planPoint,onReferencePreview,mountViewer=mountFosDoublePrivateNearViewer}:Props){
+export function FosDoublePrivateReferencePlacementSession({scope,readScope,loadSource,planPoint,onReferencePreview,mountViewer=mountFosDoublePrivateNearViewer,renderPlan}:Props){
  const [,bump]=useState(0),ctrl=useRef<FosDoublePrivateReferencePlacementSessionController|null>(null),details=useRef<HTMLDetailsElement>(null),host=useRef<HTMLDivElement>(null),id=useId(),lastPoint=useRef<number|null>(null);
  const [show3D,setShow3D]=useState(false),[viewerStatus,setViewerStatus]=useState('');
  if(!ctrl.current)ctrl.current=new FosDoublePrivateReferencePlacementSessionController(()=>bump(n=>n+1));
@@ -147,6 +147,7 @@ export function FosDoublePrivateReferencePlacementSession({scope,readScope,loadS
     <p style={{margin:0}}>Near 32,204B・492tri・5材質。数量／予算反映なし。</p>
     <button style={control} type="button" aria-expanded={show3D} onClick={()=>setShow3D(x=>!x)}>{show3D?'3D参考表示を閉じる':'原本3Dを見る'}</button>
     {show3D&&<><div ref={host} style={{width:'100%',minHeight:180,height:220,background:'#ebece8'}}/><div role="status">{viewerStatus}</div></>}
+    {renderPlan?.(v.preview,point=>c.choosePlanPoint(scope,point))}
     <p style={{margin:0}}>図面の中心を選択／数値で入力（mm、0.1mm単位）</p>
     <div style={grid}>
      <label htmlFor={id+'x'}>中心X<input id={id+'x'} style={control} inputMode="decimal" value={v.x} onChange={e=>c.setNumeric(scope,'x',e.currentTarget.value)}/></label>
