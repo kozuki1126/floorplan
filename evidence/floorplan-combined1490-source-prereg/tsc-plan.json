@@ -1,0 +1,799 @@
+{
+  "terminal": "SOURCE_ONLY_COMBINED1504_SIX_TSC_PLAN",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "initialActualManifest": "d84378ead296f97aac7603e41299491d990c0f71",
+  "initialFinalReceipt": {
+    "bytes": 1272,
+    "sha256": "29187f304ae9e94998ceb40844dea3c7053cb6d8d1e4976b550a52be47f8059b",
+    "git": "8d5c4935520dd6bac9a8a8043eb72edc1f5f4419"
+  },
+  "initialStageReceipt": {
+    "bytes": 1232,
+    "sha256": "cd53102d7841b9dc83d0fcf378614e4e94f683630fdda0a788ef940403f5846a",
+    "git": "ac2e8da1bc3a27983c5fd13cc2aa3f2b52849875"
+  },
+  "rootAuditSvgOriginalUnchanged": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "sourceProofSHA": "25f32bc83dd6e7fc2d357084b06b671f404d4dbd36f8a302c4ce20d12ac3025c",
+  "initialRunnerSHA": "5cd4b5bf00b8929447a750c15f9d96ea9060ca0d8b15b54d5515192ac5ec8777",
+  "profiles": {
+    "compact": {
+      "steps": [
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 5951,
+            "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+            "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+          },
+          "inputSHA": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+          "outputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+          "edits": [
+            {
+              "before": "import {floorPointTicksFromNumeric,floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';",
+              "after": "import {floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';\r\nimport {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';"
+            },
+            {
+              "before": "  useEffect(()=>{if(!floorPointPilot)return;if(readOnly||footprintDraft",
+              "after": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly)return;const point=floorPointVisibleCenterV1(floorPointPilot.numericDirty,svgRef.current?.getBoundingClientRect()??null,toMeters,snapEnabled?snapStep:null);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}};\r\n  useEffect(()=>{if(!floorPointPilot)return;if(readOnly||footprintDraft"
+            },
+            {
+              "before": "          if(floorPointPilot.numericDirty)return; // Unapplied numeric text must not be silently replaced by keyboard nudge.\r\n          const p=floorPointPilot.point;if(!p)return;\r\n          const n=event.shiftKey?10:1;const dx=key==='ArrowLeft'?-n:key==='ArrowRight'?n:0,dy=key==='ArrowUp'?-n:key==='ArrowDown'?n:0;\r\n          if(dx||dy)floorPointPilot.onPoint(floorPointTicksFromNumeric(p.xDeciMm+dx,p.yDeciMm+dy),true);",
+              "after": "          if(floorPointPilot.numericDirty||event.ctrlKey||event.metaKey||event.altKey)return;\r\n          if(key==='Home'&&!event.repeat){chooseFloorPointVisibleCenter();return;}\r\n          const target=floorPointKeyboardNudgeV1(floorPointPilot.point,false,event);\r\n          if(target)floorPointPilot.onPoint(target,true);"
+            },
+            {
+              "before": "aria-keyshortcuts={`B O H Enter Escape Backspace + - 0 N P${focusSource?' F':''}`}",
+              "after": "aria-keyshortcuts={floorPointPilot?'Home ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown R Enter Escape':`B O H Enter Escape Backspace + - 0 N P${focusSource?' F':''}`}"
+            },
+            {
+              "before": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot}/>",
+              "after": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter}/>"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 5951,
+            "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+            "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+          },
+          "inputSHA": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+          "outputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+          "edits": [
+            {
+              "before": "export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession})",
+              "after": "export function FloorPointPilotControls({session,onVisibleCenter}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void})"
+            },
+            {
+              "before": "  <div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>",
+              "after": "  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>{onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={onVisibleCenter}>中央</button>}</div>"
+            }
+          ]
+        },
+        {
+          "file": "src/AppFloorPointPilot.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+          "outputSHA": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+          "edits": [
+            {
+              "before": "import {floorPointDraftMayCommit,type FloorPointPilotCanvasSession,type FloorPointPreview} from './components/FloorPointPlacementPilotControls';",
+              "after": "import {floorPointDraftMayCommit,type FloorPointPilotCanvasSession,type FloorPointPreview} from './components/FloorPointPlacementPilotControls';\r\nimport {floorPointImeCoordinateOwnsKeyV1,floorPointImeCoordinateTargetV1,floorPointImeTargetActiveV1} from './lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "const key=(e:KeyboardEvent)=>{if(!floorPointDraftRef.current)return;if(e.key==='Escape')",
+              "after": "const key=(e:KeyboardEvent)=>{if(!floorPointDraftRef.current||floorPointImeCoordinateOwnsKeyV1(e,floorPointImeCoordinateTargetV1(e.target),floorPointImeTargetActiveV1(e.target)))return;if(e.key==='Escape')"
+            }
+          ]
+        },
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+          "outputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+          "edits": [
+            {
+              "before": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';",
+              "after": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';\r\nimport {floorPointImeOwnsKeyV1,floorPointImeTargetActiveV1} from '../lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "onKeyDownCapture={event=>{if(!floorPointPilot)return;const key=event.key;",
+              "after": "onKeyDownCapture={event=>{if(!floorPointPilot)return;if(floorPointImeOwnsKeyV1(event.nativeEvent,floorPointImeTargetActiveV1(event.target))){event.stopPropagation();return;}const key=event.key;"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+          "outputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+          "edits": [
+            {
+              "before": " const status=session.numericDirty?",
+              "after": " const status=compositionActive?\"変換中・未配置\":session.numericDirty?"
+            },
+            {
+              "before": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';",
+              "after": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';\nimport {floorPointImeOwnsKeyV1,normalizeFloorPointImeNumericV1} from '../lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "export function parseFloorPointMmText(s:string):number|null{\n if(!/",
+              "after": "export function parseFloorPointMmText(s:string):number|null{\n s=normalizeFloorPointImeNumericV1(s);\n if(!/"
+            },
+            {
+              "before": " const xRef=useRef<HTMLInputElement>(null);",
+              "after": " const xRef=useRef<HTMLInputElement>(null);\n const compositionRef=useRef<HTMLInputElement|null>(null);\n const [compositionActive,setCompositionActive]=useState(false);\n const startComposition=(target:EventTarget|null)=>{if(!(target instanceof HTMLInputElement)||!target.hasAttribute('data-floor-point-ime-coordinate'))return;compositionRef.current?.removeAttribute('data-floor-point-ime-active');compositionRef.current=target;target.setAttribute('data-floor-point-ime-active','true');setCompositionActive(true);session.onNumericEdit();};\n const endComposition=(target:EventTarget|null)=>{if(!(target instanceof HTMLInputElement)||!target.hasAttribute('data-floor-point-ime-coordinate'))return;target.removeAttribute('data-floor-point-ime-active');if(compositionRef.current===target){compositionRef.current=null;setCompositionActive(false);}};"
+            },
+            {
+              "before": " const apply=()=>{const px=parseFloorPointMmText(x)",
+              "after": " const apply=()=>{if(compositionRef.current)return;const px=parseFloorPointMmText(x)"
+            },
+            {
+              "before": " const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape')",
+              "after": " const key=(event:KeyboardEvent)=>{event.stopPropagation();if(floorPointImeOwnsKeyV1(event.nativeEvent,compositionRef.current!==null))return;if(event.key==='Escape')"
+            },
+            {
+              "before": "const canNudge=!!session.point&&session.chosen&&!session.numericDirty;",
+              "after": "const canNudge=!!session.point&&session.chosen&&!session.numericDirty&&!compositionActive;"
+            },
+            {
+              "before": "aria-label=\"図面配置候補\" onKeyDown={key}",
+              "after": "aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)}"
+            },
+            {
+              "before": "disabled={session.numericDirty} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={onVisibleCenter}",
+              "after": "disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}"
+            },
+            {
+              "before": "<input ref={xRef} aria-label=\"配置中心 X ミリメートル\"",
+              "after": "<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\""
+            },
+            {
+              "before": "<input aria-label=\"配置中心 Y ミリメートル\"",
+              "after": "<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\""
+            },
+            {
+              "before": "disabled={currentX===null||currentY===null} onClick={apply}",
+              "after": "disabled={compositionActive||currentX===null||currentY===null} onClick={apply}"
+            },
+            {
+              "before": "overflowWrap:'anywhere'}} onClick={session.onRotate}>90°回転",
+              "after": "overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転"
+            },
+            {
+              "before": "disabled={!floorPointDraftMayCommit(session)||!exactShown} onClick={session.onConfirm}",
+              "after": "disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}"
+            }
+          ]
+        },
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 14662,
+            "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+            "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+          },
+          "inputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+          "outputSHA": "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098",
+          "edits": [
+            {
+              "before": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';",
+              "after": "import {floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';\r\nimport {floorPointCompactCenterV1} from '../lib/floorPointCompactTouchV1';"
+            },
+            {
+              "before": "  const floorPointTapRef=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);",
+              "after": "  const floorPointTapRef=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);\r\n  const floorPointTrayRef=useRef<HTMLElement>(null),floorPointToolbarRef=useRef<HTMLDivElement>(null),floorPointStatusRef=useRef<HTMLDivElement>(null);\r\n  const [floorPointCenterUnavailable,setFloorPointCenterUnavailable]=useState(false);"
+            },
+            {
+              "before": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly)return;const point=floorPointVisibleCenterV1(floorPointPilot.numericDirty,svgRef.current?.getBoundingClientRect()??null,toMeters,snapEnabled?snapStep:null);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}};",
+              "after": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly||floorPointPilot.numericDirty)return;\r\n    const visual=window.visualViewport;\r\n    const viewport=visual?{left:visual.offsetLeft,top:visual.offsetTop,width:visual.width,height:visual.height}:{left:0,top:0,width:window.innerWidth,height:window.innerHeight};\r\n    const point=floorPointCompactCenterV1(false,svgRef.current?.getBoundingClientRect()??null,containerRef.current?.getBoundingClientRect()??null,viewport,[floorPointTrayRef.current?.getBoundingClientRect()??null,floorPointToolbarRef.current?.getBoundingClientRect()??null,floorPointStatusRef.current?.getBoundingClientRect()??null],view,snapEnabled?snapStep:null);\r\n    setFloorPointCenterUnavailable(!point);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}\r\n  };\r\n  useEffect(()=>{setFloorPointCenterUnavailable(false);},[floorPointPilot?.point,floorPointPilot?.chosen,floorPointPilot?.numericDirty,floorPointPilot?.presetId]);"
+            },
+            {
+              "before": "ref={containerRef}>\r\n      <svg",
+              "after": "ref={containerRef} onPointerDownCapture={event=>{if(floorPointPilot&&event.target instanceof Node&&svgRef.current?.contains(event.target))setFloorPointCenterUnavailable(false);}}>\r\n      <svg"
+            },
+            {
+              "before": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter}/>",
+              "after": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter} trayRef={floorPointTrayRef} centerUnavailable={floorPointCenterUnavailable}/>"
+            },
+            {
+              "before": "<div className=\"editor2d-tools\" role=\"toolbar\"",
+              "after": "<div ref={floorPointToolbarRef} className=\"editor2d-tools\" role=\"toolbar\""
+            },
+            {
+              "before": "<div className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId}",
+              "after": "<div ref={floorPointStatusRef} className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId}"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 14662,
+            "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+            "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+          },
+          "inputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+          "outputSHA": "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458",
+          "edits": [
+            {
+              "before": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';",
+              "after": "import {useEffect,useId,useRef,useState,type KeyboardEvent,type PointerEvent,type RefObject} from 'react';\nimport {floorPointCompactDisclosureV1} from '../lib/floorPointCompactTouchV1';"
+            },
+            {
+              "before": "export function FloorPointPilotControls({session,onVisibleCenter}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void}){",
+              "after": "export function FloorPointPilotControls({session,onVisibleCenter,trayRef,centerUnavailable}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void;trayRef?:RefObject<HTMLElement|null>;centerUnavailable?:boolean}){"
+            },
+            {
+              "before": " const [compositionActive,setCompositionActive]=useState(false);",
+              "after": " const [compositionActive,setCompositionActive]=useState(false);\n const detailsId=useId();\n const [detailsOpen,setDetailsOpen]=useState(false);\n const disclosure=floorPointCompactDisclosureV1(detailsOpen,session.numericDirty,compositionActive);\n useEffect(()=>{if(session.numericDirty||compositionActive)setDetailsOpen(true);},[session.numericDirty,compositionActive]);"
+            },
+            {
+              "before": " return <section data-floor-point-controls=\"\" aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>\n  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>\n  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>{onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}>中央</button>}</div>\n  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>\n   <label>中心 X (mm)<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\" inputMode=\"decimal\" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>\n   <label>中心 Y (mm)<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\" inputMode=\"decimal\" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>\n  </div>\n  {session.onNudge&&<div data-floor-point-nudge=\"\" role=\"group\" aria-label=\"配置候補の方向調整\" style={{display:'grid',gridTemplateColumns:'minmax(65px,1.6fr) repeat(4,minmax(44px,1fr))',gap:4}}>\n   <select aria-label=\"配置候補の移動量\" value={nudgeStep} style={{minHeight:44,minWidth:0,width:'100%'}} onChange={e=>{const v=Number(e.target.value);if(isFloorPointNudgeStep(v))setNudgeStep(v);}}>\n    {FLOOR_POINT_NUDGE_STEPS.map(step=><option key={step} value={step}>{step/10} mm</option>)}\n   </select>\n   {([['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']] as const).map(([direction,ja,arrow])=><button key={direction} type=\"button\" aria-label={`配置候補を${ja}へ${nudgeStep/10} mm`} style={{minHeight:44,minWidth:44,padding:0}} disabled={!canNudge} onClick={()=>session.onNudge?.(direction,nudgeStep)}>{arrow}</button>)}\n  </div>}\n  <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:6}}>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} disabled={compositionActive||currentX===null||currentY===null} onClick={apply}>座標確認</button>\n   <button type=\"button\" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts=\"R\" style={{minHeight:44,minWidth:0,padding:'4px 2px',overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}>配置確定</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} onClick={session.onCancel}>取消</button>\n  </div>\n </section>;",
+              "after": " return <section ref={trayRef} data-floor-point-controls=\"\" data-floor-point-compact-tray=\"\" aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,maxHeight:'calc(100% - 16px)',overflowY:'auto',boxSizing:'border-box',margin:'auto',boxShadow:'0 3px 12px #0003'}}>\n  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>\n  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認{centerUnavailable&&<> · 中央候補なし・図面を選択</>}</div></div>\n  <div data-floor-point-primary-actions=\"\" style={{display:'flex',flexWrap:'wrap',gap:6}}>\n   {onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}>中央</button>}\n   <button type=\"button\" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts=\"R\" style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 2px',overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}>配置確定</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} onClick={session.onCancel}>取消</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 8px'}} aria-controls={detailsId} aria-expanded={disclosure.open} disabled={!disclosure.mayToggle} onClick={()=>{if(disclosure.mayToggle&&!compositionRef.current)setDetailsOpen(!disclosure.open);}}>座標・微調整</button>\n  </div>\n  <div id={detailsId} data-floor-point-advanced=\"\" hidden={!disclosure.open}>\n  <div style={{display:'grid',gap:6}}>\n  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>\n   <label>中心 X (mm)<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\" inputMode=\"decimal\" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>\n   <label>中心 Y (mm)<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\" inputMode=\"decimal\" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>\n  </div>\n  {session.onNudge&&<div data-floor-point-nudge=\"\" role=\"group\" aria-label=\"配置候補の方向調整\" style={{display:'flex',flexWrap:'wrap',gap:4}}>\n   <select aria-label=\"配置候補の移動量\" value={nudgeStep} style={{minHeight:44,minWidth:65,flex:'1 1 65px'}} onChange={e=>{const v=Number(e.target.value);if(isFloorPointNudgeStep(v))setNudgeStep(v);}}>\n    {FLOOR_POINT_NUDGE_STEPS.map(step=><option key={step} value={step}>{step/10} mm</option>)}\n   </select>\n   {([['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']] as const).map(([direction,ja,arrow])=><button key={direction} type=\"button\" aria-label={`配置候補を${ja}へ${nudgeStep/10} mm`} style={{minHeight:44,minWidth:44,flex:'1 1 44px',padding:0}} disabled={!canNudge} onClick={()=>session.onNudge?.(direction,nudgeStep)}>{arrow}</button>)}\n  </div>}\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} disabled={compositionActive||currentX===null||currentY===null} onClick={apply}>座標確認</button>\n  </div>\n  </div>\n </section>;"
+            }
+          ]
+        },
+        {
+          "file": "src/components/InspectorFloorPointPilot.tsx",
+          "module": "src/lib/inspectorCompactWallGapBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7168,
+            "sha256": "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8",
+            "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+          },
+          "inputSHA": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+          "outputSHA": "d44331c643b52d6a0c4168ed7bd660445f1c1c679713730965be75587b24aac7",
+          "edits": [
+            {
+              "before": "import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';",
+              "after": "import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';\r\nimport { InspectorCompactWallGapDisclosureV1 } from './InspectorCompactWallGapDisclosureV1';"
+            },
+            {
+              "before": "{commitFloorFixtureWallGap&&fixturePlacementMode(fixture)==='floor'&&floorGapWalls.length>0&&(\n            <fieldset className=\"property-fields\" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n              <label className=\"field\"><span>基準壁</span>\n                <select aria-label=\"床置き什器の基準壁\" value={chosenFloorGapWall?.id??''} onChange={event=>setFloorGapWallId(event.target.value)}>\n                  <option value=\"\">基準壁を選択</option>\n                  {floorGapWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>壁面との図面上の離れ</span>\n                <select aria-label=\"壁面離れ\" value={floorWallGapMm} onChange={event=>{setFloorWallGapMm(Number(event.target.value));setExactWallGapDraft(null);}}>\n                  {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>任意壁面離れ（mm）</span><input type=\"text\" inputMode=\"decimal\" aria-label=\"任意壁面離れ\" placeholder=\"空欄で上の定型寸法\" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>\n              <small role=\"status\" aria-label=\"壁面離れ配置確認\">{wallGapTarget===null?'0～3000mm・小数1桁まで入力':!chosenFloorGapWall?'基準壁を選択':wallGapPreview?.ok?`指定離れ ${wallGapTarget} mm に${isMgtxNominalReference(fixture)?'公称参考':'外形'}配置可能`:wallGapPreview?`配置不可：${{invalid:'対象/壁端/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[wallGapPreview.reason]}${wallGapPreview.blocker?' '+wallGapPreview.blocker:''}`:'未確認'}</small>\n              <button type=\"button\" className=\"secondary\" disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>\n              {(isMgtxNominalReference(fixture))&&<small className=\"hint model-reference-warning\" data-role=\"mgtx-nominal-precision-scope\">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}\n              <small className=\"hint\">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>\n            </fieldset>\n          )}",
+              "after": "{commitFloorFixtureWallGap&&fixturePlacementMode(fixture)==='floor'&&floorGapWalls.length>0&&(\n            <InspectorCompactWallGapDisclosureV1 key={'compact-wall-gap-'+fixture.id}\n              target={chosenFloorGapWall?{id:chosenFloorGapWall.id,name:chosenFloorGapWall.name}:null}\n              targetMm={wallGapTarget} preview={wallGapPreview} nominalReference={isMgtxNominalReference(fixture)}\n              disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n            <fieldset className=\"property-fields\" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n              <label className=\"field\"><span>基準壁</span>\n                <select style={{minHeight:44}} aria-label=\"床置き什器の基準壁\" value={chosenFloorGapWall?.id??''} onChange={event=>setFloorGapWallId(event.target.value)}>\n                  <option value=\"\">基準壁を選択</option>\n                  {floorGapWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>壁面との図面上の離れ</span>\n                <select style={{minHeight:44}} aria-label=\"壁面離れ\" value={floorWallGapMm} onChange={event=>{setFloorWallGapMm(Number(event.target.value));setExactWallGapDraft(null);}}>\n                  {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>任意壁面離れ（mm）</span><input type=\"text\" inputMode=\"decimal\" style={{minHeight:44}} aria-label=\"任意壁面離れ\" placeholder=\"空欄で上の定型寸法\" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>\n              <button type=\"button\" className=\"secondary\" style={{minHeight:44}} disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>\n              <small className=\"hint\">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>\n            </fieldset>\n            </InspectorCompactWallGapDisclosureV1>\n          )}"
+            }
+          ]
+        }
+      ],
+      "changedFiles": {
+        "src/components/Editor2DFloorPointPilot.tsx": [
+          324213,
+          "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098"
+        ],
+        "src/components/FloorPointPlacementPilotControls.tsx": [
+          13130,
+          "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458"
+        ],
+        "src/AppFloorPointPilot.tsx": [
+          277778,
+          "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5"
+        ],
+        "src/components/InspectorFloorPointPilot.tsx": [
+          212170,
+          "d44331c643b52d6a0c4168ed7bd660445f1c1c679713730965be75587b24aac7"
+        ]
+      },
+      "transformedSource": [
+        1504,
+        "a73b573652321aa4c86e8acaa04145b009b2ec97fa7b491dc7634d0666e25630"
+      ]
+    },
+    "compact-extended": {
+      "steps": [
+        {
+          "file": "src/lib/floorPointPlacementIntentV1.ts",
+          "module": "src/lib/floorPointExtendedPrivateBuildV2.ts",
+          "moduleMeta": {
+            "bytes": 9490,
+            "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+            "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+          },
+          "inputSHA": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+          "outputSHA": "6f4b8c55c4fa67365bd54d736e40fd89faa4008797ab055d8f213f579fadfb00",
+          "edits": [
+            {
+              "before": "export const FLOOR_POINT_PILOT_PRESETS=Object.freeze({\n 'tanico-tre-wt150nb':Object.freeze({mm:Object.freeze([1500,600,850] as const),sha:'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd'}),\n 'hoshizaki-hr120bt-handle683':Object.freeze({mm:Object.freeze([1200,683,1910] as const),sha:'53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64'}),\n 'storeexpress-61-535-29-1-black-board-double':Object.freeze({mm:Object.freeze([1226,876,1200] as const),sha:'e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf'}),\n});\n",
+              "after": "export const FLOOR_POINT_PILOT_PRESETS=Object.freeze({\n 'tanico-tre-wt150nb':Object.freeze({mm:Object.freeze([1500,600,850] as const),sha:'3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd',revision:'0.1.0',bytes:70140}),\n 'hoshizaki-hr120bt-handle683':Object.freeze({mm:Object.freeze([1200,683,1910] as const),sha:'53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64',revision:'0.1.0',bytes:118700}),\n 'storeexpress-61-535-29-1-black-board-double':Object.freeze({mm:Object.freeze([1226,876,1200] as const),sha:'e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf',revision:'0.1.0',bytes:61876}),\n 'tanico-tre-wt90nb':Object.freeze({mm:Object.freeze([900,600,850] as const),sha:'0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f',revision:'0.1.0',bytes:63680}),\n 'storeexpress-61-26-5-1-white-board-single':Object.freeze({mm:Object.freeze([926,478,1200] as const),sha:'02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b',revision:'0.1.0',bytes:42424}),\n 'maruzen-bs1096-bg950':Object.freeze({mm:Object.freeze([900,600,950] as const),sha:'2f08ae2f5835c4c207cf57327473736c274afc35c5966a76b5f155f28923402f',revision:'0.1.0',bytes:55072}),\n 'storeexpress-61-830-18-1-white-smalltop-open-h1100':Object.freeze({mm:Object.freeze([1200,600,1100] as const),sha:'aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2',revision:'0.1.0',bytes:85952}),\n 'rakudana-fos-900-470-1500-single-2shelf':Object.freeze({mm:Object.freeze([900,470,1500] as const),sha:'4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb',revision:'0.1.2',bytes:35560}),\n 'aichi-display-nkb120-back-open-box-shelf-reference':Object.freeze({mm:Object.freeze([1200,600,1500] as const),sha:'a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a',revision:'0.1.1',bytes:63396}),\n});\n"
+            },
+            {
+              "before": "n.revision!=='0.1.0'",
+              "after": "n.revision!==pin.revision"
+            },
+            {
+              "before": "n.byteLength!==asset.byteLength",
+              "after": "n.byteLength!==pin.bytes||n.byteLength!==asset.byteLength"
+            }
+          ]
+        },
+        {
+          "file": "src/components/InspectorFloorPointPilot.tsx",
+          "module": "src/lib/floorPointExtendedPrivateBuildV2.ts",
+          "moduleMeta": {
+            "bytes": 9490,
+            "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+            "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+          },
+          "inputSHA": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+          "outputSHA": "ee762750dd50b719837f6e4ee9e45b482df3e31239981e3382cfe197b1872407",
+          "edits": [
+            {
+              "before": ">{floorPointMode?'図面指定 · 3モデル':'図面で配置（試行）'}</button>",
+              "after": " aria-label={floorPointMode?'図面指定モード。自動配置へ切替':'自動配置モード。図面指定へ切替'}>{floorPointMode?('図面指定・床置き '+Object.keys(FLOOR_POINT_PILOT_PRESETS).length+'モデル'):'自動配置中 · 図面指定へ'}</button>"
+            },
+            {
+              "before": "<CatalogSupportPlacementDisclosure\n              options={catalogSupports.map(support=>({id:support.id,label:supportOptionLabel(support,catalogSupports)}))}\n              explicitId={explicitCatalogSupport?.id??''}\n              automaticName={selectedCatalogSupport?.name??'支持台未選択'}\n              automaticSummary={selectedCatalogSupport?supportOptionLabel(selectedCatalogSupport,catalogSupports):'支持台未選択'}\n              readOnly={readOnly} onChange={setCatalogSupportId}/>",
+              "after": "{!floorPointMode&&<CatalogSupportPlacementDisclosure\n              options={catalogSupports.map(support=>({id:support.id,label:supportOptionLabel(support,catalogSupports)}))}\n              explicitId={explicitCatalogSupport?.id??''}\n              automaticName={selectedCatalogSupport?.name??'支持台未選択'}\n              automaticSummary={selectedCatalogSupport?supportOptionLabel(selectedCatalogSupport,catalogSupports):'支持台未選択'}\n              readOnly={readOnly} onChange={setCatalogSupportId}/>}"
+            }
+          ]
+        },
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 5951,
+            "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+            "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+          },
+          "inputSHA": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+          "outputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+          "edits": [
+            {
+              "before": "import {floorPointTicksFromNumeric,floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';",
+              "after": "import {floorPointRotateShortcut} from '../lib/floorPointPlacementIntentV1';\r\nimport {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';"
+            },
+            {
+              "before": "  useEffect(()=>{if(!floorPointPilot)return;if(readOnly||footprintDraft",
+              "after": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly)return;const point=floorPointVisibleCenterV1(floorPointPilot.numericDirty,svgRef.current?.getBoundingClientRect()??null,toMeters,snapEnabled?snapStep:null);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}};\r\n  useEffect(()=>{if(!floorPointPilot)return;if(readOnly||footprintDraft"
+            },
+            {
+              "before": "          if(floorPointPilot.numericDirty)return; // Unapplied numeric text must not be silently replaced by keyboard nudge.\r\n          const p=floorPointPilot.point;if(!p)return;\r\n          const n=event.shiftKey?10:1;const dx=key==='ArrowLeft'?-n:key==='ArrowRight'?n:0,dy=key==='ArrowUp'?-n:key==='ArrowDown'?n:0;\r\n          if(dx||dy)floorPointPilot.onPoint(floorPointTicksFromNumeric(p.xDeciMm+dx,p.yDeciMm+dy),true);",
+              "after": "          if(floorPointPilot.numericDirty||event.ctrlKey||event.metaKey||event.altKey)return;\r\n          if(key==='Home'&&!event.repeat){chooseFloorPointVisibleCenter();return;}\r\n          const target=floorPointKeyboardNudgeV1(floorPointPilot.point,false,event);\r\n          if(target)floorPointPilot.onPoint(target,true);"
+            },
+            {
+              "before": "aria-keyshortcuts={`B O H Enter Escape Backspace + - 0 N P${focusSource?' F':''}`}",
+              "after": "aria-keyshortcuts={floorPointPilot?'Home ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown R Enter Escape':`B O H Enter Escape Backspace + - 0 N P${focusSource?' F':''}`}"
+            },
+            {
+              "before": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot}/>",
+              "after": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter}/>"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 5951,
+            "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+            "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+          },
+          "inputSHA": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+          "outputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+          "edits": [
+            {
+              "before": "export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession})",
+              "after": "export function FloorPointPilotControls({session,onVisibleCenter}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void})"
+            },
+            {
+              "before": "  <div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>",
+              "after": "  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>{onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={onVisibleCenter}>中央</button>}</div>"
+            }
+          ]
+        },
+        {
+          "file": "src/AppFloorPointPilot.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+          "outputSHA": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+          "edits": [
+            {
+              "before": "import {floorPointDraftMayCommit,type FloorPointPilotCanvasSession,type FloorPointPreview} from './components/FloorPointPlacementPilotControls';",
+              "after": "import {floorPointDraftMayCommit,type FloorPointPilotCanvasSession,type FloorPointPreview} from './components/FloorPointPlacementPilotControls';\r\nimport {floorPointImeCoordinateOwnsKeyV1,floorPointImeCoordinateTargetV1,floorPointImeTargetActiveV1} from './lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "const key=(e:KeyboardEvent)=>{if(!floorPointDraftRef.current)return;if(e.key==='Escape')",
+              "after": "const key=(e:KeyboardEvent)=>{if(!floorPointDraftRef.current||floorPointImeCoordinateOwnsKeyV1(e,floorPointImeCoordinateTargetV1(e.target),floorPointImeTargetActiveV1(e.target)))return;if(e.key==='Escape')"
+            }
+          ]
+        },
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+          "outputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+          "edits": [
+            {
+              "before": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';",
+              "after": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';\r\nimport {floorPointImeOwnsKeyV1,floorPointImeTargetActiveV1} from '../lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "onKeyDownCapture={event=>{if(!floorPointPilot)return;const key=event.key;",
+              "after": "onKeyDownCapture={event=>{if(!floorPointPilot)return;if(floorPointImeOwnsKeyV1(event.nativeEvent,floorPointImeTargetActiveV1(event.target))){event.stopPropagation();return;}const key=event.key;"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointImePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7712,
+            "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+            "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+          },
+          "inputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+          "outputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+          "edits": [
+            {
+              "before": " const status=session.numericDirty?",
+              "after": " const status=compositionActive?\"変換中・未配置\":session.numericDirty?"
+            },
+            {
+              "before": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';",
+              "after": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';\nimport {floorPointImeOwnsKeyV1,normalizeFloorPointImeNumericV1} from '../lib/floorPointImeBoundaryV1';"
+            },
+            {
+              "before": "export function parseFloorPointMmText(s:string):number|null{\n if(!/",
+              "after": "export function parseFloorPointMmText(s:string):number|null{\n s=normalizeFloorPointImeNumericV1(s);\n if(!/"
+            },
+            {
+              "before": " const xRef=useRef<HTMLInputElement>(null);",
+              "after": " const xRef=useRef<HTMLInputElement>(null);\n const compositionRef=useRef<HTMLInputElement|null>(null);\n const [compositionActive,setCompositionActive]=useState(false);\n const startComposition=(target:EventTarget|null)=>{if(!(target instanceof HTMLInputElement)||!target.hasAttribute('data-floor-point-ime-coordinate'))return;compositionRef.current?.removeAttribute('data-floor-point-ime-active');compositionRef.current=target;target.setAttribute('data-floor-point-ime-active','true');setCompositionActive(true);session.onNumericEdit();};\n const endComposition=(target:EventTarget|null)=>{if(!(target instanceof HTMLInputElement)||!target.hasAttribute('data-floor-point-ime-coordinate'))return;target.removeAttribute('data-floor-point-ime-active');if(compositionRef.current===target){compositionRef.current=null;setCompositionActive(false);}};"
+            },
+            {
+              "before": " const apply=()=>{const px=parseFloorPointMmText(x)",
+              "after": " const apply=()=>{if(compositionRef.current)return;const px=parseFloorPointMmText(x)"
+            },
+            {
+              "before": " const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape')",
+              "after": " const key=(event:KeyboardEvent)=>{event.stopPropagation();if(floorPointImeOwnsKeyV1(event.nativeEvent,compositionRef.current!==null))return;if(event.key==='Escape')"
+            },
+            {
+              "before": "const canNudge=!!session.point&&session.chosen&&!session.numericDirty;",
+              "after": "const canNudge=!!session.point&&session.chosen&&!session.numericDirty&&!compositionActive;"
+            },
+            {
+              "before": "aria-label=\"図面配置候補\" onKeyDown={key}",
+              "after": "aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)}"
+            },
+            {
+              "before": "disabled={session.numericDirty} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={onVisibleCenter}",
+              "after": "disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}"
+            },
+            {
+              "before": "<input ref={xRef} aria-label=\"配置中心 X ミリメートル\"",
+              "after": "<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\""
+            },
+            {
+              "before": "<input aria-label=\"配置中心 Y ミリメートル\"",
+              "after": "<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\""
+            },
+            {
+              "before": "disabled={currentX===null||currentY===null} onClick={apply}",
+              "after": "disabled={compositionActive||currentX===null||currentY===null} onClick={apply}"
+            },
+            {
+              "before": "overflowWrap:'anywhere'}} onClick={session.onRotate}>90°回転",
+              "after": "overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転"
+            },
+            {
+              "before": "disabled={!floorPointDraftMayCommit(session)||!exactShown} onClick={session.onConfirm}",
+              "after": "disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}"
+            }
+          ]
+        },
+        {
+          "file": "src/components/Editor2DFloorPointPilot.tsx",
+          "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 14662,
+            "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+            "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+          },
+          "inputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+          "outputSHA": "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098",
+          "edits": [
+            {
+              "before": "import {floorPointVisibleCenterV1,floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';",
+              "after": "import {floorPointKeyboardNudgeV1} from '../lib/floorPointKeyboardAnchorV1';\r\nimport {floorPointCompactCenterV1} from '../lib/floorPointCompactTouchV1';"
+            },
+            {
+              "before": "  const floorPointTapRef=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);",
+              "after": "  const floorPointTapRef=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);\r\n  const floorPointTrayRef=useRef<HTMLElement>(null),floorPointToolbarRef=useRef<HTMLDivElement>(null),floorPointStatusRef=useRef<HTMLDivElement>(null);\r\n  const [floorPointCenterUnavailable,setFloorPointCenterUnavailable]=useState(false);"
+            },
+            {
+              "before": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly)return;const point=floorPointVisibleCenterV1(floorPointPilot.numericDirty,svgRef.current?.getBoundingClientRect()??null,toMeters,snapEnabled?snapStep:null);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}};",
+              "after": "  const chooseFloorPointVisibleCenter=()=>{if(!floorPointPilot||readOnly||floorPointPilot.numericDirty)return;\r\n    const visual=window.visualViewport;\r\n    const viewport=visual?{left:visual.offsetLeft,top:visual.offsetTop,width:visual.width,height:visual.height}:{left:0,top:0,width:window.innerWidth,height:window.innerHeight};\r\n    const point=floorPointCompactCenterV1(false,svgRef.current?.getBoundingClientRect()??null,containerRef.current?.getBoundingClientRect()??null,viewport,[floorPointTrayRef.current?.getBoundingClientRect()??null,floorPointToolbarRef.current?.getBoundingClientRect()??null,floorPointStatusRef.current?.getBoundingClientRect()??null],view,snapEnabled?snapStep:null);\r\n    setFloorPointCenterUnavailable(!point);if(point){floorPointPilot.onPoint(point,true);svgRef.current?.focus();}\r\n  };\r\n  useEffect(()=>{setFloorPointCenterUnavailable(false);},[floorPointPilot?.point,floorPointPilot?.chosen,floorPointPilot?.numericDirty,floorPointPilot?.presetId]);"
+            },
+            {
+              "before": "ref={containerRef}>\r\n      <svg",
+              "after": "ref={containerRef} onPointerDownCapture={event=>{if(floorPointPilot&&event.target instanceof Node&&svgRef.current?.contains(event.target))setFloorPointCenterUnavailable(false);}}>\r\n      <svg"
+            },
+            {
+              "before": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter}/>",
+              "after": "<FloorPointPilotControls key={floorPointPilot.presetId} session={floorPointPilot} onVisibleCenter={chooseFloorPointVisibleCenter} trayRef={floorPointTrayRef} centerUnavailable={floorPointCenterUnavailable}/>"
+            },
+            {
+              "before": "<div className=\"editor2d-tools\" role=\"toolbar\"",
+              "after": "<div ref={floorPointToolbarRef} className=\"editor2d-tools\" role=\"toolbar\""
+            },
+            {
+              "before": "<div className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId}",
+              "after": "<div ref={floorPointStatusRef} className={`editor2d-status${footprintDraft ? ' is-footprint-drafting' : ''}`} id={statusId}"
+            }
+          ]
+        },
+        {
+          "file": "src/components/FloorPointPlacementPilotControls.tsx",
+          "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 14662,
+            "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+            "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+          },
+          "inputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+          "outputSHA": "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458",
+          "edits": [
+            {
+              "before": "import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';",
+              "after": "import {useEffect,useId,useRef,useState,type KeyboardEvent,type PointerEvent,type RefObject} from 'react';\nimport {floorPointCompactDisclosureV1} from '../lib/floorPointCompactTouchV1';"
+            },
+            {
+              "before": "export function FloorPointPilotControls({session,onVisibleCenter}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void}){",
+              "after": "export function FloorPointPilotControls({session,onVisibleCenter,trayRef,centerUnavailable}:{session:FloorPointPilotCanvasSession;onVisibleCenter?:()=>void;trayRef?:RefObject<HTMLElement|null>;centerUnavailable?:boolean}){"
+            },
+            {
+              "before": " const [compositionActive,setCompositionActive]=useState(false);",
+              "after": " const [compositionActive,setCompositionActive]=useState(false);\n const detailsId=useId();\n const [detailsOpen,setDetailsOpen]=useState(false);\n const disclosure=floorPointCompactDisclosureV1(detailsOpen,session.numericDirty,compositionActive);\n useEffect(()=>{if(session.numericDirty||compositionActive)setDetailsOpen(true);},[session.numericDirty,compositionActive]);"
+            },
+            {
+              "before": " return <section data-floor-point-controls=\"\" aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>\n  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>\n  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>{onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}>中央</button>}</div>\n  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>\n   <label>中心 X (mm)<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\" inputMode=\"decimal\" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>\n   <label>中心 Y (mm)<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\" inputMode=\"decimal\" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>\n  </div>\n  {session.onNudge&&<div data-floor-point-nudge=\"\" role=\"group\" aria-label=\"配置候補の方向調整\" style={{display:'grid',gridTemplateColumns:'minmax(65px,1.6fr) repeat(4,minmax(44px,1fr))',gap:4}}>\n   <select aria-label=\"配置候補の移動量\" value={nudgeStep} style={{minHeight:44,minWidth:0,width:'100%'}} onChange={e=>{const v=Number(e.target.value);if(isFloorPointNudgeStep(v))setNudgeStep(v);}}>\n    {FLOOR_POINT_NUDGE_STEPS.map(step=><option key={step} value={step}>{step/10} mm</option>)}\n   </select>\n   {([['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']] as const).map(([direction,ja,arrow])=><button key={direction} type=\"button\" aria-label={`配置候補を${ja}へ${nudgeStep/10} mm`} style={{minHeight:44,minWidth:44,padding:0}} disabled={!canNudge} onClick={()=>session.onNudge?.(direction,nudgeStep)}>{arrow}</button>)}\n  </div>}\n  <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:6}}>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} disabled={compositionActive||currentX===null||currentY===null} onClick={apply}>座標確認</button>\n   <button type=\"button\" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts=\"R\" style={{minHeight:44,minWidth:0,padding:'4px 2px',overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}>配置確定</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:0}} onClick={session.onCancel}>取消</button>\n  </div>\n </section>;",
+              "after": " return <section ref={trayRef} data-floor-point-controls=\"\" data-floor-point-compact-tray=\"\" aria-label=\"図面配置候補\" onKeyDown={key} onCompositionStart={e=>startComposition(e.target)} onCompositionEnd={e=>endComposition(e.target)} onBlur={e=>endComposition(e.target)} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,maxHeight:'calc(100% - 16px)',overflowY:'auto',boxSizing:'border-box',margin:'auto',boxShadow:'0 3px 12px #0003'}}>\n  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>\n  <div style={{display:'flex',alignItems:'center',gap:6}}><div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style={{fontSize:12,flex:1,minWidth:0}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認{centerUnavailable&&<> · 中央候補なし・図面を選択</>}</div></div>\n  <div data-floor-point-primary-actions=\"\" style={{display:'flex',flexWrap:'wrap',gap:6}}>\n   {onVisibleCenter&&<button type=\"button\" aria-label=\"表示中央を配置候補にする（未配置）\" title=\"表示中央を候補に・Home。矢印10 mm、Shift＋矢印100 mm\" disabled={session.numericDirty||compositionActive} style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 8px'}} onClick={()=>{if(!compositionRef.current)onVisibleCenter();}}>中央</button>}\n   <button type=\"button\" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts=\"R\" style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 2px',overflowWrap:'anywhere'}} disabled={compositionActive} onClick={()=>{if(!compositionRef.current)session.onRotate();}}>90°回転</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} disabled={compositionActive||!floorPointDraftMayCommit(session)||!exactShown} onClick={()=>{if(!compositionRef.current)session.onConfirm();}}>配置確定</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} onClick={session.onCancel}>取消</button>\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto',padding:'4px 8px'}} aria-controls={detailsId} aria-expanded={disclosure.open} disabled={!disclosure.mayToggle} onClick={()=>{if(disclosure.mayToggle&&!compositionRef.current)setDetailsOpen(!disclosure.open);}}>座標・微調整</button>\n  </div>\n  <div id={detailsId} data-floor-point-advanced=\"\" hidden={!disclosure.open}>\n  <div style={{display:'grid',gap:6}}>\n  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>\n   <label>中心 X (mm)<input ref={xRef} data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 X ミリメートル\" inputMode=\"decimal\" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>\n   <label>中心 Y (mm)<input data-floor-point-ime-coordinate=\"\" aria-label=\"配置中心 Y ミリメートル\" inputMode=\"decimal\" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>\n  </div>\n  {session.onNudge&&<div data-floor-point-nudge=\"\" role=\"group\" aria-label=\"配置候補の方向調整\" style={{display:'flex',flexWrap:'wrap',gap:4}}>\n   <select aria-label=\"配置候補の移動量\" value={nudgeStep} style={{minHeight:44,minWidth:65,flex:'1 1 65px'}} onChange={e=>{const v=Number(e.target.value);if(isFloorPointNudgeStep(v))setNudgeStep(v);}}>\n    {FLOOR_POINT_NUDGE_STEPS.map(step=><option key={step} value={step}>{step/10} mm</option>)}\n   </select>\n   {([['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']] as const).map(([direction,ja,arrow])=><button key={direction} type=\"button\" aria-label={`配置候補を${ja}へ${nudgeStep/10} mm`} style={{minHeight:44,minWidth:44,flex:'1 1 44px',padding:0}} disabled={!canNudge} onClick={()=>session.onNudge?.(direction,nudgeStep)}>{arrow}</button>)}\n  </div>}\n   <button type=\"button\" style={{minHeight:44,minWidth:44,flex:'1 1 auto'}} disabled={compositionActive||currentX===null||currentY===null} onClick={apply}>座標確認</button>\n  </div>\n  </div>\n </section>;"
+            }
+          ]
+        },
+        {
+          "file": "src/components/InspectorFloorPointPilot.tsx",
+          "module": "src/lib/inspectorCompactWallGapBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 7168,
+            "sha256": "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8",
+            "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+          },
+          "inputSHA": "ee762750dd50b719837f6e4ee9e45b482df3e31239981e3382cfe197b1872407",
+          "outputSHA": "ed5e6eac1a6acd66fc0d8e6db69c15c268c7bd054b05783d0932c612f717763e",
+          "edits": [
+            {
+              "before": "import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';",
+              "after": "import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';\r\nimport { InspectorCompactWallGapDisclosureV1 } from './InspectorCompactWallGapDisclosureV1';"
+            },
+            {
+              "before": "{commitFloorFixtureWallGap&&fixturePlacementMode(fixture)==='floor'&&floorGapWalls.length>0&&(\n            <fieldset className=\"property-fields\" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n              <label className=\"field\"><span>基準壁</span>\n                <select aria-label=\"床置き什器の基準壁\" value={chosenFloorGapWall?.id??''} onChange={event=>setFloorGapWallId(event.target.value)}>\n                  <option value=\"\">基準壁を選択</option>\n                  {floorGapWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>壁面との図面上の離れ</span>\n                <select aria-label=\"壁面離れ\" value={floorWallGapMm} onChange={event=>{setFloorWallGapMm(Number(event.target.value));setExactWallGapDraft(null);}}>\n                  {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>任意壁面離れ（mm）</span><input type=\"text\" inputMode=\"decimal\" aria-label=\"任意壁面離れ\" placeholder=\"空欄で上の定型寸法\" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>\n              <small role=\"status\" aria-label=\"壁面離れ配置確認\">{wallGapTarget===null?'0～3000mm・小数1桁まで入力':!chosenFloorGapWall?'基準壁を選択':wallGapPreview?.ok?`指定離れ ${wallGapTarget} mm に${isMgtxNominalReference(fixture)?'公称参考':'外形'}配置可能`:wallGapPreview?`配置不可：${{invalid:'対象/壁端/形状未確認',outside:'建物外形・空洞',fixture:'他の床置き什器',wall:'壁外形',obstacle:'障害物',core:'階段・EV等'}[wallGapPreview.reason]}${wallGapPreview.blocker?' '+wallGapPreview.blocker:''}`:'未確認'}</small>\n              <button type=\"button\" className=\"secondary\" disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>\n              {(isMgtxNominalReference(fixture))&&<small className=\"hint model-reference-warning\" data-role=\"mgtx-nominal-precision-scope\">公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。</small>}\n              <small className=\"hint\">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>\n            </fieldset>\n          )}",
+              "after": "{commitFloorFixtureWallGap&&fixturePlacementMode(fixture)==='floor'&&floorGapWalls.length>0&&(\n            <InspectorCompactWallGapDisclosureV1 key={'compact-wall-gap-'+fixture.id}\n              target={chosenFloorGapWall?{id:chosenFloorGapWall.id,name:chosenFloorGapWall.name}:null}\n              targetMm={wallGapTarget} preview={wallGapPreview} nominalReference={isMgtxNominalReference(fixture)}\n              disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n            <fieldset className=\"property-fields\" disabled={readOnly||selectedCount>1||!canPreciselyNudgeFixture(fixture,fixtures)}>\n              <label className=\"field\"><span>基準壁</span>\n                <select style={{minHeight:44}} aria-label=\"床置き什器の基準壁\" value={chosenFloorGapWall?.id??''} onChange={event=>setFloorGapWallId(event.target.value)}>\n                  <option value=\"\">基準壁を選択</option>\n                  {floorGapWalls.map(wall=><option key={wall.id} value={wall.id}>{wall.name}（X{mm(wall.start.x)} / Y{mm(wall.start.y)}mm / {wall.id.slice(-6)}）</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>壁面との図面上の離れ</span>\n                <select style={{minHeight:44}} aria-label=\"壁面離れ\" value={floorWallGapMm} onChange={event=>{setFloorWallGapMm(Number(event.target.value));setExactWallGapDraft(null);}}>\n                  {FLOOR_WALL_GAPS_MM.map(gap=><option key={gap} value={gap}>{gap} mm</option>)}\n                </select>\n              </label>\n              <label className=\"field\"><span>任意壁面離れ（mm）</span><input type=\"text\" inputMode=\"decimal\" style={{minHeight:44}} aria-label=\"任意壁面離れ\" placeholder=\"空欄で上の定型寸法\" value={exactWallGapText} onChange={event=>setExactWallGapDraft({id:fixture.id,text:event.target.value})}/></label>\n              <button type=\"button\" className=\"secondary\" style={{minHeight:44}} disabled={!chosenFloorGapWall||wallGapTarget===null} onClick={()=>chosenFloorGapWall&&wallGapTarget!==null&&onFloorFixtureWallGap(fixture.id,chosenFloorGapWall.id,wallGapTarget)}>壁面離れを合わせる</button>\n              <small className=\"hint\">現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。</small>\n            </fieldset>\n            </InspectorCompactWallGapDisclosureV1>\n          )}"
+            }
+          ]
+        }
+      ],
+      "changedFiles": {
+        "src/lib/floorPointPlacementIntentV1.ts": [
+          14909,
+          "6f4b8c55c4fa67365bd54d736e40fd89faa4008797ab055d8f213f579fadfb00"
+        ],
+        "src/components/InspectorFloorPointPilot.tsx": [
+          212379,
+          "ed5e6eac1a6acd66fc0d8e6db69c15c268c7bd054b05783d0932c612f717763e"
+        ],
+        "src/components/Editor2DFloorPointPilot.tsx": [
+          324213,
+          "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098"
+        ],
+        "src/components/FloorPointPlacementPilotControls.tsx": [
+          13130,
+          "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458"
+        ],
+        "src/AppFloorPointPilot.tsx": [
+          277778,
+          "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5"
+        ]
+      },
+      "transformedSource": [
+        1504,
+        "ecab40b9f7d8e22ff558ca4b4f08b2534275e84501433eb4a79cfdc4ca588d2a"
+      ]
+    },
+    "tenant": {
+      "steps": [
+        {
+          "file": "src/App.tsx",
+          "module": "src/lib/tenantHandoffCoveragePrivateBuildV1.ts",
+          "moduleMeta": {
+            "bytes": 3598,
+            "sha256": "14d6181c00b53d38e308098bcf61abaca828230677e9062adc490d8c2da55fc3",
+            "git": "71fcc35ab2e03359de0bb21a168ccff140f3416e"
+          },
+          "inputSHA": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+          "outputSHA": "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e",
+          "edits": [
+            {
+              "before": "import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';",
+              "after": "import {TenantConstraintAuditPanel} from './components/TenantConstraintAuditPanel';\r\nimport {TenantHandoffCoveragePanelV1} from './components/TenantHandoffCoveragePanelV1';"
+            },
+            {
+              "before": "            {rightTab === 'check' && viewMode==='plan' && tenantContext!==undefined && <TenantConstraintAuditPanel\r\n",
+              "after": "            {rightTab === 'check' && viewMode==='plan' && tenantContext!==undefined && <TenantHandoffCoveragePanelV1 key={tenantContext.id+':'+resolvedActiveLevelId+':coverage'} document={documentValue} activeLevelId={resolvedActiveLevelId}/>}\r\n            {rightTab === 'check' && viewMode==='plan' && tenantContext!==undefined && <TenantConstraintAuditPanel\r\n"
+            }
+          ]
+        }
+      ],
+      "changedFiles": {
+        "src/App.tsx": [
+          268825,
+          "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e"
+        ]
+      },
+      "transformedSource": [
+        1504,
+        "b6701a2cfab20f700ab46b2fcbcc278d63d30de7e42a34e9052fc83796468b4e"
+      ]
+    },
+    "archive-v3": {
+      "steps": [
+        {
+          "file": "src/App.tsx",
+          "module": "src/lib/archiveGeneratedPrivateBuildTransformV1.ts",
+          "moduleMeta": {
+            "bytes": 4515,
+            "sha256": "ce6e8096b0fcf7c23cfc0d479032327729ae2c0985439134f4d1351bdb3dc8a8",
+            "git": "0a09cb0f6c40f38dff65f12192ca6faf0315ccd1"
+          },
+          "inputSHA": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+          "outputSHA": "c42d6f5170e7ecf93b3820b73ff5e656696da1f65329b37617108989cf18d5e1",
+          "edits": [
+            {
+              "before": "import { ExportPanel } from './components/ExportPanel';",
+              "after": "import { ExportPanel } from './components/ExportPanel';\r\nimport {ArchiveGeneratedReferencePanelV1} from './components/ArchiveGeneratedReferencePanelV1';\r\nimport type {ArchiveReadScope} from './lib/archiveGeneratedReferenceSourceV1';"
+            },
+            {
+              "before": "  const walkthroughSidecar=useWalkthroughSidecarAppSession(documentValue,walkthroughReplacementEpoch,walkthroughReplacementRef,{",
+              "after": "  const archivePrivateReferenceScope:ArchiveReadScope={owner:history,present:history.present,replacementEpoch:walkthroughReplacementEpoch,levelGeneration:levelSelectionGenerationRef.current,modeGeneration:interactionModeTransitionGenerationRef.current,levelId:resolvedActiveLevelId,mode:interactionMode,enabled:viewMode==='plan'&&rightTab==='view'&&rightPanelOpen&&!focusMode&&activeDrawer!=='left'&&!topologyPending&&!appDialog.open&&!dimensionReferenceSession&&!tenantConceptActive&&!tenantConceptIntent&&pendingThreeExports===0&&!gestureBaseRef.current};\r\n  const archivePrivateReferenceScopeRef=useRef(archivePrivateReferenceScope);archivePrivateReferenceScopeRef.current=archivePrivateReferenceScope;\r\n  const readArchivePrivateReferenceScope=useCallback(()=>{const s=archivePrivateReferenceScopeRef.current;const live=frontageAuthoringLiveRef.current;return appMountedRef.current&&s.enabled&&presentRef.current===s.present&&walkthroughReplacementRef.current===s.replacementEpoch&&activeLevelIdRef.current===s.levelId&&levelSelectionGenerationRef.current===s.levelGeneration&&interactionModeTransitionGenerationRef.current===s.modeGeneration&&interactionModeRef.current===s.mode&&live.viewMode==='plan'&&live.rightTab==='view'&&!live.topologyPending&&!gestureBaseRef.current&&!tenantConceptActiveRef.current?s:null;},[]);\r\n  const walkthroughSidecar=useWalkthroughSidecarAppSession(documentValue,walkthroughReplacementEpoch,walkthroughReplacementRef,{"
+            },
+            {
+              "before": "          <div id=\"right-tabpanel\" className=\"tab-body\" role=\"tabpanel\" aria-labelledby={`right-tab-${rightTab}`}>",
+              "after": "          <div id=\"right-tabpanel\" className=\"tab-body\" role=\"tabpanel\" aria-labelledby={`right-tab-${rightTab}`}>\r\n            {archivePrivateReferenceScope.enabled&&<ArchiveGeneratedReferencePanelV1 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>}"
+            }
+          ]
+        },
+        {
+          "file": "src/App.tsx",
+          "module": "src/lib/archiveGeneratedPrivateBuildTransformV2.ts",
+          "moduleMeta": {
+            "bytes": 2398,
+            "sha256": "d081880c3dfea90bc1e3f597b78f7e3fc1caec85ecc48aecf622121befb089ec",
+            "git": "b238630ae26eddea6889a860fda974c5b9e4cdf0"
+          },
+          "inputSHA": "c42d6f5170e7ecf93b3820b73ff5e656696da1f65329b37617108989cf18d5e1",
+          "outputSHA": "16b9041ee55189548d802749125c5f0fbbb4726189ea549b44a66c89e878920b",
+          "edits": [
+            {
+              "before": "import {ArchiveGeneratedReferencePanelV1} from './components/ArchiveGeneratedReferencePanelV1';",
+              "after": "import {ArchiveGeneratedReferencePanelV2} from './components/ArchiveGeneratedReferencePanelV2';"
+            },
+            {
+              "before": "<ArchiveGeneratedReferencePanelV1 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>",
+              "after": "<ArchiveGeneratedReferencePanelV2 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>"
+            }
+          ]
+        },
+        {
+          "file": "src/App.tsx",
+          "module": "src/lib/archiveGeneratedPrivateBuildTransformV3.ts",
+          "moduleMeta": {
+            "bytes": 2928,
+            "sha256": "806d5b205f10cfa4a9a391f11db3c6605e6b4ccd85194c67e3790b2c2670b56b",
+            "git": "e8b721de41c2595eb3f00e7653c5ca6f4c8fe26d"
+          },
+          "inputSHA": "16b9041ee55189548d802749125c5f0fbbb4726189ea549b44a66c89e878920b",
+          "outputSHA": "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602",
+          "edits": [
+            {
+              "before": "import {ArchiveGeneratedReferencePanelV2} from './components/ArchiveGeneratedReferencePanelV2';",
+              "after": "import {ArchiveGeneratedReferencePanelV3} from './components/ArchiveGeneratedReferencePanelV3';"
+            },
+            {
+              "before": "<ArchiveGeneratedReferencePanelV2 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>",
+              "after": "<ArchiveGeneratedReferencePanelV3 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>"
+            }
+          ]
+        },
+        {
+          "file": "src/components/ArchiveGeneratedReferencePanelV1.tsx",
+          "module": "src/lib/archiveBL031PrivateLegacyTransformV1.ts",
+          "moduleMeta": {
+            "bytes": 1708,
+            "sha256": "faed79ec53e687ade758343785c51cacececb8b4877ae0a8d02628adbe54088c",
+            "git": "873904ad0833c0bdaee73615f17d798a0a5e2d21"
+          },
+          "inputSHA": "b2e9061422d922345fca5499a6fb1c9106e39cd0124eb79c4e6371f15dd9a147",
+          "outputSHA": "65b8fab9ecb20ee29abbdbae2d12c9a50906d00992907f7e07a927a91b5b069b",
+          "edits": [
+            {
+              "before": "import {loadPrivateGeneratedArchiveReference} from '../lib/archiveGeneratedPrivateLoaderV1';",
+              "after": "import {loadPrivateGeneratedArchiveReference} from '../lib/archiveGeneratedPrivateLoaderV1';\nimport {ArchiveBL031PlanComparisonCardV1} from './ArchiveBL031PlanComparisonCardV1';"
+            },
+            {
+              "before": "    <span style={{fontSize:12}}>{v.receipt.support}</span>",
+              "after": "    <span style={{fontSize:12}}>{v.receipt.support}</span>\n    {v.lease&&v.receipt.reservation==='BL031'&&<ArchiveBL031PlanComparisonCardV1 scope={scope} readScope={readScope} lease={v.lease}/>}"
+            }
+          ]
+        }
+      ],
+      "changedFiles": {
+        "src/App.tsx": [
+          270167,
+          "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602"
+        ],
+        "src/components/ArchiveGeneratedReferencePanelV1.tsx": [
+          12169,
+          "65b8fab9ecb20ee29abbdbae2d12c9a50906d00992907f7e07a927a91b5b069b"
+        ]
+      },
+      "transformedSource": [
+        1504,
+        "2581ebf02347e6d523d666e0c6f162f1b3f41e1438c42f487095b36cb3ced922"
+      ]
+    }
+  },
+  "expectedDefaultTsc": [
+    "app",
+    "node"
+  ],
+  "expectedTransformedTsc": [
+    "compact",
+    "compact-extended",
+    "tenant",
+    "archive-v3"
+  ],
+  "noStageOrActual": true,
+  "noBrowser": true,
+  "noAdoption": true
+}

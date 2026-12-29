@@ -1,0 +1,53 @@
+{
+  "terminal": "SOURCE_ONLY_COMBINED1504_SIX_TSC_ROOT_PREREG",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "initialActual": "d84378ead296f97aac7603e41299491d990c0f71",
+  "entries": [
+    {
+      "file": "run-tsc.py",
+      "bytes": 5964,
+      "sha256": "d77818f66e41473ff8687427cbf9126d4a55439b41d88bea7b3cd487dfc308aa",
+      "git": "5a97f2a956ed7602a8a698cdd24aae3234ec9d14",
+      "path": "evidence/floorplan-combined1490-source-prereg/run-tsc.py"
+    },
+    {
+      "file": "tsc-plan.json",
+      "bytes": 84521,
+      "sha256": "3155dca6a3700d28edc7be4b13a287cf9cb57085180ff862528d77c7b2883efe",
+      "git": "1485a2f25483ded74d3e7a78052f58f44d18ff03",
+      "path": "evidence/floorplan-combined1490-source-prereg/tsc-plan.json"
+    },
+    {
+      "file": "prepare-tsc-plan.py",
+      "bytes": 5029,
+      "sha256": "3d751e0dbde7e62d49d09335347ebc3c786da3cf964d2922e38904dca2d49906",
+      "git": "db692ec2423ec3dc5b3043fba69650f60a3620e6",
+      "path": "evidence/floorplan-combined1490-source-prereg/prepare-tsc-plan.py"
+    }
+  ],
+  "rootCommand": "python -B /tmp/floorplan-combined1490-source-prereg/run-tsc.py --root-authorized-combined1504-tsc",
+  "expectedProfiles": {
+    "compact": [
+      1504,
+      "a73b573652321aa4c86e8acaa04145b009b2ec97fa7b491dc7634d0666e25630"
+    ],
+    "compact-extended": [
+      1504,
+      "ecab40b9f7d8e22ff558ca4b4f08b2534275e84501433eb4a79cfdc4ca588d2a"
+    ],
+    "tenant": [
+      1504,
+      "b6701a2cfab20f700ab46b2fcbcc278d63d30de7e42a34e9052fc83796468b4e"
+    ],
+    "archive-v3": [
+      1504,
+      "2581ebf02347e6d523d666e0c6f162f1b3f41e1438c42f487095b36cb3ced922"
+    ]
+  },
+  "noStageOrTscExecuted": true,
+  "noBrowser": true,
+  "noAdoption": true
+}
