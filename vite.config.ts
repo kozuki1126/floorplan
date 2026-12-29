@@ -21,6 +21,7 @@ import {resolveExternalBuiltinDeliveryPrivateV1,transformExternalBuiltinDelivery
 import {resolveFloorPointExtendedPrivateBuildV2,transformFloorPointExtendedIntentV2,transformFloorPointExtendedInspectorV2} from './src/lib/floorPointExtendedPrivateBuildV2';
 import {resolveFloorPointKeyboardAnchorBuildV1,transformFloorPointKeyboardEditorV1,transformFloorPointKeyboardControlsV1} from './src/lib/floorPointKeyboardAnchorPrivateBuildV1';
 import {resolveFloorPointImeBuildV1,transformFloorPointImeAppV1,transformFloorPointImeEditorV1,transformFloorPointImeControlsV1} from './src/lib/floorPointImePrivateBuildV1';
+import {resolveFloorPointCompactTouchBuildV1,transformFloorPointCompactEditorV1,transformFloorPointCompactControlsV1} from './src/lib/floorPointCompactTouchPrivateBuildV1';
 
 // Private source pilots only. Neither alias participates in the ordinary graph
 // unless its exact developer flag is explicitly set to the literal value 1.
@@ -41,6 +42,7 @@ const externalBuiltinDeliveryV1=resolveExternalBuiltinDeliveryPrivateV1(process.
 const floorPointExtended=resolveFloorPointExtendedPrivateBuildV2(process.env);
 const floorPointKeyboardAnchor=resolveFloorPointKeyboardAnchorBuildV1(process.env);
 const floorPointIme=resolveFloorPointImeBuildV1(process.env);
+const floorPointCompactTouch=resolveFloorPointCompactTouchBuildV1(process.env);
 const openingPairPanelPath=fileURLToPath(new URL('./src/components/ExportPanel.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairPlugin:Plugin={name:'floorplan-private-opening-pair-v2',enforce:'pre',transform(code,id){
@@ -121,6 +123,12 @@ const floorPointImePlugin:Plugin={name:'floorplan-private-floor-point-ime-bounda
  if(path===floorPointKeyboardControlsPath)return {code:transformFloorPointImeControlsV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
  return null;
 }};
+const floorPointCompactTouchPlugin:Plugin={name:'floorplan-private-floor-point-compact-touch-v1',enforce:'pre',transform(code,id){
+ const path=id.replace(/\\/g,'/');
+ if(path===floorPointKeyboardEditorPath)return {code:transformFloorPointCompactEditorV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+ if(path===floorPointKeyboardControlsPath)return {code:transformFloorPointCompactControlsV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+ return null;
+}};
 const pilotAliases=[
   ...(floorPointPilot?[{find:/^\.\/App$/,replacement:fileURLToPath(new URL('./src/AppFloorPointPilot.tsx',import.meta.url))}]:[]),
   ...(fictionalCatalogPilot?[{find:/^\.\/components\/ExportPanel$/,replacement:fileURLToPath(new URL('./src/components/ExportPanelFictionalCatalogPilot.tsx',import.meta.url))}]:[]),
@@ -129,7 +137,7 @@ export default defineConfig({
   assetsInclude: ['**/*.glb'],
   define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },

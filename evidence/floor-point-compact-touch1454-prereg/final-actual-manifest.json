@@ -1,0 +1,97 @@
+{
+  "terminal": "PASS_COMPACT1458_DORMANT_SOURCE_STATIC_AND_RAW_ONLY",
+  "baseCommit": "1d29da0c4cab5d6b90a945da536d12c1d3c279ec",
+  "baseSource": [
+    1454,
+    "f5539da9f43cefa0823fe4b8ae2f0a3213b54e74d769ce00b461ee134a7b3b8f"
+  ],
+  "candidateSource": [
+    1458,
+    "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "sourceEntries": {
+    "src/lib/floorPointCompactTouchPrivateBuildV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 6054,
+        "sha256": "1b36b49a5b000a605c6a24fe9335b236b11283bd63048262857df56c2743c91e",
+        "git": "8bf334d0aacf93155984f8848c8d77cb786b45b1"
+      }
+    },
+    "src/lib/floorPointCompactTouchPrivateBuildV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 14662,
+        "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+        "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+      }
+    },
+    "src/lib/floorPointCompactTouchV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 3532,
+        "sha256": "088eac8a66be15f1cec654e2225f01fbccda4829d850c722edf954bf23d7f905",
+        "git": "db5d18bdbc3b481624f146d483ab93a65560c3d8"
+      }
+    },
+    "src/lib/floorPointCompactTouchV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 3955,
+        "sha256": "074573afbff02359bf90085ba39c659b3a77327f31115e70f297189bcf2d8e81",
+        "git": "62c9c894a46fd111e4acdd120fc9f8b87584d99f"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 15723,
+        "sha256": "b1d0c0580117dad00637f168eed6e5f1dfebc611905a51882df1557f8c71e7cb",
+        "git": "0b97f08cbc7a37e079cf7faf46f4cca9b2190fc2"
+      },
+      "new": {
+        "bytes": 16546,
+        "sha256": "bb458c9de7733bd54b6a86f6a16e871249bb74480de33776615f5f246e77ff55",
+        "git": "2a9ec60feacfbe80c66b88d4acce79829846f66c"
+      }
+    }
+  },
+  "evidence": {
+    "prereg": "fe973454e19b1bab1dc120c77d018da7d9066ebb",
+    "sourceManifest": "68e5a8a73bb819f16c5fa1e7385510b90de95e4d",
+    "runnerManifest": "d5f49d52d351894aea13abd2f32791d921b2596d",
+    "initialActualManifest": "d0a1cc8bdbea5064fe9fc38db84c674bbc1d59f0",
+    "targetActualManifest": "b5b26cb8dfff2626bc67e47f9389edfaf25c9d12",
+    "archiveHelper": "98219f73fc984793aaf50315284180f1e240a84a",
+    "staticPack": "f725c26e1547651897d5006e0dd17d1dbcc60dfc",
+    "staticActualManifest": "453d6507f59caae0136d44584e70b7049ccd3cac",
+    "rawPack": "71fb373963998b1a58d3453d3f1fea2a656224cc",
+    "rawActualManifest": "3bf8e9c41253c242f44d522c29a2bd3596c3b396"
+  },
+  "actual": {
+    "newTargetDefault16": true,
+    "newTargetCompact16": true,
+    "widerDefault61": true,
+    "widerCompact61": true,
+    "widerCompactExtended35": true,
+    "tsc4": true,
+    "staticOld22DirectExact": true,
+    "staticNew2IndexOnly": true,
+    "static10ExpectedRejectNoDist": true,
+    "ordinaryRaw54DirectExact": true,
+    "fullNativePdfRaw22DirectExact": true,
+    "resultCountsAreModeSpecificNotUniqueTotal": true
+  },
+  "runtimeFlag": "VITE_FLOOR_POINT_COMPACT_TOUCH_V1",
+  "defaultOff": true,
+  "noBrowserOrOSActual": true,
+  "noProductionActivation": true,
+  "noMainRefMutation": true,
+  "remaining": [
+    "Actual desktop/mobile 1440/390/320 plan visibility, 44px reach and occlusion metrics, real keyboard/touch and Japanese IME, exact candidate/native Undo/Redo; currently browser unsupported or loopback refused.",
+    "No practical placement fit/operation/installation certification."
+  ]
+}
