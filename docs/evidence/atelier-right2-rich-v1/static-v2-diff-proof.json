@@ -1,0 +1,16 @@
+PASS_V2_COMPILE_NO_RENDER
+--- V1
++++ V2
+@@ -46,9 +46,9 @@
+    y,x=np.where(am==lookup[k]);need(len(x)>=80,'each apparel>=80 actual source pixels '+k);occ.append(dict(role=k,pixels=len(x),bbox=[int(x.min()),int(y.min()),int(x.max())+1,int(y.max())+1]))
+   need(sum(x['pixels']for x in occ)>=300,'combined apparel>=300')
+   # Existing source C2 continuous path remains physically clear; do not admit new video composition.
+-  st=json.loads(read(P('/tmp/atelier-short-pilot-v2/static-actual.json'),'90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06'));plan=gitread(P('/tmp/atelier-short-pilot-v2/selected-plan.json'),'fa8b3c3da72ef38ba4c96a685888ac4213a2615e')
++  c2Static=json.loads(read(P('/tmp/atelier-short-pilot-v2/static-actual.json'),'90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06'));plan=gitread(P('/tmp/atelier-short-pilot-v2/selected-plan.json'),'fa8b3c3da72ef38ba4c96a685888ac4213a2615e')
+   body=[]
+-  for row0,w in zip(plan['continuous'],st['continuous']):
++  for row0,w in zip(plan['continuous'],c2Static['continuous']):
+    e=Vector(row0['position']);f=(Vector(row0['aim'])-e).normalized();q=f.to_track_quat('-Z','Y');rr=q@Vector((1,0,0));uu=q@Vector((0,1,0))
+    dn=src.hit(full,e,Vector((0,0,-1)));up=src.hit(full,e,Vector((0,0,1)))
+    need(dn and dn['owner']==w['floor']['owner'] and abs(dn['distanceM']-w['floor']['distanceM'])<=2e-5 and up and up['owner']==w['head']['owner'] and abs(up['distanceM']-w['head']['distanceM'])<=2e-5,'C2 floor/head retained')
+

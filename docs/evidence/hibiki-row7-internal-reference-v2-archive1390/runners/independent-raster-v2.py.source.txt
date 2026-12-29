@@ -1,0 +1,138 @@
+"""Actual full reference SVG local row7 correction, fixed union ROI, unoccluded façade glyph baseline. No package/public adoption."""
+from pathlib import Path as P
+from lxml import etree as E
+from PIL import Image
+import numpy as np,hashlib,json,math,subprocess,csv,io,sys
+I=P('/tmp/hibiki-row7-internal-reference-v2-archive1390-actual');A=P('/tmp/hibiki-row7-internal-reference-v2-archive1390-independent-actual');O=P('/tmp/hibiki-linked-primary-v3-1352-actual')
+H=lambda b:hashlib.sha256(b).hexdigest();read=lambda p:json.loads(p.read_bytes());N={'s':'http://www.w3.org/2000/svg'}
+r=read(I/'receipt.json');assert r['terminal']=='HIBIKI_ROW7_INTERNAL_REFERENCE_V2_RAW_PENDING_INDEPENDENT'
+for k,v in r['outputs'].items():b=(I/k).read_bytes();assert v=={'bytes':len(b),'sha256':H(b)}
+raw={k:(I/n).read_bytes()for k,n in [('a0','a0.svg'),('b','b.svg'),('a1','a1.svg'),('u','u-unoccluded.svg')]}
+assert raw['a0']==raw['a1']==(O/'sheets/FP-01.svg').read_bytes()
+oldHold=P('/tmp/hibiki-row7-internal-reference-v1-route1377-independent-v2-actual');oldRaw=P('/tmp/hibiki-row7-internal-reference-v1-route1377-actual')
+oldMetrics=json.loads(P('/tmp/hibiki-row7-route1377-v2-hold-offline-metrics.json').read_bytes());assert oldMetrics['terminal']=='ROW7_V2_ACTUAL_HOLD_GLYPH_MARGIN' and oldMetrics['minimumGlyphMarginSvg']<3 and not oldMetrics['actualWholeCandidatePass']
+assert raw['u']==(oldRaw/'u-unoccluded.svg').read_bytes() and raw['a0']==(oldRaw/'a0.svg').read_bytes() and raw['b']!=(oldRaw/'b.svg').read_bytes()
+
+assert (I/'source.canonical.json').read_bytes()==(O/'source.canonical.json').read_bytes() and (I/'prior-linked-manifest.json').read_bytes()==(O/'manifest.json').read_bytes()
+trees={k:E.fromstring(v,E.XMLParser(resolve_entities=False,no_network=True))for k,v in raw.items()}
+old=trees['a0'];new=trees['b'];u=trees['u']
+oldMarks=old.xpath('//s:g[@data-zone-label]',namespaces=N);newMarks=new.xpath('//s:g[@data-zone-label]',namespaces=N)
+assert len(oldMarks)==len(newMarks)==9 and [x.get('data-zone-label')for x in oldMarks]==[x.get('data-zone-label')for x in newMarks]
+for a,b in zip(oldMarks,newMarks):
+ if a.get('data-zone-label')!='7':assert E.tostring(a)==E.tostring(b)
+q=new.xpath('//s:g[@data-zone-label="7"]',namespaces=N)[0];assert q.get('data-label-mode')=='reference-internal' and q.get('data-source-zone-id')=='zone-fictional-mini-super-hibiki-20261227-bagging' and q.get('data-linked-sheet')=='FP-01-Z01'
+assert q.xpath('s:text',namespaces=N)[0].text=='7' and not new.xpath('//*[@data-zone-leader="7"]',namespaces=N)
+rect=q.xpath('./s:rect[@data-role="zone-label-knockout"]',namespaces=N);assert len(rect)==1
+assert [float(rect[0].get(k))for k in ('x','y','width','height','rx','stroke-width')]==[315.5,633,30,20,10,1.2]
+mark=q.xpath('./s:text[@data-role="row7-internal-reference-mark"]',namespaces=N);assert len(mark)==1
+assert [float(mark[0].get(k))for k in ('x','y','font-size')]==[330.5,643,14]
+assert [float(q.get('data-label-screen-'+k))for k in ('x','y','width','height')]==[315.5,633,30,20]
+
+assert len(u.xpath('//s:g[@data-zone-label]',namespaces=N))==8
+# Whole native source geometry retained exact XML nodes and primary index/title.
+for selector in ['//s:polygon[@data-fixture-id]','//s:polygon[@data-wall-id]','//s:polygon[@data-print-zone-kind]','//s:g[@data-opening-id]','//s:g[@data-role="linked-continuation-sheet-index"]','//s:text[@data-role="title-block-drawing-contract"]','//s:text[@data-role="facade-material-signage-schedule"]']:
+ assert [E.tostring(x)for x in old.xpath(selector,namespaces=N)]==[E.tostring(x)for x in new.xpath(selector,namespaces=N)]
+# Conservative marker geometry bounds with stroke; within own zone, not over fixtures or other labels/tags/leaders.
+card=(315.5,633,345.5,653);ink=(314.9,632.4,346.1,653.6);zone=(260.66666666666663,604,353.99999999999994,657.3333333333333)
+assert min(ink[0]-zone[0],ink[1]-zone[1],zone[2]-ink[2],zone[3]-ink[3])>=2
+def gap(a,b):return math.hypot(max(a[0]-b[2],b[0]-a[2],0),max(a[1]-b[3],b[1]-a[3],0))
+def bounds(points):
+ p=[tuple(map(float,z.split(',')))for z in points.split()];return (min(v[0]for v in p),min(v[1]for v in p),max(v[0]for v in p),max(v[1]for v in p))
+# Same prereg clearance rules; account for inherited special narrow-zone card and leader
+# by its real rect geometry rather than nonexistent generic metadata. Never omit it.
+blocks=[];inventory={'polygons':[],'cards':[],'leaders':[]};own=[]
+for x in u.xpath('//s:polygon[@data-fixture-id or @data-wall-id or @data-print-zone-kind]',namespaces=N):
+ role=x.get('data-fixture-id')or x.get('data-wall-id')or x.get('data-print-zone-kind')
+ b=bounds(x.get('points'));pad=float(x.get('stroke-width')or 1.2)/2
+ if role=='service':
+  assert b==zone;own.append(role);continue
+ bound=(b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad)
+ blocks.append((role,bound));inventory['polygons'].append({'id':role,'bounds':bound})
+assert own==['service']
+zone_ids=[];opening_ids=[]
+for x in u.xpath('//s:g[@data-zone-label or @data-role="opening-tag"]',namespaces=N):
+ mark=x.get('data-zone-label');opening=x.get('data-opening-tag')
+ assert (mark is not None)!=(opening is not None)
+ if mark is not None:zone_ids.append(mark)
+ else:opening_ids.append(opening)
+ role=mark or opening
+ prefix='data-label-screen-'if mark else'data-tag-screen-'
+ attrs=[x.get(prefix+k)for k in ('x','y','width','height')]
+ if mark=='6':
+  assert x.get('data-role')=='narrow-zone-boundary-reference' and x.get('data-label-mode')=='boundary-reference' and x.get('data-source-zone-id')=='zone-fictional-mini-super-hibiki-20261227-queue'
+  assert attrs==[None]*4
+  rect=x.xpath('./s:rect[@data-role="zone-label-knockout"]',namespaces=N);assert len(rect)==1
+  rect=rect[0];p=[float(rect.get(k))for k in ('x','y','width','height')]
+  assert p==[548,530,94,24] and float(rect.get('stroke-width'))==1.2
+  pad=float(rect.get('stroke-width'))/2;schema='actual-narrow-zone-rect'
+ else:
+  assert all(v is not None for v in attrs)
+  p=list(map(float,attrs));pad=.6;schema='normal-screen-rect'
+ assert all(math.isfinite(v)for v in p) and p[2]>0 and p[3]>0
+ bound=(p[0]-pad,p[1]-pad,p[0]+p[2]+pad,p[1]+p[3]+pad)
+ blocks.append((role,bound));inventory['cards'].append({'id':role,'schema':schema,'bounds':bound})
+assert sorted(zone_ids)==['1','2','3','4','5','6','8','9'] and sorted(opening_ids)==['D01','D02','D03','P01','P02','W01','W02']
+leader_z=[];leader_o=[]
+for x in u.xpath('//s:path[@data-role="zone-leader" or @data-role="opening-tag-leader" or @data-role="narrow-zone-boundary-leader"]',namespaces=N):
+ z=x.get('data-zone-leader');o=x.get('data-opening-tag-leader');assert (z is not None)!=(o is not None)
+ if z:leader_z.append(z)
+ else:leader_o.append(o)
+ if z=='6':
+  assert x.get('data-role')=='narrow-zone-boundary-leader' and x.get('d')=='M 580 564 L 580 554' and float(x.get('stroke-width'))==1.2
+ vals=x.get('d').split();pts=[]
+ for i in range(0,len(vals),3):assert vals[i]in ('M','L');pts.append((float(vals[i+1]),float(vals[i+2])))
+ for j,(p0,p1) in enumerate(zip(pts,pts[1:])):
+  key=(z or o)+'-leader-'+str(j);bound=(min(p0[0],p1[0])-3,min(p0[1],p1[1])-3,max(p0[0],p1[0])+3,max(p0[1],p1[1])+3)
+  blocks.append((key,bound));inventory['leaders'].append({'id':key,'role':x.get('data-role'),'bounds':bound})
+assert sorted(leader_z)==['1','2','3','4','5','6','8','9'] and sorted(leader_o)==['D01','D02','D03','P01','P02','W01','W02']
+mg=min((gap(ink,b),k)for k,b in blocks);inventory['minGeometryMarginSvg']=mg
+inventory['counts']={k:len(inventory[k])for k in ('polygons','cards','leaders')};inventory['rawA0BA1U_SHA256']={k:H(v)for k,v in raw.items()}
+if sys.argv[1:]==['--inventory-only']:
+ print(json.dumps(inventory,ensure_ascii=False,indent=2));assert mg[0]>=2,mg;raise SystemExit(0)
+assert not sys.argv[1:] and not A.exists();A.mkdir()
+with (A/'inventory.json').open('x')as f:json.dump(inventory,f,ensure_ascii=False,indent=2);f.write('\n')
+assert mg[0]>=2,mg
+def render(name,xml):
+ svg=A/(name+'.qa.svg');png=A/(name+'.png');svg.write_bytes(xml)
+ with (A/(name+'-inkscape.log')).open('xb')as f:cp=subprocess.run(['inkscape',str(svg),'--export-type=png','--export-filename='+str(png),'--export-width=1400','--export-height=990'],stdout=f,stderr=subprocess.STDOUT)
+ assert cp.returncode==0
+ with Image.open(png)as im:assert im.size==(1400,990);return np.array(im.convert('RGB'))
+ims={k:render(k,v)for k,v in raw.items()}
+assert np.array_equal(ims['a0'],ims['a1'])
+mask=np.zeros((990,1400),bool)
+for x0,y0,x1,y1 in [(187,740,415,773),(296,648,306,744),(310,632,351,654)]:mask[y0:y1,x0:x1]=True
+diff=np.any(ims['a0']!=ims['b'],axis=2);outside=int(np.sum(diff&~mask));inside=int(np.sum(diff&mask));assert outside==0 and inside>0
+udiff=np.any(ims['a0']!=ims['u'],axis=2);assert np.sum(udiff&~mask)==0
+newMask=np.zeros_like(mask);newMask[632:654,310:351]=True
+assert np.sum(np.any(ims['b']!=ims['u'],axis=2)&~newMask)==0
+# Relative to the preserved actual HOLD, only the marker-local mask may change.
+oldB=np.array(Image.open(oldHold/'b.png').convert('RGB'));assert oldB.shape==ims['b'].shape
+shapeDiff=np.any(oldB!=ims['b'],axis=2);shapeOutside=int(np.sum(shapeDiff&~newMask));shapeInside=int(np.sum(shapeDiff&newMask));assert shapeOutside==0 and shapeInside>0
+
+def query(tree,name):
+ glyphs={};target=None;facade=None
+ for i,x in enumerate(tree.xpath('//s:text',namespaces=N)):
+  k='audit-text-'+str(i);assert x.get('id')is None;x.set('id',k);glyphs[k]=x
+  if x.get('data-role')=='row7-internal-reference-mark':target=k
+  if x.get('data-role')=='facade-material-signage-schedule':facade=k
+ qim=render(name+'-query',E.tostring(tree,encoding='UTF-8'));assert np.array_equal(qim,ims[name])
+ log=subprocess.check_output(['inkscape',str(A/(name+'-query.qa.svg')),'--query-all']);(A/(name+'-query.csv')).write_bytes(log)
+ raw={v[0]:list(map(float,v[1:]))for v in csv.reader(io.StringIO(log.decode()))if len(v)==5}
+ sx=(420/25.4*96)/1400;sy=(297/25.4*96)/990
+ def vb(q):
+  x,y,w,h=q;return (x/sx,y/sy,(x+w)/sx,(y+h)/sy)
+ return {k:vb(v)for k,v in raw.items()if k in glyphs and v[2]>0 and v[3]>0},target,facade
+qb,markId,facadeB=query(E.fromstring(raw['b']),'b');qu,_,facadeU=query(E.fromstring(raw['u']),'u')
+assert markId and facadeB and facadeU and markId in qb and facadeB in qb and facadeU in qu
+gbox=qb[markId];glyphMargin=min(gbox[0]-card[0],gbox[1]-card[1],card[2]-gbox[2],card[3]-gbox[3]);assert glyphMargin>=3,(gbox,glyphMargin)
+assert all(abs(x-y)<1e-6 for x,y in zip(gbox,oldMetrics['glyphBox'])),(gbox,oldMetrics['glyphBox'])
+assert glyphMargin>=3.5,(gbox,glyphMargin)
+
+otherText=min((gap(ink,v),k)for k,v in qb.items()if k!=markId);assert otherText[0]>=2,otherText
+assert all(abs(x-y)<1e-6 for x,y in zip(qb[facadeB],qu[facadeU]))
+fx0,fy0,fx1,fy1=qu[facadeU];fx0=max(0,math.floor(fx0)-2);fy0=max(0,math.floor(fy0)-2);fx1=min(1400,math.ceil(fx1)+2);fy1=min(990,math.ceil(fy1)+2)
+restored=int(np.sum(np.any(ims['a0'][fy0:fy1,fx0:fx1]!=ims['u'][fy0:fy1,fx0:fx1],axis=2)))
+assert restored>0 and np.array_equal(ims['b'][fy0:fy1,fx0:fx1],ims['u'][fy0:fy1,fx0:fx1])
+out={'terminal':'HIBIKI_ROW7_INTERNAL_REFERENCE_V2_ACTUAL_LOCAL_SCOPE_ONLY','independentVariant':'V2_TALLER_NARROWER_CARD_WITH_EXPLICIT_NARROW_ZONE_INVENTORY','originalV1IndependentHoldPreserved':True,'previousActualGlyphHoldPreserved':True,'previousActualGlyphMarginSvg':oldMetrics['minimumGlyphMarginSvg'],'newDesignMarginTargetSvg':3.5,'oldCandidateToNewMarkerOnlyOutsidePixels':shapeOutside,'oldCandidateToNewMarkerOnlyInsidePixels':shapeInside,'glyphPositionAndFontActualBoundsUnchanged':True,'inventorySHA256':H((A/'inventory.json').read_bytes()),'sourcePrimarySHA256':H(raw['a0']),'candidatePrimarySHA256':H(raw['b']),'unoccludedSHA256':H(raw['u']),'outsideChangedPixels':outside,'insideChangedPixels':inside,'restoredFacadeTextROIPixels':restored,'facadeGlyphROI':[fx0,fy0,fx1,fy1],'facadeRestoredUnoccludedPixelsExact':True,'a0a1DecodedExact':True,'otherEightMarksRawExact':True,'nativeGeometryRawExact':True,'markerGeometryMarginSvg':mg,'actualGlyphMarginSvg':glyphMargin,'minOtherTextMarginSvg':otherText,'ordinaryPrimaryHold':True,'primaryReplacementAdmitted':False,'drawingSetComplete':False,'jisCertification':False,'physicalAdmission':False,'publicExport':False,'wholeVisualReviewRequired':True}
+with (A/'independent-raster.json').open('x')as f:json.dump(out,f,ensure_ascii=False,indent=2);f.write('\n')
+print(out['terminal'],inside,outside,restored,glyphMargin,mg)

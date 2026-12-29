@@ -1,0 +1,101 @@
+{
+  "schema": "actual-raw-exact-archive-v1",
+  "sku": "SC-RGIN705M",
+  "priorSourceManifest": "7c884f09cc267b0d81c4063183ef60ea8ef3d466",
+  "archiveFile": "SC-RGIN705M-actual-raw-exact.zip",
+  "archiveBytes": 220973,
+  "archiveSHA256": "c7d7257648fbc256c9f6b3ccfeaafbd30f5a03a03cd52274ed0377fef7880958",
+  "encoding": "concatenate ordered Base64 text chunks then decode",
+  "files": [
+    {
+      "path": "actual-NEW/raw-receipt.json",
+      "bytes": 11259,
+      "sha256": "038b3842e5f13c956222d3310fdf09dd3155300a64aefbbf23c0abd8377a5485"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-far.glb",
+      "bytes": 32120,
+      "sha256": "92dfbf97c2021f2953362b1455494a93ccc7be0e0a3e1e65f6b0f906d5637e6a"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-far.json",
+      "bytes": 14584,
+      "sha256": "10d4c109ebf4eb3c5c5bae88f6fabdcaad83f6ef852ddb87ba5f8d78ba815baa"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-mid.glb",
+      "bytes": 97112,
+      "sha256": "be6f16670d344f8230095e8e0680fabfc4c291448bb6a4460c4fda5c02fafc58"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-mid.json",
+      "bytes": 31145,
+      "sha256": "79a34f380a1d5968a709bfc3c3aacc7c2fb5d82ab2ef4ad6ec1e900706c629dd"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-near.glb",
+      "bytes": 172528,
+      "sha256": "24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-near.json",
+      "bytes": 44515,
+      "sha256": "36a363038d7f4ac659b7ad35bdb08ea010d492999eb8e87aac644c42ff29dafc"
+    },
+    {
+      "path": "actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED.blend",
+      "bytes": 707132,
+      "sha256": "e6bbf4912e67470f961ab49795681dd0cad595c66aa86f9c5969ace24701b52d"
+    },
+    {
+      "path": "generate-absolute-monitored.log",
+      "bytes": 2255,
+      "sha256": "626bcccaec3c33f572392451cfcd758a9e86c25623d7a2f04466d54d98167430"
+    },
+    {
+      "path": "memory-absolute-receipt.json",
+      "bytes": 1332,
+      "sha256": "da841e6846508654ede97e7c4e55ce6090295323ec397d1e92cb46d21f7d130c"
+    },
+    {
+      "path": "reverify-actual.log",
+      "bytes": 11259,
+      "sha256": "038b3842e5f13c956222d3310fdf09dd3155300a64aefbbf23c0abd8377a5485"
+    },
+    {
+      "path": "verify-absolute.log",
+      "bytes": 11259,
+      "sha256": "038b3842e5f13c956222d3310fdf09dd3155300a64aefbbf23c0abd8377a5485"
+    }
+  ],
+  "parts": [
+    {
+      "path": "SC-RGIN705M-actual-raw-exact.part000.b64",
+      "bytes": 96000,
+      "sha256": "5dc5ad2bbcf11dd0ca7db41effe83081638157a3672f664caf181d3e84ca4084",
+      "gitBlob": "0c9b8360b7373436f422e6dbd60ca40919f74605"
+    },
+    {
+      "path": "SC-RGIN705M-actual-raw-exact.part001.b64",
+      "bytes": 96000,
+      "sha256": "58cb784479f8c50f3576da3a081a557c765fec58fed0a947af9bfc071ca22c16",
+      "gitBlob": "3e2e7d887375349e779af70fadff357d5a52dee9"
+    },
+    {
+      "path": "SC-RGIN705M-actual-raw-exact.part002.b64",
+      "bytes": 96000,
+      "sha256": "8b12d2623535aac1c385429fe3ff7f7fa207aa3fb2258728977571d53a53f56e",
+      "gitBlob": "d2524962ae3e74eed0b7dcf84276d7de5897cc3f"
+    },
+    {
+      "path": "SC-RGIN705M-actual-raw-exact.part003.b64",
+      "bytes": 6632,
+      "sha256": "71c1cd93217120b9afd560640505816aca7fd115ec11d8357210becdb608485b",
+      "gitBlob": "567e4da0be0993edf09b4c5d3f6449b0b2cbdce2"
+    }
+  ],
+  "manufacturerSourceBytesStored": false,
+  "visualOrPhysicalAdmission": false,
+  "exactGitPartReadback": true,
+  "readbackConcatenationMatchesLocalBase64": true
+}

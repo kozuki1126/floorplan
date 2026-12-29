@@ -1,0 +1,45 @@
+{
+  "terminal": "1388_SCRIPTS_ONLY_REBASE_EXACT_ADOPTION_PROPOSAL_PENDING_ROOT_TARGET",
+  "baseCommit": "fa1046f51c436bca458d1572f80b3872e649346a",
+  "sourceInventory": [
+    1388,
+    "ed961c09aa4a28a64a8ae6ab4f494c74df1d43ffa58414d4e7508e86d28341bf"
+  ],
+  "scriptsBase": [
+    66,
+    "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+  ],
+  "scriptsCandidate": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "newPathPayloadManifest": "aa7e9d0979727ca5c539072875b0541fd6ac397b",
+  "priorActualTargetReceiptSHA": "f8681c1d5242febdb8bb3a807a918db38e9686a88b7427e282547955aaa34366",
+  "files": [
+    {
+      "path": "inventory.json",
+      "sha256": "5e78a9dc0c3b7efc39c6e262926eab7c150e3f13875edec1d4dd09ce828dd61c",
+      "gitBlob": "2d36c5bc187a8cafbee985158d244d8b7aa09ffb"
+    },
+    {
+      "path": "target-run.py",
+      "sha256": "6e0694f0efa0d5bdb897b5bd43164501dff875f5e7f9da50c25e2e52dda2e502",
+      "gitBlob": "2a4317df92afe9864fc1c8ea9778f5dcf496d065"
+    },
+    {
+      "path": "ordinary-boundary.json",
+      "sha256": "a04f3b4d7ecba18918a9ec4cc95e477a7d93d760c4b89a88f0c1a6079cde008f",
+      "gitBlob": "9c827a5b5944b3a749967a9de481221a6be8fbdc"
+    },
+    {
+      "path": "adoption-proposal.md",
+      "sha256": "b97f237e8667c86c39538d0c58029b77cde87507e7f3b98469b9080b73a687fa",
+      "gitBlob": "ce9e46018b59fc6d3cd2a6ad92cc75c40946e420"
+    }
+  ],
+  "priorDefault11Raw54Exact": true,
+  "targetNotRunOn1388": true,
+  "noAdoption": true,
+  "noRender": true,
+  "noSourceMutation": true
+}

@@ -1,0 +1,47 @@
+{
+  "originalLogSHA": "44cf92bd0c7c3d08aeeadc86e0f052ba5e8b5bbce994c1411b731ad45e399f63",
+  "originalLogBytes": 4461,
+  "hold": {
+    "terminal": "HOLD_RIGHT2_RICH_STATIC",
+    "failure": "'after'",
+    "traceback": "Traceback (most recent call last):\n  File \"<right2-rich-static-only>\", line 380, in main\n  File \"<right2-rich-static-only>\", line 227, in activecheck\nKeyError: 'after'\n"
+  },
+  "oakSchemaSHA": "c39899a2adaf73b97c7ec044448e50d4b1ce9e71315c0a7d860117b37c536f20",
+  "oakKeys": [
+    "before",
+    "after",
+    "addedNodes",
+    "oldBaseLink",
+    "linearMultiplierRange",
+    "topOnly",
+    "addedImages",
+    "terminal",
+    "otherMaterialsExact",
+    "imageRosterExact",
+    "geometryRosterExact",
+    "rendered",
+    "nativeMutation",
+    "wholeVisualAdmission"
+  ],
+  "c2SchemaSHA": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+  "c2Keys": [
+    "terminal",
+    "prereg",
+    "sourcePlan",
+    "sourceCurrentRight1",
+    "triangles",
+    "continuous",
+    "frames",
+    "maskSHA256",
+    "maskBase64",
+    "actualStatic",
+    "actualRender",
+    "videoAdmission",
+    "qualityAdmission",
+    "nativeMutation",
+    "physicalSupportAdmission",
+    "priceContribution",
+    "stockContribution"
+  ],
+  "cause": "The inherited activecheck closure reads st[after] (oak graph source). Right2 tail reassigns st to C2 static receipt, which has no after field. Original actual HOLD retained. Rename only tail variable st to c2Static; preserve inherited source checks and all gates."
+}

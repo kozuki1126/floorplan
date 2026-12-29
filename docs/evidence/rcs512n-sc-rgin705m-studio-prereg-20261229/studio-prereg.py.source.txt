@@ -1,0 +1,47 @@
+"""Source-backed actual studio protocol, root authorization required per run.
+Default probe validates exact imported GLB and camera framing; --render optional.
+No cart/table insertion, assembly, host or app placement.
+"""
+import bpy,sys,math,hashlib,json
+from pathlib import Path
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+args=sys.argv[sys.argv.index('--')+1:]; assert len(args)==5
+kind,view,phase,glb,output=args; assert kind in ('station','cart') and view in ('front','rear') and phase in ('probe','render')
+G=Path(glb);O=Path(output);assert not O.exists();O.mkdir(parents=True)
+models={
+ 'station':{'sku':'RCS-512N','sha':'e9aa5ed62481e03bf159a11d9af7cd0b1fc520bab310286f6adf6b54d9b50b57','bytes':156028,'extents':(1.525,.600,1.2),'target':(0,0,.56),'front':(2.5,-4.0,2.3),'rear':(-2.7,4.0,2.5),'ortho':2.1,'landmarks':{'left_open_bay':(-.36,-.16,.36),'right_open_bay':(.36,-.16,.36),'top_edge':(0,-.3,.8),'center_post':(0,.28,.65),'three_foot_midpoints':(-.745,0,.0225)}},
+ 'cart':{'sku':'SC-RGIN705M','sha':'24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816','bytes':172528,'extents':(.480,.590,.950),'target':(0,0,.48),'front':(1.5,-2.4,1.65),'rear':(-1.5,2.4,1.65),'ortho':1.24,'landmarks':{'split_handle_left':(-.16,.28,.935),'split_handle_right':(.16,.28,.935),'upper_wire_front':(0,-.245,.77),'lower_open_support':(0,-.20,.121),'front_bumper':(0,-.28,.105),'four_caster_front_left':(-.178,-.233,.039),'four_caster_front_right':(.178,-.233,.039),'four_caster_rear_left':(-.216,.213,.039),'four_caster_rear_right':(.216,.213,.039)}}
+}
+m=models[kind];data=G.read_bytes();assert len(data)==m['bytes'] and hashlib.sha256(data).hexdigest()==m['sha']
+bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.unit_settings.system='METRIC'
+bpy.ops.import_scene.gltf(filepath=str(G))
+objects=[o for o in bpy.context.scene.objects if o.type=='MESH'];assert objects
+corners=[o.matrix_world@Vector(c) for o in objects for c in o.bound_box];bounds=[[min(v[i] for v in corners),max(v[i] for v in corners)] for i in range(3)]
+wanted=[[-m['extents'][0]/2,m['extents'][0]/2],[-m['extents'][1]/2,m['extents'][1]/2],[0,m['extents'][2]]]
+assert max(abs(a-b)for x,y in zip(bounds,wanted)for a,b in zip(x,y))<=.000001,(bounds,wanted)
+# Non-authoritative neutral ground and studio lights; unchanged imported materials.
+def mat(name,c,rough):
+ a=bpy.data.materials.new(name);a.use_nodes=True;p=a.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;return a
+bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.0005));ground=bpy.context.object;ground.name='studio_ground_only';ground.data.materials.append(mat('studio neutral slate',(.24,.27,.28),.75))
+s.world.color=(.25,.25,.25)
+def light(name,loc,energy,size,target):
+ d=bpy.data.lights.new(name,'AREA');d.energy=energy;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);s.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
+target=Vector(m['target'])
+light('key',(-2.8,-3.4,4.2),600,3.0,target);light('fill',(3.4,-.9,3.4),360,2.6,target);light('rim',(0,3.5,4.0),480,2.4,target)
+d=bpy.data.cameras.new('fixed_source_reference');d.type='ORTHO';d.ortho_scale=m['ortho'];d.clip_start=.01;d.clip_end=200
+cam=bpy.data.objects.new('fixed_source_reference',d);s.collection.objects.link(cam);cam.location=m[view];cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();s.camera=cam
+s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=32;s.cycles.seed=512 if kind=='station' else 705;s.cycles.use_denoising=False
+s.render.threads_mode='FIXED';s.render.threads=1;s.render.resolution_x=560;s.render.resolution_y=560;s.render.resolution_percentage=100
+s.render.image_settings.file_format='PNG';s.view_settings.view_transform='AgX';s.render.film_transparent=False
+bpy.context.view_layer.update()
+projections=[world_to_camera_view(s,cam,v)for v in corners];frame=[[min(v[i] for v in projections),max(v[i] for v in projections)] for i in range(2)]
+assert all(x>=.04 and y<=.96 for x,y in frame),(kind,frame)
+landmark={k:list(world_to_camera_view(s,cam,Vector(v))) for k,v in m['landmarks'].items()}
+assert all(0<=p[0]<=1 and 0<=p[1]<=1 for p in landmark.values())
+probe={'status':'PASS_EXACT_SOURCE_CAMERA_FRAME_ONLY','sku':m['sku'],'kind':kind,'view':view,'sha256':m['sha'],'bytes':len(data),'actualImportedBoundsM':bounds,'projectedBounds01':frame,'cameraPositionM':list(cam.location),'targetM':list(target),'orthoScaleM':m['ortho'],'landmarkProjection01':landmark,'resolution':[560,560],'spp':32,'cpuThreads':1,'denoise':False,'visualAdmission':False,'cartInsertion':False,'nativeAdmission':False}
+(O/'probe.json').write_text(json.dumps(probe,indent=2)+'\n')
+if phase=='render':
+ s.render.filepath=str(O/'actual-studio.png');bpy.ops.render.render(write_still=True)
+ p=O/'actual-studio.png';probe.update({'status':'ACTUAL_REFERENCE_RENDER_NOT_VISUAL_ADMISSION','imageSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'imageBytes':p.stat().st_size})
+ (O/'render-receipt.json').write_text(json.dumps(probe,indent=2)+'\n')

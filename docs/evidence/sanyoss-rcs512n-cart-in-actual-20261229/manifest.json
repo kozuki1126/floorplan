@@ -1,0 +1,110 @@
+{
+  "schema": "actual-raw-exact-archive-v1",
+  "sku": "RCS512N",
+  "priorSourceManifest": "73706c95a6ec6ce80626dccd4a971fc3f92716ce",
+  "archiveFile": "RCS512N-actual-raw-exact.zip",
+  "archiveBytes": 172380,
+  "archiveSHA256": "ca815a532d2d16b591bf218551dba839acf4ed142f0c3df17d36449ae268f886",
+  "encoding": "concatenate ordered Base64 text chunks then decode",
+  "files": [
+    {
+      "path": "actual-NEW/raw-verification-receipt.json",
+      "bytes": 3659,
+      "sha256": "0efb84e1c46214736f28351317d56bc2a859fb89aa331de2384800c770c64c1c"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-far.glb",
+      "bytes": 14912,
+      "sha256": "22808c9d44797842c2362d531d9b7de32422e5395eeba3fde2c09119a7bf3899"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-far.json",
+      "bytes": 5428,
+      "sha256": "6103dc3008737aec65c9f042e460c3a46af1479cd8420e0b5678089389ab1f84"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-mid.glb",
+      "bytes": 16020,
+      "sha256": "0ca9c45f4957de5e3acd0f09e25f69d6726f617495492b2129b4f62b7be0b0fb"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-mid.json",
+      "bytes": 5428,
+      "sha256": "063a41673b472db191e91fd6c48913c8952551b1db0f93ddde9eb50a9abdeec0"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-near.glb",
+      "bytes": 156028,
+      "sha256": "e9aa5ed62481e03bf159a11d9af7cd0b1fc520bab310286f6adf6b54d9b50b57"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference-near.json",
+      "bytes": 49621,
+      "sha256": "7114b8166a8f4e4d68c4c19e1a1eb560ab95d486c1a78e44cb48c284bd013319"
+    },
+    {
+      "path": "actual-NEW/sanyoss-rcs512n-white-open-cart-in-reference.blend",
+      "bytes": 665232,
+      "sha256": "8742a73a16a90a8c290070948e5aeea908d80c519afb349b1fb42941648a92fb"
+    },
+    {
+      "path": "generate-512n-monitored.log",
+      "bytes": 205,
+      "sha256": "2281b7100c1dc02fc80e04f6b53ec623f75043eddb998246152e5095e641c45e"
+    },
+    {
+      "path": "generate-512n.log",
+      "bytes": 60,
+      "sha256": "3e737f6a9117cec194b02103b357f8668fae9adb86a8a8cd0bf25efab8948548"
+    },
+    {
+      "path": "generate-absolute-monitored.log",
+      "bytes": 1416,
+      "sha256": "f51a3ff02cac82da5c6b08793716fb9875b8b76867a15d501e626d1909ce59af"
+    },
+    {
+      "path": "memory-absolute-receipt.json",
+      "bytes": 1288,
+      "sha256": "baf55d31ac96063151002fbfaf0f6699b6e4d5aaecaf36e2957adb9ce5c4eede"
+    },
+    {
+      "path": "memory-run-receipt.json",
+      "bytes": 1177,
+      "sha256": "e91832c530196d5382184cd874c5423ba24ba45cbc97cc8305364457e3da24f6"
+    },
+    {
+      "path": "reverify-actual.log",
+      "bytes": 3660,
+      "sha256": "1eb102f31d6def053bb9289c06a15d6bd7cf0b669e00fde934d8423015287711"
+    },
+    {
+      "path": "verify-absolute.log",
+      "bytes": 3660,
+      "sha256": "1eb102f31d6def053bb9289c06a15d6bd7cf0b669e00fde934d8423015287711"
+    }
+  ],
+  "parts": [
+    {
+      "path": "RCS512N-actual-raw-exact.part000.b64",
+      "bytes": 96000,
+      "sha256": "a8ada28716d36174bbc5b58ca575a15ebee12ec2beb0b7eb436bb29fd996915b",
+      "gitBlob": "4ba6e9259248765456adf0a71106d8f7646bbd70"
+    },
+    {
+      "path": "RCS512N-actual-raw-exact.part001.b64",
+      "bytes": 96000,
+      "sha256": "e3880e5ca232f5f469dc621ffa92ce5238593b737ad4cd9120d775b0aeb670a4",
+      "gitBlob": "685a134ed97eddb6d2d35152f149ad8a0314bbff"
+    },
+    {
+      "path": "RCS512N-actual-raw-exact.part002.b64",
+      "bytes": 37840,
+      "sha256": "ee68880feeeaee1259560969c946a7520a4962c620d9436d03cb51951a9dc804",
+      "gitBlob": "1b56f355cdce0165a128259e676028aa640cbd25"
+    }
+  ],
+  "manufacturerSourceBytesStored": false,
+  "visualOrPhysicalAdmission": false,
+  "exactGitPartReadback": true,
+  "readbackConcatenationMatchesLocalBase64": true
+}
