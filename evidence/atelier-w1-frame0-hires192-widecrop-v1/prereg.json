@@ -1,0 +1,95 @@
+{
+  "terminal": "W1_FRAME0_HIRES192_WIDECROP_SOURCE_ONLY_PREREG",
+  "priorNarrowHOLD": "fd354326935661298a33c257ced93261e6c1d9e3",
+  "priorPrereg": "c471b8d113414cf8cc964493b60cc7e46564b25a",
+  "priorTreeMap": "6ae37119e840b7b882b9ec3e92b85cba49bef459",
+  "sourceOwnerGeometryReadback": {
+    "oldOwnerSHA": "767623da348d19366c3bd93704aa0ecad5dd5c1185b07e58140066401afaa17e",
+    "predeclaredYRowsInclusive": [
+      40,
+      119
+    ],
+    "oldAll80AdjacencyEastWall": true,
+    "oldCoatEdgeXminmax": [
+      128,
+      133
+    ],
+    "old46Of80With28pxMargin": true,
+    "excluded34YInclusive": [
+      53,
+      86
+    ],
+    "newWidth200MinimumRightMarginByOldOwner": 67,
+    "lowNewStripOwnerCounts": {
+      "Shell_Floor": 284,
+      "fx-atelier-right2": 30,
+      "wall-atelier-facility-east-reference": 366
+    },
+    "highNewStripRayActual": "not run"
+  },
+  "experiment": {
+    "arms": [
+      "A0 full320×180",
+      "B same 1280×720 camera frustum right-boundary expanded physical crop200×270",
+      "A1 full320×180"
+    ],
+    "cropXYXY": [
+      1080,
+      360,
+      1280,
+      630
+    ],
+    "oldCropXYXY": [
+      1080,
+      360,
+      1240,
+      630
+    ],
+    "onlyScopeChange": "Right crop edge to true physical image boundary. Both old camera and old 40×67 low analytical ROI unchanged; new extra 40 px horizontal margin. New A0/B/A1 only; no source, lighting, camera/material/view, denoise, or sample changes.",
+    "fixedSamples": [
+      192,
+      192,
+      192
+    ],
+    "seed": 17,
+    "threads": 1,
+    "original33Gates": "all unchanged; prior HOLD retained",
+    "addedSourceGates": [
+      "Exact prior old high owner mask subset",
+      "High ray owner preflight exact 60/80 or more before heavy render; independent exact same row list"
+    ],
+    "resource": "Same previous memory/disk/RSS/time bounds; 54,000 px (93.75% 320 full). Measured prior182/118/182s, extra width estimated B~140–160s and total8–10 min including source reconstruction, not actual."
+  },
+  "entries": [
+    {
+      "path": "atelier-w1-frame0-hires192-widecrop-v1.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-widecrop-v1.py",
+      "bytes": 16102,
+      "sha256": "7db12d89d2e7ae3a1c2c4644ba2eade2f9a0fd158cbf46710c70d7054f64628b",
+      "git": "ea80574e53a8db9f3b9a39ed51cc5cc8bb0d08ee",
+      "mode": "100644"
+    },
+    {
+      "path": "atelier-w1-frame0-hires192-widecrop-v1-exr.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-widecrop-v1-exr.py",
+      "bytes": 2619,
+      "sha256": "9623b6255f3f962f2a12f8400b1aefa54cdb78a7785b3e1d149555599ab7040f",
+      "git": "2b421b7884323e1ca85d81a9b128b35254b88e18",
+      "mode": "100644"
+    },
+    {
+      "path": "atelier-w1-frame0-hires192-widecrop-v1-independent.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-widecrop-v1-independent.py",
+      "bytes": 8725,
+      "sha256": "216effc63a9b096f7f0023e5d0432f46266d62430246d2d5a6ed06293a7761b4",
+      "git": "8f89cf844d02dfd489b6b6fbc02fee566e3ba542",
+      "mode": "100644"
+    }
+  ],
+  "command": "ATELIER_W1_REFERENCE_RECEIPT_SHA=4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87 blender -b -t 1 --python /tmp/atelier-w1-frame0-hires192-widecrop-v1.py -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c && python /tmp/atelier-w1-frame0-hires192-widecrop-v1-independent.py",
+  "dependencies": [
+    "Original narrow actual receipt, independent and owner exact bytes pinned in source; prior W1 source chain and prior192 proof unchanged",
+    "existing /tmp/atelier-c2-frame3-linear192-v1-exr.py Git d5280404a83540c9aa30ee4c0e4ff902375ad4d0"
+  ],
+  "verification": "Outer and generated tail AST, independent+parser AST and read-only source owner old-mask row analysis actual; no new actual Blender ray or render, no new quality admission. Prior actual HOLD remains. Not an attempted post-hoc score change."
+}
