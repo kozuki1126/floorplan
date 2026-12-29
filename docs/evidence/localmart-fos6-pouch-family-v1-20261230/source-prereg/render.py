@@ -1,0 +1,14 @@
+"""Root-only future 3 fresh actual renders; only intended 28 effective CG pouch object material slots differ in B."""
+from pathlib import Path as P
+import hashlib,ast,os
+S=P('/tmp/fos6-stocked-alias-snapshot-v1/preimport-fresh-render.py');raw=S.read_bytes();assert hashlib.sha256(raw).hexdigest()=='462c0e66c7d5a08e1f2c4cd2a5c38ee3719fb96ee83d41ebe5fed556fcdd38dd';s=raw.decode();assert os.environ.get('FOS6_POUCH_PERMIT')=='root-authorized-fos6-pouch-family-v1'and os.environ.get('FOS6_ALIAS_MATERIALIZATION_SHA')=='c38c283f41db8c577f53629c7adcda30ceaa677685ffb07c247e57051ae11006'
+def sub(a,b):
+ global s
+ assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+sub("args=sys.argv[sys.argv.index('--')+1:];assert len(args)==1 and args[0]in('A0','B','A1');arm=args[0];out=c.ROOT/('render-'+arm);assert not out.exists();out.mkdir()", "args=sys.argv[sys.argv.index('--')+1:];assert len(args)==1 and args[0]in('A0','B','A1');arm=args[0];root=P('/tmp/fos6-pouch-family-v1/actual');assert len(os.sched_getaffinity(0))==1\nif arm=='A0':assert not root.exists();root.mkdir()\nelse:\n assert root.is_dir()and not root.is_symlink()\n for k in ('A0','B')[:('A0','B','A1').index(arm)]:\n  prior=c.J(root/k/'receipt.json');assert prior['terminal']=='CAPTURED_FOS6_POUCH_FAMILY_PENDING_INDEPENDENT'and prior['arm']==k and len(prior['frames'])==1 and c.H(root/k/(k+'.png'))==prior['frames'][0]['sha256']\nout=root/arm;assert not out.exists();out.mkdir()")
+sub("'scope':'Single actual fixed camera from immutable original/alias B carton material scene; alias identity only, no native/stock/physical/price/whole quality claim.'","'scope':'Current alias carton B fixed source all arms, B only 28 CG pouch effective material slot overrides. No physical/stock/price/native/whole quality claim.'")
+sub("on=arm=='B';path=alias if on else orig;assert P(bpy.data.filepath).resolve()==path.resolve()","on=True;path=alias;assert P(bpy.data.filepath).resolve()==path.resolve()and c.H(alias)=='99fa7e360ff4587eb64918a89c87f7ab0f3209908a2651beb75e836df2ece144'")
+sub("guard();del state,rows;gc.collect();r['resourceBeforeRender']=ec.resource(c.ROOT)",'''guard();policy=P('/tmp/fos6-pouch-family-v1/material-policy.py');assert c.H(policy)=='e8cc1fc1548298d4c4f256fbbe26494b1d419b085178ce9b5b8a6b52bd2e3fca';spec=importlib.util.spec_from_file_location('pouch_policy',policy);pm=importlib.util.module_from_spec(spec);spec.loader.exec_module(pm);effectiveGuard,proof=pm.install(scene,arm);r['pouchPolicy']=proof;guard();effectiveGuard();del state,rows;gc.collect();r['resourceBeforeRender']=ec.resource(c.ROOT)''')
+sub("put();guard()\n r.update(terminal='CAPTURED_FOS6_STOCKED_ALIAS_ARM_PENDING_INDEPENDENT'","put();guard();effectiveGuard()\n r.update(terminal='CAPTURED_FOS6_POUCH_FAMILY_PENDING_INDEPENDENT'")
+ast.parse(s);compile(s,str(S)+':pouch','exec')
+if __name__=='__main__':exec(compile(s,str(S)+':pouch','exec'),{'__name__':'__main__','__file__':str(S)})
