@@ -1,0 +1,38 @@
+{
+  "status": "PASS_BOUNDED_DOCS_ONLY_REFERENCE_AUDIT_NOT_NEW_BUILD",
+  "observedCompactCandidate": "floor-point-compact-touch1454-work/candidate-private",
+  "compactSourceCount": 1458,
+  "compactPlanSHA256": "2ca34bdfc0f0eecfd2035fa57c77b336e8036ed3572a4d91dc469898044b6eb6",
+  "compactVerifierSHA256": "ae5c235bc2fa69d557c5d8dfb60b0b58490d6a188e187207eaff070d78c60c25",
+  "scanCommand": "rg -l 'business-asset-backlog(\\.csv)?' src scripts package.json vite.config.ts tsconfig*.json index.html",
+  "exactNameMatches": 0,
+  "assetCatalogReferences": "specific checkout/equipment JSON paths; scripts/audit-model-sku-coverage.py manual read-only recursive catalog scan only",
+  "viteAssetsInclude": "**/*.glb",
+  "viteConfigSHA256": "bb458c9de7733bd54b6a86f6a16e871249bb74480de33776615f5f246e77ff55",
+  "packageBuild": "tsc --noEmit -p tsconfig.app.json && vite build",
+  "packageSHA256": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+  "compactFingerprints": {
+    "baseSource": [
+      1454,
+      "f5539da9f43cefa0823fe4b8ae2f0a3213b54e74d769ce00b461ee134a7b3b8f"
+    ],
+    "candidateSource": [
+      1458,
+      "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+    ],
+    "scripts": [
+      76,
+      "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+    ],
+    "assetDependencyPins": [
+      "assets/samples/fictional-projects/atelier-facility.floorplan.json"
+    ],
+    "backlogPathPinned": false
+  },
+  "backlogFileIsSymlinkInStage": true,
+  "doNotMutateAnyLocalStagedOrUnderlyingFile": true,
+  "branchOnlyAppendWouldNotAlterCurrentRunnerLocalFiles": true,
+  "normalRuntimeGraphChangeExpected": false,
+  "actualNewNormalBuildAfterBacklogAppend": false,
+  "normalRegistryChange": false
+}

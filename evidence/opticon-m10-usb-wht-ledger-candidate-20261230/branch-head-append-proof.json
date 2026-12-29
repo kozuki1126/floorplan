@@ -1,0 +1,102 @@
+{
+  "status": "PASS_PINNED_BRANCH_HEAD_BACKLOG_APPEND_ONLY_PREVIEW",
+  "branch": "work/aaa-foundation-20261223",
+  "observedHead": "edfe85f8a1c809433db07db2947cedf0a493dbec",
+  "sourceFiles": [
+    {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "sha": "8125e75a7b531249496ef8ba5963c61a0ebf7596",
+      "exact": true,
+      "encoding": "base64"
+    },
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "sha": "57547f618b1d71590e723a1ed3dfa658500ca176",
+      "exact": true,
+      "encoding": "base64"
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "sha": "22c0d02f92df51374d436310c42b33b17586a728",
+      "exact": true,
+      "encoding": "base64"
+    },
+    {
+      "path": "src/data/fixtures.ts",
+      "sha": "1dc38d7c304e291f4ead79d3be8b62cdf4a99c53",
+      "exact": true,
+      "encoding": "base64"
+    }
+  ],
+  "originalActualArchiveRefs": [
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual-manifest.json",
+      "expectedOid": "bba282b397b3d0fb6ddd4db93f9a7714dea665b3",
+      "observedOid": "bba282b397b3d0fb6ddd4db93f9a7714dea665b3",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual-archive-receipt.json",
+      "expectedOid": "4f3153e28df6215aaedcdcc11d20fb6b974c1239",
+      "observedOid": "4f3153e28df6215aaedcdcc11d20fb6b974c1239",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.00.b64",
+      "expectedOid": "7ca91f245fa93a42aecf1c4907fb7a1e7a13c85e",
+      "observedOid": "7ca91f245fa93a42aecf1c4907fb7a1e7a13c85e",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.01.b64",
+      "expectedOid": "5f72c689056812939c60b8a6e4811c8de0130b76",
+      "observedOid": "5f72c689056812939c60b8a6e4811c8de0130b76",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.02.b64",
+      "expectedOid": "360d58f6144f1ad6a0eeb59f9dc1e2f51099e216",
+      "observedOid": "360d58f6144f1ad6a0eeb59f9dc1e2f51099e216",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.03.b64",
+      "expectedOid": "92663ce7df2809503525a364ded8e700ab7fa13f",
+      "observedOid": "92663ce7df2809503525a364ded8e700ab7fa13f",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.04.b64",
+      "expectedOid": "910e10a67fa0ccb46a875a3423eff4bee834ae08",
+      "observedOid": "910e10a67fa0ccb46a875a3423eff4bee834ae08",
+      "exactContent": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-actual-20261230/actual.05.b64",
+      "expectedOid": "6e7adf6c2727f30979e3f1516f34bcb7db54501e",
+      "observedOid": "6e7adf6c2727f30979e3f1516f34bcb7db54501e",
+      "exactContent": true
+    }
+  ],
+  "appendedBacklog": {
+    "path": "assets/catalog/business-asset-backlog.csv",
+    "oldGitBlob": "8125e75a7b531249496ef8ba5963c61a0ebf7596",
+    "oldBytes": 85834,
+    "oldRows": 64,
+    "newGitBlob": "0a94eacb3432379e2bdea57e138d49d84a474011",
+    "newBytes": 87883,
+    "newRows": 65,
+    "newSHA256": "686ca35e46b6a75904e442d55f4010ce561d4e205610f13c00540fe65f969a26",
+    "exactGitFetch": true,
+    "oldBytesExactPrefix": true,
+    "oldRowsAndAllPathsUnchanged": true,
+    "parentBL029Unchanged": true,
+    "proposedChildID": "BL-065"
+  },
+  "mustRecheckCurrentHeadBeforeAnyAppend": true,
+  "newTransportPathRequiresSameTree": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/opticon-m10-usb-wht-reference.zip",
+  "normalRegistration": false,
+  "nativeAdmission": false,
+  "physicalAdmission": false,
+  "wholeVisual": "HOLD"
+}

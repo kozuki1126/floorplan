@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "PASS_NON_MUTATING_BACKLOG_APPEND_PREVIEW_AND_EXACT_PRIVATE_TRANSPORT",
+  "asset": "M-10-USB-WHT",
+  "parent": "BL-029",
+  "conditionalProposedChild": "BL-065",
+  "originalBacklogRows": 64,
+  "appendPreviewRows": 65,
+  "sourcePreregGit": "0ad4ead866f86e001be65c4b3b355697fed8379f",
+  "actualManifestGit": "bba282b397b3d0fb6ddd4db93f9a7714dea665b3",
+  "transportBinary": {
+    "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/opticon-m10-usb-wht-reference.zip",
+    "oid": "1da2320d16be9b70bd8ea289b93da121756e2b13",
+    "sha256": "bafdc344ef6223b2e9fc768ba58e453f30c2deb687df80ac2c36e338e25212ed",
+    "bytes": 84070,
+    "gitCreateHashMatchesLocal": true,
+    "directFetchBlob": "HOLD_UTF8_ONLY",
+    "base64ChunksExactReadback": true
+  },
+  "nativeAdmission": false,
+  "physicalAdmission": false,
+  "wholeVisual": "HOLD",
+  "actualFit": null,
+  "sourceFiles": [
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/materialize.py",
+      "oid": "1e1e505dbaa3704b12be833fd634776a28aa4a3f",
+      "sha256": "970cc1ed43b8962c9e4c637fe9af54231053f7728a76b81f3987dc121b706443",
+      "bytes": 2531,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/materialize-receipt.json",
+      "oid": "8a117e84f59dc603bc65a81a87a6219b37b4591d",
+      "sha256": "ff0d51b5f7caaec29c31752b83a41c98088c2fd4e2adc831113a328033103417",
+      "bytes": 1019,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/ledger-candidate.py",
+      "oid": "600bfd10813f144a139fe0b44e23d0e2d11d5c9b",
+      "sha256": "397616108fedb2fb15a30802d99f99bf29a5e949deef4fbedcca08df93ca5f63",
+      "bytes": 5947,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/ledger-candidate-receipt.json",
+      "oid": "d38cc16b849949c2b2cb7a9a549c076ae9aee203",
+      "sha256": "6f6d8666c3ac32d5fb394fb7d27b9a2280b4bf1b83068f8538a0be19f9870ca4",
+      "bytes": 1436,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/proposed-BL065-row.csv",
+      "oid": "2ed92d6ba8db6da289d1a296265467340cfbe7d6",
+      "sha256": "c4ba5d37894bd10fc166551055b32a9951ca6c6ec0f207243a55b0694a6cf913",
+      "bytes": 2402,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/INTEGRATION-NOTE.md",
+      "oid": "4a6cf92b3943ea11cb9b2efa2a0a5a2d8cde8c23",
+      "sha256": "cb6cf9bf79b1f0b33b020eb22853d9a5d34feff3eca8a342ea814b8c3901c52a",
+      "bytes": 4965,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/transport-chunks-receipt.json",
+      "oid": "dad6ea0643f93606dd62638c78c4043bf9e0c3ae",
+      "sha256": "995b066a51136c0e8df40cf65af88d7eeeb7334948adc2d9ea8b1ec0a44e868b",
+      "bytes": 700,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/transport.00.b64",
+      "oid": "b86ea650a361361c53ac13491f2224bf98bb5140",
+      "sha256": "91839bb9c20679537ddfe0524ef7f93d29bc784fa2aa92fdeb88f918487d81f0",
+      "bytes": 96000,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/transport.01.b64",
+      "oid": "a265a895e3e240333151d74db77dd21449e01509",
+      "sha256": "5d900869a82a7787af641ebf996d879425049e71cb47cb9815dce32500ede6fd",
+      "bytes": 16096,
+      "exactReadback": true
+    }
+  ]
+}
