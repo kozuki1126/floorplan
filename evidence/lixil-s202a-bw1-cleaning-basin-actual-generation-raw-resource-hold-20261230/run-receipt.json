@@ -1,0 +1,56 @@
+{
+  "status": "HOLD",
+  "rows": [
+    {
+      "phase": "generate",
+      "initialMemAvailableKiB": 5024012,
+      "tmpFreeKiB": 1704020,
+      "argv": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/lixil-s202a-source/generate.py",
+        "--",
+        "/tmp/lixil-s202a-source/actual-NEW"
+      ],
+      "actualExit": 0,
+      "elapsedS": 5.399781371001154,
+      "minimumMemAvailableKiB": 4885688,
+      "finalMemAvailableKiB": 4979128,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "verify",
+      "initialMemAvailableKiB": 4979128,
+      "tmpFreeKiB": 1703244,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/lixil-s202a-source/verify.py",
+        "/tmp/lixil-s202a-source/actual-NEW"
+      ],
+      "status": "HOLD_RESOURCE_PRE_GATE"
+    }
+  ],
+  "sourceSHA256": {
+    "geometry.py": "473e99822ac96b344dc70d3e7b29ca5a09b07b795e9a9a240f3f608f1132708f",
+    "generate.py": "1fae1f0e7314d8c226f2ebfc385a661990ffc0c5724c93db776ab441dfd251d5",
+    "verify.py": "a4fdc498d48e8d521c3a60cc6da7decd4a37c47561a5cc65226227f3945122ab",
+    "test-synthetic.py": "45eb1a5e8603ff4f2ebde72c64ea325a9871d717ef2d1f20dd60f88e7d0fc0dd",
+    "static-receipt.json": "e9a7843162b73acc761dce16caa04a64007ce53a52d6f7a7cd6be51c270c3fc7",
+    "synthetic-receipt.json": "7d3f123dd67780261b7aad7b6d97593bdb2f1c56aba8ccb96d57061643ff2af0",
+    "inventory.py": "5d6da40063a887c58914b3425d2b2022164802ad887511ee37702ddb893bb002",
+    "inventory-receipt.json": "cc3d2d8419eabfc59fb18765b6c8f47211e29256c66818651904636c4ecfcefa",
+    "branch-inventory-proof.json": "b0730fc36ccc76481a347440c22fb6ade1127b89ae312b9ad36f75cbed424f70",
+    "PREREG.md": "100b5640028bb97b8639b19e644a925bcbd7f71fbcede83ceae03038b5346a14"
+  },
+  "hostMemGateKiB": 5000000,
+  "tmpFreeGateKiB": 81920,
+  "actualStudio": false,
+  "nativeAdmission": false,
+  "physicalSupport": false,
+  "wholeVisual": "HOLD"
+}
