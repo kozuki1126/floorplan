@@ -1,0 +1,82 @@
+{
+  "status": "PASS_CONNECTED_COMMIT_READBACK_EXACT_DOCS_LEDGER_ONLY",
+  "commit": "e6faf515763d412905a77bd86674655a2a390835",
+  "commitChangedPathCount": 49,
+  "nonEvidenceChangedPaths": [
+    "assets/catalog/business-asset-backlog.csv"
+  ],
+  "normalRegistryAndFixtureSources": [
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "oid": "57547f618b1d71590e723a1ed3dfa658500ca176",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "oid": "22c0d02f92df51374d436310c42b33b17586a728",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtures.ts",
+      "oid": "1dc38d7c304e291f4ead79d3be8b62cdf4a99c53",
+      "exact": true
+    }
+  ],
+  "connectedFetchBase64": [
+    {
+      "path": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/opticon-m10-usb-wht-reference.zip",
+      "gitBlob": "1da2320d16be9b70bd8ea289b93da121756e2b13",
+      "exactBase64": true
+    },
+    {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "gitBlob": "0a94eacb3432379e2bdea57e138d49d84a474011",
+      "exactBase64": true
+    }
+  ],
+  "connectedFetchedOriginalArchivePaths": [
+    {
+      "file": "actual-manifest.json",
+      "oid": "bba282b397b3d0fb6ddd4db93f9a7714dea665b3",
+      "contentLength": 3448
+    },
+    {
+      "file": "actual-archive-receipt.json",
+      "oid": "4f3153e28df6215aaedcdcc11d20fb6b974c1239",
+      "contentLength": 3841
+    },
+    {
+      "file": "actual.00.b64",
+      "oid": "7ca91f245fa93a42aecf1c4907fb7a1e7a13c85e",
+      "contentLength": 96000
+    },
+    {
+      "file": "actual.01.b64",
+      "oid": "5f72c689056812939c60b8a6e4811c8de0130b76",
+      "contentLength": 96000
+    },
+    {
+      "file": "actual.02.b64",
+      "oid": "360d58f6144f1ad6a0eeb59f9dc1e2f51099e216",
+      "contentLength": 96000
+    },
+    {
+      "file": "actual.03.b64",
+      "oid": "92663ce7df2809503525a364ded8e700ab7fa13f",
+      "contentLength": 96000
+    },
+    {
+      "file": "actual.04.b64",
+      "oid": "910e10a67fa0ccb46a875a3423eff4bee834ae08",
+      "contentLength": 96000
+    },
+    {
+      "file": "actual.05.b64",
+      "oid": "6e7adf6c2727f30979e3f1516f34bcb7db54501e",
+      "contentLength": 65072
+    }
+  ],
+  "actualNewBuildAfterAppend": false,
+  "nativeAdmission": false,
+  "wholeVisual": "HOLD"
+}
