@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_DORMANT_V3_INTEGRATION_PREREG_BASE_PREFLIGHT_PASS",
+  "baseSource": [
+    1458,
+    "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+  ],
+  "candidateSource": [
+    1469,
+    "1ec4b0f57b3cdd69b9a8278bb97d0e7cea2df0312d60bce7e098ddf7bb960050"
+  ],
+  "sourceDelta": 12,
+  "planSHA": "e4b38fdec2868f775c1e58e2dd6bafee1e07bf45651f5c830c0efdbe89cca51d",
+  "rootRunnerSHA": "e184886fca0074f7bf9132a9bdeef2aa829e9dd7be1ad665c9eb4be4c856596f",
+  "priorProviderManifestGit": "2dc1e049727426ab4af633d5c200d2625b42c468",
+  "actualStage": false,
+  "actualTSC": false,
+  "actualTargets": false,
+  "actualBuild": false,
+  "actualRaw": false,
+  "actualWebGL": false,
+  "actualBrowser": false,
+  "normalRegistryMutation": false,
+  "nativeAdmission": false,
+  "wholeVisual": "HOLD",
+  "sourceFiles": [
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/components/ArchiveGeneratedReferencePanelV3.tsx",
+      "oid": "4a2b45c96068f4d2b1503d210618b8ee7280c24d",
+      "sha256": "cca04374bd71c2aab2941faaa7e3c52a5d170b0fa5ba83011fd45b4da6c5771c",
+      "bytes": 10265,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceControllerV3.ts",
+      "oid": "f0fd5beedb83aa94b404a3e540ea4daa346e594d",
+      "sha256": "18d6dbf6374c63e05d79713f23ef862144f37dd6c350e7446f3dc3a984bc26b6",
+      "bytes": 5040,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3.test.tsx",
+      "oid": "e498457a0d5ad73cdada304a1afead7186eaf24d",
+      "sha256": "06cdd7793b05ad896d9615fa151b9d6e8caa627b8f086e0767c2f3e3792d7c1d",
+      "bytes": 9151,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/decoded-equipment-v3.d.mts",
+      "oid": "5eb5379cadb93b2373ef5a25832e3262a4787ae8",
+      "sha256": "f485a4967e65f0a37c90e220e9b4d200cff8739b3fd3599bfef5ffb2aacf07a9",
+      "bytes": 311,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/decoded-equipment-v3.mjs",
+      "oid": "21a6c343b3b9c1d2e9fe5a1b4ca3a1b8b2400628",
+      "sha256": "c72500be74cb5231afce5d0f836f272fb9ff779b9a7d63c914c4c51fc7d5ef80",
+      "bytes": 3345,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/panel-readout-v3.d.mts",
+      "oid": "fdf61b7959d17ea12fe24211c2ee25220edcc4f4",
+      "sha256": "690da455ec25ea1a14239a7291f7c11b3da0c173b957b4da6f4ec496f6aae758",
+      "bytes": 1221,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/panel-readout-v3.mjs",
+      "oid": "241f431271ef754456f3d2e010d19012e9ad4cf8",
+      "sha256": "2b3169fd12c5d19a3214fbfcf74e68d66571f52fdb70e357ed421b7b2b22338b",
+      "bytes": 1824,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/pins.json",
+      "oid": "1cc3d334ab221073c3080c76402156cf7ceeb696",
+      "sha256": "e8609e99329138954b110c1671f1d4a7d68fbe0f3d8d034145d4c8ff8f30ccac",
+      "bytes": 47967,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/reference-equipment-v3.d.mts",
+      "oid": "f6cfb8121621f50358e9f60abd461b9827b7f1b6",
+      "sha256": "6bcb41af3b69cd523fdfd5f5728d66384458658eadc84ad2c5f310fc6ff4bffa",
+      "bytes": 2971,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveEquipmentReferenceV3/reference-equipment-v3.mjs",
+      "oid": "f6d3c1063ddbe274119839724beef436e4740350",
+      "sha256": "071c3931609597efa3caac3feb39cc3b022e1291fac4e99fcabffd40bfc160d6",
+      "bytes": 12707,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/src/lib/archiveGeneratedPrivateBuildTransformV3.ts",
+      "oid": "f7054475be9425d975b50f1d15fc76f75cff1410",
+      "sha256": "a22a2b247d276dac7afa6350b2f3db5a47be73cc387673996ee2bca9ef8063de",
+      "bytes": 2885,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/payload/vite.config.ts",
+      "oid": "c833548155fac755eb9f3e834bc55b6ec27f3363",
+      "sha256": "99b6938d314e39b672c42d9cc3331d3ee0ac4e2b237dfb28ca69d6d381d68199",
+      "bytes": 17434,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/PREREG.md",
+      "oid": "fee45f02b9f1acf0831c020e018480b5522d90cd",
+      "sha256": "f02410fce9dd720ad0ad274f2a3038091b4d298dbe05229ee9cb214e9f221e9c",
+      "bytes": 4858,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/patch-vite.py",
+      "oid": "f1a12d6d5bab441ebde660286f74e14259f90d88",
+      "sha256": "0ab07ccccc2eb470770e0680d3d013d1c0a6c3f4f05dcce599105ffbba48b7a2",
+      "bytes": 2882,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/vite-source-proof.json",
+      "oid": "80e8d798adbc0d771a842ef0899db7f0033980c3",
+      "sha256": "6e49c0872be200b6ddffff559926331cfb288cfa7880029ebf37324f7b6783b8",
+      "bytes": 327,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/prepare-plan.py",
+      "oid": "f4db202a3f6f24ce23bf8873cf45bdbcf9403bf9",
+      "sha256": "bcc9ee446c9e3961476a53a50eceb6b109cbba6305171688fee751be04483481",
+      "bytes": 4824,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/plan.json",
+      "oid": "b2b791bfe71800d69af36242d9e4528fe3873da9",
+      "sha256": "e4b38fdec2868f775c1e58e2dd6bafee1e07bf45651f5c830c0efdbe89cca51d",
+      "bytes": 18197,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/plan-receipt.json",
+      "oid": "9cc72a4f63a1ab6f93a00905d6de9f50eade289e",
+      "sha256": "680a09828b9736b6a716cd50a5a9c4d2639f28bcd8e8d5361832b7b5767563e5",
+      "bytes": 611,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/verify.py",
+      "oid": "56265827efe474de34285123850a34c944c176f8",
+      "sha256": "e184886fca0074f7bf9132a9bdeef2aa829e9dd7be1ad665c9eb4be4c856596f",
+      "bytes": 10312,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/raw-worker.test.ts",
+      "oid": "3c5e831f4dc9a71f9534c2d67c67750f22507a94",
+      "sha256": "5f6ef01a5072a758cf4d3fc4498f05ba001659f3a92e2cbe516a0f3e9d77e025",
+      "bytes": 7491,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/raw-pins.json",
+      "oid": "a775f8d4beb083aae7957f5ca443af36a854a90b",
+      "sha256": "848ba7997b4e275ad3faf30609f64e212a920cbbf3788314284944c5a41dd614",
+      "bytes": 3829,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/branch-source-proof.json",
+      "oid": "44ccd1a0c2b901e5837e1e5340ab5ddd3bb90bc2",
+      "sha256": "915e1e5bc47556b964b340ca388b63c0b9304df4da8c041be69922f16a930983",
+      "bytes": 1537,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1469-prereg-20261230/transformed-App-v3.tsx",
+      "oid": "7db04232392ec5566d12314e5a66d1cb7dcbc73e",
+      "sha256": "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602",
+      "bytes": 270167,
+      "exactReadback": true
+    }
+  ]
+}

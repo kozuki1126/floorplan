@@ -1,0 +1,1650 @@
+{
+  "archive-bl065-opticon-m10-usb-wht-v001": {
+    "selectionId": "archive-bl065-opticon-m10-usb-wht-v001",
+    "reservation": "BL-065",
+    "sku": "M-10-USB-WHT",
+    "maker": "オプトエレクトロニクス",
+    "label": "卓上読取スキャナ",
+    "sourceWDH": [
+      76,
+      70,
+      139.5
+    ],
+    "assetRootId": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED",
+    "profile": "hierarchical-exact-extras-v1",
+    "transportPath": "evidence/opticon-m10-usb-wht-ledger-candidate-20261230/opticon-m10-usb-wht-reference.zip",
+    "transportCommit": "e6faf515763d412905a77bd86674655a2a390835",
+    "archiveManifestGit": "bba282b397b3d0fb6ddd4db93f9a7714dea665b3",
+    "sourceArchiveSHA": "c0e2fd3fd57d201bf2b4b04afaa28897940110a67484845d578efea86c6b3379",
+    "sourceUrls": [
+      "https://www.opto.co.jp/products/on_in_counter_scanner/M-10.html",
+      "https://www.j-itecs.co.jp/wp/wp-content/uploads/2020/11/3ba8783690ab3036cd9d875d6a1d06b8.pdf#page=122"
+    ],
+    "sourceGuard": "直立・OFF・ケーブル除外。傾斜60°/後15°と配線、支持・光学、読取性能、POS適合・必要数不明。独立機器は任意。",
+    "specialReadout": {
+      "pose": "直立OFF静止",
+      "sourceTiltForwardDeg": 60,
+      "sourceTiltBackwardDeg": 15,
+      "sourceCableLengthMm": 2100,
+      "actualOperatingEnvelope": null
+    },
+    "transport": {
+      "bytes": 84070,
+      "sha256": "bafdc344ef6223b2e9fc768ba58e453f30c2deb687df80ac2c36e338e25212ed"
+    },
+    "raw": {
+      "bytes": 15788,
+      "sha256": "f19cca4bb263d73f1f26b999c82b446b51ee37ee66978d2219e4dce0b4959be6"
+    },
+    "lods": {
+      "near": {
+        "bytes": 25992,
+        "sha256": "5b704202e331d1b434f3ab007e5d42752e513d428b141b63adb3be5c13de973a",
+        "sceneNodes": [
+          5
+        ],
+        "root": {
+          "children": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "extras": {
+            "assetId": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED",
+            "model": "M-10-USB-WHT",
+            "lod": "near",
+            "sourceScope": "M-10-USB-WHT source W76 D70 H139.5 upright OFF, body H120 D41.2/baseW72; details inferred",
+            "pose": "upright-off-detached-cable-static",
+            "sourceTiltForwardDeg": 60,
+            "sourceTiltBackwardDeg": 15,
+            "sourceCableLengthMm": 2100,
+            "nativeAdmission": false,
+            "physicalSupport": false,
+            "functionalOptics": false
+          },
+          "name": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED"
+        },
+        "roles": [
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "detail"
+              },
+              "mesh": 0,
+              "name": "detail"
+            },
+            "meshName": "detail",
+            "material": "detail",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "detail",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.06499999761581421,
+                  0.06800000369548798,
+                  0.06599999964237213,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.6200000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 48,
+            "localBoundsM": [
+              [
+                -0.007000000216066837,
+                0.041999999433755875,
+                0.0181099995970726
+              ],
+              [
+                0.0010000000474974513,
+                0.05040000006556511,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "shell"
+              },
+              "mesh": 1,
+              "name": "shell"
+            },
+            "meshName": "shell",
+            "material": "shell",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "shell",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7400000095367432,
+                  0.75,
+                  0.7400000095367432,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.47999998927116394
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 264,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                0.019500000402331352,
+                -0.022600000724196434
+              ],
+              [
+                0.03799999877810478,
+                0.13950000703334808,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "stand"
+              },
+              "mesh": 2,
+              "name": "stand"
+            },
+            "meshName": "stand",
+            "material": "stand",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "stand",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7099999785423279,
+                  0.7200000286102295,
+                  0.7099999785423279,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.5199999809265137
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 100,
+            "localBoundsM": [
+              [
+                -0.035999998450279236,
+                0.0,
+                -0.03500000014901161
+              ],
+              [
+                0.035999998450279236,
+                0.01948999986052513,
+                0.03500000014901161
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "trigger"
+              },
+              "mesh": 3,
+              "name": "trigger"
+            },
+            "meshName": "trigger",
+            "material": "trigger",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "trigger",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.6200000047683716,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.550000011920929
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.009990000165998936,
+                0.13850000500679016,
+                -0.004000000189989805
+              ],
+              [
+                0.009990000165998936,
+                0.13950000703334808,
+                0.00800000037997961
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "window"
+              },
+              "mesh": 4,
+              "name": "window"
+            },
+            "meshName": "window",
+            "material": "window",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.02500000037252903,
+                  0.03200000151991844,
+                  0.03799999877810478,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.23000000417232513
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.030990000814199448,
+                0.09000000357627869,
+                0.01730000041425228
+              ],
+              [
+                0.030990000814199448,
+                0.13399000465869904,
+                0.017799999564886093
+              ]
+            ]
+          }
+        ],
+        "triangles": 436,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.03799999877810478,
+            0.0,
+            -0.03500000014901161
+          ],
+          [
+            0.03799999877810478,
+            0.13950000703334808,
+            0.03500000014901161
+          ]
+        ],
+        "embeddedBINBytes": 20976
+      },
+      "mid": {
+        "bytes": 21960,
+        "sha256": "9a6882f6632b3d9fb088c33e6e2f18897e02369922dc871ee4ab56308d9fc89d",
+        "sceneNodes": [
+          5
+        ],
+        "root": {
+          "children": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "extras": {
+            "assetId": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED",
+            "model": "M-10-USB-WHT",
+            "lod": "mid",
+            "sourceScope": "M-10-USB-WHT source W76 D70 H139.5 upright OFF, body H120 D41.2/baseW72; details inferred",
+            "pose": "upright-off-detached-cable-static",
+            "sourceTiltForwardDeg": 60,
+            "sourceTiltBackwardDeg": 15,
+            "sourceCableLengthMm": 2100,
+            "nativeAdmission": false,
+            "physicalSupport": false,
+            "functionalOptics": false
+          },
+          "name": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED"
+        },
+        "roles": [
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "detail"
+              },
+              "mesh": 0,
+              "name": "detail"
+            },
+            "meshName": "detail",
+            "material": "detail",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "detail",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.06499999761581421,
+                  0.06800000369548798,
+                  0.06599999964237213,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.6200000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 48,
+            "localBoundsM": [
+              [
+                -0.007000000216066837,
+                0.041999999433755875,
+                0.0181099995970726
+              ],
+              [
+                0.0010000000474974513,
+                0.05040000006556511,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "shell"
+              },
+              "mesh": 1,
+              "name": "shell"
+            },
+            "meshName": "shell",
+            "material": "shell",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "shell",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7400000095367432,
+                  0.75,
+                  0.7400000095367432,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.47999998927116394
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 200,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                0.019500000402331352,
+                -0.022600000724196434
+              ],
+              [
+                0.03799999877810478,
+                0.13950000703334808,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "stand"
+              },
+              "mesh": 2,
+              "name": "stand"
+            },
+            "meshName": "stand",
+            "material": "stand",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "stand",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7099999785423279,
+                  0.7200000286102295,
+                  0.7099999785423279,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.5199999809265137
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 68,
+            "localBoundsM": [
+              [
+                -0.035999998450279236,
+                0.0,
+                -0.03500000014901161
+              ],
+              [
+                0.035999998450279236,
+                0.01948999986052513,
+                0.03500000014901161
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "trigger"
+              },
+              "mesh": 3,
+              "name": "trigger"
+            },
+            "meshName": "trigger",
+            "material": "trigger",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "trigger",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.6200000047683716,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.550000011920929
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.009990000165998936,
+                0.13850000500679016,
+                -0.004000000189989805
+              ],
+              [
+                0.009990000165998936,
+                0.13950000703334808,
+                0.00800000037997961
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "window"
+              },
+              "mesh": 4,
+              "name": "window"
+            },
+            "meshName": "window",
+            "material": "window",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.02500000037252903,
+                  0.03200000151991844,
+                  0.03799999877810478,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.23000000417232513
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.030990000814199448,
+                0.09000000357627869,
+                0.01730000041425228
+              ],
+              [
+                0.030990000814199448,
+                0.13399000465869904,
+                0.017799999564886093
+              ]
+            ]
+          }
+        ],
+        "triangles": 340,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.03799999877810478,
+            0.0,
+            -0.03500000014901161
+          ],
+          [
+            0.03799999877810478,
+            0.13950000703334808,
+            0.03500000014901161
+          ]
+        ],
+        "embeddedBINBytes": 16944
+      },
+      "far": {
+        "bytes": 19944,
+        "sha256": "8cb2fb6764cb22f4e13e24dbd139df9d3f09d044a0000b6e1c5017970eefca56",
+        "sceneNodes": [
+          5
+        ],
+        "root": {
+          "children": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "extras": {
+            "assetId": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED",
+            "model": "M-10-USB-WHT",
+            "lod": "far",
+            "sourceScope": "M-10-USB-WHT source W76 D70 H139.5 upright OFF, body H120 D41.2/baseW72; details inferred",
+            "pose": "upright-off-detached-cable-static",
+            "sourceTiltForwardDeg": 60,
+            "sourceTiltBackwardDeg": 15,
+            "sourceCableLengthMm": 2100,
+            "nativeAdmission": false,
+            "physicalSupport": false,
+            "functionalOptics": false
+          },
+          "name": "opticon-m10-usb-wht-upright-off-reference-UNADOPTED"
+        },
+        "roles": [
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "detail"
+              },
+              "mesh": 0,
+              "name": "detail"
+            },
+            "meshName": "detail",
+            "material": "detail",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "detail",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.06499999761581421,
+                  0.06800000369548798,
+                  0.06599999964237213,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.6200000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 48,
+            "localBoundsM": [
+              [
+                -0.007000000216066837,
+                0.041999999433755875,
+                0.0181099995970726
+              ],
+              [
+                0.0010000000474974513,
+                0.05040000006556511,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "shell"
+              },
+              "mesh": 1,
+              "name": "shell"
+            },
+            "meshName": "shell",
+            "material": "shell",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "shell",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7400000095367432,
+                  0.75,
+                  0.7400000095367432,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.47999998927116394
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 168,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                0.019500000402331352,
+                -0.022600000724196434
+              ],
+              [
+                0.03799999877810478,
+                0.13950000703334808,
+                0.01860000006854534
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "stand"
+              },
+              "mesh": 2,
+              "name": "stand"
+            },
+            "meshName": "stand",
+            "material": "stand",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "stand",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.7099999785423279,
+                  0.7200000286102295,
+                  0.7099999785423279,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.5199999809265137
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 52,
+            "localBoundsM": [
+              [
+                -0.035999998450279236,
+                0.0,
+                -0.03500000014901161
+              ],
+              [
+                0.035999998450279236,
+                0.01948999986052513,
+                0.03500000014901161
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "trigger"
+              },
+              "mesh": 3,
+              "name": "trigger"
+            },
+            "meshName": "trigger",
+            "material": "trigger",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "trigger",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.6100000143051147,
+                  0.6200000047683716,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.550000011920929
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.009990000165998936,
+                0.13850000500679016,
+                -0.004000000189989805
+              ],
+              [
+                0.009990000165998936,
+                0.13950000703334808,
+                0.00800000037997961
+              ]
+            ]
+          },
+          {
+            "node": {
+              "extras": {
+                "referenceRole": "window"
+              },
+              "mesh": 4,
+              "name": "window"
+            },
+            "meshName": "window",
+            "material": "window",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "window",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.02500000037252903,
+                  0.03200000151991844,
+                  0.03799999877810478,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.23000000417232513
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 12,
+            "localBoundsM": [
+              [
+                -0.030990000814199448,
+                0.09000000357627869,
+                0.01730000041425228
+              ],
+              [
+                0.030990000814199448,
+                0.13399000465869904,
+                0.017799999564886093
+              ]
+            ]
+          }
+        ],
+        "triangles": 292,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.03799999877810478,
+            0.0,
+            -0.03500000014901161
+          ],
+          [
+            0.03799999877810478,
+            0.13950000703334808,
+            0.03500000014901161
+          ]
+        ],
+        "embeddedBINBytes": 14928
+      }
+    },
+    "authority": {
+      "nativeAssetPresetId": null,
+      "actualPlacement": null,
+      "actualInstalledEnvelope": null,
+      "registration": false,
+      "nativeAdmission": false,
+      "placement": false,
+      "requirementFulfillment": false,
+      "pricing": false,
+      "budgetContribution": false,
+      "installation": false,
+      "physicalSupport": false,
+      "operation": false,
+      "modelDownloadEnabled": false,
+      "renderAdmission": false,
+      "visual": "HOLD",
+      "status": "生成済・未登録／寸法外形参考"
+    }
+  },
+  "archive-bl066-maruzen-mbk-4m-04184-v002": {
+    "selectionId": "archive-bl066-maruzen-mbk-4m-04184-v002",
+    "reservation": "BL-066",
+    "sku": "MBK-4M",
+    "maker": "マルゼン",
+    "label": "Mシリーズ専用高型架台",
+    "sourceWDH": [
+      700,
+      700,
+      850
+    ],
+    "assetRootId": null,
+    "profile": "flat-exact-translations-v1",
+    "transportPath": "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/maruzen-mbk-4m-04184-reference.zip",
+    "transportCommit": "6c8896aa1e1ec53151b9e0dabe5668a0c41c7991",
+    "archiveManifestGit": "750014db2542cf81ffeb6cd96a0f9026a20f0bbd",
+    "sourceArchiveSHA": "a65fc37c472188cd819581101079b3ce3abb9026f3f1b37719e2d12235969203",
+    "sourceUrls": [
+      "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=30",
+      "https://www.epoch88.com/wp-content/item_spec/MBK-4M.pdf"
+    ],
+    "sourceGuard": "独立空架台。4ME+4M公称H1380、単体和1430との差50mmは取付方法不明。荷重・脚・固定・熱・給排水・施工不明。MBK-4/S4M/5Mと別。",
+    "specialReadout": {
+      "pose": "空架台単体",
+      "catalogPairNominalWDH": [
+        700,
+        700,
+        1380
+      ],
+      "standaloneHeightSumMm": 1430,
+      "heightDiscrepancyMm": 50,
+      "actualMountedEnvelope": null,
+      "ratedLoad": null
+    },
+    "transport": {
+      "bytes": 255904,
+      "sha256": "7d2dde04cf3eda06b55a10d9b0dd377a59ba7673cea39a9e58c72e3127a3159e"
+    },
+    "raw": {
+      "bytes": 60466,
+      "sha256": "1178929cfa1ed05e01050faf61b8aed8f9f80672b36f161a4d6dd4010458e735"
+    },
+    "lods": {
+      "near": {
+        "bytes": 89212,
+        "sha256": "0cfdb205b35909e1b358dc2742d899ecae876f5f9d580330b152c2569267b3f1",
+        "sceneNodes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "root": null,
+        "roles": [
+          {
+            "node": {
+              "mesh": 0,
+              "name": "SUS430_No4_top_reference"
+            },
+            "meshName": "formed_top_cap_t1p2_exact40mm",
+            "material": "SUS430_No4_top_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_top_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 28,
+            "localBoundsM": [
+              [
+                -0.3499999940395355,
+                0.8100000023841858,
+                -0.3499999940395355
+              ],
+              [
+                0.3499999940395355,
+                0.8500000238418579,
+                0.3499999940395355
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 1,
+              "name": "SUS430_No4_body_reference",
+              "translation": [
+                -0.34950000047683716,
+                0.47999998927116394,
+                -0.006000000052154064
+              ]
+            },
+            "meshName": "Cube",
+            "material": "SUS430_No4_body_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_body_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 120,
+            "triangles": 60,
+            "localBoundsM": [
+              [
+                -0.0005000000237487257,
+                -0.33000001311302185,
+                -0.3440000116825104
+              ],
+              [
+                0.6995000243186951,
+                0.33000001311302185,
+                0.3440000116825104
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 2,
+              "name": "SUS430_inner_reference",
+              "translation": [
+                -0.29649999737739563,
+                0.47999998927116394,
+                -0.005499999970197678
+              ]
+            },
+            "meshName": "Cube.005",
+            "material": "SUS430_inner_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_inner_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.38999998569488525,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.4000000059604645
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 72,
+            "triangles": 36,
+            "localBoundsM": [
+              [
+                -0.052500009536743164,
+                -0.33000001311302185,
+                -0.34299999475479126
+              ],
+              [
+                0.6455000042915344,
+                0.33000001311302185,
+                0.34299999475479126
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 3,
+              "name": "SUS430_rail_1p2mm_reference"
+            },
+            "meshName": "rail_01_left_continuous_angle",
+            "material": "SUS430_rail_1p2mm_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_rail_1p2mm_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.33000001311302185
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 280,
+            "localBoundsM": [
+              [
+                -0.29600000381469727,
+                0.21879999339580536,
+                -0.30000001192092896
+              ],
+              [
+                0.12600000202655792,
+                0.7487999796867371,
+                0.3199999928474426
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 4,
+              "name": "SUS304_adjuster_reference",
+              "translation": [
+                -0.2980000078678131,
+                0.08699999749660492,
+                0.2840000092983246
+              ]
+            },
+            "meshName": "Cone",
+            "material": "SUS304_adjuster_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS304_adjuster_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.4000000059604645,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.3700000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 1728,
+            "triangles": 1104,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                -0.08699999749660492,
+                -0.6200000047683716
+              ],
+              [
+                0.6340000033378601,
+                0.06300000101327896,
+                0.03799999877810478
+              ]
+            ]
+          }
+        ],
+        "triangles": 1508,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.3500000005005859,
+            0.0,
+            -0.35000001173466444
+          ],
+          [
+            0.3500000238418579,
+            0.8500000238418579,
+            0.3499999940395355
+          ]
+        ],
+        "embeddedBINBytes": 83736
+      },
+      "mid": {
+        "bytes": 58104,
+        "sha256": "e31d43af9f9c6fa7cd044b3f788dc0821a965c378c94e6639ea90797a1d98274",
+        "sceneNodes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "root": null,
+        "roles": [
+          {
+            "node": {
+              "mesh": 0,
+              "name": "SUS430_No4_top_reference"
+            },
+            "meshName": "formed_top_cap_t1p2_exact40mm",
+            "material": "SUS430_No4_top_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_top_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 28,
+            "localBoundsM": [
+              [
+                -0.3499999940395355,
+                0.8100000023841858,
+                -0.3499999940395355
+              ],
+              [
+                0.3499999940395355,
+                0.8500000238418579,
+                0.3499999940395355
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 1,
+              "name": "SUS430_No4_body_reference",
+              "translation": [
+                -0.34950000047683716,
+                0.47999998927116394,
+                -0.006000000052154064
+              ]
+            },
+            "meshName": "Cube",
+            "material": "SUS430_No4_body_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_body_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 120,
+            "triangles": 60,
+            "localBoundsM": [
+              [
+                -0.0005000000237487257,
+                -0.33000001311302185,
+                -0.3440000116825104
+              ],
+              [
+                0.6995000243186951,
+                0.33000001311302185,
+                0.3440000116825104
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 2,
+              "name": "SUS430_inner_reference",
+              "translation": [
+                -0.29649999737739563,
+                0.47999998927116394,
+                -0.005499999970197678
+              ]
+            },
+            "meshName": "Cube.005",
+            "material": "SUS430_inner_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_inner_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.38999998569488525,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.4000000059604645
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 72,
+            "triangles": 36,
+            "localBoundsM": [
+              [
+                -0.052500009536743164,
+                -0.33000001311302185,
+                -0.34299999475479126
+              ],
+              [
+                0.6455000042915344,
+                0.33000001311302185,
+                0.34299999475479126
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 3,
+              "name": "SUS430_rail_1p2mm_reference"
+            },
+            "meshName": "rail_01_left_continuous_angle",
+            "material": "SUS430_rail_1p2mm_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_rail_1p2mm_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.33000001311302185
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 280,
+            "localBoundsM": [
+              [
+                -0.29600000381469727,
+                0.21879999339580536,
+                -0.30000001192092896
+              ],
+              [
+                0.12600000202655792,
+                0.7487999796867371,
+                0.3199999928474426
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 4,
+              "name": "SUS304_adjuster_reference",
+              "translation": [
+                -0.2980000078678131,
+                0.08699999749660492,
+                0.2840000092983246
+              ]
+            },
+            "meshName": "Cone",
+            "material": "SUS304_adjuster_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS304_adjuster_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.4000000059604645,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.3700000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 864,
+            "triangles": 528,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                -0.08699999749660492,
+                -0.6200000047683716
+              ],
+              [
+                0.6340000033378601,
+                0.06300000101327896,
+                0.03799999877810478
+              ]
+            ]
+          }
+        ],
+        "triangles": 932,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.3500000005005859,
+            0.0,
+            -0.35000001173466444
+          ],
+          [
+            0.3500000238418579,
+            0.8500000238418579,
+            0.3499999940395355
+          ]
+        ],
+        "embeddedBINBytes": 52632
+      },
+      "far": {
+        "bytes": 47736,
+        "sha256": "54d88e20f40b02a1010257decd1fa657cec990f5ecddc4b1e71e95e95dd5e736",
+        "sceneNodes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "root": null,
+        "roles": [
+          {
+            "node": {
+              "mesh": 0,
+              "name": "SUS430_No4_top_reference"
+            },
+            "meshName": "formed_top_cap_t1p2_exact40mm",
+            "material": "SUS430_No4_top_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_top_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 28,
+            "localBoundsM": [
+              [
+                -0.3499999940395355,
+                0.8100000023841858,
+                -0.3499999940395355
+              ],
+              [
+                0.3499999940395355,
+                0.8500000238418579,
+                0.3499999940395355
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 1,
+              "name": "SUS430_No4_body_reference",
+              "translation": [
+                -0.34950000047683716,
+                0.47999998927116394,
+                -0.006000000052154064
+              ]
+            },
+            "meshName": "Cube",
+            "material": "SUS430_No4_body_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_No4_body_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.3400000035762787
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 120,
+            "triangles": 60,
+            "localBoundsM": [
+              [
+                -0.0005000000237487257,
+                -0.33000001311302185,
+                -0.3440000116825104
+              ],
+              [
+                0.6995000243186951,
+                0.33000001311302185,
+                0.3440000116825104
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 2,
+              "name": "SUS430_inner_reference",
+              "translation": [
+                -0.29649999737739563,
+                0.47999998927116394,
+                -0.005499999970197678
+              ]
+            },
+            "meshName": "Cube.005",
+            "material": "SUS430_inner_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_inner_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.38999998569488525,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.7799999713897705,
+                "roughnessFactor": 0.4000000059604645
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 72,
+            "triangles": 36,
+            "localBoundsM": [
+              [
+                -0.052500009536743164,
+                -0.33000001311302185,
+                -0.34299999475479126
+              ],
+              [
+                0.6455000042915344,
+                0.33000001311302185,
+                0.34299999475479126
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 3,
+              "name": "SUS430_rail_1p2mm_reference"
+            },
+            "meshName": "rail_01_left_continuous_angle",
+            "material": "SUS430_rail_1p2mm_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS430_rail_1p2mm_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.5600000023841858,
+                  0.5899999737739563,
+                  0.6100000143051147,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.33000001311302185
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "uvCount": 0,
+            "triangles": 280,
+            "localBoundsM": [
+              [
+                -0.29600000381469727,
+                0.21879999339580536,
+                -0.30000001192092896
+              ],
+              [
+                0.12600000202655792,
+                0.7487999796867371,
+                0.3199999928474426
+              ]
+            ]
+          },
+          {
+            "node": {
+              "mesh": 4,
+              "name": "SUS304_adjuster_reference",
+              "translation": [
+                -0.2980000078678131,
+                0.08699999749660492,
+                0.2840000092983246
+              ]
+            },
+            "meshName": "Cone",
+            "material": "SUS304_adjuster_reference",
+            "materialObject": {
+              "doubleSided": true,
+              "name": "SUS304_adjuster_reference",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.4000000059604645,
+                  0.41999998688697815,
+                  0.4399999976158142,
+                  1
+                ],
+                "metallicFactor": 0.8399999737739563,
+                "roughnessFactor": 0.3700000047683716
+              }
+            },
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "uvCount": 576,
+            "triangles": 336,
+            "localBoundsM": [
+              [
+                -0.03799999877810478,
+                -0.08699999749660492,
+                -0.6200000047683716
+              ],
+              [
+                0.6340000033378601,
+                0.06300000101327896,
+                0.03799999877810478
+              ]
+            ]
+          }
+        ],
+        "triangles": 740,
+        "draws": 5,
+        "glbWorldBoundsM": [
+          [
+            -0.3500000005005859,
+            0.0,
+            -0.35000001173466444
+          ],
+          [
+            0.3500000238418579,
+            0.8500000238418579,
+            0.3499999940395355
+          ]
+        ],
+        "embeddedBINBytes": 42264
+      }
+    },
+    "authority": {
+      "nativeAssetPresetId": null,
+      "actualPlacement": null,
+      "actualInstalledEnvelope": null,
+      "registration": false,
+      "nativeAdmission": false,
+      "placement": false,
+      "requirementFulfillment": false,
+      "pricing": false,
+      "budgetContribution": false,
+      "installation": false,
+      "physicalSupport": false,
+      "operation": false,
+      "modelDownloadEnabled": false,
+      "renderAdmission": false,
+      "visual": "HOLD",
+      "status": "生成済・未登録／寸法外形参考"
+    }
+  }
+}
