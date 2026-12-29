@@ -1,0 +1,41 @@
+{
+  "source": [
+    1413,
+    "31ef05033f9407f69dfa28b058eadd9667e359b23b89cd8f65647bc52273ead5"
+  ],
+  "targetActual19Pass": true,
+  "appTscHold": "TS6133 id unused in test only",
+  "files": {
+    "stage.json": {
+      "bytes": 269,
+      "sha256": "505ee0bdecc7f8fe11190753fe2bbf21e25868b9f085b29968305c2d4c098905",
+      "git": "0dd1c2a58896dc99019f0ce846be4fc6829c5c3f"
+    },
+    "target.json": {
+      "bytes": 880,
+      "sha256": "3bb133b28b018a82ea5ef913ab862dae58afe7ddf9f998505bbc30345ecdc14a",
+      "git": "48883ff1882e67e23243246af39e573aad665724"
+    },
+    "target.log": {
+      "bytes": 274,
+      "sha256": "7844d66cfeb89673239b29319ef054aed28c8bc5be095049c1697b219b55cddb",
+      "git": "3b22c2c74614e541d337ae4806ddd0102c0af383"
+    },
+    "app-tsc.json": {
+      "bytes": 496,
+      "sha256": "0d505a81277cb7255ca0be3db018fda1ea8c7c6004a4bda916e5d8017e09a797",
+      "git": "b2dd05cd309f2c59951d14d08a4373cd9444e2bc"
+    },
+    "app-tsc.log": {
+      "bytes": 117,
+      "sha256": "5d1fa17da2acff1f8c1f6fa5b0002ef0ee5f92161611da1b7801af9fdf6ea2ac",
+      "git": "816b69a9f79478f25740ac055dd1af9459c179e5"
+    }
+  },
+  "noBuildOrRawActual": true,
+  "correction": "test-only unused parameter prefix underscore; unchanged test runtime assertions and source behavior",
+  "newSource": [
+    1413,
+    "483def018985ccdbbd4b840d1a2732808e2871ea1262d8e2de67cdd89cf7e008"
+  ]
+}

@@ -1,0 +1,10 @@
+from pathlib import Path as P
+import importlib.util,json,re,shutil,subprocess
+D=P('/tmp/archive-bagging-private-panel-v2-typed');sp=importlib.util.spec_from_file_location('stage',D/'stage-target.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);g.gate();W=g.W/'transformed-typecheck';assert not W.exists();shutil.copytree(g.B,W,symlinks=True);p=W/'src/App.tsx';src=p.read_bytes().decode();assert g.H(src.encode())=='cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601';text=(W/'src/lib/archiveGeneratedPrivateBuildTransformV1.ts').read_text();ed=json.loads(re.search(r'ARCHIVE_GENERATED_PRIVATE_APP_EDITS_V1=(\[.*?\]) as const;',text,re.S)[1]);s=src
+for x in ed:assert s.count(x['before'])==1 and x['after']not in s;s=s.replace(x['before'],x['after'],1)
+base=s
+for a,b in [("import {ArchiveGeneratedReferencePanelV1} from './components/ArchiveGeneratedReferencePanelV1';","import {ArchiveGeneratedReferencePanelV2} from './components/ArchiveGeneratedReferencePanelV2';"),('<ArchiveGeneratedReferencePanelV1 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>','<ArchiveGeneratedReferencePanelV2 scope={archivePrivateReferenceScope} readScope={readArchivePrivateReferenceScope}/>')]:assert s.count(a)==1 and b not in s;s=s.replace(a,b)
+assert s.replace('ArchiveGeneratedReferencePanelV2','ArchiveGeneratedReferencePanelV1')==base
+for x in reversed(ed):assert base.count(x['after'])==1;base=base.replace(x['after'],x['before'],1)
+assert base==src;p.write_bytes(s.encode());old=g.inv(g.B,'src');new=g.inv(W,'src');assert {k for k in old if old[k]!=new[k]}=={'src/App.tsx'};pin=g.fp(new)
+r=g.run('transformed-tsc',['./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json'],cwd=W);assert g.fp(g.inv(W,'src'))==pin;r.update({'transformed':pin,'inverseExact':True});(g.W/'transformed-tsc.json').write_text(json.dumps(r,indent=2)+'\n')

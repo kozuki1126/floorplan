@@ -1,0 +1,24 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1413,
+    "31ef05033f9407f69dfa28b058eadd9667e359b23b89cd8f65647bc52273ead5"
+  ],
+  "scripts": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "mode": "off",
+  "actualExit": 1,
+  "memoryKiB": 4992936,
+  "logSHA": "5d1fa17da2acff1f8c1f6fa5b0002ef0ee5f92161611da1b7801af9fdf6ea2ac"
+}

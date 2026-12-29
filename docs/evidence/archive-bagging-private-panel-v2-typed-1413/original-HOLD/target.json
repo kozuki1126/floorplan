@@ -1,0 +1,31 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1413,
+    "31ef05033f9407f69dfa28b058eadd9667e359b23b89cd8f65647bc52273ead5"
+  ],
+  "scripts": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/archiveGeneratedPrivateBuildTransformV1.test.ts",
+    "src/lib/archiveGeneratedReferenceSourceV1.test.ts",
+    "src/lib/archiveGeneratedPrivateLoaderV1.test.ts",
+    "src/components/ArchiveGeneratedReferencePanelV1.test.tsx",
+    "src/lib/baggingArchivePanelControllerV2.test.ts",
+    "src/components/ArchiveGeneratedReferencePanelV2.test.tsx"
+  ],
+  "mode": "off",
+  "actualExit": 0,
+  "memoryKiB": 5036600,
+  "logSHA": "7844d66cfeb89673239b29319ef054aed28c8bc5be095049c1697b219b55cddb"
+}

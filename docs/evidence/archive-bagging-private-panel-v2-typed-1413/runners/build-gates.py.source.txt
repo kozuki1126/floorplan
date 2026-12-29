@@ -1,0 +1,29 @@
+"""Root-only sequential static gate, no browser or runtime admission."""
+from pathlib import Path as P
+import importlib.util,sys,json,subprocess,os,re
+D=P('/tmp/archive-bagging-private-panel-v2-typed');sp=importlib.util.spec_from_file_location('stage',D/'stage-target.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);OLD=g.A.parent;W=g.W
+
+def files(p):return {f.relative_to(p).as_posix():f for f in p.rglob('*')if f.is_file()}
+def build(mode):
+ assert mode in g.FLAGS;out=W/('dist-'+mode);assert not out.exists();r=g.run('build-'+mode,['./node_modules/.bin/vite','build','--outDir',str(out)],mode);old=files(OLD/('dist-archive'if mode=='archive-v2'else 'dist-'+mode));new=files(out)
+ if mode=='archive-v2':
+  added={k for k in new if k not in old};expected={f'private-archive/{p}.zip'for p in ('archive-rcs512n-cart-in-v001','archive-sc-rgin705m-empty-v001')};assert added==expected and not set(old)-set(new)and len(new)==12
+  for k in set(old)-{'index.html'}:assert old[k].read_bytes()==new[k].read_bytes()
+  for k in expected:assert new[k].read_bytes()==(g.B/'src/lib/archiveBaggingReferenceV2/transport'/P(k).name).read_bytes()
+  h=new['index.html'].read_bytes();assert h!=old['index.html'].read_bytes()and b'archive-generated-private-reference-panel-v2'in h and b'bagging-private-reference-panel-v2'in h and b'private-archive/'in h and all(P(k).name.encode()[:-4]in h for k in expected)
+ else:
+  assert set(old)==set(new);assert all(old[k].read_bytes()==new[k].read_bytes()for k in old);assert not any('private-archive/'in k for k in new)
+ r.update({'terminal':'ARCHIVE_V2_STATIC_PASS_ONLY','exactArtifactCount':len(new),'priorDirectExact':mode!='archive-v2','privateV2AddedExact':mode=='archive-v2','files':{k:[p.stat().st_size,g.H(p.read_bytes())]for k,p in new.items()},'browserActual':False});(W/('build-'+mode+'.json')).write_text(json.dumps(r,indent=2)+'\n')
+def conflict(flag):
+ g.gate();m=g.mem();e=g.env();e['VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2']='1'
+ if flag!='modifier-alone':e['VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1']='1';e[flag]='1'
+ out=W/('conflict-'+flag);log=W/('conflict-'+flag+'.log');assert not out.exists()and not log.exists();cpu=re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M)[1]
+ with log.open('xb')as f:p=subprocess.run(['taskset','-c',cpu,'./node_modules/.bin/vite','build','--outDir',str(out)],cwd=g.B,env=e,stdout=f,stderr=subprocess.STDOUT,timeout=120)
+ g.gate();assert p.returncode!=0 and not out.exists();t=log.read_text();assert any(x in t for x in ('requires V1 flag','cannot combine with another pilot','cannot be combined','cannot be combined with another','私用','requires V1 floor-point flag')) or ('Private archive'in t and 'flag'in t);(W/('conflict-'+flag+'.json')).write_text(json.dumps({'flag':flag,'expectedRejection':True,'actualExit':p.returncode,'logSHA':g.H(log.read_bytes()),'source':g.M['source'],'MemAvailableKiB':m},indent=2)+'\n')
+if __name__=='__main__':
+ if sys.argv[1]=='all-builds':
+  for mode in g.FLAGS:build(mode)
+ elif sys.argv[1]=='all-conflicts':
+  flags=set(k for e in g.FLAGS.values()for k in e)-{'VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1','VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2'};assert len(flags)==12
+  for flag in ['modifier-alone',*sorted(flags)]:conflict(flag)
+ else:build(sys.argv[1])

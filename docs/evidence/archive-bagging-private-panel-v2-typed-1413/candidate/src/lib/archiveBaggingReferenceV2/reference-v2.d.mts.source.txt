@@ -1,0 +1,15 @@
+import type {ArchiveReadScope} from '../archiveGeneratedReferenceSourceV1';
+export type BaggingId='archive-rcs512n-cart-in-v001'|'archive-sc-rgin705m-empty-v001';
+export type BaggingScope=ArchiveReadScope&Readonly<{selectionGeneration:number}>;
+export type BaggingRead=()=>BaggingScope|null;
+export type BaggingMetadata=Readonly<{selectionId:BaggingId;assetRootId:string;sku:string;sourceWDH:readonly[number,number,number];sourceArchive:Readonly<{bytes:number;sha256:string;manifestGit:string}>;transport:Readonly<{bytes:number;sha256:string}>;sourceGuard:string;status:string;visual:'HOLD';sourceNominalEnvelopeOnly:true;partDimensionsInferred:true;nativePresetId:null;actualPlacement:null;actualFit:null;authority:Readonly<Record<string,false>>;lods:Readonly<Record<'near'|'mid'|'far',Readonly<{bytes:number;sha256:string;triangles:number;draws:number}>>>}>;
+export type BaggingRoleReceipt=Readonly<{id:BaggingId;lod:'near'|'mid'|'far';triangles:number;draws:number;resourceClosure:true;actualBINVerified:true}>;
+export type BaggingLease=Readonly<{scope:'private-bagging-reference-v2-only';metadata:BaggingMetadata;receipts:Readonly<Record<'near'|'mid'|'far',BaggingRoleReceipt>>}>;
+export const ids:readonly BaggingId[];
+export function metadata(id:string):BaggingMetadata|null;
+export function verifyRoleGlb(id:BaggingId,lod:'near'|'mid'|'far',bytes:Uint8Array):Promise<BaggingRoleReceipt|null>;
+export function openLease(id:BaggingId,archive:Uint8Array,scope:BaggingScope,read:BaggingRead,requested?:()=>boolean):Promise<{ok:true;lease:BaggingLease}|{ok:false;reason:'stale'|'source-hold'}>;
+export function closeLease(lease:BaggingLease):void;
+export function leaseCurrent(lease:BaggingLease,read:BaggingRead):boolean;
+export function copyNear(lease:BaggingLease,read:BaggingRead):ArrayBuffer|null;
+export function fetchPrivate(id:BaggingId,asset:string,locationHref:string,signal:AbortSignal,fetcher?:typeof fetch):Promise<Uint8Array>;

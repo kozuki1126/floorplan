@@ -1,0 +1,194 @@
+{
+  "terminal": "PASS_INDEPENDENT_ORIGINAL_W5_PACKAGE_WORK_MANIFEST_ONLY",
+  "filesExact": {
+    "A0.json": "935d57a07d46fc5c357066257ec958b5a544a0f218f1157fcd7066d4e7a9349d",
+    "A1.json": "935d57a07d46fc5c357066257ec958b5a544a0f218f1157fcd7066d4e7a9349d",
+    "observed.json": "0c0cec03649a92c30a4b4fedaa05d7d97709067108a36dddde621d7edde45a01"
+  },
+  "restoredFiveExact": {
+    "archive": {
+      "bytes": 10677904,
+      "sha256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+      "git": "7db05f6f8f692476114cb091dc3c4949bb10f530"
+    },
+    "worker": {
+      "bytes": 4083957,
+      "sha256": "2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3",
+      "git": "770ccd1bbd3948eeb5ad2b0c3203bade146322f7"
+    },
+    "supervisor": {
+      "bytes": 1615,
+      "sha256": "8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5",
+      "git": "6b2e12af39f8197b334c535eab4483c2e4558dee"
+    },
+    "originalSidecar": {
+      "bytes": 4009,
+      "sha256": "81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877",
+      "git": "23a9acd27f4e677b558d013ab1cae7aecc401ce6"
+    },
+    "native": {
+      "bytes": 40611,
+      "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "git": "6bb180c2f9b0e6a4e67126cbe0df919e993f3e1a"
+    }
+  },
+  "identity": {
+    "archiveSha256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "frameIdentitySha256": "8e4f46e06c2f15baf59a83df851e4bfba58aa0148261717536419c99ee15f14f",
+    "frameManifestSha256": "37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c",
+    "frozenProducer": {
+      "actualAppCommittedState": false,
+      "originalSidecarSha256": "81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877",
+      "profile": "PRIVATE_HEADLESS_NATIVE_LIBRARY_ONLY_NOT_REACT_APP",
+      "sourceInventory": {
+        "algorithm": "sorted-src-path-NUL-size-NUL-sha256-LF-v1",
+        "files": 1301,
+        "sha256": "3bdccea7ab5f42be2289300792fad5726a568e1ddb16d0507cc4fc8cec73983c"
+      },
+      "supervisorSha256": "8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5",
+      "workerSha256": "2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3"
+    },
+    "jobFingerprintSha256": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+    "nativeRawSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "pose": {
+      "aim": {
+        "blenderTargetM": [
+          0.4,
+          -2.7,
+          1.15
+        ],
+        "gltfTargetM": [
+          0.4,
+          1.15,
+          2.7
+        ],
+        "kind": "target",
+        "planTargetMmFL": [
+          5200.0,
+          9100.0,
+          1150.0
+        ]
+      },
+      "blenderCameraBasisRows": [
+        [
+          0.6,
+          0.074869952024,
+          -0.796488851324
+        ],
+        [
+          -0.8,
+          0.056152464018,
+          -0.597366638493
+        ],
+        [
+          0.0,
+          0.995611064155,
+          0.093587440031
+        ]
+      ],
+      "blenderEyeM": [
+        -3.6,
+        -5.7,
+        1.62
+      ],
+      "blenderForward": [
+        0.796488851324,
+        0.597366638493,
+        -0.093587440031
+      ],
+      "blenderQuaternionWXYZ": [
+        0.661388672425,
+        0.602133726001,
+        -0.301066863,
+        -0.330694336213
+      ],
+      "blenderUp": [
+        0.074869952024,
+        0.056152464018,
+        0.995611064155
+      ],
+      "firstFrameOfShot": true,
+      "gltfEyeM": [
+        -3.6,
+        1.62,
+        5.7
+      ],
+      "gltfForward": [
+        0.796488851324,
+        -0.093587440031,
+        -0.597366638493
+      ],
+      "index": 48,
+      "lens": {
+        "aspect": {
+          "height": 9,
+          "width": 16
+        },
+        "focalLengthMm": 24.0,
+        "horizontalFovDeg": 73.739795291688,
+        "nearClipM": 0.05,
+        "pixelAspect": 1,
+        "sensorFit": "HORIZONTAL",
+        "sensorHeightEquivalentMm": 20.25,
+        "sensorWidthMm": 36.0,
+        "verticalFovDeg": 45.747330381253
+      },
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeSecondsExact": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "planEyeMmFL": [
+        1200.0,
+        12100.0,
+        1620.0
+      ],
+      "shotId": "sales",
+      "timeSecondsExact": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "transitionAtFirstFrame": {
+        "kind": "hard-cut",
+        "reason": "editorial"
+      }
+    },
+    "poseSha256": "cfa204ceeed5488561666aa4e8169b8814f2ddc00292fd33be641381e99bfd81",
+    "sceneSha256": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "settings": {
+      "height": 720,
+      "profile": "planned-private-v4-cycles-not-admitted",
+      "samples": 96,
+      "seed": 17,
+      "width": 1280
+    },
+    "sidecarSha256": "dec53941d29fecce3dbf50e8ce3a50b45a1ed842e1ed02fc86106cfca44e3c45",
+    "slot": {
+      "height": 720,
+      "index": 48,
+      "levelId": "level_ground",
+      "localFrame": 0,
+      "localTimeDenominator": 24,
+      "path": "frames/frame-000048.png",
+      "receiptPath": "receipts/frame-000048.json",
+      "shotId": "sales",
+      "width": 1280
+    },
+    "source": {
+      "documentVersion": 4,
+      "profile": "native-v4-scene-no-view-time-sha256-v1",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "sha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7"
+    }
+  },
+  "A0A1BytesExact": true,
+  "manifestSelfHashesExact": true,
+  "ownerReceiptMatches": true,
+  "observedOwnerPixelsTotal": 77985,
+  "renderedFrames": null,
+  "acceptedFrames": null,
+  "simulationResourcesNotLiveGuard": true,
+  "noRender": true,
+  "noAdmission": true
+}
