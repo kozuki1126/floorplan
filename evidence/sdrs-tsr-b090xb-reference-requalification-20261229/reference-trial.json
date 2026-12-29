@@ -1,0 +1,73 @@
+{
+  "descriptor": {
+    "status": "PASS_ISOLATED_REFERENCE_IDENTITY_ONLY",
+    "lods": [
+      "near",
+      "mid",
+      "far"
+    ],
+    "nominalWdhMm": [
+      900,
+      493,
+      1000
+    ],
+    "visual": "HOLD",
+    "nativeMutation": false
+  },
+  "placementTrial": {
+    "sourceNativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "fixtures": 34,
+    "planningReferencePresent": false,
+    "status": "HOLD_UNPLACED_REFERENCE_NOT_NATIVE",
+    "trials": [
+      {
+        "trial": "old reservation centered",
+        "closedRectMm": [
+          350,
+          3928.5,
+          900,
+          493
+        ],
+        "floorFixtureAabbOverlaps": [],
+        "intersectingZones": [
+          {
+            "id": "zone-fictional-cafe-morning-light-order",
+            "kind": "checkout",
+            "intersectionMm": [
+              900,
+              493.0
+            ]
+          }
+        ],
+        "rearAccessToward": "decreasing planY (hypothetical rotation0)",
+        "rearDistanceToKitchenWallCenterlineMm": 678.5,
+        "operationAndService": "HOLD: no source numeric access dimension; native circulation, ventilation, electrical, adjustment, drains unqualified",
+        "admitted": false
+      },
+      {
+        "trial": "old archive position",
+        "closedRectMm": [
+          350,
+          4650,
+          900,
+          493
+        ],
+        "floorFixtureAabbOverlaps": [],
+        "intersectingZones": [
+          {
+            "id": "zone-fictional-cafe-morning-light-order",
+            "kind": "checkout",
+            "intersectionMm": [
+              900,
+              493
+            ]
+          }
+        ],
+        "rearAccessToward": "decreasing planY (hypothetical rotation0)",
+        "rearDistanceToKitchenWallCenterlineMm": 1400,
+        "operationAndService": "HOLD: no source numeric access dimension; native circulation, ventilation, electrical, adjustment, drains unqualified",
+        "admitted": false
+      }
+    ]
+  }
+}

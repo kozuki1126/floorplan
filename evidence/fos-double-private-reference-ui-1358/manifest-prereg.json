@@ -1,0 +1,94 @@
+{
+  "scope": "FOS double private reference UI session source1358 prereg only; not runtime, not native placement, not adoption",
+  "base": [
+    1354,
+    "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+  ],
+  "baseCommit": "ec17638bf55e94405656c945bdb384dad113097c",
+  "source": [
+    1358,
+    "9d416e55d608f25ed1cd59ab6ca04f8c11e88b8b9bfb110c0cedc140b6d31067"
+  ],
+  "stageExact": true,
+  "syntaxOnly": true,
+  "plannedGates": {
+    "target": "7 files 34 tests",
+    "type": "app/node",
+    "static": "off/floor/atelier/hibiki 8 each direct exact baseline",
+    "raw": "A0/B/A1 18 each direct exact baseline",
+    "browser": "not run, actual private route separate"
+  },
+  "authorities": {
+    "ordinaryOutputsUnchanged": "required gate pending",
+    "nativePlacement": false,
+    "normalRegistry": false,
+    "stockOrCost": false,
+    "physicalSupport": false,
+    "privateSourceLoader": "verified GLB bytes plus source scope and exact bounds; application route not wired"
+  },
+  "files": [
+    {
+      "name": "payload/src/components/FosDoublePrivateReferencePlacementSession.test.tsx",
+      "sha256": "38cc8dd8e4eeea4e46c3688fd733ee6733eeaf89a43fd14e4065975f08c357be",
+      "git": "6d03b0c4d4a4df6527fa4025d6f57a5149f0dd10",
+      "bytes": 5969,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/components/FosDoublePrivateReferencePlacementSession.tsx",
+      "sha256": "10be2c341efef2396b7f9cca23506a136c230d98d8f8bdf7ab6eec829ffd4710",
+      "git": "60f892c53a1c622baf557e324971f4324436aa47",
+      "bytes": 15978,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosDoublePrivateReferencePlacementIntentV1.test.ts",
+      "sha256": "9cdb447747b09ca9e4559487e72a6954995e26002c67c066849fa3badc970558",
+      "git": "bec11b708403b162187c7e9115caf34a66f8b3e6",
+      "bytes": 7449,
+      "exactRemote": true
+    },
+    {
+      "name": "payload/src/lib/fosDoublePrivateReferencePlacementIntentV1.ts",
+      "sha256": "bc808c0757568d0abd5084a3dabb2ecb0c0ace6f01089d825b18fda1f79e70b2",
+      "git": "22bf067eee7047b71a0bffddd849e795ffb971e6",
+      "bytes": 10728,
+      "exactRemote": true
+    },
+    {
+      "name": "stage.py",
+      "sha256": "e51059ba0fd37d97283b5fed4fa4075119103498a737c1c114ebe1d3900260dd",
+      "git": "59661c967179495b460e0919af70a57f263090a7",
+      "bytes": 8415,
+      "exactRemote": true
+    },
+    {
+      "name": "stage.json",
+      "sha256": "91db73d7ddad93b8bb0b2c2912db497318926ea129420e8b40192664067469c2",
+      "git": "927519766dd0b4fceeda1a5a6679c1bc64104244",
+      "bytes": 3362,
+      "exactRemote": true
+    },
+    {
+      "name": "build-gates.py",
+      "sha256": "116155482f4daa851532c4df0ab2dbd232ae60cce31bf46106290d6d7e484300",
+      "git": "f4b72cbc662cec0e40d08397e22fe514fffbb251",
+      "bytes": 2258,
+      "exactRemote": true
+    },
+    {
+      "name": "raw.worker.ts",
+      "sha256": "40cac489a3a4aa8eedf5a7dab7a7481ef9e02f65e0fda852a9a61babee4ec2e4",
+      "git": "1edd6ffa71e64d7b0d1a27697751ea3d542714eb",
+      "bytes": 7606,
+      "exactRemote": true
+    },
+    {
+      "name": "raw-gates.py",
+      "sha256": "7b5a3cc979e623d40a086a7b88f527c461fcdebc2e25ee9632e5f12de9f12160",
+      "git": "d4706379945948b29430a6fd7071e86d20cb91bc",
+      "bytes": 4483,
+      "exactRemote": true
+    }
+  ]
+}

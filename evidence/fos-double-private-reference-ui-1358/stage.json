@@ -1,0 +1,83 @@
+{
+  "terminal": "FOS_DOUBLE_PRIVATE_REFERENCE_UI_1358_STAGED_EXACT_FOUR_ADDITIONS_ONLY",
+  "base": [
+    1354,
+    "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+  ],
+  "baseCommit": "ec17638bf55e94405656c945bdb384dad113097c",
+  "source": [
+    1358,
+    "9d416e55d608f25ed1cd59ab6ca04f8c11e88b8b9bfb110c0cedc140b6d31067"
+  ],
+  "sourceExact": true,
+  "delta": {
+    "src/components/FosDoublePrivateReferencePlacementSession.test.tsx": {
+      "old": null,
+      "new": {
+        "sha256": "38cc8dd8e4eeea4e46c3688fd733ee6733eeaf89a43fd14e4065975f08c357be",
+        "git": "6d03b0c4d4a4df6527fa4025d6f57a5149f0dd10",
+        "bytes": 5969,
+        "mode": "100644"
+      }
+    },
+    "src/components/FosDoublePrivateReferencePlacementSession.tsx": {
+      "old": null,
+      "new": {
+        "sha256": "10be2c341efef2396b7f9cca23506a136c230d98d8f8bdf7ab6eec829ffd4710",
+        "git": "60f892c53a1c622baf557e324971f4324436aa47",
+        "bytes": 15978,
+        "mode": "100644"
+      }
+    },
+    "src/lib/fosDoublePrivateReferencePlacementIntentV1.test.ts": {
+      "old": null,
+      "new": {
+        "sha256": "9cdb447747b09ca9e4559487e72a6954995e26002c67c066849fa3badc970558",
+        "git": "bec11b708403b162187c7e9115caf34a66f8b3e6",
+        "bytes": 7449,
+        "mode": "100644"
+      }
+    },
+    "src/lib/fosDoublePrivateReferencePlacementIntentV1.ts": {
+      "old": null,
+      "new": {
+        "sha256": "bc808c0757568d0abd5084a3dabb2ecb0c0ace6f01089d825b18fda1f79e70b2",
+        "git": "22bf067eee7047b71a0bffddd849e795ffb971e6",
+        "bytes": 10728,
+        "mode": "100644"
+      }
+    }
+  },
+  "existingDependencyHashesExactCurrent": {
+    "src/types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+    "src/lib/fosDoublePrivateNear.ts": "e2c29f55533252961b31bd0825b2d2ec1c8b9a55129d103f4388cd7eefcaa40e",
+    "src/lib/fosDoublePrivateTrialDescriptor.ts": "a2f2c23b09763a737a557e33d8e1c931472f4e7c9f568008782436c9d240668f",
+    "src/lib/floorPointPlacementIntentV1.ts": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+    "src/lib/fixtureAutoPlacement.ts": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/lib/walkthroughPlanV1.ts": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "src/lib/rcs612nTrialRoles.ts": "44cbcd26416fd761f5c41652ad665b203f9cedeb659ee346fb6eba7eaaa9a271",
+    "src/lib/storage.ts": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62"
+  },
+  "viteUnchangedSHA": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+  "allExistingSourcePathsExact": true,
+  "privateReferenceSessionSourceOnly": true,
+  "normalCatalogOrRegistryAdmission": false,
+  "applicationRuntimeImport": false,
+  "placementAdmission": false,
+  "actualBrowser": false,
+  "targetFiles": [
+    "src/lib/fosDoublePrivateReferencePlacementIntentV1.test.ts",
+    "src/components/FosDoublePrivateReferencePlacementSession.test.tsx",
+    "src/lib/fosDoublePrivateNear.test.ts",
+    "src/lib/rcs612nTrialContract.test.ts",
+    "src/lib/rcs612nCatalogTrial.test.ts",
+    "src/lib/rcs612nAppTrial.test.ts",
+    "src/lib/w900AppTrial.test.ts"
+  ],
+  "expectedTargetCounts": [
+    7,
+    34
+  ],
+  "adoption": false
+}
