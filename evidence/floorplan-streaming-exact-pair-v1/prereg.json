@@ -1,0 +1,68 @@
+{
+  "terminal": "STREAMING_EXACT_PAIR_ORCHESTRATION_SOURCE_ONLY_PREREG",
+  "source": {
+    "planPath": "/tmp/floor-point-compact-touch1454-prereg/plan.json",
+    "planSHA": "2ca34bdfc0f0eecfd2035fa57c77b336e8036ed3572a4d91dc469898044b6eb6",
+    "planGit": "9d5068b2f3f7b94accefda08aca15571041fe73e",
+    "runnerPath": "/tmp/floor-point-compact-touch1454-prereg/verify.py",
+    "runnerSHA": "ae5c235bc2fa69d557c5d8dfb60b0b58490d6a188e187207eaff070d78c60c25",
+    "runnerGit": "c7a1a729f8062eea5a7d524efd4227108d8a804b",
+    "base": [
+      1454,
+      "f5539da9f43cefa0823fe4b8ae2f0a3213b54e74d769ce00b461ee134a7b3b8f"
+    ],
+    "candidate": [
+      1458,
+      "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+    ],
+    "currentBuildObserved": [
+      "off19.52s",
+      "external16.82s",
+      "floor17.39s"
+    ],
+    "testObserved": [
+      "off59.87s",
+      "compact57.81s",
+      "compact-extended42.56s"
+    ],
+    "historicalBuildModeCount": 22,
+    "historicalFileCount": 435,
+    "historicalOutputBytes": 845239637,
+    "historicalExactUniqueFiles": 283,
+    "historicalExactUniqueBytes": 746385517
+  },
+  "proposal": {
+    "priority1": "One pair read with direct chunk equality plus SHA256/Git SHA1 simultaneously. Exact expected old manifest, current results, all path sets, direct equality/difference, regular file identity before/after, late scan. No replacement of direct compare with SHA-only. 1MiB per file chunk. Symlink child is fail-closed, old root authorized relocation symlink supported. Parent current existing runner untouched. Logical I/O for these 22 prior/candidate equal-mode trees would be 4x845,239,637→2x845,239,637 bytes, excluding other source scans. Theoretical I/O reduction, not elapsed speed. Vite actual remains dominant.",
+    "priority2": "Within each future candidate() check reuse exact full base inventory returned by base() immediately, not across gate phases. Preserve pre/post/independent full source fingerprints, dependency pins, no trust mtime cache. Current source approx37MiB: duplicate base reads once per candidate() invocation, 3 invocations/build; possible reduction ~111MiB/build. New runner needs separately preregistered source equivalence and mutation-negative tests before use.",
+    "priority3": "Post-verification archival content-addressed dedup only after actual output/log/receipt and Git/readback completed. All direct original path outputs retained or explicitly byte-exact reconstructible with historical alias manifests. 845MB total→746MB unique across prior modes, ~99MB difference. No deleting live stage, no branch updates, no copy/hardlink source mutation. Output single-file HTML ~37–38MB differs by mode, so no meaningful structural dedup assumption."
+  },
+  "cachePolicy": {
+    "strictRequiredKey": [
+      "Complete source and config tree bytes, imported config resolver modules, all script/transform source and worker exact bytes",
+      "package.json and lock plus verified actual installation package content/toolchain/native binary and Node executable identity, platform/arch",
+      "All public and asset source bytes, symlink resolution identities, all env files/mode, exact recognized VITE flags incl absent vs nonempty, NODE_OPTIONS absence, NODE_ENV/build-specific settings",
+      "Canonical command/version/cwd/outDir or independently proven path-insensitivity, plugin external file reads and relevant environment; do not persist secret values in key manifests; unproven input closure=miss",
+      "Input/receipt actual output manifest and actual prior terminal, retained exact raw output bytes. Missing/expired prior artifact or mutation=miss"
+    ],
+    "noCrossSource": "1454 to1458 adds Vite config+imported resolver, so all current modes are misses, even if default output expected unchanged. Config evaluation itself handles invalid flags. Never reuse flag conflict test based on dormant data. Current raw A0/B/A1 actual independent captures required; no replacement with historical artifacts or self comparison.",
+    "validReuseOnly": "Exact same key and permitted retry/report of prior artifact can be labelled historical exact reuse, not new actual build. Current freshness gate always actual. Any proposed compiler warm/incremental cache requires separate fresh process cold/warm/cold per mode, byte equivalence, conflict and late invalidation negative tests; Vite version/config plugins make arbitrary cache unsafe. No claim that cacheDir equals production incremental optimization."
+  },
+  "helper": {
+    "git": "662a217ab6736f2351e3f119d93095ce21ab5c8f",
+    "sha256": "26f004a9692491f018ff2f9879788c8da9aa133ab30dcac468e1319f3e6b3c66",
+    "bytes": 4073,
+    "path": "/tmp/floorplan-streaming-exact-pair-v1.py",
+    "sourceOnlyMemorySelftest": "6 stream cases plus declared-size negative passed, no filesystem actual"
+  },
+  "test": {
+    "git": "00748c5006334b80548a0d9141b1357e2e8c5711",
+    "sha256": "6b600415a24a25af9d6f0330dfda9daa95492b0a5ceab52fb8eadbbacb350044",
+    "bytes": 7598,
+    "path": "/tmp/floorplan-streaming-exact-pair-v1-test.py",
+    "testCount": 13,
+    "coverage": "Same exact digests/direct compare; unlisted same-size mismatch; allowed intentional difference still hashes; declared diff cannot equal; size mismatch; both changed historic mismatch; extra file; file and dir symlinks; mtime during read; late file mutation after pair; late path addition; prior authorized root relocation symlink. Actual completed off 8 outputs separately original read_bytes+official Git hash parity. AST only, filesystem tests not run.",
+    "syntheticCommand": "python -B /tmp/floorplan-streaming-exact-pair-v1-test.py --helper /tmp/floorplan-streaming-exact-pair-v1.py --fixture-parent /tmp",
+    "actualReadOnlySourceSpecificCommand": "python -B /tmp/floorplan-streaming-exact-pair-v1-test.py --helper /tmp/floorplan-streaming-exact-pair-v1.py --fixture-parent /tmp --actual --plan /tmp/floor-point-compact-touch1454-prereg/plan.json --verify /tmp/floor-point-compact-touch1454-prereg/verify.py --work /workspace/scratch/ccdb7c42ce26/floor-point-compact-touch1454-work --mode off"
+  },
+  "admission": "Source-only helper, independent test AST and bounded in-memory selftest done. No new Vite build/test, filesystem test, actual speed measurement, adoption, mutation, changed threshold, skipped gate or public claim. Current compact actual run untouched. Parent chooses later timing."
+}

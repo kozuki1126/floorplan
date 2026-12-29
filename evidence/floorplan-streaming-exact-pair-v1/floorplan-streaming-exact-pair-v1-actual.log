@@ -1,0 +1,31 @@
+{
+  "actual": {
+    "directByteEqualAll": true,
+    "exactSha256GitAll": true,
+    "existingPriorAndCandidateActualBuilds": true,
+    "mode": "off",
+    "noNewBuildRun": true,
+    "noTimingClaim": true,
+    "pairLogicalBytesRead": 76906706,
+    "sameActualAllFiles": 8
+  },
+  "buildGateSkipped": false,
+  "runtimeAdoption": false,
+  "speedClaim": false,
+  "synthetic": {
+    "byteSizeMismatchFailClosed": true,
+    "childDirectorySymlinkFailClosed": true,
+    "childSymlinkFailClosed": true,
+    "declaredDifferenceCannotBeEqual": true,
+    "historicManifestMismatchEvenIfBothChanged": true,
+    "lateFileSetChangeFailClosed": true,
+    "lateMutationAfterThatPairWasCompared": true,
+    "listedIntentionalDifferenceStillReadsBothDigests": true,
+    "mtimeChangeDuringReadFailClosed": true,
+    "rootRelocationLinkStillComparesRealBytes": true,
+    "sameAllDirectAndIndependentSHAAndGit": true,
+    "unexpectedFileFailClosed": true,
+    "unlistedSameSizeContentMismatch": true
+  },
+  "terminal": "STREAMING_EXACT_PAIR_HELPER_VALIDATION_ONLY"
+}
