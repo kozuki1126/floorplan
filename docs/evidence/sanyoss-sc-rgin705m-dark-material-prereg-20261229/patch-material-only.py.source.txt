@@ -1,0 +1,51 @@
+"""Direct GLB JSON-only source derivative; no Blender or rendering.
+Default preflight operates in memory without model output. Explicit --write NEW_DIR only with root grant.
+"""
+import json,struct,hashlib,copy,sys
+from pathlib import Path
+ROOT=Path('/tmp/sc-rgin705m-ref/actual-NEW')
+SKU='sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED'
+PINS={
+'near':('24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816',172528),
+'mid':('be6f16670d344f8230095e8e0680fabfc4c291448bb6a4460c4fda5c02fafc58',97112),
+'far':('92dfbf97c2021f2953362b1455494a93ccc7be0e0a3e1e65f6b0f906d5637e6a',32120)
+}
+TARGET={'frame','upper_wire','lower_wire'}
+A=[0.08500000089406967,0.09000000357627869,0.08299999684095383,1]
+B=[.030,.032,.029,1]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def parse(b):
+ magic,v,n=struct.unpack_from('<4sII',b);assert magic==b'glTF' and v==2 and n==len(b)
+ l,k=struct.unpack_from('<I4s',b,12);assert k==b'JSON'
+ j=json.loads(b[20:20+l]);q,k=struct.unpack_from('<I4s',b,20+l);assert k==b'BIN\0' and 28+l+q==len(b)
+ return j,b[20+l:]
+def patch(a,lod):
+ assert (sha(a),len(a))==PINS[lod]
+ j,bin=parse(a);d=copy.deepcopy(j);target=set()
+ for m in d['materials']:
+  if m.get('name') in TARGET:
+   p=m['pbrMetallicRoughness'];assert p['baseColorFactor']==A
+   p['baseColorFactor']=B.copy();target.add(m['name'])
+ assert target==TARGET
+ # restore only target values, compare parsed JSON exact before any output.
+ restored=copy.deepcopy(d)
+ for m in restored['materials']:
+  if m.get('name') in TARGET:m['pbrMetallicRoughness']['baseColorFactor']=A.copy()
+ assert restored==j
+ chunk=json.dumps(d,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8');chunk+=b' '*((-len(chunk))%4)
+ payload=struct.pack('<I4s',len(chunk),b'JSON')+chunk+bin
+ out=struct.pack('<4sII',b'glTF',2,len(payload)+12)+payload
+ reread,bin2=parse(out);assert reread==d and bin==bin2
+ return out,{'lod':lod,'A_sha256':sha(a),'B_candidateSha256':sha(out),'A_bytes':len(a),'B_bytes':len(out),'BIN_chunkSHA256':sha(bin),'BIN_chunkByteExact':True,'allNonTargetParsedJsonExact':True,'baseColorOnlyRoles':sorted(TARGET),'baseColorA':A,'baseColorB':B,'geometryLODMaterialAssignmentUnchanged':True,'physicalColorMatchCertified':False}
+if __name__=='__main__':
+ outdir=None
+ if len(sys.argv)>1:
+  assert len(sys.argv)==3 and sys.argv[1]=='--write'
+  outdir=Path(sys.argv[2]);assert not outdir.exists();outdir.mkdir(parents=True)
+ rows=[]
+ for lod in ('near','mid','far'):
+  p=ROOT/(SKU+'-'+lod+'.glb');raw,receipt=patch(p.read_bytes(),lod);rows.append(receipt)
+  if outdir:(outdir/(SKU+'-dark-design-reference-'+lod+'.glb')).write_bytes(raw)
+ d={'status':'PASS_MATERIAL_ONLY_PREFLIGHT' if outdir is None else 'PASS_MATERIAL_ONLY_CANDIDATE_BYTES','sourceProducer':'JSON-only exact BIN preserved','officialExactColor':None,'candidateScope':'inferred dark design reference only, not manufacturer paint','writtenModels':bool(outdir),'rows':rows,'nativeAdmission':False,'visualAdmission':False}
+ if outdir:(outdir/'material-derivative-receipt.json').write_text(json.dumps(d,indent=2)+'\n')
+ print(json.dumps(d,indent=2))

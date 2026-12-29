@@ -1,0 +1,26 @@
+"""Root-only read-only entry-map derivation after adopted1391 target; no Git mutation."""
+import argparse,json,hashlib,pathlib,subprocess,os,re
+P=pathlib.Path
+H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--inventory',required=True,type=P);p.add_argument('--expected-inventory-sha',required=True);p.add_argument('--target',required=True,type=P);p.add_argument('--expected-target-sha',required=True);p.add_argument('--repo',required=True,type=P);p.add_argument('--current-head',required=True);p.add_argument('--expected-head-tree',required=True);p.add_argument('--root-authorized-entry-map',action='store_true');a=p.parse_args()
+ assert a.root_authorized_entry_map and H(a.inventory)==a.expected_inventory_sha and H(a.target)==a.expected_target_sha
+ x=json.loads(a.inventory.read_text());t=json.loads(a.target.read_text())
+ assert x['terminal']=='SOURCE_ONLY_W5_DORMANT_SCRIPTS_REBASE_1391_CANDIDATE_INVENTORY_EXACT_NOT_ADOPTED'
+ assert t['terminal']=='PASS_W5_DORMANT_1391_TARGET_ONLY'and t['scriptsUnchanged'] and t['scriptsInventoryBeforeAfter']==[x['scriptsCandidate']]*2 and t['sourceInventoryUnchangedMetadataOnly']==x['sourceInventoryBeforeAfter'] and len(t['results'])==5 and all(q['returncode']==0 for q in t['results']) and t['noAdoption'] and not any(t[k]for k in ('rendererAdmission','videoAdmission','qualityAdmission','ordinaryOutputRebuilt'))
+ env=dict(os.environ);env['GIT_NO_LAZY_FETCH']='1';env['GIT_OPTIONAL_LOCKS']='0'
+ def git(*args):return subprocess.check_output(['git','-C',str(a.repo),*args],env=env,text=True,timeout=30)
+ def tree(commit,sub):
+  q={k:(m.split()[0],m.split()[2])for l in git('ls-tree','-r',commit,sub).splitlines()for m,k in [l.split('\t',1)]}
+  h=hashlib.sha256(''.join(k+'\0'+v[0]+'\0'+v[1]+'\n'for k,v in sorted(q.items())).encode()).hexdigest()
+  return q,h
+ for commit,expected in [(t['verifiedAdoptedHead'],t['verifiedAdoptedHeadTree']),(a.current_head,a.expected_head_tree)]:
+  assert re.fullmatch('[0-9a-f]{40}',commit)and re.fullmatch('[0-9a-f]{40}',expected)
+  assert git('cat-file','-t',commit).strip()=='commit'and git('rev-parse',commit+'^{tree}').strip()==expected
+  src,sh=tree(commit,'src');sc,ss=tree(commit,'scripts')
+  assert len(src)==1391 and sh==x['sourceCandidateTreeDigest'] and len(sc)==66 and ss==x['scriptsBaseGitTreeDigest'] and all(q['path']not in sc for q in x['newFiles'])
+  assert all(sc[q['path']]==(q['mode'],q['git'])for q in x['baseScripts'])
+ entries=[{'path':q['path'],'mode':q['mode'],'type':'blob','sha':q['git'],'sha256':q['sha256'],'old':None}for q in x['newFiles']];assert len(entries)==7
+ out={'terminal':'SOURCE_ONLY_W5_SCRIPTS_1391_ENTRY_MAP_AFTER_ROOT_TARGET_PASS','expectedHead':a.current_head,'expectedHeadTree':a.expected_head_tree,'verifiedTargetHead':t['verifiedAdoptedHead'],'targetReceiptSHA':a.expected_target_sha,'sourceInventory':x['sourceInventoryBeforeAfter'],'scriptsBefore':x['scriptsBase'],'scriptsAfter':x['scriptsCandidate'],'entries':entries,'mustRecheckIfHeadMoves':True,'noRefUpdate':True,'noSourceMutation':True,'noRuntimeAdmission':True,'noRendererVideoAdmission':True,'integrationConstraint':'root coordinates all scripts inventory-pinned runners, add exactly seven paths after current source adoption and target pass'}
+ print(json.dumps(out,indent=2)+'\n')
+if __name__=='__main__':main()

@@ -1,0 +1,1682 @@
+{
+  "profile": "hibiki-linked-primary-reference-zip-v4",
+  "source": {
+    "projectId": "fictional-mini-super-hibiki-20261227",
+    "levelId": "level_ground",
+    "revision": "2026-12-27T09:00:00.000Z",
+    "documentSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c"
+  },
+  "primary": {
+    "filename": "FP-01.svg",
+    "sheetNumber": "FP-01",
+    "sheetId": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan",
+    "scale": "1:100",
+    "paperMm": [
+      420,
+      297
+    ],
+    "svgUnitsPerMeter": 33.333333333333336,
+    "physicalMillimetersPerMeter": 10,
+    "bytes": 136508,
+    "sha256": "0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d",
+    "sourceCommonPrefixSHA": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+    "correctedCommonPrefixSHA": "a7149e1a4cbda19169322254aa3dcd664d3bdeb444b8e5e7274d228707fa4b3f",
+    "continuationRefs": [
+      {
+        "sheetId": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan:linked-v3:zones:1",
+        "sheetNumber": "FP-01-Z01",
+        "kind": "zones",
+        "sha256": "aca0260bed132c5a6fe2f69225d48d21e11d954ad2720f3db13c39c3cc8cbd1b",
+        "rowIds": [
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-receiving",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-backstock",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-selling",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-dairy",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-checkout",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-queue",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-bagging",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-entrance",
+          "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-exit"
+        ]
+      },
+      {
+        "sheetId": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan:linked-v3:openings:1",
+        "sheetNumber": "FP-01-O01",
+        "kind": "openings",
+        "sha256": "e1792003961a17f2ff1d3ed233d840325ccb3b5bc3cba8d413180bc08ac0b27f",
+        "rowIds": [
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-entry",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-exit",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-left",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-center",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-receiving",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-refill",
+          "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-cold-refill"
+        ]
+      }
+    ]
+  },
+  "continuation": [
+    {
+      "kind": "zones",
+      "sheetId": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan:linked-v3:zones:1",
+      "sheetNumber": "FP-01-Z01",
+      "filename": "FP-01-Z01.svg",
+      "scale": "NTS",
+      "rowIds": [
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-receiving",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-backstock",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-selling",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-dairy",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-checkout",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-queue",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-bagging",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-entrance",
+        "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-exit"
+      ],
+      "columns": [
+        {
+          "label": "No.",
+          "width": 70
+        },
+        {
+          "label": "名称",
+          "width": 420
+        },
+        {
+          "label": "用途",
+          "width": 270
+        },
+        {
+          "label": "W×D（m）",
+          "width": 295,
+          "right": true
+        },
+        {
+          "label": "面積（㎡）",
+          "width": 205,
+          "right": true
+        }
+      ],
+      "rows": [
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-receiving",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-receiving",
+          "mark": "1",
+          "y": 194,
+          "height": 60,
+          "values": [
+            "1",
+            "搬入",
+            "搬入",
+            "4.45×4.2",
+            "18.7"
+          ],
+          "lines": [
+            [
+              "1"
+            ],
+            [
+              "搬入"
+            ],
+            [
+              "搬入"
+            ],
+            [
+              "4.45×4.2"
+            ],
+            [
+              "18.7"
+            ]
+          ],
+          "source": {
+            "name": "搬入 receiving",
+            "kind": "receiving",
+            "widthM": 4.45,
+            "depthM": 4.2,
+            "areaM2": 18.69,
+            "polygon": null
+          },
+          "sourceText": [
+            "1. 搬入 receiving",
+            "搬入 · 4.45×4.2m · 18.7㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-receiving",
+            "rowNumber": 1,
+            "name": "搬入 receiving",
+            "kind": "receiving",
+            "widthM": 4.45,
+            "depthM": 4.2,
+            "areaM2": 18.69
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-backstock",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-backstock",
+          "mark": "2",
+          "y": 254,
+          "height": 60,
+          "values": [
+            "2",
+            "バックヤード",
+            "バックヤード",
+            "7.95×4.2",
+            "33.4"
+          ],
+          "lines": [
+            [
+              "2"
+            ],
+            [
+              "バックヤード"
+            ],
+            [
+              "バックヤード"
+            ],
+            [
+              "7.95×4.2"
+            ],
+            [
+              "33.4"
+            ]
+          ],
+          "source": {
+            "name": "バックヤード backstock",
+            "kind": "storage",
+            "widthM": 7.95,
+            "depthM": 4.2,
+            "areaM2": 33.39,
+            "polygon": null
+          },
+          "sourceText": [
+            "2. バックヤード backstock",
+            "バックヤード · 7.95×4.2m · 33.4㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-backstock",
+            "rowNumber": 2,
+            "name": "バックヤード backstock",
+            "kind": "storage",
+            "widthM": 7.95,
+            "depthM": 4.2,
+            "areaM2": 33.39
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-selling",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-selling",
+          "mark": "3",
+          "y": 314,
+          "height": 60,
+          "values": [
+            "3",
+            "売場",
+            "売場",
+            "12.4×7.2",
+            "89.3"
+          ],
+          "lines": [
+            [
+              "3"
+            ],
+            [
+              "売場"
+            ],
+            [
+              "売場"
+            ],
+            [
+              "12.4×7.2"
+            ],
+            [
+              "89.3"
+            ]
+          ],
+          "source": {
+            "name": "売場 selling",
+            "kind": "sales",
+            "widthM": 12.4,
+            "depthM": 7.2,
+            "areaM2": 89.27999999999999,
+            "polygon": null
+          },
+          "sourceText": [
+            "3. 売場 selling",
+            "売場 · 12.4×7.2m · 89.3㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-selling",
+            "rowNumber": 3,
+            "name": "売場 selling",
+            "kind": "sales",
+            "widthM": 12.4,
+            "depthM": 7.2,
+            "areaM2": 89.27999999999999
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-dairy",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-dairy",
+          "mark": "4",
+          "y": 374,
+          "height": 60,
+          "values": [
+            "4",
+            "日配・チルド",
+            "日配・チルド",
+            "3.7×5.6",
+            "20.7"
+          ],
+          "lines": [
+            [
+              "4"
+            ],
+            [
+              "日配・チルド"
+            ],
+            [
+              "日配・チルド"
+            ],
+            [
+              "3.7×5.6"
+            ],
+            [
+              "20.7"
+            ]
+          ],
+          "source": {
+            "name": "日配・チルド dairy",
+            "kind": "dairy",
+            "widthM": 3.7,
+            "depthM": 5.6,
+            "areaM2": 20.720000000000006,
+            "polygon": null
+          },
+          "sourceText": [
+            "4. 日配・チルド dairy",
+            "日配・チルド · 3.7×5.6m · 20.7㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-dairy",
+            "rowNumber": 4,
+            "name": "日配・チルド dairy",
+            "kind": "dairy",
+            "widthM": 3.7,
+            "depthM": 5.6,
+            "areaM2": 20.720000000000006
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-checkout",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-checkout",
+          "mark": "5",
+          "y": 434,
+          "height": 60,
+          "values": [
+            "5",
+            "レジ",
+            "レジ",
+            "3.9×1.45",
+            "5.7"
+          ],
+          "lines": [
+            [
+              "5"
+            ],
+            [
+              "レジ"
+            ],
+            [
+              "レジ"
+            ],
+            [
+              "3.9×1.45"
+            ],
+            [
+              "5.7"
+            ]
+          ],
+          "source": {
+            "name": "レジ checkout",
+            "kind": "checkout",
+            "widthM": 3.9,
+            "depthM": 1.45,
+            "areaM2": 5.654999999999994,
+            "polygon": null
+          },
+          "sourceText": [
+            "5. レジ checkout",
+            "レジ · 3.9×1.45m · 5.7㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-checkout",
+            "rowNumber": 5,
+            "name": "レジ checkout",
+            "kind": "checkout",
+            "widthM": 3.9,
+            "depthM": 1.45,
+            "areaM2": 5.654999999999994
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-queue",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-queue",
+          "mark": "6",
+          "y": 494,
+          "height": 60,
+          "values": [
+            "6",
+            "レジ待ち",
+            "レジ待ち",
+            "3.9×1.05",
+            "4.1"
+          ],
+          "lines": [
+            [
+              "6"
+            ],
+            [
+              "レジ待ち"
+            ],
+            [
+              "レジ待ち"
+            ],
+            [
+              "3.9×1.05"
+            ],
+            [
+              "4.1"
+            ]
+          ],
+          "source": {
+            "name": "レジ待ち queue",
+            "kind": "queue",
+            "widthM": 3.9,
+            "depthM": 1.05,
+            "areaM2": 4.094999999999999,
+            "polygon": null
+          },
+          "sourceText": [
+            "6. レジ待ち queue",
+            "レジ待ち · 3.9×1.05m · 4.1㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-queue",
+            "rowNumber": 6,
+            "name": "レジ待ち queue",
+            "kind": "queue",
+            "widthM": 3.9,
+            "depthM": 1.05,
+            "areaM2": 4.094999999999999
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-bagging",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-bagging",
+          "mark": "7",
+          "y": 554,
+          "height": 60,
+          "values": [
+            "7",
+            "サービスカウンター（袋詰め）",
+            "サービスカウンター",
+            "2.8×1.6",
+            "4.5"
+          ],
+          "lines": [
+            [
+              "7"
+            ],
+            [
+              "サービスカウンター（袋詰め）"
+            ],
+            [
+              "サービスカウンター"
+            ],
+            [
+              "2.8×1.6"
+            ],
+            [
+              "4.5"
+            ]
+          ],
+          "source": {
+            "name": "サービスカウンター bagging",
+            "kind": "service",
+            "widthM": 2.8,
+            "depthM": 1.6,
+            "areaM2": 4.480000000000004,
+            "polygon": null
+          },
+          "sourceText": [
+            "7. サービスカウンター bagging",
+            "サービスカウンター · 2.8×1.6m · 4.5㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-bagging",
+            "rowNumber": 7,
+            "name": "サービスカウンター bagging",
+            "kind": "service",
+            "widthM": 2.8,
+            "depthM": 1.6,
+            "areaM2": 4.480000000000004
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-entrance",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-entrance",
+          "mark": "8",
+          "y": 614,
+          "height": 60,
+          "values": [
+            "8",
+            "出入口",
+            "出入口",
+            "2×1.8",
+            "3.6"
+          ],
+          "lines": [
+            [
+              "8"
+            ],
+            [
+              "出入口"
+            ],
+            [
+              "出入口"
+            ],
+            [
+              "2×1.8"
+            ],
+            [
+              "3.6"
+            ]
+          ],
+          "source": {
+            "name": "出入口 entrance",
+            "kind": "entrance",
+            "widthM": 2,
+            "depthM": 1.8,
+            "areaM2": 3.599999999999966,
+            "polygon": null
+          },
+          "sourceText": [
+            "8. 出入口 entrance",
+            "出入口 · 2×1.8m · 3.6㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-entrance",
+            "rowNumber": 8,
+            "name": "出入口 entrance",
+            "kind": "entrance",
+            "widthM": 2,
+            "depthM": 1.8,
+            "areaM2": 3.599999999999966
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:zone-native:zone-fictional-mini-super-hibiki-20261227-exit",
+          "sourceId": "zone-fictional-mini-super-hibiki-20261227-exit",
+          "mark": "9",
+          "y": 674,
+          "height": 60,
+          "values": [
+            "9",
+            "共用・垂直動線（退出）",
+            "共用・垂直動線",
+            "1.8×1.15",
+            "2.1"
+          ],
+          "lines": [
+            [
+              "9"
+            ],
+            [
+              "共用・垂直動線（退出）"
+            ],
+            [
+              "共用・垂直動線"
+            ],
+            [
+              "1.8×1.15"
+            ],
+            [
+              "2.1"
+            ]
+          ],
+          "source": {
+            "name": "共用・垂直動線 exit",
+            "kind": "circulation",
+            "widthM": 1.8,
+            "depthM": 1.15,
+            "areaM2": 2.069999999999993,
+            "polygon": null
+          },
+          "sourceText": [
+            "9. 共用・垂直動線 exit",
+            "共用・垂直動線 · 1.8×1.15m · 2.1㎡"
+          ],
+          "sourceGeometry": {
+            "sourceId": "zone-fictional-mini-super-hibiki-20261227-exit",
+            "rowNumber": 9,
+            "name": "共用・垂直動線 exit",
+            "kind": "circulation",
+            "widthM": 1.8,
+            "depthM": 1.15,
+            "areaM2": 2.069999999999993
+          }
+        }
+      ],
+      "bytes": 19475,
+      "sha256": "aca0260bed132c5a6fe2f69225d48d21e11d954ad2720f3db13c39c3cc8cbd1b"
+    },
+    {
+      "kind": "openings",
+      "sheetId": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan:linked-v3:openings:1",
+      "sheetNumber": "FP-01-O01",
+      "filename": "FP-01-O01.svg",
+      "scale": "NTS",
+      "rowIds": [
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-entry",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-exit",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-left",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-center",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-receiving",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-refill",
+        "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-cold-refill"
+      ],
+      "columns": [
+        {
+          "label": "記号",
+          "width": 72
+        },
+        {
+          "label": "正本区分",
+          "width": 116
+        },
+        {
+          "label": "名称",
+          "width": 178
+        },
+        {
+          "label": "種別",
+          "width": 80
+        },
+        {
+          "label": "W×H（mm）",
+          "width": 156,
+          "right": true
+        },
+        {
+          "label": "FL下端（mm）",
+          "width": 140,
+          "right": true
+        },
+        {
+          "label": "ホスト",
+          "width": 168
+        },
+        {
+          "label": "中心（mm）",
+          "width": 120,
+          "right": true
+        },
+        {
+          "label": "開閉",
+          "width": 110
+        },
+        {
+          "label": "吊元（原本）",
+          "width": 120
+        }
+      ],
+      "rows": [
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-entry",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-entry",
+          "mark": "D01",
+          "y": 194,
+          "height": 60,
+          "values": [
+            "D01",
+            "正本開口",
+            "主出入口",
+            "扉",
+            "2000×2400",
+            "0",
+            "前面ファサード壁",
+            "11550",
+            "引戸",
+            "始点側（左）"
+          ],
+          "lines": [
+            [
+              "D01"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "主出入口"
+            ],
+            [
+              "扉"
+            ],
+            [
+              "2000×2400"
+            ],
+            [
+              "0"
+            ],
+            [
+              "前面ファサード壁"
+            ],
+            [
+              "11550"
+            ],
+            [
+              "引戸"
+            ],
+            [
+              "始点側（左）"
+            ]
+          ],
+          "source": {
+            "name": "主出入口",
+            "kind": "door",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "hostWallName": "前面ファサード壁",
+            "offsetM": 11.55,
+            "widthM": 2,
+            "heightM": 2.4,
+            "sillHeightM": 0,
+            "operation": "sliding",
+            "handing": "left",
+            "leafCount": 2,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 主出入口",
+            "種別 door · W 2000 mm · H 2400 mm · FL下端 0 mm",
+            "ホスト 前面ファサード壁 · 中心位置 11550 mm · 開閉 sliding · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-entry",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "mark": "D01",
+            "origin": "registered",
+            "name": "主出入口",
+            "kind": "door",
+            "widthM": 2,
+            "heightM": 2.4,
+            "offsetM": 11.55,
+            "sillM": 0,
+            "placedWidthM": 2,
+            "placedCenterOffsetM": 11.55,
+            "wallLengthM": 12.8,
+            "operation": "sliding",
+            "variant": "sliding",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 2,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-exit",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-exit",
+          "mark": "D02",
+          "y": 254,
+          "height": 60,
+          "values": [
+            "D02",
+            "正本開口",
+            "退出参考開口",
+            "扉",
+            "1800×2300",
+            "0",
+            "前面ファサード壁",
+            "4600",
+            "引戸",
+            "始点側（左）"
+          ],
+          "lines": [
+            [
+              "D02"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "退出参考開口"
+            ],
+            [
+              "扉"
+            ],
+            [
+              "1800×2300"
+            ],
+            [
+              "0"
+            ],
+            [
+              "前面ファサード壁"
+            ],
+            [
+              "4600"
+            ],
+            [
+              "引戸"
+            ],
+            [
+              "始点側（左）"
+            ]
+          ],
+          "source": {
+            "name": "退出参考開口",
+            "kind": "door",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "hostWallName": "前面ファサード壁",
+            "offsetM": 4.6,
+            "widthM": 1.8,
+            "heightM": 2.3,
+            "sillHeightM": 0,
+            "operation": "sliding",
+            "handing": "left",
+            "leafCount": 2,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 退出参考開口",
+            "種別 door · W 1800 mm · H 2300 mm · FL下端 0 mm",
+            "ホスト 前面ファサード壁 · 中心位置 4600 mm · 開閉 sliding · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-exit",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "mark": "D02",
+            "origin": "registered",
+            "name": "退出参考開口",
+            "kind": "door",
+            "widthM": 1.8,
+            "heightM": 2.3,
+            "offsetM": 4.6,
+            "sillM": 0,
+            "placedWidthM": 1.8,
+            "placedCenterOffsetM": 4.6,
+            "wallLengthM": 12.8,
+            "operation": "sliding",
+            "variant": "sliding",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 2,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-left",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-left",
+          "mark": "W01",
+          "y": 314,
+          "height": 60,
+          "values": [
+            "W01",
+            "正本開口",
+            "前面左ガラス",
+            "窓",
+            "2200×2000",
+            "450",
+            "前面ファサード壁",
+            "1550",
+            "固定",
+            "始点側（左）※"
+          ],
+          "lines": [
+            [
+              "W01"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "前面左ガラス"
+            ],
+            [
+              "窓"
+            ],
+            [
+              "2200×2000"
+            ],
+            [
+              "450"
+            ],
+            [
+              "前面ファサード壁"
+            ],
+            [
+              "1550"
+            ],
+            [
+              "固定"
+            ],
+            [
+              "始点側（左）",
+              "※"
+            ]
+          ],
+          "source": {
+            "name": "前面左ガラス",
+            "kind": "window",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "hostWallName": "前面ファサード壁",
+            "offsetM": 1.55,
+            "widthM": 2.2,
+            "heightM": 2,
+            "sillHeightM": 0.45,
+            "operation": "fixed",
+            "handing": "left",
+            "leafCount": 1,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 前面左ガラス",
+            "種別 window · W 2200 mm · H 2000 mm · FL下端 450 mm",
+            "ホスト 前面ファサード壁 · 中心位置 1550 mm · 開閉 fixed · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-left",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "mark": "W01",
+            "origin": "registered",
+            "name": "前面左ガラス",
+            "kind": "window",
+            "widthM": 2.2,
+            "heightM": 2,
+            "offsetM": 1.55,
+            "sillM": 0.45,
+            "placedWidthM": 2.2,
+            "placedCenterOffsetM": 1.55,
+            "wallLengthM": 12.8,
+            "operation": "fixed",
+            "variant": "window",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 0,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-show-center",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-center",
+          "mark": "W02",
+          "y": 374,
+          "height": 60,
+          "values": [
+            "W02",
+            "正本開口",
+            "前面中央ガラス",
+            "窓",
+            "3200×2000",
+            "450",
+            "前面ファサード壁",
+            "7500",
+            "固定",
+            "始点側（左）※"
+          ],
+          "lines": [
+            [
+              "W02"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "前面中央ガラス"
+            ],
+            [
+              "窓"
+            ],
+            [
+              "3200×2000"
+            ],
+            [
+              "450"
+            ],
+            [
+              "前面ファサード壁"
+            ],
+            [
+              "7500"
+            ],
+            [
+              "固定"
+            ],
+            [
+              "始点側（左）",
+              "※"
+            ]
+          ],
+          "source": {
+            "name": "前面中央ガラス",
+            "kind": "window",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "hostWallName": "前面ファサード壁",
+            "offsetM": 7.5,
+            "widthM": 3.2,
+            "heightM": 2,
+            "sillHeightM": 0.45,
+            "operation": "fixed",
+            "handing": "left",
+            "leafCount": 1,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 前面中央ガラス",
+            "種別 window · W 3200 mm · H 2000 mm · FL下端 450 mm",
+            "ホスト 前面ファサード壁 · 中心位置 7500 mm · 開閉 fixed · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-center",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+            "mark": "W02",
+            "origin": "registered",
+            "name": "前面中央ガラス",
+            "kind": "window",
+            "widthM": 3.2,
+            "heightM": 2,
+            "offsetM": 7.5,
+            "sillM": 0.45,
+            "placedWidthM": 3.2,
+            "placedCenterOffsetM": 7.5,
+            "wallLengthM": 12.8,
+            "operation": "fixed",
+            "variant": "window",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 0,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-receiving",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-receiving",
+          "mark": "D03",
+          "y": 434,
+          "height": 60,
+          "values": [
+            "D03",
+            "正本開口",
+            "側面搬入口",
+            "扉",
+            "1600×2300",
+            "0",
+            "左外壁",
+            "2250",
+            "引戸",
+            "始点側（左）"
+          ],
+          "lines": [
+            [
+              "D03"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "側面搬入口"
+            ],
+            [
+              "扉"
+            ],
+            [
+              "1600×2300"
+            ],
+            [
+              "0"
+            ],
+            [
+              "左外壁"
+            ],
+            [
+              "2250"
+            ],
+            [
+              "引戸"
+            ],
+            [
+              "始点側（左）"
+            ]
+          ],
+          "source": {
+            "name": "側面搬入口",
+            "kind": "door",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-left",
+            "hostWallName": "左外壁",
+            "offsetM": 2.25,
+            "widthM": 1.6,
+            "heightM": 2.3,
+            "sillHeightM": 0,
+            "operation": "sliding",
+            "handing": "left",
+            "leafCount": 2,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 側面搬入口",
+            "種別 door · W 1600 mm · H 2300 mm · FL下端 0 mm",
+            "ホスト 左外壁 · 中心位置 2250 mm · 開閉 sliding · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-receiving",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-left",
+            "mark": "D03",
+            "origin": "registered",
+            "name": "側面搬入口",
+            "kind": "door",
+            "widthM": 1.6,
+            "heightM": 2.3,
+            "offsetM": 2.25,
+            "sillM": 0,
+            "placedWidthM": 1.6,
+            "placedCenterOffsetM": 2.25,
+            "wallLengthM": 16.4,
+            "operation": "sliding",
+            "variant": "sliding",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 2,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-refill",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-refill",
+          "mark": "P01",
+          "y": 494,
+          "height": 60,
+          "values": [
+            "P01",
+            "正本開口",
+            "補充開口",
+            "通路開口",
+            "1200×2300",
+            "0",
+            "搬入・販売間仕切",
+            "1500",
+            "開閉なし",
+            "始点側（左）※"
+          ],
+          "lines": [
+            [
+              "P01"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "補充開口"
+            ],
+            [
+              "通路開",
+              "口"
+            ],
+            [
+              "1200×2300"
+            ],
+            [
+              "0"
+            ],
+            [
+              "搬入・販売間仕切"
+            ],
+            [
+              "1500"
+            ],
+            [
+              "開閉なし"
+            ],
+            [
+              "始点側（左）",
+              "※"
+            ]
+          ],
+          "source": {
+            "name": "補充開口",
+            "kind": "passage",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+            "hostWallName": "搬入・販売間仕切",
+            "offsetM": 1.5,
+            "widthM": 1.2,
+            "heightM": 2.3,
+            "sillHeightM": 0,
+            "operation": "none",
+            "handing": "left",
+            "leafCount": 1,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 補充開口",
+            "種別 passage · W 1200 mm · H 2300 mm · FL下端 0 mm",
+            "ホスト 搬入・販売間仕切 · 中心位置 1500 mm · 開閉 none · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-refill",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+            "mark": "P01",
+            "origin": "registered",
+            "name": "補充開口",
+            "kind": "passage",
+            "widthM": 1.2,
+            "heightM": 2.3,
+            "offsetM": 1.5,
+            "sillM": 0,
+            "placedWidthM": 1.2,
+            "placedCenterOffsetM": 1.5,
+            "wallLengthM": 12.8,
+            "operation": "none",
+            "variant": "passage",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 0,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        },
+        {
+          "rowId": "fictional-mini-super-hibiki-20261227:level_ground:opening-native:opening-fictional-mini-super-hibiki-20261227-cold-refill",
+          "sourceId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+          "mark": "P02",
+          "y": 554,
+          "height": 60,
+          "values": [
+            "P02",
+            "正本開口",
+            "日配補充開口",
+            "通路開口",
+            "1400×2300",
+            "0",
+            "搬入・販売間仕切",
+            "10800",
+            "開閉なし",
+            "始点側（左）※"
+          ],
+          "lines": [
+            [
+              "P02"
+            ],
+            [
+              "正本開口"
+            ],
+            [
+              "日配補充開口"
+            ],
+            [
+              "通路開",
+              "口"
+            ],
+            [
+              "1400×2300"
+            ],
+            [
+              "0"
+            ],
+            [
+              "搬入・販売間仕切"
+            ],
+            [
+              "10800"
+            ],
+            [
+              "開閉なし"
+            ],
+            [
+              "始点側（左）",
+              "※"
+            ]
+          ],
+          "source": {
+            "name": "日配補充開口",
+            "kind": "passage",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+            "hostWallName": "搬入・販売間仕切",
+            "offsetM": 10.8,
+            "widthM": 1.4,
+            "heightM": 2.3,
+            "sillHeightM": 0,
+            "operation": "none",
+            "handing": "left",
+            "leafCount": 1,
+            "opensToward": null,
+            "zoneId": null
+          },
+          "sourceText": [
+            "正本開口 · 日配補充開口",
+            "種別 passage · W 1400 mm · H 2300 mm · FL下端 0 mm",
+            "ホスト 搬入・販売間仕切 · 中心位置 10800 mm · 開閉 none · 吊元 left"
+          ],
+          "sourceGeometry": {
+            "sourceId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+            "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+            "mark": "P02",
+            "origin": "registered",
+            "name": "日配補充開口",
+            "kind": "passage",
+            "widthM": 1.4,
+            "heightM": 2.3,
+            "offsetM": 10.8,
+            "sillM": 0,
+            "placedWidthM": 1.4,
+            "placedCenterOffsetM": 10.8,
+            "wallLengthM": 12.8,
+            "operation": "none",
+            "variant": "passage",
+            "handing": "left",
+            "opensToward": "positive-normal",
+            "leafCount": 0,
+            "derivedZoneId": null,
+            "derivedBoundaryEdgeId": null,
+            "derivedRole": null
+          }
+        }
+      ],
+      "bytes": 27925,
+      "sha256": "e1792003961a17f2ff1d3ed233d840325ccb3b5bc3cba8d413180bc08ac0b27f"
+    }
+  ],
+  "sourceRowCount": 16,
+  "counts": {
+    "nativeZones": 9,
+    "nativeOpenings": 7,
+    "derivedOpeningReferences": 0
+  },
+  "sourceObservation": {
+    "projectId": "fictional-mini-super-hibiki-20261227",
+    "levelId": "level_ground",
+    "revision": "2026-12-27T09:00:00.000Z",
+    "drawingNumber": "FP-01",
+    "drawingIdentity": "floorplan:fictional-mini-super-hibiki-20261227:level:level_ground:profile:a3-jis-plan",
+    "paperMm": [
+      420,
+      297
+    ],
+    "viewBox": [
+      1400,
+      990
+    ],
+    "scale": {
+      "mode": "jis",
+      "denominator": 100,
+      "label": "1:100",
+      "svgUnitsPerMeter": 33.333333333333336,
+      "physicalMillimetersPerMeter": 10
+    },
+    "plan": {
+      "originX": 230.66666666666663,
+      "originY": 130.66666666666669,
+      "width": 426.66666666666674,
+      "height": 546.6666666666666,
+      "areaWidth": 748
+    },
+    "panel": {
+      "x": 854,
+      "y": 70,
+      "width": 476,
+      "height": 706,
+      "columns": 2,
+      "rowsPerColumn": 5,
+      "detailReserve": 364
+    },
+    "footprintOk": true,
+    "layersAllVisible": true,
+    "verticalCount": 0,
+    "ceilingCount": 0,
+    "verticalDiagnosticCount": 0,
+    "wallPhaseLengthM": {
+      "new": 71.19999999999999,
+      "existing": 0,
+      "demolish": 0
+    },
+    "zoneRows": [
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-receiving",
+        "rowNumber": 1,
+        "name": "搬入 receiving",
+        "kind": "receiving",
+        "widthM": 4.45,
+        "depthM": 4.2,
+        "areaM2": 18.69
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-backstock",
+        "rowNumber": 2,
+        "name": "バックヤード backstock",
+        "kind": "storage",
+        "widthM": 7.95,
+        "depthM": 4.2,
+        "areaM2": 33.39
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-selling",
+        "rowNumber": 3,
+        "name": "売場 selling",
+        "kind": "sales",
+        "widthM": 12.4,
+        "depthM": 7.2,
+        "areaM2": 89.27999999999999
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-dairy",
+        "rowNumber": 4,
+        "name": "日配・チルド dairy",
+        "kind": "dairy",
+        "widthM": 3.7,
+        "depthM": 5.6,
+        "areaM2": 20.720000000000006
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-checkout",
+        "rowNumber": 5,
+        "name": "レジ checkout",
+        "kind": "checkout",
+        "widthM": 3.9,
+        "depthM": 1.45,
+        "areaM2": 5.654999999999994
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-queue",
+        "rowNumber": 6,
+        "name": "レジ待ち queue",
+        "kind": "queue",
+        "widthM": 3.9,
+        "depthM": 1.05,
+        "areaM2": 4.094999999999999
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-bagging",
+        "rowNumber": 7,
+        "name": "サービスカウンター bagging",
+        "kind": "service",
+        "widthM": 2.8,
+        "depthM": 1.6,
+        "areaM2": 4.480000000000004
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-entrance",
+        "rowNumber": 8,
+        "name": "出入口 entrance",
+        "kind": "entrance",
+        "widthM": 2,
+        "depthM": 1.8,
+        "areaM2": 3.599999999999966
+      },
+      {
+        "sourceId": "zone-fictional-mini-super-hibiki-20261227-exit",
+        "rowNumber": 9,
+        "name": "共用・垂直動線 exit",
+        "kind": "circulation",
+        "widthM": 1.8,
+        "depthM": 1.15,
+        "areaM2": 2.069999999999993
+      }
+    ],
+    "openingRows": [
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-entry",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+        "mark": "D01",
+        "origin": "registered",
+        "name": "主出入口",
+        "kind": "door",
+        "widthM": 2,
+        "heightM": 2.4,
+        "offsetM": 11.55,
+        "sillM": 0,
+        "placedWidthM": 2,
+        "placedCenterOffsetM": 11.55,
+        "wallLengthM": 12.8,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 2,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-exit",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+        "mark": "D02",
+        "origin": "registered",
+        "name": "退出参考開口",
+        "kind": "door",
+        "widthM": 1.8,
+        "heightM": 2.3,
+        "offsetM": 4.6,
+        "sillM": 0,
+        "placedWidthM": 1.8,
+        "placedCenterOffsetM": 4.6,
+        "wallLengthM": 12.8,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 2,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-left",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+        "mark": "W01",
+        "origin": "registered",
+        "name": "前面左ガラス",
+        "kind": "window",
+        "widthM": 2.2,
+        "heightM": 2,
+        "offsetM": 1.55,
+        "sillM": 0.45,
+        "placedWidthM": 2.2,
+        "placedCenterOffsetM": 1.55,
+        "wallLengthM": 12.8,
+        "operation": "fixed",
+        "variant": "window",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-show-center",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-front",
+        "mark": "W02",
+        "origin": "registered",
+        "name": "前面中央ガラス",
+        "kind": "window",
+        "widthM": 3.2,
+        "heightM": 2,
+        "offsetM": 7.5,
+        "sillM": 0.45,
+        "placedWidthM": 3.2,
+        "placedCenterOffsetM": 7.5,
+        "wallLengthM": 12.8,
+        "operation": "fixed",
+        "variant": "window",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-receiving",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-left",
+        "mark": "D03",
+        "origin": "registered",
+        "name": "側面搬入口",
+        "kind": "door",
+        "widthM": 1.6,
+        "heightM": 2.3,
+        "offsetM": 2.25,
+        "sillM": 0,
+        "placedWidthM": 1.6,
+        "placedCenterOffsetM": 2.25,
+        "wallLengthM": 16.4,
+        "operation": "sliding",
+        "variant": "sliding",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 2,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-refill",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+        "mark": "P01",
+        "origin": "registered",
+        "name": "補充開口",
+        "kind": "passage",
+        "widthM": 1.2,
+        "heightM": 2.3,
+        "offsetM": 1.5,
+        "sillM": 0,
+        "placedWidthM": 1.2,
+        "placedCenterOffsetM": 1.5,
+        "wallLengthM": 12.8,
+        "operation": "none",
+        "variant": "passage",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      },
+      {
+        "sourceId": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+        "hostWallId": "wall-fictional-mini-super-hibiki-20261227-partition",
+        "mark": "P02",
+        "origin": "registered",
+        "name": "日配補充開口",
+        "kind": "passage",
+        "widthM": 1.4,
+        "heightM": 2.3,
+        "offsetM": 10.8,
+        "sillM": 0,
+        "placedWidthM": 1.4,
+        "placedCenterOffsetM": 10.8,
+        "wallLengthM": 12.8,
+        "operation": "none",
+        "variant": "passage",
+        "handing": "left",
+        "opensToward": "positive-normal",
+        "leafCount": 0,
+        "derivedZoneId": null,
+        "derivedBoundaryEdgeId": null,
+        "derivedRole": null
+      }
+    ],
+    "allPlanOpeningIds": [
+      "opening-fictional-mini-super-hibiki-20261227-entry",
+      "opening-fictional-mini-super-hibiki-20261227-exit",
+      "opening-fictional-mini-super-hibiki-20261227-show-left",
+      "opening-fictional-mini-super-hibiki-20261227-show-center",
+      "opening-fictional-mini-super-hibiki-20261227-receiving",
+      "opening-fictional-mini-super-hibiki-20261227-refill",
+      "opening-fictional-mini-super-hibiki-20261227-cold-refill"
+    ],
+    "fixtureIds": [
+      "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+      "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+      "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+      "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+      "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+      "fixture-fictional-mini-super-hibiki-20261227-prep",
+      "fixture-fictional-mini-super-hibiki-20261227-sink",
+      "fixture-fictional-mini-super-hibiki-20261227-cage-b",
+      "fixture-fictional-mini-super-hibiki-20261227-low-1",
+      "fixture-fictional-mini-super-hibiki-20261227-low-2",
+      "fixture-fictional-mini-super-hibiki-20261227-low-3",
+      "fixture-fictional-mini-super-hibiki-20261227-low-4",
+      "fixture-fictional-mini-super-hibiki-20261227-high-1",
+      "fixture-fictional-mini-super-hibiki-20261227-high-2",
+      "fixture-fictional-mini-super-hibiki-20261227-high-3",
+      "fixture-fictional-mini-super-hibiki-20261227-high-4",
+      "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+      "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+      "fixture-fictional-mini-super-hibiki-20261227-wood-3",
+      "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+      "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+      "fixture-fictional-mini-super-hibiki-20261227-island-1",
+      "fixture-fictional-mini-super-hibiki-20261227-island-2",
+      "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+      "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+      "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+      "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2"
+    ],
+    "wallIds": [
+      "wall-fictional-mini-super-hibiki-20261227-rear",
+      "wall-fictional-mini-super-hibiki-20261227-left",
+      "wall-fictional-mini-super-hibiki-20261227-right",
+      "wall-fictional-mini-super-hibiki-20261227-front",
+      "wall-fictional-mini-super-hibiki-20261227-partition"
+    ],
+    "obstacleIds": [],
+    "commonPrefixPartCount": 582
+  },
+  "referencePageSetComplete": true,
+  "primaryReferenceRendered": true,
+  "drawingSetComplete": false,
+  "ordinaryPrimaryHold": "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+  "publicExport": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "referenceRevision": {
+    "number": 4,
+    "previousArchiveSHA256": "c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f",
+    "previousManifestSHA256": "6262b87ca0111305c82e5d632b510587c8d8e42576718b6d41c818d4cb365c4d",
+    "previousPrimarySHA256": "d2a4486ed577c112e7aaffdaabeff13bc841658b2533b7bf146aa7548272f9ae",
+    "previousCorrectedCommonPrefixSHA256": "5c6f81648ad242492044f58bf9eeca55428476f607238a6035a04b833358baa4",
+    "row7": {
+      "sourceRowId": "zone-fictional-mini-super-hibiki-20261227-bagging",
+      "sourceName": "サービスカウンター bagging",
+      "mark": "7",
+      "linkedSheet": "FP-01-Z01",
+      "markerBox": [
+        315.5,
+        633,
+        345.5,
+        653
+      ],
+      "fontSize": 14,
+      "independentActualScopeReceiptSHA256": "48741949684b0e70af89b5a6d59c3a4db4599cd7ca3c2c789c1e06c4e5862d42",
+      "scope": "local-row7-reference-only",
+      "wholeDrawingVisualReviewRequired": true
+    }
+  }
+}

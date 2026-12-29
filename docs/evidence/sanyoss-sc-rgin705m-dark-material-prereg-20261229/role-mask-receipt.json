@@ -1,0 +1,78 @@
+{
+  "status": "PASS_ANALYTIC_ROLE_MASK_FREEZE_NOT_RENDER",
+  "sourceRawSha256": "24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816",
+  "sourceHistoricalA0Sha256": "2673ece67ebcc3cdea5219bc004a55e3f6b61bc9d2e7330173beaf3ebf9abd48",
+  "camera": {
+    "position": [
+      1.5,
+      -2.4000000953674316,
+      1.649999976158142
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.47999998927116394
+    ],
+    "ortho": 1.3,
+    "resolution": [
+      560,
+      560
+    ]
+  },
+  "samplesPerPixel": 16,
+  "triangles": 3264,
+  "coverageCutoffs": {
+    "target": 0.75,
+    "controls": 0.95
+  },
+  "rows": {
+    "metal_union": {
+      "pixels": 21601,
+      "A0_historicalMeanDN": 136.48304,
+      "A0_historicalMedianDN": 136.1456,
+      "maskSha256": "84350c2dd2d7c3c2a17a5bffaca801fa5b9f82590f6025086e6c5a714db22226"
+    },
+    "frame": {
+      "pixels": 8152,
+      "A0_historicalMeanDN": 131.20394,
+      "A0_historicalMedianDN": 129.0052,
+      "maskSha256": "6234ac489d43c1f14cefaf5175e64fcd0701928c0135087ea677aeaf909c9d20"
+    },
+    "upper_wire": {
+      "pixels": 9721,
+      "A0_historicalMeanDN": 137.77453,
+      "A0_historicalMedianDN": 136.8648,
+      "maskSha256": "b9fd34faed011cbbd717748bf09b7a18cf119250b9a2f8acbbe09fd0a718751b"
+    },
+    "lower_wire": {
+      "pixels": 3467,
+      "A0_historicalMeanDN": 145.99339,
+      "A0_historicalMedianDN": 144.3582,
+      "maskSha256": "351ca79dcdf779d38ca80b80f73c8d45bf1070f4a03c8554b9ce41c5e30d1739"
+    },
+    "wheel": {
+      "pixels": 2129,
+      "A0_historicalMeanDN": 75.82959,
+      "A0_historicalMedianDN": 77.29,
+      "maskSha256": "0d6a90cf4a05b3af5abf2cdcb46c9621b4f02df32db46426047f23158f54be6d"
+    },
+    "polymer": {
+      "pixels": 8542,
+      "A0_historicalMeanDN": 152.15892,
+      "A0_historicalMedianDN": 150.0012,
+      "maskSha256": "a7a26466e9cc635658624c5c693efc95495cb003b52c72b495537a5b6f7bf94a"
+    },
+    "bg_left": {
+      "pixels": 8000,
+      "A0_historicalMeanDN": 188.56696,
+      "A0_historicalMedianDN": 188.4344,
+      "maskSha256": "3be3e5a2a499f290cc8e2e4a8aaff23026fd54f0e63ba1a1e8485d760cd775fe"
+    },
+    "bg_right": {
+      "pixels": 8000,
+      "A0_historicalMeanDN": 193.72813,
+      "A0_historicalMedianDN": 193.5066,
+      "maskSha256": "1439571884f59f6c72129a4dc0d69460a9f5b44fd5f977b2c2359bf5c206c1a4"
+    }
+  }
+}

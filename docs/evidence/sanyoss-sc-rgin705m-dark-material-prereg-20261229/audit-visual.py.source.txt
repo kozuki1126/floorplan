@@ -1,0 +1,46 @@
+"""Only actual fresh A0/B/A1 accepted; fixed before B. Exact mask/hash verification."""
+import json,hashlib,sys,copy
+from pathlib import Path
+import numpy as np
+from PIL import Image
+D=Path(__file__).parent
+dirs=[Path(x)for x in sys.argv[1:]];assert len(dirs)==3
+imgs=[];receipts=[]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+for path,var in zip(dirs,['A0','B','A1']):
+ p=path/'actual-studio.png';r=json.loads((path/'render-receipt.json').read_text())
+ assert r['status']=='ACTUAL_REFERENCE_RENDER_NOT_VISUAL_ADMISSION' and r['variant']==var and r['imageSHA256']==sha(p)
+ assert r['resolution']==[560,560] and r['spp']==32 and r['cpuThreads']==1 and not r['denoise']
+ assert r['sha256']==('9bd7ac3e0bd3ced2f8515adafe221a27d1081c953570a5a7445e648df7e8977c'if var=='B'else'24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816')
+ a=np.array(Image.open(p).convert('RGB'));assert a.shape==(560,560,3);imgs.append(a);receipts.append(r)
+def normalized(r,clearMaterial=False):
+ d=copy.deepcopy(r)
+ for k in ['variant','sha256','bytes','imageSHA256','imageBytes']:d.pop(k,None)
+ if clearMaterial:
+  for o in d['sceneConfig']['importedRoles']:
+   if o['object'] in {'frame','upper_wire','lower_wire'}:
+    for m in o['materials']:
+     for k in ['diffuseColor','baseColor']:m[k]=None
+ return d
+checks={}
+checks['A0_A1_RGBExact']=np.array_equal(imgs[0],imgs[2])
+checks['A0_A1_sceneExact']=normalized(receipts[0])==normalized(receipts[2])
+checks['A0_B_nonTargetSceneExact']=normalized(receipts[0],True)==normalized(receipts[1],True)
+for r in receipts:
+ for o in r['sceneConfig']['importedRoles']:
+  if o['object'] not in {'frame','upper_wire','lower_wire'}:continue
+  wanted=np.array([.030,.032,.029,1] if r['variant']=='B' else [.085,.090,.083,1])
+  for m in o['materials']:
+   for key in ['baseColor','diffuseColor']:assert np.max(np.abs(np.array(m[key])-wanted))<1e-6
+weights=np.array([.2126,.7152,.0722]);A,B,A1=[a.astype(float)@weights for a in imgs]
+maskReceipt=json.loads((D/'role-mask-receipt.json').read_text());rows={}
+for name,p in maskReceipt['rows'].items():
+ f=D/(name+'-mask.png');assert sha(f)==p['maskSha256'];m=np.array(Image.open(f))>0;assert m.sum()==p['pixels']
+ dy=A[m]-B[m];absdy=np.abs(dy);row={'pixels':int(m.sum()),'A0_meanDN':float(A[m].mean()),'B_meanDN':float(B[m].mean()),'signedMeanDropDN':float(dy.mean()),'medianDropDN':float(np.median(dy)),'meanAbsDeltaDN':float(absdy.mean()),'p95AbsDeltaDN':float(np.quantile(absdy,.95)),'fractionDarkened8DN':float((dy>=8).mean())}
+ if name=='metal_union':ok=row['medianDropDN']>=15 and row['fractionDarkened8DN']>=.70
+ elif name in {'frame','upper_wire','lower_wire'}:ok=row['medianDropDN']>=10
+ elif name in {'wheel','polymer'}:ok=abs(row['signedMeanDropDN'])<=3 and row['meanAbsDeltaDN']<=5 and row['p95AbsDeltaDN']<=12
+ else:ok=row['meanAbsDeltaDN']<=2 and row['p95AbsDeltaDN']<=4
+ row['pass']=ok;rows[name]=row;checks[name]=ok
+result={'status':'PASS_LOCAL_INFERRED_DARK_DESIGN_REFERENCE_ONLY' if all(checks.values()) else 'HOLD_LOCAL_VISUAL_GATE','checks':checks,'rows':rows,'allPhysicalAndNativeAdmission':False,'manufacturerExactColorCertified':False,'wholeVisualQuality':'HOLD','historicalA0RGBExact':np.array_equal(imgs[0],np.array(Image.open('/tmp/bagging-cart-studio-protocol/cart-front-render-v3/actual-studio.png').convert('RGB')))}
+print(json.dumps(result,indent=2))

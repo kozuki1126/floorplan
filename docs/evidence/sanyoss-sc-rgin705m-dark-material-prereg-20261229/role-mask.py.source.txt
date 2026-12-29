@@ -1,0 +1,58 @@
+"""Independent raw orthographic material ownership rasterizer, non-rendering.
+4x sample grid, source camera V3 exact. Masks use >75% target area, >95% controls.
+"""
+import json,struct,math,hashlib
+from pathlib import Path
+import numpy as np
+from PIL import Image
+D=Path(__file__).parent
+GLB=Path('/tmp/sc-rgin705m-ref/actual-NEW/sanyoss-sc-rgin705m-480x590x950-empty-reference-UNADOPTED-near.glb')
+A0=Path('/tmp/bagging-cart-studio-protocol/cart-front-render-v3/actual-studio.png')
+PROBE=Path('/tmp/bagging-cart-studio-protocol/cart-front-render-v3/probe.json')
+assert hashlib.sha256(GLB.read_bytes()).hexdigest()=='24e729a990497e44ae9cb3b89cf98c0d049566adb7d5c260a23ce2764d7ce816'
+assert hashlib.sha256(A0.read_bytes()).hexdigest()=='2673ece67ebcc3cdea5219bc004a55e3f6b61bc9d2e7330173beaf3ebf9abd48'
+pr=json.loads(PROBE.read_text());assert pr['resolution']==[560,560] and pr['view']=='front' and pr['kind']=='cart'
+C=np.array(pr['cameraPositionM']);T=np.array(pr['targetM']);S=pr['orthoScaleM'];assert S==1.30
+F=T-C;F/=np.linalg.norm(F);R=np.cross(F,[0,0,1]);R/=np.linalg.norm(R);U=np.cross(R,F)
+N=560;SS=4;Z=np.full((N*SS,N*SS),np.inf,dtype=np.float32);Id=np.zeros(Z.shape,dtype=np.uint8)
+b=GLB.read_bytes();l=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+l]);B=b[28+l:]
+def access(i):
+ a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];fmt={5126:'f',5123:'H',5125:'I',5121:'B'}[a['componentType']];cnt={'SCALAR':1,'VEC3':3}[a['type']]
+ st=struct.Struct('<'+fmt*cnt);o=v.get('byteOffset',0)+a.get('byteOffset',0);step=v.get('byteStride',st.size)
+ return np.array([st.unpack_from(B,o+k*step)for k in range(a['count'])])
+names=['frame','upper_wire','lower_wire','wheel','polymer']
+count=0
+for m in j['meshes']:
+ role=names.index(m['name'])+1
+ for p in m['primitives']:
+  q=access(p['attributes']['POSITION']);v=np.stack([q[:,0],-q[:,2],q[:,1]],axis=1)
+  # Projection has no perspective; larger depth = farther from camera.
+  d=v-T; screen=np.stack([(0.5+d@R/S)*N*SS,(0.5-d@U/S)*N*SS,(v-C)@F],axis=1)
+  ix=access(p['indices']).reshape(-1,3)
+  for a,bb,c in screen[ix]:
+   count+=1;x0=max(0,math.floor(min(a[0],bb[0],c[0])));x1=min(N*SS-1,math.ceil(max(a[0],bb[0],c[0])))
+   y0=max(0,math.floor(min(a[1],bb[1],c[1])));y1=min(N*SS-1,math.ceil(max(a[1],bb[1],c[1])))
+   if x1<x0 or y1<y0:continue
+   X,Y=np.meshgrid(np.arange(x0,x1+1)+.5,np.arange(y0,y1+1)+.5)
+   den=(bb[1]-c[1])*(a[0]-c[0])+(c[0]-bb[0])*(a[1]-c[1])
+   if abs(den)<1e-9:continue
+   u=((bb[1]-c[1])*(X-c[0])+(c[0]-bb[0])*(Y-c[1]))/den;v0=((c[1]-a[1])*(X-c[0])+(a[0]-c[0])*(Y-c[1]))/den;w=1-u-v0
+   dep=u*a[2]+v0*bb[2]+w*c[2]
+   z=Z[y0:y1+1,x0:x1+1];i=Id[y0:y1+1,x0:x1+1]
+   better=(u>=-1e-9)&(v0>=-1e-9)&(w>=-1e-9)&(dep<z)
+   z[better]=dep[better];i[better]=role
+assert count==3264
+coverage=np.stack([(Id==k).reshape(N,SS,N,SS).mean(axis=(1,3))for k in range(6)])
+target=coverage[1:4].sum(axis=0)>=.75
+masks={'metal_union':target}
+for k,n in enumerate(names,1):masks[n]=coverage[k]>=(.75 if k<=3 else .95)
+# Fixed corner background controls, away from projected product and floor contact shadow.
+for name,(x0,y0,x1,y1) in [('bg_left',(0,0,100,80)),('bg_right',(460,0,560,80))]:
+ a=np.zeros((N,N),bool);a[y0:y1,x0:x1]=True;assert np.all(coverage[0][a]==1);masks[name]=a
+im=np.array(Image.open(A0).convert('RGB'),dtype=float);Y=im@np.array([.2126,.7152,.0722])
+rows={}
+for n,m in masks.items():
+ assert m.sum()>50,n
+ y=Y[m];out=D/(n+'-mask.png');Image.fromarray(m.astype(np.uint8)*255).save(out)
+ rows[n]={'pixels':int(m.sum()),'A0_historicalMeanDN':round(float(y.mean()),5),'A0_historicalMedianDN':round(float(np.median(y)),5),'maskSha256':hashlib.sha256(out.read_bytes()).hexdigest()}
+print(json.dumps({'status':'PASS_ANALYTIC_ROLE_MASK_FREEZE_NOT_RENDER','sourceRawSha256':hashlib.sha256(b).hexdigest(),'sourceHistoricalA0Sha256':hashlib.sha256(A0.read_bytes()).hexdigest(),'camera':{'position':C.tolist(),'target':T.tolist(),'ortho':S,'resolution':[N,N]},'samplesPerPixel':SS**2,'triangles':count,'coverageCutoffs':{'target':.75,'controls':.95},'rows':rows},indent=2))

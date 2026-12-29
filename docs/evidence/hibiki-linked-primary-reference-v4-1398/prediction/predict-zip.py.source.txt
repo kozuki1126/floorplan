@@ -1,0 +1,21 @@
+"""Independent prediction, not app runtime actual. Reconstruct V3 exact before predicting revised ZIP."""
+from zipfile import ZipFile,ZipInfo,ZIP_STORED
+from pathlib import Path as P
+from io import BytesIO
+import hashlib,json
+D=P(__file__).parent;prior=P('/tmp/hibiki-linked-primary-v3-1352-actual/linked-primary-reference-v3.zip');old=prior.read_bytes();H=lambda b:hashlib.sha256(b).hexdigest()
+def build(items):
+ f=BytesIO()
+ with ZipFile(f,'w',compression=ZIP_STORED,strict_timestamps=True)as z:
+  for name,b in items:
+   i=ZipInfo(name,(1980,1,1,0,0,0));i.compress_type=0;i.create_system=3;i.create_version=30;i.extract_version=10;i.external_attr=0x81a40000;z.writestr(i,b)
+ return f.getvalue()
+with ZipFile(BytesIO(old))as z:items=[(i.filename,z.read(i))for i in z.infolist()]
+assert build(items)==old
+next=[(k,(D/'README.txt').read_bytes()if k=='README.txt'else(D/'manifest.json').read_bytes()if k=='manifest.json'else P('/tmp/hibiki-row7-internal-reference-v2-archive1390-actual/b.svg').read_bytes()if k=='sheets/FP-01.svg'else b)for k,b in items]
+new=build(next);assert new==(D/'predicted-v4.zip').read_bytes()
+with ZipFile(BytesIO(new))as z:
+ assert z.testzip()is None
+ proof=[{'path':i.filename,'bytes':i.file_size,'sha256':H(z.read(i)),'crc32':f'{i.CRC:08x}'}for i in z.infolist()]
+r=json.loads((D/'prediction.json').read_bytes());assert r['archiveBytes']==len(new)and r['archiveSHA256']==H(new)and r['memberProofs']==proof and r['priorV3ReconstructionByteExact']
+print(r['terminal'],len(new),H(new))

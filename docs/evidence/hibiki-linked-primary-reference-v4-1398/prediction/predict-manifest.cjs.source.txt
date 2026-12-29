@@ -1,0 +1,10 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+const D=__dirname, old='/tmp/hibiki-linked-primary-v3-1352-actual', actual='/tmp/hibiki-row7-internal-reference-v2-archive1390-actual';
+const H=b=>crypto.createHash('sha256').update(b).digest('hex');
+const oldText=fs.readFileSync(old+'/manifest.json','utf8'),m=JSON.parse(oldText);
+if(JSON.stringify(m,null,2)+'\n'!==oldText||H(oldText)!=='6262b87ca0111305c82e5d632b510587c8d8e42576718b6d41c818d4cb365c4d')throw Error('old manifest not exact');
+const primary=fs.readFileSync(actual+'/b.svg','utf8');if(H(primary)!=='0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d')throw Error('primary not exact');
+const referenceRevision={number:4,previousArchiveSHA256:'c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f',previousManifestSHA256:'6262b87ca0111305c82e5d632b510587c8d8e42576718b6d41c818d4cb365c4d',previousPrimarySHA256:m.primary.sha256,previousCorrectedCommonPrefixSHA256:m.primary.correctedCommonPrefixSHA,row7:{sourceRowId:'zone-fictional-mini-super-hibiki-20261227-bagging',sourceName:'サービスカウンター bagging',mark:'7',linkedSheet:'FP-01-Z01',markerBox:[315.5,633,345.5,653],fontSize:14,independentActualScopeReceiptSHA256:'48741949684b0e70af89b5a6d59c3a4db4599cd7ca3c2c789c1e06c4e5862d42',scope:'local-row7-reference-only',wholeDrawingVisualReviewRequired:true}};
+const next={...m,profile:'hibiki-linked-primary-reference-zip-v4',primary:{...m.primary,bytes:Buffer.byteLength(primary,'utf8'),sha256:H(primary),correctedCommonPrefixSHA:'a7149e1a4cbda19169322254aa3dcd664d3bdeb444b8e5e7274d228707fa4b3f'},referenceRevision};
+const readme='平面図・続き表ZIP（参考・改訂4）\n\n本図 FP-01（A3 1:100）と、ゾーン・開口続き表 FP-01-Z01／FP-01-O01（A3 NTS）を収録。\n本図のゾーン7は領域内番号とし、正式な原本名称はゾーン続き表に保持しています。改訂前の参考ZIPとは別ファイルです。\n全16行の原本と本図記号を付属記録に保持。本図は通常の単一図面出力では続き表必要のため出力保留のままです。\n施工・申請用途不可、JIS適合・物理的施工性は未認証。正本のバックアップではありません。\n';
+fs.writeFileSync(D+'/manifest.json',JSON.stringify(next,null,2)+'\n',{flag:'wx'});fs.writeFileSync(D+'/README.txt',readme,{flag:'wx'});console.log(H(JSON.stringify(next,null,2)+'\n'));
