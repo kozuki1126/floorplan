@@ -1,0 +1,5015 @@
+{
+  "terminal": "PASS_RIGHT2_V2_NUMERICAL_LOCAL_SIGNAL_PENDING_VISUAL_REVIEW",
+  "prereg": "314e2a2409a5441bddffac05151ca554f969968b",
+  "sourceReceiptSHA": "b7e8343c67fcfe3dbfc576c6b4ffd1d02cfb57150a6bb9c2bd20fabb2a53f44a",
+  "sourceChecks": [
+    {
+      "arm": "A0",
+      "sourceRows": 39,
+      "materialLinks": 55,
+      "ownerDigest": "54373f1f09932c507583febd1eae998a2830061051447f41a98a69e45b7d53e2",
+      "sourceExact": true
+    },
+    {
+      "arm": "B",
+      "sourceRows": 39,
+      "materialLinks": 55,
+      "ownerDigest": "8770891e2c65c84dda4d83ce521c2d1bb9e14e4fc30f6981d0e1c4413ac29003",
+      "sourceExact": true
+    },
+    {
+      "arm": "A1",
+      "sourceRows": 39,
+      "materialLinks": 55,
+      "ownerDigest": "54373f1f09932c507583febd1eae998a2830061051447f41a98a69e45b7d53e2",
+      "sourceExact": true
+    }
+  ],
+  "gates": {
+    "A0A1DecodedExact": true,
+    "jacketLocalSignal": true,
+    "coatLocalSignal": true,
+    "oldClothControl": true,
+    "farFloorControl": true,
+    "farWallControl": true,
+    "farCeilingControl": true
+  },
+  "ROI": {
+    "oldcloth": {
+      "pixels": 8842,
+      "meanAbsRGBDelta": 0.23116941868355576,
+      "fractionMaxChannelDeltaGe20": 0.0012440624293146346
+    },
+    "floor": {
+      "pixels": 29282,
+      "meanAbsRGBDelta": 0.095052705871639,
+      "fractionMaxChannelDeltaGe20": 0.0005805614370603101
+    },
+    "wall": {
+      "pixels": 27319,
+      "meanAbsRGBDelta": 0.15907122027404613,
+      "fractionMaxChannelDeltaGe20": 0.0013543687543467915
+    },
+    "ceiling": {
+      "pixels": 16554,
+      "meanAbsRGBDelta": 0.26132656759695544,
+      "fractionMaxChannelDeltaGe20": 0.003201643107406065
+    },
+    "jack": {
+      "pixels": 1598,
+      "meanAbsRGBDelta": 34.98456403838131,
+      "fractionMaxChannelDeltaGe20": 0.8792240300375469
+    },
+    "coat": {
+      "pixels": 2235,
+      "meanAbsRGBDelta": 80.40835197613721,
+      "fractionMaxChannelDeltaGe20": 0.9941834451901566
+    }
+  },
+  "frames": [
+    {
+      "arm": "A0",
+      "path": "A0.png",
+      "sha256": "c2d171e88dba3d2c003840f18905c7e3a1312a101e5c17b05a84e3a826720309",
+      "bytes": 584098,
+      "seconds": 85.97874355800013,
+      "samples": 32,
+      "newSceneMeshes": 0,
+      "ownerDigest": "54373f1f09932c507583febd1eae998a2830061051447f41a98a69e45b7d53e2",
+      "preRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": false,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      },
+      "postRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": true,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Render Result",
+              "pointer": 140123768284424,
+              "type": "RENDER_RESULT",
+              "source": "VIEWER",
+              "size": [
+                0,
+                0
+              ],
+              "colorSpace": "",
+              "packedSha256": null
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "path": "B.png",
+      "sha256": "0e7c3212e753d25a97d3476717590b50f7097f1530ec774e8e3f87af3fdc0ebb",
+      "bytes": 584142,
+      "seconds": 84.86570250599834,
+      "samples": 32,
+      "newSceneMeshes": 8,
+      "ownerDigest": "8770891e2c65c84dda4d83ce521c2d1bb9e14e4fc30f6981d0e1c4413ac29003",
+      "preRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": true,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Render Result",
+              "pointer": 140123768284424,
+              "type": "RENDER_RESULT",
+              "source": "VIEWER",
+              "size": [
+                0,
+                0
+              ],
+              "colorSpace": "",
+              "packedSha256": null
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      },
+      "postRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": true,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Render Result",
+              "pointer": 140123768284424,
+              "type": "RENDER_RESULT",
+              "source": "VIEWER",
+              "size": [
+                0,
+                0
+              ],
+              "colorSpace": "",
+              "packedSha256": null
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "arm": "A1",
+      "path": "A1.png",
+      "sha256": "8ef46c9835de23cba1ae2ab0eec4fb4e882446562d26483545242d1075b6743c",
+      "bytes": 584098,
+      "seconds": 99.45375450999927,
+      "samples": 32,
+      "newSceneMeshes": 0,
+      "ownerDigest": "54373f1f09932c507583febd1eae998a2830061051447f41a98a69e45b7d53e2",
+      "preRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": true,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Render Result",
+              "pointer": 140123768284424,
+              "type": "RENDER_RESULT",
+              "source": "VIEWER",
+              "size": [
+                0,
+                0
+              ],
+              "colorSpace": "",
+              "packedSha256": null
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      },
+      "postRenderInvariant": {
+        "sourceImagesExact": true,
+        "runtimeOnly": true,
+        "allImageRows": {
+          "rows": [
+            {
+              "name": "Image_0",
+              "pointer": 140123900240392,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "58d27a5f0db19d323a580ba1be417c34169e4e1702452063236026732e8a8372"
+            },
+            {
+              "name": "Image_1",
+              "pointer": 140123900238600,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "321f3e2f10ac160b3ae4b96dad1b662dffd138fd8fb45725d3e96bfea35ed23f"
+            },
+            {
+              "name": "Image_10",
+              "pointer": 140123900540168,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_11",
+              "pointer": 140123900541960,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_12",
+              "pointer": 140123900547336,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_13",
+              "pointer": 140123900549128,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_14",
+              "pointer": 140123900554504,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_15",
+              "pointer": 140123900556296,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_16",
+              "pointer": 140123900561672,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_17",
+              "pointer": 140123901206536,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_18",
+              "pointer": 140123901220872,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_19",
+              "pointer": 140123901222664,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_2",
+              "pointer": 140123900242184,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                512,
+                512
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "eb9cb47f3f6b7a2076948b1f0ffcd2cc98543dc61477fcc18863e0ec4fd9c50f"
+            },
+            {
+              "name": "Image_20",
+              "pointer": 140123901228040,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_21",
+              "pointer": 140123901229832,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_22",
+              "pointer": 140123911618568,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_23",
+              "pointer": 140123911620360,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_24",
+              "pointer": 140123911625736,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_25",
+              "pointer": 140123911627528,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_26",
+              "pointer": 140123911632904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_27",
+              "pointer": 140123911634696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_28",
+              "pointer": 140123866154760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_29",
+              "pointer": 140123866156552,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_3",
+              "pointer": 140123909312008,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_30",
+              "pointer": 140123866161928,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_31",
+              "pointer": 140123866163720,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_32",
+              "pointer": 140123866169096,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_33",
+              "pointer": 140123866170888,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_34",
+              "pointer": 140123866176264,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_35",
+              "pointer": 140123866178056,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_36",
+              "pointer": 140123886896904,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_37",
+              "pointer": 140123886898696,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_38",
+              "pointer": 140123886920200,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "ba7937222b8cc07316ff092c6d2819de5931cddf815e990675eb2166fdee70b4"
+            },
+            {
+              "name": "Image_4",
+              "pointer": 140123909310216,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "sRGB",
+              "packedSha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+            },
+            {
+              "name": "Image_5",
+              "pointer": 140123909308424,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_6",
+              "pointer": 140123909320968,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_7",
+              "pointer": 140123909322760,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Image_8",
+              "pointer": 140123909335304,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+            },
+            {
+              "name": "Image_9",
+              "pointer": 140123900534792,
+              "type": "IMAGE",
+              "source": "FILE",
+              "size": [
+                256,
+                256
+              ],
+              "colorSpace": "Non-Color",
+              "packedSha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+            },
+            {
+              "name": "Render Result",
+              "pointer": 140123768284424,
+              "type": "RENDER_RESULT",
+              "source": "VIEWER",
+              "size": [
+                0,
+                0
+              ],
+              "colorSpace": "",
+              "packedSha256": null
+            }
+          ],
+          "materialImageLinks": [
+            [
+              "Material_0",
+              "Image Texture",
+              "Image_1",
+              140123900238600
+            ],
+            [
+              "Material_0",
+              "Image Texture.001",
+              "Image_0",
+              140123900240392
+            ],
+            [
+              "Material_0",
+              "Image Texture.002",
+              "Image_2",
+              140123900242184
+            ],
+            [
+              "Neutral charcoal carpet stage",
+              "Image Texture",
+              "Image_38",
+              140123886920200
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.001",
+              "Image_3",
+              140123909312008
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5",
+              "Image Texture.002",
+              "Image_5",
+              140123909308424
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.001",
+              "Image_6",
+              140123909320968
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.001",
+              "Image Texture.002",
+              "Image_7",
+              140123909322760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.001",
+              "Image_8",
+              140123909335304
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.002",
+              "Image Texture.002",
+              "Image_9",
+              140123900534792
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.001",
+              "Image_10",
+              140123900540168
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.003",
+              "Image Texture.002",
+              "Image_11",
+              140123900541960
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.001",
+              "Image_12",
+              140123900547336
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.004",
+              "Image Texture.002",
+              "Image_13",
+              140123900549128
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.001",
+              "Image_14",
+              140123900554504
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.005",
+              "Image Texture.002",
+              "Image_15",
+              140123900556296
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.001",
+              "Image_16",
+              140123900561672
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.006",
+              "Image Texture.002",
+              "Image_17",
+              140123901206536
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.001",
+              "Image_18",
+              140123901220872
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.007",
+              "Image Texture.002",
+              "Image_19",
+              140123901222664
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.001",
+              "Image_20",
+              140123901228040
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.008",
+              "Image Texture.002",
+              "Image_21",
+              140123901229832
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.001",
+              "Image_22",
+              140123911618568
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.009",
+              "Image Texture.002",
+              "Image_23",
+              140123911620360
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.001",
+              "Image_24",
+              140123911625736
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.010",
+              "Image Texture.002",
+              "Image_25",
+              140123911627528
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.001",
+              "Image_26",
+              140123911632904
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.011",
+              "Image Texture.002",
+              "Image_27",
+              140123911634696
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.001",
+              "Image_28",
+              140123866154760
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.012",
+              "Image Texture.002",
+              "Image_29",
+              140123866156552
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.001",
+              "Image_30",
+              140123866161928
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.013",
+              "Image Texture.002",
+              "Image_31",
+              140123866163720
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.001",
+              "Image_32",
+              140123866169096
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.014",
+              "Image Texture.002",
+              "Image_33",
+              140123866170888
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.001",
+              "Image_34",
+              140123866176264
+            ],
+            [
+              "\u58c1\u30fb\u767d\u5857\u88c5.015",
+              "Image Texture.002",
+              "Image_35",
+              140123866178056
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture",
+              "Image_4",
+              140123909310216
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.001",
+              "Image_36",
+              140123886896904
+            ],
+            [
+              "\u5929\u4e95\u30fb\u767d",
+              "Image Texture.002",
+              "Image_37",
+              140123886898696
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "wholeVisualAdmission": false,
+  "physicalSupportAdmission": false,
+  "nativeMutation": false,
+  "videoAdmission": false,
+  "stockContribution": 0,
+  "priceContribution": 0
+}

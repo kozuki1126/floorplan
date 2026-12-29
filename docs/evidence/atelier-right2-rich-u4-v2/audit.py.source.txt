@@ -1,0 +1,26 @@
+"""Independent actual U4 right2 comparison audit, no rendering or source writes."""
+import pathlib,json,hashlib,numpy as np
+from PIL import Image
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+D=P('/tmp/atelier-right2-rich-u4-v2-actual');r=json.loads((D/'receipt.json').read_bytes());s=json.loads(P('/tmp/atelier-right2-rich-v1/static-v2-actual.json').read_bytes())
+assert r['correctionPrereg']=='51a0fbeb875cedf58919f1240d5008c503bf146e'and r['correctionDiagnosticBlob']=='6df3c685dc2cc642056b4505a4dea96b178f5783'and r['priorPreRenderHold']=='5f1d85b7e82c9642ed89de9e9a8201488f707baf'
+assert r['terminal']=='CAPTURED_RIGHT2_RICH_U4_V2_A0_B_A1_PENDING_INDEPENDENT_LOCAL_AND_VISUAL_REVIEW'and [x['arm']for x in r['frames']]==['A0','B','A1']and r['right2StaticProof']==s
+z=np.load(D/'U4-right2-owners.npz');roi=np.load(D/'U4-right2-roi.npz');assert H((D/'U4-right2-owners.npz').read_bytes())==r['maskSHA']==s['maskSHA256'] and H((D/'U4-right2-roi.npz').read_bytes())==r['roiSHA']
+a,b,roles,new=z['baseline'],z['candidate'],z['roles'],z['new'];ids={k:i+1 for i,k in enumerate(roles)};y,x=np.indices(a.shape);oldcloth=np.isin(a,[i for k,i in ids.items()if 'GARMENT_'in k and k.endswith('_cloth')])
+expect=dict(oldcloth=oldcloth,floor=(a==ids['Shell_Floor'])&(x<280)&(y>=250),wall=np.isin(a,[i for k,i in ids.items()if k.startswith('wall-atelier-')])&(x<280)&(y<180),ceiling=(a==ids['ceiling-atelier-facility-fitout-reference'])&(x<280)&(y<70),jack=b==ids['CG_ONLY_ATELIER_RIGHT2_JACKET_cloth'],coat=b==ids['CG_ONLY_ATELIER_RIGHT2_COAT_cloth'])
+assert all(np.array_equal(roi[k],v)for k,v in expect.items())and {k:int(v.sum())for k,v in expect.items()}==r['roiCounts']==dict(oldcloth=8842,floor=29282,wall=27319,ceiling=16554,jack=1598,coat=2235)
+assert np.array_equal(new,a!=b)and not np.any(oldcloth&new)and np.all(a[~new]==b[~new])
+arr={};sourceChecks=[]
+for f in r['frames']:
+ p=D/f['path'];raw=p.read_bytes();assert H(raw)==f['sha256']and len(raw)==f['bytes']and f['samples']==32
+ ar=np.array(Image.open(p).convert('RGB'));assert ar.shape==(360,640,3);arr[f['arm']]=ar
+ old=f['arm']!='B';assert f['newSceneMeshes']==(0 if old else 8)and f['ownerDigest']==H((a if old else b).tobytes())
+ pre=f['preRenderInvariant']['allImageRows'];post=f['postRenderInvariant']['allImageRows'];p0=[x for x in pre['rows']if x['name']!='Render Result'];p1=[x for x in post['rows']if x['name']!='Render Result']
+ assert len(p0)==len(p1)==39 and p0==p1 and len(pre['materialImageLinks'])==55 and pre['materialImageLinks']==post['materialImageLinks'] and f['postRenderInvariant']['runtimeOnly']
+ sourceChecks.append(dict(arm=f['arm'],sourceRows=39,materialLinks=55,ownerDigest=f['ownerDigest'],sourceExact=True))
+assert not any(r[k]for k in ('nativeMutation','nativePlacementAdmission','physicalSupportAdmission','qualityAdmission','videoAdmission','priceContribution','stockContribution'))
+restore=np.array_equal(arr['A0'],arr['A1']);delta=np.abs(arr['A0'].astype(float)-arr['B'].astype(float));mx=delta.max(2)
+stats={k:{'pixels':int(v.sum()),'meanAbsRGBDelta':float(delta[v].mean()),'fractionMaxChannelDeltaGe20':float((mx[v]>=20).mean())}for k,v in expect.items()}
+g=dict(A0A1DecodedExact=restore,jacketLocalSignal=stats['jack']['fractionMaxChannelDeltaGe20']>=.5,coatLocalSignal=stats['coat']['fractionMaxChannelDeltaGe20']>=.5,oldClothControl=stats['oldcloth']['meanAbsRGBDelta']<=3,farFloorControl=stats['floor']['meanAbsRGBDelta']<=3,farWallControl=stats['wall']['meanAbsRGBDelta']<=3,farCeilingControl=stats['ceiling']['meanAbsRGBDelta']<=3)
+out=dict(terminal='PASS_RIGHT2_V2_NUMERICAL_LOCAL_SIGNAL_PENDING_VISUAL_REVIEW'if all(g.values())else 'HOLD_RIGHT2_LOCAL_COMPARISON',prereg='314e2a2409a5441bddffac05151ca554f969968b',sourceReceiptSHA=H((D/'receipt.json').read_bytes()),sourceChecks=sourceChecks,gates=g,ROI=stats,frames=r['frames'],wholeVisualAdmission=False,physicalSupportAdmission=False,nativeMutation=False,videoAdmission=False,stockContribution=0,priceContribution=0)
+print(json.dumps(out,indent=2,allow_nan=False))

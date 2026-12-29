@@ -1,0 +1,54 @@
+--- V1
++++ V2
+@@ -3,7 +3,7 @@
+ mem=int(next(x.split()[1]for x in P('/proc/meminfo').read_text().splitlines()if x.startswith('MemAvailable:')));assert mem>=4500000 and shutil.disk_usage('/tmp').free>=50*1024**2,'right2 pre-import memory/disk budget'
+ b=P('/tmp/atelier-right1-u4-b32-v1/preview.py').read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()=='f02cc030823f44aedd5c877c72e2f7f159a56be3'
+ a=ast.parse(b.decode());a.body[-1]=ast.parse("exec(prefix+tail+\"'''\")").body[0];ast.fix_missing_locations(a);ns={};exec(compile(a,'<B-source-wrapper>','exec'),ns)
+-s=ns['s'].replace("OUT=P('/tmp/atelier-right1-u4-b32-v1-actual')","OUT=P('/tmp/atelier-right2-rich-u4-v1-actual')").replace("HOLD_RIGHT1_U4_B32_V1","HOLD_RIGHT2_RICH_U4_TRIAD")
++s=ns['s'].replace("OUT=P('/tmp/atelier-right1-u4-b32-v1-actual')","OUT=P('/tmp/atelier-right2-rich-u4-v2-actual')").replace("HOLD_RIGHT1_U4_B32_V1","HOLD_RIGHT2_RICH_U4_TRIAD_V2")
+ t=ns['tail'].split("  p=OUT/'U4-B-owners.npz';p.write_bytes")[0]
+ assert 'bpy.ops.render.render' not in s+t
+ t+=r'''  recipe=gitread(P('/tmp/atelier-right2-rich-v1/mesh-recipe.json'),'a2a47f730c0257b397bfa59abdcea2bd1d176a3c')
+@@ -19,7 +19,7 @@
+    x,y,z=row0['railCenterM'];delta=Vector((x-oldX,0,0))
+    for e,di,w in zip(([oldX,oldY,5.39],[oldX,oldY,5.30],[oldX,oldY-.065,5.345],[oldX,oldY+.065,5.345]),((0,0,-1),(0,0,1),(0,1,0),(0,-1,0)),baseBar['barFourWitnesses']):
+     ee=Vector(e)+delta;exp=Vector(w['pointM'])+delta;h=src.hit(tree,ee,Vector(di));need(h and h['owner']=='fx-atelier-right2'and (Vector(h['pointM'])-exp).length<=2e-5,'actual right2 rail support')
+-    supports.append(dict(prop=row0['id'],origin=list(ee),direction=di,expected=list(exp),actual=h))
++    supports.append(dict(prop=row0['id'],origin=list(ee),direction=list(di),expected=list(exp),actual=h))
+   need(len(supports)==8,'8 right2 support rays')
+   rich=[]
+   for obj in recipe['objects']:
+@@ -61,6 +61,8 @@
+   import io,base64
+   bio=io.BytesIO();np.savez_compressed(bio,baseline=candidate,candidate=am,roles=np.array(sorted(lookup,key=lookup.get)),new=new)
+   result=dict(terminal='PASS_RIGHT2_RICH_TEXTILE_ACTUAL_STATIC_ONLY',prereg='1cdb1ea50e47cf5ef4aed5f8dfe45402d92cd9ee',sourceRecipe='a2a47f730c0257b397bfa59abdcea2bd1d176a3c',sourceCurrent='c21876d71c2888581793737bfdabc25f9be5db1a',triangles=[68276,71516],supports=supports,meshOverlap=overlap,occupancy=occ,newOwnerPixels=int(new.sum()),oldClothPixels=int(oldcloth.sum()),interceptedPriorOwners={k:int(np.sum(new&(candidate==i)))for k,i in lookup.items()if np.any(new&(candidate==i))},C2PhysicalSamples=len(body),C2MinBodyNearestM=min(body),C2NearClearPerSample=5,addedFingerprint=base.digest(rich),maskSHA256=H(bio.getvalue()),maskBase64=base64.b64encode(bio.getvalue()).decode(),actualRender=False,wholeVisualAdmission=False,physicalSupportAdmission=False,nativeMutation=False,videoAdmission=False,stockContribution=0,priceContribution=0)
++  diagnosis=gitread(P('/tmp/atelier-right2-rich-v1/triad-diagnose-actual.json'),'6df3c685dc2cc642056b4505a4dea96b178f5783')
++  need(diagnosis['terminal']=='PASS_RIGHT2_TRIAD_DIRECTION_TUPLE_LIST_ONLY_RECOMPUTATION'and diagnosis['acceptedStatic']=='572c544a41c544b7b0bf598aa71c0ea406ccf915'and len(diagnosis['rawDifferences'])==8 and {x['path']for x in diagnosis['rawDifferences']}=={f'root.supports[{i}].direction'for i in range(8)}and all(x['actualType']=='tuple'and x['acceptedType']=='list'and x['canonicalValueEqual']and x['actual']==x['accepted']for x in diagnosis['rawDifferences']) and diagnosis['canonicalDifferences']==[] and diagnosis['canonicalBytesEqual'] and diagnosis['maskBytesExact'] and diagnosis['addedFingerprintExact'],'exact actual type-only diagnosis, no source change')
+   exact=gitread(P('/tmp/atelier-right2-rich-v1/static-v2-actual.json'),'572c544a41c544b7b0bf598aa71c0ea406ccf915');need(result==exact,'exact corrected right2 static proof all fields incl owner bytes')
+   read(P('/tmp/atelier-right2-rich-v1/static-v2-actual.json'),'c438d54a399889e9d20489332f82b9f044fba79c59de8ac65bbfa70d502dde14')
+   p=OUT/'U4-right2-owners.npz';p.write_bytes(bio.getvalue());need(H(p.read_bytes())==exact['maskSHA256'],'exact source mask NPZ')
+@@ -69,7 +71,7 @@
+   rc={k:int(v.sum())for k,v in roi.items()};need(rc==dict(oldcloth=8842,floor=29282,wall=27319,ceiling=16554,jack=1598,coat=2235),'exact prereg ROI pixel counts')
+   rp=OUT/'U4-right2-roi.npz';np.savez_compressed(rp,**roi);roiSHA=H(rp.read_bytes())
+   need(scene.cycles.samples==32 and scene.cycles.seed==17 and scene.render.threads==1 and not scene.cycles.use_denoising and not scene.cycles.use_adaptive_sampling and scene.render.resolution_x==640 and scene.render.resolution_y==360,'fixed 640x360/32 settings')
+-  r.update(dict(preregRight2Render='314e2a2409a5441bddffac05151ca554f969968b',right2StaticBlob='572c544a41c544b7b0bf598aa71c0ea406ccf915',right2IndependentStaticBlob='d1a5146c77ee5b602a41be272acbf9050e115559',right2StaticProof=result,baselineSourceArchive='c21876d71c2888581793737bfdabc25f9be5db1a',maskSHA=exact['maskSHA256'],roiSHA=roiSHA,roiCounts=rc,baselinePreflight=out,scope='Fresh A0/B/A1 same-session local right2 apparel only, no whole visual or installation admission',physicalSupportAdmission=False,nativePlacementAdmission=False,qualityAdmission=False,videoAdmission=False,priceContribution=0,stockContribution=0))
++  r.update(dict(correctionPrereg='51a0fbeb875cedf58919f1240d5008c503bf146e',correctionDiagnosticBlob='6df3c685dc2cc642056b4505a4dea96b178f5783',priorPreRenderHold='5f1d85b7e82c9642ed89de9e9a8201488f707baf',preregRight2Render='314e2a2409a5441bddffac05151ca554f969968b',right2StaticBlob='572c544a41c544b7b0bf598aa71c0ea406ccf915',right2IndependentStaticBlob='d1a5146c77ee5b602a41be272acbf9050e115559',right2StaticProof=result,baselineSourceArchive='c21876d71c2888581793737bfdabc25f9be5db1a',maskSHA=exact['maskSHA256'],roiSHA=roiSHA,roiCounts=rc,baselinePreflight=out,scope='Fresh A0/B/A1 same-session local right2 apparel only, no whole visual or installation admission',physicalSupportAdmission=False,nativePlacementAdmission=False,qualityAdmission=False,videoAdmission=False,priceContribution=0,stockContribution=0))
+   rec(r)
+   def set_arm(on):
+    for ob in rich:
+@@ -91,7 +93,7 @@
+    read(GLB,GS);read(RAW,RS);read(FINAL,fsha);read(S/'candidate-private-native-v2.floorplan.json',NS);read(device,dsha);gitread(P('/tmp/atelier-right2-rich-v1/mesh-recipe.json'),'a2a47f730c0257b397bfa59abdcea2bd1d176a3c')
+    r['frames'].append(dict(arm=arm,path=p.name,sha256=H(p.read_bytes()),bytes=p.stat().st_size,seconds=time.monotonic()-start,samples=32,newSceneMeshes=8 if on else 0,ownerDigest=H(expectedArm.tobytes()),preRenderInvariant=preI,postRenderInvariant=postI));rec(r)
+   need(len(r['frames'])==3 and [x['arm']for x in r['frames']]==['A0','B','A1']and not any(o.name.startswith('CG_ONLY_ATELIER_RIGHT2_')for o in scene.objects),'three complete actual arms restored')
+-  r['terminal']='CAPTURED_RIGHT2_RICH_U4_A0_B_A1_PENDING_INDEPENDENT_LOCAL_AND_VISUAL_REVIEW';rec(r)
++  r['terminal']='CAPTURED_RIGHT2_RICH_U4_V2_A0_B_A1_PENDING_INDEPENDENT_LOCAL_AND_VISUAL_REVIEW';rec(r)
+  except Exception as e:
+   import traceback
+   r['failure']=str(e);r['traceback']=traceback.format_exc();rec(r)
+@@ -100,4 +102,4 @@
+ if __name__=='__main__':raise SystemExit(main())
+ '''
+ assert (s+t).count('bpy.ops.render.render(write_still=True)')==1
+-exec(compile(s+t,'<right2-rich-u4-triad-actual>','exec'),{'__name__':'__main__','__file__':'/tmp/atelier-facility-xfx6-cg-source-v1/render.py'})
++exec(compile(s+t,'<right2-rich-u4-triad-v2-actual>','exec'),{'__name__':'__main__','__file__':'/tmp/atelier-facility-xfx6-cg-source-v1/render.py'})
+
