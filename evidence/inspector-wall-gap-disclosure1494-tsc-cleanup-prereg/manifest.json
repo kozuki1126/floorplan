@@ -1,0 +1,37 @@
+{
+  "terminal": "READ_ONLY_OWN_TSC_STAGE_DISPOSAL_PREREG_NO_DELETION",
+  "source": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "tscActualManifest": "8f6241d3598a9ceeaf80fc2813ce301df5938222",
+  "entries": [
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1494-tsc-cleanup-prereg/audit.py",
+      "git": "bd96bda78f91afac182563b968ca2a5ef33c871e",
+      "sha256": "84ebb067b4a4b9e45a83d2cd04177b89ab248ebd22368e152fda09b5e95de08d"
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1494-tsc-cleanup-prereg/inventory.json.gz",
+      "git": "008d9cb738fba758123ae0b4d3363cfb1b0d83d3",
+      "uncompressedGit": "de8f080b50020d4fcfbfbf0a09066fbcfe2d7ce2",
+      "uncompressedSHA": "b5830556bbf6988339629ea351ee7c1dea50a1af6486a1aadba67dfb5b6ecc43",
+      "bytes": 143272
+    },
+    {
+      "path": "evidence/inspector-wall-gap-disclosure1494-tsc-cleanup-prereg/cleanup-restore.py",
+      "git": "7073d5a27e13519958870960314ffcebb22397eb",
+      "sha256": "209665db88135d9a1526e73696aaa11fdabfefe868910cc1b51fa1dea017ee7e"
+    }
+  ],
+  "rootCommands": {
+    "cleanup": "python -B /tmp/inspector-wall-gap-disclosure1494-tsc-cleanup-prereg/cleanup-restore.py --root-authorized-own-tsc-copies --confirm-no-active-or-future-stage-refs cleanup",
+    "restore": "python -B /tmp/inspector-wall-gap-disclosure1494-tsc-cleanup-prereg/cleanup-restore.py --root-authorized-own-tsc-copies --confirm-no-active-or-future-stage-refs restore"
+  },
+  "estimatedAllocatedBytes": 119848960,
+  "rootMustConfirmNoActiveFutureRefs": true,
+  "activeNamespaceOnlyTwoProcessesObserved": true,
+  "noDeletionExecuted": true,
+  "noRestorationExecuted": true,
+  "noMemoryImprovementClaim": true
+}
