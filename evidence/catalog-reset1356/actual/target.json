@@ -1,0 +1,35 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1356,
+    "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/Inspector.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+    "src/components/CatalogPresetIdentity.test.tsx",
+    "src/lib/catalogSearch.test.ts",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/components/CatalogSearchResultStatus.test.tsx"
+  ],
+  "logSHA": "24ac052a275394a5d70b283aa94c5bd9b1432d52eafe71836dda7c71b4d00d02",
+  "MemAvailableKiB": 5258968,
+  "sourceExact": true,
+  "expectedCounts": [
+    7,
+    135
+  ],
+  "exactCounts": true,
+  "browserActual": false,
+  "adoption": false
+}

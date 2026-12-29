@@ -1,0 +1,2611 @@
+{
+  "schema": "catalog-reset1356-actual-proof-v1",
+  "terminal": "CATALOG_RESET_1356_TARGET_TSC_STATIC4_RAW54_ACTUAL_PASS_ONLY",
+  "base": {
+    "source": [
+      1354,
+      "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+    ],
+    "devCommit": "ec17638bf55e94405656c945bdb384dad113097c"
+  },
+  "candidate": [
+    1356,
+    "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+  ],
+  "sourceDelta": {
+    "src/components/Inspector.tsx": {
+      "old": {
+        "bytes": 211420,
+        "sha256": "a73757377afb519fe50007105d407d9fa2acd80c09e6e41aaeacfe9966f94de3",
+        "git": "d7629abdd6ac49be20e6209314c3dbf8ce232e82",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 210833,
+        "sha256": "4bdd884e91f7935c1c74782f51422900ab78bf8967e32ca83b6645b1b50d6e8c",
+        "git": "a228c7708fef3ac0e1ce4247ad04105cc8016dc7",
+        "mode": "100644"
+      }
+    },
+    "src/components/InspectorFloorPointPilot.tsx": {
+      "old": {
+        "bytes": 212966,
+        "sha256": "629994f56d9b583865d5da2f4d5b4a6586d8746fc752bd2a4b9953b386f4b5dc",
+        "git": "8ce0f1112a8fddb6824a30d5282407cf585c44f7",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 212379,
+        "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+        "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSearchResultStatus.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 1621,
+        "sha256": "1a51ac033feebf5982bdf2e57b0dc96ead3aa7deb542e7b60d03b37e9e22e11d",
+        "git": "f2c8467aa9fcfffed46459aeee2d75e004e57380",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSearchResultStatus.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4298,
+        "sha256": "2f03229b7a7e069962a359060373b77f7b7a7fddaa1f59864546ac0ab72ad658",
+        "git": "780008020db125002e3594cbdbe9b720ffc888df",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourcePreregGit": "d041b5f42b7aa77c4c6fc072d903d67074a4ca21",
+  "runnerGit": "c72ac86f9b0afd221640863e8d836e08da77cec9",
+  "rawWorkerGit": "c7815110e7e894b0a61525fa77efeb81b6263de9",
+  "rawLauncherGit": "c579cc22f76544b0ad818ad9ad50652f271216cb",
+  "rawIndependentRunnerGit": "564b3846a2986e8ae631fb80bdbee3b062cc2682",
+  "sourceReadbackAll4Exact": true,
+  "actual": {
+    "target": [
+      7,
+      135
+    ],
+    "fiveNewSSRSourceTestsPassed": true,
+    "normalAppTsc": true,
+    "normalNodeTsc": true,
+    "staticFourAllPass": true,
+    "ordinaryData28DirectByteExact": true,
+    "all32ArtifactHashesValidated": true,
+    "indexOnlyDeltaBytes": {
+      "off": 528,
+      "floor": 528,
+      "atelier": 527,
+      "hibiki": 528
+    },
+    "newStatusMarkerEachOnce": true,
+    "oldVerboseHintAbsent": true,
+    "stableSupportMeasurementSafetyAndPrivateMarkerCounts": true,
+    "raw18PerArm": true,
+    "raw54DirectExactABA": true,
+    "all18HistoricalFOS1354And1350DirectExact": true,
+    "ordinaryRaw14": true,
+    "specificationCsv3": true,
+    "privateControllerZip1": true,
+    "hibikiExactNegativeNoSvg": true,
+    "binaryZipGitReadbackAfter1350AttachExact": true,
+    "actualBrowser": false,
+    "realDownload": false
+  },
+  "independentStatic": {
+    "terminal": "CATALOG_RESET_1356_READONLY_INDEPENDENT_STATIC4_EXACT_ONLY",
+    "builds": {
+      "off": {
+        "directByteExact": {
+          "index.html": false,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "artifactHashAll8": true,
+        "indexBeforeBytes": 37402423,
+        "indexAfterBytes": 37402951,
+        "markerCounts": {
+          "catalog-search-result-status": [
+            0,
+            1
+          ],
+          "↓で結果へ": [
+            1,
+            0
+          ],
+          "下矢印キーで結果へ移動": [
+            0,
+            2
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        }
+      },
+      "floor": {
+        "directByteExact": {
+          "index.html": false,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "artifactHashAll8": true,
+        "indexBeforeBytes": 37406286,
+        "indexAfterBytes": 37406814,
+        "markerCounts": {
+          "catalog-search-result-status": [
+            0,
+            1
+          ],
+          "↓で結果へ": [
+            1,
+            0
+          ],
+          "下矢印キーで結果へ移動": [
+            0,
+            2
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            1,
+            1
+          ],
+          "施工・通路未確認": [
+            1,
+            1
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        }
+      },
+      "atelier": {
+        "directByteExact": {
+          "index.html": false,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "artifactHashAll8": true,
+        "indexBeforeBytes": 37445579,
+        "indexAfterBytes": 37446106,
+        "markerCounts": {
+          "catalog-search-result-status": [
+            0,
+            1
+          ],
+          "↓で結果へ": [
+            1,
+            0
+          ],
+          "下矢印キーで結果へ移動": [
+            0,
+            2
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            1,
+            1
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        }
+      },
+      "hibiki": {
+        "directByteExact": {
+          "index.html": false,
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": true,
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": true,
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": true,
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": true,
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": true,
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": true,
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": true
+        },
+        "artifactHashAll8": true,
+        "indexBeforeBytes": 37435974,
+        "indexAfterBytes": 37436502,
+        "markerCounts": {
+          "catalog-search-result-status": [
+            0,
+            1
+          ],
+          "↓で結果へ": [
+            1,
+            0
+          ],
+          "下矢印キーで結果へ移動": [
+            0,
+            2
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            1,
+            1
+          ],
+          "本図未生成・施工／申請未認証": [
+            1,
+            1
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "independentRaw": {
+    "terminal": "CATALOG_RESET_1356_RAW14_SPEC3_PRIVATE_ZIP1_ABA_PASS_ONLY",
+    "base": [
+      1354,
+      "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+    ],
+    "source": [
+      1356,
+      "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+    ],
+    "receipts": {
+      "A0": {
+        "receiptSHA": "2c5d5404a67f70050540140ac906edb6fd2fe567248fc30980f42a840d58aac0",
+        "logSHA": "7a3186f149c6c425f248c13c991098d35ac9892ef527088e505c516e65cc1afa"
+      },
+      "B": {
+        "receiptSHA": "b384e4053527c93b12a79b514bb331dc776718b3ca24f177f4a5dafd450a9f5a",
+        "logSHA": "2b58b1eb451d413aae5e9f7aec606e2f61c1baf7130141b54bd917984494415b"
+      },
+      "A1": {
+        "receiptSHA": "401ab69ff9f8f3bd988b5a80d111f4c05dafe06899dfcbe5d7d0702904f6dd34",
+        "logSHA": "947b54df2bdff65c1806496c5588d8a1b5516b64d59996b421de2d51a0b1f1bf"
+      }
+    },
+    "ordinaryRawPerArm": 14,
+    "specificationCsvPerArm": 3,
+    "privateControllerZipPerArm": 1,
+    "actualFiles54": true,
+    "positiveSvg": 2,
+    "hibikiNoSvg": true,
+    "directByteExactA0BA1": true,
+    "historicalRaw14AndPrivateZipExact": true,
+    "specificationCsvExactABA": true,
+    "actualBrowser": false,
+    "realDownload": false,
+    "adoption": false
+  },
+  "receiptOriginals": [
+    {
+      "name": "stage",
+      "git": "45664c805dba36777db890ab5b89b08c7ef5970c",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_STAGE_EXACT_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "delta": {
+          "src/components/Inspector.tsx": {
+            "old": {
+              "bytes": 211420,
+              "sha256": "a73757377afb519fe50007105d407d9fa2acd80c09e6e41aaeacfe9966f94de3",
+              "git": "d7629abdd6ac49be20e6209314c3dbf8ce232e82",
+              "mode": "100644"
+            },
+            "new": {
+              "bytes": 210833,
+              "sha256": "4bdd884e91f7935c1c74782f51422900ab78bf8967e32ca83b6645b1b50d6e8c",
+              "git": "a228c7708fef3ac0e1ce4247ad04105cc8016dc7",
+              "mode": "100644"
+            }
+          },
+          "src/components/InspectorFloorPointPilot.tsx": {
+            "old": {
+              "bytes": 212966,
+              "sha256": "629994f56d9b583865d5da2f4d5b4a6586d8746fc752bd2a4b9953b386f4b5dc",
+              "git": "8ce0f1112a8fddb6824a30d5282407cf585c44f7",
+              "mode": "100644"
+            },
+            "new": {
+              "bytes": 212379,
+              "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+              "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4",
+              "mode": "100644"
+            }
+          },
+          "src/components/CatalogSearchResultStatus.tsx": {
+            "old": null,
+            "new": {
+              "bytes": 1621,
+              "sha256": "1a51ac033feebf5982bdf2e57b0dc96ead3aa7deb542e7b60d03b37e9e22e11d",
+              "git": "f2c8467aa9fcfffed46459aeee2d75e004e57380",
+              "mode": "100644"
+            }
+          },
+          "src/components/CatalogSearchResultStatus.test.tsx": {
+            "old": null,
+            "new": {
+              "bytes": 4298,
+              "sha256": "2f03229b7a7e069962a359060373b77f7b7a7fddaa1f59864546ac0ab72ad658",
+              "git": "780008020db125002e3594cbdbe9b720ffc888df",
+              "mode": "100644"
+            }
+          }
+        },
+        "sourceExact": true,
+        "adoption": false
+      }
+    },
+    {
+      "name": "target",
+      "git": "10ff237a57b9f60083173b1609831822b9288c1f",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "TARGET_PASS_ONLY",
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vitest",
+          "run",
+          "--maxWorkers=1",
+          "--exclude",
+          "evidence/**",
+          "src/components/Inspector.test.tsx",
+          "src/components/ReadonlyPanels.test.tsx",
+          "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+          "src/components/CatalogPresetIdentity.test.tsx",
+          "src/lib/catalogSearch.test.ts",
+          "src/components/InspectorBasicPlacementOrder.test.tsx",
+          "src/components/CatalogSearchResultStatus.test.tsx"
+        ],
+        "logSHA": "24ac052a275394a5d70b283aa94c5bd9b1432d52eafe71836dda7c71b4d00d02",
+        "MemAvailableKiB": 5258968,
+        "sourceExact": true,
+        "expectedCounts": [
+          7,
+          135
+        ],
+        "exactCounts": true,
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "app-tsc",
+      "git": "5ff9f6bf36f52c8ee0d8437e5dece553e6d846fb",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "APP-TSC_PASS_ONLY",
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/tsc",
+          "--noEmit",
+          "-p",
+          "tsconfig.app.json"
+        ],
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MemAvailableKiB": 5270644,
+        "sourceExact": true,
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "node-tsc",
+      "git": "5b1e307cc72b82845806aabdcc4e60d00dc50c10",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "NODE-TSC_PASS_ONLY",
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/tsc",
+          "--noEmit",
+          "-p",
+          "tsconfig.node.json"
+        ],
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MemAvailableKiB": 5217204,
+        "sourceExact": true,
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-off",
+      "git": "cd3d284bbddc55f4ff0de2111d63bb8e8fa03984",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_OFF_STATIC_PASS_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/catalog-reset1356-dist-off"
+        ],
+        "logSHA": "53b1cc1d8a40950f77601fe08b5245c8bc43b53830511d2fe7bf993890bd02ad",
+        "MemAvailableKiB": 5218528,
+        "artifacts": {
+          "index.html": [
+            37402951,
+            "6acd14a862a33e6746d5c4293adb89f2baae66b9425a9812496ad5a216e886dc"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "indexIntentionalSearchStatusChange": true,
+          "newStatusMarkerOnceOldAbsent": true,
+          "oldVerboseHintAbsent": true,
+          "newKeyboardHintPresent": true,
+          "stableMeasurementsWarningsAndPrivateMarkers": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "SVG図面": [
+            3,
+            3
+          ],
+          "PNG画像": [
+            2,
+            2
+          ],
+          "DXF": [
+            53,
+            53
+          ],
+          "A3設計図PDF": [
+            4,
+            4
+          ],
+          "ZIP一括": [
+            3,
+            3
+          ],
+          "GLB 3Dモデル": [
+            3,
+            3
+          ],
+          "実寸プリセットを検索": [
+            1,
+            1
+          ],
+          "3Dモデル種別": [
+            1,
+            1
+          ],
+          "プリセット検索をクリア": [
+            1,
+            1
+          ],
+          "一致するプリセットがありません": [
+            1,
+            1
+          ],
+          "検索・カテゴリ・3Dモデル絞り込みを解除": [
+            1,
+            1
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        },
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-floor",
+      "git": "e32deb37e4b0c3aadc75895bcf3a2482ae4f519a",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_FLOOR_STATIC_PASS_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/catalog-reset1356-dist-floor"
+        ],
+        "logSHA": "2869f6db5b5a9cb8960087ebf02f884f732a5811880600b3d9b9e5498d996f50",
+        "MemAvailableKiB": 5155448,
+        "artifacts": {
+          "index.html": [
+            37406814,
+            "243d8209cbb3c0c7eafef325b9e780a7d917d2cb9b27de0cab053ff613a62b8b"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "indexIntentionalSearchStatusChange": true,
+          "newStatusMarkerOnceOldAbsent": true,
+          "oldVerboseHintAbsent": true,
+          "newKeyboardHintPresent": true,
+          "stableMeasurementsWarningsAndPrivateMarkers": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            1,
+            1
+          ],
+          "施工・通路未確認": [
+            1,
+            1
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "SVG図面": [
+            3,
+            3
+          ],
+          "PNG画像": [
+            2,
+            2
+          ],
+          "DXF": [
+            53,
+            53
+          ],
+          "A3設計図PDF": [
+            4,
+            4
+          ],
+          "ZIP一括": [
+            3,
+            3
+          ],
+          "GLB 3Dモデル": [
+            3,
+            3
+          ],
+          "実寸プリセットを検索": [
+            1,
+            1
+          ],
+          "3Dモデル種別": [
+            1,
+            1
+          ],
+          "プリセット検索をクリア": [
+            1,
+            1
+          ],
+          "一致するプリセットがありません": [
+            1,
+            1
+          ],
+          "検索・カテゴリ・3Dモデル絞り込みを解除": [
+            1,
+            1
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        },
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-atelier",
+      "git": "f71f19495d927cf1ca44b1c05cb4ffdcc650b39b",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_ATELIER_STATIC_PASS_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/catalog-reset1356-dist-atelier"
+        ],
+        "logSHA": "895296249b67284622d3d6339837c64c55a2b708cb0c182402ee1159dd7a5905",
+        "MemAvailableKiB": 5075232,
+        "artifacts": {
+          "index.html": [
+            37446106,
+            "76ce3aff122f262775f13090c24a8e90f92cedfd3b798d973882e06d58f70675"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "indexIntentionalSearchStatusChange": true,
+          "newStatusMarkerOnceOldAbsent": true,
+          "oldVerboseHintAbsent": true,
+          "newKeyboardHintPresent": true,
+          "stableMeasurementsWarningsAndPrivateMarkers": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            1,
+            1
+          ],
+          "hibiki-continuation-private-reference-action": [
+            0,
+            0
+          ],
+          "本図未生成・施工／申請未認証": [
+            0,
+            0
+          ],
+          "SVG図面": [
+            3,
+            3
+          ],
+          "PNG画像": [
+            2,
+            2
+          ],
+          "DXF": [
+            53,
+            53
+          ],
+          "A3設計図PDF": [
+            4,
+            4
+          ],
+          "ZIP一括": [
+            3,
+            3
+          ],
+          "GLB 3Dモデル": [
+            3,
+            3
+          ],
+          "実寸プリセットを検索": [
+            1,
+            1
+          ],
+          "3Dモデル種別": [
+            1,
+            1
+          ],
+          "プリセット検索をクリア": [
+            1,
+            1
+          ],
+          "一致するプリセットがありません": [
+            1,
+            1
+          ],
+          "検索・カテゴリ・3Dモデル絞り込みを解除": [
+            1,
+            1
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        },
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "build-hibiki",
+      "git": "71ea3e2814b8487b23420a8f0432b3c43a91d2fb",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_HIBIKI_STATIC_PASS_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "actualExit": 0,
+        "argv": [
+          "taskset",
+          "-c",
+          "0",
+          "./node_modules/.bin/vite",
+          "build",
+          "--outDir",
+          "/tmp/catalog-reset1356-dist-hibiki"
+        ],
+        "logSHA": "77caf1369d101f6230d8b8d59b0177e380ce8ce12fc5908da941b22adb5340e9",
+        "MemAvailableKiB": 5092024,
+        "artifacts": {
+          "index.html": [
+            37436502,
+            "a81c4a9061db191b43e0564d1189ba0cabe013d18e6213678e7eca5221d7d338"
+          ],
+          "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": [
+            317506,
+            "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c"
+          ],
+          "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": [
+            314062,
+            "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396"
+          ],
+          "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": [
+            69955,
+            "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa"
+          ],
+          "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": [
+            326977,
+            "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83"
+          ],
+          "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": [
+            6054,
+            "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67"
+          ],
+          "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": [
+            9142,
+            "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d"
+          ],
+          "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": [
+            6706,
+            "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502"
+          ]
+        },
+        "gates": {
+          "nonIndex7Exact": true,
+          "indexIntentionalSearchStatusChange": true,
+          "newStatusMarkerOnceOldAbsent": true,
+          "oldVerboseHintAbsent": true,
+          "newKeyboardHintPresent": true,
+          "stableMeasurementsWarningsAndPrivateMarkers": true
+        },
+        "sourceExact": true,
+        "markers": {
+          "内蔵候補は登録情報の照合のみ。外観・表示・施工は未確認。": [
+            1,
+            1
+          ],
+          "卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。": [
+            1,
+            1
+          ],
+          "catalog-support-placement-disclosure": [
+            1,
+            1
+          ],
+          "fixture-spec-compact-delta": [
+            1,
+            1
+          ],
+          "登録寸法との差あり・既製品原寸保証なし": [
+            1,
+            1
+          ],
+          "data-floor-point-nudge": [
+            0,
+            0
+          ],
+          "施工・通路未確認": [
+            0,
+            0
+          ],
+          "atelier-private-reference-action": [
+            0,
+            0
+          ],
+          "hibiki-continuation-private-reference-action": [
+            1,
+            1
+          ],
+          "本図未生成・施工／申請未認証": [
+            1,
+            1
+          ],
+          "SVG図面": [
+            3,
+            3
+          ],
+          "PNG画像": [
+            2,
+            2
+          ],
+          "DXF": [
+            53,
+            53
+          ],
+          "A3設計図PDF": [
+            4,
+            4
+          ],
+          "ZIP一括": [
+            3,
+            3
+          ],
+          "GLB 3Dモデル": [
+            3,
+            3
+          ],
+          "実寸プリセットを検索": [
+            1,
+            1
+          ],
+          "3Dモデル種別": [
+            1,
+            1
+          ],
+          "プリセット検索をクリア": [
+            1,
+            1
+          ],
+          "一致するプリセットがありません": [
+            1,
+            1
+          ],
+          "検索・カテゴリ・3Dモデル絞り込みを解除": [
+            1,
+            1
+          ],
+          "asset-result-count": [
+            4,
+            4
+          ],
+          "data-asset-preset": [
+            5,
+            5
+          ]
+        },
+        "browserActual": false,
+        "adoption": false
+      }
+    },
+    {
+      "name": "raw-B/receipt",
+      "git": "a21a0d8cd9cec279b4bdc1ba70504530b50601b6",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_B_PASS_ONLY",
+        "mode": "B",
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "cases": [
+          {
+            "case": "yoru",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73154,
+                "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296"
+              },
+              "plan.dxf": {
+                "bytes": 53163,
+                "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802"
+              },
+              "native.json": {
+                "bytes": 49032,
+                "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1"
+              },
+              "fixtures.csv": {
+                "bytes": 9795,
+                "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+              },
+              "zones.csv": {
+                "bytes": 860,
+                "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+              },
+              "specification.csv": {
+                "bytes": 17563,
+                "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "atelier",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73739,
+                "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42"
+              },
+              "plan.dxf": {
+                "bytes": 42606,
+                "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4"
+              },
+              "native.json": {
+                "bytes": 36719,
+                "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc"
+              },
+              "fixtures.csv": {
+                "bytes": 5417,
+                "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044"
+              },
+              "zones.csv": {
+                "bytes": 1318,
+                "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e"
+              },
+              "specification.csv": {
+                "bytes": 10736,
+                "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "hibiki",
+            "filesHash": {
+              "plan.dxf": {
+                "bytes": 82672,
+                "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57"
+              },
+              "native.json": {
+                "bytes": 55794,
+                "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c"
+              },
+              "fixtures.csv": {
+                "bytes": 15520,
+                "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863"
+              },
+              "zones.csv": {
+                "bytes": 1616,
+                "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e"
+              },
+              "specification.csv": {
+                "bytes": 30821,
+                "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": true
+          }
+        ],
+        "actualBrowser": false,
+        "realDownload": false,
+        "pdfActual": false,
+        "glbActual": false,
+        "zipActual": false,
+        "privateActionSimulated": true,
+        "adoption": false,
+        "privateRawArchiveProduced": true,
+        "privateArchiveSHA": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef"
+      }
+    },
+    {
+      "name": "raw-A0/receipt",
+      "git": "5c7532b24ee99250d2f99af96dd25a0365c971eb",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_A0_PASS_ONLY",
+        "mode": "A0",
+        "source": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "cases": [
+          {
+            "case": "yoru",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73154,
+                "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296"
+              },
+              "plan.dxf": {
+                "bytes": 53163,
+                "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802"
+              },
+              "native.json": {
+                "bytes": 49032,
+                "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1"
+              },
+              "fixtures.csv": {
+                "bytes": 9795,
+                "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+              },
+              "zones.csv": {
+                "bytes": 860,
+                "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+              },
+              "specification.csv": {
+                "bytes": 17563,
+                "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "atelier",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73739,
+                "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42"
+              },
+              "plan.dxf": {
+                "bytes": 42606,
+                "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4"
+              },
+              "native.json": {
+                "bytes": 36719,
+                "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc"
+              },
+              "fixtures.csv": {
+                "bytes": 5417,
+                "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044"
+              },
+              "zones.csv": {
+                "bytes": 1318,
+                "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e"
+              },
+              "specification.csv": {
+                "bytes": 10736,
+                "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "hibiki",
+            "filesHash": {
+              "plan.dxf": {
+                "bytes": 82672,
+                "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57"
+              },
+              "native.json": {
+                "bytes": 55794,
+                "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c"
+              },
+              "fixtures.csv": {
+                "bytes": 15520,
+                "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863"
+              },
+              "zones.csv": {
+                "bytes": 1616,
+                "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e"
+              },
+              "specification.csv": {
+                "bytes": 30821,
+                "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": true
+          }
+        ],
+        "actualBrowser": false,
+        "realDownload": false,
+        "pdfActual": false,
+        "glbActual": false,
+        "zipActual": false,
+        "privateActionSimulated": true,
+        "adoption": false,
+        "privateRawArchiveProduced": true,
+        "privateArchiveSHA": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef"
+      }
+    },
+    {
+      "name": "raw-A0-launcher",
+      "git": "1c2f412ba9f557d682df55734f7c27e45c80ee79",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_LAUNCHER_A0_PASS_ONLY",
+        "source": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "workerGit": "c7815110e7e894b0a61525fa77efeb81b6263de9",
+        "workerSHA": "b4753b3d53f854f3eed6185a4f65570c261471f299b6989bc4ef41dd5510f074",
+        "actualExit": 0,
+        "logSHA": "7a3186f149c6c425f248c13c991098d35ac9892ef527088e505c516e65cc1afa",
+        "MemAvailableKiB": 5053560,
+        "actualBrowser": false,
+        "realDownload": false,
+        "privateControllerConsentStubOnly": true,
+        "adoption": false,
+        "sourceExact": true,
+        "raw18ExactGate": true
+      }
+    },
+    {
+      "name": "raw-B-launcher",
+      "git": "b23a4e93c7e1df9e7c55151b14f3b35af0a7727c",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_LAUNCHER_B_PASS_ONLY",
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "workerGit": "c7815110e7e894b0a61525fa77efeb81b6263de9",
+        "workerSHA": "b4753b3d53f854f3eed6185a4f65570c261471f299b6989bc4ef41dd5510f074",
+        "actualExit": 0,
+        "logSHA": "2b58b1eb451d413aae5e9f7aec606e2f61c1baf7130141b54bd917984494415b",
+        "MemAvailableKiB": 5014692,
+        "actualBrowser": false,
+        "realDownload": false,
+        "privateControllerConsentStubOnly": true,
+        "adoption": false,
+        "sourceExact": true,
+        "raw18ExactGate": true
+      }
+    },
+    {
+      "name": "raw-A1-launcher",
+      "git": "19d2c64c3af1399e084f72c9f1c24ac2b7f2ac5f",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_LAUNCHER_A1_PASS_ONLY",
+        "source": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "workerGit": "c7815110e7e894b0a61525fa77efeb81b6263de9",
+        "workerSHA": "b4753b3d53f854f3eed6185a4f65570c261471f299b6989bc4ef41dd5510f074",
+        "actualExit": 0,
+        "logSHA": "947b54df2bdff65c1806496c5588d8a1b5516b64d59996b421de2d51a0b1f1bf",
+        "MemAvailableKiB": 4997260,
+        "actualBrowser": false,
+        "realDownload": false,
+        "privateControllerConsentStubOnly": true,
+        "adoption": false,
+        "sourceExact": true,
+        "raw18ExactGate": true
+      }
+    },
+    {
+      "name": "raw-A1/receipt",
+      "git": "2ba5fa65c16c88b8d706434f694e21abc0692f0f",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW_A1_PASS_ONLY",
+        "mode": "A1",
+        "source": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "cases": [
+          {
+            "case": "yoru",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73154,
+                "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296"
+              },
+              "plan.dxf": {
+                "bytes": 53163,
+                "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802"
+              },
+              "native.json": {
+                "bytes": 49032,
+                "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1"
+              },
+              "fixtures.csv": {
+                "bytes": 9795,
+                "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+              },
+              "zones.csv": {
+                "bytes": 860,
+                "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+              },
+              "specification.csv": {
+                "bytes": 17563,
+                "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "atelier",
+            "filesHash": {
+              "ordinary-plan.svg": {
+                "bytes": 73739,
+                "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42"
+              },
+              "plan.dxf": {
+                "bytes": 42606,
+                "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4"
+              },
+              "native.json": {
+                "bytes": 36719,
+                "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc"
+              },
+              "fixtures.csv": {
+                "bytes": 5417,
+                "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044"
+              },
+              "zones.csv": {
+                "bytes": 1318,
+                "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e"
+              },
+              "specification.csv": {
+                "bytes": 10736,
+                "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": false
+          },
+          {
+            "case": "hibiki",
+            "filesHash": {
+              "plan.dxf": {
+                "bytes": 82672,
+                "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57"
+              },
+              "native.json": {
+                "bytes": 55794,
+                "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c"
+              },
+              "fixtures.csv": {
+                "bytes": 15520,
+                "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863"
+              },
+              "zones.csv": {
+                "bytes": 1616,
+                "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e"
+              },
+              "specification.csv": {
+                "bytes": 30821,
+                "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68"
+              }
+            },
+            "directHistoricalRawExact": true,
+            "negativeNoSvg": true
+          }
+        ],
+        "actualBrowser": false,
+        "realDownload": false,
+        "pdfActual": false,
+        "glbActual": false,
+        "zipActual": false,
+        "privateActionSimulated": true,
+        "adoption": false,
+        "privateRawArchiveProduced": true,
+        "privateArchiveSHA": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef"
+      }
+    },
+    {
+      "name": "raw-independent",
+      "git": "cf6b3fe56dc83a2fe1cab21d23335d17f2fc151b",
+      "readbackExact": true,
+      "receipt": {
+        "terminal": "CATALOG_RESET_1356_RAW14_SPEC3_PRIVATE_ZIP1_ABA_PASS_ONLY",
+        "base": [
+          1354,
+          "899f43cfe71e1294070febee9f68548d687528a3c58b1e711ec046046f967374"
+        ],
+        "source": [
+          1356,
+          "3a80daac01785247eab0d094a53754fe49b553ed196824960821737d574f673e"
+        ],
+        "receipts": {
+          "A0": {
+            "receiptSHA": "2c5d5404a67f70050540140ac906edb6fd2fe567248fc30980f42a840d58aac0",
+            "logSHA": "7a3186f149c6c425f248c13c991098d35ac9892ef527088e505c516e65cc1afa"
+          },
+          "B": {
+            "receiptSHA": "b384e4053527c93b12a79b514bb331dc776718b3ca24f177f4a5dafd450a9f5a",
+            "logSHA": "2b58b1eb451d413aae5e9f7aec606e2f61c1baf7130141b54bd917984494415b"
+          },
+          "A1": {
+            "receiptSHA": "401ab69ff9f8f3bd988b5a80d111f4c05dafe06899dfcbe5d7d0702904f6dd34",
+            "logSHA": "947b54df2bdff65c1806496c5588d8a1b5516b64d59996b421de2d51a0b1f1bf"
+          }
+        },
+        "ordinaryRawPerArm": 14,
+        "specificationCsvPerArm": 3,
+        "privateControllerZipPerArm": 1,
+        "actualFiles54": true,
+        "positiveSvg": 2,
+        "hibikiNoSvg": true,
+        "directByteExactA0BA1": true,
+        "historicalRaw14AndPrivateZipExact": true,
+        "specificationCsvExactABA": true,
+        "actualBrowser": false,
+        "realDownload": false,
+        "adoption": false
+      }
+    }
+  ],
+  "rawOutputs54": [
+    {
+      "arm": "A0",
+      "relative": "atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/fixtures.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/native.json"
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/plan.dxf"
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/specification.csv",
+      "bytes": 10736,
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/specification.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/atelier/zones.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/fixtures.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/native.json"
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/plan.dxf"
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/specification.csv",
+      "bytes": 30821,
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/specification.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/hibiki/zones.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "private-continuation-reference.zip",
+      "bytes": 89453,
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "actual historical binary base64 path readback on ec17638... exact",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/private-continuation-reference.zip"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/fixtures.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/native.json"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/plan.dxf"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/specification.csv",
+      "bytes": 17563,
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/specification.csv"
+    },
+    {
+      "arm": "A0",
+      "relative": "yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/fixture-spec-compact-delta1350/actual/raw/A0/yoru/zones.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/fixtures.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/native.json"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/plan.dxf"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/specification.csv",
+      "bytes": 10736,
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/specification.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/zones.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/fixtures.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/native.json"
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/plan.dxf"
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/specification.csv",
+      "bytes": 30821,
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/specification.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/zones.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "private-continuation-reference.zip",
+      "bytes": 89453,
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "actual historical binary base64 path readback on ec17638... exact",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/private-continuation-reference.zip"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/fixtures.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/native.json"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/plan.dxf"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/specification.csv",
+      "bytes": 17563,
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/specification.csv"
+    },
+    {
+      "arm": "B",
+      "relative": "yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/zones.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/fixtures.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/native.json"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/plan.dxf"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/specification.csv",
+      "bytes": 10736,
+      "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+      "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/specification.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/atelier/zones.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/fixtures.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/native.json"
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/plan.dxf"
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/specification.csv",
+      "bytes": 30821,
+      "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+      "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/specification.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/hibiki/zones.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "private-continuation-reference.zip",
+      "bytes": 89453,
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "actual historical binary base64 path readback on ec17638... exact",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/private-continuation-reference.zip"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/fixtures.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/native.json"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/plan.dxf"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/specification.csv",
+      "bytes": 17563,
+      "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+      "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/specification.csv"
+    },
+    {
+      "arm": "A1",
+      "relative": "yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "directExactABA": true,
+      "directExactFOS1354And1350": true,
+      "gitReadbackExact": true,
+      "readbackBasis": "prior1350 actual archive exact readback",
+      "aliasOf": "evidence/catalog-reset1356/actual/raw/A0/yoru/zones.csv"
+    }
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/catalog-reset1356/actual/stage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45664c805dba36777db890ab5b89b08c7ef5970c"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/target.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10ff237a57b9f60083173b1609831822b9288c1f"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/app-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ff9f6bf36f52c8ee0d8437e5dece553e6d846fb"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/node-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b1e307cc72b82845806aabdcc4e60d00dc50c10"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/build-off.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd3d284bbddc55f4ff0de2111d63bb8e8fa03984"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/build-floor.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e32deb37e4b0c3aadc75895bcf3a2482ae4f519a"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/build-atelier.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f71f19495d927cf1ca44b1c05cb4ffdcc650b39b"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/build-hibiki.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71ea3e2814b8487b23420a8f0432b3c43a91d2fb"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-B/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a21a0d8cd9cec279b4bdc1ba70504530b50601b6"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-A0/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c7532b24ee99250d2f99af96dd25a0365c971eb"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-A0-launcher.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c2f412ba9f557d682df55734f7c27e45c80ee79"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-B-launcher.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b23a4e93c7e1df9e7c55151b14f3b35af0a7727c"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-A1-launcher.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19d2c64c3af1399e084f72c9f1c24ac2b7f2ac5f"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-A1/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ba5fa65c16c88b8d706434f694e21abc0692f0f"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw-independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf6b3fe56dc83a2fe1cab21d23335d17f2fc151b"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/specification.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea82a91e8aa937920b59c3959968ffde8bfa6bac"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/atelier/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/hibiki/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/hibiki/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/hibiki/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/hibiki/specification.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/hibiki/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aefcde49518b1d56ef84312491bda7097b74016b"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/private-continuation-reference.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27c65910340cef7f299a1345cb0847b7194a7cf1"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd1838edca689944721b0baee455879323a739ae"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/specification.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e"
+    },
+    {
+      "path": "evidence/catalog-reset1356/actual/raw/A0/yoru/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+    }
+  ],
+  "rawLogsSummaryOnly": [
+    {
+      "name": "catalog-reset1356-raw-A0.log",
+      "bytes": 223,
+      "sha256": "7a3186f149c6c425f248c13c991098d35ac9892ef527088e505c516e65cc1afa",
+      "gitIdentity": "8b3df60adcf3cb258e123bab2b7f0a83ca845bdd",
+      "notArchived": true
+    },
+    {
+      "name": "catalog-reset1356-raw-B.log",
+      "bytes": 222,
+      "sha256": "2b58b1eb451d413aae5e9f7aec606e2f61c1baf7130141b54bd917984494415b",
+      "gitIdentity": "607233a2773127b51c36b04fcc3cb9a212d99daf",
+      "notArchived": true
+    },
+    {
+      "name": "catalog-reset1356-raw-A1.log",
+      "bytes": 224,
+      "sha256": "947b54df2bdff65c1806496c5588d8a1b5516b64d59996b421de2d51a0b1f1bf",
+      "gitIdentity": "adb4ea188fd5a2484a12f25a664bf53e82ae88d4",
+      "notArchived": true
+    }
+  ],
+  "rawBuildLogBodiesNotArchived": true,
+  "physicalStaticDistNotArchived": true,
+  "fullDirect521_5128NotRun": true,
+  "actualBrowser": false,
+  "touchVisualNotRun": true,
+  "publicActivation": false,
+  "adoption": false,
+  "branchChanged": false
+}
