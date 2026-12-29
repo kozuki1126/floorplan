@@ -1,0 +1,41 @@
+{
+  "terminal": "SOURCE_ONLY_EAST34_PREIMPORT_ALIAS_IMPORTONLY_V1",
+  "actual": false,
+  "source": {
+    "original": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "derivative": "93311613b762e15ee06843de3f2b90ab061501772ed8073aa67367d445828791",
+    "originalMaterializationReceipt": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+    "aliasMaterializationReceipt": "713ed275fc8c94363cde9546c4f5d14fcb9df4598b02a5b8fc530334a2f955aa",
+    "actualBRenderHold": "e03741080ec3cf89183145b467287b323c533027ebc180c3d83b65c2462b7323"
+  },
+  "plan": "Fresh CPU1 serial A0 original/B exact derivative/A1 original; standard glTF importer, no save or render. First-touch each actual image datablock one time, no asymmetric cache free; semantic material image use records exact packed SHA, decoded float SHA, color/alpha, dimensions, sampler, nodes/socket values/links/mapping. Material/node and object geometry including UV/corner normals/roles captured digest by name; 435 use rows exact and unique16 decoded equality across293/16/293. Memory measured after import (descriptive), after full first-touch, after audit internal HWM and external wait4 peak.",
+  "resource": {
+    "externalAndInternalPreImportMemKiB": 4500000,
+    "diskEachMiB": 300,
+    "traceMinMemKiB": 3145728,
+    "maxChildSeconds": 180
+  },
+  "gates": {
+    "controlsSpreadMax": "max(32768 KiB, 5% min A0/A1)",
+    "minimumGainAllDecodingAndPeakMetrics": "max(32768 KiB,2*controlSpread) AND 10% vs min original control",
+    "afterImportRSS": "descriptive only, no threshold",
+    "exactMaterialGeometryDecoded": true,
+    "sourceUnchanged": true
+  },
+  "files": [
+    [
+      "east34-preimport-alias-importonly-v1-worker.py",
+      "b8e5af6884eca390ade0914a4a96ee00a5932890"
+    ],
+    [
+      "east34-preimport-alias-importonly-v1-runner.py",
+      "d4114fc91937848ccd6d343292ca96791a2b01ea"
+    ],
+    [
+      "east34-preimport-alias-importonly-v1-audit.py",
+      "048cc24db67a50ef9a39859ad7e9c2d5a4a42d1b"
+    ]
+  ],
+  "sourceValidation": "all AST PASS, no actual run by child",
+  "scope": "Importer/semantic texture decode CPU host process only; no .blend save, ray tracing, full-render RSS, GPU, quality, video or public admission. Existing East materialization and B render resource HOLD retained."
+}
