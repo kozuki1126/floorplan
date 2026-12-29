@@ -16,6 +16,7 @@ import {resolveHibikiNativeContinuationPdfBuildV1,transformHibikiNativeContinuat
 import {A3_NATIVE_VECTOR_FONT_SPEC_V1} from './src/lib/a3NativeVectorFontSpecV1';
 import {resolveArchiveGeneratedPrivateBuildV1,transformArchiveGeneratedPrivateAppV1} from './src/lib/archiveGeneratedPrivateBuildTransformV1';
 import {resolveArchiveGeneratedPrivateBuildV2,transformArchiveGeneratedPrivateAppV2,BAGGING_PRIVATE_TRANSPORTS_V2,baggingPrivateTransportFileV2} from './src/lib/archiveGeneratedPrivateBuildTransformV2';
+import {resolveExternalBuiltinDeliveryPrivateV1,transformExternalBuiltinDeliveryV1,EXTERNAL_BUILTIN_DELIVERY_PINS_V1,EXTERNAL_BUILTIN_TRANSFORM_SHA_V1,externalBuiltinFileV1} from './src/lib/externalBuiltinDeliveryBuildV1';
 import {resolveFloorPointExtendedPrivateBuildV2,transformFloorPointExtendedIntentV2,transformFloorPointExtendedInspectorV2} from './src/lib/floorPointExtendedPrivateBuildV2';
 
 // Private source pilots only. Neither alias participates in the ordinary graph
@@ -32,6 +33,7 @@ const hibikiNativeContinuationPdf=resolveHibikiNativeContinuationPdfBuildV1(proc
 const fosPrivateReference=resolveFosPrivateReferenceBuildV1(process.env);
 const archiveGeneratedPrivate=resolveArchiveGeneratedPrivateBuildV1(process.env);
 const archiveGeneratedV2Private=resolveArchiveGeneratedPrivateBuildV2(process.env);
+const externalBuiltinDeliveryV1=resolveExternalBuiltinDeliveryPrivateV1(process.env);
 const floorPointExtended=resolveFloorPointExtendedPrivateBuildV2(process.env);
 const openingPairPanelPath=fileURLToPath(new URL('./src/components/ExportPanel.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\/g,'/');
@@ -88,6 +90,7 @@ const archiveGeneratedPrivatePlugin:Plugin={name:'floorplan-private-generated-ar
   return path===openingPairAppPath?{code:(archiveGeneratedV2Private?transformArchiveGeneratedPrivateAppV2:transformArchiveGeneratedPrivateAppV1)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
 }};
 const baggingPrivateTransportPlugin:Plugin={name:'floorplan-private-bagging-transport-v2',apply:'build',buildStart(){for(const p of BAGGING_PRIVATE_TRANSPORTS_V2){const source=readFileSync(new URL('./src/lib/archiveBaggingReferenceV2/transport/'+p.id+'.zip',import.meta.url));if(source.length!==p.bytes||createHash('sha256').update(source).digest('hex')!==p.sha256)throw Error('Private bagging transport mismatch');this.emitFile({type:'asset',fileName:baggingPrivateTransportFileV2(p.id),source});}}};
+const externalBuiltinDeliveryPlugin:Plugin={name:'floorplan-private-external-builtin-delivery-v1',apply(_config,{command}){if(command!=='build')throw Error('External builtin delivery V1 is build-only; serve its dist.');return true;},enforce:'pre',buildStart(){for(const p of EXTERNAL_BUILTIN_DELIVERY_PINS_V1){const source=readFileSync(new URL('./src/assets/builtin/'+p.file,import.meta.url));if(source.length!==p.bytes||createHash('sha256').update(source).digest('hex')!==p.sha256)throw Error('External builtin delivery source mismatch');this.emitFile({type:'asset',fileName:externalBuiltinFileV1(p),source});}},transform(code,id){const path=id.replace(/\\/g,'/');for(const key of Object.keys(EXTERNAL_BUILTIN_TRANSFORM_SHA_V1)as Array<keyof typeof EXTERNAL_BUILTIN_TRANSFORM_SHA_V1>){if(path===fileURLToPath(new URL('./src/lib/'+key,import.meta.url)).replace(/\\/g,'/'))return{code:transformExternalBuiltinDeliveryV1(key,code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};}return null;}};
 const floorPointIntentPath=fileURLToPath(new URL('./src/lib/floorPointPlacementIntentV1.ts',import.meta.url)).replace(/\\/g,'/');
 const floorPointInspectorPath=fileURLToPath(new URL('./src/components/InspectorFloorPointPilot.tsx',import.meta.url)).replace(/\\/g,'/');
 const floorPointExtendedPlugin:Plugin={name:'floorplan-private-floor-point-extended-v2',enforce:'pre',transform(code,id){
@@ -104,7 +107,7 @@ export default defineConfig({
   assetsInclude: ['**/*.glb'],
   define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },

@@ -1,0 +1,18 @@
+{
+  "terminal": "INDEPENDENT_SCRIPT_OVERBROAD_PRIOR_ARTIFACT_SET_HOLD",
+  "scriptGit": "3d62fd1ba04339872475e5c7e115d08db765233f",
+  "exit": 1,
+  "failure": "line 56 AssertionError: len(set(here)-{'receipt.json'})==18 and set(here)-{'receipt.json'}==set(raw)-{'receipt.json'}",
+  "prior1427RawFilesIncludingReceipt": 22,
+  "current1432RawFilesIncludingReceipt": 19,
+  "extraPriorNotInPreregistered18": [
+    "private-linked-primary-reference.zip",
+    "private-v4-native-continuation-pdf-package.zip",
+    "private-linked-primary-reference-v4.zip"
+  ],
+  "observedCurrentOnly": [],
+  "rootActualRaw54DirectExact": true,
+  "scopeCorrection": "The existing exact preregistered raw-baseline-pins.json contains 18 keys. Require all 18 exact historical pins and exact current key set, never reinterpret unrelated previous private archives as required this iteration; no actual artifact change.",
+  "rerunAuthorizedAfterOtherRootGate": true,
+  "correctedScriptGit": "5228458024be724b3b0f879e44efe1acf44b2c59"
+}

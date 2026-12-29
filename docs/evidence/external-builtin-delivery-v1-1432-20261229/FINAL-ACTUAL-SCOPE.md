@@ -1,0 +1,17 @@
+# External builtin delivery V1 — 1432 actual scoped acceptance (development, default off)
+
+Base source1427, candidate source1432 SHA 8c2f1eaf15480a978caa8a52c90c921da9570d9cb3f73508777895204b034e37. Exact six path source delta manifest 300c62226694e90aa62ba17472fe0b9f6b4af8fa. Stable scripts76 unchanged. Vite opt-in build flag is standalone; ordinary default offline single HTML and all 16 predecessor modes retain byte-exact output.
+
+Actual: 359 ordinary tests + one physically transformed injected fetch test passed; app/node/transformed TSC all passed. Existing static modes 16 exact with all prior artifacts; opt-in build 259 files, including 251 original SHA-verified GLBs totaling 19,458,408 raw bytes. Seven nonindex common files direct exact. HTML uncompressed 37,402,951→11,541,114 bytes, reduction 25,861,837 bytes /69.143841%; no embedded GLB data URLs. 18 expected conflict rejections. Same prior native document pin18 across each A0/B/A1 physically transformed source arm: all54 direct exact. Independent immutable artifact stream receipt ef763fa075242a0fbe3004a56c29ffa6e1cd2412.
+
+Actual V5 transport/input/render-scene import proof only: one registered TRE-WT-90NB source Near raw 63,680B, exact SHA. A0/B/A1 each genuine getAssetBlob actual model read and native detailed scene owner verified, injected fetch0/1/0. Deterministic import proof all three byte-exact SHA9ff986a66d7437b94e3e0eca316ae25fdcab61d830494af77a9e8b0ed0130dcc. Independent raw GLB BIN comparison: four meshes × POSITION/NORMAL/INDEX 12 exact accessor bytes, four scalar PBR material sets numeric exact, 1308 triangles, zero texture, owner/world geometry and immutable native data identical, fractional reference metadata retained; 52ce3fcb106c735a9dc99dcb433cde54030daa87. This demonstrates exact transport and CPU authenticated scene import for one fixture, not whole browser runtime or all asset geometry.
+
+Retained HOLDs (no rounding, no canvas stubs, no admission):
+- V1 raw test harness GLB static import absent in predecessor source. A0 ordinary raw18 direct prior exact archived.
+- V2 whole textured scene GLTFExporter cannot obtain browser document/OffscreenCanvas from Node; no valid textured GLB output.
+- V3 generic artifact audit rejects fixture-only candidate even though geometry/material prechecks pass.
+- V4 diagnostic 68,188B fixture-only GLB exists but rejected by incumbent generic integer-mm semantic requirement on five genuine source reference decimals 1.2/348.8/348.8/1.2/1.2 mm. Audit 88df53254ce3454da5e86f06c7e598301af7c565, raw 52f9cd5408aa1703c4f159d26c15d961370eb1de. No semantic rounding/removal. Precise metadata schema is separate task.
+- Initial independent stream check erroneously expected all prior private archives rather than exact preregistered 18; preserved initial failure, corrected source scope only, repeated exact receipt passed. Prior V3/V4/PDF ZIP artifacts retained through separate proofs and static parity.
+- No supported actual browser/network/heap/GPU/layout-latency measurement; the static HTML byte reduction does not represent compressed wire transfer or heap. Browser prereg 4d40fa55a4b72c15ef11cf025ec7fdbf3c2141cc.
+
+Evidence maps: initial actual 27 entries 5b110950c850ea21aecf91a7d983df2beda7cc69, final incremental 24 entries 529d51a496681c9a593a90b8b35aa0eadfb21b2b. This is a scoped dormant development candidate; no public release, runtime activation, generalized performance guarantee, installed equipment/stock/price or native data change. Root alone coordinates branch adoption.
