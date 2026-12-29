@@ -1,0 +1,86 @@
+{
+  "terminal": "SOURCE_ONLY_COMPACT_WALL_GAP_DISCLOSURE_EXISTING_FLAG",
+  "baseSource": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "candidateSource": [
+    1485,
+    "96b39f53376799c5f79b2874b433340112dd84ffae54571d8757602f152ae426"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "sourceEntries": {
+    "src/components/InspectorCompactWallGapDisclosureV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4036,
+        "sha256": "6fe6cb567db1db2ed25e567258d74348cd9ec50ad075f95e1156636811c0eafb",
+        "git": "54f5c6f3bc960a9e9277ca7e25513e56b7f371b7"
+      }
+    },
+    "src/components/InspectorCompactWallGapDisclosureV1.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 3139,
+        "sha256": "d98828e736519ccbbb06a80a8be6e5840540955bd313041ad624e54a3d4f121c",
+        "git": "d4ccb3173d60bdd82271790af30375b37cf8396c"
+      }
+    },
+    "src/lib/inspectorCompactWallGapBuildV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4951,
+        "sha256": "bd0b9166885ebd210cdffca2c8ae347e4116f1c2197dda61fe033083972c1650",
+        "git": "5d64cd4aa8ef8dae05bab08cf77e7b6a973b7eab"
+      }
+    },
+    "src/lib/inspectorCompactWallGapBuildV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 7168,
+        "sha256": "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8",
+        "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 18416,
+        "sha256": "ea9322bf6daf0d9d847373b5edcae5f077dc68782249e4102097f2488d276293",
+        "git": "1998796a5df73135d0fbee2b534818bf340ea682"
+      },
+      "new": {
+        "bytes": 18683,
+        "sha256": "cfb936601b21a450d50ce9c70ecb279b6fc9cddbd6f4213524c80620d0634619",
+        "git": "c462e61661410b2dda4d696397dd26cb0c857bc8"
+      }
+    }
+  },
+  "strictImpactModes": [
+    "compact",
+    "compact-extended"
+  ],
+  "otherPriorModesExpectedUnchanged": true,
+  "normalInspectorUnchanged": true,
+  "newFlag": false,
+  "authoredTests": 6,
+  "noActualTestsTSCBuildBrowser": true,
+  "notAdopted": true,
+  "transformProof": {
+    "bytes": 849,
+    "sha256": "f3036053b6fcf26ee4ee2c0c04525490cb734b1a15ee689cd27c866b01d2de5d",
+    "git": "76a92f59205ab30085ae6675fd7320c51ff8af43"
+  },
+  "audit": {
+    "bytes": 5217,
+    "sha256": "aed204ed2c033c9614c9370a50a4efc6c5b214108b65bd41a919b12ec5d85888",
+    "git": "644736352b65b4dd777f02877eed37cc878308cd"
+  },
+  "prereg": {
+    "bytes": 7952,
+    "sha256": "8dd6bbf4f7d03031615c4868838b5aa8ccfdb6b346baf16742943045fe25f268",
+    "git": "5bc0db265ba9414e6a4f22ffab9657295e92954d"
+  }
+}

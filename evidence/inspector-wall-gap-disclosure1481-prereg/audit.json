@@ -1,0 +1,123 @@
+{
+  "terminal": "SOURCE_ONLY_DENSITY_AUDIT_PROPOSE_ONE_WALL_GAP_DISCLOSURE",
+  "source": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "sourcePins": {
+    "src/components/Inspector.tsx": {
+      "bytes": 210833,
+      "sha256": "4bdd884e91f7935c1c74782f51422900ab78bf8967e32ca83b6645b1b50d6e8c",
+      "git": "a228c7708fef3ac0e1ce4247ad04105cc8016dc7"
+    },
+    "src/components/InspectorFloorPointPilot.tsx": {
+      "bytes": 212379,
+      "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+      "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4"
+    },
+    "src/components/InspectorDiagramMeasurementDisclosure.tsx": {
+      "bytes": 3746,
+      "sha256": "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44",
+      "git": "5e51ab185f69a40d2df71c7df2f28d8fb4b17aa9"
+    },
+    "src/components/InspectorDiagramMeasurementDisclosure.test.tsx": {
+      "bytes": 7049,
+      "sha256": "b89d03f9a17b8f76e2e7596728b47fcf6c26ba079025cf63c7e4233c59b21218",
+      "git": "f84d5d3c2f02d93235b6b2ba9d412812be95b722"
+    },
+    "src/components/FixtureSpecificationCard.tsx": {
+      "bytes": 9890,
+      "sha256": "b6e4b170b29e4ce3f2dadcdc5a58898c2bb3b2b80c75a0a314d769453a6b65ee",
+      "git": "60329f347145b9366fd7f5720f554cf603975156"
+    },
+    "src/components/InspectorBasicPlacementOrder.test.tsx": {
+      "bytes": 3252,
+      "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+      "git": "9566ee9871b3368ea3df7f5c643d86429f94d494"
+    },
+    "src/components/SurfaceQuickRotationControls.tsx": {
+      "bytes": 3323,
+      "sha256": "aa42d31bce3986b706204ed5040084c81baefb234517d5b23c882060d6b59350",
+      "git": "ddba49873bd8be8d3aa1d0a7e4794b153591ebb9"
+    },
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "bytes": 9995,
+      "sha256": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+      "git": "4d8bb73814a231432f586b4fdc164c806ec59956"
+    },
+    "src/lib/floorPointCompactTouchPrivateBuildV1.ts": {
+      "bytes": 14662,
+      "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+      "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+    },
+    "src/lib/floorPointImePrivateBuildV1.ts": {
+      "bytes": 7712,
+      "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+      "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+    },
+    "src/lib/fixtureAutoPlacement.ts": {
+      "bytes": 29879,
+      "sha256": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+      "git": "5bb8595c7b3b93fe1ed5dfbe7c3682897974799f"
+    },
+    "src/lib/fixtureAutoPlacement.test.ts": {
+      "bytes": 32401,
+      "sha256": "3935b1d6ae8f55fc91ef7c5bcd24c39c656fa8fb2e2bb699ef4bbbd7871fe6bd",
+      "git": "f2af4b7973f15594f97d43874ddcd0599dabcee1"
+    },
+    "src/lib/fixturePlacement.ts": {
+      "bytes": 159666,
+      "sha256": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+      "git": "c28ecd7fb051ac683771c63b4e253bc755d66048"
+    },
+    "src/lib/fixturePlacement.test.ts": {
+      "bytes": 104010,
+      "sha256": "f2d90169aeb4cc5ac77c25350ea46508cf55c2e7adf40af2faee13448a1c6f90",
+      "git": "8a0fc2d3d17efc2c8bf88c596ff3efa255ee5ede"
+    },
+    "src/styles.css": {
+      "bytes": 99476,
+      "sha256": "6428962dee6894f16be7b94461d5101927888e9b0b023c88e19ece75e898ec90",
+      "git": "c853bcc5f1ba3e7483efef93cc31fdd48e151849"
+    }
+  },
+  "normalAndPilotWallGapBlockExact": true,
+  "blockBytes": 2908,
+  "blockSha256": "81782eb4495ce54b38cd223bac73471357a0281c0eac8adae317986ffc20dbf6",
+  "baselineAlwaysExpandedControls": {
+    "select": 2,
+    "input": 1,
+    "button": 1,
+    "status": 1,
+    "normalHint": 1,
+    "conditionalNominalWarning": 1
+  },
+  "hintText": "現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。",
+  "hintCharacters": 89,
+  "currentNominalWarning": "公称図面外形のみ確認。実前面突出・全占有・安全離隔は未確認です。",
+  "hypotheticalUnselectedBaselineLabelOnly": [
+    "基準壁",
+    "基準壁を選択",
+    "壁面との図面上の離れ",
+    "任意壁面離れ（mm）",
+    "空欄で上の定型寸法",
+    "基準壁を選択",
+    "壁面離れを合わせる",
+    "現在側へ壁に垂直移動。回転・寸法は維持し、回転した外形の最も近い点を基準にします。壁端・建物外・他什器・壁・障害物との重なりは拒否します。開口操作・通路幅・施工離隔は未確認です。"
+  ],
+  "hypotheticalProposalLabelOnly": [
+    "壁面離れ（指定）",
+    "基準壁未選択",
+    "指定 50 mm",
+    "図面外形のみ・開口操作／通路幅／施工離隔未確認"
+  ],
+  "labelOnlyCharacters": {
+    "baseline": 142,
+    "proposal": 45,
+    "notActualVisualMeasurement": true
+  },
+  "selectedWallStateAndDefault50Unchanged": true,
+  "noCodeMutation": true,
+  "noActualTestsOrBrowser": true,
+  "noAdoption": true
+}
