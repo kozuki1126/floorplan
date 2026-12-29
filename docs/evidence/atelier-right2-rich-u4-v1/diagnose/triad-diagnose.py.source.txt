@@ -1,0 +1,94 @@
+import ast,pathlib,hashlib
+P=pathlib.Path
+b=P('/tmp/atelier-right1-u4-b32-v1/preview.py').read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()=='f02cc030823f44aedd5c877c72e2f7f159a56be3'
+a=ast.parse(b.decode());a.body[-1]=ast.parse("exec(prefix+tail+\"'''\")").body[0];ast.fix_missing_locations(a);ns={};exec(compile(a,'<B-source-wrapper>','exec'),ns)
+s=ns['s'].replace("need(not OUT.exists(),'fresh actual output');OUT.mkdir();","").replace(";rec(r)","")
+t=ns['tail'].split("  p=OUT/'U4-B-owners.npz';p.write_bytes")[0]
+assert 'bpy.ops.render.render' not in s+t
+t+=r'''  recipe=gitread(P('/tmp/atelier-right2-rich-v1/mesh-recipe.json'),'a2a47f730c0257b397bfa59abdcea2bd1d176a3c')
+  need(recipe['terminal']=='PASS_RIGHT2_DISTINCT_TEXTILE_SOURCE_RECIPE_ONLY'and recipe['objectCount']==8 and recipe['triangleCount']==3240 and not recipe['actualBlenderModel'],'exact new source recipe')
+  current=P('/tmp/atelier-right1-u4-b32-v1-actual');hist=json.loads(read(current/'receipt.json','6eafec7a7824307acf4d55746ae84fd785b790760740f4584eea82b42104bac1'))
+  need(hist['terminal']=='CAPTURED_RIGHT1_U4_B32_STILL_PENDING_INDEPENDENT_VISUAL_REVIEW'and hist['right1StaticProof']==prior,'exact current source')
+  read(current/'U4-B.png','fd0874fb7ac053241b74598e00cebeb4814c6ab15c854a32f7e94ae3dee65627');read(current/'U4-B-owners.npz',prior['maskSHA256'])
+  with np.load(current/'U4-B-owners.npz',allow_pickle=False)as z:need(np.array_equal(z['candidate'],candidate),'exact prior B owner')
+  need(newtree[3]==68276 and not any(o.name.startswith('CG_ONLY_ATELIER_IDENTITY_')for o in scene.objects),'exact current source no identity')
+  baseBar=props['candidateProps'][0];oldX,oldY,oldZ=baseBar['positionWorldM'];need(abs(oldX+2.935)<1e-8 and abs(oldY+.735)<1e-8 and abs(oldZ-5.345)<1e-8,'original source rail witness')
+  supports=[]
+  for row0 in recipe['props']:
+   x,y,z=row0['railCenterM'];delta=Vector((x-oldX,0,0))
+   for e,di,w in zip(([oldX,oldY,5.39],[oldX,oldY,5.30],[oldX,oldY-.065,5.345],[oldX,oldY+.065,5.345]),((0,0,-1),(0,0,1),(0,1,0),(0,-1,0)),baseBar['barFourWitnesses']):
+    ee=Vector(e)+delta;exp=Vector(w['pointM'])+delta;h=src.hit(tree,ee,Vector(di));need(h and h['owner']=='fx-atelier-right2'and (Vector(h['pointM'])-exp).length<=2e-5,'actual right2 rail support')
+    supports.append(dict(prop=row0['id'],origin=list(ee),direction=di,expected=list(exp),actual=h))
+  need(len(supports)==8,'8 right2 support rays')
+  rich=[]
+  for obj in recipe['objects']:
+   n=obj['name'];vs=np.asarray(obj['verticesM']);me=bpy.data.meshes.new(n);me.from_pydata(vs.tolist(),[],obj['triangles']);me.update();me.calc_loop_triangles();need(len(me.loop_triangles)==len(obj['triangles'])and np.max(abs(np.array([tuple(v.co)for v in me.vertices])-vs))<5e-7,'exact source mesh '+n)
+   ob=bpy.data.objects.new(n,me);scene.collection.objects.link(ob);ob['cgOnly']=True;ob['visualHostFixtureId']='fx-atelier-right2';ob['physicalSupportAdmission']=False
+   mat=bpy.data.materials.new(n+'_mat');mat.use_nodes=True;bs=mat.node_tree.nodes.get('Principled BSDF');ms=obj['material'];c=ms['baseColorSrgb'];bs.inputs['Base Color'].default_value=tuple(linear(int(c[i:i+2],16)/255)for i in(1,3,5))+(1,);bs.inputs['Roughness'].default_value=ms['roughness'];bs.inputs['Metallic'].default_value=ms['metallic'];me.materials.append(mat);rich.append(ob)
+  bpy.context.view_layer.update();addition=src.build(rich);full=src.build(allMeshes+right+rich);need(addition[3]==3240 and full[3]==71516,'exact new triangle counts')
+  trees=[bv(o)for o in rich];overlap=[]
+  for o,t0 in zip(rich,trees):
+   pairs=t0.overlap(newtree[0]);unexpected=[(i,j,newtree[1][j])for i,j in pairs if not(o.name.endswith('_hook')and newtree[1][j]=='fx-atelier-right2')];need(not unexpected,'new right2 non-support overlap '+o.name)
+   for i,j in pairs:
+    tri=o.data.loop_triangles[i];zs=[float((o.matrix_world@o.data.vertices[k].co).z)for k in tri.vertices];ys=[float((o.matrix_world@o.data.vertices[k].co).y)for k in tri.vertices]
+    need(max(abs(z-5.345)for z in zs)<.022 and max(abs(y+.735)for y in ys)<.022,'localized hook host contact only')
+   overlap.append(dict(mesh=o.name,allowedHostPairs=len(pairs)))
+  for i,o in enumerate(rich):
+   for j in range(i):
+    same=('JACKET' in o.name)==('JACKET' in rich[j].name)
+    if not same:need(not trees[i].overlap(trees[j]),'cross garment intersection')
+  for k in sorted(set(addition[1])):need(k not in lookup,'new right2 owner');lookup[k]=len(lookup)+1
+  am=mask_oak(full,'U4');new=np.isin(am,[i for k,i in lookup.items()if k.startswith('CG_ONLY_ATELIER_RIGHT2_')]);need(np.array_equal(am[~new],candidate[~new])and not np.any(am==0),'non-new owners exact/no unknown')
+  oldcloth=np.isin(candidate,[i for k,i in lookup.items()if 'GARMENT_'in k and k.endswith('_cloth')]);need(int(oldcloth.sum())==8842 and not np.any(oldcloth&new),'existing 8842 clothes no occlusion')
+  need(not np.any(np.isin(am,[lookup[k]for k in ('opening-atelier-left-glass','opening-atelier-right-glass')])),'no outer glass')
+  occ=[]
+  for k in ('CG_ONLY_ATELIER_RIGHT2_JACKET_cloth','CG_ONLY_ATELIER_RIGHT2_COAT_cloth'):
+   y,x=np.where(am==lookup[k]);need(len(x)>=80,'each apparel>=80 actual source pixels '+k);occ.append(dict(role=k,pixels=len(x),bbox=[int(x.min()),int(y.min()),int(x.max())+1,int(y.max())+1]))
+  need(sum(x['pixels']for x in occ)>=300,'combined apparel>=300')
+  # Existing source C2 continuous path remains physically clear; do not admit new video composition.
+  c2Static=json.loads(read(P('/tmp/atelier-short-pilot-v2/static-actual.json'),'90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06'));plan=gitread(P('/tmp/atelier-short-pilot-v2/selected-plan.json'),'fa8b3c3da72ef38ba4c96a685888ac4213a2615e')
+  body=[]
+  for row0,w in zip(plan['continuous'],c2Static['continuous']):
+   e=Vector(row0['position']);f=(Vector(row0['aim'])-e).normalized();q=f.to_track_quat('-Z','Y');rr=q@Vector((1,0,0));uu=q@Vector((0,1,0))
+   dn=src.hit(full,e,Vector((0,0,-1)));up=src.hit(full,e,Vector((0,0,1)))
+   need(dn and dn['owner']==w['floor']['owner'] and abs(dn['distanceM']-w['floor']['distanceM'])<=2e-5 and up and up['owner']==w['head']['owner'] and abs(up['distanceM']-w['head']['distanceM'])<=2e-5,'C2 floor/head retained')
+   nearest=[full[0].find_nearest(Vector((e.x,e.y,4.2+float(z))))[3]for z in np.linspace(.35,1.82,31)];need(min(nearest)>=.34998,'C2 body retained')
+   for x,y in[(0,0),(-1,-1),(-1,1),(1,-1),(1,1)]:need(full[0].ray_cast(e,(f+rr*x*36/48+uu*y*20.25/48).normalized(),.35)[0]is None,'C2 5 near retained')
+   body.append(float(min(nearest)))
+  need(len(body)==71,'71 C2 physical')
+  activecheck();need(base.digest(right)==prior['addedFingerprint'],'right1 source unchanged')
+  import io,base64
+  bio=io.BytesIO();np.savez_compressed(bio,baseline=candidate,candidate=am,roles=np.array(sorted(lookup,key=lookup.get)),new=new)
+  result=dict(terminal='PASS_RIGHT2_RICH_TEXTILE_ACTUAL_STATIC_ONLY',prereg='1cdb1ea50e47cf5ef4aed5f8dfe45402d92cd9ee',sourceRecipe='a2a47f730c0257b397bfa59abdcea2bd1d176a3c',sourceCurrent='c21876d71c2888581793737bfdabc25f9be5db1a',triangles=[68276,71516],supports=supports,meshOverlap=overlap,occupancy=occ,newOwnerPixels=int(new.sum()),oldClothPixels=int(oldcloth.sum()),interceptedPriorOwners={k:int(np.sum(new&(candidate==i)))for k,i in lookup.items()if np.any(new&(candidate==i))},C2PhysicalSamples=len(body),C2MinBodyNearestM=min(body),C2NearClearPerSample=5,addedFingerprint=base.digest(rich),maskSHA256=H(bio.getvalue()),maskBase64=base64.b64encode(bio.getvalue()).decode(),actualRender=False,wholeVisualAdmission=False,physicalSupportAdmission=False,nativeMutation=False,videoAdmission=False,stockContribution=0,priceContribution=0)
+  exact=gitread(P('/tmp/atelier-right2-rich-v1/static-v2-actual.json'),'572c544a41c544b7b0bf598aa71c0ea406ccf915')
+  read(P('/tmp/atelier-right2-rich-v1/static-v2-actual.json'),'c438d54a399889e9d20489332f82b9f044fba79c59de8ac65bbfa70d502dde14')
+  def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+  def small(x):
+   if isinstance(x,str)and len(x)>128:return dict(type='str',length=len(x),sha256=H(x.encode()))
+   return x
+  def diff(a,b,p='root'):
+   if type(a)!=type(b):return [dict(path=p,kind='type',actualType=type(a).__name__,acceptedType=type(b).__name__,actual=small(a),accepted=small(b),canonicalValueEqual=canon(a)==canon(b))]
+   if isinstance(a,dict):
+    if set(a)!=set(b):return [dict(path=p,kind='dictKeys',actual=sorted(a),accepted=sorted(b))]
+    return [d for k in a for d in diff(a[k],b[k],p+'.'+k)]
+   if isinstance(a,(list,tuple)):
+    if len(a)!=len(b):return [dict(path=p,kind='length',actual=len(a),accepted=len(b))]
+    return [d for i,(x,y)in enumerate(zip(a,b))for d in diff(x,y,p+'['+str(i)+']')]
+   return [] if a==b else [dict(path=p,kind='value',actual=small(a),accepted=small(b))]
+  rawDiff=diff(result,exact);norm=json.loads(json.dumps(result,allow_nan=False));canonDiff=diff(norm,exact)
+  acceptedMask=base64.b64decode(exact['maskBase64']);actualMask=base64.b64decode(result['maskBase64']);maskExact=actualMask==acceptedMask and H(actualMask)==H(acceptedMask)==exact['maskSHA256']
+  expectedPaths={f'root.supports[{i}].direction'for i in range(8)}
+  typeOnly=(len(rawDiff)==8 and {x['path']for x in rawDiff}==expectedPaths and all(x['kind']=='type'and x['actualType']=='tuple'and x['acceptedType']=='list'and x['canonicalValueEqual']for x in rawDiff))
+  ok=typeOnly and not canonDiff and norm==exact and canon(norm)==canon(exact)and maskExact and result['addedFingerprint']==exact['addedFingerprint']
+  outDiag=dict(terminal='PASS_RIGHT2_TRIAD_DIRECTION_TUPLE_LIST_ONLY_RECOMPUTATION'if ok else 'HOLD_RIGHT2_TRIAD_RECOMPUTATION_DIFFERENCES',prereg='04da7eeafd14b02190aa58d0a81a3264f69baa9e',priorHold='5f1d85b7e82c9642ed89de9e9a8201488f707baf',acceptedStatic='572c544a41c544b7b0bf598aa71c0ea406ccf915',rawEqual=result==exact,rawDifferences=rawDiff,canonicalDifferences=canonDiff,canonicalEqual=norm==exact,canonicalBytesEqual=canon(norm)==canon(exact),actualCanonicalSHA256=H(canon(norm)),acceptedCanonicalSHA256=H(canon(exact)),maskBytesExact=maskExact,maskSHA256=H(actualMask),addedFingerprintExact=result['addedFingerprint']==exact['addedFingerprint'],actualRender=False,qualityAdmission=False,nativeMutation=False)
+  print('RIGHT2_TRIAD_DIAG_JSON:'+json.dumps(outDiag,separators=(',',':'),allow_nan=False))
+  if not ok:return 2
+ except Exception as e:
+  import traceback
+  print('RIGHT2_TRIAD_DIAG_JSON:'+json.dumps(dict(terminal='HOLD_RIGHT2_TRIAD_DIAGNOSTIC',failure=str(e),traceback=traceback.format_exc())))
+  return 2
+ return 0
+if __name__=='__main__':raise SystemExit(main())
+'''
+assert 'bpy.ops.render.render' not in s+t
+exec(compile(s+t,'<right2-triad-recompute-diagnostic-only>','exec'),{'__name__':'__main__','__file__':'/tmp/atelier-facility-xfx6-cg-source-v1/render.py'})
