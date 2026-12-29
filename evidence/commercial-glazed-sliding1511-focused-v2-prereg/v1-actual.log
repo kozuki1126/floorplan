@@ -1,0 +1,46 @@
+[31mfailed to load config from /tmp/commercial-glazed-sliding1511-focused-actual/focused.config.ts[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Startup Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯⎯[39m
+Error: Transform failed with 1 error:
+
+[31m[TSCONFIG_ERROR] [0mFailed to load tsconfig for 'focused.config.ts': Tsconfig not found
+
+    at transformWithOxc (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:4017:19)
+    at TransformPluginContext.transform (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:4088:26)
+    at EnvironmentPluginContainer.transform (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:30151:51)
+    at async loadAndTransform (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:20098:26) {
+  errors: [
+    [Error: [31m[TSCONFIG_ERROR] [0mFailed to load tsconfig for 'focused.config.ts': Tsconfig not found
+    ] {
+      code: 'TSCONFIG_ERROR',
+      kind: 'TSCONFIG_ERROR',
+      id: undefined,
+      exporter: undefined,
+      loc: undefined,
+      pos: undefined
+    }
+  ],
+  plugin: 'vite:oxc',
+  id: '/tmp/commercial-glazed-sliding1511-focused-actual/focused.config.ts',
+  pluginCode: '// Exact existing project Vite config, all private environment flags unset because the\n' +
+    '// source is already physically transformed. Only the isolated test root/cache/discovery changes.\n' +
+    "import config from '/tmp/commercial-glazed-sliding-presentation1511-work/physical/vite.config.ts';\n" +
+    "import {fileURLToPath} from 'node:url';\n" +
+    "const root=fileURLToPath(new URL('.',import.meta.url));\n" +
+    "const source='/tmp/commercial-glazed-sliding-presentation1511-work/physical';\n" +
+    "export default {...config,root,cacheDir:root+'cache/vite',server:{...config.server,fs:{allow:[root,source,'/workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules']}},test:{include:['focused.test.ts'],cache:false,maxWorkers:1,environment:'node',watch:false,coverage:{enabled:false}}};\n",
+  runnerError: Error: RunnerError
+      at reviveInvokeError (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/module-runner.js:547:64)
+      at Object.invoke (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/module-runner.js:620:11)
+      at async ModuleRunner.getModuleInformation (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/module-runner.js:1199:7)
+      at async ModuleRunner.import (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/module-runner.js:1119:23)
+      at async runnerImport (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:35083:18)
+      at async runnerImportConfigFile (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:35975:35)
+      at async loadConfigFromFile (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:35944:42)
+      at async resolveConfig (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:35560:22)
+      at async _createServer (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vite/dist/node/chunks/node.js:25732:65)
+      at async createViteServer (file:///workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/vitest/dist/chunks/cli-api.BK8pd4xc.js:8835:17)
+}
+
+
+
