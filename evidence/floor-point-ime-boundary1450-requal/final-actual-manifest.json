@@ -1,0 +1,98 @@
+{
+  "terminal": "PASS_IME1454_DORMANT_SOURCE_STATIC_AND_RAW_ONLY",
+  "source": [
+    1454,
+    "f5539da9f43cefa0823fe4b8ae2f0a3213b54e74d769ce00b461ee134a7b3b8f"
+  ],
+  "baseCommit": "a759fd30aa5c9d5920451a1942e44d92f6dc851a",
+  "baseSource": [
+    1450,
+    "50e509e923ac322bb4627b0a6c4c3664676ac8f99027fe2d693bb6730736ff55"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "intendedRuntimeModes": [
+    "ime",
+    "ime-extended"
+  ],
+  "runtimeDefaultUnchanged": true,
+  "noBrowserOrOSActual": true,
+  "noProductionActivation": true,
+  "noMainRefMutation": true,
+  "sourceEntries": {
+    "src/lib/floorPointImeBoundaryV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2487,
+        "sha256": "b991f3e711e215c43edac978a3d99864581141e69bda072a523872a425e84d35",
+        "git": "8cc51c25fd8222c59e5411f4e200552f4d077137"
+      }
+    },
+    "src/lib/floorPointImeBoundaryV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 1635,
+        "sha256": "1d178072e0e3d6dab4d90afc1d9aa603411d7d936e427be58792e3239f67036a",
+        "git": "31c531368b9db5aa513e2cc69bb5dc10965df1a3"
+      }
+    },
+    "src/lib/floorPointImePrivateBuildV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 3397,
+        "sha256": "0e5ead7be5abe6e18ed412286ec3457cb746957603f07c05bdfbb56ae604f658",
+        "git": "d6383446b60014d89d29be544f3ec5dcdc750f19"
+      }
+    },
+    "src/lib/floorPointImePrivateBuildV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 14689,
+        "sha256": "dc64f726d78e69f31c5d3c09bf79fd06f421a7bb8d5c0915201c328cc38910e6",
+        "git": "7c6fda5e1515d7f119fbb9517a8bdaa90796d087"
+      },
+      "new": {
+        "bytes": 15723,
+        "sha256": "b1d0c0580117dad00637f168eed6e5f1dfebc611905a51882df1557f8c71e7cb",
+        "git": "0b97f08cbc7a37e079cf7faf46f4cca9b2190fc2"
+      }
+    }
+  },
+  "evidence": {
+    "sourceManifest": "9d62f81abc659b0d246564aa1321b9c32ef37a41",
+    "targetActualManifest": "dd24e6a9c8be5cf5e230d085772008f7c41320b0",
+    "staticActualPack": "2815531c7ba155481c61024f20eb4c073750bca0",
+    "staticActualManifest": "0109b8c480e5faa3438d97e28fd674921d902cb2",
+    "rawActualPack": "7d3b9e36397745d77cf27064e3b48be0805ad834",
+    "rawActualManifest": "e909bd18fa358edb63b808d897237af0ecba6c12",
+    "preregNextSeparate": "fe973454e19b1bab1dc120c77d018da7d9066ebb"
+  },
+  "actual": {
+    "targetCounts": {
+      "new": 9,
+      "default": 45,
+      "ime": 9,
+      "imeExtended": 19,
+      "distinctModesNotAggregate": true
+    },
+    "typecheck4": true,
+    "old20StaticDirectExact": true,
+    "new2IndexOnlyAndMarker": true,
+    "expectedConflict4NoDist": true,
+    "ordinaryRaw54DirectExact": true,
+    "nativePdfFull22DirectExact": true
+  },
+  "remaining": [
+    "Real Japanese OS IME/browser, supported 1440/390/320 viewport plus real touch/keyboard/undo verification. Existing browser unsupported/refused.",
+    "No live UI admission or native installation/safety approval."
+  ]
+}
