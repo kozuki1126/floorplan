@@ -1,0 +1,73 @@
+{
+  "terminal": "PASS_FOCUSED_METADATA_COMPATIBILITY_TARGET_ONLY",
+  "actualExit": 0,
+  "before": {
+    "source": [
+      1506,
+      "9c6d4096fd11b1d16d09c693189006847e16b8b0c881a223a92501adfb0bc901"
+    ],
+    "memKiB": 4592452,
+    "workspaceObservedFreeBytes": 349990912,
+    "tmpFreeBytes": 1473253376
+  },
+  "stage": {
+    "source": [
+      1506,
+      "9c6d4096fd11b1d16d09c693189006847e16b8b0c881a223a92501adfb0bc901"
+    ],
+    "memKiB": 4622640,
+    "workspaceObservedFreeBytes": 349990912,
+    "tmpFreeBytes": 1434288128
+  },
+  "after": {
+    "source": [
+      1506,
+      "9c6d4096fd11b1d16d09c693189006847e16b8b0c881a223a92501adfb0bc901"
+    ],
+    "memKiB": 4530836,
+    "workspaceObservedFreeBytes": 349990912,
+    "tmpFreeBytes": 1434271744
+  },
+  "argv": [
+    "/usr/bin/bwrap",
+    "--die-with-parent",
+    "--ro-bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--bind",
+    "/tmp/opening-presentation-metadata-compat1506-focused-actual",
+    "/tmp/opening-presentation-metadata-compat1506-focused-actual",
+    "--chdir",
+    "/tmp/opening-presentation-metadata-compat1506-focused-actual",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/tmp/floorplan-combined1504-initial-actual/candidate/node_modules/vitest/vitest.mjs",
+    "run",
+    "--root",
+    "/tmp/opening-presentation-metadata-compat1506-focused-actual",
+    "--config",
+    "/tmp/opening-presentation-metadata-compat1506-focused-actual/focused.config.mjs",
+    "--configLoader",
+    "runner",
+    "--no-cache",
+    "--maxWorkers=1",
+    "--no-color",
+    "src/lib/openingPresentationMetadataCompatibilityV1.test.ts"
+  ],
+  "ansiSgrStrippedOnly": 0,
+  "logSHA256": "0afdf6431c1cdaa29bcc98c5a48596d8e5157684a258a160f775e1ee51c17212",
+  "planSHA256": "2016f5c03eff6c5696c1433ea50162d61aebc691f6704bb778cd4bb9f0aae489",
+  "fullOriginal400MiBGateUnchanged": true,
+  "workspaceReadOnlyMount": true,
+  "noRuntimeMutation": true,
+  "visualPrivateDefaultOff": true,
+  "fullRegressionActual": false,
+  "appTscActual": false,
+  "ordinaryRawActual": false,
+  "browserActual": false,
+  "noAdoption": true
+}
