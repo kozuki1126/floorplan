@@ -1,0 +1,81 @@
+{
+  "terminal": "A3_ADOPTED_1317_GHOST_AND_GENERIC_INDEPENDENT_ROOT_RUN_PREREGS_SOURCE_ONLY",
+  "base": {
+    "commit": "ea0849372e0b66490639eb006a2dc92b216df449",
+    "source": [
+      1317,
+      "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+    ],
+    "adoptionProofGit": "216ecc8a45a20cfad530f68c936f8a751d081330",
+    "adoptionProofSHA": "ed0ba44837e213b91522ccfaf50fea090542ae24071f3028306752b9073e3a2e",
+    "full": [
+      502,
+      5056
+    ],
+    "raw4Archive": "e5b1612d670bf54c5878d515f68be7ec7dc8766f",
+    "offIndex": "adedd8dd45f7ec6036c556f4371c7f825870edad0a44e37ab6910dbcf761dbb0",
+    "offProofSHA": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423",
+    "actualBaseReadOnlyGateBothPass": true
+  },
+  "ghost": {
+    "priorSourceRebaseGit": "66b094a71f12c4667aec746cdb6d967864a35dfc",
+    "priorActualTargetArchive": "87e84724adf8d9eb232cfaaf195ca30968ab8d44",
+    "candidate": [
+      1317,
+      "9952c8e3822372d5884ec5028b9a8cd0cb83666d20c36f80bd32142400dbde9b"
+    ],
+    "target": [
+      13,
+      163
+    ],
+    "full": [
+      502,
+      5057
+    ],
+    "stage": {
+      "git": "7a8fe1ee8c037d6e34b3ac204c7f0a02036070b4",
+      "sha256": "e238da34f6ca4067bb43dda64e5a930753f6a0afd0ea972fbbaf444fdeccad5d"
+    },
+    "static": {
+      "git": "44cc7030b9d2bd69bd64de3cd5df430063a0918f",
+      "sha256": "a7a11b5708ae6746d8d765b36d38661c333e8267e81657f1d0f7ddd7fbe73ce1"
+    },
+    "scope": "fresh exact target/TSC and OFF8, floor-only ABA A0/A1 all8, B7 and new presentation marker; separate full/raw4/browser"
+  },
+  "generic": {
+    "priorSourceRebaseGit": "7c0a922f48abeb6dc2052d04cd29b7ca9bd7a69c",
+    "priorSourceActualProjection": "b61d83791d356ef32934c887fa366068079c0c37",
+    "prior1323Prereg": "f810114ede686687a18596d10fdb2a43958711b6",
+    "candidate": [
+      1324,
+      "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+    ],
+    "target": [
+      9,
+      57
+    ],
+    "full": [
+      505,
+      5068
+    ],
+    "stage": {
+      "git": "1c6c242a3f275bea403a6c2b328fd2adf39c6f61",
+      "sha256": "d5fba884aa05a6d2df97331f8846864839a127e14c2efbb8bbc5399dde82686c"
+    },
+    "action": {
+      "git": "46f6a9c9344201d70917ac886a17b26716859e93",
+      "sha256": "cede35f05cc30dd43c5d1422b79c320c4f68237c1be8ff21392e7115b5c6186a"
+    },
+    "static": {
+      "git": "9ba240668db1f7825ec4ec00c82693c66cafb234",
+      "sha256": "e5bae0b87941b30602859d6564412903b1a18763e2f251d4ab740e45695f9806"
+    },
+    "scope": "fresh current source action two exact admitted native cases, actual current revision/SHA, 13 negative each, ordinary5, private transformed TSC, OFF8, generic ON7+marker, prior pair-only ABA all8 exact, four conflicts, full/native later"
+  },
+  "runPolicy": "Root only, CPU1, >=4194304KiB, fresh outputs/no retry same path after genuine HOLD; exact old evidence preserved. Separate stages, do not merge. New A3 critical planSvg.worker SHA e1802... raw4 qualified prior A3; future contract source/critical pin repin uses exact current adopted, not prior stale. All flags default OFF; browser startup HOLD; no public deploy.",
+  "actualCandidateTests": false,
+  "actualBuilds": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

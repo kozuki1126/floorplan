@@ -1,0 +1,27 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1319,
+    "1cca5a2f8d038589a28388b658b9b2b663e19cabf6f8018722520cf741228bc3"
+  ],
+  "returncode": 0,
+  "counts": [
+    2,
+    2,
+    8,
+    8
+  ],
+  "logSHA": "b23db3d5494dc6644c46d98f582d8f0dd5a5475869082d112a53e8fc208e742e",
+  "logBytes": 234,
+  "MemAvailableKiB": 4242312,
+  "argv": [
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/compactUnresolvedFacadeRailReferenceV1.test.ts",
+    "src/lib/planSvgFacadeRailCollisionOnly.test.ts"
+  ],
+  "actualBrowser": false
+}
