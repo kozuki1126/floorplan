@@ -1,0 +1,88 @@
+{
+  "terminal": "ROOT_ONLY_1317_NORMAL_TARGET_AND_ISOLATED_ACTUAL_STANDALONE_PREREG",
+  "source": [
+    1317,
+    "b77f30e81336a2d045c38a3808644b1b58b14660acf1c4f6e5e1ebc42c564dcb"
+  ],
+  "base": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "baseCommit": "c5115491ae553656e3a093a03183fd5f33b8b6c0",
+  "baseFull": [
+    500,
+    5039
+  ],
+  "sourceCandidateManifest": "976a30eb6bbc0232f600419a4cf5e7614dbd70e2",
+  "files": [
+    {
+      "path": "generic-opening-detail-1317-run.py",
+      "bytes": 9456,
+      "sha256": "b056aba447da40c6b73fc3c62db0fc1e1437ec290e68b0405e54056bbe54f945",
+      "git": "b1bdbbfcdfe609d10ab9086c7bd40007e5f4314c",
+      "exact": true
+    },
+    {
+      "path": "generic-opening-detail-1317.worker.ts",
+      "bytes": 10128,
+      "sha256": "50324cd15e7aa143f4eec812c9c9acefeddb1a7e1d71188b85f003b4987c17e8",
+      "git": "0431f1bdf573e35c6ef25bf10edd9c6571602e84",
+      "exact": true
+    },
+    {
+      "path": "generic-opening-detail-1317-raster.py",
+      "bytes": 13929,
+      "sha256": "342cc5ef881e4d62da1d0e738582a2fb5580d1134915a1cbf1c73c780c19c5bb",
+      "git": "07c99ed581d3e7c53e8df3cd6aebc554fd16dfc6",
+      "exact": true
+    }
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/root-run-prereg/generic-opening-detail-1317-run.py",
+      "sha": "b1bdbbfcdfe609d10ab9086c7bd40007e5f4314c"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/root-run-prereg/generic-opening-detail-1317.worker.ts",
+      "sha": "0431f1bdf573e35c6ef25bf10edd9c6571602e84"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/root-run-prereg/generic-opening-detail-1317-raster.py",
+      "sha": "07c99ed581d3e7c53e8df3cd6aebc554fd16dfc6"
+    }
+  ],
+  "readOnlyPreflight": {
+    "actualExecuted": true,
+    "terminal": "GENERIC_OPENING_1317_EXACT_READ_ONLY_PRE",
+    "stageCreated": false,
+    "sourceInventoryExact": true,
+    "payloadGitHashExact": true,
+    "adoptedReceiptExact": true
+  },
+  "rasterPythonSyntaxCompiledOnly": true,
+  "rootSequence": [
+    "Restore 3 exact script blobs to /tmp names from files list, existing 2 payload paths already exact",
+    "python -B /tmp/generic-opening-detail-1317-run.py pre",
+    "stage",
+    "target (3/28)",
+    "app-tsc",
+    "node-tsc",
+    "prepare-actual",
+    "actual (1/1; separate physical private stage, no worker in normal discovery)",
+    "python -B /tmp/generic-opening-detail-1317-raster.py pre",
+    "render",
+    "compare"
+  ],
+  "scope": {
+    "actualSourceOutput": "/tmp/generic-opening-detail-1317-source-actual",
+    "actualIdentityOutput": "/tmp/generic-opening-detail-1317-identity-actual",
+    "rasterOutput": "/tmp/generic-opening-detail-1317-raster-actual",
+    "ordinaryExactBeforeAfter": "Native JSON, DXF, fixture and zone CSV; ordinary SVG exact if existing renderer succeeds, identical genuine HOLD status if no SVG, not false admission. Prior sealed FOS6/Wallpair ZIP bytes pinned unchanged, target old paired regressions",
+    "actualGate": "Two cases exact raw and full current parser canonical bytes, exact authored optional direction/leaf distinction, source model dimensions/geometry and row identities, ≤94/129.5 leader total; 6 negatives no output, repeat exact, no primary/public. Independent XML source geometry and glyph instrument inverse; actual PNG 1680×1188 and glyph min1.5 SVG, no row overlap, human inspection afterward. No other output mutation.",
+    "memory": "4GiB each target/TSC/actual, CPU1, rendering 120s bounded same threshold, first HOLD preserve"
+  },
+  "actualTestsRun": false,
+  "actualRasterRun": false,
+  "adoption": false,
+  "publicActivation": false
+}
