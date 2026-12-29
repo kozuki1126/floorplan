@@ -1,0 +1,35 @@
+{
+  "terminal": "GENERIC1324_PRIVATE_INJECTION_TSC_HOLD",
+  "source": [
+    1324,
+    "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+  ],
+  "priorFreshActual": "32833f33a0d94ae288e781937337a369d91b2e61",
+  "transform": "actual transformed App and ExportPanel two files only, baseline caller props compile errors",
+  "cause": "Four newly required generic props missing from AppFloorPointPilot and existing tests/callers; all actual TSC errors preserved. Do not bypass or change normal callers. Candidate fix optional props and fail-closed guards, separate source.",
+  "runnerGit": "0847072b0eb073b8cc49e4d74c054a4ab37bab01",
+  "files": [
+    {
+      "path": "evidence/vm-recovery-20261229-0634/generic1324-injected-hold/generic-opening-private-ui-1324-private-transform.json",
+      "sha": "bfde0d10094ec26fa5fb019cec08f0e2fb60012f",
+      "sha256": "911eef0428b80af350a7a33be41d8b55a3b8606e6fb2e24083c10f0744d18d62"
+    },
+    {
+      "path": "evidence/vm-recovery-20261229-0634/generic1324-injected-hold/generic-opening-private-ui-1324-private-transform.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/vm-recovery-20261229-0634/generic1324-injected-hold/generic-opening-private-ui-1324-private-injected-app-tsc.json",
+      "sha": "38e4f8c601c299c15a1aefb645421c5e0cd18a0d",
+      "sha256": "49976a41683632142448fe37fb4e5d445e5aafd5bb836ba8247681ab9274e7a6"
+    },
+    {
+      "path": "evidence/vm-recovery-20261229-0634/generic1324-injected-hold/generic-opening-private-ui-1324-private-injected-app-tsc.log",
+      "sha": "8190d31601df0f2b065e05367818878167a6c956",
+      "sha256": "ea87273af943ecc55855755f99fe94243bbb9d770fcb699268a84d96f3976e33"
+    }
+  ],
+  "publicActivation": false,
+  "adoption": false
+}

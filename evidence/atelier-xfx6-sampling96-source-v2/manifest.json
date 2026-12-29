@@ -1,0 +1,69 @@
+{
+  "terminal": "V2_SOURCE_COMPARATOR_ORDER_ONLY_FIRST_HOLD_ARCHIVED_NO_NEW_RENDER",
+  "archive": {
+    "terminal": "HOLD_FIRST_A0_BEFORE_RENDER_NO_B_OR_A1",
+    "archiveSHA256": "30c55214585cd9930d829db8f63fba3a5765c4007fd4566b92d7b0aa2a282ea3",
+    "archiveBytes": 12784,
+    "files": [
+      {
+        "path": "atelier-xfx6-sampling96-actual-v1/A0/owner-mask.npz",
+        "bytes": 7654,
+        "sha256": "eb480dca8b23b38371fbb0812b0321dc39f1bd7dd325dde277e6611f9c266d38"
+      },
+      {
+        "path": "atelier-xfx6-sampling96-actual-v1/A0/receipt.json",
+        "bytes": 46457,
+        "sha256": "b744da8acd04d383c6778e5502c93b0a97946def4bccd8d3c92928feaec3bbd1"
+      },
+      {
+        "path": "atelier-xfx6-sampling96-actual-v1/A0-perf.json",
+        "bytes": 251,
+        "sha256": "d3d6bc2647c485cd2c0d0d503dd8b8bafda17dcead758d48cf75b94d9c485979"
+      },
+      {
+        "path": "atelier-xfx6-sampling96-actual-v1/A0-render.log",
+        "bytes": 3814,
+        "sha256": "86e1e1169645536013d02d0aca55d0e4a55555c723e059be0dcdfbecdd8e4d7e"
+      }
+    ]
+  },
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/render.py",
+      "sha": "0b59831e6f10cc54e85cf5429446580bd02a6f06"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/audit.py",
+      "sha": "408b7efdb991bd9a13b0e405ccb649737066748b"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/run.py",
+      "sha": "7ae35f80d3134a0d41ed3d18a16e3045b8776dd3"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/PREREG.md",
+      "sha": "6afa51d2ed29ddb1a18d5c31b470ecec4f76c994"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/README.md",
+      "sha": "bd7668acf5f8bd5ad45a22cbd3a464b37421953d"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/pins.txt",
+      "sha": "c229301459db5bbc61994c94b8257c772029d13c"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/diagnosis.json",
+      "sha": "59385fbeaf429f22efc3507278f72e534dfc50b5"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-source-v2/first-hold-exact.tar.gz",
+      "sha": "0137cc8aae3dc925ea1b54c9b03fb02cc615e3e7"
+    }
+  ],
+  "notes": "First HOLD archive exact reconstructed locally, binary Git OID exact, attached path readback by parent. Eight V2 source text blobs exact readback."
+}

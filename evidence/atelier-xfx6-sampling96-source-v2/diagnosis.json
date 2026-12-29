@@ -1,0 +1,24 @@
+{
+  "terminal": "PASS_SOURCE_COMPARATOR_ACTUAL_NONSEMANTIC_ORDER_ONLY_NO_NEW_RENDER",
+  "actualFirstHoldReceiptSha": "b744da8acd04d383c6778e5502c93b0a97946def4bccd8d3c92928feaec3bbd1",
+  "historicalReceiptSha": "10e712d1b445efd892b41cb8905993576548d3b7e9251b0cc908058f640cff3a",
+  "onlyPreflightDifference": [
+    "nativeOFFMaterials"
+  ],
+  "materialRowCount": 18,
+  "actorRowsExact": true,
+  "sourceGeometryAndMaskExact": true,
+  "tests": [
+    {
+      "source": "render.py",
+      "positiveActualOrderOnly": true,
+      "sixNegativeChecks": true
+    },
+    {
+      "source": "audit.py",
+      "positiveActualOrderOnly": true,
+      "sixNegativeChecks": true
+    }
+  ],
+  "actualNewRender": false
+}
