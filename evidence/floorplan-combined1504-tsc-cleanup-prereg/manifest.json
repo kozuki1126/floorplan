@@ -1,0 +1,39 @@
+{
+  "terminal": "READ_ONLY_COMBINED1504_OWN_FIVE_TSC_STAGE_DISPOSAL_PREREG_NO_DELETION",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "tscActualManifest": "7e7eaaadc36873a59ecde6eef284df30043d154a",
+  "entries": [
+    {
+      "path": "evidence/floorplan-combined1504-tsc-cleanup-prereg/audit.py",
+      "git": "d7b78b7edb417c1b4a7c4816be93bdbe58e052a6",
+      "sha256": "369ec9a30d99d7cace0688c577e85d3c40a723e537aed0ea32427935ca037c36"
+    },
+    {
+      "path": "evidence/floorplan-combined1504-tsc-cleanup-prereg/inventory.json.gz",
+      "git": "6811291cfb0c9dac33868c41cb3cdf14a39ad766",
+      "uncompressedGit": "06ceb04d03321b8a49306a5877c000b774adbef7",
+      "uncompressedSHA": "58a60caba303b117fd69da19ca51de66aa54da42e16c35e483a8781f00016217",
+      "bytes": 144958
+    },
+    {
+      "path": "evidence/floorplan-combined1504-tsc-cleanup-prereg/cleanup-restore.py",
+      "git": "e964de2c5499cb668022dc93781fc792a3849174",
+      "sha256": "31cd710764cdf15bcfa2993e871b6ec29572301a1d21aa0f0408761105c2e882"
+    }
+  ],
+  "rootCommands": {
+    "cleanup": "python -B /tmp/floorplan-combined1504-tsc-cleanup-prereg/cleanup-restore.py --root-authorized-own-tsc-copies --confirm-no-active-or-future-stage-refs cleanup",
+    "restore": "python -B /tmp/floorplan-combined1504-tsc-cleanup-prereg/cleanup-restore.py --root-authorized-own-tsc-copies --confirm-no-active-or-future-stage-refs restore"
+  },
+  "estimatedAllocatedBytes": 200065024,
+  "rootMustConfirmNoActiveFutureRefs": true,
+  "activeNamespaceOnlyTwoProcessesObserved": true,
+  "retainedInitialCandidateAnd18Receipts": true,
+  "rootAuditSvgUnchanged": true,
+  "noDeletionExecuted": true,
+  "noRestorationExecuted": true,
+  "noMemoryImprovementClaim": true
+}
