@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Root-only no-render actual package positive stages; no ref edits.
+set -euo pipefail
+D=/tmp/w5-v4-orchestration-v1
+R=$D/restored
+F=/tmp/w5-v4-frame-observation-1369-fixture
+export PYTHONPATH="$D/scripts:/tmp/w5-v4-frame-observation-1375-stage/scripts" PYTHONDONTWRITEBYTECODE=1
+args=(--archive "$R/archive" --expected-archive 4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7 --native "$R/native" --expected-native fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b --originalSidecar "$R/originalSidecar" --expected-originalSidecar 81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877 --worker "$R/worker" --expected-worker 2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3 --supervisor "$R/supervisor" --expected-supervisor 8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5 --width 1280 --height 720 --samples 96 --seed 17 --index 48 --host-available-kib 5000000 --tmp-free-kib 500000 --active-children 0)
+obs=(--observed-job "$F/job.json" --expected-observed-job 10d9403100f5402ad7d67d2954a054551df6577edd8ab4e3993087dd680e0554 --observed-capture "$F/capture.json" --expected-observed-capture 72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986 --observed-independent "$F/independent.json" --expected-observed-independent 02d6bad69e510e3d9420ac5a3154f4bf582956cb8ec8ae488cdc1a124b8dfecb --observed-memory "$F/memory.json" --expected-observed-memory 222e94bd7df3f6f5d4e0c66ffd28a546cf83e591093c1005a23c6de267472128 --observed-permit "$F/permit.json" --expected-observed-permit f9042df2f0c1db2985e5476e501b54f17cb4327eb09acfda693c4d257f2bb08b --observed-png "$F/png.png" --expected-observed-png e0c52265c04f6e263d6e890ec9ca62f83bcfd17c29ac67076f73a1ab0c29d6f7)
+# These resource values are explicitly simulated snapshots for deterministic dry-run, not actual live resource verification.
+mkdir "$D/positive-actual"
+python -B "$D/scripts/walkthrough_private_v4_work_manifest_v1.py" "${args[@]}" > "$D/positive-actual/A0.json"
+python -B "$D/scripts/walkthrough_private_v4_work_manifest_v1.py" "${args[@]}" > "$D/positive-actual/A1.json"
+cmp "$D/positive-actual/A0.json" "$D/positive-actual/A1.json"
+python -B "$D/scripts/walkthrough_private_v4_work_manifest_v1.py" "${args[@]}" "${obs[@]}" > "$D/positive-actual/observed.json"
+python -B - "$D" <<'PY'
+import hashlib,json,pathlib,sys
+d=pathlib.Path(sys.argv[1])/'positive-actual';a=json.loads((d/'A0.json').read_bytes());b=json.loads((d/'observed.json').read_bytes());assert a['state']=='DRY_RUN_PREVIEW_PENDING' and b['state']=='STAGED_PREVIEW_ONLY' and a['identity']==b['identity'];assert a['identity']['jobFingerprintSha256']=='be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd' and a['identity']['frameManifestSha256']=='37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c';assert a['identity']['sceneSha256']=='c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09';assert b['observation']['integritySha256']=='ee5ce8168acc0be0751272319c5b011bb5e5dd23e7bbefafba4a87f0bcb37097';assert all(not q['futureExecutionContract']['dispatchAllowed'] and q['frameProgress']['renderedFrames']is None for q in(a,b));result={'terminal':'PASS_ORIGINAL_W5_PACKAGE_TO_WORK_MANIFEST_AND_EXISTING_OBSERVATION_ONLY','A0A1Exact':True,'actualPackageInputs':True,'simulatedResourceSnapshotNotActualGuard':True,'manifestHashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in sorted(d.glob('*.json'))},'frameIdentitySha256':a['identity']['frameIdentitySha256'],'ownerWitness':b['observation']['declaredOwnerWitness'],'noNewRender':True,'noVideoAdmission':True};(d/'independent.json').write_text(json.dumps(result,indent=2)+'\n');print(result['terminal'])
+PY
