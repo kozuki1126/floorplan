@@ -1,0 +1,123 @@
+{
+  "schema": "catalog-support-compact1319-count-retry-v2-precheck-repair-v1",
+  "terminal": "CATALOG_SUPPORT_COMPACT_1319_COUNT_RETRY_V2_PRECHECK_LOGIC_REPAIR_ONLY",
+  "source": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "priorCountRecoveryPrereg": "7b38e1275ba517fe5b1cc656f7e16ab8d607091c",
+  "priorFirstActualTargetHoldPreserved": {
+    "receiptGit": "1beef17bc969c274aa0c975461cdeba87490aef3",
+    "logGit": "5af1e8d362149cb92f6dec5defc283fea9256b05",
+    "stageReceiptGit": "2c8519c9999f4407548a9c75a2dba29275853439"
+  },
+  "previousWrapperFailure": {
+    "rootReportedActualPreInvocation": "AssertionError at line44 before any tests",
+    "assertion": "assert loop and s.count('it(')==1 and s.index('it(')>loop.end()",
+    "wrapperGit": "716a195a0e333a7cd75fad1d14e4b0b41ae3b966",
+    "wrapperSHA": "a225ef1fe534df1cc45f664a8acf5ef5620df3c761cbafb2b9be1b7b7c9cee3f",
+    "staticWrapperGit": "b7e877c5a080da1cf6c52d5ebf13ea33bc798c45",
+    "rawFailureScope": "Root observed tool console; no precheck receipt created or raw console file in candidate output tree. No fabricated raw log; original wrapper and earlier target HOLD unchanged.",
+    "testsExecuted": false
+  },
+  "independentDiagnosis": {
+    "sourcePath": "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "bytes": 3252,
+    "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+    "git": "9566ee9871b3368ea3df7f5c643d86429f94d494",
+    "loop": true,
+    "loopSpan": [
+      1311,
+      1406
+    ],
+    "loopArray": [
+      [
+        false,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "substringItCount": 3,
+    "substringMatches": [
+      {
+        "line": 22,
+        "text": "it(`keeps"
+      },
+      {
+        "line": 42,
+        "text": ".split(marker"
+      },
+      {
+        "line": 45,
+        "text": ".split(marker"
+      }
+    ],
+    "boundaryRegex": "\\bit\\s*\\(",
+    "boundaryMatches": [
+      {
+        "line": 22,
+        "offset": 1411
+      }
+    ],
+    "conclusion": "Literal substring count incorrectly included two calls of String.split. Earlier independent static count was correct and source proof already used word-boundary regex. No count or execution threshold change."
+  },
+  "repair": {
+    "newFiles": [
+      {
+        "path": "/tmp/run-catalog-support-compact1319-count-retry-v2.py",
+        "bytes": 7124,
+        "sha256": "06fbefe9230005e7b6d0db991e15a642e117899c089d8703397f5216dd425165",
+        "git": "f15eacda236c73db49df1adde6c455dbd1d3138c"
+      },
+      {
+        "path": "/tmp/build-catalog-support-compact1319-count-retry-v2.py",
+        "bytes": 5670,
+        "sha256": "d315685cd60014dcf1a26463da06a87bb35bcb1861481878d8855c1737edd713",
+        "git": "2124236a100a4046bb7bfb54930e8ee66fedb5f3"
+      }
+    ],
+    "scope": "Only last precheck loop assertion uses exact regex match list rather than raw substring, with additional exact proof line numbers; preserve/pin old wrapper bytes, new retry-v2 output prefix/terminal labels and matching static runner pin. Count proof, target137, full503/5059, source/tests and commands/4GiB/one CPU unchanged.",
+    "readOnlyActualPreflight": {
+      "output": {
+        "terminal": "CATALOG_SUPPORT_COMPACT_1319_COUNT_RETRY_V2_PRECHECK_ONLY",
+        "correctedCounts": [
+          7,
+          137
+        ],
+        "source": [
+          1319,
+          "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+        ],
+        "writePerformed": false
+      },
+      "actualScope": "Compiled new wrapper string in Python -B isolated process, called original old_stagegate and repaired countgate only; both passed on exact current physical stage. No precheck file, no Vitest/list/TSC/build invocation.",
+      "elapsedSeconds": 1.276551926
+    }
+  },
+  "rootRun": "Restore new two exact Git blobs at declared paths; same count proof already restored. V2 wrapper pre→target→app-tsc→node-tsc; static V2 pre→off-a0/off-b/off-a1/floor-a0/floor-b/floor-a1/final. No branch/source/test edits. Original baseline remains isolated from later Ghost precision candidate integration.",
+  "correctedExpectedTarget": [
+    7,
+    137
+  ],
+  "retryActualTest": false,
+  "sourceModified": false,
+  "testsModified": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
