@@ -1,0 +1,276 @@
+{
+  "terminal": "HOLD_LOCAL_MART_MIN_BOUNCE2_CROP_GATE",
+  "prereg": "745088c99e1f7c8c557f6c01d1f3993ec02e820c",
+  "sourceOwnerReadback": "7c5aadffd0f0fb5693e6c95c6b132283973b6e63",
+  "runner": "3a44030bf2b8c5447d25be5faec1fc028d227436",
+  "independentRunner": "05230d03a78c1f1edaad822651c7de058bf2509e",
+  "comparisonSource": "40c8e47b1230337e06da99f8a82d45149c4d2985",
+  "priorFullAdaptiveHOLD": "2a32c24f6b04a251132efcf1c630815091c92e3a404fd25b12249bf7033889af",
+  "priorAdaptiveScreenHOLD": "a3c74c9b9b4c1f36a522bcc0215bdcdbdb82eb5df6d4aae990d07609e5788691",
+  "actual": {
+    "passed": 29,
+    "total": 32,
+    "failed": [
+      "shelfBackNoiseReductionVsA0AtLeast15pct",
+      "BRenderCostAtMost1p25x",
+      "BCaptureCostAtMost1p25x"
+    ],
+    "roi": {
+      "shelfBack": {
+        "fullBox": [
+          476,
+          92,
+          500,
+          112
+        ],
+        "role": "fx-mart-gondola1-2",
+        "H32HpStdDN": 48.96802958357012,
+        "A0HpStdDN": 30.659361020480787,
+        "BHpStdDN": 29.32513826930225,
+        "ratioVsA0": 0.9564823692741913,
+        "ratioVsH32": 0.5988629421826174,
+        "meanDeltaDN": 2.6253816666666836,
+        "linearMeanRelativeAbs": 0.033211349547273165,
+        "linearMedianRelativeAbs": 0.035566044678521945
+      },
+      "tanFront": {
+        "fullBox": [
+          540,
+          180,
+          563,
+          193
+        ],
+        "role": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-2_-1_1200_1_4",
+        "H32HpStdDN": 30.43951224650214,
+        "A0HpStdDN": 23.21486093135226,
+        "BHpStdDN": 17.418768961129075,
+        "ratioVsA0": 0.7503283785605015,
+        "ratioVsH32": 0.5722420523716079,
+        "meanDeltaDN": 0.7700936454849483,
+        "linearMeanRelativeAbs": 0.00008284835730028963,
+        "linearMedianRelativeAbs": 0.04124811931411484
+      },
+      "blueFront": {
+        "fullBox": [
+          477,
+          150,
+          492,
+          166
+        ],
+        "role": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-2_-1_1200_1_3",
+        "H32HpStdDN": 36.911778031240075,
+        "A0HpStdDN": 22.893134882987265,
+        "BHpStdDN": 19.426861375149837,
+        "ratioVsA0": 0.8485889536075139,
+        "ratioVsH32": 0.5263052177737962,
+        "meanDeltaDN": 1.387549166666659,
+        "linearMeanRelativeAbs": 0.008454208996795979,
+        "linearMedianRelativeAbs": 0.02582341386426169
+      }
+    },
+    "edge": {
+      "A0": {
+        "contrastDN": 22.704756363636378,
+        "positionPx": -0.9718371149663702,
+        "widthPx": 3.133281455623726
+      },
+      "B": {
+        "contrastDN": 22.236178181818204,
+        "positionPx": -1.1591603752965438,
+        "widthPx": 1.1829755259321173
+      },
+      "contrastRatio": 0.9793621136332191,
+      "shiftPx": 0.18732326033017366,
+      "widthGrowthPx": -1.9503059296916088,
+      "sourceRows": 55
+    },
+    "cost": {
+      "renderRatio": 1.3524111236401304,
+      "captureRatio": 1.352321444907772,
+      "rssRatioVsA0": 1.0004657416276352,
+      "perArm": {
+        "H32": {
+          "renderSeconds": 24.670571294002002,
+          "captureSeconds": 24.692744549000054,
+          "rssPeakKiB": 882408,
+          "memAvailableMinKiB": 4312388
+        },
+        "A0": {
+          "renderSeconds": 61.762209477994475,
+          "captureSeconds": 61.77437821499916,
+          "rssPeakKiB": 910376,
+          "memAvailableMinKiB": 4295788
+        },
+        "B-min2": {
+          "renderSeconds": 82.01659176500107,
+          "captureSeconds": 82.02586995699676,
+          "rssPeakKiB": 910800,
+          "memAvailableMinKiB": 4296016
+        },
+        "A1": {
+          "renderSeconds": 59.527227338003286,
+          "captureSeconds": 59.536823742004344,
+          "rssPeakKiB": 902008,
+          "memAvailableMinKiB": 4277532
+        }
+      }
+    },
+    "gates": {
+      "allActualCountPassesExactFixedSamples": true,
+      "A0A1DecodedExact": true,
+      "A0A1FloatExact": true,
+      "A0A1CountExact": true,
+      "shelfBackSameSourceOwnerPure": true,
+      "shelfBackNoiseReductionVsA0AtLeast15pct": false,
+      "shelfBackNoiseReductionVsH32AtLeast30pct": true,
+      "shelfBackMeanDeltaDN5": true,
+      "shelfBackLinearMean5pct": true,
+      "shelfBackLinearMedian10pct": true,
+      "tanFrontSameSourceOwnerPure": true,
+      "tanFrontNoiseReductionVsA0AtLeast15pct": true,
+      "tanFrontNoiseReductionVsH32AtLeast30pct": true,
+      "tanFrontMeanDeltaDN5": true,
+      "tanFrontLinearMean5pct": true,
+      "tanFrontLinearMedian10pct": true,
+      "blueFrontSameSourceOwnerPure": true,
+      "blueFrontNoiseReductionVsA0AtLeast15pct": true,
+      "blueFrontNoiseReductionVsH32AtLeast30pct": true,
+      "blueFrontMeanDeltaDN5": true,
+      "blueFrontLinearMean5pct": true,
+      "blueFrontLinearMedian10pct": true,
+      "edge55SourceRowsExact": true,
+      "edgeContrast80to125": true,
+      "edgeShiftAtMost1px": true,
+      "edgeWidthGrowthAtMostQuarterPx": true,
+      "preArm4GiB": true,
+      "duringArm3GiB": true,
+      "BRenderCostAtMost1p25x": false,
+      "BCaptureCostAtMost1p25x": false,
+      "BRssBound": true,
+      "A1RssRetentionBound": true
+    },
+    "scope": "Local exact same-camera 200x135 physical crop only; H32 and fixed96 controls; spatial HP texture proxy, not temporal noise. No whole CG/video/native quality admission.",
+    "originalHistoricalFullB32CropParityDiagnostic": {
+      "maxDeltaDN": 2,
+      "diffPixels": 17313,
+      "notGate": true
+    }
+  },
+  "visual": "Actual H32/A0/B viewed. Grain still visible throughout; two carton patches improve, shelf background improvement below predeclared threshold, time too long. Contact panel H32/A0/B actual raw PNG nearest2x each independently pixel exact. No AAA/static whole image/video adoption.",
+  "files": {
+    "H32.png": {
+      "bytes": 76049,
+      "sha256": "df627004d4367b7c303f38df890646ab745725f37ac578552655bfba2e08e6a9",
+      "git": "7f9d55e38dfa581b0b49f8355b4af9141e9d61b1",
+      "mode": "100644"
+    },
+    "H32.exr": {
+      "bytes": 327629,
+      "sha256": "9d91c2ebb09b0d19471da415811467958709e925fab281dbbb97e1ef0c97acf6",
+      "git": "4d6f7abf6b5722bd73c22d66d61e56b1950dadb1",
+      "mode": "100644"
+    },
+    "candidate-static.json": {
+      "bytes": 14468,
+      "sha256": "f762f55c5ec09310871c151f1b17989c35456144b6b3e15766551eb8ae5d09d1",
+      "git": "2302a88e089eef4a4c584d23ca53381837231eea",
+      "mode": "100644"
+    },
+    "owners640.npz": {
+      "bytes": 25434,
+      "sha256": "96d2482755d29f30fbfc49c96deeeec25b264ca152127bb1a358bf00282b69f9",
+      "git": "7369d5a1eab0eb4a20a757a60f97490c0a0ae0b2",
+      "mode": "100644"
+    },
+    "prior-e5c-reference.json": {
+      "bytes": 43797,
+      "sha256": "7534db8e09d2b3398c4b72f099683e98188ca3b64aa1c29237a24d5853d53eb3",
+      "git": "1ce2ffe42d5e3348df6b5daf7fe168803a311a61",
+      "mode": "100644"
+    },
+    "receipt.json": {
+      "bytes": 43797,
+      "sha256": "7534db8e09d2b3398c4b72f099683e98188ca3b64aa1c29237a24d5853d53eb3",
+      "git": "1ce2ffe42d5e3348df6b5daf7fe168803a311a61",
+      "mode": "100644"
+    },
+    "A0.png": {
+      "bytes": 69385,
+      "sha256": "f5e7f522324529d2fbd273098909cf2c2dacb279939e92511af8eab299fefca0",
+      "git": "8d9a875ffa7cb2f2b0355a4e3109a0c378a39230",
+      "mode": "100644"
+    },
+    "A0.exr": {
+      "bytes": 327644,
+      "sha256": "8935b85447bedf3614779519a52b3c74db624912a9d3759e174061f2addcf619",
+      "git": "edb0cf71444549ebde136200a4c2991f7c530cb3",
+      "mode": "100644"
+    },
+    "B-min2.png": {
+      "bytes": 67272,
+      "sha256": "68b691d9b0240d3fbfb3810d3a5dcf4cfe16896fb342367c94bd48694dfb8894",
+      "git": "e5938191aa09efd07287047044da6a86151602eb",
+      "mode": "100644"
+    },
+    "B-min2.exr": {
+      "bytes": 327452,
+      "sha256": "796bf33a3364ee4025c8c152229a5b12ac2b829b19c41aa3fdefa2cee85b5c14",
+      "git": "20f9069519604009f2db4fdf91a1922b31fcd4e7",
+      "mode": "100644"
+    },
+    "A1.png": {
+      "bytes": 69385,
+      "sha256": "d64e5c8ef1d4051ad1bf85be83c156974d9a54e7f05d231cc6f37c33b83c71bb",
+      "git": "32633c020c219bdab444f43e019b59a646853160",
+      "mode": "100644"
+    },
+    "A1.exr": {
+      "bytes": 327644,
+      "sha256": "f6c97790d4a9a2c12d1c3cf6b6a69d8937da8ca841fde4c807fe5324082b1431",
+      "git": "b14fd4f6e91c65f725070a4938825432c20c186c",
+      "mode": "100644"
+    },
+    "min-bounce-receipt.json": {
+      "bytes": 58325,
+      "sha256": "bfccf1edf3761500dbb411afa12cf5acf3c6727ba9d718d62ec8c3eff42814f9",
+      "git": "8f7fad6b36ac300059ec4d1835b36db73ac862dc",
+      "mode": "100644"
+    },
+    "independent.json": {
+      "bytes": 6035,
+      "sha256": "744d51f71fd1a41fa909713404985c252be874fa9eb967cb778bec84e7257d74",
+      "git": "67c569278846b7b34e4a5d6efbc83961422463f0",
+      "mode": "100644"
+    },
+    "localmart-min-bounce2-actual-comparison.png": {
+      "bytes": 382485,
+      "sha256": "3d320f996e5b4dd9c94e45a5db69aa7d827bb0f855d462950c5ed03c379c373f",
+      "git": "f8bfd4c676488076dd214f0985fc789667faf79d",
+      "derivedComparison": true,
+      "mode": "100644"
+    }
+  },
+  "originalLogSplit": {
+    "path": "localmart-min-bounce2-crop-v1-actual.log",
+    "bytes": 902219,
+    "sha256": "87fdaa84de575a4ad7ab6fea37f21d87072ca375cac49f2f6107d1ea6b9ba646",
+    "wholeGit": "cf498979d7aa833844f72f667095c190de4f9a33",
+    "parts": [
+      {
+        "offset": 0,
+        "bytes": 491520,
+        "sha256": "cf890a0fc73d9a4970dc6a4ae1ca39551db8fd8c18a47cff71a46c4b822e0a02",
+        "git": "f4d5328b2f7ed324de5abd179bb82e2c03e5bea9",
+        "path": "localmart-min-bounce2-crop-v1-actual.log.part00"
+      },
+      {
+        "offset": 491520,
+        "bytes": 410699,
+        "sha256": "02f72c74bdb2d1b2b7da24987bd90a7d3e621fd66bda8ecf8d9fab4f024db5a5",
+        "git": "82d0e7709ddcc3b51304eac72f8dfe0fc8529aab",
+        "path": "localmart-min-bounce2-crop-v1-actual.log.part01"
+      }
+    ]
+  },
+  "evidence": "All 15 actual original/raw or derived comparison files exact Git object SHA; log split two exact contiguous parts with original full SHA/Git. Original duplicate receipts same Git object preserve both path aliases. No branch move and no changed gate or rerender."
+}

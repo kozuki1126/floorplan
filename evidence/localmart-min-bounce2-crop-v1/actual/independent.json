@@ -1,0 +1,173 @@
+{
+  "terminal": "HOLD_LOCAL_MART_MIN_BOUNCE2_CROP_GATE",
+  "qualityAdmission": false,
+  "wholeVisualAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "raw": {
+    "H32": {
+      "PNG": "df627004d4367b7c303f38df890646ab745725f37ac578552655bfba2e08e6a9",
+      "EXR": "9d91c2ebb09b0d19471da415811467958709e925fab281dbbb97e1ef0c97acf6",
+      "floatRGBSHA": "c55b4066524068fde898d437cc3cf6b7cdc7106d8740ca58e580f3315c0619ea",
+      "sampleCountSHA": "6a146b16eb4f2d1fd16cef143019e0d500555a6534da9721ca3534fdf5db5865"
+    },
+    "A0": {
+      "PNG": "f5e7f522324529d2fbd273098909cf2c2dacb279939e92511af8eab299fefca0",
+      "EXR": "8935b85447bedf3614779519a52b3c74db624912a9d3759e174061f2addcf619",
+      "floatRGBSHA": "94fa0d6f57412928162dee9cc7d91a49b53fbdc410a4bdea1cf6d2e6dfe54ac6",
+      "sampleCountSHA": "d0887e3d4a2e3476cd0926462ee652a8bcd2ad2418285de8b14955fb599a8695"
+    },
+    "B-min2": {
+      "PNG": "68b691d9b0240d3fbfb3810d3a5dcf4cfe16896fb342367c94bd48694dfb8894",
+      "EXR": "796bf33a3364ee4025c8c152229a5b12ac2b829b19c41aa3fdefa2cee85b5c14",
+      "floatRGBSHA": "5c52be73fdf35b13cfdb48eaf707bac96d78ed6ddb3243dae100b27c691fafc0",
+      "sampleCountSHA": "d0887e3d4a2e3476cd0926462ee652a8bcd2ad2418285de8b14955fb599a8695"
+    },
+    "A1": {
+      "PNG": "d64e5c8ef1d4051ad1bf85be83c156974d9a54e7f05d231cc6f37c33b83c71bb",
+      "EXR": "f6c97790d4a9a2c12d1c3cf6b6a69d8937da8ca841fde4c807fe5324082b1431",
+      "floatRGBSHA": "94fa0d6f57412928162dee9cc7d91a49b53fbdc410a4bdea1cf6d2e6dfe54ac6",
+      "sampleCountSHA": "d0887e3d4a2e3476cd0926462ee652a8bcd2ad2418285de8b14955fb599a8695"
+    }
+  },
+  "roi": {
+    "shelfBack": {
+      "fullBox": [
+        476,
+        92,
+        500,
+        112
+      ],
+      "role": "fx-mart-gondola1-2",
+      "H32HpStdDN": 48.96802958357012,
+      "A0HpStdDN": 30.659361020480787,
+      "BHpStdDN": 29.32513826930225,
+      "ratioVsA0": 0.9564823692741913,
+      "ratioVsH32": 0.5988629421826174,
+      "meanDeltaDN": 2.6253816666666836,
+      "linearMeanRelativeAbs": 0.033211349547273165,
+      "linearMedianRelativeAbs": 0.035566044678521945
+    },
+    "tanFront": {
+      "fullBox": [
+        540,
+        180,
+        563,
+        193
+      ],
+      "role": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-2_-1_1200_1_4",
+      "H32HpStdDN": 30.43951224650214,
+      "A0HpStdDN": 23.21486093135226,
+      "BHpStdDN": 17.418768961129075,
+      "ratioVsA0": 0.7503283785605015,
+      "ratioVsH32": 0.5722420523716079,
+      "meanDeltaDN": 0.7700936454849483,
+      "linearMeanRelativeAbs": 8.284835730028963e-05,
+      "linearMedianRelativeAbs": 0.04124811931411484
+    },
+    "blueFront": {
+      "fullBox": [
+        477,
+        150,
+        492,
+        166
+      ],
+      "role": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-2_-1_1200_1_3",
+      "H32HpStdDN": 36.911778031240075,
+      "A0HpStdDN": 22.893134882987265,
+      "BHpStdDN": 19.426861375149837,
+      "ratioVsA0": 0.8485889536075139,
+      "ratioVsH32": 0.5263052177737962,
+      "meanDeltaDN": 1.387549166666659,
+      "linearMeanRelativeAbs": 0.008454208996795979,
+      "linearMedianRelativeAbs": 0.02582341386426169
+    }
+  },
+  "edge": {
+    "A0": {
+      "contrastDN": 22.704756363636378,
+      "positionPx": -0.9718371149663702,
+      "widthPx": 3.133281455623726
+    },
+    "B": {
+      "contrastDN": 22.236178181818204,
+      "positionPx": -1.1591603752965438,
+      "widthPx": 1.1829755259321173
+    },
+    "contrastRatio": 0.9793621136332191,
+    "shiftPx": 0.18732326033017366,
+    "widthGrowthPx": -1.9503059296916088,
+    "sourceRows": 55
+  },
+  "historicalFullB32CropParityDiagnostic": {
+    "maxDeltaDN": 2,
+    "diffPixels": 17313,
+    "notGate": true
+  },
+  "cost": {
+    "renderRatio": 1.3524111236401304,
+    "captureRatio": 1.352321444907772,
+    "rssRatioVsA0": 1.0004657416276352,
+    "perArm": {
+      "H32": {
+        "renderSeconds": 24.670571294002002,
+        "captureSeconds": 24.692744549000054,
+        "rssPeakKiB": 882408,
+        "memAvailableMinKiB": 4312388
+      },
+      "A0": {
+        "renderSeconds": 61.762209477994475,
+        "captureSeconds": 61.77437821499916,
+        "rssPeakKiB": 910376,
+        "memAvailableMinKiB": 4295788
+      },
+      "B-min2": {
+        "renderSeconds": 82.01659176500107,
+        "captureSeconds": 82.02586995699676,
+        "rssPeakKiB": 910800,
+        "memAvailableMinKiB": 4296016
+      },
+      "A1": {
+        "renderSeconds": 59.527227338003286,
+        "captureSeconds": 59.536823742004344,
+        "rssPeakKiB": 902008,
+        "memAvailableMinKiB": 4277532
+      }
+    }
+  },
+  "sourceScope": "Local exact same-camera 200x135 physical crop only; H32 and fixed96 controls; spatial HP texture proxy, not temporal noise. No whole CG/video/native quality admission.",
+  "gates": {
+    "allActualCountPassesExactFixedSamples": true,
+    "A0A1DecodedExact": true,
+    "A0A1FloatExact": true,
+    "A0A1CountExact": true,
+    "shelfBackSameSourceOwnerPure": true,
+    "shelfBackNoiseReductionVsA0AtLeast15pct": false,
+    "shelfBackNoiseReductionVsH32AtLeast30pct": true,
+    "shelfBackMeanDeltaDN5": true,
+    "shelfBackLinearMean5pct": true,
+    "shelfBackLinearMedian10pct": true,
+    "tanFrontSameSourceOwnerPure": true,
+    "tanFrontNoiseReductionVsA0AtLeast15pct": true,
+    "tanFrontNoiseReductionVsH32AtLeast30pct": true,
+    "tanFrontMeanDeltaDN5": true,
+    "tanFrontLinearMean5pct": true,
+    "tanFrontLinearMedian10pct": true,
+    "blueFrontSameSourceOwnerPure": true,
+    "blueFrontNoiseReductionVsA0AtLeast15pct": true,
+    "blueFrontNoiseReductionVsH32AtLeast30pct": true,
+    "blueFrontMeanDeltaDN5": true,
+    "blueFrontLinearMean5pct": true,
+    "blueFrontLinearMedian10pct": true,
+    "edge55SourceRowsExact": true,
+    "edgeContrast80to125": true,
+    "edgeShiftAtMost1px": true,
+    "edgeWidthGrowthAtMostQuarterPx": true,
+    "preArm4GiB": true,
+    "duringArm3GiB": true,
+    "BRenderCostAtMost1p25x": false,
+    "BCaptureCostAtMost1p25x": false,
+    "BRssBound": true,
+    "A1RssRetentionBound": true
+  }
+}
