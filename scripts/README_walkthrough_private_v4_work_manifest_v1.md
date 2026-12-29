@@ -1,0 +1,11 @@
+# W5 V4 one-frame work manifest (offline, dormant)
+
+Read-only actual package preflight + selected exact source/camera/frame identity + optional independently verified staged observation. This is not an executor, encoder, UI integration, quality approval or new ledger. It accepts the existing strict V4 _private native-library producer_ evidence profile only (five-entry ZIP, original native, original camera sidecar, worker receipt, supervisor receipt and their pins). An arbitrary browser/app ZIP alone is not sufficient; an actual App-producer attestation/profile is a distinct future task. No package-supplied commands are read/executed.
+
+Run `python -B scripts/walkthrough_private_v4_work_manifest_v1.py --help` for explicit file/hash arguments. Choose exactly one index and resolution/sample/seed, pass host-available KiB, tmp-free KiB, active-child count. Those are supplied observations, not authenticated live resource checks. A fresh independent guard and external exact configuration/one-frame authorization are required later. No command or permit is emitted, including on PASS, resource recovery, or cancellation. Output manifest is deterministic JSON with exact frame/source/pose/GLB identity, fixed resource reference policy and remaining gates. A previous manifest must be explicitly pinned; a stale frame/source or altered/disappearing existing observation fails closed. Cancellation is terminal for that manifest chain. No automatic reuse, progress credit, filtering or resume dispatch.
+
+Optional all-six observed files and pins use the already-adopted independent frame observation validator; fresh package-derived job and archived job receipt must be semantically byte-canonical equivalent. Raw EXR, if declared by original capture, remains pending independent diagnostic via existing raw validator; no EXR synthesized or automatically filtered here.
+
+Test command (explicit fixture directory):
+`PYTHONDONTWRITEBYTECODE=1 python -B scripts/test_walkthrough_private_v4_work_manifest_v1.py --fixture-dir /path/to/exact-w5-slot48-fixture`
+11 tests use the exact archived job+capture fixture; package positive replay not performed in this new stage, historical private package preflight remains separate. Negative missing package input tested. No native edits, renderer launch, new frame, normal exports, or branch changes.
