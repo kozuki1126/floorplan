@@ -1,0 +1,1017 @@
+{
+  "schema": "catalog-support-compact1319-native-raw-v2-actual-exact-archive-v1",
+  "terminal": "CATALOG_SUPPORT_RAW_V2_ISOLATED_ABA_RAW_PASS_ONLY_ARCHIVED",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "prereg": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+  "workerGit": "a42e64ab79d24a527d9c533cf503df22d22b993c",
+  "independentAuditGit": "cb94ecacea0f988c3ab968b93aa331f8727decf6",
+  "firstRawV1HoldPreserved": {
+    "manifest": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+    "originals": [
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0.log",
+        "bytes": 1506,
+        "sha256": "77c50309e8a94cdda683c4fbd298ecc163daa152da7bf25ff956dfacabf6e98a",
+        "git": "e8f829c9f52c1e67e94eab9075304ebffe105c70"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-B.log",
+        "bytes": 1116,
+        "sha256": "eb23ce7eedbc17a2df8d4692da7b18b610290be56078910958193d4a847f8397",
+        "git": "291de7d0799e6ec60e2b2b02c70ddff6a2ec028f"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/receipt.json",
+        "bytes": 1625,
+        "sha256": "6073683822d3d5003e125bed51544a97d3bc0ca209e5a85e798cfd8b14edc5b4",
+        "git": "9c2ad827ce67304c3430660480708f2ffcb21ce7"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/ordinary-plan.svg",
+        "bytes": 73154,
+        "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/plan.dxf",
+        "bytes": 53163,
+        "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+        "git": "dd1838edca689944721b0baee455879323a739ae"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/native.json",
+        "bytes": 49032,
+        "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/fixtures.csv",
+        "bytes": 9795,
+        "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/zones.csv",
+        "bytes": 860,
+        "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+      }
+    ],
+    "hibikiNoSvgOrFourInFirstHold": true,
+    "BNoOutput": true
+  },
+  "actual": {
+    "arms": [
+      "A0",
+      "B",
+      "A1"
+    ],
+    "eachTest": [
+      1,
+      1
+    ],
+    "rawFilesPerArm": 14,
+    "rawOriginalCount": 42,
+    "uniqueRaw": 14,
+    "oldHistoricalAliasesPerUnique": 10,
+    "newHibikiRawUnique": 4,
+    "BAndA1Aliases": 28,
+    "independentDirectExact42": true,
+    "positiveSvgCases": [
+      "yoru",
+      "atelier"
+    ],
+    "negativeSvgCase": "hibiki",
+    "negativeExactError": "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+    "noHibikiSvg": true,
+    "allThreeFourNativeOutputsExact": true,
+    "browserActual": false,
+    "uiEventActual": false,
+    "realDownload": false,
+    "pdfActual": false,
+    "glbActual": false,
+    "zipActual": false,
+    "publicActivation": false,
+    "adoption": false
+  },
+  "originals": [
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "phase": "A0",
+      "relative": "atelier/fixtures.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/fixtures.csv",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "phase": "A0",
+      "relative": "atelier/native.json",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/native.json",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "phase": "A0",
+      "relative": "atelier/ordinary-plan.svg",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/ordinary-plan.svg",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "phase": "A0",
+      "relative": "atelier/plan.dxf",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/plan.dxf",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "phase": "A0",
+      "relative": "atelier/zones.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/zones.csv",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "phase": "A0",
+      "relative": "hibiki/fixtures.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "phase": "A0",
+      "relative": "hibiki/native.json",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "phase": "A0",
+      "relative": "hibiki/plan.dxf",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "phase": "A0",
+      "relative": "hibiki/zones.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "phase": "A0",
+      "relative": "yoru/fixtures.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/fixtures.csv",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "phase": "A0",
+      "relative": "yoru/native.json",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/native.json",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "phase": "A0",
+      "relative": "yoru/ordinary-plan.svg",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/ordinary-plan.svg",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "phase": "A0",
+      "relative": "yoru/plan.dxf",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/plan.dxf",
+        "git": "dd1838edca689944721b0baee455879323a739ae",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "phase": "A0",
+      "relative": "yoru/zones.csv",
+      "directExactA0": false,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv",
+      "aliasOfA0": false,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/zones.csv",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "phase": "B",
+      "relative": "atelier/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/fixtures.csv",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "phase": "B",
+      "relative": "atelier/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/native.json",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "phase": "B",
+      "relative": "atelier/ordinary-plan.svg",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/ordinary-plan.svg",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "phase": "B",
+      "relative": "atelier/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/plan.dxf",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "phase": "B",
+      "relative": "atelier/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/zones.csv",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "phase": "B",
+      "relative": "hibiki/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "phase": "B",
+      "relative": "hibiki/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "phase": "B",
+      "relative": "hibiki/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "phase": "B",
+      "relative": "hibiki/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "phase": "B",
+      "relative": "yoru/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/fixtures.csv",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "phase": "B",
+      "relative": "yoru/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/native.json",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "phase": "B",
+      "relative": "yoru/ordinary-plan.svg",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/ordinary-plan.svg",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "phase": "B",
+      "relative": "yoru/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/plan.dxf",
+        "git": "dd1838edca689944721b0baee455879323a739ae",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "phase": "B",
+      "relative": "yoru/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/zones.csv",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "phase": "A1",
+      "relative": "atelier/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/fixtures.csv",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "phase": "A1",
+      "relative": "atelier/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/native.json",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "phase": "A1",
+      "relative": "atelier/ordinary-plan.svg",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/ordinary-plan.svg",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "phase": "A1",
+      "relative": "atelier/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/plan.dxf",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "phase": "A1",
+      "relative": "atelier/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/generic-opening-detail-1317-v3-source-actual/cases/atelier/ordinary-A0/zones.csv",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+        "manifestGit": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "phase": "A1",
+      "relative": "hibiki/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "phase": "A1",
+      "relative": "hibiki/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "phase": "A1",
+      "relative": "hibiki/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "phase": "A1",
+      "relative": "hibiki/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "phase": "A1",
+      "relative": "yoru/fixtures.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/fixtures.csv",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "phase": "A1",
+      "relative": "yoru/native.json",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/native.json",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "phase": "A1",
+      "relative": "yoru/ordinary-plan.svg",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/ordinary-plan.svg",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "phase": "A1",
+      "relative": "yoru/plan.dxf",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/plan.dxf",
+        "git": "dd1838edca689944721b0baee455879323a739ae",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "phase": "A1",
+      "relative": "yoru/zones.csv",
+      "directExactA0": true,
+      "remotePath": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv",
+      "aliasOfA0": true,
+      "localDirectByteExact": true,
+      "gitReadbackExact": true,
+      "historicalAlias": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-A0/yoru/zones.csv",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+        "manifestGit": "938d750607c77d5bb9692f20f0919e76b86fea5d",
+        "byteExact": true
+      }
+    }
+  ],
+  "arms": {
+    "A0": {
+      "receipt": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/receipt.json",
+        "bytes": 4312,
+        "sha256": "2923040025879be57e37977da26184a0ca2787588e0e77504792affe3414a6ec",
+        "git": "b2ba0a1c08ed33778bb6c92cdbc09631fcda1638"
+      },
+      "log": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0.log",
+        "bytes": 241,
+        "sha256": "dd11884cd8bf118bcfdfa6fc263ee9b8481383af71d5d8b8a758deec0e111783",
+        "git": "8732c714059e88752ede37e105d4728a01ae1570"
+      }
+    },
+    "B": {
+      "receipt": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-B/receipt.json",
+        "bytes": 4397,
+        "sha256": "e5f6c6b96798eeafb6f7234dc7c18bcc7e37a07f39dacca027c6130a7760cc7e",
+        "git": "d7e67a0f00f899fc1fb4a634b3c9de2e0510ec23"
+      },
+      "log": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-B.log",
+        "bytes": 240,
+        "sha256": "b035960b3adc07ab31dc91b121a201b64e30fb8da58cdb898e2f14c23ca884ba",
+        "git": "ae8185ff5bc9f8da546e0b20b93dd2e6191830e9"
+      }
+    },
+    "A1": {
+      "receipt": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1/receipt.json",
+        "bytes": 4399,
+        "sha256": "e69eeaf40948f27c422ef642b3d133c5366dfbe57195f744fc78260973318f78",
+        "git": "4fadab265b498be4499aa9bb036d126938527e38"
+      },
+      "log": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A1.log",
+        "bytes": 241,
+        "sha256": "43ffb96953eacfa2f666cecadf01e5f9ddac5b3c703ac071e073cb2026d51ff9",
+        "git": "77eec39405e4c896f992d026d000ed0fa198d764"
+      }
+    }
+  },
+  "independent": {
+    "path": "/tmp/catalog-support-compact1319-native-raw-v2-independent.json",
+    "bytes": 1293,
+    "sha256": "f73aa0c6ebc55c01b1f30b604bb79f3a5eef7da414a6378f77d8ee29987c7563",
+    "git": "c7a34fcfbde158449dd73a039c207abd74f5b136"
+  },
+  "archiveReadback": {
+    "uniqueRaw14AndMetadata7Exact": true,
+    "GitReadbackForAllOriginalsViaVerifiedExactAliases": true,
+    "allB_A1RawLocalByteComparedToA0": true,
+    "noDuplicateRawBlobReuploadForHistoricalAliases": true
+  },
+  "gitPathMap": [
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aefcde49518b1d56ef84312491bda7097b74016b"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd1838edca689944721b0baee455879323a739ae"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2ba0a1c08ed33778bb6c92cdbc09631fcda1638"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8732c714059e88752ede37e105d4728a01ae1570"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/B/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e67a0f00f899fc1fb4a634b3c9de2e0510ec23"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/B.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae8185ff5bc9f8da546e0b20b93dd2e6191830e9"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A1/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fadab265b498be4499aa9bb036d126938527e38"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/A1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77eec39405e4c896f992d026d000ed0fa198d764"
+    },
+    {
+      "path": "evidence/catalog-support-compact1319/native-raw-v2-actual/independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7a34fcfbde158449dd73a039c207abd74f5b136"
+    }
+  ],
+  "branchRefChangedByAgent": false
+}
