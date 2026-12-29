@@ -1,0 +1,1578 @@
+{
+  "status": "PASS_SOURCE_ONLY_COMBINED_COMPATIBILITY_NO_ACTUAL_BUILD",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "combinedSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "baseScripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "deltaSources": {
+    "compact": {
+      "candidateSource": [
+        1494,
+        "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+      ],
+      "deltaCount": 4,
+      "delta": {
+        "src/components/InspectorCompactWallGapDisclosureV1.tsx": [
+          3139,
+          "d98828e736519ccbbb06a80a8be6e5840540955bd313041ad624e54a3d4f121c"
+        ],
+        "src/components/InspectorCompactWallGapDisclosureV1.test.tsx": [
+          4036,
+          "6fe6cb567db1db2ed25e567258d74348cd9ec50ad075f95e1156636811c0eafb"
+        ],
+        "src/lib/inspectorCompactWallGapBuildV1.ts": [
+          7168,
+          "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8"
+        ],
+        "src/lib/inspectorCompactWallGapBuildV1.test.tsx": [
+          4951,
+          "bd0b9166885ebd210cdffca2c8ae347e4116f1c2197dda61fe033083972c1650"
+        ]
+      },
+      "viteSHA256": "f1f33fcee3be11c70a7d5553555a83b33ec4c61637a0f3b2b0c53bb137ab48cb"
+    },
+    "tenant": {
+      "candidateSource": [
+        1495,
+        "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+      ],
+      "deltaCount": 5,
+      "delta": {
+        "src/components/TenantHandoffCoveragePanelV1.tsx": [
+          4008,
+          "63208115b7538045764e1f419b2e13ee462d6a22ef129e925b74eab817815c03"
+        ],
+        "src/lib/tenantHandoffCoverageV1.test.tsx": [
+          5242,
+          "18e43f7a6f83cbaf066284a8b4316e806d079d6907d3ed963f59050a2077ff13"
+        ],
+        "src/lib/tenantHandoffCoverageV1.ts": [
+          7510,
+          "bdf1c3a83ecaf3152717bb07efa8d89b913c39d0c40c2c729ed427938008a77d"
+        ],
+        "src/lib/tenantHandoffCoveragePrivateBuildV1.ts": [
+          3598,
+          "14d6181c00b53d38e308098bcf61abaca828230677e9062adc490d8c2da55fc3"
+        ],
+        "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts": [
+          2173,
+          "46111ae8237409673058fde0f43e5d2987f0927d7c221ccd83be95786ffc10dc"
+        ]
+      },
+      "viteSHA256": "e435a3b19e2d1359abfcf34adf36b412f7d7fbe099f5047f5f35a3f7e660705f"
+    },
+    "archiveBL031": {
+      "candidateSource": [
+        1495,
+        "7d7d4a4e4aa6cd407e755d2009165d21f68ba8fb745bb3278580eb9f50062305"
+      ],
+      "deltaCount": 5,
+      "delta": {
+        "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx": [
+          7071,
+          "16f0d3528f451a19a7ef349254217e3f2673062b5bae41e2bb67e85b52cc35cb"
+        ],
+        "src/lib/archiveBL031PrivateLegacyTransformV1.ts": [
+          1708,
+          "faed79ec53e687ade758343785c51cacececb8b4877ae0a8d02628adbe54088c"
+        ],
+        "src/lib/archiveBL031PlanComparisonV1.ts": [
+          7223,
+          "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6"
+        ],
+        "src/lib/archiveBL031PlanComparisonV1.test.tsx": [
+          7537,
+          "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6"
+        ],
+        "src/components/ArchiveBL031PlanComparisonCardV1.tsx": [
+          4647,
+          "71d2acc08f63d206e1cd7d70412787c6f77c340e4689bbbbbe9e3015d4db099a"
+        ]
+      },
+      "viteSHA256": "a908b17e5f3353cd524a7caaa6772a7e21e49032ff94c58b68d3f8f09d834656"
+    }
+  },
+  "sourceDeltaFilesDisjoint": true,
+  "existingBaseSourceFilesUnchanged": true,
+  "expectedMergedViteSHA256": "1d63d63c7ff1964cd4b970d33388aa794bbd594bd073d95dd1f118ca6530cc07",
+  "expectedMergedViteBytes": 20287,
+  "disjointViteHunks": [
+    {
+      "label": "compact",
+      "op": "insert",
+      "start": 27,
+      "end": 27
+    },
+    {
+      "label": "compact",
+      "op": "insert",
+      "start": 142,
+      "end": 142
+    },
+    {
+      "label": "tenant",
+      "op": "insert",
+      "start": 15,
+      "end": 15
+    },
+    {
+      "label": "tenant",
+      "op": "insert",
+      "start": 30,
+      "end": 30
+    },
+    {
+      "label": "tenant",
+      "op": "insert",
+      "start": 53,
+      "end": 53
+    },
+    {
+      "label": "tenant",
+      "op": "replace",
+      "start": 152,
+      "end": 153
+    },
+    {
+      "label": "archiveBL031",
+      "op": "insert",
+      "start": 22,
+      "end": 22
+    },
+    {
+      "label": "archiveBL031",
+      "op": "insert",
+      "start": 107,
+      "end": 107
+    },
+    {
+      "label": "archiveBL031",
+      "op": "insert",
+      "start": 109,
+      "end": 109
+    }
+  ],
+  "tenantConflictFlagCount": 23,
+  "tenantConflictFlagsExactPositiveUnion": true,
+  "priorPositiveCount": 27,
+  "priorNegativeCount": 77,
+  "combinedPositiveCount": 28,
+  "combinedNegativeCount": 100,
+  "combinedRequestedActualModeCount": 128,
+  "positiveModes": [
+    {
+      "mode": "archive",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1"
+      },
+      "priorProcessSHA256": "f6a8d6ceff347addcddf8a2d47eeb87952ee4299bed34b9436718ac0ef2f7bf1",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "archive-v2",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1"
+      },
+      "priorProcessSHA256": "a1ecea1c68eddaddeee47a56ca86516aa9538e4fed1c5ff5ac3be4c25a7ce166",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "archive-v3",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "dd39013de900b123da1c14dc24ebdc241d89f4b54dbf6d07b2166c3b1d32601e",
+      "expected": "index-only-change"
+    },
+    {
+      "mode": "atelier",
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "cdf922c04768245590e508170e5a39cb6d68f60f87ad4d535c953cf9d878ccc1",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "catalog",
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1"
+      },
+      "priorProcessSHA256": "42633e5e747c3901c22c9783e921fb3857709c1e13f8a34f345c6ae5165d98a9",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "compact-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "8b09493b96a92ec714a322cd7f1769fa0dd750c3756919bb396a3720521476b5",
+      "expected": "index-only-change"
+    },
+    {
+      "mode": "compact",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "dcf242a7c7fb4bcc4a0b74bb6dbb6e9f9a427f2e123deba711a475a311efa813",
+      "expected": "index-only-change"
+    },
+    {
+      "mode": "extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1"
+      },
+      "priorProcessSHA256": "b096af6dc960cc69621c75fa761979ccfa75883be248253b89e442da50a1b50e",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "external",
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorProcessSHA256": "7f3f87261276ce4775267e261029678ddd5c7e54287e1b3cc30624c3793816e2",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "floor",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1"
+      },
+      "priorProcessSHA256": "b40dc9f29d9d9d493b82effccecefb4d1bdf67f69fb7235ae32649dd1792ca04",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "fos",
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1"
+      },
+      "priorProcessSHA256": "88be1cd9e57c4b18a41afdecbc06220e7cc05271ff2988402e642c95706244d5",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "full",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "priorProcessSHA256": "c39a14012beacc328111c68cad1abd112b72e61828c8ee00241e9a9441626629",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "generic-opening",
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "449201f9cb39c3523d1a14244ef3da7fcde2a7cb9f7f7cdf43339af3f0275ce2",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "h1",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "16257297910e2d118c68c8f872e8acfc5019bac8572456b79c5a89fea1226697",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "hibiki",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "3a895b2c7f3262b043ae79cc5a4b6a5cc94622d4925f3eaeed7dea2bc219825e",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "hibiki-v1",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "54fa4ae942ec112e83a2058d53e188c76d3094c0b790fab106f18884a4043758",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "hibiki-v3",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "86b78d908372f6a6dd95dfe25d650a59dde4714671514487a549f837c2e54010",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "ime-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorProcessSHA256": "bbab05fd335b1793a753a3c2858cb21bea1ba9c8511fc5a54c306125615d44bb",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "ime",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorProcessSHA256": "ea9805d0c06db49dd779bc103a5379306f444ba9a0c93029b33775cef0316bdd",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "keyboard-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorProcessSHA256": "5388b6d0e8e9bb403e9d25724b0a09609dc789ece21661c652b5fe62a435d609",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "keyboard",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorProcessSHA256": "7d113860347ed665466fb30c05a13a1de5cfc00d33d41c1a1a3be1acf9aee820",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "modifier",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1"
+      },
+      "priorProcessSHA256": "26266e9dc6cadae0692a3777445b2a035c3ca70f05848303da3641aa36376050",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "off",
+      "flags": {},
+      "priorProcessSHA256": "7f93fb46e12483f8b334c7a584c4f3e8b5a4a2fa62bb598dc892ddda504fa53f",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "opening",
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "4aca48ddb29f7a203548c2ae363ab9ce55d8391ccde5509aae15267405006710",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "v4",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "fef17cd459b25e7e716612d097b6d34fbf6b4f599c8ec635aa65309878b19d69",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "walkthrough",
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "0695d008f7531ab503f08a4456051e47127c406a1bb2d561233c01b3b5df9474",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "yoru",
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "e3a89f8d21eeed362e6afb4a3d305a324d78f26213d93497682742ad0e096349",
+      "expected": "all-output-files-exact"
+    },
+    {
+      "mode": "tenant",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1"
+      },
+      "expected": "new private output only"
+    }
+  ],
+  "inheritedNegativeModes": [
+    {
+      "mode": "compact-alone",
+      "flags": {
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "ddce9d9d196b15a57b8934a597d6c016cd26e6cd380c20885ebb49dcd29d07d0"
+    },
+    {
+      "mode": "compact-external-conflict",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "03177511e3bff54c5d02a4570d003fa02b442e3ee843b7f1e8a177271a359d49"
+    },
+    {
+      "mode": "compact-full-conflict",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "418ba4f2de487c8d44aa5404d0c2993eee6a093a44a296921675cdf42a1bec25"
+    },
+    {
+      "mode": "compact-no-ime",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "priorProcessSHA256": "0ca8158aca37e0eeab1e4e3715b7c17eebaf48d14d6af5f3e9fdf9d8d4752ff1"
+    },
+    {
+      "mode": "h1-alone",
+      "flags": {
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "b6203b40a7e1dee65fac5323fbbee456a461605834092451504762f03cca7db3"
+    },
+    {
+      "mode": "h1-conflict-00",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "b00d743d2aa73e7ee2fc9535dbc12f3f05f50930bb120747db2894604b7023a7"
+    },
+    {
+      "mode": "h1-conflict-01",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "9e26fde04257254ec1f9faab3abbd57cbb4bbca34b1e0846b0d3675a8b393d39"
+    },
+    {
+      "mode": "h1-conflict-02",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "eaf6efe853a2eb65f9ea4d975b313d771368891b3ce50bb144c28a9a969f139a"
+    },
+    {
+      "mode": "h1-conflict-03",
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "ffd140b516e1eb5f4c2c34254a8b8425bcff69f15eaf41f10021827d59d55922"
+    },
+    {
+      "mode": "h1-conflict-04",
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "e7863ee7453134dda1c7f8b7067b3606b26a5f0ecbdd54e60db482f2600c9639"
+    },
+    {
+      "mode": "h1-conflict-05",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "0bd2aeaa9349ef3d6535b86a0c7c10fe4149499a22d702730e80fdff3f5cfe5f"
+    },
+    {
+      "mode": "h1-conflict-06",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "35159ecc91e31eaedb5dbfc1d7f8134a68e8c5f9af235261a771e20008fd4e5a"
+    },
+    {
+      "mode": "h1-conflict-07",
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "92dfed3f47b45a457267636ead8788bd36a751bd258db2127358ae3ea22f50b6"
+    },
+    {
+      "mode": "h1-conflict-08",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "9fb9992f331ec7d07998a748127b9818d536cc0da68d056ad244b855ee1aeefb"
+    },
+    {
+      "mode": "h1-conflict-09",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "147bf6a5d701f606a15d81e48e9e4363c5ddce933a71a0bd17abf30e4fbc7eca"
+    },
+    {
+      "mode": "h1-conflict-10",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "7f515f23e6a90dc0308145fd5e1c23c5255eec6fd494aedb7c52742212ad826a"
+    },
+    {
+      "mode": "h1-conflict-11",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "e29e0f63ba6ce968a77a38d435c669f6e13d414df737f52ce634161018fa99ee"
+    },
+    {
+      "mode": "h1-conflict-12",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "f9023007cbfafa39949c340ecd25942da4abb46d8f30dfc7921e776110db7b38"
+    },
+    {
+      "mode": "h1-conflict-13",
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "a52c5f94ba97618fab90b944aed82b11af49fd2283a50232bfad92b7e72616bb"
+    },
+    {
+      "mode": "h1-conflict-14",
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "819a4e4ebb34a9410cc76e1f99a5f30557b464be4eeb89ce3376b005f357b125"
+    },
+    {
+      "mode": "h1-conflict-15",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "be9a514facd2ebb58f64078f170690d68eddcb20c1c3fbb807191a0d1e933a2f"
+    },
+    {
+      "mode": "h1-conflict-16",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "35f13b2a527865bfea97800223405db09e9abe96ce9b67496467a515a21e48fa"
+    },
+    {
+      "mode": "h1-conflict-17",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "29595ee74a4c24ebe6f60a375e5cc83eba9060c5581c406e5dedf378c77a790f"
+    },
+    {
+      "mode": "h1-conflict-18",
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "9a7d2d8fff41a10181a744b8daeeb11b6804c1b9f7eb3fe6f96cb0d79f66258b"
+    },
+    {
+      "mode": "h1-conflict-19",
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "d4a3d68f77f43e1348828715630cc01d8dbc28c0caf2c47584ac622c948a6985"
+    },
+    {
+      "mode": "h1-conflict-20",
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "47143713e766c8dc432da17d61a8b53c685263f88a873c1dcc39fe1cb96a7e2d"
+    },
+    {
+      "mode": "ime-alone",
+      "flags": {
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorProcessSHA256": "e876239ea3d4f1134df00edd75e8a4a18fa8fde5a4c29587dfe20b772e9de37b"
+    },
+    {
+      "mode": "ime-external-conflict",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorProcessSHA256": "154f62a4e7ba157ef862aaa32e36c6e88ad6a540a97fe47622a0d9ec53b1246d"
+    },
+    {
+      "mode": "ime-floor-alone",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "priorProcessSHA256": "2ffc9001e037142bb843f28560127bc9f355ee4ffe10600abebcded2b60e1a6f"
+    },
+    {
+      "mode": "ime-full-conflict",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "priorProcessSHA256": "a493ed8a8d8fac28be44e1548711ac32a7f2df1b0069a88eac5ffdca34a4ed8b"
+    },
+    {
+      "mode": "keyboard-alone",
+      "flags": {
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "priorProcessSHA256": "c8abca6a3170cb91d38ff75084da6e6929b1dffc491fbeeeb65171e7c0519ffa"
+    },
+    {
+      "mode": "keyboard-external-conflict",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "priorProcessSHA256": "25d11a62e684b45149a7a3d2070f0c2885ddbd2576e752e2d21987e0a4c83d0c"
+    },
+    {
+      "mode": "v3-alone",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "acf861a559084a5b4e17edebf4697dda38ca959fff8db37954c7deca7527dc31"
+    },
+    {
+      "mode": "v3-conflict-atelier",
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "690c9d2ccc3d4c360efcf8a0ff72420c4ba6beccff808e3867e34db3fb3749d8"
+    },
+    {
+      "mode": "v3-conflict-catalog",
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "068465efff80a10202d018bb1b1a86686984198cf66e95fe07bdecd1b3eb7bbf"
+    },
+    {
+      "mode": "v3-conflict-compact-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "3819f2cff8cd04f745678b6b630b8bd8c1fea99b30b46c224e3da813684c80df"
+    },
+    {
+      "mode": "v3-conflict-compact",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "8abb7500e97d549ad5ff83e17f4996e5ce899fd72151c47af3c795bf9bf8ecd5"
+    },
+    {
+      "mode": "v3-conflict-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "caef03e8ace0984fc21ca3ad5b8cfe921dee6f997248b9917aa25fcb94f81f7f"
+    },
+    {
+      "mode": "v3-conflict-external",
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "74f9b2890e73eef9680190d6c383691f5e17b866f11c56ca535970d18bbb9790"
+    },
+    {
+      "mode": "v3-conflict-floor",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "95e296f4d6c0093ff6c899345ccf96150d0c13798aa3e9e5efcb4ad079e2a41c"
+    },
+    {
+      "mode": "v3-conflict-fos",
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "0fd8a49105e3e2edd79694552af060de69fc2369779222d18b4f5a6d62add18a"
+    },
+    {
+      "mode": "v3-conflict-full",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "45f2cfe7f695574110fbcddcc2be3f5de106314f22ce61136771e9ca824b5513"
+    },
+    {
+      "mode": "v3-conflict-generic-opening",
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "b698bf3a0190a33921b28093ea82fefb21b1d6c27b4547af617089bea2b92697"
+    },
+    {
+      "mode": "v3-conflict-hibiki",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "38e91a17840d48ab7990039fab738b4d796bd6079f9c6a27f3dfedcfd64802b1"
+    },
+    {
+      "mode": "v3-conflict-hibiki-v1",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "5edfbf74512ef5eb89637de38f1baaee217b5c0652e212380799fae778045a9b"
+    },
+    {
+      "mode": "v3-conflict-hibiki-v3",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "0e79499062f74e73683851a9825fa632e6b945b923ef10b7e2261246d0389350"
+    },
+    {
+      "mode": "v3-conflict-ime-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "b45a6995b360116446a3e9f937433fbdbe7a08bc8ebc6c83d6260c795d49df36"
+    },
+    {
+      "mode": "v3-conflict-ime",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "8a7cc3988c7eb02a1b2ad44f38cb75aa70588474512b697c8482ff41bec8179f"
+    },
+    {
+      "mode": "v3-conflict-keyboard-extended",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "42ec340d3f28a347e0d50bb991f7e71037efe86e4d87f3641869432c74f27d3b"
+    },
+    {
+      "mode": "v3-conflict-keyboard",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "71aa6f49c71f0a3a928b5807eed0082a93c7f4f01a7ee49b391444790b1f6066"
+    },
+    {
+      "mode": "v3-conflict-modifier",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "937a170e1894688f316814d4547676b58e70c01724ba3bb056c828df7334c4d8"
+    },
+    {
+      "mode": "v3-conflict-opening",
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "fdbcb634825afc30a6824754b9adfce223438eb130bb48422e848590de9b9a93"
+    },
+    {
+      "mode": "v3-conflict-v4",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "71226b0f4e029cce51a8eac32ae8913d4b414f8189ecd5bea8eeb37876dbbf2a"
+    },
+    {
+      "mode": "v3-conflict-walkthrough",
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "7bd0ef6a1a25ece4eb25159abc29dfe6e62b2279c4b03c3644e0704c45b8b53d"
+    },
+    {
+      "mode": "v3-conflict-yoru",
+      "flags": {
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "cbf719ad9f98f29dcee757af6bd77208929aa8df9d337f13d8ff550f6346ff0d"
+    },
+    {
+      "mode": "v3-no-v1",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "ec80d03d1fa6fd17bfbf118381d39808bfe0700feb220a904813d59258d6990f"
+    },
+    {
+      "mode": "v3-no-v2",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "priorProcessSHA256": "cd5c6f4c9d9a7f848ebd5b4f503ef90fc09b0fc0a7614f9a3367b22859c65061"
+    },
+    {
+      "mode": "yoru-conflict-00",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "1401bc47d6c916641e4f2ad629a7c94421c9ae77c6f4beac1594f2e49e66cd87"
+    },
+    {
+      "mode": "yoru-conflict-01",
+      "flags": {
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "27d3c78ef1a762784096a453a3ce41fa251652fba5556444d2b88962899f13dd"
+    },
+    {
+      "mode": "yoru-conflict-02",
+      "flags": {
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "1ba2b996419f3c18d18fe73d720988d99464bbfd1e62d3947ace7ea8d356b877"
+    },
+    {
+      "mode": "yoru-conflict-03",
+      "flags": {
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "3aadb61a60fe9d62c6da7e5d6f1f66710b7e307acea9614f7fa44101b46144ce"
+    },
+    {
+      "mode": "yoru-conflict-04",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "6a0aafe31b1c96839fcbfeb34f1631aa7ccc6e73a08779f86522c8ec2c787734"
+    },
+    {
+      "mode": "yoru-conflict-05",
+      "flags": {
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "fe7eaeb492ea0d84045973627e86c1b412aeb94696c9fae9ec440fae46ea2d29"
+    },
+    {
+      "mode": "yoru-conflict-06",
+      "flags": {
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "444c6561985e8c4d2dff0cdb13d1ecb7fb86f9266066cac06e75f9848a12389a"
+    },
+    {
+      "mode": "yoru-conflict-07",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "3a61a4fb0cbed37f64cb4f9be7019e73ee401bb5ba2b03dd713371ac0e598658"
+    },
+    {
+      "mode": "yoru-conflict-08",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "cc8133d62b1c30352377e33af0dd18219e6a65235102c1ed44bcaf99ed9907b6"
+    },
+    {
+      "mode": "yoru-conflict-09",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "5905a42b5b0d529880f0fac658ec437651b783abf82cde14796c0e47689d8b98"
+    },
+    {
+      "mode": "yoru-conflict-10",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "60509e7998a025d8ae0264008a8b509393c4e7063b07bbfba244e96a4e1f8335"
+    },
+    {
+      "mode": "yoru-conflict-11",
+      "flags": {
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "2e79e521c370409debf82146142b67a6fd9e3e87600ca06534f65a92cd6c4122"
+    },
+    {
+      "mode": "yoru-conflict-12",
+      "flags": {
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "dd0f536be3f0ec9a479e8b6157fd61213bad2b3106beed6c32dd8c5beacbac40"
+    },
+    {
+      "mode": "yoru-conflict-13",
+      "flags": {
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "d0f5cd7685373feaedb647fab431835c3c0379cd95d80a837cac825768d410af"
+    },
+    {
+      "mode": "yoru-conflict-14",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "d8e28a59ecd1bb311300072ef5a698eae2c8b10076568d1fbfd283efbe219daf"
+    },
+    {
+      "mode": "yoru-conflict-15",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "36df785791f047fc95171ae5ca23f30da6f715021fcfc43a220c29f7be6e21eb"
+    },
+    {
+      "mode": "yoru-conflict-16",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "1810eb3d2bd820d0726a86e2a3f9dfeca66a15f2068454c95979edb66833015e"
+    },
+    {
+      "mode": "yoru-conflict-17",
+      "flags": {
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "124e4b24691b62e8020cee8f9ade3e1c22e4c7bc15b9ff2e4cab85dae6c78660"
+    },
+    {
+      "mode": "yoru-conflict-18",
+      "flags": {
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "5e322e168123cf837e0fe0db23f9416686cf0877b2c4c688d258c23c438e934b"
+    },
+    {
+      "mode": "yoru-conflict-19",
+      "flags": {
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "priorProcessSHA256": "d7c03e60f9f600f09b145e16d3b20b0953b83c81e99e88379d26eb1029ca4464"
+    }
+  ],
+  "newTenantNegativeModes": [
+    {
+      "mode": "tenant-single-conflict-00",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-01",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-02",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-03",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-04",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-05",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-06",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-07",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-08",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-09",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-10",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-11",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-12",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-13",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-14",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-15",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-16",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-17",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-18",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-19",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-20",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-21",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-single-conflict-22",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    }
+  ],
+  "optionalCompositeRejectionsStructuralOnly": [
+    {
+      "mode": "tenant-conflict-archive",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-archive-v2",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-archive-v3",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2": "1",
+        "VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V3": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-atelier",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-catalog",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-compact-extended",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-compact",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+        "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-extended",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-external",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_BUILTIN_EXTERNAL_DELIVERY_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-floor",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-fos",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-full",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1",
+        "VITE_HIBIKI_FULL_NATIVE_PDF_V2": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-generic-opening",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-h1",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-hibiki",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-hibiki-v1",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-hibiki-v3",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-ime-extended",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-ime",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+        "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-keyboard-extended",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-keyboard",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+        "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-modifier",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1",
+        "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-opening",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-v4",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-walkthrough",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    },
+    {
+      "mode": "tenant-conflict-yoru",
+      "flags": {
+        "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE": "1",
+        "VITE_YORU_HIERARCHY_REFERENCE_V1_PRIVATE": "1"
+      },
+      "expected": "reject no dist"
+    }
+  ],
+  "optionalCompositeCount": 26,
+  "actualBuildsExecuted": false,
+  "noBranchMutation": true,
+  "notes": [
+    "Tenant resolver executes before other private resolution, rejects any of23 literal flags; no need legacy conflict array edits.",
+    "V3 BL031 only transforms exact legacy V1 panel path under existing V3; V1/V2 source/runtime unchanged. Compact only existing compact Inspector transform; tenant App transform isolated. No overlapping simultaneous source transforms.",
+    "Exact H1/default/old archive V1/V2 prior output receipts expected preserved; source-only, not actual merged builds."
+  ]
+}

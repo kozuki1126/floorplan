@@ -1,0 +1,54 @@
+{
+  "terminal": "COMBINED_TENANT_PRIVATE_FLAG_UNION_READONLY_SOURCE_ONLY",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "priorFreshModes": {
+    "total": 104,
+    "positive": 27,
+    "negative": 77
+  },
+  "tenantPrivateFlag": "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE",
+  "priorFlagUnion": 23,
+  "tenantOtherFlagSet": 23,
+  "exactSetEquality": true,
+  "priorAnyTenantFlag": false,
+  "resolverFirstBefore": "resolveHibikiHierarchyReferenceBuildV1",
+  "oldResolverOrderUnchanged": true,
+  "negativeText": "Private tenant handoff coverage cannot combine with another private pilot.",
+  "matrixExpected": {
+    "total": 128,
+    "positive": 28,
+    "negative": 100
+  },
+  "priorIndexOnlyIntendedChanges": {
+    "compact": 8,
+    "compact-extended": 8,
+    "archive-v3": 14
+  },
+  "newTenantOnly": {
+    "artifactCount": 8,
+    "nonIndexSameAsOff": 7
+  },
+  "priorModesOtherArtifactCount": {
+    "off": 8,
+    "archive": 10,
+    "archive-v2": 12,
+    "external": 259,
+    "h1": 8
+  },
+  "tenantSourceManifestGit": "66510326dea4864c7a6500d14afbb0d2eacd307b",
+  "tenantTargetActualManifestGit": "8fea808bba0a43f35fde98a8adff37c907047612",
+  "sourceAppSHA": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+  "transformedTenantAppSHA": "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e",
+  "tenantViteAnchors": [
+    "import before H1 import",
+    "resolver before H1 resolver",
+    "plugin after AppPath",
+    "plugin conditional first in plugins"
+  ],
+  "scope": "check+plan+explicit tenantContext only, standalone SSR empty, no canonical write, no normal export mutation",
+  "goldenSeparateOneOff": true,
+  "integratedActualNotRun": true
+}
