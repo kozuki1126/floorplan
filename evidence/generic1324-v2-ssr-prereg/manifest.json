@@ -1,0 +1,66 @@
+{
+  "schema": "generic1324-v2-actual-SSR-ABA-prereg-v1",
+  "terminal": "GENERIC_1324_V2_SSR_ABA_MATRIX_SOURCE_ONLY",
+  "normalSource": [
+    1324,
+    "fcf815181141e38456977f6447189da11d4faa4d17518cd6e6890566d5c68b13"
+  ],
+  "injectedSource": [
+    1324,
+    "258d7a62506b4ad8b3291104b8ac10efa782547b2954d790db876973ddd8ed60"
+  ],
+  "priorSourceFixManifest": "b99c8405ed6db1a30c3a6c7402848c5f644d3222",
+  "pins": {
+    "normalAppSHA": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+    "normalPanelSHA": "19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd",
+    "injectedAppSHA": "fd63be12fe8d9146ffea28c4fbd1021427d7514d04963c1c02baea7cf9a4a53d",
+    "injectedPanelSHA": "8e31857b9f6133dcff2907327b9e3fa6ffa48feca1448c495f425d4620c1416c",
+    "floorPilotUnchangedSHA": "92cb7fb12896b800a9b58b4947e500b562e0339512bd64a0d20cdbd7d56e7bbc",
+    "nativeCurrentActionReceiptSHA": "0528e9bbc262c01d32c7f33a0fddc6841add4d40ab0f413dfc50185b5412637b",
+    "privateTransformReceiptSHA": "dfa6722e45e79ff1bb373afac6127a888cce5066584192a67d96542ce0a55b5d",
+    "canonicalInputs": {
+      "atelier": "5c6d4daaa093f00e7c828c2ec226478bee110c34c1c6ae1378e395db4c8b0e87",
+      "mugi": "ba394ba7e96606b87bd631c103deaadec1c5f1934d8c2b0461370966bdc1272b"
+    }
+  },
+  "files": [
+    {
+      "path": "/tmp/generic-opening-private-ui-1324-v2-ssr-matrix.actual.worker.ts",
+      "bytes": 12679,
+      "sha256": "4be08cc6fdecbcb67c8d7177d67f8bf347186089282891b2fbaad4bfb503ceca",
+      "git": "a74a792f41a1e5229bf9d8e9447e4692ec9cebc6"
+    },
+    {
+      "path": "/tmp/verify-generic-opening-private-ui-1324-v2-ssr-matrix.py",
+      "bytes": 5075,
+      "sha256": "5f21cbcc030d025a8c75dfa9e04607b63924d0cff4d7e91f46e4cc0f8fee1bc9",
+      "git": "1d46790356ae4a4a8b57d2a77b3867ec883a858f"
+    }
+  ],
+  "matrix": {
+    "baseline": "A0 and A1 untransformed normal candidate stage copies; ordinary App/Panel SHA exact adopted; direct six independent legacy markup pairs; readOnly edit vs viewing+CG present per two native cases; one synthetic unsupported level and one synthetic unknown project",
+    "B": "physically injected stage same fresh action projection native documents, each of 4 eligible scenarios 16 missing/present masks 0..15 with valid boolean true, 12 malformed values (null/string/number independently for four) and three additional all-bound disabled scope/launch combos; unsupported two rows each",
+    "expectedA0": 6,
+    "expectedB": 128,
+    "expectedA1": 6,
+    "expectedBoundRawHTML": 16,
+    "expectedUnboundDirectExactAtWorkerThenAlias": 112,
+    "strict": "actual SSR byte string compare; remove only the exact preregistered private wrapper when marker expected; no useId renaming, no whitespace normalization, no dropping outside elements. Disabled, role relations, button label, caution, height, aria-busy, ordinary labels; exactly zero callback invocations; document and full source inventory exact before/after.",
+    "hold": "On each B row fail, save raw failing HTML and continue all rows. Final test HOLD if any row gate fails; do not relax thresholds. A1 allowed after B HOLD, independently proves ordinary baseline unchanged; strict final audit requires B PASS. A0/A1 baseline raw files and B bound raw files plus receipts/logs archived; alias only after actual direct equality.",
+    "scope": "React renderToStaticMarkup actual implementation with physical transform, not browser, visual raster, user/DOM event, consent dialog, owner lease, click, stale history event, or actual download. Sentinel callbacks throw if invoked during SSR; no callback is invoked intentionally; action owner/stale gates separate previously archived actual source-math only."
+  },
+  "rootCommands": {
+    "copy": "Distinct scratch physical copy each A0 and A1 from /tmp/generic-opening-private-ui-1324-v2-private, B from /tmp/generic-opening-private-ui-1324-v2-injected-tsc-private; scripts temp worker only; no modifications to original stages or repository. Keep pinned receipts and canonical external inputs.",
+    "workerRelativePath": "scripts/generic-opening-private-ui-1324-v2-ssr-matrix.actual.test.ts",
+    "serial": "A0,B,A1; explicit single CPU and maxWorkers=1, 4194304 KiB preflight before every command; no private feature flags, no NODE_OPTIONS override; FP_GENERIC_SSR_MODE and FP_GENERIC_SSR_OUT must match; root logs /tmp/generic-opening-private-ui-1324-v2-ssr-matrix-{mode}.log; one test file/one test each, independent Python final only after A1.",
+    "archive": "First preserve each mode terminal log+receipt+raw output before deleting temporary copy, including HOLD raw; then independent receipt, source stays dormant."
+  },
+  "testExecuted": false,
+  "browserActual": false,
+  "uiEventActual": false,
+  "ownerGateActual": false,
+  "consentGateActual": false,
+  "realDownload": false,
+  "publicActivation": false,
+  "adoption": false
+}

@@ -1,0 +1,137 @@
+{
+  "terminal": "PASS_NEW_VM_REPEAT_ONLY_HISTORICAL_PARITY_HOLD",
+  "archiveSHA256": "eb586b573a46d57df9077fb5431d6ce644b151e815f667324d3933580e7ae58c",
+  "archiveBytes": 592713,
+  "files": [
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/A1/A1.png",
+      "bytes": 576640,
+      "sha256": "5d1e8c7d884720650288a6670acb0478ed2418a1d749ff20da8197491ca75289"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/A1/owner-mask.npz",
+      "bytes": 7654,
+      "sha256": "eb480dca8b23b38371fbb0812b0321dc39f1bd7dd325dde277e6611f9c266d38"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/A1/receipt.json",
+      "bytes": 45602,
+      "sha256": "aeca05d737766c012b7d44582e8f570efeb3e0565ecd9eab727462639cceccf0"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/A1-perf.json",
+      "bytes": 244,
+      "sha256": "def59be15ba95466b8ce88773cda1ae4ba5a2c4e7353232a03099810c5f06506"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/A1-render.log",
+      "bytes": 28983,
+      "sha256": "924285d0b6388486e4c2db6df46ef3e272b991859081cf203282afcfa12dbc5b"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-new-vm-actual-v1/qualification/independent.json",
+      "bytes": 843,
+      "sha256": "47a5d37890c7746efa239816b5020c48388186bb4c16166511929b51a3dfd8ec"
+    }
+  ],
+  "parts": [
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part000.bin",
+      "bytes": 100000,
+      "sha256": "b8e30b70bc201972d74d559673a2d65495faca5529ff6e8e087b6dca8479399b",
+      "gitBlob": "4b2df94e283f92819366d75afec9aaa7b517afc7"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part001.bin",
+      "bytes": 100000,
+      "sha256": "4127ecb61279bb657ebdccadb6d82698baebff7f3967b0849aa069195ebd693d",
+      "gitBlob": "3b7fe67e8d1b526f52cd84c54daae8d7160084b1"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part002.bin",
+      "bytes": 100000,
+      "sha256": "93e7565fc8d8ccc2bdcaa18706d1dbbd418fbc9a2b01308395f57a9711b780e0",
+      "gitBlob": "80f1adc8d2bc41f4300a32b364b6ac65f79aed99"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part003.bin",
+      "bytes": 100000,
+      "sha256": "a5e6ed87ff27ab27731fa974b6ea626e76d647410805fa8889f6da9f5f0e14e0",
+      "gitBlob": "c507bb4e004b89fb786a5d6a498520c4bb1617e4"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part004.bin",
+      "bytes": 100000,
+      "sha256": "a45366ba2d9cb4535f1be982b1859a82cde49e0b924f85929a9713f3d3502241",
+      "gitBlob": "2f9c14fbda6b1eeff0897c31bd4ed64fd4e8eebb"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-new-vm-Q-part005.bin",
+      "bytes": 92713,
+      "sha256": "9d9fcf6f55b810b6920c7d0490a9f811b595d78bb2023c7aaadb77add5480a39",
+      "gitBlob": "78142af153613901cc45603095ce439ad6ddb7a1"
+    }
+  ],
+  "qualifiedDecodedRGBSHA": "3ca50e32a33ad5f5ac6c75aad78b96f9c5cc37c00837e89be6fe4f98bd927d5d",
+  "priorV2BaselineManifestGit": "1efa2106156d69a0cae6ba875793f2d0f5690825",
+  "sourceManifestGit": "e0d5af693d8e10a40cc8ed241f5bc09eb3e94e3b",
+  "historicalParity": false,
+  "performance": {
+    "terminal": "PASS_NEW_VM_REPEAT_ONLY_HISTORICAL_PARITY_HOLD",
+    "historicalParity": false,
+    "qualifiedDecodedRGBSHA": "3ca50e32a33ad5f5ac6c75aad78b96f9c5cc37c00837e89be6fe4f98bd927d5d",
+    "A0": {
+      "arm": "A0",
+      "pid": 5,
+      "returncode": 0,
+      "exitWasNormal": true,
+      "childWallSeconds": 89.61771016,
+      "peakRssKiB": 325684,
+      "userCpuSeconds": 87.959691,
+      "systemCpuSeconds": 1.418313,
+      "prelaunchHostAvailableKiB": 9120064,
+      "renderSeconds": 83.24577363699996
+    },
+    "A1": {
+      "arm": "A1",
+      "pid": 5,
+      "returncode": 0,
+      "exitWasNormal": true,
+      "childWallSeconds": 104.55186063000019,
+      "peakRssKiB": 324484,
+      "userCpuSeconds": 102.915038,
+      "systemCpuSeconds": 1.516445,
+      "prelaunchHostAvailableKiB": 8690384,
+      "renderSeconds": 96.23160435499994
+    },
+    "wholeVisualAdmission": false
+  },
+  "wholeVisualAdmission": false,
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part000.bin",
+      "sha": "4b2df94e283f92819366d75afec9aaa7b517afc7"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part001.bin",
+      "sha": "3b7fe67e8d1b526f52cd84c54daae8d7160084b1"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part002.bin",
+      "sha": "80f1adc8d2bc41f4300a32b364b6ac65f79aed99"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part003.bin",
+      "sha": "c507bb4e004b89fb786a5d6a498520c4bb1617e4"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part004.bin",
+      "sha": "2f9c14fbda6b1eeff0897c31bd4ed64fd4e8eebb"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-new-vm-Q-actual/part005.bin",
+      "sha": "78142af153613901cc45603095ce439ad6ddb7a1"
+    }
+  ],
+  "verification": "exact original local tar readback; binary Git OID exact, attached path binary fetch parent"
+}
