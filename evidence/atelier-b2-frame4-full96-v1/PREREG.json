@@ -1,0 +1,140 @@
+{
+  "terminal": "B2_FRAME4_FULL96_FIXED_SAMPLING_SOURCE_ONLY_PREREG",
+  "decision": "No duplicate same B2 frame4 96 actual in current available exact evidence; historical B2 v2 full640 32 actual is source anchor. Prior Localmart min-bounce/adaptive and W1 guide/temporal quality HOLD retained. Fixed higher spp is quality-cost fallback, not efficiency claim.",
+  "source": {
+    "historicalB2ReceiptSHA": "d80e258081748298571f5adde7dff65b80368e7367927916ef65b8215145f021",
+    "historicalB2PNG": "98742ffde0f51acfd285cb40b5bad62d23600be30f6ec0c1845288cda8e7e29f",
+    "historicalPreviewRunnerSHA": "bf53e886f4a43de3f9878415144a3d7d431c11865ae1cf91711e5e539821de3d",
+    "canonicalSemanticSourceSHA": "48951e1154206eebe98909d6b9c88cebbd54e6845fe524f685b628a105dc1066",
+    "hiOwnerMaskSHA": "59c78a721a8ea956e89046daf3b665f81df0650d821cdeb2ff99cb375cdc905f",
+    "hiOwnerDigest": "c916eebe9c3e082d14dbf7235c70b69a3dbb15593dd95cd99d4e252a8848e51e",
+    "lowOwnerDigest": "07ba389f622c33dcee5adb53a0226d3306c288b0df4a19f27d8d130226fe0b4f",
+    "acceptedStaticSHA": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+    "sourceTriangles": 71516,
+    "frame": 4,
+    "pose": {
+      "timeSeconds": 1,
+      "position": [
+        0.43319615912208503,
+        -1.7165980795610425,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 28,
+      "eyeFLm": 1.62
+    }
+  },
+  "matrix": {
+    "fullResolution": [
+      640,
+      360
+    ],
+    "sampleSequence": [
+      32,
+      96,
+      32
+    ],
+    "seed": 17,
+    "CPU1": true,
+    "noDenoise": true,
+    "noAdaptive": true,
+    "noInterpolation": true,
+    "allOtherCameraGeometryLightMaterialOutputFixed": true,
+    "sourceImagePointerSemanticBijection": "Original exact B2 V2 full proof recreated each session; all39 image pointer mapping semantic equality and historical owners/geometry/pose/fingerprints pinned.",
+    "A0A1Historical32DecodedExact": true,
+    "linearEXRSameRenderResult": true,
+    "A0A1FloatExact": true
+  },
+  "roi": {
+    "floor": {
+      "box": [
+        300,
+        230,
+        340,
+        270
+      ],
+      "owner": "Shell_Floor",
+      "pixels": 1600,
+      "historical32HPstd": 47.16
+    },
+    "wall": {
+      "box": [
+        300,
+        45,
+        340,
+        85
+      ],
+      "owner": "wall-atelier-facility-west-reference",
+      "pixels": 1600,
+      "historical32HPstd": 14.9
+    },
+    "cloth": {
+      "box": [
+        199,
+        110,
+        216,
+        137
+      ],
+      "owner": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+      "pixels": 459,
+      "historical32HPstd": 14.08
+    },
+    "edge": {
+      "leftOwner": "wall-atelier-facility-west-reference",
+      "rightOwner": "CG_ONLY_ATELIER_GARMENT_2_cloth",
+      "sourceRows54": true,
+      "yScope": [
+        80,
+        175
+      ],
+      "historical32ContrastDN": 88.75
+    }
+  },
+  "gates": {
+    "threeSourcePureOwnerROIs": true,
+    "HPNoiseReductionEach30pct": true,
+    "displayMeanDeltaDNMax": 5,
+    "linearMeanAbsMax": 0.05,
+    "linearMedianAbsMax": 0.1,
+    "edgeContrastRatio": [
+      0.8,
+      1.25
+    ],
+    "edgeShiftMaxPx": 1,
+    "edgeWidthGrowthMaxPx": 0.25,
+    "memoryPreImportKiB": 4500000,
+    "memoryPreArmKiB": 4194304,
+    "memoryDuringMinKiB": 3145728,
+    "diskMinMiB": 50,
+    "BTimeMax3p5xFresh32Mean": true,
+    "BRSSMax": "max(1.15*A0 peak,A0 peak+131072KiB)",
+    "A1RetentionSame": true
+  },
+  "resource": "Historical B2 32spp125.42s CPU1. Fixed96 crude~375s, total fresh A0+B+A1~625s plus repeated semantic owner/source checks ~10–12min; actual unknown. Output PNG+EXR3 pairs only (~10MiB estimate), no video or new large source files. No concurrent heavy; current free workspace ~613MiB, /tmp1.7GiB, host pre gate must be rechecked.",
+  "priorHOLDs": [
+    "Localmart minBounce actual109fb8c21… 29/32 HOLD",
+    "W1 guided96 source/texture HOLD afd7953e…",
+    "W1 high-res crop measured range HOLD fd354326…",
+    "ATELIER adaptive full/screen HOLD retained"
+  ],
+  "entries": [
+    {
+      "path": "/tmp/atelier-b2-frame4-full96-v1.py",
+      "git": "8380615d377562724335380ca4b9cfc170552651",
+      "sha256": "eb1fb8bbcb268e74b8fc0b2d2535f0ab9ea003c3c1789a05951b496908de7270",
+      "bytes": 8708
+    },
+    {
+      "path": "/tmp/atelier-b2-frame4-full96-v1-independent.py",
+      "git": "35b3e353ccbaf16d19e0f658d58bec1e50563e04",
+      "sha256": "048641b85d8c899ff7efa7fa37f5cb67b6313147c848cfc5f7cf02d48812aa5d",
+      "bytes": 6162
+    }
+  ],
+  "command": "B2_DIAG_LOG_SHA=be25cd0efac69e358cd96644d6509dc5e59e40a94a1427c7b0233f401b9477c9 B2_DIAG_MARKER_SHA=d9321c304555e47a7905e9f19a0f535709a7b83645e10f6c0309263486bef6a7 blender -b -t 1 --python /tmp/atelier-b2-frame4-full96-v1.py -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c && python -B /tmp/atelier-b2-frame4-full96-v1-independent.py",
+  "verification": "Outer and transformed original wrapper AST plus independent AST. Current historical owner-pure ROI/edge read-only exact; no new Blender runtime preflight/render. If gate HOLD preserve evidence, no retune. No whole scene AAA or video admission."
+}
