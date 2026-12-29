@@ -1,0 +1,134 @@
+{
+  "terminal": "PASS_INDEPENDENT_DIAGNOSTIC_GATE_RECOMPUTE_C2_ONLY",
+  "sourceDiagSHA": "f4920a5eca39c5131cdb80a7dd825458ee3262825c27e5d2b5256e15b0ff0330",
+  "sourceDiagBlob": "dc7c1b72f46ac3b2b7809aab1431c5e18c852b19",
+  "priorHold": "fb2151de0a9852127f7ba5212990084be82bd620",
+  "candidates": [
+    {
+      "id": "V1_DIAGNOSTIC_ONLY",
+      "allUnchangedGatesPass": false,
+      "gridFailedFrames": [
+        5
+      ],
+      "denseFailedFrames": [],
+      "minBodyM": 0.35000038146972656,
+      "maxStepM": 0.030182644127684306,
+      "minGridLeftRight": [
+        0,
+        1
+      ],
+      "minDenseLeftRight": [
+        369,
+        329
+      ]
+    },
+    {
+      "id": "C0",
+      "allUnchangedGatesPass": false,
+      "gridFailedFrames": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "denseFailedFrames": [],
+      "minBodyM": 0.35000038146972656,
+      "maxStepM": 0.030182644127684306,
+      "minGridLeftRight": [
+        0,
+        1
+      ],
+      "minDenseLeftRight": [
+        339,
+        344
+      ]
+    },
+    {
+      "id": "C1",
+      "allUnchangedGatesPass": false,
+      "gridFailedFrames": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "denseFailedFrames": [],
+      "minBodyM": 0.35000038146972656,
+      "maxStepM": 0.01810962390582034,
+      "minGridLeftRight": [
+        0,
+        0
+      ],
+      "minDenseLeftRight": [
+        339,
+        372
+      ]
+    },
+    {
+      "id": "C2",
+      "allUnchangedGatesPass": true,
+      "gridFailedFrames": [],
+      "denseFailedFrames": [],
+      "minBodyM": 0.35000038146972656,
+      "maxStepM": 0.01810943687953109,
+      "minGridLeftRight": [
+        2,
+        3
+      ],
+      "minDenseLeftRight": [
+        394,
+        335
+      ]
+    },
+    {
+      "id": "C3",
+      "allUnchangedGatesPass": false,
+      "gridFailedFrames": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "denseFailedFrames": [],
+      "minBodyM": 0.35000038146972656,
+      "maxStepM": 0.012073013933985957,
+      "minGridLeftRight": [
+        0,
+        0
+      ],
+      "minDenseLeftRight": [
+        396,
+        351
+      ]
+    }
+  ],
+  "chosen": "C2",
+  "v1Frame5": {
+    "grid": {
+      "left": 0,
+      "right": 1,
+      "cloth": 22,
+      "fitting": 27,
+      "floor": 196,
+      "wall": 157,
+      "outerGlass": 0,
+      "unknown": 0
+    },
+    "dense": {
+      "left": 460,
+      "right": 341,
+      "cloth": 2489,
+      "fitting": 2560,
+      "floor": 20732,
+      "wall": 17450,
+      "outerGlass": 0,
+      "unknown": 0
+    }
+  },
+  "actualRender": false,
+  "sourceScope": "All unchanged gate booleans independently recomputed from raw role counts; C2 only, no capture"
+}
