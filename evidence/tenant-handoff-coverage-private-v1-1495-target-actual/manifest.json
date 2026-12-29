@@ -1,0 +1,163 @@
+{
+  "terminal": "TENANT_HANDOFF_COVERAGE_PRIVATE_V1_1495_TARGET_TSC_ACTUAL_SCOPE_ONLY",
+  "proof": {
+    "terminal": "TENANT_HANDOFF_COVERAGE_PRIVATE_V1_1495_TARGET_TSC_ACTUAL_SCOPE_ONLY",
+    "base": [
+      1490,
+      "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+    ],
+    "candidate": [
+      1495,
+      "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+    ],
+    "transformed": [
+      1495,
+      "9045aa4ff31dbfd06bf27bb4b6deca65f2259c76afa7a7673486cd6de8cafcdb"
+    ],
+    "newSourcePaths": [
+      "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts",
+      "src/lib/tenantHandoffCoveragePrivateBuildV1.ts",
+      "src/lib/tenantHandoffCoverageV1.ts",
+      "src/components/TenantHandoffCoveragePanelV1.tsx",
+      "src/lib/tenantHandoffCoverageV1.test.tsx"
+    ],
+    "appOnlyPhysicalTransform": true,
+    "originalAppInverseByteExact": true,
+    "test2Files8Pass": true,
+    "appNodeTransformedTscPass": true,
+    "checks": {
+      "target": {
+        "actualExit": 0,
+        "source": [
+          1495,
+          "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+        ],
+        "transformedSource": null,
+        "logSHA": "80021a225b90140b5950ffe647643ba5293d1fcf2acdd98b2dbf7bf0b0188a6b"
+      },
+      "app-tsc": {
+        "actualExit": 0,
+        "source": [
+          1495,
+          "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+        ],
+        "transformedSource": null,
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "node-tsc": {
+        "actualExit": 0,
+        "source": [
+          1495,
+          "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+        ],
+        "transformedSource": null,
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "transformed-tsc": {
+        "actualExit": 0,
+        "source": [
+          1495,
+          "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+        ],
+        "transformedSource": [
+          1495,
+          "9045aa4ff31dbfd06bf27bb4b6deca65f2259c76afa7a7673486cd6de8cafcdb"
+        ],
+        "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "actualFixtureIndependentNativeReadoutAssertions": true,
+    "actualStandaloneSSRNoPanel": true,
+    "newViteGit": "48b1396a0cfaa64716564cc34df4978df49b1f05",
+    "sourcePreregGit": "66510326dea4864c7a6500d14afbb0d2eacd307b",
+    "actualBrowser": false,
+    "actualAppVisual": false,
+    "normalFullMatrixNotRun": true,
+    "ordinaryRawRegressionNotRun": true,
+    "publicActivation": false,
+    "physicalApproval": false,
+    "jisCertification": false,
+    "adoption": false
+  },
+  "entries": {
+    "app-tsc.json": {
+      "bytes": 546,
+      "sha256": "131d70460ccb78b34467ea08e5a76a0fa78a7b1b82546bd5d2602d99cf7f7bb5",
+      "git": "9264991ff00fe741ff3cee656a169b09953b523a"
+    },
+    "app-tsc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "independent-target.json": {
+      "bytes": 2511,
+      "sha256": "59f64ed866385761a244754ce75c13e489d27fbe1490b55c7aa845651a68c130",
+      "git": "4b8df3d6de7f2ff502f14834b0568a04c00051c9"
+    },
+    "node-tsc.json": {
+      "bytes": 547,
+      "sha256": "a14efa3e699c0384733d8a4ec1d7d89257c70cbb28541df784129e4946674498",
+      "git": "dbe77059644334157e9536ef72d535f605fa5847"
+    },
+    "node-tsc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "physical-transformed-App.tsx": {
+      "bytes": 268825,
+      "sha256": "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e",
+      "git": "51765ae869129b13a7161c1fda253785c1133fd3"
+    },
+    "stage.json": {
+      "bytes": 265,
+      "sha256": "62f2dba2e6edf04f9a32e977595294e6a3b65b5d663e0ac3a86bf468889d442b",
+      "git": "8cc2c39836fc740b751ee59e20d0f8585c9472a6"
+    },
+    "target.json": {
+      "bytes": 638,
+      "sha256": "ee6390b1889d514d1ef8b612f09d38dcf0f275c01861a518e2a066af8b2b9960",
+      "git": "add81542ec8419a72c6c04f53e522fb91fb533a3"
+    },
+    "target.log": {
+      "bytes": 244,
+      "sha256": "80021a225b90140b5950ffe647643ba5293d1fcf2acdd98b2dbf7bf0b0188a6b",
+      "git": "cb9f2a7ba2888b6cb0985b744a8e6b0aacfec36b"
+    },
+    "transform-stage.json": {
+      "bytes": 208,
+      "sha256": "79f96a5f231b8b05b035dd0f812a4128b5b757a6d56a6d71828aff0f168ed95d",
+      "git": "dc709804df368f5942c61c8b3fcc703c62fe81c1"
+    },
+    "transformed-tsc.json": {
+      "bytes": 628,
+      "sha256": "ea95a597d06f57d602573b89a9fe6034227dddb5b21f7cc0af19b0cc25b454ca",
+      "git": "5f6374d7f74965170faf0f110e8371242c1e5659"
+    },
+    "transformed-tsc.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "pack": {
+    "bytes": 60529,
+    "sha256": "c405a5858a7dfbab20b2cb114f7db92ab2093699c4807b0eb49013bd49b1410e",
+    "git": "99a3bc87a52e4b95b5753bbc762f27f5dffcf50d"
+  },
+  "chunks": [
+    {
+      "name": "target-actual.tar.gz.part-000",
+      "bytes": 50000,
+      "sha256": "8f0172862cca929225d29f274dd83bd0805a8e8bcf3bb6f52908038db8827e26",
+      "git": "4b2f58c0b299aaf172dfb4eb92f4f4c087b9e7e9"
+    },
+    {
+      "name": "target-actual.tar.gz.part-001",
+      "bytes": 10529,
+      "sha256": "59a7c9df36a19cbf973c13f53abc133661cc101295bdaedf60143f9882adc15b",
+      "git": "4527af716ba3d0d974f23f94c4ed22831954f1a5"
+    }
+  ]
+}
