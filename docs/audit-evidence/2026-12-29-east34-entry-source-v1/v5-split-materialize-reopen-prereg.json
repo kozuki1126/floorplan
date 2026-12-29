@@ -1,0 +1,86 @@
+{
+  "schema": "east34-v5-split-materialization-reopen-source-prereg",
+  "state": "SOURCE_ONLY_ACTUAL_MATERIALIZATION_AND_REOPEN_NOT_EXECUTED",
+  "purpose": "Avoid repeated import/verification memory retention by process boundary; actual memory reduction NOT proven. Preserve all existing render/resource gates. Single fixed frame per fresh renderer. No source model or camera/lighting change.",
+  "priorActual": {
+    "v3StaticReceiptSHA256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+    "v3ArchiveManifestGit": "e64645532c56f156fa7c4c34b36f249ce835e799",
+    "v3All7Pass": true,
+    "v3MaskSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "v3PrivateDerivativeSHA256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "v3PrivateDerivativeBytes": 9963616,
+    "v4Frame14ResourceHoldReceiptSHA256": "57489badb474a40b16b030a22958cfec4ab6652da83296199420542e86f00837",
+    "v4LogSHA256": "f7ca4f856bb9decbc6c414f8c224416f7a3672cab93f289d16b046829ef4c90b",
+    "v4SourcePreRenderExact": true,
+    "v4All18TransformsExact": true,
+    "v4PaneRollbackTrue": true,
+    "v4NoFrames": true,
+    "v4ActualMemAvailableKiB": 4247136,
+    "v4AfterScratchRSSKiB": 528616,
+    "v4BeforeScratchRSSKiB": 531684,
+    "v4ScratchRSSDecreaseKiB": 3068,
+    "v4Reason": "RESOURCE_HOLD pre-render <4500000, no image produced. Original V1/V2 source/HOLD and V3 proof remain."
+  },
+  "artifacts": [
+    {
+      "name": "v5-scene-contract.py",
+      "oid": "68da9d78be0e0538762b4ad191f002577538b483",
+      "sha256": "b407027746e006fd69620de9c2ab671e0e7285e178c6013952ffdc8aa5dbdb9d"
+    },
+    {
+      "name": "v5-materialize-scene-compressed-cap.py",
+      "oid": "121bd40eede00886b90a5dd48f9b8692194783a5",
+      "sha256": "45b1fadb0e30ea677abace1559e6bcd31da88da07247b6fe8d6194c5a8c24928"
+    },
+    {
+      "name": "v5-fresh-reopen-render-capped.py",
+      "oid": "2864535bacd7a7ea7e69d0332164dcc72f7b68c3",
+      "sha256": "c5008fae8f5fef262d61b4daf2d915d6cd3bda88e7d37dcc95d15c30550f11b6"
+    }
+  ],
+  "stage1": {
+    "command": "EAST34_ENTRY_STATIC_SHA=9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43 blender -b -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/v5-materialize-scene-compressed-cap.py -- materialize",
+    "path": "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/materialized-scene",
+    "snapshot": "east34-accepted-v5.blend",
+    "source": "Exact V4 accepted prior raw reimport and private derivative byte match, prior raw per-node faces/positions/line endpoints/source materials, same current native189990+context810/987 meshes/14 lights, same source/supplemental, accepted V3 all18 actual camera transforms and saved anchor14 pose, source object names/types/parents/roles/mesh/material roster and packed images dependency closure. No source model mutation. Unknown unpacked source texture is HOLD.",
+    "render": false,
+    "initialInProcessMemKiB": 4500000,
+    "saveStep": "Stage1 save-only, not render; render threshold remains intact in stage2. Fresh compressed .blend COPY save, live source exact before/after, saved snapshot hash and bytes, materialization receipt before returning live pane correction to original, final rollback PASS required. No reopened/actual render claim until stage2.",
+    "disk": {
+      "root": "disk-backed workspace, no new tmpfs derivative copy",
+      "reserveBytes": 314572800,
+      "maxSnapshotBytes": 104857600,
+      "minimumCapBytes": 33554432,
+      "cap": "min(100MiB, current stage free−300MiB, current OS soft+hard file size limit); actual disk reserve checked immediately before and after. OS RLIMIT_FSIZE soft cap, SIGXFSZ ignored for EFBIG, restored after save. Snapshot compressed. If cap/closure/save/guard fails HOLD and do not use partial snapshot.",
+      "actualCompressedSize": "UNKNOWN; private GLB9.96MB and packed referenced image closure reported, Blender data serialization overhead not measured. Expect tens of MB but no guarantee; cap stress prevents consuming reserve."
+    }
+  },
+  "stage2": {
+    "command": "EAST34_ENTRY_STATIC_SHA=9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43 EAST34_ENTRY_V5_MATERIALIZED_SHA=<actual-stage1-receipt-sha> blender -b /workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/materialized-scene/east34-accepted-v5.blend --disable-autoexec -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/v5-fresh-reopen-render-capped.py -- 14",
+    "preconditions": "Final materialization terminal and exact runtime receipt SHA, stage1 pane rollback and source guard exact, snapshot SHA/size/cap/reserve exact, same V3 source proof. No actual render without valid source.",
+    "freshChecks": [
+      "Fresh after .blend load in-process gate ≥4500000 KiB and ≥300MiB free /tmp and workspace; identical again before render. No lower threshold.",
+      "Exact snapshot path/hash/size, saved camera14 matrix/lens, source object groups/roles/mesh material and triangle tally, source fingerprints/UV/normals/packed image bytes, 14 analytic historical lights, live world/settings, all18 actual camera transforms. Source and rig before/after render without resetting camera in guard.",
+      "Stage2 does not apply private pane correction; verifies loaded fingerprint equals stage1 accepted correction and stage1 live rollback true; snapshot remains immutable bytes. No fresh pane rollback claim because no fresh pane mutation.",
+      "Historic V3 body/near/masks imported static proof not rerun; historical owner masks only overlays for future visual audit, no fresh route proof or opacity/physical certification."
+    ],
+    "render": {
+      "oneFixedIndex": [
+        2,
+        8,
+        14
+      ],
+      "onePerFreshProcess": true,
+      "width": 640,
+      "height": 360,
+      "samples": 32,
+      "threads": 1,
+      "cpu": true,
+      "seed": 17,
+      "denoise": false,
+      "actualFreshResourceImprovement": "UNMEASURED",
+      "output": "workspace `east34-v5-snapshot/render-<index>` PNG+immutable receipt, no shared modified snapshot"
+    }
+  },
+  "scope": "No actual snapshot or fresh renderer run yet. No video, physical exterior/entry access, native asset placement, inventory/price, optics, real building or AAA visual admission. Exterior→interior hard edit with existing closed door."
+}
