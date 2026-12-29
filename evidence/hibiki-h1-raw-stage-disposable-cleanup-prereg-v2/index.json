@@ -1,0 +1,68 @@
+{
+  "terminal": "DISPOSABLE_STAGE_CLEANUP_REQUAL_V2_PREREG_ONLY",
+  "oldPreregIndexGit": "aee481fecab215bb8774fd7bb89b59745f147d6c",
+  "oldSnapshotSHA256": "7e6a0efe2f507253dc3493aa841b1a0f85309777f0a9cde332c0cd624e53f18c",
+  "snapshotSHA256": "48fd1602322b7d978216e7239c26427da69f0071be2b69dc176dd4ba5fce0705",
+  "snapshotFullRawBytes": 4239356,
+  "snapshotV2ExactlyReconstructibleFromOldPlusDelta": true,
+  "oldPreflightHOLDPreserved": true,
+  "newActualAuditSvg": {
+    "gitEvidenceBlob": "85d150f160017b669a37778e94821ca04d5d9354",
+    "metadata": {
+      "bytes": 75880,
+      "gid": 1000,
+      "git": "85d150f160017b669a37778e94821ca04d5d9354",
+      "mode": 420,
+      "mtime_ns": 1798570172018140519,
+      "nlink": 1,
+      "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+      "type": "file",
+      "uid": 1000,
+      "xattrs": {}
+    },
+    "oldSourceNoFileRemovedOrChanged": true,
+    "path": "/workspace/scratch/ccdb7c42ce26/hibiki-h1-private-export-v1-1490-work/candidate/floorplan-a3-audit.svg",
+    "regressionLogSHA256": "59c29e3adb163fea468709a5314c91316d3128f859259df4e47b1b1d7f2eb74f",
+    "regressionReceiptGit": "98b1ba8d6a0a63170bb6c4bca02918de987fe420",
+    "regressionReceiptSHA256": "bc8b44acf4296e2f72d6e9e8cc15165c979005b98702ec2bf2e00d9eca7bef62",
+    "relativePath": "floorplan-a3-audit.svg",
+    "writerTestPath": "/workspace/scratch/ccdb7c42ce26/hibiki-h1-private-export-v1-1490-work/candidate/scripts/render-plan-svg-audit.test.ts",
+    "writerTestSHA256": "e95decb7986488bb735d276287af9e6ee5f0df9bcc9a155b2dba9f8507ffb776"
+  },
+  "allOtherProtectedAndStageInventoriesExact": true,
+  "logicalRestoreProofOnly": true,
+  "noDeleteYet": true,
+  "readOnlyV2PreflightActualPass": true,
+  "entries": {
+    "cleanup-own-copies-v2.py": {
+      "bytes": 8048,
+      "sha256": "4efc019bccc3ada9dfa18da1aaff80b10e45cbe4bc27cb1c16760c00bf6ea26e",
+      "git": "34593b1b7f5c50943ed0a956c71befe352115c0b"
+    },
+    "revise-proof.py": {
+      "bytes": 5204,
+      "sha256": "8f3baadf1e6918e8dbfbf0f92452a097661ca00ce9b64c7c0fdc186bc70ee4f2",
+      "git": "858ee6e4f6d59c06105b203a22918b8aa14856ff"
+    },
+    "snapshot-v2-delta.json": {
+      "bytes": 8007,
+      "sha256": "fc517e3f0b3604f8c0a9c2dd3d7fbbfe7f6b353b25f045705541332fb2142602",
+      "git": "ffa939b0f0fdc0a9d7a464e7b8dfbdf85db4af16"
+    }
+  },
+  "pack": {
+    "bytes": 7050,
+    "sha256": "e3545e7caa7fdf452cc096b94d5d3fefd8bcf12ac4a8f0b18e9eb8604742745b",
+    "git": "885fc9b85721f920b67747531795d962af47e482"
+  },
+  "eligibleStagePaths": [
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A0",
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/B",
+    "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A1"
+  ],
+  "keepFullStagePath": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/full",
+  "keepRawOutputPath": "/workspace/scratch/ccdb7c42ce26/hibiki-h1-private-export-v1-1490-inherited-raw-actual",
+  "keepCandidateActualAuditSvg": "/workspace/scratch/ccdb7c42ce26/hibiki-h1-private-export-v1-1490-work/candidate/floorplan-a3-audit.svg",
+  "reclaimAllocatedBytesEstimate": 119586816,
+  "explicitRootAuthorizationRequired": true
+}
