@@ -1,0 +1,545 @@
+{
+  "status": "SOURCE_ONLY_REUSE_PRIORITY_NO_ADMISSION",
+  "observedJst": "2026-12-29",
+  "sourceBaseline": {
+    "sourceCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+    "treeSourceDigest": "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  },
+  "fs": {
+    "models": {
+      "FS-315": {
+        "closedWidthMm": 365,
+        "closedDepthMm": 376,
+        "closedHeightMm": 198,
+        "sealLengthMm": 300,
+        "maxBagWidthMm": 300,
+        "weightKg": 5.8,
+        "voltageV": 100,
+        "ratedPowerW": 530,
+        "tableMm": [
+          317,
+          180
+        ],
+        "officialSpec": "https://fujiimpulse.co.jp/docs/prdcts/fs315/fs315_spec.html",
+        "officialUse": "https://fujiimpulse.co.jp/docs/prdcts/fs315/fs315.html"
+      },
+      "FS-215": {
+        "closedWidthMm": 286,
+        "closedDepthMm": 376,
+        "closedHeightMm": 198,
+        "sealLengthMm": 200,
+        "maxBagWidthMm": 200,
+        "weightKg": 5.2,
+        "voltageV": 100,
+        "ratedPowerW": 390,
+        "tableMm": [
+          218,
+          180
+        ],
+        "officialSpec": "https://www.fujiimpulse.co.jp/docs/prdcts/fs215/fs215_spec.html",
+        "officialUse": "https://www.fujiimpulse.co.jp/docs/prdcts/fs215/fs215.html"
+      }
+    },
+    "officialOperation": "https://www.fujiimpulse.co.jp/docs/spprt/how_to_use/fs/fs-2017_hwt-ope.html",
+    "sourceProjectSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "geometryEvidenceSha256": "879eecb745611ba6410cd5ab9768caa22c236e296bc5fb40fc0b64d80f638ec9",
+    "fixtureCount": 30,
+    "hosts": [
+      {
+        "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+        "manufacturerModel": "TRE-WT-180NB",
+        "centreMm": [
+          1650.0,
+          3650.0
+        ],
+        "nominalAabbMm": [
+          750.0,
+          3350.0,
+          2550.0,
+          3950.0
+        ],
+        "nominalTopFLMm": 850.0,
+        "nativeSupportedFixtures": [
+          "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1"
+        ],
+        "nominalLeftFullDepthClearRectangleMm": [
+          1552.0,
+          600.0
+        ],
+        "remainingMmByModel": {
+          "FS-315": [
+            1187.0,
+            224.0
+          ],
+          "FS-215": [
+            1266.0,
+            224.0
+          ]
+        },
+        "classification": "nominal-rectangle-only; operational and surface survey HOLD"
+      },
+      {
+        "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+        "manufacturerModel": "TRE-WT-150NB",
+        "centreMm": [
+          4000,
+          3650.0
+        ],
+        "nominalAabbMm": [
+          3250.0,
+          3350.0,
+          4750.0,
+          3950.0
+        ],
+        "nominalTopFLMm": 850.0,
+        "nativeSupportedFixtures": [],
+        "nominalLeftFullDepthClearRectangleMm": [
+          1500.0,
+          600.0
+        ],
+        "remainingMmByModel": {
+          "FS-315": [
+            1135.0,
+            224.0
+          ],
+          "FS-215": [
+            1214.0,
+            224.0
+          ]
+        },
+        "classification": "nominal-rectangle-only; operational and surface survey HOLD"
+      },
+      {
+        "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+        "manufacturerModel": "TRE-WT-90NB",
+        "centreMm": [
+          6050.0,
+          3650.0
+        ],
+        "nominalAabbMm": [
+          5600.0,
+          3350.0,
+          6500.0,
+          3950.0
+        ],
+        "nominalTopFLMm": 850.0,
+        "nativeSupportedFixtures": [],
+        "nominalLeftFullDepthClearRectangleMm": [
+          900.0,
+          600.0
+        ],
+        "remainingMmByModel": {
+          "FS-315": [
+            535.0,
+            224.0
+          ],
+          "FS-215": [
+            614.0,
+            224.0
+          ]
+        },
+        "classification": "nominal-rectangle-only; operational and surface survey HOLD"
+      }
+    ],
+    "existingHostGeometryRayCount": 9,
+    "existingHostGeometryScope": "existing scale nine ray points only; raw explicit host identity absent, not new FS contact points",
+    "existingHostRayTopYM": [
+      {
+        "xz": [
+          -2.373,
+          -2.584
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.373,
+          -2.45
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.373,
+          -2.316
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.25,
+          -2.584
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.25,
+          -2.45
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.25,
+          -2.316
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.127,
+          -2.584
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.127,
+          -2.45
+        ],
+        "topY": 0.8499999839114025
+      },
+      {
+        "xz": [
+          -2.127,
+          -2.316
+        ],
+        "topY": 0.8499999839114025
+      }
+    ],
+    "bagWidth": "unknown",
+    "decision": "reuse already generated FS315 only as a static explicit candidate; FS215 not selected solely for width; consider if actual usable width 286–364 and bag width <=200 confirmed, same depth and height",
+    "holds": [
+      "actual usable counter/packaging allocation",
+      "bag dimensions",
+      "operator hand and foot stance, table-down stroke and inserted bag",
+      "cord and maintenance",
+      "counter load and stability",
+      "hygiene",
+      "electrical/installation",
+      "placement",
+      "render visual"
+    ]
+  },
+  "next": {
+    "id": "BL-058",
+    "priority": "P0",
+    "sourceLink": "https://heaterkiki.co.jp/foodshowcase/sc/",
+    "catalogSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "officialChassisMm": [
+      610,
+      456,
+      622
+    ],
+    "officialWeightKg": 36.5,
+    "officialPowerW": 350,
+    "officialVoltageV": 100,
+    "officialPriceExTaxYen": 398000,
+    "archivePath": "evidence/20261226-sc60l3/raw-v010-proof.zip",
+    "archiveSha256": "2023695822ac24aa7288ef2d27fbfe00dc750045a295dcff1ceaa91cee53c628",
+    "glbs": {
+      "sc60l3-raw-v010/nipponheater-sc60l3-closed-chassis610456622-reference-near.glb": {
+        "sha256": "871b83f28a355e773923553998c3d05e785f46a781edd097b3301ae146582bd9",
+        "bytes": 149064
+      },
+      "sc60l3-raw-v010/nipponheater-sc60l3-closed-chassis610456622-reference-far.glb": {
+        "sha256": "dbea657c0bbfb43b64fc97b26232ceae5012243099ea96249bea6aa8abe863bc",
+        "bytes": 30504
+      },
+      "sc60l3-raw-v010/nipponheater-sc60l3-closed-chassis610456622-reference-mid.glb": {
+        "sha256": "4dd4c981a491d8f141e084e8eaa0b17b903b6ae3ed87a20abad75613629d1d0c",
+        "bytes": 87640
+      }
+    },
+    "rawStatus": "PASS_STATIC_CHASSIS_ONLY",
+    "rawRows": [
+      {
+        "lod": "near",
+        "bytes": 149064,
+        "sha256": "871b83f28a355e773923553998c3d05e785f46a781edd097b3301ae146582bd9",
+        "triangles": 2756,
+        "draws": 5,
+        "modelChassisBoundsMm": [
+          [
+            -305.0000071525574,
+            305.0000071525574
+          ],
+          [
+            -228.0000001192093,
+            228.0000001192093
+          ],
+          [
+            0.0,
+            621.999979019165
+          ]
+        ],
+        "actualMaximumFixedEnvelopeMm": null,
+        "normalMinCosine": 0.9999999939317935,
+        "closedPositiveComponents": {
+          "SUS430_exterior_proxy": 12,
+          "Clear_wrap_glass_proxy": 3,
+          "Dark_off_controls_proxy": 15,
+          "SUS_tray_shelf_proxy": 147,
+          "Rubber_feet_proxy": 4
+        },
+        "maxAxisCoplanarOverlapMm2": 0,
+        "feetOuterExtentMm": [
+          608,
+          400
+        ],
+        "glassSolids": 3,
+        "frontAndSideRays": 15,
+        "rearClosedRayCounts": [
+          2,
+          4,
+          2
+        ],
+        "tierWidthsMm": [
+          559,
+          559,
+          559
+        ],
+        "tierLocalDepthsMm": [
+          380,
+          286,
+          286
+        ],
+        "trayCount": 9,
+        "trueOpenTrayCavityCount": 9,
+        "wireRods": 135,
+        "sourceOpticalAndOperationalVerification": false,
+        "result": "PASS_STATIC_CHASSIS_ONLY"
+      },
+      {
+        "lod": "mid",
+        "bytes": 87640,
+        "sha256": "4dd4c981a491d8f141e084e8eaa0b17b903b6ae3ed87a20abad75613629d1d0c",
+        "triangles": 1592,
+        "draws": 5,
+        "modelChassisBoundsMm": [
+          [
+            -305.0000071525574,
+            305.0000071525574
+          ],
+          [
+            -228.0000001192093,
+            228.0000001192093
+          ],
+          [
+            0.0,
+            621.999979019165
+          ]
+        ],
+        "actualMaximumFixedEnvelopeMm": null,
+        "normalMinCosine": 0.9999999939317935,
+        "closedPositiveComponents": {
+          "SUS430_exterior_proxy": 12,
+          "Clear_wrap_glass_proxy": 3,
+          "Dark_off_controls_proxy": 15,
+          "SUS_tray_shelf_proxy": 66,
+          "Rubber_feet_proxy": 4
+        },
+        "maxAxisCoplanarOverlapMm2": 0,
+        "feetOuterExtentMm": [
+          608,
+          400
+        ],
+        "glassSolids": 3,
+        "frontAndSideRays": 15,
+        "rearClosedRayCounts": [
+          2,
+          4,
+          2
+        ],
+        "tierWidthsMm": [
+          559,
+          559,
+          559
+        ],
+        "tierLocalDepthsMm": [
+          380,
+          286,
+          286
+        ],
+        "trayCount": 9,
+        "trueOpenTrayCavityCount": 9,
+        "wireRods": 54,
+        "sourceOpticalAndOperationalVerification": false,
+        "result": "PASS_STATIC_CHASSIS_ONLY"
+      },
+      {
+        "lod": "far",
+        "bytes": 30504,
+        "sha256": "dbea657c0bbfb43b64fc97b26232ceae5012243099ea96249bea6aa8abe863bc",
+        "triangles": 492,
+        "draws": 5,
+        "modelChassisBoundsMm": [
+          [
+            -305.0000071525574,
+            305.0000071525574
+          ],
+          [
+            -228.0000001192093,
+            228.0000001192093
+          ],
+          [
+            0.0,
+            621.999979019165
+          ]
+        ],
+        "actualMaximumFixedEnvelopeMm": null,
+        "normalMinCosine": 0.9999999991444124,
+        "closedPositiveComponents": {
+          "SUS430_exterior_proxy": 9,
+          "Clear_wrap_glass_proxy": 3,
+          "Dark_off_controls_proxy": 3,
+          "SUS_tray_shelf_proxy": 12,
+          "Rubber_feet_proxy": 4
+        },
+        "maxAxisCoplanarOverlapMm2": 0,
+        "feetOuterExtentMm": [
+          608,
+          400
+        ],
+        "glassSolids": 3,
+        "frontAndSideRays": 15,
+        "rearClosedRayCounts": [
+          2,
+          4,
+          2
+        ],
+        "tierWidthsMm": [
+          559,
+          559,
+          559
+        ],
+        "tierLocalDepthsMm": [
+          380,
+          286,
+          286
+        ],
+        "trayCount": 9,
+        "trueOpenTrayCavityCount": 0,
+        "wireRods": 0,
+        "sourceOpticalAndOperationalVerification": false,
+        "result": "PASS_STATIC_CHASSIS_ONLY"
+      }
+    ],
+    "classification": "generated-but-unregistered, visual HOLD; not merely a render link issue",
+    "originalFourSourceDossier": "convenience, convenience-open-chilled-trial, convenience-board-gondola-trial, convenience-mrs060-closed-freezer-trial",
+    "allObservedGapRecordsIncludingMirrorAndKzTrial": [
+      {
+        "file": "business-samples-linked.json",
+        "sceneId": "convenience",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "f02cc25d04545c9cd7658cc85e218a54cafd0b057c008221e79a7c17e6c3ce15"
+      },
+      {
+        "file": "business-samples.json",
+        "sceneId": "convenience",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "20a34a0237ca52dc677b633edeb32b7a3034066022ed8a5dce4b955bd7b4112e"
+      },
+      {
+        "file": "convenience-board-gondola-trial.json",
+        "sceneId": "convenience-board-gondola-trial",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "ed330ea305667fdc95e9059fc49e746bb877ea0fc5bf53e9d68cd915bca951f8"
+      },
+      {
+        "file": "convenience-kz-pilot.json",
+        "sceneId": "convenience-kz-pilot",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "7b613cb9a488f1847489e74d5876cf35598817de288278102aaf1bc6ccb709d5"
+      },
+      {
+        "file": "convenience-mrs060-closed-freezer-trial.json",
+        "sceneId": "convenience-mrs060-closed-freezer-trial",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "be1d94e3789073aa79e39459c2af8a7a4143e8653d75b4ffa9cea961297eca44"
+      },
+      {
+        "file": "convenience-open-chilled-trial.json",
+        "sceneId": "convenience-open-chilled-trial",
+        "gap": {
+          "key": "warmer",
+          "label": "カウンターフーズ",
+          "priority": "P0",
+          "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+          "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+          "placementState": "unplaced",
+          "backlogIds": [
+            "BL-023"
+          ]
+        },
+        "sha256": "e8f5be90476483cce44b9d3be847641edbed3abda8cd0fa307fa11f478308b3a"
+      }
+    ],
+    "requirementsNote": "base linked mirror is not independent; convenience-kz-pilot is another trial record; none includes reservation rectangle. No claim of five independent requirements. Existing BL023 fryer relation is functional mismatch, not substitute. Native current LOCAL MART has no planningReference; requirement not automatically inherited.",
+    "nextActions": [
+      "reuse v010 GLB digest, not model regeneration; preserve later visual HOLD derivative archive separately",
+      "reference-only unplaced comparison with SC60L-3, identify BL023 function mismatch, show static body envelope and unknown fixed cord/tongs",
+      "identify actual counter host, support width/depth/loads/FL and staff/customer operation before new placement; no host or source requirement rectangle currently provided",
+      "verify optical glass and filled props in presentation-only A/B after support and permission, retain visual HOLD otherwise",
+      "no registry, fulfillment, quantity, pricing total, placement, normal export, or branch mutation"
+    ],
+    "exclusions": [
+      "fixed tong holder and cable protrusions not dimensioned",
+      "temperature/heat/ventilation/electrical/cleaning unsupported",
+      "sliding door operational envelope",
+      "food props not canonical inventory"
+    ]
+  }
+}

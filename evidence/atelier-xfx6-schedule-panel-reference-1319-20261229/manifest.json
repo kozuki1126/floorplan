@@ -1,0 +1,99 @@
+{
+  "terminal": "SOURCE_ONLY_CANDIDATE_NOT_ADOPTED",
+  "base": {
+    "commit": "ea0849372e0b66490639eb006a2dc92b216df449",
+    "srcCount": 1317,
+    "srcDigest": "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  },
+  "candidate": {
+    "srcCount": 1319,
+    "srcDigest": "efa62bbac2d829f8a976a5ad596687b11e40cda89d531602204b4865c33e19c0",
+    "addOnly": true,
+    "normalEntryChanges": 0
+  },
+  "previousDiagnosisBlob": "11590606eb1e7b7d706cc3eeaf2f1e56613e35f6",
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/atelierSchedulePanelReferenceV1.test.ts",
+      "target": "src/lib/atelierSchedulePanelReferenceV1.test.ts",
+      "size": 3978,
+      "sha256": "c91a740664c240fc255f4bd2bb49c9a1a1f1b086e3fe1e2bfe32645e912c4d2b",
+      "git": "7bac711b4124f46ce3d80fba885d0dcfa2aa3702",
+      "githubReadbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/atelierSchedulePanelReferenceV1.ts",
+      "target": "src/lib/atelierSchedulePanelReferenceV1.ts",
+      "size": 7816,
+      "sha256": "c43d6300f61b032127c43982242209d0ff7e7db6bc6354aa8bccbf2020fad519",
+      "git": "3500c967cb39d0606059115da2740c5fd8477ee9",
+      "githubReadbackExact": true
+    },
+    {
+      "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/atelier-schedule-panel-source-micro-v2.json",
+      "target": null,
+      "size": 3494,
+      "sha256": "2ee16c75048699ad3b249257d59d0d45f9fdd2b3782d206e5b8bb794a76deb16",
+      "git": "ae5f3eb3e62fdc5839c0165af1bfcee54f7d7ca4",
+      "githubReadbackExact": true
+    }
+  ],
+  "pin": {
+    "A0andA1": {
+      "ordinary": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "canonical": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+      "reference": "7882bb302237191664cd5d849599bf725ccb51696b98c3182105bbfe86030fba"
+    },
+    "B": {
+      "ordinary": "6e08152d646db5d6b184a8ec411ebae32bb7a1c2af08b8ce9c3819616ebfcb9a",
+      "canonical": "b795da1d57931a9f42e73af5c2269717369b68c035d663d8372d731fb924e87d",
+      "reference": "a7dd53bcc9dea3192786662f82ec2a2ffa761905223faefc91d58e57b173b9a3"
+    }
+  },
+  "sourceOnlyMicro": {
+    "actualArms": [
+      "A0",
+      "B",
+      "A1"
+    ],
+    "exactInverse": true,
+    "sourcePairPinEnforced": true,
+    "onlyImportSpecifierChanged": true,
+    "unitTestsRun": false,
+    "tscRun": false,
+    "rasterRun": false
+  },
+  "panel": {
+    "oldBottom": 776,
+    "newBottom": 848,
+    "oldDetailBottom": 700,
+    "newDetailBottom": 772,
+    "ceilingBottom759": 13,
+    "phaseBaseline": [
+      797,
+      810
+    ],
+    "footerBaseline": [
+      824,
+      840
+    ],
+    "titleTop": 858,
+    "titleGap": 10,
+    "delta": 72,
+    "sourceRowsUnchanged": true,
+    "geometryUnchanged": true,
+    "scaleUnchanged": true,
+    "fontUnchanged": true,
+    "sourceSafetyUnchanged": true,
+    "independentBEntranceRailHold": true
+  },
+  "nextGate": {
+    "preflight": "Pin base 1317 and addition-only 1319; normal export paths untouched. Preserve script inventory, no .actual.test.ts.",
+    "unit": "vitest run src/lib/atelierSchedulePanelReferenceV1.test.ts --maxWorkers=1 (2 authored tests); tsc and normal default output exact before adoption.",
+    "raster": "Fresh independent A0/B/A1 actual SVG raster, source ordinary inverse, outside panel mask zero; rows/headings/safety retained; glyph margins ≥1.5 SVG units, no raster/JIS claim until verified. B entrance collision independent HOLD."
+  },
+  "physicalAdmission": false,
+  "publicExport": false,
+  "jisCertification": false,
+  "wholeDrawingSetComplete": false
+}
