@@ -1,0 +1,237 @@
+{
+  "terminal": "PASS_BOTH_HELDOUT_FRAMES_INDEPENDENT_LOCAL_METRICS_ONLY",
+  "scope": "Only actual LDR display-domain numerical comparisons, first-hit source ROI masks historical, high-pass residual includes texture/shading/noise, no HDR/radiometry/visual/temporal/video/AAA claim. Exact actual external output used, no new render/filter. Whole visual HOLD separate.",
+  "rows": [
+    {
+      "frame": 2,
+      "terminal": "EAST34_OIDN45_EXTERIOR_ENTRANCE_GENERALIZATION_LOCAL_METRICS_PASS_PENDING_MANUAL_REVIEW",
+      "gates": 50,
+      "receiptSHA": "9b184060b2cc1bc47bdecb8d2967c3250fe4e8795afeb4411cea1bd693f67604",
+      "a0PngSHA": "1cc45ad6c9b07ea8d21465226107fddda49f0daa1e796fb2573d4ca398587027",
+      "B45PngSHA": "9800a5af1caa9a3cb4d0573901c464f1d9bc3a794611f1542bc3c33e494d3825",
+      "B45PfmSHA": "2cf15d9fca00ec50297a7e6243e27736e448178fe5b30d9e6d7e2a79aa88b4fe",
+      "BFullPfmSHA": "e18de4b2e649644a8365e1384d4ecf192b9a5e7736f31c54feef9e6f6a7d5cb2",
+      "A0PfmSHA": "532455cdb9505a2e52d6f07cb2df0e8dbaa826d932b00d6b58060add2a293b40",
+      "actualFloatExact": true,
+      "actualNearestQuantizationExact": true,
+      "originalAliasesExact": true,
+      "gatesIndependentNumericalRecount": true,
+      "rois": {
+        "skyNeutral": {
+          "targetHPGate": false,
+          "hpReductionPct": 0,
+          "meanDeltaDN": 0,
+          "medianDeltaDN": 0,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "sidewalkNeutral": {
+          "targetHPGate": false,
+          "hpReductionPct": 44.261771518474326,
+          "meanDeltaDN": 0.04361088888887821,
+          "medianDeltaDN": 0.7171999999999628,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "leftGlazing": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.702923842033556,
+          "meanDeltaDN": 1.772999777777784,
+          "medianDeltaDN": 1.9654000000000025,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "rightOpeningGlazingView": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.55670820234943,
+          "meanDeltaDN": 1.9031626666666455,
+          "medianDeltaDN": 2.1496000000000492,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "closedDoorLeaf0": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.84175398370881,
+          "meanDeltaDN": 0.2523898000000031,
+          "medianDeltaDN": 0.3188999999999851,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "closedDoorLeaf1": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.49225875264171,
+          "meanDeltaDN": 0.1723824000000036,
+          "medianDeltaDN": -0.14040000000002806,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "signBand": {
+          "targetHPGate": false,
+          "hpReductionPct": 17.587634115114327,
+          "meanDeltaDN": 0.04357000000001676,
+          "medianDeltaDN": -0.07220000000000937,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "glyphProtection": {
+          "pixels": 1964,
+          "meanDeltaDN": 0.7865263747454136,
+          "medianDeltaDN": 0.1963000000000008,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        }
+      },
+      "edges": {
+        "closedLeaf0Jamb": {
+          "contrastRetentionPct": 99.28915058486814,
+          "shiftPx": 0.04740789699939929,
+          "widthGrowthPx": 0.058101455327497
+        },
+        "glazingFrameHorizontal": {
+          "contrastRetentionPct": 101.53003993285058,
+          "shiftPx": 0.011541412452781175,
+          "widthGrowthPx": 0.23465670164270414
+        },
+        "signBandGlyphVertical": {
+          "contrastRetentionPct": 100.4531395730188,
+          "shiftPx": 0.018054942222766046,
+          "widthGrowthPx": 0.13890019102711681
+        }
+      },
+      "globalClipCounts": [
+        0,
+        0
+      ],
+      "globalMeanRGBDeltaDN": [
+        0.4830859375,
+        0.3009027777777778,
+        0.2642230902777778
+      ],
+      "filterWallSeconds": 1.4991644460023963,
+      "blendWallSeconds": 0.08066602799954126,
+      "minimumHostAvailableKiB": 4538408
+    },
+    {
+      "frame": 8,
+      "terminal": "EAST34_OIDN45_EXTERIOR_ENTRANCE_GENERALIZATION_LOCAL_METRICS_PASS_PENDING_MANUAL_REVIEW",
+      "gates": 44,
+      "receiptSHA": "2e2a157d85de4d7e634139161225ac04c350f4879de0236a71347751559fabe9",
+      "a0PngSHA": "c16985f57ef408424672ed31886c8f876509e016facc68110e8cd85ac5c733df",
+      "B45PngSHA": "ad4378bf16a03768692f36dc357e192e33bc3cf3efefaab21779881c4cb73deb",
+      "B45PfmSHA": "6045ba93ddc32a9084b1f31894791939a4b38c5852cc3d28b0c911fd32b79270",
+      "BFullPfmSHA": "09630689de2ed4055a656673cd9422bbd6b8b4667de6fb0ee8ef4d3bea10d356",
+      "A0PfmSHA": "2ab0804fef071dff53dc6604e6b1f5976a56b90e0f1874e694cf43087f20785d",
+      "actualFloatExact": true,
+      "actualNearestQuantizationExact": true,
+      "originalAliasesExact": true,
+      "gatesIndependentNumericalRecount": true,
+      "rois": {
+        "approachNeutral": {
+          "targetHPGate": false,
+          "hpReductionPct": 41.04703270164502,
+          "meanDeltaDN": 0.1255065000000286,
+          "medianDeltaDN": 0.17650000000003274,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "plinthNeutralFinish": {
+          "targetHPGate": false,
+          "hpReductionPct": 39.85763506924462,
+          "meanDeltaDN": 0.13583666666667682,
+          "medianDeltaDN": 0.40030000000000143,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "leftGlazing": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.75447034128144,
+          "meanDeltaDN": 1.0819708749999677,
+          "medianDeltaDN": -1.2940000000000111,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "rightGlazing": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.582635464067735,
+          "meanDeltaDN": 1.549229749999995,
+          "medianDeltaDN": 1.0493000000000166,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "closedDoorLeaf0": {
+          "targetHPGate": true,
+          "hpReductionPct": 45.00834277257133,
+          "meanDeltaDN": 0.17071408333336535,
+          "medianDeltaDN": 0.28940000000000055,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        },
+        "closedDoorLeaf1": {
+          "targetHPGate": true,
+          "hpReductionPct": 44.56888947208233,
+          "meanDeltaDN": 0.1673226666666494,
+          "medianDeltaDN": 0.06819999999999027,
+          "clipCountA0B45": [
+            0,
+            0
+          ]
+        }
+      },
+      "edges": {
+        "closedLeaf0Jamb": {
+          "contrastRetentionPct": 99.75933536329984,
+          "shiftPx": 0.013738530516997915,
+          "widthGrowthPx": 0.020418931830623155
+        },
+        "closedLeaf1Jamb": {
+          "contrastRetentionPct": 98.29433502694509,
+          "shiftPx": 0.041885660110438816,
+          "widthGrowthPx": 0.14841037454467143
+        },
+        "glazingFrameVertical": {
+          "contrastRetentionPct": 103.30600863870572,
+          "shiftPx": 0.06290316475895708,
+          "widthGrowthPx": 0.11346654934631029
+        }
+      },
+      "globalClipCounts": [
+        0,
+        0
+      ],
+      "globalMeanRGBDeltaDN": [
+        0.8142664930555555,
+        0.6031032986111111,
+        0.6184201388888889
+      ],
+      "filterWallSeconds": 1.5196086170035414,
+      "blendWallSeconds": 0.18800983399705729,
+      "minimumHostAvailableKiB": 4541808
+    }
+  ]
+}
