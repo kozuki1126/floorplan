@@ -1,0 +1,102 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI exact FP-01 complete primary + linked continuation reference ZIP V3 isolated source candidate",
+  "baseCommit": "86492f33eda8ab3da9a9085f59d031610f2a8e97",
+  "base": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "candidate": [
+    1352,
+    "1ddfafccf8c66589fd63e49759fe854643743063355c7770e8272a8f81f1c36f"
+  ],
+  "priorObserverHold": "07b51aaec0059f6f9a19ddfb431fcba0d5d75ac1",
+  "priorNarrowActual": "0f6120f33fe0e63cb0f93eba9a69a377a9805867",
+  "ordinaryPlanSourceForwardInverseExact": true,
+  "expectedTargets": [
+    6,
+    21
+  ],
+  "actualPrimaryNumber": "FP-01",
+  "linkedPages": [
+    "FP-01.svg",
+    "FP-01-Z01.svg",
+    "FP-01-O01.svg"
+  ],
+  "sourceRows": [
+    9,
+    7
+  ],
+  "privateSourceOnly": true,
+  "ordinaryDenseHoldPreserved": true,
+  "primaryReferenceRenderedActual": false,
+  "referencePageSetCompleteActual": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "publicExport": false,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/planSvg.ts",
+      "bytes": 292832,
+      "sha256": "ccb1b261052c6f0c389f4566f83a5528ad086ca1ae7ad49870718b23b49fe3f5",
+      "git": "9db208a41755cac93a0d2a91df7e3cc7f7b82a69"
+    },
+    {
+      "name": "payload/hibikiLinkedPrimaryReferenceV3.test.ts",
+      "bytes": 6155,
+      "sha256": "29e6de2415b363833a576d6c965e34677fc71e39a118828db71ce2ce3bcd6d32",
+      "git": "19b3a03bd4028ed6641642a96765699a7e6f9907"
+    },
+    {
+      "name": "payload/hibikiLinkedPrimaryReferenceV3.ts",
+      "bytes": 17228,
+      "sha256": "b4cbfe180d7e3a2a5d8191f3eb0a2c0f5b3715ea772deb5c4dc221c17a815189",
+      "git": "5502844f5bf4da2faf07593db8b1839d001d0d86"
+    },
+    {
+      "name": "runners/PREREG.md",
+      "bytes": 3032,
+      "sha256": "ac3b23561ec3d6b2e38f0cf6fa63700f273dfb88704db9fefb6f22be021e5c6c",
+      "git": "669c8e98a2755469af00f49588434962088d22ec"
+    },
+    {
+      "name": "runners/actual-worker.test.ts",
+      "bytes": 3636,
+      "sha256": "7bca05a18c2e4c3b0c118ac39b4b5433f0f1d34a75f2c9f7f98f5bcaffe03886",
+      "git": "44d1afaba982920d5bf450562e6143dcc23fac6a"
+    },
+    {
+      "name": "runners/independent-pages.py",
+      "bytes": 12220,
+      "sha256": "0f9d11aa6f12167371e49edcf29acbd85e5a0f0eecdc5fa0a73be5f757c33554",
+      "git": "4ad949a02ea82274d64c02ea69acf20bdf267f41"
+    },
+    {
+      "name": "runners/planSvg-linked-reference-only.patch",
+      "bytes": 10504,
+      "sha256": "9a3142546bf099df3d4c23a8a7388e133d6fb675878392ef69d04069cc8a1fe0",
+      "git": "c9c094b60380eb9cccfd4338215eeb678bcb9c5f"
+    },
+    {
+      "name": "runners/run-actual.py",
+      "bytes": 2217,
+      "sha256": "b5a915427bbf6f95b4757f588b06ffbe04cdb3e5b42919fac13e4b599ed75938",
+      "git": "d5c97d19f7ba03452a46207222f2a5cb9523962d"
+    },
+    {
+      "name": "runners/source-pins.json",
+      "bytes": 1419,
+      "sha256": "3ba398ed38d6c99b9dfa729272586f82887fc3a98ee6061e16a8b05df28428b2",
+      "git": "86b7741349278d86f44590a4cc89b8849fcd8752"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 10281,
+      "sha256": "fa10f6c520b4b48329119ac539d0f4ee5daaccdeaf412ecf72b20aeeea6c310f",
+      "git": "f2a38cebadc4568449976e79526893aa402b16a3"
+    }
+  ]
+}

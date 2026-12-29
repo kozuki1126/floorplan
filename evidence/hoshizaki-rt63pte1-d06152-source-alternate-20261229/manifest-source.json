@@ -1,0 +1,107 @@
+{
+  "evidence": "RT-63PTE1 D06152 rev4 dimensional alternative source-only; East34 source milk refrigeration requirement fit HOLD",
+  "terminal": "PASS_RT63PTE1_DIMENSIONAL_ALTERNATE_SOURCE_ONLY_HOLD_FIT",
+  "sourceProduct": "https://www.hoshizaki.co.jp/p/f-refrigerator/table/rt-63pt/",
+  "sourceDrawing": "https://www.epoch88.com/wp-content/item_spec/RT-63PTE1.pdf#page=1",
+  "nativeEast34Git": "3f96da480f7845b4ccd401604dddbf480bbf7ee2",
+  "nativeEast34SHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "sourceDimensionNominalMm": [
+    630,
+    450,
+    800
+  ],
+  "sourceClosedWithHandleMm": [
+    630,
+    465,
+    800
+  ],
+  "sourceFootPitchMm": [
+    405,
+    289
+  ],
+  "sourceFootCentersMm": [
+    [
+      -185,
+      -116
+    ],
+    [
+      -185,
+      173
+    ],
+    [
+      220,
+      -116
+    ],
+    [
+      220,
+      173
+    ]
+  ],
+  "plannedLOD": [
+    1872,
+    976,
+    540
+  ],
+  "plannedDraws": 5,
+  "sourceChecks": "10x3 pure PASS; Blender raw not executed",
+  "candidateFit": "native East34 rear gap W750, proposed closed rectangle [4060,250,630,465], positive overlap0 only. Source side+188 and front+401 reference endpoint area intersects existing RT120 by 128x176mm (22528mm²), no actual sweep/fit claim.",
+  "classification": "Distinct new compact product SKU, but no confirmed need or missing functional milk cabinet for East34. Existing linked RT120 remains. Hold alternate, no new native placement/model count claim.",
+  "gitExactReadback": [
+    {
+      "path": "source.json",
+      "local": "f7033bcc1421fc4098b1c4f97eaca59eaf9e01b2026e5c3f588d17fce8991262  source.json\na81ae49806d177ef998082da17063e1116298d64\n",
+      "git": "a81ae49806d177ef998082da17063e1116298d64",
+      "exact": true
+    },
+    {
+      "path": "audit-cafe.py",
+      "local": "cafc2bda212b310f85f61fbb983bc554ac895eb9347753e1f4d9457e53726d6a  audit-cafe.py\na6eaf9f9f8897477cb6d3b142267a7e87192c525\n",
+      "git": "a6eaf9f9f8897477cb6d3b142267a7e87192c525",
+      "exact": true
+    },
+    {
+      "path": "cafe-audit.json",
+      "local": "b83034155ba7795369aff90e1c7fa27ae8b3a90198e2b3287bf6a3356629dd5e  cafe-audit.json\n299712971b6027271b948744f82c77d403dff624\n",
+      "git": "299712971b6027271b948744f82c77d403dff624",
+      "exact": true
+    },
+    {
+      "path": "geometry.py",
+      "local": "1ff3f2546b5f9314e7fd25878447990f2a63be9cad8002f3b36b414ab7c434d5  geometry.py\n5044d93b5a05c808c65ea9e21b11ebee140c7e0e\n",
+      "git": "5044d93b5a05c808c65ea9e21b11ebee140c7e0e",
+      "exact": true
+    },
+    {
+      "path": "generate.py",
+      "local": "7dc90a52cfd666b75b211e5f095fda53e8d7f0df1c6e0079d2c4e2c178fd955c  generate.py\ne2bb3b316163a77df947c2b86382243e7afcc31f\n",
+      "git": "e2bb3b316163a77df947c2b86382243e7afcc31f",
+      "exact": true
+    },
+    {
+      "path": "verify-source.py",
+      "local": "61c5ee4df087c83cbe7a071a6a2900308c11eadfd904e0e70f91d79d6c23d95e  verify-source.py\nb7b0c0250cf6c6365a41416190394a53cd1babf4\n",
+      "git": "b7b0c0250cf6c6365a41416190394a53cd1babf4",
+      "exact": true
+    },
+    {
+      "path": "source-receipt.json",
+      "local": "61042292a540fe67e1d8b1c1867e0470a564c1dbec01d8d85374fdf98eb95810  source-receipt.json\n4809409e313108f8af9fa0558839345838c5a967\n",
+      "git": "4809409e313108f8af9fa0558839345838c5a967",
+      "exact": true
+    },
+    {
+      "path": "verify-raw.py",
+      "local": "7a1f288165f3172904ab79bc1f3aa3cbabfe7ba72f23a344105c26d9def0ee6a  verify-raw.py\n5d7862e180249cbbde6984f735194602ee83b299\n",
+      "git": "5d7862e180249cbbde6984f735194602ee83b299",
+      "exact": true
+    }
+  ],
+  "rawGenerated": false,
+  "rendered": false,
+  "registry": false,
+  "placement": false,
+  "temperatureUse": false,
+  "physicalSupport": false,
+  "priceEstimate": false,
+  "sourcePdfOrPhotoBytes": false
+}

@@ -1,0 +1,31 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import JSZip from 'jszip';
+import {parseDocument} from '../src/lib/storage';
+import {captureCanonicalDocument} from '../src/lib/a3RecoveryCanonicalSource';
+import {buildPlanSvg} from '../src/lib/planSvg';
+import {dxfBlob} from '../src/lib/exporters';
+import {ORDINARY_CONTINUATION_HOLD_V1} from '../src/lib/continuationScheduleReferenceZipV1';
+import {prepareHibikiLinkedPrimaryReferenceZipV3} from '../src/lib/hibikiLinkedPrimaryReferenceV3';
+const OUT='/tmp/hibiki-linked-primary-v3-1352-actual',OBS='/tmp/dense-primary-observer-v1-1350-actual',MARK='/tmp/hibiki-zone6-boundary-mark-v1-direct-1352-actual';
+const sha=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex');
+it('actual exact HIBIKI complete FP-01 and linked continuation reference ZIP, ordinary HOLD A0/A1',async()=>{
+ expect(existsSync(OUT)).toBe(false);
+ const raw=readFileSync('assets/samples/fictional-projects/hibiki-original.floorplan.json','utf8');expect(sha(raw)).toBe('1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd');
+ const d=parseDocument(raw);if(!d)throw Error('source');const before=captureCanonicalDocument(d)!;expect(sha(before.canonicalText)).toBe('4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c');
+ const e={originalPrefix:readFileSync(OBS+'/primary-common-prefix.fragment.txt','utf8'),correctedPrefix:readFileSync(MARK+'/b.fragment.txt','utf8'),observationJson:readFileSync(OBS+'/observation.json','utf8')};
+ expect(()=>buildPlanSvg(d,{levelId:'level_ground'})).toThrow(ORDINARY_CONTINUATION_HOLD_V1);const dx=await dxfBlob(d,{levelId:'level_ground'}).text();
+ const p=await prepareHibikiLinkedPrimaryReferenceZipV3(d,e,true);if(!p.ok)throw Error(p.issue);
+ expect(await prepareHibikiLinkedPrimaryReferenceZipV3(d,e,true)).toEqual(p);
+ const dx1=await dxfBlob(d,{levelId:'level_ground'}).text();expect(dx1).toBe(dx);expect(Buffer.from(dx)).toEqual(readFileSync(OBS+'/A0-ordinary.dxf'));
+ expect(()=>buildPlanSvg(d,{levelId:'level_ground'})).toThrow(ORDINARY_CONTINUATION_HOLD_V1);expect(captureCanonicalDocument(d)).toEqual(before);
+ expect(p.primarySvg.startsWith(e.correctedPrefix+'\n')).toBe(true);expect(p.primarySvg.endsWith('</svg>')).toBe(true);
+ const zip=await JSZip.loadAsync(p.archive,{checkCRC32:true});expect(Object.keys(zip.files)).toEqual(['README.txt','manifest.json','sheets/FP-01.svg','sheets/FP-01-Z01.svg','sheets/FP-01-O01.svg']);
+ mkdirSync(OUT);mkdirSync(OUT+'/sheets');
+ const outputs:Record<string,{bytes:number;sha256:string}>={};
+ function save(name:string,data:string|Uint8Array){const buf=Buffer.from(data);writeFileSync(OUT+'/'+name,buf,{flag:'wx'});outputs[name]={bytes:buf.length,sha256:sha(buf)};}
+ save('linked-primary-reference-v3.zip',p.archive);save('source.canonical.json',before.canonicalText);save('A0-ordinary.dxf',dx);save('A1-ordinary.dxf',dx1);save('original-prefix.fragment.txt',e.originalPrefix);save('corrected-prefix.fragment.txt',e.correctedPrefix);save('observation.json',e.observationJson);
+ for(const m of p.memberProofs)save(m.path,await zip.file(m.path)!.async('uint8array'));
+ writeFileSync(OUT+'/receipt.json',JSON.stringify({terminal:'HIBIKI_LINKED_PRIMARY_REFERENCE_V3_RAW_PENDING_INDEPENDENT',outputs,archiveSHA:p.archiveSha256,memberProofs:p.memberProofs,ordinaryPrimaryHold:ORDINARY_CONTINUATION_HOLD_V1,referencePageSetComplete:true,primaryReferenceRendered:true,drawingSetComplete:false,jisCertification:false,physicalAdmission:false,publicExport:false},null,2)+'\n',{flag:'wx'});
+},30000);
