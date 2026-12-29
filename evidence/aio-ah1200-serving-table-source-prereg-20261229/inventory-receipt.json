@@ -1,0 +1,80 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_INVENTORY_AND_DIMENSION_ONLY",
+  "currentStageSHA256": "58097aae350c0725ae497ebd3d64e3a6310fbf1baf82d6c29e28648fd999cc0a",
+  "gitPaths": 20712,
+  "ledgerRows": 157,
+  "backlogRows": 64,
+  "readablePilotArchives": 166,
+  "unreadable": [],
+  "exactSKUArchiveMatches": [],
+  "exactGitPathMatches": [],
+  "exactSourceMatches": [],
+  "exactLedgerBacklogMatches": [],
+  "boundedAbsenceOnly": true,
+  "nativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "nativeFixtureCount": 34,
+  "currentGenericPickup": {
+    "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+    "model": "TRE-WT-150NB",
+    "rectMm": [
+      5900.0,
+      3450.0,
+      1500.0,
+      600.0
+    ],
+    "sourceH": 850,
+    "marginsLeftNorthRightSouthMm": [
+      250.0,
+      200.0,
+      150.0,
+      100.0
+    ]
+  },
+  "actualSourceRequirement": "food-serving pickup separate from generic reception reference; no current demand fulfilled",
+  "AH1200": {
+    "sourceWDH": [
+      1200,
+      600,
+      800
+    ],
+    "sourceAdjustmentSpanMm": 30,
+    "sourceAdjustmentBaselineEndpoints": null,
+    "hypotheticalRectMm": [
+      5900,
+      3450,
+      1200,
+      600
+    ],
+    "currentCollisions": [
+      {
+        "id": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+        "overlapMm2": 720000
+      }
+    ],
+    "otherCurrentCollisionCount": 0,
+    "excludedOldOnlyInHypotheticalComparison": "fixture-fictional-cafe-morning-light-pickup-table-reference",
+    "marginsLeftNorthRightSouthMm": [
+      250.0,
+      200.0,
+      450.0,
+      100.0
+    ],
+    "widthDeltaVsCurrentMm": -300,
+    "heightDeltaVsCurrentMm": -50,
+    "adjustmentCannotBeInferredToMatch850": true,
+    "actualFit": null,
+    "actualPlacement": null,
+    "operationAndSupport": null,
+    "nativeAdmission": false
+  },
+  "AH1500SourceAlternateOnly": {
+    "sourceWDH": [
+      1500,
+      600,
+      800
+    ],
+    "individualWidthDrawingShown": 1200,
+    "geometry": null
+  },
+  "allAuthorityFalse": true
+}
