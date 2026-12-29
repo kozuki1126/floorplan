@@ -1,0 +1,21 @@
+{
+  "scope": "TEST_ONLY_V2_NOT_EXECUTED",
+  "v1TestSHA256": "897bfb996880055e011f266591c29bf9b57ec615bdc091ce91811095fca7341c",
+  "v1ActualFailureSHA256": "84efab789296e4fae4fc53e4ec823f0c5eb7038abe82b607bbfade04be9cfad9",
+  "v1ActualTests": {
+    "pass": 5,
+    "fail": 2,
+    "total": 7
+  },
+  "v2TestSHA256": "60b136b9a4fa8d0f908a9dcdeee1907d10dde3750d65edffbc8619b2bb64f977",
+  "existingHarness": {
+    "file": "src/components/ThreePreview.test.ts",
+    "sha256": "72ae5d9b9ebbf49002932906c5220db1d0b3040ac972a7a813c9f2983d4bbdc6",
+    "test": "bounds the Golden100 detailed candidate to renderer-equivalent compile representatives",
+    "sameRadialCanvasStub": true
+  },
+  "runtimeSourceChanged": false,
+  "testCount": 7,
+  "rootExecutionRequired": true,
+  "claim": "No canvas pixels/browser/GLB serialization certified; existing actual imported GLB Near bytes and scene admission/negative tests unchanged."
+}
