@@ -1,0 +1,640 @@
+{
+  "schema": "east34-visual-audit-prereg-v1",
+  "state": "SOURCE_ONLY_V3_ACTUAL_STATIC_PENDING_RESOURCE",
+  "scope": "Three independently rendered fixed images, not video or actual physical route. Source diagram and V1 imported masks are actual source/static evidence only; V1 final rig HOLD and V2 preimport resource HOLD preserved.",
+  "source": {
+    "native": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "rawGlb": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30",
+    "historicalActualImage": "e6a6064eb10567180387981422d863ea80e7e1d4be3e305db7a819ba3b1f9784",
+    "historicalActualVisual": "Interior base still shows severe grain throughout floor/wall/ceiling, broad uneven ceiling light pools, sparse unadorned tables and generic material detail. Scope old fixed camera, not new shot.",
+    "v1ActualReceipt": "b1b4f1f229819d343d6d3743741fda0c075b796f3c97a29041815889a7635597",
+    "v1ActualMask": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "v2ResourceHold": "f6d41015ffae1db6ac132ee30fffb2ae43ca90988dec83f003db0b9028647489",
+    "v3ActualStatic": null,
+    "actualStillRunner": "346f787999699577dc8f46ad553338d4b5627d324cb85c1e148a62e0dabf8d51",
+    "auditRunner": "707b085fd7c78badea0d61a17e771293bf31865ff63e6d1c99154af0ee1d4008"
+  },
+  "captureGate": "V3 complete actual static PASS, all 7 explicit gates and exact static receipt env hash. Separate actual capture only after root serial approval and in-process unchanged 4.5M KiB threshold. Complete actual PNG + source/rig/camera/hash/masks verified by technical script; partial prefix may be shown as partial only. No source changes, composition/light variant or denoise mixed into baseline.",
+  "visualReview": {
+    "method": "View exact PNG 640x360 at 100% not enlarged or synthesized; review independently per frame and in editorial order 2→8→14. Compare to existing actual old image only descriptively because cameras differ. Report descriptive hard source counts, clipping and lum statistics by actual owner mask, 3×3 residual as texture+shading+noise not isolated noise. Never equate first-hit ownership with visible opacity/optical, sign glyph count with legibility, or whole scene quality with local gates.",
+    "criteria": [
+      {
+        "name": "S1 exterior indices2 only",
+        "checks": [
+          "Entire authored facade silhouette in image, no added city/site data; facade material/scale/entrance clear; no ground seam, black hole or lens distortion apparent.",
+          "Both actual native leaves closed and distinguishable. Actual glyph geometry identity matches MORNING LIGHT but text legibility at native size must be visibly checked; static count93px insufficient alone.",
+          "Expose actual exterior/sky/wood/glass; note grain, color clipping, flatness. Fictional CG street only, not actual accessibility or real property."
+        ]
+      },
+      {
+        "name": "S2 entrance indices8 only",
+        "checks": [
+          "Both native leaf panels distinctly closed, door proportions/canopy crop honest (top crop deliberate for portal framing), threshold grade/step not hidden.",
+          "Read actual frame detail at door/frame/glass/reflections and nearby finish, no imagined open-door passage; identify lighting/readability/color/material issues.",
+          "Exterior-to-interior cut remains hard cut; no dissolve/interpolation or physical route."
+        ]
+      },
+      {
+        "name": "S3 interior indices14 only",
+        "checks": [
+          "Aisle perspective at FL1620, 22mm; two native table groups, counter and pickup table recognizable; near chairs may crop as planned. Do not invent unseen fixtures.",
+          "Check lighting pools/overblown ceiling, floor/ceiling/wall grain, surfaces, fixture shapes/materials, sparse empty tabletop/context. Record source role visibility separately from CG recognition.",
+          "Check true source floor/wall contact, no gravity/floating/plan distortion. Source support is geometric only, not accessibility/loading/installation."
+        ]
+      }
+    ],
+    "score": "Each criterion 0=HOLD clear failure, 1=local/partial, 2=visually reads at native resolution; don't average away failure. Whole quality remains HOLD if severe grain, flat/generic material, empty recognizability, broken seams or illegibility persist; successful technical output not AAA certification."
+  },
+  "nextCandidate": {
+    "scope": "One CG-only seat0 existing fictional tabletop recipe on exact frame14 after inspecting actual baseline. No new model or native placement, no stock/price, no installation/load claim. Prior seat2 detail local pixel-only PASS, different camera, not general adoption.",
+    "priorRecipeSha256": "08d0c77383d8dcd6d9d054c28a183628cce491eabc6d6f9490922cf9e7ec16f4",
+    "priorActualDetailLocalReceiptSha256": "d4b5967c2bb59c04de1e2f25d3b8099b1f5f02e5afef58116eee70d013bb947c",
+    "priorPoint": "same preset W1100 D670 H750, tray W280 D190 H15, 1344 tris, zero texture images",
+    "sourceProjectionScope": "2D upper-bound silhouette polygons projected on V1 actual frame14 first-hit owner mask; not depth visibility, not actual support, not render, not actual physical source gate. Candidate selection before actual new baseline, no native mutation; V1 final whole static HOLD retained.",
+    "originalOffsets": [
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.4850000000000003,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 303,
+        "projectedUnionOnPriorHostOwner": 260,
+        "projectedUnionOnNonHost": 43,
+        "projectionBoundsPx": [
+          [
+            89.4615244051112,
+            218.26472689351135
+          ],
+          [
+            128.72333459640936,
+            231.5710184857495
+          ]
+        ],
+        "marginPx": 89.4615244051112,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 231,
+            "projectedPixelsOnPriorHostOwner": 231
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 78,
+            "projectedPixelsOnPriorHostOwner": 78
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 104,
+            "projectedPixelsOnPriorHostOwner": 61
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 32,
+            "projectedPixelsOnPriorHostOwner": 32
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat1-t",
+        "baseBlenderM": [
+          2.4699999999999998,
+          -0.7850000000000001,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 2212,
+        "projectedUnionPixelsUpperBound": 222,
+        "projectedUnionOnPriorHostOwner": 187,
+        "projectedUnionOnNonHost": 35,
+        "projectionBoundsPx": [
+          [
+            502.4871446301511,
+            205.316495045516
+          ],
+          [
+            535.0242773752269,
+            216.1095619637485
+          ]
+        ],
+        "marginPx": 104.97572262477308,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 170,
+            "projectedPixelsOnPriorHostOwner": 170
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 56,
+            "projectedPixelsOnPriorHostOwner": 56
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 75,
+            "projectedPixelsOnPriorHostOwner": 40
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 31,
+            "projectedPixelsOnPriorHostOwner": 31
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat2-t",
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -4.284999999999999,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 0,
+        "projectedUnionPixelsUpperBound": 0,
+        "projectedUnionOnPriorHostOwner": 0,
+        "projectedUnionOnNonHost": 0,
+        "projectionBoundsPx": [
+          [
+            -707.2039753006253,
+            464.3423285371628
+          ],
+          [
+            -410.0961877800867,
+            560.4618719897712
+          ]
+        ],
+        "marginPx": -707.2039753006253,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat3-t",
+        "baseBlenderM": [
+          2.4699999999999998,
+          -3.3850000000000007,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 0,
+        "projectedUnionPixelsUpperBound": 0,
+        "projectedUnionOnPriorHostOwner": 0,
+        "projectedUnionOnNonHost": 0,
+        "projectionBoundsPx": [
+          [
+            753.251276989564,
+            303.2602060574858
+          ],
+          [
+            861.5417079528385,
+            337.16520409341854
+          ]
+        ],
+        "marginPx": -221.54170795283846,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 0,
+            "projectedPixelsOnPriorHostOwner": 0
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      }
+    ],
+    "offsetSweep": [
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": -0.15,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.6350000000000007,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 328,
+        "projectedUnionOnPriorHostOwner": 321,
+        "projectedUnionOnNonHost": 7,
+        "projectionBoundsPx": [
+          [
+            79.47805869503128,
+            221.697567943463
+          ],
+          [
+            120.83538372817145,
+            235.69696879686757
+          ]
+        ],
+        "marginPx": 79.47805869503128,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 244,
+            "projectedPixelsOnPriorHostOwner": 244
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 93,
+            "projectedPixelsOnPriorHostOwner": 93
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 116,
+            "projectedPixelsOnPriorHostOwner": 109
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 33,
+            "projectedPixelsOnPriorHostOwner": 33
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": -0.075,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.5600000000000005,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 318,
+        "projectedUnionOnPriorHostOwner": 293,
+        "projectedUnionOnNonHost": 25,
+        "projectionBoundsPx": [
+          [
+            84.57558433588869,
+            219.94595601481114
+          ],
+          [
+            124.85903794091843,
+            233.5902851354709
+          ]
+        ],
+        "marginPx": 84.57558433588869,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 239,
+            "projectedPixelsOnPriorHostOwner": 239
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 86,
+            "projectedPixelsOnPriorHostOwner": 86
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 110,
+            "projectedPixelsOnPriorHostOwner": 85
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 33,
+            "projectedPixelsOnPriorHostOwner": 33
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": 0,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.4850000000000003,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 303,
+        "projectedUnionOnPriorHostOwner": 260,
+        "projectedUnionOnNonHost": 43,
+        "projectionBoundsPx": [
+          [
+            89.4615244051112,
+            218.26472689351135
+          ],
+          [
+            128.72333459640936,
+            231.5710184857495
+          ]
+        ],
+        "marginPx": 89.4615244051112,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 231,
+            "projectedPixelsOnPriorHostOwner": 231
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 78,
+            "projectedPixelsOnPriorHostOwner": 78
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 104,
+            "projectedPixelsOnPriorHostOwner": 61
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 32,
+            "projectedPixelsOnPriorHostOwner": 32
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": 0.075,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.4100000000000001,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 293,
+        "projectedUnionOnPriorHostOwner": 236,
+        "projectedUnionOnNonHost": 57,
+        "projectionBoundsPx": [
+          [
+            94.14878464393531,
+            216.64972197451647
+          ],
+          [
+            132.4375569399138,
+            229.63383837772207
+          ]
+        ],
+        "marginPx": 94.14878464393531,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 226,
+            "projectedPixelsOnPriorHostOwner": 226
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 81,
+            "projectedPixelsOnPriorHostOwner": 81
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 101,
+            "projectedPixelsOnPriorHostOwner": 44
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 31,
+            "projectedPixelsOnPriorHostOwner": 31
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": 0.15,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.335,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 261,
+        "projectedUnionOnPriorHostOwner": 194,
+        "projectedUnionOnNonHost": 67,
+        "projectionBoundsPx": [
+          [
+            98.64924212099027,
+            215.09710394272832
+          ],
+          [
+            136.0102809008387,
+            227.77383909288963
+          ]
+        ],
+        "marginPx": 98.64924212099027,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 194,
+            "projectedPixelsOnPriorHostOwner": 194
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 76,
+            "projectedPixelsOnPriorHostOwner": 69
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 91,
+            "projectedPixelsOnPriorHostOwner": 26
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 43,
+            "projectedPixelsOnPriorHostOwner": 43
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      }
+    ],
+    "edgeBoundedSweep": [
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": -0.19,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.6750000000000007,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 333,
+        "projectedUnionOnPriorHostOwner": 333,
+        "projectedUnionOnNonHost": 0,
+        "projectionBoundsPx": [
+          [
+            76.6680623161736,
+            222.66208301700146
+          ],
+          [
+            118.62189384844136,
+            236.8582601971592
+          ]
+        ],
+        "marginPx": 76.6680623161736,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 250,
+            "projectedPixelsOnPriorHostOwner": 250
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 92,
+            "projectedPixelsOnPriorHostOwner": 92
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 117,
+            "projectedPixelsOnPriorHostOwner": 117
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 36,
+            "projectedPixelsOnPriorHostOwner": 36
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": -0.18,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.665,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 346,
+        "projectedUnionOnPriorHostOwner": 346,
+        "projectedUnionOnNonHost": 0,
+        "projectionBoundsPx": [
+          [
+            77.37669891060314,
+            222.41891828381537
+          ],
+          [
+            119.17944322100304,
+            236.56540169233867
+          ]
+        ],
+        "marginPx": 77.37669891060314,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 273,
+            "projectedPixelsOnPriorHostOwner": 273
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 95,
+            "projectedPixelsOnPriorHostOwner": 95
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 114,
+            "projectedPixelsOnPriorHostOwner": 114
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 43,
+            "projectedPixelsOnPriorHostOwner": 43
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      },
+      {
+        "table": "fixture-fictional-cafe-morning-light-seat0-t",
+        "offsetYfromPriorM": -0.17,
+        "baseBlenderM": [
+          -1.7299999999999995,
+          -1.6550000000000002,
+          0.75
+        ],
+        "actualPriorHostMaskPixels": 3386,
+        "projectedUnionPixelsUpperBound": 344,
+        "projectedUnionOnPriorHostOwner": 344,
+        "projectedUnionOnNonHost": 0,
+        "projectionBoundsPx": [
+          [
+            78.08122007607619,
+            222.17711847932873
+          ],
+          [
+            119.73423073233327,
+            236.2742434381956
+          ]
+        ],
+        "marginPx": 78.08122007607619,
+        "byProp": [
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_TRAY",
+            "upperBoundProjectedPixels": 267,
+            "projectedPixelsOnPriorHostOwner": 267
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_SAUCER",
+            "upperBoundProjectedPixels": 96,
+            "projectedPixelsOnPriorHostOwner": 96
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_CUP",
+            "upperBoundProjectedPixels": 115,
+            "projectedPixelsOnPriorHostOwner": 115
+          },
+          {
+            "name": "CG_ONLY_CAFE_CONTEXT_NAPKIN",
+            "upperBoundProjectedPixels": 47,
+            "projectedPixelsOnPriorHostOwner": 47
+          }
+        ],
+        "scope": "2D upper-bound silhouette only; depth/actual nearest, actual support, occlusion and visual signal not yet qualified"
+      }
+    ],
+    "selectedSourceOnly": {
+      "table": "fixture-fictional-cafe-morning-light-seat0-t",
+      "sourceBlenderLocalMm": [
+        -130,
+        -170,
+        750
+      ],
+      "edgeMarginMinMm": 70,
+      "upperBoundProjectedUnionPixels": 344,
+      "upperBoundNonhostPixels": 0,
+      "sourceFrameMarginPx": 78.08122007607619,
+      "reason": "340+ potential pixels, 70mm edge margin rather than the almost identical 346px at 60mm. New finite candidate, no actual promotion. Decline if actual baseline framing/visibility changes or whole grain dominates."
+    },
+    "nextActualGate": [
+      "Check exact healthy source V3 and actual frame14 baseline. Only if visible table still empty and source candidate meaningful.",
+      "Nine exact support contact rays and exact existing tabletop shape; no positive volume overlap except coplanar legitimate contact; same source table owner only, no protected owner occlusion; source geometry/native unchanged.",
+      "Keep historical strict local minima: actual visible union>=100, tray>=30, saucer>=10, cup>=20, napkin>=8, frame margin>=12px, host retention>=90%, sameTableOnly. Actual ray ownership and physical support geometric only. No weakening if fails.",
+      "Fixed same camera/rig/geometry/material A0/B/A1. Old baseline decoded exact A0/A1, target median channel signal>=15DN and fraction>=45% exceeding20DN, protected/floor<=2% changed≥20DN. Preserve full raw PNG/mask and failed gates. No new native products/costs or final whole-scene quality claim."
+    ]
+  }
+}
