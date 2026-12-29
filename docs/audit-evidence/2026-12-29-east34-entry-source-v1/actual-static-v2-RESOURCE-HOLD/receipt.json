@@ -1,0 +1,9 @@
+{
+  "terminal": "HOLD_EAST34_ENTRY_ACTUAL_STATIC_ONLY",
+  "scope": "East34 standalone fictional exterior and interior reference shots; exact B-new-court base with no tabletop extras; closed-door hard edit; no render, native mutation, actual traversal, ownership outside fictional site, physical or quality/video admission.",
+  "nativeMutation": false,
+  "historicalWideSourceHOLDsRetained": true,
+  "frames": [],
+  "error": "AssertionError(('RESOURCE_HOLD', 4484600, 1406783488))",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/cafe-tabletop-context-v1/detail-actual-v1.py\", line 38, in <module>\n    mem();assert bpy.app.version_string=='4.3.2'and H(bpy.app.binary_path)=='0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4'\n    ~~~^^\n  File \"/tmp/cafe-tabletop-context-v1/detail-actual-v1.py\", line 15, in mem\n    a=int(next(x.split()[1]for x in P('/proc/meminfo').read_text().splitlines()if x.startswith('MemAvailable:')));assert a>=4500000 and shutil.disk_usage(D).free>=300*1024**2,('RESOURCE_HOLD',a,shutil.disk_usage(D).free)\n                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('RESOURCE_HOLD', 4484600, 1406783488)\n"
+}
