@@ -1,0 +1,209 @@
+{
+  "terminal": "CATALOG_SUPPORT_COMPACT_1319_STATIC_TEST_REGISTRATION_COUNT_PROOF_ONLY",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "files": [
+    {
+      "path": "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+      "base": null,
+      "candidate": {
+        "bytes": 4710,
+        "sha256": "8a5eb73ccbe4308aae60b39165cab0ae2a837b99e2332b4d5e442a87997ae98d",
+        "git": "b79c8c54fcb9e23748e20682c3eea57aa630e455"
+      },
+      "unchangedFromBase": false,
+      "plainItCalls": 3,
+      "each": [],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 3
+    },
+    {
+      "path": "src/components/Inspector.test.tsx",
+      "base": {
+        "bytes": 42589,
+        "sha256": "e2cf48efc0fac371c2e11541ef70afa52516d6ea6db24cbbd1e26b82260cd1e8",
+        "git": "58459d7455ef2830ee55353b5e026049895c4459"
+      },
+      "candidate": {
+        "bytes": 42589,
+        "sha256": "e2cf48efc0fac371c2e11541ef70afa52516d6ea6db24cbbd1e26b82260cd1e8",
+        "git": "58459d7455ef2830ee55353b5e026049895c4459"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 47,
+      "each": [
+        {
+          "line": 34,
+          "kind": "literal_array",
+          "rows": 4,
+          "arraySHA256": "1ac2b1ec337b82e8ec25a769c48a8eec86b8e352dbd9153214cb559630944ad5"
+        },
+        {
+          "line": 167,
+          "kind": "literal_array",
+          "rows": 2,
+          "arraySHA256": "12e5f2013089bb9cd19561e998b89853deb9eb1b4e8e53dcf1bf4d75d389924b"
+        },
+        {
+          "line": 458,
+          "kind": "variants_array",
+          "rows": 2,
+          "arraySHA256": "7a987ccee1f7255bfc3f5565283b740e46345bf7f15575f419b11dad1ebf0b84"
+        }
+      ],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 55
+    },
+    {
+      "path": "src/components/ReadonlyPanels.test.tsx",
+      "base": {
+        "bytes": 24860,
+        "sha256": "b1e5862bc528a6e54d3d612ec457029acc4c9def85e7d68a8bc5aa1e6aa4d2aa",
+        "git": "c81efa28e6d080610c37962b4a27ce01887da249"
+      },
+      "candidate": {
+        "bytes": 24860,
+        "sha256": "b1e5862bc528a6e54d3d612ec457029acc4c9def85e7d68a8bc5aa1e6aa4d2aa",
+        "git": "c81efa28e6d080610c37962b4a27ce01887da249"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 14,
+      "each": [
+        {
+          "line": 379,
+          "kind": "literal_array",
+          "rows": 6,
+          "arraySHA256": "c32a86d1078cb4a6a1b165f2efdcdfe82f219374925ffc77b6b23a6c6a589611"
+        },
+        {
+          "line": 398,
+          "kind": "literal_array",
+          "rows": 6,
+          "arraySHA256": "2e94e4a52e21d5836305b26e1046beb62d3c33c87f89d91f7b98bd2b6bce9ca9"
+        },
+        {
+          "line": 437,
+          "kind": "literal_array",
+          "rows": 2,
+          "arraySHA256": "645e25fd6c86de8fc83047e1a9b2e92bfb6bf5cca04ff00252a91fb3f2d7616c"
+        }
+      ],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 28
+    },
+    {
+      "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "base": {
+        "bytes": 3252,
+        "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+        "git": "9566ee9871b3368ea3df7f5c643d86429f94d494"
+      },
+      "candidate": {
+        "bytes": 3252,
+        "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+        "git": "9566ee9871b3368ea3df7f5c643d86429f94d494"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 1,
+      "each": [],
+      "topLevelRegistrationLoops": [
+        {
+          "line": 21,
+          "rows": 4,
+          "arraySHA256": "6f4c70ab3eb92d7074325b04f0f6488733d940148ef0eb622ce6f8d20085b929",
+          "plainCallLine": 22,
+          "extraOverSyntacticCount": 3
+        }
+      ],
+      "discoveredCount": 4
+    },
+    {
+      "path": "src/lib/catalogSearch.test.ts",
+      "base": {
+        "bytes": 8727,
+        "sha256": "37c25f3e50a834a61bf6e4b17a43c43fa81f94642b87ecf939e34d376cd128e8",
+        "git": "36274da0558f7aa6a32179380deadaa6e2b22879"
+      },
+      "candidate": {
+        "bytes": 8727,
+        "sha256": "37c25f3e50a834a61bf6e4b17a43c43fa81f94642b87ecf939e34d376cd128e8",
+        "git": "36274da0558f7aa6a32179380deadaa6e2b22879"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 14,
+      "each": [
+        {
+          "line": 16,
+          "kind": "literal_array",
+          "rows": 9,
+          "arraySHA256": "bcbdbd9af9c675f173d08ef9ce388f046283425b773b4942d629656cdc4dea95"
+        }
+      ],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 23
+    },
+    {
+      "path": "src/components/CatalogPresetIdentity.test.tsx",
+      "base": {
+        "bytes": 2070,
+        "sha256": "b8bd410b5c0f91a05559448e391d5e7f2a094a63eca4d396df1ddf51c0dcf9c7",
+        "git": "6931981ee4c298d4105a20456c0065e9b7d4089f"
+      },
+      "candidate": {
+        "bytes": 2070,
+        "sha256": "b8bd410b5c0f91a05559448e391d5e7f2a094a63eca4d396df1ddf51c0dcf9c7",
+        "git": "6931981ee4c298d4105a20456c0065e9b7d4089f"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 1,
+      "each": [
+        {
+          "line": 5,
+          "kind": "literal_array",
+          "rows": 5,
+          "arraySHA256": "fd837eb5f7945991fd7a8e8809b96b93b116163555b9339af0e87883284a704d"
+        },
+        {
+          "line": 12,
+          "kind": "literal_array",
+          "rows": 11,
+          "arraySHA256": "e91ac26c3a59d047570307d23eba4ddf6477cb9eaf505b9bba37a41c2568f4a8"
+        }
+      ],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 17
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "base": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d"
+      },
+      "candidate": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d"
+      },
+      "unchangedFromBase": true,
+      "plainItCalls": 7,
+      "each": [],
+      "topLevelRegistrationLoops": [],
+      "discoveredCount": 7
+    }
+  ],
+  "baselineExistingSixTotal": 134,
+  "candidateNewTests": 3,
+  "correctedCounts": [
+    7,
+    137
+  ],
+  "actualTestExecution": false,
+  "vitestListExecution": false
+}

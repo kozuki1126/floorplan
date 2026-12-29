@@ -1,0 +1,36 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/lib/catalogSearch.test.ts",
+    "src/components/CatalogPresetIdentity.test.tsx",
+    "src/AppFloorPointPilot.test.tsx"
+  ],
+  "logSHA": "e18014127ff5880642607412bd1e24d1d57bc21080d9203e4efe387ff7673244",
+  "MemAvailableKiB": 6635940,
+  "sourceExact": true,
+  "expectedCounts": [
+    7,
+    134
+  ],
+  "exactCounts": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

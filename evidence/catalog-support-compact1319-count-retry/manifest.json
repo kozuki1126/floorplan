@@ -1,0 +1,187 @@
+{
+  "schema": "catalog-support-compact1319-count-recovery-prereg-v1",
+  "terminal": "CATALOG_SUPPORT_COMPACT_1319_COUNT_RETRY_PREREG_SOURCE_ONLY",
+  "sourcePrereg": "046a831b19f3102425b64242b035927311bb3f09",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "isolation": "Original adopted1317 baseline only; later Ghost precision V2 development integration is separate and needs explicit combined inventory requalification. No Ghost source changes.",
+  "priorActual": {
+    "terminal": "HOLD",
+    "actualExit": 0,
+    "reportedPassed": [
+      7,
+      137
+    ],
+    "priorExpected": [
+      7,
+      134
+    ],
+    "sourceExact": true,
+    "exactCounts": false,
+    "reason": "Prospective target count undercounted one existing describe-time four-case for-loop as one syntactic it. Actual Vitest had no failing tests, but first strict gate remains HOLD because prereg count did not match.",
+    "originals": [
+      {
+        "path": "/tmp/catalog-support-compact1319-target.json",
+        "bytes": 913,
+        "sha256": "628477746fd4c1723184062fc75e25517091a96c9b3925d6088d7f774abf4c2c",
+        "git": "1beef17bc969c274aa0c975461cdeba87490aef3"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-target.log",
+        "bytes": 232,
+        "sha256": "e18014127ff5880642607412bd1e24d1d57bc21080d9203e4efe387ff7673244",
+        "git": "5af1e8d362149cb92f6dec5defc283fea9256b05"
+      },
+      {
+        "path": "/tmp/catalog-support-compact1319-stage.json",
+        "bytes": 1954,
+        "sha256": "5f9b75b737ed6d99c2948d61bf49380fd271317bbb05b9629b5e0ded62752079",
+        "git": "2c8519c9999f4407548a9c75a2dba29275853439"
+      }
+    ]
+  },
+  "independentCountProof": {
+    "file": {
+      "path": "/tmp/catalog-support-compact1319-test-registration-count-proof.json",
+      "bytes": 6518,
+      "sha256": "a8eda1235f2c27b9f29db5b8d8211f01608369549e3997b7610d34b3f448c708",
+      "git": "10c536af676f05fee3ce6ee9126edd996ec5e344"
+    },
+    "method": "Read-only static source fingerprint and lexical array row counting in physical exact A/B, compare each of six pre-existing test files byte-for-byte with adopted baseline, count it.each array rows and explicit test-registration loop. No Vitest list or test execution. Count not inferred from actual PASS.",
+    "perFile": [
+      {
+        "path": "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+        "baselineSame": false,
+        "count": 3,
+        "plain": 3,
+        "eachArrays": [],
+        "registrationLoopExtra": 0
+      },
+      {
+        "path": "src/components/Inspector.test.tsx",
+        "baselineSame": true,
+        "count": 55,
+        "plain": 47,
+        "eachArrays": [
+          4,
+          2,
+          2
+        ],
+        "registrationLoopExtra": 0
+      },
+      {
+        "path": "src/components/ReadonlyPanels.test.tsx",
+        "baselineSame": true,
+        "count": 28,
+        "plain": 14,
+        "eachArrays": [
+          6,
+          6,
+          2
+        ],
+        "registrationLoopExtra": 0
+      },
+      {
+        "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+        "baselineSame": true,
+        "count": 4,
+        "plain": 1,
+        "eachArrays": [],
+        "registrationLoopExtra": 3
+      },
+      {
+        "path": "src/lib/catalogSearch.test.ts",
+        "baselineSame": true,
+        "count": 23,
+        "plain": 14,
+        "eachArrays": [
+          9
+        ],
+        "registrationLoopExtra": 0
+      },
+      {
+        "path": "src/components/CatalogPresetIdentity.test.tsx",
+        "baselineSame": true,
+        "count": 17,
+        "plain": 1,
+        "eachArrays": [
+          5,
+          11
+        ],
+        "registrationLoopExtra": 0
+      },
+      {
+        "path": "src/AppFloorPointPilot.test.tsx",
+        "baselineSame": true,
+        "count": 7,
+        "plain": 7,
+        "eachArrays": [],
+        "registrationLoopExtra": 0
+      }
+    ],
+    "baselineExistingSixTotal": 134,
+    "newTests": 3,
+    "correctedTarget": [
+      7,
+      137
+    ],
+    "unchangedExpectedFull": [
+      503,
+      5059
+    ],
+    "specificRootCause": {
+      "path": "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "line": 21,
+      "itLine": 22,
+      "array": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "oldSyntacticCount": 1,
+      "actualRegisteredCases": 4,
+      "delta": 3,
+      "sourceUnchanged": true
+    }
+  },
+  "newRunnerFiles": [
+    {
+      "path": "/tmp/run-catalog-support-compact1319-count-retry.py",
+      "bytes": 6745,
+      "sha256": "a225ef1fe534df1cc45f664a8acf5ef5620df3c761cbafb2b9be1b7b7c9cee3f",
+      "git": "716a195a0e333a7cd75fad1d14e4b0b41ae3b966"
+    },
+    {
+      "path": "/tmp/build-catalog-support-compact1319-count-retry.py",
+      "bytes": 5655,
+      "sha256": "a64caf6991ddc03a92dbda22bbfd8f908c7ee7cc3a4849eb8399d463161ac860",
+      "git": "b7e877c5a080da1cf6c52d5ebf13ea33bc798c45"
+    }
+  ],
+  "rootRun": "Restore count proof file by exact blob hash; new root runner pre→target→app-tsc→node-tsc. Reuse old exact candidate stage; preserve all previous stage/HOLD files. Strict expected137 now fixed from independently counted source, same test file list and command, CPU1/4194304KiB, no edits/skip/timeouts. Static count-retry runner imports exact new wrapper and requires source target137, same six A/B/A gates; default index intentionally changed, non-index7 exact and A0/A1 exact. Native ordinary raw separate prior worker. Original npm tests/docs610 strict gate unchanged and missing archived docs resources remain independent BLOCK/HOLD.",
+  "retryActual": false,
+  "sourceModified": false,
+  "testsModified": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
