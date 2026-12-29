@@ -1,0 +1,60 @@
+{
+  "terminal": "OAK_BOARD_TONE_ALBEDO_ONLY_STATIC_PASS_SOURCE_ONLY",
+  "map": [
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/oak-board.py",
+      "sha": "5dc070a461182ac4cf5f8627d2ba618b977a2bbf"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/static.py",
+      "sha": "8639c9c85229a983b90cbc4740543afe28e2c129"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/freeze-board-rois.py",
+      "sha": "b8cc83f7c4386e0ef4b32e66ec282e7b6a48d4c6"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/board-freeze.json",
+      "sha": "f8d83e1f8025901aa16c2a6c8db601596fba0915"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/render.py",
+      "sha": "27186aeda7afea450ef2e7b444f667a84c111610"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/audit.py",
+      "sha": "cae04e592d2a8efa4a01da56878f9946c683a5b2"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/run.py",
+      "sha": "d6b10cd3e670537756ef90194274dfd6749e996f"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/pins.txt",
+      "sha": "07a567ebfaa5197a10502ced2b1638bd79a99b4a"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/PREREG.md",
+      "sha": "4602bdbc996b457a6f6e9e3e556f03b0e64b4a7b"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/static-actual/receipt.json",
+      "sha": "baae2a6886b98b918f8e2d820aaf9a6d238af458"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/static-actual/actual.log",
+      "sha": "d98eb50cf977caf574bf6de71285bad09fcb1682"
+    },
+    {
+      "path": "evidence/atelier-oak-board-tone-source-v1/board-mask.npz",
+      "sha": "5416b05ba0ade1db866dfd4f72da1029d5e9c2df"
+    }
+  ],
+  "checks": "AST all; 58 exact pins; actual Blender floor graph 23 new procedural nodes, zero new images, original node values and except base-link all original links exact; other materials/geometry unchanged; 12 source-only board interior masks; no renders. Text exact Git readback, mask binary Git OID.",
+  "priorSamplingHOLD": true,
+  "wholeVisualAdmission": false
+}

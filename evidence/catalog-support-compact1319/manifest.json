@@ -1,0 +1,154 @@
+{
+  "schema": "catalog-tabletop-support-compact1319-source-prereg-v1",
+  "terminal": "CATALOG_SUPPORT_COMPACT_1319_PROFESSIONAL_UI_SOURCE_ONLY",
+  "baseCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+  ],
+  "delta": {
+    "src/components/Inspector.tsx": {
+      "old": {
+        "bytes": 211667,
+        "sha256": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+        "git": "7d73c2edab64d9df453d1325128d90f6a0143c1d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 211420,
+        "sha256": "a73757377afb519fe50007105d407d9fa2acd80c09e6e41aaeacfe9966f94de3",
+        "git": "d7629abdd6ac49be20e6209314c3dbf8ce232e82",
+        "mode": "100644"
+      }
+    },
+    "src/components/InspectorFloorPointPilot.tsx": {
+      "old": {
+        "bytes": 213213,
+        "sha256": "46dbd248ce32ed5ab816689f40d5acd5f34a5f78ff78a95a2992e4c815a668a3",
+        "git": "5b350b65815216ffac99329f1943ae759889b85e",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 212966,
+        "sha256": "629994f56d9b583865d5da2f4d5b4a6586d8746fc752bd2a4b9953b386f4b5dc",
+        "git": "8ce0f1112a8fddb6824a30d5282407cf585c44f7",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSupportPlacementDisclosure.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 2078,
+        "sha256": "40fa2cee21cd5f82ee20e9c850854732344f5b42cc20f89f814c813213adde20",
+        "git": "530671922b63c5e0a856e6da699c35e856ee7b5f",
+        "mode": "100644"
+      }
+    },
+    "src/components/CatalogSupportPlacementDisclosure.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4710,
+        "sha256": "8a5eb73ccbe4308aae60b39165cab0ae2a837b99e2332b4d5e442a87997ae98d",
+        "git": "b79c8c54fcb9e23748e20682c3eea57aa630e455",
+        "mode": "100644"
+      }
+    }
+  },
+  "baselineAudit": {
+    "location": "Inspector add-library / catalog filter between 3D model scope and first asset results, duplicated in independent floor-point pilot Inspector",
+    "problem": "Existing always-visible tabletop support label + 44px select + long explanation takes result-list viewport even when only floor fixtures are browsed. Existing support selection clarity deliberately preserved by prior Inspector tests. Model availability badges also contain real warnings; do not abbreviate those indiscriminately.",
+    "nonOverlap": "No changes to ghost/placement logic, section box, price, custom plate, catalog result text/dimensions, search/category/model filters, support list logic, selection authority or append operation."
+  },
+  "change": [
+    "One shared native details component for both normal and floor-point clone. Initial closed summary shows actual automatic or explicit support label with original disambiguating supportOptionLabel, plus always-visible essential warning for tabletop only and no-add when nonfitting.",
+    "44px summary, existing panel-disclosure native styling, wrap support names and warnings rather than clipping. Native Enter/Space toggle; only stop Space propagation to avoid global shortcut, no preventDefault or synthetic behavior. Local disclosure state no project write.",
+    "Open panel retains the original select exact label, option IDs/ordering, original auto name, explicit selection, readOnly disabled, 44px minimum, original aria-describedby and full long warning. Full warning also in summary accessible name. Existing row add handler and selected model exact data unchanged, no new callbacks other than delegated original setter."
+  ],
+  "sourcePatchEvidence": {
+    "twoInspectorChangesEach": "Exact old import and one support block replacement; inverse transformation reproduced every original byte. Existing App, ExportPanel, floor pilot intent/reducer, styles, source assets, all old tests and other source paths unchanged.",
+    "fingerprint": "Physical exact adopted source fingerprint verified; candidate calculated in memory by replacing two files plus two new source files. Each new Git blob OID exact and readback exact.",
+    "sourceOnly": true
+  },
+  "prospectiveMetric": {
+    "defaultNoSupportOldVisibleText": "卓上設置先自動（支持台未選択）卓上機器だけに適用します。指定台の空き位置を探し、収まらない場合は追加しません。",
+    "defaultNoSupportClosedSummaryText": "卓上設置先 · 自動（支持台未選択）卓上のみ・収まらなければ追加なし",
+    "oldCodepoints": 55,
+    "newCodepoints": 34,
+    "relativeReductionPercent": 38.18181818181819,
+    "meaning": "Visible static default text count only, source-based old vs new. Closed selection control and full text removed from visible default area but retained in native disclosure. Actual pixels, wrapping/viewport result rows, focus, touch and screenshot unmeasured; long support identity allowed to wrap."
+  },
+  "tests": {
+    "newTestCount": 3,
+    "targetFiles": [
+      "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/lib/catalogSearch.test.ts",
+      "src/components/CatalogPresetIdentity.test.tsx",
+      "src/AppFloorPointPilot.test.tsx"
+    ],
+    "targetExpected": [
+      7,
+      134
+    ],
+    "countsProspectiveSourceExpansion": true,
+    "fullExpected": [
+      503,
+      5059
+    ],
+    "scope": "new unit SSR closed disclosure summary, exact selected/auto duplicate label and readOnly behavior, warning and select original semantics, full accessible name and height; source-wiring checks both Inspectors; old Inspector/Readonly/CatalogIdentity/search/placement/pilot tests unchanged. Real event/keyboard/touch and browser visual separate."
+  },
+  "runners": [
+    {
+      "path": "/tmp/run-catalog-support-compact1319.py",
+      "bytes": 8564,
+      "sha256": "3d2cdbbcf8d5125200fdd0a90f05816d780f47b3e8aa4c979145a6dbd456473b",
+      "git": "bceb1ab2c08b31c28edd2594aff64fd89785ca24"
+    },
+    {
+      "path": "/tmp/build-catalog-support-compact1319.py",
+      "bytes": 5595,
+      "sha256": "9baa82e84ea5aa80d6ec955fccf443a3d59dca7f78495370d931d651d299a968",
+      "git": "e4949b3d29bf80303956dcbe3dfbe9e9ccf2fca6"
+    },
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw.worker.ts",
+      "bytes": 5735,
+      "sha256": "d1f8db5dbdd9ad76bbc144fc68e0f7226460116407ca71002e3bc8a072712ecf",
+      "git": "df7a38e1a1498e3434ee63ca74e03638ef7a0901"
+    }
+  ],
+  "rootRun": {
+    "serialOnly": true,
+    "resourceGateKiB": 4194304,
+    "stage": "Fresh payload 4 exact source blobs, python -B /tmp/run-catalog-support-compact1319.py stage --payload <payload>; verify; target; app-tsc; node-tsc. Historical full npm test remains exact docs610 requirement; missing archived docs resources still HOLD and direct Vitest scope must be separate.",
+    "static": "python -B /tmp/build-catalog-support-compact1319.py pre; off-a0; off-b; off-a1; floor-a0; floor-b; floor-a1; final. Default B index expected different by intentional UI change, all nonindex7 exact; A0/A1 all8 direct exact adopted baseline. Floor-only B similarly new shared marker, existing private mode preservation, no other pilot markers. No feature flag activation claimed.",
+    "nativeOrdinaryRaw": "Temporary distinct physical A0/A1 base and B candidate copies; worker only under scripts/catalog-support-compact1319-native-raw.actual.test.ts. FP_CATALOG_SUPPORT_RAW_MODE=A0|B|A1, FP_CATALOG_SUPPORT_RAW_OUT=/tmp/catalog-support-compact1319-native-raw-{mode}; all private flags absent, CPU1+maxWorkers1, fresh output dirs. Actual YORU/HIBIKI exact 2 inputs, SVG/DXF/native JSON/fixtures CSV/zones CSV direct byte comparisons, preserve raw baseline and B/A1 before archive. 1 file/1 test per mode; no PDF/GLB/ZIP/browser download proof. Actual result independent of static build claims."
+  },
+  "actualBrowserGate": {
+    "status": "PROSPECTIVE_ONLY",
+    "desktopAndMobile": [
+      1440,
+      390,
+      320
+    ],
+    "criteria": [
+      "Compare A0/B/A1 screenshot of same catalog open state, selected/explicit/none support cases and model/category filter. Measure top of first result row, closed block height and total viewport-height saved; if long support names wrap, verify no clipping or horizontal overflow; do not assert 44px total if needs extra lines.",
+      "Genuine keyboard focus, Enter and Space toggle summary, original select keyboard access after expanding, readOnly summary browse with disabled selector; Tab reachability and no extra global action; genuine touch targets ≥44px.",
+      "Auto/explicit duplicate named support exact ID switching, same row click passes correct selected support; floor row unaffected, tabletop nonfit no write, collision/support warning still visible and unchanged authority; ordinary document state before/after opening/closing exact.",
+      "Retain A0/B/A1 actual raw screenshots and user data exports; supported isolated browser only, if launch fails stop as HOLD, no unsupported flags or synthetic event workaround. Source/SSR not real desktop/mobile proof."
+    ]
+  },
+  "actualTests": false,
+  "actualBuild": false,
+  "actualBrowser": false,
+  "uiEventActual": false,
+  "nativeOutputActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

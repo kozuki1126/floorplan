@@ -1,0 +1,359 @@
+{
+  "terminal": "EXISTING_ES180_RAW_REQUALIFIED_HIBIKI_REFERENCE_LAYOUT_SOURCE_ONLY",
+  "sourceCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "sourceInventorySha": "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5",
+  "modelClassification": "generated-but-unregistered, not missing geometry and not a broken native render link. Exact archive reused, no new Blender generation.",
+  "sourceSkuAbsence": [
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "sha256": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+      "skuRegistrationMatch": false
+    },
+    {
+      "path": "src/lib/builtinAssets.ts",
+      "sha256": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "skuRegistrationMatch": false
+    },
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "sha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+      "skuRegistrationMatch": false
+    }
+  ],
+  "priorActualArchive": {
+    "path": "evidence/sar-es180fu-actual-20261227/es180-actual-raw-proof.zip",
+    "gitBlob": "7972093548ab29687bd4fe203188fe29fc209f0e",
+    "sha256": "d19a7dc5d47de7ff74475233ca8dfcab7cea9cd1629b8382a59e3f57623ffc88",
+    "reverify": "historical independent raw verification re-run actual archive GLBs: byte-exact with archived receipt, RAW_GEOMETRY_PASS_ONLY",
+    "receiptSha256": "5bcf4443da14e6128e7155020a04847c27b80433283d415a51c3baedeca4411c",
+    "rawRows": {
+      "near": {
+        "sha256": "57ba549052106ce7557837d5a8f1cc6942f03176c88c7dcb6ee33179b35b922f",
+        "triangles": 1164,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -884.9999904632568,
+            -435.0000023841858,
+            0
+          ],
+          [
+            884.9999904632568,
+            435.0000023841858,
+            829.9999833106995
+          ]
+        ],
+        "trueOpenTopRays": 15,
+        "clearSideRays": 28,
+        "clearPlaneCount": 4,
+        "sourceCenterPostCount": 2,
+        "casterCount": 4,
+        "adjusterCount": 2,
+        "grilleRecessRays": 42,
+        "sourceCasterPitchMm": [
+          1492,
+          506
+        ],
+        "sourceInnerLoadLineWDH": [
+          1690,
+          697,
+          257
+        ],
+        "actualTrayFlSourceConfirmed": false,
+        "modeledTrayFlProxyMm": 484,
+        "actualCoolingSupportInstallationCertified": false,
+        "normalizedFaceDotMin": 0.9999999999644513,
+        "axisPlaneOverlapMaxMm2": 0,
+        "allPlaneOverlapMaxMm2": 0
+      },
+      "mid": {
+        "sha256": "1ad067ed11b05323dbb55a35ed68962049b75a0c2b1438c6b9aefa8645ca5e4c",
+        "triangles": 784,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -884.9999904632568,
+            -435.0000023841858,
+            0
+          ],
+          [
+            884.9999904632568,
+            435.0000023841858,
+            829.9999833106995
+          ]
+        ],
+        "trueOpenTopRays": 15,
+        "clearSideRays": 28,
+        "clearPlaneCount": 4,
+        "sourceCenterPostCount": 2,
+        "casterCount": 4,
+        "adjusterCount": 2,
+        "grilleRecessRays": 21,
+        "sourceCasterPitchMm": [
+          1492,
+          506
+        ],
+        "sourceInnerLoadLineWDH": [
+          1690,
+          697,
+          257
+        ],
+        "actualTrayFlSourceConfirmed": false,
+        "modeledTrayFlProxyMm": 484,
+        "actualCoolingSupportInstallationCertified": false,
+        "normalizedFaceDotMin": 0.9999999999647429,
+        "axisPlaneOverlapMaxMm2": 0,
+        "allPlaneOverlapMaxMm2": 0
+      },
+      "far": {
+        "sha256": "0eb51b57b18d2c7640dc4b44e349b5ca3300d519f4b1c6a924d60b961dd705df",
+        "triangles": 416,
+        "draws": 5,
+        "boundsMm": [
+          [
+            -884.9999904632568,
+            -435.0000023841858,
+            0
+          ],
+          [
+            884.9999904632568,
+            435.0000023841858,
+            829.9999833106995
+          ]
+        ],
+        "trueOpenTopRays": 15,
+        "clearSideRays": 28,
+        "clearPlaneCount": 4,
+        "sourceCenterPostCount": 2,
+        "casterCount": 4,
+        "adjusterCount": 2,
+        "grilleRecessRays": 0,
+        "sourceCasterPitchMm": [
+          1492,
+          506
+        ],
+        "sourceInnerLoadLineWDH": [
+          1690,
+          697,
+          257
+        ],
+        "actualTrayFlSourceConfirmed": false,
+        "modeledTrayFlProxyMm": 484,
+        "actualCoolingSupportInstallationCertified": false,
+        "normalizedFaceDotMin": 1,
+        "axisPlaneOverlapMaxMm2": 0,
+        "allPlaneOverlapMaxMm2": 0
+      }
+    }
+  },
+  "priorStudio": {
+    "historicalDateJst": "2026-12-27",
+    "manifestGit": "adeb4e8bebf4b98061b90b9220852351cbd09d89",
+    "archiveSha256": "fec33c62e4416d4a5aa89ea002979083bbb4b4d9c643678a42da0eba149a5da7",
+    "frontPngSha256": "4a132f3402dc24f4b370c2e637f1824cc8cacc1bb8a0606e0646c026a4e0b9fe",
+    "obliquePngSha256": "1ef159940bdde0b7988f1f845324b794b54fc3f1aa7fb546ca1142b6a0cbefa3",
+    "verifiedArchiveReconstruction": true,
+    "wholeVisual": "HOLD identical historic evidence; not a new render",
+    "railSourceOnlyGit": "a7127c9c5ae1421ad8b4de06a5699240f0c2a2b5"
+  },
+  "nativeFit": {
+    "nativeSha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+    "planSha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "sourceOriginal28FixturesAnd12Routes": "unchanged",
+    "chosenReferenceScenario": {
+      "id": "2x180-redesigned-1200-between-cases-nominal-only",
+      "referenceOnlyNoNativeMutation": true,
+      "candidates": [
+        {
+          "model": "SAR-ES180FU",
+          "centerMm": [
+            9585,
+            7135
+          ],
+          "rotationDeg": 90,
+          "nativeUnrotatedRectMm": [
+            8700,
+            6700,
+            1770,
+            870
+          ],
+          "rotatedRectMm": [
+            9150,
+            6250,
+            870,
+            1770
+          ]
+        },
+        {
+          "model": "SAR-ES180FU",
+          "centerMm": [
+            9585,
+            10105
+          ],
+          "rotationDeg": 90,
+          "nativeUnrotatedRectMm": [
+            8700,
+            9670,
+            1770,
+            870
+          ],
+          "rotatedRectMm": [
+            9150,
+            9220,
+            870,
+            1770
+          ]
+        }
+      ],
+      "nominalGeometryChecks": [
+        {
+          "otherFixturePositiveOverlapMm2": {},
+          "routePositiveOverlapMm2": {},
+          "wallPositiveOverlapMm2": {},
+          "withinFootprint": true
+        },
+        {
+          "otherFixturePositiveOverlapMm2": {},
+          "routePositiveOverlapMm2": {},
+          "wallPositiveOverlapMm2": {},
+          "withinFootprint": true
+        }
+      ],
+      "selfOverlapMm2": 0,
+      "interUnitDepthGapMm": 1200,
+      "totalManufacturerSourceArithmeticNoEstimate": {
+        "litre": 606,
+        "price": 2756000,
+        "power50": 720,
+        "power60": 730,
+        "massKg": 240,
+        "energyKwhYear": 4928
+      },
+      "sourceArithmeticDeltaVsCurrent": {
+        "litre": 216,
+        "price": 726000,
+        "power50": 80,
+        "power60": 40,
+        "massKg": 52,
+        "energyKwhYear": 982
+      }
+    },
+    "layoutDiagramLabel": "independent source coordinates diagram, historical actual archive thumbnail; not runtime screenshot or adopted plan",
+    "diagramSha256": "a52479d873bb9502189a5b72ae9137976754c996d99f81509d1e79f99d1997b3",
+    "diagramGitObjectLocal": "5212a373bba03a537be8ffb5d7e0c1554b0776d4",
+    "localSplitReconstructExact": true,
+    "physicalHold": [
+      "all cabinet/glass envelope only, cord/adjusters/service & cooling aperture clearance actual unknown",
+      "rotation changes air intake/discharge orientation; no air flow, cooling/electrical circuit or 120kg support proof",
+      "crossing between cases not source-authored route; 130/580/1200 are geometry estimates only",
+      "load and rated litres arithmetic not stock/food/product temp, workflow, capacity or requirements fulfilment",
+      "source reference price only, no budget, installation or tax/freight quote",
+      "existing candidate raw geometry PASS only, whole visual HOLD; no registry / placement / normal export"
+    ]
+  },
+  "sourceOnlyAdapter": "two isolated tests pass, actual 4 historical native deli gaps via existing BL008 strict gate; no existing source changes, no browser/runtime/fullbuild/tsc claim. HIBIKI not same original source reservations.",
+  "artifactFiles": [
+    {
+      "path": "native_fit.py",
+      "sha256": "9e3ce9caa6682ff6353abd3fda9ee7f11dd4ad7ef135d18b5efaf7ca9dca5909"
+    },
+    {
+      "path": "native-fit.json",
+      "sha256": "159af94985a5c34d9307a5e334b42a6b23dd220565deec9b746d76790b88fa30"
+    },
+    {
+      "path": "reverify.json",
+      "sha256": "5bcf4443da14e6128e7155020a04847c27b80433283d415a51c3baedeca4411c"
+    },
+    {
+      "path": "diagram.py",
+      "sha256": "0fd0a1069a431deda93222c8f18bfa991fa70070484db5457292950705b52f14"
+    },
+    {
+      "path": "adapter/src/lib/bl008Es180ReferenceSupplementV1.ts",
+      "sha256": "346c9311419934970bc7c45343eebb51da185471a226f770aa64f626338cefec"
+    },
+    {
+      "path": "adapter/src/lib/bl008Es180ReferenceSupplementV1.test.ts",
+      "sha256": "2b32f304fa1acbadf5414f7ac097523d54f50ca0d6368ddbec39667d79603564"
+    }
+  ],
+  "noBranchRegistryOrEstimateMutation": true,
+  "diagramParts": [
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-aa",
+      "sha": "f0a355218c7b2f93b57f3147dc64d6ad3c27ff14",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-ab",
+      "sha": "8a1ed93e386d2eb32134535ade85b41a2aa02e14",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-ac",
+      "sha": "215629c9a9c84782d87bd50c85deebe2d2022b64",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-ad",
+      "sha": "013720b97baaf6e73f6e5fb649fd34c7baf52e91",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-ae",
+      "sha": "afe372e11e6b73b8a0ddcff74940098a836e2cfd",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "hibiki-es180-reference-layout.png.b64.part-af",
+      "sha": "2e2bc8e152faf6544405206371dfe591155859df",
+      "shaExact": true,
+      "exact": true,
+      "chars": 55096
+    }
+  ],
+  "artifactGit": [
+    {
+      "path": "native_fit.py",
+      "sha": "f683e390d4abb24202800c828cf68b5c5f149b67",
+      "exact": true
+    },
+    {
+      "path": "native-fit.json",
+      "sha": "8faf1f5732451d8513b5dba3d6cc20b6eaa85d6f",
+      "exact": true
+    },
+    {
+      "path": "reverify.json",
+      "sha": "6768de8e2ce51555be413a153979e771ebf34f3b",
+      "exact": true
+    },
+    {
+      "path": "diagram.py",
+      "sha": "e1f4e8ea36b2daf61d6c1b4244ad54030d3a6c55",
+      "exact": true
+    },
+    {
+      "path": "adapter/src/lib/bl008Es180ReferenceSupplementV1.ts",
+      "sha": "671e4678d59053f7b8e7a77d8a14b995da4cbad2",
+      "exact": true
+    },
+    {
+      "path": "adapter/src/lib/bl008Es180ReferenceSupplementV1.test.ts",
+      "sha": "a1df524cbb9035b17c6d09c775e2639f43df3bbf",
+      "exact": true
+    }
+  ],
+  "reconstruction": "Exact diagram PNG from aa..af ASCII chunks ordered and Base64 decoded; original byte comparison verified, Git readback SHA equality 6/6."
+}
