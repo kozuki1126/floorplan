@@ -1,0 +1,119 @@
+{
+  "evidence": "Independent MUGI 400x300 tray workflow alternatives, non-native reference only",
+  "status": "PASS_STATIC_GEOMETRIC_REFERENCE_ONLY_NOT_ACTUAL_OPERATION_OR_ADOPTED",
+  "nativeProject": {
+    "fixtureCount": 30,
+    "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "archive": "evidence/industry-inventory-audit-20261229/mugi-bl039-link-v1.floorplan.json"
+  },
+  "historicalPlan": {
+    "sha256": "49aa1d696dccf34d2e49cc11db0f589f3eac3e823ba2412a4d1c246ef4a2b77b",
+    "archive": "evidence/fictional-bakery-foodretail-20261227/plans.json"
+  },
+  "historicalRawReceiptSha256": "879eecb745611ba6410cd5ab9768caa22c236e296bc5fb40fc0b64d80f638ec9",
+  "image": {
+    "file": "mugi-production-workflow-reference.png",
+    "sha256": "6b46be4f8ed4075b44717595b7cffe1d0abb174b9fee2aba6814bb88a6dd47c4",
+    "width": 2150,
+    "height": 1375,
+    "codec": "concatenate ordered UTF-8 Base64 chunks; decode once; verify original PNG digest",
+    "isActualRuntimeScreenshot": false
+  },
+  "sourceDigests": {
+    "production-layout.py": "7a76acc2d74ea35582e82b7eff36937f9c88495c3701ebe6786c06246c50e971",
+    "production-layout.json": "be564f4a41bacc695606c86698ddc1023300ae6ccd88ea6d6a8c10fc40a02200",
+    "diagram.py": "7ecea8c13a2d8132f9860ebdc434ce757169816b593e5b7e0e572d187596973b"
+  },
+  "existingModelEvidence": {
+    "MBCO4MEraw": "290f7a935767789aee39e8132ecaf83681dc2a15",
+    "MBCO4MEstudio": "0631b74eb0c5b3810676a3d3808b004e6594d433",
+    "MBKH5MErawZipSha256": "449269141d527d198f0fc1f2dbe420d3a772a056eb0daaf41697f8e9e5412115",
+    "MBKH5MEfrontZipSha256": "87baaa2b3de64cc8dac9c296008c442bf2d393115667a03ca76224d6e0c91d27",
+    "MBKH5MEfrontSha256": "df465fe399f0b4eff89c38151723c5d304f3e113a1ea4b9465e5cf012eeafdf6",
+    "MBRCMT18rawAndStudio": "4fddc04dcc111e16b0f482e0d024339ecebab571"
+  },
+  "gitBlobReadback": [
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-aa",
+      "sha": "c5ab53b6d517350a09243b4d603d0e15c1ca2182",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ab",
+      "sha": "41d1c8a7c382dc4e71216ad55dfc8a8f44a87aa1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ac",
+      "sha": "fb0c3b63837e88aa3bf9a52ada2dfbddfb0d88f8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ad",
+      "sha": "f2a9622618e833380f8a11826ddbaf252a2e7299",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ae",
+      "sha": "06b8d794f82b720d4d2e53ae85210652c38c8df2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-af",
+      "sha": "6ab7b885788a43fc5f591c5b7593eebc337a607c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ag",
+      "sha": "2d685d754afb3cc9ae27a0cfc8bad24a2b085de2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "mugi-production-workflow-reference.png.b64.part-ah",
+      "sha": "9a45565d2e02c66a21a9cb06614cf6c64fc49f7b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 60232
+    },
+    {
+      "path": "production-layout.py",
+      "sha": "0e80c10b8c03851b720c4305222a3979b40a945b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 11973
+    },
+    {
+      "path": "production-layout.json",
+      "sha": "e1b7ead02ec098861d7e3e5ac5472d363e6a0d30",
+      "shaExact": true,
+      "exact": true,
+      "chars": 32850
+    },
+    {
+      "path": "diagram.py",
+      "sha": "7e8cb5fe031eddc0e5fe427027a6224eba7c8749",
+      "shaExact": true,
+      "exact": true,
+      "chars": 5774
+    }
+  ],
+  "sourceOfTruthUnmodified": true,
+  "assemblyModelNotGenerated": true,
+  "registryAdmission": false,
+  "placementAdmission": false,
+  "estimateAdmission": false
+}
