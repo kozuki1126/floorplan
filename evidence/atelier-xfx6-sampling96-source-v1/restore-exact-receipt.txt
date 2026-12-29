@@ -1,0 +1,75 @@
+/tmp/atelier-facility-xfx6-cg-source-v1/render.py: OK
+/tmp/atelier-facility-xfx6-cg-source-v1/audit.py: OK
+/tmp/atelier-facility-xfx6-cg-source-v1/run.sh: OK
+/tmp/atelier-facility-xfx6-cg-source-v1/PREREG.md: OK
+/tmp/atelier-xfx6-native-1317-v2-final-independent.json: OK
+/tmp/atelier-xfx6-native-1317-v1-b-raw/offline-diagnostic.glb: OK
+/tmp/atelier-xfx6-native-1317-v1-b-raw/receipt.json: OK
+/tmp/atelier-xfx6-native-1317-v1-b-cad/receipt.json: OK
+/tmp/atelier-facility-xfx6-source-v1/RENDER-PREREG.json: OK
+/tmp/atelier-facility-xfx6-source-v1/candidate-private-native-v2.floorplan.json: OK
+/tmp/atelier-facility-xfx6-source-v1/actual-v2.json: OK
+/tmp/atelier-facility-same-camera-actual/receipt.json: OK
+/tmp/atelier-facility-raw-source/render-facility-same-camera.py: OK
+/tmp/W5-camera-static-lineage/static-bvh-probe.py: OK
+/tmp/atelier-facility-garment-reuse-source/actual-v2.json: OK
+/tmp/atelier-garment-cg1-source/mesh-data.json: OK
+/tmp/atelier-garment-cg1-source/mesh-audit.json: OK
+/tmp/atelier-garment-cg1-source/actual.json: OK
+/tmp/atelier-xfx6-sampling96-source-v1/derive.py: OK
+/tmp/atelier-xfx6-sampling96-source-v1/render.py: OK
+/tmp/atelier-xfx6-sampling96-source-v1/audit.py: OK
+/tmp/atelier-xfx6-sampling96-source-v1/run.py: OK
+/tmp/atelier-xfx6-sampling96-source-v1/roi-freeze.json: OK
+/tmp/atelier-facility-xfx6-cg-actual-v1/B.png: OK
+/tmp/atelier-facility-xfx6-cg-actual-v1/receipt.json: OK
+/tmp/atelier-facility-xfx6-cg-actual-v1/owner-mask.npz: OK
+/tmp/atelier-xfx6-sampling96-source-v1/PREREG.md: OK
+/tmp/atelier-xfx6-sampling96-source-v1/README.md: OK
+{
+  "terminal": "PASS_ATELIER_XFX6_CG_LOCAL_OPTICAL_ONLY_VISUAL_REVIEW_REQUIRED",
+  "gates": {
+    "decodedA0A1Exact": true,
+    "floorMedianIncrease": true,
+    "floorBAbsoluteMedian": true,
+    "floorNearWhite": true,
+    "wallMedianIncrease": true,
+    "wallBAbsoluteMedian": true,
+    "wallNearWhite": true,
+    "clothMedianIncrease": true,
+    "clothBAbsoluteMedian": true,
+    "clothNearWhite": true
+  },
+  "rows": {
+    "floor": {
+      "A0MedianLumaDN": 47.654399999999995,
+      "BMedianLumaDN": 122.326,
+      "medianIncreaseDN": 74.6716,
+      "BNearWhite250Fraction": 0.0,
+      "pixelCount": 59171
+    },
+    "wall": {
+      "A0MedianLumaDN": 76.812,
+      "BMedianLumaDN": 158.97879999999998,
+      "medianIncreaseDN": 82.16679999999998,
+      "BNearWhite250Fraction": 0.0,
+      "pixelCount": 96578
+    },
+    "cloth": {
+      "A0MedianLumaDN": 63.2814,
+      "BMedianLumaDN": 127.16029999999999,
+      "medianIncreaseDN": 63.878899999999994,
+      "BNearWhite250Fraction": 0.0,
+      "pixelCount": 3672
+    }
+  },
+  "actualDecodedRgbSHA": [
+    "9f45ca8bb0ca6740205344b99a0fe4ca6437faff1da9ed3632bb5b80c2b67e72",
+    "a2f288d5eece419315eb5bd37e39c02f7d9522a1cb0f58c2b2735e1628599cbc",
+    "9f45ca8bb0ca6740205344b99a0fe4ca6437faff1da9ed3632bb5b80c2b67e72"
+  ],
+  "sourceFingerprint": "b90df4f233fa5d957409cf1e6c330f7d5f4dafc35a5d57332f9bfaa342a8bd9a",
+  "actualCaptureReceiptSha": "10e712d1b445efd892b41cb8905993576548d3b7e9251b0cc908058f640cff3a",
+  "wholeVisualAdmission": false,
+  "formalLightOrInstallationAdmission": false
+}
