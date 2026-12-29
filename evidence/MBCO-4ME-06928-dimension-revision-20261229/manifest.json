@@ -1,0 +1,4380 @@
+{
+  "terminal": "ACTUAL_MBCO4ME_DRAWING06928_SOURCE_DIMENSION_SCOPE_PASS_VISUAL_PENDING",
+  "priorNewSourceNoteGit": "827444cf74a59a51d84ca23038191893779ffec2",
+  "originalArchivePath": "evidence/mbco4me-nominal-actual-20261227/raw-proof.zip",
+  "originalArchiveSha256": "6cb3cd78a05cac815cd17fdc5c0fc58b238199b60ba1d2bba58e6791da84a5fc",
+  "originalRawReverifyByteExact": true,
+  "originalReceiptSha256": "5f9612a5387ccceb871c82538cc90aac35235a78c9a296b68bdd2b791e2e07a0",
+  "sourceOfficial": "https://maruzen-kitchen.co.jp/product/bakery-machine/bakery-oven/item-bakery_090/",
+  "sourceDrawing": "https://www.epoch88.com/wp-content/item_spec/MBCO-4ME(L).pdf (maker 06928 2017.2 standard page1; L separate)",
+  "sourceNominalMm": [
+    700,
+    700,
+    580
+  ],
+  "sourceChassisDepthMm": 645,
+  "sourceReferenceProjectionsMm": {
+    "rearIncludedInD700": 55,
+    "frontHandle": 75,
+    "upperExhaust": 120,
+    "upperExhaustDiameter": 50,
+    "doorOpenFrontProjectionSeparate": 540
+  },
+  "sourceReferenceClosedMm": [
+    700,
+    775,
+    700
+  ],
+  "rawActualPreviewMm": [
+    700.4,
+    775,
+    700
+  ],
+  "louverCue": "old +0.4 visual marker unchanged x, moved 55 forward with source body back. Not source chassis width or actual protrusion.",
+  "sourceFootPitchMm": [
+    536,
+    444
+  ],
+  "railPitchMm": 80,
+  "scope": "target-only prior source model derivative; changed body rear (actual welded group), rear projection housing added, handle projection +75, vent diameter/height/source location, pitch80, foot centres; old unseen detailed connectors and fan operation remain unmodeled; all other source geometry/materials and exact GLB vertices/normals by independent component hashes unchanged",
+  "localSourceRawReceipt": {
+    "terminal": "PASS_DRAWING06928_REFERENCE_RAW_ONLY_NOT_ADOPTED",
+    "records": [
+      {
+        "lod": "near",
+        "triangles": 2140,
+        "materials": 5,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -425.00001192092896,
+            349.9999940395355
+          ],
+          [
+            0,
+            699.999988079071
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ]
+        ],
+        "dualGlassRay": [
+          -347,
+          -344,
+          -329,
+          -326
+        ],
+        "handleFrontRay": [
+          -425,
+          -408
+        ],
+        "sha256": "f22b2927e08215f9f185d55459ede1d10868236d6de05c4dc37cbbe5b4baf972",
+        "bytes": 109896,
+        "roleNames": {
+          "Exterior_stainless_proxy": [
+            "outer_left",
+            "outer_right",
+            "outer_top",
+            "outer_bottom",
+            "back_plain_unverified",
+            "rear_fixed_projection_55_reference",
+            "door_frame_left",
+            "door_frame_right",
+            "door_frame_lower",
+            "door_frame_upper",
+            "bottom_fascia",
+            "top_fascia",
+            "foot_body_0",
+            "foot_body_1",
+            "foot_body_2",
+            "foot_body_3",
+            "vent_base_proxy",
+            "vent_body_proxy",
+            "control_mark_0_0",
+            "control_mark_0_1",
+            "control_mark_0_2",
+            "control_mark_1_0",
+            "control_mark_1_1",
+            "control_mark_1_2",
+            "control_mark_2_0",
+            "control_mark_2_2",
+            "control_mark_3_0",
+            "control_mark_3_1",
+            "control_mark_3_2",
+            "control_mark_4_0",
+            "control_mark_4_2",
+            "control_mark_5_0",
+            "control_mark_5_1",
+            "control_mark_5_2"
+          ],
+          "Interior_stainless_proxy": [
+            "liner_left",
+            "liner_right",
+            "liner_back",
+            "liner_bottom",
+            "liner_top",
+            "empty_rail_0_0",
+            "empty_rail_0_1",
+            "empty_rail_1_0",
+            "empty_rail_1_1",
+            "empty_rail_2_0",
+            "empty_rail_2_1",
+            "empty_rail_3_0",
+            "empty_rail_3_1",
+            "guard_vertical_-4",
+            "guard_horizontal_-4",
+            "guard_vertical_-3",
+            "guard_horizontal_-3",
+            "guard_vertical_-2",
+            "guard_horizontal_-2",
+            "guard_vertical_-1",
+            "guard_horizontal_-1",
+            "guard_vertical_0",
+            "guard_horizontal_0",
+            "guard_vertical_1",
+            "guard_horizontal_1",
+            "guard_vertical_2",
+            "guard_horizontal_2",
+            "guard_vertical_3",
+            "guard_horizontal_3",
+            "guard_vertical_4",
+            "guard_horizontal_4"
+          ],
+          "Ruby_panel_proxy": [
+            "control_fascia"
+          ],
+          "Dark_static_hardware": [
+            "door_dark_seam",
+            "handle_pivot",
+            "handle_lever",
+            "handle_bottom_round",
+            "foot_pad_0",
+            "foot_pad_1",
+            "foot_pad_2",
+            "foot_pad_3",
+            "vent_dark_cap_proxy",
+            "fan_static_cue",
+            "display_off",
+            "display_blank_0",
+            "display_blank_1",
+            "right_lower_louver_0",
+            "right_lower_louver_1",
+            "right_lower_louver_2",
+            "right_lower_louver_3",
+            "right_lower_louver_4",
+            "right_lower_louver_5",
+            "right_lower_louver_6",
+            "right_lower_louver_7",
+            "right_lower_louver_8",
+            "right_lower_louver_9",
+            "right_lower_louver_10",
+            "right_lower_louver_11",
+            "right_lower_louver_12",
+            "right_lower_louver_13",
+            "right_lower_louver_14",
+            "right_lower_louver_15",
+            "right_lower_louver_16",
+            "right_lower_louver_17"
+          ],
+          "Door_glass_proxy": [
+            "glazing_front",
+            "glazing_rear"
+          ]
+        },
+        "scope": "06928 source-reference projections; +0.4 louver visual cue; full installed geometry/visual/operation HOLD"
+      },
+      {
+        "lod": "mid",
+        "triangles": 1408,
+        "materials": 5,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -425.00001192092896,
+            349.9999940395355
+          ],
+          [
+            0,
+            699.999988079071
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ]
+        ],
+        "dualGlassRay": [
+          -347,
+          -344,
+          -329,
+          -326
+        ],
+        "handleFrontRay": [
+          -425,
+          -408
+        ],
+        "sha256": "0ad98a08180e5ab9c325b9d36dbcfe8d3535496d99b6365ac9754bf10f98f530",
+        "bytes": 76264,
+        "roleNames": {
+          "Exterior_stainless_proxy": [
+            "outer_left",
+            "outer_right",
+            "outer_top",
+            "outer_bottom",
+            "back_plain_unverified",
+            "rear_fixed_projection_55_reference",
+            "door_frame_left",
+            "door_frame_right",
+            "door_frame_lower",
+            "door_frame_upper",
+            "bottom_fascia",
+            "top_fascia",
+            "foot_body_0",
+            "foot_body_1",
+            "foot_body_2",
+            "foot_body_3",
+            "vent_base_proxy",
+            "vent_body_proxy",
+            "control_mark_0_0",
+            "control_mark_0_1",
+            "control_mark_0_2",
+            "control_mark_1_0",
+            "control_mark_1_1",
+            "control_mark_1_2",
+            "control_mark_2_0",
+            "control_mark_2_2",
+            "control_mark_3_0",
+            "control_mark_3_1",
+            "control_mark_3_2",
+            "control_mark_4_0",
+            "control_mark_4_2",
+            "control_mark_5_0",
+            "control_mark_5_1",
+            "control_mark_5_2"
+          ],
+          "Interior_stainless_proxy": [
+            "liner_left",
+            "liner_right",
+            "liner_back",
+            "liner_bottom",
+            "liner_top",
+            "empty_rail_0_0",
+            "empty_rail_0_1",
+            "empty_rail_1_0",
+            "empty_rail_1_1",
+            "empty_rail_2_0",
+            "empty_rail_2_1",
+            "empty_rail_3_0",
+            "empty_rail_3_1",
+            "guard_vertical_-2",
+            "guard_horizontal_-2",
+            "guard_vertical_-1",
+            "guard_horizontal_-1",
+            "guard_vertical_0",
+            "guard_horizontal_0",
+            "guard_vertical_1",
+            "guard_horizontal_1",
+            "guard_vertical_2",
+            "guard_horizontal_2"
+          ],
+          "Ruby_panel_proxy": [
+            "control_fascia"
+          ],
+          "Dark_static_hardware": [
+            "door_dark_seam",
+            "handle_pivot",
+            "handle_lever",
+            "handle_bottom_round",
+            "foot_pad_0",
+            "foot_pad_1",
+            "foot_pad_2",
+            "foot_pad_3",
+            "vent_dark_cap_proxy",
+            "fan_static_cue",
+            "display_off",
+            "display_blank_0",
+            "display_blank_1",
+            "right_lower_louver_0",
+            "right_lower_louver_1",
+            "right_lower_louver_2",
+            "right_lower_louver_3",
+            "right_lower_louver_4",
+            "right_lower_louver_5",
+            "right_lower_louver_6",
+            "right_lower_louver_7",
+            "right_lower_louver_8"
+          ],
+          "Door_glass_proxy": [
+            "glazing_front",
+            "glazing_rear"
+          ]
+        },
+        "scope": "06928 source-reference projections; +0.4 louver visual cue; full installed geometry/visual/operation HOLD"
+      },
+      {
+        "lod": "far",
+        "triangles": 456,
+        "materials": 5,
+        "projectedPreviewBoundsMm": [
+          [
+            -349.9999940395355,
+            350.40000081062317
+          ],
+          [
+            -425.00001192092896,
+            349.9999940395355
+          ],
+          [
+            0,
+            699.999988079071
+          ]
+        ],
+        "rawRailRays": [
+          [
+            -292.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            153.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            233.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            313.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            -292.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ],
+          [
+            142.2,
+            393.1,
+            [
+              -309,
+              4,
+              10,
+              14
+            ]
+          ]
+        ],
+        "dualGlassRay": [
+          -347,
+          -344,
+          -329,
+          -326
+        ],
+        "handleFrontRay": [
+          -425,
+          -350.2
+        ],
+        "sha256": "d9efa83d4578ea14db15fc6ace42b3e1b2bc9787707a602bc8fc66f02094710e",
+        "bytes": 30740,
+        "roleNames": {
+          "Exterior_stainless_proxy": [
+            "outer_left",
+            "outer_right",
+            "outer_top",
+            "outer_bottom",
+            "back_plain_unverified",
+            "rear_fixed_projection_55_reference",
+            "door_frame_left",
+            "door_frame_right",
+            "door_frame_lower",
+            "door_frame_upper",
+            "bottom_fascia",
+            "top_fascia",
+            "vent_static_proxy"
+          ],
+          "Interior_stainless_proxy": [
+            "liner_left",
+            "liner_right",
+            "liner_back",
+            "liner_bottom",
+            "liner_top",
+            "empty_rail_0_0",
+            "empty_rail_0_1",
+            "empty_rail_1_0",
+            "empty_rail_1_1",
+            "empty_rail_2_0",
+            "empty_rail_2_1",
+            "empty_rail_3_0",
+            "empty_rail_3_1"
+          ],
+          "Ruby_panel_proxy": [
+            "control_fascia"
+          ],
+          "Dark_static_hardware": [
+            "door_dark_seam",
+            "handle_static",
+            "foot_0",
+            "foot_1",
+            "foot_2",
+            "foot_3",
+            "fan_static_cue",
+            "display_off",
+            "right_lower_louver_far_cue"
+          ],
+          "Door_glass_proxy": [
+            "glazing_front",
+            "glazing_rear"
+          ]
+        },
+        "scope": "06928 source-reference projections; +0.4 louver visual cue; full installed geometry/visual/operation HOLD"
+      }
+    ]
+  },
+  "independentScopeComparison": {
+    "terminal": "PASS_DRAWING06928_LOCAL_GEOMETRY_SCOPE_ONLY",
+    "rows": [
+      {
+        "lod": "near",
+        "oldSha256": "2b70fa0ecf4df259ef373b945063f3ca5cf9abf545b96f5c5cc35ecf4faf7dc5",
+        "newSha256": "f22b2927e08215f9f185d55459ede1d10868236d6de05c4dc37cbbe5b4baf972",
+        "materialsExact": true,
+        "roleComponents": {
+          "Exterior_stainless_proxy": {
+            "unchangedComponents": 22,
+            "deleted": [
+              {
+                "sha256": "dfe7deb56bc2e5c17b41fda99f7678cf59eaea0cb9349f2176ac5ccd198c6428",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "8d6aa72daa66fbf593bad8a0569b501b9bf028d388140e207c520aa1e954eab8",
+                "boundsMmWelded": [
+                  [
+                    248,
+                    292
+                  ],
+                  [
+                    244,
+                    288
+                  ],
+                  [
+                    580.2,
+                    588
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "10677dc7f3210a2cc1a2af0bc4ab10239658b6e2932650fe3e0ab073b8fb1498",
+                "boundsMmWelded": [
+                  [
+                    -282,
+                    -258
+                  ],
+                  [
+                    -267,
+                    -243
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "3a795cd99d7d414404c261f5d4fb4bac91e71898a0cb42a318f8eed1eb9a25e2",
+                "boundsMmWelded": [
+                  [
+                    -282,
+                    -258
+                  ],
+                  [
+                    243,
+                    267
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "5267ee45ab7056c770b2acf48b7463bcc5f29be5633914b7b125da00c500aeae",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "394a784cd8f722894304f9048a61752ed5f7a2ef824bd8315eb08ab8dd6bbe1b",
+                "boundsMmWelded": [
+                  [
+                    258,
+                    282
+                  ],
+                  [
+                    243,
+                    267
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "dbbb079a8e9d8444dc75dd442f902ae2cf6af0413d46d22639b44a28bd17b74a",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    345,
+                    350
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "6f753ba2c50fb5f40b4b94c4c2281309a6aa752dab2f7ebdec82aa73752b6400",
+                "boundsMmWelded": [
+                  [
+                    240,
+                    288
+                  ],
+                  [
+                    248,
+                    284
+                  ],
+                  [
+                    588.2,
+                    634.6
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "f9d669e43eea74a3ad8b71952ff5e5cac62e8c3086dd308fe338bc0d8c9a9182",
+                "boundsMmWelded": [
+                  [
+                    258,
+                    282
+                  ],
+                  [
+                    -267,
+                    -243
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              }
+            ],
+            "added": [
+              {
+                "sha256": "ec62e0c305af24eba57f008f2855d066d7c3d85d2583d579001622f16fb526a7",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    225,
+                    275
+                  ],
+                  [
+                    580.2,
+                    615
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "138de57f26525604ed969ee9e3ba276ffe8a1557afa0e3ebb3d0bdb7981ff45a",
+                "boundsMmWelded": [
+                  [
+                    256,
+                    280
+                  ],
+                  [
+                    -212,
+                    -188
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "fd3900e722e29d09bd73fb1b909a4af0a9ac664f5247538ecd066ddf11ef59e4",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "56378b5f6c0d4b98e2556bb53613897f828f8e9f807e615fafa1668428191f56",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "7c7a89fe842d300c8b328b6bdc40cc40779fb981dfbd4c4e7a3f9f08c31d3127",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    190,
+                    275
+                  ],
+                  [
+                    615.2,
+                    699.6
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "ca83ab3eb038fe6ddd8f06a2fd38566ebf1eacd681f02d11f0de71938d33a1b6",
+                "boundsMmWelded": [
+                  [
+                    256,
+                    280
+                  ],
+                  [
+                    232,
+                    256
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "8b42d0197ae46c748449e7a204d1df6c475c1420d854721209b2b27e5b94fbf7",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    290,
+                    295
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "822ae5c28e1c9b27012ade6e0b0a04eb4fb524fcc90501e402511227493d763b",
+                "boundsMmWelded": [
+                  [
+                    -280,
+                    -256
+                  ],
+                  [
+                    232,
+                    256
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "25de95739f6e85f6220b498fa74fb61f0237f6901dae1e3f4babd478f6934f4f",
+                "boundsMmWelded": [
+                  [
+                    -280,
+                    -256
+                  ],
+                  [
+                    -212,
+                    -188
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "691d70412b4b723785c59c162e569e99c793f8b4cf88448be22000216911fa9b",
+                "boundsMmWelded": [
+                  [
+                    -168,
+                    18
+                  ],
+                  [
+                    295.2,
+                    350
+                  ],
+                  [
+                    260,
+                    440
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999496295938,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 964
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999496185948,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 976
+            }
+          },
+          "Interior_stainless_proxy": {
+            "unchangedComponents": 25,
+            "deleted": [
+              {
+                "sha256": "9b577328495db30e7e5ab7358f73b4f8c11dad8b3d986f8a8b9a1531e0f9d060",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3c3c1ed56b863083365e0b7bb2aebcf5649314a5cbc98a61348812c52fa2901a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "b348e585266198e44bb912aa1e3381ef7b99bd4a4c24186e4bcae69fbe61f946",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "60f3b765c28503d254fbcb7c73ade642b6d8a1d9680ed411e0806971bc32608c",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3b6bf0817d889ec2b3ee8eeb81ce977b09765991693c3a6534005a8eeb74676a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "158064b07d6e11e9c0ec3577f34ee3dfd3cd9dc335745ed11cec72a0c2b1fc98",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "36820d2434c8282184e262aa41dccbec1259f7eaca3b1185afcb43980da84a33",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "4ff628a118470473de349c572df218b5f9204ae539a951cb9e787565e98c72c2",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c57001708313e1ba7d815b905dea602583fecffb03a79e107e1522d6db3fe97a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "a8dfe872b172e8b918d539d41f9bcc4fc03faf8ff4d0fb80a452ec9402663765",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2b517a0f1e191401fd97289ca2616a1ba6ffb7c12afbd9a186964cbe14569b24",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2480acc1c2cd6824f69d0139ac637b74de384da26d58687b4d5c893e9e334bd9",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 372
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 372
+            }
+          },
+          "Ruby_panel_proxy": {
+            "unchangedComponents": 1,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            }
+          },
+          "Dark_static_hardware": {
+            "unchangedComponents": 5,
+            "deleted": [
+              {
+                "sha256": "390874817ff3b86167d93e127882dbce14583efaa3adf2925ae59c5e6247b1cf",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    302,
+                    305
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "0cc117cad28cfe68c763901170e843c2cb068b1f8987eb0f1f05d4312f136b24",
+                "boundsMmWelded": [
+                  [
+                    240,
+                    276
+                  ],
+                  [
+                    248,
+                    284
+                  ],
+                  [
+                    634.7,
+                    635
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "7dc999322da4deba449ca045a492861b2002651d31ae3e97d7903332269265ff",
+                "boundsMmWelded": [
+                  [
+                    254,
+                    286
+                  ],
+                  [
+                    -271,
+                    -239
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "078e86a7907f0013717735f3aabee5f159d78bf57c455df352866cc583c58d9a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    254,
+                    257
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "e6a5dd5b33ca299359eaabe7303ad041a3cd92a88917ec74c1c7a1a65355ff0b",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    194,
+                    197
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "f71daba2f7c712a027993651dc179abcda48a5e2df967f0431346e5d9154487d",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    230,
+                    233
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "5deb3833510c74d2447ce27f84277dc43f9788e8de00a69d0aed45e62bb11d71",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    314,
+                    317
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c87cc5e119e179fb8e342c73f286bd3963aefdc6e9ab8d2919dbb0aa0ccc5c02",
+                "boundsMmWelded": [
+                  [
+                    150,
+                    184
+                  ],
+                  [
+                    -383,
+                    -350.2
+                  ],
+                  [
+                    334,
+                    368
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "08aa11629d1873586a71950ce19fe754efc14a9f3564fa5837ef75a7df6aa4fb",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    266,
+                    269
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "840d82fbc8c3ca1157d4a9bffd30ff930c51186259f5d060f572c5eb5158690e",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    110,
+                    113
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c82c8dd98150938bd1d2bf0dfbeb2c5fe0d5367c3c47df552ac330958345805f",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    170,
+                    173
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "4747da71b214384d31f40c6d1bfeb798041c59fb20e8f1119dbe4b35cb785516",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    218,
+                    221
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "150261d75150a924236c6c73f9f57afd01e3e28b204e8179bd4344abe4d86f46",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    206,
+                    209
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "54cefa98f51ddfd0edff14f481c701f5ef5db8478bfeec25bc981e5c481097f2",
+                "boundsMmWelded": [
+                  [
+                    155,
+                    179
+                  ],
+                  [
+                    -388,
+                    -371
+                  ],
+                  [
+                    214,
+                    351
+                  ]
+                ],
+                "triangles": 76
+              },
+              {
+                "sha256": "9280461f54a793be88397c0e2cb58d7dd11989ee48243c6f10ef600edc962abe",
+                "boundsMmWelded": [
+                  [
+                    -286,
+                    -254
+                  ],
+                  [
+                    -271,
+                    -239
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "83ccf010f11b29c936afd4c215b7f041ae1a5daf70de1cedb5e1a45217b483f9",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    278,
+                    281
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "a6533fdf0f716eb674b5e3b26f8d16d608c98de0bfc2c58af44903594f22d56b",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    158,
+                    161
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "6a105a61acd3f19f493c7a169bb3995bf1490a8d471d9d8efce03f98d0825f25",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    122,
+                    125
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "e76248c0890629a2a679734ccd44452215cf73cbcfffb22f46627e6ba71c1082",
+                "boundsMmWelded": [
+                  [
+                    -286,
+                    -254
+                  ],
+                  [
+                    239,
+                    271
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "e3620efc321a44bf92cd12eb7a14a967a06784379f048b291ab7c56d75db1a07",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    134,
+                    137
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "938ea0a8caba0f92b37656f50a19cb5f371a568edf3d95efa6e24d17111cddc0",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    290,
+                    293
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "28a3a46c2cb2a10fc6a301be244d28195507bc3445ec4966477692149c88c3c1",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    182,
+                    185
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "1c04102d9bbf1fcbcdec5a8bac342061083d946f931310b719ee68a8d2621dbd",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    242,
+                    245
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "51a513102fc3ed231072479eac53d30d88dea5a90d25bd60460af2612b596225",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    146,
+                    149
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2bf6a2c22bfbad1ed96414c185ebbccd9e82a736c89b839cd5d814c4ce175bc8",
+                "boundsMmWelded": [
+                  [
+                    254,
+                    286
+                  ],
+                  [
+                    239,
+                    271
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              }
+            ],
+            "added": [
+              {
+                "sha256": "df4f168e22469f6e4fd2a5b2b3d49b54bf5e180ec0bb83340bcc67712d656548",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    139,
+                    142
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "0f7d5268305464e5268c1fbc41429bc5638d8767c1d943cc1a5f2d3c60de722a",
+                "boundsMmWelded": [
+                  [
+                    252,
+                    284
+                  ],
+                  [
+                    228,
+                    260
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "432f99f920818f55d582147ad61174ef7d756f85c30ce86bad42d035518cdf11",
+                "boundsMmWelded": [
+                  [
+                    252,
+                    284
+                  ],
+                  [
+                    -216,
+                    -184
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "39cda6a79a9c692a2ce00fa2ba0d1d0ec9a59a435fe41f65a69b00d43b63af30",
+                "boundsMmWelded": [
+                  [
+                    155,
+                    179
+                  ],
+                  [
+                    -425,
+                    -408
+                  ],
+                  [
+                    214,
+                    351
+                  ]
+                ],
+                "triangles": 76
+              },
+              {
+                "sha256": "2c9d4ab232fcc57adad08033604eb07bce1721336636f9420b3637745b9a4bcc",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    223,
+                    226
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9b4f9bafcf7a9339387ce6758f40526401c8fa22bc9b82984139aa5f677058e4",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    55,
+                    58
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "1be488c55f15469000502ae1b7c7105bf970e5c927788e3e46187a56123879c4",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    190,
+                    240
+                  ],
+                  [
+                    699.7,
+                    700
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "e613ba06ddcb7045bf6718fb275c85f1e8059eb796acaf6526a0a3fb07e5180a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    103,
+                    106
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "dd8445fcac0249472ae0d492bc8f5ee5ad962168658897f6d500d65f243b582a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    199,
+                    202
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "594b3609b847f3b1e0e0d3a57a8453ecfc4451e788cf1f4f3779b5f0fd7d212c",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    211,
+                    214
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "7dd3acee738374c3e3282b7e3b181b016000f65f3a3f0347503a70481a3d1314",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    187,
+                    190
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9ead7e7e472b3fb200f23b234ba7cd7ba373f69b9e8586d7961de58e904b6ba9",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    259,
+                    262
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9129bbea5729ed9ef3a612208d39c2e5fc5fdcdd020fab389aba91cc37af8d6f",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    91,
+                    94
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c8318b3b533521dfef8fcceb9fff6fe039abbe1d1c51ca69663188b12b00fc16",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    235,
+                    238
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "6f9860a7842f0b13d0872ac9720947518b913935ab3448389f318c32efe95769",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    151,
+                    154
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "fac33e6ec93412a4481b6d33fae53b61e19f975654d77ac3070fbe9dbc7abebb",
+                "boundsMmWelded": [
+                  [
+                    150,
+                    184
+                  ],
+                  [
+                    -420,
+                    -350.2
+                  ],
+                  [
+                    334,
+                    368
+                  ]
+                ],
+                "triangles": 64
+              },
+              {
+                "sha256": "d22d7cb73bd70504f6026e9dcb72f280264636c7a6094d97876a77b031daa524",
+                "boundsMmWelded": [
+                  [
+                    -284,
+                    -252
+                  ],
+                  [
+                    -216,
+                    -184
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "3648e16d481abef4da72e2ca27840321976b456b34bfde6dd2766c17716e1a90",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    175,
+                    178
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "92ec76b26a803d69854982d0140ac874056edf8f489d4dbf1cab8f4aef79f015",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    79,
+                    82
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "e42dd2c4685b7c8989163081d3506899895291e8608bede4cf6a4285ce56584c",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    127,
+                    130
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "834fff07e8d87eb4596cd3b71a1a6500b1694d665348725e2857ba71a46cf316",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    247,
+                    250
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "7052440ebd5d27375890c8cb777097ab4354a6ffc4179d4e73850bd61bb7a1ac",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    163,
+                    166
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "41828e87424a009f3c0757b34828792adad1546cc08ac012f33aa2587c58d780",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    67,
+                    70
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9d78fa6994d66f47b179d63f722b6597b1426960befa81cb07ad7e80647abcdc",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    115,
+                    118
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "40bc317bb7846193ec714702928a3bb5f74810af2e430aecb66ef7193c620eff",
+                "boundsMmWelded": [
+                  [
+                    -284,
+                    -252
+                  ],
+                  [
+                    228,
+                    260
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 48
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999496190111,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 756
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999496161752,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 756
+            }
+          },
+          "Door_glass_proxy": {
+            "unchangedComponents": 2,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            }
+          }
+        },
+        "sourceAnchors": {
+          "bodyFrameW700D645H580": true,
+          "rear55ExtendsNominalD700": true,
+          "frontHandle75": true,
+          "upperVent120": true,
+          "exhaustDia50NearMid": true,
+          "feetCentersMm": [
+            [
+              -268,
+              -200
+            ],
+            [
+              -268,
+              244
+            ],
+            [
+              268,
+              -200
+            ],
+            [
+              268,
+              244
+            ]
+          ],
+          "railPitchMm": 80,
+          "rawPreviewBoundsMm": [
+            [
+              -350,
+              350.4
+            ],
+            [
+              -425,
+              350
+            ],
+            [
+              0,
+              700
+            ]
+          ],
+          "louverCueWidthExtensionMm": 0.4
+        }
+      },
+      {
+        "lod": "mid",
+        "oldSha256": "7ddcf38ac4ebea449695dda16fc183e4d9fc36bbd362991a9fc300dcea125848",
+        "newSha256": "0ad98a08180e5ab9c325b9d36dbcfe8d3535496d99b6365ac9754bf10f98f530",
+        "materialsExact": true,
+        "roleComponents": {
+          "Exterior_stainless_proxy": {
+            "unchangedComponents": 22,
+            "deleted": [
+              {
+                "sha256": "dfe7deb56bc2e5c17b41fda99f7678cf59eaea0cb9349f2176ac5ccd198c6428",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "12c64066eebb7e6a1440828ad1ac8d71d3dbfb8b23b11ec75f6fbb8d6cbd7e06",
+                "boundsMmWelded": [
+                  [
+                    248,
+                    292
+                  ],
+                  [
+                    245.077,
+                    286.923
+                  ],
+                  [
+                    580.2,
+                    588
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "a78a7fa15e6dfe1d983d9075e4052fe699d133c6bb76e9560ce3a740affb78fc",
+                "boundsMmWelded": [
+                  [
+                    240,
+                    288
+                  ],
+                  [
+                    248.881,
+                    283.119
+                  ],
+                  [
+                    588.2,
+                    634.6
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "f7371b7e9419058b102b7c64d100a498a59ed0d4f3ce6c823a3961afe2a34aa5",
+                "boundsMmWelded": [
+                  [
+                    -282,
+                    -258
+                  ],
+                  [
+                    -267,
+                    -243
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "ede6f2bc1fe195050fd77deb13e8d686ec4e7d44f5380f76f733bbf0542ed360",
+                "boundsMmWelded": [
+                  [
+                    258,
+                    282
+                  ],
+                  [
+                    -267,
+                    -243
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "5267ee45ab7056c770b2acf48b7463bcc5f29be5633914b7b125da00c500aeae",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "d1c8fe515a724e13fcad969e9770d7132e9c028a21e173c33b4daa7cc4a4ac95",
+                "boundsMmWelded": [
+                  [
+                    -282,
+                    -258
+                  ],
+                  [
+                    243,
+                    267
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "0db9ff9ffe2fc72b12e7e8dbbcaa11108077cddbf22581fb6630e36394de3187",
+                "boundsMmWelded": [
+                  [
+                    258,
+                    282
+                  ],
+                  [
+                    243,
+                    267
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "dbbb079a8e9d8444dc75dd442f902ae2cf6af0413d46d22639b44a28bd17b74a",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    345,
+                    350
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "f67d5dec7bffbbb77a9fba80f8a0ec0ad73869109d9f9f403fc33fc44fe569c4",
+                "boundsMmWelded": [
+                  [
+                    256,
+                    280
+                  ],
+                  [
+                    232,
+                    256
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "ecee45b29225279b9c6e36aa716fb680dee076d19717bfdf27215387632d2893",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    190,
+                    275
+                  ],
+                  [
+                    615.2,
+                    699.6
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "1f87cf322caee09fddd96a5c913ae66950facdf5ef6d33bbac502af28ebe8ec7",
+                "boundsMmWelded": [
+                  [
+                    256,
+                    280
+                  ],
+                  [
+                    -212,
+                    -188
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "35f2884a09ff9bae8ae2887adb903f8760fb5a59c1b290a449f6506d64b6e999",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    225,
+                    275
+                  ],
+                  [
+                    580.2,
+                    615
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "fd3900e722e29d09bd73fb1b909a4af0a9ac664f5247538ecd066ddf11ef59e4",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "56378b5f6c0d4b98e2556bb53613897f828f8e9f807e615fafa1668428191f56",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "ce42a19f5c5db5b1567febcfc749561f3e9aa4b6965a040c4dec21c1ee520714",
+                "boundsMmWelded": [
+                  [
+                    -280,
+                    -256
+                  ],
+                  [
+                    -212,
+                    -188
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "95e02fc15681cdd4563d63019fd92322f95fe7b928ab22461b07c3f771627580",
+                "boundsMmWelded": [
+                  [
+                    -280,
+                    -256
+                  ],
+                  [
+                    232,
+                    256
+                  ],
+                  [
+                    12.2,
+                    49.8
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "8b42d0197ae46c748449e7a204d1df6c475c1420d854721209b2b27e5b94fbf7",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    290,
+                    295
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "691d70412b4b723785c59c162e569e99c793f8b4cf88448be22000216911fa9b",
+                "boundsMmWelded": [
+                  [
+                    -168,
+                    18
+                  ],
+                  [
+                    295.2,
+                    350
+                  ],
+                  [
+                    260,
+                    440
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999627351437,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 596
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999627351437,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 624
+            }
+          },
+          "Interior_stainless_proxy": {
+            "unchangedComponents": 17,
+            "deleted": [
+              {
+                "sha256": "9b577328495db30e7e5ab7358f73b4f8c11dad8b3d986f8a8b9a1531e0f9d060",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3c3c1ed56b863083365e0b7bb2aebcf5649314a5cbc98a61348812c52fa2901a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "b348e585266198e44bb912aa1e3381ef7b99bd4a4c24186e4bcae69fbe61f946",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "60f3b765c28503d254fbcb7c73ade642b6d8a1d9680ed411e0806971bc32608c",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3b6bf0817d889ec2b3ee8eeb81ce977b09765991693c3a6534005a8eeb74676a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "158064b07d6e11e9c0ec3577f34ee3dfd3cd9dc335745ed11cec72a0c2b1fc98",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "36820d2434c8282184e262aa41dccbec1259f7eaca3b1185afcb43980da84a33",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "4ff628a118470473de349c572df218b5f9204ae539a951cb9e787565e98c72c2",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c57001708313e1ba7d815b905dea602583fecffb03a79e107e1522d6db3fe97a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "a8dfe872b172e8b918d539d41f9bcc4fc03faf8ff4d0fb80a452ec9402663765",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2b517a0f1e191401fd97289ca2616a1ba6ffb7c12afbd9a186964cbe14569b24",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2480acc1c2cd6824f69d0139ac637b74de384da26d58687b4d5c893e9e334bd9",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 276
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 276
+            }
+          },
+          "Ruby_panel_proxy": {
+            "unchangedComponents": 1,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            }
+          },
+          "Dark_static_hardware": {
+            "unchangedComponents": 5,
+            "deleted": [
+              {
+                "sha256": "8fcf72a78410669081159e882d9515bd10f2a1088de31e627e09ca4de9dbe5bf",
+                "boundsMmWelded": [
+                  [
+                    -286,
+                    -254
+                  ],
+                  [
+                    -271,
+                    -239
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "c84d5fc53051cd34d58e40e226fc653823df5505168aed80909002eafbe4ea8a",
+                "boundsMmWelded": [
+                  [
+                    254,
+                    286
+                  ],
+                  [
+                    239,
+                    271
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "390874817ff3b86167d93e127882dbce14583efaa3adf2925ae59c5e6247b1cf",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    302,
+                    305
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "776aed517133dcb90ab153a62710616bb476bd8c1d79c06376dc9826766c19fe",
+                "boundsMmWelded": [
+                  [
+                    155,
+                    179
+                  ],
+                  [
+                    -388,
+                    -371
+                  ],
+                  [
+                    226,
+                    351
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "58dc4837c84d1095fff8e2abebf37cacedf7562ef5ebbdf34034758b43c40e4a",
+                "boundsMmWelded": [
+                  [
+                    240,
+                    276
+                  ],
+                  [
+                    248.881,
+                    283.119
+                  ],
+                  [
+                    634.7,
+                    635
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "078e86a7907f0013717735f3aabee5f159d78bf57c455df352866cc583c58d9a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    254,
+                    257
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "f71daba2f7c712a027993651dc179abcda48a5e2df967f0431346e5d9154487d",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    230,
+                    233
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "840d82fbc8c3ca1157d4a9bffd30ff930c51186259f5d060f572c5eb5158690e",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    110,
+                    113
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "150261d75150a924236c6c73f9f57afd01e3e28b204e8179bd4344abe4d86f46",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    206,
+                    209
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "83ccf010f11b29c936afd4c215b7f041ae1a5daf70de1cedb5e1a45217b483f9",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    278,
+                    281
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "a6533fdf0f716eb674b5e3b26f8d16d608c98de0bfc2c58af44903594f22d56b",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    158,
+                    161
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "1f1015d0e98ec618e7919936b0106dbddb604e7dd09bfe236cac9443622dffad",
+                "boundsMmWelded": [
+                  [
+                    -286,
+                    -254
+                  ],
+                  [
+                    239,
+                    271
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "82e008f43bded662e24e8a424136fec8f856f7a595c2a476a6f2c7f00ec67569",
+                "boundsMmWelded": [
+                  [
+                    254,
+                    286
+                  ],
+                  [
+                    -271,
+                    -239
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "e3620efc321a44bf92cd12eb7a14a967a06784379f048b291ab7c56d75db1a07",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    134,
+                    137
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "29b019b24e5b034074ffc17b7b6e51ba84fd449b3a337e8e78de6ece657a4386",
+                "boundsMmWelded": [
+                  [
+                    150.832,
+                    183.168
+                  ],
+                  [
+                    -383,
+                    -350.2
+                  ],
+                  [
+                    334,
+                    368
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "28a3a46c2cb2a10fc6a301be244d28195507bc3445ec4966477692149c88c3c1",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    182,
+                    185
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "7e9eda1d4e58ee1671b5f5f8f10798d965b906d827048f63660a848f415189cd",
+                "boundsMmWelded": [
+                  [
+                    155.587,
+                    178.413
+                  ],
+                  [
+                    -388,
+                    -371.2
+                  ],
+                  [
+                    214,
+                    238
+                  ]
+                ],
+                "triangles": 40
+              }
+            ],
+            "added": [
+              {
+                "sha256": "a5a39fb629bd135273f8a9f212b7eb8519103ef9b4555ac86c3ac00822823d65",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    190,
+                    240
+                  ],
+                  [
+                    699.7,
+                    700
+                  ]
+                ],
+                "triangles": 48
+              },
+              {
+                "sha256": "2c9d4ab232fcc57adad08033604eb07bce1721336636f9420b3637745b9a4bcc",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    223,
+                    226
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9b4f9bafcf7a9339387ce6758f40526401c8fa22bc9b82984139aa5f677058e4",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    55,
+                    58
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "5b7ff4be719053de38ac9787327860fc3277f09896afdaa6b6f95d3b10b1c0ee",
+                "boundsMmWelded": [
+                  [
+                    -284,
+                    -252
+                  ],
+                  [
+                    -216,
+                    -184
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "e613ba06ddcb7045bf6718fb275c85f1e8059eb796acaf6526a0a3fb07e5180a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    103,
+                    106
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "dd8445fcac0249472ae0d492bc8f5ee5ad962168658897f6d500d65f243b582a",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    199,
+                    202
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "9ce877d96d2fb534302bb9e0e2be7dccc816e641655c746dcc53fd321f4e389f",
+                "boundsMmWelded": [
+                  [
+                    155.587,
+                    178.413
+                  ],
+                  [
+                    -425,
+                    -408.2
+                  ],
+                  [
+                    214,
+                    238
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "e78eadbb8cb29da0125171cae99acb46fbbbf6936d867e4ae47864b408b9fc53",
+                "boundsMmWelded": [
+                  [
+                    252,
+                    284
+                  ],
+                  [
+                    228,
+                    260
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "fff4c1a9935532884285de4decbb6095439bd3eb5974a5cf7c994878c6f7a7b0",
+                "boundsMmWelded": [
+                  [
+                    150.832,
+                    183.168
+                  ],
+                  [
+                    -420,
+                    -350.2
+                  ],
+                  [
+                    334,
+                    368
+                  ]
+                ],
+                "triangles": 40
+              },
+              {
+                "sha256": "6f9860a7842f0b13d0872ac9720947518b913935ab3448389f318c32efe95769",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    151,
+                    154
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "fa935214051fb709b9c7373566f0ea05fd3b7efe066addb5ebdb3441dbe9fa2b",
+                "boundsMmWelded": [
+                  [
+                    155,
+                    179
+                  ],
+                  [
+                    -425,
+                    -408
+                  ],
+                  [
+                    226,
+                    351
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3648e16d481abef4da72e2ca27840321976b456b34bfde6dd2766c17716e1a90",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    175,
+                    178
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "e42dd2c4685b7c8989163081d3506899895291e8608bede4cf6a4285ce56584c",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    127,
+                    130
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "92ec76b26a803d69854982d0140ac874056edf8f489d4dbf1cab8f4aef79f015",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    79,
+                    82
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "f41d8abb6b914e3796115f0f658fbebe1cba7d56f9a2208a032f145108f2da45",
+                "boundsMmWelded": [
+                  [
+                    -284,
+                    -252
+                  ],
+                  [
+                    228,
+                    260
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              },
+              {
+                "sha256": "834fff07e8d87eb4596cd3b71a1a6500b1694d665348725e2857ba71a46cf316",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    247,
+                    250
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "75621ecfc27e6f00782768b57980d0a6932fc47fe804c35aaf32d0763676d7e2",
+                "boundsMmWelded": [
+                  [
+                    252,
+                    284
+                  ],
+                  [
+                    -216,
+                    -184
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                "triangles": 32
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999627495613,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 464
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 0.9999999627495613,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 472
+            }
+          },
+          "Door_glass_proxy": {
+            "unchangedComponents": 2,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            }
+          }
+        },
+        "sourceAnchors": {
+          "bodyFrameW700D645H580": true,
+          "rear55ExtendsNominalD700": true,
+          "frontHandle75": true,
+          "upperVent120": true,
+          "exhaustDia50NearMid": true,
+          "feetCentersMm": [
+            [
+              -268,
+              -200
+            ],
+            [
+              -268,
+              244
+            ],
+            [
+              268,
+              -200
+            ],
+            [
+              268,
+              244
+            ]
+          ],
+          "railPitchMm": 80,
+          "rawPreviewBoundsMm": [
+            [
+              -350,
+              350.4
+            ],
+            [
+              -425,
+              350
+            ],
+            [
+              0,
+              700
+            ]
+          ],
+          "louverCueWidthExtensionMm": 0.4
+        }
+      },
+      {
+        "lod": "far",
+        "oldSha256": "58c77be12ee379112d55fdf78813fbbf670fa4c06d6da458db7e1edb1f7e0fbc",
+        "newSha256": "d9efa83d4578ea14db15fc6ace42b3e1b2bc9787707a602bc8fc66f02094710e",
+        "materialsExact": true,
+        "roleComponents": {
+          "Exterior_stainless_proxy": {
+            "unchangedComponents": 6,
+            "deleted": [
+              {
+                "sha256": "5267ee45ab7056c770b2acf48b7463bcc5f29be5633914b7b125da00c500aeae",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "dfe7deb56bc2e5c17b41fda99f7678cf59eaea0cb9349f2176ac5ccd198c6428",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    350
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "dbbb079a8e9d8444dc75dd442f902ae2cf6af0413d46d22639b44a28bd17b74a",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    345,
+                    350
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2bb66c4858cbe9423a243d9f654c1e6792dd488e59a9ac7aa3bb45038b6df9bd",
+                "boundsMmWelded": [
+                  [
+                    249,
+                    291
+                  ],
+                  [
+                    245,
+                    287
+                  ],
+                  [
+                    580.2,
+                    635
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "8b42d0197ae46c748449e7a204d1df6c475c1420d854721209b2b27e5b94fbf7",
+                "boundsMmWelded": [
+                  [
+                    -331.8,
+                    331.8
+                  ],
+                  [
+                    290,
+                    295
+                  ],
+                  [
+                    62.2,
+                    576
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "188a646cdc411a103ae95cf87871d4fb724f70f1a64af2670bf5988b5386fe95",
+                "boundsMmWelded": [
+                  [
+                    250,
+                    300
+                  ],
+                  [
+                    190,
+                    275
+                  ],
+                  [
+                    580.2,
+                    700
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "56378b5f6c0d4b98e2556bb53613897f828f8e9f807e615fafa1668428191f56",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    576.2,
+                    580
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "fd3900e722e29d09bd73fb1b909a4af0a9ac664f5247538ecd066ddf11ef59e4",
+                "boundsMmWelded": [
+                  [
+                    -350,
+                    350
+                  ],
+                  [
+                    -319.5,
+                    295
+                  ],
+                  [
+                    50,
+                    576
+                  ]
+                ],
+                "triangles": 36
+              },
+              {
+                "sha256": "691d70412b4b723785c59c162e569e99c793f8b4cf88448be22000216911fa9b",
+                "boundsMmWelded": [
+                  [
+                    -168,
+                    18
+                  ],
+                  [
+                    295.2,
+                    350
+                  ],
+                  [
+                    260,
+                    440
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 144
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 156
+            }
+          },
+          "Interior_stainless_proxy": {
+            "unchangedComponents": 7,
+            "deleted": [
+              {
+                "sha256": "9b577328495db30e7e5ab7358f73b4f8c11dad8b3d986f8a8b9a1531e0f9d060",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3c3c1ed56b863083365e0b7bb2aebcf5649314a5cbc98a61348812c52fa2901a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "b348e585266198e44bb912aa1e3381ef7b99bd4a4c24186e4bcae69fbe61f946",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    237,
+                    242
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "60f3b765c28503d254fbcb7c73ade642b6d8a1d9680ed411e0806971bc32608c",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    323,
+                    328
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "3b6bf0817d889ec2b3ee8eeb81ce977b09765991693c3a6534005a8eeb74676a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "158064b07d6e11e9c0ec3577f34ee3dfd3cd9dc335745ed11cec72a0c2b1fc98",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    409,
+                    414
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "36820d2434c8282184e262aa41dccbec1259f7eaca3b1185afcb43980da84a33",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "4ff628a118470473de349c572df218b5f9204ae539a951cb9e787565e98c72c2",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    391,
+                    396
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c57001708313e1ba7d815b905dea602583fecffb03a79e107e1522d6db3fe97a",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "a8dfe872b172e8b918d539d41f9bcc4fc03faf8ff4d0fb80a452ec9402663765",
+                "boundsMmWelded": [
+                  [
+                    135,
+                    149.6
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2b517a0f1e191401fd97289ca2616a1ba6ffb7c12afbd9a186964cbe14569b24",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    311,
+                    316
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "2480acc1c2cd6824f69d0139ac637b74de384da26d58687b4d5c893e9e334bd9",
+                "boundsMmWelded": [
+                  [
+                    -299.6,
+                    -285
+                  ],
+                  [
+                    -309,
+                    4
+                  ],
+                  [
+                    231,
+                    236
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 156
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 156
+            }
+          },
+          "Ruby_panel_proxy": {
+            "unchangedComponents": 1,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 12
+            }
+          },
+          "Dark_static_hardware": {
+            "unchangedComponents": 3,
+            "deleted": [
+              {
+                "sha256": "42e8fbf409bf6a25b6f75609d900c8040553875695ab0f9da6f91683d4a88574",
+                "boundsMmWelded": [
+                  [
+                    255,
+                    285
+                  ],
+                  [
+                    -270,
+                    -240
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "b0bcdb98870958c0f7b9d57998f93983b330b72716d0e57afd2cf7ba0b584b70",
+                "boundsMmWelded": [
+                  [
+                    151,
+                    183
+                  ],
+                  [
+                    -388,
+                    -350.2
+                  ],
+                  [
+                    226,
+                    366
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "436683c31df37461d9ce8e59422f4fb32bdb3fc239eb9a3817600d6d9484eb02",
+                "boundsMmWelded": [
+                  [
+                    -285,
+                    -255
+                  ],
+                  [
+                    240,
+                    270
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "eaeacc13f576a90ab342ada559203fa059929015f2baacaaa32e58a40526279c",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    110,
+                    317
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "29c189f837c2a21a8e1a418ba765cee8fe6495b3485361c913f091b5a0a6257d",
+                "boundsMmWelded": [
+                  [
+                    -285,
+                    -255
+                  ],
+                  [
+                    -270,
+                    -240
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "c128629062cb45eab419c8eb390da297c1948e1775597740f6470ba2a379a29d",
+                "boundsMmWelded": [
+                  [
+                    255,
+                    285
+                  ],
+                  [
+                    240,
+                    270
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "added": [
+              {
+                "sha256": "cccaa2fc783ef73eab8b15546056decd3c448629eaf94adaeb460a004eaa4c17",
+                "boundsMmWelded": [
+                  [
+                    -283,
+                    -253
+                  ],
+                  [
+                    229,
+                    259
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "f1e621cfe3d4600c4d318f2ad41764179b917656df762731f4c95a8997a6fb2d",
+                "boundsMmWelded": [
+                  [
+                    151,
+                    183
+                  ],
+                  [
+                    -425,
+                    -350.2
+                  ],
+                  [
+                    226,
+                    366
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "5b83fe27c784fbfb7b11c1b7d85107baa8135736ceb55da0a0ed791794db85c9",
+                "boundsMmWelded": [
+                  [
+                    -283,
+                    -253
+                  ],
+                  [
+                    -215,
+                    -185
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "00dfb6ba6cba1295d8c752610eae569982b385c5c20fc1004b40a9f89fb99378",
+                "boundsMmWelded": [
+                  [
+                    253,
+                    283
+                  ],
+                  [
+                    229,
+                    259
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "96587ce7eef5d689c8612f8f30e845a2cb5a341d8d8931f96a51cae1a5ba5427",
+                "boundsMmWelded": [
+                  [
+                    350.1,
+                    350.4
+                  ],
+                  [
+                    55,
+                    262
+                  ],
+                  [
+                    75,
+                    125
+                  ]
+                ],
+                "triangles": 12
+              },
+              {
+                "sha256": "4b0e22d7c0915d886be98cb7a8f7929b61798d3fad4427eebb2851f3e6afe271",
+                "boundsMmWelded": [
+                  [
+                    253,
+                    283
+                  ],
+                  [
+                    -215,
+                    -185
+                  ],
+                  [
+                    0,
+                    49.8
+                  ]
+                ],
+                "triangles": 12
+              }
+            ],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 108
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 108
+            }
+          },
+          "Door_glass_proxy": {
+            "unchangedComponents": 2,
+            "deleted": [],
+            "added": [],
+            "oldQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            },
+            "newQuality": {
+              "degenerateFaces": 0,
+              "minFaceNormalCosine": 1,
+              "nonManifoldWeldEdges": 0,
+              "triangles": 24
+            }
+          }
+        },
+        "sourceAnchors": {
+          "bodyFrameW700D645H580": true,
+          "rear55ExtendsNominalD700": true,
+          "frontHandle75": true,
+          "upperVent120": true,
+          "exhaustDia50NearMid": false,
+          "feetCentersMm": [
+            [
+              -268,
+              -200
+            ],
+            [
+              -268,
+              244
+            ],
+            [
+              268,
+              -200
+            ],
+            [
+              268,
+              244
+            ]
+          ],
+          "railPitchMm": 80,
+          "rawPreviewBoundsMm": [
+            [
+              -350,
+              350.4
+            ],
+            [
+              -425,
+              350
+            ],
+            [
+              0,
+              700
+            ]
+          ],
+          "louverCueWidthExtensionMm": 0.4
+        }
+      }
+    ],
+    "exclusions": "door sweep540, external connectors/cable, support, ventilation/operation/installation, true actual envelope and visual remain HOLD. Raw width includes prior 0.4mm louver cue."
+  },
+  "initialComponentCountHold": "Source roles and welded components differ: outer left/right/bottom share vertices and near lever/bottom rounded end share vertices. First count-only gate failed; corrected explicit welded-group identities and bounds. Initial script + HOLD record retained, no numerical tolerance change.",
+  "visualStatus": "pending actual same script A/B. First studio invocation both failed before render because source .blend use_empty True and no World. V2 fixes setup for both, not rendering settings; no results claimed.",
+  "archiveName": "drawing06928-revision-raw-proof.zip",
+  "archiveSha256": "4ca684484305debd10595752956f89b5de9c8abb6a6055fd38e96b2566ab1b2a",
+  "archiveGitObjectShaLocal": "3d90123d71fc3fa762f75cc0c21abff30343e62c",
+  "localSplitDecodeByteExactZipCRC": true,
+  "files": [
+    {
+      "path": "revision-source/build.py",
+      "sha256": "9a33202bd0aa0278761cbd79d78e56eea07bbcd7ead08b8853d317d6393289ed"
+    },
+    {
+      "path": "revision-source/geometry.py",
+      "sha256": "ba5d9e63e3e67f6a7fe4fee6fd622e18860b0ad43cf7b8651c18ccaa0d3d906e"
+    },
+    {
+      "path": "revision-source/verify.py",
+      "sha256": "3d4bdddda31f94754914806fb1f21b6a0c1843c913bc5395383619e8741a427c"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-far.glb",
+      "sha256": "d9efa83d4578ea14db15fc6ace42b3e1b2bc9787707a602bc8fc66f02094710e"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-mid.glb",
+      "sha256": "0ad98a08180e5ab9c325b9d36dbcfe8d3535496d99b6365ac9754bf10f98f530"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-near.glb",
+      "sha256": "f22b2927e08215f9f185d55459ede1d10868236d6de05c4dc37cbbe5b4baf972"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-far.blend",
+      "sha256": "605dd240319fd84311f0f652d1ae55e03a7e680ad7757888b2dc05445ca4e42e"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-mid.blend",
+      "sha256": "87eb3bdadef09b575a19bb64a9137ccc3f76cffb7878b68b1b95aaf5b4e7e0ed"
+    },
+    {
+      "path": "revision-raw/maruzen-mbco-4me-standard-nominal-reference-UNADOPTED-near.blend",
+      "sha256": "f14f7cd82155498bbc78273c805d5f76ad5ce7b4da5fd1f103ee27a1d3acae3c"
+    }
+  ],
+  "noRegistryNativePlacementPriceOrBranch": true,
+  "githubParts": [
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-aa",
+      "sha": "a4cea652becd5e3f403f103c625276505ca76f0d",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-ab",
+      "sha": "6019918ae03c0c8fe83a905afae488a754bd4fd8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-ac",
+      "sha": "6e00edbfdd822773c449a760a40ea061233826a1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-ad",
+      "sha": "f7731309311ce37a502c8352aef2d95ab154dfe8",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-ae",
+      "sha": "9b97e972518ab75530c5f1015297ba1999eb7aef",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "drawing06928-revision-raw-proof.zip.b64.part-af",
+      "sha": "0f7655c47d3c812323853d23621273ec8ca0fbfb",
+      "shaExact": true,
+      "exact": true,
+      "chars": 49860
+    }
+  ],
+  "reconstruction": "Concatenate aa..af text chunks; Base64 decode; source ZIP SHA and local Git object SHA verified; local compare/CRC exact; all six Git text hashes and fetched strings match local"
+}
