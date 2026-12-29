@@ -1,0 +1,17 @@
+{
+  "terminal": "SOURCE_ONLY_W5_PRIVATE_REFERENCE_GATE_PARSER_V3",
+  "priorV2HOLD": {
+    "pure": "7/8",
+    "positive": "HOLD reference-static-ndjson-v1-framing",
+    "actualLogGit": "96006ef07b83c675bf8857e6d7a3c048bc93df30",
+    "positiveLogGit": "3eec492d8d29c278bc6acf5678eb8eedfd061828",
+    "cause": "Actual V2 sources had doubled backslashes (literal backslash+n/CR) in four gate literals and three test literals, not actual LF/CR; original raw SHA unchanged."
+  },
+  "change": "Exactly four gate and three test doubled slash literal corrections from actual on-disk V2 bytes; no other code change. All expected record values, full SHA pin, exact two records, strict parser, proof/job/source/pose/current consumption gates and scope unchanged.",
+  "gateGit": "7ebc6f46101637e1b47bc1e28b1bb7d4cdaaa0ac",
+  "gateSHA": "644abe133b88cb2733e326b30da092ea94210470bf5d3a618c0ed1ac6ab00f7d",
+  "testGit": "b23bc202b05c986e9815f47705c4982c3c0be192",
+  "testSHA": "a719cca14be2054275f579006b5680232208ca62a54b54cb858dee371016cf6a",
+  "sourceValidation": "AST both parse, byte constants verified LF/CR not literal slash. Selected actual V3 parser function+expected records only, using exact existing ledger strict decoder, on actual restored raw proof: PASS 2048B SHA d900f0210cd5e9a3a099c690e28619efac7c83bd82310be59b35b43ff575cf76 2 records. Direct test reconstruction exact raw; 5 malformed cases rejected. Full pure+positive V3 tests root pending, no full code admission.",
+  "scope": "No branch update, no new render/public/default/dispatch permission. V1/V2 HOLD retained."
+}
