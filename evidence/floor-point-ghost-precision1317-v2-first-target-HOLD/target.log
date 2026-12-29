@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /tmp/floor-point-ghost-precision1317-v2-private
+
+ ❯ src/lib/floorPointPlacementIntentV1.test.ts (10 tests | 1 failed) 72ms
+     × real YORU existing fridge is a chosen-point blocker, no relocation; real HIBIKI uncommitted positive point only 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/floorPointPlacementIntentV1.test.ts > private exact floor-point placement intent, no App/native mutation > real YORU existing fridge is a chosen-point blocker, no relocation; real HIBIKI uncommitted positive point only
+Error: ENOENT: no such file or directory, open '/tmp/floor-point-ghost-precision1317-v2-private/evidence/fictional-store-audit-20261227/ramen.floorplan.json'
+ ❯ load src/lib/floorPointPlacementIntentV1.test.ts:12:50
+     10| const LEVEL='level_ground';
+     11| const blank=()=>makeDocument(createDefaultProject('retail'),[],[],[]);
+     12| const load=(path:string)=>{const d=parseDocument(readFileSync(new URL(…
+       |                                                  ^
+     13| describe('private exact floor-point placement intent, no App/native mu…
+     14|  it('pointer grid and explicit 0.1mm numeric anchors are separate, no …
+ ❯ src/lib/floorPointPlacementIntentV1.test.ts:63:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 164 passed (165)
+   Start at  16:19:10
+   Duration  52.64s (transform 22.07s, setup 0ms, import 43.34s, tests 4.12s, environment 2ms)
+
