@@ -1,0 +1,65 @@
+{
+  "status": "PASS_EXACT_POSTCOMMIT_DOC_LEDGER_ONLY",
+  "commit": "6c8896aa1e1ec53151b9e0dabe5668a0c41c7991",
+  "changedPaths": [
+    "assets/catalog/business-asset-backlog.csv",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/MUGI-SOURCE-CORRECTION.md",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/existing-raw-branch-proof.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/latest-branch-lease-proof.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/ledger-candidate-receipt.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/ledger-candidate.py",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/manifest.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/maruzen-mbk-4m-04184-reference.zip",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/materialize-receipt.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/materialize.py",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/mugi-source-head-proof.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/proposed-BL066-row.csv",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/registry-head-proof.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/transport-chunks-receipt.json",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/transport.00.b64",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/transport.01.b64",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/transport.02.b64",
+    "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/transport.03.b64"
+  ],
+  "unchangedRegistryAndNative": [
+    {
+      "path": "assets/catalog/asset-ledger.csv",
+      "oid": "57547f618b1d71590e723a1ed3dfa658500ca176",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtureAssets.ts",
+      "oid": "22c0d02f92df51374d436310c42b33b17586a728",
+      "exact": true
+    },
+    {
+      "path": "src/data/fixtures.ts",
+      "oid": "1dc38d7c304e291f4ead79d3be8b62cdf4a99c53",
+      "exact": true
+    },
+    {
+      "path": "evidence/industry-inventory-audit-20261229/mugi-bl039-link-v1.floorplan.json",
+      "oid": "6bb180c2f9b0e6a4e67126cbe0df919e993f3e1a",
+      "exact": true
+    }
+  ],
+  "connectedRawFetch": [
+    {
+      "path": "evidence/maruzen-mbk-4m-04184-ledger-candidate-20261230/maruzen-mbk-4m-04184-reference.zip",
+      "oid": "4c95ba60be129d45d384a8ab52fe9cb1b41774dd",
+      "sha256": "7d2dde04cf3eda06b55a10d9b0dd377a59ba7673cea39a9e58c72e3127a3159e",
+      "exactBase64": true,
+      "chunks": 4
+    },
+    {
+      "path": "assets/catalog/business-asset-backlog.csv",
+      "oid": "95dbe370f397c7d55d13f450fff1b07b09a387ef",
+      "sha256": "fe73d911612afb0b340eed38a69ce71fff875c31be967ff1e229d06282b876f5",
+      "exactBase64": true,
+      "chunks": 2
+    }
+  ],
+  "normalRegistryMutation": false,
+  "nativeAdmission": false,
+  "wholeVisual": "HOLD"
+}
