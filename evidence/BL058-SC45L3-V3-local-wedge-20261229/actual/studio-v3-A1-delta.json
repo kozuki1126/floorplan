@@ -1,0 +1,87 @@
+{
+  "terminal": "LOSSLESS_A1_PNG_CHUNK_DEDUP_PASS",
+  "baseA0ManifestGit": "af1b7a07ae57b77ca81b901be85d7a34a3e7df94",
+  "reconstruct": "read exact A0 PNG, parse chunks, verify old hash for each index, replace with decoded new chunk bytes; join PNG signature + all chunks, verify A1 SHA256",
+  "rows": [
+    {
+      "view": "front-oblique",
+      "A0Sha256": "9fbfc9c00bd95aa24e3ec07f7d9d1b3b84c95ebdee3a73a307870fbf85c3a38b",
+      "A1Sha256": "8a32690295ea3e9df875eb958e0ae2f36d7e3ff73e2df02592413637370a965e",
+      "A1Bytes": 584395,
+      "chunkCount": 88,
+      "unchangedChunkCount": 84,
+      "allIDATExact": true,
+      "patches": [
+        {
+          "index": 5,
+          "key": "Date",
+          "oldChunkSha256": "36b060ce8b955d9ad2f12d11c9a4291fd80baaf7961e6c7cc8295ab6575abee1",
+          "newChunkSha256": "f9ed73673660555bb8148d6f583256ded243158feb143372954c2f095b48dc4f",
+          "newChunkBase64": "AAAAGHRFWHREYXRlADIwMjYvMTIvMjkgMTY6Mjk6MzAEOXND"
+        },
+        {
+          "index": 10,
+          "key": "RenderTime",
+          "oldChunkSha256": "efbbface2f14bc41b3e27d588aefa6167babc2b5ef93b63257b16b1bf057cce0",
+          "newChunkSha256": "a0cceccb4f114d371f779b49e62b4b58a17b4a99ffd30df937139a0826ee85f4",
+          "newChunkBase64": "AAAAE3RFWHRSZW5kZXJUaW1lADAwOjUzLjA0fQ+6xg=="
+        },
+        {
+          "index": 12,
+          "key": "cycles.ViewLayer.total_time",
+          "oldChunkSha256": "d5eef71a88f673c4d9ab7266d06116d963355f47c48162fd50e56914cadeafae",
+          "newChunkSha256": "62e8b7e59ec108d587033879771303b275d10b9a7d3e5e6c81153b087bd1e8bc",
+          "newChunkBase64": "AAAAJHRFWHRjeWNsZXMuVmlld0xheWVyLnRvdGFsX3RpbWUAMDA6NTMuMDNGZrHp"
+        },
+        {
+          "index": 13,
+          "key": "cycles.ViewLayer.render_time",
+          "oldChunkSha256": "4a047e16c06392756ea5c3b291a1dc1bbec7c085786f1dc352d879b5d6c027e1",
+          "newChunkSha256": "d175873edc99067bcffbb89485794df1d62c2892ac9ce6efd19d45b5bd994ca3",
+          "newChunkBase64": "AAAAJXRFWHRjeWNsZXMuVmlld0xheWVyLnJlbmRlcl90aW1lADAwOjUzLjAyz4YpGw=="
+        }
+      ],
+      "reconstructedByteExact": true
+    },
+    {
+      "view": "rear-oblique",
+      "A0Sha256": "59ffeef1072bc5aeb137f0e84cae9dc8ca0d1e2dce8317247aa460388f38bad2",
+      "A1Sha256": "9f2b8e9014d5ac0ff46fbb85c1f6e6ab33cf2f86b35b822986f1aec0569d8b5c",
+      "A1Bytes": 580531,
+      "chunkCount": 87,
+      "unchangedChunkCount": 83,
+      "allIDATExact": true,
+      "patches": [
+        {
+          "index": 5,
+          "key": "Date",
+          "oldChunkSha256": "332c05e9d4e4f7d874b75f352ae275653553ff6b7a6d070ba8c033d19d5b90a0",
+          "newChunkSha256": "9239a18b781999a49f1ceb33082b0410819bba3df06653a2eae739940f133f09",
+          "newChunkBase64": "AAAAGHRFWHREYXRlADIwMjYvMTIvMjkgMTY6MzA6MTfoA+JY"
+        },
+        {
+          "index": 10,
+          "key": "RenderTime",
+          "oldChunkSha256": "a1955ce48c50f81d2d38f9dc51f38a1fab351dcd74c542d8814d1f333f6c5656",
+          "newChunkSha256": "e15452aa46778ffb667c9102e88a4d2868187bf48f339a27a68b47b4235c1229",
+          "newChunkBase64": "AAAAE3RFWHRSZW5kZXJUaW1lADAwOjQ2LjM1K5sAEQ=="
+        },
+        {
+          "index": 12,
+          "key": "cycles.ViewLayer.total_time",
+          "oldChunkSha256": "dbd987d90b47171390c7b359942716a5314d45b426b59d3a578b681fa883a444",
+          "newChunkSha256": "5dcc71ba7cb29a5a34994cb7acdfa25388d9c578458d95cbed30b4f14ec74a4c",
+          "newChunkBase64": "AAAAJHRFWHRjeWNsZXMuVmlld0xheWVyLnRvdGFsX3RpbWUAMDA6NDYuMzWOlp6d"
+        },
+        {
+          "index": 13,
+          "key": "cycles.ViewLayer.render_time",
+          "oldChunkSha256": "442d11a0da198d3dc56d1665e17f38e2c2a8892046cb397bffaab8a71e49b0ab",
+          "newChunkSha256": "0bc9abdcda259b15273abb106e0e008586ac8c6f00cddbc90c250f45d2d45e1f",
+          "newChunkBase64": "AAAAJXRFWHRjeWNsZXMuVmlld0xheWVyLnJlbmRlcl90aW1lADAwOjQ2LjM0B3YGbw=="
+        }
+      ],
+      "reconstructedByteExact": true
+    }
+  ]
+}
