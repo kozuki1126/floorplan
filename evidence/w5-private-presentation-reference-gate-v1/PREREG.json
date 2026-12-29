@@ -1,0 +1,65 @@
+{
+  "terminal": "SOURCE_ONLY_PRIVATE_W5_PRESENTATION_REFERENCE_GATE_V1",
+  "actualTests": false,
+  "sourceBaseline": "current development branch 1504; exact seven relevant remote/local blob SHA match (not local checkout HEAD claimed current full source)",
+  "baselinePaths": [
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_v1.py",
+      "git": "eb773fe0e17a88013289fac0442d54c429ddf7ea",
+      "scoped": 11010,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_renderer_image_alias_fos6_v1.py",
+      "git": "f18335305fdb4a16f37f1474359e5a0a6ba6d502",
+      "scoped": 7382,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_job.py",
+      "git": "a1abc2fd74782b503ef91701434fe35594170eb7",
+      "scoped": 16390,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_frame_ledger_v1.py",
+      "git": "39cac687f4b9ced7c7951afae5c31ccd286fa546",
+      "scoped": 22591,
+      "error": false
+    },
+    {
+      "path": "scripts/offline-cg/officialSourceDiagnostic.worker.ts",
+      "git": "7ba432f37d512b32cb437f20a2fbdaa986f010b5",
+      "scoped": 31109,
+      "error": false
+    },
+    {
+      "path": "scripts/offline-cg/supervisor.mjs",
+      "git": "c47675fcef973e8ac94fca793effae9a8362ae2a",
+      "scoped": 5650,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_batch_handoff_v1.py",
+      "git": "118928af09e96e7f61d59d2f9334c3f8e9a7ed3e",
+      "scoped": 10826,
+      "error": false
+    }
+  ],
+  "candidatePaths": [
+    {
+      "path": "scripts/walkthrough_renderer_reference_gate_v1.py",
+      "git": "3e31a7ef9e05a2680d341f53103583ed03b24e15",
+      "sha256": "9975622550726ae085efeb0c0a0ad563423147d2a3c5e8be224cbb6ed53c5e73"
+    },
+    {
+      "path": "scripts/test_walkthrough_renderer_reference_gate_v1.py",
+      "git": "7ab4fda456ac25977e3b78dfc89395153e9fbeae",
+      "sha256": "5295c27dc1857ba6508923a5b9dbe86ce5c99efa3dd47307d7677f8fba49bf9e"
+    }
+  ],
+  "architecture": "offline source worker/supervisor must remain original byte-producing and never alias. W5 private V4 preflight recomputes exact archive/native/scene/sidecar/producer and job/pose identities; new opt-in pure reference gate sits after that, recomputes it before eventual private import qualification and before consume. Derived GLB is separate content-addressed private reference, never source scene.cg.glb or normal GLB/ZIP. Current ledger renderer_receipt V1 remains no derivative field; do not silently substitute or claim frame dispatch. Future renderer worker may incorporate referenceBindingSha into configurationSha only after explicit versioned renderer contract and actual frame qualification.",
+  "gates": "Default off exact object/no receipt. Enabled only exact historical MUGI V4 source/current job/frame manifest/archive/canonical source and pinned actual structural/import/external RSS/fixed-still pixel receipts. Exact deterministic alias bytes, immutable reference receipt canonical, current preflight recomputed on consume. Reject modified stale source/job/pose/receipt/derivative/proof. No renderer dispatch authority. HIBIKI existing no-op outside this MUGI V4 private gate; FOS6 actual private wrapper remains separate, not visually admitted; East source materialized but fresh render/import resource HOLD and not eligible.",
+  "tests": "7 opt-in pure negative/default tests and exact positive actual archived MUGI test (caller file manifest exact inputs and proof bytes; stale job/frame manifest, changed derivative/proof negatives; source bytes unchanged). AST PASS only, no tests executed by child. Actual proof restore before positive, then normal build/ordinary raw GLB+ZIP/direct regression and future renderer worker actual camera/frame/source/lease proofs separately.",
+  "scope": "No branch update, runtime/App/Vite/source producer/ledger edits, no default/public/normal data change. This is reference preparation only; no current full video or renderer runtime integration exists to safely activate. User-facing rendering flow later needs explicit private service/dispatch implementation and per-scene qualification."
+}
