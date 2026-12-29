@@ -1,0 +1,512 @@
+{
+  "terminal": "HOLD_C2_FRAME3_SAMPLING96_LOCAL_NOISE_MEMORY",
+  "raw": {
+    "A0": {
+      "pngSHA": "2246b281ed44a643d26e7a4788a8d170381c8059d02cc9d5767012412c40a7b6",
+      "rgbaDecodedSHA": "4b61a1b7608286ba5139623f508cc83f0386beb41f125b11e461caed3e50581e",
+      "samples": 32
+    },
+    "B96": {
+      "pngSHA": "c213d2e3116c3f873b4fafb888f45fa483fe99fcbf6bbef2fc8b790008f35393",
+      "rgbaDecodedSHA": "4af15fe952a85ebf0e1e6efd2f5811c69f9f46836546a86bafeae5b09b0a6d30",
+      "samples": 96
+    },
+    "A1": {
+      "pngSHA": "2897914a8fda7c67c14ef10dab646d9088487eb8ef5512de4e969607d46c272f",
+      "rgbaDecodedSHA": "4b61a1b7608286ba5139623f508cc83f0386beb41f125b11e461caed3e50581e",
+      "samples": 32
+    }
+  },
+  "gates": {
+    "A0A1DecodedExact": true,
+    "historicalFrame3DecodedExact": true,
+    "ceilingNoiseDrop25": true,
+    "ceilingMeanDNWithin5": false,
+    "rearWallNoiseDrop25": true,
+    "rearWallMeanDNWithin5": true,
+    "floorNoiseDrop25": true,
+    "floorMeanDNWithin5": false,
+    "rearWallFloorContrast80to125": true,
+    "rearWallFloorShiftWithin1Px": true,
+    "rearWallFloorWidthGrowthWithin1Px": true,
+    "stockDoorLeftContrast80to125": true,
+    "stockDoorLeftShiftWithin1Px": true,
+    "stockDoorLeftWidthGrowthWithin1Px": true,
+    "preArmAvailable4GiB": true,
+    "minDuringArm3GiB": true,
+    "BPeakRssWithin15pctOr128MiBOfA0": true,
+    "A1PostBStartRssWithinBound": true,
+    "B96TimeWithin4x32": true
+  },
+  "noise": {
+    "ceiling": {
+      "roi": [
+        130,
+        5,
+        170,
+        20
+      ],
+      "owner": "ceiling-atelier-facility-fitout-reference",
+      "pixels": 600,
+      "A0HighPassMedianDN": 22.927674999999986,
+      "B96HighPassMedianDN": 13.5689,
+      "A1HighPassMedianDN": 22.927674999999986,
+      "dropFraction": 0.40818683098046327,
+      "meanDNDifference": 5.617536000000001
+    },
+    "rearWall": {
+      "roi": [
+        135,
+        47,
+        170,
+        80
+      ],
+      "owner": "wall-atelier-facility-rear-reference",
+      "pixels": 1155,
+      "A0HighPassMedianDN": 14.224050000000005,
+      "B96HighPassMedianDN": 8.552149999999997,
+      "A1HighPassMedianDN": 14.224050000000005,
+      "dropFraction": 0.39875422260186133,
+      "meanDNDifference": 3.479676363636372
+    },
+    "floor": {
+      "roi": [
+        120,
+        122,
+        190,
+        155
+      ],
+      "owner": "Shell_Floor",
+      "pixels": 2310,
+      "A0HighPassMedianDN": 26.922199999999997,
+      "B96HighPassMedianDN": 17.14992499999999,
+      "A1HighPassMedianDN": 26.922199999999997,
+      "dropFraction": 0.36298203712920973,
+      "meanDNDifference": 8.525031861471902
+    }
+  },
+  "edges": {
+    "rearWallFloor": {
+      "A0": {
+        "contrastDN": 64.32646585365853,
+        "positionPx": -0.5517312860170956,
+        "width10to90Px": 1.7287006853571052,
+        "profileDN": [
+          148.99113658536584,
+          145.2611073170732,
+          147.91358048780486,
+          149.42885853658535,
+          146.31537073170728,
+          146.6658390243902,
+          134.80475609756098,
+          92.26482926829271,
+          78.73960975609756,
+          81.04593658536584,
+          80.82219512195118,
+          84.64582439024392,
+          82.96582926829268,
+          85.04318536585365,
+          81.63398048780489
+        ]
+      },
+      "B96": {
+        "contrastDN": 55.79960121951221,
+        "positionPx": -0.6500765550224938,
+        "width10to90Px": 1.2735850746510167,
+        "profileDN": [
+          146.79695121951218,
+          149.5892487804878,
+          146.3415463414634,
+          147.79441951219516,
+          147.94698048780492,
+          147.9307804878049,
+          136.87542439024392,
+          87.8798975609756,
+          82.80623414634145,
+          78.7722731707317,
+          84.93864390243903,
+          92.64963414634144,
+          91.94751219512194,
+          90.35301463414632,
+          92.37359999999997
+        ]
+      },
+      "contrastRatio": 0.8674439125329103,
+      "edgeShiftPx": 0.0983452690053982,
+      "edgeWidthGrowthPx": -0.4551156107060885,
+      "ownerEdgeCoords": [
+        [
+          103,
+          135
+        ],
+        [
+          103,
+          136
+        ],
+        [
+          103,
+          137
+        ],
+        [
+          103,
+          138
+        ],
+        [
+          103,
+          139
+        ],
+        [
+          103,
+          140
+        ],
+        [
+          103,
+          141
+        ],
+        [
+          103,
+          142
+        ],
+        [
+          103,
+          143
+        ],
+        [
+          103,
+          144
+        ],
+        [
+          103,
+          145
+        ],
+        [
+          103,
+          146
+        ],
+        [
+          103,
+          147
+        ],
+        [
+          103,
+          148
+        ],
+        [
+          103,
+          149
+        ],
+        [
+          103,
+          150
+        ],
+        [
+          103,
+          151
+        ],
+        [
+          103,
+          152
+        ],
+        [
+          103,
+          153
+        ],
+        [
+          103,
+          154
+        ],
+        [
+          103,
+          155
+        ],
+        [
+          103,
+          156
+        ],
+        [
+          103,
+          157
+        ],
+        [
+          103,
+          158
+        ],
+        [
+          103,
+          159
+        ],
+        [
+          103,
+          160
+        ],
+        [
+          103,
+          161
+        ],
+        [
+          103,
+          162
+        ],
+        [
+          103,
+          163
+        ],
+        [
+          103,
+          164
+        ],
+        [
+          103,
+          165
+        ],
+        [
+          103,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          103,
+          168
+        ],
+        [
+          103,
+          169
+        ],
+        [
+          103,
+          170
+        ],
+        [
+          103,
+          171
+        ],
+        [
+          103,
+          172
+        ],
+        [
+          103,
+          173
+        ],
+        [
+          103,
+          174
+        ],
+        [
+          103,
+          175
+        ]
+      ]
+    },
+    "stockDoorLeft": {
+      "A0": {
+        "contrastDN": 59.19651499999998,
+        "positionPx": -0.41967443990019104,
+        "width10to90Px": 1.6916268920632602,
+        "profileDN": [
+          159.34682,
+          164.4163333333333,
+          163.22175333333328,
+          162.9262466666667,
+          162.08572666666666,
+          166.09820666666667,
+          152.8763,
+          118.41845333333332,
+          96.1087333333333,
+          101.14145333333333,
+          101.85719999999998,
+          95.73788666666664,
+          101.57956666666668,
+          109.07162666666663,
+          106.73601333333336
+        ]
+      },
+      "B96": {
+        "contrastDN": 62.716446666666684,
+        "positionPx": -0.46786436593839287,
+        "width10to90Px": 1.2078902499582558,
+        "profileDN": [
+          168.76271333333335,
+          167.40015333333332,
+          167.54880666666668,
+          167.63340666666664,
+          166.39549333333332,
+          170.77081333333336,
+          161.62986666666666,
+          114.36406000000002,
+          100.15952,
+          104.53320000000002,
+          103.64601999999998,
+          106.10265333333334,
+          104.29728666666665,
+          104.69702,
+          105.38233333333334
+        ]
+      },
+      "contrastRatio": 1.0594618055922163,
+      "edgeShiftPx": 0.048189926038201825,
+      "edgeWidthGrowthPx": -0.48373664210500444,
+      "ownerEdgeCoords": [
+        [
+          52,
+          65
+        ],
+        [
+          53,
+          65
+        ],
+        [
+          54,
+          65
+        ],
+        [
+          55,
+          65
+        ],
+        [
+          56,
+          65
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          58,
+          66
+        ],
+        [
+          59,
+          66
+        ],
+        [
+          60,
+          66
+        ],
+        [
+          61,
+          66
+        ],
+        [
+          62,
+          66
+        ],
+        [
+          63,
+          66
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          66
+        ],
+        [
+          68,
+          66
+        ],
+        [
+          69,
+          66
+        ],
+        [
+          70,
+          66
+        ],
+        [
+          71,
+          66
+        ],
+        [
+          72,
+          66
+        ],
+        [
+          73,
+          66
+        ],
+        [
+          74,
+          66
+        ],
+        [
+          75,
+          66
+        ],
+        [
+          76,
+          66
+        ],
+        [
+          77,
+          66
+        ],
+        [
+          78,
+          66
+        ],
+        [
+          79,
+          67
+        ],
+        [
+          80,
+          67
+        ],
+        [
+          81,
+          67
+        ]
+      ]
+    }
+  },
+  "memoryAndTime": {
+    "A0": {
+      "memAvailableBeforeKiB": 4448836,
+      "memAvailableMinKiB": 4422136,
+      "rssBeforeKiB": 388012,
+      "rssPeakKiB": 438784,
+      "processHighWaterKiB": 441644,
+      "seconds": 20.667457895000553,
+      "samples": 83
+    },
+    "B96": {
+      "memAvailableBeforeKiB": 4454912,
+      "memAvailableMinKiB": 4450412,
+      "rssBeforeKiB": 409836,
+      "rssPeakKiB": 445568,
+      "processHighWaterKiB": 446276,
+      "seconds": 67.8710421099986,
+      "samples": 270
+    },
+    "A1": {
+      "memAvailableBeforeKiB": 4469548,
+      "memAvailableMinKiB": 4456836,
+      "rssBeforeKiB": 412792,
+      "rssPeakKiB": 446916,
+      "processHighWaterKiB": 450672,
+      "seconds": 23.083755062998534,
+      "samples": 93
+    }
+  },
+  "sourceExact": true,
+  "wholeVisualAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "noDenoisingOrFiltering": true,
+  "noResolutionChange": true,
+  "scope": "single representative pilot frame; no AAA, whole clip, temporal quality, or installation claim. Bare wall/scene dressing unchanged."
+}

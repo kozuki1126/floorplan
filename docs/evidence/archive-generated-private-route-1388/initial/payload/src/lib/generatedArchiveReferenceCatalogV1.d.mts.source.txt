@@ -1,0 +1,9 @@
+/** Type bridge for frozen, exact generatedArchiveReferenceCatalogV1.mjs. */
+export type ArchiveReservation='BL031'|'BL032';
+export type ArchiveAuthority=Readonly<{nativeAssetPresetId:null;actualPlacement:null;actualInstalledEnvelope:null;nativeAdmission:false;placement:false;renderAdmission:false;registration:false;requirementFulfillment:false;budgetContribution:false;installation:false;operation:false;serviceClearanceAdmission:false;modelDownloadEnabled:false}>;
+export type ArchiveReferenceRow=Readonly<{reservation:ArchiveReservation;archiveReferenceId:string;sku:string;maker:string;product:string;function:string;classification:'generated-unregistered';proofStatus:'unverified-in-current-session';visual:'HOLD'}>&ArchiveAuthority;
+export type ArchiveReferenceReceipt=Readonly<{ok:true;proofStatus:'exact-archive/raw/3LOD-byte-identity-confirmed';classification:'generated-unregistered';reservation:ArchiveReservation;archiveReferenceId:string;sku:string;maker:string;product:string;function:string;sourceWdhMm:readonly [number,number|null,number];modelWdhMm:readonly [number,number,number];depthBasis:string;modelState:string;sourceUseGuard:string;support:string;triangles:readonly number[];draws:readonly number[];visual:'HOLD';sourceUrls:readonly string[];oldManifestGit:string;archiveGit:string;label:string;compactWarning:string}>&ArchiveAuthority;
+export type ArchiveReferenceFailure=Readonly<{ok:false;issue:string}>&ArchiveAuthority;
+export type ArchiveEvidence=Readonly<{descriptor:Uint8Array;archive:Uint8Array;raw:Uint8Array;near:Uint8Array;mid:Uint8Array;far:Uint8Array}>;
+export function listGeneratedArchiveReferences():readonly ArchiveReferenceRow[];
+export function inspectGeneratedArchiveReference(requestText:string,evidence:ArchiveEvidence):Promise<ArchiveReferenceReceipt|ArchiveReferenceFailure>;

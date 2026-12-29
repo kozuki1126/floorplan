@@ -1,0 +1,70 @@
+"""Root-only normal 11 flags exact to adopted1375, archive private lazy source
+ZIPs physically separate same-origin only, ten mixed-flag conflicts.
+"""
+from pathlib import Path as P
+import argparse,importlib.util,json,subprocess,shutil,base64
+D=P('/tmp/archive-generated-reference-panel-v1-hardened');sp=importlib.util.spec_from_file_location('gate',D/'stage.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);W=g.WORK
+NORMAL=[k for k in g.FLAGS if k!='archive']
+ARCHIVES={
+ 'sdrs-tsr-b090xb-rear-slide-closed-reference-v0.1.0-visual-HOLD.zip':(925062,'8a389a16f900e5b46675635758cbd36aab58067df2c584e5dd5e0d0bf0e50379'),
+ 'cleansui-mp02-2-external-reference-v0.1.2-visual-HOLD.zip':(847440,'827e7b128cf6fdae6ca94b7944d10b0944f2456f039743fca621815f13d299de')}
+def inv(r):return {p.relative_to(r).as_posix():[p.stat().st_size,g.sha(p)]for p in r.rglob('*')if p.is_file()}
+def exact(a,b):
+ if a.stat().st_size!=b.stat().st_size:return False
+ with a.open('rb')as f,b.open('rb')as h:
+  while 1:
+   x,y=f.read(1<<20),h.read(1<<20)
+   if x!=y:return False
+   if not x:return True
+def sources():
+ result={}
+ for name,(n,h)in ARCHIVES.items():
+  p=g.B/'assets/pilots'/name;assert p.stat().st_size==n and g.sha(p)==h;result[name]=p
+ return result
+def pre():
+ g.gate();[g.prior(n)for n in ('target','app-tsc','node-tsc','transformed-app-tsc')]
+def baseline(mode):
+ root=g.OLD/('dist-'+mode);pr=json.loads((g.OLD/('build-'+mode+'.json')).read_bytes());assert pr['source']==g.BASE and pr['actualExit']==0 and all(pr['checks'].values())and pr['artifacts']==inv(root) and len(pr['artifacts'])==8
+ return root
+def run(mode):
+ pre();root=baseline('off'if mode=='archive'else mode);old=inv(root);assert len(old)==8
+ out=W/('dist-'+mode);log=W/('build-'+mode+'.log');rec=W/('build-'+mode+'.json')
+ for p in (out,log,rec):assert not p.exists()
+ assert shutil.disk_usage(W).free>=200*1024*1024;m=g.mem();cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/vite','build','--outDir',str(out)]
+ with log.open('xb')as f:r=subprocess.run(cmd,cwd=g.B,env=g.env(g.FLAGS[mode]),stdout=f,stderr=subprocess.STDOUT)
+ pre();art=inv(out)if out.exists()else {};same=set(art)==set(old)and all(exact(root/k,out/k)for k in old);checks={};assetRows={}
+ if r.returncode==0:
+  raw=(out/'index.html').read_bytes();orig=(root/'index.html').read_bytes();src=sources();inlineAbsent=all(base64.b64encode(p.read_bytes())not in raw for p in src.values())
+  if mode=='archive':
+   extra=set(art)-set(old);allMembers=True
+   for name,p in src.items():
+    expected=[k for k in extra if art[k]==[p.stat().st_size,g.sha(p)] and k.endswith('.zip')]
+    if len(expected)!=1:allMembers=False;continue
+    k=expected[0];allMembers=allMembers and exact(p,out/k) and P(k).name.encode()in raw
+    assetRows[name]={'output':k,'bytes':art[k][0],'sha256':art[k][1]}
+   checks={'all7SharedNonIndexDirectExact':set(old)<=set(art)and all(exact(root/k,out/k)for k in old if k!='index.html'),'indexChanged':raw!=orig,'exactTwoArchiveFilesOnly':len(extra)==2 and allMembers and len(assetRows)==2,'archiveBase64Absent':inlineAbsent,'panelMarker':b'archive-generated-private-reference-panel'in raw,'receiptMarker':b'archive-generated-private-receipt'in raw,'sourceLoadControl':'原本を照合（参考）'.encode()in raw,'sourceDepthWarning':'奥行はモデル推定・実製品未確認'.encode()in raw}
+  else:checks={'all8DirectByteExact':same,'archiveBase64Absent':inlineAbsent,'privatePanelMarkerAbsent':b'archive-generated-private-reference-panel'not in raw,'archiveOutputAbsent':not any(k.endswith('.zip') and any(art[k]==[p.stat().st_size,g.sha(p)]for p in src.values()) for k in art)}
+ ok=r.returncode==0 and bool(checks) and all(checks.values())
+ rec.write_text(json.dumps({'terminal':'ARCHIVE_GENERATED_PRIVATE_ROUTE_1388_'+mode.upper()+'_STATIC_PASS_ONLY'if ok else'HOLD','base':g.BASE,'source':g.CAND,'actualExit':r.returncode,'sourceExact':True,'checks':checks,'artifacts':art,'baselineArtifacts':old,'lazyArchiveOutputs':assetRows,'MemAvailableKiB':m,'logSHA':g.sha(log),'privateArchiveBuild':mode=='archive','actualBrowser':False,'adoption':False},indent=2)+'\n')
+ if not ok:raise SystemExit(r.returncode or 2)
+def conflict(mode):
+ pre();assert mode in NORMAL and g.FLAGS[mode]
+ log=W/('conflict-'+mode+'.log');rec=W/('conflict-'+mode+'.json');out=W/('conflict-dist-'+mode)
+ assert not log.exists()and not rec.exists()and not out.exists();m=g.mem();cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/vite','build','--outDir',str(out)]
+ with log.open('xb')as f:r=subprocess.run(cmd,cwd=g.B,env=g.env(g.FLAGS['archive'],g.FLAGS[mode]),stdout=f,stderr=subprocess.STDOUT)
+ pre();ok=r.returncode!=0 and not out.exists()and 'Private generated archive reference cannot be combined with another private pilot.'in log.read_text()
+ rec.write_text(json.dumps({'terminal':'ARCHIVE_GENERATED_PRIVATE_ROUTE_1388_CONFLICT_'+mode.upper()+'_PASS_ONLY'if ok else'HOLD','source':g.CAND,'actualExit':r.returncode,'sourceExact':True,'expectedRejection':ok,'logSHA':g.sha(log),'MemAvailableKiB':m,'adoption':False},indent=2)+'\n')
+ if not ok:raise SystemExit(2)
+def verify():
+ pre()
+ for k in g.FLAGS:
+  r=json.loads((W/('build-'+k+'.json')).read_bytes());assert r['source']==g.CAND and r['actualExit']==0 and r['sourceExact']and all(r['checks'].values())and r['artifacts']==inv(W/('dist-'+k))
+ for k in NORMAL:
+  if g.FLAGS[k]:
+   r=json.loads((W/('conflict-'+k+'.json')).read_bytes());assert r['source']==g.CAND and r['expectedRejection']and r['actualExit']!=0
+ print('ARCHIVE_GENERATED_PRIVATE_ROUTE_1388_ALL_STATIC_AND_CONFLICT_GATES_PASS_ONLY')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=('build','conflict','verify'));p.add_argument('flag',nargs='?',choices=tuple(g.FLAGS));q=p.parse_args()
+ if q.mode=='build':run(q.flag)
+ elif q.mode=='conflict':conflict(q.flag)
+ else:verify()
