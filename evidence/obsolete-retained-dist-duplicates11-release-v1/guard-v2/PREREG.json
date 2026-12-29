@@ -1,0 +1,30 @@
+{
+  "schema": "ELEVEN_RETAINED_DIST_GUARD_V2_COUNT_CORRECTION",
+  "terminal": "SOURCE_ONLY_V2_EXACT_DISTINCT_RECEIPT_CARDINALITY_CORRECTION",
+  "priorPreregGit": "9e7d9876e26a4bba2d461c3a8c7f75f20e6ab664",
+  "priorGuardGit": "84b07441623b10d5d227c2b5ec1e9a30c9561624",
+  "priorMislabeledProofGit": "75154aa1edb4b8fe7e53e419e564da5e9e95f9ce",
+  "actualV1HOLDLog": {
+    "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/guard-v2/v1-root-preflight-HOLD.log",
+    "git": "83c91bdfb8a6d07f8f13fb0b3790aed36bae6e7f",
+    "sha256": "65824caffa9fdb46b19377588ee922921a8f660b6e737fce4221ec4174bc4c26",
+    "bytes": 1716
+  },
+  "actualV1Failure": "assert r terminal ALL20 and len records20; actual connected records21/21 true, wrong label/count. 11 candidate and keeper refs22 with one duplicate generic pair-a0 -> distinct21, map exact required Git set == remote proof actual Git set. No source or data mutation by first HOLD.",
+  "newReadback": {
+    "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/guard-v2/build-receipt-remote-readback-v2.json",
+    "git": "5994de14881cacea167ed36fb9ab40bfa28a2248"
+  },
+  "newGuard": {
+    "path": "evidence/obsolete-retained-dist-duplicates11-release-v1/guard-v2/guard-retained-dist-duplicates11-v2.py",
+    "git": "1b1d4e920774dcc23c67f58235709c905cb3e60b"
+  },
+  "unchangedSourceGit": "b51420b49add9c0756cdbbe4fd90098b2cce8185",
+  "unchangedMapGit": "a7eb9670e6f6a6de84e9ef2b0faa946355f0e143",
+  "correctedStrictGate": "len(records)==distinctReceiptCount==21, all remoteExact, exact required Git set equality. No threshold relaxation.",
+  "rootVerify": "python -B /tmp/guard-retained-dist-duplicates11-v2.py --verify-only",
+  "rootRelease": "python -B /tmp/guard-retained-dist-duplicates11-v2.py --root-authorized-release-eleven-obsolete-retained-dist-copies --no-active-consumer-attested --map-and-receipt-proof-remote-readback-attested",
+  "rootRestore": "python -B /tmp/guard-retained-dist-duplicates11-v2.py --root-authorized-restore-retained-dist-copy --name <candidate basename> --no-active-consumer-attested --map-and-receipt-proof-remote-readback-attested",
+  "sourceASTPass": true,
+  "noMutationByChild": true
+}
