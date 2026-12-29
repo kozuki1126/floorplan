@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_ONLY_1481_EXACT_REBASE",
+  "baseCommit": "991adddf0ea93d5fd6a24bbd3e667d8076f72430",
+  "baseSource": [
+    1470,
+    "1dd4eb50952dac0071d543da42d6f60b8d2e8e14e4ecfbbe96d5be47bc8efb28"
+  ],
+  "candidateSource": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "archive": {
+    "bytes": 130354,
+    "sha256": "7bae7794c1cdc4bceddd78b73839e756687acaea8b6de190cd307309bb95ec4e",
+    "gitObject": "5adf87c7f48c7dcbef2a6114b4bf3bd6612f423e",
+    "encoding": "Base64 concatenate ordered two chunks, gzip tar",
+    "memberFiles": 24,
+    "localEveryMemberExact": true,
+    "auditFirstCountAssertionHOLD": "Checker initially expected 23, actual 24 declared files; corrected count only and compared every member exact. Archive bytes unchanged."
+  },
+  "prior1469ManifestGit": "cd270fa2ddf6b07635eeef353cfc27234bb2a0b2",
+  "rows": [
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/chunks/source.00",
+      "oid": "7b2f2b3544a5b81181ab9071475a670d1d15a056",
+      "sha256": "588e8ac5e63a9ae388e577a095780f108cb06673e3c3e3096290881e8e9c8690",
+      "bytes": 96000,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/chunks/source.01",
+      "oid": "aa5822db7ba9747224b1b17534155c8c90f7742f",
+      "sha256": "0965ba5f08040c21c3830bd41e1bb658acf2a1a831bf90c1ba7b7121257ec3ac",
+      "bytes": 77808,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/payload/src/lib/archiveGeneratedPrivateBuildTransformV3.ts",
+      "oid": "e8b721de41c2595eb3f00e7653c5ca6f4c8fe26d",
+      "sha256": "806d5b205f10cfa4a9a391f11db3c6605e6b4ccd85194c67e3790b2c2670b56b",
+      "bytes": 2928,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/payload/vite.config.ts",
+      "oid": "1998796a5df73135d0fbee2b534818bf340ea682",
+      "sha256": "ea9322bf6daf0d9d847373b5edcae5f077dc68782249e4102097f2488d276293",
+      "bytes": 18416,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/PREREG.md",
+      "oid": "cbdc4390b43273707a66e941d4972a38a58ae070",
+      "sha256": "f627b87383de5acecf3057f80a84a601cf1a5bad7765e772c8f1c67eba215ccc",
+      "bytes": 2868,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/verify.py",
+      "oid": "965a01ca3b40482029e081546f8b741fb16a57c3",
+      "sha256": "f75998aee116b931b81722194b6be0d317c68c5a193954a52ed274507f59c839",
+      "bytes": 12436,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/plan-receipt.json",
+      "oid": "d7604c979f752d2d8c010c07fb00f4ae08c7c1b5",
+      "sha256": "957aa15cf52e1c428e5be3d68c6102950dd87b16aad8a11f19bd957e277856a5",
+      "bytes": 924,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/generated-equipment-private-v3-integration-1481-prereg-20261230/branch-source-proof.json",
+      "oid": "c630d0987302067e08b8f48b559b7363930f7189",
+      "sha256": "70853c03061a4cfca6c06ae199bd3460eb02b03367a7470a2720bf1e2d4f1c22",
+      "bytes": 1259,
+      "exactReadback": true
+    }
+  ],
+  "actualStage": false,
+  "actualTarget": false,
+  "actualTSC": false,
+  "actualBuild": false,
+  "actualRaw": false,
+  "browser": false,
+  "publicActivation": false
+}
