@@ -1,0 +1,52 @@
+{
+  "passage": {
+    "xpath": "//s:text[@data-role=\"passage-label\"]",
+    "source": "OPEN",
+    "display": "開放"
+  },
+  "facade1": {
+    "xpath": "//s:text[@data-role=\"facade-design-label\"]",
+    "source": "FACADE 10 BAY · GL 68% · 8400mm",
+    "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+  },
+  "facade2": {
+    "xpath": "//s:text[@data-role=\"facade-material-signage-schedule\"]",
+    "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+    "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+  },
+  "zones": {
+    "xpath": "//s:text[normalize-space(.)=\"7 ZONES\"]",
+    "source": "7 ZONES",
+    "display": "7件"
+  },
+  "opening-header": {
+    "xpath": "//s:text[contains(.,\"建具表　MARK\")]",
+    "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+    "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+  },
+  "p01-line2": {
+    "xpath": "//s:text[@data-opening-schedule-row=\"P01\"]/s:tspan[2]",
+    "source": "OPEN",
+    "display": "扉なし"
+  },
+  "w01-line2": {
+    "xpath": "//s:text[@data-opening-schedule-row=\"W01\"]/s:tspan[2]",
+    "source": "@1500 / SL200 FIX",
+    "display": "@1500／窓下端高200・固定窓"
+  },
+  "w02-line2": {
+    "xpath": "//s:text[@data-opening-schedule-row=\"W02\"]/s:tspan[2]",
+    "source": "@6900 / SL200 FIX",
+    "display": "@6900／窓下端高200・固定窓"
+  },
+  "vertical-header": {
+    "xpath": "//s:text[contains(.,\"垂直動線表 MARK\")]",
+    "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+    "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+  },
+  "ceiling-header": {
+    "xpath": "//s:text[contains(.,\"天井表　MARK\")]",
+    "source": "天井表　MARK / 名称 / レベル / 厚さ",
+    "display": "天井表　記号／名称／レベル／厚さ"
+  }
+}

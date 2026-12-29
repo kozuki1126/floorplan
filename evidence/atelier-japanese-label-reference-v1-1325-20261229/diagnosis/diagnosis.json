@@ -1,0 +1,190 @@
+{
+  "terminal": "JAPANESE_LABELS_SOURCE_GLYPH_FIT_PREREG",
+  "scope": "10 visible labels only; source original values/IDs retained; architectural FL/t, @offset, brand/model/schema identifiers remain intentional",
+  "mapping": {
+    "passage": {
+      "xpath": "//s:text[@data-role=\"passage-label\"]",
+      "source": "OPEN",
+      "display": "開放"
+    },
+    "facade1": {
+      "xpath": "//s:text[@data-role=\"facade-design-label\"]",
+      "source": "FACADE 10 BAY · GL 68% · 8400mm",
+      "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+    },
+    "facade2": {
+      "xpath": "//s:text[@data-role=\"facade-material-signage-schedule\"]",
+      "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+      "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+    },
+    "zones": {
+      "xpath": "//s:text[normalize-space(.)=\"7 ZONES\"]",
+      "source": "7 ZONES",
+      "display": "7件"
+    },
+    "opening-header": {
+      "xpath": "//s:text[contains(.,\"建具表　MARK\")]",
+      "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+      "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+    },
+    "p01-line2": {
+      "xpath": "//s:text[@data-opening-schedule-row=\"P01\"]/s:tspan[2]",
+      "source": "OPEN",
+      "display": "扉なし"
+    },
+    "w01-line2": {
+      "xpath": "//s:text[@data-opening-schedule-row=\"W01\"]/s:tspan[2]",
+      "source": "@1500 / SL200 FIX",
+      "display": "@1500／窓下端高200・固定窓"
+    },
+    "w02-line2": {
+      "xpath": "//s:text[@data-opening-schedule-row=\"W02\"]/s:tspan[2]",
+      "source": "@6900 / SL200 FIX",
+      "display": "@6900／窓下端高200・固定窓"
+    },
+    "vertical-header": {
+      "xpath": "//s:text[contains(.,\"垂直動線表 MARK\")]",
+      "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+      "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+    },
+    "ceiling-header": {
+      "xpath": "//s:text[contains(.,\"天井表　MARK\")]",
+      "source": "天井表　MARK / 名称 / レベル / 厚さ",
+      "display": "天井表　記号／名称／レベル／厚さ"
+    }
+  },
+  "fixedMaskUnionHalfOpen": {
+    "passage": [
+      464,
+      553,
+      509,
+      575
+    ],
+    "facade1": [
+      339,
+      627,
+      635,
+      649
+    ],
+    "facade2": [
+      213,
+      649,
+      761,
+      671
+    ],
+    "zones": [
+      1256,
+      87,
+      1316,
+      105
+    ],
+    "opening-header": [
+      968,
+      467,
+      1308,
+      485
+    ],
+    "p01-line2": [
+      968,
+      539,
+      1013,
+      557
+    ],
+    "w01-line2": [
+      968,
+      571,
+      1167,
+      589
+    ],
+    "w02-line2": [
+      968,
+      603,
+      1167,
+      621
+    ],
+    "vertical-header": [
+      968,
+      640,
+      1305,
+      658
+    ],
+    "ceiling-header": [
+      968,
+      704,
+      1205,
+      722
+    ]
+  },
+  "outsideChangedTolerance": 0,
+  "glyphMarginThresholdSVG": 1.5,
+  "actualSourceAndHypothesisQueryOnly": true,
+  "actualCandidateRaster": false,
+  "predictedMarginsFromMeasuredGlyphs": {
+    "a0": {
+      "marginsSVG": {
+        "passageToP01LeaderHalo": 2.192428472222332,
+        "passageToP01Tag": 8.238507638888905,
+        "passageToZone7Card": 10.31927916666666,
+        "passageToZone7LeaderOrAnchor": 10.169383888888774,
+        "facade1ToWidthGlyph": 6.803848611110993,
+        "facade1ToW01Tag": 6.594006614626882,
+        "facade1ToW02Tag": 7.02317517009992,
+        "facade2ToFacade1": 5.000095833333376,
+        "streetToFacade2": 7.046206944444521,
+        "openingHeaderRight": 13.719381944444649,
+        "verticalHeaderRight": 10.536444444444669,
+        "ceilingHeaderRight": 121.27868055555587,
+        "p01Line1ToLine2": 4.526315277777826,
+        "p01Line2ToW01Line1": 1.979436111111113,
+        "w01Line1ToLine2": 4.162601388888902,
+        "w01Line2ToW02Line1": 1.9939000000000533,
+        "w02Line1ToLine2": 4.021666666666647,
+        "verticalHeaderToEmpty": 9.839765972222267,
+        "ceilingHeaderToLine1": 9.644150694444534
+      },
+      "minMarginSVG": 1.979436111111113
+    },
+    "b": {
+      "marginsSVG": {
+        "passageToP01LeaderHalo": 2.192428472222332,
+        "passageToP01Tag": 8.238507638888905,
+        "passageToZone7Card": 18.319397222222165,
+        "passageToZone7LeaderOrAnchor": 4.719569444444232,
+        "facade1ToWidthGlyph": 6.803848611110993,
+        "facade1ToW01Tag": 6.594006614626882,
+        "facade1ToW02Tag": 7.02317517009992,
+        "facade2ToFacade1": 5.000095833333376,
+        "streetToFacade2": 7.046206944444521,
+        "openingHeaderRight": 13.719381944444649,
+        "verticalHeaderRight": 10.536444444444669,
+        "ceilingHeaderRight": 121.27868055555587,
+        "p01Line1ToLine2": 4.526315277777826,
+        "p01Line2ToW01Line1": 1.979436111111113,
+        "w01Line1ToLine2": 4.162601388888902,
+        "w01Line2ToW02Line1": 1.9939000000000533,
+        "w02Line1ToLine2": 4.021666666666647,
+        "verticalHeaderToEmpty": 9.839765972222267,
+        "ceilingHeaderToLine1": 9.644150694444534
+      },
+      "minMarginSVG": 1.979436111111113
+    }
+  },
+  "passageShiftSVG": -3,
+  "sourceStatus": {
+    "GL68": "targetGlazingRatio=0.68 (not measured)",
+    "warm-stone": "generic materialPreset",
+    "clear-low-e": "generic glassType",
+    "halo": "signIllumination",
+    "H420mm": "signLetterHeight 0.42m",
+    "OPEN": "kind passage, operation none",
+    "SL200": "sillHeight0.2m",
+    "FIX": "operation fixed"
+  },
+  "actualSourceCanonicalAndPlanPins": [
+    "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+    "c3f6519cdd5099ff7f9fb04070752c06c60aa453eadd72db135e2f5d42ab6469"
+  ],
+  "wholeVisualReviewRequired": true,
+  "physicalAdmission": false,
+  "jisCertification": false
+}

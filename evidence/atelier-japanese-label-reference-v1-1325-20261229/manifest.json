@@ -1,0 +1,382 @@
+{
+  "terminal": "ATELIER_JAPANESE_LABEL_PRIVATE_SOURCE_ONLY_GLYPH_PREREG",
+  "upstreamActualP01Nearby": "3b1846b09ef276161023730c0c377306e61cdc6f",
+  "base": [
+    1323,
+    "521a9e8ae710f658f1bdccc1daed59b57e71cbf2c5d10b5abff2351d654cd405"
+  ],
+  "candidate": [
+    1325,
+    "d6d5c07ea36745c7ffbc828ace7c4c3c049cf967323b96c2cdc2f065b0330395"
+  ],
+  "sourceAddOnly": true,
+  "map": [
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/atelierJapaneseLabelReferenceV1.test.ts",
+      "target": "src/lib/atelierJapaneseLabelReferenceV1.test.ts",
+      "size": 4331,
+      "sha256": "a88feb299e8f48a775e58c7cea6a32651ddb11d37f531708091bda36e3009414",
+      "git": "1d2c8909a4c167aa2cd22a72ec272c2641576cd3",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/atelierJapaneseLabelReferenceV1.ts",
+      "target": "src/lib/atelierJapaneseLabelReferenceV1.ts",
+      "size": 13654,
+      "sha256": "cdd259ac313a21d5e564963a7cab8cfa79fa18b97a5e10dcf59b6ebf3d1e5e09",
+      "git": "dea89c1778c0a60339639c6caa9c497b4c1cc816",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/runners/raster-compare.py",
+      "target": null,
+      "size": 10860,
+      "sha256": "df67e2529414886ae9e10e91737693ff192d09538bed0e1837f1cd500d8c282c",
+      "git": "9bbb23222cc4e6fc5baa33b883e12c9faf33315a",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/runners/stage-target-tsc.py",
+      "target": null,
+      "size": 8293,
+      "sha256": "5bb430a7678561cb5bce7fb0bb1932816d34305653f29c6d50d2458456d15995",
+      "git": "ddf46bf319f0b6c2af0e6aecf9c768fe33e683c6",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/runners/source-worker.mjs",
+      "target": null,
+      "size": 3597,
+      "sha256": "821301ee8fbd137fa8013511ec19bcfa3616ad597b44a49a30eee4debf9816cf",
+      "git": "686a07cabcf4e58645157c9f112326197bd62302",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/diagnosis.json",
+      "target": null,
+      "size": 5948,
+      "sha256": "1eb5bb9a461bddcf8894667ac5cae67125e58f62589421598893872de2b7a05f",
+      "git": "b67909c3f795edd726df41bb1238e2506eb869a3",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/glyph-query.json",
+      "target": null,
+      "size": 12205,
+      "sha256": "d0e765a33e61c72d386d3cb0cfdd4d3c7ee9a598f2507ff3b55e0305752dd573",
+      "git": "ce1798087a059328582de52abcf62d5d75c13551",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/display-mapping.json",
+      "target": null,
+      "size": 1998,
+      "sha256": "b1d9da9855ccb5efc62106471f3fb376ffe5fcd5592de7c45b5fb708e8ed54c6",
+      "git": "df530fb8ae19bec9e15861ad58f273d819a72548",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/measure.py",
+      "target": null,
+      "size": 3810,
+      "sha256": "85d5630607709b18fe130bb0c5c786ebb55c78c7d6f5adc8c96eb371794f9417",
+      "git": "e5d444ed6c0a2649b96f5846e30010e3c8238159",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/source-micro.mjs",
+      "target": null,
+      "size": 1610,
+      "sha256": "6b1aa0602f3989325f334a171e11139ab92a09e0769577745e19bc9a570b84f6",
+      "git": "2f8392297896a0e592915860941ae098c9f6e902",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/atelier-japanese-label-reference-v1-1325-20261229/diagnosis/source-micro.json",
+      "target": null,
+      "size": 16106,
+      "sha256": "de26d60e6d5fdf24555961dc3efd17476e4ac4d8e78b5208460fc990e5f0b6cb",
+      "git": "60340c78317e872e4d3499d9aa84c48db078cfdc",
+      "readbackExact": true
+    }
+  ],
+  "diagnosis": {
+    "terminal": "JAPANESE_LABELS_SOURCE_GLYPH_FIT_PREREG",
+    "scope": "10 visible labels only; source original values/IDs retained; architectural FL/t, @offset, brand/model/schema identifiers remain intentional",
+    "mapping": {
+      "passage": {
+        "xpath": "//s:text[@data-role=\"passage-label\"]",
+        "source": "OPEN",
+        "display": "開放"
+      },
+      "facade1": {
+        "xpath": "//s:text[@data-role=\"facade-design-label\"]",
+        "source": "FACADE 10 BAY · GL 68% · 8400mm",
+        "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+      },
+      "facade2": {
+        "xpath": "//s:text[@data-role=\"facade-material-signage-schedule\"]",
+        "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+        "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+      },
+      "zones": {
+        "xpath": "//s:text[normalize-space(.)=\"7 ZONES\"]",
+        "source": "7 ZONES",
+        "display": "7件"
+      },
+      "opening-header": {
+        "xpath": "//s:text[contains(.,\"建具表　MARK\")]",
+        "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+        "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+      },
+      "p01-line2": {
+        "xpath": "//s:text[@data-opening-schedule-row=\"P01\"]/s:tspan[2]",
+        "source": "OPEN",
+        "display": "扉なし"
+      },
+      "w01-line2": {
+        "xpath": "//s:text[@data-opening-schedule-row=\"W01\"]/s:tspan[2]",
+        "source": "@1500 / SL200 FIX",
+        "display": "@1500／窓下端高200・固定窓"
+      },
+      "w02-line2": {
+        "xpath": "//s:text[@data-opening-schedule-row=\"W02\"]/s:tspan[2]",
+        "source": "@6900 / SL200 FIX",
+        "display": "@6900／窓下端高200・固定窓"
+      },
+      "vertical-header": {
+        "xpath": "//s:text[contains(.,\"垂直動線表 MARK\")]",
+        "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+        "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+      },
+      "ceiling-header": {
+        "xpath": "//s:text[contains(.,\"天井表　MARK\")]",
+        "source": "天井表　MARK / 名称 / レベル / 厚さ",
+        "display": "天井表　記号／名称／レベル／厚さ"
+      }
+    },
+    "fixedMaskUnionHalfOpen": {
+      "passage": [
+        464,
+        553,
+        509,
+        575
+      ],
+      "facade1": [
+        339,
+        627,
+        635,
+        649
+      ],
+      "facade2": [
+        213,
+        649,
+        761,
+        671
+      ],
+      "zones": [
+        1256,
+        87,
+        1316,
+        105
+      ],
+      "opening-header": [
+        968,
+        467,
+        1308,
+        485
+      ],
+      "p01-line2": [
+        968,
+        539,
+        1013,
+        557
+      ],
+      "w01-line2": [
+        968,
+        571,
+        1167,
+        589
+      ],
+      "w02-line2": [
+        968,
+        603,
+        1167,
+        621
+      ],
+      "vertical-header": [
+        968,
+        640,
+        1305,
+        658
+      ],
+      "ceiling-header": [
+        968,
+        704,
+        1205,
+        722
+      ]
+    },
+    "outsideChangedTolerance": 0,
+    "glyphMarginThresholdSVG": 1.5,
+    "actualSourceAndHypothesisQueryOnly": true,
+    "actualCandidateRaster": false,
+    "predictedMarginsFromMeasuredGlyphs": {
+      "a0": {
+        "marginsSVG": {
+          "passageToP01LeaderHalo": 2.192428472222332,
+          "passageToP01Tag": 8.238507638888905,
+          "passageToZone7Card": 10.31927916666666,
+          "passageToZone7LeaderOrAnchor": 10.169383888888774,
+          "facade1ToWidthGlyph": 6.803848611110993,
+          "facade1ToW01Tag": 6.594006614626882,
+          "facade1ToW02Tag": 7.02317517009992,
+          "facade2ToFacade1": 5.000095833333376,
+          "streetToFacade2": 7.046206944444521,
+          "openingHeaderRight": 13.719381944444649,
+          "verticalHeaderRight": 10.536444444444669,
+          "ceilingHeaderRight": 121.27868055555587,
+          "p01Line1ToLine2": 4.526315277777826,
+          "p01Line2ToW01Line1": 1.979436111111113,
+          "w01Line1ToLine2": 4.162601388888902,
+          "w01Line2ToW02Line1": 1.9939000000000533,
+          "w02Line1ToLine2": 4.021666666666647,
+          "verticalHeaderToEmpty": 9.839765972222267,
+          "ceilingHeaderToLine1": 9.644150694444534
+        },
+        "minMarginSVG": 1.979436111111113
+      },
+      "b": {
+        "marginsSVG": {
+          "passageToP01LeaderHalo": 2.192428472222332,
+          "passageToP01Tag": 8.238507638888905,
+          "passageToZone7Card": 18.319397222222165,
+          "passageToZone7LeaderOrAnchor": 4.719569444444232,
+          "facade1ToWidthGlyph": 6.803848611110993,
+          "facade1ToW01Tag": 6.594006614626882,
+          "facade1ToW02Tag": 7.02317517009992,
+          "facade2ToFacade1": 5.000095833333376,
+          "streetToFacade2": 7.046206944444521,
+          "openingHeaderRight": 13.719381944444649,
+          "verticalHeaderRight": 10.536444444444669,
+          "ceilingHeaderRight": 121.27868055555587,
+          "p01Line1ToLine2": 4.526315277777826,
+          "p01Line2ToW01Line1": 1.979436111111113,
+          "w01Line1ToLine2": 4.162601388888902,
+          "w01Line2ToW02Line1": 1.9939000000000533,
+          "w02Line1ToLine2": 4.021666666666647,
+          "verticalHeaderToEmpty": 9.839765972222267,
+          "ceilingHeaderToLine1": 9.644150694444534
+        },
+        "minMarginSVG": 1.979436111111113
+      }
+    },
+    "passageShiftSVG": -3,
+    "sourceStatus": {
+      "GL68": "targetGlazingRatio=0.68 (not measured)",
+      "warm-stone": "generic materialPreset",
+      "clear-low-e": "generic glassType",
+      "halo": "signIllumination",
+      "H420mm": "signLetterHeight 0.42m",
+      "OPEN": "kind passage, operation none",
+      "SL200": "sillHeight0.2m",
+      "FIX": "operation fixed"
+    },
+    "actualSourceCanonicalAndPlanPins": [
+      "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+      "c3f6519cdd5099ff7f9fb04070752c06c60aa453eadd72db135e2f5d42ab6469"
+    ],
+    "wholeVisualReviewRequired": true,
+    "physicalAdmission": false,
+    "jisCertification": false
+  },
+  "sourceActualMicro": {
+    "A0A1": "3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15",
+    "B": "9544cdbfabd8c8acb53b452b2de9501005c65b5ffef72b9f47ac11b48680936b",
+    "inverseExactAll3": true,
+    "sourceNumbersAndIdentifiersUnchanged": true,
+    "actualRaster": false,
+    "actualUnitRun": false
+  },
+  "gate": {
+    "fixedMaskUnionHalfOpen": {
+      "passage": [
+        464,
+        553,
+        509,
+        575
+      ],
+      "facade1": [
+        339,
+        627,
+        635,
+        649
+      ],
+      "facade2": [
+        213,
+        649,
+        761,
+        671
+      ],
+      "zones": [
+        1256,
+        87,
+        1316,
+        105
+      ],
+      "opening-header": [
+        968,
+        467,
+        1308,
+        485
+      ],
+      "p01-line2": [
+        968,
+        539,
+        1013,
+        557
+      ],
+      "w01-line2": [
+        968,
+        571,
+        1167,
+        589
+      ],
+      "w02-line2": [
+        968,
+        603,
+        1167,
+        621
+      ],
+      "vertical-header": [
+        968,
+        640,
+        1305,
+        658
+      ],
+      "ceiling-header": [
+        968,
+        704,
+        1205,
+        722
+      ]
+    },
+    "outsideChangedTolerance": 0,
+    "glyphMarginThresholdSVG": 1.5,
+    "all10TargetRoiChangesExpected": true,
+    "allNontargetTextGeometryWarningExact": true,
+    "sourceMachineManifestCanonicalCrosscheck": true,
+    "historicalP01DecodedExact": true,
+    "inverseRawAndPixelExact": true,
+    "actualUnitExpected": [
+      4,
+      8
+    ],
+    "sourceBaseSyntaxPass": true
+  },
+  "wholeVisualReviewRequired": true,
+  "adoption": false,
+  "publicExport": false,
+  "physicalAdmission": false,
+  "jisCertification": false
+}

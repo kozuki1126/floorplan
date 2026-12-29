@@ -1,0 +1,434 @@
+{
+  "terminal": "JAPANESE_LABEL_SOURCE_ONLY_MICRO_NOT_ADOPTED",
+  "sourceSHA": "cdd259ac313a21d5e564963a7cab8cfa79fa18b97a5e10dcf59b6ebf3d1e5e09",
+  "actualRaster": false,
+  "unitRun": false,
+  "arms": {
+    "a0": {
+      "ok": true,
+      "terminal": "ATELIER_PRIVATE_JAPANESE_LABEL_REFERENCE_ONLY",
+      "case": "baseline13",
+      "filename": "ATELIER-FP-01-japanese-label-reference.svg",
+      "sourceNearbyTagSHA256": "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+      "sourceCanonicalSHA256": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+      "outputSHA256": "3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15",
+      "manifest": {
+        "profile": "atelier-japanese-label-reference-v1",
+        "sourceNearbyTagSvgSHA256": "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+        "sourceCanonicalSHA256": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+        "mapping": [
+          {
+            "role": "passage",
+            "source": "OPEN",
+            "display": "開放"
+          },
+          {
+            "role": "facade1",
+            "source": "FACADE 10 BAY · GL 68% · 8400mm",
+            "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+          },
+          {
+            "role": "facade2",
+            "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+            "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+          },
+          {
+            "role": "zones",
+            "source": "7 ZONES",
+            "display": "7件"
+          },
+          {
+            "role": "opening-header",
+            "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+            "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+          },
+          {
+            "role": "p01-line2",
+            "source": "OPEN",
+            "display": "扉なし"
+          },
+          {
+            "role": "w01-line2",
+            "source": "@1500 / SL200 FIX",
+            "display": "@1500／窓下端高200・固定窓"
+          },
+          {
+            "role": "w02-line2",
+            "source": "@6900 / SL200 FIX",
+            "display": "@6900／窓下端高200・固定窓"
+          },
+          {
+            "role": "vertical-header",
+            "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+            "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+          },
+          {
+            "role": "ceiling-header",
+            "source": "天井表　MARK / 名称 / レベル / 厚さ",
+            "display": "天井表　記号／名称／レベル／厚さ"
+          }
+        ],
+        "sourceSemantics": {
+          "facade": {
+            "bayCount": 10,
+            "widthMm": 8400,
+            "targetGlazingRatio": 0.68,
+            "materialPreset": "warm-stone",
+            "glassType": "clear-low-e",
+            "signText": "ATELIER 8.4",
+            "signIllumination": "halo",
+            "signLetterHeightM": 0.42,
+            "materialAndGlassStatus": "generic planning presets; manufacturer/material/installation not verified",
+            "glazingRatioStatus": "target, not measured"
+          },
+          "openings": [
+            {
+              "mark": "P01",
+              "id": "opening-atelier-entry",
+              "hostWallId": "wall-atelier-front",
+              "kind": "passage",
+              "operation": "none",
+              "widthM": 2.4,
+              "heightM": 2.25,
+              "offsetM": 4.2,
+              "sillHeightM": 0,
+              "raw": "OPEN"
+            },
+            {
+              "mark": "W01",
+              "id": "opening-atelier-left-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 1.5,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            },
+            {
+              "mark": "W02",
+              "id": "opening-atelier-right-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 6.9,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            }
+          ],
+          "zones": 7,
+          "measurementUnitMm": true,
+          "sourceOffsetSymbol": "@",
+          "sourceArchitecturalFLAndThicknessCodesRetained": true,
+          "passageDisplayShift": {
+            "sourceY": 567,
+            "referenceY": 564,
+            "sourcePlacementMetadataRetained": true
+          }
+        },
+        "privateReferenceOnly": true,
+        "conformityClaim": "not-certified",
+        "physicalAdmission": false
+      },
+      "sourceNumbersAndIdentifiersUnchanged": true,
+      "canonicalGeometryUnchanged": true,
+      "schedulePanelV2GeometryUnchanged": true,
+      "zone7RailAndP01AnnotationGeometryUnchanged": true,
+      "passageGlyphShiftY": -3,
+      "wholeVisualReviewRequired": true,
+      "physicalAdmission": false,
+      "publicExport": false,
+      "jisCertification": false,
+      "wholeDrawingSetComplete": false,
+      "inverseExact": true,
+      "outputBytes": 84412
+    },
+    "b": {
+      "ok": true,
+      "terminal": "ATELIER_PRIVATE_JAPANESE_LABEL_REFERENCE_ONLY",
+      "case": "alternate19",
+      "filename": "ATELIER-FP-01-japanese-label-reference.svg",
+      "sourceNearbyTagSHA256": "c3f6519cdd5099ff7f9fb04070752c06c60aa453eadd72db135e2f5d42ab6469",
+      "sourceCanonicalSHA256": "b795da1d57931a9f42e73af5c2269717369b68c035d663d8372d731fb924e87d",
+      "outputSHA256": "9544cdbfabd8c8acb53b452b2de9501005c65b5ffef72b9f47ac11b48680936b",
+      "manifest": {
+        "profile": "atelier-japanese-label-reference-v1",
+        "sourceNearbyTagSvgSHA256": "c3f6519cdd5099ff7f9fb04070752c06c60aa453eadd72db135e2f5d42ab6469",
+        "sourceCanonicalSHA256": "b795da1d57931a9f42e73af5c2269717369b68c035d663d8372d731fb924e87d",
+        "mapping": [
+          {
+            "role": "passage",
+            "source": "OPEN",
+            "display": "開放"
+          },
+          {
+            "role": "facade1",
+            "source": "FACADE 10 BAY · GL 68% · 8400mm",
+            "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+          },
+          {
+            "role": "facade2",
+            "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+            "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+          },
+          {
+            "role": "zones",
+            "source": "7 ZONES",
+            "display": "7件"
+          },
+          {
+            "role": "opening-header",
+            "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+            "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+          },
+          {
+            "role": "p01-line2",
+            "source": "OPEN",
+            "display": "扉なし"
+          },
+          {
+            "role": "w01-line2",
+            "source": "@1500 / SL200 FIX",
+            "display": "@1500／窓下端高200・固定窓"
+          },
+          {
+            "role": "w02-line2",
+            "source": "@6900 / SL200 FIX",
+            "display": "@6900／窓下端高200・固定窓"
+          },
+          {
+            "role": "vertical-header",
+            "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+            "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+          },
+          {
+            "role": "ceiling-header",
+            "source": "天井表　MARK / 名称 / レベル / 厚さ",
+            "display": "天井表　記号／名称／レベル／厚さ"
+          }
+        ],
+        "sourceSemantics": {
+          "facade": {
+            "bayCount": 10,
+            "widthMm": 8400,
+            "targetGlazingRatio": 0.68,
+            "materialPreset": "warm-stone",
+            "glassType": "clear-low-e",
+            "signText": "ATELIER 8.4",
+            "signIllumination": "halo",
+            "signLetterHeightM": 0.42,
+            "materialAndGlassStatus": "generic planning presets; manufacturer/material/installation not verified",
+            "glazingRatioStatus": "target, not measured"
+          },
+          "openings": [
+            {
+              "mark": "P01",
+              "id": "opening-atelier-entry",
+              "hostWallId": "wall-atelier-front",
+              "kind": "passage",
+              "operation": "none",
+              "widthM": 2.4,
+              "heightM": 2.25,
+              "offsetM": 4.2,
+              "sillHeightM": 0,
+              "raw": "OPEN"
+            },
+            {
+              "mark": "W01",
+              "id": "opening-atelier-left-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 1.5,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            },
+            {
+              "mark": "W02",
+              "id": "opening-atelier-right-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 6.9,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            }
+          ],
+          "zones": 7,
+          "measurementUnitMm": true,
+          "sourceOffsetSymbol": "@",
+          "sourceArchitecturalFLAndThicknessCodesRetained": true,
+          "passageDisplayShift": {
+            "sourceY": 567,
+            "referenceY": 564,
+            "sourcePlacementMetadataRetained": true
+          }
+        },
+        "privateReferenceOnly": true,
+        "conformityClaim": "not-certified",
+        "physicalAdmission": false
+      },
+      "sourceNumbersAndIdentifiersUnchanged": true,
+      "canonicalGeometryUnchanged": true,
+      "schedulePanelV2GeometryUnchanged": true,
+      "zone7RailAndP01AnnotationGeometryUnchanged": true,
+      "passageGlyphShiftY": -3,
+      "wholeVisualReviewRequired": true,
+      "physicalAdmission": false,
+      "publicExport": false,
+      "jisCertification": false,
+      "wholeDrawingSetComplete": false,
+      "inverseExact": true,
+      "outputBytes": 89325
+    },
+    "a1": {
+      "ok": true,
+      "terminal": "ATELIER_PRIVATE_JAPANESE_LABEL_REFERENCE_ONLY",
+      "case": "baseline13",
+      "filename": "ATELIER-FP-01-japanese-label-reference.svg",
+      "sourceNearbyTagSHA256": "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+      "sourceCanonicalSHA256": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+      "outputSHA256": "3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15",
+      "manifest": {
+        "profile": "atelier-japanese-label-reference-v1",
+        "sourceNearbyTagSvgSHA256": "cc88ee38f639fc1f1798b05644c6cefa9bc9763c55dd86b743c7ca940a7e8ba0",
+        "sourceCanonicalSHA256": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+        "mapping": [
+          {
+            "role": "passage",
+            "source": "OPEN",
+            "display": "開放"
+          },
+          {
+            "role": "facade1",
+            "source": "FACADE 10 BAY · GL 68% · 8400mm",
+            "display": "正面 10区画｜目標ガラス率68%｜幅8400mm"
+          },
+          {
+            "role": "facade2",
+            "source": "MATERIAL warm-stone · GLASS clear-low-e · SIGN ATELIER 8.4 · halo · H420mm",
+            "display": "外装 暖色石調（仮）｜透明Low-E（仮）｜サイン ATELIER 8.4 背面発光 文字高420mm"
+          },
+          {
+            "role": "zones",
+            "source": "7 ZONES",
+            "display": "7件"
+          },
+          {
+            "role": "opening-header",
+            "source": "建具表　MARK / 名称・種別 / W×H / 壁端位置 / 仕様",
+            "display": "建具表　記号／名称・種別／幅×高／壁端位置／仕様"
+          },
+          {
+            "role": "p01-line2",
+            "source": "OPEN",
+            "display": "扉なし"
+          },
+          {
+            "role": "w01-line2",
+            "source": "@1500 / SL200 FIX",
+            "display": "@1500／窓下端高200・固定窓"
+          },
+          {
+            "role": "w02-line2",
+            "source": "@6900 / SL200 FIX",
+            "display": "@6900／窓下端高200・固定窓"
+          },
+          {
+            "role": "vertical-header",
+            "source": "垂直動線表 MARK/種別・名称/外形W×D/施工仕様",
+            "display": "垂直動線 記号・種別・名称／外寸幅×奥行／施工仕様"
+          },
+          {
+            "role": "ceiling-header",
+            "source": "天井表　MARK / 名称 / レベル / 厚さ",
+            "display": "天井表　記号／名称／レベル／厚さ"
+          }
+        ],
+        "sourceSemantics": {
+          "facade": {
+            "bayCount": 10,
+            "widthMm": 8400,
+            "targetGlazingRatio": 0.68,
+            "materialPreset": "warm-stone",
+            "glassType": "clear-low-e",
+            "signText": "ATELIER 8.4",
+            "signIllumination": "halo",
+            "signLetterHeightM": 0.42,
+            "materialAndGlassStatus": "generic planning presets; manufacturer/material/installation not verified",
+            "glazingRatioStatus": "target, not measured"
+          },
+          "openings": [
+            {
+              "mark": "P01",
+              "id": "opening-atelier-entry",
+              "hostWallId": "wall-atelier-front",
+              "kind": "passage",
+              "operation": "none",
+              "widthM": 2.4,
+              "heightM": 2.25,
+              "offsetM": 4.2,
+              "sillHeightM": 0,
+              "raw": "OPEN"
+            },
+            {
+              "mark": "W01",
+              "id": "opening-atelier-left-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 1.5,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            },
+            {
+              "mark": "W02",
+              "id": "opening-atelier-right-glass",
+              "hostWallId": "wall-atelier-front",
+              "kind": "window",
+              "operation": "fixed",
+              "widthM": 2.4,
+              "heightM": 2.05,
+              "offsetM": 6.9,
+              "sillHeightM": 0.2,
+              "raw": "SL200 FIX"
+            }
+          ],
+          "zones": 7,
+          "measurementUnitMm": true,
+          "sourceOffsetSymbol": "@",
+          "sourceArchitecturalFLAndThicknessCodesRetained": true,
+          "passageDisplayShift": {
+            "sourceY": 567,
+            "referenceY": 564,
+            "sourcePlacementMetadataRetained": true
+          }
+        },
+        "privateReferenceOnly": true,
+        "conformityClaim": "not-certified",
+        "physicalAdmission": false
+      },
+      "sourceNumbersAndIdentifiersUnchanged": true,
+      "canonicalGeometryUnchanged": true,
+      "schedulePanelV2GeometryUnchanged": true,
+      "zone7RailAndP01AnnotationGeometryUnchanged": true,
+      "passageGlyphShiftY": -3,
+      "wholeVisualReviewRequired": true,
+      "physicalAdmission": false,
+      "publicExport": false,
+      "jisCertification": false,
+      "wholeDrawingSetComplete": false,
+      "inverseExact": true,
+      "outputBytes": 84412
+    }
+  }
+}
