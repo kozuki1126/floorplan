@@ -1,0 +1,39 @@
+{
+  "terminal": "HOLD_TENANT1495_DISPOSABLE_CLEANUP_REFERENCED_BY_CURRENT_COMPOSITION_REPLAY",
+  "candidate": "/tmp/tenant-handoff-coverage-private-v1-1495-work/candidate",
+  "transformed": "/tmp/tenant-handoff-coverage-private-v1-1495-work/transformed",
+  "base": "1490 ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c",
+  "currentCombinedSource": "1504 f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511",
+  "composeSource": {
+    "path": "/tmp/floorplan-combined1490-source-prereg/compose.py",
+    "sha256": "77cceb476ded4893277d875a1db496f4a1ae798439cbd14a70c9d7e3d3092b9b",
+    "git": "9e179c021b919f0e1d9aefec326cfc325238dc8f",
+    "candidateReferences": [
+      6,
+      26
+    ],
+    "physicalTransformedAppReference": 86
+  },
+  "actualReadOnlyInventory": {
+    "baseEntriesExcludingRoot": 1910,
+    "candidateEntriesExcludingRoot": 1915,
+    "transformedEntriesExcludingRoot": 1915,
+    "candidateLogicalFileBytes": 36523560,
+    "transformedLogicalFileBytes": 36523894,
+    "candidateAllocatedBytes": 40026112,
+    "transformedAllocatedBytes": 40026112,
+    "linksEach": 311,
+    "candidateAddedPaths": 5,
+    "baseCommonChanged": [
+      "src/components:mtime only",
+      "src/lib:mtime only",
+      "vite.config.ts:mtime/content/size"
+    ],
+    "candidateVsTransformedOnly": "src/App.tsx:mTime/content/size",
+    "copiedGoldenAuditSvgExact": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e"
+  },
+  "decision": "KEEP both stages. Exact current combine prereg explicitly requires each for reproducibility. Reconstructable conceptually, but no release authorization under if-referenced-leave constraint. No stage deletion, substitution, reconstruction or heavy validation.",
+  "actualLogsKept": true,
+  "remoteEvidenceKept": true,
+  "sourceUnmodified": true
+}
