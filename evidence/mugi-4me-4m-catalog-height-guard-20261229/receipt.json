@@ -1,0 +1,459 @@
+{
+  "terminal": "PASS_SOURCE_NOMINAL_PAIR_DIMENSION_NEGATIVE_PROXY_TEST_ONLY_MOUNTING_HOLD",
+  "sourceSHA": "83378530a28e10da8620d8dd3d55f9ca75f824b64d6a526fc17a7ba8976321f6",
+  "sourceOvenReceiptSHA": "bd0d93be9f93b012c48a80e96ceb500c0ae368ff1ebdf6b972188eeeeaa383db",
+  "sourceStandReceiptSHA": "1178929cfa1ed05e01050faf61b8aed8f9f80672b36f161a4d6dd4010458e735",
+  "catalogPairNominalMm": [
+    700,
+    700,
+    1380
+  ],
+  "actualStandaloneRawProjection": {
+    "ovenWidthWithVisualLouverCueMm": 700.4,
+    "ovenClosedDepthReferenceMm": 775,
+    "ovenUpperExhaustReferenceMm": 120
+  },
+  "sourceModelArithmeticPlaneOnlyMm": {
+    "standTop": 850,
+    "ovenLocalBodyLow": 50,
+    "ovenLocalNominalTop": 580,
+    "bodyReferenceTop": 1380,
+    "topWithExhaustReference": 1500
+  },
+  "rows": [
+    {
+      "lod": "near",
+      "ovenSHA": "f22b2927e08215f9f185d55459ede1d10868236d6de05c4dc37cbbe5b4baf972",
+      "standSHA": "0cfdb205b35909e1b358dc2742d899ecae876f5f9d580330b152c2569267b3f1",
+      "ovenTotalTriangles": 2140,
+      "standTotalTriangles": 1508,
+      "identifiedBelow50FootTriangleCount": 384,
+      "allOtherOvenTriangleCount": 1756,
+      "ovenFeetBoundsMm": [
+        [
+          -284.0000092983246,
+          284.0000092983246
+        ],
+        [
+          -216.0000056028366,
+          259.99999046325684
+        ],
+        [
+          0.0,
+          49.800001084804535
+        ]
+      ],
+      "ovenNonFootBodyAndVentBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          50.00000074505806,
+          699.999988079071
+        ]
+      ],
+      "ovenStandaloneBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          0.0,
+          699.999988079071
+        ]
+      ],
+      "standBoundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -349.9999940395355,
+          350.00001173466444
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "bodyReferenceCatalogSectionMm": [
+        850,
+        1380
+      ],
+      "catalogUpperReferenceWithExhaustArithmeticMm": 1500,
+      "naiveStackFeetKeptNominalTopMm": 1430,
+      "naiveStackFeetKeptWithVentMm": 1550,
+      "negativeLoweredIntactGeometryFootRayWitnesses": [
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        }
+      ],
+      "noGeometryChanged": true
+    },
+    {
+      "lod": "mid",
+      "ovenSHA": "0ad98a08180e5ab9c325b9d36dbcfe8d3535496d99b6365ac9754bf10f98f530",
+      "standSHA": "e31d43af9f9c6fa7cd044b3f788dc0821a965c378c94e6639ea90797a1d98274",
+      "ovenTotalTriangles": 1408,
+      "standTotalTriangles": 932,
+      "identifiedBelow50FootTriangleCount": 256,
+      "allOtherOvenTriangleCount": 1152,
+      "ovenFeetBoundsMm": [
+        [
+          -284.0000092983246,
+          284.0000092983246
+        ],
+        [
+          -216.0000056028366,
+          259.99999046325684
+        ],
+        [
+          0.0,
+          49.800001084804535
+        ]
+      ],
+      "ovenNonFootBodyAndVentBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          50.00000074505806,
+          699.999988079071
+        ]
+      ],
+      "ovenStandaloneBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          0.0,
+          699.999988079071
+        ]
+      ],
+      "standBoundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -349.9999940395355,
+          350.00001173466444
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "bodyReferenceCatalogSectionMm": [
+        850,
+        1380
+      ],
+      "catalogUpperReferenceWithExhaustArithmeticMm": 1500,
+      "naiveStackFeetKeptNominalTopMm": 1430,
+      "naiveStackFeetKeptWithVentMm": 1550,
+      "negativeLoweredIntactGeometryFootRayWitnesses": [
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            812.0,
+            812.2,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        }
+      ],
+      "noGeometryChanged": true
+    },
+    {
+      "lod": "far",
+      "ovenSHA": "d9efa83d4578ea14db15fc6ace42b3e1b2bc9787707a602bc8fc66f02094710e",
+      "standSHA": "54d88e20f40b02a1010257decd1fa657cec990f5ecddc4b1e71e95e95dd5e736",
+      "ovenTotalTriangles": 456,
+      "standTotalTriangles": 740,
+      "identifiedBelow50FootTriangleCount": 48,
+      "allOtherOvenTriangleCount": 408,
+      "ovenFeetBoundsMm": [
+        [
+          -282.99999237060547,
+          282.99999237060547
+        ],
+        [
+          -215.0000035762787,
+          259.0000033378601
+        ],
+        [
+          0.0,
+          49.800001084804535
+        ]
+      ],
+      "ovenNonFootBodyAndVentBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          50.00000074505806,
+          699.999988079071
+        ]
+      ],
+      "ovenStandaloneBoundsMm": [
+        [
+          -349.9999940395355,
+          350.40000081062317
+        ],
+        [
+          -425.00001192092896,
+          349.9999940395355
+        ],
+        [
+          0.0,
+          699.999988079071
+        ]
+      ],
+      "standBoundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -349.9999940395355,
+          350.00001173466444
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "bodyReferenceCatalogSectionMm": [
+        850,
+        1380
+      ],
+      "catalogUpperReferenceWithExhaustArithmeticMm": 1500,
+      "naiveStackFeetKeptNominalTopMm": 1430,
+      "naiveStackFeetKeptWithVentMm": 1550,
+      "negativeLoweredIntactGeometryFootRayWitnesses": [
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            -200
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            -268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        },
+        {
+          "ovenNominalFootCenterLocalXYmm": [
+            268,
+            244
+          ],
+          "standCapVerticalRayMm": [
+            848.8,
+            850.0
+          ],
+          "shiftedIntactOvenFootRayMm": [
+            800.0,
+            849.8
+          ],
+          "proxyTopSheetOverlapLengthMm": 1.0,
+          "prohibitedNaiveAssembly": "lowering intact standalone oven to nominal catalog body-plane creates intersection"
+        }
+      ],
+      "noGeometryChanged": true
+    }
+  ],
+  "warning": "No source attachment/mating/foot treatment procedure. Do not deploy the +800 shift, remove/clip feet, or render as installed assembly. Standalone original models retained; catalog envelope arithmetic may be shown in a clearly labeled diagram only. No physical clearance, load, heat, routing, actual operation, registry or placement approval."
+}
