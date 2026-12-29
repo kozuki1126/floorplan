@@ -1,0 +1,349 @@
+{
+  "evidence": "MBK-4M 04184 actual source-geometry studio; V1 camera HOLD preserved, V2 camera-only probe PASS, actual 2 renders",
+  "priorRawManifest": "750014db2542cf81ffeb6cd96a0f9026a20f0bbd",
+  "terminal": "ACTUAL_STUDIO_REFERENCE_ONLY_WHOLE_VISUAL_AND_PHYSICAL_HOLD",
+  "sourceModelSHA": "0cfdb205b35909e1b358dc2742d899ecae876f5f9d580330b152c2569267b3f1",
+  "preregSourceSaved": [
+    {
+      "path": "studio.py",
+      "local": "0c8255e2afead3f556621113a025049e3667e1f338dd2c8946498605f36cd400  studio.py\necdb3f48e574b14eb648dc81675cbe5b2f3e560a\n",
+      "git": "ecdb3f48e574b14eb648dc81675cbe5b2f3e560a",
+      "exact": true
+    },
+    {
+      "path": "studio-prereg.json",
+      "local": "5398fd610208820e3cb160d167dea881bbde11027d762db8fec32a553a535816  studio-prereg.json\nc9aa8b2c345c86e79e10179c1837be20e92d253f\n",
+      "git": "c9aa8b2c345c86e79e10179c1837be20e92d253f",
+      "exact": true
+    },
+    {
+      "path": "variant-selection.json",
+      "local": "a99cd2438a3dfd3f89a40a7fe3e2427982ef1531f7fdbb831ac3dccb7a54de7b  variant-selection.json\n5d2299b5d7db536ecaf611bf12af0c6bf6b249d1\n",
+      "git": "5d2299b5d7db536ecaf611bf12af0c6bf6b249d1",
+      "exact": true
+    }
+  ],
+  "cameraV2SourceSaved": [
+    {
+      "path": "studio-probe.log",
+      "local": "997472ec0c6f7bb2f0049df28baa93b6e3dcf7ca4db6ea85577f73c74a90d84c  studio-probe.log\n7f03dbb0258012fd19fd364b46dc420f359ad408\n",
+      "git": "7f03dbb0258012fd19fd364b46dc420f359ad408",
+      "exact": true
+    },
+    {
+      "path": "studio-v2.py",
+      "local": "c9c3a5868aaf2c13f22b2eeca2ded5f72e93e3403392360f63503f1b6e256c5e  studio-v2.py\n5968ca39d338c62e019128e58abb946e5301e003\n",
+      "git": "5968ca39d338c62e019128e58abb946e5301e003",
+      "exact": true
+    },
+    {
+      "path": "studio-prereg-v2.json",
+      "local": "ca3d85848fa5c69269364768511f7bc5b1c9e5f699150d11fffa7abef63f31a1  studio-prereg-v2.json\n2d404ca77dde6fbf5a37c1343883d756c9d2aaea\n",
+      "git": "2d404ca77dde6fbf5a37c1343883d756c9d2aaea",
+      "exact": true
+    },
+    {
+      "path": "studio-v2/probe.json",
+      "local": "bdc458051895601fff0348b15611fbea6cfe8f1c5f395c44c22af2bef12e92e7  studio-v2/probe.json\n980ec9bb7c13b655323db97cf337d947801b02c6\n",
+      "git": "980ec9bb7c13b655323db97cf337d947801b02c6",
+      "exact": true
+    },
+    {
+      "path": "studio-probe-v2.log",
+      "local": "ee90ad2b7d8cd212ccf6363f4095745e6e7e0ca77ff74f626e5a759f68416e60  studio-probe-v2.log\n1afb54ca130c515331d2480ba7ebfa55c1caeb53\n",
+      "git": "1afb54ca130c515331d2480ba7ebfa55c1caeb53",
+      "exact": true
+    }
+  ],
+  "localArchive": {
+    "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip",
+    "sha256": "c6b577261de5c79b477615245a25ad16c5df6e507e29b44b55557544112d3cd0",
+    "exactZipReadback": true,
+    "base64ReconstructionCmpExact": true,
+    "codec": "concatenate ordered b64 parts, decode once, verify SHA"
+  },
+  "actualImages": [
+    {
+      "path": "studio-v2/front-elevated.png",
+      "sha256": "ed3401891c7ae71e327bd5362019771a33c7bd06bc58b8c091a7cf3568de7df0",
+      "size": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-v2/front-oblique.png",
+      "sha256": "ea91335d52102d402a55bc0e84faff14fad6ce0abe3df0e2fe58077e747ea0f4",
+      "size": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-v2/MBK4M-actual-studio-reference.png",
+      "sha256": "0fcd79811b5c4711653b88323857f1db5c20b4b9808109078034f740b1a55924",
+      "size": [
+        1220,
+        800
+      ]
+    }
+  ],
+  "actualRender": {
+    "blender": "4.3.2",
+    "engine": "Cycles",
+    "CPU": 1,
+    "spp": 32,
+    "seconds": [
+      37.14998,
+      37.58604
+    ],
+    "memAvailableBeforeViewsKiB": [
+      4746224,
+      4730392
+    ],
+    "reportedCyclesPeakMB": 32.83,
+    "notRSS": true
+  },
+  "v1HOLD": "True front narrow projection missed 6 right rail levels at 192px; no V1 render. V2 front elevated camera only, all14 hits77–98, no threshold or model change.",
+  "gitExactReadback": [
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-aa",
+      "sha": "24c3ef1a12e32f80347e4c5eebf20c207cc8dbd0",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ab",
+      "sha": "7abcdb6c13fdae50c22fd56d351d05f26a23a464",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ac",
+      "sha": "1089b2945c269da643be2629fad49071405f4ad5",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ad",
+      "sha": "ee560cee82352646c5c031a11ddbe2a3fae325e4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ae",
+      "sha": "e24c0f296081ef8a434f2c9456247918f567d4b6",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-af",
+      "sha": "bfca5e90432d4e2b0151c52ae8b6e524915b2d44",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ag",
+      "sha": "bd024484a1a7312c24dad357aae7005834b71a0c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ah",
+      "sha": "7957c82a73f9f0efd0ef644eb2df27d519c164aa",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ai",
+      "sha": "fbcd050c46fcf6ce05c3c54b81f9f3297becf8b1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-aj",
+      "sha": "e0792ff6e166d8c634c0dc71bfababd85f2284ce",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ak",
+      "sha": "fa49256143fd1aaac6d483557aaed4fc5f0d5188",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-al",
+      "sha": "cbb01b79f511d5a8eed4a0a2abf831841d9dada2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-am",
+      "sha": "81b39e073ef294294470c34a0213ffa2d10774c4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-an",
+      "sha": "14b2dfadb201e4739adc41b195993c2a512fb47c",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ao",
+      "sha": "2f5b23d6f8368bec348cb88d497e5bb3062ee2f1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ap",
+      "sha": "66b45f60eeff74147b4033a67bd34dbb5b236622",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-aq",
+      "sha": "4d88915dc04942aeba0ea71d9dcb140f5d2d17f7",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ar",
+      "sha": "0673e5bf1f1aeb5316b99edc79bc27708d0281f3",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-as",
+      "sha": "6e12961e93c35861692243b191da8008efe4f6c9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-at",
+      "sha": "64b206b16c27f79aa6f9a4678078c3bbad7f4db9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-au",
+      "sha": "cb6d4cd8694afdb148b17a6097dc945c8efc7236",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-av",
+      "sha": "ff77594944c1b0ae442b3f7e995d7f29661b0ef0",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-aw",
+      "sha": "67f3a4e183f2079b2ed83692ddd6116e2aa033f5",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ax",
+      "sha": "7c8dfcd71876c52ef6bb50519e885b4b99a3b1e1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ay",
+      "sha": "2339f8902701cde413ea545ed95781d12b1bda56",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-az",
+      "sha": "ff0ef88814bc73795b424718e42623912aac4df2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-ba",
+      "sha": "b05d83e525e05778886c15383d17c6d0f0c9227e",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-bb",
+      "sha": "351a81630219e88dd0f3f44b90c7ada118f06761",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "MBK4M-04184-studio-v1-HOLD-v2-exact.zip.b64.part-bc",
+      "sha": "8696f8d2232565348a6e797fc29da934245357ff",
+      "shaExact": true,
+      "exact": true,
+      "chars": 62348
+    },
+    {
+      "path": "studio-archive-local.json",
+      "sha": "214017f53a86fa2a00eecdcd6c5bfc51b8f76eb4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 2535
+    },
+    {
+      "path": "studio-v2/render-receipt.json",
+      "sha": "b8a41177acc3bdebe8bb3b7aa7562e22b024d1d2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 742
+    },
+    {
+      "path": "studio-v2/visual-review.json",
+      "sha": "9c508f50941b350ae6b3baf099581f037f2ad365",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1820
+    },
+    {
+      "path": "studio-plate.py",
+      "sha": "6e3739c5a5b0677d63056534631dbc12a88abab3",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1124
+    }
+  ],
+  "hasManufacturerPdfOrPhotoBytes": false,
+  "onlyOwnGeneratedEvidence": true,
+  "wholeVisual": "HOLD",
+  "support": "HOLD",
+  "assembly": "HOLD",
+  "registry": false,
+  "placement": false,
+  "estimate": false
+}

@@ -1,0 +1,4974 @@
+{
+  "terminal": "PASS_FOS6_OUTER_ONE_MODULE_NEW_PROCEDURAL_PACKAGE_GEOMETRY_MATH_ONLY",
+  "sourceGLBSHA": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+  "sourceStaticReceiptSHA": "a5ada1ec5891005067a2aae2fd568b32a73b7a5d56cddd1911db88e67188a1cb",
+  "sourceOriginalTriangles": 492,
+  "sourceRoleTriangles": {
+    "bracket": 96,
+    "deck": 72,
+    "frame": 108,
+    "panel": 120,
+    "rail": 96
+  },
+  "selectedPriorOmittedOuterOwnerId": "fx-mart-gondola1-1",
+  "ownerSemantics": "one isolated product module; not native project placement",
+  "selectedPriorOmittedOuterProps": 34,
+  "otherOriginalPlanPropsNotGeneratedHere": 374,
+  "validSupportRaysOriginalDeckAndNewMeshBottom": 170,
+  "newMeshTriangleCountInstanced": 4968,
+  "archetypes": {
+    "case": {
+      "vertices": 32,
+      "faces": 26,
+      "triangles": 60,
+      "minAreaM2": 2.8616355900079244e-06,
+      "volumeM3": 0.004307317041840625,
+      "bboxM": [
+        [
+          -0.0725,
+          -0.0725,
+          0.0
+        ],
+        [
+          0.0725,
+          0.0725,
+          0.20500000000000002
+        ]
+      ],
+      "materialSlots": [
+        0,
+        1
+      ]
+    },
+    "carton": {
+      "vertices": 48,
+      "faces": 42,
+      "triangles": 92,
+      "minAreaM2": 3.1324322817899878e-06,
+      "volumeM3": 0.001767262324666667,
+      "bboxM": [
+        [
+          -0.05,
+          -0.055,
+          0.0
+        ],
+        [
+          0.05,
+          0.055,
+          0.17
+        ]
+      ],
+      "materialSlots": [
+        0,
+        1
+      ]
+    },
+    "bottle": {
+      "vertices": 264,
+      "faces": 242,
+      "triangles": 524,
+      "minAreaM2": 2.809946198177919e-06,
+      "volumeM3": 0.0005649986678549342,
+      "bboxM": [
+        [
+          -0.035,
+          -0.035,
+          0.0
+        ],
+        [
+          0.035,
+          0.035,
+          0.18
+        ]
+      ],
+      "materialSlots": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pouch": {
+      "vertices": 56,
+      "faces": 50,
+      "triangles": 108,
+      "minAreaM2": 3.229710223069554e-06,
+      "volumeM3": 0.0008939041296666667,
+      "bboxM": [
+        [
+          -0.0525,
+          -0.035,
+          0.0
+        ],
+        [
+          0.0525,
+          0.035,
+          0.145
+        ]
+      ],
+      "materialSlots": [
+        0,
+        1
+      ]
+    },
+    "lowbox": {
+      "vertices": 40,
+      "faces": 34,
+      "triangles": 76,
+      "minAreaM2": 3.2004518430996488e-06,
+      "volumeM3": 0.0013633327680000003,
+      "bboxM": [
+        [
+          -0.065,
+          -0.05,
+          0.0
+        ],
+        [
+          0.065,
+          0.05,
+          0.105
+        ]
+      ],
+      "materialSlots": [
+        0,
+        1
+      ]
+    }
+  },
+  "propPairAABBIntersectionCount": 0,
+  "positiveSourceAABBIntersectionCount": 0,
+  "allPriorProposalAABBsExact": true,
+  "sourceModuleEnvelopeMm": [
+    1200,
+    880,
+    1500
+  ],
+  "matchedPriorStaticTemplateIDs": [
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 0,
+        "archetype": "case",
+        "material": "cream",
+        "centerLocalMm": [
+          -450,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -522.5,
+          -197.5,
+          100.00000149011612,
+          -377.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.5225,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          -0.3775,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.45,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.508,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.392,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.508,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.392,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000063
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_1",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 1,
+        "archetype": "case",
+        "material": "cream",
+        "centerLocalMm": [
+          -270,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -342.5,
+          -197.5,
+          100.00000149011612,
+          -197.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.3425,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          -0.1975,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.27,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        },
+        {
+          "contactM": [
+            -0.328,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.21200000000000002,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.328,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.21200000000000002,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 2,
+        "archetype": "case",
+        "material": "ochre",
+        "centerLocalMm": [
+          -90,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -162.5,
+          -197.5,
+          100.00000149011612,
+          -17.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.1625,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          -0.0175,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.09,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        },
+        {
+          "contactM": [
+            -0.148,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.032,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.148,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.032,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_3",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 3,
+        "archetype": "case",
+        "material": "ochre",
+        "centerLocalMm": [
+          90,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          17.5,
+          -197.5,
+          100.00000149011612,
+          162.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.0175,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          0.1625,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.09,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        },
+        {
+          "contactM": [
+            0.032,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.148,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.032,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.148,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999926
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_4",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 4,
+        "archetype": "case",
+        "material": "sage",
+        "centerLocalMm": [
+          270,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          197.5,
+          -197.5,
+          100.00000149011612,
+          342.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.1975,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          0.3425,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.27,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999924
+        },
+        {
+          "contactM": [
+            0.21200000000000002,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.328,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.21200000000000002,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.328,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999924
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 0,
+        "slot": 5,
+        "archetype": "case",
+        "material": "sage",
+        "centerLocalMm": [
+          450,
+          -125,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          377.5,
+          -197.5,
+          100.00000149011612,
+          522.5,
+          -52.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.3775,
+          -0.1975,
+          0.10000000149011612
+        ],
+        [
+          0.5225,
+          -0.0525,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.45,
+            -0.125,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.392,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.508,
+            -0.183,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.392,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.508,
+            -0.067,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000059
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 0,
+        "archetype": "case",
+        "material": "cream",
+        "centerLocalMm": [
+          -450,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -522.5,
+          -357.5,
+          100.00000149011612,
+          -377.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.5225,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          -0.3775,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.45,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999996
+        },
+        {
+          "contactM": [
+            -0.508,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.392,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.508,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            -0.392,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999996
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_1",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 1,
+        "archetype": "case",
+        "material": "cream",
+        "centerLocalMm": [
+          -270,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -342.5,
+          -357.5,
+          100.00000149011612,
+          -197.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.3425,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          -0.1975,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.27,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        },
+        {
+          "contactM": [
+            -0.328,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.21200000000000002,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.328,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            -0.21200000000000002,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 2,
+        "archetype": "case",
+        "material": "ochre",
+        "centerLocalMm": [
+          -90,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          -162.5,
+          -357.5,
+          100.00000149011612,
+          -17.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          -0.1625,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          -0.0175,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.09,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        },
+        {
+          "contactM": [
+            -0.148,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.032,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.148,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.032,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_3",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 3,
+        "archetype": "case",
+        "material": "ochre",
+        "centerLocalMm": [
+          90,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          17.5,
+          -357.5,
+          100.00000149011612,
+          162.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.0175,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          0.1625,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.09,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        },
+        {
+          "contactM": [
+            0.032,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.148,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.032,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.148,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_4",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 4,
+        "archetype": "case",
+        "material": "sage",
+        "centerLocalMm": [
+          270,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          197.5,
+          -357.5,
+          100.00000149011612,
+          342.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.1975,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          0.3425,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.27,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        },
+        {
+          "contactM": [
+            0.21200000000000002,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            104
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.328,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.21200000000000002,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            0.328,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999994
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 100,
+        "row": 1,
+        "slot": 5,
+        "archetype": "case",
+        "material": "sage",
+        "centerLocalMm": [
+          450,
+          -285,
+          100.00000149011612
+        ],
+        "localAabbMm": [
+          377.5,
+          -357.5,
+          100.00000149011612,
+          522.5,
+          -212.5,
+          305.0000014901161
+        ]
+      },
+      "boxM": [
+        [
+          0.3775,
+          -0.3575,
+          0.10000000149011612
+        ],
+        [
+          0.5225,
+          -0.2125,
+          0.30500000149011613
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.45,
+            -0.28500000000000003,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999924
+        },
+        {
+          "contactM": [
+            0.392,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.508,
+            -0.343,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.392,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            0.508,
+            -0.22700000000000004,
+            0.10000000149011612
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            105
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999924
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 32,
+        "faces": 26,
+        "triangles": 60,
+        "minAreaM2": 2.8616355900079244e-06,
+        "volumeM3": 0.004307317041840625,
+        "bboxM": [
+          [
+            -0.0725,
+            -0.0725,
+            0.0
+          ],
+          [
+            0.0725,
+            0.0725,
+            0.20500000000000002
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 0,
+        "slot": 0,
+        "archetype": "carton",
+        "material": "slate",
+        "centerLocalMm": [
+          -480,
+          -115,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -530.0,
+          -170.0,
+          649.9999761581421,
+          -430.0,
+          -60.0,
+          819.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.53,
+          -0.17,
+          0.6499999761581421
+        ],
+        [
+          -0.43,
+          -0.06,
+          0.8199999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.48,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.52,
+            -0.159,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.43999999999999995,
+            -0.159,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.52,
+            -0.07100000000000001,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.43999999999999995,
+            -0.07100000000000001,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000024
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_1",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 0,
+        "slot": 1,
+        "archetype": "carton",
+        "material": "slate",
+        "centerLocalMm": [
+          -320,
+          -115,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -370.0,
+          -170.0,
+          649.9999761581421,
+          -270.0,
+          -60.0,
+          819.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.37,
+          -0.17,
+          0.6499999761581421
+        ],
+        [
+          -0.27,
+          -0.06,
+          0.8199999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.32,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        },
+        {
+          "contactM": [
+            -0.36,
+            -0.159,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.28,
+            -0.159,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.36,
+            -0.07100000000000001,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.28,
+            -0.07100000000000001,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 0,
+        "slot": 2,
+        "archetype": "bottle",
+        "material": "sage",
+        "centerLocalMm": [
+          -160,
+          -115,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -195.0,
+          -150.0,
+          649.9999761581421,
+          -125.0,
+          -80.0,
+          829.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.195,
+          -0.15,
+          0.6499999761581421
+        ],
+        [
+          -0.125,
+          -0.08,
+          0.8299999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.16,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            -0.188,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            -0.16,
+            -0.087,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.16,
+            -0.14300000000000002,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 264,
+        "faces": 242,
+        "triangles": 524,
+        "minAreaM2": 2.809946198177919e-06,
+        "volumeM3": 0.0005649986678549342,
+        "bboxM": [
+          [
+            -0.035,
+            -0.035,
+            0.0
+          ],
+          [
+            0.035,
+            0.035,
+            0.18
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_4",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 0,
+        "slot": 4,
+        "archetype": "bottle",
+        "material": "sage",
+        "centerLocalMm": [
+          160,
+          -115,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          125.0,
+          -150.0,
+          649.9999761581421,
+          195.0,
+          -80.0,
+          829.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          0.125,
+          -0.15,
+          0.6499999761581421
+        ],
+        [
+          0.195,
+          -0.08,
+          0.8299999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.16,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.188,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            0.16,
+            -0.087,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.16,
+            -0.14300000000000002,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 264,
+        "faces": 242,
+        "triangles": 524,
+        "minAreaM2": 2.809946198177919e-06,
+        "volumeM3": 0.0005649986678549342,
+        "bboxM": [
+          [
+            -0.035,
+            -0.035,
+            0.0
+          ],
+          [
+            0.035,
+            0.035,
+            0.18
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 0,
+        "slot": 5,
+        "archetype": "pouch",
+        "material": "ochre",
+        "centerLocalMm": [
+          320,
+          -115,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          267.5,
+          -150.0,
+          649.9999761581421,
+          372.5,
+          -80.0,
+          794.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          0.2675,
+          -0.15,
+          0.6499999761581421
+        ],
+        [
+          0.3725,
+          -0.08,
+          0.7949999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.32,
+            -0.115,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        },
+        {
+          "contactM": [
+            0.278,
+            -0.14300000000000002,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.362,
+            -0.14300000000000002,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.278,
+            -0.087,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.362,
+            -0.087,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 0,
+        "archetype": "carton",
+        "material": "slate",
+        "centerLocalMm": [
+          -480,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -530.0,
+          -330.0,
+          649.9999761581421,
+          -430.0,
+          -220.0,
+          819.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.53,
+          -0.33,
+          0.6499999761581421
+        ],
+        [
+          -0.43,
+          -0.22,
+          0.8199999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.48,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        },
+        {
+          "contactM": [
+            -0.52,
+            -0.319,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.43999999999999995,
+            -0.319,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.52,
+            -0.231,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.43999999999999995,
+            -0.231,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_1",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 1,
+        "archetype": "carton",
+        "material": "slate",
+        "centerLocalMm": [
+          -320,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -370.0,
+          -330.0,
+          649.9999761581421,
+          -270.0,
+          -220.0,
+          819.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.37,
+          -0.33,
+          0.6499999761581421
+        ],
+        [
+          -0.27,
+          -0.22,
+          0.8199999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.32,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        },
+        {
+          "contactM": [
+            -0.36,
+            -0.319,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.28,
+            -0.319,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.36,
+            -0.231,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.28,
+            -0.231,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999985
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 2,
+        "archetype": "bottle",
+        "material": "sage",
+        "centerLocalMm": [
+          -160,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -195.0,
+          -310.0,
+          649.9999761581421,
+          -125.0,
+          -240.0,
+          829.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.195,
+          -0.31,
+          0.6499999761581421
+        ],
+        [
+          -0.125,
+          -0.24,
+          0.8299999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.16,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            -0.188,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            -0.16,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            -0.16,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 264,
+        "faces": 242,
+        "triangles": 524,
+        "minAreaM2": 2.809946198177919e-06,
+        "volumeM3": 0.0005649986678549342,
+        "bboxM": [
+          [
+            -0.035,
+            -0.035,
+            0.0
+          ],
+          [
+            0.035,
+            0.035,
+            0.18
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_3",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 3,
+        "archetype": "bottle",
+        "material": "sage",
+        "centerLocalMm": [
+          0,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          -35.0,
+          -310.0,
+          649.9999761581421,
+          35.0,
+          -240.0,
+          829.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          -0.035,
+          -0.31,
+          0.6499999761581421
+        ],
+        [
+          0.035,
+          -0.24,
+          0.8299999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.0,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.028000000000000004,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000007
+        },
+        {
+          "contactM": [
+            -0.028000000000000004,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.0,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.0,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 264,
+        "faces": 242,
+        "triangles": 524,
+        "minAreaM2": 2.809946198177919e-06,
+        "volumeM3": 0.0005649986678549342,
+        "bboxM": [
+          [
+            -0.035,
+            -0.035,
+            0.0
+          ],
+          [
+            0.035,
+            0.035,
+            0.18
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_4",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 4,
+        "archetype": "bottle",
+        "material": "sage",
+        "centerLocalMm": [
+          160,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          125.0,
+          -310.0,
+          649.9999761581421,
+          195.0,
+          -240.0,
+          829.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          0.125,
+          -0.31,
+          0.6499999761581421
+        ],
+        [
+          0.195,
+          -0.24,
+          0.8299999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.16,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            0.188,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000013
+        },
+        {
+          "contactM": [
+            0.16,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.001000000000000001
+        },
+        {
+          "contactM": [
+            0.16,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 264,
+        "faces": 242,
+        "triangles": 524,
+        "minAreaM2": 2.809946198177919e-06,
+        "volumeM3": 0.0005649986678549342,
+        "bboxM": [
+          [
+            -0.035,
+            -0.035,
+            0.0
+          ],
+          [
+            0.035,
+            0.035,
+            0.18
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 5,
+        "archetype": "pouch",
+        "material": "ochre",
+        "centerLocalMm": [
+          320,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          267.5,
+          -310.0,
+          649.9999761581421,
+          372.5,
+          -240.0,
+          794.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          0.2675,
+          -0.31,
+          0.6499999761581421
+        ],
+        [
+          0.3725,
+          -0.24,
+          0.7949999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.32,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999987
+        },
+        {
+          "contactM": [
+            0.278,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            116
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.362,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.278,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.362,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999987
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_6",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 650,
+        "row": 1,
+        "slot": 6,
+        "archetype": "pouch",
+        "material": "ochre",
+        "centerLocalMm": [
+          480,
+          -275,
+          649.9999761581421
+        ],
+        "localAabbMm": [
+          427.5,
+          -310.0,
+          649.9999761581421,
+          532.5,
+          -240.0,
+          794.9999761581421
+        ]
+      },
+      "boxM": [
+        [
+          0.4275,
+          -0.31,
+          0.6499999761581421
+        ],
+        [
+          0.5325,
+          -0.24,
+          0.7949999761581421
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.48,
+            -0.275,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999987
+        },
+        {
+          "contactM": [
+            0.438,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.522,
+            -0.30300000000000005,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.438,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0010000000000000009
+        },
+        {
+          "contactM": [
+            0.522,
+            -0.24700000000000003,
+            0.6499999761581421
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.001000000000000001,
+          "sourceTriangles": [
+            117
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999999987
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 0,
+        "slot": 0,
+        "archetype": "lowbox",
+        "material": "cream",
+        "centerLocalMm": [
+          -450,
+          -115,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          -515.0,
+          -165.0,
+          1200.0000476837158,
+          -385.0,
+          -65.0,
+          1305.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          -0.515,
+          -0.165,
+          1.2000000476837158
+        ],
+        [
+          -0.385,
+          -0.065,
+          1.3050000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.45,
+            -0.115,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.502,
+            -0.15500000000000003,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.398,
+            -0.15500000000000003,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.502,
+            -0.075,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998896
+        },
+        {
+          "contactM": [
+            -0.398,
+            -0.075,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.000999999999999891
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 40,
+        "faces": 34,
+        "triangles": 76,
+        "minAreaM2": 3.2004518430996488e-06,
+        "volumeM3": 0.0013633327680000003,
+        "bboxM": [
+          [
+            -0.065,
+            -0.05,
+            0.0
+          ],
+          [
+            0.065,
+            0.05,
+            0.105
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 0,
+        "slot": 2,
+        "archetype": "pouch",
+        "material": "slate",
+        "centerLocalMm": [
+          -90,
+          -115,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          -142.5,
+          -150.0,
+          1200.0000476837158,
+          -37.5,
+          -80.0,
+          1345.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          -0.14250000000000002,
+          -0.15,
+          1.2000000476837158
+        ],
+        [
+          -0.0375,
+          -0.08,
+          1.3450000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.09,
+            -0.115,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.14300000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.047999999999999994,
+            -0.14300000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.087,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.047999999999999994,
+            -0.087,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998903
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_3",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 0,
+        "slot": 3,
+        "archetype": "pouch",
+        "material": "slate",
+        "centerLocalMm": [
+          90,
+          -115,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          37.5,
+          -150.0,
+          1200.0000476837158,
+          142.5,
+          -80.0,
+          1345.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          0.0375,
+          -0.15,
+          1.2000000476837158
+        ],
+        [
+          0.14250000000000002,
+          -0.08,
+          1.3450000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.09,
+            -0.115,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.047999999999999994,
+            -0.14300000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.14300000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.047999999999999994,
+            -0.087,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998896
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.087,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998903
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 0,
+        "slot": 5,
+        "archetype": "carton",
+        "material": "ochre",
+        "centerLocalMm": [
+          450,
+          -115,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          400.0,
+          -170.0,
+          1200.0000476837158,
+          500.0,
+          -60.0,
+          1370.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          0.4,
+          -0.17,
+          1.2000000476837158
+        ],
+        [
+          0.5,
+          -0.06,
+          1.3700000476837157
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.45,
+            -0.115,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998838
+        },
+        {
+          "contactM": [
+            0.41000000000000003,
+            -0.159,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.49,
+            -0.159,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.41000000000000003,
+            -0.07100000000000001,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.49,
+            -0.07100000000000001,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998838
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_0",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 0,
+        "archetype": "lowbox",
+        "material": "cream",
+        "centerLocalMm": [
+          -450,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          -515.0,
+          -315.0,
+          1200.0000476837158,
+          -385.0,
+          -215.0,
+          1305.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          -0.515,
+          -0.315,
+          1.2000000476837158
+        ],
+        [
+          -0.385,
+          -0.215,
+          1.3050000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.45,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.502,
+            -0.30500000000000005,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.398,
+            -0.30500000000000005,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.502,
+            -0.225,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998896
+        },
+        {
+          "contactM": [
+            -0.398,
+            -0.225,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998914
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 40,
+        "faces": 34,
+        "triangles": 76,
+        "minAreaM2": 3.2004518430996488e-06,
+        "volumeM3": 0.0013633327680000003,
+        "bboxM": [
+          [
+            -0.065,
+            -0.05,
+            0.0
+          ],
+          [
+            0.065,
+            0.05,
+            0.105
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_1",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 1,
+        "archetype": "lowbox",
+        "material": "cream",
+        "centerLocalMm": [
+          -270,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          -335.0,
+          -315.0,
+          1200.0000476837158,
+          -205.0,
+          -215.0,
+          1305.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          -0.335,
+          -0.315,
+          1.2000000476837158
+        ],
+        [
+          -0.20500000000000002,
+          -0.215,
+          1.3050000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.27,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.322,
+            -0.30500000000000005,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.21800000000000003,
+            -0.30500000000000005,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.322,
+            -0.225,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.21800000000000003,
+            -0.225,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998914
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 40,
+        "faces": 34,
+        "triangles": 76,
+        "minAreaM2": 3.2004518430996488e-06,
+        "volumeM3": 0.0013633327680000003,
+        "bboxM": [
+          [
+            -0.065,
+            -0.05,
+            0.0
+          ],
+          [
+            0.065,
+            0.05,
+            0.105
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_2",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 2,
+        "archetype": "pouch",
+        "material": "slate",
+        "centerLocalMm": [
+          -90,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          -142.5,
+          -300.0,
+          1200.0000476837158,
+          -37.5,
+          -230.0,
+          1345.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          -0.14250000000000002,
+          -0.3,
+          1.2000000476837158
+        ],
+        [
+          -0.0375,
+          -0.23,
+          1.3450000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            -0.09,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.29300000000000004,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.047999999999999994,
+            -0.29300000000000004,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.132,
+            -0.23700000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            -0.047999999999999994,
+            -0.23700000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998903
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_3",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 3,
+        "archetype": "pouch",
+        "material": "slate",
+        "centerLocalMm": [
+          90,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          37.5,
+          -300.0,
+          1200.0000476837158,
+          142.5,
+          -230.0,
+          1345.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          0.0375,
+          -0.3,
+          1.2000000476837158
+        ],
+        [
+          0.14250000000000002,
+          -0.23,
+          1.3450000476837158
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.09,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.047999999999999994,
+            -0.29300000000000004,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.29300000000000004,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.047999999999999994,
+            -0.23700000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998896
+        },
+        {
+          "contactM": [
+            0.132,
+            -0.23700000000000002,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998903
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 56,
+        "faces": 50,
+        "triangles": 108,
+        "minAreaM2": 3.229710223069554e-06,
+        "volumeM3": 0.0008939041296666667,
+        "bboxM": [
+          [
+            -0.0525,
+            -0.035,
+            0.0
+          ],
+          [
+            0.0525,
+            0.035,
+            0.145
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_4",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 4,
+        "archetype": "carton",
+        "material": "ochre",
+        "centerLocalMm": [
+          270,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          220.0,
+          -320.0,
+          1200.0000476837158,
+          320.0,
+          -210.0,
+          1370.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          0.22,
+          -0.32,
+          1.2000000476837158
+        ],
+        [
+          0.32,
+          -0.21,
+          1.3700000476837157
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.27,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.23,
+            -0.309,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.31000000000000005,
+            -0.309,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            128
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.23,
+            -0.221,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.31000000000000005,
+            -0.221,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998914
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_5",
+      "template": {
+        "face": -1,
+        "tierFLReferenceMm": 1200,
+        "row": 1,
+        "slot": 5,
+        "archetype": "carton",
+        "material": "ochre",
+        "centerLocalMm": [
+          450,
+          -265,
+          1200.0000476837158
+        ],
+        "localAabbMm": [
+          400.0,
+          -320.0,
+          1200.0000476837158,
+          500.0,
+          -210.0,
+          1370.0000476837158
+        ]
+      },
+      "boxM": [
+        [
+          0.4,
+          -0.32,
+          1.2000000476837158
+        ],
+        [
+          0.5,
+          -0.21,
+          1.3700000476837157
+        ]
+      ],
+      "support": [
+        {
+          "contactM": [
+            0.45,
+            -0.265,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.41000000000000003,
+            -0.309,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.49,
+            -0.309,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.41000000000000003,
+            -0.221,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998899
+        },
+        {
+          "contactM": [
+            0.49,
+            -0.221,
+            1.2000000476837158
+          ],
+          "rawSourceRole": "deck",
+          "rawDistanceM": 0.0009999999999998899,
+          "sourceTriangles": [
+            129
+          ],
+          "actualNewMeshBottomDistanceM": 0.0009999999999998914
+        }
+      ],
+      "physicalSupportVerified": false,
+      "actualNewMeshMath": {
+        "vertices": 48,
+        "faces": 42,
+        "triangles": 92,
+        "minAreaM2": 3.1324322817899878e-06,
+        "volumeM3": 0.001767262324666667,
+        "bboxM": [
+          [
+            -0.05,
+            -0.055,
+            0.0
+          ],
+          [
+            0.05,
+            0.055,
+            0.17
+          ]
+        ],
+        "materialSlots": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "camera": {
+    "eyeM": [
+      1.48,
+      -2.85,
+      1.66
+    ],
+    "aimM": [
+      0.0,
+      0.0,
+      0.74
+    ],
+    "lensMm": 45,
+    "resolution": [
+      768,
+      768
+    ],
+    "sourceFullAabbNdc": [
+      [
+        -0.5351582512226524,
+        -0.5406233486837474
+      ],
+      [
+        -0.6083216225670278,
+        0.5785035540350244
+      ],
+      [
+        -0.1969289705625885,
+        -0.3151832612563065
+      ],
+      [
+        -0.2184937874880511,
+        0.6059081591723064
+      ],
+      [
+        0.283919588301128,
+        -0.7707846579749054
+      ],
+      [
+        0.3310227767522835,
+        0.5491028478150897
+      ],
+      [
+        0.503064802873468,
+        -0.46525132545088493
+      ],
+      [
+        0.5671903354258538,
+        0.5878141608087012
+      ]
+    ],
+    "sourceConservativeNdcMargin": 0.22921534202509464,
+    "propProjectedBounds": [
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_0",
+        "ndcBounds": [
+          [
+            -0.3936061986940387,
+            -0.4377738127121618
+          ],
+          [
+            -0.24676368619621453,
+            -0.2499911627766618
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_1",
+        "ndcBounds": [
+          [
+            -0.2867490148079733,
+            -0.46455833225791554
+          ],
+          [
+            -0.1400967001005135,
+            -0.2715905212230074
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_2",
+        "ndcBounds": [
+          [
+            -0.1748252763021596,
+            -0.4926157652727207
+          ],
+          [
+            -0.028540662318292522,
+            -0.2941776708933751
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_3",
+        "ndcBounds": [
+          [
+            -0.05746589266957872,
+            -0.5220390617799537
+          ],
+          [
+            0.08973855887858548,
+            -0.31782195863245977
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_4",
+        "ndcBounds": [
+          [
+            0.06459683439098528,
+            -0.5529304473724194
+          ],
+          [
+            0.2142914749133885,
+            -0.3425993780579901
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_0_5",
+        "ndcBounds": [
+          [
+            0.19175971918207516,
+            -0.5854026098381176
+          ],
+          [
+            0.345083409962479,
+            -0.36859338546330983
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_0",
+        "ndcBounds": [
+          [
+            -0.4638999951826429,
+            -0.4843912735757754
+          ],
+          [
+            -0.30900859371424494,
+            -0.28756078321260764
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_1",
+        "ndcBounds": [
+          [
+            -0.3543272158603866,
+            -0.5134107499437467
+          ],
+          [
+            -0.19953804547581,
+            -0.31089282154648656
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_2",
+        "ndcBounds": [
+          [
+            -0.23933938228077603,
+            -0.5438678271774288
+          ],
+          [
+            -0.08484508053766761,
+            -0.3353353560023743
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_3",
+        "ndcBounds": [
+          [
+            -0.11852490865692197,
+            -0.5758720448645239
+          ],
+          [
+            0.036077268019130485,
+            -0.36096960094073766
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_4",
+        "ndcBounds": [
+          [
+            0.008415712237552756,
+            -0.6095443612655588
+          ],
+          [
+            0.16469842024981685,
+            -0.38788488791134446
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_100_1_5",
+        "ndcBounds": [
+          [
+            0.13980843025051284,
+            -0.6450186810144433
+          ],
+          [
+            0.3000509555229873,
+            -0.4161797057604436
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_0",
+        "ndcBounds": [
+          [
+            -0.40247852265240197,
+            -0.053867559685259914
+          ],
+          [
+            -0.2919432393266119,
+            0.09245105379461359
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_1",
+        "ndcBounds": [
+          [
+            -0.3046606650972161,
+            -0.07021155411261365
+          ],
+          [
+            -0.19458854559275404,
+            0.07956489944263519
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_2",
+        "ndcBounds": [
+          [
+            -0.18492092795298484,
+            -0.08147917025719503
+          ],
+          [
+            -0.11021950180132654,
+            0.06877555053654585
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_4",
+        "ndcBounds": [
+          [
+            0.032844711643591276,
+            -0.11736965932677183
+          ],
+          [
+            0.10770538223264971,
+            0.04002114041463691
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_0_5",
+        "ndcBounds": [
+          [
+            0.13488069546060244,
+            -0.13870588636680775
+          ],
+          [
+            0.2374697464603305,
+            -0.0005033137641770549
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_0",
+        "ndcBounds": [
+          [
+            -0.47561427505521503,
+            -0.0859715229116766
+          ],
+          [
+            -0.35850684688199397,
+            0.06715270528103634
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_1",
+        "ndcBounds": [
+          [
+            -0.3752445698249388,
+            -0.10372237637540291
+          ],
+          [
+            -0.2585527652377518,
+            0.05318837431304083
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_2",
+        "ndcBounds": [
+          [
+            -0.2517178154909456,
+            -0.1159782070319981
+          ],
+          [
+            -0.17221970716085447,
+            0.04113533636316375
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_3",
+        "ndcBounds": [
+          [
+            -0.14178381331410184,
+            -0.1350977219013755
+          ],
+          [
+            -0.06323014684232077,
+            0.025829712351656948
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_4",
+        "ndcBounds": [
+          [
+            -0.02664749865555907,
+            -0.15511644255252188
+          ],
+          [
+            0.05161806355291734,
+            0.009813949372109686
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_5",
+        "ndcBounds": [
+          [
+            0.07924229257925003,
+            -0.1784558100532068
+          ],
+          [
+            0.18606616621208158,
+            -0.03309136553706233
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_650_1_6",
+        "ndcBounds": [
+          [
+            0.20309954165511468,
+            -0.20059213649225888
+          ],
+          [
+            0.3136961510594814,
+            -0.05121160775638593
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_0",
+        "ndcBounds": [
+          [
+            -0.40726903098396133,
+            0.34740644144099786
+          ],
+          [
+            -0.27908862755654223,
+            0.4412515261814735
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_2",
+        "ndcBounds": [
+          [
+            -0.15727571312732933,
+            0.33062668956287805
+          ],
+          [
+            -0.05545862964358178,
+            0.4576926259539471
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_3",
+        "ndcBounds": [
+          [
+            -0.02958489886671857,
+            0.3204542642281147
+          ],
+          [
+            0.07361894203035463,
+            0.4510188786000073
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_0_5",
+        "ndcBounds": [
+          [
+            0.239175940788152,
+            0.2960682946108089
+          ],
+          [
+            0.35939453271179395,
+            0.4595683172455711
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_0",
+        "ndcBounds": [
+          [
+            -0.47880720795066506,
+            0.332258557931142
+          ],
+          [
+            -0.3442365317011442,
+            0.4303567987205092
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_1",
+        "ndcBounds": [
+          [
+            -0.36095315669615236,
+            0.32217318118987787
+          ],
+          [
+            -0.2250827809513399,
+            0.423119959922455
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_2",
+        "ndcBounds": [
+          [
+            -0.22199979987313392,
+            0.3140380387422545
+          ],
+          [
+            -0.11475505399213412,
+            0.44681321940286306
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_3",
+        "ndcBounds": [
+          [
+            -0.09045585355206612,
+            0.3029589177394594
+          ],
+          [
+            0.017555157552992494,
+            0.4395580451026425
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_4",
+        "ndcBounds": [
+          [
+            0.041998948410092975,
+            0.2888297463081277
+          ],
+          [
+            0.1644432887757372,
+            0.4552864298301796
+          ]
+        ]
+      },
+      {
+        "id": "CG_ONLY_FOS6_PROP_fx-mart-gondola1-1_-1_1200_1_5",
+        "ndcBounds": [
+          [
+            0.1877165536892263,
+            0.2762965503845393
+          ],
+          [
+            0.31354715798313954,
+            0.4478833769210775
+          ]
+        ]
+      }
+    ]
+  },
+  "sourceImageTextures": 0,
+  "newTextureImages": 0,
+  "nativeMutation": false,
+  "stockPriceSkuAdmission": false,
+  "physicalSupportInstallationAdmission": false,
+  "actualBlenderExecuted": false,
+  "wholeVisualAdmission": false,
+  "sourceOnly": true
+}

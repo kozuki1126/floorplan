@@ -1,0 +1,39 @@
+{
+  "terminal": "PREREG_V2_DISTINCT_CAMERA_AFTER_V1_PRE_RENDER_HOLD",
+  "inputSHA256": "0cfdb205b35909e1b358dc2742d899ecae876f5f9d580330b152c2569267b3f1",
+  "renderer": "Blender4.3.2 Cycles CPU1 560x560 32spp fixed seed17 no adaptive no denoiser",
+  "views": [
+    {
+      "name": "front-elevated",
+      "eye": [
+        0,
+        -2.5,
+        1.05
+      ],
+      "aim": [
+        0,
+        0,
+        0.425
+      ],
+      "orthoScale": 1.2
+    },
+    {
+      "name": "front-oblique",
+      "eye": [
+        1.35,
+        -1.8,
+        1.04
+      ],
+      "aim": [
+        0,
+        0,
+        0.425
+      ],
+      "orthoScale": 1.25
+    }
+  ],
+  "scene": "neutral floor and fixed studio three lights, no oven/trays/assembly",
+  "preflight": "source ray roles 192x192; exact all14 front rail per-side pixels \u22652, \u22658000 silhouette each, \u226560 feet in each; no thresholds relaxed after capture",
+  "visualScope": "drawing-based local recognizable open rack, 7 rails and closed right fascia; no exact photograph for 4M, 5M photo forbidden as exact 4M; physical/whole image HOLD",
+  "priorV1": "fixed true orthographic front had all 7 left rail hits but 6 of 7 right missed at 192px due front projection; original hold retained. V2 changes only first camera angle/scale, no gate threshold or model/material changes; first actual rendering not run in V1"
+}

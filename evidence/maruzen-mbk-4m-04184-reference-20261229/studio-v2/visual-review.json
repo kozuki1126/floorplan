@@ -1,0 +1,58 @@
+{
+  "terminal": "LOCAL_DRAWING_FORM_RECOGNIZABLE_WHOLE_VISUAL_HOLD",
+  "scope": "Post-view descriptive ROIs only, not thresholds or predeclared visual gates; actual renders image review",
+  "visual": [
+    "Visible all seven rail levels, open rack left and closed fascia right; oblique confirms side depth and tapered feet geometry (only 3 visible due occlusion).",
+    "Plain bright gray body not a convincingly brushed stainless surface; front top near white and dark shelf recess grain visible.",
+    "No exact 4M photograph; exact manufacturer dimensional drawing is source, 5M image explicitly not used for 4M likeness.",
+    "Actual stand support/load/fasteners/assembly, material finish and placement are unresolved. No operational/adoption claim."
+  ],
+  "descriptive": {
+    "frontTop": {
+      "roiPostView": [
+        125,
+        55,
+        435,
+        120
+      ],
+      "meanLumaDN": 245.25827427295283,
+      "stdLumaDN": 1.283434206962378,
+      "pixelFractionAllChannelsAtLeast245": 0.5893300248138957
+    },
+    "frontInternal": {
+      "roiPostView": [
+        166,
+        175,
+        307,
+        408
+      ],
+      "meanLumaDN": 96.00118220558247,
+      "stdLumaDN": 31.20182048126692,
+      "pixelFractionAllChannelsAtLeast245": 0.0
+    },
+    "obliqueSide": {
+      "roiPostView": [
+        338,
+        180,
+        475,
+        355
+      ],
+      "meanLumaDN": 168.37546948905108,
+      "stdLumaDN": 5.162637314243851,
+      "pixelFractionAllChannelsAtLeast245": 0.0
+    }
+  },
+  "rawModelUnmodified": true,
+  "actualRenders": [
+    "studio-v2/front-elevated.png",
+    "studio-v2/front-oblique.png"
+  ],
+  "priorCameraV1HOLD": true,
+  "noThresholdRelaxation": true,
+  "renderMemAvailablePerViewKiB": [
+    4746224,
+    4730392
+  ],
+  "reportedCyclesPeakMB": 32.83,
+  "notProcessRSS": true
+}

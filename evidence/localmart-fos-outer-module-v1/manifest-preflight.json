@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "terminal": "FOS6_OUTER_ISOLATED_MODULE_V2_SOURCE_AND_ACTUAL_PREFLIGHT_PASS_RENDER_IN_PROGRESS",
+  "scope": "one unregistered isolated FOS6 source module, 34 previously omitted outer face CG-only anonymous packages; original native black KZ and FOS6 variants unchanged",
+  "sourceOriginal": {
+    "path": "evidence/FOS6-private-near-only-source-1315/src/lib/__fixtures__/fos-double-9999-8181rk1512-unadopted-near.glb",
+    "git": "1fc4a60e200c52f7c969e2ed102f8e18052831eb",
+    "sha256": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+    "bytes": 32204
+  },
+  "sourcePrior408": {
+    "path": "evidence/localmart-fos6-cg-props-reference-20261229/inner204-actual/static-props-receipt.json",
+    "git": "5869f2ea781281ed78d2ff60aa51b05c77559334",
+    "sha256": "a5ada1ec5891005067a2aae2fd568b32a73b7a5d56cddd1911db88e67188a1cb",
+    "bytes": 300622
+  },
+  "sourcePriorKZOptionalMountHold": "bfb907f5dfc4f110319c0374e49b8e0ab3c3fc71",
+  "sourceKZBaseActual3": "9470b48b86b625a6ef60b4e5cfa23f44b2216dd2",
+  "sourceFOS6PreviousInner204Prereg": "80de332c940a0e901485749a10900de1ffdaa531",
+  "sourceV1Lens45Hold": "411/500 fixed grid gate; all34 visible; original retained",
+  "V2Lens51SourcePass": "519/4096 prop first hit samples, all34 visible, same geometry and threshold",
+  "actualGeometryPreflight": {
+    "sourceTri": 492,
+    "newTri": 4968,
+    "totalTri": 5460,
+    "all34AABBExact": true,
+    "actualSourceAndBottomSupportRows": 170,
+    "ownerGrid4096Exact": true,
+    "maxOwnerDistanceErrorM": 0.000001446198078625116,
+    "sharedMeshes": 9,
+    "textureImages": 0,
+    "unexpectedIntersections": 0
+  },
+  "actualSingleB48RenderStarted": true,
+  "MemAvailableKiB": 4999820,
+  "files": [
+    {
+      "path": "geometry.py",
+      "sha256": "c5065daaa26c56f09dfdf71f313394d0091f6b34e7d86fda09e9d24eccaa390f",
+      "bytes": 3356,
+      "git": "28ab08e324919dfc874ad7ad2103782e18a14449",
+      "readbackExact": true
+    },
+    {
+      "path": "static.py",
+      "sha256": "3045385a76687a43c16e93a203dd79f0bc0a70232d333be6b8eed4efbd55fe50",
+      "bytes": 7504,
+      "git": "2c7aa5aea5c342dc19b1e58f5525ca59b760c0eb",
+      "readbackExact": true
+    },
+    {
+      "path": "module-static.json",
+      "sha256": "70cfa664fa0e8660dabc8c45344ebc61c6245e0c69d800586bebba4a7aa8086e",
+      "bytes": 114552,
+      "git": "840cc8fc6574d8a55a5c7212da7af73d66b38d69",
+      "readbackExact": true
+    },
+    {
+      "path": "visibility-v1-original.py",
+      "sha256": "0a6a36c76660bb932fba97e693812e9df8955c1ae00bf08be626256cba3bbadf",
+      "bytes": 3942,
+      "git": "004d219655766553a5ed982a7bb5ed85086bfa5e",
+      "readbackExact": true
+    },
+    {
+      "path": "visibility-v1-record.py",
+      "sha256": "d9eee2123e9358d3fa011318809bbd6f837455c402962ccc579b05845b4f7ba8",
+      "bytes": 3995,
+      "git": "36f0a18d8ebbf5d630b515cbf6528dca5167a4b0",
+      "readbackExact": true
+    },
+    {
+      "path": "visibility-v1-hold.json",
+      "sha256": "c4f9007325a9dcaef7aa7590135cf05d0cbccca9894a274b260a7d15be79daf9",
+      "bytes": 121372,
+      "git": "50f91ce504ebd2bd56b1fe72f6121cbe5d4366c7",
+      "readbackExact": true
+    },
+    {
+      "path": "visibility-v2.py",
+      "sha256": "b8566ec79fc39f6c47cf3a873d16697fc9c2f0af935ba8b96fc82aadeadea2f8",
+      "bytes": 4695,
+      "git": "39948d54443fae773d2ea1d75ee402778b3a1fdf",
+      "readbackExact": true
+    },
+    {
+      "path": "visibility-v2.json",
+      "sha256": "da44b119a8e2c5b847daf30a0ab3ec96f7255be9af57c891aaac7d1cb90c6348",
+      "bytes": 132534,
+      "git": "9f8699d77a79a0c1f50218eb9915783393fc24f5",
+      "readbackExact": true
+    },
+    {
+      "path": "render.py",
+      "sha256": "fa8790ad70c026be46b2aa5aea549b00e5b6416313ed7a900802e9a03579667f",
+      "bytes": 13691,
+      "git": "e13b5d9834a193907199b9eb7e861d2e8725355a",
+      "readbackExact": true
+    },
+    {
+      "path": "audit.py",
+      "sha256": "41aba59a704fe051579be22c100bae770d93fdaaf354aec6651f6a8892305ae5",
+      "git": "d21089a95b2e77d8bd0f26e0c99ac685d687f938",
+      "bytes": 3302,
+      "readbackExact": true
+    },
+    {
+      "path": "PREREG.md",
+      "sha256": "5118eaafc07871d11d9de1841da09956abf5bdb1996360845321186437dc17c6",
+      "git": "267da70072e5bebe3430d4adad3ac3f597159127",
+      "bytes": 3241,
+      "readbackExact": true
+    },
+    {
+      "path": "preflight/receipt.json",
+      "sha256": "03b63208f830dfe5f6b9e21d33e23b01b5409852c3934431290541b790257f4b",
+      "bytes": 179480,
+      "git": "29a01998fb7bbd7533374b89240911552bfd982c",
+      "readbackExact": true
+    },
+    {
+      "path": "preflight/independent.json",
+      "sha256": "c0a33a8f3e02293f97c2476352ce3932fb8b78f8711b8a226557410705360a9f",
+      "bytes": 412,
+      "git": "ae8489d7e12aa05ced0a68a87779ac48962602c5",
+      "readbackExact": true
+    }
+  ],
+  "actualRendered": false,
+  "publicDeployment": false,
+  "nativeMutation": false,
+  "registryAdmission": false,
+  "stockOrPriceAdmission": false,
+  "physicalSupportAdmission": false,
+  "wholeVisualAdmission": false
+}
