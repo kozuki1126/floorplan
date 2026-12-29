@@ -1,0 +1,64 @@
+{
+  "terminal": "PASS_Q2_SOURCE_CAMERA_PROJECTION_ONLY",
+  "prereg": "f1347094cb162cd12e4cb33e5020950253a232b0",
+  "priorScopedStaticSHA": "f4a628d4c5fcc4cdfd550ca0f6684ca4a2f10558fa64ec3ffb4e8721f30518e1",
+  "pose": {
+    "id": "Q2",
+    "position": [
+      0.9,
+      -4.85,
+      5.82
+    ],
+    "aim": [
+      2.73,
+      -3.55,
+      4.75
+    ],
+    "lens": 24,
+    "eyeFLm": 1.62,
+    "hardCutNotRoute": true
+  },
+  "projection": {
+    "counter": {
+      "bboxPx": [
+        194.92117971529254,
+        62.464857614203275,
+        421.01955865612524,
+        334.4759643332398
+      ],
+      "minEdgeMarginPx": 25.5240356667602,
+      "areaPx": 61501.27028307601
+    },
+    "QT300": {
+      "bboxPx": [
+        273.62233120388333,
+        40.90518795643612,
+        366.3090258095591,
+        148.24697594401079
+      ],
+      "minEdgeMarginPx": 40.90518795643612,
+      "areaPx": 9949.155521631528
+    }
+  },
+  "priorQ0QTProjection": {
+    "bboxPx": [
+      285.91684445770215,
+      69.96574922618329,
+      363.4911377352512,
+      162.8698438149034
+    ],
+    "minEdgeMarginPx": 69.96574922618329,
+    "areaPx": 7206.9694803105285
+  },
+  "projectedQTAreaGain": 0.38049086357485806,
+  "minNativeClearanceM": 0.4900000000000007,
+  "nearestNativeId": "wall-atelier-front",
+  "gates": {
+    "fullCounter": true,
+    "fullQT": true,
+    "deviceProjectedAreaGain": true,
+    "nativeClear": true
+  },
+  "actualRender": false,
+  "videoAdmission": false
+}

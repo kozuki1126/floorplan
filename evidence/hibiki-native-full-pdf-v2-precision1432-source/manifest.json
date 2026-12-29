@@ -1,0 +1,471 @@
+{
+  "terminal": "HIBIKI_FULL_NATIVE_PDF_V2_1446_PRECISION1432_PREREG_ONLY",
+  "sourcePinsGit": "70fa85a2cdb439fb0e26f09136a5da557a80c100",
+  "pins": {
+    "baseCommit": "eb9127da108018121fe29c77e3e0599cb3a365a4",
+    "baseTree": "65d630fddf90fa9d86d2bbff4dbd64f0cde94a4a",
+    "base": [
+      1432,
+      "4cc0d930c1b3c88675d7af20bd6e5ac47f23ba72e98e559e692e206fe66d7fa1"
+    ],
+    "candidate": [
+      1446,
+      "0063d0a7491746ea6166e1c4ed10eee7a6783bec2e5cfe40b5579900601d1d27"
+    ],
+    "transformed": [
+      1446,
+      "2edd44b4542ea93a74ae8b4107815c158f47c1d491ddddd15c0b76da90abe69b"
+    ],
+    "transformedFiles": {
+      "src/App.tsx": {
+        "bytes": 272057,
+        "sha256": "6cb929397a716649916a9ffd5e48b93e83a141b79c64ff9d05cc6ab078951b48",
+        "git": "4744408c2393f029219446738ac66f97d22d5fd3",
+        "mode": "100644"
+      },
+      "src/components/ExportPanel.tsx": {
+        "bytes": 40837,
+        "sha256": "8dcfbfab2e04c99677168590df1534a996649bbbe0ddabdab75fc5e7753d17e4",
+        "git": "d5d6425089b2942bbd8c70adf7e2d52ec7f1c19a",
+        "mode": "100644"
+      },
+      "src/lib/planSvg.ts": {
+        "bytes": 299588,
+        "sha256": "513b4af51b009b83143ec65782195353ce0587093d73cf5fcee6980dc63fba4a",
+        "git": "dfbc70f10b4b6703bc0b6ad657c4ea5838235522",
+        "mode": "100644"
+      }
+    },
+    "scripts": [
+      76,
+      "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+    ],
+    "delta": {
+      "src/lib/a3PrimaryNativeVectorGrammarV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2168,
+          "sha256": "62aa104b790832b171e8fcbe84d3f75d8696fa36827edbf17e07a10fc16336e7",
+          "git": "19feee0bd4978c5e1e36fe1d76eb3c2462459daa",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3PrimaryNativeVectorGrammarV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 15381,
+          "sha256": "cebc63a90d283a3f29fdb62b397887b2c2734530bfde02d93da60deedd345887",
+          "git": "ab601825bb40353b4df530daf8c78ba5c522a7cf",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3PrimaryNativeVectorPdfSinkV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1815,
+          "sha256": "04815d1e5a772de4ee85dcdf25f4a4f6eebe6a174644ba84c88b95246af2b08a",
+          "git": "5957f860fabda562fbc77d8df79d3075b102a507",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3PrimaryNativeVectorPdfSinkV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 13763,
+          "sha256": "704ee890ede167cd42d6c0363da986d47bccfd44aab5c839328d34c3cf2bc2be",
+          "git": "9ebec3e26b7a2f89a402f45d13e5685dbf705f5e",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3PrimaryTrueTypeOutlineV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1411,
+          "sha256": "5ce7f1cebad12a5f08f9aa4ce9dd21c2e7f8ec64b40299047aeb7e6e90126d00",
+          "git": "081358ad532b11580bac143bc756ac4eb1b2b2ca",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3PrimaryTrueTypeOutlineV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 7092,
+          "sha256": "81fefe4ef64d5243787a9c591c1b3f79e3313432064aa94223faa32c991ebfb5",
+          "git": "12f617cfafffdf0a3ed751d8b0cb41227ca77ac7",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfPackageV2.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1415,
+          "sha256": "e3635321432ab271354b14306a53fb0305c6b19bd6feaaf88c098293c4186222",
+          "git": "431d3746dd5d6f6b410d231eaedde68ad6677886",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfPackageV2.ts": {
+        "old": null,
+        "new": {
+          "bytes": 10482,
+          "sha256": "9584cb8e91ccc07c5189c49385e851f475eb352b9c32670cf53d259151b696ee",
+          "git": "bbf2399fb1a93a67b1a642ce4944d805033d877d",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfPrivateBuildV2.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2471,
+          "sha256": "e8d7531694f80e9b90b0c2ba4a42875d22b6c4e133d0141d02b2320790f0f69f",
+          "git": "587885678aa030db0bb04b77d0c881d0f975fdf3",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfPrivateBuildV2.ts": {
+        "old": null,
+        "new": {
+          "bytes": 3068,
+          "sha256": "09a982a5f1fc7194dd73bceac5fd72d685464c2169a0505f3acf25bbbfb7045f",
+          "git": "ee2c3233b0dbc14854bb08e4e240c1e8d53d7f31",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfSessionV2.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 6054,
+          "sha256": "8cb3a5d12c3ce17efb8aeb44e35ad8ae331621ff849d4969abc29c9ccdb57a33",
+          "git": "6a7aaebf44496fd8beed0a24cac3b3ab83861470",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiFullNativePdfSessionV2.ts": {
+        "old": null,
+        "new": {
+          "bytes": 7932,
+          "sha256": "d808d7e006bbae1ca472aed3fd49cb0ff270af4c4b1846cee8c53ae5ba3b09cd",
+          "git": "72aaba4c0b2c3763d858a3b8f15c5f3da1fe1feb",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiFullNativePdfAppActionV2.test.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 1550,
+          "sha256": "4b536cb49beae33e147c0358585545737d58a15217ca66f092b2075f86c25b01",
+          "git": "62a3edec450da3ce06321658e2ad7344f7d65a11",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiFullNativePdfAppActionV2.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 4475,
+          "sha256": "221a490197c572175b6993094b5c96179d55e157cf48c02988e47dfee669b1e7",
+          "git": "88aaa8423865f94668416a2583a4c2e1ba0ca0a0",
+          "mode": "100644"
+        }
+      },
+      "vite.config.ts": {
+        "old": {
+          "bytes": 13086,
+          "sha256": "7e8aacc0a14c9a0add3e68c0bd30d442bf2e7880e332aed1a63faf12e891a7a2",
+          "git": "8f8b37081d4f503b56834e817c68131988346948",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 13547,
+          "sha256": "413cd7bf647e7469b937f2d41422a5850744f5f44ec092b5909a4e20d18e67f5",
+          "git": "3585a7441e7ac54b29a0de5e0ad4cc98d150eef1",
+          "mode": "100644"
+        }
+      }
+    },
+    "priorBase": [
+      1432,
+      "8c2f1eaf15480a978caa8a52c90c921da9570d9cb3f73508777895204b034e37"
+    ],
+    "priorCandidate": [
+      1446,
+      "ccfa382401c34657e24b4c39039756be02919d32b4060da8794673eb874c663b"
+    ]
+  },
+  "originalSource1432PreregPins": "6a5439801955fd2db868bc4e6594492a98886507",
+  "sourceAndPredictionMetadata": [
+    {
+      "n": "hibikiFullNativePdfPackageV2.ts",
+      "sha": "bbf2399fb1a93a67b1a642ce4944d805033d877d",
+      "sha256": "9584cb8e91ccc07c5189c49385e851f475eb352b9c32670cf53d259151b696ee",
+      "bytes": 10482,
+      "actual": "bbf2399fb1a93a67b1a642ce4944d805033d877d",
+      "match": true
+    },
+    {
+      "n": "hibikiFullNativePdfPackageV2.test.ts",
+      "sha": "431d3746dd5d6f6b410d231eaedde68ad6677886",
+      "sha256": "e3635321432ab271354b14306a53fb0305c6b19bd6feaaf88c098293c4186222",
+      "bytes": 1415,
+      "actual": "431d3746dd5d6f6b410d231eaedde68ad6677886",
+      "match": true
+    },
+    {
+      "n": "hibikiFullNativePdfSessionV2.ts",
+      "sha": "72aaba4c0b2c3763d858a3b8f15c5f3da1fe1feb",
+      "sha256": "d808d7e006bbae1ca472aed3fd49cb0ff270af4c4b1846cee8c53ae5ba3b09cd",
+      "bytes": 7932,
+      "actual": "72aaba4c0b2c3763d858a3b8f15c5f3da1fe1feb",
+      "match": true
+    },
+    {
+      "n": "hibikiFullNativePdfSessionV2.test.ts",
+      "sha": "6a7aaebf44496fd8beed0a24cac3b3ab83861470",
+      "sha256": "8cb3a5d12c3ce17efb8aeb44e35ad8ae331621ff849d4969abc29c9ccdb57a33",
+      "bytes": 6054,
+      "actual": "6a7aaebf44496fd8beed0a24cac3b3ab83861470",
+      "match": true
+    },
+    {
+      "n": "useHibikiFullNativePdfAppActionV2.tsx",
+      "sha": "88aaa8423865f94668416a2583a4c2e1ba0ca0a0",
+      "sha256": "221a490197c572175b6993094b5c96179d55e157cf48c02988e47dfee669b1e7",
+      "bytes": 4475,
+      "actual": "88aaa8423865f94668416a2583a4c2e1ba0ca0a0",
+      "match": true
+    },
+    {
+      "n": "useHibikiFullNativePdfAppActionV2.test.tsx",
+      "sha": "62a3edec450da3ce06321658e2ad7344f7d65a11",
+      "sha256": "4b536cb49beae33e147c0358585545737d58a15217ca66f092b2075f86c25b01",
+      "bytes": 1550,
+      "actual": "62a3edec450da3ce06321658e2ad7344f7d65a11",
+      "match": true
+    },
+    {
+      "n": "hibikiFullNativePdfPrivateBuildV2.ts",
+      "sha": "ee2c3233b0dbc14854bb08e4e240c1e8d53d7f31",
+      "sha256": "09a982a5f1fc7194dd73bceac5fd72d685464c2169a0505f3acf25bbbfb7045f",
+      "bytes": 3068,
+      "actual": "ee2c3233b0dbc14854bb08e4e240c1e8d53d7f31",
+      "match": true
+    },
+    {
+      "n": "hibikiFullNativePdfPrivateBuildV2.test.ts",
+      "sha": "587885678aa030db0bb04b77d0c881d0f975fdf3",
+      "sha256": "e8d7531694f80e9b90b0c2ba4a42875d22b6c4e133d0141d02b2320790f0f69f",
+      "bytes": 2471,
+      "actual": "587885678aa030db0bb04b77d0c881d0f975fdf3",
+      "match": true
+    },
+    {
+      "n": "vite.config.ts",
+      "sha": "3585a7441e7ac54b29a0de5e0ad4cc98d150eef1",
+      "sha256": "413cd7bf647e7469b937f2d41422a5850744f5f44ec092b5909a4e20d18e67f5",
+      "bytes": 13547,
+      "actual": "3585a7441e7ac54b29a0de5e0ad4cc98d150eef1",
+      "match": true
+    },
+    {
+      "n": "source-pins.json",
+      "sha": "6a5439801955fd2db868bc4e6594492a98886507",
+      "sha256": "7240998195b07e730b474492a2e92f334ace908339d3bdd1620b85725d6de4d4",
+      "bytes": 5859,
+      "actual": "6a5439801955fd2db868bc4e6594492a98886507",
+      "match": true
+    },
+    {
+      "n": "predict.py",
+      "sha": "16e43990ca842f8d98c94698c2d6ceb9aac2ac5f",
+      "sha256": "e040046fc0aca40212566d72132567d7b4042c95121477310b8fe0e13309d828",
+      "bytes": 4110,
+      "actual": "16e43990ca842f8d98c94698c2d6ceb9aac2ac5f",
+      "match": true
+    },
+    {
+      "n": "prediction.json",
+      "sha": "83f22c0920594819e052d34ff1f197c2a4f0c741",
+      "sha256": "b52ce7f668c9e86f4ff77c8dbe7c0b0e6edf37908c94b4e640fe52c117018c39",
+      "bytes": 3012,
+      "actual": "83f22c0920594819e052d34ff1f197c2a4f0c741",
+      "match": true
+    },
+    {
+      "n": "README.txt",
+      "sha": "7f481f315b48ad6a301a735dccd9bc18f79bcf84",
+      "sha256": "59b5a2b6687d54721611a7b32e2a8f5ec84d3bc1466a785aed11b21ac1728101",
+      "bytes": 632,
+      "actual": "7f481f315b48ad6a301a735dccd9bc18f79bcf84",
+      "match": true
+    }
+  ],
+  "verificationRunnersAndPredictionArchive": [
+    {
+      "n": "stage-target-tsc.py",
+      "sha": "51760d55ad9402869b471bb55d9773829919dd1c",
+      "sha256": "6d58d52f2fe4a14f86904bd4f3a488248e85baaac142c0f3c158deef35845154",
+      "bytes": 16025,
+      "actual": "51760d55ad9402869b471bb55d9773829919dd1c",
+      "match": true
+    },
+    {
+      "n": "transformed-typecheck.py",
+      "sha": "0d568c5d7139cd7918e37f8bb3a83388e3975da6",
+      "sha256": "0dbc23b43cce79f8c9a0e9695a56aef46c0869a5e048120e82d7d18b469839bb",
+      "bytes": 3708,
+      "actual": "0d568c5d7139cd7918e37f8bb3a83388e3975da6",
+      "match": true
+    },
+    {
+      "n": "build-gates.py",
+      "sha": "9ddb49b5b5254c4f1236fa1fe682a5db21e03220",
+      "sha256": "c04fd1942968ea80d4ea3d5fce28d5d704253404e950c595cb58e102dd580ac2",
+      "bytes": 6993,
+      "actual": "9ddb49b5b5254c4f1236fa1fe682a5db21e03220",
+      "match": true
+    },
+    {
+      "n": "raw-gate.py",
+      "sha": "af56168398d4fe5222f6918b6946dbd68156c6ce",
+      "sha256": "de795ff84e765dc74c7fe3c20981e4835c73b87047a676ffa3753b0d25fd3d46",
+      "bytes": 1599,
+      "actual": "af56168398d4fe5222f6918b6946dbd68156c6ce",
+      "match": true
+    },
+    {
+      "n": "raw-worker-B.test.ts",
+      "sha": "1eb4f0846a99f9105d9e97690c754b1aa90cc453",
+      "sha256": "2187fa4918cf5eb9726ad3b9f2f4d235a8e5bd7b7063a291e29b736ec7d7adee",
+      "bytes": 15610,
+      "actual": "1eb4f0846a99f9105d9e97690c754b1aa90cc453",
+      "match": true
+    },
+    {
+      "n": "raw-worker-common.test.ts",
+      "sha": "167d442afb9f3f262dd4bdb0dd6f5d3c5929a4f2",
+      "sha256": "81995714fdaa96d939c0a6160102460716a4ca94d6b8e80c4676f822459f537b",
+      "bytes": 9399,
+      "actual": "167d442afb9f3f262dd4bdb0dd6f5d3c5929a4f2",
+      "match": true
+    },
+    {
+      "n": "independent-raw.py",
+      "sha": "558dfe61d8c38455a62093b3a3c403b872edf8e5",
+      "sha256": "4341022b526cd659e5655c878e229d9ba2f8ca368bcbb2c7d19fd8c0c7a0f484",
+      "bytes": 6998,
+      "actual": "558dfe61d8c38455a62093b3a3c403b872edf8e5",
+      "match": true
+    },
+    {
+      "n": "part-000.bin",
+      "sha": "43a5177bf0ee0cfd6e25a009900096a2c4cbb107",
+      "sha256": "ff019b93b558c448b7a0a1f60e6ec3d2e048b52b70f5e9d4723c00a92d4159b8",
+      "bytes": 50000,
+      "actual": "43a5177bf0ee0cfd6e25a009900096a2c4cbb107",
+      "match": true
+    },
+    {
+      "n": "part-001.bin",
+      "sha": "090c899a0f6b5712cbf363f9cd944df767251a39",
+      "sha256": "e13b70dbe0539c39afea9d8d3d03590a5afde6f70972b8c6c92b08c66131d5eb",
+      "bytes": 50000,
+      "actual": "090c899a0f6b5712cbf363f9cd944df767251a39",
+      "match": true
+    },
+    {
+      "n": "part-002.bin",
+      "sha": "df794d9d9216949fe4f05d1ac10fbd05a3111dc9",
+      "sha256": "055e9c89f00ce50b7c0dfd738cd9a4098417983a90da4b9291aae51a3ad80dba",
+      "bytes": 50000,
+      "actual": "df794d9d9216949fe4f05d1ac10fbd05a3111dc9",
+      "match": true
+    },
+    {
+      "n": "part-003.bin",
+      "sha": "f3f9022ee88ea9e1ec2d7516c43d619843f34451",
+      "sha256": "d7938e7c8022c26a65b95cf24ea5a5ff1ce7ae39fb67112509dba1718effa522",
+      "bytes": 50000,
+      "actual": "f3f9022ee88ea9e1ec2d7516c43d619843f34451",
+      "match": true
+    },
+    {
+      "n": "part-004.bin",
+      "sha": "8c77a93d93c2fca9b54a8763cd9a22376469697b",
+      "sha256": "4bd74373ee4edd03a39e467aa825d165d99a587778616e97b0a661d8dc215408",
+      "bytes": 50000,
+      "actual": "8c77a93d93c2fca9b54a8763cd9a22376469697b",
+      "match": true
+    },
+    {
+      "n": "part-005.bin",
+      "sha": "847bd46c37ce7a3c60095e933c7f500980d43c9c",
+      "sha256": "7ae068a0296ffbec437f5d4bcb8565994d11da14fbefa2ccd24735400b7391c1",
+      "bytes": 12612,
+      "actual": "847bd46c37ce7a3c60095e933c7f500980d43c9c",
+      "match": true
+    },
+    {
+      "n": "prediction-archive.json",
+      "sha": "841db26c92d916b65eab62eaee9cfec553df5624",
+      "sha256": "1033d33ca34cd645fc555ff41c8251527c99fc577d87c5e850cf44fbfbeab4a0",
+      "bytes": 1572,
+      "actual": "841db26c92d916b65eab62eaee9cfec553df5624",
+      "match": true
+    },
+    {
+      "n": "manifest.json",
+      "sha": "084fabcec2529cde15e31203c1128dd83a1f870e",
+      "sha256": "747a9f64483684b79f73425a05971bdcf4904044b165a6545b09caaa25f5a352",
+      "bytes": 58290,
+      "actual": "084fabcec2529cde15e31203c1128dd83a1f870e",
+      "match": true
+    },
+    {
+      "n": "primary-ref.json",
+      "sha": "fd4647a5848384fac95d5ed1a94bf4a4fda49377",
+      "sha256": "30a5f51176a5a885a28c751949310480de1482e4773cc1f7ebd5bf35bf61b025",
+      "bytes": 994,
+      "actual": "fd4647a5848384fac95d5ed1a94bf4a4fda49377",
+      "match": true
+    }
+  ],
+  "actualPrimaryPdfV3Archive": "8fc86dafdbb2172e60c9f5b65e72c109324f1d0e",
+  "historicalV2RasterHoldArchive": "d69215632c2807043684a78732ac5f341e8ac0e3",
+  "actualPrimaryGrammarArchive": "3aa01e34dda082a783ce982895e300aede77a1b5",
+  "historicalContinuationPdfArchive": "0d4f3e3be248869375c3e5da9748d2140ecb60a2",
+  "candidatePackagePrediction": {
+    "bytes": 486617,
+    "sha256": "5fd54d04617f15ba1da0320ec5b6dc4de0a015114bed3d3e94e68bc320fec630",
+    "members": 9,
+    "actualRuntime": false,
+    "includesPrimary1to100AndTwoNts": true,
+    "allThreeSourceSvgPreserved": true,
+    "oflLicenseIncluded": true,
+    "primaryReferenceApproved": false
+  },
+  "expected": {
+    "targetFiles": 30,
+    "targetTests": 78,
+    "tsc": 3,
+    "priorValidStaticModes": 17,
+    "newFullStaticModes": 1,
+    "newFullArtifacts": 9,
+    "priorExternalArtifacts": 259,
+    "negativeStaticCases": 21,
+    "rawArms": 3,
+    "ordinaryRawEach": 18
+  },
+  "basegateReadOnlyActualPass": true,
+  "pythonSyntaxCheckOnly": true,
+  "actualHeavy": false,
+  "sourceOnly": true,
+  "ordinarySourceUnchanged": true,
+  "defaultOff": true,
+  "requiresV4AndNativeContinuationV1": true,
+  "externalFlagConflict": true,
+  "browserActual": false,
+  "realDownload": false,
+  "publicActivation": false,
+  "adoption": false,
+  "jisCertification": false,
+  "physicalPrintTested": false
+}

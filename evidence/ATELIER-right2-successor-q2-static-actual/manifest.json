@@ -1,0 +1,62 @@
+{
+  "terminal": "EXACT_Q2_ACTUAL_STATIC_PASS_AND_PREVIEW_PREREG_NO_IMAGE",
+  "dir": "evidence/ATELIER-right2-successor-q2-static-actual/",
+  "directSources": {
+    "q2-static.py": "fed612b69c438161d0b5504d520dd66157f2360e",
+    "q2-plan.json": "0af1417b5c76257a4cf5093359fcb395d5013a8c",
+    "q2-prereg.txt": "f1347094cb162cd12e4cb33e5020950253a232b0",
+    "q2-static-independent.py": "d49a27d9bd34aa4f7d6d792e5e2e7edcc649ca16",
+    "q2-static-independent.json": "2bd7a27db212196b47ee108bd691a7b49f01cefc",
+    "q2-preview.py": "5309460dfac5f348e79f91992d2816f4abacdc61",
+    "q2-preview-prereg.json": "1453a460be993c6e659e65cf8c74a7b9bf828b4a"
+  },
+  "payloads": [
+    {
+      "path": "q2-static-actual.log",
+      "repoPath": "chunks/q2-static-actual.log.b64",
+      "bytes": 42250,
+      "sha256": "7b8d918b0735ef427db0affbca4b952d3533c047fa5654a48a5e88cd897414a7",
+      "gitBlob": "02cba9567f2dde228b90aec8ece7da6b4ba48541"
+    },
+    {
+      "path": "q2-static-proof.json",
+      "repoPath": "chunks/q2-static-proof.json.b64",
+      "bytes": 38043,
+      "sha256": "ca0407a8335fa8b987bdf9371028726f36d8e0739c85faf2cce03d62c9091b13",
+      "gitBlob": "1052fc49c1ba1c58a0d6844aeb1b6713010d9bc0"
+    },
+    {
+      "path": "q2-owners.npz",
+      "repoPath": "chunks/q2-owners.npz.b64",
+      "bytes": 5747,
+      "sha256": "a6776479054db334e2319b08c3c39ee75c1b6409e5a0dd929e150ddf7a210dd2",
+      "gitBlob": "4f01ce48f95ba17dda1b6e4e8bd97bee691a8b64"
+    }
+  ],
+  "priorW1Archive": "85ebc6942d8b1bb96056e1aa505aa852ea3829c2",
+  "priorConnectivitySource": "3f40a8674ef9459f21cfa0062846569bf09895b0",
+  "currentSource": "afe896e7e6b154d3453caebaf28bf918136d91ee",
+  "sourceTriangles": 71516,
+  "coarse": {
+    "counter": 95,
+    "device": 11,
+    "screen": 4,
+    "unknown": 0,
+    "outerGlass": 0
+  },
+  "dense": {
+    "counter": 39734,
+    "device": 4931,
+    "screen": 1850,
+    "unknown": 0,
+    "outerGlass": 0
+  },
+  "minPhysicalBodyM": 0.35000038146972656,
+  "near5": true,
+  "priorQ0Q1HoldsPreserved": true,
+  "actualRender": false,
+  "actualVideo": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false,
+  "restoration": "Base64 text payloads individually decode; exact SHA and bytes before file use. No still generated in this archive."
+}

@@ -1,0 +1,50 @@
+{
+  "terminal": "CAPTURED_W1_FRAME0_SEMANTIC_BLEND_FLOAT_ONLY",
+  "frame": 0,
+  "shape": [
+    180,
+    320,
+    3
+  ],
+  "policy": "fixed semantic source-owner mask, 0.5 raw on all cloth; 0.25 first outer 8-neighbor ring; 0.125 second outer ring; elsewhere existing guided96 exact",
+  "clothRoles": [
+    "CG_ONLY_ATELIER_GARMENT_1_cloth",
+    "CG_ONLY_ATELIER_GARMENT_2_cloth",
+    "CG_ONLY_ATELIER_GARMENT_3_cloth",
+    "CG_ONLY_ATELIER_GARMENT_4_cloth",
+    "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth",
+    "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth",
+    "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth",
+    "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth",
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_1_cloth",
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_2_cloth",
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_3_cloth",
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_4_cloth",
+    "CG_ONLY_ATELIER_RIGHT2_COAT_cloth",
+    "CG_ONLY_ATELIER_RIGHT2_JACKET_cloth"
+  ],
+  "weightCounts": {
+    "0": 53023,
+    "0.125": 722,
+    "0.25": 925,
+    "0.5": 2930
+  },
+  "weightNPYSHA": "57d18d52ede33e8108ee5f2d4a88b5c6403367909efe3f300e147fe3172bbc41",
+  "weightRawSHA": "120b198c9817388f7b6bd5fe0f0cf7899c32218b0992e5fdc9ca87362f7cd0c8",
+  "sourceOwnerSHA": "31481c4e2fd398a17c6e842f8bac059fce92c3c7103dab18409488abe0244e47",
+  "raw96PFMSHA": "ed2119b65b3547fa88cea74f3d25dd9c9687925c419ab36d05b92cf1e7296f25",
+  "guided96PFMSHA": "7161aa3b2894ea73b1fa8addf38595dce67a77cf2c40d7ee0429e2fdb24f453b",
+  "outputPFMSHA": "89e643421853b8e984608761e8c01b34bd076af3e112358327d3b47c8635f29f",
+  "outputTopFloatSHA": "8910fa4b02d7dd02036f995f423772b46fdb8163687e8d44138d11ce2d55477a",
+  "outsideBandExactGuided": true,
+  "reference192NotUsedInConstruction": true,
+  "outputRange": [
+    0.005708992946892977,
+    1.217348337173462
+  ],
+  "blendSeconds": 0.0009477159983362071,
+  "newTexture": false,
+  "clippingOrRepair": false,
+  "qualityAdmission": false,
+  "temporalAdmission": false
+}

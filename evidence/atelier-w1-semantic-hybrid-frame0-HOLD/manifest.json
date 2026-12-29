@@ -1,0 +1,208 @@
+{
+  "terminal": "HOLD_W1_FRAME0_SEMANTIC_HYBRID",
+  "priorGuidedHOLD": "afd7953e4b8be0e32281ef0217a798b1b09ef6cc",
+  "sourceW1Fixed192": "b273c78ab82d78748a665cc7108b584d425e97bf",
+  "policy": {
+    "all14SourceClothRoles": true,
+    "weights": {
+      "cloth": 0.5,
+      "outerRing1": 0.25,
+      "outerRing2": 0.125,
+      "outside": 0
+    },
+    "neighbor": "8-neighbor morphological; no image-value/ROI tuning",
+    "frame0": {
+      "ownerSHA": "31481c4e2fd398a17c6e842f8bac059fce92c3c7103dab18409488abe0244e47",
+      "weightSHA": "120b198c9817388f7b6bd5fe0f0cf7899c32218b0992e5fdc9ca87362f7cd0c8",
+      "counts": [
+        53023,
+        722,
+        925,
+        2930
+      ]
+    },
+    "frame4": {
+      "ownerSHA": "35bb28544df6101130da216dae203aa93882c91b4bba6c3157e9c648439bed8c",
+      "weightSHA": "1e494dfbf8744ae5d0eee2a77a7716cc8cfaaace4381a0d6782babbeb912a6ac",
+      "counts": [
+        53349,
+        663,
+        798,
+        2790
+      ],
+      "historicalPNG": "05887bbf31de7d9bf278b7273ae2d93ec60a1a7c838ed092aac5f7ee758a8329",
+      "historicalReceipt": "4bf0be2d887de49fa80db27b376c7acd9d4eb8abbf653812a46f3bfc47f08071",
+      "pureROIs": {
+        "ceiling": [
+          130,
+          5,
+          170,
+          20
+        ],
+        "rearWall": [
+          173,
+          54,
+          208,
+          87
+        ],
+        "floor": [
+          120,
+          122,
+          190,
+          155
+        ],
+        "coat": [
+          291,
+          114,
+          297,
+          124
+        ],
+        "jacket": [
+          279,
+          108,
+          287,
+          118
+        ]
+      },
+      "edgesOwnerOnly": {
+        "wallFloorX": [
+          155,
+          195
+        ],
+        "stockDoorRows": [
+          60,
+          83
+        ],
+        "coatRightRows": [
+          103,
+          119
+        ]
+      },
+      "executed": false,
+      "scope": "source-only holdout retained; no heavy retuning or new actual now"
+    }
+  },
+  "actual": {
+    "passed": 51,
+    "total": 54,
+    "failed": [
+      "rightCoatReferenceLinearMean5pct",
+      "rightCoatReferenceLinearMedian10pct",
+      "rightCoatCoarseDetailReferenceStd80to125"
+    ],
+    "coatRawMeanRelative": 0.07342379374247335,
+    "coatRawMedianRelative": 0.10555331402204386,
+    "coatCoarseStdRatio": 0.6035651363400125,
+    "coatCoarseErrorImproved": [
+      3.178654414847229,
+      2.970711578337195
+    ],
+    "jacketCoarseStdRatio": 1.0420856763381157,
+    "exactConvexBlend": true,
+    "outsideExactGuided": true,
+    "raw192NotUsedInConstruction": true,
+    "coatNoiseDrop": 0.5131908360211523,
+    "jacketNoiseDrop": 0.4936075194565591,
+    "pipelineSeconds": 76.26946901899646,
+    "blendSeconds": 0.0009477159983362071,
+    "reference192Seconds": 146.15248172299835,
+    "pipelineRatio": 0.5218486071522849,
+    "qualityAdmission": false,
+    "videoAdmission": false,
+    "temporalAdmission": false,
+    "frame4NotExecuted": true
+  },
+  "runners": {
+    "frame0": {
+      "blend0": {
+        "oid": "1b1764f955b79cfc7489ea1b027317592b3cd755",
+        "exact": true
+      },
+      "display0": {
+        "oid": "32bd7e8de630292379d2382ee6776bfec8ebcb11",
+        "exact": true
+      },
+      "extract4": {
+        "oid": "4cb5a55542364215b51463f98638b69cae9ea621",
+        "exact": true
+      },
+      "capture4": {
+        "oid": "8f48ded1842ed825873d21cced7c6f9caf73d5ab",
+        "exact": true
+      },
+      "audit0": {
+        "oid": "15183e9538e18a142aed25db15d9083ad88c8f91",
+        "exact": true
+      },
+      "correctedAudit0": "181a11ec85217d5a0b68382641e629c801c44ba4",
+      "initialAuditReturnLabelSourceOnly": "15183e9538e18a142aed25db15d9083ad88c8f91"
+    },
+    "frame4": {
+      "displayHybrid4": {
+        "oid": "a798a776d08bb3f3ba43f290f945f666a9eebebb",
+        "exact": true
+      },
+      "display4": {
+        "oid": "8a7ff535a4ba4e11af54b5154b81d97a84e978be",
+        "exact": true
+      },
+      "blend4": {
+        "oid": "c949de4bb3f6270c358b05319f4f6066603e23f0",
+        "exact": true
+      },
+      "filter4": {
+        "oid": "d1598fc882e0d160d50f6531eb250c48548235eb",
+        "exact": true
+      },
+      "audit4": {
+        "oid": "a3ee17594fd28ad73bf731e435e1cb0165f81c75",
+        "exact": true
+      }
+    }
+  },
+  "files": {
+    "C-hybrid.pfm": {
+      "bytes": 691216,
+      "sha256": "89e643421853b8e984608761e8c01b34bd076af3e112358327d3b47c8635f29f",
+      "git": "b5bd589f2dcaf04a80ef7eca7186ef0f8d2ec7b3",
+      "mode": "100644"
+    },
+    "C-hybrid.png": {
+      "bytes": 61165,
+      "sha256": "d537b74003bb908cf0381bbefea8919b4ad202f39fca439b6c8bbeff7a6576ac",
+      "git": "e3366bb32382baddc14466c4608fbc725d50deed",
+      "mode": "100644"
+    },
+    "blend-receipt.json": {
+      "bytes": 1916,
+      "sha256": "d6aa1562e8c36201e20991714eff194296d59f5dc81be28a940259aaca46111b",
+      "git": "436a330d8d9cf888418542827028ae25bc8eaf91",
+      "mode": "100644"
+    },
+    "display-hybrid.json": {
+      "bytes": 627,
+      "sha256": "0ffb9282a1f96f29ae55caf2c147db36bc9abc992282e6544bc8c9f79b195a71",
+      "git": "74efa7c33f970144d63afa721aacb4baae61b9bd",
+      "mode": "100644"
+    },
+    "independent-hybrid.json": {
+      "bytes": 13232,
+      "sha256": "916b552c1a304b9ccdbe601e0c2759595d75fe16ab4a9526bd81bdcc560375f8",
+      "git": "8cf640c5b7ae5abdc1e4712938d4939aa21ac191",
+      "mode": "100644"
+    },
+    "weight.npy": {
+      "bytes": 230528,
+      "sha256": "57d18d52ede33e8108ee5f2d4a88b5c6403367909efe3f300e147fe3172bbc41",
+      "git": "e8b7a643da72e321b80fba011d9be5d418961695",
+      "mode": "100644"
+    },
+    "atelier-w1-semantic-display0-actual.log": {
+      "bytes": 168,
+      "sha256": "c5ec5671c76b05f3e78cdf2b822c09cd5faca45fc521a4895d39928d296e5840",
+      "git": "99eabe26099b78fe114206f95da9022e43255693",
+      "mode": "100644"
+    }
+  },
+  "verification": "All 7 actual output/log Git OIDs exact. Source-only frame4 runners retained with fixed owner weights/independent actual reference gates; no new frame4 actual. Prior guided 45/50 HOLD stays, no retuning, no branch/public or production admission."
+}
