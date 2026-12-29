@@ -1,0 +1,54 @@
+{
+  "terminal": "ATELIER_DRAWING_CHAIN_1327_DORMANT_PURE_COORDINATOR_PREREG",
+  "newDevelopmentBaseline": {
+    "branchHeadPrefixObservedByRoot": "9fac25b5896",
+    "source": [1317, "c70aba0eb49005fb1e50b2869d450c227c74355ac690c5c11bd5f24326faa6ce"],
+    "localStage": "/tmp/floor-point-ghost-precision1317-v2-private",
+    "priorAdoptedSource": [1317, "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"],
+    "onlyTwoDiffPaths": ["src/components/FloorPointPlacementPilotControls.tsx", "src/AppFloorPointPilot.test.tsx"],
+    "scripts": [66, "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"]
+  },
+  "candidate": [1327, "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"],
+  "stageScope": "Eight existing independently scoped source/test additions exact plus pure coordinator and contract test, all 1317 prior source files and Vite config untouched. No import from ordinary App/ExportPanel/runtime graph.",
+  "privateFlag": {
+    "name": "VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE",
+    "literalOnly": "1",
+    "actualViteInjection": false,
+    "runtimeDefault": false,
+    "conflicts": ["VITE_FLOOR_POINT_PLACEMENT_PILOT", "VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE", "VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE", "VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE", "VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE"],
+    "combinedBehavior": "throw build configuration error only when new flag and another exact-1 private flag coexist",
+    "userStateCanEnable": false
+  },
+  "sequentialRootExecution": [
+    "python stage-target-tsc.py stage --payload /tmp/atelier-drawing-chain-1327-payload",
+    "python stage-target-tsc.py target (5 files,13 tests)",
+    "python stage-target-tsc.py app-tsc",
+    "python stage-target-tsc.py node-tsc",
+    "python stage-target-tsc.py verify",
+    "python build-prereg.py default-off (all 8 artifacts direct byte exact to new Ghost default off)",
+    "python build-prereg.py flag-on-unwired (all 8 artifacts direct byte exact; private markers absent because source intentionally unwired)",
+    "python stage-target-tsc.py verify"
+  ],
+  "fullRegressionPrereg": {"prior": [502,5059], "candidateExpected": [507,5072], "command": "./node_modules/.bin/vitest run --maxWorkers=1 --exclude evidence/**", "notRun": true},
+  "normalOutputsSeparateActualGate": {
+    "status": "PENDING not implied by static build parity",
+    "precondition": "Before App hook/adoption, use latest compact-native/raw4 normal export harness and exact accepted baseline references. Pin source/project/options/time/library inputs; ordinary renderer must not invoke private chain.",
+    "arms": "A0 new Ghost 1317 default / B candidate default / A1 new Ghost 1317 default, same input and device/runtime; then B private-on after hook where action is unused and after a successful private SVG action, with ordinary outputs rechecked",
+    "required": "Compare every existing normal output including ordinary SVG, DXF, CSV schedules/budget, PNG/PDF, GLB and normal ZIP as their established harness covers; compare raw bytes, not only rendered appearance or archive member names. Preserve inherited deliberate negative HIBIKI single-sheet continuation HOLD; do not manufacture/truncate output or relax thresholds.",
+    "noReconstruction": "If a normal exporter is unsupported in this environment, report separate HOLD and retain prior receipts; do not claim all normal outputs exact from 8 build artifacts.",
+    "noNewOutputFormat": "Private chain emits only final reference SVG; no PDF/PNG/DXF/GLB/ZIP or ordinary export path."
+  },
+  "futureAppWiringSeparate": {
+    "scope": "Exact App.tsx SHA cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601; ExportPanel.tsx SHA 19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd; Vite baseline SHA 57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354. Future private transform only if new flag on, with inverse exact and configuration conflict checks. Keep pure flag resolver lightweight and separate before config import if necessary.",
+    "ui": "One private SVG action, compact Japanese \"日本語参考図面（試験）\"; only exact ATELIER canonical+ordinary source pair and level, not document-owned flag. No generic fallback; fail clear if timestamp/source differs. Don't use a pathname or user-supplied reference SVG as authority.",
+    "async": "Single action lease; no concurrent ordinary export or another private action; capture native clone and live owner/history epoch, recheck current project/level/current full capture and epoch before creating download; stale/cancel/failure no download, no state writes, focus restored. Pure coordinator only checks caller object, not replacement of React state object.",
+    "browserGate": "1440/390/320 px keyboard/touch/focus/44px, disabled default absent, private-only exact accepted A0/B and wrong source/level visibly fail closed; no document JSON/history/cost mutations. Standard exports and other flags retained.",
+    "publication": "No public activation, JIS certification, physical installation or construction/permit use; reference only."
+  },
+  "HIBIKISeparate": "Dense JIS multi-sheet continuation packaging is separate; inherited negative single sheet gate remains unchanged.",
+  "actualUnitRun": false,
+  "actualBuildRun": false,
+  "actualNormalExports": false,
+  "actualBrowser": false,
+  "adoption": false
+}
