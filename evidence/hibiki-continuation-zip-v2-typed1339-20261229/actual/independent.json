@@ -1,0 +1,86 @@
+{
+  "terminal": "HIBIKI_V2_ZIP_TYPED_1339_INDEPENDENT_ACTUAL_RAW_REFERENCE_ONLY",
+  "source": [
+    1339,
+    "c7b5da692a6b3ce1dd6e0e2576ee185b365f8651265bf30bf2f833780cf02fd1"
+  ],
+  "archiveBytes": 89453,
+  "archiveSHA256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+  "memberProofs": [
+    {
+      "path": "README.txt",
+      "bytes": 645,
+      "sha256": "664047abbb958625e9b4317ee432e1efb045afbd4a54cf9e404e149b08367465",
+      "crc32": "54ce1f36"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 43502,
+      "sha256": "82fef6ac72db485e99ffb42dab82c313843e01cba1888af9c478f326a682a33e",
+      "crc32": "ed60f6d7"
+    },
+    {
+      "path": "sheets/A-01-Z01.svg",
+      "bytes": 19348,
+      "sha256": "80fc91346e144c59910bedc22899d81f439ed63ab7370cdca17a462444f619c4",
+      "crc32": "86eacbdd"
+    },
+    {
+      "path": "sheets/A-01-O01.svg",
+      "bytes": 25510,
+      "sha256": "5b394b63a3bd18bdd9cb03d39bc80960240eae73007fb1a4b84d0dd7b9759e77",
+      "crc32": "c2e1f3ac"
+    }
+  ],
+  "rows": [
+    9,
+    7
+  ],
+  "priorFullWidthPagesDirectExact": true,
+  "oldV1ZipRawExact": true,
+  "ordinaryDxfRawExact": true,
+  "ordinaryPrimaryHold": true,
+  "originalTscHoldPreserved": true,
+  "typeAnnotationInverseSourceExact": true,
+  "targetTestSemanticsExact": true,
+  "bothBuildsAll8DirectByteExact": true,
+  "validation": [
+    {
+      "gate": "target",
+      "terminal": "TARGET_PASS_ONLY",
+      "receiptSHA256": "8c6f0c350e8b9ce062766713e7911bdbc16d11bf00f249c1cd64839bfba46f4d",
+      "logSHA256": "c25d1df782f8259a95fce4232eb8a6f474f7dd90a104eb8da043cfdf0fb89a03"
+    },
+    {
+      "gate": "app-tsc",
+      "terminal": "APP-TSC_PASS_ONLY",
+      "receiptSHA256": "0062367f5e67b952af32df5fa377fe49b7f4575c938b21ca0d9001a70234965b",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "node-tsc",
+      "terminal": "NODE-TSC_PASS_ONLY",
+      "receiptSHA256": "91c588442c6b87e048b1f735ab328a6366f8bf454f6625c8a137e76e67673bde",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "build-default-off",
+      "terminal": "HIBIKI_CONTINUATION_ZIP_V2_1339_TYPED_DEFAULT-OFF_STATIC_PASS_ONLY",
+      "receiptSHA256": "8fefcb2db482b1c7a0ae6fef19ee47649a471b2de05b9f62cd3667376f9eb92a",
+      "logSHA256": "d6392021d46df5035d47047e3ecaf61d8b8d9299ad0674107882ab748abfb9fd"
+    },
+    {
+      "gate": "build-private-on",
+      "terminal": "HIBIKI_CONTINUATION_ZIP_V2_1339_TYPED_PRIVATE-ON_STATIC_PASS_ONLY",
+      "receiptSHA256": "fb5b1c7025b261785d0d0c809797e8fc319e1dd8ad129e77d87cedddbcce2ce0",
+      "logSHA256": "3a947feef592619080533e8123ca73e5990a34dfd39be4fbb62fcf573ce7883d"
+    }
+  ],
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "publicExport": false,
+  "rerendered": false,
+  "adoption": false
+}
