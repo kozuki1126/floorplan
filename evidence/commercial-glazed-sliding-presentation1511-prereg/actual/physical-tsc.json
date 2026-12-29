@@ -1,0 +1,30 @@
+{
+  "terminal": "PASS_EXEC_ONLY",
+  "source": [
+    1511,
+    "9c8a74da9d7a22951562c6196b9c2eb18b659961199ec71f44dba3d6275551ef"
+  ],
+  "actualExit": 0,
+  "planSHA256": "caedc3d73294e5779802a5e3469380ab623bf94f62b572250839801b3eb4246a",
+  "before": {
+    "memKiB": 4687844,
+    "workspaceFreeBytes": 423792640,
+    "tmpFreeBytes": 1529909248
+  },
+  "after": {
+    "memKiB": 4690000,
+    "workspaceFreeBytes": 423792640,
+    "tmpFreeBytes": 1529880576
+  },
+  "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "noAdoption": true
+}

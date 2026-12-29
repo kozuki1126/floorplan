@@ -1,0 +1,32 @@
+{
+  "terminal": "PASS_EXEC_ONLY",
+  "source": [
+    1511,
+    "18b106a17fe795701ae67865a717ed7b4020b1adcf710f2ee62dcc999361b78b"
+  ],
+  "actualExit": 0,
+  "planSHA256": "caedc3d73294e5779802a5e3469380ab623bf94f62b572250839801b3eb4246a",
+  "before": {
+    "memKiB": 4753740,
+    "workspaceFreeBytes": 423796736,
+    "tmpFreeBytes": 1578340352
+  },
+  "after": {
+    "memKiB": 4724676,
+    "workspaceFreeBytes": 423792640,
+    "tmpFreeBytes": 1578336256
+  },
+  "logSHA": "7134cfe1a6d09b7299db6dbcf1d9b02fc107dabf76fc5a5e020d6e32e6a539e6",
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "src/lib/openingPresentationStyleV1.test.ts",
+    "src/lib/commercialGlazedSlidingPrivateBuildV1.test.ts",
+    "src/components/OpeningPresentationStyleControlV1.test.tsx",
+    "--maxWorkers=1"
+  ],
+  "noAdoption": true
+}
