@@ -1,0 +1,123 @@
+{
+  "status": "PASS_ACTUAL_TARGETS_50_AND_TSC3_ONLY",
+  "stageSource": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "transformedSource": [
+    1481,
+    "86ac1aa129633c44ad8ee238bb9389f9a0f933dcd72376f24aeabf36a150a0b5"
+  ],
+  "baseAppUnchanged": true,
+  "transportExact2": true,
+  "proofRows": [
+    {
+      "phase": "target-off",
+      "actualExit": 0,
+      "preMemKiB": 5115808,
+      "mode": "off",
+      "logSHA": "22bd163cf9aaedd6bc90bd68c25751d2013e63dd24149eeb209c753fe640ff7a",
+      "targetFiles": 7,
+      "targetTests": 25
+    },
+    {
+      "phase": "target-archive-v3",
+      "actualExit": 0,
+      "preMemKiB": 5082808,
+      "mode": "archive-v3",
+      "logSHA": "94b06d040001fda66b09cb1eeb96ebca5a7a3e9a6b9887f6067e9ec5cba90256",
+      "targetFiles": 7,
+      "targetTests": 25
+    },
+    {
+      "phase": "app-tsc",
+      "actualExit": 0,
+      "preMemKiB": 5091816,
+      "mode": "off",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "targetFiles": null,
+      "targetTests": null
+    },
+    {
+      "phase": "node-tsc",
+      "actualExit": 0,
+      "preMemKiB": 5095368,
+      "mode": "off",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "targetFiles": null,
+      "targetTests": null
+    },
+    {
+      "phase": "transformed-app-tsc",
+      "actualExit": 0,
+      "preMemKiB": 5029736,
+      "mode": "off",
+      "logSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "targetFiles": null,
+      "targetTests": null
+    }
+  ],
+  "actualLogs": [
+    {
+      "file": "stage.json",
+      "bytes": 249,
+      "sha256": "67d4a1101ff96851a27efad1c6d599f08d050e7715f3540db7003a9745c3b6f2"
+    },
+    {
+      "file": "target-off.json",
+      "bytes": 867,
+      "sha256": "373eb9c833ee901cfb030bd7b196020c63db84d8c7379d2f070d35793e233fbc"
+    },
+    {
+      "file": "target-off.log",
+      "bytes": 270,
+      "sha256": "22bd163cf9aaedd6bc90bd68c25751d2013e63dd24149eeb209c753fe640ff7a"
+    },
+    {
+      "file": "target-archive-v3.json",
+      "bytes": 874,
+      "sha256": "4f1b255b13fa7fef1e5b217648b07490a3879e1626b3f9b111a48b8159aefd9e"
+    },
+    {
+      "file": "target-archive-v3.log",
+      "bytes": 270,
+      "sha256": "94b06d040001fda66b09cb1eeb96ebca5a7a3e9a6b9887f6067e9ec5cba90256"
+    },
+    {
+      "file": "app-tsc.json",
+      "bytes": 436,
+      "sha256": "63082bc01b9dd273d18fe0fdc3f5a5904288fb8daca63099157e34e2ed41da33"
+    },
+    {
+      "file": "app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "node-tsc.json",
+      "bytes": 437,
+      "sha256": "f59cb8b9772f00c266949bdd49d3e42f5d12b705194168868c4b8c93d2aaac6d"
+    },
+    {
+      "file": "node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "transformed-app-tsc.json",
+      "bytes": 436,
+      "sha256": "6e7a768ae63b13b5c61fd9b81c17a9adec08dd0cc26202793f0077d714b91411"
+    },
+    {
+      "file": "transformed-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "wholeVisual": "HOLD",
+  "actualBuild": false,
+  "actualRaw": false,
+  "actualBrowser": false,
+  "publicActivation": false,
+  "normalRegistryMutation": false
+}
