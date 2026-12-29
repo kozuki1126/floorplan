@@ -10,6 +10,7 @@ import {resolveHibikiContinuationDrawingReferencePrivateBuildV2,transformHibikiC
 import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPrivateAppV3,transformHibikiLinkedPrimaryPrivatePanelV3} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV3';
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
 import {resolveFosPrivateReferenceBuildV1,transformFosPrivateReferenceAppV1} from './src/lib/fosPrivateReferenceBuildTransformV1';
+import {resolveHibikiLinkedPrimaryPrivateBuildV4,transformHibikiLinkedPrimaryPrivateAppV4,transformHibikiLinkedPrimaryPrivatePanelV4} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV4';
 import {resolveArchiveGeneratedPrivateBuildV1,transformArchiveGeneratedPrivateAppV1} from './src/lib/archiveGeneratedPrivateBuildTransformV1';
 import {resolveFloorPointExtendedPrivateBuildV2,transformFloorPointExtendedIntentV2,transformFloorPointExtendedInspectorV2} from './src/lib/floorPointExtendedPrivateBuildV2';
 
@@ -22,6 +23,7 @@ const openingPairPrivate=resolveOpeningPairPrivateBuild(process.env);
 const atelierReferencePrivate=resolveAtelierDrawingReferencePrivateBuildV1(process.env);
 const hibikiContinuationPrivate=resolveHibikiContinuationDrawingReferencePrivateBuildV2(process.env);
 const hibikiLinkedPrimaryPrivate=resolveHibikiLinkedPrimaryPrivateBuildV3(process.env);
+const hibikiLinkedPrimaryV4Private=resolveHibikiLinkedPrimaryPrivateBuildV4(process.env);
 const fosPrivateReference=resolveFosPrivateReferenceBuildV1(process.env);
 const archiveGeneratedPrivate=resolveArchiveGeneratedPrivateBuildV1(process.env);
 const floorPointExtended=resolveFloorPointExtendedPrivateBuildV2(process.env);
@@ -53,6 +55,13 @@ const hibikiLinkedPrimaryPlugin:Plugin={name:'floorplan-private-hibiki-linked-pr
   if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   return null;
 }};
+const hibikiLinkedPrimaryV4Plugin:Plugin={name:'floorplan-private-hibiki-linked-primary-v4',enforce:'pre',transform(code,id){
+  const path=id.replace(/\\/g,'/');
+  if(path===openingPairAppPath)return {code:transformHibikiLinkedPrimaryPrivateAppV4(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===openingPairPanelPath)return {code:transformHibikiLinkedPrimaryPrivatePanelV4(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  return null;
+}};
 const fosPrivateReferencePlugin:Plugin={name:'floorplan-private-fos-reference-v1',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
   return path===openingPairAppPath?{code:transformFosPrivateReferenceAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
@@ -75,9 +84,9 @@ const pilotAliases=[
 ];
 export default defineConfig({
   assetsInclude: ['**/*.glb'],
-  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}) },
+  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private?[hibikiLinkedPrimaryV4Plugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },
