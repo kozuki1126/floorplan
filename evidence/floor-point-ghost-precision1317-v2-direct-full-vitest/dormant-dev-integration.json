@@ -1,0 +1,45 @@
+{
+  "terminal": "DORMANT_PRIVATE_SOURCE_INTEGRATION_DEVELOPMENT_BRANCH_ONLY",
+  "priorSource": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "integratedSource": [
+    1317,
+    "c70aba0eb49005fb1e50b2869d450c227c74355ac690c5c11bd5f24326faa6ce"
+  ],
+  "changedPaths": [
+    {
+      "path": "src/components/FloorPointPlacementPilotControls.tsx",
+      "previousGit": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+      "nextGit": "d649bc902af3172ca9b137d5079f5987c5f0051d"
+    },
+    {
+      "path": "src/AppFloorPointPilot.test.tsx",
+      "previousGit": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+      "nextGit": "b17a730d54436c69abacf391dbf136b017ff248c"
+    }
+  ],
+  "proofs": {
+    "target": "fb316076efc45b5ebb1c5c180b9da7628fd4a084",
+    "static": "73349ca7654d8397825bb8b48c6d724643d90b46",
+    "directVitest": "12f7eb8c7ef1af371dffbe5d13ace059e2b754ce"
+  },
+  "observed": {
+    "directVitestFiles": 502,
+    "directVitestTests": 5059,
+    "appNodeTypecheck": true,
+    "offAll8Exact": true,
+    "floorABAFreshAll8BaselineExact": true
+  },
+  "privateFlagDefaultOff": true,
+  "documentGateHistorical610Requalified": false,
+  "browserActual": false,
+  "uiEventsActual": false,
+  "raw4Actual": false,
+  "nativePlacementAdoption": false,
+  "publicActivation": false,
+  "publicDeployment": false,
+  "mainChanged": false,
+  "scope": "Integrate only the two already-tested private-pilot source paths into the requested development branch; does not enable the pilot or replace the default app; keep exact adopted prior source pinned for other independent candidates and future composition. User-authorized development branch integration; no claim of real browser, full npm package/documentation gate, or physical approval."
+}

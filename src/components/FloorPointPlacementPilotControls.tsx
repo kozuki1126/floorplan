@@ -6,7 +6,30 @@ export interface FloorPointPilotCanvasSession {
  label:string; point:FloorPointTicks|null; result:FloorPointPreview|null; chosen:boolean; rotation:FloorPointQuarterTurn; numericDirty:boolean; onNumericEdit:()=>void;
  onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onRotate:()=>void;onCancel:()=>void;onConfirm:()=>void;
 }
-export function floorPointDraftMayCommit(draft:Pick<FloorPointPilotCanvasSession,'numericDirty'|'chosen'|'result'|'rotation'>):boolean{return !draft.numericDirty&&draft.chosen&&draft.result?.ok===true&&draft.result.ghost.rotation===draft.rotation;}
+type PreviewDraft=Pick<FloorPointPilotCanvasSession,'point'|'result'|'rotation'|'numericDirty'>&(
+ {presetId:FloorPointPilotCanvasSession['presetId']}|{lease:{presetId:FloorPointPilotCanvasSession['presetId']}}
+);
+/** A visible or confirmable draft must represent the exact preview sample, not
+ * a previously valid result at a different centre or acquisition mode. App's
+ * lease selects the expected preset; the canvas provides the same preset ID. */
+export function floorPointPreviewMatches(draft:PreviewDraft):boolean{
+ const point=draft.point,result=draft.result;
+ const presetId='presetId'in draft?draft.presetId:draft.lease.presetId;
+ const mm=FLOOR_POINT_PILOT_PRESETS[presetId]?.mm;
+ if(draft.numericDirty||!point||result?.ok!==true||!mm||result.presetId!==presetId||result.ghost.assetPresetId!==presetId||result.ghost.rotation!==draft.rotation)return false;
+ const p=result.point,[w,d,h]=mm,x=point.xDeciMm-w*5,y=point.yDeciMm-d*5;
+ return p.xDeciMm===point.xDeciMm&&p.yDeciMm===point.yDeciMm&&p.snap===point.snap&&p.gridDeciMm===point.gridDeciMm
+  &&result.dimensionsMm[0]===w&&result.dimensionsMm[1]===d&&result.dimensionsMm[2]===h
+  &&result.cornerDeciMm[0]===x&&result.cornerDeciMm[1]===y&&result.ghost.x===x/10000&&result.ghost.y===y/10000
+  &&result.ghost.width===w/1000&&result.ghost.depth===d/1000&&result.ghost.height===h/1000;
+}
+export function floorPointDraftMayCommit(draft:PreviewDraft&Pick<FloorPointPilotCanvasSession,'chosen'>):boolean{return draft.chosen&&floorPointPreviewMatches(draft);}
+/** Presentation only. Selected is an uncommitted draft, never placement/physical admission. */
+export function floorPointGhostPresentation(session:Pick<FloorPointPilotCanvasSession,'presetId'|'point'|'result'|'numericDirty'|'chosen'|'rotation'>):'none'|'hover'|'selected'|'blocked' {
+ if(!session.point)return 'none';
+ if(!floorPointPreviewMatches(session))return 'blocked';
+ return floorPointDraftMayCommit(session)?'selected':'hover';
+}
 export function floorPointMmText(t:number){return (t/10).toFixed(1);}
 export function parseFloorPointMmText(s:string):number|null{
  if(!/^-?\d{1,6}(?:\.\d)?$/.test(s.trim()))return null;
@@ -23,8 +46,12 @@ export function FloorPointPilotGhost({session,scale}:{session:FloorPointPilotCan
  const [w,d]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
  const cx=session.point.xDeciMm/10000,cy=session.point.yDeciMm/10000;
  const x=cx-w/2000,y=cy-d/2000;
- const valid=!session.numericDirty&&session.result?.ok===true&&session.result.ghost.rotation===session.rotation;
- return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={valid?'#26b986':'#e25454'} fillOpacity={.22} stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale} strokeDasharray={`${7/scale} ${4/scale}`}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={valid?'#118459':'#bf2626'} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale}/></g>
+ const state=floorPointGhostPresentation(session);
+ const valid=state==='hover'||state==='selected';
+ const stroke=state==='hover'?'#185b9f':state==='selected'?'#118459':'#bf2626';
+ const fill=state==='hover'?'#4c9edb':state==='selected'?'#26b986':'#e25454';
+ const dash=state==='selected'?undefined:state==='hover'?`${7/scale} ${4/scale}`:`${2/scale} ${4/scale}`;
+ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-commit-state={state} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={fill} fillOpacity={.22} stroke={stroke} strokeWidth={2/scale} strokeDasharray={dash}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={stroke} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={stroke} strokeWidth={2/scale}/></g>
 }
 export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession}){
  const [x,setX]=useState(''),[y,setY]=useState('');
@@ -33,7 +60,8 @@ export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvas
  const [w,d,h]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
  const currentX=parseFloorPointMmText(x),currentY=parseFloorPointMmText(y);
  const exactShown=!!session.point&&currentX===session.point.xDeciMm&&currentY===session.point.yDeciMm;
- const status=session.numericDirty?'座標未確認 · 座標確認を押す':session.result?.ok?'閉形状の位置候補':session.result?issues[session.result.reason]??'位置未確認':'図面をタップ・クリック';
+ const presentation=floorPointGhostPresentation(session);
+ const status=session.numericDirty?'座標未確認 · 座標確認を押す':presentation==='selected'?'点を選択済み・未配置':presentation==='hover'?'候補点をクリック・タップ':session.result&&!session.result.ok?issues[session.result.reason]??'位置未確認':presentation==='blocked'?'位置未確認':'図面をタップ・クリック';
  const apply=()=>{const px=parseFloorPointMmText(x),py=parseFloorPointMmText(y);if(px===null||py===null)return;session.onPoint(floorPointTicksFromNumeric(px,py),true);};
  const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();return;}if((event.target as HTMLElement).tagName==='INPUT'&&event.key==='Enter'){event.preventDefault();apply();return;}if((event.target as HTMLElement).tagName!=='INPUT'&&floorPointRotateShortcut(event)){event.preventDefault();session.onRotate();}};
  return <section data-floor-point-controls="" aria-label="図面配置候補" onKeyDown={key} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>
