@@ -1,0 +1,1041 @@
+{
+  "status": "PASS_ALTERNATE_HOSTED_V8_ALL_3_LOD_RAW_REFERENCE_ONLY",
+  "execution": "hosted V8 isolate, independent JS, connected archive fetch; no VM raw verifier, no Blender execution",
+  "connectedCommit": "cb6c8682159180628affb7e5b7c935c134ee38af",
+  "archiveSHA256": "ea6c7f7d34cea55551fafd77d877ce8c66dfc5c21a2a84b71974d60c8a5f00cb",
+  "archiveBytes": 163265,
+  "archiveMembers": [
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-far.glb",
+      "sha256": "dd7d5f490430a38c0752c40cfeab154f4767d7442d9bf500f1af185a40bebe6c",
+      "bytes": 27516
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-far.json",
+      "sha256": "bff75b7b611517a7812d02aff06bba29ed22be4c421b511a63f9d1b8e94afa45",
+      "bytes": 2677
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-mid.glb",
+      "sha256": "abcd72019bd2dc240fa707b7989058e78a89b52751a850977ff4fff763665914",
+      "bytes": 46820
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-mid.json",
+      "sha256": "cd17999a40bbbb87dc4fc99fffd1cf2d86cbce617062a8fcfd0b0a6a4e989618",
+      "bytes": 2678
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-near.glb",
+      "sha256": "f92970ccb1971eb3818f1ac13321585ca188daa50bd0773e7b0b2f484e0110cf",
+      "bytes": 82728
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED-near.json",
+      "sha256": "573e0acd4ef3b9a1fd7ec48586fe61455af2ac167d8acc361b093bcc334a59ba",
+      "bytes": 2680
+    },
+    {
+      "path": "actual-NEW/lixil-s202a-bw1-bare-ceramic-reference-UNADOPTED.blend",
+      "sha256": "598815e929160a4a1cc311aefd2ce3e4e4f26e3de8e1de20afc72ead028160a4",
+      "bytes": 598416
+    },
+    {
+      "path": "actual-run/generate.log",
+      "sha256": "35c263a0fd9aadc4883db8893cd2415d119064e41f5ed22070ecb46c7df58b18",
+      "bytes": 1957
+    },
+    {
+      "path": "actual-run/run-receipt.json",
+      "sha256": "1c761c381192fe5e368ab5ed24e2495d49ad6f4786f503a906da934e28fa307a",
+      "bytes": 2032
+    },
+    {
+      "path": "continuation-prereg/run-verify-only.py",
+      "sha256": "c511f206f132fb3d7ca1f30a0f9d688ed10c03dba0d003239ce4f5b9dbaef5dd",
+      "bytes": 3074
+    }
+  ],
+  "sourceStaticReceiptGit": "da2cda26b1312fcb5f14f368d69861d001e1fa2a",
+  "sourceStaticReceiptSHA256": "e9a7843162b73acc761dce16caa04a64007ce53a52d6f7a7cd6be51c270c3fc7",
+  "transportSourceSHA256": "0ce7bed7d65d73a43512f08739f938bcce5a5258a27c160ba128a77fd336ebf8",
+  "geometryVerifierSourceSHA256": "93b38166f8f5ab0c10ae0bff8566b861d20b06088b2ddcf647c950a1852f7590",
+  "originalPythonRawVerification": "NOT_EXECUTED_RESOURCE_GATE_HOLD_BOTH_ATTEMPTS",
+  "originalPythonFirstPreGateKiB": 4979128,
+  "originalPythonSecondPreGateKiB": 4992704,
+  "gateKiB": 5000000,
+  "secondHOLDReceiptSHA256": "52306d961aa2c6a20305f814e66e7a635735196cf0ade53139e03edc148b1aa0",
+  "rows": [
+    {
+      "source": {
+        "lod": "near",
+        "parts": 5,
+        "sourceBoundsMm": [
+          [
+            -280,
+            280
+          ],
+          [
+            -230,
+            230
+          ],
+          [
+            0,
+            630
+          ]
+        ],
+        "triangleCounts": {
+          "basin": 1152,
+          "back": 384,
+          "wings": 152,
+          "rim_cover": 12
+        },
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.99999999999997,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 630,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230,
+            "role": "rim_cover"
+          }
+        ]
+      },
+      "sourceStaticReceiptParity": true,
+      "metadata": {
+        "lod": "near",
+        "sha256": "573e0acd4ef3b9a1fd7ec48586fe61455af2ac167d8acc361b093bcc334a59ba",
+        "exactMetadata": true
+      },
+      "actual": {
+        "lod": "near",
+        "bytes": 82728,
+        "sha256": "f92970ccb1971eb3818f1ac13321585ca188daa50bd0773e7b0b2f484e0110cf",
+        "boundsMm": [
+          [
+            -280.0000011920929,
+            280.0000011920929
+          ],
+          [
+            -230.00000417232513,
+            230.00000417232513
+          ],
+          [
+            0,
+            629.9999952316284
+          ]
+        ],
+        "triangles": {
+          "basin": 1152,
+          "back": 384,
+          "wings": 152,
+          "rim_cover": 12
+        },
+        "draws": 4,
+        "exactSourceTriangleWinding": true,
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232516,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330.00001311302185,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 629.9999952316284,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230.00000417232513,
+            "role": "rim_cover"
+          }
+        ],
+        "nativeAdmission": false,
+        "visualAdmission": false,
+        "physicalSupport": false,
+        "functionalDrainage": false
+      },
+      "actualNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "syntheticPositive": {
+        "bytes": 135820,
+        "sha256": "ffb014ae25857fac0108a17d7c3831e2be1477f0df653efe2ed98090f824fd77",
+        "rays": 25
+      },
+      "syntheticNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ]
+    },
+    {
+      "source": {
+        "lod": "mid",
+        "parts": 5,
+        "sourceBoundsMm": [
+          [
+            -280,
+            280
+          ],
+          [
+            -230,
+            230
+          ],
+          [
+            0,
+            630
+          ]
+        ],
+        "triangleCounts": {
+          "basin": 576,
+          "back": 192,
+          "wings": 88,
+          "rim_cover": 12
+        },
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.99999999999997,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 630,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230,
+            "role": "rim_cover"
+          }
+        ]
+      },
+      "sourceStaticReceiptParity": true,
+      "metadata": {
+        "lod": "mid",
+        "sha256": "cd17999a40bbbb87dc4fc99fffd1cf2d86cbce617062a8fcfd0b0a6a4e989618",
+        "exactMetadata": true
+      },
+      "actual": {
+        "lod": "mid",
+        "bytes": 46820,
+        "sha256": "abcd72019bd2dc240fa707b7989058e78a89b52751a850977ff4fff763665914",
+        "boundsMm": [
+          [
+            -280.0000011920929,
+            280.0000011920929
+          ],
+          [
+            -230.00000417232513,
+            230.00000417232513
+          ],
+          [
+            0,
+            629.9999952316284
+          ]
+        ],
+        "triangles": {
+          "basin": 576,
+          "back": 192,
+          "wings": 88,
+          "rim_cover": 12
+        },
+        "draws": 4,
+        "exactSourceTriangleWinding": true,
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.99999892711642,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232516,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.99999892711637,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330.00001311302185,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 629.9999952316284,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230.00000417232513,
+            "role": "rim_cover"
+          }
+        ],
+        "nativeAdmission": false,
+        "visualAdmission": false,
+        "physicalSupport": false,
+        "functionalDrainage": false
+      },
+      "actualNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "syntheticPositive": {
+        "bytes": 70908,
+        "sha256": "a4aa879ff90fa5ae5893b5bc429af94df9a61162c39484e3f83a912c22e44406",
+        "rays": 25
+      },
+      "syntheticNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ]
+    },
+    {
+      "source": {
+        "lod": "far",
+        "parts": 5,
+        "sourceBoundsMm": [
+          [
+            -280,
+            280
+          ],
+          [
+            -230,
+            230
+          ],
+          [
+            0,
+            630
+          ]
+        ],
+        "triangleCounts": {
+          "basin": 288,
+          "back": 96,
+          "wings": 56,
+          "rim_cover": 12
+        },
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -198,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.99999999999997,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 630,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230,
+            "role": "rim_cover"
+          }
+        ]
+      },
+      "sourceStaticReceiptParity": true,
+      "metadata": {
+        "lod": "far",
+        "sha256": "bff75b7b611517a7812d02aff06bba29ed22be4c421b511a63f9d1b8e94afa45",
+        "exactMetadata": true
+      },
+      "actual": {
+        "lod": "far",
+        "bytes": 27516,
+        "sha256": "dd7d5f490430a38c0752c40cfeab154f4767d7442d9bf500f1af185a40bebe6c",
+        "boundsMm": [
+          [
+            -280.0000011920929,
+            280.0000011920929
+          ],
+          [
+            -230.00000417232513,
+            230.00000417232513
+          ],
+          [
+            0,
+            629.9999952316284
+          ]
+        ],
+        "triangles": {
+          "basin": 288,
+          "back": 96,
+          "wings": 56,
+          "rim_cover": 12
+        },
+        "draws": 4,
+        "exactSourceTriangleWinding": true,
+        "rays": [
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "drain-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-port-open",
+            "clear": true
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-front",
+            "hitMm": -197.9999989271164,
+            "role": "back"
+          },
+          {
+            "name": "faucet-ring-rear",
+            "hitMm": -230.00000417232513,
+            "role": "back"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "drain-lower-annulus",
+            "hitMm": 0,
+            "role": "basin"
+          },
+          {
+            "name": "front-rim-height",
+            "hitMm": 330.00001311302185,
+            "role": "basin"
+          },
+          {
+            "name": "back-highest",
+            "hitMm": 629.9999952316284,
+            "role": "back"
+          },
+          {
+            "name": "front-SF20L-cover",
+            "hitMm": 230.00000417232513,
+            "role": "rim_cover"
+          }
+        ],
+        "nativeAdmission": false,
+        "visualAdmission": false,
+        "physicalSupport": false,
+        "functionalDrainage": false
+      },
+      "actualNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "syntheticPositive": {
+        "bytes": 38456,
+        "sha256": "f381ebdc94853ed4fae05c531d226630a3ce1574fc38dd493d659129c24340f0",
+        "rays": 25
+      },
+      "syntheticNegativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ]
+    }
+  ],
+  "nativeAdmission": false,
+  "visualAdmission": false,
+  "physicalSupport": false,
+  "functionalDrainage": false,
+  "actualStudio": false
+}
