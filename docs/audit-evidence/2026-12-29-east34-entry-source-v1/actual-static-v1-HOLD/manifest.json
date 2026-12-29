@@ -1,0 +1,116 @@
+{
+  "schema": "east34-entry-actual-static-v1-HOLD",
+  "terminal": "HOLD_EAST34_ENTRY_ACTUAL_STATIC_ONLY",
+  "actualNoImage": true,
+  "sourceRunner": {
+    "sha256": "f3264c67ea8b5bf1486e97dea0773ebeb281b7668cebc0ba7271f44851322683",
+    "gitBlob": "55e38b3f7df4473fe752f49fb96bf434b5e359d2"
+  },
+  "actualPrivateDerivative": {
+    "bytes": 9963616,
+    "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "exactPreviousSource": true
+  },
+  "actualRoster": {
+    "native": 189990,
+    "oldSite": 90,
+    "court": 720,
+    "total": 190800,
+    "meshObjects": 987
+  },
+  "gates": {
+    "body183": true,
+    "near915": true,
+    "rawWitness33": true,
+    "closedDoorTwo": true,
+    "actualPose18": true,
+    "anchorMasks3": true,
+    "finalSourceRigGeometryExact": false,
+    "privatePaneRollbackExact": true
+  },
+  "actualRayMaxDistanceErrorMm": 0.00221390946641975,
+  "minBodyNearestMm": 499.126136302948,
+  "ownerLabels": 229,
+  "actualMaskCounts": {
+    "frame2": {
+      "door0": 6528,
+      "door1": 5334,
+      "signGlyph": 93,
+      "fictionalContext": 54573,
+      "floor": 3656
+    },
+    "frame8": {
+      "door0": 37280,
+      "door1": 28713,
+      "fictionalContext": 11504
+    },
+    "frame14": {
+      "floor": 74108,
+      "seat0Table": 3386,
+      "seat1Table": 2212,
+      "counter": 4465,
+      "pickupTable": 1297
+    }
+  },
+  "error": "TypeError(\"string indices must be integers, not 'str'\")",
+  "diagnosis": "Original accepted prefix def rig() refers global q assigned to eight virtual-light recipe. New tail loops rebind q to sample dictionaries. Last rig() zip(added,q) passed key string to historical light_row/plane, traceback confirms. Original rig initially exact; final source/rig guard not completed. No geometry/gate changes; V2 binds q as default at rig definition before loop, fresh root actual required.",
+  "successor": {
+    "sha256": "f7dc0ff4fcd5747f4e6f547409cad2df997b13a419a7532c64257f25521c3c6d",
+    "gitBlob": "900c644efc87ab19cc9faf93a8869b9ea1952f21",
+    "actual": "PENDING",
+    "scope": "Only fresh output path and immutable lexical binding fix; preserved all source/gates/recipe."
+  },
+  "files": [
+    {
+      "name": "receipt.json",
+      "fullBytes": 263540,
+      "fullSHA256": "b1b4f1f229819d343d6d3743741fda0c075b796f3c97a29041815889a7635597",
+      "parts": [
+        {
+          "name": "receipt.json.part-00.base64",
+          "oid": "73ce7e2d69e36c75c48957ffbbb350a053e82208",
+          "rawBytes": 98304,
+          "rawSHA256": "76c99c73886fd81af56a7cfd7256d9b9467b6eeeb095debcab046d436b9c3d69"
+        },
+        {
+          "name": "receipt.json.part-01.base64",
+          "oid": "0fd8069be8e06a12f6bd3dea99abe4ddb345ad75",
+          "rawBytes": 98304,
+          "rawSHA256": "388663b1e30be7662e665b7a4bff83f3ba065ac40d631075fafb50cebb9cc307"
+        },
+        {
+          "name": "receipt.json.part-02.base64",
+          "oid": "52371fbcc6b878f0adafe1d5ef050504b3f5d5c3",
+          "rawBytes": 66932,
+          "rawSHA256": "67e7042fa4037430660f1481250e8988549cb2309df744f74dcd795c58e11dcf"
+        }
+      ]
+    },
+    {
+      "name": "anchor-masks.npz",
+      "fullBytes": 25575,
+      "fullSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+      "parts": [
+        {
+          "name": "anchor-masks.npz.part-00.base64",
+          "oid": "b425674951178ca5e76b9c1ff90f3caf438d53c2",
+          "rawBytes": 25575,
+          "rawSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb"
+        }
+      ]
+    },
+    {
+      "name": "actual-static-v1-root.log",
+      "fullBytes": 42379,
+      "fullSHA256": "c340b78b8d75ac895677306eb1999e4332aeaabf81c285fa6bc4599a99ca4334",
+      "parts": [
+        {
+          "name": "actual-static-v1-root.log.part-00.base64",
+          "oid": "bc7b4f21ebc1b0a2d8b7420846d923a51fae3458",
+          "rawBytes": 42379,
+          "rawSHA256": "c340b78b8d75ac895677306eb1999e4332aeaabf81c285fa6bc4599a99ca4334"
+        }
+      ]
+    }
+  ]
+}
