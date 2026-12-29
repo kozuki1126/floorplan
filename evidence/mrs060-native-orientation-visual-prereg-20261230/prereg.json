@@ -1,0 +1,144 @@
+{
+  "status": "PREREG_IN_MEMORY_ONLY",
+  "candidatePersisted": false,
+  "nativeSourcesUnchanged": true,
+  "source1504MRSNativeNearSha256": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+  "sources": [
+    {
+      "projectId": "fiction-localmart",
+      "sourcePath": "/tmp/floorpoint-coverage-localmart-native.json",
+      "sourceBytesSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "nativeFixtureCount": 33,
+      "fixtureId": "fx-mart-freezer",
+      "fixtureIndex": 16,
+      "oldFixture": {
+        "assetPresetId": "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+        "color": "#e4e6e5",
+        "depth": 0.7435,
+        "fixtureTypeId": "type-fx-mart-freezer",
+        "height": 1.5,
+        "id": "fx-mart-freezer",
+        "kind": "fridge",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "フクシマガリレイ株式会社",
+        "model": "MRS-060FWSR2-15",
+        "name": "MRS-060FWSR2-15 冷凍リーチイン（閉扉・6棚・背50/前93.5含参考D743.5）",
+        "phase": "new",
+        "placementMode": "floor",
+        "rotation": 90,
+        "shapeKey": "freezer-single-glass-door-six-shelf-closed-reference",
+        "sourceUrl": "https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf",
+        "width": 0.602,
+        "x": 9.52075,
+        "y": 5.72925
+      },
+      "patch": [
+        {
+          "op": "test",
+          "path": "/fixtures/16/id",
+          "value": "fx-mart-freezer"
+        },
+        {
+          "op": "test",
+          "path": "/fixtures/16/rotation",
+          "value": 90
+        },
+        {
+          "op": "replace",
+          "path": "/fixtures/16/rotation",
+          "value": 270
+        }
+      ],
+      "expectedA0CanonicalPythonSha256": "28ed330201aa6547da57e98daa1d0bbfa125de29d8188939244c098eeded5036",
+      "expectedBCanonicalPythonSha256": "414a5ca4272cbfec2fc7e71bc7556b96c389b9cc16a9d47b92e3fcf11434b1fc",
+      "expectedA1CanonicalPythonSha256": "28ed330201aa6547da57e98daa1d0bbfa125de29d8188939244c098eeded5036",
+      "onlyChangedJsonPointer": "/fixtures/16/rotation",
+      "closedAabbMm": [
+        9450.0,
+        5800.0,
+        743.5,
+        602.0
+      ],
+      "frontBefore": [
+        1,
+        0
+      ],
+      "frontAfter": [
+        -1,
+        0
+      ],
+      "candidatePersisted": false
+    },
+    {
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "sourcePath": "/tmp/hibiki-h1-private-export-v1-1490-actual/ordinary-native.json",
+      "sourceBytesSha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "nativeFixtureCount": 28,
+      "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+      "fixtureIndex": 19,
+      "oldFixture": {
+        "assetPresetId": "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+        "color": "#e4e6e5",
+        "depth": 0.7435,
+        "fixtureTypeId": "type-fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+        "height": 1.5,
+        "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+        "kind": "fridge",
+        "levelId": "level_ground",
+        "locked": false,
+        "manufacturer": "フクシマガリレイ株式会社",
+        "model": "MRS-060FWSR2-15",
+        "name": "MRS-060FWSR2-15 冷凍リーチイン（閉扉・6棚・背50/前93.5含参考D743.5）",
+        "phase": "new",
+        "placementMode": "floor",
+        "rotation": 90,
+        "shapeKey": "freezer-single-glass-door-six-shelf-closed-reference",
+        "sourceUrl": "https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf",
+        "width": 0.602,
+        "x": 11.72075,
+        "y": 6.22925
+      },
+      "patch": [
+        {
+          "op": "test",
+          "path": "/fixtures/19/id",
+          "value": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop"
+        },
+        {
+          "op": "test",
+          "path": "/fixtures/19/rotation",
+          "value": 90
+        },
+        {
+          "op": "replace",
+          "path": "/fixtures/19/rotation",
+          "value": 270
+        }
+      ],
+      "expectedA0CanonicalPythonSha256": "23f41a4d0762d298585e3aab62eec5888134d4586622f132b763fb077caa0826",
+      "expectedBCanonicalPythonSha256": "19aae140caa4f894332869f80fa91bef54c4d0e0c56c571da96a54dc19a799ac",
+      "expectedA1CanonicalPythonSha256": "23f41a4d0762d298585e3aab62eec5888134d4586622f132b763fb077caa0826",
+      "onlyChangedJsonPointer": "/fixtures/19/rotation",
+      "closedAabbMm": [
+        11650.0,
+        6300.0,
+        743.5,
+        602.0
+      ],
+      "frontBefore": [
+        1,
+        0
+      ],
+      "frontAfter": [
+        -1,
+        0
+      ],
+      "candidatePersisted": false
+    }
+  ],
+  "actualBrowser": false,
+  "actualRuntimeRotation": false,
+  "routeVerified": false,
+  "physicalApproved": false
+}
