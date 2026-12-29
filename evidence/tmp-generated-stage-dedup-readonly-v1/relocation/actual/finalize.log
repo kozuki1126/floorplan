@@ -1,0 +1,69 @@
+{
+  "terminal": "VERIFIED_RELOCATION_FINALIZED_OLD_TEMP_COPIES_ONLY",
+  "copyProofCommit": "a8464affe45b49ea416c28a84735fe2ac6dc92d0",
+  "removedOldDuplicateLocations": [
+    "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1",
+    "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1"
+  ],
+  "newDestinationCopiesRetained": [
+    {
+      "sourceBase": [
+        1317,
+        "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+      ],
+      "regularDirectShaGit": 1392,
+      "symlinkTextExact": 306,
+      "directoryMetadataExact": 19,
+      "old": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1",
+      "kept": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A0",
+      "destination": "/workspace/scratch/ccdb7c42ce26/relocated-generated-copies-v1/catalog-support-compact1319-native-raw-v2-stage-A1",
+      "sourceGitCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "sameCurrentFileAndLinkMtimeNsModeUidGid": true
+    },
+    {
+      "sourceBase": [
+        1327,
+        "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+      ],
+      "regularDirectShaGit": 1402,
+      "symlinkTextExact": 306,
+      "directoryMetadataExact": 19,
+      "old": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1",
+      "kept": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A0",
+      "destination": "/workspace/scratch/ccdb7c42ce26/relocated-generated-copies-v1/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1",
+      "sourceGitCommit": "a60d26e70cfdff10b436c35d4460e32cc391b04b",
+      "sameCurrentFileAndLinkMtimeNsModeUidGid": true
+    }
+  ],
+  "allRetainedSourceAndMetadataExact": [
+    {
+      "sourceBase": [
+        1317,
+        "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+      ],
+      "regularDirectShaGit": 1392,
+      "symlinkTextExact": 306,
+      "directoryMetadataExact": 19
+    },
+    {
+      "sourceBase": [
+        1327,
+        "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+      ],
+      "regularDirectShaGit": 1402,
+      "symlinkTextExact": 306,
+      "directoryMetadataExact": 19
+    }
+  ],
+  "before": {
+    "tmpFree": 1680572416,
+    "workspaceFree": 474218496,
+    "memAvailableKiB": 4943012
+  },
+  "after": {
+    "tmpFree": 1755836416,
+    "workspaceFree": 474218496,
+    "memAvailableKiB": 5024516
+  },
+  "restoreRecipe": "Only if old path absent, copytree(destination,old,symlinks=True), apply set_candidate_metadata from exact Git map, verify direct and metadata against destination and retained A0; no overwrite. Actual raw outputs untouched."
+}
