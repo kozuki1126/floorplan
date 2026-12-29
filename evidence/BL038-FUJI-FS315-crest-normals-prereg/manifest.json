@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "previous": "FS315 actual studio whole visual HOLD: archive752ed000e6496d094b63b5c052dffb538a345998. No registry/admission.",
+  "official": {
+    "product": "https://fujiimpulse.co.jp/docs/prdcts/fs315/fs315.html",
+    "photos": [
+      "https://fujiimpulse.co.jp/docs/prdcts/fs315/_img_pht/_hgrd/001_ls-side/fs315_2017_w380.jpg",
+      "https://fujiimpulse.co.jp/docs/prdcts/fs315/_img_pht/_hgrd/005_frnt/fs315_2017_frnt_w380.jpg"
+    ],
+    "observation": "Manufacturer expressly describes rounded resin body; exact product photos show curved upper central shell, no calibrated color or material difference between light body and worktable. Existing original straight facets on approximate crest cause hard transitions. Normals-only interpolation is a visual proxy; actual silhouette is unchanged, radius unmeasured."
+  },
+  "source": {
+    "studio": {
+      "path": "evidence/BL038-FUJI-FS315-crest-normals-prereg/studio.py",
+      "git": "2bb92dee9746ee5f5117782aaf7be86f355bf4d7",
+      "sha256": "b262823428860d5f7211e38f10cb739ac0ea3a5b5562334d40b4752955b38d8c"
+    },
+    "audit": {
+      "path": "evidence/BL038-FUJI-FS315-crest-normals-prereg/audit.py",
+      "git": "cd345c0efbf9ff901bdcdc58e69f7e5955990ebc",
+      "sha256": "98649f871bb8fe28c1c8a496bf9f91b44925d4977a14da010d7c0e47ce600c98"
+    },
+    "ast": "Both syntax PASS only; no bpy execution"
+  },
+  "exactInputPins": [
+    "351313d205f40fcb8f61fb1954d33b7340ec20e74ac3d3e4f1fff962d2636250",
+    "a7f00ba59ea278d51b7ebaae57cf34ae2dc45f29b6720a8191616d1259d23432",
+    "56c1578548de2266c5380e3a7b1d2ef584358bacaf7f7cbb4971488d67818b70"
+  ],
+  "change": "Only B central rear_body 14 existing crest side-strip triangles, 7 segments; identify source mm x±67.5 and exact y,z profile points; interpolate local normals across 6 adjacent crest junctions, keep cap/lower/other normals. Custom normals may incur Blender representation rounding ≤.002 local; source meshes/indices/materials/positions/scene/camera unchanged. Original raw, all3 LOD1916/1100/764 & 10draw source preserved. No radius or actual material BRDF claim.",
+  "plan": [
+    "Restore both scripts into /tmp/fs315-crest-source-v1; verify exact Git/SHA; fresh /tmp/fs315-crest-normals-v1 parent only.",
+    "For front-top and oblique render A0 only in historical exact camera/lighting/seed/spp using `blender -b -t 1 --python-exit-code 23 --python /tmp/fs315-crest-source-v1/studio.py -- VIEW /tmp/fs315-crest-normals-v1/A0-VIEW PIN_NEAR PIN_PROOF PIN_MANIFEST A0`.",
+    "`python /tmp/fs315-crest-source-v1/audit.py prefreeze /tmp/fs315-crest-normals-v1` must terminal exit0 before any B. Freeze actual source ray ownership target+1px AA mask and eligible seam pairs. If any historical RGB mismatch, <2 seams per view, geometry or importer mismatch, stop, preserve HOLD/no B.",
+    "Only after prefreeze PASS, run B and A1 for both views, replacing A0 path and arm in same command. Final `python /tmp/fs315-crest-source-v1/audit.py final /tmp/fs315-crest-normals-v1`."
+  ],
+  "gates": {
+    "A0HistoricalRGBExact": true,
+    "A0A1RGBExact": true,
+    "targetMask": "identical source first-hit direct target pixels +1px 8-neighbor AA halo all arms; frozen before B",
+    "outsideChangedPixels": 0,
+    "insideChangedPixelsMin": 1,
+    "seamPairsMin": 8,
+    "eligibleSeamsPerViewMin": 2,
+    "baselineMedianAbsLumaDNMin": 2,
+    "relativeReductionMin": 0.2,
+    "eligibleSeamIncreaseMaxDN": 2,
+    "geometry/input/camera/scene": "exact same source geometry signatures, dimensions, input hashes, cameras, material slots and light settings",
+    "visual": "crest should look less faceted without edge smear or highlight clipping, otherwise HOLD; local PASS does not imply whole product improved enough."
+  },
+  "nonClaims": "No new model, no support/operation/fit/photometric/registration/price/native change, no exact molded radius. Old visual HOLD remains; no retry merely reducing threshold."
+}

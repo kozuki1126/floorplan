@@ -1,0 +1,376 @@
+{
+  "terminal": "PASS_LOCALMART_LIGHTGROUP32_LINEAR_ATTRIBUTION_ONLY",
+  "scope": "four source groups and raw Combined, attribution-only linear float diagnostics (not pure Monte Carlo noise), no group AGX/synthesized image/filter/relight or product admission",
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "historicalPresentationGate": {
+    "exact": true,
+    "status": "PASS_EXACT",
+    "changedPixels": 0,
+    "maxAbsDN": 0,
+    "meanAbsDN": 0.0
+  },
+  "process": {
+    "renderSecondsObserved": 95.63340895200963,
+    "wholeChildSeconds": 114.22014284900797,
+    "ruMaxRSSChildrenKiB": 695744,
+    "maxObservedVmHWMKiB": 696412,
+    "maxSampleRSSKiB": 696412,
+    "minAvailableKiB": 3615472,
+    "noEfficiencyClaim": true
+  },
+  "receiptSHA": "cd7484d5df6beca4d5c4683ad4fee9972bc864c9842fb90a6b3923589780bfef",
+  "processReceiptSHA": "2a7eda36eac6e8fd9d8a9272054b62c0cebf89c189e1aa4604491ba4488e7955",
+  "actualFloatPasses": [
+    {
+      "role": "Combined",
+      "floatSHA": "039d915e861928ceccdf7da7b630bb10512331e774e8467eea58318cf9120860",
+      "min": 0.0,
+      "max": 2.6721954345703125,
+      "negativeComponents": 0,
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "channels": [
+          "A",
+          "B",
+          "G",
+          "R"
+        ],
+        "compression": 3,
+        "float32": true,
+        "attrs": {
+          "lineOrder": "00"
+        }
+      }
+    },
+    {
+      "role": "SOURCE_XFX12",
+      "floatSHA": "e648032e857ac0dc03aedcd5d2485843fcc7cee8549826c2b24a9327c6c36858",
+      "min": 0.0,
+      "max": 2.6031603813171387,
+      "negativeComponents": 0,
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "compression": 3,
+        "float32": true,
+        "attrs": {
+          "lineOrder": "00"
+        }
+      }
+    },
+    {
+      "role": "EXTERNAL_RIG3",
+      "floatSHA": "7f1fe30a2fd3f706036c098ac1374ad82236142eb00523f58f4f1f0db04878f2",
+      "min": 0.0,
+      "max": 0.9498621821403503,
+      "negativeComponents": 0,
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "compression": 3,
+        "float32": true,
+        "attrs": {
+          "lineOrder": "00"
+        }
+      }
+    },
+    {
+      "role": "NEUTRAL_WORLD",
+      "floatSHA": "786bd2a0e16063c162d6f6b91ad95d61332133ecbaee90628239e96e91fe3f35",
+      "min": 0.0,
+      "max": 0.1559041291475296,
+      "negativeComponents": 0,
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "compression": 3,
+        "float32": true,
+        "attrs": {
+          "lineOrder": "00"
+        }
+      }
+    },
+    {
+      "role": "MESH_EMISSION",
+      "floatSHA": "9744f313f08d011a76534fb2efd535fc5961fd23df1f56948246797205f8f746",
+      "min": 0.0,
+      "max": 0.023132696747779846,
+      "negativeComponents": 0,
+      "meta": {
+        "width": 640,
+        "height": 360,
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "compression": 3,
+        "float32": true,
+        "attrs": {
+          "lineOrder": "00"
+        }
+      }
+    }
+  ],
+  "linearClosure": {
+    "sumOrder": "float64 numerical only, no image written",
+    "gammaCountConservativeHypothesis": 1028,
+    "factor": 0.00012255465902027325,
+    "minAbsoluteBound": 1.1754943508222875e-38,
+    "maxAbs": 4.6193599700927734e-07,
+    "meanAbs": 1.5412468092029762e-08,
+    "outsideComponents": 0,
+    "outsidePixels": 0,
+    "totalComponents": 691200,
+    "pass": true,
+    "exactAlphaOpaque": true
+  },
+  "sourcePlaneROIAttribution": [
+    {
+      "owner": "Wall_Back_Cell_9",
+      "boxXYXY": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "linearCombinedMean": 0.3257894406288034,
+      "combinedAdjacentAbsMedian": 0.12170327189937234,
+      "combinedAdjacentCenteredVariance": 0.052211600321027354,
+      "groupOrder": [
+        "SOURCE_XFX12",
+        "EXTERNAL_RIG3",
+        "NEUTRAL_WORLD",
+        "MESH_EMISSION"
+      ],
+      "groupCovarianceMatrix": [
+        [
+          0.05173414622563804,
+          -0.000804793777776815,
+          -1.8057509397088055e-05,
+          -3.3944029858149e-06
+        ],
+        [
+          -0.000804793777776815,
+          0.00202377851246061,
+          3.198821153493606e-05,
+          2.7751131370149633e-07
+        ],
+        [
+          -1.8057509397088055e-05,
+          3.198821153493606e-05,
+          4.10576826607106e-05,
+          2.3270608590429665e-07
+        ],
+        [
+          -3.3944029858149e-06,
+          2.7751131370149633e-07,
+          2.3270608590429665e-07,
+          1.1297613941759932e-07
+        ]
+      ],
+      "groupCovarianceSumOverCombinedVariance": 1.0000000105995805,
+      "groupCovarianceShareSum": 1.0000000052997864,
+      "groups": [
+        {
+          "group": "SOURCE_XFX12",
+          "linearMean": 0.30820128718295603,
+          "linearMeanShare": 0.9460137400036643,
+          "adjacentAbsMedian": 0.11909997830614445,
+          "signedCovarianceShareWithCombined": 0.9750304521281218
+        },
+        {
+          "group": "EXTERNAL_RIG3",
+          "linearMean": 0.01211676488075729,
+          "linearMeanShare": 0.03719201229288103,
+          "adjacentAbsMedian": 0.00854612283222377,
+          "signedCovarianceShareWithCombined": 0.02396498933697188
+        },
+        {
+          "group": "NEUTRAL_WORLD",
+          "linearMean": 0.005461291324094397,
+          "linearMeanShare": 0.016763254553473574,
+          "adjacentAbsMedian": 0.00424580954676494,
+          "signedCovarianceShareWithCombined": 0.001057640345573253
+        },
+        {
+          "group": "MESH_EMISSION",
+          "linearMean": 1.0097548780312991e-05,
+          "linearMeanShare": 3.099409471597299e-05,
+          "adjacentAbsMedian": 0.0,
+          "signedCovarianceShareWithCombined": -5.3076510880707304e-05
+        }
+      ]
+    },
+    {
+      "owner": "fx-mart-chilled1",
+      "boxXYXY": [
+        20,
+        276,
+        44,
+        300
+      ],
+      "linearCombinedMean": 0.6106855595438379,
+      "combinedAdjacentAbsMedian": 0.23503182682991036,
+      "combinedAdjacentCenteredVariance": 0.1302662226279159,
+      "groupOrder": [
+        "SOURCE_XFX12",
+        "EXTERNAL_RIG3",
+        "NEUTRAL_WORLD",
+        "MESH_EMISSION"
+      ],
+      "groupCovarianceMatrix": [
+        [
+          0.12410711481735871,
+          0.000775237889317504,
+          0.00017113411598511851,
+          -2.2512012366707864e-08
+        ],
+        [
+          0.000775237889317504,
+          0.003991349762325696,
+          9.87705544678668e-05,
+          -1.3018281404910946e-08
+        ],
+        [
+          0.00017113411598511851,
+          9.87705544678668e-05,
+          7.754845803744193e-05,
+          -2.138400029621421e-09
+        ],
+        [
+          -2.2512012366707864e-08,
+          -1.3018281404910946e-08,
+          -2.138400029621421e-09,
+          5.63113223205038e-10
+        ]
+      ],
+      "groupCovarianceSumOverCombinedVariance": 1.0000000057963803,
+      "groupCovarianceShareSum": 1.0000000028981852,
+      "groups": [
+        {
+          "group": "SOURCE_XFX12",
+          "linearMean": 0.5735510360306697,
+          "linearMeanShare": 0.9391920720363743,
+          "adjacentAbsMedian": 0.23721319302916524,
+          "signedCovarianceShareWithCombined": 0.9599838041838252
+        },
+        {
+          "group": "EXTERNAL_RIG3",
+          "linearMean": 0.0305977946203229,
+          "linearMeanShare": 0.05010400875235768,
+          "adjacentAbsMedian": 0.023336877946229653,
+          "signedCovarianceShareWithCombined": 0.037349245773197516
+        },
+        {
+          "group": "NEUTRAL_WORLD",
+          "linearMean": 0.006535627861185548,
+          "linearMeanShare": 0.010702116267604965,
+          "adjacentAbsMedian": 0.005931650261883624,
+          "signedCovarianceShareWithCombined": 0.002667237785526892
+        },
+        {
+          "group": "MESH_EMISSION",
+          "linearMean": 1.102172748472092e-06,
+          "linearMeanShare": 1.804812200398809e-06,
+          "adjacentAbsMedian": 0.0,
+          "signedCovarianceShareWithCombined": -2.848443642462365e-07
+        }
+      ]
+    },
+    {
+      "owner": "fx-mart-chilled2",
+      "boxXYXY": [
+        84,
+        276,
+        108,
+        300
+      ],
+      "linearCombinedMean": 0.611303197021534,
+      "combinedAdjacentAbsMedian": 0.24193305713832378,
+      "combinedAdjacentCenteredVariance": 0.13568812630397,
+      "groupOrder": [
+        "SOURCE_XFX12",
+        "EXTERNAL_RIG3",
+        "NEUTRAL_WORLD",
+        "MESH_EMISSION"
+      ],
+      "groupCovarianceMatrix": [
+        [
+          0.13502071265017151,
+          -0.002411460186375713,
+          -5.5041263255318475e-05,
+          -6.274890902745153e-07
+        ],
+        [
+          -0.002411460186375713,
+          0.00537534329908692,
+          7.978616955620728e-05,
+          9.209977919040834e-08
+        ],
+        [
+          -5.5041263255318475e-05,
+          7.978616955620728e-05,
+          6.648323574533201e-05,
+          4.2187285031331194e-08
+        ],
+        [
+          -6.274890902745153e-07,
+          9.209977919040834e-08,
+          4.2187285031331194e-08,
+          2.5505383431307787e-09
+        ]
+      ],
+      "groupCovarianceSumOverCombinedVariance": 0.9999999887047624,
+      "groupCovarianceShareSum": 0.9999999943523762,
+      "groups": [
+        {
+          "group": "SOURCE_XFX12",
+          "linearMean": 0.5774299211868757,
+          "linearMeanShare": 0.944588420280313,
+          "adjacentAbsMedian": 0.22897229594290253,
+          "signedCovarianceShareWithCombined": 0.9768989259358575
+        },
+        {
+          "group": "EXTERNAL_RIG3",
+          "linearMean": 0.02779245356172785,
+          "linearMeanShare": 0.04546426993534736,
+          "adjacentAbsMedian": 0.019766019570548087,
+          "signedCovarianceShareWithCombined": 0.02243203655690207
+        },
+        {
+          "group": "NEUTRAL_WORLD",
+          "linearMean": 0.006079209242674521,
+          "linearMeanShare": 0.009944671109679101,
+          "adjacentAbsMedian": 0.006079047306394204,
+          "signedCovarianceShareWithCombined": 0.000672647883894025
+        },
+        {
+          "group": "MESH_EMISSION",
+          "linearMean": 1.6111103281252227e-06,
+          "linearMeanShare": 2.635533947761227e-06,
+          "adjacentAbsMedian": 0.0,
+          "signedCovarianceShareWithCombined": -3.6160242774071785e-06
+        }
+      ]
+    }
+  ]
+}
