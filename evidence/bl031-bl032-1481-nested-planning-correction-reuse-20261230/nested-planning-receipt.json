@@ -1,0 +1,336 @@
+{
+  "status": "PASS_CORRECT_NESTED_PLANNING_REFERENCE_AUDIT_ONLY",
+  "priorIncorrectReceipts": [
+    {
+      "evidence": "rt63pte1-ref/cafe-audit.json",
+      "sha256": "b83034155ba7795369aff90e1c7fa27ae8b3a90198e2b3287bf6a3356629dd5e",
+      "incorrectField": "nativeDoesNotHavePlanningReference=true"
+    },
+    {
+      "evidence": "tsr-b090xb-resume/reference-trial.json",
+      "sha256": "b6562c4d82ef20c17e6a38c5f8ce67613f240d4481f414bb80304d51aac14b23",
+      "incorrectField": "planningReferencePresent=false"
+    },
+    {
+      "evidence": "mp02-2-reference/reference-selection-receipt.json",
+      "sha256": "59fbd424ec4903ce5b8d15ac90e74df93ff5bf53b7b46ff7aeb5496a8ef60124",
+      "incorrectField": "planningReferencePresent=false"
+    }
+  ],
+  "correction": {
+    "rootFieldAbsent": true,
+    "nestedProjectFieldPresent": true,
+    "referenceState": "edited-layout",
+    "sourceLevelPresent": true,
+    "baselineExactOriginal": true,
+    "currentNativeSourceSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "originalSHA256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+    "baselineSHA256": "3e2ab6bfff4ccf999cc11d8cc24d839cb614c21e85886987c1f294e772910ce2",
+    "currentGeometryCanonicalSHA256": "5fb23a7663e5c613b1601cda7a6556400d07a904ee87c2f33bd02408c16e57c0",
+    "origin": {
+      "sampleId": "fictional-cafe-morning-light",
+      "sourceVersion": "manifest-v1-fnv32-8602cdf4-9344",
+      "sourceLevelId": "level_ground",
+      "originalFootprintMm": [
+        9000,
+        11500
+      ],
+      "sourceKind": "builtin-business-sample"
+    },
+    "changes": {
+      "fixtures": {
+        "oldCount": 30,
+        "currentCount": 34,
+        "added": [
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3",
+          "fixture-fictional-cafe-service-redesign-bl005-reference"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "walls": {
+        "oldCount": 1,
+        "currentCount": 3,
+        "added": [
+          "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "wall-fictional-cafe-service-redesign-kitchen-front"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "zones": {
+        "oldCount": 7,
+        "currentCount": 7,
+        "added": [],
+        "removed": [],
+        "changed": [
+          "zone-fictional-cafe-morning-light-order",
+          "zone-fictional-cafe-morning-light-queue"
+        ]
+      },
+      "openings": {
+        "oldCount": 3,
+        "currentCount": 10,
+        "added": [
+          "opening-fictional-cafe-east-court-v1-fixed-01",
+          "opening-fictional-cafe-east-court-v1-fixed-02",
+          "opening-fictional-cafe-east-court-v1-fixed-03",
+          "opening-fictional-cafe-east-court-v1-fixed-04",
+          "opening-fictional-cafe-east-court-v1-fixed-05",
+          "opening-fictional-cafe-east-court-v1-fixed-06",
+          "opening-fictional-cafe-service-redesign-kitchen-passage"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "levels": {
+        "oldCount": 1,
+        "currentCount": 1,
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "ceilings": {
+        "oldCount": 0,
+        "currentCount": 1,
+        "added": [
+          "ceiling-fictional-cafe-P0-service-reference-v1"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "verticalConnections": {
+        "oldCount": 0,
+        "currentCount": 0,
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "obstacles": {
+        "oldCount": 0,
+        "currentCount": 0,
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "gaps": [
+      {
+        "key": "counter",
+        "label": "提供・会計カウンター",
+        "priority": "P0",
+        "backlogIds": [
+          "BL-005",
+          "BL-006"
+        ],
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "state": "unplaced-reference",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "rectMm": [
+          300,
+          3400,
+          3600,
+          650
+        ]
+      },
+      {
+        "key": "pastry",
+        "label": "菓子ショーケース",
+        "priority": "P1",
+        "backlogIds": [
+          "BL-031"
+        ],
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "state": "unplaced-reference",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+        "rectMm": [
+          300,
+          4500,
+          1000,
+          650
+        ]
+      },
+      {
+        "key": "milk",
+        "label": "乳製品保冷",
+        "priority": "P0",
+        "backlogIds": [
+          "BL-010",
+          "BL-014"
+        ],
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "state": "unplaced-reference",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）"
+      },
+      {
+        "key": "filtration",
+        "label": "浄水・給排水",
+        "priority": "P1",
+        "backlogIds": [
+          "BL-032"
+        ],
+        "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+        "state": "unplaced-reference",
+        "sizeBasis": "設計仮予約寸法（製品寸法ではない）"
+      }
+    ],
+    "planningMemos": [
+      {
+        "key": "cafe-closed-cold-table",
+        "label": "別SKU RT-120MNCG-ML 原寸保冷参考",
+        "detail": "W1200×D626×H800（本体D600+取手26）、既存の乳製品保冷要求BL010/014未配置のまま。乳保冷、保守、衛生、荷重、冷却、営業受入未確認。",
+        "state": "layout-trial-not-fulfillment",
+        "backlogIds": [
+          "BL-010",
+          "BL-014"
+        ]
+      }
+    ]
+  },
+  "currentFixtureCount": 34,
+  "allCurrentLinksResolved": true,
+  "actualCounts": {
+    "TSR-B090XB": 0,
+    "MP02-2": 0,
+    "61-830-18-1": 1,
+    "61-838-6-1": 0,
+    "RTS-90STD": 0,
+    "RT-150MNCJ": 0,
+    "RT-120MNCG-ML": 1,
+    "SSB-48DT": 1
+  },
+  "registeredCandidatesSeparate": true,
+  "priority": "BL031 reuse source geometry nominal complete; BL032 depth/support/route incomplete",
+  "oldHistoricalReservationMm": [
+    300,
+    3850,
+    1000,
+    650
+  ],
+  "currentNestedReservationMm": [
+    300,
+    4500,
+    1000,
+    650
+  ],
+  "nominalCandidateMm": [
+    900,
+    493,
+    1000
+  ],
+  "centeredWidthDepthRemainingMm": [
+    100,
+    157
+  ],
+  "centeredResidualEachSideMm": [
+    50,
+    78.5
+  ],
+  "orientation90or270DepthExcessMm": 250,
+  "trials": [
+    {
+      "label": "current nested reservation centered",
+      "rectMm": [
+        350,
+        4578.5,
+        900,
+        493
+      ],
+      "rotation": 0,
+      "rearDirection": "-planY",
+      "positiveFloorAabbIntersections": [],
+      "positiveFullWallSlabAabbIntersections": [],
+      "zoneIntersections": [
+        {
+          "id": "zone-fictional-cafe-morning-light-order",
+          "kind": "checkout",
+          "areaMm2": 443700
+        }
+      ],
+      "rearToKitchenWallFaceMm": 1283.5,
+      "solidWallAcrossDirectNorthProjection": true,
+      "validPhysicalService": null,
+      "actualNativePlacement": null
+    },
+    {
+      "label": "current nested reservation reversed customer-side access alternative",
+      "rectMm": [
+        350,
+        4578.5,
+        900,
+        493
+      ],
+      "rotation": 180,
+      "rearDirection": "+planY",
+      "positiveFloorAabbIntersections": [],
+      "positiveFullWallSlabAabbIntersections": [],
+      "zoneIntersections": [
+        {
+          "id": "zone-fictional-cafe-morning-light-order",
+          "kind": "checkout",
+          "areaMm2": 443700
+        }
+      ],
+      "rearToKitchenWallFaceMm": null,
+      "solidWallAcrossDirectNorthProjection": false,
+      "validPhysicalService": null,
+      "actualNativePlacement": null
+    },
+    {
+      "label": "historical business-gap-matrix reservation centered",
+      "rectMm": [
+        350,
+        3928.5,
+        900,
+        493
+      ],
+      "rotation": 0,
+      "rearDirection": "-planY",
+      "positiveFloorAabbIntersections": [],
+      "positiveFullWallSlabAabbIntersections": [],
+      "zoneIntersections": [
+        {
+          "id": "zone-fictional-cafe-morning-light-order",
+          "kind": "checkout",
+          "areaMm2": 443700
+        }
+      ],
+      "rearToKitchenWallFaceMm": 633.5,
+      "solidWallAcrossDirectNorthProjection": true,
+      "validPhysicalService": null,
+      "actualNativePlacement": null
+    },
+    {
+      "label": "historical archived trial",
+      "rectMm": [
+        350,
+        4650,
+        900,
+        493
+      ],
+      "rotation": 0,
+      "rearDirection": "-planY",
+      "positiveFloorAabbIntersections": [],
+      "positiveFullWallSlabAabbIntersections": [],
+      "zoneIntersections": [
+        {
+          "id": "zone-fictional-cafe-morning-light-order",
+          "kind": "checkout",
+          "areaMm2": 443700
+        }
+      ],
+      "rearToKitchenWallFaceMm": 1355,
+      "solidWallAcrossDirectNorthProjection": true,
+      "validPhysicalService": null,
+      "actualNativePlacement": null
+    }
+  ],
+  "serviceClearanceNumberUnknown": true,
+  "physicalFit": null,
+  "requirementFulfillment": false,
+  "registration": false,
+  "priceContribution": false,
+  "nativeMutation": false
+}

@@ -1,0 +1,98 @@
+{
+  "status": "PASS_CORRECTED_NESTED_PLANNING_AND_EXISTING_TWO_ARCHIVE_REUSE_READINESS_ONLY",
+  "sourceBranch": "a54d4358dc6583f829f6f7fcf7bc064bd8b79e05",
+  "runtime": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "archive": {
+    "bytes": 23035,
+    "sha256": "8a41e6b810efae97cc226fce6ab864a3abb127949398a723865c04278dfa1653",
+    "gitObject": "536728bef995745086626e58406fad319bc1b06d",
+    "exact13": true
+  },
+  "correction": {
+    "rootFieldAbsent": true,
+    "nestedFieldPresent": true,
+    "priorNegative3ReceiptsCorrected": true,
+    "planningStatus": "edited-layout",
+    "original30Current34": true,
+    "currentPastryReservation": [
+      300,
+      4500,
+      1000,
+      650
+    ],
+    "nominalComparison": [
+      350,
+      4578.5,
+      900,
+      493
+    ],
+    "rearToWallFaceMm": 1283.5,
+    "straightProjectionSolidWall": true
+  },
+  "selected": "BL031 / TSR-B090XB reuse existing exact3LOD",
+  "exactActualArchives2": true,
+  "privateV3StaticEmissionExact": true,
+  "nodeMetadataPositive2Negative16": true,
+  "registry157Backlog67": true,
+  "existingBL031ListPricePreserved664000": true,
+  "rows": [
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/correction-and-reuse-exact.b64",
+      "oid": "ae6b67de1f778e4cfec7396cbea8fee2f01deffc",
+      "sha256": "3ae136175592d9c6864e385e156314b55d8bf581e474c5fc93a759f0208c7102",
+      "bytes": 30716,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/PREREG-BL031-REFERENCE-PLAN.md",
+      "oid": "14fcae3821ebda71013b63ae65450d7601af3fe1",
+      "sha256": "5971ef5d0393fa02561aa13531284f6ea4599a747354a819d86dbe9eec47634f",
+      "bytes": 10143,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/nested-planning-receipt.json",
+      "oid": "55bf6644999bda16cb66dbc0359228537d06fd1f",
+      "sha256": "0c1a1f31ad905a2bc6da05317bfab90362e86d11d6b9dd84d0ee59bf03e5e783",
+      "bytes": 9603,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/archive-audit-receipt.json",
+      "oid": "0664524617813e3c9de1b5dda55ea7da07e3c5e4",
+      "sha256": "50d0659f8dab3694c312742bafe649bfd6271d4ab37fc856e4e971eba4c6aeda",
+      "bytes": 9121,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/private-readonly-lease-receipt.json",
+      "oid": "49030254f0f0ec2e76553fd0f40ce259c9e1fb85",
+      "sha256": "4d1d1ad3e1bf6bd9eb0416b3d4297e6f73b05c2c4c1804a0617efd8a4dceef32",
+      "bytes": 5043,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/registry-cause-receipt.json",
+      "oid": "6c4f9816b2a065bd00aae13a0c4d12a32785076d",
+      "sha256": "6d25e764c9316f00c9a06b3a2cfd7218a1a3fdb49703afabd5be5ff2360d1520",
+      "bytes": 7743,
+      "exactReadback": true
+    },
+    {
+      "path": "evidence/bl031-bl032-1481-nested-planning-correction-reuse-20261230/branch-connected-exact.json",
+      "oid": "2b205b233966d2e2f38ac38aa40d7ec79ae32461",
+      "sha256": "d879acfd2b9cd880ee7a26d23e80b9967f5c0002f59f9ffa8934b801f35859b2",
+      "bytes": 1857,
+      "exactReadback": true
+    }
+  ],
+  "actualBrowser": false,
+  "newModel": false,
+  "formalRegistration": false,
+  "nativePlacement": false,
+  "physicalFit": null,
+  "priceMutation": false
+}
