@@ -1,0 +1,129 @@
+{
+  "schema": "east34-entry-actual-static-v3-PASS",
+  "terminal": "PASS_EAST34_ENTRY_ACTUAL_STATIC_ONLY",
+  "source": {
+    "v3RunnerLocal": "/tmp/east34-entry-source-v1/actual-static-v3.py",
+    "v3RunnerSha256": "075499a04777c1e9ec6b7559b179bdd2f93853c78e47ed6c2cae30c32f1bde0a",
+    "v3RunnerGit": "25995b939fde880561aaa5008f57e98bb74bf631",
+    "coreV2Git": "900c644efc87ab19cc9faf93a8869b9ea1952f21",
+    "v3SourceOnlyPathChange": true
+  },
+  "actual": {
+    "nativeTriangles": 189990,
+    "oldSiteTriangles": 90,
+    "courtTriangles": 720,
+    "totalTriangles": 190800,
+    "meshObjects": 987,
+    "referenceLights": 14,
+    "bodySamples": 183,
+    "nearRays": 915,
+    "nearHits": 0,
+    "ownerWitnesses": 33,
+    "maxActualRawDistanceErrorMm": 0.00221390946641975,
+    "minimumActualBodyNearestMm": 499.126136302948,
+    "bothClosedDoorRays": true,
+    "cameraTransforms": 18,
+    "representativeMasks": 3,
+    "ownerLabels": 229,
+    "maskPixelsEach": 230400,
+    "finalSourceRigGeometryExact": true,
+    "paneRollbackExact": true,
+    "frames": 0
+  },
+  "independentComparison": {
+    "againstV1": "b1b4f1f229819d343d6d3743741fda0c075b796f3c97a29041815889a7635597",
+    "differentKeysExactly": [
+      "error",
+      "gates",
+      "terminal",
+      "traceback"
+    ],
+    "allOtherFieldsExact": true,
+    "maskRawBytesAndArraysExact": true,
+    "v3FinalGuardTrue": true
+  },
+  "holds": {
+    "v1": "ecb8a72d5fb983e6093ddb1571e06fa98a94eeea",
+    "v2Receipt": "f6d41015ffae1db6ac132ee30fffb2ae43ca90988dec83f003db0b9028647489",
+    "v2Reason": "pre-import 4484600KiB<4500000KiB, no import, no geometry result"
+  },
+  "actualMaskAlias": {
+    "fullSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "bytes": 25575,
+    "partGit": "b425674951178ca5e76b9c1ff90f3caf438d53c2",
+    "partPath": "actual-static-v3-PASS/anchor-masks.npz.part-00.base64",
+    "sameV1Raw": true
+  },
+  "actualPrivateDerivative": {
+    "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "bytes": 9963616,
+    "sameV1Raw": true,
+    "remoteBinaryAlias": "NOT_PROVEN; previous connected manifest records exact deterministic derivative reproducible from raw, not duplicated as binary.",
+    "priorConnectedCommit": "cb6c8682159180628affb7e5b7c935c134ee38af",
+    "priorManifestGit": "a94e3002f3881f0df534aca9806714f319a93188",
+    "sourceRawSHA256": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30"
+  },
+  "masks": {
+    "frame2": {
+      "door0": 6528,
+      "door1": 5334,
+      "glyph": 93,
+      "context": 54573,
+      "floor": 3656
+    },
+    "frame8": {
+      "door0": 37280,
+      "door1": 28713,
+      "context": 11504,
+      "floor": 1268
+    },
+    "frame14": {
+      "floor": 74108,
+      "seat0": 3386,
+      "seat1": 2212,
+      "counter": 4465,
+      "pickup": 1297
+    }
+  },
+  "files": [
+    {
+      "name": "receipt.json",
+      "fullBytes": 262274,
+      "fullSHA256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+      "parts": [
+        {
+          "name": "receipt.json.part-00.base64",
+          "oid": "32afe6101b591399ac4c1b9fc8235bf3bcca59be",
+          "rawBytes": 98304,
+          "rawSHA256": "e79065e6228e9071a718f732b03cc34d8a769737db4a94be49d3efc31fbb92e1"
+        },
+        {
+          "name": "receipt.json.part-01.base64",
+          "oid": "0fd8069be8e06a12f6bd3dea99abe4ddb345ad75",
+          "rawBytes": 98304,
+          "rawSHA256": "388663b1e30be7662e665b7a4bff83f3ba065ac40d631075fafb50cebb9cc307"
+        },
+        {
+          "name": "receipt.json.part-02.base64",
+          "oid": "e830559b4448dd8c67fa8f02f23599b4c2e63f52",
+          "rawBytes": 65666,
+          "rawSHA256": "9324cfbd9eb9a5fc0f7dc02a04d09621132ce32c1cd8f81d407eb67e6b4960eb"
+        }
+      ]
+    },
+    {
+      "name": "actual-static-v3-root.log",
+      "fullBytes": 42380,
+      "fullSHA256": "08bb55263d79f55adc804ca28bfb6103c35f4c0f6bebadb0c6526e15b803cdaa",
+      "parts": [
+        {
+          "name": "actual-static-v3-root.log.part-00.base64",
+          "oid": "ef9b5354eb1513dfaa5f01ef9723ca8897cd5e73",
+          "rawBytes": 42380,
+          "rawSHA256": "08bb55263d79f55adc804ca28bfb6103c35f4c0f6bebadb0c6526e15b803cdaa"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual Blender import/static evidence only. No actual render/video/optical, real property/accessibility, public adoption or AAA claim. Closed-door hard cut maintained. No design mutation."
+}
