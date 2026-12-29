@@ -1,0 +1,668 @@
+{
+  "terminal": "H1_FRESH_RAW76_INDEPENDENT_DIRECT_EXACT_SCOPE_ONLY",
+  "source": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "sourcePreregGit": "4e594f0f76fe2f5b433e9253cbca62696b7d4b2a",
+  "pack": {
+    "bytes": 6614,
+    "sha256": "7d6b94a27af83fec1cc3c43b19c0c8a3fb55bb2b9eb6a88397f13b94a079c55a",
+    "git": "74438486d03c7cbb24b8325a59167065d1272366"
+  },
+  "entries": {
+    "A0-independent.json": {
+      "bytes": 6085,
+      "sha256": "16cf18b2bea2af0ad546ed939fd859d547c452d21a0cba8f244fa58f32ea6a1e",
+      "git": "2c9719702c9cdf18a7645233403595a03b241ef0"
+    },
+    "A0-process.json": {
+      "bytes": 488,
+      "sha256": "3e351f485ba359ec9d9b33126fc219a65b7dadc8e404f30a5763dccd9c9ed774",
+      "git": "c0506b7b3acbe6a89c06aea9ec9935731e77d6e9"
+    },
+    "A0.log": {
+      "bytes": 249,
+      "sha256": "33b10192d7c58d55b9a4642ce1f8b39f1cbba252d160c3db3c3d9ac15f0541a2",
+      "git": "a324f302e08bc7c217c6108fd13fbc62cb6d7668"
+    },
+    "A0/receipt.json": {
+      "bytes": 3453,
+      "sha256": "f7f3e551a7e9766d982af9df07c44082e8159b0fc30ceec655109d59f31bd769",
+      "git": "b5b3b4d86813cbafb4d96e5d4e1b2ca243768e85"
+    },
+    "A1-independent.json": {
+      "bytes": 6085,
+      "sha256": "c5b9ee28b9b7e3d151c87020a9b0fb8b72a9a5722928cb517957b875b828ab00",
+      "git": "ddb77b91bdb461a5135901d030a6ec593c0fb88c"
+    },
+    "A1-process.json": {
+      "bytes": 488,
+      "sha256": "734d4592b26b80eed95cafc72546c255f6743c136cc14c858ce335b9c0e69533",
+      "git": "435c32ee4e3ae07b4bf9711e26bdf44ba75d3ec9"
+    },
+    "A1.log": {
+      "bytes": 249,
+      "sha256": "081daf5b235a4f0cef0d1098ca483c450ad94c4e266d0932e277d33877b7a15e",
+      "git": "5115a7d62143869700cb2d9b87f86479875aa848"
+    },
+    "A1/receipt.json": {
+      "bytes": 3453,
+      "sha256": "ff6117734d7060e73df77fb457f9191aed90b4ff7e1596f935f7aaa9eeafb8b6",
+      "git": "320be72c06984f3d9dd2e8e587c02cf63273d97a"
+    },
+    "B-independent.json": {
+      "bytes": 6066,
+      "sha256": "6f5ede9c502e3d926c4b21c5444457d45bcc6a05e0c3f8981d896c736f8671c9",
+      "git": "73bd33d2475e359cfa9e3c2fd368b1b74f505135"
+    },
+    "B-process.json": {
+      "bytes": 487,
+      "sha256": "ba8de6796411b31f011f5ee1f6acf7d9ccef6a61401b46f281240b72618c5a90",
+      "git": "be28b828c952dc1b6e068ae2c55c03846dcb6c72"
+    },
+    "B.log": {
+      "bytes": 248,
+      "sha256": "3a3bb62fa7ee293804f717baaa3d48fc402328bc186cbd93602d0382d93cbd2e",
+      "git": "ed882f40d2979074fa3f8b61048317958453d838"
+    },
+    "B/receipt.json": {
+      "bytes": 3451,
+      "sha256": "b2c680725baefe6bb92e3c3aad49582b641fe525b4bc309c6de971417a808bbe",
+      "git": "aaf55996ab4c80352b666b54d17697d58e917671"
+    },
+    "final.json": {
+      "bytes": 351,
+      "sha256": "489e668d9efaf758ac51b0067a3e989c4448adf1cd6cfe65a0578a1bd7cdfcb1",
+      "git": "0a9f0ed29cc9af3843dc0543bb954bb3c584e02a"
+    },
+    "full-independent.json": {
+      "bytes": 7581,
+      "sha256": "2a0221fd29b5c6ab2376eee7ab93363ce3ebdee924e038e9a648ce8ca97da5d8",
+      "git": "980ff961d586ac953f5a3f5d284e8665bd948621"
+    },
+    "full-process.json": {
+      "bytes": 490,
+      "sha256": "f2cef18ca44e40499bf11ca42660844888821cc305bc2b77205191dbcccd2156",
+      "git": "5cffa48bf85f7a7a6b2f5bd7aaf7b4a7cea2ee9b"
+    },
+    "full.log": {
+      "bytes": 251,
+      "sha256": "4233cd59c1b8dd33b7650b641ac3c9de387192bb9cdae82666e5bc6096bc59c8",
+      "git": "06952ad29714e7b06af9888ced5be4f87cf24f09"
+    },
+    "full/receipt.json": {
+      "bytes": 4092,
+      "sha256": "89eed6ae9f6a32a06fb33aeb364948e05d66a53e087fd9b1c40bf70fb1b00ff1",
+      "git": "aea79e89a67ff9c23022d306920a89a0eef4ba54"
+    },
+    "independent-raw-audit.json": {
+      "bytes": 29280,
+      "sha256": "ed6a7dda16975ae897d71d116f10ca5159cf57e9a31a64cccf520e1701b1cd11",
+      "git": "1cccb86908885ef8b3814e58a675f3fb241aa924"
+    },
+    "init.json": {
+      "bytes": 367,
+      "sha256": "3031cd03a804531db20bc1a5bce4706e5c72cb891d742a98109d1f0ba610edc0",
+      "git": "8e2a03bd7fdc1ebb41ad969d3e0acaa8c2e8aa64"
+    }
+  },
+  "audit": {
+    "terminal": "H1_FRESH_RAW76_INDEPENDENT_DIRECT_EXACT_SCOPE_ONLY",
+    "source": [
+      1490,
+      "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+    ],
+    "arms": [
+      {
+        "arm": "A0",
+        "source": [
+          1481,
+          "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+        ],
+        "scripts": [
+          76,
+          "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+        ],
+        "outputCount": 18,
+        "rawStageRetained": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A0",
+        "processSHA256": "3e351f485ba359ec9d9b33126fc219a65b7dadc8e404f30a5763dccd9c9ed774",
+        "independentSHA256": "16cf18b2bea2af0ad546ed939fd859d547c452d21a0cba8f244fa58f32ea6a1e",
+        "actualWorkerReceiptSHA256": "f7f3e551a7e9766d982af9df07c44082e8159b0fc30ceec655109d59f31bd769",
+        "logSHA256": "33b10192d7c58d55b9a4642ce1f8b39f1cbba252d160c3db3c3d9ac15f0541a2"
+      },
+      {
+        "arm": "B",
+        "source": [
+          1490,
+          "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+        ],
+        "scripts": [
+          76,
+          "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+        ],
+        "outputCount": 18,
+        "rawStageRetained": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/B",
+        "processSHA256": "ba8de6796411b31f011f5ee1f6acf7d9ccef6a61401b46f281240b72618c5a90",
+        "independentSHA256": "6f5ede9c502e3d926c4b21c5444457d45bcc6a05e0c3f8981d896c736f8671c9",
+        "actualWorkerReceiptSHA256": "b2c680725baefe6bb92e3c3aad49582b641fe525b4bc309c6de971417a808bbe",
+        "logSHA256": "3a3bb62fa7ee293804f717baaa3d48fc402328bc186cbd93602d0382d93cbd2e"
+      },
+      {
+        "arm": "A1",
+        "source": [
+          1481,
+          "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+        ],
+        "scripts": [
+          76,
+          "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+        ],
+        "outputCount": 18,
+        "rawStageRetained": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/A1",
+        "processSHA256": "734d4592b26b80eed95cafc72546c255f6743c136cc14c858ce335b9c0e69533",
+        "independentSHA256": "c5b9ee28b9b7e3d151c87020a9b0fb8b72a9a5722928cb517957b875b828ab00",
+        "actualWorkerReceiptSHA256": "ff6117734d7060e73df77fb457f9191aed90b4ff7e1596f935f7aaa9eeafb8b6",
+        "logSHA256": "081daf5b235a4f0cef0d1098ca483c450ad94c4e266d0932e277d33877b7a15e"
+      },
+      {
+        "arm": "full",
+        "source": [
+          1490,
+          "90b4f0d3a48f197b3ee262a565f0ba87065799a54460a77e1bd3617614979ca3"
+        ],
+        "scripts": [
+          76,
+          "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+        ],
+        "outputCount": 22,
+        "rawStageRetained": "/tmp/hibiki-h1-private-export-v1-1490-inherited-raw-stages/full",
+        "processSHA256": "f2cef18ca44e40499bf11ca42660844888821cc305bc2b77205191dbcccd2156",
+        "independentSHA256": "2a0221fd29b5c6ab2376eee7ab93363ce3ebdee924e038e9a648ce8ca97da5d8",
+        "actualWorkerReceiptSHA256": "89eed6ae9f6a32a06fb33aeb364948e05d66a53e087fd9b1c40bf70fb1b00ff1",
+        "logSHA256": "4233cd59c1b8dd33b7650b641ac3c9de387192bb9cdae82666e5bc6096bc59c8"
+      }
+    ],
+    "all76RawCurrentByteExactToPrior": true,
+    "ordinaryRaw54Exact": true,
+    "inheritedFull22Exact": true,
+    "rawTotalBytesDirectCompared": 3908746,
+    "fullSource": [
+      1490,
+      "90b4f0d3a48f197b3ee262a565f0ba87065799a54460a77e1bd3617614979ca3"
+    ],
+    "ordinaryPrimaryHoldPreserved": true,
+    "allFourRawStagesRetained": true,
+    "priorRawAliases": {
+      "A0": {
+        "private-continuation-reference.zip": {
+          "bytes": 89453,
+          "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+          "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/private-continuation-reference.zip"
+        },
+        "hibiki/native.json": {
+          "bytes": 55794,
+          "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+          "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/hibiki/native.json"
+        },
+        "hibiki/specification.csv": {
+          "bytes": 30821,
+          "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+          "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/hibiki/specification.csv"
+        },
+        "hibiki/fixtures.csv": {
+          "bytes": 15520,
+          "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+          "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/hibiki/fixtures.csv"
+        },
+        "hibiki/plan.dxf": {
+          "bytes": 82672,
+          "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+          "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/hibiki/plan.dxf"
+        },
+        "hibiki/zones.csv": {
+          "bytes": 1616,
+          "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+          "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/hibiki/zones.csv"
+        },
+        "yoru/ordinary-plan.svg": {
+          "bytes": 73154,
+          "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+          "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/ordinary-plan.svg"
+        },
+        "yoru/native.json": {
+          "bytes": 49032,
+          "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+          "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/native.json"
+        },
+        "yoru/specification.csv": {
+          "bytes": 17563,
+          "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+          "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/specification.csv"
+        },
+        "yoru/fixtures.csv": {
+          "bytes": 9795,
+          "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+          "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/fixtures.csv"
+        },
+        "yoru/plan.dxf": {
+          "bytes": 53163,
+          "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+          "git": "dd1838edca689944721b0baee455879323a739ae",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/plan.dxf"
+        },
+        "yoru/zones.csv": {
+          "bytes": 860,
+          "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+          "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/yoru/zones.csv"
+        },
+        "atelier/ordinary-plan.svg": {
+          "bytes": 73739,
+          "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+          "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/ordinary-plan.svg"
+        },
+        "atelier/native.json": {
+          "bytes": 36719,
+          "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+          "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/native.json"
+        },
+        "atelier/specification.csv": {
+          "bytes": 10736,
+          "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+          "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/specification.csv"
+        },
+        "atelier/fixtures.csv": {
+          "bytes": 5417,
+          "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+          "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/fixtures.csv"
+        },
+        "atelier/plan.dxf": {
+          "bytes": 42606,
+          "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+          "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/plan.dxf"
+        },
+        "atelier/zones.csv": {
+          "bytes": 1318,
+          "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+          "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A0/atelier/zones.csv"
+        }
+      },
+      "B": {
+        "private-continuation-reference.zip": {
+          "bytes": 89453,
+          "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+          "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/private-continuation-reference.zip"
+        },
+        "hibiki/native.json": {
+          "bytes": 55794,
+          "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+          "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/hibiki/native.json"
+        },
+        "hibiki/specification.csv": {
+          "bytes": 30821,
+          "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+          "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/hibiki/specification.csv"
+        },
+        "hibiki/fixtures.csv": {
+          "bytes": 15520,
+          "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+          "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/hibiki/fixtures.csv"
+        },
+        "hibiki/plan.dxf": {
+          "bytes": 82672,
+          "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+          "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/hibiki/plan.dxf"
+        },
+        "hibiki/zones.csv": {
+          "bytes": 1616,
+          "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+          "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/hibiki/zones.csv"
+        },
+        "yoru/ordinary-plan.svg": {
+          "bytes": 73154,
+          "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+          "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/ordinary-plan.svg"
+        },
+        "yoru/native.json": {
+          "bytes": 49032,
+          "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+          "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/native.json"
+        },
+        "yoru/specification.csv": {
+          "bytes": 17563,
+          "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+          "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/specification.csv"
+        },
+        "yoru/fixtures.csv": {
+          "bytes": 9795,
+          "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+          "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/fixtures.csv"
+        },
+        "yoru/plan.dxf": {
+          "bytes": 53163,
+          "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+          "git": "dd1838edca689944721b0baee455879323a739ae",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/plan.dxf"
+        },
+        "yoru/zones.csv": {
+          "bytes": 860,
+          "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+          "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/yoru/zones.csv"
+        },
+        "atelier/ordinary-plan.svg": {
+          "bytes": 73739,
+          "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+          "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/ordinary-plan.svg"
+        },
+        "atelier/native.json": {
+          "bytes": 36719,
+          "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+          "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/native.json"
+        },
+        "atelier/specification.csv": {
+          "bytes": 10736,
+          "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+          "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/specification.csv"
+        },
+        "atelier/fixtures.csv": {
+          "bytes": 5417,
+          "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+          "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/fixtures.csv"
+        },
+        "atelier/plan.dxf": {
+          "bytes": 42606,
+          "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+          "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/plan.dxf"
+        },
+        "atelier/zones.csv": {
+          "bytes": 1318,
+          "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+          "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-B/atelier/zones.csv"
+        }
+      },
+      "A1": {
+        "private-continuation-reference.zip": {
+          "bytes": 89453,
+          "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+          "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/private-continuation-reference.zip"
+        },
+        "hibiki/native.json": {
+          "bytes": 55794,
+          "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+          "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/hibiki/native.json"
+        },
+        "hibiki/specification.csv": {
+          "bytes": 30821,
+          "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+          "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/hibiki/specification.csv"
+        },
+        "hibiki/fixtures.csv": {
+          "bytes": 15520,
+          "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+          "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/hibiki/fixtures.csv"
+        },
+        "hibiki/plan.dxf": {
+          "bytes": 82672,
+          "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+          "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/hibiki/plan.dxf"
+        },
+        "hibiki/zones.csv": {
+          "bytes": 1616,
+          "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+          "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/hibiki/zones.csv"
+        },
+        "yoru/ordinary-plan.svg": {
+          "bytes": 73154,
+          "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+          "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/ordinary-plan.svg"
+        },
+        "yoru/native.json": {
+          "bytes": 49032,
+          "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+          "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/native.json"
+        },
+        "yoru/specification.csv": {
+          "bytes": 17563,
+          "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+          "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/specification.csv"
+        },
+        "yoru/fixtures.csv": {
+          "bytes": 9795,
+          "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+          "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/fixtures.csv"
+        },
+        "yoru/plan.dxf": {
+          "bytes": 53163,
+          "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+          "git": "dd1838edca689944721b0baee455879323a739ae",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/plan.dxf"
+        },
+        "yoru/zones.csv": {
+          "bytes": 860,
+          "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+          "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/yoru/zones.csv"
+        },
+        "atelier/ordinary-plan.svg": {
+          "bytes": 73739,
+          "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+          "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/ordinary-plan.svg"
+        },
+        "atelier/native.json": {
+          "bytes": 36719,
+          "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+          "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/native.json"
+        },
+        "atelier/specification.csv": {
+          "bytes": 10736,
+          "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+          "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/specification.csv"
+        },
+        "atelier/fixtures.csv": {
+          "bytes": 5417,
+          "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+          "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/fixtures.csv"
+        },
+        "atelier/plan.dxf": {
+          "bytes": 42606,
+          "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+          "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/plan.dxf"
+        },
+        "atelier/zones.csv": {
+          "bytes": 1318,
+          "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+          "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-A1/atelier/zones.csv"
+        }
+      },
+      "full": {
+        "private-continuation-reference.zip": {
+          "bytes": 89453,
+          "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+          "git": "27c65910340cef7f299a1345cb0847b7194a7cf1",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/private-continuation-reference.zip"
+        },
+        "private-linked-primary-reference-v4.zip": {
+          "bytes": 238196,
+          "sha256": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+          "git": "c8320c37bdef460678ea2b1c50d638d4c106232f",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/private-linked-primary-reference-v4.zip"
+        },
+        "private-full-native-pdf-v2-package.zip": {
+          "bytes": 486617,
+          "sha256": "5fd54d04617f15ba1da0320ec5b6dc4de0a015114bed3d3e94e68bc320fec630",
+          "git": "812a1895afc4a1ec83081046e8280cd34fb3c2f9",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/private-full-native-pdf-v2-package.zip"
+        },
+        "private-linked-primary-reference.zip": {
+          "bytes": 237931,
+          "sha256": "c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f",
+          "git": "3be2a40991a25936f6ffd04395f6ab89be513c84",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/private-linked-primary-reference.zip"
+        },
+        "private-v4-native-continuation-pdf-package.zip": {
+          "bytes": 346090,
+          "sha256": "a82789ed5a067ea51e4aa25588fcbeda0324084e5a928cf96065ed2bc41a26d8",
+          "git": "2b8f48361e887ef28b3cf091acab074f77304e2b",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/private-v4-native-continuation-pdf-package.zip"
+        },
+        "hibiki/native.json": {
+          "bytes": 55794,
+          "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+          "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/hibiki/native.json"
+        },
+        "hibiki/specification.csv": {
+          "bytes": 30821,
+          "sha256": "6ef75c5eadf93be0fda5aac1dc9bb49cf6213487f9b1ec6444087b4aca016c68",
+          "git": "610cb94d72c572204b7310bbe76d8d1d8d36e3fd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/hibiki/specification.csv"
+        },
+        "hibiki/fixtures.csv": {
+          "bytes": 15520,
+          "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+          "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/hibiki/fixtures.csv"
+        },
+        "hibiki/plan.dxf": {
+          "bytes": 82672,
+          "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+          "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/hibiki/plan.dxf"
+        },
+        "hibiki/zones.csv": {
+          "bytes": 1616,
+          "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+          "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/hibiki/zones.csv"
+        },
+        "yoru/ordinary-plan.svg": {
+          "bytes": 73154,
+          "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+          "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/ordinary-plan.svg"
+        },
+        "yoru/native.json": {
+          "bytes": 49032,
+          "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+          "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/native.json"
+        },
+        "yoru/specification.csv": {
+          "bytes": 17563,
+          "sha256": "d10019e9c26d15feef8d60a80ad166d5a0122af799cd0bea601b630b52c7512d",
+          "git": "c8b1cd3fa59b0943775ab3cc78c54e543abb365e",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/specification.csv"
+        },
+        "yoru/fixtures.csv": {
+          "bytes": 9795,
+          "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+          "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/fixtures.csv"
+        },
+        "yoru/plan.dxf": {
+          "bytes": 53163,
+          "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+          "git": "dd1838edca689944721b0baee455879323a739ae",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/plan.dxf"
+        },
+        "yoru/zones.csv": {
+          "bytes": 860,
+          "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+          "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/yoru/zones.csv"
+        },
+        "atelier/ordinary-plan.svg": {
+          "bytes": 73739,
+          "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+          "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/ordinary-plan.svg"
+        },
+        "atelier/native.json": {
+          "bytes": 36719,
+          "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+          "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/native.json"
+        },
+        "atelier/specification.csv": {
+          "bytes": 10736,
+          "sha256": "1e3c1b9d7a851d2f41eecffeacbee656fc742b8d54a1977d815edf82997e9f47",
+          "git": "ea82a91e8aa937920b59c3959968ffde8bfa6bac",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/specification.csv"
+        },
+        "atelier/fixtures.csv": {
+          "bytes": 5417,
+          "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+          "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/fixtures.csv"
+        },
+        "atelier/plan.dxf": {
+          "bytes": 42606,
+          "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+          "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/plan.dxf"
+        },
+        "atelier/zones.csv": {
+          "bytes": 1318,
+          "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+          "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+          "exactPriorRawPath": "/workspace/scratch/ccdb7c42ce26/generated-equipment-v3-1481-work/raw-full/atelier/zones.csv"
+        }
+      }
+    },
+    "static104SeparateProofGit": "f59d56f4c161f6eae1c7b8bcaedff1cce847d05f",
+    "noBrowser": true,
+    "noRealDownload": true,
+    "noPublic": true,
+    "noAdoption": true
+  }
+}
