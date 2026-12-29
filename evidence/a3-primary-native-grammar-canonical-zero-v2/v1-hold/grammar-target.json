@@ -1,0 +1,30 @@
+{
+  "terminal": "HOLD",
+  "source": [
+    1429,
+    "c8a765d25f249f1d9fcc88a1ca8e0bf6959d2726aeac1f85a74de80ccab45523"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "actualExit": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/a3PrimaryNativeVectorGrammarV1.test.ts"
+  ],
+  "logSHA": "c1cbf23f7bd633ee4a8f7e39915fec739ea9ccec464cc0f9270876bf7fe18e55",
+  "MemAvailableKiB": 5005804,
+  "expectedCounts": [
+    1,
+    3
+  ],
+  "adoption": false
+}

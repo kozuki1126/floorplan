@@ -1,0 +1,102 @@
+{
+  "terminal": "PRIMARY_NATIVE_GRAMMAR_V1_TARGET_HOLD_AND_V2_CANONICAL_ZERO_PREREG_ONLY",
+  "baseCommit": "24cb736050d70da34c441548c648854a08323d39",
+  "baseSource": [
+    1427,
+    "512903cb35da33816fce3a536409e86eec12d132f064d4755209b29e1213a1c3"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "v1Source": [
+    1429,
+    "c8a765d25f249f1d9fcc88a1ca8e0bf6959d2726aeac1f85a74de80ccab45523"
+  ],
+  "v1Actual": {
+    "targetFiles": 1,
+    "targetTestsPassed": 2,
+    "targetTestsFailed": 1,
+    "actualExit": 1,
+    "exactMismatch": "[-1,+0,-0,-1,10,20] vs [-1,+0,+0,-1,10,20]",
+    "tscRun": false,
+    "tapeActual": false,
+    "files": [
+      {
+        "n": "grammar-stage.json",
+        "sha": "d11c32d2895aaea4451c480b386dd0546d045db4",
+        "sha256": "1f4048c252f45e2a19332a6385b323352dd784462e0d5b9af711a4f8ce8df2de",
+        "bytes": 396,
+        "actual": "d11c32d2895aaea4451c480b386dd0546d045db4",
+        "match": true
+      },
+      {
+        "n": "grammar-target.json",
+        "sha": "34f87b8dc3ce36dea3c92d4f84257bd06467d952",
+        "sha256": "8bbe65d142c294a8677e30a1feb15e7c5c4ddee4504ac6f69c1bf9d5d07a4765",
+        "bytes": 621,
+        "actual": "34f87b8dc3ce36dea3c92d4f84257bd06467d952",
+        "match": true
+      },
+      {
+        "n": "grammar-target.log",
+        "sha": "eea1fd837da2ad6a2627951030c53f1fa6b94bd5",
+        "sha256": "c1cbf23f7bd633ee4a8f7e39915fec739ea9ccec464cc0f9270876bf7fe18e55",
+        "bytes": 1473,
+        "actual": "eea1fd837da2ad6a2627951030c53f1fa6b94bd5",
+        "match": true
+      }
+    ]
+  },
+  "v2Source": [
+    1429,
+    "387f3a86d637193aa9a82a491ee6c7f27f7dc23a2d03705c00d8c2cffd19176c"
+  ],
+  "v2SinkSource": [
+    1433,
+    "7b1016f03fee2ce3944598aeffc98270f0e9f370d6c78b65d5922e8046900307"
+  ],
+  "v2Files": [
+    {
+      "n": "a3PrimaryNativeVectorGrammarV1.ts",
+      "sha": "ab601825bb40353b4df530daf8c78ba5c522a7cf",
+      "sha256": "cebc63a90d283a3f29fdb62b397887b2c2734530bfde02d93da60deedd345887",
+      "bytes": 15381,
+      "actual": "ab601825bb40353b4df530daf8c78ba5c522a7cf",
+      "match": true
+    },
+    {
+      "n": "a3PrimaryNativeVectorGrammarV1.test.ts",
+      "sha": "19feee0bd4978c5e1e36fe1d76eb3c2462459daa",
+      "sha256": "62aa104b790832b171e8fcbe84d3f75d8696fa36827edbf17e07a10fc16336e7",
+      "bytes": 2168,
+      "actual": "19feee0bd4978c5e1e36fe1d76eb3c2462459daa",
+      "match": true
+    },
+    {
+      "n": "canonical-zero-v2-source-pins.json",
+      "sha": "bf3f792ae382945119060a8092d0ef4b455dac56",
+      "sha256": "97eed3478a8c7175f67bc11ec93ec7b9253eb927bce4cab99a0fd9b0bbb32b22",
+      "bytes": 570,
+      "actual": "bf3f792ae382945119060a8092d0ef4b455dac56",
+      "match": true
+    },
+    {
+      "n": "stage-incremental.py",
+      "sha": "ebdf0eaccc8a747d65d433b523024d6e18341c1e",
+      "sha256": "fe70aa3a9859a09f5356a8261649e82166a78577c06b4e1eae89bc7b4260f2e6",
+      "bytes": 7467,
+      "actual": "ebdf0eaccc8a747d65d433b523024d6e18341c1e",
+      "match": true
+    }
+  ],
+  "originalVerificationPrereg": "98d43a6c61202ddea0bc8cd62eb22e964d26edda",
+  "oldProofPreserved": true,
+  "onlyExactNumericZeroCanonicalized": true,
+  "noRoundingOrToleranceChange": true,
+  "strictTestStrengthened": true,
+  "sourceOnly": true,
+  "v2Actual": false,
+  "adoption": false,
+  "nativePdfProduced": false
+}

@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/a3-primary-native-verification-v1-work/grammar
+
+ ❯ src/lib/a3PrimaryNativeVectorGrammarV1.test.ts (3 tests | 1 failed) 35ms
+     × keeps orthogonal local transforms without trigonometric noise 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/a3PrimaryNativeVectorGrammarV1.test.ts > exact primary source-only native geometry tape > keeps orthogonal local transforms without trigonometric noise
+AssertionError: expected [ -1, +0, -0, -1, 10, 20 ] to deeply equal [ -1, +0, +0, -1, 10, 20 ]
+
+- Expected
++ Received
+
+  [
+    -1,
+    0,
+-   0,
++   -0,
+    -1,
+    10,
+    20,
+  ]
+
+ ❯ src/lib/a3PrimaryNativeVectorGrammarV1.test.ts:6:72
+      4|  it('keeps orthogonal local transforms without trigonometric noise',()…
+      5|   expect(primaryOrthogonalTransformV1('rotate(90 3 8)')).toEqual([0,1,…
+      6|   expect(primaryOrthogonalTransformV1('translate(10 20) rotate(180)'))…
+       |                                                                        ^
+      7|   expect(primaryOrthogonalTransformV1('rotate(-90 3 8)')).toEqual([0,-…
+      8|   expect(()=>primaryOrthogonalTransformV1('rotate(45)')).toThrow('nono…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:59:23
+   Duration  881ms (transform 322ms, setup 0ms, import 450ms, tests 35ms, environment 0ms)
+

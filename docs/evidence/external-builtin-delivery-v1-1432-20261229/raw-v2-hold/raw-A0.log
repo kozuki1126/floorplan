@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/raw-v2/raw-stage-A0
+
+ ❯ private-raw-worker/glb.test.ts (1 test | 1 failed) 1657ms
+   × actual CPU production detailed GLB export with same exact registered source via ordinary/offline or external fetch transport 1655ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  private-raw-worker/glb.test.ts > actual CPU production detailed GLB export with same exact registered source via ordinary/offline or external fetch transport
+ReferenceError: document is not defined
+ ❯ getCanvas ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:541:2
+ ❯ GLTFWriter.buildMetalRoughTextureAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:982:18
+ ❯ GLTFWriter.processMaterialAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:1686:41
+ ❯ GLTFWriter.processMeshAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2141:32
+ ❯ GLTFWriter.processNodeAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2507:33
+ ❯ GLTFWriter.processNodeAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2532:40
+ ❯ GLTFWriter.processNodeAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2532:29
+ ❯ GLTFWriter.processSceneAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2704:23
+ ❯ GLTFWriter.processObjectsAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2735:3
+ ❯ GLTFWriter.processInputAsync ../../../floorplan-restored/node_modules/three/examples/jsm/exporters/GLTFExporter.js:2772:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  21:58:20
+   Duration  25.06s (transform 13.62s, setup 0ms, import 19.39s, tests 4.91s, environment 0ms)
+
