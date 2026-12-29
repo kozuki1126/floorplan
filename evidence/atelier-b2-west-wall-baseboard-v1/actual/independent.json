@@ -1,0 +1,186 @@
+{
+  "terminal": "HOLD_B2_WEST_WALL_BASEBOARD_V1_LOCAL",
+  "priorB2HOLDUnchanged": true,
+  "newNativeMutation": false,
+  "constructionAdmission": false,
+  "wholeCGQualityAdmission": false,
+  "videoAdmission": false,
+  "raw": {
+    "A0": {
+      "pngSHA": "bcfa5ada0b3bf33f4841b631159f96cca6e5c4851f8d41d7192c8b7ff3b8cf9e",
+      "exrSHA": "9a11ff83bb8bf6b1760ea5f219d8108c686fcb09397aff4641d6768c952f1d7f",
+      "floatSHA": "ef94889911c5d04971e08eacedf6ef5c0c60e7e8129768929197b7910ef713fd"
+    },
+    "B": {
+      "pngSHA": "f85444df3629efeaa9a321109e3cb17669e2d3eba450472381b0054f7f2db4d7",
+      "exrSHA": "40092a6d6121fdf3884c724be1026f97efcdbfb899a78493bcc4366164475ff8",
+      "floatSHA": "1484b01e6074e00f2893084599b706950d1faf840a5b2c233eaa6812104bb0cf"
+    },
+    "A1": {
+      "pngSHA": "691312daf25ae5586172ad2eda770ec6ed3c7b6b691c25927fb37cd1846658a2",
+      "exrSHA": "da809a9cbf649f298aaf283475f51eaf210eb8e2913ff98d00cfc7efbc6f17e6",
+      "floatSHA": "ef94889911c5d04971e08eacedf6ef5c0c60e7e8129768929197b7910ef713fd"
+    }
+  },
+  "headers": {
+    "A0": {
+      "dataWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "displayWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "channels": [
+        "B",
+        "G",
+        "R"
+      ],
+      "width": 440,
+      "height": 105
+    },
+    "B": {
+      "dataWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "displayWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "channels": [
+        "B",
+        "G",
+        "R"
+      ],
+      "width": 440,
+      "height": 105
+    },
+    "A1": {
+      "dataWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "displayWindow": [
+        0,
+        0,
+        439,
+        104
+      ],
+      "channels": [
+        "B",
+        "G",
+        "R"
+      ],
+      "width": 440,
+      "height": 105
+    }
+  },
+  "scope": "Fixed B2 frame4 crop only; geometry and local visual metrics; no manual quality adoption, no whole scene, no construction/price/video, no correction of prior sampling HOLD.",
+  "physical": {
+    "meshVolumeM3": 0.003922310000002908,
+    "fixtureMinGapM": 0.2820000648498535,
+    "routeMinM": 0.35000038146972656,
+    "trimPixels": 2100,
+    "trimColumns": 349
+  },
+  "controls": {
+    "floor": {
+      "pixels": 12556,
+      "displayMeanDeltaDN": 0.030784421790372107,
+      "linearMeanRelativeDelta": 0.0005065958668781789
+    },
+    "wall": {
+      "pixels": 9697,
+      "displayMeanDeltaDN": 0.012984634423048647,
+      "linearMeanRelativeDelta": 0.00031085376667094877
+    },
+    "cloth": {
+      "pixels": 3222,
+      "displayMeanDeltaDN": 0.0020837988826940546,
+      "linearMeanRelativeDelta": 7.049245247525704e-05
+    }
+  },
+  "edge": {
+    "eligibleColumns": 337,
+    "fractionAbsContrastAtLeast4DN": 0.4540059347181009,
+    "A0MedianAbsContrastDN": 3.71520000000001,
+    "BMedianAbsContrastDN": 3.502600000000001,
+    "medianPerColumnImageDifferenceDN": 3.072199999999995
+  },
+  "clipping": {
+    "A0": 0.0,
+    "B": 0.0,
+    "A1": 0.0
+  },
+  "cost": {
+    "renderRatio": 1.0281727772846347,
+    "peakRSSRatio": 1.0111142481081918,
+    "perArm": {
+      "A0": {
+        "seconds": 68.86143002000608,
+        "captureSeconds": 68.87977427599981,
+        "rssPeakKiB": 498220,
+        "memAvailableMinKiB": 4329484
+      },
+      "B": {
+        "seconds": 70.61708872699819,
+        "captureSeconds": 70.64180980699894,
+        "rssPeakKiB": 508548,
+        "memAvailableMinKiB": 4335376
+      },
+      "A1": {
+        "seconds": 68.50281514800008,
+        "captureSeconds": 68.52125994900416,
+        "rssPeakKiB": 507696,
+        "memAvailableMinKiB": 4308448
+      }
+    }
+  },
+  "gates": {
+    "PriorSamplingHOLDAndAgXScopeUnchanged": true,
+    "HistoricalB2OpticsAndSourceExact": true,
+    "CropAndFixed96": true,
+    "SourceInverseExact": true,
+    "ExactClosed16TriangleProfile": true,
+    "ActualOneMaterialNoEmission": true,
+    "WorldBoundsExact": true,
+    "ActualEightContactWitnesses": true,
+    "NoPositiveVolumeOrUnexpectedBVHContact": true,
+    "AllFixtureCGClearanceAtLeast250mm": true,
+    "All271RouteBodyAndNearGatesRetained": true,
+    "BaselineActualOwnerExact": true,
+    "ProtectedExistingOwnerAllExact": true,
+    "TrimVisibleAtLeast1200px250ColumnsCompleteCrop": true,
+    "ActualThreeCaptureExactArms": true,
+    "AllCropEXRHeadersSame": true,
+    "A0A1DecodedPNGExact": true,
+    "A0A1FloatEXRExact": true,
+    "floorControlExactAtLeast100": true,
+    "floorControlDisplayWithin3DN": true,
+    "floorControlLinearMeanWithin5pct": true,
+    "wallControlExactAtLeast100": true,
+    "wallControlDisplayWithin3DN": true,
+    "wallControlLinearMeanWithin5pct": true,
+    "clothControlExactAtLeast100": true,
+    "clothControlDisplayWithin3DN": true,
+    "clothControlLinearMeanWithin5pct": true,
+    "EdgeSourceSupportExactAtLeast150Columns": true,
+    "TrimEdgeContrastAtLeast4DN60pctColumns": false,
+    "NoClippingIncreaseAbove0p1PercentagePoint": true,
+    "BRenderTimeAtMost1p2x": true,
+    "BRSSAtMost1p05x": true,
+    "MemoryPre4GiBActualMin3GiB": true
+  }
+}
