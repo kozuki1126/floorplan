@@ -1,0 +1,65 @@
+{
+  "terminal": "INDEPENDENT_FOS6_RAW_FLOAT_AND_FIXED_ROI_HOLD_CONFIRMED",
+  "receiptSHA": "9be7de6d07464f0905627ee4d91996bb372c997faf53bb7768a743678d2b8b9f",
+  "exactRawMemberHashes": true,
+  "exactImmutableHistoricalCopies": true,
+  "exactFloatUniform45AndNearestPNGPixels": true,
+  "sourceUnchanged": true,
+  "gateCount": 35,
+  "gatePass": 29,
+  "failed": [
+    "farAisleDisplayMeanWithin3DN",
+    "neutralCeilingDisplayMeanWithin3DN",
+    "neutralPartitionDisplayMeanWithin3DN",
+    "neutralPartitionDisplayMedianWithin5DN",
+    "shelfSourceSilhouetteContrast85to115pct",
+    "GlobalRGBChannelMeansWithin3DN"
+  ],
+  "roi": {
+    "nearAisle": {
+      "noiseReduction": 0.44750424763511953,
+      "meanDN": 2.0450278750000166,
+      "medianDN": -0.71520000000001,
+      "actualFloatFullFilterMeanDeltaDN": 4.535001637695003
+    },
+    "farAisle": {
+      "noiseReduction": 0.4321278458867709,
+      "meanDN": 3.706653249999988,
+      "medianDN": 0.24670000000000414,
+      "actualFloatFullFilterMeanDeltaDN": 8.254615439949935
+    },
+    "neutralCeiling": {
+      "noiseReduction": 0.4497303759097384,
+      "meanDN": 6.225297499999954,
+      "medianDN": -0.008600000000001273,
+      "actualFloatFullFilterMeanDeltaDN": 13.835646871249255
+    },
+    "neutralPartition": {
+      "noiseReduction": 0.4496175725408146,
+      "meanDN": 5.880262375000001,
+      "medianDN": 10.542699999999996,
+      "actualFloatFullFilterMeanDeltaDN": 13.055053097259695
+    },
+    "heldoutAisle": {
+      "noiseReduction": 0.449438061300357,
+      "meanDN": 1.4140922499999817,
+      "medianDN": -0.8255000000000052,
+      "actualFloatFullFilterMeanDeltaDN": 3.1285879784263613
+    },
+    "cartonSide1": {
+      "noiseReduction": 0.44366485404298506,
+      "meanDN": 2.0135195312500116,
+      "medianDN": 1.212600000000009,
+      "actualFloatFullFilterMeanDeltaDN": 4.470044475778224
+    },
+    "cartonSide2": {
+      "noiseReduction": 0.4355955666613982,
+      "meanDN": 2.3111734374999884,
+      "medianDN": 3.355000000000004,
+      "actualFloatFullFilterMeanDeltaDN": 5.181461318727491
+    }
+  },
+  "ceilingFloatMeanFullFilterDN": 13.835646871249255,
+  "ceilingMean3FloatMixUpperBound": 0.2168312062252802,
+  "scope": "Display-domain float arithmetic diagnostic, not an alternative alpha test; quantized thresholds need independent prereg. Prior material/source snapshot holds unchanged. No universal post-filter, HDR, radiance, temporal, or AAA admission."
+}
