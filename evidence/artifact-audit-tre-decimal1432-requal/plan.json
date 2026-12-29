@@ -1,0 +1,1407 @@
+{
+  "lane": "artifact",
+  "adoptedCommit": "5868e801effd609a2bd20eb03750de00ead68b4a",
+  "rootReportedTree": "c6b9da827ed07b07f6f867faa3b64853fd8f6799",
+  "adoptedRemoteVerified": true,
+  "connectorProofSHA": "3700eea695244f490c49057fb3d3334d047b221fa77566a1527226e49a098439",
+  "baseDir": "/workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/candidate-private",
+  "payload": "/tmp/artifact-audit-tre-decimal1427-source-v1",
+  "baseSource": [
+    1432,
+    "8c2f1eaf15480a978caa8a52c90c921da9570d9cb3f73508777895204b034e37"
+  ],
+  "candidateSource": [
+    1432,
+    "4cc0d930c1b3c88675d7af20bd6e5ac47f23ba72e98e559e692e206fe66d7fa1"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "baseViteSHA": "7e8aacc0a14c9a0add3e68c0bd30d442bf2e7880e332aed1a63faf12e891a7a2",
+  "dependencyPins": {
+    "src/components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "src/components/treWtNbNativeReference.test.ts": "66be2c10e27d3561685956e8cc9d00167e70b7a32e9ea6c562e295f6503737f6",
+    "src/lib/externalBuiltinDeliveryV1.ts": "68baff26d30d355366aba1a821ecf3069ab08b6d3ce40be7a791a873b042c0f8",
+    "src/lib/externalBuiltinDeliveryV1.test.ts": "8c7b20a1d49c3f4ff42acd64814e7de06747f3cb886873241f87c7e2e7449c92",
+    "src/lib/dxfFixtureCoordinatePrecision.test.ts": "95e2ad9bc6c0c2b0e19e53805271b786328927f138150b89aef11149c7e6468f",
+    "src/lib/fixtureCsvPrecisionReference.test.ts": "d8f3ada80900741c5f38d90d4d069bc4abd3ced6ab9a64422bf4dec3d9783766",
+    "src/lib/floorPointPlacementIntentV1.test.ts": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+    "assets/samples/fictional-projects/atelier-facility.floorplan.json": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0"
+  },
+  "delta": {
+    "src/lib/artifactAudit.ts": {
+      "old": {
+        "bytes": 51835,
+        "sha256": "25964f80d895b9151ef4d7eacd8c690f496addb9bb294ad8c0120641cdd52c72",
+        "git": "df778f38713d1556d4d2f5454365a3141d6dfee1"
+      },
+      "new": {
+        "bytes": 55947,
+        "sha256": "e4d4c31029005bc979dec8356467b6b52914724ea393010dc9885b8d678b78ea",
+        "git": "20810191a5d0e8a1f1fa434658f490a93ffd1634"
+      }
+    },
+    "src/lib/artifactAudit.test.ts": {
+      "old": {
+        "bytes": 14226,
+        "sha256": "963fd4375f72461f1bc4753e9aba37b81b9f0c11e6ce176756e0cdae7bcdb3f3",
+        "git": "ea7dfb998bc8c79a66ee83531f5d2a358bf04212"
+      },
+      "new": {
+        "bytes": 19036,
+        "sha256": "4d6e9a0a486e92b6b2590500e496830531a2887681d1fe6a7aea5c0a37046063",
+        "git": "d13ddf26b9f5af30c0faad8f208ce344e555b7fc"
+      }
+    }
+  },
+  "priorBuildDirs": {
+    "off": "/workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/dist-off",
+    "external": "/workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/dist-external-v1"
+  },
+  "priorBuildFiles": {
+    "off": {
+      "index.html": {
+        "bytes": 37402951,
+        "sha256": "6acd14a862a33e6746d5c4293adb89f2baae66b9425a9812496ad5a216e886dc",
+        "git": "d61081fa71166a9808d3c40154c56e9094f0747d"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+        "git": "53086609cc279ee12c15630b649bee37bd19b0b7"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+        "git": "cd5f14324cf45b3e9a81091ec2d7ad20ffddfb17"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c",
+        "git": "10b91fdf22acd3bd5987e659012e8ea24175ce00"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa",
+        "git": "d02789113abfcf43ad356606af95a7af7eef5e13"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67",
+        "git": "39402b05a4ef3a223fd550b618b7c2f7240e1848"
+      },
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502",
+        "git": "a8bb6f4a75a477499b5fb7a8cc3b6a4f847cf907"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+        "git": "fd2a19e4e96cd6969d1cce4aa0a19127c8aedb3d"
+      }
+    },
+    "external": {
+      "index.html": {
+        "bytes": 11541114,
+        "sha256": "a54ec3d81e8eb9350db2f5059eb1ebb1dc723551d96444b5c3c96a4a5a007519",
+        "git": "b95fd6636214f30b24d742c8417d78cfc83c940d"
+      },
+      "equipment-title-pdf-fonts/v1.floorplan-equipment-title-fontpack.json": {
+        "bytes": 326977,
+        "sha256": "5676a9e0b95126270e397c9c7f44448716eef4109f20a0c2f5182be986023d83",
+        "git": "53086609cc279ee12c15630b649bee37bd19b0b7"
+      },
+      "tenant-pdf-fonts/v1.floorplan-pdf-fontpack.json": {
+        "bytes": 314062,
+        "sha256": "8d2aafb3c19fec0eb707d0445e3a8f6ce0e458ffa94757b3af170e8b22ee1396",
+        "git": "cd5f14324cf45b3e9a81091ec2d7ad20ffddfb17"
+      },
+      "tenant-pdf-fonts/v2.floorplan-pdf-fontpack.json": {
+        "bytes": 317506,
+        "sha256": "cbe86bd00c9f709ae02434a3638329be5282a7d33cded71eea7ad91477c5ce8c",
+        "git": "10b91fdf22acd3bd5987e659012e8ea24175ce00"
+      },
+      "opening-schedule-pdf-fonts/v2.floorplan-opening-schedule-fontpack.json": {
+        "bytes": 69955,
+        "sha256": "9bd2bc251c3306f3107b09ceb0c4c316ffb2c0fb04991bb7dbda60334a678bfa",
+        "git": "d02789113abfcf43ad356606af95a7af7eef5e13"
+      },
+      "builtin-models/1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3/ikea-sandsberg-09420394-black-v0.1.0-near.glb": {
+        "bytes": 147788,
+        "sha256": "1cf0bf4f93e24a33be7ae2eb0ad6fb3a6b01020afe38c7373099c29613d60ea3",
+        "git": "24a305105abea9294255bdf294fa3c1c57845f8d"
+      },
+      "builtin-models/e4ca8ec2a9006fc8625aad0b9e3cfc9cab1f0554c76ffb1045f42b057083b49d/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-far.glb": {
+        "bytes": 25192,
+        "sha256": "e4ca8ec2a9006fc8625aad0b9e3cfc9cab1f0554c76ffb1045f42b057083b49d",
+        "git": "6512ba1fff3f7bde7cc1e336f745eb833d92c4e4"
+      },
+      "builtin-models/07f7ffa89cecd5cca0cac37cf83a75b8a52585b3ef79fe452722c54d5ecf3eca/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-far.glb": {
+        "bytes": 31132,
+        "sha256": "07f7ffa89cecd5cca0cac37cf83a75b8a52585b3ef79fe452722c54d5ecf3eca",
+        "git": "89d4269076bcbe013897b76975e1608a95d3a567"
+      },
+      "builtin-models/2a06623f5fba76a0e2d64c531577d57a664d1e7efce46e8bc090664a0b6b9c5f/maruzen-msdl5151-v0.1.2-far.glb": {
+        "bytes": 36976,
+        "sha256": "2a06623f5fba76a0e2d64c531577d57a664d1e7efce46e8bc090664a0b6b9c5f",
+        "git": "1a8da7be45f288924e1a90106f9d8d89d4ec46f8"
+      },
+      "builtin-models/b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d/hoshizaki-ssb48dt-v0.1.0-near.glb": {
+        "bytes": 293728,
+        "sha256": "b037ca42022340a29cb941a582c0b482fdbf49d8fd679fed89d4f1214079fb9d",
+        "git": "747e433d6aba89f881d04f1a4215427e768caee1"
+      },
+      "builtin-models/9b864fdb74e23256c849fd096e253bbbeed1f5c601f0b557dd1bc1fb3c48adb0/yamazaki-cl513000xmb-closed-v0.1.1-far.glb": {
+        "bytes": 23212,
+        "sha256": "9b864fdb74e23256c849fd096e253bbbeed1f5c601f0b557dd1bc1fb3c48adb0",
+        "git": "7d77c0fe550ff6120fff7ff8f6af96694eff75e4"
+      },
+      "builtin-models/7166dbda083841a586909572f54d361f418956ec145a740994d6ed6845987de6/maruzen-mih02c-raised135-static-v0.1.2-near.glb": {
+        "bytes": 74836,
+        "sha256": "7166dbda083841a586909572f54d361f418956ec145a740994d6ed6845987de6",
+        "git": "ba486e8d6532c3b5c0e9bc8ab472adf3017efa52"
+      },
+      "builtin-models/f48ddae2314eb708f4b21d6e6efef4bae4f31b1bb3c8fa9894f8363ff3b70bba/storeexpress-61-26-5-1-white-board-single-v0.1.0-far.glb": {
+        "bytes": 22296,
+        "sha256": "f48ddae2314eb708f4b21d6e6efef4bae4f31b1bb3c8fa9894f8363ff3b70bba",
+        "git": "b8a1ccfb6bcea83778b82dc69f02001e918c4ea1"
+      },
+      "builtin-models/f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06/maruzen-bshd064h-v0.1.2-near.glb": {
+        "bytes": 69696,
+        "sha256": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+        "git": "2eb678cc16fad321c0daef353f13cb618006f11e"
+      },
+      "builtin-models/95c226190f44fdcd5688bcd9c54895721e541ba502f48e7aeb8bcaef782f12ce/yamazaki-yb173lle-min600-v0.1.1-near.glb": {
+        "bytes": 120360,
+        "sha256": "95c226190f44fdcd5688bcd9c54895721e541ba502f48e7aeb8bcaef782f12ce",
+        "git": "b985859f7b2940b4d7496815e408e8ab512f8ca8"
+      },
+      "builtin-models/35bbe938bf5645095a815573b9830960d5e394d5f21775b8c09165bcbe0ef321/maruzen-mih02c-raised135-static-v0.1.2-far.glb": {
+        "bytes": 32436,
+        "sha256": "35bbe938bf5645095a815573b9830960d5e394d5f21775b8c09165bcbe0ef321",
+        "git": "ca6f03135059d960b7e1d7c120bd117811e3b0f4"
+      },
+      "builtin-models/3232695e4e73d05e955e5802e88d73612b9329461af3d5971ca4bd961ffca48a/hoshizaki-jwe400tuc-v0.1.2-far.glb": {
+        "bytes": 28088,
+        "sha256": "3232695e4e73d05e955e5802e88d73612b9329461af3d5971ca4bd961ffca48a",
+        "git": "4e9fd1901a0e612d6984c43aa25e5c3cf15e96c0"
+      },
+      "builtin-models/e5aee0e19fdae047921fd7ca4c7f592581553a8e6d726e3f6c1c1cd776defc4e/maruzen-mbk4-stand770645850-v0.1.0-far.glb": {
+        "bytes": 29692,
+        "sha256": "e5aee0e19fdae047921fd7ca4c7f592581553a8e6d726e3f6c1c1cd776defc4e",
+        "git": "e92e16e639e64e97bf556eee780c975f6d311c93"
+      },
+      "builtin-models/656e249f06d179d6ce2141ea41dddfd99273631b6154b006a87307236b1a7bb3/hoshizaki-hr120bt-handle683-v0.1.0-far.glb": {
+        "bytes": 25896,
+        "sha256": "656e249f06d179d6ce2141ea41dddfd99273631b6154b006a87307236b1a7bb3",
+        "git": "38593dc87cd7f14cb611e4f8f32e19ef0125357e"
+      },
+      "builtin-models/e7bdf19ad0598fe3a5f8ae2f0716175dfbcc4e4a6eab2f55a1b54c46d4beab2d/maruzen-ssc05msd-fixed740625715-v0.1.2-far.glb": {
+        "bytes": 34564,
+        "sha256": "e7bdf19ad0598fe3a5f8ae2f0716175dfbcc4e4a6eab2f55a1b54c46d4beab2d",
+        "git": "deb2d3f23ed47219826d1856f3fa8249852637b9"
+      },
+      "builtin-models/69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb": {
+        "bytes": 66852,
+        "sha256": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+        "git": "2cd7c4ae6f75ac4688d107fa2aa283ae307ef3d7"
+      },
+      "builtin-models/f4693ef2ffbb14d32b0933eabf9795ee8fcfe9295884a8ff0b38ddce02e43d1e/maruzen-msdl5151-v0.1.2-near.glb": {
+        "bytes": 103816,
+        "sha256": "f4693ef2ffbb14d32b0933eabf9795ee8fcfe9295884a8ff0b38ddce02e43d1e",
+        "git": "58822584297a37b0f56a8ff16acc18bfc15a14d1"
+      },
+      "builtin-models/4dbde01c0181db628c0349b2f86a295453a8930ad3978704d00a36d66456548f/glory-vtb20-closed-ticket-reference-d360-estimated-v0.1.1-near.glb": {
+        "bytes": 125424,
+        "sha256": "4dbde01c0181db628c0349b2f86a295453a8930ad3978704d00a36d66456548f",
+        "git": "c94a599e5fe460625b392b4c27c2ea8956752594"
+      },
+      "builtin-models/c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15/maruzen-mgtx126f-backguard1000-v0.1.3-near.glb": {
+        "bytes": 353144,
+        "sha256": "c8457ad295b7bf758901f4acbe185087263f213f5bfe805042f41b8a6ee72e15",
+        "git": "4b434b9fb67d8ef9f62b2d1e4b9d393f29ecb16f"
+      },
+      "builtin-models/2fe0386abc7b28b687f7f9a6c62d80dadfaaf5a3a4a4a611bbddd92c238db616/ikea-norden-70422394-white-one-leaf-v0.1.1-far.glb": {
+        "bytes": 27904,
+        "sha256": "2fe0386abc7b28b687f7f9a6c62d80dadfaaf5a3a4a4a611bbddd92c238db616",
+        "git": "3a88c106764bc1ea8496989507e5579c584caa99"
+      },
+      "builtin-models/706b777825f0fa965554e448f8ad68ec2b7dd7e604c0ad165241d995abef5cba/storeexpress-61-651-3-4-black-net-double-v0.1.0-far.glb": {
+        "bytes": 24020,
+        "sha256": "706b777825f0fa965554e448f8ad68ec2b7dd7e604c0ad165241d995abef5cba",
+        "git": "92f6cabf32e88f46845c9f123b0318b715e393e5"
+      },
+      "builtin-models/8e89993c07402757b6cea2ec8a94320f40fa9e1fda8964ab3e5e2962b4879f78/toshibatec-ssu1-156-20deg-v0.1.1-near.glb": {
+        "bytes": 18060,
+        "sha256": "8e89993c07402757b6cea2ec8a94320f40fa9e1fda8964ab3e5e2962b4879f78",
+        "git": "13d4fddb0bbec43e38ebee4f1692b0f4b90771ca"
+      },
+      "builtin-models/b8a061b22692f487c9f0d21028ecd05fea0c6fe7f77def8d55b02b0fea3a1c37/maruzen-bs2096-bg950-v0.1.0-far.glb": {
+        "bytes": 26888,
+        "sha256": "b8a061b22692f487c9f0d21028ecd05fea0c6fe7f77def8d55b02b0fea3a1c37",
+        "git": "172d7debfbc9e284a726a28585104d9f2b181ca0"
+      },
+      "builtin-models/67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77/teraoka-webspeeza-sl-s-v0.1.2-near.glb": {
+        "bytes": 218204,
+        "sha256": "67a6dadf195bccf4d913bd6c0902e3636201686e956d7bf446e216572db3bb77",
+        "git": "f0eb343c251fd1f82480e63d43966fe427b157a0"
+      },
+      "builtin-models/8535ecbf0b333b1c9fa3008d052609be37cd9b92f911788613e42c489a1286ae/ikea-metod-h80-5-open-drawers-v0.1.1-near.glb": {
+        "bytes": 67276,
+        "sha256": "8535ecbf0b333b1c9fa3008d052609be37cd9b92f911788613e42c489a1286ae",
+        "git": "f7a8f5f582b9daf755706c0716622d43172c8c5d"
+      },
+      "builtin-models/cae0821714e062f86248d3c2fae386988eea2f65ad9b1e9898367ed4ae730727/hoshizaki-diw30ap-v0.1.2-far.glb": {
+        "bytes": 39020,
+        "sha256": "cae0821714e062f86248d3c2fae386988eea2f65ad9b1e9898367ed4ae730727",
+        "git": "8e4e6dd36dc1e82aa3e2cfde0a1d0b7083ba5bb5"
+      },
+      "builtin-models/dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-near.glb": {
+        "bytes": 43716,
+        "sha256": "dde04b95c22b8b80aa04fbe91b2b695e822c54d0068848af74586fb108c073e6",
+        "git": "ed4043797f9569ccadae0a94e5b459787316fcc1"
+      },
+      "builtin-models/53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a/maruzen-bs2-126n-v0.1.1-near.glb": {
+        "bytes": 173480,
+        "sha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+        "git": "61c67f135db4f5ca283330d077ed20cd8ace4e1c"
+      },
+      "builtin-models/2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b/yamazaki-yb168lwn-v0.1.2-near.glb": {
+        "bytes": 162232,
+        "sha256": "2eafdc5f791ed71ac67e884b9954a4efa012caa645047cfe9ea2b44af509769b",
+        "git": "cde5f8e4237cef3dc008782b7f136e75c5ad2dd9"
+      },
+      "builtin-models/807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921/hoshizaki-rt120mncgml-v0.1.2-near.glb": {
+        "bytes": 104100,
+        "sha256": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+        "git": "eaca437848922446d5f79bfea4b4949a4e932790"
+      },
+      "builtin-models/0c204ded047ee3580e61c40e3050b83e1888ab148864ce38b65117c54b8fabd8/yamato-pvn901ec100-v0.1.2-far.glb": {
+        "bytes": 20568,
+        "sha256": "0c204ded047ee3580e61c40e3050b83e1888ab148864ce38b65117c54b8fabd8",
+        "git": "25411a8b5912fd8deb979251c3ea28aa1ef84d25"
+      },
+      "builtin-models/f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2/panasonic-sar-es120fu-open-glass-v0.1.2-near.glb": {
+        "bytes": 155608,
+        "sha256": "f69eec6328e195344c1c6c1b19383f639399fce5bc03ac389671f1da3f9973f2",
+        "git": "8a8f2e69076aa8f5431fbcfcf105df9962e35735"
+      },
+      "builtin-models/509d1e182513c7f24b07123ff8f889b22a2404a9b4341431ed0a2b5dee135df3/chiyoda-epd0945c-m-closed-v0.1.3-near.glb": {
+        "bytes": 750508,
+        "sha256": "509d1e182513c7f24b07123ff8f889b22a2404a9b4341431ed0a2b5dee135df3",
+        "git": "e01c97723395716f19a72eeb4c84eb2fa4f8d260"
+      },
+      "builtin-models/e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb/hoshizaki-rts90std-front459-v0.1.2-near.glb": {
+        "bytes": 108428,
+        "sha256": "e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb",
+        "git": "d9c1e24e06ecf62b120431c96fc9f4d726edbeba"
+      },
+      "builtin-models/e58d97905f6dbddf7130b6109007be1f807e7cf74291d1d1042b5f7c3d3e69e5/maruzen-mcf085b-v0.1.2-far.glb": {
+        "bytes": 37824,
+        "sha256": "e58d97905f6dbddf7130b6109007be1f807e7cf74291d1d1042b5f7c3d3e69e5",
+        "git": "35a972a653c10d36d39bac89b0557c99cfa491ae"
+      },
+      "builtin-models/7b8ca487969944c97f24faa1b8cb98ec99e1d36e034cd7462b8b03611621cdb8/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-far.glb": {
+        "bytes": 26480,
+        "sha256": "7b8ca487969944c97f24faa1b8cb98ec99e1d36e034cd7462b8b03611621cdb8",
+        "git": "9f7c7c12b5eea7d2b5e5b8486ff45aca1810a683"
+      },
+      "builtin-models/563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8/okamura-63y6am-za75-v0.1.2-near.glb": {
+        "bytes": 224940,
+        "sha256": "563d2489ec9e37d051de3ab65288babe6159f7a7eea083fe862d4a17b2ba35e8",
+        "git": "d69e47a4d8c4ef237d2fb01cd21cac4bda97724c"
+      },
+      "builtin-models/33f03465cef485c0a4210be378150dd6ded5018758273cbf64c98ac50681cb10/maruzen-mcf085b-v0.1.2-near.glb": {
+        "bytes": 151736,
+        "sha256": "33f03465cef485c0a4210be378150dd6ded5018758273cbf64c98ac50681cb10",
+        "git": "5f7d4c172d35e5c58dbb49a5d8ec825e589c115f"
+      },
+      "builtin-models/d1a1841c8e09d7fe74375ebdcd0dc3fb952386d7a3942cf9932714c56a6aa28e/mitsubishi-gk2509s3-wall-reference-v0.1.1-far.glb": {
+        "bytes": 26400,
+        "sha256": "d1a1841c8e09d7fe74375ebdcd0dc3fb952386d7a3942cf9932714c56a6aa28e",
+        "git": "e67ffbb2f4b680789508eefec5cd6b240a79e3cf"
+      },
+      "builtin-models/ad349bf77d6d3a2628019e07c5d168eee691c8699eb0f00e96806a0037a31d3a/hoshizaki-mic3a-min403-v0.1.2-far.glb": {
+        "bytes": 34604,
+        "sha256": "ad349bf77d6d3a2628019e07c5d168eee691c8699eb0f00e96806a0037a31d3a",
+        "git": "ef3ede7ddb5360c3bf043abd87355d7709f76273"
+      },
+      "builtin-models/0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb/tanico-tre-wt180nb-v0.1.1-far.glb": {
+        "bytes": 28080,
+        "sha256": "0c42153aaea2406ccbcc3144e6cde6d64d46462e8af94c386d74c8ba6265adbb",
+        "git": "1b54e1a14beb966a403f65f169bba49f23ae9961"
+      },
+      "builtin-models/e1af37f490c8c02141a72c6730be77124c8197e646a46970fca28bc1603edd9f/toto-ls705-nw1-v0.1.1-far.glb": {
+        "bytes": 8352,
+        "sha256": "e1af37f490c8c02141a72c6730be77124c8197e646a46970fca28bc1603edd9f",
+        "git": "3f822066615d6d5aff9f5c92fd7129c3eb407e9e"
+      },
+      "builtin-models/79ee08f23fcfcc62286af46b508a9d78ce02db5b17e9eec0ca58b32f1ccbba52/ikea-norden-70422394-white-one-leaf-v0.1.1-near.glb": {
+        "bytes": 154192,
+        "sha256": "79ee08f23fcfcc62286af46b508a9d78ce02db5b17e9eec0ca58b32f1ccbba52",
+        "git": "1fc88e6ef1deb1ee2b84e556328fd31be3d47e72"
+      },
+      "builtin-models/17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e/teraoka-webspeeza-sl-s-v0.1.2-far.glb": {
+        "bytes": 32116,
+        "sha256": "17442c57de4f0b778f32e76d624f5626384803b06eb433a8e8ea14601ec17b9e",
+        "git": "dc14ff625fb9a827848c8d9a3341615433fc25ab"
+      },
+      "builtin-models/6384ef3c6ae9731a8b2a95b457910b23f6056cc58b4fe3b417cdb98ac0d8a9b0/maruzen-mbk4-stand770645850-v0.1.0-near.glb": {
+        "bytes": 59316,
+        "sha256": "6384ef3c6ae9731a8b2a95b457910b23f6056cc58b4fe3b417cdb98ac0d8a9b0",
+        "git": "d707543ff047687980a3477761402b7a8359e368"
+      },
+      "builtin-models/1a33b90f901a44168655a44099bf201b8e25eeac06d0d477c1a5ac89dafaa49d/hoshizaki-hmn18d-v0.1.2-near.glb": {
+        "bytes": 146056,
+        "sha256": "1a33b90f901a44168655a44099bf201b8e25eeac06d0d477c1a5ac89dafaa49d",
+        "git": "6c66f2f62b17e00c7cf5a51bfd4a3105de90a5c3"
+      },
+      "builtin-models/1be6c1381e76e40cc5a6d8fd0a0d8aa7ecccd7d0821ac71e8b685ff975e83542/storeexpress-61-651-3-1-black-net-double-v0.1.0-far.glb": {
+        "bytes": 22076,
+        "sha256": "1be6c1381e76e40cc5a6d8fd0a0d8aa7ecccd7d0821ac71e8b685ff975e83542",
+        "git": "af778b101bcf75c50aecfff5ebfcd00c4228181b"
+      },
+      "builtin-models/5e4b0ca6c1753516dddc5de564137e2ab98fd1aa5ff3e5e5455cb049fdef4fd3/hoshizaki-ft90snj-handle626-v0.1.4-far.glb": {
+        "bytes": 30328,
+        "sha256": "5e4b0ca6c1753516dddc5de564137e2ab98fd1aa5ff3e5e5455cb049fdef4fd3",
+        "git": "b6e4b7fc83f11f80ef5865d8dc0b240abe8526cc"
+      },
+      "builtin-models/0d8e5862d597a489fa3d8540ce6d455d61b93e74e84b4615ae0b04252ac8435c/yamazaki-yw20lid-v0.1.1-far.glb": {
+        "bytes": 26536,
+        "sha256": "0d8e5862d597a489fa3d8540ce6d455d61b93e74e84b4615ae0b04252ac8435c",
+        "git": "e63057b0f761f37138db51a28d0172297fbb2e95"
+      },
+      "builtin-models/4608ce0680576b9464967e034d01389223da3283016a52d66befd3cbb5052d75/okamura-6h75lg-za75-single1240-v0.1.1-far.glb": {
+        "bytes": 28484,
+        "sha256": "4608ce0680576b9464967e034d01389223da3283016a52d66befd3cbb5052d75",
+        "git": "d86fd8d8d472dec7d82cb4280829e2b43eca01a0"
+      },
+      "builtin-models/a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-near.glb": {
+        "bytes": 63396,
+        "sha256": "a5844ca1e882d5d2708710f1dfa8aeb12e9d6836f7288e1a03933b9cd8ef622a",
+        "git": "fcd7f7eb1363955a5b530fb4bad375cbf6c60ddb"
+      },
+      "builtin-models/60439b0b8e0faa1c2d0f6d8ae9be3368fd21a942ffcbcd12d97dc321e2af574b/ikea-kallax-20351884-white-upright-v0.1.0-near.glb": {
+        "bytes": 76888,
+        "sha256": "60439b0b8e0faa1c2d0f6d8ae9be3368fd21a942ffcbcd12d97dc321e2af574b",
+        "git": "88c060d73e6f1a5ee28ca89555a45ffd018abe01"
+      },
+      "builtin-models/38b4d1c08461d0a23db5ec37dfe092dcb780e61fbdb3f56529fbaa307295b5c2/toto-ls705-nw1-v0.1.1-near.glb": {
+        "bytes": 52504,
+        "sha256": "38b4d1c08461d0a23db5ec37dfe092dcb780e61fbdb3f56529fbaa307295b5c2",
+        "git": "5c4d65fdc98b5b5597e679d771e18dd2e19a5572"
+      },
+      "builtin-models/9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b/hoshizaki-rft120mtcj-handle476-v0.1.2-near.glb": {
+        "bytes": 129832,
+        "sha256": "9cd6fb6c2dc371d2f7962545bca5420422e2d7986acc7c774d9d6dcc94eaf48b",
+        "git": "d7fd40aaf5f9b0b5b5ccfa3951f5b7e4e0d5dc18"
+      },
+      "builtin-models/a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4/hoshizaki-rt150mncj-handle626-v0.1.1-near.glb": {
+        "bytes": 88040,
+        "sha256": "a657ed7806b8de809f74443f56837dec173e33dc0af7ade5701e2bc41c898cd4",
+        "git": "3b291c0e5ffd74e2bae66058b05566a8ff784cfc"
+      },
+      "builtin-models/63eb27c4dee152e1e5fa0e836259d36136c4739deacbb17862dc0721ce93f81c/yamazaki-ca387000xmb-v0.1.3-far.glb": {
+        "bytes": 35800,
+        "sha256": "63eb27c4dee152e1e5fa0e836259d36136c4739deacbb17862dc0721ce93f81c",
+        "git": "148efe77b6e8ff3c1d777d94ac267e9812561611"
+      },
+      "builtin-models/107821b886109f496619fd40720851f5d4dec44b72da9f0c525abe0bebd314ff/hoshizaki-ft90snj-handle626-v0.1.4-near.glb": {
+        "bytes": 51120,
+        "sha256": "107821b886109f496619fd40720851f5d4dec44b72da9f0c525abe0bebd314ff",
+        "git": "2761856989431771108ff92b54c55f93a0b6a0c1"
+      },
+      "builtin-models/6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7/tanico-tre-wt180nb-v0.1.0-near.glb": {
+        "bytes": 189684,
+        "sha256": "6da7a17a2970de848137fb943520c35833c4efc4cc9151174485ab0caecb11c7",
+        "git": "16097f926bf24846d35018b1fd6020c6ff120164"
+      },
+      "builtin-models/09cdcbba05b5eabc4fde3913f5a368819bb024364c7c9867ae13c3db00b4b94b/yamazaki-ya97lidbl-v0.1.3-near.glb": {
+        "bytes": 99528,
+        "sha256": "09cdcbba05b5eabc4fde3913f5a368819bb024364c7c9867ae13c3db00b4b94b",
+        "git": "1a937429dd9448945ade3c9e3293de389b7e4242"
+      },
+      "builtin-models/a37051aa74259002685b4ee7e2c34f0907256ebd9160f974403e90970a09ed8e/ikea-stig-10498419-black-63-v0.1.1-far.glb": {
+        "bytes": 15928,
+        "sha256": "a37051aa74259002685b4ee7e2c34f0907256ebd9160f974403e90970a09ed8e",
+        "git": "59fb74572c15546e780b986efc633f63f8a5644a"
+      },
+      "builtin-models/f1f8c15dc8e049047420d0e6dc54dbaf397f324c8f86a16a01d3028b46357330/ikea-vedbo-10417456-white-v0.1.1-far.glb": {
+        "bytes": 16100,
+        "sha256": "f1f8c15dc8e049047420d0e6dc54dbaf397f324c8f86a16a01d3028b46357330",
+        "git": "71cad55a18b93ad05405cd6d0a399e5d136b5eab"
+      },
+      "builtin-models/8abcd6ff2ec778a9fe4f7b676264c589064eebef6130766d2665dc860e471886/yamazaki-yo52lpc-v0.1.2-far.glb": {
+        "bytes": 32400,
+        "sha256": "8abcd6ff2ec778a9fe4f7b676264c589064eebef6130766d2665dc860e471886",
+        "git": "140d78d03f43def7592d86915011aa3a7a729a9a"
+      },
+      "builtin-models/a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e/yamazaki-yb168lwn-v0.1.1-far.glb": {
+        "bytes": 23444,
+        "sha256": "a4f315a26a178b69b2c3da1599ad681c9b772c065991ed6af68eb1e55e5fe87e",
+        "git": "2bab12b7a4c5592d9cf3b87d3814b53a190f5b17"
+      },
+      "builtin-models/0ad68a4830ea162c106ef2cf6d74766cc9fabb1ed81d06911146b69b63ca2524/first-comabo-cm691-yellow-open-v0.1.2-near.glb": {
+        "bytes": 104400,
+        "sha256": "0ad68a4830ea162c106ef2cf6d74766cc9fabb1ed81d06911146b69b63ca2524",
+        "git": "4f9a89116f122011df387125bbf5f70c85263f6a"
+      },
+      "builtin-models/a1f02d5aee77971a5946b86f71fc57985a7f671c19022636035783541df1f796/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-near.glb": {
+        "bytes": 58576,
+        "sha256": "a1f02d5aee77971a5946b86f71fc57985a7f671c19022636035783541df1f796",
+        "git": "3e394f8b53cdfa0f65b72ad20235f5ab2a73b0e9"
+      },
+      "builtin-models/67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d/maruzen-bw096-bg950-v0.1.0-near.glb": {
+        "bytes": 48208,
+        "sha256": "67bef48c8036bb421bc093b7f245e8417640bc51554dca88f826afe958cd568d",
+        "git": "504c17a8f167e4cd3bb8d364cccb76e43392f51f"
+      },
+      "builtin-models/705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff/hoshizaki-hr75bt3-v0.1.0-near.glb": {
+        "bytes": 268784,
+        "sha256": "705859afede9bd4b42c32b9048cc81c8ebddc19dcbd5c41d8772f8fe9fc181ff",
+        "git": "899ced0451e9739fdd803d72b93b714316cbba36"
+      },
+      "builtin-models/e73249405a8e6380fcc71d341314ab7d9b8eb837d3f530c56a0c5259da98760c/hoshizaki-pte100h3wb-wh-min840-v0.1.1-far.glb": {
+        "bytes": 38980,
+        "sha256": "e73249405a8e6380fcc71d341314ab7d9b8eb837d3f530c56a0c5259da98760c",
+        "git": "662bffd148a00d068a9d68945b12b26ea0c74f65"
+      },
+      "builtin-models/87b65c2e7cdeb22ea32c2a454658e9f41e971c5dab4ed9bfd0874025f911b235/chiyoda-epd0945c-m-closed-v0.1.3-far.glb": {
+        "bytes": 29188,
+        "sha256": "87b65c2e7cdeb22ea32c2a454658e9f41e971c5dab4ed9bfd0874025f911b235",
+        "git": "4d3257e9810ce2c8daa07f46c2b3b8770bc0641e"
+      },
+      "builtin-models/4d312af33786c10d0d331954e7665bbc3f8a3ae2097dfd6e57a9e03e33de1608/panasonic-sar-es120fu-open-glass-v0.1.2-far.glb": {
+        "bytes": 40116,
+        "sha256": "4d312af33786c10d0d331954e7665bbc3f8a3ae2097dfd6e57a9e03e33de1608",
+        "git": "e2c1b90e103082c4f90f73d709f39209438363af"
+      },
+      "builtin-models/83fa38b5e5305c686e83dc7d65e32c2f3cfdd4ce1da8811864c5796d55361b3f/okamura-6h75lg-za75-single1240-v0.1.1-near.glb": {
+        "bytes": 69104,
+        "sha256": "83fa38b5e5305c686e83dc7d65e32c2f3cfdd4ce1da8811864c5796d55361b3f",
+        "git": "7a0880ce5af23b63230f93544b82d2abfca77b30"
+      },
+      "builtin-models/8938f08584079c776a2bb253d7a1910a6c864a5314155f2ae101d4acf26ab15e/hoshizaki-im25m2-v0.1.3-far.glb": {
+        "bytes": 32932,
+        "sha256": "8938f08584079c776a2bb253d7a1910a6c864a5314155f2ae101d4acf26ab15e",
+        "git": "d8b628535831a3ce40fe9564adda7e27d10d66c9"
+      },
+      "builtin-models/2b1fc7470cb1eb5178d52398f1a095f295188d4ec99e3670db9c616ae4911a97/panasonic-cslx903d2-v0.1.2-near.glb": {
+        "bytes": 23988,
+        "sha256": "2b1fc7470cb1eb5178d52398f1a095f295188d4ec99e3670db9c616ae4911a97",
+        "git": "b5c9ac971a1ea751eab88442542fd32cc60264cf"
+      },
+      "builtin-models/848a3eb24633b44eed3e432ae0b89621d77e141fb57de3e04c6b7d1fcd42fde6/storeexpress-61-818-91-2-black-min1160-v0.1.2-near.glb": {
+        "bytes": 138252,
+        "sha256": "848a3eb24633b44eed3e432ae0b89621d77e141fb57de3e04c6b7d1fcd42fde6",
+        "git": "5922277a1b29d3214bdc37aceef085ef3e5a95a5"
+      },
+      "builtin-models/78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710/storeexpress-61-829-91-1-white-flat-open-w900-h900-reference-v0.1.0-near.glb": {
+        "bytes": 100148,
+        "sha256": "78dcba9bfdc0c603bf49e4e40375a3125c77bd385e17c23f1905a2a48aa33710",
+        "git": "84f75e7b52e04a42c744ca9e134fd53b25481716"
+      },
+      "builtin-models/0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f/tanico-tre-wt90nb-v0.1.0-near.glb": {
+        "bytes": 63680,
+        "sha256": "0d9cbbe8d6eb5808fa6a6011b1784a1308bd42db821af8e51de2070745b3397f",
+        "git": "a43f3ff19dc2e0963ea190b2119ba927c6bc52a2"
+      },
+      "builtin-models/40c3da706114fe808dc5be3e11751c490633683aa835e29f258287713c681d47/combiwith-bkw62k-open-reference-v0.1.0-near.glb": {
+        "bytes": 47824,
+        "sha256": "40c3da706114fe808dc5be3e11751c490633683aa835e29f258287713c681d47",
+        "git": "ee27f74450b361567c0d76d971a9714ee615f5f9"
+      },
+      "builtin-models/bf5fdf32b509a2b9a3b7c1325dceb8e8161ad9c052fc4f074a6a491e6473637d/maruzen-m822e-v0.1.1-far.glb": {
+        "bytes": 27844,
+        "sha256": "bf5fdf32b509a2b9a3b7c1325dceb8e8161ad9c052fc4f074a6a491e6473637d",
+        "git": "ead1beaef1382034fc529c588f81b95db043e047"
+      },
+      "builtin-models/95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93/fujitsu-asx404r2w-v0.1.2-near.glb": {
+        "bytes": 100200,
+        "sha256": "95d205080952266cd5aad273ad3782d885832f0160400012aea67fed0e5f3a93",
+        "git": "e5bf23a99f0504499ca0fc3842d9b959d9ad97f6"
+      },
+      "builtin-models/8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e/toshibatec-qt300-15-white-max419-v0.1.1-far.glb": {
+        "bytes": 25620,
+        "sha256": "8bdbf0857682fd38f38e18c7ad7011a3e42d12cf5d1c21ba2e27f72127fe584e",
+        "git": "26117cbf33991f1f4bd8c0ba88d41ec0b2821b1f"
+      },
+      "builtin-models/011467993bca09ae551cdb0c14effa5d92c2bbd959d96cb6aa3ee9ad371c1c4e/hoshizaki-rt120mncgml-v0.1.2-far.glb": {
+        "bytes": 38708,
+        "sha256": "011467993bca09ae551cdb0c14effa5d92c2bbd959d96cb6aa3ee9ad371c1c4e",
+        "git": "9e5446550f09d2f664c2b361687de853151beba5"
+      },
+      "builtin-models/6df0d5fb3c4bc67a19019746ca6a9a693c32f61da558054fd4691fcd391fe908/maruzen-bds156-v0.1.1-near.glb": {
+        "bytes": 100076,
+        "sha256": "6df0d5fb3c4bc67a19019746ca6a9a693c32f61da558054fd4691fcd391fe908",
+        "git": "aa825616aa55e22b53e04c9ae607a18693ccc5f9"
+      },
+      "builtin-models/f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8/hoshizaki-rft120mtcj-handle476-v0.1.2-far.glb": {
+        "bytes": 36008,
+        "sha256": "f69e3c079805034074834134f3b9fda86e3224c82811ba14bc5365337508aab8",
+        "git": "c7394636180baf90abba7ef9b2887035fb7204ae"
+      },
+      "builtin-models/f9c8f76d7a5fa2f428a572e2b0d3f607be81441ce35d5a6db41a66f6c38a30db/ikea-sandsberg-chair-80605430-black-v0.1.0-near.glb": {
+        "bytes": 135500,
+        "sha256": "f9c8f76d7a5fa2f428a572e2b0d3f607be81441ce35d5a6db41a66f6c38a30db",
+        "git": "9a53671c950892ffdebd132d22c7bc6451ca097c"
+      },
+      "builtin-models/887f7805105d3e8a70a784af1545a9404da938b2991d9e6e481c30b8ef0184a4/maruzen-mbkh4e-handle680-closed-v0.1.2-near.glb": {
+        "bytes": 84432,
+        "sha256": "887f7805105d3e8a70a784af1545a9404da938b2991d9e6e481c30b8ef0184a4",
+        "git": "5ee5fb80670eaa096cc7ea3021d58cf0292b4530"
+      },
+      "builtin-models/ebffa855b6eccda54f92a8f49195aed5dc9c8135d518704da6c3937bcdf5f663/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-near.glb": {
+        "bytes": 75128,
+        "sha256": "ebffa855b6eccda54f92a8f49195aed5dc9c8135d518704da6c3937bcdf5f663",
+        "git": "5fddedbeeb8323aa4e1a5cb24485e4bf8ac0e45c"
+      },
+      "builtin-models/52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e/maruzen-mshc30se-ramp-reference-v0.1.2-near.glb": {
+        "bytes": 171272,
+        "sha256": "52bf4954b6e94289b2f4061c9781b0bf5c6761b3fdb5f115a6be55a03a30108e",
+        "git": "6dd34650f5503e59b8be1b18905d22355423066d"
+      },
+      "builtin-models/908dcfc0187ffbc695918d0c13ef68b3f09372751763903cc83d7e47c9e152f0/sdrs-agvg390x-handle4745-v0.1.2-near.glb": {
+        "bytes": 122228,
+        "sha256": "908dcfc0187ffbc695918d0c13ef68b3f09372751763903cc83d7e47c9e152f0",
+        "git": "d22c4a3c4db61c791311253f6f12bc052823bef3"
+      },
+      "builtin-models/643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd/maruzen-mehx-t126-closed632-v0.1.2-near.glb": {
+        "bytes": 307308,
+        "sha256": "643e79169062ec28d53c2a5ce1cf5a32a200b4e8ca148e8352edd88c6ca881fd",
+        "git": "537a686f5f3cadc0fe340912c77e01e7c1a44c12"
+      },
+      "builtin-models/69d3dd38cb40293e44333840386c8137672213f84bc4f802b020a8a5638d8a51/yamato-sl20-red-darkgray-folded-v0.1.3-near.glb": {
+        "bytes": 420472,
+        "sha256": "69d3dd38cb40293e44333840386c8137672213f84bc4f802b020a8a5638d8a51",
+        "git": "288743ef0c9aa47fc05d53b89b55e8c0178b5de8"
+      },
+      "builtin-models/d12a36b395dc418b1b22bf6a35d9c2a78db3f6db9942fb0b611fd52e184d5885/makitech-mpr3-c-cage-8576561700-reference-v0.1.0-far.glb": {
+        "bytes": 31300,
+        "sha256": "d12a36b395dc418b1b22bf6a35d9c2a78db3f6db9942fb0b611fd52e184d5885",
+        "git": "31962490c9b9814c45673463905db18a00b7850d"
+      },
+      "builtin-models/7aef1b06890cb0fbe86f5a06a8ee58fd9fdbda36bb4305ed6bba87239b78b8bb/tanico-tre3s120-bg1000-v0.1.2-far.glb": {
+        "bytes": 25836,
+        "sha256": "7aef1b06890cb0fbe86f5a06a8ee58fd9fdbda36bb4305ed6bba87239b78b8bb",
+        "git": "201bcd0c81c7fb64b2755a37dafd56a3c68e1a75"
+      },
+      "builtin-models/74ccb9defa086053564ef05fbe3192420e35163c512b35adf825cf39a648ef28/maruzen-mgf18k-bg-chimney1015-v0.1.2-near.glb": {
+        "bytes": 45092,
+        "sha256": "74ccb9defa086053564ef05fbe3192420e35163c512b35adf825cf39a648ef28",
+        "git": "b66beb17714a19a1d917393637a8e1e765454467"
+      },
+      "builtin-models/b690e866e0b6f4a168d82ac888806381b8e2ed2cfdeabc0a7f6c05dbade11dc2/yamato-sl20-red-darkgray-folded-v0.1.3-far.glb": {
+        "bytes": 31308,
+        "sha256": "b690e866e0b6f4a168d82ac888806381b8e2ed2cfdeabc0a7f6c05dbade11dc2",
+        "git": "1a56ad014655d59af2503907d0521e8317b767f7"
+      },
+      "builtin-models/0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6/hoshizaki-jwe400tuc-v0.1.2-near.glb": {
+        "bytes": 106360,
+        "sha256": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+        "git": "88c24a3d4105b0b79f214a758901b29f804c5c3a"
+      },
+      "builtin-models/5b91d0c30f763b310abb7e4ac5f8f79f28bf9b40ee2dd98e62f7c26e2e6eb15a/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-near.glb": {
+        "bytes": 184804,
+        "sha256": "5b91d0c30f763b310abb7e4ac5f8f79f28bf9b40ee2dd98e62f7c26e2e6eb15a",
+        "git": "71d64613d11b4d9e08ec50d3d564c433630495e0"
+      },
+      "builtin-models/0b71fab462760c3faebbb373432557f3b13aaff05d8527db50c98e62c89ae13e/teraoka-web3800p-g3-customer104-v0.1.1-near.glb": {
+        "bytes": 79624,
+        "sha256": "0b71fab462760c3faebbb373432557f3b13aaff05d8527db50c98e62c89ae13e",
+        "git": "9f67bb2e4da076a414b5bcd0ea5334bbcb9c6612"
+      },
+      "builtin-models/694a5a57c83b35c53bff9d57eaf402bf6a88919b56b25c4b802a96af27c41698/hoshizaki-pte100h3wb-wh-min840-v0.1.1-near.glb": {
+        "bytes": 81404,
+        "sha256": "694a5a57c83b35c53bff9d57eaf402bf6a88919b56b25c4b802a96af27c41698",
+        "git": "0ffc504df3f3105dbb89319924dc3da1815810d3"
+      },
+      "builtin-models/cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35/tanico-tre-pr-150-v0.1.0-near.glb": {
+        "bytes": 338364,
+        "sha256": "cd173f5ecf9caad79791ed41acd4003247dc1605e4e1ae4f8fedc3b65194df35",
+        "git": "86e578463e671931385e012f9299f9ca8b7a4cb8"
+      },
+      "builtin-models/2210ea9154d60fd2095642086d00dcbecac200b7cdc21f926267cac82b5959c8/cimbali-mod2-empty-hopper-v0.1.1-far.glb": {
+        "bytes": 16704,
+        "sha256": "2210ea9154d60fd2095642086d00dcbecac200b7cdc21f926267cac82b5959c8",
+        "git": "78a54fedfafdf87e903fc047017f73cd5842fc76"
+      },
+      "builtin-models/1560ca87c6c7fa6a5ac7787b24330637c6f3452ac1e1ce22fa7e0383c5f163d2/yamato-uds211w10-min168-v0.1.2-far.glb": {
+        "bytes": 23544,
+        "sha256": "1560ca87c6c7fa6a5ac7787b24330637c6f3452ac1e1ce22fa7e0383c5f163d2",
+        "git": "8265934c2dafcaa5215a0c64260e60db8b723ed3"
+      },
+      "builtin-models/797c63d57948352b08190f111583ab6a7e3e4f441d33d9db90ad133184bb5e40/tiger-jno-a361xs-v0.1.1-far.glb": {
+        "bytes": 26832,
+        "sha256": "797c63d57948352b08190f111583ab6a7e3e4f441d33d9db90ad133184bb5e40",
+        "git": "9267cc4589b23774f4ab354989de1a35e0c0f972"
+      },
+      "builtin-models/b7a991afef01e7bcfe03785c17a97d10bc7865d2b43653465a6df7d4c92ab943/yamazaki-yo52lpc-v0.1.2-near.glb": {
+        "bytes": 51832,
+        "sha256": "b7a991afef01e7bcfe03785c17a97d10bc7865d2b43653465a6df7d4c92ab943",
+        "git": "24de1bdfd717bee4315fae1bff690809f3d0be1e"
+      },
+      "builtin-models/20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50/tanico-tre-pr-150-v0.1.1-far.glb": {
+        "bytes": 32888,
+        "sha256": "20e9106abd8c2c670362f46563b473375ce8c8aff1bb89d91cc4488edc921a50",
+        "git": "5c6003716108a032dc55c0d76542dab67997998c"
+      },
+      "builtin-models/e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf/storeexpress-61-535-29-1-black-board-double-v0.1.0-near.glb": {
+        "bytes": 61876,
+        "sha256": "e59d895709fce2bbef029a8c71dac5020213f3e09471970ec02dcade94575adf",
+        "git": "a7ac1e39267911e7a418f37e19eed3ed8f91b4d6"
+      },
+      "builtin-models/67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0/ikea-billy-80-202-v0.1.1-near.glb": {
+        "bytes": 99820,
+        "sha256": "67f8b22806f2d2907e3d4c1c7594a4f14dfc5025f8c5f6adc9d20cb68cf8abf0",
+        "git": "009822907b359f849ff661f6de00fd2c6af7b7dc"
+      },
+      "builtin-models/ecbc7905952bb58740b2fc7e893b88e36980f2fa44c9ab13dee11e4f70a50417/maruzen-mef5tae-v0.1.2-far.glb": {
+        "bytes": 35052,
+        "sha256": "ecbc7905952bb58740b2fc7e893b88e36980f2fa44c9ab13dee11e4f70a50417",
+        "git": "b7de37074e20bcd9c59fa4c61e3ac00dbdb6915e"
+      },
+      "builtin-models/ff79930a0c46d35468d6bed234eb0cedb035a50eef6b1d022d98b4daceba7c02/storeexpress-61-838-6-1-black-flat-open-h910-reference-v0.1.2-far.glb": {
+        "bytes": 22996,
+        "sha256": "ff79930a0c46d35468d6bed234eb0cedb035a50eef6b1d022d98b4daceba7c02",
+        "git": "5a14aed1115a520b0be76448ff906de39cff533d"
+      },
+      "builtin-models/eadae06f5b3d6592b6e7d27d93c610e1f715d3e526c77c7cc95c0dcf206a6122/hoshizaki-im25m2-v0.1.3-near.glb": {
+        "bytes": 166504,
+        "sha256": "eadae06f5b3d6592b6e7d27d93c610e1f715d3e526c77c7cc95c0dcf206a6122",
+        "git": "733f0519b446ab583d35179b7224449c6e29e4d6"
+      },
+      "builtin-models/511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9/panasonic-xfx450denle9-v0.1.1-far.glb": {
+        "bytes": 32280,
+        "sha256": "511f5db82dc68101dfbaa260c5af926756f63278817f0c997686ef683bdbe4c9",
+        "git": "d4c4bc7e1aceddad0a636d2b86af606311e56a76"
+      },
+      "builtin-models/3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27/ikea-sandsberg-chair-80605430-black-v0.1.3-near.glb": {
+        "bytes": 216456,
+        "sha256": "3be43f5334949b0d3ea749c12dcce26069e5b6b78aa356df6c0c749c6c406f27",
+        "git": "c6a2fd7344bd38b0256e6745a3d82c8e0692c5a5"
+      },
+      "builtin-models/62f31a7ad8dd5f201adbb4635b3b754bfcc9904a629438454fc63947ceec4740/maruzen-bsm1-126rn-v0.1.0-near.glb": {
+        "bytes": 125044,
+        "sha256": "62f31a7ad8dd5f201adbb4635b3b754bfcc9904a629438454fc63947ceec4740",
+        "git": "957f9bad5aa602ec6b2def35011aca7663e3c95e"
+      },
+      "builtin-models/09dca71c091c269da3217d28fe14afa338110e7a462620805046aa90db3d41d8/maruzen-bsm1-126r-bg950-v0.1.1-near.glb": {
+        "bytes": 59032,
+        "sha256": "09dca71c091c269da3217d28fe14afa338110e7a462620805046aa90db3d41d8",
+        "git": "a95377d497694f89a4691d42a4c9dffae2857da7"
+      },
+      "builtin-models/fddb277631b952bc90b7a71db3cac0d893b79a71776c963fb30c6a4cedbac672/ikea-metod-h80-5-open-drawers-v0.1.1-far.glb": {
+        "bytes": 24344,
+        "sha256": "fddb277631b952bc90b7a71db3cac0d893b79a71776c963fb30c6a4cedbac672",
+        "git": "eb767a853fd9cc80fff4c2966a35b60d9e8a22c4"
+      },
+      "builtin-models/a61a5fb5b89148c184603f04bccfba9feec95efe93bd2bb2a87e82653cdfddb8/aicohsha-as25c-closed-v0.1.2-far.glb": {
+        "bytes": 26056,
+        "sha256": "a61a5fb5b89148c184603f04bccfba9feec95efe93bd2bb2a87e82653cdfddb8",
+        "git": "bc3761dafb6ff1cb6836eabf46a33ea35aab71e4"
+      },
+      "builtin-models/86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0/toshibatec-qt30h-12-black-18deg-v0.1.2-far.glb": {
+        "bytes": 16428,
+        "sha256": "86ecf46558245b91dde41f3d4ed221a054a5431c27635dd46b4364a72dde7fe0",
+        "git": "334d657106c25f9578b763fd1620649d5091e602"
+      },
+      "builtin-models/2ee53f56a52fb4d0b1d9b8bcc1f94af9721b54248fe9bf1a63ed686e607ef92d/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-mid.glb": {
+        "bytes": 16024,
+        "sha256": "2ee53f56a52fb4d0b1d9b8bcc1f94af9721b54248fe9bf1a63ed686e607ef92d",
+        "git": "132ce5f8411bd08db392db586ca0d50ff9dc32cd"
+      },
+      "builtin-models/7c017e1125ccaf7f0e663d959675a641accf9cbfc354e3693bc18832323e83c1/storeexpress-61-830-2-1-white-cutaway-h900-reference-v0.1.0-far.glb": {
+        "bytes": 30564,
+        "sha256": "7c017e1125ccaf7f0e663d959675a641accf9cbfc354e3693bc18832323e83c1",
+        "git": "bf594d910b5c7ce3d9c6c4311245e34b17a7e3d1"
+      },
+      "builtin-models/e46774f1b5980f2b3fbfda1fcd7ec75b83496e9b7007bef445a8c848f33b5f4a/ikea-kallax-20351884-white-upright-v0.1.0-far.glb": {
+        "bytes": 14428,
+        "sha256": "e46774f1b5980f2b3fbfda1fcd7ec75b83496e9b7007bef445a8c848f33b5f4a",
+        "git": "d4a3badf5173759aef2d6e14096dde48d1c03833"
+      },
+      "builtin-models/d42920180d00eede02e3d10d8a01b01576eeecf8b23bb65e68f9ecf588a6529d/maruzen-mrycl06-fixed-lift1190-v0.1.0-near.glb": {
+        "bytes": 171776,
+        "sha256": "d42920180d00eede02e3d10d8a01b01576eeecf8b23bb65e68f9ecf588a6529d",
+        "git": "03202e5ca766eb15e97af18adaca5961cf58f570"
+      },
+      "builtin-models/1220abb7e60132abdb7a0acf048e24c53664e7c9541ff5ce803a37e450d7a093/daikin-byfp56d-visible8-v0.1.2-far.glb": {
+        "bytes": 24344,
+        "sha256": "1220abb7e60132abdb7a0acf048e24c53664e7c9541ff5ce803a37e450d7a093",
+        "git": "d153da60ef42b803aa70cf3778726880c15b0fd8"
+      },
+      "builtin-models/ddcb440e4e20144fa4bc32e9ebcbb6fab0dadf705cfdfb1a1b86947b9e340412/fujimak-frbc121eb-closed-v0.1.2-far.glb": {
+        "bytes": 30968,
+        "sha256": "ddcb440e4e20144fa4bc32e9ebcbb6fab0dadf705cfdfb1a1b86947b9e340412",
+        "git": "9202c060fdabde9225abdbb79c832bb31284243d"
+      },
+      "builtin-models/a836f6044fae49dd78e11647ebb0720b130848b0c57fb1616632eb7c499029dc/storeexpress-61-651-3-1-black-net-double-v0.1.0-near.glb": {
+        "bytes": 69560,
+        "sha256": "a836f6044fae49dd78e11647ebb0720b130848b0c57fb1616632eb7c499029dc",
+        "git": "3acbd4064230f4c3c8199f32678cf690c85e98d0"
+      },
+      "builtin-models/851bf9cbb55fddce05c43d798f744b0d4d9a8f8730d6ea9799c0b778bc384c5c/ikea-stig-10498419-black-63-v0.1.1-near.glb": {
+        "bytes": 71160,
+        "sha256": "851bf9cbb55fddce05c43d798f744b0d4d9a8f8730d6ea9799c0b778bc384c5c",
+        "git": "f2e77910cb1d2eb855de998b565dfb16c3b28ac6"
+      },
+      "builtin-models/0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e/storeexpress-61-809-53-2-white-v0.1.0-near.glb": {
+        "bytes": 147636,
+        "sha256": "0ac46a5af954c0514caed114ce19b2eb97c172c440cce4e07a5cf5ca188d249e",
+        "git": "9495f2799c599e5b3546cc01e1f8741c1411e7b3"
+      },
+      "builtin-models/e14909a9c08715586521bb76abd0eee17965d25b31bebb8dfb293248f9a30b29/aicohsha-as25c-closed-v0.1.2-near.glb": {
+        "bytes": 110184,
+        "sha256": "e14909a9c08715586521bb76abd0eee17965d25b31bebb8dfb293248f9a30b29",
+        "git": "b8d26c0a8c876ac7bf69b9156a9bfcea4b0ceaad"
+      },
+      "builtin-models/0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-mid.glb": {
+        "bytes": 70800,
+        "sha256": "0183b739032fc545b09e2b562f288662b8335deaec73b0c6c13998b65432d683",
+        "git": "16901b78cf8d25fb57607a42adc0d9978028822d"
+      },
+      "builtin-models/e23fa36f72e24900f01be4223f6b75a8216c646823bd915cdcb3d04e6ee6a5f5/zap-a25706-single-mesh-925515-v0.1.1-near.glb": {
+        "bytes": 100144,
+        "sha256": "e23fa36f72e24900f01be4223f6b75a8216c646823bd915cdcb3d04e6ee6a5f5",
+        "git": "6d6e94536d615ed5c4889e5023849a5b473d9f9a"
+      },
+      "builtin-models/1a09785d1eaf8c6c1d1d38a53676b2009d735677b9b1922fb050bd288fe7b242/ikea-sandsberg-chair-80605430-black-v0.1.2-near.glb": {
+        "bytes": 135432,
+        "sha256": "1a09785d1eaf8c6c1d1d38a53676b2009d735677b9b1922fb050bd288fe7b242",
+        "git": "db20d5858e0e784ece4525f876399824d5e83cfd"
+      },
+      "builtin-models/837070e2b756eb5f100b6cb0180772341f2310727900cce84eb598f29065dcce/maruzen-meg066-v0.1.2-far.glb": {
+        "bytes": 33168,
+        "sha256": "837070e2b756eb5f100b6cb0180772341f2310727900cce84eb598f29065dcce",
+        "git": "796654072cc581cce69bc06d6bdd57845572835c"
+      },
+      "builtin-models/7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924/yamato-uds211w10-min168-v0.1.2-near.glb": {
+        "bytes": 64440,
+        "sha256": "7327b6714950bd1367b15df35515a2dd875ae757ec32f4a800c2344d7fc8e924",
+        "git": "1798df8741ebbcfd6f5debf77eaee6ba14f9a36f"
+      },
+      "builtin-models/75e87f8bd7934472a53bd6bea856b8d7a1b439dddbcc46364b9e217a5af8ba9b/combiwith-bkw62k-open-reference-v0.1.0-far.glb": {
+        "bytes": 17560,
+        "sha256": "75e87f8bd7934472a53bd6bea856b8d7a1b439dddbcc46364b9e217a5af8ba9b",
+        "git": "6ecf68a9177c64ffbff648790d7d1003bcf8c0f4"
+      },
+      "builtin-models/2fff254aa6dd559b668692c856d1b8959c75fc9bd9cde4bfd32b9bc31a1e225e/maruzen-bsm1-126r-bg950-v0.1.1-far.glb": {
+        "bytes": 27416,
+        "sha256": "2fff254aa6dd559b668692c856d1b8959c75fc9bd9cde4bfd32b9bc31a1e225e",
+        "git": "a8205148f7823774440407bc823856a626f97d62"
+      },
+      "builtin-models/a45e736d836cd10bf4c791255f7ba396c2573115b5ef59d8552ddbee91fea2b0/maruzen-bsm1-126rn-v0.1.0-far.glb": {
+        "bytes": 31884,
+        "sha256": "a45e736d836cd10bf4c791255f7ba396c2573115b5ef59d8552ddbee91fea2b0",
+        "git": "249f5a05d0c29e303c6cda5aebff32ff09a4772c"
+      },
+      "builtin-models/bf789ca7a83375441781f3625d96c74c2a62fdc06e19035e907d3ee9431f0dab/ikea-sandsberg-chair-80605430-black-v0.1.0-far.glb": {
+        "bytes": 26396,
+        "sha256": "bf789ca7a83375441781f3625d96c74c2a62fdc06e19035e907d3ee9431f0dab",
+        "git": "36dc928538708603039deef1a7d3a6f3d6825dd4"
+      },
+      "builtin-models/d683e3af5623fa13cb1b480e58edec13b4a80fccecb59db03f4805ccaa09f1c0/hoshizaki-hmn18d-v0.1.2-far.glb": {
+        "bytes": 29308,
+        "sha256": "d683e3af5623fa13cb1b480e58edec13b4a80fccecb59db03f4805ccaa09f1c0",
+        "git": "9e98639f02a25d24ff8e51571a30f727b94ec05a"
+      },
+      "builtin-models/5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3/maruzen-mshc30se-ramp-reference-v0.1.2-far.glb": {
+        "bytes": 34992,
+        "sha256": "5ca7e582a10c8381dcfee76ebea960cd3ce3b2ea6c5656cbdf69aaa42f1c08c3",
+        "git": "03ef98b942b9f8dc6b6108ba4e09257dde898257"
+      },
+      "builtin-models/319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e/panasonic-xfx450denle9-v0.1.1-near.glb": {
+        "bytes": 71212,
+        "sha256": "319c2fe0d1ebf6a4c6948d4c68686574d453a00af76851fa527bd85914b2919e",
+        "git": "ce63a4a7f72cfb3d82a34f44dbaa5a0090512e21"
+      },
+      "builtin-models/a207d9303d50942e2ba718a459831eda32de746fae92cff7b0cf9318e574349d/maruzen-mihl10-back1325-reference-v0.1.0-far.glb": {
+        "bytes": 24676,
+        "sha256": "a207d9303d50942e2ba718a459831eda32de746fae92cff7b0cf9318e574349d",
+        "git": "4cb1003e41f6acdb7c4e4d30f0f44a5904c20db1"
+      },
+      "builtin-models/764d7f40a07e8b63698279f9b0e1b71aa7573a8393ab6425051032443093d84d/zap-a25706-single-mesh-925515-v0.1.1-far.glb": {
+        "bytes": 24012,
+        "sha256": "764d7f40a07e8b63698279f9b0e1b71aa7573a8393ab6425051032443093d84d",
+        "git": "c7b792d91420b81d3bb9e81e2844e1b5748b8548"
+      },
+      "builtin-models/b554d947d8082fc276db5f425e953e708de80c5ec8b9ad56cf27e11556de8e0c/mitsubishi-gk2509s3-wall-reference-v0.1.1-near.glb": {
+        "bytes": 30288,
+        "sha256": "b554d947d8082fc276db5f425e953e708de80c5ec8b9ad56cf27e11556de8e0c",
+        "git": "1b246aeb555c7469a243247440a50c6b09fbf1ea"
+      },
+      "builtin-models/29fc70057ac2dd671ddd3274b055709894ab5f7e8ddcf7070e0ce9024e058cf2/cimbali-m26dt2cptts-handle600-v0.1.2-far.glb": {
+        "bytes": 33532,
+        "sha256": "29fc70057ac2dd671ddd3274b055709894ab5f7e8ddcf7070e0ce9024e058cf2",
+        "git": "fd8d24216488fe2d24341e220d1d9e70b330d334"
+      },
+      "builtin-models/9b1dc4afd65f14c62e1b513325bc3f16dc8cb5a33bdcf6a69c610bd0158b07c4/hoshizaki-ssb48dt-v0.1.0-far.glb": {
+        "bytes": 37968,
+        "sha256": "9b1dc4afd65f14c62e1b513325bc3f16dc8cb5a33bdcf6a69c610bd0158b07c4",
+        "git": "58c124c9cfb7c00ae17cfbe28c7277cf93fb71ad"
+      },
+      "builtin-models/4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-far.glb": {
+        "bytes": 29220,
+        "sha256": "4d6e563a85a499a7eb6f9125bd506df4e5a3496de79e169a2287576a5ed493eb",
+        "git": "790dc06d13ae3c9af363dd5fd153a58afa4e15a0"
+      },
+      "builtin-models/932618eb3c0d6f3add96bfaf0d3ba62a768577505181816d41bb2a869ca1d2e2/yamazaki-ya97lidbl-v0.1.3-far.glb": {
+        "bytes": 26368,
+        "sha256": "932618eb3c0d6f3add96bfaf0d3ba62a768577505181816d41bb2a869ca1d2e2",
+        "git": "efebda7d491cc7c351df98bcc1614d42ece2e9ae"
+      },
+      "builtin-models/a34ea2475b231ce8cd5188a71f32f81c2f5e64bc695576f5077f19c4254bcb0a/hoshizaki-rt150mncj-handle626-v0.1.1-far.glb": {
+        "bytes": 31696,
+        "sha256": "a34ea2475b231ce8cd5188a71f32f81c2f5e64bc695576f5077f19c4254bcb0a",
+        "git": "fbc9a3afae90741dbd81696d1234dfef0d5991be"
+      },
+      "builtin-models/d8a3500f38694c2413e0135fec90a5f114af078545bf7577a45e406c77efecc8/tanico-tic-a2cpi-v0.1.1-near.glb": {
+        "bytes": 66204,
+        "sha256": "d8a3500f38694c2413e0135fec90a5f114af078545bf7577a45e406c77efecc8",
+        "git": "8d285eb02c5ffd5e28ef2848edca31287610befc"
+      },
+      "builtin-models/b62dc2a4c36a45b0432631577230298b55f200bd89c7434b8750e8a99f9a3b52/maruzen-bshd064h-v0.1.2-far.glb": {
+        "bytes": 32608,
+        "sha256": "b62dc2a4c36a45b0432631577230298b55f200bd89c7434b8750e8a99f9a3b52",
+        "git": "776302477c557eefc4e350b7561d56e7e0109799"
+      },
+      "builtin-models/c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a/daikin-f40ztep-w-indoor-closed-v0.1.0-near.glb": {
+        "bytes": 23768,
+        "sha256": "c3fcb86cfe246d4f523f3bf2cb2777535962f33e36b6d6246ffbbfa017d4fe3a",
+        "git": "ba11a244deaf1ec2e0fd44aadc7163cfffab9ad6"
+      },
+      "builtin-models/f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc/makitech-mpr3-c-cage-8576561700-reference-v0.1.1-near.glb": {
+        "bytes": 216688,
+        "sha256": "f58200791ab4174a932c29404dd34a29b8ba921c6df6b8c5bccf649d87c973bc",
+        "git": "989bfdab542657fe9eac2c53e3b6a9d46fc74f15"
+      },
+      "builtin-models/f7a9f5f7d7fd1b1464d511c09e5d4556e67eb20b3b62131df3273c8d6459a7b4/first-comabo-cm691-yellow-open-v0.1.2-far.glb": {
+        "bytes": 30688,
+        "sha256": "f7a9f5f7d7fd1b1464d511c09e5d4556e67eb20b3b62131df3273c8d6459a7b4",
+        "git": "b08de49115e065a5ca25a0851aceaf9f153f720d"
+      },
+      "builtin-models/680cacf5dc6c35f8fe7f26aeaf3ee3903b8e865b27455d5e3d72c8fd90cea8b2/maruzen-bs2096-bg950-v0.1.0-near.glb": {
+        "bytes": 75932,
+        "sha256": "680cacf5dc6c35f8fe7f26aeaf3ee3903b8e865b27455d5e3d72c8fd90cea8b2",
+        "git": "2829740d9eec138290047371541e3f03489e45c2"
+      },
+      "builtin-models/8d554e3f260f863faf0816d8067e0d94ec83ae4d6616c187981466cef805c8bf/hoshizaki-rts90std-front459-v0.1.2-far.glb": {
+        "bytes": 35196,
+        "sha256": "8d554e3f260f863faf0816d8067e0d94ec83ae4d6616c187981466cef805c8bf",
+        "git": "223ae3497ab9b16c86c4bd51d7a51a78c19781bd"
+      },
+      "builtin-models/fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c/cimbali-mod2-empty-hopper-v0.1.1-near.glb": {
+        "bytes": 42216,
+        "sha256": "fbb424b1616f3791139e88cbf87082f62210ef5f714ee6fddfbed1ec746eea6c",
+        "git": "cbd594c045a7140b13b52dc65d844317e3063374"
+      },
+      "builtin-models/f53bbf1502359743e23225a12742cb16f9be19f9ac6f54bf6fdf6fe5fe397f8c/maruzen-bw126-bg950-v0.1.1-near.glb": {
+        "bytes": 48220,
+        "sha256": "f53bbf1502359743e23225a12742cb16f9be19f9ac6f54bf6fdf6fe5fe397f8c",
+        "git": "f3d23d123d5324af610f8d922c8f77c2381c9a44"
+      },
+      "builtin-models/16554bc79455aa10b1131103af3d59cdf41b8656621937f1735269de2d67c910/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-far.glb": {
+        "bytes": 14920,
+        "sha256": "16554bc79455aa10b1131103af3d59cdf41b8656621937f1735269de2d67c910",
+        "git": "c124399b56d546bd9d98d2dfd44a65adc5cb9301"
+      },
+      "builtin-models/e23f6a82caf4c6be57964f58cdf9ed22933fda055dfc450a7f6fe18cd44cf418/maruzen-bw156-bg950-v0.1.0-near.glb": {
+        "bytes": 48176,
+        "sha256": "e23f6a82caf4c6be57964f58cdf9ed22933fda055dfc450a7f6fe18cd44cf418",
+        "git": "a56a095ea7614ce8fb830488471abf6d68fa1db2"
+      },
+      "builtin-models/2e5bcb3f5975a2b406ee564a37594d3acbee83304ce3f9916d80a6c364b311dd/storeexpress-61-427-34-1-white-curtainless-v0.1.3-far.glb": {
+        "bytes": 29260,
+        "sha256": "2e5bcb3f5975a2b406ee564a37594d3acbee83304ce3f9916d80a6c364b311dd",
+        "git": "cba9985555ea0dce72c1a123eb16e0331ff4bcf4"
+      },
+      "builtin-models/3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd/tanico-tre-wt150nb-v0.1.0-near.glb": {
+        "bytes": 70140,
+        "sha256": "3e21cdca239a063934374af34548a76255cd2b9b78f5d02d0e74c90b1d24a8cd",
+        "git": "cefab69d009dcbdcaa3c2d407afc524e4968a33d"
+      },
+      "builtin-models/d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c/toshibatec-qt300-15-white-max419-v0.1.1-near.glb": {
+        "bytes": 52540,
+        "sha256": "d3bf40ddd50fe883c67517f370b6a185ecd5739d0d9b474795ac09681354d88c",
+        "git": "52e1e43570090b382b0b7f2ffbaee3be0f9d1781"
+      },
+      "builtin-models/3e6808bee65edd118e57166edeaeef2df8e0da90311749598a4da1480a07353c/teraoka-web3800p-g3-customer104-v0.1.0-near.glb": {
+        "bytes": 79316,
+        "sha256": "3e6808bee65edd118e57166edeaeef2df8e0da90311749598a4da1480a07353c",
+        "git": "faa4bd6fd06e009e650661142fb702ff234ba847"
+      },
+      "builtin-models/a284a1c7aa6f357f0432caf12a2511cd9cce124a0d7110bdb05d7839fa339e76/storeexpress-61-809-53-2-white-v0.1.0-far.glb": {
+        "bytes": 26924,
+        "sha256": "a284a1c7aa6f357f0432caf12a2511cd9cce124a0d7110bdb05d7839fa339e76",
+        "git": "6efa8924e326c4bcd017f85288f4b96956bc996d"
+      },
+      "builtin-models/e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1/cimbali-m26dt2cptts-handle600-v0.1.2-near.glb": {
+        "bytes": 210868,
+        "sha256": "e3951d04a35c65b464307e0a2420a4f4b40f4263fdd95371024453b9540152c1",
+        "git": "2c56ab7065dd95624cef83eb71d5973eac8f8c24"
+      },
+      "builtin-models/26fb2af9139b1eafede5a4993304ffb8050ad19454b398702d2ba8325d215da0/okamura-63y6am-za75-v0.1.2-far.glb": {
+        "bytes": 31904,
+        "sha256": "26fb2af9139b1eafede5a4993304ffb8050ad19454b398702d2ba8325d215da0",
+        "git": "a9e4066e8fcf0a9844335069c6803a45612e9116"
+      },
+      "builtin-models/ea3ba41e4594519045024f9bc2562c12c850d6e283f0822f696a5c872c248247/maruzen-mihl10-back1325-reference-v0.1.0-near.glb": {
+        "bytes": 62928,
+        "sha256": "ea3ba41e4594519045024f9bc2562c12c850d6e283f0822f696a5c872c248247",
+        "git": "9642e72d10d9e75ae7ee2c83133076e2ea976ed4"
+      },
+      "builtin-models/ae9f095ddcb5f370b7914b3286aa6a4af7e21f8d3ef969623e1246bc7c4fc42d/yamazaki-cl513000xmb-closed-v0.1.1-near.glb": {
+        "bytes": 48036,
+        "sha256": "ae9f095ddcb5f370b7914b3286aa6a4af7e21f8d3ef969623e1246bc7c4fc42d",
+        "git": "6f61cfcf580564d43d29c66a0a5cb27328fb4829"
+      },
+      "builtin-models/8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93/maruzen-bs2-126n-v0.1.1-far.glb": {
+        "bytes": 28912,
+        "sha256": "8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93",
+        "git": "798b8f94a8194ad4fcceada54b9c0b6ca5116102"
+      },
+      "builtin-models/993c71d8c6bed64ce7e8deffafdf09d7a09c505095d48e6716cc93177596c905/tanico-tre3s120-bg1000-v0.1.2-near.glb": {
+        "bytes": 70872,
+        "sha256": "993c71d8c6bed64ce7e8deffafdf09d7a09c505095d48e6716cc93177596c905",
+        "git": "b665db1061e665713a7bd8b7a474b6907853bb85"
+      },
+      "builtin-models/3de7ee183288729034baffd047d44add15f7ca12c1694423da6589706d81e829/tanico-tic-a2cpi-v0.1.1-far.glb": {
+        "bytes": 13784,
+        "sha256": "3de7ee183288729034baffd047d44add15f7ca12c1694423da6589706d81e829",
+        "git": "408f16652bf8c468eefadb80d2a269599374494b"
+      },
+      "builtin-models/9fd9e5c311f38768a970e5696de872cb1aa07c303d5b7a01de091b4e93863cea/hoshizaki-diw30ap-v0.1.2-near.glb": {
+        "bytes": 103808,
+        "sha256": "9fd9e5c311f38768a970e5696de872cb1aa07c303d5b7a01de091b4e93863cea",
+        "git": "f949a16795d7c8f69dc9ddd36324115cf438ab7f"
+      },
+      "builtin-models/5d1f31d7e94eb7b7b1ac13218eccba9f18c84c230e6e1163f6f37e2047d98dc8/jcm-jcmc310-closed-v0.1.2-far.glb": {
+        "bytes": 25920,
+        "sha256": "5d1f31d7e94eb7b7b1ac13218eccba9f18c84c230e6e1163f6f37e2047d98dc8",
+        "git": "9f41b5945fdbd6426651d640173af7f9f4636778"
+      },
+      "builtin-models/eb7cb2f93b3378700347b9f0ed2eb4cc2008f400c1039caaa2a175e432f03e89/hoshizaki-hrf120bt3-handle683-v0.1.1-near.glb": {
+        "bytes": 119968,
+        "sha256": "eb7cb2f93b3378700347b9f0ed2eb4cc2008f400c1039caaa2a175e432f03e89",
+        "git": "3cafa6c25b269ba7830ed99753dbf45011a9c74e"
+      },
+      "builtin-models/0df6020897b89ad84380e10987acf8a0428ec6ad78eee095882ee182c874babd/mitsubishi-pl-zrp80ea-plp-p160ewf-panel-v0.1.0-far.glb": {
+        "bytes": 35524,
+        "sha256": "0df6020897b89ad84380e10987acf8a0428ec6ad78eee095882ee182c874babd",
+        "git": "a28f18d0ab39b7a5599ef018ba5debebd0b784f5"
+      },
+      "builtin-models/5051766832863d92379496353ffb26fd189ac3ca0cadd034f988d21a5ceba8b2/maruzen-bw126-bg950-v0.1.1-far.glb": {
+        "bytes": 11772,
+        "sha256": "5051766832863d92379496353ffb26fd189ac3ca0cadd034f988d21a5ceba8b2",
+        "git": "3801caf3973de36590f081404af7eda2ddff5980"
+      },
+      "builtin-models/6423cdeac8f3e9f251833de62343d54bf95705a9e86577e94421b6fdc07634f6/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-near.glb": {
+        "bytes": 293820,
+        "sha256": "6423cdeac8f3e9f251833de62343d54bf95705a9e86577e94421b6fdc07634f6",
+        "git": "b41e57e99f24a7655a4d625bb62add6d9ea26abb"
+      },
+      "builtin-models/d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629/panasonic-sar-es90fu-four-side-open-island-reference-v0.1.0-near.glb": {
+        "bytes": 138392,
+        "sha256": "d703322284e8aa13d0ac416e693bdbb3e952401249da42adc4b13990d2604629",
+        "git": "d71046c5ec448f0117acc0e73219277ca5871608"
+      },
+      "builtin-models/646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122/fujitsu-asx404r2w-v0.1.2-far.glb": {
+        "bytes": 24336,
+        "sha256": "646de38ea3e5d62a7d05b66cd817256342b54194f4b2db47e9dfc30a4cdd0122",
+        "git": "38291e561ec40a855dfcfe9ed411956cba3b3946"
+      },
+      "builtin-models/4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2/storeexpress-61-830-39-2-v0.1.2-near.glb": {
+        "bytes": 299048,
+        "sha256": "4b867f20384e4611899b4cbc6d66217d600c5bc9ece6114648d677019e8590c2",
+        "git": "0c9baece226bc58b14e4b73bc8b559f2e215d8b2"
+      },
+      "builtin-models/a311fbb5bc5435a23c3f3dc87e1a0842b1d302c61c1cf86f5625697d2e764665/ikea-sandsberg-chair-80605430-black-v0.1.2-far.glb": {
+        "bytes": 26732,
+        "sha256": "a311fbb5bc5435a23c3f3dc87e1a0842b1d302c61c1cf86f5625697d2e764665",
+        "git": "e263a7a97c1d6dab2c0ec98df554dae6caea1da3"
+      },
+      "builtin-models/fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89/storeexpress-61-830-39-2-v0.1.2-far.glb": {
+        "bytes": 47672,
+        "sha256": "fd29178ca5d6b6cbb49d4363375e89c862f873f4c17e0d0e56bb27d8ae7aaf89",
+        "git": "d9875c1aa5fb3750b4bb3092f92d69359b3761b3"
+      },
+      "builtin-models/93c4549c8ae6f258c84a95af4eb4b05225569b8af672b8d7894b819c7f9d5f91/maruzen-bds156-v0.1.1-far.glb": {
+        "bytes": 37660,
+        "sha256": "93c4549c8ae6f258c84a95af4eb4b05225569b8af672b8d7894b819c7f9d5f91",
+        "git": "e5ae4087416cfe4d3d0da39d307a588445e4b732"
+      },
+      "builtin-models/c58944e9d54567aa5cd412870f0fbdab31bfcb0e6ff12fb39442c0403b888051/toto-yh650-white-empty-wall-v0.1.1-far.glb": {
+        "bytes": 9836,
+        "sha256": "c58944e9d54567aa5cd412870f0fbdab31bfcb0e6ff12fb39442c0403b888051",
+        "git": "d84e76a4d9b0c373a06c4d685b77fd07612847d7"
+      },
+      "builtin-models/2a0e193831c7c7df638847f1386983534b162c8127aa054777f30f107e9e1066/tiger-jno-a361xs-v0.1.1-near.glb": {
+        "bytes": 134064,
+        "sha256": "2a0e193831c7c7df638847f1386983534b162c8127aa054777f30f107e9e1066",
+        "git": "aeb7c0581bc1c4d808ccd7624c1d25cc328dcf58"
+      },
+      "builtin-models/cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d/tanico-tre-wt180nb-v0.1.0-far.glb": {
+        "bytes": 41912,
+        "sha256": "cca9b6726e5d8eeffc66e6aa4bf0047a467a470b48f26cc03dd0ef9ac1ae630d",
+        "git": "53b2d4134b55b4d86527cf81bbb695fd3642c85b"
+      },
+      "builtin-models/7e18ec0b720c70ccd72fba233f8726fa5d0a0ff1f380de4e880ebaea9f829abe/storeexpress-61-753-26-4-black-wire-maxdepth-v0.1.2-far.glb": {
+        "bytes": 28472,
+        "sha256": "7e18ec0b720c70ccd72fba233f8726fa5d0a0ff1f380de4e880ebaea9f829abe",
+        "git": "a6f69b0170de4c77c1323cbb9143086505c08647"
+      },
+      "builtin-models/063b01db317df9155f8f7d536d17ec3b2db833ec8734ca126841121670fe94e2/maruzen-mef5tae-v0.1.2-near.glb": {
+        "bytes": 98588,
+        "sha256": "063b01db317df9155f8f7d536d17ec3b2db833ec8734ca126841121670fe94e2",
+        "git": "1127812735bdf379645a3090b7178c9521b4cf8d"
+      },
+      "builtin-models/5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1/ikea-billy-80-202-v0.1.1-far.glb": {
+        "bytes": 12088,
+        "sha256": "5fe2d149ce854fa0962494366b3725007ff5005a4e4f09e5a0e7fccf2e8ff1c1",
+        "git": "0d9ce82a09272501812c7df19150a31dfa1ecd05"
+      },
+      "builtin-models/5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378/tanico-tre-pr-150-v0.1.0-far.glb": {
+        "bytes": 57020,
+        "sha256": "5e0043acb196d7f4f962dafd7f250464fb9005350718947c97a1ebe45a249378",
+        "git": "b9978e2630c7120af7bbc1f8a88008fdbeff4f8e"
+      },
+      "builtin-models/60291bc8ced5099682df2c59d8643bce40eaa39ad936a1e71aa06756cd53a9af/toto-yh650-white-empty-wall-v0.1.1-near.glb": {
+        "bytes": 14884,
+        "sha256": "60291bc8ced5099682df2c59d8643bce40eaa39ad936a1e71aa06756cd53a9af",
+        "git": "f5465cf4fdbafbca0c98a0b57b25d13916c39400"
+      },
+      "builtin-models/56b42093ba0d6b11e7034541ea5d844cc773ee3b6e1af76f70ec86bb34402d69/mitsubishi-jtsb116lh-wall-reference-v0.1.2-near.glb": {
+        "bytes": 28296,
+        "sha256": "56b42093ba0d6b11e7034541ea5d844cc773ee3b6e1af76f70ec86bb34402d69",
+        "git": "57254fdf8af19cfb468206652ce2943cee253bbf"
+      },
+      "builtin-models/2ab6f82c0bce9b2354040422ab5f9f7444fd0b34b759739d0de7d54b4d425604/hoshizaki-hrf120bt3-handle683-v0.1.1-far.glb": {
+        "bytes": 27124,
+        "sha256": "2ab6f82c0bce9b2354040422ab5f9f7444fd0b34b759739d0de7d54b4d425604",
+        "git": "f85fedde5aba8066a17e01a902413ab0e0a0c14b"
+      },
+      "builtin-models/6b92a0dd95dab497c407939d0e8f1be61073c2ba028edf07f706c11f790f85c3/ikea-vedbo-10417456-white-v0.1.1-near.glb": {
+        "bytes": 35304,
+        "sha256": "6b92a0dd95dab497c407939d0e8f1be61073c2ba028edf07f706c11f790f85c3",
+        "git": "efbaa1f8001f06d2899d31ff4e6cbb725dbc4770"
+      },
+      "builtin-models/5d3cf7f97c4fee707f6db2981ba562b7fccc98f7b8dd74319b5fdf6e843b90f3/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-near.glb": {
+        "bytes": 121396,
+        "sha256": "5d3cf7f97c4fee707f6db2981ba562b7fccc98f7b8dd74319b5fdf6e843b90f3",
+        "git": "6d3fc642b65f7c50305607f7cd8e3e5e0a2a1152"
+      },
+      "builtin-models/1935e24f20f4399c610928cd34ff5dd1413fa42cfc51399aeb71407854bd74a3/teraoka-web3800p-g3-customer104-v0.1.1-far.glb": {
+        "bytes": 10748,
+        "sha256": "1935e24f20f4399c610928cd34ff5dd1413fa42cfc51399aeb71407854bd74a3",
+        "git": "749c3db13194df0bc9eb77022a7b09ed49509d28"
+      },
+      "builtin-models/ec07e787f28c4e7f9dd41050153b4842ba96b22aaaf09d62a70b2079fa8dd425/hoshizaki-mic3a-min403-v0.1.2-near.glb": {
+        "bytes": 83320,
+        "sha256": "ec07e787f28c4e7f9dd41050153b4842ba96b22aaaf09d62a70b2079fa8dd425",
+        "git": "169e4a7a53c4826b8eb2b832a26a6420dba25b37"
+      },
+      "builtin-models/53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64/hoshizaki-hr120bt-handle683-v0.1.0-near.glb": {
+        "bytes": 118700,
+        "sha256": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+        "git": "a4d7974878a9022efc00d438cb8ea366bf7d5e92"
+      },
+      "builtin-models/4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb/rakudana-fos-900-470-1500-single-2shelf-v0.1.2-near.glb": {
+        "bytes": 35560,
+        "sha256": "4172d5fa776c45c8a5ffb2a078ed4a98f75737f3e3e2b56d7e84494be8957efb",
+        "git": "85fa5a7158bebebc2c4f62cdcadbb2e06a4a322a"
+      },
+      "builtin-models/efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0/storeexpress-61-651-3-4-black-net-double-v0.1.0-near.glb": {
+        "bytes": 81440,
+        "sha256": "efc53dee714ce7a12302cbd5830a7c40e5d10a410aa95c0154063afd1e8421e0",
+        "git": "f6574f1a97902ed8cbe1cace62543e8953fd4308"
+      },
+      "builtin-models/b1a76c25b0f63965cf074395ae3ce6d21e10a8b700250ea886e8a60b394f360c/lixil-ybc-s40s-dv-s826-bw1-v0.1.0-far.glb": {
+        "bytes": 12480,
+        "sha256": "b1a76c25b0f63965cf074395ae3ce6d21e10a8b700250ea886e8a60b394f360c",
+        "git": "c9b2d379164999fff23920abd6f37bb70079aa8c"
+      },
+      "builtin-models/f49ff1566f864eea730b41c1ca46e6082ca05aec039b8b89e106b22f9721c309/daikin-byfp56d-visible8-v0.1.2-near.glb": {
+        "bytes": 426220,
+        "sha256": "f49ff1566f864eea730b41c1ca46e6082ca05aec039b8b89e106b22f9721c309",
+        "git": "6a556c7905e5329a4735b9e9e0b31b15689b6fbd"
+      },
+      "builtin-models/44ea4f3637f9dfcb482ba0d1ad5171a7ccbfaa6991c685767d3c4877bcb27e76/maruzen-cr44-v0.1.3-far.glb": {
+        "bytes": 35680,
+        "sha256": "44ea4f3637f9dfcb482ba0d1ad5171a7ccbfaa6991c685767d3c4877bcb27e76",
+        "git": "19178a27ec2d8f5a0c2ddb931f4bdf72535b533d"
+      },
+      "builtin-models/2d1551d732a7d7f9745045d09bc2664dfa74e222727cb34b2834502aa9f0a5ba/sdrs-agvg390x-handle4745-v0.1.2-far.glb": {
+        "bytes": 32380,
+        "sha256": "2d1551d732a7d7f9745045d09bc2664dfa74e222727cb34b2834502aa9f0a5ba",
+        "git": "5782001df44e95a47ae548ebcfed314c63cb7d92"
+      },
+      "builtin-models/add80735202f140325e41ebbeacb1de7afed47c505ccaacee09fbd39455faf04/yamazaki-yb173lle-min600-v0.1.1-far.glb": {
+        "bytes": 21220,
+        "sha256": "add80735202f140325e41ebbeacb1de7afed47c505ccaacee09fbd39455faf04",
+        "git": "d4fdd48a491dbc96a35262715fd604ab601594c4"
+      },
+      "builtin-models/f33a655df6555dc21ed1f9c4747f98602fe8bc1f3ed2dec87302415e56b268bb/glory-vtb20-closed-ticket-reference-d360-estimated-v0.1.1-far.glb": {
+        "bytes": 28648,
+        "sha256": "f33a655df6555dc21ed1f9c4747f98602fe8bc1f3ed2dec87302415e56b268bb",
+        "git": "8e8a588d25c88f8b885faf97a840582fdd07620c"
+      },
+      "builtin-models/aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-near.glb": {
+        "bytes": 85952,
+        "sha256": "aa53d4ee19006db63b0d1ab9a1fcb8885e37ad247847f936833ec7d4a878e7f2",
+        "git": "7a674822b62604f9b1cd25b5ed98df4ae88cd031"
+      },
+      "builtin-models/1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6/maruzen-mehx-t126-closed632-v0.1.2-far.glb": {
+        "bytes": 37884,
+        "sha256": "1ed40bb6a1a3f134a3cb1ce1d1c111c2ac0665b567bd3cfabc73346966a25da6",
+        "git": "872ce76b948d7b6e6eb7c6e3b62b7bcddfe6c021"
+      },
+      "builtin-models/b060fa5ca674792ac52c7871cd64c422740a4f1cf3c962aa25c78279fa203f39/yamazaki-yg41lpc-v0.1.3-far.glb": {
+        "bytes": 25656,
+        "sha256": "b060fa5ca674792ac52c7871cd64c422740a4f1cf3c962aa25c78279fa203f39",
+        "git": "338a74224cd484ff2ff4801d88291d278e53aaac"
+      },
+      "builtin-models/070f9e8d39db90f7e852889a9b55656f2b19a7f318d6e170bde2c4a6e2d73a25/maruzen-cr44-v0.1.3-near.glb": {
+        "bytes": 60076,
+        "sha256": "070f9e8d39db90f7e852889a9b55656f2b19a7f318d6e170bde2c4a6e2d73a25",
+        "git": "6c320df3505be28dffbac641391357218281d980"
+      },
+      "builtin-models/7aee6d2aa37ec901c83eb487cd5f9100f740ca761fcd5e75a51104bd3bf17e6a/storeexpress-61-535-29-1-black-board-double-v0.1.0-far.glb": {
+        "bytes": 28364,
+        "sha256": "7aee6d2aa37ec901c83eb487cd5f9100f740ca761fcd5e75a51104bd3bf17e6a",
+        "git": "513805b98ea5504a30e66682440132c07297d3f3"
+      },
+      "builtin-models/b723530521a9b74f2c204b285855e0a9c88d17744d0bb0bc2249bddf8ccbf086/fujimak-frbc121eb-closed-v0.1.2-near.glb": {
+        "bytes": 174120,
+        "sha256": "b723530521a9b74f2c204b285855e0a9c88d17744d0bb0bc2249bddf8ccbf086",
+        "git": "2c78af4003d1fbc7cf5a2dc2e77968a271aa87b3"
+      },
+      "builtin-models/02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b/storeexpress-61-26-5-1-white-board-single-v0.1.0-near.glb": {
+        "bytes": 42424,
+        "sha256": "02516fa40faa511c3b7a34c4f07821cfdd8d693f40fd35afd1d846b10ea8019b",
+        "git": "fc04cdd4c5c66358f89fdfe3cfa8be8992e658fa"
+      },
+      "builtin-models/0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a/storeexpress-61-830-18-1-white-smalltop-open-h1100-v0.1.0-far.glb": {
+        "bytes": 24744,
+        "sha256": "0d85e0dea86b59bfcfd596928b7331b99d6ac20b9f6b44c5d2177d99f1f83b7a",
+        "git": "8bde9c8111fc83893563be8d1358e833dcadfed6"
+      },
+      "builtin-models/6f62e2bce365a394143571cda701d05bd31eade5a4dd3fa30441b4ebf9e90eb7/maruzen-mrycl06-fixed-lift1190-v0.1.0-far.glb": {
+        "bytes": 30524,
+        "sha256": "6f62e2bce365a394143571cda701d05bd31eade5a4dd3fa30441b4ebf9e90eb7",
+        "git": "0c06ed66c65b62b40488e8371ff3f2691b7eb6b1"
+      },
+      "builtin-models/172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e/maruzen-mbrc620-v0.1.2-near.glb": {
+        "bytes": 169060,
+        "sha256": "172f9c90985a7f1d0a47efb623d0924839c6d490b67a362187a65c7a3fb2210e",
+        "git": "9b72847910a5f19acb9d34c8cf78fa6eaf6839c5"
+      },
+      "builtin-models/a8a0fb5710828e78bc5c583304ee4daa66d681aaa68e50af6ddd578315b14602/maruzen-bs1096-bg950-v0.1.0-far.glb": {
+        "bytes": 20488,
+        "sha256": "a8a0fb5710828e78bc5c583304ee4daa66d681aaa68e50af6ddd578315b14602",
+        "git": "6053b678a2b1f99deb0d54a9694f43820484f9d9"
+      },
+      "builtin-models/b231a0ab9b07b414a3a443c0cf5d0ba1c91dbf8f18cc8de9cff8ee6003646895/aichi-display-nkb120-back-open-box-shelf-reference-v0.1.1-far.glb": {
+        "bytes": 32452,
+        "sha256": "b231a0ab9b07b414a3a443c0cf5d0ba1c91dbf8f18cc8de9cff8ee6003646895",
+        "git": "e83843df62687b31dbea71d152c74add31e7f5b0"
+      },
+      "builtin-models/d3832207770bb0d313fbaee4be17d3dff28fa35ee27cb35f9e98a07be31cc710/maruzen-mbrc620-v0.1.2-far.glb": {
+        "bytes": 33560,
+        "sha256": "d3832207770bb0d313fbaee4be17d3dff28fa35ee27cb35f9e98a07be31cc710",
+        "git": "3302fb26a082f26b1e938dd72816ae1c55588032"
+      },
+      "builtin-models/4febfd48ddf8061d74c3b5ec81b152dfcdee1185ed086b3efb4dcae2387d1b04/storeexpress-61-427-34-1-white-curtainless-v0.1.3-near.glb": {
+        "bytes": 245208,
+        "sha256": "4febfd48ddf8061d74c3b5ec81b152dfcdee1185ed086b3efb4dcae2387d1b04",
+        "git": "04abb907934a9f1b50db7dd8039cc1c50210408c"
+      },
+      "builtin-models/a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-near.glb": {
+        "bytes": 484000,
+        "sha256": "a0a66e89ded6a9fb079bd9472cf7575f27f7abea04fca525dc9bfc9dd6365c96",
+        "git": "c0f6ecd6a08c9b7dfedbb2b73c0cfbde9f5006ae"
+      },
+      "builtin-models/29d8bb834d1a9b36d9f784e50e4cc5ede88e3d3a836ae2afb51a981b2baf556c/storeexpress-61-778-61-2-black-net-basket-three-tier-v0.1.2-far.glb": {
+        "bytes": 28876,
+        "sha256": "29d8bb834d1a9b36d9f784e50e4cc5ede88e3d3a836ae2afb51a981b2baf556c",
+        "git": "12d3ac833ee81e0ab98150815469d534b3f11123"
+      },
+      "builtin-models/2cfcdfe81d7f8b571b326c638d2cc7a5905cb5f8b4fa4ce82b4b3e7a3f0def32/jcm-jcmc310-closed-v0.1.2-near.glb": {
+        "bytes": 71868,
+        "sha256": "2cfcdfe81d7f8b571b326c638d2cc7a5905cb5f8b4fa4ce82b4b3e7a3f0def32",
+        "git": "3064ccf562f40de791ad970a56eede9915f8e99c"
+      },
+      "builtin-models/993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779/yamato-sl20-red-darkgray-folded-v0.1.3-mid.glb": {
+        "bytes": 150516,
+        "sha256": "993a7780bd1c9a3a76b3edcf6b8d09ecb63c1ff9701beb9461c92983af329779",
+        "git": "6f7ec5464ecdca9694258e2ca1c93d0da91d7758"
+      },
+      "builtin-models/1984a7c6783a159bcdeda17d89eb632aed49ce52c45a371ebee4a77f6c4abc15/toshibatec-ssu1-156-20deg-v0.1.1-far.glb": {
+        "bytes": 16108,
+        "sha256": "1984a7c6783a159bcdeda17d89eb632aed49ce52c45a371ebee4a77f6c4abc15",
+        "git": "4c88bc1be2ebf79624337532de89d11db91e6030"
+      },
+      "builtin-models/b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f/maruzen-m822e-v0.1.1-near.glb": {
+        "bytes": 247904,
+        "sha256": "b20ac86e93711d9b4f05482e83f007770b82209912afe699adfd6037ad17579f",
+        "git": "2c15d8a142b65ed68e926e93c54552ee93e7aa0e"
+      },
+      "builtin-models/02ff33d56489c28d9b6b3dae6bac6fc8e1a75d0ded76925273cce58364be8ab1/tanico-tre-wt150nb-v0.1.0-far.glb": {
+        "bytes": 24720,
+        "sha256": "02ff33d56489c28d9b6b3dae6bac6fc8e1a75d0ded76925273cce58364be8ab1",
+        "git": "c1bcf7882bf63d6e9938ee4cddf98b43519d6db3"
+      },
+      "builtin-models/2f08ae2f5835c4c207cf57327473736c274afc35c5966a76b5f155f28923402f/maruzen-bs1096-bg950-v0.1.0-near.glb": {
+        "bytes": 55072,
+        "sha256": "2f08ae2f5835c4c207cf57327473736c274afc35c5966a76b5f155f28923402f",
+        "git": "d7b709af93223006624ffbc155b2e151c2f79da5"
+      },
+      "builtin-models/8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35/sanyoss-rcs612n-white-open-cart-in-reference-v0.1.0-near.glb": {
+        "bytes": 156036,
+        "sha256": "8abbdce6dfc6aaee9305d93e6c56acd0c58845e8b35e1e573ca3ed2158e45f35",
+        "git": "a3f5b3316ee13e2cbd599066856f9351909574f0"
+      },
+      "builtin-models/08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438/toshibatec-qt30h-12-black-18deg-v0.1.2-near.glb": {
+        "bytes": 43524,
+        "sha256": "08d90b02fab010d5ee1cab172d36a8eee190ed9bdafdf61028101a5ff8805438",
+        "git": "80487915636412c96c7798819fde0c1f10d1f622"
+      },
+      "builtin-models/5ef41cfaf4740e804dd71bc8b0c758a366c8f940275ba3f3ea3fedb48ee04193/maruzen-mgf18k-bg-chimney1015-v0.1.2-far.glb": {
+        "bytes": 25872,
+        "sha256": "5ef41cfaf4740e804dd71bc8b0c758a366c8f940275ba3f3ea3fedb48ee04193",
+        "git": "33e14a99c7fb381e27a0cd907fe47a256a5cedc8"
+      },
+      "builtin-models/3bd7ec16ccb22a82d1ad1f3895ce6d2933549f211ad61bd8daec112424c63e83/hoshizaki-rts120std-v0.1.1-near.glb": {
+        "bytes": 349308,
+        "sha256": "3bd7ec16ccb22a82d1ad1f3895ce6d2933549f211ad61bd8daec112424c63e83",
+        "git": "d4cc8ead8a6b146e96aff4fee65cea686a5ac29d"
+      },
+      "builtin-models/a481fa739d930a4e8ef654c7112b34ca2df777de105bea9b778647388a334bc3/maruzen-bw096-bg950-v0.1.0-far.glb": {
+        "bytes": 11760,
+        "sha256": "a481fa739d930a4e8ef654c7112b34ca2df777de105bea9b778647388a334bc3",
+        "git": "24d027dd02e2a8f891e10c375788ea9bfec99515"
+      },
+      "builtin-models/45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5/daikin-f40ztep-w-indoor-closed-v0.1.0-far.glb": {
+        "bytes": 14084,
+        "sha256": "45eebae3740e72b3d009d77a404862f6912f5945e43abdc514210bf34d5666d5",
+        "git": "0f9e05df96358c1d31fee6f8d7ae0cd3921b14ef"
+      },
+      "builtin-models/1b5316504349744ac011ae1166ae0f4bbfad5e471cfb02181106115fd7d2be3a/maruzen-ssc05msd-fixed740625715-v0.1.2-near.glb": {
+        "bytes": 142768,
+        "sha256": "1b5316504349744ac011ae1166ae0f4bbfad5e471cfb02181106115fd7d2be3a",
+        "git": "2cd76f85b13d95b76554a5f59d46596eab5c04cd"
+      },
+      "builtin-models/19cd672c686f76798e3023a109cb1051f9cdb8ee281b757ff846e090977f35e2/teraoka-web3800p-g3-customer104-v0.1.0-far.glb": {
+        "bytes": 10696,
+        "sha256": "19cd672c686f76798e3023a109cb1051f9cdb8ee281b757ff846e090977f35e2",
+        "git": "2680677a8c169175e1a337bb229dc6eabcf5aa52"
+      },
+      "builtin-models/edccc222d1950119b744c0e75a240b1b8c94e3732c69290bbe259c82089d46a8/yamazaki-yg41lpc-v0.1.3-near.glb": {
+        "bytes": 99548,
+        "sha256": "edccc222d1950119b744c0e75a240b1b8c94e3732c69290bbe259c82089d46a8",
+        "git": "a640bd72d0a109c80dcf0bfd2e81a42de8532b3d"
+      },
+      "builtin-models/cfa7c2afda653ed903ec0c746fde5c78f8b90dfe926351aa19c212b057e6ac32/panasonic-cslx903d2-v0.1.2-far.glb": {
+        "bytes": 6068,
+        "sha256": "cfa7c2afda653ed903ec0c746fde5c78f8b90dfe926351aa19c212b057e6ac32",
+        "git": "0230b29be8a9dc06c78d08e60c5ea9bb5ae69d2b"
+      },
+      "builtin-models/36ad4215154f645f06111c90f958daf0876c26aff7716b193aef14a58314c4db/maruzen-mgtx126f-backguard1000-v0.1.3-far.glb": {
+        "bytes": 32852,
+        "sha256": "36ad4215154f645f06111c90f958daf0876c26aff7716b193aef14a58314c4db",
+        "git": "0b2fed02ea3435b6b67c4aaf010b371d6bf2fe3d"
+      },
+      "builtin-models/9a5c956e5533781944755e02d91ed3d8c3f93c7163f3d6760bef2b048cf35643/storeexpress-61-818-91-2-black-min1160-v0.1.2-far.glb": {
+        "bytes": 18656,
+        "sha256": "9a5c956e5533781944755e02d91ed3d8c3f93c7163f3d6760bef2b048cf35643",
+        "git": "2f8b2c6540205f04c9245a3f48f5dcf8658c4628"
+      },
+      "builtin-models/925b0fddaf20cbac93460d4ce31635085e5fc98a52215ece55806171a9e4ec7d/storeexpress-61-139-7-1-shoe-mirror-stool-v0.1.1-far.glb": {
+        "bytes": 28216,
+        "sha256": "925b0fddaf20cbac93460d4ce31635085e5fc98a52215ece55806171a9e4ec7d",
+        "git": "1fc2264a450ee1575373246644122e850b4111e9"
+      },
+      "builtin-models/ea9c79fb4ad5cc8548cfa696861373b6ad98d6b6a68f75b9a00075f9e7e00e1b/maruzen-mbkh4e-handle680-closed-v0.1.2-far.glb": {
+        "bytes": 29788,
+        "sha256": "ea9c79fb4ad5cc8548cfa696861373b6ad98d6b6a68f75b9a00075f9e7e00e1b",
+        "git": "2b86060396a55eeaeae76ef958d8be86128e125c"
+      },
+      "builtin-models/a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043/maruzen-meg066-v0.1.2-near.glb": {
+        "bytes": 166876,
+        "sha256": "a1a250981dd59090ececa89ea2aa987f872137fcd63764adb894ff3eacb42043",
+        "git": "986a635975808b08cd365590ededf3d30836a7c2"
+      },
+      "builtin-models/2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97/hoshizaki-hr75bt3-v0.1.1-far.glb": {
+        "bytes": 25976,
+        "sha256": "2c5518f1fd7fdb579bd5c69c69df6852b41cfbc248d5706be8d8937146665f97",
+        "git": "338b0deefceede0ceb567c6c4681f0badb8e99ad"
+      },
+      "builtin-models/da07462c8d4fda96650035fbbfb5ef79873e5593dc9175ad052534bf9697a4e3/yamazaki-yw20lid-v0.1.1-near.glb": {
+        "bytes": 76092,
+        "sha256": "da07462c8d4fda96650035fbbfb5ef79873e5593dc9175ad052534bf9697a4e3",
+        "git": "13d842d55e7d049c901d00fb172003d3017e3da4"
+      },
+      "builtin-models/c4e4b7fd2b1309b94892d9aad59f74d39bace16f2c4f3d9fa52648e496d5ad97/tanico-tre-wt90nb-v0.1.0-far.glb": {
+        "bytes": 20852,
+        "sha256": "c4e4b7fd2b1309b94892d9aad59f74d39bace16f2c4f3d9fa52648e496d5ad97",
+        "git": "9acccd269b28114c1f9103edf9e0cb085939898a"
+      },
+      "builtin-models/7cf72586468b62571d3728280c74cf556880704f42864ef2efcbb9daba71870c/ikea-sandsberg-09420394-black-v0.1.0-far.glb": {
+        "bytes": 14848,
+        "sha256": "7cf72586468b62571d3728280c74cf556880704f42864ef2efcbb9daba71870c",
+        "git": "1c56b6c0dc73d2ceb80cf35f3ea8a2976b483a5a"
+      },
+      "builtin-models/38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe/yamato-pvn901ec100-v0.1.2-near.glb": {
+        "bytes": 115448,
+        "sha256": "38cbd1f19218ce412274eb245c7e993ed629ca6a42bcec6b081e87e143178ebe",
+        "git": "288a3bf5227334f01232b697a24e737fb78ab174"
+      },
+      "builtin-models/c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff/galilei-mrs060fwsr2-15-closed-rear7435-reference-v0.1.0-near.glb": {
+        "bytes": 41032,
+        "sha256": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+        "git": "bbba72fab36f6627a8f2d2d0ea49b2b103b97334"
+      },
+      "builtin-models/aae543a487fe5526a5407df991de8cefe2fbea3417969480bb70ff3c342cf03a/mitsubishi-jtsb116lh-wall-reference-v0.1.2-far.glb": {
+        "bytes": 19936,
+        "sha256": "aae543a487fe5526a5407df991de8cefe2fbea3417969480bb70ff3c342cf03a",
+        "git": "bdefaa436c4eec4ef0d33de4765d11d8188186d5"
+      },
+      "builtin-models/ad2c56cf9a9f4af78be97f3eeb7b75d8830e59970249e5a40b398e52c24e1bff/maruzen-bw156-bg950-v0.1.0-far.glb": {
+        "bytes": 11728,
+        "sha256": "ad2c56cf9a9f4af78be97f3eeb7b75d8830e59970249e5a40b398e52c24e1bff",
+        "git": "c095dbee37f543d9ae19b18dffeff8b9cf372fdc"
+      },
+      "builtin-models/df986343eb5855207322aa46c5010a4c17907fcea9f3a7109e45cc493b65684a/yamazaki-ca387000xmb-v0.1.3-near.glb": {
+        "bytes": 118988,
+        "sha256": "df986343eb5855207322aa46c5010a4c17907fcea9f3a7109e45cc493b65684a",
+        "git": "ee39a5f77fedd7b9b343c3603a25d7595fdc7403"
+      },
+      "builtin-models/44f76c7be8ab1467996f5c30df256b99e52f686f48ab30d002cf29f8db9f7298/hoshizaki-rts120std-v0.1.0-far.glb": {
+        "bytes": 32512,
+        "sha256": "44f76c7be8ab1467996f5c30df256b99e52f686f48ab30d002cf29f8db9f7298",
+        "git": "7f48c6f8c9a71c86b3d25655dd610db33e2752d8"
+      },
+      "catalog-thumbnails/v1/tanico-tre-wt150nb-3e21cdca239a0639-891cfac040b2338c.webp": {
+        "bytes": 6054,
+        "sha256": "891cfac040b2338c476ac6c6f2ec218649d890e227a987c9bb13ea6030543a67",
+        "git": "39402b05a4ef3a223fd550b618b7c2f7240e1848"
+      },
+      "catalog-thumbnails/v1/hoshizaki-hr120bt-handle683-53735430e5395689-2eff2cfd87e240d2.webp": {
+        "bytes": 6706,
+        "sha256": "2eff2cfd87e240d2d98c3a88b8171828636abd7990a58895658d9b8b855f9502",
+        "git": "a8bb6f4a75a477499b5fb7a8cc3b6a4f847cf907"
+      },
+      "catalog-thumbnails/v1/storeexpress-61-830-18-1-white-smalltop-open-h1100-aa53d4ee19006db6-dc153f1457c8bda4.webp": {
+        "bytes": 9142,
+        "sha256": "dc153f1457c8bda4ad8355d7a0252b2c3463447cd0d3f2f4f26eff027bccd26d",
+        "git": "fd2a19e4e96cd6969d1cce4aa0a19127c8aedb3d"
+      }
+    }
+  },
+  "priorRawDir": "/workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/raw-v3/raw-B",
+  "rawPins": "/tmp/artifact-audit-tre-decimal1432-requal/raw-pins.json",
+  "rawPinsSHA": "646ca147231376e19170a7a3de36e909bf5ba512e77289f6ce61ecbe58236bfb",
+  "noAdoption": true
+}

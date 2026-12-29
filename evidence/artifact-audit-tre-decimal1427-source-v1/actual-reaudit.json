@@ -1,0 +1,111 @@
+{
+  "terminal": "PASS_ACTUAL_TRE90_DECIMAL_REFERENCE_SCHEMA_ONLY",
+  "originalExactHistoricalHold": true,
+  "originalAudit": {
+    "schemaVersion": "floorplan-artifact-audit/v1",
+    "kind": "glb",
+    "ok": false,
+    "byteLength": 68188,
+    "sha256": "5c7f3bec1fe791c6c65804eff770aaf0b192928b6bd644e1a50937560a487b20",
+    "issues": [
+      {
+        "code": "GLB_SEMANTIC_INTEGER_INVALID",
+        "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelGapMm",
+        "message": "importedAssetReferenceSlatPanelGapMm must be a finite safe integer; received 1.2."
+      },
+      {
+        "code": "GLB_SEMANTIC_INTEGER_INVALID",
+        "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelVisualWidthsMm[0]",
+        "message": "importedAssetReferenceSlatPanelVisualWidthsMm values must be finite safe integers; received 348.8."
+      },
+      {
+        "code": "GLB_SEMANTIC_INTEGER_INVALID",
+        "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelVisualWidthsMm[1]",
+        "message": "importedAssetReferenceSlatPanelVisualWidthsMm values must be finite safe integers; received 348.8."
+      },
+      {
+        "code": "GLB_SEMANTIC_INTEGER_INVALID",
+        "path": "$.nodes[0].extras.importedAssetReferenceWorktopSheetThicknessMm",
+        "message": "importedAssetReferenceWorktopSheetThicknessMm must be a finite safe integer; received 1.2."
+      },
+      {
+        "code": "GLB_SEMANTIC_INTEGER_INVALID",
+        "path": "$.nodes[3].extras.worktopSheetThicknessMm",
+        "message": "worktopSheetThicknessMm must be a finite safe integer; received 1.2."
+      }
+    ],
+    "details": {
+      "version": 2,
+      "declaredLength": 68188,
+      "generator": "THREE.GLTFExporter r185",
+      "sceneCount": 1,
+      "nodeCount": 8,
+      "reachableNodeCount": 8,
+      "meshCount": 4,
+      "reachableMeshCount": 4,
+      "primitiveCount": 4,
+      "accessorCount": 12,
+      "bufferViewCount": 12,
+      "binaryByteLength": 59112,
+      "nodeNames": [
+        "Imported_TRE-WT-90NB_組込_背板なし着脱板参考2枚__ext-delivery-proof-fixture",
+        "VerifiedNativeFrontAlignment",
+        "Scene",
+        "tanico-tre-wt90nb",
+        "Batch_Dark_static_adjuster_foot_reference",
+        "Batch_Removable_solid_steel_panel_reference",
+        "Batch_Satin_steel_frame_and_round_legs",
+        "Batch_Satin_SUS430_worktop_reference"
+      ],
+      "visualizationOnlyMarkers": 0,
+      "semanticNodeCount": 7,
+      "semanticIdentifierCount": 4,
+      "integerMillimetreValueCount": 19,
+      "semanticSha256": "4aac549312eaf54a60a46802c2bb6086469018c4a03ea8c2204db1d7f2e7e001"
+    }
+  },
+  "candidateAudit": {
+    "schemaVersion": "floorplan-artifact-audit/v1",
+    "kind": "glb",
+    "ok": true,
+    "byteLength": 68188,
+    "sha256": "5c7f3bec1fe791c6c65804eff770aaf0b192928b6bd644e1a50937560a487b20",
+    "issues": [],
+    "details": {
+      "version": 2,
+      "declaredLength": 68188,
+      "generator": "THREE.GLTFExporter r185",
+      "sceneCount": 1,
+      "nodeCount": 8,
+      "reachableNodeCount": 8,
+      "meshCount": 4,
+      "reachableMeshCount": 4,
+      "primitiveCount": 4,
+      "accessorCount": 12,
+      "bufferViewCount": 12,
+      "binaryByteLength": 59112,
+      "nodeNames": [
+        "Imported_TRE-WT-90NB_組込_背板なし着脱板参考2枚__ext-delivery-proof-fixture",
+        "VerifiedNativeFrontAlignment",
+        "Scene",
+        "tanico-tre-wt90nb",
+        "Batch_Dark_static_adjuster_foot_reference",
+        "Batch_Removable_solid_steel_panel_reference",
+        "Batch_Satin_steel_frame_and_round_legs",
+        "Batch_Satin_SUS430_worktop_reference"
+      ],
+      "visualizationOnlyMarkers": 0,
+      "semanticNodeCount": 7,
+      "semanticIdentifierCount": 4,
+      "integerMillimetreValueCount": 14,
+      "semanticSha256": "4aac549312eaf54a60a46802c2bb6086469018c4a03ea8c2204db1d7f2e7e001",
+      "sourceReferenceDecimalMillimetreValueCount": 5
+    }
+  },
+  "unchangedRawArtifactSha": true,
+  "unchangedSemanticDigest": true,
+  "sourceGeometryUnchanged": true,
+  "rendererAdmission": false,
+  "physicalAdmission": false,
+  "sourceAuditAuthentication": false
+}

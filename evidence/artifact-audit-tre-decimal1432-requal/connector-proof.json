@@ -1,0 +1,114 @@
+{
+  "terminal": "PASS_1432_ADOPTED_HEAD_DIRECT_SOURCE_READBACK_ONLY",
+  "adoptedHead": "5868e801effd609a2bd20eb03750de00ead68b4a",
+  "rootReportedTree": "c6b9da827ed07b07f6f867faa3b64853fd8f6799",
+  "compare": {
+    "base": "24cb736050d70da34c441548c648854a08323d39",
+    "head": "5868e801effd609a2bd20eb03750de00ead68b4a",
+    "ahead_by": 9,
+    "behind_by": 0,
+    "returnedFiles": 300,
+    "complete": false,
+    "reason": "300-file compare cap; not used to prove complete diff"
+  },
+  "headCommitFiles": [
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/DORMANT-ADOPTION-SCOPE.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/FINAL-ACTUAL-SCOPE.md",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/final-evidence-tree-map.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/independent-proof-static-raw54-v2.py",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/independent-proof-static-raw54.py",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/independent-static-raw54-first-hold.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/diagnostic-glb-part-1.b64",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/diagnostic-glb-part-2.b64",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/diagnostic-glb-part-3.b64",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/fixture-A0.log",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/glb-A0/diagnostic-only-audit.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v4-diagnostic/glb-A0/diagnostic-only-candidate.glb",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/fixture-A0.log",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/fixture-A1.log",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/fixture-B.log",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-A0/import-proof.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-A0/receipt.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-A1/import-proof.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-A1/receipt.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-B/import-proof.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/glb-B/receipt.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/import-independent.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/independent-v5-source-import-actual.json",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/raw-v5-transport-only/independent-v5-source-import.py",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/transport-import-only-v5.test.ts",
+    "docs/evidence/external-builtin-delivery-v1-1432-20261229/transport-import-v5-gates.py",
+    "src/lib/externalBuiltinDeliveryBuildV1.ts",
+    "src/lib/externalBuiltinDeliveryPinsV1.json",
+    "src/lib/externalBuiltinDeliveryTransformedV1.test.ts",
+    "src/lib/externalBuiltinDeliveryV1.test.ts",
+    "src/lib/externalBuiltinDeliveryV1.ts",
+    "vite.config.ts"
+  ],
+  "readback": [
+    {
+      "path": "src/lib/externalBuiltinDeliveryBuildV1.ts",
+      "bytes": 4615,
+      "sha256": "d71c0ea0e12bcdde355eae6dcae704420feab506529e0aad3e49d95975af6380",
+      "git": "42fac40a2bf6c3ecffd126246750f3a1bc21a52a",
+      "connectorBlob": "42fac40a2bf6c3ecffd126246750f3a1bc21a52a",
+      "exact": true
+    },
+    {
+      "path": "src/lib/externalBuiltinDeliveryPinsV1.json",
+      "bytes": 72866,
+      "sha256": "1ebc35b5a88ded8c67d5fc91e5f5f6d4d55903cdc33cbc02fdf03c5f3a39c903",
+      "git": "1f5cfffc53ae0da6f1f8da4f3d7dd1475bf5f993",
+      "connectorBlob": "1f5cfffc53ae0da6f1f8da4f3d7dd1475bf5f993",
+      "exact": true
+    },
+    {
+      "path": "src/lib/externalBuiltinDeliveryTransformedV1.test.ts",
+      "bytes": 2084,
+      "sha256": "380bf3e9f352935fbfd8adb8ec0aac7abfee0d3de3db8d15f75e758eeb71d743",
+      "git": "2a883c9e69da3f873667657c449254c72f824e49",
+      "connectorBlob": "2a883c9e69da3f873667657c449254c72f824e49",
+      "exact": true
+    },
+    {
+      "path": "src/lib/externalBuiltinDeliveryV1.test.ts",
+      "bytes": 9293,
+      "sha256": "8c7b20a1d49c3f4ff42acd64814e7de06747f3cb886873241f87c7e2e7449c92",
+      "git": "0cb913df15008619d0b83efa9469e83dade338fe",
+      "connectorBlob": "0cb913df15008619d0b83efa9469e83dade338fe",
+      "exact": true
+    },
+    {
+      "path": "src/lib/externalBuiltinDeliveryV1.ts",
+      "bytes": 6762,
+      "sha256": "68baff26d30d355366aba1a821ecf3069ab08b6d3ce40be7a791a873b042c0f8",
+      "git": "54d26e21b1aeb39cb0cba5f03d799f37c5c0a95a",
+      "connectorBlob": "54d26e21b1aeb39cb0cba5f03d799f37c5c0a95a",
+      "exact": true
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 13086,
+      "sha256": "7e8aacc0a14c9a0add3e68c0bd30d442bf2e7880e332aed1a63faf12e891a7a2",
+      "git": "8f8b37081d4f503b56834e817c68131988346948",
+      "connectorBlob": "8f8b37081d4f503b56834e817c68131988346948",
+      "exact": true
+    },
+    {
+      "path": "src/lib/artifactAudit.ts",
+      "bytes": 51835,
+      "sha256": "25964f80d895b9151ef4d7eacd8c690f496addb9bb294ad8c0120641cdd52c72",
+      "git": "df778f38713d1556d4d2f5454365a3141d6dfee1",
+      "connectorBlob": "df778f38713d1556d4d2f5454365a3141d6dfee1",
+      "exact": true
+    },
+    {
+      "path": "src/lib/artifactAudit.test.ts",
+      "bytes": 14226,
+      "sha256": "963fd4375f72461f1bc4753e9aba37b81b9f0c11e6ce176756e0cdae7bcdb3f3",
+      "git": "ea7dfb998bc8c79a66ee83531f5d2a358bf04212",
+      "connectorBlob": "ea7dfb998bc8c79a66ee83531f5d2a358bf04212",
+      "exact": true
+    }
+  ]
+}

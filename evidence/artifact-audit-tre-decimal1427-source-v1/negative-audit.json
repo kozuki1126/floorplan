@@ -1,0 +1,128 @@
+{
+  "terminal": "PASS_SCOPE_NEGATIVE_SYNTHETIC_MUTATIONS_ONLY",
+  "actualInputUnmodified": true,
+  "cases": [
+    {
+      "name": "off-tenth",
+      "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+      "path": "importedAssetReferenceSlatPanelGapMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelGapMm"
+        }
+      ]
+    },
+    {
+      "name": "unsafe-deci",
+      "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+      "path": "importedAssetReferenceSlatPanelGapMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelGapMm"
+        }
+      ]
+    },
+    {
+      "name": "serialized-nonfinite-null",
+      "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+      "path": "importedAssetReferenceWorktopSheetThicknessMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_SOURCE_DECIMAL_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceWorktopSheetThicknessMm"
+        }
+      ]
+    },
+    {
+      "name": "invalid-shape",
+      "code": "GLB_SEMANTIC_SOURCE_DECIMAL_SHAPE_INVALID",
+      "path": "importedAssetReferenceSlatPanelVisualWidthsMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_SOURCE_DECIMAL_SHAPE_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelVisualWidthsMm"
+        }
+      ]
+    },
+    {
+      "name": "unknown-source",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "importedAssetReferenceSlatPanelGapMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelGapMm"
+        },
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelVisualWidthsMm[0]"
+        },
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelVisualWidthsMm[1]"
+        },
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceWorktopSheetThicknessMm"
+        }
+      ]
+    },
+    {
+      "name": "other-mm",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "centerXMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.centerXMm"
+        }
+      ]
+    },
+    {
+      "name": "other-ppm",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "referenceAccuracyPpm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.referenceAccuracyPpm"
+        }
+      ]
+    },
+    {
+      "name": "nested",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "footprintRectMm.worktopSheetThicknessMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.footprintRectMm.worktopSheetThicknessMm"
+        }
+      ]
+    },
+    {
+      "name": "other-native-asset",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "worktopSheetThicknessMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[3].extras.worktopSheetThicknessMm"
+        }
+      ]
+    },
+    {
+      "name": "unknown-estimate",
+      "code": "GLB_SEMANTIC_INTEGER_INVALID",
+      "path": "importedAssetReferenceSlatPanelGapMm",
+      "observedIssues": [
+        {
+          "code": "GLB_SEMANTIC_INTEGER_INVALID",
+          "path": "$.nodes[0].extras.importedAssetReferenceSlatPanelGapMm"
+        }
+      ]
+    }
+  ]
+}
