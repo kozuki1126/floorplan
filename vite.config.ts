@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { resolvePrivateWalkthroughBuildV4 } from './src/lib/walkthroughPrivateFlagV4';
 import {resolveOpeningPairPrivateBuild,transformOpeningPairPrivateExportPanel,transformOpeningPairPrivateApp} from './src/lib/openingPairPrivateBuildTransformV1';
 import {resolveAtelierDrawingReferencePrivateBuildV1,transformAtelierReferencePrivateAppV1,transformAtelierReferencePrivatePanelV1} from './src/lib/atelierDrawingReferencePrivateBuildTransformV1';
+import {resolveYoruHierarchyReferencePrivateBuildV1,transformYoruHierarchyReferencePrivateAppV1,transformYoruHierarchyReferencePrivatePanelV1} from './src/lib/yoruHierarchyReferencePrivateBuildV1';
 import {resolveHibikiContinuationDrawingReferencePrivateBuildV2,transformHibikiContinuationReferencePrivateAppV2,transformHibikiContinuationReferencePrivatePanelV2} from './src/lib/hibikiContinuationReferencePrivateBuildTransformV2';
 import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPrivateAppV3,transformHibikiLinkedPrimaryPrivatePanelV3} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV3';
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
@@ -43,6 +44,7 @@ const floorPointExtended=resolveFloorPointExtendedPrivateBuildV2(process.env);
 const floorPointKeyboardAnchor=resolveFloorPointKeyboardAnchorBuildV1(process.env);
 const floorPointIme=resolveFloorPointImeBuildV1(process.env);
 const floorPointCompactTouch=resolveFloorPointCompactTouchBuildV1(process.env);
+const yoruHierarchyReferencePrivate=resolveYoruHierarchyReferencePrivateBuildV1(process.env);
 const openingPairPanelPath=fileURLToPath(new URL('./src/components/ExportPanel.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\/g,'/');
 const openingPairPlugin:Plugin={name:'floorplan-private-opening-pair-v2',enforce:'pre',transform(code,id){
@@ -56,6 +58,12 @@ const atelierReferencePlugin:Plugin={name:'floorplan-private-atelier-drawing-ref
   if(path===openingPairAppPath)return {code:transformAtelierReferencePrivateAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   if(path!==openingPairPanelPath)return null;
   return {code:transformAtelierReferencePrivatePanelV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+}};
+const yoruHierarchyReferencePlugin:Plugin={name:'floorplan-private-yoru-hierarchy-reference-v1',enforce:'pre',transform(code,id){
+  const path=id.replace(/\\/g,'/');
+  if(path===openingPairAppPath)return {code:transformYoruHierarchyReferencePrivateAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path!==openingPairPanelPath)return null;
+  return {code:transformYoruHierarchyReferencePrivatePanelV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
 }};
 const hibikiContinuationPlugin:Plugin={name:'floorplan-private-hibiki-continuation-reference-v2',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
@@ -135,9 +143,9 @@ const pilotAliases=[
 ];
 export default defineConfig({
   assetsInclude: ['**/*.glb'],
-  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
+  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...(yoruHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_YORU_HIERARCHY_REFERENCE_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(yoruHierarchyReferencePrivate?[yoruHierarchyReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },
