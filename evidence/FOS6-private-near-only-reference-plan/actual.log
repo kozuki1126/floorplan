@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/fos-double-ledger-admission-v1/verify.py", line 20, in <module>
+    assert set(j)=={'asset','scene','scenes','nodes','materials','meshes','accessors','bufferViews','buffers'} and len(j['nodes'])==len(j['materials'])==len(j['meshes'])==5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

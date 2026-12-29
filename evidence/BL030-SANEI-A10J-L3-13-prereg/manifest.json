@@ -1,0 +1,195 @@
+{
+  "schema": "floorplan-asset-source-model-prereg-v1",
+  "status": "STATIC_SOURCE_GENERATOR_AND_INDEPENDENT_GATE_ONLY_NOT_ACTUAL",
+  "candidate": {
+    "id": "sanei-a10j-l3-13-x300-unmounted-static-reference",
+    "manufacturer": "SANEI",
+    "sku": "A10J-L3-13",
+    "productStatus": "manufacturer product page current listing",
+    "backlog": "BL-030 source-only candidate; BL-020/021 related sink water hardware; no new demand row",
+    "classification": "Exact SKU absent searchable asset-ledger/registry/catalog/source files and named generated/archive file paths; do not infer global absence beyond checked sources. Existing BS2-126N already registered/placed, no recreation."
+  },
+  "source": {
+    "product": "https://www.sanei.ltd/products/a10j-l3-13/",
+    "photo": "https://www.sanei.ltd/library/products/img/sei/a10j-l3-13.jpg",
+    "drawing": "https://www.sanei.ltd/library/products/dl/pdf/a10j-l3-13.pdf",
+    "drawingTitle": "A10J-L3-13X300",
+    "drawingApproval": "14.11.12",
+    "drawingScale": "1:3.5",
+    "drawingEvidence": "Actual screenshot three orthographic views; current official photo visually confirms curved chrome-like cast body, triangular handle blue cap, two hex collars, long shallow twin bend spout, rear seat and threaded projection.",
+    "part": {
+      "sku": "PA10J-61X3-16",
+      "product": "https://www.sanei.ltd/products/pa10j-61x3-16/",
+      "photo": "https://www.sanei.ltd/library/products/img/sei/pa10j-61x3-16.jpg",
+      "evidence": "Actual photo separate component visually confirms shallow double bend and union; source length300 and brass tube. OD16 inferred from variant suffix and drawing scale; don't claim independently dimensioned diameter."
+    },
+    "shortVariant": {
+      "product": "https://www.sanei.ltd/products/a10j-13/",
+      "drawing": "https://www.sanei.ltd/library/products/dl/pdf/a10j-13.pdf",
+      "pipeCenterDistanceMm": 170,
+      "wallToOutletAxisMm": 250,
+      "status": "source comparison only, not generated"
+    }
+  },
+  "sourceDatums": {
+    "units": "mm",
+    "basis": "X transverse, Y positive away from rear mounting-seat reference plane, Z zero at illustrated outlet lip",
+    "wallSeatPlaneY": 0,
+    "wallSeatDiameter": 46,
+    "threadCallout": "PJ1/2",
+    "threadProjectionY": -14,
+    "connectionCenterZ": 95,
+    "valveAxisY": 45,
+    "swivelAxisY": 80,
+    "outletAxisY": 380,
+    "pipeAxisHorizontalLength": 300,
+    "outletLipZ": 0,
+    "drawnHandleTopZ": 153,
+    "sourceHandleLift": 5,
+    "exactNominalWDH": null,
+    "scope": "58+95 drawn span153; lift/actual closed posture not separately dimensioned, fixed illustrated reference only. No real closed/open stroke certification."
+  },
+  "modeled": {
+    "envelopeMm": [
+      56,
+      403,
+      153
+    ],
+    "boundsMm": [
+      -28,
+      -14,
+      0,
+      28,
+      389,
+      153
+    ],
+    "estimated": [
+      "handle width56 and depth/tri-lobe shape, 9mm lip outer radius, bore6mm shallow recess radius, pipe OD16 reference, two 30mm bend radii, cast branch and stem/nut sizes, connector outside radius visual; no true thread or interior water path"
+    ],
+    "materials": "chrome-like uncalibrated metallic and blue index cap; no manufacturer photo texture",
+    "staticPose": "dry unmounted, no water flow, no valve or swivel swept envelope, no separate screws/pipe attachment"
+  },
+  "nativeSource": {
+    "scope": "Actual explicit BS2-126N mounts in 3 different native stores; no exact faucet fixture, no faucet-specific requirement quantity. Existing sink placement not missing/linked defect. Faucet absent from design intentionally separate. Do not infer model-specific selection.",
+    "rows": [
+      {
+        "sample": "YORU original24",
+        "source": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+        "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "sinkId": "fixture-fictional-ramen-yoru-sink",
+        "poseMm": [
+          4600,
+          250,
+          0
+        ],
+        "wdhMm": [
+          1200,
+          600,
+          800
+        ],
+        "hostWall": null,
+        "note": "Only explicit front wall Y11500, rear native host absent."
+      },
+      {
+        "sample": "MUGI original17",
+        "source": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+        "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "sinkId": "fixture-fictional-bakery-mugi-20261227-sink",
+        "poseMm": [
+          6450,
+          350,
+          0
+        ],
+        "wdhMm": [
+          1200,
+          600,
+          800
+        ],
+        "hostWall": "wall-fictional-bakery-mugi-20261227-rear",
+        "wallCenterY": 0,
+        "wallThickness": 160,
+        "innerFaceY": 80,
+        "wallIsPotentialOnly": true
+      },
+      {
+        "sample": "HIBIKI original28",
+        "source": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+        "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "sinkId": "fixture-fictional-mini-super-hibiki-20261227-sink",
+        "poseMm": [
+          10050,
+          350,
+          0
+        ],
+        "wdhMm": [
+          1200,
+          600,
+          800
+        ],
+        "hostWall": "wall-fictional-mini-super-hibiki-20261227-rear",
+        "wallCenterY": 0,
+        "wallThickness": 160,
+        "innerFaceY": 80,
+        "wallIsPotentialOnly": true
+      }
+    ],
+    "host": {
+      "assetPresetId": "maruzen-bs2-126n",
+      "revision": "0.1.1",
+      "sourceDrawing": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+      "drawingNo": "07276 2018.8",
+      "sourceBowlWdh": [
+        545,
+        460,
+        250
+      ],
+      "frontRimMm": 40,
+      "rearRimMm": 100,
+      "nearSha256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+      "farSha256": "8d417d22f12210b00eff5849e624067d7cd4b2086eb53f04c0799d62398c8f93",
+      "sourceCode": "src/lib/fixturePlacement.ts; measureDoubleBowlSinkReferencePoints; plan front -Y, raw 180° correction, mouth center Y0 and fitting +25mm; geometry readout not plumbing. Source drawing rim vs modeled center cannot be conflated."
+    },
+    "placementArithmetic": "With unverified wall-seat flush and zero swing, MUGI/HIBIKI inner wall face80+380 = axisY460, +80+250=330 for short model. Current sink starts Y350 and plan native front is -Y (faces wall); long projection enters outer envelope, short does not. Source drawing nominal front rim40 would imply mouth rear-wall-side start390 if orientation faithfully applied, but actual raw source mouth center reference may differ. Earlier assumed rear edge450/+10 is not valid for native rotation0. No actual bowl ray, water service, position or faucet selection admission. No auto rotation. Require designer intent and actual raw first-hit geometry/new optional support mapping if advanced.",
+    "counts": {
+      "existingHostPlacements": 3,
+      "candidateNativePlacements": 0,
+      "exactRequiredQuantity": null
+    }
+  },
+  "priorAlternative": {
+    "sku": "FO-150/FO-250",
+    "source": "https://no1-santa.com/pdf/santa-hood.pdf#page=4",
+    "existingReadout": "src/lib/spf120PlanningReadout.ts",
+    "classification": "source dimensional readout already exists, generated evidence not found by name, precise louver/filter construction photo/drawing insufficient; no new mesh now. SPF-120 existing candidate remains unregistered, separate BL026 source demand."
+  },
+  "sourceFiles": {
+    "generate.py": {
+      "sha": "5f4e9b10705460fe39140eeaaab1aa15f0b6806e",
+      "static": "4b6047341e44aab244bee7159b255b4b83c578134115a2b8b9523946a7ad1efb 7318"
+    },
+    "verify_raw.py": {
+      "sha": "176f6169a444e06fb6c3a8eaf54c0a0e46dcd525",
+      "static": "4e3d63ebe9be4376002737eed515cf243ba015ef9116c8fcbfdc47b017c2af14 8129"
+    }
+  },
+  "staticPreflight": {
+    "method": "AST, pure analytic generator array and independent verifier verify(lod) with parser replaced only by generated arrays. No Blender/GLB actual. Three LOD independent component winding, positive volume, exact reference bounds and 23 rays each pass synthetic. No false actual.",
+    "lodTriangles": [
+      4064,
+      1696,
+      832
+    ],
+    "draws": 9,
+    "rawGate": "Source datum only, finite/positive flat directed normals, position-weld manifold per owner component, duplicate within owner0, raw independent source counts & axis, 23 isolated finite rays per LOD, source preserved. Contact/cast adjacent bodies intentionally overlap, no global physical union/manifold claim."
+  },
+  "execution": {
+    "restore": "/tmp/sanei-a10j-l3-13-source-v1/{generate.py,verify_raw.py}",
+    "commands": [
+      "blender -b -t 1 --python-exit-code 23 --python /tmp/sanei-a10j-l3-13-source-v1/generate.py -- /tmp/sanei-a10j-l3-13-v1",
+      "python /tmp/sanei-a10j-l3-13-source-v1/verify_raw.py /tmp/sanei-a10j-l3-13-v1 > /tmp/sanei-a10j-l3-13-v1/raw-proof.json"
+    ],
+    "expectedTerminal": "SANEI_A10J_L3_RAW_STATIC_DATUM_REFERENCE_PASS_ONLY",
+    "renderPlan": "Only after raw PASS and root slot: fixed two useful views side/angled front showing long path, seat and rounded triangular handle. 640²/48spp CPU1, original material, no drawing image textures or PBR accuracy claim. Whole visual HOLD pending photo QA, rear separate reference unknown."
+  },
+  "admission": "No new placement, registry, budget, water function, installation, sanitation, load, swept clearance, pressure, valve operation, or manufacturer-certified physical match. Existing native/ordinary output unchanged."
+}
