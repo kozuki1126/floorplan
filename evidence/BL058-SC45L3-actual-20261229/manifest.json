@@ -1,0 +1,279 @@
+{
+  "terminal": "ACTUAL_BLENDER_SC45L3_STATIC_REFERENCE_RAW_PASS_VISUAL_HOLD",
+  "sourceCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "official": {
+    "product": "https://heaterkiki.co.jp/foodshowcase/sc/",
+    "drawingR26022": "https://heaterkiki.co.jp/wp/wp-content/uploads/2021/09/sc45l_3.pdf",
+    "drawingDate": "2019-10-23",
+    "catalog": "https://heaterkiki.co.jp/wp/wp-content/uploads/2021/09/sc_catalog2021-12.pdf",
+    "visualEvidence": "official R26022 image & 2021 catalog printed SC45 page inspected",
+    "nominalChassisMm": [
+      450,
+      456,
+      622
+    ],
+    "currentMassKg": 26.6,
+    "drawingMassKgIncludingAccessories": 26,
+    "ratedPower": "AC100V 295W",
+    "priceReferenceExTaxJPY": 273000,
+    "shelvesEffectiveMm": [
+      [
+        400,
+        386
+      ],
+      [
+        400,
+        286
+      ],
+      [
+        400,
+        286
+      ]
+    ],
+    "trayMm": [
+      385,
+      285,
+      20
+    ],
+    "trayCount": 3,
+    "doorOpeningH496": true,
+    "rearDoor": "hinged pair, 4 hinges; different SC60L-3 sliding door",
+    "footCenterDepthMm": 375.5,
+    "footCenterWidthMm": 384,
+    "accessoriesExcluded": "tong and cord protrusions plus actual handles beyond nominal; racks/mesh and operation not modeled"
+  },
+  "classification": "BL058 independent narrower size SKU, not duplicate existing SC60L-3 or BL023 fryer; essential requirement comparison only",
+  "sampleEvidence": {
+    "originalFourNativeAssetMetadataManifest": "14b76502e04d979107d4c2af304338be211bec56",
+    "requirementRects": "none, no fit/admission, counter host/capacity/back swing unknown",
+    "sourceLedgerSha": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "sourceBacklogSha": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "SC45SkuInRegisteredAssets": false
+  },
+  "geometryEstimates": [
+    "corner radius and thickness, tilt 4°, shelf elevations, frame and control details, feet diameter, glass optical material, door leaf dimensions",
+    "closed chassis nominal enclosure only; fixed/installed max envelope unknown"
+  ],
+  "actualRaw": [
+    {
+      "lod": "near",
+      "sha256": "7f24b0ffb138bd6c9c4bcbf54de05fc7ef805590a1de186b7d9191dc4c96e7b4",
+      "bytes": 58948,
+      "triangles": 1120,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -224.99999403953552,
+          224.99999403953552
+        ],
+        [
+          -228.0000001192093,
+          228.0000001192093
+        ],
+        [
+          0,
+          621.999979019165
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000209808349609375,
+      "checks": {
+        "exactNominalBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "glassThreeComponents": true,
+        "fourFloorContacts": true,
+        "all3TrayCavities": true
+      }
+    },
+    {
+      "lod": "mid",
+      "sha256": "97c503aa5e0da79e27882960e435f39009866da103602d331a460880e3c98682",
+      "bytes": 40136,
+      "triangles": 704,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -224.99999403953552,
+          224.99999403953552
+        ],
+        [
+          -228.0000001192093,
+          228.0000001192093
+        ],
+        [
+          0,
+          621.999979019165
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000209808349609375,
+      "checks": {
+        "exactNominalBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "glassThreeComponents": true,
+        "fourFloorContacts": true,
+        "all3TrayCavities": true
+      }
+    },
+    {
+      "lod": "far",
+      "sha256": "7ccc1b03069f73feaa543b1416fb2ff08ff792966c1d11682987df4400bd5b45",
+      "bytes": 30168,
+      "triangles": 484,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -224.99999403953552,
+          224.99999403953552
+        ],
+        [
+          -228.0000001192093,
+          228.0000001192093
+        ],
+        [
+          0,
+          621.999979019165
+        ]
+      ],
+      "maxBoundErrorMm": 0.0000209808349609375,
+      "checks": {
+        "exactNominalBounds1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifold": true,
+        "noExactDuplicateFaces": true,
+        "glassThreeComponents": true,
+        "fourFloorContacts": true,
+        "all3TrayCavities": true
+      }
+    }
+  ],
+  "historicalV1": "Far 544 >500 HOLD, original archive preserved; V2 Far removes explicit LED/switch detail only, actual near/mid same hashes or compare separately, no tolerance change",
+  "visualAudit": "560²,24spp cycles CPU1 no denoise; visible three tiers and curved wrap, but noisy/white glass, rear doors/hinges/handles weak and black upper side wedge; potential cap/glass overlap requires local source correction. Whole visual HOLD, no admission.",
+  "files": [
+    {
+      "name": "generate.py",
+      "sha256": "93dee405b36c23508194b4e6968f47a6d487b82bb3e41f95d653ed0f32769ee3",
+      "bytes": 7672
+    },
+    {
+      "name": "generate-v2.py",
+      "sha256": "724166526c81b2f9c39fa555b5aee78c3d4dace5286bcf718607a6fdd4b49df9",
+      "bytes": 7719
+    },
+    {
+      "name": "verify.py",
+      "sha256": "caceddd35463f220d801e31e23dbc441758a3a68d952413051f755388d4835e6",
+      "bytes": 6026
+    },
+    {
+      "name": "studio.py",
+      "sha256": "07797d351c3a0f5cf1f72b77ab2070362edf3bd6510fb8a2804b5075215be9fc",
+      "bytes": 1771
+    },
+    {
+      "name": "raw-v1-HOLD-proof.zip",
+      "sha256": "a7fc2bf3689c6908d274d5cd85792e64ab56f2ad4fa75de25a3c8e247555d342",
+      "bytes": 379903
+    },
+    {
+      "name": "raw-v2-proof.zip",
+      "sha256": "33b669cf0a6164781f06e86507182e3960341327abbf73a88f7674f72d3336d1",
+      "bytes": 383528
+    },
+    {
+      "name": "front-oblique.png",
+      "sha256": "9fbfc9c00bd95aa24e3ec07f7d9d1b3b84c95ebdee3a73a307870fbf85c3a38b",
+      "bytes": 584395
+    },
+    {
+      "name": "rear-oblique.png",
+      "sha256": "59ffeef1072bc5aeb137f0e84cae9dc8ca0d1e2dce8317247aa460388f38bad2",
+      "bytes": 580531
+    }
+  ],
+  "exclusions": "No registry, placement, quantity, estimate, operation, physical support/loading, electrical or thermal approval, Gltf runtime transmission capability not tested. No external action/contact. No Astra claim; Blender 4.3.2 actual.",
+  "rawArchiveBase64Chunks": [
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-aa",
+      "sha": "c585bbe6aeb8b3bffe13c7e775a055219c3c8728",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-ab",
+      "sha": "75d4b299d0ea7d1b2344e8a73777626337ca5be8",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-ac",
+      "sha": "c19981be1c57f54508c8970b18d2adf73aed44ae",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-ad",
+      "sha": "5f4e6561a0495f80ecbf239ad3856a98ab0eee88",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-ae",
+      "sha": "5ea513a7744e489ead38fba58aed8b41d09e208e",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v1-HOLD-proof.zip.b64.part-af",
+      "sha": "3088afa980e4ce588be850a15faf0d693511ddef",
+      "exact": true,
+      "chars": 26540
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-aa",
+      "sha": "3ad8a5c9c6fe25b15ae2f3872d992a90c6327786",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ab",
+      "sha": "49053012a4771886c3853b75f4e7e8a226bbe6e7",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ac",
+      "sha": "3c23231b1363d05ca3299cd62d67dffcbe5682e4",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ad",
+      "sha": "336180ab9846271dedf755818135ea2fd59d294f",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-ae",
+      "sha": "7f1a2c3745b7bc8f6e2fcc699580a5d4a0515c28",
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "raw-v2-proof.zip.b64.part-af",
+      "sha": "3687239359f09e16ecd37e5ad46fac98fbd21e72",
+      "exact": true,
+      "chars": 31372
+    }
+  ],
+  "rawArchiveReconstruct": "Concatenate per archive part-aa..af ASCII exact texts, decode base64, verify archive SHA256",
+  "studioArchiveState": "actual images local; separate Git preservation below"
+}
