@@ -1,0 +1,193 @@
+{
+  "schema": "EAST34_V5_FRAME14_CYCLES_INTERNAL_OIDN_FIXED32_PREREG",
+  "terminal": "SOURCE_ONLY_NO_RENDER",
+  "decision": "One practical distinct test: internal Cycles OIDN final denoise flag OFF→ON→OFF with identical fresh reopen source, fixed32 spp, no adaptive, no arbitrary material/light/camera changes. Prior MUGI true-guide invalid data and beauty-only/ATELIER guided garment HOLDs remain, not extrapolated to East34; integrated guide validity is not independently proved.",
+  "source": {
+    "snapshot": "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/materialized-scene/east34-accepted-v5.blend",
+    "snapshotSHA256": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "snapshotBytes": 4284153,
+    "materializationReceiptSHA": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+    "historicalFrame14ReceiptSHA": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6",
+    "historicalFrame14PngSHA": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+    "historicalDecodedRgbSHA": "423fe59567ec1543c3276f286e080b216a1f5084efaa264a0b7a46fa58d55105",
+    "historicalStaticReceiptSHA": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+    "historicalMaskSHA": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "baseFreshRunnerSHA": "c5008fae8f5fef262d61b4daf2d915d6cd3bda88e7d37dcc95d15c30550f11b6",
+    "sceneContractSHA": "b407027746e006fd69620de9c2ab671e0e7285e178c6013952ffdc8aa5dbdb9d",
+    "materialGeometryFingerprint": "e922a08b5cfa7d2fac70da0e155315bafd005a9c8f35e09f5b1ffa075759953f",
+    "triangles190800": 190800,
+    "meshObjects987": 987,
+    "packedImages293": 293,
+    "lights14": 14,
+    "cameraFrame14": {
+      "eye": [
+        0.25,
+        -5.091599941253662,
+        1.6200000047683716
+      ],
+      "lens22": 22,
+      "full": [
+        640,
+        360
+      ],
+      "seed": 17,
+      "spp": 32
+    },
+    "oldActualRenderSeconds": 105.36803381299978
+  },
+  "capability": {
+    "localBlenderAddon": "/usr/share/blender/scripts/addons_core/cycles/properties.py",
+    "sha256": "412e647aff369ffbec469e80ffb44adb1a241d738a1c81d8477f484c952dc5a6",
+    "official": "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/sampling.html",
+    "localSourceDefault": {
+      "denoiser": "OPENIMAGEDENOISE (enum only if _cycles.with_openimagedenoise)",
+      "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+      "denoising_prefilter": "ACCURATE",
+      "denoising_quality": "HIGH",
+      "denoising_use_gpu": false
+    },
+    "actualPreflight": "Query compiled _cycles.with_openimagedenoise and snapshot actual properties; require all exact expected defaults CPU and view-layer denoise enabled, no stored guide passes; if mismatch HOLD, do not alter auxiliaries. Only B use_denoising=true. Internal genuine existing Cycles guides are not externally clipped/normalized/repaired or claimed valid; output gates detect damage.",
+    "priorMUGIAndW1HOLD": "Do not change or reclassify prior source/output gates. Different East source; not infer guide validity."
+  },
+  "arms": {
+    "freshSeparateProcesses": [
+      "A0 OFF",
+      "B ON",
+      "A1 OFF"
+    ],
+    "sameSnapshot": true,
+    "noSaveSnapshot": true,
+    "onlyFlagChange": "scene.cycles.use_denoising",
+    "previewNotUsed": true,
+    "settingsExceptFlagExact": true,
+    "resourceMinAtFreshOpenAndPreRenderKiB": 4500000,
+    "stageTmpFreeBytesEach": 314572800,
+    "threadCount": 1,
+    "CPUOnly": true,
+    "actualMemoryMinimumKiB": 3145728,
+    "output": "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/denoise32-v1",
+    "estimatedTotalSeconds": "~5–6 minutes+source verification; prior A14 105s at32 spp, no speed promise"
+  },
+  "roi": {
+    "maskNamesDirectZeroIndexed": true,
+    "noiseResidualDefinition": "sRGB luminance DN, standard deviation of 4-neighbor high-pass (texture+shading+grain, not isolated Monte Carlo noise); same fixed historical source owner areas, no ROI tuning by B.",
+    "noise": [
+      {
+        "name": "floor",
+        "box": [
+          250,
+          260,
+          370,
+          320
+        ],
+        "owner": 13,
+        "pixels": 7200,
+        "Amean": 127.69174541666666,
+        "Ahp": 19.436629109379545
+      },
+      {
+        "name": "wall",
+        "box": [
+          90,
+          125,
+          180,
+          185
+        ],
+        "owner": 224,
+        "pixels": 5400,
+        "Amean": 108.70030192592591,
+        "Ahp": 28.58530475857579
+      },
+      {
+        "name": "ceiling",
+        "box": [
+          120,
+          15,
+          210,
+          55
+        ],
+        "owner": 163,
+        "pixels": 3600,
+        "Amean": 124.6618818888889,
+        "Ahp": 21.368730909663558
+      },
+      {
+        "name": "farFloor",
+        "box": [
+          230,
+          230,
+          420,
+          255
+        ],
+        "owner": 13,
+        "pixels": 4750,
+        "Amean": 106.49748151578947,
+        "Ahp": 27.064468901024593
+      }
+    ],
+    "hotspot": {
+      "box": [
+        240,
+        0,
+        390,
+        30
+      ],
+      "owner": 163,
+      "pixels": 4500,
+      "Amean": 210.87466835555554,
+      "Amedian": 213.2011,
+      "Ap95": 226.6034
+    },
+    "edge": [
+      {
+        "name": "rightTableTop",
+        "owner": 195,
+        "method": "x=15..599 first y=100..329 with prior4 pixels owner13/224, next4 owner195; offsets -4..3, plateau3 each",
+        "support": 25,
+        "AcontrastDN": 60.21216266666667,
+        "AshiftPx": -0.41602878191406445,
+        "AwidthPx": 1.254062537813808
+      },
+      {
+        "name": "leftChairSilhouette",
+        "owner": 187,
+        "method": "y=180..339 first x=15..619 with left3 owner13 and right3 owner187; offsets -3..2, plateau2 each",
+        "support": 61,
+        "AcontrastDN": 60.869162295082006,
+        "AshiftPx": -0.5254930972128685,
+        "AwidthPx": 1.572444791478303
+      }
+    ],
+    "edgeCrossing": "Normalized profile descending, crossing closest to source edge offset−.5. contrast=outside plateau mean−inside plateau mean, width=p10 crossing−p90 crossing. No posthoc region tuning."
+  },
+  "gates": {
+    "allExactSourceAndAuxiliarySettingsExceptDenoiseFlag": true,
+    "baselineA0A1HistoricalDecodedExact": true,
+    "freshA0A1FloatEXRExact": true,
+    "onlyIntegratedBWithoutGuideRepair": true,
+    "allFourNoiseResidualReductionAtLeast": 0.35,
+    "noiseRoiDisplayMeanAbsDeltaDNMax": 3,
+    "noiseRoiDisplayMedianAbsDeltaDNMax": 5,
+    "noiseRoiLinearMeanRelativeAbsMax": 0.05,
+    "hotspotDisplayMeanAbsDeltaDNMax": 2,
+    "hotspotMedianAbsDeltaDNMax": 3,
+    "hotspotP95AbsDeltaDNMax": 3,
+    "hotspotLinearMeanAbsRelativeMax": 0.05,
+    "globalRgbChannelMeanAbsDeltaDNMax": 3,
+    "globalClipMaxChannel250IncreaseFractionMax": 0.001,
+    "edgeContrastRatioRange": [
+      0.85,
+      1.15
+    ],
+    "edgeShiftAbsPxMax": 0.75,
+    "edgeWidthGrowthPxMax": 0.5,
+    "renderTimeBToAMeanMax": 1.25,
+    "peakRSSBToAMeanMax": 1.25,
+    "peakRSSExtraMaxKiB": 131072,
+    "resourcePreLaunch4500000KiB": true,
+    "resourceStageAndTmp300MiB": true,
+    "actualMinMem3GiB": true,
+    "qualityManualReviewStillRequired": true
+  },
+  "scope": "One fixed full640×360 interior frame, no exterior, video, whole CG quality, manufacturer or physical source approval. B EXR is same post-denoised Render Result, not raw sample or radiometric convergence. No claim guide data independently qualified. Hotspot source lighting untouched: any residual is explicitly remaining whole quality HOLD. No change to existing source/build/public."
+}

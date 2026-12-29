@@ -1,0 +1,53 @@
+{
+  "schema": "EAST34_V5_FRAME14_OIDN32_V1_EXECUTABLE_PREREG",
+  "terminal": "SOURCE_ONLY_NO_ACTUAL_EXECUTION",
+  "priorPreregGit": "d3bd749700da40b4abc1d0cff348f47cb4466d6f",
+  "files": [
+    {
+      "path": "evidence/east34-v5-frame14-oidn32-v1/east34-v5-denoise32-v1-fresh-arm.py",
+      "restore": "/tmp/east34-v5-denoise32-v1-fresh-arm.py",
+      "git": "4be164ec9619d2bd6db1e244965122337ef619e4",
+      "sha256": "94473618ce385b30b0c4edf3ccfc93478683f86b500c7a8d66a90e16fdb84c11",
+      "bytes": 7841
+    },
+    {
+      "path": "evidence/east34-v5-frame14-oidn32-v1/audit-east34-v5-denoise32-v1.py",
+      "restore": "/tmp/audit-east34-v5-denoise32-v1.py",
+      "git": "819999e816f894d2e1b7f5294a983904ee746c62",
+      "sha256": "46b16740846b3e44500a7c21bef30c479e79da7cacd92c443fdc34b1baf97169",
+      "bytes": 10586
+    },
+    {
+      "path": "evidence/east34-v5-frame14-oidn32-v1/run-east34-v5-denoise32-v1-process-guard.sh",
+      "restore": "/tmp/run-east34-v5-denoise32-v1-process-guard.sh",
+      "git": "1f647ca8bafea666d35f87ef44578629fe7bf5f8",
+      "sha256": "851c7ece75292a0dc9b7602de64e24236a3a9261d0a1f1e21f95bf201beb871d",
+      "bytes": 2414
+    }
+  ],
+  "syntax": {
+    "wrapperAST": true,
+    "generatedExactTemplateAST": true,
+    "independentAST": true,
+    "processGuardBashN": true,
+    "actualBlenderNotRun": true
+  },
+  "rootCommand": "bash /tmp/run-east34-v5-denoise32-v1-process-guard.sh > /tmp/east34-v5-denoise32-v1-root.log 2>&1",
+  "output": "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/denoise32-v1",
+  "rootOnly": true,
+  "resource": {
+    "freshExternalAndInProcessMemAvailableKiB": 4500000,
+    "preRenderSame4500000": true,
+    "workspaceAndTmpMinimumBytes": 314572800,
+    "minRuntimeActualMemKiB": 3145728,
+    "CPU1AffinityAndSceneThreads1": true,
+    "noConcurrentHeavy": true,
+    "noLoweredGate": true
+  },
+  "singleChange": "V5 immutable compressed snapshot loaded fresh separately for A0/B/A1; actual compiled OIDN and aux settings exact, view-layer enabled, store passes false. Only B scene.cycles.use_denoising flag true; all source contract fields equal old V5, no geometry/material/light/camera changes, no guide clipping/repair/validity claim.",
+  "priorEvidence": "Old V5 frame14 PNG decoded exact required both fresh A0/A1, same FLOAT EXR decoded exact fresh A0/A1. Three actual same Render Result PNG+EXR; B EXR is post-filter. Root process guard with --python-exit-code23 and actual receipt/hash gate before next arm or independent audit. Whole CG, lighting hotspot, video, physical, native unadmitted. Prior MUGI and W1 HOLD unchanged.",
+  "expectedCaptureTerminal": "CAPTURED_EAST34_V5_DENOISE32_V1_ARM_PENDING_INDEPENDENT",
+  "expectedIndependentPASS": "EAST34_V5_DENOISE32_V1_LOCAL_METRICS_PASS_PENDING_MANUAL_REVIEW",
+  "expectedHOLD": "HOLD_EAST34_V5_DENOISE32_V1_LOCAL",
+  "actualNoExecution": true
+}
