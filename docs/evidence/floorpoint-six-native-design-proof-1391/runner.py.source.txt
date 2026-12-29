@@ -1,0 +1,43 @@
+"""One bounded CPU1 actual, after parent authorization. Do not rerun same directory."""
+from pathlib import Path as P
+import os,sys,re,subprocess,shutil,json,hashlib,xml.etree.ElementTree as ET,math
+D=P('/tmp/floorpoint-six-native-design-proof'); A=P('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/candidate-private'); W=P('/workspace/scratch/ccdb7c42ce26/floorpoint-six-native-design-proof-run'); B=W/'stage'; O=W/'actual'
+PIN=[1391,'dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0']; H=lambda b:hashlib.sha256(b).hexdigest()
+def inv(r):
+ rows={f.relative_to(r).as_posix():[f.stat().st_size,H(f.read_bytes())] for f in (r/'src').rglob('*') if f.is_file() and not f.is_symlink()}; return [len(rows),H(''.join(f'{k}\0{n}\0{h}\n'for k,(n,h)in sorted(rows.items())).encode())]
+def gate():
+ assert inv(A)==PIN
+ if B.exists():assert inv(B)==PIN and (B/'vite.config.ts').read_bytes()==(A/'vite.config.ts').read_bytes()
+def memory():
+ n=int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M)[1]);print('Memory gate',n,flush=True);assert n>=4194304
+
+def actual():
+ assert not W.exists();gate();memory();assert shutil.disk_usage(W.parent).free>=200*1024**2
+ W.mkdir();shutil.copytree(A,B,symlinks=True);gate();x=B/'private-design-artifact-worker';x.mkdir();shutil.copy2(D/'placement.worker.ts',x/'actual.test.ts');assert (x/'actual.test.ts').read_bytes()==(D/'placement.worker.ts').read_bytes()
+ env={k:v for k,v in os.environ.items() if not k.startswith('VITE_') and k!='NODE_OPTIONS'};env.update(VITE_FLOOR_POINT_PLACEMENT_PILOT='1',VITE_FLOOR_POINT_EXTENDED_PRESETS_V2='1',FLOORPOINT_SIX_OUTPUT=str(O));cpu=re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M)[1]
+ with (W/'target.log').open('xb')as log:
+  p=subprocess.run(['taskset','-c',cpu,'./node_modules/.bin/vitest','run','private-design-artifact-worker/actual.test.ts','--maxWorkers=1'],cwd=B,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=120)
+ gate();assert p.returncode==0, f'HOLD target {p.returncode}'
+ memory();assert not (O/'plan.png').exists()
+ with (W/'raster.log').open('xb')as log:
+  p=subprocess.run(['taskset','-c',cpu,'inkscape',str(O/'plan.svg'),'--export-width=1680','--export-background=#ffffff','--export-background-opacity=1','--export-filename='+str(O/'plan.png')],stdout=log,stderr=subprocess.STDOUT,timeout=60)
+ assert p.returncode==0;gate();audit()
+
+def audit():
+ from PIL import Image
+ from decimal import Decimal as Q
+ receipt=json.loads((O/'receipt.json').read_bytes());assert receipt['terminal']=='FLOORPOINT_SIX_NATIVE_DESIGN_ARTIFACTS_ONLY' and receipt['source']==PIN and len(receipt['steps'])==6 and receipt['fullUndoRedoExact'] and receipt['sourceExact']; assert not receipt['actualBrowser'] and not receipt['uiEventsActual'] and not receipt['physicalAdmission']
+ for k,row in receipt['files'].items(): b=(O/k).read_bytes();assert len(b)==row['bytes'] and H(b)==row['sha256']
+ d=json.loads((O/'native.json').read_text(),parse_float=Q); assert d['project']['frontage']==11 and d['project']['depth']==13 and len(d['fixtures'])==len(d['fixtureTypes'])==len(d['assets'])==6
+ tree=ET.parse(O/'plan.svg');root=tree.getroot();ns='{http://www.w3.org/2000/svg}';polys={p.attrib['data-fixture-id']:p.attrib for p in root.iter(ns+'polygon')if 'data-fixture-placement'in p.attrib};assert len(polys)==6
+ assets={a['id']:a for a in d['assets']};types={t['id']:t for t in d['fixtureTypes']};boxes=[];per=[]
+ for f,s in zip(d['fixtures'],receipt['steps']):
+  p=s['pin'];x,y,w,z=Q(f['x']),Q(f['y']),Q(f['width']),Q(f['depth']);cx=x+w/2;cy=y+z/2;W,D= (w,z) if f['rotation']%180==0 else (z,w);box=(cx-W/2,cy-D/2,cx+W/2,cy+D/2);assert all((box[0]>=0,box[1]>=0,box[2]<=11,box[3]<=13))
+  assert f['id']==s['id'] and f['assetPresetId']==s['preset'] and f['placementMode']=='floor' and f.get('supportFixtureId') is None and f['rotation']==s['r'];assert [w*1000,z*1000,Q(f['height'])*1000]==p['mm'];assert [cx*10000,cy*10000]==[s['x'],s['y']];a=assets[types[f['fixtureTypeId']]['assetModelId']];assert a['byteLength']==p['bytes'];
+  for b in boxes:assert min(box[2],b[2])<=max(box[0],b[0]) or min(box[3],b[3])<=max(box[1],b[1])
+  boxes.append(box);v=polys[f['id']];assert v['data-fixture-placement']=='floor' and int(v['data-registered-width-mm'])==p['mm'][0] and int(v['data-registered-depth-mm'])==p['mm'][1];assert int(v['data-plan-x-width-mm'])==W*1000 and int(v['data-plan-y-width-mm'])==D*1000;assert abs(Q(v['data-plan-x-min-mm'])-box[0]*1000)<=Q('.5') and abs(Q(v['data-plan-y-min-mm'])-box[1]*1000)<=Q('.5');
+  per.append({'id':f['id'],'preset':s['preset'],'bodyAABBmm':[str(i*1000)for i in box],'nativePointDeciMm':[s['x'],s['y']],'svgLegacyIntegerProjectedMetadata':True,'sourceAssetId':a['id']})
+ im=Image.open(O/'plan.png').convert('RGB');assert im.size[0]==1680 and 1100<=im.size[1]<=1300 and len(im.getcolors(maxcolors=1000000))>64
+ png=(O/'plan.png').read_bytes();result={'terminal':'FLOORPOINT_SIX_NATIVE_DESIGN_XML_AND_RASTER_PASS_ONLY','source':PIN,'nativeRecords':6,'bodyPairChecks':15,'outsideChecks':6,'svgPolygons':6,'proof':per,'raster':{'width':im.width,'height':im.height,'sha256':H(png),'bytes':len(png),'method':'Inkscape rasterization of production buildPlanSvg; NOT app/browser PNG export or screenshot'},'visualReviewPending':True,'printCertification':False,'actualBrowser':False,'physicalAdmission':False,'walkthroughClaim':False}
+ (W/'independent.json').write_text(json.dumps(result,indent=2)+'\n');print(result['terminal'])
+if __name__=='__main__':actual()

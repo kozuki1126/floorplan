@@ -1,0 +1,1041 @@
+{
+  "terminal": "C2_REAR_WALL_PHYSICAL_REPEAT_HIRES_CROP_SOURCE_SCALE_PASS_ONLY",
+  "raw": {
+    "A0": {
+      "pngSHA": "b119367affad51b2bd3da12698d369d7db0ec9956e94916b4ee4b1ba1acf496d",
+      "rgbDecodedSHA": "841bd9ea37e67c76bd04a77d219ab11637977057fb77e23f97a87ec70ecb883d",
+      "exrSHA": "8246801ca7a9040308e0ccceafb82dee6c6193493bf1608a58b11e478ab6cd29",
+      "floatDecodedSHA": "6933153ec5449aa7bd818edaa0b14a36abd4afcd69c41e383a32b55758815df8",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "displayWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.08847995847463608,
+        0.7107419371604919
+      ]
+    },
+    "B": {
+      "pngSHA": "7de8bf0c6c02738fc0c81c82b056a740e6a241746a92a00ad52fcf640ed4d82d",
+      "rgbDecodedSHA": "81a7f531888f7a8cb0dcfe46cfd1864c20baa12d5fc30560a73a000a5d1009f1",
+      "exrSHA": "abeba2db797af7674c828ede9ea40ce8410d48e6d138f3422f1134b00e6f7a10",
+      "floatDecodedSHA": "be493782352be6a694cbe1a3680adc99ed17647735bdc9c17f9017c61407576a",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "displayWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.07996844500303268,
+        0.6922294497489929
+      ]
+    },
+    "A1": {
+      "pngSHA": "c3bddc1226fe84eaa649520aa08c1008df2314d475b284afc4c7da450f1a359e",
+      "rgbDecodedSHA": "841bd9ea37e67c76bd04a77d219ab11637977057fb77e23f97a87ec70ecb883d",
+      "exrSHA": "f410195ce31a5fa5c13b16ab254901999ef45ec3967314d77851d107642c1ecd",
+      "floatDecodedSHA": "6933153ec5449aa7bd818edaa0b14a36abd4afcd69c41e383a32b55758815df8",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "displayWindow": [
+          0,
+          0,
+          119,
+          89
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.08847995847463608,
+        0.7107419371604919
+      ]
+    }
+  },
+  "gates": {
+    "cropA0A1DecodedExact": true,
+    "cropA0A1LinearBitExact": true,
+    "allCombinedLinearNonnegative": true,
+    "cropMeanDNWithin5": true,
+    "cropLinearMeanRelative5pct": true,
+    "cropLinearMedianRelative10pct": true,
+    "cropHighPassNonDegrade10pct": true,
+    "targetLinearAnyChange": true,
+    "preArmAvailable4GiB": true,
+    "minDuringArm3GiB": true,
+    "BPeakRssWithin15pctOr128MiBOfA0": true,
+    "A1PostBStartRssWithinBound": true,
+    "BTimeWithin4x192": true
+  },
+  "targetEffect": {
+    "cropPixels": 10800,
+    "linearChangedPixels": 10800,
+    "meanDeltaDN": -0.006838555555560788,
+    "linearMeanRelativeAbsDrift": 7.7362517368572e-05,
+    "linearMedianRelativeAbsDrift": 0.0003516873645707474,
+    "A0HighPassMedianDN": 5.868275000000011,
+    "BHighPassMedianDN": 5.8202,
+    "targetMedianAbsDN": 1.0,
+    "targetP95AbsDN": 7.493400000000008,
+    "targetMeanAbsLinear": 0.009250972794575823
+  },
+  "sourceMappingProof": {
+    "owner": "wall-atelier-facility-rear-reference",
+    "material": "壁・白塗装.013",
+    "rawNode": 51,
+    "rawMesh": 41,
+    "rawMaterial": 33,
+    "nativeWidthHeightM": [
+      8.4,
+      2.8
+    ],
+    "metadataTileM": [
+      0.45,
+      0.45
+    ],
+    "baselineRepeats": [
+      6,
+      4
+    ],
+    "candidateRepeats": [
+      18.666666666666668,
+      6.222222222222221
+    ],
+    "baselineTileM": [
+      1.4000000000000001,
+      0.7
+    ],
+    "actualBroadFacePixelCount": 5372,
+    "broadFaceYK": 5.340000152587891,
+    "mapImages": [
+      {
+        "mapping": "Mapping",
+        "image": "Image_4",
+        "sha256": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39"
+      },
+      {
+        "mapping": "Mapping.001",
+        "image": "Image_30",
+        "sha256": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04"
+      },
+      {
+        "mapping": "Mapping.002",
+        "image": "Image_31",
+        "sha256": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+      }
+    ],
+    "beforeGraph": {
+      "nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "1:Metallic": 0.0,
+            "2:Roughness": 0.5,
+            "3:IOR": 1.5,
+            "4:Alpha": 1.0,
+            "5:Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "6:Weight": 0.0,
+            "7:Diffuse Roughness": 0.0,
+            "8:Subsurface Weight": 0.0,
+            "9:Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "10:Subsurface Scale": 0.05000000074505806,
+            "11:Subsurface IOR": 1.399999976158142,
+            "12:Subsurface Anisotropy": 0.0,
+            "13:Specular IOR Level": 0.5,
+            "14:Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "15:Anisotropic": 0.0,
+            "16:Anisotropic Rotation": 0.0,
+            "17:Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "18:Transmission Weight": 0.0,
+            "19:Coat Weight": 0.0,
+            "20:Coat Roughness": 0.029999999329447746,
+            "21:Coat IOR": 1.5,
+            "22:Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "23:Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "24:Sheen Weight": 0.0,
+            "25:Sheen Roughness": 0.5,
+            "26:Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "27:Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "28:Emission Strength": 0.0,
+            "29:Thin Film Thickness": 0.0,
+            "30:Thin Film IOR": 1.3300000429153442
+          }
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "2:Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Thickness": 0.0
+          }
+        },
+        "Mix": {
+          "type": "ShaderNodeMix",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Factor": 1.0,
+            "1:Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "2:A": 0.0,
+            "3:B": 0.0,
+            "4:A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "5:B": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "6:A": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            "7:B": [
+              0.8549926280975342,
+              0.8148465752601624,
+              0.7230551242828369,
+              1.0
+            ],
+            "8:A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "9:B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Image Texture": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_4",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -3.0,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              6.0,
+              4.0,
+              1.0
+            ]
+          }
+        },
+        "UV Map": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        },
+        "Math": {
+          "type": "ShaderNodeMath",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Value": 0.5,
+            "1:Value": 0.0,
+            "2:Value": 0.5
+          }
+        },
+        "Separate Color": {
+          "type": "ShaderNodeSeparateColor",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ]
+          }
+        },
+        "Image Texture.001": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_30",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping.001": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -3.0,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              6.0,
+              4.0,
+              1.0
+            ]
+          }
+        },
+        "UV Map.001": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        },
+        "Normal Map": {
+          "type": "ShaderNodeNormalMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Strength": 0.054999999701976776,
+            "1:Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "Image Texture.002": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_31",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping.002": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -3.0,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              6.0,
+              4.0,
+              1.0
+            ]
+          }
+        },
+        "UV Map.002": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        }
+      },
+      "links": [
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ]
+    },
+    "afterGraph": {
+      "nodes": {
+        "Principled BSDF": {
+          "type": "ShaderNodeBsdfPrincipled",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "1:Metallic": 0.0,
+            "2:Roughness": 0.5,
+            "3:IOR": 1.5,
+            "4:Alpha": 1.0,
+            "5:Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "6:Weight": 0.0,
+            "7:Diffuse Roughness": 0.0,
+            "8:Subsurface Weight": 0.0,
+            "9:Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "10:Subsurface Scale": 0.05000000074505806,
+            "11:Subsurface IOR": 1.399999976158142,
+            "12:Subsurface Anisotropy": 0.0,
+            "13:Specular IOR Level": 0.5,
+            "14:Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "15:Anisotropic": 0.0,
+            "16:Anisotropic Rotation": 0.0,
+            "17:Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "18:Transmission Weight": 0.0,
+            "19:Coat Weight": 0.0,
+            "20:Coat Roughness": 0.029999999329447746,
+            "21:Coat IOR": 1.5,
+            "22:Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "23:Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "24:Sheen Weight": 0.0,
+            "25:Sheen Roughness": 0.5,
+            "26:Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "27:Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "28:Emission Strength": 0.0,
+            "29:Thin Film Thickness": 0.0,
+            "30:Thin Film IOR": 1.3300000429153442
+          }
+        },
+        "Material Output": {
+          "type": "ShaderNodeOutputMaterial",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "2:Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Thickness": 0.0
+          }
+        },
+        "Mix": {
+          "type": "ShaderNodeMix",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Factor": 1.0,
+            "1:Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "2:A": 0.0,
+            "3:B": 0.0,
+            "4:A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "5:B": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "6:A": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            "7:B": [
+              0.8549926280975342,
+              0.8148465752601624,
+              0.7230551242828369,
+              1.0
+            ],
+            "8:A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "9:B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Image Texture": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_4",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -5.222222328186035,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              18.66666603088379,
+              6.222222328186035,
+              1.0
+            ]
+          }
+        },
+        "UV Map": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        },
+        "Math": {
+          "type": "ShaderNodeMath",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Value": 0.5,
+            "1:Value": 0.0,
+            "2:Value": 0.5
+          }
+        },
+        "Separate Color": {
+          "type": "ShaderNodeSeparateColor",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ]
+          }
+        },
+        "Image Texture.001": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_30",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping.001": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -5.222222328186035,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              18.66666603088379,
+              6.222222328186035,
+              1.0
+            ]
+          }
+        },
+        "UV Map.001": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        },
+        "Normal Map": {
+          "type": "ShaderNodeNormalMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {
+            "0:Strength": 0.054999999701976776,
+            "1:Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "Image Texture.002": {
+          "type": "ShaderNodeTexImage",
+          "vectorType": null,
+          "image": "Image_31",
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Mapping.002": {
+          "type": "ShaderNodeMapping",
+          "vectorType": "POINT",
+          "image": null,
+          "inputs": {
+            "0:Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1:Location": [
+              0.0,
+              -5.222222328186035,
+              0.0
+            ],
+            "2:Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3:Scale": [
+              18.66666603088379,
+              6.222222328186035,
+              1.0
+            ]
+          }
+        },
+        "UV Map.002": {
+          "type": "ShaderNodeUVMap",
+          "vectorType": null,
+          "image": null,
+          "inputs": {}
+        }
+      },
+      "links": [
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Mapping",
+          "Vector",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Mapping.001",
+          "Vector",
+          "Image Texture.001",
+          "Vector"
+        ],
+        [
+          "Mapping.002",
+          "Vector",
+          "Image Texture.002",
+          "Vector"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Mapping",
+          "Vector"
+        ],
+        [
+          "UV Map.001",
+          "UV",
+          "Mapping.001",
+          "Vector"
+        ],
+        [
+          "UV Map.002",
+          "UV",
+          "Mapping.002",
+          "Vector"
+        ]
+      ]
+    },
+    "changedInputCount": 6,
+    "nonTargetDigest": "07f4316dd2cf349a4a89e7f8efae1cf1b9ef7f2a905e9d9dce204ea129433de1",
+    "geometryDigest": "68dbb88fa9ed87bb7ca1f9dd2397b9956ac9d4d052bc13dad0c3ff319411a20d",
+    "noNewImages": true,
+    "inverseExact": true,
+    "scope": "C2 visible full rear face only; side/end faces and normal app export remain separate"
+  },
+  "full320HistoricalParityClaim": false,
+  "nonTargetImageControlClaim": false,
+  "edgeImageControlClaim": false,
+  "memoryAndTime": {
+    "A0": {
+      "memAvailableBeforeKiB": 4652824,
+      "memAvailableMinKiB": 4648468,
+      "rssBeforeKiB": 395796,
+      "rssPeakKiB": 444640,
+      "processHighWaterKiB": 453544,
+      "seconds": 29.87763203400027,
+      "samples": 119
+    },
+    "B": {
+      "memAvailableBeforeKiB": 4679692,
+      "memAvailableMinKiB": 4651756,
+      "rssBeforeKiB": 416952,
+      "rssPeakKiB": 451196,
+      "processHighWaterKiB": 458040,
+      "seconds": 31.66216192000138,
+      "samples": 126
+    },
+    "A1": {
+      "memAvailableBeforeKiB": 4654312,
+      "memAvailableMinKiB": 4653308,
+      "rssBeforeKiB": 417192,
+      "rssPeakKiB": 450564,
+      "processHighWaterKiB": 458040,
+      "seconds": 30.633571784001106,
+      "samples": 122
+    }
+  },
+  "sourceExact": true,
+  "wholeVisualAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "noDenoisingOrFiltering": true,
+  "cropOnly": true,
+  "fullCameraResolution": [
+    1280,
+    720
+  ],
+  "cropXYXY": [
+    560,
+    225,
+    680,
+    315
+  ],
+  "priorSamplingHoldRetained": true,
+  "scope": "Separate C2 high-resolution crop of broad rear wall face; no zoom, no full320 output parity/whole-frame/non-target control claim. No edge-face/global export fix, no forced texture amplification, no guaranteed perceptual improvement, no AAA/video/physical admission."
+}

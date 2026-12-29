@@ -1,0 +1,137 @@
+{
+  "terminal": "C2_REAR_WALL_PHYSICAL_REPEAT_HIRES_CROP_SOURCE_SCALE_PASS_ONLY",
+  "prereg": "d13da40de4361ac3f07cb45abd3f920ea63e92fa",
+  "prior192LocalConvergence": "da5d6813cfce0d35cba4776e433ef9fe8139c5dc",
+  "priorSamplingHold": "9c7a9c3b1dbe204974ea4fdd913242b6aab06908",
+  "actual": {
+    "all13GatesPass": true,
+    "sourceGraphChangedInputCount": 6,
+    "broadFaceFull320OwnerPixels": 5372,
+    "highResCropOwnerPixels": 10800,
+    "sourcePhysicalTileM": [
+      0.45,
+      0.45
+    ],
+    "actualOldTileM": [
+      1.4,
+      0.7
+    ],
+    "actualMappingRepeatFloat": [
+      18.66666603088379,
+      6.222222328186035
+    ],
+    "actualMappingLocation": [
+      0,
+      -5.222222328186035,
+      0
+    ],
+    "linearChangedPixels": 10800,
+    "meanDeltaDN": -0.006838555555560788,
+    "linearMeanRelativeAbsDrift": 0.000077362517368572,
+    "linearMedianRelativeAbsDrift": 0.0003516873645707474,
+    "A0HighPassMedianDN": 5.868275000000011,
+    "BHighPassMedianDN": 5.8202,
+    "targetMedianAbsDN": 1,
+    "targetP95AbsDN": 7.493400000000008,
+    "A0A1DecodedPNGExact": true,
+    "A0A1RawFloatEXRBitExact": true,
+    "sourceGraphInverseExact": true,
+    "seconds": [
+      29.87763203400027,
+      31.66216192000138,
+      30.633571784001106
+    ],
+    "sampledRssPeakKiB": [
+      444640,
+      451196,
+      450564
+    ],
+    "BMinMemAvailableKiB": 4651756
+  },
+  "visual": {
+    "actualA0AndBViewed": true,
+    "observation": "Two 120x90 crop images almost visually indistinguishable; existing grain dominates, no demonstrated perceptual polish despite source-scale correction and all linear pixels changed.",
+    "wholeVisualAdmission": false,
+    "videoAdmission": false,
+    "full320HistoricalParityClaim": false,
+    "nonTargetImageControlClaim": false,
+    "edgeImageControlClaim": false,
+    "manufacturerProof": false,
+    "nativeMutation": false
+  },
+  "files": {
+    "A0.exr": {
+      "bytes": 129165,
+      "sha256": "8246801ca7a9040308e0ccceafb82dee6c6193493bf1608a58b11e478ab6cd29",
+      "git": "cf0ab3de4c92c1d5269e832f298570459a91785b",
+      "mode": "100644"
+    },
+    "A0.png": {
+      "bytes": 22692,
+      "sha256": "b119367affad51b2bd3da12698d369d7db0ec9956e94916b4ee4b1ba1acf496d",
+      "git": "7e8f79fdde3e787e03a9b01ca17175b17cfa6af0",
+      "mode": "100644"
+    },
+    "A1.exr": {
+      "bytes": 129165,
+      "sha256": "f410195ce31a5fa5c13b16ab254901999ef45ec3967314d77851d107642c1ecd",
+      "git": "84baa3056fc2645263a086d9227a0122209fa199",
+      "mode": "100644"
+    },
+    "A1.png": {
+      "bytes": 22692,
+      "sha256": "c3bddc1226fe84eaa649520aa08c1008df2314d475b284afc4c7da450f1a359e",
+      "git": "b8ad9f8e628d09dac1e22dca268f5c809f9e9304",
+      "mode": "100644"
+    },
+    "B.exr": {
+      "bytes": 129081,
+      "sha256": "abeba2db797af7674c828ede9ea40ce8410d48e6d138f3422f1134b00e6f7a10",
+      "git": "c83b841e7b3a7b3c6e2f4ee990eba018e9981f09",
+      "mode": "100644"
+    },
+    "B.png": {
+      "bytes": 22647,
+      "sha256": "7de8bf0c6c02738fc0c81c82b056a740e6a241746a92a00ad52fcf640ed4d82d",
+      "git": "4b50d53f4127f772d627d3e9ec76753299ba6cde",
+      "mode": "100644"
+    },
+    "crop-owner-mask.npy": {
+      "bytes": 21728,
+      "sha256": "e8d4d52bad3443b48eae197c4c45db21daa35ce1ea46acbd13da4c65599d977d",
+      "git": "74c1909a81fbe53c53566002db39a7ac86c2d85f",
+      "mode": "100644"
+    },
+    "independent.json": {
+      "bytes": 24344,
+      "sha256": "19382c03ad9663c76c0953e6ef7ba7a05c534602dd36ec149057b3dee588e986",
+      "git": "d282315da9b2c71aeccd44b1765445fa5f3a8f95",
+      "mode": "100644"
+    },
+    "pilot-owners.npz": {
+      "bytes": 15538,
+      "sha256": "bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe",
+      "git": "a6f34632882b4f8c72eaaf5e0ec9d71ad23ce082",
+      "mode": "100644"
+    },
+    "receipt.json": {
+      "bytes": 67441,
+      "sha256": "468d98f0ccefef042b87db09114ebc390c8536b527168bf35b541f9df5ce4613",
+      "git": "aa3f94aca443b4ce2a8c52a7aa923a1dfe1e65a6",
+      "mode": "100644"
+    },
+    "static-proof.json": {
+      "bytes": 300436,
+      "sha256": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+      "git": "ad951975b37b66b686c019b63fd2a08725d4fdfb",
+      "mode": "100644"
+    },
+    "atelier-c2-frame3-rear-wall-scale-crop-v1.log": {
+      "bytes": 99527,
+      "sha256": "c835843f483b4b6060dc7aec3c6745a00c4ef51869df24a8f59c0e6a4e0c4ce2",
+      "git": "524f0af256b92f28ef53c190b5cf91a78910525b",
+      "mode": "100644"
+    }
+  },
+  "archiveVerification": "Ten original new raw blobs create_blob matching expected Git OID; static/owner previous exact aliases. Independent read-only decoded EXR/PNG metrics recalculated and confirmed. Binary path readback follows parent attachment. No public or native adoption."
+}

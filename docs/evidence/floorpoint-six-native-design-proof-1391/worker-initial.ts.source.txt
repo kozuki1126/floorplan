@@ -1,0 +1,54 @@
+import {it,expect} from 'vitest';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
+import {relative,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {createDefaultProject} from '../src/data/templates';
+import {makeDocument,parseDocument} from '../src/lib/storage';
+import {builtinAssetForPreset} from '../src/lib/builtinAssets';
+import {FLOOR_POINT_EXTENDED_PINS_V2} from '../src/lib/floorPointExtendedPrivateBuildV2';
+import {beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,floorPointTicksFromPointer,FLOOR_POINT_PILOT_PRESETS} from '../src/lib/floorPointPlacementIntentV1';
+import {historyReducer,historyStateFromDocument} from '../src/AppFloorPointPilot';
+import {floorPointDraftMayCommit} from '../src/components/FloorPointPlacementPilotControls';
+import {captureCanonicalDocument} from '../src/lib/a3RecoveryCanonicalSource';
+import {buildPlanSvg} from '../src/lib/planSvg';
+import {jsonBlob,fixturesCsvBlob,dxfBlob} from '../src/lib/exporters';
+import type {Zone} from '../src/types';
+const H=(x:string|Buffer)=>createHash('sha256').update(x).digest('hex');
+const PIN=[1391,'dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0'];
+const LEVEL='level_ground',ROOT=process.cwd(),OUT=process.env.FLOORPOINT_SIX_OUTPUT!;
+function inv(){const rows:Array<[string,number,string]>=[];function walk(p:string){for(const e of readdirSync(p,{withFileTypes:true})){const q=join(p,e.name);if(e.isDirectory())walk(q);else if(e.isFile()){const b=readFileSync(q);rows.push([relative(ROOT,q),b.length,H(b)])}else throw Error('nonregular src')}}walk(ROOT+'/src');rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);return[rows.length,H(rows.map(([p,n,h])=>p+'\0'+n+'\0'+h+'\n').join(''))]}
+const zone=(id:string,name:string,kind:Zone['kind'],x:number,y:number,width:number,depth:number,color:string):Zone=>({id,name,kind,levelId:LEVEL,x,y,width,depth,color,locked:false,required:false,notes:''});
+const rows=[
+ {id:'prep-table',slot:3,x:23001,y:12002,r:0},
+ {id:'prep-sink',slot:5,x:52000,y:12000,r:0},
+ {id:'retail-wall-shelf',slot:4,x:9000,y:50000,r:90},
+ {id:'retail-fos-shelf',slot:7,x:56000,y:52000,r:0},
+ {id:'retail-case',slot:8,x:92000,y:58000,r:270},
+ {id:'checkout',slot:6,x:84000,y:102000,r:180}
+]as const;
+it('six registered native placements -> production SVG/DXF/CSV and all Undo/Redo',async()=>{
+ expect(inv()).toEqual(PIN);expect(Object.keys(FLOOR_POINT_PILOT_PRESETS)).toHaveLength(9);expect(process.env.VITE_FLOOR_POINT_PLACEMENT_PILOT).toBe('1');expect(process.env.VITE_FLOOR_POINT_EXTENDED_PRESETS_V2).toBe('1');expect(OUT&&existsSync(OUT)).toBe(false);mkdirSync(OUT);
+ const r:any={terminal:'HOLD',source:PIN,actualBrowser:false,uiEventsActual:false,reducerActual:true,physicalAdmission:false,requirementFulfilled:false,rendererAdmission:false,steps:[],files:{}};const save=()=>writeFileSync(OUT+'/receipt.json',JSON.stringify(r,null,2)+'\n');save();
+ try{
+ const d=makeDocument({...createDefaultProject('retail'),id:'floorpoint-six-v2-design-proof',name:'架空小売店 設備配置検証',frontage:11,depth:13,notes:'平面配置の参考。工事・設備運用・安全・法令・実物支持未検証。'},[
+  zone('prep','バックヤード','storage',0.4,0.3,10.2,2.2,'#e9dfd1'),zone('sales','売場','sales',0.4,3.1,10.2,5.7,'#e2ebe1'),zone('checkout','会計','checkout',7.1,9.1,3.5,2.4,'#ede3d4'),zone('entry','入口','entrance',3.2,11.4,3.1,1.2,'#e3e8ec'),
+ ],[],[]);
+ const hist={past:[],present:historyStateFromDocument(d),future:[],lastKey:null,lastTime:0};let h=historyReducer(hist,{type:'redo'});const original=h.present,snapshots=[original];
+ const current=()=>makeDocument(h.present.project,h.present.zones,h.present.fixtures,h.present.obstacles,h.present);
+ for(const [i,row]of rows.entries()){
+  const p=FLOOR_POINT_EXTENDED_PINS_V2[row.slot]!,doc=current(),epoch=i+1,lease=beginFloorPointPlacement(doc,p.presetId,LEVEL,epoch);if(!lease.ok)throw Error(row.id+':'+lease.reason);
+  const point=floorPointTicksFromPointer(row.x/10000,row.y/10000,null)!;expect(point).toEqual({xDeciMm:row.x,yDeciMm:row.y,snap:'point-0.1mm',gridDeciMm:null});
+  const v=previewFloorPointPlacement(lease.lease,doc,epoch,point,row.r);if(!v.ok)throw Error(row.id+':'+v.reason);expect(v).toMatchObject({dimensionsMm:p.mm,point,rendererAdmission:false,physicalAdmission:false,requirementFulfilled:false});
+  const before=JSON.stringify(h);expect(floorPointDraftMayCommit({chosen:false,numericDirty:false,result:v,rotation:row.r})).toBe(false);expect(floorPointDraftMayCommit({chosen:true,numericDirty:true,result:v,rotation:row.r})).toBe(false);expect(JSON.stringify(h)).toBe(before);
+  const outside=previewFloorPointPlacement(lease.lease,doc,epoch,floorPointTicksFromPointer(0,0,null)!,row.r);expect(outside).toMatchObject({ok:false,reason:'outside'});
+  if(i>0){const prior=rows[i-1]!;expect(previewFloorPointPlacement(lease.lease,doc,epoch,floorPointTicksFromPointer(prior.x/10000,prior.y/10000,null)!,row.r)).toMatchObject({ok:false,reason:'fixture'});}
+  const prepared=prepareFloorPointConfirmation(lease.lease,doc,epoch,v,row.id);if(!prepared.ok)throw Error(prepared.reason);expect(prepared.nativeCommitted).toBe(false);expect(JSON.stringify(h)).toBe(before);
+  const action={type:'commitFloorPointPilot' as const,requestId:epoch,expectedHistory:h,epoch,lease:lease.lease,shown:v,fixtureId:row.id};expect(historyReducer(h,{...action,expectedHistory:{...h}}).floorPointPilotReceipt?.ok).toBe(false);expect(floorPointDraftMayCommit({chosen:true,numericDirty:false,result:v,rotation:row.r})).toBe(true);
+  const next=historyReducer(h,action);expect(next.floorPointPilotReceipt).toEqual({requestId:epoch,ok:true,fixtureId:row.id});expect(next.present.fixtures.length).toBe(i+1);expect(next.past.length).toBe(i+1);expect(next.present.fixtures.at(-1)).toMatchObject({id:row.id,assetPresetId:p.presetId,x:(row.x-p.mm[0]*5)/10000,y:(row.y-p.mm[1]*5)/10000,width:p.mm[0]/1000,depth:p.mm[1]/1000,height:p.mm[2]/1000,rotation:row.r,placementMode:'floor'});expect(next.present.fixtures.at(-1)?.supportFixtureId).toBeUndefined();expect(next.present.assets.at(-1)).toEqual(builtinAssetForPreset(p.presetId));expect(JSON.stringify(h)).toBe(before);expect(next.present.fixtures.slice(0,i)).toEqual(h.present.fixtures);
+  for(const k of ['project','levels','zones','walls','openings','ceilings','obstacles','materials','underlays','verticalConnections','viewSettings']as const)expect(next.present[k]).toEqual(original[k]);
+  const undo=historyReducer(next,{type:'undo'});expect(undo.present).toEqual(h.present);const redo=historyReducer(undo,{type:'redo'});expect(redo.present).toEqual(next.present);h=redo;snapshots.push(h.present);r.steps.push({...row,preset:p.presetId,pin:p,point,cornerDeciMm:v.cornerDeciMm,polygon:v.polygon,actualNativeCommit:true,ghostNoWrite:true,outsideRejected:true,overlapRejected:i>0,staleRejected:true,undoRedoExact:true});save();
+ }
+ const final=h.present;for(let i=rows.length-1;i>=0;i--){h=historyReducer(h,{type:'undo'});expect(h.present).toEqual(snapshots[i]);}for(let i=1;i<=rows.length;i++){h=historyReducer(h,{type:'redo'});expect(h.present).toEqual(snapshots[i]);}expect(h.present).toEqual(final);
+ const end=current();const canon=captureCanonicalDocument(end);expect(canon).not.toBeNull();const native=Buffer.from(await jsonBlob(end).arrayBuffer());const parsed=parseDocument(native.toString('utf8'));expect(parsed).not.toBeNull();expect(native.toString('utf8')).toBe(canon!.canonicalText);expect(captureCanonicalDocument(parsed!)?.canonicalText).toBe(canon!.canonicalText);const svg=buildPlanSvg(end,{levelId:LEVEL,drawingScaleMode:'jis',respectLayerVisibility:false});const files={'native.json':native,'plan.svg':Buffer.from(svg),'fixtures.csv':Buffer.from(await fixturesCsvBlob(end,{levelId:LEVEL}).arrayBuffer()),'plan.dxf':Buffer.from(await dxfBlob(end,{levelId:LEVEL}).arrayBuffer())};for(const [k,b]of Object.entries(files)){writeFileSync(OUT+'/'+k,b,{flag:'wx'});r.files[k]={bytes:b.length,sha256:H(b)}}expect(captureCanonicalDocument(end)).toEqual(canon);expect(inv()).toEqual(PIN);r.fullUndoRedoExact=true;r.sourceExact=true;r.terminal='FLOORPOINT_SIX_NATIVE_DESIGN_ARTIFACTS_ONLY';save();
+ }catch(e){r.failure=String(e);save();throw e;}
+},60000);
