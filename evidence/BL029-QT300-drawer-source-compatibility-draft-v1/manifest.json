@@ -1,0 +1,232 @@
+{
+  "schema": "floorplan-checkout-drawer-source-comparison-draft-v1",
+  "scope": "BL-029 supplementary read-only comparison. No model, registries, native fixtures, purchasing, placement, cost, fulfillment, electrical or physical certification.",
+  "priorCandidateAdmissionDraftGit": "b7e47cec8d9059e099f8afbf9d6f9e7a7f93daca",
+  "sourceNative": {
+    "file": "/tmp/mugi-bl039-link-v1.floorplan.json",
+    "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "canonical": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "fixtures": 30,
+    "assets": 16,
+    "hostId": "fixture-fictional-bakery-mugi-20261227-cash",
+    "hostPreset": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+    "hostPoseMm": [
+      7050,
+      10700,
+      180
+    ],
+    "hostSource": "https://www.store-express.com/shop/g/g61-830-18-1/",
+    "hostPlaneRole": "staff-main-exposed",
+    "planeLocalRectMm": [
+      -577.8,
+      -300,
+      577.8,
+      100
+    ],
+    "planeWidthDepthMm": [
+      1155.6,
+      400
+    ],
+    "planeFL": 900,
+    "sidecar": {
+      "file": "/tmp/mugi-qt300-staff-reference.json",
+      "sha256": "2fdd9120a45812cbdff9d60e813a4d53345213caf7dbfa4de9534bb0a975dfa0",
+      "devicePreset": "toshibatec-qt300-15-white-max419",
+      "devicePoseLocalMm": [
+        0,
+        -100,
+        0
+      ],
+      "deviceEnvelopeMm": [
+        359,
+        280,
+        419
+      ],
+      "sideWidthEachMm": 398.3,
+      "endDepthEachMm": 60,
+      "deviceNativePlacement": false,
+      "actualProof": {
+        "file": "/tmp/mugi-qt300-support-actual-NEW.json",
+        "sha256": "d9c37be657ec2529fe11a38fb83802248f1a0f6074d01d06db0ad933b72ab313",
+        "terminal": "PASS_MUGI_QT300_REFERENCE_CONTAINMENT_ONLY"
+      },
+      "independent": {
+        "file": "/tmp/mugi-qt300-support-independent-NEW.json",
+        "sha256": "325449a84fde5195dee1865c35903443cab1d3fe012c9dac02c8999d2a66c312",
+        "terminal": "PASS_MUGI_QT300_SUPPORT_ARITHMETIC_ONLY_NOT_ADMISSION"
+      },
+      "controller": {
+        "file": "/tmp/mugi-qt300-controller-actual-NEW.json",
+        "sha256": "e8728ab92b46e149e9496e552ac2cfa0fd1b0bc932b95cf25ffb641b32818961",
+        "terminal": "PASS_MUGI_QT300_CURRENT_SNAPSHOT_CONTROLLER_REAL_BUILTIN_REFERENCE_ONLY"
+      }
+    }
+  },
+  "sources": {
+    "qt": "https://www.toshibatec.co.jp/product/pos-store/pos/qt300/",
+    "qtCatalog": "https://www.toshibatec.co.jp/product/pdf/No3060-QT-300.pdf#page=7",
+    "citizen": "https://www.citizen-systems.co.jp/printer/accessory/drawer_csj36/",
+    "busicom": "https://www.busicom.co.jp/h/cashdrawer/bc-dw330series.html",
+    "busicomCatalog": "https://www.busicom.co.jp/h/pdf/bc-bw330.pdf#page=1"
+  },
+  "rows": [
+    {
+      "sku": "DRW-4044F6-F1",
+      "wdhMm": [
+        400,
+        425,
+        115
+      ],
+      "classification": "source-only, exact SKU absent ledger/registry search; ordinary depth exceeds host",
+      "compatibility": "QT300 catalogue option; software version and actual electrical configuration unverified",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          755.6,
+          -25
+        ],
+        "currentQtSideWidthResidualMm": -1.7
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          730.6,
+          0
+        ],
+        "currentQtSideWidthResidualMm": -26.7
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    },
+    {
+      "sku": "DRW-4650V6-F1",
+      "wdhMm": [
+        460,
+        500,
+        115
+      ],
+      "classification": "source-only, exact SKU absent ledger/registry search; ordinary depth exceeds host",
+      "compatibility": "QT300 catalogue option; software version and actual electrical configuration unverified",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          695.6,
+          -100
+        ],
+        "currentQtSideWidthResidualMm": -61.7
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          655.6,
+          -60
+        ],
+        "currentQtSideWidthResidualMm": -101.7
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    },
+    {
+      "sku": "CSJ36DR240W nominal",
+      "wdhMm": [
+        278,
+        395,
+        108
+      ],
+      "classification": "generated-but-unregistered raw closed model, original visual HOLD",
+      "compatibility": "Citizen printer-driven DC24V/6P, QT300 exact compatibility unknown",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          877.6,
+          5
+        ],
+        "currentQtSideWidthResidualMm": 120.3
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          760.6,
+          122
+        ],
+        "currentQtSideWidthResidualMm": 3.3
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    },
+    {
+      "sku": "CSJ36DR240W modeled occupancy",
+      "wdhMm": [
+        278,
+        397.5,
+        108
+      ],
+      "classification": "same SKU; estimated 2.5mm lock projection, no alternate SKU",
+      "compatibility": "no additional compatibility inference",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          877.6,
+          2.5
+        ],
+        "currentQtSideWidthResidualMm": 120.3
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          758.1,
+          122
+        ],
+        "currentQtSideWidthResidualMm": 0.8
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    },
+    {
+      "sku": "BC-DW330HP-W",
+      "wdhMm": [
+        330,
+        340,
+        101
+      ],
+      "classification": "source-only, exact SKU absent ledger/registry search; no generated claim",
+      "compatibility": "manual push-open only; compare if manual workflow accepted",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          825.6,
+          60
+        ],
+        "currentQtSideWidthResidualMm": 68.3
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          815.6,
+          70
+        ],
+        "currentQtSideWidthResidualMm": 58.3
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    },
+    {
+      "sku": "BC-DW330M-W",
+      "wdhMm": [
+        330,
+        330,
+        101
+      ],
+      "classification": "source-only, exact SKU absent ledger/registry search; no generated claim",
+      "compatibility": "printer-linked, distinct SKU, confirmed printer list does not include QT300",
+      "normalOrientation": {
+        "hostWidthDepthResidualMm": [
+          825.6,
+          70
+        ],
+        "currentQtSideWidthResidualMm": 68.3
+      },
+      "quarterTurnArithmetic": {
+        "hostWidthDepthResidualMm": [
+          825.6,
+          70
+        ],
+        "currentQtSideWidthResidualMm": 68.3
+      },
+      "noPlacement": true,
+      "noFulfillment": true
+    }
+  ],
+  "formula": "Ordinary 0-degree closed independent W/D residual versus staff rectangle = [1155.6-W,400-D]; separate exact currently centered QT sidecar remaining left or right width = 398.3-W; 90-degree comparison swaps W and D. No rotation, pose, actual mesh support, opened stroke, front orientation or wiring inferred.",
+  "note": "QT-300 product manufacturer lists one modular drawer I/F; specific DRW options shown in QT-300 catalogue with package/software-version caveat. No pinout/drive electrical proof for generic 6-pin devices. BUSICOM HP manual has no electrical linkage, not a substitute for automatic POS drawer operation. Modular M-W officially tested printer list does not include QT-300, not a declaration of incompatibility. 2023 BUSICOM leaflet lists approximately 7kg versus current page approx 6kg, retain discrepancy and use neither for load approval. Both BUSICOM versions supplied anti-tip fixing brackets; manufacturer warns loaded drawers can tilt when open. Full-open extent, fixing, actual wiring and allowable host load unavailable. No new model. Registry/ledger unchanged."
+}

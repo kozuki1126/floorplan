@@ -1,0 +1,121 @@
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -991,7 +991,7 @@
+           {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この什器はロック中です。編集するにはロックを解除してください。</p>}
+           <fieldset className="property-fields" disabled={readOnly || fixture.locked} aria-label="基本配置" aria-disabled={readOnly || fixture.locked}>
+           <FixturePlacementModeControls unit={fixtureInputUnit} anchor={fixtureCoordinateAnchor} onChangeUnit={setFixtureInputUnit} onChangeAnchor={setFixtureCoordinateAnchor}/>
+-          <div className="field-grid">
++          <div className="field-grid selected-fixture-pose-grid" data-role="selected-fixture-pose-grid">
+             {(
+               [
+                 ['X', 'x', 0.001],
+@@ -1009,6 +1009,14 @@
+                 </div>
+               </label>
+             ))}
++            <label className="field selected-fixture-pose-angle">
++              <span>回転角度（30°刻み）</span>
++              <div className="field-input">
++                <BasicFixtureAngleInput key={fixture.id} value={fixture.rotation}
++                  disabled={readOnly||fixture.locked||Boolean(selectedSupportFixture)}
++                  onCommit={rotation=>onUpdateFixture(fixture.id,{rotation})}/>
++              </div>
++            </label>
+           </div>
+           <label className="field">
+             <span>名称</span>
+@@ -1019,14 +1027,6 @@
+             />
+           </label>
+           <p className="hint">{fixtureCoordinateAnchor==='center'?'X/Yは中心基準（幅・奥行変更時も中心を固定）。回転前左上':'X/Yは回転前の左上基準。中心'} X {formatLengthInput(fixturePoseInputValue(fixture,'x',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} / Y {formatLengthInput(fixturePoseInputValue(fixture,'y',fixtureCoordinateAnchor==='center'?'corner':'center'),fixtureInputUnit)} {fixtureInputUnit}</p>
+-          <label className="field">
+-            <span>回転角度（30°刻み）</span>
+-            <div className="field-input">
+-              <BasicFixtureAngleInput key={fixture.id} value={fixture.rotation}
+-                disabled={readOnly||fixture.locked||Boolean(selectedSupportFixture)}
+-                onCommit={rotation=>onUpdateFixture(fixture.id,{rotation})}/>
+-            </div>
+-          </label>
+           </fieldset>
+           {modelReferenceStatus&&<FixtureModelReferenceCard key={fixture.id} status={modelReferenceStatus} geometryReferenceAdmission={geometryReferenceAdmission} geometryReferenceContextBlock={geometryReferenceContextBlock} geometryReferenceModeToken={geometryReferenceModeToken}
+             compactProfile={fixture.assetPresetId===NKB120_PRESET_ID?'nkb120':fixture.assetPresetId===KZ_BOARD_DOUBLE_PRESET_ID?'kz-board-double':fixture.assetPresetId===KZ_BOARD_SINGLE_PRESET_ID?'kz-board-single':undefined}
+--- a/src/components/SelectedFixturePlacement.css
++++ b/src/components/SelectedFixturePlacement.css
+@@ -19,3 +19,23 @@
+ .inspector .selected-fixture-precision-duplicate > .property-fields {
+   padding: 8px;
+ }
++
++/* Normal Inspector selected pose only: six native fields, DOM order = tab order.
++   The dormant floor-point Inspector does not use these class names. */
++.inspector .selected-fixture-pose-grid {
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++}
++.inspector .selected-fixture-pose-grid > .field,
++.inspector .selected-fixture-pose-grid > .field > .field-input,
++.inspector .selected-fixture-pose-grid > .field > .field-input > input {
++  min-width: 0;
++}
++.inspector .selected-fixture-pose-grid > .field > span {
++  overflow-wrap: anywhere;
++}
++/* Preserve label/value/error width on very narrow mobile viewport; no saving claim here. */
++@media (max-width: 340px) {
++  .inspector .selected-fixture-pose-grid > .selected-fixture-pose-angle {
++    grid-column: 1 / -1;
++  }
++}
+--- a/src/components/InspectorBasicPlacementOrder.test.tsx
++++ b/src/components/InspectorBasicPlacementOrder.test.tsx
+@@ -6,10 +6,12 @@
+ describe('selected fixture task-first basic placement order',()=>{
+   const base=createFixtureFromPreset(findAssetPreset('ikea-sandsberg-09420394-black')!,3,4);
+   const noop=()=>{};
+-  const markup=(readOnly:boolean,locked:boolean)=>{
+-    const fixture={...base,locked,x:1.0251,y:2.1002,width:1.1003,depth:.6704,rotation:30};
++  const markup=(readOnly:boolean,locked:boolean,supported=false)=>{
++    const table=createFixtureFromPreset(findAssetPreset('tanico-tre-wt180nb')!,3,4);
++    const standalone={...base,locked,x:1.0251,y:2.1002,width:1.1003,depth:.6704,rotation:30};
++    const fixture=supported?{...createFixtureFromPreset(findAssetPreset('maruzen-m822e')!,3,4),supportFixtureId:table.id,locked}:standalone;
+     return renderToStaticMarkup(<Inspector fixtureInputUnit="mm" readOnly={readOnly}
+-      zones={[]} fixtures={[fixture]} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]}
++      zones={[]} fixtures={supported?[table,fixture]:[fixture]} obstacles={[]} walls={[]} openings={[]} ceilings={[]} materials={[]}
+       selection={{type:'fixture',id:fixture.id}}
+       onCheckFloorFixtureDuplicate={()=>({ok:false,reason:'outside'})} onFloorFixtureDuplicate={noop}
+       onSelectSupportFixture={noop} onChangeFixtureSupport={noop} onRepeatFurniture={noop}
+@@ -35,16 +37,33 @@
+       expect(html.indexOf('<span>概算単価</span>')).toBeGreaterThan(end);
+       expect(group).toContain(`aria-disabled="${readOnly||locked}"`);
+       expect(group.slice(0,group.indexOf('>')).includes(' disabled')).toBe(readOnly||locked);
+-      const markers=['aria-label="什器寸法の入力単位"','aria-label="什器座標基準"','<span>X</span>','<span>Y</span>','<span>幅</span>','<span>奥行</span>','<span>高さ</span>','<span>名称</span>','<span>回転角度（30°刻み）</span>'];
++      const markers=['aria-label="什器寸法の入力単位"','aria-label="什器座標基準"','<span>X</span>','<span>Y</span>','<span>幅</span>','<span>奥行</span>','<span>高さ</span>','<span>回転角度（30°刻み）</span>','<span>名称</span>'];
+       let pos=0;
+       for(const marker of markers){
+         expect(group.indexOf(marker)).toBeGreaterThanOrEqual(pos);
+         expect(group.split(marker).length).toBe(2);
+         pos=group.indexOf(marker)+marker.length;
+       }
+-      for(const marker of [markers[0],markers[1],markers[8]])expect(html.split(marker).length).toBe(2);
++      for(const marker of [markers[0],markers[1],markers[7],markers[8]])expect(html.split(marker).length).toBe(2);
++      expect(group.match(/data-role="selected-fixture-pose-grid"/g)).toHaveLength(1);
++      expect(group.match(/data-role="basic-fixture-angle-input"/g)).toHaveLength(1);
++      const gridStart=group.indexOf('data-role="selected-fixture-pose-grid"');
++      const angle=group.match(/<input[^>]*data-role="basic-fixture-angle-input"[^>]*>/)?.[0]??'';
++      expect(angle).toContain('aria-label="回転角度（30°刻み）"');
++      expect(angle).toContain('value="30"');
++      expect(angle.includes(' disabled')).toBe(readOnly||locked);
++      expect(group.slice(gridStart)).toMatch(/<label class="field selected-fixture-pose-angle">[\s\S]*?data-role="basic-fixture-angle-input"[\s\S]*?<\/label><\/div><label class="field"><span>名称<\/span>/);
++      expect(group).toContain('X/Yは回転前の左上基準。中心');
+       expect(group).not.toContain('概算単価');
+       expect(group).not.toContain('精密複製方向');
+     });
+   }
++  it('keeps grounded support angle disabled in the paired pose row',()=>{
++    const html=markup(false,false,true);
++    expect(html).toContain('支持什器を選択');
++    const angle=html.match(/<input[^>]*data-role="basic-fixture-angle-input"[^>]*>/)?.[0]??'';
++    expect(angle).toContain(' disabled');
++    expect(angle).toContain('aria-label="回転角度（30°刻み）"');
++    expect(angle).toContain('value="0"');
++  });
+ });

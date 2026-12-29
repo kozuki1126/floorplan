@@ -1,0 +1,193 @@
+{
+  "terminal": "SOURCE_ONLY_GENERIC_OPENING_DETAIL_CONTRACT_PREREG",
+  "base": "frozen 1314 V3 source commit 678b209bb9f852fb5be57e1ad158ec31a4aefcff; re-pin exact latest adopted base before any implementation",
+  "scope": "Optional private reference paired SVG; no existing ordinary SVG/PDF/ZIP, source layout, or public behavior changes. No actual parser/render yet; no JIS, electrical, building installation, egress or tenant boundary certification.",
+  "evidence": {
+    "mugiV5": "0a2dc50b6def70a56b164af51f22e141a3d1b76c",
+    "mugiSourceAndHolds": "46bed834090e9c4d82bbc8a19a43eed4fc1f3b78",
+    "fos6Wallpair": "28942402b58b7b1e0d5102b0a453d57d557d5ef8",
+    "inventory": "fa2f0fb3224f09d228101c14dff42b2936e272b1",
+    "query": "085a88345c10b2b043ff129881bba38f9b4094fa"
+  },
+  "sourcePins": {
+    "openingGeometry2D.ts": "486da2eecb2fd232b64f8d2bbc5c84854d0e8e2103b04fa01a037c8fbb35a7a1",
+    "openingScheduleObservation.ts": "8e54e9a1d4a6ab8e6ee9e6538277edae27934ede0e4d19022fbec88bf341b745",
+    "planSvg.ts": "d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04",
+    "openingLocationReferenceSheetV1.ts": "3c4a0a2e5e48cf7070e442797ab5e132793ae819b5e9672a950005aaabe44e4e",
+    "openingLocationPairedDrawingSetV1.ts": "3b7ed032748b4dff569e687f7b6cb6fe9f864f4af999a0e23b7e491f9083f976",
+    "openingLocationPairedDrawingSetV2.ts": "ce48ca96d5074be6e3d6007a16670de6fc70ccc99327195f52200ec5249de8c9",
+    "openingPairPrivateZipV2.ts": "4d8fc0f51eb8612b6a9593add7d70f35f4556e0cd3a8cc9946c876d25bdda222",
+    "a3RecoveryCanonicalSource.ts": "b5f62344b20e2466cb2dfd6f5ed7bf4ae9b040a7cb5f82527f0fc29612e04389"
+  },
+  "rawInventory": {
+    "variants": 12,
+    "rows": 63,
+    "allRawWithinHost": true,
+    "rawIntervalOverlap": 0,
+    "allOneLevel": true,
+    "verticalConnections": 0,
+    "underlays": 0,
+    "notRendererAdmission": true,
+    "missingExplicitOpensToward": 63
+  },
+  "nextActualSelected": {
+    "file": "atelier-facility.floorplan.json",
+    "bytes": 36720,
+    "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+    "projectId": "fiction-atelier-facility-reference-v1",
+    "walls": 6,
+    "fixtures": 13,
+    "zones": 7,
+    "openings": 4,
+    "ceilings": 1,
+    "levels": 1,
+    "verticalConnections": 0,
+    "underlays": 0,
+    "rawAllWithinHost": true,
+    "rawIntervalsOverlap": [],
+    "missingExplicitOpensToward": 4,
+    "entries": [
+      {
+        "id": "opening-atelier-stock",
+        "name": "スタッフ在庫口",
+        "markProposedFromNativeOrder": "D01",
+        "kind": "door",
+        "hostId": "wall-atelier-stock-front",
+        "hostLevel": "level_ground",
+        "wallName": "在庫間仕切り（設計）",
+        "hostStart": {
+          "x": 0,
+          "y": 2.5
+        },
+        "hostEnd": {
+          "x": 2.8,
+          "y": 2.5
+        },
+        "wallLengthMm": 2800,
+        "widthMm": 1100,
+        "heightMm": 2100,
+        "offsetMm": 1650,
+        "sillMm": 0,
+        "leftMarginMm": 1099.9999999999998,
+        "rightMarginMm": 599.9999999999997,
+        "sourceOperation": "sliding",
+        "sourceLeafCount": 1,
+        "sourceOpensToward": null,
+        "sourceHanding": "left",
+        "rawWithinHost": true
+      },
+      {
+        "id": "opening-atelier-entry",
+        "name": "計画正面入口",
+        "markProposedFromNativeOrder": "P01",
+        "kind": "passage",
+        "hostId": "wall-atelier-front",
+        "hostLevel": "level_ground",
+        "wallName": "計画テナント正面・躯体所有未確認",
+        "hostStart": {
+          "x": 0,
+          "y": 10.8
+        },
+        "hostEnd": {
+          "x": 8.4,
+          "y": 10.8
+        },
+        "wallLengthMm": 8400,
+        "widthMm": 2400,
+        "heightMm": 2250,
+        "offsetMm": 4200,
+        "sillMm": 0,
+        "leftMarginMm": 3000,
+        "rightMarginMm": 3000,
+        "sourceOperation": "none",
+        "sourceLeafCount": 1,
+        "sourceOpensToward": null,
+        "sourceHanding": "left",
+        "rawWithinHost": true
+      },
+      {
+        "id": "opening-atelier-left-glass",
+        "name": "左ショーウインドウ",
+        "markProposedFromNativeOrder": "W01",
+        "kind": "window",
+        "hostId": "wall-atelier-front",
+        "hostLevel": "level_ground",
+        "wallName": "計画テナント正面・躯体所有未確認",
+        "hostStart": {
+          "x": 0,
+          "y": 10.8
+        },
+        "hostEnd": {
+          "x": 8.4,
+          "y": 10.8
+        },
+        "wallLengthMm": 8400,
+        "widthMm": 2400,
+        "heightMm": 2050,
+        "offsetMm": 1500,
+        "sillMm": 200,
+        "leftMarginMm": 300.00000000000006,
+        "rightMarginMm": 5700,
+        "sourceOperation": "fixed",
+        "sourceLeafCount": 1,
+        "sourceOpensToward": null,
+        "sourceHanding": "left",
+        "rawWithinHost": true
+      },
+      {
+        "id": "opening-atelier-right-glass",
+        "name": "右ショーウインドウ",
+        "markProposedFromNativeOrder": "W02",
+        "kind": "window",
+        "hostId": "wall-atelier-front",
+        "hostLevel": "level_ground",
+        "wallName": "計画テナント正面・躯体所有未確認",
+        "hostStart": {
+          "x": 0,
+          "y": 10.8
+        },
+        "hostEnd": {
+          "x": 8.4,
+          "y": 10.8
+        },
+        "wallLengthMm": 8400,
+        "widthMm": 2400,
+        "heightMm": 2050,
+        "offsetMm": 6900,
+        "sillMm": 200,
+        "leftMarginMm": 5700,
+        "rightMarginMm": 300.0000000000007,
+        "sourceOperation": "fixed",
+        "sourceLeafCount": 1,
+        "sourceOpensToward": null,
+        "sourceHanding": "left",
+        "rawWithinHost": true
+      }
+    ],
+    "reason": "ATELIER facility explicit fictional tenant boundary, 4 authored openings inc 1-panel sliding stock door and 1 passage plus 2 display windows. Distinct from MUGI and FOS6. Ceiling and walls fictional owner assumption, not actual landlord proof. First actual baseline ordinary source/witness, no assumed SVG success; if primary cannot be built or derived openings occur hold, no source substitution."
+  },
+  "api": [
+    "Core pure buildOpeningDetailSourceModelV1(document,levelId) => typed Result; canonical capture full document and own shape; exact stable source opening ID/host ID, host level and frame, offset center, width,height,sill; 0.1mm values preserve raw decimal and never use integer placement helper fields as authority. Validate finite >0, 1e-9m max source geometry comparison drift (not installation tolerance), source intervals within host before calling placeOpeningOnWall; reject any width/center clamp, same-host overlap/touch merged-cut issue fail closed (0.1mm existing cut-merge policy), unsupported levels/underlays/vertical/empty/duplicate host and opening IDs. buildOpeningPlanGeometry + splitWallAtOpenings use existing authoritative normalized geometry and wall joints, no independent new geometry.",
+    "Row model authored values and presence flags separate from renderer notation: resolveOpeningPlanSemantics returns compatibility defaults; source operation missing or mismatch shown 未確認, not assert actual swing; window/passages normalized leaves 0 while raw 1/missing preserved; explicit sliding1/2 preserved; direction/hand fallback is symbol-only, do not imply direction known or physical clear width, host ownership/installation unknown. Decimal exact dimensions/offset/sill and source wall direction keyed by ID. Mark proposal per source order D/W/P counters as planSvg; actual observed D/W/P bijection to openingId required; registered-only first slice, E/R inferred auto frontage/receiving remain visible in old source but cause explicit HOLD for generic pair until a separately authorized dual-authority map. No inferred source mutation.",
+    "prepareGenericOpeningReferencePairV1(document,levelId) obtains primary via observePlanOpeningSchedule existing 1:50 or 1:100 actual A3 profile. Do not loosen ordinary renderer HOLD, no arbitrary raw SVG from caller. Need actual rows and geometry same source count, host/dim/mark/semantics. Exact root canonical/document SHA/ownShape before and after asynchronous work; same actual scale/transform, footprint, opening gaps from current source SVG; require exact world projected endpoints to 1e-9 SVG (MUGI benchmark), host geometry path role source, no clipping fallback. If plan is dense and fails, emit nothing here; existing HIBIKI standalone schedule proof remains standalone, not pair.",
+    "Separate detail presentation: copy exact 8 physical source groups (walls/openings/footprint/overall dimensions/front+depth dims/scale), preserve all primary tables. Finite deterministic placement candidate centers for each mark from projected actual gap midpoint, first try ± host normal at 36 SVG, then bounded documented tangent offsets/normal distances; 48x25 SVG mark, font14; collision with actual physical geometry AABBs including stroke, other marks/leaders, dimension/annotation/text boxes. Require card and non-target line geometry clearance≥4 SVG, target own first6 SVG exception then clearance≥2, leader lengths<240 SVG and no overlaps/crossing. Stable deterministic lexicographic optimization (count placed, total leader length, displacement then source order), exact same source twice; fail all-or-nothing if any mark cannot place. Source-proven obstacles only, final actual glyph query later. MUGI target short leaders total129.5 vs674.055 old and exact actual local metrics. Never use automatic stacked fallback.",
+    "Primary removes exactly old mark and leader groups and adds one visible FP-01-O01 crossref with count; strict inverse reconstructs A0 raw, exact non-target groups/geometry/tables/scale/native, original primary mark observation raw in manifest. Detail schedule Japanese compact 16px body, 14 minimum, all full source names + W×H / wall-start→center / SL / host name/start, operation source unknown label, separate notation caveat. Fixed 1..6 card rows step96 height88 in A3 right panel, no text shrinking, glyph≥1.5 SVG and no overlap. >6 explicit separate pagination design prerequisite: do not truncate, HIBIKI 7 / East 10 HOLD for pilot, require later multi-sheet partition + per-sheet crossrefs and complete source bijection. Existing 5-only sealed ZIP/UI behavior unchanged.",
+    "Return sealed pair + manifest only if both complete, deterministic file paths FP-01.svg and FP-01-O01.svg, hashes/bytes, parent/child crossrefs, full native and source shape, exact row IDs, source-authored-vs-symbol flags, no physical/JIS admission, drawingSetComplete:false (reference pair only). For first slice no UI registration, no caller-supplied stale summary, no downloads, no default renderer imports. Source lease rechecked before output. Existing option flag/ordinary build graph remains unmodified."
+  ],
+  "gates": [
+    "Pure target tests with finite invalid/missing host/duplicate/source clamp/overlap/0.1mm and one-panel sliding vs passage/window legacy normalized/unknown; source unchanged and no output on negatives; exhaustive 6 rows MUGI typed source, 5 FOS6/Wallpair old source, 4 ATELIER; repeat deterministic.",
+    "Actual worker private staged only: current exact native parser→canonical full readback and previous actual scene profile separate; actual ordinary source baseline A0/B/A1 native and old output6 exact where available; actual source proposed pair separate, immutable output dirs; old FOS6/Wallpair sealed V2 ZIP literal raw bytes must remain exact, MUGI previous reference actual source inverse and 11 local raster/glyph benchmark. No inherited gate weakening.",
+    "New ATELIER facility actual first prove native raw host/marked source rows count4, ordinary source baseline, no inferred openings, 1:50/1:100 actual scale, no clamping; any hold preserved. If admissible run new B primary, detail, A1 exact, C diagnostic deletion only, pixel outside exact0, B−C outside crossref exact0, all marker/row glyph margins ≥1.5 and no overlap, exact 8 physical groups, clear short leaders and human review both images. Use per-source exact masks from actual before render, no threshold adjustment.",
+    "Formal full suite, type checks and default runtime exact only in later separately approved development integration after source/raster passes; supported browser gate separate. No actual performed in this plan."
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/raw-source-inventory.py",
+      "sha": "085a88345c10b2b043ff129881bba38f9b4094fa"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/raw-source-inventory.json",
+      "sha": "fa2f0fb3224f09d228101c14dff42b2936e272b1"
+    }
+  ]
+}

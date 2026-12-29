@@ -1,0 +1,41 @@
+/* Selected fixture only. DOM order is the keyboard order; no visual reordering. */
+.inspector .selected-fixture-quick-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.inspector .selected-fixture-quick-scope > strong {
+  font-weight: 600;
+}
+.inspector .model-reference-details.selected-fixture-precision-duplicate > summary {
+  min-height: 44px;
+}
+.inspector .selected-fixture-precision-duplicate > .property-fields {
+  padding: 8px;
+}
+
+/* Normal Inspector selected pose only: six native fields, DOM order = tab order.
+   The dormant floor-point Inspector does not use these class names. */
+.inspector .selected-fixture-pose-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inspector .selected-fixture-pose-grid > .field,
+.inspector .selected-fixture-pose-grid > .field > .field-input,
+.inspector .selected-fixture-pose-grid > .field > .field-input > input {
+  min-width: 0;
+}
+.inspector .selected-fixture-pose-grid > .field > span {
+  overflow-wrap: anywhere;
+}
+/* Preserve label/value/error width on very narrow mobile viewport; no saving claim here. */
+@media (max-width: 340px) {
+  .inspector .selected-fixture-pose-grid > .selected-fixture-pose-angle {
+    grid-column: 1 / -1;
+  }
+}

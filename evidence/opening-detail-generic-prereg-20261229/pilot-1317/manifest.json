@@ -1,0 +1,402 @@
+{
+  "terminal": "SOURCE_ONLY_GENERIC_OPENING_REFERENCE_MODEL_AND_STANDALONE_SHEET_CANDIDATE",
+  "base": {
+    "path": "/tmp/combined-dirty-idb-1315-private",
+    "sourceCount": 1315,
+    "sourceSHA256": "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  },
+  "candidate": {
+    "count": 1317,
+    "sha256": "b77f30e81336a2d045c38a3808644b1b58b14660acf1c4f6e5e1ebc42c564dcb",
+    "additions": [
+      {
+        "path": "src/lib/genericOpeningDetailReferenceV1.ts",
+        "bytes": 16332,
+        "sha256": "c36a0b77e3119d11e4fea6c983e73e06058d197226fb018c04f0d8b486331e94",
+        "git": "b11db856b3274f2929058d5dfe479a6644f2d1d1"
+      },
+      {
+        "path": "src/lib/genericOpeningDetailReferenceV1.test.ts",
+        "bytes": 5367,
+        "sha256": "e108619256372e528014013855edff2dcb858d592443a7a502183df2e565ff67",
+        "git": "cbcbe2ccddaa481a1f36277ea56a1c8002281278"
+      }
+    ],
+    "existingPathsChanged": 0
+  },
+  "sourcePredecessor": "5ed3e47d4c083ab91c41c75cdfe82bf43dfc8ec9",
+  "previousActualMugi": "0a2dc50b6def70a56b164af51f22e141a3d1b76c",
+  "previousActualFOS6Wallpair": "28942402b58b7b1e0d5102b0a453d57d557d5ef8",
+  "staticProof": "b9ca7a3e3056f99ffaa5e4daa922e637a7b1d010",
+  "staticQuery": "e70d8ffb48cffdb6160232993fb505a1bb16b8c6",
+  "staticResult": {
+    "terminal": "STATIC_ONLY_INDEPENDENT_CONSERVATIVE_BOX_QUERY",
+    "cases": [
+      {
+        "file": "atelier-facility.floorplan.json",
+        "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+        "scaleDenominator": 100,
+        "origin": [
+          294,
+          290
+        ],
+        "sourceWalls": 6,
+        "sourceRows": 4,
+        "symbolEnvelopeStaticOnly": true,
+        "choicesPerRow": [
+          9,
+          12,
+          12,
+          12
+        ],
+        "conservativeStaticFeasible": true,
+        "placements": [
+          {
+            "mark": "D01",
+            "index": 0,
+            "anchor": [
+              349,
+              373.33333333333337
+            ],
+            "end": [
+              349,
+              396.83333333333337
+            ],
+            "card": [
+              325,
+              396.83333333333337,
+              373,
+              421.83333333333337
+            ],
+            "lead": [
+              348.375,
+              372.70833333333337,
+              349.625,
+              397.45833333333337
+            ],
+            "length": 23.5,
+            "otherClearance": 17.208333333333314,
+            "targetAfter6Clearance": 3.4416666666667197,
+            "cardClearance": 20.650000000000034
+          },
+          {
+            "mark": "P01",
+            "index": 0,
+            "anchor": [
+              434,
+              650
+            ],
+            "end": [
+              434,
+              673.5
+            ],
+            "card": [
+              410,
+              673.5,
+              458,
+              698.5
+            ],
+            "lead": [
+              433.375,
+              649.375,
+              434.625,
+              674.125
+            ],
+            "length": 23.5,
+            "otherClearance": 38.875,
+            "targetAfter6Clearance": 38.60765791912276,
+            "cardClearance": 25.611423232612346
+          },
+          {
+            "mark": "W01",
+            "index": 0,
+            "anchor": [
+              344,
+              650
+            ],
+            "end": [
+              344,
+              673.5
+            ],
+            "card": [
+              320,
+              673.5,
+              368,
+              698.5
+            ],
+            "lead": [
+              343.375,
+              649.375,
+              344.625,
+              674.125
+            ],
+            "length": 23.5,
+            "otherClearance": 38.875,
+            "targetAfter6Clearance": 4.041666666666629,
+            "cardClearance": 22.16666666666663
+          },
+          {
+            "mark": "W02",
+            "index": 0,
+            "anchor": [
+              524,
+              650
+            ],
+            "end": [
+              524,
+              673.5
+            ],
+            "card": [
+              500,
+              673.5,
+              548,
+              698.5
+            ],
+            "lead": [
+              523.375,
+              649.375,
+              524.625,
+              674.125
+            ],
+            "length": 23.5,
+            "otherClearance": 38.875,
+            "targetAfter6Clearance": 4.041666666666629,
+            "cardClearance": 22.16666666666663
+          }
+        ]
+      },
+      {
+        "file": "mugi-xfx-off.floorplan.json",
+        "sha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+        "scaleDenominator": 100,
+        "origin": [
+          274,
+          256.66666666666663
+        ],
+        "sourceWalls": 5,
+        "sourceRows": 6,
+        "symbolEnvelopeStaticOnly": true,
+        "choicesPerRow": [
+          9,
+          9,
+          9,
+          12,
+          12,
+          12
+        ],
+        "conservativeStaticFeasible": true,
+        "placements": [
+          {
+            "mark": "D01",
+            "index": 0,
+            "anchor": [
+              435.66666666666663,
+              683.3333333333334
+            ],
+            "end": [
+              435.66666666666663,
+              706.8333333333334
+            ],
+            "card": [
+              411.66666666666663,
+              706.8333333333334,
+              459.66666666666663,
+              731.8333333333334
+            ],
+            "lead": [
+              435.04166666666663,
+              682.7083333333334,
+              436.29166666666663,
+              707.4583333333334
+            ],
+            "length": 23.5,
+            "otherClearance": 35.54166666666663,
+            "targetAfter6Clearance": 3.4416666666667197,
+            "cardClearance": 21.56666666666672
+          },
+          {
+            "mark": "W01",
+            "index": 0,
+            "anchor": [
+              330.6666666666667,
+              683.3333333333334
+            ],
+            "end": [
+              330.6666666666667,
+              706.8333333333334
+            ],
+            "card": [
+              306.6666666666667,
+              706.8333333333334,
+              354.6666666666667,
+              731.8333333333334
+            ],
+            "lead": [
+              330.0416666666667,
+              682.7083333333334,
+              331.2916666666667,
+              707.4583333333334
+            ],
+            "length": 23.5,
+            "otherClearance": 40.541666666666686,
+            "targetAfter6Clearance": 4.041666666666629,
+            "cardClearance": 22.16666666666663
+          },
+          {
+            "mark": "W02",
+            "index": 0,
+            "anchor": [
+              537.3333333333334,
+              683.3333333333334
+            ],
+            "end": [
+              537.3333333333334,
+              706.8333333333334
+            ],
+            "card": [
+              513.3333333333334,
+              706.8333333333334,
+              561.3333333333334,
+              731.8333333333334
+            ],
+            "lead": [
+              536.7083333333334,
+              682.7083333333334,
+              537.9583333333334,
+              707.4583333333334
+            ],
+            "length": 23.5,
+            "otherClearance": 40.54166666666663,
+            "targetAfter6Clearance": 4.041666666666629,
+            "cardClearance": 22.16666666666663
+          },
+          {
+            "mark": "D02",
+            "index": 0,
+            "anchor": [
+              274,
+              336.66666666666663
+            ],
+            "end": [
+              262,
+              336.66666666666663
+            ],
+            "card": [
+              214,
+              324.16666666666663,
+              262,
+              349.16666666666663
+            ],
+            "lead": [
+              261.375,
+              336.04166666666663,
+              274.625,
+              337.29166666666663
+            ],
+            "length": 12,
+            "otherClearance": 18.875,
+            "targetAfter6Clearance": 3.441666666666663,
+            "cardClearance": 10.066666666666663
+          },
+          {
+            "mark": "W03",
+            "index": 0,
+            "anchor": [
+              360.6666666666667,
+              433.3333333333333
+            ],
+            "end": [
+              360.6666666666667,
+              456.8333333333333
+            ],
+            "card": [
+              336.6666666666667,
+              456.8333333333333,
+              384.6666666666667,
+              481.8333333333333
+            ],
+            "lead": [
+              360.0416666666667,
+              432.7083333333333,
+              361.2916666666667,
+              457.4583333333333
+            ],
+            "length": 23.5,
+            "otherClearance": 48.87499999999994,
+            "targetAfter6Clearance": 4.041666666666686,
+            "cardClearance": 22.166666666666686
+          },
+          {
+            "mark": "P01",
+            "index": 0,
+            "anchor": [
+              539,
+              433.3333333333333
+            ],
+            "end": [
+              539,
+              456.8333333333333
+            ],
+            "card": [
+              515,
+              456.8333333333333,
+              563,
+              481.8333333333333
+            ],
+            "lead": [
+              538.375,
+              432.7083333333333,
+              539.625,
+              457.4583333333333
+            ],
+            "length": 23.5,
+            "otherClearance": 22.208333333333258,
+            "targetAfter6Clearance": 21.9679343336803,
+            "cardClearance": 20.31666666666672
+          }
+        ]
+      }
+    ],
+    "tsExecuted": false,
+    "rasterExecuted": false,
+    "noPhysicalAdmission": true
+  },
+  "contract": [
+    "One standalone A3 sheet only (no primary generated). 1–6 registered authored native openings, exact source canonical source/own-shape check before/after. 1:50 or 1:100 chosen by unshrunk physical fit. Axis-aligned walls only, no underlay/vertical/multi-level/unsupported ceiling, no geometry-clamping or merged opening intervals. No ordinary SVG/PDF/ZIP or runtime wiring; no hidden use of derived CG/zone openings.",
+    "Use existing splitWallAtOpenings/buildOpeningPlanGeometry, nominal untrimmed wall solids and exact host gap lineage; default symbol dimensions are conventional, not measured manufacturer/physical door. Unknown door leaf/direction is not drawn as a leaf/swing. Explicit source operation (canonical); for actual native import prove raw authored fields and optional absence survive parser, specifically no inferred operation for admitted ATELIER. Window/passage raw leaf 1 retained, renderer symbol zero distinct. No inferred facility construction or opening effective-width.",
+    "Finite normal-axis candidates at 36–96 SVG, 48×25 tags; deterministic first feasible ordered by length/ordinal, source order, bounded 250k search, 4/2/4 clearance and pairwise4, 6 SVG own target contact exception. Conservative AABB stroke-aware, no arbitrary label fallback. No claim globally optimal. Actual glyph check predeclared 1.5 min + row nonoverlap and actual human review; no render child."
+  ],
+  "actualNext": {
+    "stage": "fresh private source from exact1315, copy source privately/no shared writable aliases; restore only 2 Git blobs and verify source inventory before/after. Do not attach actual worker to normal test discovered source; preserve normal scripts57/actual candidate base current.",
+    "targets": [
+      "src/lib/genericOpeningDetailReferenceV1.test.ts",
+      "src/lib/openingGeometry2D.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV2.test.ts"
+    ],
+    "newAuthoredTests": 7,
+    "command": "node_modules/.bin/vitest run src/lib/genericOpeningDetailReferenceV1.test.ts src/lib/openingGeometry2D.test.ts src/lib/openingLocationPairedDrawingSetV2.test.ts --maxWorkers=1 --exclude 'evidence/**' ; node_modules/.bin/tsc --noEmit -p tsconfig.app.json (strict resource gate 4194304 KiB each; actual exact terminal counts; do not assume static success)",
+    "actualWorkerPrereq": "After targets/TSC only. Parse ATELIER and actual older MUGI historical native via independent raw field witness; exact geometry primitive SVG source output/manifest/hash, same-source repeat, reject wrong host/overlap/7 rows/canonical mutation; existing sealed FOS6/Wallpair and ordinary output raw exact separate. Raster only actual source PASS; independent XML geometry/source row and glyph query, then visual review. No ordinary output change or pair-complete claim."
+  },
+  "gitPathMap": [
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/genericOpeningDetailReferenceV1.ts",
+      "sha": "b11db856b3274f2929058d5dfe479a6644f2d1d1"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/genericOpeningDetailReferenceV1.test.ts",
+      "sha": "cbcbe2ccddaa481a1f36277ea56a1c8002281278"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/static-native-box-query.py",
+      "sha": "e70d8ffb48cffdb6160232993fb505a1bb16b8c6"
+    },
+    {
+      "path": "evidence/opening-detail-generic-prereg-20261229/pilot-1317/static-native-box-proof.json",
+      "sha": "b9ca7a3e3056f99ffaa5e4daa922e637a7b1d010"
+    }
+  ],
+  "actualTestsRun": false,
+  "actualRasterRun": false,
+  "adoption": false,
+  "publicActivation": false
+}

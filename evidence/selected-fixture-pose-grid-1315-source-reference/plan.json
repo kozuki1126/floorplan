@@ -1,0 +1,70 @@
+{
+  "terminal": "MAIN_SELECTED_FIXTURE_POSE_GRID_COMPACT_AUDIT_SOURCE_ONLY",
+  "baseline": {
+    "adoptedDev": "c511549 (parent-confirmed prefix)",
+    "source": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "srcTree": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+    "viteConfigSha": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+    "offIndexSha": "ec5db237b62772e5dad1aeee0c965a3da13fa9b82648b6be4be99ffb4c6c1d61"
+  },
+  "sourcePins": {
+    "src/components/Inspector.tsx": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+    "src/components/InspectorFloorPointPilot.tsx": "46dbd248ce32ed5ab816689f40d5acd5f34a5f78ff78a95a2992e4c815a668a3",
+    "src/components/InspectorBasicPlacementOrder.test.tsx": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+    "src/components/BasicFixtureAngleInput.tsx": "9665b5db1e4fbe347d2d8e008f313cf74739c55fda043d228a147ec93f87d597",
+    "src/components/FixturePlacementModeControls.tsx": "bc8639b8bcc246ddad79254babc669df00fee6bf404acf5b5706f6e7c125dcac"
+  },
+  "historicalActualOnly": [
+    {
+      "width": 320,
+      "path": "/tmp/placement-compact-reference/320-01-first-selected-no-forced-scroll.png",
+      "sha256": "dd9744adc869d856272c1954e244965e5de60d0f679418a65ae6042eb5c8f323",
+      "observation": "right column empty beside height; bottom of screen reaches name only, rotation lower"
+    },
+    {
+      "width": 390,
+      "path": "/tmp/placement-compact-reference/390-01-first-selected-no-forced-scroll.png",
+      "sha256": "9439a9c9661947a18044d70b53128c4a45372d44b31c858ee5bbc38a41a907ee",
+      "observation": "height left only, name and coordinate explanatory text occupy row, rotation bottom clipped"
+    },
+    {
+      "width": 1440,
+      "path": "/tmp/placement-compact-reference/1440-01-first-selected-no-forced-scroll.png",
+      "sha256": "de55bef257d17d124f504b3e1dacf5838962a6e80153731fbf10a67dd6f6d97c",
+      "observation": "right pane X/Y W/D paired, H alone, rotation separate full row below name; no data need for vacant half-row"
+    }
+  ],
+  "candidate": {
+    "title": "Pose fields 2×3, name after all pose fields",
+    "changedPaths": [
+      "src/components/Inspector.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "optional isolated selected pose CSS (new only if needed)"
+    ],
+    "scope": "Main Inspector only, no dormant floorpoint pilot changes unless separately requested. Move unchanged BasicFixtureAngleInput into vacant cell next to height, DOM order X Y W D H angle then name then exact anchor summary. Visible label 角度（30°刻み） if needed, keep existing aria-label 回転角度（30°刻み）. Preserve all input min, disabled, selectedSupportFixture, fixture.id key, callbacks; no parser or unit math change. Existing exact coordinate summary unchanged; source warnings still before controls. At 320 if two-cell feedback/values cannot remain legible use one-column fallback at measured width; no deceptive space saving."
+  },
+  "prereg": {
+    "A0": "fresh exact adopted1315 actual if supported browser",
+    "B": "only scoped layout and intentionally updated order tests",
+    "A1": "fresh untouched source",
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "idleGate": "B input angle and height are same row; name after both, exactly 6 pose inputs; no duplicate controls; save at least one idle row pitch at 390/1440, at 320 only claim if all text fits and measured. Prior input height preserved, mobile actual target≥44 CSS px, horizontal scroll0; no clipping/wrap over labels, values, errors; six task controls reachable without forced scroll, initial 320 angle now visible if gate met. No actual claim until supported triad.",
+    "feedback": "soft wrapping within angle cell with role=status/alert unchanged. Need manually exercise value -16→330°, blank/error, 15→30°, 360→0°, decimal 30.1, exact non-30 legacy angle, Esc cancel, Enter and blur once, Undo/Redo, support/lock/viewer disabled, unit m/mm/center/corner exact, warning remains before group; keyboard order equals visual order, focus not stolen, screenshot idle/draft/error with bounding boxes.",
+    "ordinary": "native no design writes on view-only change, exact source JSON/ordinary exports before/after. Full regression and independent native raw4 if candidate integrates; no browser bypass."
+  },
+  "tests": [
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/BasicFixtureAngleInput.test.tsx",
+    "src/components/FixturePlacementModeControls.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx"
+  ],
+  "limitations": "Historical screenshots are earlier versions, not current baseline actual; no confidence in pixel/layout delta until supported browser. The proposed one-row reduction is prospective and source justified; no warning or exact measurement hidden. No new runtime/build/test done."
+}

@@ -1,0 +1,2060 @@
+{
+  "scope": "raw source static inventory only, no native parser or SVG renderer, mark proposal must match actual observed renderer row map, no derived openings counted",
+  "rows": [
+    {
+      "file": "atelier-facility.floorplan.json",
+      "bytes": 36720,
+      "sha256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "projectId": "fiction-atelier-facility-reference-v1",
+      "walls": 6,
+      "fixtures": 13,
+      "zones": 7,
+      "openings": 4,
+      "ceilings": 1,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 4,
+      "entries": [
+        {
+          "id": "opening-atelier-stock",
+          "name": "スタッフ在庫口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-atelier-stock-front",
+          "hostLevel": "level_ground",
+          "wallName": "在庫間仕切り（設計）",
+          "hostStart": {
+            "x": 0,
+            "y": 2.5
+          },
+          "hostEnd": {
+            "x": 2.8,
+            "y": 2.5
+          },
+          "wallLengthMm": 2800.0,
+          "widthMm": 1100.0,
+          "heightMm": 2100.0,
+          "offsetMm": 1650.0,
+          "sillMm": 0,
+          "leftMarginMm": 1099.9999999999998,
+          "rightMarginMm": 599.9999999999997,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-entry",
+          "name": "計画正面入口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2250.0,
+          "offsetMm": 4200.0,
+          "sillMm": 0,
+          "leftMarginMm": 3000.0,
+          "rightMarginMm": 3000.0,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-left-glass",
+          "name": "左ショーウインドウ",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2050.0,
+          "offsetMm": 1500.0,
+          "sillMm": 200.0,
+          "leftMarginMm": 300.00000000000006,
+          "rightMarginMm": 5700.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-right-glass",
+          "name": "右ショーウインドウ",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2050.0,
+          "offsetMm": 6900.0,
+          "sillMm": 200.0,
+          "leftMarginMm": 5700.0,
+          "rightMarginMm": 300.0000000000007,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "atelier-original.floorplan.json",
+      "bytes": 34530,
+      "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "projectId": "fiction-atelier",
+      "walls": 3,
+      "fixtures": 13,
+      "zones": 7,
+      "openings": 4,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 4,
+      "entries": [
+        {
+          "id": "opening-atelier-stock",
+          "name": "スタッフ在庫口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-atelier-stock-front",
+          "hostLevel": "level_ground",
+          "wallName": "在庫間仕切り（設計）",
+          "hostStart": {
+            "x": 0,
+            "y": 2.5
+          },
+          "hostEnd": {
+            "x": 2.8,
+            "y": 2.5
+          },
+          "wallLengthMm": 2800.0,
+          "widthMm": 1100.0,
+          "heightMm": 2100.0,
+          "offsetMm": 1650.0,
+          "sillMm": 0,
+          "leftMarginMm": 1099.9999999999998,
+          "rightMarginMm": 599.9999999999997,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-entry",
+          "name": "計画正面入口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2250.0,
+          "offsetMm": 4200.0,
+          "sillMm": 0,
+          "leftMarginMm": 3000.0,
+          "rightMarginMm": 3000.0,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-left-glass",
+          "name": "左ショーウインドウ",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2050.0,
+          "offsetMm": 1500.0,
+          "sillMm": 200.0,
+          "leftMarginMm": 300.00000000000006,
+          "rightMarginMm": 5700.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-atelier-right-glass",
+          "name": "右ショーウインドウ",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-atelier-front",
+          "hostLevel": "level_ground",
+          "wallName": "計画テナント正面・躯体所有未確認",
+          "hostStart": {
+            "x": 0,
+            "y": 10.8
+          },
+          "hostEnd": {
+            "x": 8.4,
+            "y": 10.8
+          },
+          "wallLengthMm": 8400.0,
+          "widthMm": 2400.0,
+          "heightMm": 2050.0,
+          "offsetMm": 6900.0,
+          "sillMm": 200.0,
+          "leftMarginMm": 5700.0,
+          "rightMarginMm": 300.0000000000007,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "cafe-original.floorplan.json",
+      "bytes": 44379,
+      "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "projectId": "business-sample-fictional-cafe-morning-light",
+      "walls": 1,
+      "fixtures": 30,
+      "zones": 7,
+      "openings": 3,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 3,
+      "entries": [
+        {
+          "id": "opening-fictional-cafe-morning-light-entry",
+          "name": "仮定入口（; 施工未確認）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 1600.0,
+          "heightMm": 2100.0,
+          "offsetMm": 5050.0,
+          "sillMm": 0,
+          "leftMarginMm": 4250.0,
+          "rightMarginMm": 3150.0000000000005,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-morning-light-left",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 2800.0,
+          "heightMm": 1650.0,
+          "offsetMm": 2000,
+          "sillMm": 650.0,
+          "leftMarginMm": 600.0000000000001,
+          "rightMarginMm": 5600.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-morning-light-right",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 2200.0,
+          "heightMm": 1650.0,
+          "offsetMm": 7400.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 6300.000000000001,
+          "rightMarginMm": 500.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "east-court.floorplan.json",
+      "bytes": 66223,
+      "sha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+      "projectId": "fictional-cafe-morning-light-east-court-v1",
+      "walls": 3,
+      "fixtures": 34,
+      "zones": 7,
+      "openings": 10,
+      "ceilings": 1,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 10,
+      "entries": [
+        {
+          "id": "opening-fictional-cafe-morning-light-entry",
+          "name": "仮定入口（; 施工未確認）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 1600.0,
+          "heightMm": 2100.0,
+          "offsetMm": 5050.0,
+          "sillMm": 0,
+          "leftMarginMm": 4250.0,
+          "rightMarginMm": 3150.0000000000005,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-morning-light-left",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 2800.0,
+          "heightMm": 1650.0,
+          "offsetMm": 2000,
+          "sillMm": 650.0,
+          "leftMarginMm": 600.0000000000001,
+          "rightMarginMm": 5600.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-morning-light-right",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-morning-light-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 2200.0,
+          "heightMm": 1650.0,
+          "offsetMm": 7400.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 6300.000000000001,
+          "rightMarginMm": 500.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-service-redesign-kitchen-passage",
+          "name": "厨房仮定通路 W3265 H2065",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "hostLevel": "level_ground",
+          "wallName": "厨房登録前面壁（独立仮定）",
+          "hostStart": {
+            "x": 0,
+            "y": 3.25
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 3.25
+          },
+          "wallLengthMm": 9000.0,
+          "widthMm": 3265.0,
+          "heightMm": 2065.0,
+          "offsetMm": 4432.5,
+          "sillMm": 0,
+          "leftMarginMm": 2800.0,
+          "rightMarginMm": 2934.9999999999995,
+          "sourceOperation": "none",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-01",
+          "name": "東面仮定固定窓 01 W900 H1400",
+          "markProposedFromNativeOrder": "W03",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 3800.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 3349.9999999999995,
+          "rightMarginMm": 7250.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-02",
+          "name": "東面仮定固定窓 02 W900 H1400",
+          "markProposedFromNativeOrder": "W04",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 5031.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 4580.999999999999,
+          "rightMarginMm": 6019.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-03",
+          "name": "東面仮定固定窓 03 W900 H1400",
+          "markProposedFromNativeOrder": "W05",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 6469.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 6019.0,
+          "rightMarginMm": 4580.999999999999,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-04",
+          "name": "東面仮定固定窓 04 W900 H1400",
+          "markProposedFromNativeOrder": "W06",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 7906.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 7455.999999999999,
+          "rightMarginMm": 3144.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-05",
+          "name": "東面仮定固定窓 05 W900 H1400",
+          "markProposedFromNativeOrder": "W07",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 9344.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 8894.0,
+          "rightMarginMm": 1706.0000000000014,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-cafe-east-court-v1-fixed-06",
+          "name": "東面仮定固定窓 06 W900 H1400",
+          "markProposedFromNativeOrder": "W08",
+          "kind": "window",
+          "hostId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "hostLevel": "level_ground",
+          "wallName": "東面仮定外周壁・固定窓用 V1",
+          "hostStart": {
+            "x": 9,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 9,
+            "y": 11.5
+          },
+          "wallLengthMm": 11500.0,
+          "widthMm": 900.0,
+          "heightMm": 1400.0,
+          "offsetMm": 10781.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 10331.000000000002,
+          "rightMarginMm": 269.0000000000001,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "hibiki-original.floorplan.json",
+      "bytes": 55795,
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "walls": 5,
+      "fixtures": 28,
+      "zones": 9,
+      "openings": 7,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 7,
+      "entries": [
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-entry",
+          "name": "主出入口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 16.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 16.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 2000,
+          "heightMm": 2400.0,
+          "offsetMm": 11550.0,
+          "sillMm": 0,
+          "leftMarginMm": 10550.0,
+          "rightMarginMm": 250.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-exit",
+          "name": "退出参考開口",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 16.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 16.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1800.0,
+          "heightMm": 2300.0,
+          "offsetMm": 4600.0,
+          "sillMm": 0,
+          "leftMarginMm": 3699.9999999999995,
+          "rightMarginMm": 7300.000000000001,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-show-left",
+          "name": "前面左ガラス",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 16.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 16.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 2200.0,
+          "heightMm": 2000,
+          "offsetMm": 1550.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 449.99999999999994,
+          "rightMarginMm": 10150.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-show-center",
+          "name": "前面中央ガラス",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 16.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 16.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 3200.0,
+          "heightMm": 2000,
+          "offsetMm": 7500.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 5900.0,
+          "rightMarginMm": 3700.000000000001,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-receiving",
+          "name": "側面搬入口",
+          "markProposedFromNativeOrder": "D03",
+          "kind": "door",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-left",
+          "hostLevel": "level_ground",
+          "wallName": "左外壁",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 0,
+            "y": 16.4
+          },
+          "wallLengthMm": 16400.0,
+          "widthMm": 1600.0,
+          "heightMm": 2300.0,
+          "offsetMm": 2250.0,
+          "sillMm": 0,
+          "leftMarginMm": 1450.0,
+          "rightMarginMm": 13349.999999999998,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-refill",
+          "name": "補充開口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "搬入・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 4.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 4.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1200.0,
+          "heightMm": 2300.0,
+          "offsetMm": 1500.0,
+          "sillMm": 0,
+          "leftMarginMm": 900.0,
+          "rightMarginMm": 10700.000000000002,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-mini-super-hibiki-20261227-cold-refill",
+          "name": "日配補充開口",
+          "markProposedFromNativeOrder": "P02",
+          "kind": "passage",
+          "hostId": "wall-fictional-mini-super-hibiki-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "搬入・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 4.4
+          },
+          "hostEnd": {
+            "x": 12.8,
+            "y": 4.4
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1400.0,
+          "heightMm": 2300.0,
+          "offsetMm": 10800.0,
+          "sillMm": 0,
+          "leftMarginMm": 10100.000000000002,
+          "rightMarginMm": 1300.0000000000007,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "localmart-ceil1.floorplan.json",
+      "bytes": 40674,
+      "sha256": "65ac124202139d34ff6a516cdc28ddf3b2662f7e0be87c667bfb72d0a923cc6a",
+      "projectId": "fiction-localmart",
+      "walls": 6,
+      "fixtures": 21,
+      "zones": 8,
+      "openings": 5,
+      "ceilings": 1,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 5,
+      "entries": [
+        {
+          "id": "opening-mart-receiving",
+          "name": "搬入口（仮計画）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-mart-back",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 back",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 0
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 1100.0,
+          "heightMm": 2200.0,
+          "offsetMm": 1650.0,
+          "sillMm": 0,
+          "leftMarginMm": 1099.9999999999998,
+          "rightMarginMm": 8600.000000000002,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-entry",
+          "name": "主入口（仮計画）",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 2400.0,
+          "heightMm": 2250.0,
+          "offsetMm": 5400.0,
+          "sillMm": 0,
+          "leftMarginMm": 4200.0,
+          "rightMarginMm": 4200.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-glass-left",
+          "name": "街路側ガラス左",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 1800.0,
+          "heightMm": 1800.0,
+          "offsetMm": 2100.0,
+          "sillMm": 350.0,
+          "leftMarginMm": 1200.0000000000002,
+          "rightMarginMm": 7800.000000000001,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-glass-right",
+          "name": "街路側ガラス右",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 2200.0,
+          "heightMm": 1800.0,
+          "offsetMm": 8700.0,
+          "sillMm": 350.0,
+          "leftMarginMm": 7600.0,
+          "rightMarginMm": 1000.0000000000018,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-stock",
+          "name": "補充口",
+          "markProposedFromNativeOrder": "D03",
+          "kind": "door",
+          "hostId": "wall-mart-stock-front",
+          "hostLevel": "level_ground",
+          "wallName": "在庫間仕切り（仮計画）",
+          "hostStart": {
+            "x": 0,
+            "y": 2.2
+          },
+          "hostEnd": {
+            "x": 3.3,
+            "y": 2.2
+          },
+          "wallLengthMm": 3300.0,
+          "widthMm": 1100.0,
+          "heightMm": 2100.0,
+          "offsetMm": 1600.0,
+          "sillMm": 0,
+          "leftMarginMm": 1050.0,
+          "rightMarginMm": 1149.9999999999995,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "localmart-original.floorplan.json",
+      "bytes": 40326,
+      "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "projectId": "fiction-localmart",
+      "walls": 6,
+      "fixtures": 21,
+      "zones": 8,
+      "openings": 5,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 5,
+      "entries": [
+        {
+          "id": "opening-mart-receiving",
+          "name": "搬入口（仮計画）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-mart-back",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 back",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 0
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 1100.0,
+          "heightMm": 2200.0,
+          "offsetMm": 1650.0,
+          "sillMm": 0,
+          "leftMarginMm": 1099.9999999999998,
+          "rightMarginMm": 8600.000000000002,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-entry",
+          "name": "主入口（仮計画）",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 2400.0,
+          "heightMm": 2250.0,
+          "offsetMm": 5400.0,
+          "sillMm": 0,
+          "leftMarginMm": 4200.0,
+          "rightMarginMm": 4200.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-glass-left",
+          "name": "街路側ガラス左",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 1800.0,
+          "heightMm": 1800.0,
+          "offsetMm": 2100.0,
+          "sillMm": 350.0,
+          "leftMarginMm": 1200.0000000000002,
+          "rightMarginMm": 7800.000000000001,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-glass-right",
+          "name": "街路側ガラス右",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-mart-front",
+          "hostLevel": "level_ground",
+          "wallName": "外周計画 front",
+          "hostStart": {
+            "x": 0,
+            "y": 9.6
+          },
+          "hostEnd": {
+            "x": 10.8,
+            "y": 9.6
+          },
+          "wallLengthMm": 10800.0,
+          "widthMm": 2200.0,
+          "heightMm": 1800.0,
+          "offsetMm": 8700.0,
+          "sillMm": 350.0,
+          "leftMarginMm": 7600.0,
+          "rightMarginMm": 1000.0000000000018,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-mart-stock",
+          "name": "補充口",
+          "markProposedFromNativeOrder": "D03",
+          "kind": "door",
+          "hostId": "wall-mart-stock-front",
+          "hostLevel": "level_ground",
+          "wallName": "在庫間仕切り（仮計画）",
+          "hostStart": {
+            "x": 0,
+            "y": 2.2
+          },
+          "hostEnd": {
+            "x": 3.3,
+            "y": 2.2
+          },
+          "wallLengthMm": 3300.0,
+          "widthMm": 1100.0,
+          "heightMm": 2100.0,
+          "offsetMm": 1600.0,
+          "sillMm": 0,
+          "leftMarginMm": 1050.0,
+          "rightMarginMm": 1149.9999999999995,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "mugi-ceil1.floorplan.json",
+      "bytes": 38932,
+      "sha256": "d0ab4139c1405b169b755c4457bf2d7c17ce1be62725198e59efc61f34a0ede9",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "walls": 5,
+      "fixtures": 17,
+      "zones": 7,
+      "openings": 6,
+      "ceilings": 1,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 6,
+      "entries": [
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-entry",
+          "name": "主出入口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2200.0,
+          "heightMm": 2300.0,
+          "offsetMm": 4850.0,
+          "sillMm": 0,
+          "leftMarginMm": 3749.9999999999995,
+          "rightMarginMm": 3650.0000000000005,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-left",
+          "name": "左ショーウィンドウ",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 1700.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 449.99999999999994,
+          "rightMarginMm": 6649.999999999999,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-right",
+          "name": "右ショーウィンドウ",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 7900.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 6650.0,
+          "rightMarginMm": 449.9999999999993,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-staff-door",
+          "name": "側面搬入口（参考）",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-left",
+          "hostLevel": "level_ground",
+          "wallName": "左外壁",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 0,
+            "y": 12.8
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1200.0,
+          "heightMm": 2200.0,
+          "offsetMm": 2400.0,
+          "sillMm": 0,
+          "leftMarginMm": 1799.9999999999998,
+          "rightMarginMm": 9800.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-production-view",
+          "name": "製造見学窓",
+          "markProposedFromNativeOrder": "W03",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 3000,
+          "heightMm": 1400.0,
+          "offsetMm": 2600.0,
+          "sillMm": 950.0,
+          "leftMarginMm": 1100.0,
+          "rightMarginMm": 5500.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-replenish",
+          "name": "製造補充開口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 1400.0,
+          "heightMm": 2200.0,
+          "offsetMm": 7950.0,
+          "sillMm": 0,
+          "leftMarginMm": 7250.0,
+          "rightMarginMm": 949.9999999999993,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "mugi-original.floorplan.json",
+      "bytes": 38314,
+      "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "walls": 5,
+      "fixtures": 17,
+      "zones": 7,
+      "openings": 6,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 6,
+      "entries": [
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-entry",
+          "name": "主出入口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2200.0,
+          "heightMm": 2300.0,
+          "offsetMm": 4850.0,
+          "sillMm": 0,
+          "leftMarginMm": 3749.9999999999995,
+          "rightMarginMm": 3650.0000000000005,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-left",
+          "name": "左ショーウィンドウ",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 1700.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 449.99999999999994,
+          "rightMarginMm": 6649.999999999999,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-right",
+          "name": "右ショーウィンドウ",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 7900.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 6650.0,
+          "rightMarginMm": 449.9999999999993,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-staff-door",
+          "name": "側面搬入口（参考）",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-left",
+          "hostLevel": "level_ground",
+          "wallName": "左外壁",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 0,
+            "y": 12.8
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1200.0,
+          "heightMm": 2200.0,
+          "offsetMm": 2400.0,
+          "sillMm": 0,
+          "leftMarginMm": 1799.9999999999998,
+          "rightMarginMm": 9800.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-production-view",
+          "name": "製造見学窓",
+          "markProposedFromNativeOrder": "W03",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 3000,
+          "heightMm": 1400.0,
+          "offsetMm": 2600.0,
+          "sillMm": 950.0,
+          "leftMarginMm": 1100.0,
+          "rightMarginMm": 5500.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-replenish",
+          "name": "製造補充開口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 1400.0,
+          "heightMm": 2200.0,
+          "offsetMm": 7950.0,
+          "sillMm": 0,
+          "leftMarginMm": 7250.0,
+          "rightMarginMm": 949.9999999999993,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "mugi-xfx-off.floorplan.json",
+      "bytes": 39314,
+      "sha256": "1d57f37ae36c3cf6a0f8a26932e0cef24deb93e8782f796ce6f1c6e45050f858",
+      "projectId": "fictional-bakery-mugi-20261227",
+      "walls": 5,
+      "fixtures": 29,
+      "zones": 7,
+      "openings": 6,
+      "ceilings": 1,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 6,
+      "entries": [
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-entry",
+          "name": "主出入口",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2200.0,
+          "heightMm": 2300.0,
+          "offsetMm": 4850.0,
+          "sillMm": 0,
+          "leftMarginMm": 3749.9999999999995,
+          "rightMarginMm": 3650.0000000000005,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-left",
+          "name": "左ショーウィンドウ",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 1700.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 449.99999999999994,
+          "rightMarginMm": 6649.999999999999,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-show-right",
+          "name": "右ショーウィンドウ",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-front",
+          "hostLevel": "level_ground",
+          "wallName": "前面ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 12.8
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 12.8
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 2500.0,
+          "heightMm": 2000,
+          "offsetMm": 7900.0,
+          "sillMm": 450.0,
+          "leftMarginMm": 6650.0,
+          "rightMarginMm": 449.9999999999993,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-staff-door",
+          "name": "側面搬入口（参考）",
+          "markProposedFromNativeOrder": "D02",
+          "kind": "door",
+          "hostId": "wall-fictional-bakery-mugi-20261227-left",
+          "hostLevel": "level_ground",
+          "wallName": "左外壁",
+          "hostStart": {
+            "x": 0,
+            "y": 0
+          },
+          "hostEnd": {
+            "x": 0,
+            "y": 12.8
+          },
+          "wallLengthMm": 12800.0,
+          "widthMm": 1200.0,
+          "heightMm": 2200.0,
+          "offsetMm": 2400.0,
+          "sillMm": 0,
+          "leftMarginMm": 1799.9999999999998,
+          "rightMarginMm": 9800.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-production-view",
+          "name": "製造見学窓",
+          "markProposedFromNativeOrder": "W03",
+          "kind": "window",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 3000,
+          "heightMm": 1400.0,
+          "offsetMm": 2600.0,
+          "sillMm": 950.0,
+          "leftMarginMm": 1100.0,
+          "rightMarginMm": 5500.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-bakery-mugi-20261227-replenish",
+          "name": "製造補充開口",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-bakery-mugi-20261227-partition",
+          "hostLevel": "level_ground",
+          "wallName": "製造・販売間仕切",
+          "hostStart": {
+            "x": 0,
+            "y": 5.3
+          },
+          "hostEnd": {
+            "x": 9.6,
+            "y": 5.3
+          },
+          "wallLengthMm": 9600.0,
+          "widthMm": 1400.0,
+          "heightMm": 2200.0,
+          "offsetMm": 7950.0,
+          "sillMm": 0,
+          "leftMarginMm": 7250.0,
+          "rightMarginMm": 949.9999999999993,
+          "sourceOperation": "none",
+          "sourceLeafCount": 1,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "yoru-b1.floorplan.json",
+      "bytes": 38949,
+      "sha256": "c8e4ed06dac2d9359ba38334a6ed7566be57b48a7025e56abf874b447a6d6bd7",
+      "projectId": "business-sample-fictional-ramen-yoru",
+      "walls": 2,
+      "fixtures": 24,
+      "zones": 5,
+      "openings": 4,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 4,
+      "entries": [
+        {
+          "id": "opening-fictional-ramen-yoru-entry",
+          "name": "仮定入口（; 施工未確認）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 1600.0,
+          "heightMm": 2100.0,
+          "offsetMm": 4500.0,
+          "sillMm": 0,
+          "leftMarginMm": 3700.0,
+          "rightMarginMm": 2700.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-ramen-yoru-left",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 2400.0,
+          "heightMm": 1650.0,
+          "offsetMm": 1799.9999999999998,
+          "sillMm": 650.0,
+          "leftMarginMm": 599.9999999999999,
+          "rightMarginMm": 5000.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-ramen-yoru-right",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 1600.0,
+          "heightMm": 1650.0,
+          "offsetMm": 6600.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 5800.0,
+          "rightMarginMm": 600.0000000000006,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-ramen-yoru-b1-kitchen-passage",
+          "name": "B1 厨房通路・公称参考（実有効幅・施工未確認）",
+          "markProposedFromNativeOrder": "P01",
+          "kind": "passage",
+          "hostId": "wall-fictional-ramen-yoru-b1-kitchen-front",
+          "hostLevel": "level_ground",
+          "wallName": "B1 厨房正面・架空明示壁（取付施工未確認）",
+          "hostStart": {
+            "x": 0,
+            "y": 3.8
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 3.8
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 2880.0,
+          "heightMm": 2120.0,
+          "offsetMm": 4000,
+          "sillMm": 0,
+          "leftMarginMm": 2560.0,
+          "rightMarginMm": 2560.0000000000005,
+          "sourceOperation": "none",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    },
+    {
+      "file": "yoru-original.floorplan.json",
+      "bytes": 38226,
+      "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "projectId": "business-sample-fictional-ramen-yoru",
+      "walls": 1,
+      "fixtures": 24,
+      "zones": 5,
+      "openings": 3,
+      "ceilings": 0,
+      "levels": 1,
+      "verticalConnections": 0,
+      "underlays": 0,
+      "rawAllWithinHost": true,
+      "rawIntervalsOverlap": [],
+      "missingExplicitOpensToward": 3,
+      "entries": [
+        {
+          "id": "opening-fictional-ramen-yoru-entry",
+          "name": "仮定入口（; 施工未確認）",
+          "markProposedFromNativeOrder": "D01",
+          "kind": "door",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 1600.0,
+          "heightMm": 2100.0,
+          "offsetMm": 4500.0,
+          "sillMm": 0,
+          "leftMarginMm": 3700.0,
+          "rightMarginMm": 2700.0,
+          "sourceOperation": "sliding",
+          "sourceLeafCount": 2,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-ramen-yoru-left",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W01",
+          "kind": "window",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 2400.0,
+          "heightMm": 1650.0,
+          "offsetMm": 1799.9999999999998,
+          "sillMm": 650.0,
+          "leftMarginMm": 599.9999999999999,
+          "rightMarginMm": 5000.0,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        },
+        {
+          "id": "opening-fictional-ramen-yoru-right",
+          "name": "仮定固定窓",
+          "markProposedFromNativeOrder": "W02",
+          "kind": "window",
+          "hostId": "wall-fictional-ramen-yoru-front",
+          "hostLevel": "level_ground",
+          "wallName": "南側・仮定ファサード壁",
+          "hostStart": {
+            "x": 0,
+            "y": 11.5
+          },
+          "hostEnd": {
+            "x": 8,
+            "y": 11.5
+          },
+          "wallLengthMm": 8000.0,
+          "widthMm": 1600.0,
+          "heightMm": 1650.0,
+          "offsetMm": 6600.0,
+          "sillMm": 650.0,
+          "leftMarginMm": 5800.0,
+          "rightMarginMm": 600.0000000000006,
+          "sourceOperation": "fixed",
+          "sourceLeafCount": null,
+          "sourceOpensToward": null,
+          "sourceHanding": "left",
+          "rawWithinHost": true
+        }
+      ]
+    }
+  ]
+}

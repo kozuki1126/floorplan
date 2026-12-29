@@ -1,0 +1,75 @@
+{
+  "terminal": "NORMAL_INSPECTOR_SELECTED_POSE_GRID_SOURCE_CANDIDATE_ONLY",
+  "baseline": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "candidate": [
+    1315,
+    "e8dab5b6cfbcb8f575c19ef332c74090b10ee5040134e2ee706b46f5425e8c85"
+  ],
+  "oldSourceTree": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+  "baselineOffIndexSha": "ec5db237b62772e5dad1aeee0c965a3da13fa9b82648b6be4be99ffb4c6c1d61",
+  "sourceDelta": {
+    "src/components/Inspector.tsx": {
+      "old": {
+        "bytes": 211667,
+        "sha256": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+        "git": "7d73c2edab64d9df453d1325128d90f6a0143c1d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 211777,
+        "sha256": "f64fcbdbe47875bf95cb7fe494457d53e565db4699acd7b2a64426fca62ef0bd",
+        "git": "d2dcf3dd603b93fa7390eb1a516fc55cb922b555",
+        "mode": "100644"
+      }
+    },
+    "src/components/SelectedFixturePlacement.css": {
+      "old": {
+        "bytes": 577,
+        "sha256": "ba20c6d4124d8e62c7582e7029729a0e6f69dea6a59a9ad2964ae584a78cc4f7",
+        "git": "140e3aa3160f2559ddfd753a1094b5a5d51c24c2",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 1343,
+        "sha256": "cdfaccc4fe5d12f3c8caaac3049d2425f2543251b96929b5c594aa1708f3ed39",
+        "git": "49f2341a40caf9ebb8d0d83c24cbf966241ae4ac",
+        "mode": "100644"
+      }
+    },
+    "src/components/InspectorBasicPlacementOrder.test.tsx": {
+      "old": {
+        "bytes": 3252,
+        "sha256": "bb13aacb6c6c42286ecaeb6fb88a3f787f18902babf201a63c37f4dc20047663",
+        "git": "9566ee9871b3368ea3df7f5c643d86429f94d494",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 4779,
+        "sha256": "f51c352558c654c494641a38012e087f6369a85452650a4f9b90b56f8aca5fdd",
+        "git": "a6ea2386d9d29f865f782ab44fe6611125f1367d",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourcePatchGit": "ddfd3483a1c212f375d2b2917d8f2d717199c3bb",
+  "sourceTransformationWitnessGit": "6f305c4511ace626f2bc1fe24c639b1d227f7987",
+  "priorAuditPlan": "277807b7225255d1f646e90089567d9261df2d37",
+  "staticSourceInverseExact": true,
+  "sourceScope": "Only move exact angle JSX into existing field-grid, add class/data marker and local scoped styles. Name/anchor summary after 6 pose controls. No label, unit, callbacks, parser, keys, feedback status, support/lock/viewer logic or warning change. Dormant Inspector markup untouched (shared CSS new selectors never present there). ≤340 CSS viewport angle full row fallback; no unmeasured savings claim.",
+  "testDelta": "same five test files existing; one extra authored SSR support case, four existing cases expanded; no test executed",
+  "targetPaths": [
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/BasicFixtureAngleInput.test.tsx",
+    "src/components/FixturePlacementModeControls.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx"
+  ],
+  "targetCommand": "taskset -c <first-allowed-CPU> ./node_modules/.bin/vitest run --maxWorkers=1 --exclude 'evidence/**' <targetPaths> then app/node TSC; next full expected500 files/5040 tests (prospective only), same layout default OFF 7 nonindex exact and index intended change. Fresh supported actual browser A0/B/A1 at1440/390/320 only, width/height/degrees/control values, no overflow, no focus order mismatch, 44 px mobile, idle and draft/error feedback, exactly one commit/undo/redo, no native authority changes; 320 fallback no height saving claim. Actual native raw4 requalification after independent full.",
+  "testsExecuted": false,
+  "buildExecuted": false,
+  "browserActual": false,
+  "adoption": false
+}
