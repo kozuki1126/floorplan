@@ -1,0 +1,79 @@
+{
+  "schema": "ADDITIONAL_OBSOLETE_TRE1432_DIST_OFF_ROOT_RELEASE_GUARD_V1",
+  "terminal": "CURRENT_READONLY_METADATA_AND_ARCHIVE_BYTES_PASS_SOURCE_ONLY_GUARD_NO_RELEASE",
+  "scope": "Exactly /workspace/scratch/ccdb7c42ce26/artifact-audit-tre-decimal1432-work/dist-off, historical root-generated OFF output 8 files/6 dirs; no source/user/current/raw outputs touched.",
+  "estimatedAllocatedBytes": 38494208,
+  "archiveRetained": "/workspace/scratch/ccdb7c42ce26/dist-prune-audit-ime-off-lossless-v1/one-generated-dist.tar.gz",
+  "archiveSHA": "f9bea1de7b01ed507b4413c3b4f56ba19b58a8f3d4b1fc0f8936384c843b0118",
+  "remoteArchiveCommit": "99342c9966d3645f5664d37e307d3614f0ba7eeb",
+  "remoteReadbackProofCommit": "db1fe9117464eb573fb314373679dcc90f50f4c9",
+  "files": [
+    {
+      "path": "evidence/obsolete-tre1432-dist-off-release-v1/verify-tre1432-dist-off-readonly.py",
+      "restore": "/tmp/verify-tre1432-dist-off-readonly.py",
+      "git": "7fc3dcbb55c22f40d2e6db9c368e99e1f5f97d31"
+    },
+    {
+      "path": "evidence/obsolete-tre1432-dist-off-release-v1/tre1432-dist-off-exact-metadata.json",
+      "restore": "/tmp/tre1432-dist-off-exact-metadata.json",
+      "git": "5e65f7d4340a82aa08d10c72bb1d647bd07c7fe1"
+    },
+    {
+      "path": "evidence/obsolete-tre1432-dist-off-release-v1/guard-tre1432-dist-off-release-v1.py",
+      "restore": "/tmp/guard-tre1432-dist-off-release-v1.py",
+      "git": "27e2b9244ea12f6d7d28397cd1482bc9b99baaa2",
+      "sha256": "7bc6d37acc419a999bff7ae5462645b98332c5868209c103746f4aa94641c80f",
+      "bytes": 11636
+    }
+  ],
+  "priorSharedInputs": [
+    {
+      "path": "/tmp/obsolete-ime-dist-off-remote-readback.json",
+      "git": "491f2d5f5680c42e25682a76aef9846956a49e46"
+    },
+    {
+      "path": "/tmp/obsolete-ime-dist-off-remote-manifest.json",
+      "git": "7645bd83178541eef1c96394efe9de1c9ee7e900"
+    },
+    {
+      "path": "/tmp/floorplan-obsolete-dist-lossless-one-map.json",
+      "git": "03d0ee75ffaaa238989200850c11847c9be3985e"
+    },
+    {
+      "path": "/tmp/floorplan-obsolete-dist-candidate-map.json",
+      "git": "be7953a53d75186863c5eab9a19dec04fab64428"
+    }
+  ],
+  "verifyCommand": "python -B /tmp/guard-tre1432-dist-off-release-v1.py --verify-only",
+  "releaseCommand": "python -B /tmp/guard-tre1432-dist-off-release-v1.py --root-authorized-release-exact-old-generated-cache --no-active-consumer-attested",
+  "restoreCommand": "python -B /tmp/guard-tre1432-dist-off-release-v1.py --root-authorized-restore-exact-old-generated-cache --no-active-consumer-attested",
+  "rootOnly": true,
+  "releaseReceipt": "/workspace/scratch/ccdb7c42ce26/dist-prune-audit-ime-off-lossless-v1/tre1432-generated-cache-only-release-receipt.json",
+  "currentReadOnly": {
+    "files8": true,
+    "dirs6": true,
+    "directOldArchiveProtectedAll8": true,
+    "archiveByteExactRemotePrior19": true,
+    "oldArchiveMetadataAndCurrentTRESeparate": true,
+    "activeRefs": {
+      "currentActiveDirectReferences": 0,
+      "files": 522,
+      "historicalHits": [
+        {
+          "directDistReference": false,
+          "historicalOnly": true,
+          "path": "/tmp/artifact-audit-tre-decimal1432-requal/independent-final.py"
+        },
+        {
+          "directDistReference": false,
+          "historicalOnly": true,
+          "path": "/tmp/artifact-audit-tre-decimal1432-requal/resume-detail.py"
+        }
+      ],
+      "roots": 31,
+      "scope": "Recorded candidate runners only; restore before any historical rerun, root must attest no active consumer."
+    }
+  },
+  "restoration": "Local or reconstructed remote IME archive provides identical eight bytes; use separate pinned TRE per-file/dir mode uid gid mtimeNs, archive PAX metadata remains original IME and checked independently. Separate staging, no-clobber atomic rename, recheck SHA/Git+restorable metadata after install. ctime/atime/inode not restored as previous acknowledged limitation. Never replace existing old dir.",
+  "safety": "Root verify-only before choosing. Explicit no-active-consumer attestation including visible proc cwd/FD. Do not release if matrix can finish within resource gate. Guard source AST only, no delete/restore by child. Any exact mismatch HOLD. Never delete archive, source, raw evidence, protected current or user data."
+}
