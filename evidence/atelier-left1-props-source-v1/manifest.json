@@ -1,0 +1,80 @@
+{
+  "terminal": "LEFT1_PROPS_STATIC_PASS_RENDER_SOURCE_ONLY_AND_MATERIAL_GRAPH",
+  "map": [
+    {
+      "path": "evidence/atelier-left1-props-source-v1/static.py",
+      "sha": "b4915787a3f739d95a3eed193f196995d5f98f2d"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/render.py",
+      "sha": "4f74aad11c220426080ba862cbb229ff05771ad5"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/audit.py",
+      "sha": "e168e59a04d203c4bee9e195624f630e402f821e"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/run.py",
+      "sha": "bf253939ad3c10a3e412a021824a7cfec39fe500"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/pins.txt",
+      "sha": "8e08a1d1fd2f3f995eb6994f21357d9693d5ab81"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/PREREG.md",
+      "sha": "2ed9450b9bc240ebc48492edd5478765cae07e6e"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/MATERIAL-MAPPING.md",
+      "sha": "2a729d97fae4f1ca77b5a5e6361cac6ad19dff02"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/floor-material-static.py",
+      "sha": "885fc29597c697b1998830dab7abe313df74e190"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/floor-material-static-v2.py",
+      "sha": "ee65575c093888a56026cf8a2186e5dbbd30a61e"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/static-actual/receipt.json",
+      "sha": "3c847dadf95f81b7d665745dd10a21e730ca7120"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/static-actual/actual.log",
+      "sha": "841c234e3ebc4ad6e2a6b16a5aa35f21b39ad14e"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/material-actual/floor-material-static.json",
+      "sha": "fccf9ee98168d65fb5ec747be7a56a561d7e30eb"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/material-actual/floor-material-static.log",
+      "sha": "d60924396d4358fa4c48a94780f5dbce50b2e5b0"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/material-actual/floor-material-static-v2.json",
+      "sha": "6df1ce77c4948fc561c3ed151b4cc0a8d46c3960"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/material-actual/floor-material-static-v2.log",
+      "sha": "ba3aa43bce73afc868cf6477e4b5758eff44a61e"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/material-actual/floor-material-static-v2-invocation-hold.log",
+      "sha": "b1c6c2345cc8bdf0879a4159c4f9325af6efa241"
+    },
+    {
+      "path": "evidence/atelier-left1-props-source-v1/static-actual/owner-masks.npz",
+      "sha": "c77e9e28c24bd7f4806df5f7a7f1b601a7edf0fc"
+    }
+  ],
+  "checks": "AST6; 63 exact pins; actual static 16 source bar rays; 4 visible cloth owner masks 425/580/467/528; all new2036px; zero mesh intersection; source baseline exact; no actual render. Text exact Git readback; binary mask Git OID exact, parent attached path readback.",
+  "priorSamplingHOLD": true,
+  "wholeVisualAdmission": false
+}
