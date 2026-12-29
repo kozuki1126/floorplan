@@ -1,0 +1,285 @@
+{
+  "terminal": "TENANT_HANDOFF_COVERAGE_V1_1490_REBASE_PRIVATE_SEAM_SOURCE_ONLY",
+  "baseCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "pureRebaseSource": [
+    1493,
+    "5ea214e7096d4e1e1bf553f4c47e9f840844b5343c37d44d86eda0e6889aea65"
+  ],
+  "privateCandidateSource": [
+    1495,
+    "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+  ],
+  "privateTransformedSource": [
+    1495,
+    "9045aa4ff31dbfd06bf27bb4b6deca65f2259c76afa7a7673486cd6de8cafcdb"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "oldPurePreregGit": "f7276c113d2a348d4f46aa1cc96b6a4591abc4d2",
+  "oldPure3SourcesUnchanged": true,
+  "existingDependenciesUnchangedExceptVite": true,
+  "baseVite": {
+    "bytes": 18946,
+    "sha256": "21f12af3fe6bf2167722dc82f9b752b0e48088e872e03c052c4d30cb0cecd9eb",
+    "git": "261fe0e35d44ae911cd508f891f18d8a4c368ace"
+  },
+  "newVite": {
+    "bytes": 19580,
+    "sha256": "e435a3b19e2d1359abfcf34adf36b412f7d7fbe099f5047f5f35a3f7e660705f",
+    "git": "48b1396a0cfaa64716564cc34df4978df49b1f05"
+  },
+  "originalAppSHA256": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+  "transformedAppSHA256": "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e",
+  "sourceDelta": {
+    "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts": {
+      "bytes": 2173,
+      "sha256": "46111ae8237409673058fde0f43e5d2987f0927d7c221ccd83be95786ffc10dc",
+      "git": "ef241848663b5abe638625c1c6a59bbfe7164031"
+    },
+    "src/lib/tenantHandoffCoveragePrivateBuildV1.ts": {
+      "bytes": 3598,
+      "sha256": "14d6181c00b53d38e308098bcf61abaca828230677e9062adc490d8c2da55fc3",
+      "git": "71fcc35ab2e03359de0bb21a168ccff140f3416e"
+    },
+    "src/lib/tenantHandoffCoverageV1.ts": {
+      "bytes": 7510,
+      "sha256": "bdf1c3a83ecaf3152717bb07efa8d89b913c39d0c40c2c729ed427938008a77d",
+      "git": "21e71c4f0de5fda69f22017caad347217b10e214"
+    },
+    "src/components/TenantHandoffCoveragePanelV1.tsx": {
+      "bytes": 4008,
+      "sha256": "63208115b7538045764e1f419b2e13ee462d6a22ef129e925b74eab817815c03",
+      "git": "38bbb7ea2896859326fc3b86a65d613dbb8dfcd1"
+    },
+    "src/lib/tenantHandoffCoverageV1.test.tsx": {
+      "bytes": 5242,
+      "sha256": "18e43f7a6f83cbaf066284a8b4316e806d079d6907d3ed963f59050a2077ff13",
+      "git": "ef5b71b64d1549b00faa34feb04cfcd962c9df1d"
+    }
+  },
+  "privateFlag": "VITE_TENANT_HANDOFF_COVERAGE_V1_PRIVATE",
+  "defaultOff": true,
+  "other23FlagsReject": true,
+  "scope": "check tab + plan only + explicit tenant context; existing review stays; read-only document inputs, no mutate; standalone invisible; one 44px closed details",
+  "sourceAudit": {
+    "atelier-facility": {
+      "rawSHA256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "fixtureCount": 13,
+      "tenantContextPresent": true,
+      "frontageLayouts": [
+        [
+          "frontage-atelier",
+          2800,
+          "reference",
+          [
+            [
+              "atelier-glass-right",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-entry-concept",
+              "entrance",
+              "reference"
+            ],
+            [
+              "atelier-glass-left",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-sign-concept",
+              "sign",
+              "reference"
+            ]
+          ]
+        ]
+      ],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0,
+      "contextId": "tenant-atelier",
+      "contextEvidenceState": "reference",
+      "primaryFrontEdge": "atelier-e2",
+      "edgeOwners": [
+        [
+          "atelier-e0",
+          "service",
+          "landlord",
+          "reference"
+        ],
+        [
+          "atelier-e1",
+          "party-wall",
+          "landlord",
+          "reference"
+        ],
+        [
+          "atelier-e2",
+          "mall-front",
+          "shared",
+          "reference"
+        ],
+        [
+          "atelier-e3",
+          "party-wall",
+          "landlord",
+          "reference"
+        ]
+      ],
+      "commonCount": 1,
+      "fixedCount": 1,
+      "heightLimits": [
+        [
+          "atelier-height",
+          null,
+          "unknown"
+        ]
+      ],
+      "utilityHandoffs": [
+        [
+          "atelier-power",
+          "power",
+          null,
+          null,
+          "unknown"
+        ]
+      ]
+    },
+    "atelier-original": {
+      "rawSHA256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "fixtureCount": 13,
+      "tenantContextPresent": true,
+      "frontageLayouts": [
+        [
+          "frontage-atelier",
+          2800,
+          "reference",
+          [
+            [
+              "atelier-glass-right",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-entry-concept",
+              "entrance",
+              "reference"
+            ],
+            [
+              "atelier-glass-left",
+              "panel",
+              "reference"
+            ],
+            [
+              "atelier-sign-concept",
+              "sign",
+              "reference"
+            ]
+          ]
+        ]
+      ],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0,
+      "contextId": "tenant-atelier",
+      "contextEvidenceState": "reference",
+      "primaryFrontEdge": "atelier-e2",
+      "edgeOwners": [
+        [
+          "atelier-e0",
+          "service",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e1",
+          "party-wall",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e2",
+          "mall-front",
+          "unknown",
+          "reference"
+        ],
+        [
+          "atelier-e3",
+          "party-wall",
+          "unknown",
+          "reference"
+        ]
+      ],
+      "commonCount": 1,
+      "fixedCount": 1,
+      "heightLimits": [
+        [
+          "atelier-height",
+          null,
+          "unknown"
+        ]
+      ],
+      "utilityHandoffs": [
+        [
+          "atelier-power",
+          "power",
+          null,
+          null,
+          "unknown"
+        ]
+      ]
+    },
+    "hibiki-original": {
+      "rawSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtureCount": 28,
+      "tenantContextPresent": false,
+      "frontageLayouts": [],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0
+    },
+    "yoru-original": {
+      "rawSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "fixtureCount": 24,
+      "tenantContextPresent": false,
+      "frontageLayouts": [],
+      "serviceLinkCount": 0,
+      "airReturnCount": 0
+    }
+  },
+  "target": [
+    2,
+    8
+  ],
+  "requiredLater": [
+    "target/SSR actual 2files8 tests",
+    "app/node TSC",
+    "physical transformed App TSC",
+    "private static index-only/non-index exact",
+    "all current104 prior builds new fresh parity and new private23 expected rejects plus new valid mode (128 total: 28 positive/100 negative)",
+    "ordinary raw54/full22 + existing H1 private actual parity",
+    "actual browser check/plan scope ATELIER facility and standalone HIBIKI with 320/390/1440 keyboard/touch no edit/history; source unknowns explicit; no layout/normal change"
+  ],
+  "sourceOnly": true,
+  "normalOutputNotRebuilt": true,
+  "publicActivation": false,
+  "physicalApproval": false,
+  "browserActual": false,
+  "adoption": false,
+  "runnerSHA256": "1a5a6b3f032fd859a52a77f930566a524b0dc1e0e066eef497f7b9d29beaa0e8",
+  "runnerGit": "4ee3f3c57579a4cd4a2bb84c034cd567246bcceb",
+  "stageRoot": "/tmp/tenant-handoff-coverage-private-v1-1495-work",
+  "stageRequiresMemory4GiBDisk400MiBBoth": true,
+  "sourceActualNotRun": true,
+  "pureCandidateStillAvailable": true,
+  "newStaticExpected": {
+    "prior104FreshParity": true,
+    "newPrivatePositive1": true,
+    "newOtherFlagsNegative23": true,
+    "total128": true
+  }
+}
