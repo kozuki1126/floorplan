@@ -1,0 +1,99 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI ZIP V2 1339 type annotation-only retry",
+  "oldSourceProof": "faf2cadd96512d2eeb19e9d186ec10d1e42abfff",
+  "oldSource": [
+    1339,
+    "5fd9e04e0cbc375ae46b78963c474ba115d662e1894f17260ebc8e55d16a594f"
+  ],
+  "oldResult": "target5/18 PASS; app TSC HOLD TS7034 TS7005 preserved",
+  "base": [
+    1337,
+    "5782fae5a4ad8afd6d6185a7e7a487fc62d9e5db72ab6c0963c4c5825df8a3ea"
+  ],
+  "candidate": [
+    1339,
+    "c7b5da692a6b3ce1dd6e0e2576ee185b365f8651265bf30bf2f833780cf02fd1"
+  ],
+  "delta": "const sheets:Array<Omit<(typeof files)[number],'filename'|'svg'>&{path:string}>=[]; only erased TS type; inverse original bytes exact; tests exact",
+  "expectedTargets": [
+    5,
+    18
+  ],
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/continuationScheduleReferenceZipV2.test.ts",
+      "bytes": 8100,
+      "sha256": "1297b2af24e71a9ebf1edb4d742f0d11fa138d84a65f66306eec024cdc268cb0",
+      "git": "80e5d3766202eaa1e580ba81e9e04279f4195dad"
+    },
+    {
+      "name": "payload/continuationScheduleReferenceZipV2.ts",
+      "bytes": 12092,
+      "sha256": "de6e9d8146fdba601b72a401da3b017f646d12faf8fb6c2419fb5d5c01736a32",
+      "git": "7aec7c9e1cc2e896ccaf2b3217bd0cd867e639ce"
+    },
+    {
+      "name": "runners/actual-worker.test.ts",
+      "bytes": 3772,
+      "sha256": "a1597b8a7856e558c29a2e9d31d2888c5f5c3a5e0c9e15a04cce6aff817be996",
+      "git": "d9ad16f975127db2c20735d8c59b86cf77b042fe"
+    },
+    {
+      "name": "runners/build-gates.py",
+      "bytes": 2727,
+      "sha256": "5f9ee56cb854c6d650026519c82614e7c5cf4f2e3fb6fb78cd8a7aae5a0b71d7",
+      "git": "4e07bf4f851085cb89cafcd78ce3414996755854"
+    },
+    {
+      "name": "runners/independent-zip.py",
+      "bytes": 2991,
+      "sha256": "77873eef05fb911541364cda027d88834213a782fc70e387cf840c0ae9b4796b",
+      "git": "adf8ca33a20382c3c7992420d9a53614a0a7416f"
+    },
+    {
+      "name": "runners/run-actual.py",
+      "bytes": 2257,
+      "sha256": "066e028be1f0d5a25e56ab9d1820c8057bf3ab6555486cab4a2259a0e1e712fa",
+      "git": "5a474fd811ca173eb85092232fd9d4dcfde3f796"
+    },
+    {
+      "name": "runners/stage-target-tsc.py",
+      "bytes": 9860,
+      "sha256": "d2d11e350ee4a811dfe9f8c1507d6068b76e3107de2961252e03abdec8344f11",
+      "git": "c10f6a8510403f1228cfe32ae65fd6af87c79311"
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-stage.json",
+      "bytes": 1073,
+      "sha256": "b0751a836b8ed818f6b86406a76831b7da944846c90f43039b16bcf7ace2fbb6",
+      "git": "db13fed127dd46498405ec6513d5939719105ac9"
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-target.json",
+      "bytes": 874,
+      "sha256": "638e4c5d9c3fdd4c1bfc41fd74b5ef6cec84aa02b549159d5edc45d3402e853d",
+      "git": "58cf19e06e3c0a21ee2e8b55c376f80c565b58ff"
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-target.log",
+      "bytes": 233,
+      "sha256": "f21da7ea318abb05e34539ee2e26a6947ac8631730ab58c3b7c95ffa818d2e23",
+      "git": "df71ffe89112e3a2340414d084f074599c19aa77"
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-app-tsc.json",
+      "bytes": 485,
+      "sha256": "5154b1e9699ffd8b7fce2e06b81a4d5aad0741491b2ca175abfd19e1d6bb92e2",
+      "git": "c3fd02df804aebccb93dd03741352a2ca5ba1802"
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-app-tsc.log",
+      "bytes": 408,
+      "sha256": "2729397de9a64251eee7dbab3bac446cfbdbd18fdfdd21bf266b6fa9d70de022",
+      "git": "4e33901f2f4e949f3a1b2edccb8bbf91f0a222fd"
+    }
+  ]
+}

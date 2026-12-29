@@ -1,0 +1,34 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1339,
+    "5fd9e04e0cbc375ae46b78963c474ba115d662e1894f17260ebc8e55d16a594f"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/continuationDrawingSetPreflightV1.test.ts",
+    "src/lib/continuationDrawingSetScheduleSvgV1.test.ts",
+    "src/lib/continuationScheduleReferenceZipV1.test.ts",
+    "src/lib/continuationScheduleTableReferenceV2.test.ts",
+    "src/lib/continuationScheduleReferenceZipV2.test.ts"
+  ],
+  "logSHA": "f21da7ea318abb05e34539ee2e26a6947ac8631730ab58c3b7c95ffa818d2e23",
+  "MemAvailableKiB": 6020676,
+  "sourceExact": true,
+  "expectedCounts": [
+    5,
+    18
+  ],
+  "exactCounts": true,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
