@@ -1,0 +1,49 @@
+{
+  "terminal": "SOURCE_SCREEN_RECOVERY_AND_EARLY_SOURCE_SCRIPT_ERRORS",
+  "codec": "ordered base64 text chunks gzip UTF8 JSON path -> base64 raw bytes",
+  "rawJSON": {
+    "bytes": 149419,
+    "sha256": "b802b4f08b89a034052add4d8808f464ef82def8f55523f877b908ac38eaca84",
+    "git": "372a8095e56ff83beb37a0fe274afd397c5017a6"
+  },
+  "gzip": {
+    "bytes": 26248,
+    "sha256": "869bfe9403a6acfbab6777f68c325cb8b091c34cee4e73edeb169b4efafa5e4e",
+    "git": "9a4289eb03a9a63c35287caa1c5fd739e8107c21"
+  },
+  "parts": [
+    {
+      "filename": "part-01.gz.b64",
+      "bytes": 35001,
+      "sha256": "ab25396f88353a66a5f0820d19088cd3c9432f2e12a2feb94b3381a09a5181e9",
+      "git": "885ae3bbc8fecf84df9e3920e00eea8c916d51db"
+    }
+  ],
+  "files": {
+    "source-screen.json": {
+      "bytes": 99650,
+      "sha256": "a843f927f48ef628cd735ca677c4c557bb5230b7d62a43a395a8a92a944601bc",
+      "git": "13ff6121531485ffd864e4940d6e03a86f6a2202"
+    },
+    "source-screen-initial.py": {
+      "bytes": 4230,
+      "sha256": "6224941ef10e6b1da4c1b560d520c2002c8da87503df868e0dff8406ff646340",
+      "git": "d2247ccb5aa7b5e7d56dc5b11e4ba73a2e07d69c"
+    },
+    "source-screen-v1.py": {
+      "bytes": 4205,
+      "sha256": "d01c3534b005e20d7c67d51eb0b076fc75919441c5bf42633da0f54e659fce38",
+      "git": "fda6d38398f338f34e976a60624d234a04e97d4c"
+    },
+    "joint-source-nine-initial.py": {
+      "bytes": 3452,
+      "sha256": "364686d7e9b5c3e9c43c2f8d6cd6c515dae828b928d720ac4babd90b6258b9ef",
+      "git": "6ec0f136f9e69d0f08c70585fd17a0acd8523166"
+    }
+  },
+  "initialSourceErrors": [
+    "prelude new variable was parsed tuple not raw triangles",
+    "prelude L namespace shadowed directory, corrected local variable only"
+  ],
+  "actualBlender": false
+}

@@ -1,0 +1,130 @@
+{
+  "status": "PASS_SOURCE_ONLY_M10_REFERENCE_GENERATION_PROTOCOL",
+  "manufacturer": "Opticon",
+  "sku": "M-10-USB-WHT",
+  "sourceNominalWDH": [
+    76,
+    70,
+    139.5
+  ],
+  "sourceBodyDatum": [
+    76,
+    41.2,
+    120
+  ],
+  "sourceBaseWidth": 72,
+  "sourceTiltForwardBackward": [
+    60,
+    15
+  ],
+  "sourceCableLengthMm": 2100,
+  "priorSeparateShioriHostGit": "bf352743dba87b6d869f3773b7e5667640adf803",
+  "priorNativeShioriGit": "a89333cd486f48a6bf101757b1e8bd591fbcb6b8",
+  "nearMidFarTriangles": [
+    436,
+    340,
+    292
+  ],
+  "raysPerLOD": 18,
+  "syntheticChecks": 48,
+  "analyticVisibleAnchors": 9,
+  "actualBlender": false,
+  "sourceOpticalApertureDimensions": null,
+  "actualFit": null,
+  "manufacturerExactLikeness": false,
+  "nativeAdmission": false,
+  "physicalAdmission": false,
+  "wholeVisual": "HOLD",
+  "entries": [
+    {
+      "path": "PREREG.md",
+      "gitBlob": "dd5ce2bc47504c598d913e22e01258214996c22a",
+      "sha256": "933050ea3ccef2a9c9e06072d259c5096e0dab7d5832bd60821be2bfc587db2e",
+      "bytes": 6759
+    },
+    {
+      "path": "inventory.py",
+      "gitBlob": "60f041fb814340ba90884da3d77d408f32a02aa0",
+      "sha256": "72d3fefeabc4281df28d11557d002da3034c1770a4322a1fa4d41be11bc4021d",
+      "bytes": 3445
+    },
+    {
+      "path": "inventory-receipt.json",
+      "gitBlob": "b8f4e94273fec03f21d6a25aa7d2b818587b2a4a",
+      "sha256": "395b8cca75088531c9ed246b06e956bf66a1bcff9bde26ddc9f544fda1bc41bd",
+      "bytes": 2793
+    },
+    {
+      "path": "geometry.py",
+      "gitBlob": "a45e63e04c0d67afb9bd5e039ff8c2d28c759180",
+      "sha256": "98adcb5089677e0361be345221f7b00a6ec437ad379f531351372962fb6c8de2",
+      "bytes": 5581
+    },
+    {
+      "path": "generate.py",
+      "gitBlob": "7c76341312201d3f07fd3442a47d30669ee848c9",
+      "sha256": "837cdc75963a2215c124d07f07d0f5d34c79ecdc9f9e159f8b4737e6f4dfcda6",
+      "bytes": 2490
+    },
+    {
+      "path": "verify.py",
+      "gitBlob": "ab750d995129db8b1406bf3d4cef5cd5a1389305",
+      "sha256": "c85b724726e33649d204560cffcc697580ced94c62c627c2562cf3cb9dc3ff8e",
+      "bytes": 11444
+    },
+    {
+      "path": "test-synthetic.py",
+      "gitBlob": "31aac131674f317b13fc0bb7c3b9c1f0777a45fb",
+      "sha256": "d80a8b6eba1ae2daf47359283906c7f90f919295fb871729277a7726c29d910a",
+      "bytes": 4708
+    },
+    {
+      "path": "static-receipt.json",
+      "gitBlob": "24e129117aa07b3f021b3e5f1f83d9f990e99e6c",
+      "sha256": "8636c398bba9f879598de328ecf82e5abd53587d8a7c2a8a2997fb0aae9461ca",
+      "bytes": 14019
+    },
+    {
+      "path": "synthetic-receipt.json",
+      "gitBlob": "2e06b26a79597febabe57351793949ae5c54e893",
+      "sha256": "84613b344345ec810302ec941f30e53a33a6be1ad58690c174e8626e44b3e474",
+      "bytes": 6277
+    },
+    {
+      "path": "studio.py",
+      "gitBlob": "8929fb3daee1db5a234a83a7944f9a488b21f4f5",
+      "sha256": "5ee1401941159e7a046ac0d6fe993e530445c6b1d61747916a1df7ed5222c727",
+      "bytes": 6631
+    },
+    {
+      "path": "studio-preflight.py",
+      "gitBlob": "63c44d5ae2e91f342ff83a77d781c5fcb65bb8c7",
+      "sha256": "b89d1b875e34fed8a783112f07c42c89b5b181c83f0aa04074548850239b0f18",
+      "bytes": 1016
+    },
+    {
+      "path": "studio-preflight.json",
+      "gitBlob": "9571210df86d25f65621234f742f7673d5a8824a",
+      "sha256": "0e894a8cc9598872e9670c7bbfa9c8c628bcd12c0d723d66032882daf4bc4f02",
+      "bytes": 460
+    },
+    {
+      "path": "source-visibility.py",
+      "gitBlob": "d8f13e01b687d77f0af0f91910d5736849ef8f27",
+      "sha256": "00092bbba94755d08ce2d56be4a11bd8384ee0a6cab206b3f753c92285abce68",
+      "bytes": 1416
+    },
+    {
+      "path": "source-visibility-receipt.json",
+      "gitBlob": "a6d9ea3074fe382206e7d240a8da4c75fbb94e95",
+      "sha256": "40e60d171127e62f4110d1a90e276d7fb6636c22b02cbb60def3c82df60268b5",
+      "bytes": 1771
+    },
+    {
+      "path": "run-future.py",
+      "gitBlob": "adced7138681e0735915606125648133e5184365",
+      "sha256": "aa18d62a5b1ceef255aef37105328e64cf0ed16ce81c1c087e6befd934e0ae26",
+      "bytes": 4356
+    }
+  ]
+}

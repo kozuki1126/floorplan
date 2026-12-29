@@ -1,0 +1,109 @@
+{
+  "status": "SOURCE_GAP_AND_SKU_DEDUP_REFERENCE_ONLY",
+  "ledgerRows": 157,
+  "ledgerSHA": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlogRows": 64,
+  "backlogSHA": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+  "sourceDataFilesChecked": 13,
+  "sourceHits": [],
+  "pilotZipListsChecked": 166,
+  "pilotMemberHits": [],
+  "sourceNative": {
+    "SHIORI": {
+      "sha": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+      "fixtures": 15,
+      "scannerExact": 0,
+      "checkout": [
+        {
+          "id": "fixture-fictional-retail-shiori-margin-20261228-checkout",
+          "model": "61-830-18-1",
+          "poseMm": [
+            1600,
+            7800,
+            1200,
+            600,
+            1100,
+            0
+          ]
+        }
+      ]
+    },
+    "HIBIKI": {
+      "sha": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "fixtures": 28,
+      "scannerExact": 0,
+      "checkout": [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "model": "61-838-6-1",
+          "poseMm": [
+            7200,
+            14200,
+            1200,
+            600,
+            910,
+            180
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-cash-2",
+          "model": "61-838-6-1",
+          "poseMm": [
+            9400,
+            14200,
+            1200,
+            600,
+            910,
+            180
+          ]
+        }
+      ]
+    },
+    "LOCAL MART": {
+      "sha": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "fixtures": 21,
+      "scannerExact": 0,
+      "checkout": [
+        {
+          "id": "fx-mart-pos",
+          "model": "WebSpeezaSL-S",
+          "poseMm": [
+            350,
+            7400,
+            1700,
+            450,
+            1380,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "SHIORISmallTopArithmetic": {
+    "boundsMm": [
+      -600,
+      100,
+      600,
+      300
+    ],
+    "nominalDepthMm": 200,
+    "scannerNominalWDH": [
+      76,
+      70,
+      139.5
+    ],
+    "depthResidualMm": 130,
+    "widthResidualMm": 1124,
+    "ifCenteredVerticalReferenceFLMm": 1239.5,
+    "actualScannerSupportProbesExecuted": false,
+    "priorSCDDifferentCandidateActual9Probes": true,
+    "actualPlacement": null,
+    "physicalFit": null,
+    "coexistenceNotVerified": true
+  },
+  "SHIORIPriorReceiptSHA": "817180a28725c5f1e6f669cb77a7ae77119749c530bb2909c865650cd76a008e",
+  "gap": "BL029 SHIORI/LOCAL MART separate peripheral requirement unspecified; standalone scanner optional, HIBIKI integrated scanning may be present in future",
+  "nativeMutation": false,
+  "physicalAdmission": false,
+  "nativeAdmission": false
+}

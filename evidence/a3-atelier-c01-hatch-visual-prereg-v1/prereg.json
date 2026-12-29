@@ -1,0 +1,172 @@
+{
+  "terminal": "ATELIER_C01_NATIVE_HATCH_FIXED_VISUAL_GATE_SOURCE_PREREG_ONLY",
+  "priorSourceAuditGit": "5a98f80249b29d4004bc08a619f3c64e1c4582ab",
+  "typedHatchSourcePreregGit": "9f1d40e5ec304008fe2017d625b4cce3cd0b1054",
+  "historicalOrdinarySvgSHA256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+  "historicalOrdinaryPngSHA256": "3bcd5436c30cb6b544af48da9632432ddf6bfaad4dadfbf0ba61243e345aa833",
+  "sourcePngSize": [
+    1400,
+    990
+  ],
+  "actualSourceC01Visible": true,
+  "exactPhaseOriginSvg": [
+    0,
+    0
+  ],
+  "tileSvg": 14,
+  "controls": {
+    "mainSalesTop": {
+      "roi": [
+        434,
+        336,
+        532,
+        378
+      ],
+      "completeTiles": 21,
+      "sourceSignals": {
+        "line": {
+          "phaseMedianRGB": [
+            212.0,
+            198.0,
+            157.0
+          ],
+          "apparentCoverage": 0.17414152863288596,
+          "phasePixelCount": 32
+        },
+        "dot": {
+          "phaseMedianRGB": [
+            166.5,
+            166.0,
+            144.0
+          ],
+          "apparentCoverage": 0.4640639892835982,
+          "phasePixelCount": 4
+        },
+        "background": {
+          "phaseMedianRGB": [
+            239.0,
+            218.0,
+            164.0
+          ],
+          "apparentCoverage": 0.0,
+          "phasePixelCount": 116
+        }
+      }
+    },
+    "mainSalesLower": {
+      "roi": [
+        434,
+        378,
+        532,
+        420
+      ],
+      "completeTiles": 21,
+      "sourceSignals": {
+        "line": {
+          "phaseMedianRGB": [
+            212.0,
+            198.0,
+            157.0
+          ],
+          "apparentCoverage": 0.17414152863288596,
+          "phasePixelCount": 32
+        },
+        "dot": {
+          "phaseMedianRGB": [
+            166.5,
+            166.0,
+            144.0
+          ],
+          "apparentCoverage": 0.4640639892835982,
+          "phasePixelCount": 4
+        },
+        "background": {
+          "phaseMedianRGB": [
+            239.0,
+            218.0,
+            164.0
+          ],
+          "apparentCoverage": 0.0,
+          "phasePixelCount": 116
+        }
+      }
+    },
+    "lightAisle": {
+      "roi": [
+        448,
+        266,
+        532,
+        308
+      ],
+      "completeTiles": 18,
+      "sourceSignals": {
+        "line": {
+          "phaseMedianRGB": [
+            218.0,
+            219.0,
+            215.0
+          ],
+          "apparentCoverage": 0.17198810199274428,
+          "phasePixelCount": 32
+        },
+        "dot": {
+          "phaseMedianRGB": [
+            170.0,
+            179.5,
+            181.5
+          ],
+          "apparentCoverage": 0.46478740049173844,
+          "phasePixelCount": 4
+        },
+        "background": {
+          "phaseMedianRGB": [
+            246.0,
+            243.0,
+            234.0
+          ],
+          "apparentCoverage": 0.0,
+          "phasePixelCount": 116
+        }
+      }
+    }
+  },
+  "criteria": {
+    "scope": "future full native C01 PDF at same1400\u00d7990, independent exact native operator/tile audit required first",
+    "backgroundMedianMaxChannelDeltaDN": 3,
+    "lineApparentCoverageMin": 0.1,
+    "dotApparentCoverageMinusLineMin": 0.15,
+    "sourceVsPdfLineAndDotApparentCoverageAbsoluteDiffMax": 0.12,
+    "phaseTemplateNormalizedCorrelationAtBestLagMin": 0.9,
+    "phaseBestLagMaxSvgPixels": 1,
+    "phaseSearchLagsSvgPixels": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "phaseTemplateProjection": "per-pixel RGB projected from own ROI median background toward authored C01 RGB(82,107,121), same source-derived phase masks and tile medians; no after-PDF ROI changes",
+    "noPaperOrJisClaim": true,
+    "noSourceChanges": true,
+    "visualReviewRequired": true
+  },
+  "edgeClipGate": "Exact source operator audit verifies all567 tiles/one polygon clip and per-tile clips; separate isolated source-pattern-only reference may be preregistered for outside-clip raster controls before actual. Ordinary full drawing C01 boundary overlaps walls; do not infer no hatch bleed from whole drawing raster alone.",
+  "inheritance": "ordinary current schedule overlap, missing zone6 plan marker and mixed codes are inherited; improved private drawing is separate source with new font pack and no source repair by conversion",
+  "fontRisk": "old332 glyph pack covers ordinary218, private improved234 requires separate union348; no fallback.",
+  "sourceRisk": "existing raster Canvas pattern path requires createCanvas; standard worker supplies OffscreenCanvas, native sink remains separate.",
+  "sourceOnly": true,
+  "actualNativePdfProduced": false,
+  "adoption": false,
+  "files": {
+    "source-phase-audit.json": {
+      "bytes": 52098,
+      "sha256": "193dd87cf304fc9957dd434746ecf5b8cd712bb8130f6724451e04e970fa687f",
+      "git": "7116bf8e6a6c0fa84da4756a6aef55620f5f4579"
+    },
+    "source-phase-audit.py": {
+      "bytes": 2563,
+      "sha256": "9d6c1fc374580a4710b0ab5c08706b160009e0ca0da3a25e873a40dd74327d0d",
+      "git": "f21cfb7c635e74cfbdc901d38aee178b2d635bba"
+    }
+  }
+}
