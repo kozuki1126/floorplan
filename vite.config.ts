@@ -13,6 +13,7 @@ import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPri
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
 import {resolveFosPrivateReferenceBuildV1,transformFosPrivateReferenceAppV1} from './src/lib/fosPrivateReferenceBuildTransformV1';
 import {resolveHibikiLinkedPrimaryPrivateBuildV4,transformHibikiLinkedPrimaryPrivateAppV4,transformHibikiLinkedPrimaryPrivatePanelV4} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV4';
+import {resolveHibikiHierarchyReferenceBuildV1,transformHibikiHierarchyReferenceAppV1,transformHibikiHierarchyReferencePanelV1} from './src/lib/hibikiHierarchyReferencePrivateBuildV1';
 import {resolveHibikiNativeContinuationPdfBuildV1,transformHibikiNativeContinuationPdfAppV1,transformHibikiNativeContinuationPdfPanelV1} from './src/lib/hibikiNativeContinuationPdfPrivateBuildV1';
 import {resolveHibikiFullNativePdfBuildV2,transformHibikiFullNativePdfAppV2,transformHibikiFullNativePdfPanelV2} from './src/lib/hibikiFullNativePdfPrivateBuildV2';
 import {A3_NATIVE_VECTOR_FONT_SPEC_V1} from './src/lib/a3NativeVectorFontSpecV1';
@@ -27,6 +28,7 @@ import {resolveFloorPointCompactTouchBuildV1,transformFloorPointCompactEditorV1,
 
 // Private source pilots only. Neither alias participates in the ordinary graph
 // unless its exact developer flag is explicitly set to the literal value 1.
+const hibikiHierarchyReferencePrivate=resolveHibikiHierarchyReferenceBuildV1(process.env);
 const floorPointPilot=process.env.VITE_FLOOR_POINT_PLACEMENT_PILOT==='1';
 const fictionalCatalogPilot=process.env.VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE==='1';
 const privateW5=resolvePrivateWalkthroughBuildV4(process.env);
@@ -83,8 +85,8 @@ const hibikiLinkedPrimaryPlugin:Plugin={name:'floorplan-private-hibiki-linked-pr
 }};
 const hibikiLinkedPrimaryV4Plugin:Plugin={name:'floorplan-private-hibiki-linked-primary-v4',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
-  if(path===openingPairAppPath)return {code:transformHibikiLinkedPrimaryPrivateAppV4(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
-  if(path===openingPairPanelPath)return {code:transformHibikiLinkedPrimaryPrivatePanelV4(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===openingPairAppPath)return {code:(hibikiHierarchyReferencePrivate?transformHibikiHierarchyReferenceAppV1:transformHibikiLinkedPrimaryPrivateAppV4)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===openingPairPanelPath)return {code:(hibikiHierarchyReferencePrivate?transformHibikiHierarchyReferencePanelV1:transformHibikiLinkedPrimaryPrivatePanelV4)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   return null;
 }};
@@ -146,7 +148,7 @@ const pilotAliases=[
 ];
 export default defineConfig({
   assetsInclude: ['**/*.glb'],
-  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...(yoruHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_YORU_HIERARCHY_REFERENCE_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
+  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...(yoruHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_YORU_HIERARCHY_REFERENCE_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_HIBIKI_HIERARCHY_V1__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
   plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(yoruHierarchyReferencePrivate?[yoruHierarchyReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(archiveGeneratedV3Private?[equipmentPrivateTransportPlugin]:[]),...(externalBuiltinDeliveryV1?[externalBuiltinDeliveryPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]),...(floorPointKeyboardAnchor?[floorPointKeyboardAnchorPlugin]:[]),...(floorPointIme?[floorPointImePlugin]:[]),...(floorPointCompactTouch?[floorPointCompactTouchPlugin]:[]), react(), viteSingleFile()],
   build: {
