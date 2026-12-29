@@ -1,0 +1,155 @@
+{
+  "schema": "east34-entry-source-v1",
+  "scope": "Source-only static proposal for fictional standalone café. No Blender import/render/package/video/physical-accessibility admission; 1490 dev source and exact historical current East34 raw GLB; closed-door hard cut. No source design mutation.",
+  "source": {
+    "runtimeCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+    "nativePath": "assets/samples/fictional-projects/east-court.floorplan.json",
+    "nativeGit": "3f96da480f7845b4ccd401604dddbf480bbf7ee2",
+    "nativeSha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "canonicalNativeSHA256": "b480b2f91876006363c8f63d7dba8a4609c5b667fcc5d5ad8ba26cd94f66da3a",
+    "rawGlbSha256": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30",
+    "rawGlbBytes": 9784252,
+    "existingExactSourceArchiveLocal": "/tmp/cafe-tabletop-context-v1/east-current/offline-cg-result-east-court-b-v1/worker/offline-diagnostic.glb",
+    "workerReceiptSha256": "ef62a5c26127f8ab96506fab0180bec67b87477c809fc6b4e2dce44f6fb2f8cc",
+    "contextReceiptSha256": "7d9b65c29ac143deed1c65dc4300bfcb4d18aacda3455a5d9147f10ae58ce143",
+    "site3DescriptorSha256": "9124a88799e6c1dd6aba4ce0d332c083b5f1d17d5f16224920e4815db670f501",
+    "site3ContextGeometrySha256": "071e02564f8274cd61dcddc3cdc9f8464b8554ea4de05a8eaa4ee0473698c72a",
+    "eastCourtContextSha256": "dd1c7422c4a74daa7bf6f1eb6f91b00e100bbeeacfae5bf2f24b0635af679559",
+    "walkthroughPlanV1Git": "d09891ed41fa8cf50198ae63a08cde19ebc8b9da",
+    "walkthroughPlanV1SHA256": "4d2d0fe6537a09cb2057f70a00891c1065eea97ae86cfe1d9246ea22db1ee1e5",
+    "walkthroughCameraMathV1Git": "bb72888ee3386b18adaaa8679a3e3a56e1e43291"
+  },
+  "sourceResults": {
+    "sidecarSHA256": "a4d0d171014493759189e400bd281a776d83617550733f1798feef65267b6e14",
+    "cameraMathSHA256": "c763a710f40fba476b2feee60b41d74496810b218eab86523cbcb4a0aa20df5a",
+    "mathTerminal": "SOURCE_CAMERA_MATH_PASS_NO_PACKAGE_ADMISSION",
+    "poseSetSHA256": "c5a971e8115444ea35751bc13982b96b4b73a845ea0fdacf0f55692be9d9e66c",
+    "framesSHA256": "a643f5e4a629a06607590f57c4db73d654d59f49b6dee40173819d810094b51a",
+    "rawTerminal": "SOURCE_RAW_GLTF_ROUTE_SCOPED_PASS_NO_RENDERER_ADMISSION",
+    "rawProofSHA256": "207babb15bfe643acf0a89c9678527ee5791b128a243bc21745daee13acbd31a",
+    "frames": 18,
+    "fps": 4,
+    "durationSeconds": 4.5,
+    "rawTriangles": 189990,
+    "ownerGroups": 697,
+    "bodySamples": 183,
+    "nearRays": 915,
+    "nearHits": 0,
+    "bodyRadiusMm": 350,
+    "minBoundariesMm": [
+      700,
+      400,
+      420
+    ],
+    "minimumMarginsPx": [
+      15.49979655,
+      21.14395568,
+      13.45951078
+    ],
+    "closedDoorFirstHitNodes": [
+      162,
+      163
+    ],
+    "closedDoorFirstHitDistancesM": [
+      0.34580000061,
+      0.41620000061
+    ]
+  },
+  "nextActualPrereg": {
+    "guard": "Do not execute until root approval and available RAM; fresh exact import-only proof first, then stills, then independent visual review; no renderer/video claim based on this source plan.",
+    "staticGate": [
+      "Verify exact raw GLB, 1490 native source, camera mathematics, source context recipe, existing CG-only source lineage. If exact existing context builder absent, HOLD.",
+      "Native triangle count 189990 (raw lines separately typed; any derivative has independent exact lineage), preserve original geometry/fixture identities/closed door poses, exact camera positions and source floor/ceiling; CG context separately classified.",
+      "Actual importer owner resolver nearest selectableId/proven opening identity; compare exact known raw first-hit node owner, distances <=0.005m; all 183 body checks >=350mm and 915 near rays zero. Exterior grade/ramp/street independently verify actual context surface and no outside unknown terrain, no physical passage.",
+      "Freeze full source fingerprints, materials/light, per-frame dense masks, camera lens/aspect; no threshold relaxation. Whole quality HOLD until actual visual review."
+    ],
+    "firstCapture": {
+      "frames": [
+        2,
+        8,
+        14
+      ],
+      "width": 640,
+      "height": 360,
+      "samples": 32,
+      "cpuThreads": 1,
+      "seed": 17,
+      "scope": "3 exact anchor stills; do not assemble video or treat stills as motion. Exterior sign legibility, closed door visibility, interior merchandising/lighting/texture judged actual, all source invariants gate."
+    },
+    "thenPilot": {
+      "width": 320,
+      "height": 180,
+      "samples": 32,
+      "cpuThreads": 1,
+      "frames": 18,
+      "fps": 4,
+      "durationSeconds": 4.5,
+      "interpolation": false,
+      "audio": false,
+      "hardCutsAtFrames": [
+        6,
+        12
+      ],
+      "encoder": "FFmpeg silent H264 only after all immutable native rendered frames verify exact order, frame hashes, PTS and decoded similarity. Retain per-shot natural editorial cut, no fake in-between.",
+      "resource": "serial CPU1, minimum 4.5e6 KiB free; exact root budget and ETA from three anchor captures; stop on source drift/oom/partial receipt; no render claims if HOLD."
+    },
+    "production": "24fps 108 planned frames would require separate source math and render/temporal quality/memory gates. No in-app or AAA final.",
+    "tenant": "No inferred landlord shared corridor. ATELIER source lacks actual common floor/ceiling; tenant external continuity remains HOLD."
+  },
+  "artifacts": [
+    {
+      "name": "sidecar.json",
+      "oid": "5494c0e1fdf6006e371df789e2e9b3e104ad2988",
+      "characters": 4329
+    },
+    {
+      "name": "camera-math.json",
+      "oid": "0096efce87474f9638795b163faed8131bcc1ff4",
+      "characters": 22458
+    },
+    {
+      "name": "raw-route-proof.py",
+      "oid": "b9f13f06883ef557e503818bb0d51a5bea2ce66c",
+      "characters": 11801
+    },
+    {
+      "name": "diagram-generator.py",
+      "oid": "639780bf2b7998ca7cc7fa645119bf1f4df17e26",
+      "characters": 34253
+    },
+    {
+      "name": "route.svg",
+      "oid": "a2fdb1a5e7af79580d7dec84f05fa69b424f6064",
+      "characters": 13088
+    },
+    {
+      "name": "raw-route-proof.json",
+      "oid": "4f61f0850091389b5dbc358e59eaac92b7b6d49d",
+      "characters": 38613
+    }
+  ],
+  "diagram": {
+    "sha256": "afd252b25e2ab707c3aff3f9da689d0873f206d78f7dc22cb7f06b38b595e6b0",
+    "bytes": 192303,
+    "format": "PNG",
+    "dimensions": [
+      1480,
+      1080
+    ],
+    "svgSha256": "c32be78b9dfac9f5024c6c2901a89e273a21ef57685011e046ea5364d118e2e0",
+    "parts": [
+      {
+        "name": "route.png.part-00.base64",
+        "oid": "6f5f12c7e40f52e8c5e4759cd00036e766ddbf54",
+        "rawSha256": "cc7e84f662b2de57dd116d301cb97553e0a97fd76961c46440a309ffad44c548",
+        "rawBytes": 98304
+      },
+      {
+        "name": "route.png.part-01.base64",
+        "oid": "877920f560490da1b67498e221b327919d45ed0c",
+        "rawSha256": "b97ed1ae50d6ac5a28f508718a54f4f1268183b3c70241e0637dbaecbf9fd746",
+        "rawBytes": 93999
+      }
+    ]
+  }
+}
