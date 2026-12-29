@@ -1,0 +1,124 @@
+{
+  "terminal": "W1_FRAME0_HIRES192_CROP_SOURCE_PREREG_ONLY",
+  "priorW1Actual192": "b273c78ab82d78748a665cc7108b584d425e97bf",
+  "priorGuidedHOLD": "afd7953e4b8be0e32281ef0217a798b1b09ef6cc",
+  "priorSemanticHybridHOLD": "71688d69105ad091500e53003d9ef8a66ec2ccf4",
+  "source": {
+    "W1CaptureReceiptSHA": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+    "W1Reference192PNG": "05926710f5e748d091e9cd2b63cb77fdb092c4af011541bbb76b9e07af328739",
+    "W1Reference192EXR": "80d3fea4808cc1cf26198b7e67bf614f34ef6fd2b2aa529722b297da5d920714",
+    "sourcePermit": "3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c",
+    "ownerNPZ": "12aea56c927905b94eab4315db5980228f9d675a1a4df80ed42fd04cde1632f1",
+    "sourcePlan": "449a2c1c4cb45baf4b9876c16dd986b57d420ee0",
+    "triangles": 71516,
+    "frame": 0,
+    "cameraLensMm": 24,
+    "sourceOldRoleCounts": {
+      "coatCloth": 429,
+      "jacketCloth": 348,
+      "coatHangerLeft": 1,
+      "coatHangerRight": 3,
+      "jacketHangerLeft": 3,
+      "jacketHangerRight": 2,
+      "coatHook": 0,
+      "jacketHook": 0
+    }
+  },
+  "experiment": {
+    "arms": [
+      "A0 full320×180",
+      "B true1280×720 render-region crop160×270",
+      "A1 full320×180"
+    ],
+    "fixedSamples": [
+      192,
+      192,
+      192
+    ],
+    "seed": 17,
+    "threads": 1,
+    "noDenoise": true,
+    "noAdaptive": true,
+    "oneVariable": "spatial sample grid + fixed render output region only, same camera frustum/material/light/geometry",
+    "cropXYXY": [
+      1080,
+      360,
+      1240,
+      630
+    ],
+    "cropBinaryBounds": [
+      0.84375,
+      0.96875,
+      0.125,
+      0.5
+    ],
+    "sourceGeometryProof": "all high-res crop source rays known; existing jacket and coat full projected bbox from source proof inside region; owner mask saved",
+    "lowPureROIs": {
+      "coat": [
+        294,
+        104,
+        299,
+        114
+      ],
+      "jacket": [
+        282,
+        104,
+        288,
+        112
+      ],
+      "eastWall": [
+        304,
+        98,
+        308,
+        104
+      ],
+      "floor": [
+        283,
+        138,
+        293,
+        144
+      ]
+    },
+    "gates": {
+      "A0A1Historical192DecodedAndFloatExact": true,
+      "normalizedRichClothAreaRatio": [
+        0.85,
+        1.15
+      ],
+      "visibleExistingHangerSourceRolePixelsAtLeast4xLowres": true,
+      "allLowAndHighROIPrimaryOwnersPure": true,
+      "analytics4xAreaMeanOnly": true,
+      "ROImeanDeltaDNmax": 5,
+      "linearMeanRelMax": 0.05,
+      "linearMedianRelMax": 0.1,
+      "coatHighResSourceEdgeRowsAtLeast60": true,
+      "coatEdgeContrastRatio": [
+        0.8,
+        1.25
+      ],
+      "coatShiftMaxLowPx": 1,
+      "coatWidthReductionMinLowPx": 0.25,
+      "preImportKiB": 4500000,
+      "preArmKiB": 4194304,
+      "minDuringKiB": 3145728,
+      "diskMinMiB": 50,
+      "BPeakRSSBound": "max(A0 peak×1.15,A0 peak+131072KiB)",
+      "cropTimeMax4xFull320": true
+    },
+    "performanceScope": "Report actual crop vs full320 cost and sampled RSS separately; no full1280 or native video efficiency estimate/admission.",
+    "qualityScope": "True spatial sample detail diagnostic crop only, no postprocess or fake texture, no same-pixel parity between different resolution outputs; full higher-resolution presentation remains separate."
+  },
+  "runners": {
+    "render": "4b8b35e8676128dc89b121ae77ccd1a0ef0755b8",
+    "independent": {
+      "oid": "ec87000fc1bd9e6f379f7ea5d505c49af6a44749",
+      "exact": true
+    },
+    "parser": {
+      "oid": "a2566ae3a8ef9aa55bda7e74c6c149234071bc80",
+      "exact": true
+    },
+    "existingLowParser": "d5280404a83540c9aa30ee4c0e4ff902375ad4d0"
+  },
+  "verification": "Source-only outer/generated tail AST, independent AST and low owner ROI actual source read-only verified. No new Blender render, high-res crop, quality or performance actual."
+}

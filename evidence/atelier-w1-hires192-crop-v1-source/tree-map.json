@@ -1,0 +1,39 @@
+{
+  "terminal": "W1_FRAME0_HIRES192_CROP_SOURCE_ONLY_TREE_MAP",
+  "entries": [
+    {
+      "bytes": 14503,
+      "sha256": "0cf8f628d2adad7236493d025a40b8524cbcd3898a28b1a0fd6300991925875a",
+      "git": "4b8b35e8676128dc89b121ae77ccd1a0ef0755b8",
+      "mode": "100644",
+      "path": "atelier-w1-frame0-hires192-crop-v1.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-crop-v1.py"
+    },
+    {
+      "bytes": 2619,
+      "sha256": "39bbb14c2ee1c6da80754821a9cac7b653b439cd1f4c8bce9a2dfcdc398a7870",
+      "git": "a2566ae3a8ef9aa55bda7e74c6c149234071bc80",
+      "mode": "100644",
+      "path": "atelier-w1-frame0-hires192-crop-v1-exr.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-crop-v1-exr.py"
+    },
+    {
+      "bytes": 7997,
+      "sha256": "c6729d3a9873c089fda2dacfb78cc5ffbfd0e4a59e2e21e9849e969fafe09d62",
+      "git": "ec87000fc1bd9e6f379f7ea5d505c49af6a44749",
+      "mode": "100644",
+      "path": "atelier-w1-frame0-hires192-crop-v1-independent.py",
+      "restore": "/tmp/atelier-w1-frame0-hires192-crop-v1-independent.py"
+    },
+    {
+      "bytes": 3886,
+      "sha256": "c062b01dc1b7c782a732ec93cc148d1584f232e36bef674bce82e2f0223a5e7d",
+      "git": "c471b8d113414cf8cc964493b60cc7e46564b25a",
+      "mode": "100644",
+      "path": "PREREG.json"
+    }
+  ],
+  "sourceStatus": "All exact source blobs, no actual new render/crop/EXR/independent receipt. Source outer/generated-tail AST and raw owner ROI proof only. Parent chooses branch evidence destination; no branch move.",
+  "command": "ATELIER_W1_REFERENCE_RECEIPT_SHA=4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87 blender -b -t 1 --python /tmp/atelier-w1-frame0-hires192-crop-v1.py -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c ; after capture actual terminal python /tmp/atelier-w1-frame0-hires192-crop-v1-independent.py",
+  "dependency": "Existing 320x180 EXR parser /tmp/atelier-c2-frame3-linear192-v1-exr.py Git d5280404a83540c9aa30ee4c0e4ff902375ad4d0."
+}

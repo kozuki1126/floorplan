@@ -1,0 +1,37 @@
+"""Independent decoder for single-part uncompressed/ZIP scanline FLOAT RGB OpenEXR only."""
+import struct,zlib,numpy as np
+def decode(b):
+ def need(x,m):
+  if not x:raise ValueError(m)
+ need(b[:4]==b'\x76\x2f\x31\x01','OpenEXR magic');ver=struct.unpack_from('<I',b,4)[0];need(ver&255==2 and (ver&~255) in (0,0x400),'single-part scanline EXR v2 flags')
+ p=8;attrs={}
+ def cstr(buf,i):
+  j=buf.index(0,i);return buf[i:j].decode('ascii'),j+1
+ while b[p]:
+  name,p=cstr(b,p);typ,p=cstr(b,p);n=struct.unpack_from('<I',b,p)[0];p+=4
+  need(name not in attrs and p+n<=len(b),'unique EXR header');attrs[name]=(typ,b[p:p+n]);p+=n
+ p+=1
+ def get(n,t):
+  a,v=attrs[n];need(a==t,'EXR header '+n);return v
+ data=struct.unpack('<4i',get('dataWindow','box2i'));x,y,X,Y=data;w=X-x+1;h=Y-y+1;need((w,h)==(160,270),'EXR exact W1 high-resolution crop data window')
+ disp=struct.unpack('<4i',get('displayWindow','box2i'));need(disp[0]<=x and disp[1]<=y and disp[2]>=X and disp[3]>=Y,'EXR display encloses data')
+ compression=get('compression','compression');need(compression==b'\x03','EXR ZIP scanline compression');need(get('lineOrder','lineOrder')==b'\x00','EXR increasing Y')
+ ch=get('channels','chlist');q=0;names=[]
+ while ch[q]:
+  n,q=cstr(ch,q);pt,lin,xs,ys=struct.unpack_from('<iB3xii',ch,q);q+=16;need(pt==2 and xs==ys==1,'EXR channel type/subsample');names.append(n)
+ need(q==len(ch)-1 and set(names)=={'R','G','B'}and len(names)==3,'EXR exact RGB channels')
+ chunks=(h+15)//16;offs=struct.unpack_from('<'+'Q'*chunks,b,p);p+=8*chunks;need(len(set(offs))==chunks and all(p<=o<len(b)-8 for o in offs),'EXR offset table')
+ out=np.empty((h,w,3),dtype=np.float32);seen=set()
+ for o in offs:
+  sy,n=struct.unpack_from('<ii',b,o);need(y<=sy<=Y and (sy-y)%16==0 and o+8+n<=len(b),'EXR chunk header')
+  rows=min(16,Y-sy+1);raw=b[o+8:o+8+n];size=rows*w*3*4
+  if n<size:
+   d=zlib.decompress(raw);need(len(d)==size,'EXR ZIP exact inflate size')
+   v=np.frombuffer(d,dtype=np.uint8);pred=((np.cumsum(v.astype(np.int64)-128)+128)&255).astype(np.uint8);rawbuf=np.empty(size,dtype=np.uint8);half=(size+1)//2;rawbuf[::2]=pred[:half];rawbuf[1::2]=pred[half:];raw=rawbuf.tobytes()
+  else:need(n==size,'EXR raw fallback exact block bytes')
+  f=np.frombuffer(raw,dtype='<f4').reshape(rows,3,w)
+  for j in range(rows):
+   row=sy-y+j;need(row not in seen,'EXR unique decoded scanline');seen.add(row)
+   for k,chname in enumerate(names):out[row,:,('R','G','B').index(chname)]=f[j,k,:]
+ need(len(seen)==h and np.isfinite(out).all(),'EXR full finite RGB')
+ return out,{'dataWindow':data,'displayWindow':disp,'channels':names,'codec':'ZIP','floatBits':32}
