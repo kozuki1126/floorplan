@@ -1,0 +1,90 @@
+{
+  "terminal": "PASS_V6_INTERIOR_CUT_STATIC_RAW_AND_IMPORTED_BVH_ONLY",
+  "v5HoldBlob": "478e5dab72c78d43ff92ede6fbe3aad412f86c2b",
+  "v6SourceBlob": "f252b26804131b9bd30b03c065dd97280e6a78b1",
+  "instrumentBlob": "4421242c5e5ac59eb7f10e351e373c62832cbfc1",
+  "sameC1AllFieldsJSON": true,
+  "rawTriangles": 59736,
+  "chosen": {
+    "arrival": "A3",
+    "checkout": "C1",
+    "pathLengthM": 1.8499999999999999,
+    "hardCut": true,
+    "continuousViewAdmission": false
+  },
+  "arrival": {
+    "id": "A3",
+    "worldM": [
+      -0.95,
+      -3.95,
+      5.82
+    ],
+    "aim": [
+      -2.4,
+      -0.8,
+      5.05
+    ],
+    "lens": 35,
+    "racks": [
+      "fx-atelier-left2",
+      "fx-atelier-left3"
+    ],
+    "rackClothRays": 37,
+    "gridTotal": 527,
+    "center": {
+      "role": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+      "distance": 3.6540958860112336
+    },
+    "knownView": true
+  },
+  "checkout": {
+    "id": "C1",
+    "worldM": [
+      0.8,
+      -4.55,
+      5.82
+    ],
+    "aim": [
+      2.75,
+      -3.15,
+      5.1
+    ],
+    "lens": 35,
+    "checkoutRays": 159,
+    "gridTotal": 527,
+    "center": {
+      "role": "fx-atelier-checkout",
+      "distance": 2.2895675069384045
+    },
+    "knownView": true
+  },
+  "path": {
+    "lengthM": 1.8499999999999999,
+    "positions": 38,
+    "minRawBodyAABB": 0.8854942107945002,
+    "minCanonicalBodyAABB": 0.7900000000000009,
+    "bodySweepConflicts": [],
+    "planSweepConflicts": [],
+    "passed": true
+  },
+  "importedCross": {
+    "n": 1062,
+    "max": 0.000016894414194723595,
+    "diffs": [],
+    "pathCount": 38,
+    "rawPathCount": 38,
+    "pm": 7.111579181096062e-7,
+    "pathDiff": [],
+    "minBody": 0.35000038146972656
+  },
+  "entryPortal": {
+    "meshCount": 0,
+    "reverseDiagnosticMisses": 460,
+    "reverseUnknownCrossings": 472,
+    "outerCorridorUnknown": true
+  },
+  "actualRendered": false,
+  "qualityAdmission": false,
+  "videoAdmission": false,
+  "sourceMutation": false
+}

@@ -1,0 +1,363 @@
+{
+  "schema": "ghost-precision-v2-full-prereq-resource-scan-v1",
+  "terminal": "GHOST_PRECISION_V2_FULL_VITEST_RESOURCE_RECOVERY_PREREG_SOURCE_ONLY",
+  "source": [
+    1317,
+    "c70aba0eb49005fb1e50b2869d450c227c74355ac690c5c11bd5f24326faa6ce"
+  ],
+  "adoptedGitRef": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "previousCandidatePrereg": "4268c6fbdae645278a778e8f5ac22a859288a01b",
+  "priorTargetResourceRecoveryManifest": "82f71adcc365e2d06512c110f7793b62769c9096",
+  "scope": "Static source/test dependency scan and exact source input recovery pins only; full execution not performed.",
+  "sourceDiscovery": {
+    "candidatePhysicalStage": "/tmp/floor-point-ghost-precision1317-v2-private",
+    "testFileCount": {
+      "src": 499,
+      "scripts": 3,
+      "total": 502
+    },
+    "scan": "Read test files for direct string paths, new URL/readFileSync/readFile imports and raw imports, dynamic variables and tar/zip membership. Distinguish missing literal member path vs actual ZIP file. Checked 42 src test files with filesystem/import-url/glob usages and three scripts tests. Source asset/public paths present in restored stage, prior stage checks 301 asset entries; seven public files; no claim static scan proves every runtime dependency.",
+    "testOutput": "scripts/render-plan-svg-audit.test.ts writes floorplan-a3-audit.svg in cwd; run direct full tests on separate physical source copy to avoid old stage change."
+  },
+  "additionalNativeInputs": [
+    {
+      "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 34530,
+      "sha256": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+      "git": "f1fc6a8950142d2610d3a70b67ead901777a2b1a",
+      "projectId": "fiction-atelier",
+      "name": "ATELIER 8.4 ／ 駅ビル2F・架空アパレル",
+      "revision": "2026-12-27T09:40:00.000Z",
+      "fixtures": 13,
+      "zones": 7,
+      "levels": [
+        "level_ground"
+      ],
+      "version": 4,
+      "consumers": [
+        "src/components/TenantAuthoredGeometryReference.test.ts"
+      ],
+      "recovery": "fetch_file at adopted Git ref, exact SHA256 and Git SHA1 and bytes; independent fetch_blob exact readback; restore original leaf only."
+    },
+    {
+      "path": "evidence/fictional-retail-tenant-convenience-20261227/atelier-v2-concept.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 34692,
+      "sha256": "ab0ebd126b8a934324a744fe73468aad8f6a770be768ec2bca74b33cc91245f0",
+      "git": "b9aa07648b33138f6e3bc97bc3ee1556bd511ebf",
+      "projectId": "fiction-atelier",
+      "name": "ATELIER 8.4 ／ 駅ビル2F・架空アパレル",
+      "revision": "2026-12-27T09:40:00.000Z",
+      "fixtures": 13,
+      "zones": 7,
+      "levels": [
+        "level_ground"
+      ],
+      "version": 4,
+      "consumers": [
+        "src/lib/planPdfTitleInkProbeV1.test.ts"
+      ],
+      "recovery": "fetch_file at adopted Git ref, exact SHA256 and Git SHA1 and bytes; independent fetch_blob exact readback; restore original leaf only."
+    },
+    {
+      "path": "evidence/fictional-retail-tenant-convenience-20261227/localmart.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 40326,
+      "sha256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "git": "7b1c8d3293eaeb7df165bfa02e536e48fd083772",
+      "projectId": "fiction-localmart",
+      "name": "LOCAL MART 10.8 ／ 架空路面コンビニ",
+      "revision": "2026-12-27T09:40:00.000Z",
+      "fixtures": 21,
+      "zones": 8,
+      "levels": [
+        "level_ground"
+      ],
+      "version": 4,
+      "consumers": [
+        "src/lib/operationalReferenceAuditExportV1.test.ts",
+        "src/lib/operationalReferenceAuditV1.test.ts",
+        "scripts/operational-reference-audit-v1.test.ts"
+      ],
+      "recovery": "fetch_file at adopted Git ref, exact SHA256 and Git SHA1 and bytes; independent fetch_blob exact readback; restore original leaf only."
+    },
+    {
+      "path": "evidence/fictional-store-audit-20261227/cafe.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 44379,
+      "sha256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "git": "08720fcc24e9f986c2f97dfe085a07c21daee7e1",
+      "projectId": "business-sample-fictional-cafe-morning-light",
+      "name": "架空店舗｜朝灯珈琲 Morning Light",
+      "revision": "2026-12-27T09:45:08.024Z",
+      "fixtures": 30,
+      "zones": 7,
+      "levels": [
+        "level_ground"
+      ],
+      "version": 4,
+      "consumers": [
+        "src/lib/planPdfTitleInkProbeV1.test.ts"
+      ],
+      "recovery": "fetch_file at adopted Git ref, exact SHA256 and Git SHA1 and bytes; independent fetch_blob exact readback; restore original leaf only."
+    },
+    {
+      "path": "evidence/round14/fixtures/round14-34-zone.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 10134,
+      "sha256": "b796077186cca606d0d5968a6f182a9abbb0ca2370c0b877777193a28748d501",
+      "git": "de0a4c48c174d1309043331b0002affcf2c8a078",
+      "projectId": "project_round14_34_zone",
+      "name": "Round14 34区画・A3性能検証",
+      "revision": "2026-08-10T00:00:00.000Z",
+      "fixtures": 0,
+      "zones": 34,
+      "levels": [
+        "level_ground"
+      ],
+      "version": 4,
+      "consumers": [
+        "src/lib/planSvgAsync.test.ts",
+        "src/lib/planSvgFacadeRailCollisionOnly.test.ts",
+        "src/lib/round14ExportContract.test.ts",
+        "src/lib/svgCanvasRenderer.test.ts"
+      ],
+      "recovery": "fetch_file at adopted Git ref, exact SHA256 and Git SHA1 and bytes; independent fetch_blob exact readback; restore original leaf only."
+    }
+  ],
+  "alreadyRestoredNativeInputs": [
+    {
+      "path": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 38226,
+      "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "git": "304435bc1926646317f9b20b6770f8506897cd1d",
+      "projectId": "business-sample-fictional-ramen-yoru",
+      "name": "架空店舗｜夜凪麺房 YORU",
+      "revision": "2026-12-27T09:45:08.151Z",
+      "fixtures": 24,
+      "levels": [
+        "level_ground"
+      ],
+      "canonicalSourceShape": 4
+    },
+    {
+      "path": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 55795,
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "git": "17b61029a56ad74f28dd3b4ba02adfa8dd1997da",
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "name": "ひびき市場｜近隣食品小売・日配と冷凍食品",
+      "revision": "2026-12-27T09:00:00.000Z",
+      "fixtures": 28,
+      "levels": [
+        "level_ground"
+      ],
+      "canonicalSourceShape": 4
+    }
+  ],
+  "existingArchiveChecks": {
+    "note": "Three literal assets/pilots/...glb paths in ThreePreview.test.ts are ZIP-member strings, not external missing paths. Checked real ZIP central directory for these and other original external model members.",
+    "archives": [
+      {
+        "path": "assets/pilots/hr75bt3-v0.1.0.zip",
+        "bytes": 605275,
+        "members": [
+          "hoshizaki-hr75bt3.glb"
+        ]
+      },
+      {
+        "path": "assets/pilots/m822e-v0.1.1.zip",
+        "bytes": 624490,
+        "members": [
+          "maruzen-m822e-near.glb",
+          "maruzen-m822e-mid.glb",
+          "maruzen-m822e-far.glb"
+        ]
+      },
+      {
+        "path": "assets/pilots/tre-pr-150-v0.1.0.zip",
+        "bytes": 1296359,
+        "members": [
+          "assets/pilots/tre-pr-150/tanico-tre-pr-150-far.glb"
+        ]
+      },
+      {
+        "path": "assets/pilots/tanico-tre-wt180nb-v0.1.0.zip",
+        "bytes": 1278544,
+        "members": [
+          "assets/pilots/tre-wt180-variants/tanico-tre-wt180nb-far.glb"
+        ]
+      },
+      {
+        "path": "assets/pilots/ssb48dt-v0.1.0.zip",
+        "bytes": 840620,
+        "members": [
+          "assets/pilots/ssb48dt/hoshizaki-ssb48dt-far.glb"
+        ]
+      }
+    ],
+    "archiveMemberNamesPresent": true,
+    "sourceAssetHashesAlreadyScopedByStageGate": true
+  },
+  "documentationPackageGate": {
+    "status": "INCOMPLETE_RESOURCE_SCOPE_HOLD_NOT_EXECUTED",
+    "packageCommand": "npm test -- --maxWorkers=1 runs node scripts/check-doc-links.mjs && vitest run --exclude \"evidence/**\" --maxWorkers=1",
+    "originalHistoricalExpectedIndexes": 610,
+    "observedCurrentStaticReadOnlyLinkScan": {
+      "observedIndexes": 158,
+      "linkOccurrences": 99,
+      "missingOccurrences": 43,
+      "missingUnique": 36,
+      "missingTargets": {
+        "artifacts/jis-a3-final/floorplan-a3-pdf-current.png": [
+          "docs/AAA_ROUND13_CHECKPOINT.md"
+        ],
+        "artifacts/round11-final-report/facade-all-floors-front.png": [
+          "docs/AAA_ROUND11_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round11-final-report/facade-base-floor-front.png": [
+          "docs/AAA_ROUND11_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round11-final-report/facade-top-floor-front.png": [
+          "docs/AAA_ROUND11_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round11-final-report/plan-2f-facade-vertical.png": [
+          "docs/AAA_ROUND11_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/desktop-1280-reference-metrics-100-reachability.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/final-desktop-1280-presentation-cold-ready-4825ms.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/final-desktop-1680x960-facade-front-after-home.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/final-desktop-1680x960-split-after-home-reset.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/final-desktop-1680x960-stair-ev-isometric.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/mobile-390x844-full-building-validation-100.png": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/round121-camera-full-front-all-levels-fixed.png": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/round121-camera-full-iso-all-levels-fixed.png": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round12-strict-audit/post/round121-camera-split-front-fixed.png": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md"
+        ],
+        "artifacts/round13-final-hq.png": [
+          "docs/AAA_ROUND13_CHECKPOINT.md"
+        ],
+        "evidence/aaa-20261224-1040/ceiling-ledger-actual.zip": [
+          "docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md"
+        ],
+        "evidence/aaa-20261224-1040/full-suite-final.log": [
+          "docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md"
+        ],
+        "evidence/aaa-20261224-1040/sink-actual.zip": [
+          "docs/AAA_CONTINUOUS_CHECKPOINT_20261224.md"
+        ],
+        "evidence/performance/round12-1-quality-gate.json": [
+          "docs/14_3D性能測定契約.md",
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md"
+        ],
+        "evidence/performance/round12-2-checkpoint-diagnostic.json": [
+          "docs/AAA_ROUND12_2_CHECKPOINT.md"
+        ],
+        "evidence/performance/round14-standardized-profile-1.json": [
+          "docs/AAA_ROUND14_CHECKPOINT.md"
+        ],
+        "evidence/round10/artifact-manifest.json": [
+          "docs/AAA_ROUND12_STATUS_AND_ROADMAP.md"
+        ],
+        "evidence/round14/fixtures/round14-34-zone.floorplan.json": [
+          "docs/AAA_ROUND14_CHECKPOINT.md"
+        ],
+        "evidence/round15/export/runs/run-1.json": [
+          "docs/AAA_ROUND15_CHECKPOINT.md"
+        ],
+        "evidence/round15/mobile/mobile-acceptance.json": [
+          "docs/AAA_ROUND15_CHECKPOINT.md"
+        ],
+        "evidence/round15/performance/quality-gate-r15c.json": [
+          "docs/AAA_ROUND15_CHECKPOINT.md",
+          "docs/AAA_ROUND15_CHECKPOINT.md"
+        ],
+        "evidence/round15/visual/visual-capture.json": [
+          "docs/AAA_ROUND15_CHECKPOINT.md"
+        ],
+        "evidence/round3/README.md": [
+          "docs/AAA_SCORECARD.md"
+        ],
+        "evidence/round4/README.md": [
+          "docs/AAA_SCORECARD.md"
+        ],
+        "evidence/round5/README.md": [
+          "docs/AAA_SCORECARD.md"
+        ],
+        "evidence/round9/README.md": [
+          "docs/AAA_ROUND9_PLAN.md",
+          "docs/AAA_SCORECARD.md"
+        ],
+        "evidence/visual/round12-1/01-presentation-all-level-iso-panels-closed.jpg": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md",
+          "docs/AAA_ROUND12_2_CHECKPOINT.md"
+        ],
+        "evidence/visual/round12-1/02-front-facade-panel-open.jpg": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md",
+          "docs/AAA_ROUND12_2_CHECKPOINT.md"
+        ],
+        "evidence/visual/round12-1/03-front-stair-specs.jpg": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md",
+          "docs/AAA_ROUND12_2_CHECKPOINT.md"
+        ],
+        "evidence/visual/round12-1/04-front-ev-specs.jpg": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md",
+          "docs/AAA_ROUND12_2_CHECKPOINT.md"
+        ],
+        "evidence/visual/round12-1/05-work-split-ui.jpg": [
+          "docs/AAA_ROUND12_1_STATUS_AND_ROADMAP.md"
+        ]
+      }
+    },
+    "currentDocsMd": 157,
+    "currentEvidenceMd": 0,
+    "missingHistoricalExpectedIndexDifference": 452,
+    "remarks": "Only current 158 indexes examined; 43 missing link occurrences/36 distinct paths (21 evidence/15 artifacts); after adding exact native round14 one link may be resolved. Missing452 historical indexes and all those indexes' linked resources unknown until exact adopted tree manifest recovered. Do not claim link gate passed or restore giant archive blindly. Existing HEAD is different/durable dev branch with 794 evidence Markdown and157 docs Markdown (952 indexes incl README), 17,888 evidence files,997 docs files,124 artifacts files. Latest full checkout would not reproduce historical 610 count.",
+    "currentHEADAtScan": "a38b6210cc023e87990c640d1ae7da37d8535aa8",
+    "missingTargetTypes": {
+      "png": 15,
+      "json": 9,
+      "jpg": 5,
+      "md": 4,
+      "zip": 2,
+      "log": 1
+    },
+    "recoveryStrategy": "If full npm gate is needed, acquire exact adopted commit tree metadata with authorized Git operations; select exactly 452 historical evidence Markdown and recursively needed local link targets only, verify each Git OID and original link audit count before official package command. Historical archives/images/ZIPs separate from direct Vitest inputs; no blanket fetch, no skipping or editing check-doc-links."
+  },
+  "directVitestOnlyRunner": {
+    "path": "/tmp/run-floor-point-ghost-precision1317-v2-direct-vitest-full-only.py",
+    "bytes": 8643,
+    "sha256": "b883b50ebb9996e31f1a9c3ed1c14a31d83bc3b388af882a17d12f8134c9de0c",
+    "git": "808707179dfd828c45a9579ba0fd357528b51a63"
+  },
+  "execution": [
+    "Root restores exact 5 native evidence leaves (YORU/HIBIKI two already restored and pinned). No source/test or branch/ref edits.",
+    "Optional dedicated root runner pre→copy→verify→run. Exact prior actual target/TSC/static receipts pinned; A/B/C native shared files equal adopted bytes; exact source and resource inventory current; isolate copy; CPU1 maxWorkers1 and 4194304KiB gate. Direct ./node_modules/.bin/vitest run --maxWorkers=1 --exclude 'evidence/**' unchanged from npm test Vitest selection. Expected 502 files, 5059 tests; capture raw receipt/log and generated A3 SVG. Report direct Vitest only.",
+    "Full package npm test/doc gate remains HOLD until original 610 index scope is recovered and actually executed; no test omission or weakened thresholds."
+  ],
+  "actualFullRun": false,
+  "actualDocumentationGate": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
