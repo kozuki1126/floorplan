@@ -1,0 +1,64 @@
+{
+  "evidence": "MBK-5M distinct 04186 source-only geometry preparation; no Blender raw yet",
+  "terminal": "PASS_MBK5M_04186_SOURCE_COMPONENT_PLAN_ONLY_NOT_MODEL",
+  "sourceURLs": [
+    "https://www.epoch88.com/wp-content/item_spec/MBK-5M.pdf",
+    "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=30"
+  ],
+  "prior4MRawManifest": "750014db2542cf81ffeb6cd96a0f9026a20f0bbd",
+  "prior4MActualComponentPlanFile": "v2/near-parts.json",
+  "variantSelectionGit": "5d2299b5d7db536ecaf611bf12af0c6bf6b249d1",
+  "gitReadback": [
+    {
+      "path": "source.json",
+      "local": "479e29d8ed786240e994ba4a992da377be43131e834a53de3d6ddc3f5e5ea24f  source.json\na605ac9e3bba3719246b42cae8bc9812695744db\n",
+      "git": "a605ac9e3bba3719246b42cae8bc9812695744db",
+      "exact": true
+    },
+    {
+      "path": "generate-source.py",
+      "local": "c569ed571d499c55c9811f65cb5cd82bdebd7b066eb45457197ce9f17a113ab4  generate-source.py\n567e830330faa90ad83718d12c36be9eb48807fd\n",
+      "git": "567e830330faa90ad83718d12c36be9eb48807fd",
+      "exact": true
+    },
+    {
+      "path": "verify-source.py",
+      "local": "09cbc7e616c18becd335df53f6653e8166466f9ed49d0d8fd6799cf92125cfcb  verify-source.py\nfc6e541df9b2d37377bd4635d21c3b64fce44e5a\n",
+      "git": "fc6e541df9b2d37377bd4635d21c3b64fce44e5a",
+      "exact": true
+    },
+    {
+      "path": "source-receipt.json",
+      "local": "3ff8aab8d594747465f7777a76c27c023b7b1f8d069ca3a48805b6d0d4d6d6d9  source-receipt.json\n62a820978d14e6187f361aa42a8ab190fa74f9bb\n",
+      "git": "62a820978d14e6187f361aa42a8ab190fa74f9bb",
+      "exact": true
+    }
+  ],
+  "componentCount": 35,
+  "gatesPass": 11,
+  "sourceReferenceNominalMm": [
+    700,
+    800,
+    850
+  ],
+  "sourceFootPitchMm": [
+    596,
+    682
+  ],
+  "sourceRails": [
+    7,
+    85
+  ],
+  "sourceCompatible": [
+    "MBDO-5ME(L)",
+    "MBDO-D5ME(L)"
+  ],
+  "wrongSKU": "Do not substitute 4M or S4M or infer 4ME pair. No automatic scaling or installation. Explicit member coordinates only.",
+  "generationExecuted": false,
+  "renderExecuted": false,
+  "registry": false,
+  "placement": false,
+  "assembly": false,
+  "physicalSupport": false,
+  "thirdPartyPdfPhotoBytes": false
+}

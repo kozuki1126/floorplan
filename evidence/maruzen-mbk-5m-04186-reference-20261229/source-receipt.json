@@ -1,0 +1,1199 @@
+{
+  "terminal": "PASS_MBK5M_04186_SOURCE_COMPONENT_PLAN_ONLY_NOT_MODEL",
+  "generatorSHA256": "c569ed571d499c55c9811f65cb5cd82bdebd7b066eb45457197ce9f17a113ab4",
+  "sourceSHA256": "479e29d8ed786240e994ba4a992da377be43131e834a53de3d6ddc3f5e5ea24f",
+  "4MActualComponentPlanSHA256": "cf76419fe8f9c57948fe136744e1b2da3205fdea7bc9f4c7ecf8d5c15591aaa6",
+  "5MSourceCandidateAabbMm": [
+    [
+      -350,
+      350
+    ],
+    [
+      -400,
+      400
+    ],
+    [
+      0,
+      850
+    ]
+  ],
+  "4MActualFootCentersMm": [
+    [
+      -298.0000078678131,
+      -284.0000092983246
+    ],
+    [
+      -298.0000078678131,
+      298.0000078678131
+    ],
+    [
+      298.0000078678131,
+      -284.0000092983246
+    ],
+    [
+      298.0000078678131,
+      298.0000078678131
+    ]
+  ],
+  "5MSourceFootCentersMm": [
+    [
+      -298.0,
+      -334.0
+    ],
+    [
+      -298.0,
+      348.0
+    ],
+    [
+      298.0,
+      -334.0
+    ],
+    [
+      298.0,
+      348.0
+    ]
+  ],
+  "checks": {
+    "sourceIdentity": true,
+    "footprintAndHeightFromComponents": true,
+    "4MActualFootCentersVs5MNewCoordinates": true,
+    "footDiameterUnscaled": true,
+    "sourcePitch596and682": true,
+    "7PairedRailExactPitch": true,
+    "memberSpecificDepthChange": true,
+    "nonUniformScaleForbidden": true,
+    "sourceCompatibilityNot4ME": true,
+    "sourceTrayAndMass": true,
+    "noNativeOrRawAdmission": true
+  },
+  "partCount": 35,
+  "memberComparison": [
+    {
+      "part": "formed_top_cap_t1p2_exact40mm",
+      "4MactualMm": [
+        699.999988079071,
+        699.999988079071,
+        40.00002145767212
+      ],
+      "5MsourceCandidateMm": [
+        700,
+        800,
+        40
+      ],
+      "deltaMm": [
+        1.1920928955078125e-05,
+        100.00001192092896,
+        -2.1457672119140625e-05
+      ],
+      "centerDeltaMm": [
+        0.0,
+        0.0,
+        -1.3113021850585938e-05
+      ]
+    },
+    {
+      "part": "body_outer_side_-1",
+      "4MactualMm": [
+        0.9999871253967285,
+        688.0000233650208,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        1.0,
+        788.0,
+        660.0
+      ],
+      "deltaMm": [
+        1.2874603271484375e-05,
+        99.99997663497925,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        4.76837158203125e-07,
+        -1.2159347534179688e-05,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "body_outer_side_1",
+      "4MactualMm": [
+        0.9999871253967285,
+        688.0000233650208,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        1.0,
+        788.0,
+        660.0
+      ],
+      "deltaMm": [
+        1.2874603271484375e-05,
+        99.99997663497925,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        -4.76837158203125e-07,
+        -1.2159347534179688e-05,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "body_rear_skin",
+      "4MactualMm": [
+        697.8999972343445,
+        0.9999871253967285,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        697.9,
+        1.0,
+        660.0
+      ],
+      "deltaMm": [
+        2.7656554948407575e-06,
+        1.2874603271484375e-05,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        0.0,
+        49.99999952316284,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "body_left_front_lintel",
+      "4MactualMm": [
+        51.94997787475586,
+        0.9999871253967285,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        51.950000000000045,
+        1.0,
+        660.0
+      ],
+      "deltaMm": [
+        2.2125244186099735e-05,
+        1.2874603271484375e-05,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        9.67979428878607e-06,
+        -49.99999403953552,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "body_right_closed_fascia",
+      "4MactualMm": [
+        222.9500114917755,
+        0.9999871253967285,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        222.95,
+        1.0,
+        660.0
+      ],
+      "deltaMm": [
+        -1.1491775524063996e-05,
+        1.2874603271484375e-05,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        7.128715509452377e-06,
+        -49.99999403953552,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "rack_left_inner_panel",
+      "4MactualMm": [
+        0.9999871253967285,
+        685.9999895095825,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        1.0,
+        786.0,
+        660.0
+      ],
+      "deltaMm": [
+        1.2874603271484375e-05,
+        100.00001049041748,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        -2.6226043701171875e-06,
+        1.1205673217773438e-05,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "rack_right_inner_partition",
+      "4MactualMm": [
+        0.9999871253967285,
+        685.9999895095825,
+        660.0000262260437
+      ],
+      "5MsourceCandidateMm": [
+        1.0,
+        786.0,
+        660.0
+      ],
+      "deltaMm": [
+        1.2874603271484375e-05,
+        100.00001049041748,
+        -2.6226043701171875e-05
+      ],
+      "centerDeltaMm": [
+        4.410743713378906e-06,
+        1.1205673217773438e-05,
+        1.0728836059570312e-05
+      ]
+    },
+    {
+      "part": "bottom_skin_t1p2",
+      "4MactualMm": [
+        698.0000138282776,
+        685.9999895095825,
+        1.1999905109405518
+      ],
+      "5MsourceCandidateMm": [
+        698.0,
+        786.0,
+        1.1999999999999886
+      ],
+      "deltaMm": [
+        -1.3828277587890625e-05,
+        100.00001049041748,
+        9.489059436873504e-06
+      ],
+      "centerDeltaMm": [
+        0.0,
+        1.1205673217773438e-05,
+        -1.2159347591023106e-06
+      ]
+    },
+    {
+      "part": "rail_01_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        1.2397766226968088e-06
+      ]
+    },
+    {
+      "part": "rail_01_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        1.2397766226968088e-06
+      ]
+    },
+    {
+      "part": "rail_02_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        7.796287547989778e-06
+      ]
+    },
+    {
+      "part": "rail_02_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        7.796287547989778e-06
+      ]
+    },
+    {
+      "part": "rail_03_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        -5.4836272056491e-07
+      ]
+    },
+    {
+      "part": "rail_03_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        -5.4836272056491e-07
+      ]
+    },
+    {
+      "part": "rail_04_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        -8.893012989119597e-06
+      ]
+    },
+    {
+      "part": "rail_04_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        20.00001072883606
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        -1.0728836059570312e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        -8.893012989119597e-06
+      ]
+    },
+    {
+      "part": "rail_05_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        20.000040531158447
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        -4.0531158447265625e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        -2.3365021206700476e-06
+      ]
+    },
+    {
+      "part": "rail_05_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        20.000040531158447
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        -4.0531158447265625e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        -2.3365021206700476e-06
+      ]
+    },
+    {
+      "part": "rail_06_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        19.999980926513672
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        1.9073486328125e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        -1.0681152389224735e-05
+      ]
+    },
+    {
+      "part": "rail_06_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        19.999980926513672
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        1.9073486328125e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        -1.0681152389224735e-05
+      ]
+    },
+    {
+      "part": "rail_07_left_continuous_angle",
+      "4MactualMm": [
+        45.00001668930054,
+        620.0000047683716,
+        19.999980926513672
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.6689300537109375e-05,
+        99.99999523162842,
+        1.9073486328125e-05
+      ],
+      "centerDeltaMm": [
+        -4.5299530029296875e-06,
+        -9.5367431640625e-06,
+        1.077651972991589e-05
+      ]
+    },
+    {
+      "part": "rail_07_right_continuous_angle",
+      "4MactualMm": [
+        45.00000178813934,
+        620.0000047683716,
+        19.999980926513672
+      ],
+      "5MsourceCandidateMm": [
+        45,
+        720,
+        20.0
+      ],
+      "deltaMm": [
+        -1.7881393432617188e-06,
+        99.99999523162842,
+        1.9073486328125e-05
+      ],
+      "centerDeltaMm": [
+        -1.1324882507324219e-06,
+        -9.5367431640625e-06,
+        1.077651972991589e-05
+      ]
+    }
+  ],
+  "sourceCandidateParts": {
+    "formed_top_cap_t1p2_exact40mm": {
+      "partRole": "top",
+      "boundsMm": [
+        [
+          -350,
+          350
+        ],
+        [
+          -400,
+          400
+        ],
+        [
+          810,
+          850
+        ]
+      ]
+    },
+    "body_outer_side_-1": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          -350.0,
+          -349.0
+        ],
+        [
+          -388.0,
+          400.0
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "body_outer_side_1": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          349.0,
+          350.0
+        ],
+        [
+          -388.0,
+          400.0
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "body_rear_skin": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          -348.95,
+          348.95
+        ],
+        [
+          399.0,
+          400.0
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "body_left_front_lintel": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          -348.95000000000005,
+          -297.0
+        ],
+        [
+          -388.0,
+          -387.0
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "body_right_closed_fascia": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          126.0,
+          348.95
+        ],
+        [
+          -388.0,
+          -387.0
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "rack_left_inner_panel": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          -297.0,
+          -296.0
+        ],
+        [
+          -387.5,
+          398.5
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "rack_right_inner_partition": {
+      "partRole": "body",
+      "boundsMm": [
+        [
+          126.0,
+          127.0
+        ],
+        [
+          -387.5,
+          398.5
+        ],
+        [
+          150.0,
+          810.0
+        ]
+      ]
+    },
+    "bottom_skin_t1p2": {
+      "partRole": "bottom",
+      "boundsMm": [
+        [
+          -349.0,
+          349.0
+        ],
+        [
+          -387.5,
+          398.5
+        ],
+        [
+          150.0,
+          151.2
+        ]
+      ]
+    },
+    "rail_01_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          218.8,
+          238.8
+        ]
+      ]
+    },
+    "rail_01_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          218.8,
+          238.8
+        ]
+      ]
+    },
+    "rail_02_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          303.8,
+          323.8
+        ]
+      ]
+    },
+    "rail_02_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          303.8,
+          323.8
+        ]
+      ]
+    },
+    "rail_03_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          388.8,
+          408.8
+        ]
+      ]
+    },
+    "rail_03_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          388.8,
+          408.8
+        ]
+      ]
+    },
+    "rail_04_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          473.8,
+          493.8
+        ]
+      ]
+    },
+    "rail_04_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          473.8,
+          493.8
+        ]
+      ]
+    },
+    "rail_05_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          558.8,
+          578.8
+        ]
+      ]
+    },
+    "rail_05_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          558.8,
+          578.8
+        ]
+      ]
+    },
+    "rail_06_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          643.8,
+          663.8
+        ]
+      ]
+    },
+    "rail_06_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          643.8,
+          663.8
+        ]
+      ]
+    },
+    "rail_07_left_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          -296,
+          -251
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          728.8,
+          748.8
+        ]
+      ]
+    },
+    "rail_07_right_continuous_angle": {
+      "partRole": "rail_angle",
+      "boundsMm": [
+        [
+          81,
+          126
+        ],
+        [
+          -370,
+          350
+        ],
+        [
+          728.8,
+          748.8
+        ]
+      ]
+    },
+    "foot_body_-298_-334": {
+      "partRole": "foot_body",
+      "boundsMm": [
+        [
+          -336,
+          -260
+        ],
+        [
+          -372,
+          -296
+        ],
+        [
+          24,
+          150
+        ]
+      ]
+    },
+    "foot_adjust_stem_-298_-334": {
+      "partRole": "foot_stem",
+      "boundsMm": [
+        [
+          -308,
+          -288
+        ],
+        [
+          -344,
+          -324
+        ],
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    "foot_floor_pad_-298_-334": {
+      "partRole": "foot_pad",
+      "boundsMm": [
+        [
+          -316,
+          -280
+        ],
+        [
+          -352,
+          -316
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "foot_body_-298_348": {
+      "partRole": "foot_body",
+      "boundsMm": [
+        [
+          -336,
+          -260
+        ],
+        [
+          310,
+          386
+        ],
+        [
+          24,
+          150
+        ]
+      ]
+    },
+    "foot_adjust_stem_-298_348": {
+      "partRole": "foot_stem",
+      "boundsMm": [
+        [
+          -308,
+          -288
+        ],
+        [
+          338,
+          358
+        ],
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    "foot_floor_pad_-298_348": {
+      "partRole": "foot_pad",
+      "boundsMm": [
+        [
+          -316,
+          -280
+        ],
+        [
+          330,
+          366
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "foot_body_298_-334": {
+      "partRole": "foot_body",
+      "boundsMm": [
+        [
+          260,
+          336
+        ],
+        [
+          -372,
+          -296
+        ],
+        [
+          24,
+          150
+        ]
+      ]
+    },
+    "foot_adjust_stem_298_-334": {
+      "partRole": "foot_stem",
+      "boundsMm": [
+        [
+          288,
+          308
+        ],
+        [
+          -344,
+          -324
+        ],
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    "foot_floor_pad_298_-334": {
+      "partRole": "foot_pad",
+      "boundsMm": [
+        [
+          280,
+          316
+        ],
+        [
+          -352,
+          -316
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "foot_body_298_348": {
+      "partRole": "foot_body",
+      "boundsMm": [
+        [
+          260,
+          336
+        ],
+        [
+          310,
+          386
+        ],
+        [
+          24,
+          150
+        ]
+      ]
+    },
+    "foot_adjust_stem_298_348": {
+      "partRole": "foot_stem",
+      "boundsMm": [
+        [
+          288,
+          308
+        ],
+        [
+          338,
+          358
+        ],
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    "foot_floor_pad_298_348": {
+      "partRole": "foot_pad",
+      "boundsMm": [
+        [
+          280,
+          316
+        ],
+        [
+          330,
+          366
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    }
+  },
+  "scope": "Source math dry-run from explicit component coordinates without Blender or fabrication. Absolute rail FL, opening, foot diameter, orientation and rail length inferred and not physically verified. Wrong SKU guard enforced. No actual generation, render, adoption, placement or attachment claim."
+}
