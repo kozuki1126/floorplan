@@ -1,0 +1,121 @@
+{
+  "terminal": "HOLD_REMOVE_REFERENCED_DERIVED_GLB_COPIES_READ_ONLY",
+  "scope": "Read-only exact audit only. No deletion, rename, move, symlink, rewrite, cleanup execution or render; all three referenced files left unchanged.",
+  "connectedCommit": "cb6c8682159180628affb7e5b7c935c134ee38af",
+  "candidateFiles": [
+    {
+      "path": "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v2-A1/private-import-only.glb",
+      "inodeObserved": 360702,
+      "hold": "4490620KiB",
+      "regularFile": true,
+      "nlink": 1,
+      "bytes": 9963616,
+      "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+      "gitContentOID": "3ce379190eed13dc44a5063a16b9ddf9ab7b7e45",
+      "A1PNGAbsent": true
+    },
+    {
+      "path": "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v3-retry-A1/private-import-only.glb",
+      "inodeObserved": 362035,
+      "hold": "4461832KiB",
+      "regularFile": true,
+      "nlink": 1,
+      "bytes": 9963616,
+      "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+      "gitContentOID": "3ce379190eed13dc44a5063a16b9ddf9ab7b7e45",
+      "A1PNGAbsent": true
+    },
+    {
+      "path": "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v4-scratch-A1/private-import-only.glb",
+      "inodeObserved": 363461,
+      "hold": "4497220KiB",
+      "regularFile": true,
+      "nlink": 1,
+      "bytes": 9963616,
+      "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+      "gitContentOID": "3ce379190eed13dc44a5063a16b9ddf9ab7b7e45",
+      "A1PNGAbsent": true
+    }
+  ],
+  "theoreticalMaxTmpfsBytes": 29890848,
+  "referenceEvidence": [
+    {
+      "path": "/tmp/cafe-tabletop-context-v1/detail-v4-hold-independent.py",
+      "sha256": "208d8a301958dca3e9e8aeda3103f7aaf6a10bc54d95a76968467f625e8e4523",
+      "lines": [
+        5,
+        11
+      ],
+      "scope": "All3 exact paths in folder mapping and SHA of each private-import-only.glb; preserve path."
+    },
+    {
+      "path": "/tmp/cafe-tabletop-context-v1/detail-separate-independent-v2.py",
+      "sha256": "13b058d51d83cd181afdd4b991bd8bd96c0a7bb2931aeaf962f62ef8fcc95911",
+      "lines": [
+        14
+      ],
+      "scope": "Shared readers in V3/V4 candidate verifier wrappers also use derived bytes."
+    },
+    {
+      "path": "/tmp/east34-entry-source-v1/actual-static-v2.py",
+      "sha256": "f7dc0ff4fcd5747f4e6f547409cad2df997b13a419a7532c64257f25521c3c6d",
+      "scope": "Rebuilds private GLB using original detail source prefix from raw/adapter; no dependency on three A1 failed paths; current V3 wrapper only changes destination."
+    }
+  ],
+  "protectedFiles": {
+    "raw": "/tmp/cafe-tabletop-context-v1/east-current/offline-cg-result-east-court-b-v1/worker/offline-diagnostic.glb",
+    "rawSHA": "dbdc485f8c71ca4479fb4d0d4e828ca508bcd778f9abd0ab7777acaa555f5f30",
+    "adapter": "/tmp/cafe-tabletop-context-v1/east-current/build_private_east_court_directed_glb.py",
+    "adapterSHA": "0a7fbc546abece8ee970ef41faff39ecd69ea2b59ab553939da66f8ef008b5f8",
+    "protectedSameExactDerived": [
+      "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v2-A0/private-import-only.glb",
+      "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v2-B/private-import-only.glb",
+      "/tmp/cafe-tabletop-context-v1/detail-actual-separate-v5-final-A1/private-import-only.glb"
+    ],
+    "neverMutate": "all actual PNG/masks/logs/receipts, source raw/adapter, V2 A0/B/V5 final, protected original+all current East static artifacts"
+  },
+  "connectedArchiveManifestProof": [
+    {
+      "p": "detail-v2-partial-HOLD",
+      "gitBlob": "a94e3002f3881f0df534aca9806714f319a93188",
+      "derivedGLB": {
+        "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+        "bytes": 9963616,
+        "note": "Exact derivative reproducible per prereg; not duplicated."
+      },
+      "terminal": "HOLD_EAST34_DETAIL_SEPARATE_V2_A1_RESOURCE",
+      "archiveSHA": "a811da7a9ad0d1bfde6f05ec7524043866b69e5c9f0c8aa2ab91a7fb9fc7e889"
+    },
+    {
+      "p": "detail-A1-retry-v3-HOLD",
+      "gitBlob": "22430577649202e6d640331d0ec52fb07243656b",
+      "derivedGLB": {
+        "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+        "bytes": 9963616
+      },
+      "terminal": "HOLD_EAST34_DETAIL_V3_A1_RETRY_RESOURCE",
+      "archiveSHA": null
+    },
+    {
+      "p": "detail-A1-scratch-v4-HOLD",
+      "gitBlob": "126c398239201eb84c0ba51733016ecd56786a08",
+      "derivedGLB": {
+        "sha256": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+        "bytes": 9963616
+      },
+      "terminal": "HOLD_V4_A1_RESOURCE_INDEPENDENT_READBACK",
+      "archiveSHA": null
+    },
+    {
+      "p": "detail-v5-actual-final",
+      "gitBlob": "2b27239b1e67ba1276f642e975e5cfc70b0ea0f0",
+      "terminal": "PASS_EAST34_DETAIL_SEPARATE_PROCESS_LOCAL_PIXEL_ONLY",
+      "archiveSHA": "c33e29332feec3490f1e5efe6487359a903029cd86e6092e13bfc70af2382a06"
+    }
+  ],
+  "restoreRecipe": {
+    "sourceRecoveryManifestGit": "055d90e0b52e15946258ac7a65f6751c87031f3f",
+    "exactAdapterCommand": "python <verified build_private_east_court_directed_glb.py> <verified source raw offline-diagnostic.glb> <fresh output directory>; verify SHA256 and git hash-object against expected; no reconstruction of other files.",
+    "conditionalAlternatives": "If root separately approves reversible verified relocation of only these referenced files (NOT removal of paths), retain old local path via symlink to distinct workspace regular-file exact copy, verify device/source/destination SHA/Git+size and byte comparison before changes, and re-run historical read-only verifier after preserving paths. Do not implement while instruction says if referenced leave."
+  }
+}
