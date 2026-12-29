@@ -1,0 +1,19 @@
+{
+  "terminal": "SOURCE_ONLY_W5_PRIVATE_REFERENCE_GATE_PARSER_V2",
+  "priorV1HOLD": {
+    "terminal": "HOLD reference-proof-json-static",
+    "rawLogGit": "5dc9cdc776d7b32487b39b5adf22b6132df234d8",
+    "logSHA": "e24bb86ae777aeab7e90e6a3e3627376ddf171432e7edd482cb9a16c033ad515",
+    "cause": "pinned source static proof is 2048B two NDJSON records, not one JSON object; exact prior SHA d900f0210cd5e9a3a099c690e28619efac7c83bd82310be59b35b43ff575cf76 retained",
+    "noActualPositive": true
+  },
+  "change": "Static proof versioned parser only. After same full SHA pin, strict LF exactly two nonempty records, no CR/extra; strict JSON per record and whole exact parsed dictionaries compared to predeclared MUGI and HIBIKI exact data, including source/candidate SHA, all counts, bytes, totals, flags, terminal and scope. No dropping second row, no HIBIKI admission. Return MUGI row only after both proven. Other four proofs remain exact same parser and all job/scene/archive/source/pose/consumption checks unchanged.",
+  "source": {
+    "gateGit": "80d5acb59cce6b71e59e060f6c4671ddd9c68423",
+    "gateSHA": "c0e134f9b248c960f17cd339c58e04166f65333c626de00e5f2a5fc7f4271350",
+    "testGit": "a779a63e50e22df85fb65b7650da9c960abcb097",
+    "testSHA": "802770667cafc26aa6545dcf520b7fb9c80de1e4ebc33bd36e6cc36c958c4edb"
+  },
+  "validation": "AST PASS, read-only canonical record reconstruction equals exact actual static raw SHA. No actual V2 tests by child. 8 pure default/negative tests plus same exact archived positive/stale/modified tests. V1 actual 7/7 pure PASS and first actual positive HOLD retained; distinct V2 temp outputs only.",
+  "scope": "No branch/runtime/public/renderer dispatch change. Private reference preparation only; actual source/render proof not expanded."
+}

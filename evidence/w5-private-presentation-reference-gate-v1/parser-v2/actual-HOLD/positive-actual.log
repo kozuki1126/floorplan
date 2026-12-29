@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/w5-private-presentation-reference-gate-v2-focused/test_walkthrough_renderer_reference_gate_v1.py", line 67, in <module>
+    if a.actual_manifest:actual_test(a.actual_manifest)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-private-presentation-reference-gate-v2-focused/test_walkthrough_renderer_reference_gate_v1.py", line 44, in actual_test
+    assert gate.parse_static_ndjson_v1(proofs['static'])==gate.STATIC_NDJSON_V1_EXPECTED[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-private-presentation-reference-gate-v2-focused/walkthrough_renderer_reference_gate_v1.py", line 34, in parse_static_ndjson_v1
+    need(raw.endswith(b'\\n') and raw.count(b'\\n')==2 and b'\\r' not in raw,'reference-static-ndjson-v1-framing')
+  File "/tmp/w5-private-presentation-reference-gate-v2-focused/walkthrough_renderer_reference_gate_v1.py", line 27, in need
+    def need(v,c):ledger.need(v,c)
+                  ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ccdb7c42ce26/floorplan-restored/scripts/walkthrough_frame_ledger_v1.py", line 35, in need
+    if not v:raise Hold(code)
+             ^^^^^^^^^^^^^^^^
+walkthrough_frame_ledger_v1.Hold: reference-static-ndjson-v1-framing

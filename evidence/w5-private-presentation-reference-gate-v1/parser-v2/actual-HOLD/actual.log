@@ -1,0 +1,24 @@
+test_consume_unpinned_or_disabled (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_consume_unpinned_or_disabled) ... ok
+test_off_cannot_carry_private_args (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_off_cannot_carry_private_args) ... ok
+test_off_identity_no_receipt (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_off_identity_no_receipt) ... ok
+test_proof_forged (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_proof_forged) ... ok
+test_proof_missing_or_extra (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_proof_missing_or_extra) ... ok
+test_static_ndjson_requires_full_exact_two_record_bytes (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_static_ndjson_requires_full_exact_two_record_bytes) ... FAIL
+test_unknown_mode (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_unknown_mode) ... ok
+test_unqualified_source_fail_closed (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_unqualified_source_fail_closed) ... ok
+
+======================================================================
+FAIL: test_static_ndjson_requires_full_exact_two_record_bytes (test_walkthrough_renderer_reference_gate_v1.NegativeTests.test_static_ndjson_requires_full_exact_two_record_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/w5-private-presentation-reference-gate-v2-focused/test_walkthrough_renderer_reference_gate_v1.py", line 29, in test_static_ndjson_requires_full_exact_two_record_bytes
+    self.assertEqual(H(raw),gate.PROOFS['static'][0])
+AssertionError: 'eb46820fb15a3728e26035cb8894cce1739fb93892bdc176cd1d39db2bbdc80e' != 'd900f0210cd5e9a3a099c690e28619efac7c83bd82310be59b35b43ff575cf76'
+- eb46820fb15a3728e26035cb8894cce1739fb93892bdc176cd1d39db2bbdc80e
++ d900f0210cd5e9a3a099c690e28619efac7c83bd82310be59b35b43ff575cf76
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=1)
