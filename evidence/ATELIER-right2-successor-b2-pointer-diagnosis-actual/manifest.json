@@ -1,0 +1,83 @@
+{
+  "terminal": "EXACT_B2_POINTER_DIAG_ACTUAL_SEMANTIC_PASS_ARCHIVE",
+  "dir": "evidence/ATELIER-right2-successor-b2-pointer-diagnosis-actual/",
+  "directSources": {
+    "b2-pointer-diagnose.py": "15ea9c8ebe0a7c7ecce01dc59354b394f541718e",
+    "b2-pointer-diagnosis-prereg.json": "fd52ca96b927c46cb64566eb100756dca4dc3673",
+    "independent-actual.py": "d79b9e0f01743ebe8a83b1af56215e3a7658bb4e",
+    "independent-actual.json": "ed3d627dd8babf25594742463e9f8dd058a2957d"
+  },
+  "log": {
+    "path": "b2-pointer-diagnose-actual.log",
+    "bytes": 633399,
+    "sha256": "be25cd0efac69e358cd96644d6509dc5e59e40a94a1427c7b0233f401b9477c9",
+    "encoding": "base64 text chunks",
+    "chunks": [
+      {
+        "bytes": 98304,
+        "sha256": "603884cdc6e269af31110c49695af4ebb177953aaa5b4c4d1ed3ffaf1f0a85b7",
+        "gitBlob": "1793d7d7a449705d261b4bea192534c81a33f1c9",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-00.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "1e89e3fd0d53943ea5c9f08b8900833dd2d17a166336c4fdfaff5d0bdaba5f8a",
+        "gitBlob": "81267d0b6cb0e126c1b7e48e4cca43df620042de",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-01.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "a9d663b822a90a4ad2dad34dafcb6cca5aa08ed48ba43144c466a6870b683a2c",
+        "gitBlob": "8e9d991f82fd63658f6dd05aa40772003bdc00e4",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-02.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "315b9caf65f43bdd0130a3613bc7e62f3ceed0c0cd66b53f54d2eae748601a9a",
+        "gitBlob": "a725b388722ff816ec8c63859c880f0f18f5c18e",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-03.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "b72105de208d6efa184f69f1d5151b531970a273b5a29789ae685c7f3d3d3d52",
+        "gitBlob": "270d27ff071feed857ba3db0c7023655c0f701ba",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-04.b64"
+      },
+      {
+        "bytes": 98304,
+        "sha256": "027086530a83f5f436a81d4e135f8095770c0bfb70bcfd7eb7cce4b824d1c359",
+        "gitBlob": "03ed8a721575ba3be9564b54b82ccf560d49ff0e",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-05.b64"
+      },
+      {
+        "bytes": 43575,
+        "sha256": "2b6365ba4b100fdcc3f0304d193c7329744ece09d49a9148ebed04246cf7b98e",
+        "gitBlob": "686628aeeadf91ba80b927833bfc17b11064b2b6",
+        "repoPath": "chunks/b2-pointer-diagnose-actual.log.part-06.b64"
+      }
+    ]
+  },
+  "markerReceipt": {
+    "path": "b2-pointer-diagnosis-exact.json",
+    "source": "b2-pointer-diagnose-actual.log",
+    "offsetBytes": 4189,
+    "bytes": 629195,
+    "sha256": "d9321c304555e47a7905e9f19a0f535709a7b83645e10f6c0309263486bef6a7",
+    "suffix": "Blender 4.3.2\n\n",
+    "restore": "Decode individually each source log chunk and verify raw log SHA; slice exact marker bytes and check SHA. Contains full recomputed static raw JSON, all raw/type/semantic differences and explicit pointer mapping; no regeneration."
+  },
+  "priorB2ActualStaticArchive": "faa6249f3b6267adc4bdae11ac59bc177cab333f",
+  "priorB2PreviewHold": "5f2c8f60dd4dd0d44bed19bc77b2e4ccf2f6b97e",
+  "sourceCurrentTriangles": 71516,
+  "allOtherFieldsExact": true,
+  "ownerNPZExactSHA": "cd53192038f957f729ccf8e774b5831981395813ff2bba57fc41e65420fd9107",
+  "ownerMaskPreservedByPriorArchive": true,
+  "canonicalAcceptedAndCurrentRemappedSHA": "48951e1154206eebe98909d6b9c88cebbd54e6845fe524f685b628a105dc1066",
+  "imagePointerDifferences39": true,
+  "materialLinkPointerDifferences55": true,
+  "tupleListDifferences55": true,
+  "originalPreviewHoldPreserved": true,
+  "actualRender": false,
+  "actualVideo": false,
+  "nativeMutation": false
+}

@@ -1,0 +1,22 @@
+{
+  "terminal": "B2_POINTER_DIAGNOSIS_PREREG_INSTRUMENT_ONLY",
+  "failedPreviewReceiptSHA": "c608a8af13b1200b7a9855ce062a8c39942d0439c84087fc5744789804e85667",
+  "failedPreviewLogSHA": "d85668c6aaaa5f34ae0b4fac3e32324559f6e0d318d2624c157f303954e86705",
+  "acceptedB2LogSHA": "70a428e41f060ccfa380b72ce77f7dd66716d1e6dd724a9c06b1d269aa719f8b",
+  "acceptedB2MarkerSHA": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+  "acceptedStaticMaskSHA": "cd53192038f957f729ccf8e774b5831981395813ff2bba57fc41e65420fd9107",
+  "staticSource": "6bcaafa2a5d408c3fe6feadbbffd7abf71346115",
+  "sourceCurrent71516": true,
+  "scope": "One import/static recomputation only; no actual render, no mutations to original or runtime geometry/material/lights, no threshold changes. Preserve original failed preview receipt and log. Verify full actual B2 gate still pass; exact all original non-pointer fields including 271/60/10 owner/physical/projection/pose/visibility and NPZ exact.",
+  "identityRule": [
+    "The existing actual B2/W1/Q2 source rosters prove raw native memory pointers differ by session; every session's image pointers are 39 unique positive integers and each of 55 material link pointers matches exactly its named image. Source sorted links are Python tuples persisted as JSON lists.",
+    "Record actual raw result including all current pointer values, recursive Python-vs-JSON type differences, canonical raw differences, exact actual mask bytes/hash.",
+    "Canonicalize through exact JSON persistence as existing static API. Construct bijection current image pointer→accepted image pointer by exact identical unique image names. Verify every image non-pointer field (including packed Sha256/size/colorspace/type/source), each material/node/image link semantic key, pointer consistency, unique cardinality and no missing/extra rows/links. Replace only the current pointer fields in a separate copy by mapped accepted pointers.",
+    "Require canonical remapped full actual JSON bytes equal accepted canonical JSON bytes across every other field; exact original mask byte SHA and base64 full equality, all actual gates old thresholds pass, no unmatched semantic discrepancies. Report PASS only then; otherwise HOLD, retain raw actual receipt. No render even on PASS."
+  ],
+  "memoryKiB": 4500000,
+  "CPUThreads": 1,
+  "actualRender": false,
+  "actualVideo": false,
+  "qualityAdmission": false
+}
