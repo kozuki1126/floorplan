@@ -1,0 +1,95 @@
+{
+  "terminal": "RESTORED_EXACT_RUNNERS_AND_NATIVE_INPUTS_ONLY_NOT_RUN",
+  "previousSourceManifest": "18c701f9476022ec75bcedcc399844ceb84d44a5",
+  "previousRunnerManifest": "6429389b014dbbb7c7395d12ff3e7c82cab8325d",
+  "baseCommit": "ea0849372e0b66490639eb006a2dc92b216df449",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "candidate": [
+    1319,
+    "efa62bbac2d829f8a976a5ad596687b11e40cda89d531602204b4865c33e19c0"
+  ],
+  "scriptsRestored": [
+    66,
+    "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+  ],
+  "newRunner": {
+    "path": "evidence/atelier-xfx6-schedule-panel-reference-1319-20261229/recovery-runners/stage-target-tsc.py",
+    "git": "e73075ef47af233220ef9a7cdf739a212ce34220",
+    "sha256": "a8299ef6a4d324e7aa1871e85cb6790700692b4503e5cc760a13a7c113b54823",
+    "bytes": 7547,
+    "readbackExact": true
+  },
+  "oldRunnerUntouched": "c7aa622cf2e03e2037eb8c52085a22b617b75898",
+  "unchangedExactBlobs": [
+    "3500c967cb39d0606059115da2740c5fd8477ee9",
+    "7bac711b4124f46ce3d80fba885d0dcfa2aa3702",
+    "db784acbcea6c694f29400fc1a46a357f7e5e754",
+    "6cef077220ab3e47173ed438f6a8ea1d5d1b46b8"
+  ],
+  "a0Archive": {
+    "manifest": "0d1dd8d773255666e4889368f19c5cd1ab6cffa9",
+    "parts": [
+      "ca88e867b46c5367e4792cea2c92825f0712c527",
+      "12603543172ea9b5af403ae45b2f66c2e8d2ffa6",
+      "9b2699d0dfee3ae6f8c44ba327bf331de3300a92"
+    ],
+    "sha256": "8c55313d828173707fb0c7e6d8a0b890e02aec706f94dacab336055558f1136e",
+    "bytes": 1078460,
+    "partHashAndLengthExact": true
+  },
+  "bA1Archive": {
+    "sha256": "a375a1aad9d739bc51ccafdae14c2a0aa66c0a81306db852706d0877b9fe2de9",
+    "bytes": 2018413
+  },
+  "inputs": {
+    "A0": {
+      "svg": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "canonical": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+      "dxf": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "receipt": "197747189f8fbc25c2074bc6207649565511fef9ba06da81d87b924132404724",
+      "png": "df0be3338fa037296e6c4ce991a94267cbddc93d57cb228b068c7bc971195d1b"
+    },
+    "B": {
+      "svg": "6e08152d646db5d6b184a8ec411ebae32bb7a1c2af08b8ce9c3819616ebfcb9a",
+      "canonical": "b795da1d57931a9f42e73af5c2269717369b68c035d663d8372d731fb924e87d",
+      "dxf": "8d4adba4f53f37743b8f3f37af32cafe322a5072e68b97b06eeafaeee8a03d5d",
+      "receipt": "e07f6040d2435116ef7fb9697c8cef63dea528edb551b65164950e9e2d6a2994",
+      "png": "69e36c3df8b6a43a24760377bfa60248c965339695c976b0ac719f222d43c504"
+    },
+    "A1": {
+      "dedupFromA0ExactReceiptSHA": true,
+      "receipt": "f04141e4e49a620c55cf3fc68f76d23ba0566e08efdff5ba607516fa65f92b1a",
+      "originalA1SeparatePNGClaim": false
+    }
+  },
+  "recovery": {
+    "baseGateReadOnlyPass": true,
+    "pythonSyntaxPass": true,
+    "nodeSyntaxPass": true,
+    "restoredBytesOnly": true,
+    "heavyRun": false,
+    "actualStage": false,
+    "actualTarget": false,
+    "actualTsc": false,
+    "actualNewRaster": false,
+    "BEntranceCollisionHold": true
+  },
+  "sequence": [
+    "stage --payload /tmp/atelier-xfx6-schedule-panel-1319-payload",
+    "target",
+    "app-tsc",
+    "node-tsc",
+    "verify",
+    "node source-worker.mjs",
+    "python raster-compare.py",
+    "verify"
+  ],
+  "runnersDir": "/tmp/atelier-schedule-panel-1319-recovery-runners",
+  "adoption": false,
+  "physicalAdmission": false,
+  "publicExport": false,
+  "jisCertification": false
+}

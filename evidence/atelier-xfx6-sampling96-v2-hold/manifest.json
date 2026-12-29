@@ -1,0 +1,106 @@
+{
+  "terminal": "HOLD_V2_A0_HISTORICAL_RGB_MISMATCH_ORIGINAL_ARCHIVE",
+  "archiveSHA256": "2a554b896867ebc2419692a7ae85eaad3d9034526ec6841b9c021eec2b00bb33",
+  "archiveBytes": 592407,
+  "files": [
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/A0/A0.png",
+      "bytes": 576640,
+      "sha256": "d764d20e07fb000a365f161f195c753a5aa2dce55b7fa6334e841bb5234bb405"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/A0/owner-mask.npz",
+      "bytes": 7654,
+      "sha256": "eb480dca8b23b38371fbb0812b0321dc39f1bd7dd325dde277e6611f9c266d38"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/A0/receipt.json",
+      "bytes": 45602,
+      "sha256": "af6a9d441ee7f2e55af7c7dd687a1da4e19d2d7b14ced03bce74e20d1de1f6bf"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/A0-perf.json",
+      "bytes": 236,
+      "sha256": "f03ae8aabf0830a7b14f30d89f989de6d9f9805fad574fa7e40a28d9fa28e8ce"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/A0-render.log",
+      "bytes": 28707,
+      "sha256": "cfcef79ed48ea1d162b161339d08e14b54dc6888aec54f405a09042da7c99783"
+    },
+    {
+      "path": "atelier-xfx6-sampling96-actual-v2/a0-independent.json",
+      "bytes": 90,
+      "sha256": "aa4ba203e3f92af662a0887d4b61661a1b47b4f1ddc1f72a6df8623c362df5d5"
+    }
+  ],
+  "parts": [
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part000.bin",
+      "bytes": 100000,
+      "sha256": "d4f6427376d1206c0ab7f4a7e2b294a46ee232ab77782c5c51317f5bde758d9d",
+      "gitBlob": "ba2194f8fe369e6909074a09ea4cf17bf13aa6de"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part001.bin",
+      "bytes": 100000,
+      "sha256": "e9464c748d40aac5e37f5b39139b550b819d16e9d03ffd191614793b48233d1e",
+      "gitBlob": "fe03f5be87096d910153fb731a4b8e51c776feec"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part002.bin",
+      "bytes": 100000,
+      "sha256": "004b2fe38617b4b21e413595172b8ea854cd2054e3b1b376483aec7a0d121ebe",
+      "gitBlob": "0afbdba552812f05bb187b5e718d3f824992c098"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part003.bin",
+      "bytes": 100000,
+      "sha256": "031deb5542454f33e99ada645c16d8c928ae878476f5bf4ccff1eccf8bc48d2a",
+      "gitBlob": "8a0821827fc4ddab1dc22dc05929bec62f9f48fd"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part004.bin",
+      "bytes": 100000,
+      "sha256": "f5df74619ec62fdbc08591f00ede4ce5b1ebe8f4dbde706d487acd18ea454e5a",
+      "gitBlob": "98f6b31bb2b294960ce6d04db45d55eb2e7226ad"
+    },
+    {
+      "local": "/tmp/atelier-xfx6-sampling96-v2-hold-part005.bin",
+      "bytes": 92407,
+      "sha256": "c5caea817b8a4de56ad92c392df980a6de44281db98a28a6f4cc9a45e6a04061",
+      "gitBlob": "85998fa38cfbe4a90b3a1d5131b434b80f67a30a"
+    }
+  ],
+  "map": [
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part000.bin",
+      "sha": "ba2194f8fe369e6909074a09ea4cf17bf13aa6de"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part001.bin",
+      "sha": "fe03f5be87096d910153fb731a4b8e51c776feec"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part002.bin",
+      "sha": "0afbdba552812f05bb187b5e718d3f824992c098"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part003.bin",
+      "sha": "8a0821827fc4ddab1dc22dc05929bec62f9f48fd"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part004.bin",
+      "sha": "98f6b31bb2b294960ce6d04db45d55eb2e7226ad"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/part005.bin",
+      "sha": "85998fa38cfbe4a90b3a1d5131b434b80f67a30a"
+    },
+    {
+      "path": "evidence/atelier-xfx6-sampling96-v2-hold/diagnosis.json",
+      "sha": "bb9af66e3810c24f4a0bbd8f3318f25af51d4385"
+    }
+  ],
+  "verification": "exact original local tar readback; binary Git OID exact, attached path binary fetch parent"
+}

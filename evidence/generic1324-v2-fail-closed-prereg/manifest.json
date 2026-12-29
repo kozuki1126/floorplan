@@ -1,0 +1,162 @@
+{
+  "schema": "generic-opening-private-ui-1324-v2-fail-closed-source-prereg-v1",
+  "terminal": "GENERIC_1324_V2_FAIL_CLOSED_OPTIONAL_BINDINGS_SOURCE_ONLY",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "oldCandidate": [
+    1324,
+    "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+  ],
+  "candidate": [
+    1324,
+    "fcf815181141e38456977f6447189da11d4faa4d17518cd6e6890566d5c68b13"
+  ],
+  "priorActualActionEvidence": "root archived Git32833f33...; scoped current owner projection 1/1, not browser or previous timestamp requalification",
+  "priorActualTscHold": {
+    "terminal": "HOLD",
+    "actualExit": 1,
+    "sourceBefore": [
+      1324,
+      "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+    ],
+    "injectedSource": [
+      1324,
+      "2d55ce3542730d733f0fd0c70b9c5d1319c01771d5c36afc3950ec962503291b"
+    ],
+    "errors": 14,
+    "diagnosticCodes": [
+      "TS2739",
+      "TS2769"
+    ],
+    "allErrorsSameCause": "four required injected ExportPanel props missing in AppFloorPointPilot and seven unchanged legacy test source files; no distinct type error",
+    "actualFiles": [
+      {
+        "path": "/tmp/generic-opening-private-ui-1324-private-injected-app-tsc.json",
+        "bytes": 415,
+        "sha256": "49976a41683632142448fe37fb4e5d445e5aafd5bb836ba8247681ab9274e7a6",
+        "git": "38e4f8c601c299c15a1aefb645421c5e0cd18a0d"
+      },
+      {
+        "path": "/tmp/generic-opening-private-ui-1324-private-injected-app-tsc.log",
+        "bytes": 10916,
+        "sha256": "ea87273af943ecc55855755f99fe94243bbb9d770fcb699268a84d96f3976e33",
+        "git": "8190d31601df0f2b065e05367818878167a6c956"
+      },
+      {
+        "path": "/tmp/generic-opening-private-ui-1324-private-transform.json",
+        "bytes": 1007,
+        "sha256": "911eef0428b80af350a7a33be41d8b55a3b8606e6fb2e24083c10f0744d18d62",
+        "git": "bfde0d10094ec26fa5fb019cec08f0e2fb60012f"
+      },
+      {
+        "path": "/tmp/generic-opening-private-ui-1324-private-transform.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    ],
+    "retained": true
+  },
+  "delta": {
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d"
+      },
+      "new": {
+        "bytes": 5512,
+        "sha256": "7fbaf1055365bf3585f88b74801603b91b8da2e5585c22995a024e7b6a7d9cef",
+        "git": "d7f487aca0abc1941285fe0600c73fbc80d254bb"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac"
+      },
+      "new": {
+        "bytes": 4758,
+        "sha256": "64d197891439662ba4dba2c66121c39399d3795b442417df64ee1d4383f9b94f",
+        "git": "eb75ec29688ec2bffa2e2c0e90b7dd41a25ca4d5"
+      }
+    }
+  },
+  "verifiedSourceInventoryCalculation": "fresh restored physical old normal-stage /tmp/generic-opening-private-ui-1324-private; all1324 src files exact prior fingerprint, replace precisely two blobs in memory; new represented source fingerprint computed, not staged",
+  "scope": [
+    "Only changes to genericOpeningDetailPrivateBuildTransformV1.ts and existing test, ordinary App/Panel original source byte pins unchanged, no AppFloorPointPilot or legacy caller/test modifications.",
+    "All four new props optional, condition true only when requestConsent/captureOwner are functions and scopeAllowed/launchAllowed are booleans. Missing, partial, malformed caller has no private button and does not acquire private run lock. Full bindings with false value retain private disabled control; existing component still checks scope, launch state, actual owner and consent, canonical data, stale generation and download closure.",
+    "Same-tick guard active in complete private App binding only. No default/ordinary changes or dummy production callbacks. Existing private import gated by exact flag, mutual exclusion unchanged."
+  ],
+  "unitProspective": [
+    "Preserve all previous tests and inverse proof.",
+    "Additional one test evaluates exactly pinned four-binding predicate: all 16 present/absent subsets, 12 wrong-type mutations, positive with true/false booleans; tests component conditional expression, run lock path, and exact forwarding of callbacks. This is generated predicate source unit only; actual injected TSC and actual SSR/click/browser need separate evidence."
+  ],
+  "expectedCounts": {
+    "target": [
+      9,
+      58
+    ],
+    "full": [
+      505,
+      5069
+    ]
+  },
+  "runnerRestored": [
+    {
+      "path": "/tmp/run-generic-opening-private-ui-1324-v2-restored.py",
+      "bytes": 9381,
+      "sha256": "184273e9103b864c594bd2e042b3ea472fa81f58d00fea371fa7b56e0ed69fc6",
+      "git": "7859d6eff40565814b2899c036f15350c0eca616"
+    },
+    {
+      "path": "/tmp/generic-opening-private-ui-1324-v2-action.worker.ts",
+      "bytes": 10347,
+      "sha256": "c4f5258e0a98c85f7d24ac8af85dc1b3c82821fa363ab94d2707504c363ea6c5",
+      "git": "fec719b33f626ed20c85594c0bf456a2afd4f895"
+    },
+    {
+      "path": "/tmp/build-generic-opening-private-ui-1324-v2-restored.py",
+      "bytes": 11098,
+      "sha256": "313f3728f1f0bb1437cb2592e47b05bb4bf2c5d60708caed3164e362f1f0c4e8",
+      "git": "d3fd2803f44005ebd2dce722645e9438c28c9825"
+    }
+  ],
+  "runnerValidation": "Python stage/static strings compile, parsed changed delta OIDs checked against new source, all 3 uploaded Git bytes fetched exactly. No test/build executed.",
+  "freshSequentialPlan": [
+    "fresh -v2 stage against exact adopted1317 and exact restored scripts66 fingerprint with same checks; candidate stage payload existing eight original files with transform/test replacement",
+    "target",
+    "app-tsc",
+    "node-tsc",
+    "separate action stage copy, temp action worker, fresh output and source pin, actual 2 cases with 13 no-blob negatives and ordinary five A0/A1 exact, archive first",
+    "static pre",
+    "private-copy",
+    "private-transform",
+    "private-app-tsc",
+    "private-node-tsc",
+    "actual scoped SSR matrix for legacy caller/each missing binding/full true/full false; independent new worker only in temp stage, if supported",
+    "off",
+    "generic-on",
+    "pair-a0",
+    "pair-b",
+    "pair-a1",
+    "conflict-floor",
+    "conflict-catalog",
+    "conflict-w5",
+    "conflict-pair",
+    "final",
+    "full and native raw4, supported browser separate"
+  ],
+  "holdRules": [
+    "No lowering 4194304 KiB threshold, no reuse of old V1 action receipts to satisfy new source gate, no rewriting of old logs/timestamps.",
+    "Existing old OFF8 baseline exact; new default OFF8 required. Candidate adoption requires fresh full/raw4/browser classification; static gates alone no public activation."
+  ],
+  "actualTest": false,
+  "actualBuild": false,
+  "actualBrowser": false,
+  "publicActivation": false,
+  "adoption": false
+}
