@@ -1,0 +1,177 @@
+{
+  "terminal": "PASS_TSC_PHYSICAL_SOURCE_STAGE_ONLY",
+  "mode": "compact-extended",
+  "candidateSource": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "transformedSource": [
+    1494,
+    "f36db261c406a74577d95a3bd6a161fc1b407e5251519968a3521822afe5e5a2"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "steps": [
+    {
+      "file": "src/lib/floorPointPlacementIntentV1.ts",
+      "module": "src/lib/floorPointExtendedPrivateBuildV2.ts",
+      "moduleMeta": {
+        "bytes": 9490,
+        "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+        "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+      },
+      "pinConstant": "FLOOR_POINT_INTENT_SOURCE_SHA_V2",
+      "edits": "FLOOR_POINT_INTENT_EDITS_V2",
+      "inputSHA": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+      "outputSHA": "6f4b8c55c4fa67365bd54d736e40fd89faa4008797ab055d8f213f579fadfb00",
+      "count": 3
+    },
+    {
+      "file": "src/components/InspectorFloorPointPilot.tsx",
+      "module": "src/lib/floorPointExtendedPrivateBuildV2.ts",
+      "moduleMeta": {
+        "bytes": 9490,
+        "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+        "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+      },
+      "pinConstant": "FLOOR_POINT_INSPECTOR_SOURCE_SHA_V2",
+      "edits": "FLOOR_POINT_INSPECTOR_EDITS_V2",
+      "inputSHA": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+      "outputSHA": "ee762750dd50b719837f6e4ee9e45b482df3e31239981e3382cfe197b1872407",
+      "count": 2
+    },
+    {
+      "file": "src/components/Editor2DFloorPointPilot.tsx",
+      "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 5951,
+        "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+        "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+      },
+      "pinConstant": "FLOOR_POINT_KEYBOARD_EDITOR_SHA_V1",
+      "edits": "EDITOR_EDITS",
+      "inputSHA": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+      "outputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+      "count": 5
+    },
+    {
+      "file": "src/components/FloorPointPlacementPilotControls.tsx",
+      "module": "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 5951,
+        "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+        "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+      },
+      "pinConstant": "FLOOR_POINT_KEYBOARD_CONTROLS_SHA_V1",
+      "edits": "CONTROL_EDITS",
+      "inputSHA": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+      "outputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+      "count": 2
+    },
+    {
+      "file": "src/AppFloorPointPilot.tsx",
+      "module": "src/lib/floorPointImePrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      },
+      "pinConstant": "FLOOR_POINT_IME_APP_SHA_V1",
+      "edits": "APP_EDITS",
+      "inputSHA": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+      "outputSHA": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+      "count": 2
+    },
+    {
+      "file": "src/components/Editor2DFloorPointPilot.tsx",
+      "module": "src/lib/floorPointImePrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      },
+      "pinConstant": "FLOOR_POINT_IME_EDITOR_SHA_V1",
+      "edits": "EDITOR_EDITS",
+      "inputSHA": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+      "outputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+      "count": 2
+    },
+    {
+      "file": "src/components/FloorPointPlacementPilotControls.tsx",
+      "module": "src/lib/floorPointImePrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      },
+      "pinConstant": "FLOOR_POINT_IME_CONTROLS_SHA_V1",
+      "edits": "CONTROL_EDITS",
+      "inputSHA": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+      "outputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+      "count": 14
+    },
+    {
+      "file": "src/components/Editor2DFloorPointPilot.tsx",
+      "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 14662,
+        "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+        "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+      },
+      "pinConstant": "FLOOR_POINT_COMPACT_EDITOR_SHA_V1",
+      "edits": "EDITOR_EDITS",
+      "inputSHA": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+      "outputSHA": "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098",
+      "count": 7
+    },
+    {
+      "file": "src/components/FloorPointPlacementPilotControls.tsx",
+      "module": "src/lib/floorPointCompactTouchPrivateBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 14662,
+        "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+        "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+      },
+      "pinConstant": "FLOOR_POINT_COMPACT_CONTROLS_SHA_V1",
+      "edits": "CONTROLS_EDITS",
+      "inputSHA": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+      "outputSHA": "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458",
+      "count": 4
+    },
+    {
+      "file": "src/components/InspectorFloorPointPilot.tsx",
+      "module": "src/lib/inspectorCompactWallGapBuildV1.ts",
+      "moduleMeta": {
+        "bytes": 7168,
+        "sha256": "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8",
+        "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+      },
+      "pinConstant": "WALL_GAP_COMPACT_EXTENDED_INSPECTOR_SHA_V1",
+      "edits": "WALL_GAP_EDITS_V1",
+      "inputSHA": "ee762750dd50b719837f6e4ee9e45b482df3e31239981e3382cfe197b1872407",
+      "outputSHA": "ed5e6eac1a6acd66fc0d8e6db69c15c268c7bd054b05783d0932c612f717763e",
+      "count": 2
+    }
+  ],
+  "rootAuditSvgOriginalUnchanged": {
+    "bytes": 75880,
+    "sha256": "55560a4429cef8f9a3e48e722e6bfdd51b6b73267fa1781964a7262c196ee34e",
+    "git": "85d150f160017b669a37778e94821ca04d5d9354"
+  },
+  "resourceBefore": {
+    "MemAvailableKiB": 4603468,
+    "workspaceFreeBytes": 452947968,
+    "tmpFreeBytes": 1389797376,
+    "beforeStage": true
+  },
+  "resourceAfter": {
+    "MemAvailableKiB": 4557108,
+    "workspaceFreeBytes": 452947968,
+    "tmpFreeBytes": 1349844992,
+    "beforeStage": false
+  },
+  "noTscYet": true,
+  "noAdoption": true
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "B2_WEST_WALL_BASEBOARD_V1_EXECUTABLE_SOURCE_PREREG",
+  "terminal": "SOURCE_ONLY_NOT_EXECUTED",
+  "originalPreregGit": "c4daa26b7a7ffbdada79ab069c1147014b54197e",
+  "sourceOnlyProof": {
+    "threeLevelASTOuterRunnerAndInjectedActualSnippet": "PASS",
+    "independentAST": "PASS",
+    "closedProfileSignedVolumeM3": 0.003922310000002908,
+    "expectedVolumeM3": 0.00392231,
+    "readOnlyAnalyticControlSupport": {
+      "floor": 12556,
+      "wall": 9697,
+      "cloth": 3222,
+      "eligibleEdgeColumns": 337
+    },
+    "note": "Analytic box approximation only, no actual BVH or render; actual independent thresholds preserved."
+  },
+  "files": [
+    {
+      "path": "evidence/atelier-b2-west-wall-baseboard-v1/run-b2-west-wall-baseboard-v1.py",
+      "restore": "/tmp/run-b2-west-wall-baseboard-v1.py",
+      "bytes": 18751,
+      "sha256": "14218ef75761a6a15c6e85ee5f4522620e6c6888fb198ed9766c058b78cbc032",
+      "git": "dd79a24d6473d59024b9281da0638c19825da03f"
+    },
+    {
+      "path": "evidence/atelier-b2-west-wall-baseboard-v1/audit-b2-west-wall-baseboard-v1.py",
+      "restore": "/tmp/audit-b2-west-wall-baseboard-v1.py",
+      "bytes": 10740,
+      "sha256": "6457355fe5f6ebbd5cf17f3ffc6684957952a183c747658d53ea0e3609fe75fb",
+      "git": "10ebdad4cb8b55a7fc7b6c61381c867a18423d65"
+    }
+  ],
+  "rootCommand": "B2_WEST_BASEBOARD_PERMIT=root-authorized-b2-west-baseboard-v1 B2_DIAG_LOG_SHA=be25cd0efac69e358cd96644d6509dc5e59e40a94a1427c7b0233f401b9477c9 B2_DIAG_MARKER_SHA=d9321c304555e47a7905e9f19a0f535709a7b83645e10f6c0309263486bef6a7 blender -b -t 1 --python /tmp/run-b2-west-wall-baseboard-v1.py -- 3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c && python -B /tmp/audit-b2-west-wall-baseboard-v1.py",
+  "outputs": "/tmp/atelier-b2-west-wall-baseboard-v1-actual",
+  "rootOnly": true,
+  "expectedCaptureTerminal": "CAPTURED_B2_WEST_WALL_BASEBOARD_V1_ABA_PENDING_INDEPENDENT",
+  "independentPassTerminal": "B2_WEST_WALL_BASEBOARD_LOCAL_METRICS_PASS_PENDING_MANUAL_VISUAL_REVIEW",
+  "independentHoldTerminal": "HOLD_B2_WEST_WALL_BASEBOARD_V1_LOCAL",
+  "rootPreflight": {
+    "minimumHostMemAvailableKiB": 4500000,
+    "perArmMemoryKiB": 4194304,
+    "runtimeMinKiB": 3145728,
+    "tempFreeMiB": 50,
+    "CPUThreads": 1,
+    "noConcurrentHeavy": true,
+    "outputAbsent": true
+  },
+  "fixedAdditionalImplementationGates": {
+    "purpose": "Close exact execution details before any actual; no relaxed original prereg gate.",
+    "worldBoundsToleranceM": 5e-7,
+    "hostContactToleranceM": 0.00002,
+    "minimumFixtureCGGapM": 0.25,
+    "all271RouteBodyM": 0.34998,
+    "allNearClear": 5,
+    "geometryMaskMinimumTrimPixels": 1200,
+    "geometryMaskMinimumColumns": 250,
+    "controlMaskRule": "Original owner erosion2px, Chebyshev distance>16px from actual candidate owner; same coordinates crop A/B/A; floor/west wall/individual-cloth union, each support>=100 pixels. Geometry-only pre-render, no PNG input.",
+    "upperEdgeRule": "Full actual B trim mask mapped to crop; per column >=3 trim pixels and >=2 pre-existing west-wall pixels in first 1–5 rows above actual top trim; minimum150 columns, >=60% median absolute B local contrast>=4DN. Report A0 contrast and per-column image difference; not substitute manual quality review.",
+    "cropRule": "Full640×360 fixed lens/camera; top-left XYXY[0,110,440,215]. Blender normalized border y [145.25/360,250.25/360] to keep pixel endpoints away from float rounding boundaries; check integer pixel bounds pre and actual PNG/EXR shape440×105. No zoom/rescale.",
+    "controlMaxLinearMeanDrift": 0.05,
+    "controlMaxDisplayMeanDriftDN": 3,
+    "maxClippingFractionIncrease": 0.001,
+    "renderTimeRatioMax": 1.2,
+    "rssRatioMax": 1.05,
+    "exactA0A1DecodedAndLinear": true,
+    "nativeMutation": false,
+    "wholeQualityAdmission": false,
+    "oldSamplingHOLDUnchanged": true
+  },
+  "scope": "Only one newly linked CG-only 16tri closed trim mesh and one new untextured painted finish material in B. Full prior B2 source/current pointer proof preserved; protected source geometry owner pixels compared before raytrace; after each arm same source/owner state and exact final remove inverse. No new native design or construction/landlord/price/video/whole render admission. No Blender execution or branch move on this source turn."
+}
