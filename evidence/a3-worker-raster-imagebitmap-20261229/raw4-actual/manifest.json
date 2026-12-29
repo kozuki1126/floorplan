@@ -1,0 +1,388 @@
+{
+  "schema": "a3-raster-imagebitmap-1317-raw4-actual-exact-v1",
+  "terminal": "PURE27_AND_ACTUAL_RAW4_8_DIRECT_BYTE_EXACT_ONLY",
+  "source": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "predecessor": [
+    1316,
+    "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+  ],
+  "predecessorArchiveGit": "4b57cc8f84e96f8c1212210efaa6ddc9aac4e830",
+  "priorPayloadLineage": "Adopted1316 exact archived payload aliases/old canonical 1303 GLB and 1314 V3 receipt. Direct current1317 actual8 byte exact; not reupload redundant copies.",
+  "priorAliasNoteSHA": "30b9111c2ab85a3d342f16aaadb64d275590dd4df981e7a7739a95fc6cd7a1a2",
+  "raw4Prereg": "83625886b8f3e89484a5094debb42f898a929dbd",
+  "targetActual": "880e4f94bb4ab113cd49371df4b07ec79e69b00e",
+  "parityActual": "2ac7b95856bd19884190fbc1e28a8d4edd4c9154",
+  "fullOffActual": "1de4792ff09982d65c6304fd98c4c147ef7dfc4d",
+  "actual": {
+    "pure": 27,
+    "arms": 4,
+    "directExactFiles": 8,
+    "directExactBytes": 74467584,
+    "items": [
+      {
+        "arm": "historical",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10356780,
+        "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "historical",
+        "file": "worker/receipt.json",
+        "bytes": 8211142,
+        "sha256": "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-historical/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "p0",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10284932,
+        "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "p0",
+        "file": "worker/receipt.json",
+        "bytes": 8234675,
+        "sha256": "a235aa2e0bc03a09d3ccca54add23cbc9086c6d930a9e118d1a4514a1185b3d2",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-p0/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "passive",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10389884,
+        "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "passive",
+        "file": "worker/receipt.json",
+        "bytes": 8300872,
+        "sha256": "65b8484599bdd4dea5f9d4d2e554700efa7d2109e0a42ae05a4687038fcc3fd6",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-passive/worker/receipt.json",
+        "byteExact": true
+      },
+      {
+        "arm": "active",
+        "file": "worker/offline-diagnostic.glb",
+        "bytes": 10389808,
+        "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-active/worker/offline-diagnostic.glb",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/worker/offline-diagnostic.glb",
+        "byteExact": true
+      },
+      {
+        "arm": "active",
+        "file": "worker/receipt.json",
+        "bytes": 8299491,
+        "sha256": "aa2ee5d82f8ff8a29f03f49cf8c583a9348a15610a23514babb0f59195fc26f7",
+        "actual": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-active/worker/receipt.json",
+        "prior": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-active/worker/receipt.json",
+        "byteExact": true
+      }
+    ]
+  },
+  "archiveFormat": "deterministic USTAR 0 mtime 0644 + zstd -6 -T1; exact restored decompression and each file original byte equality; ordered archive parts concatenate",
+  "groups": [
+    {
+      "arm": "historical",
+      "archiveBytes": 341649,
+      "archiveSHA256": "35fa342bdb6af8e56bc3d4f7eb97757c4d1aad11e9d38b18aceaece233917bae",
+      "uncompressedBytes": 3768320,
+      "files": [
+        {
+          "name": "a3-raster-imagebitmap-1317-native-historical-root.log",
+          "bytes": 771,
+          "sha256": "3841536bb5f3fd8bfd50023f8dc7ad1f217c5e4051a705064b9bdb6dfc9ea373",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-historical-root.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-historical.log",
+          "bytes": 239,
+          "sha256": "bbb3d675b60531a2a7ab8fdcd5e1fc273856e0196fd818763c38766579e884d8",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-historical.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-historical.manifest.json",
+          "bytes": 2306,
+          "sha256": "b096f3c7166d7bf3ea0a483c285384fcbec2c9f36a6bf2c05a0ed2f39cb3fbba",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-historical.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-historical.verify.json",
+          "bytes": 569,
+          "sha256": "8b6061029ebf4727e46f800a6cc4453dbbc49fd7356d0f2fce44cbcefd49d717",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-historical.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/manifest.json",
+          "bytes": 2306,
+          "sha256": "b096f3c7166d7bf3ea0a483c285384fcbec2c9f36a6bf2c05a0ed2f39cb3fbba",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/supervisor.json",
+          "bytes": 2522,
+          "sha256": "a29cdd777c9bb0f3c552acd62c59adaac7cdc7acddba613d585c56bd146eaf66",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/worker/trace.jsonl",
+          "bytes": 3748196,
+          "sha256": "191caaf181bf1eac6df8eccf752f7947c5aec5e6c4eeca66d7be032108781719",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-historical/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 300000,
+          "sha256": "64a07800c957d05b8f2065679515d1f16322ee84aeaf2b611bb8acb16f2c1466",
+          "git": "c8e0e95f856b8d37ee3211e329a0d3f682f947bd",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/historical/part000.bin"
+        },
+        {
+          "offset": 300000,
+          "bytes": 41649,
+          "sha256": "91077ea2f0b9ad7acdb9b24696475586a772d28fe6208fb42a8450916e78cdd0",
+          "git": "a32ba6765a38f7621634e2ac33b8eaee141d55e7",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/historical/part001.bin"
+        }
+      ]
+    },
+    {
+      "arm": "p0",
+      "archiveBytes": 296054,
+      "archiveSHA256": "856b004cbd25970de1bff99b876fee4d6b408ebeee6fd8eb6e453a13320feea8",
+      "uncompressedBytes": 3205120,
+      "files": [
+        {
+          "name": "a3-raster-imagebitmap-1317-native-p0-root.log",
+          "bytes": 763,
+          "sha256": "68a53ef756e3219afa6716c0bb29ff77a64b4cc6a34ea89759b3630ee28d26be",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-p0-root.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-p0.log",
+          "bytes": 230,
+          "sha256": "adcc2b7886863e560d1558f3f5bf779bfbf5f8d77932d75c03e02da91335a9e9",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-p0.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-p0.manifest.json",
+          "bytes": 2333,
+          "sha256": "8e0478581a9b82b0bf65bf92ac479028603a34b64f6a5c7150d7b3b8c56acbef",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-p0.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-p0.verify.json",
+          "bytes": 561,
+          "sha256": "9711110b33bb8c2cfbf7cc7867b1b7686937102d3d1a8fb8340cb41af1962226",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-p0.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/manifest.json",
+          "bytes": 2333,
+          "sha256": "8e0478581a9b82b0bf65bf92ac479028603a34b64f6a5c7150d7b3b8c56acbef",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/supervisor.json",
+          "bytes": 2529,
+          "sha256": "1c53c884c8ff88cea4cdfa83b796e30bc2d337c3b397312851c119ef0e3a9c38",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/worker/trace.jsonl",
+          "bytes": 3189788,
+          "sha256": "0b6964b266725602a4e0a46135e68fb903f58c44c673119eacc15ae7187b1fee",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-p0/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 296054,
+          "sha256": "856b004cbd25970de1bff99b876fee4d6b408ebeee6fd8eb6e453a13320feea8",
+          "git": "d798b7e0b12008627d17e386d1d9d9b3df708ea1",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/p0/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "passive",
+      "archiveBytes": 298028,
+      "archiveSHA256": "af59f2a44f465483320534bec533b4a0698846970d43bf6a963a945d0839c52e",
+      "uncompressedBytes": 3225600,
+      "files": [
+        {
+          "name": "a3-raster-imagebitmap-1317-native-passive-root.log",
+          "bytes": 768,
+          "sha256": "f017aaeef452be7006ba0d6083135dca07bcb10bb3e9c6c67df639a44ce91128",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-passive-root.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-passive.log",
+          "bytes": 235,
+          "sha256": "a88b02fb7af6c412711473ecb9dd8906ecc5a00326b2cc1b5df7b56870b619d6",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-passive.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-passive.manifest.json",
+          "bytes": 2796,
+          "sha256": "e7753125d9c62cbfd80879c59ad25f69227b6f6e442ed1a71f2c773f6a0d7c9e",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-passive.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-passive.verify.json",
+          "bytes": 566,
+          "sha256": "dee6b250b4a54ebc6df0d5c866c5f38380c311a722f076c3731e8483a61995b6",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-passive.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/manifest.json",
+          "bytes": 2796,
+          "sha256": "e7753125d9c62cbfd80879c59ad25f69227b6f6e442ed1a71f2c773f6a0d7c9e",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/supervisor.json",
+          "bytes": 2792,
+          "sha256": "bd70fb6e81c80f8e8a64d6c307cca613fc388f83c4d16e09ee61cc2ee7b5d6ed",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/worker/trace.jsonl",
+          "bytes": 3205193,
+          "sha256": "2f124e0913ba10b27af66a98ffe4217d5b0163343f2672bf11569d6e88db1e25",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-passive/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 298028,
+          "sha256": "af59f2a44f465483320534bec533b4a0698846970d43bf6a963a945d0839c52e",
+          "git": "c09dc6748a148f1820e8000db75863a21caa1f86",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/passive/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "active",
+      "archiveBytes": 297504,
+      "archiveSHA256": "33c7f34505abb71d3db840018be11f05c4e1745f513e764f4d20ffe845edd6bd",
+      "uncompressedBytes": 3225600,
+      "files": [
+        {
+          "name": "a3-raster-imagebitmap-1317-native-active-root.log",
+          "bytes": 767,
+          "sha256": "ceb3e8f16ba8513068b8a9e5e6fb5d6455389831477643070580e536d892bea9",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-active-root.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-active.log",
+          "bytes": 233,
+          "sha256": "0c2b9f82b073426e1ba97e1cc5d62fc35b7d95dfc46086479731cde48f2406dc",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-active.log"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-active.manifest.json",
+          "bytes": 2376,
+          "sha256": "91d8e22228552a62a93b1cb12a69ad99e0a6f2b9fdbbbb201bec6387fcd79f17",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-active.manifest.json"
+        },
+        {
+          "name": "offline-cg-pack-a3-raster-imagebitmap-1317-active.verify.json",
+          "bytes": 565,
+          "sha256": "9bf57fd4e389039846260959ce736cb42018a883b2442ead744b5d456047d10e",
+          "rootPath": "/tmp/offline-cg-pack-a3-raster-imagebitmap-1317-active.verify.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-active/manifest.json",
+          "bytes": 2376,
+          "sha256": "91d8e22228552a62a93b1cb12a69ad99e0a6f2b9fdbbbb201bec6387fcd79f17",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-active/manifest.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-active/supervisor.json",
+          "bytes": 2593,
+          "sha256": "c6dcfc1cb6cf95da9150fd9e221fa32fdb5e36a024eee7db5436a90db3dd3bba",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-active/supervisor.json"
+        },
+        {
+          "name": "offline-cg-result-pack-a3-raster-imagebitmap-1317-active/worker/trace.jsonl",
+          "bytes": 3204524,
+          "sha256": "720ae9a8a2cd28988780f195384418ba1cb13a2e5e0d45e03ce83405f32f4d97",
+          "rootPath": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-active/worker/trace.jsonl"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 297504,
+          "sha256": "33c7f34505abb71d3db840018be11f05c4e1745f513e764f4d20ffe845edd6bd",
+          "git": "1745dcea75b65245e6fc25275dec32f019c816cb",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/active/part000.bin"
+        }
+      ]
+    },
+    {
+      "arm": "common",
+      "archiveBytes": 1581,
+      "archiveSHA256": "04ed1fcf7116c6c6b62974d34515355d58509b4932257a6303d2e77948f0f94f",
+      "uncompressedBytes": 10240,
+      "files": [
+        {
+          "name": "a3-raster-imagebitmap-1317-native-prepare-root.log",
+          "bytes": 138,
+          "sha256": "8570ad67bd4c5a0c89aa228889c32cd17014f711a87d7a60fb2d9cb47f6962c8",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-prepare-root.log"
+        },
+        {
+          "name": "a3-raster-imagebitmap-1317-native-pure-root.log",
+          "bytes": 211,
+          "sha256": "9255c56b49ecc1d6f4b2832aae3c265b06ee2bd8843cb25095616d3f7142611d",
+          "rootPath": "/tmp/a3-raster-imagebitmap-1317-native-pure-root.log"
+        },
+        {
+          "name": "offline-cg-a3-raster-imagebitmap-1317-pure.log",
+          "bytes": 2510,
+          "sha256": "934e35147094305e157b0cad216009b81332fea905f78c398f4b55f60cf02bf1",
+          "rootPath": "/tmp/offline-cg-a3-raster-imagebitmap-1317-pure.log"
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 1581,
+          "sha256": "04ed1fcf7116c6c6b62974d34515355d58509b4932257a6303d2e77948f0f94f",
+          "git": "bf2125426fefad54e053a13cc2dadb961ac702b4",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/raw4-actual/common/part000.bin"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "adoption": false,
+    "browser": false,
+    "memoryQuantity": false,
+    "normalZipAdmission": false,
+    "rendererAdmission": false,
+    "videoAdmission": false
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "terminal": "DORMANT_GHOST_CONDITIONAL_REBASE_ON_A3_WORKER_1317_SOURCE_ONLY",
+  "conditionalBase": {
+    "source": [
+      1317,
+      "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+    ],
+    "rootStage": "/tmp/a3-worker-raster-imagebitmap-1316-b",
+    "conditionalAdoptionPending": true,
+    "actualFull": [
+      502,
+      5056
+    ],
+    "actualOffReceiptSHA": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423",
+    "actualOffIndex": [
+      37399734,
+      "adedd8dd45f7ec6036c556f4371c7f825870edad0a44e37ab6910dbcf761dbb0"
+    ],
+    "a3Delta": {
+      "src/lib/planSvg.worker.ts": {
+        "old": {
+          "bytes": 12375,
+          "sha256": "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83",
+          "git": "bd637e1f7f96f09b2b5add95ce22c5483d662d30",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 12665,
+          "sha256": "e1802cf00cd5ead47df85df067d7d066329ca8eff811de4a8a016e9fbc00cf90",
+          "git": "06c7f4330be59a4d5a55bf1d0c72dc34d9122c3a",
+          "mode": "100644"
+        }
+      },
+      "src/lib/planSvgRasterImageLifecycle.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 6081,
+          "sha256": "326954e686927a6f32ca24657c04f751c42c9da0360238d6074568c3d15a2ea1",
+          "git": "d3de98534fc4377f6369cf1d72176a102acb23f1",
+          "mode": "100644"
+        }
+      }
+    },
+    "rootReportedRaw4EightExact": true,
+    "rootReportedCpuPdf9Exact": true,
+    "currentCommit": "PENDING_ROOT_LEASE_AND_ARCHIVE",
+    "sourcePrior1316": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ]
+  },
+  "candidate": [
+    1317,
+    "9952c8e3822372d5884ec5028b9a8cd0cb83666d20c36f80bd32142400dbde9b"
+  ],
+  "sourceDelta": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": {
+        "bytes": 6633,
+        "sha256": "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "git": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 7514,
+        "sha256": "fa2b579b60b9fe1fba1d7dc666a77214a3b5e3ce829904b74ece8ef3a1d5a028",
+        "git": "842146aee4d3b03f9080936400912d9deaf10cec",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "old": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 10742,
+        "sha256": "c92041d75ac5ebc87d4010db9445b15d120d2f048ad02562f5736f8bce8fd79e",
+        "git": "6c98b1364395bb333879bc3c4233c56d4f3cb20b",
+        "mode": "100644"
+      }
+    }
+  },
+  "priorRebaseManifest": "b9e9cfc4e016f0edcc637990faca1b804fb8b5c0",
+  "priorActualTargetTscArchive": "87e84724adf8d9eb232cfaaf195ca30968ab8d44",
+  "criticalUIPathsUnchanged": true,
+  "disjoint": true,
+  "priorActualEvidenceSeparate": true,
+  "targetExpected": [
+    13,
+    163
+  ],
+  "targetAddition": "src/lib/planSvgRasterImageLifecycle.test.ts (10 root-confirmed new tests; add to prior12/153)",
+  "fullExpected": [
+    502,
+    5057
+  ],
+  "sourceOnlyRecipe": "After A3 adoption, fresh source base stage copy, replace exact same two dormant files (OIDs unchanged), update stage/target/static runner source pins and adopted OFF adedd8dd; fresh OFF8 and floor-only A0/B/A1 exact, native current A3 source raw4 prior receipts, no activation. Native contract critical planSvg.worker now e1802...; rely exact A3 qualification, not old f338 pin.",
+  "testsExecuted": false,
+  "buildExecuted": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "a3-worker-raster-1317-raw4-prereg-v1",
+  "terminal": "CONDITIONAL_SOURCE_ONLY_NO_RAW4_EXECUTED",
+  "source": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "base": {
+    "source": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ],
+    "commit": "e28ddbc0e9da879f2ad949da225b880ad34903b7",
+    "archive": "4b57cc8f84e96f8c1212210efaa6ddc9aac4e830",
+    "aliasNoteSHA": "30b9111c2ab85a3d342f16aaadb64d275590dd4df981e7a7739a95fc6cd7a1a2"
+  },
+  "candidateActualPrereqs": {
+    "target": "880e4f94bb4ab113cd49371df4b07ec79e69b00e",
+    "parity": "2ac7b95856bd19884190fbc1e28a8d4edd4c9154",
+    "fullOff": "1de4792ff09982d65c6304fd98c4c147ef7dfc4d",
+    "fullSHA": "e13f4ab9ce2574f93a580d7fa0336dc9d54e2cb60d79f6d9bffb916d1d06e80a",
+    "offSHA": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423"
+  },
+  "files": [
+    {
+      "name": "contract.mjs",
+      "bytes": 17072,
+      "sha256": "73d9bb38b14c0e8c091679106e1906f01df24646f221d2a643b054bd3489d7a3",
+      "git": "48f74f6d579ab1e6383b2f4052c763367377b38a"
+    },
+    {
+      "name": "raw4-streaming.py",
+      "bytes": 20220,
+      "sha256": "d0516e6875fe5579947274ca005eed61507760be1f0a954faf9599c85487e93e",
+      "git": "aedf9f99de1cc03a7997f3a7c28097f6f55e072c"
+    },
+    {
+      "name": "qualification-pins.json",
+      "bytes": 14215,
+      "sha256": "850c25d0d3cd4d1cc09ba5de52f45646d147d788a53b1abf70d1ee1edf709233",
+      "git": "d393b559018dcc1b57dd34923adfab2a95e59cb9"
+    }
+  ],
+  "restoreDir": "/tmp/a3-raster-imagebitmap-1317-native-prereg",
+  "command": "python /tmp/a3-raster-imagebitmap-1317-native-prereg/raw4-streaming.py <prepare|pure|historical|p0|passive|active> --full-receipt-sha e13f4ab9ce2574f93a580d7fa0336dc9d54e2cb60d79f6d9bffb916d1d06e80a --off-receipt-sha 4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423",
+  "sourceStage": "/tmp/offline-cg-source-a3-raster-imagebitmap-1317-native-raw4",
+  "output": "/tmp/offline-cg-result-pack-a3-raster-imagebitmap-1317-{mode}",
+  "qualification": "strict prior 1316 archive+alias topology; source delta planSvg.worker old/new exact and test new; moved prior critical no-change planSvg.worker to strict allowlist delta, all other critical unchanged, contract runtime source pinned only source inventory; no prior obsolete A0 materialization; fresh A3 parity 34 file hashes and 9*3 direct exact; 4 modes exact raw+worker receipts previous byte aliases; pure27; no timeout/cap/flag change, 4GiB wait90 unchanged",
+  "limits": {
+    "noRun": true,
+    "raw4": false,
+    "adoption": false,
+    "browser": false,
+    "memoryQuantity": false,
+    "normalZipAdmission": false,
+    "videoAdmission": false
+  }
+}

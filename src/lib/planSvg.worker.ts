@@ -144,30 +144,36 @@ workerScope.onmessage = async (event: MessageEvent<PlanExportWorkerRequest>) => 
       return;
     }
     const images = await decodeRasterImages(hrefs);
-    const canvas = new OffscreenCanvas(width,height);
-    // CPU-backed and opaque: the pixels are read back once for PDF embedding.
-    const context = canvas.getContext('2d', { alpha: nonrect!==null, willReadFrequently: true });
-    if (!context) throw new Error('Offscreen Canvas 2D context unavailable');
-    if(nonrect){
-      // Reuse the SAME canvas; no second full-sheet image allocation or replay.
-      // Verify later ink against conservative stroke-band masks before painting
-      // the opaque sheet. If touched, do not alter painter order.
-      try{
-        const bands=nonrectVectorStrokeBands(nonrect.vectorLines,canvas.width,canvas.height);
-        if(!bands)throw Error('非矩形外形の寸法線領域を確認できません。通常のA3 PDFをご利用ください。');
-        renderSvgToContext(context,nonrect.tailRoot,{width:canvas.width,height:canvas.height,images,createCanvas:(width,height)=>new OffscreenCanvas(width,height)});
-        if(!nonrectVectorBandsAreClear(bands,b=>context.getImageData(b.x,b.y,b.width,b.height).data))throw Error('非矩形外形寸法と後続描画が重なります。通常のA3 PDFをご利用ください。');
-        context.clearRect(0,0,canvas.width,canvas.height);
-      }catch(e){images.forEach(image=>image.close());throw e;}
-    }
-    renderSvgToContext(context, root, {
-      width: canvas.width,
-      height: canvas.height,
-      background,
-      images,
-      createCanvas: (width, height) => new OffscreenCanvas(width, height),
-    });
-    images.forEach((image) => image.close());
+    const { canvas, context } = (() => {
+      try {
+        const canvas = new OffscreenCanvas(width,height);
+        // CPU-backed and opaque: the pixels are read back once for PDF embedding.
+        const context = canvas.getContext('2d', { alpha: nonrect!==null, willReadFrequently: true });
+        if (!context) throw new Error('Offscreen Canvas 2D context unavailable');
+        if(nonrect){
+          // Reuse the SAME canvas; no second full-sheet image allocation or replay.
+          // Verify later ink against conservative stroke-band masks before painting
+          // the opaque sheet. If touched, do not alter painter order.
+          const bands=nonrectVectorStrokeBands(nonrect.vectorLines,canvas.width,canvas.height);
+          if(!bands)throw Error('非矩形外形の寸法線領域を確認できません。通常のA3 PDFをご利用ください。');
+          renderSvgToContext(context,nonrect.tailRoot,{width:canvas.width,height:canvas.height,images,createCanvas:(width,height)=>new OffscreenCanvas(width,height)});
+          if(!nonrectVectorBandsAreClear(bands,b=>context.getImageData(b.x,b.y,b.width,b.height).data))throw Error('非矩形外形寸法と後続描画が重なります。通常のA3 PDFをご利用ください。');
+          context.clearRect(0,0,canvas.width,canvas.height);
+        }
+        renderSvgToContext(context, root, {
+          width: canvas.width,
+          height: canvas.height,
+          background,
+          images,
+          createCanvas: (width, height) => new OffscreenCanvas(width, height),
+        });
+        return { canvas, context };
+      } finally {
+        // Each decoded raster is owned by this request, including drawing failures.
+        // On success preserve the existing close-before-readback boundary.
+        images.forEach((image) => image.close());
+      }
+    })();
     const drawnAt = performance.now();
     // getImageData flushes the recorded drawing: this is the actual rasterisation.
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;

@@ -1,0 +1,173 @@
+{
+  "terminal": "SOURCE_ONLY_OPTIONAL_COMPACT_UNRESOLVED_RAIL_REFERENCE_CANDIDATE",
+  "base": {
+    "path": "/tmp/combined-dirty-idb-1315-private",
+    "source": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "historicalStandaloneNotCurrentAdoption": true
+  },
+  "candidate": {
+    "source": [
+      1317,
+      "ec750d331bc0f1c3c4913ef8a01fabf4f94fdd0d185c40f29ad452997f39028b"
+    ],
+    "additions": [
+      {
+        "path": "src/lib/compactUnresolvedFacadeRailReferenceV1.ts",
+        "bytes": 15431,
+        "sha256": "ae3fc9814e8a75135c82464cf7cbc95a0c6125416097631a31f70a8f72c9c477",
+        "git": "429e19aa7f2f38caafa76d73fdcf1f8f0ae3b421"
+      },
+      {
+        "path": "src/lib/compactUnresolvedFacadeRailReferenceV1.test.ts",
+        "bytes": 4573,
+        "sha256": "46a71d6068e476037583690263db13a0f15623fb532acd59b47ae4eb0be4da84",
+        "git": "cc813727995cc432ae43699eb786e13d2bdb2630"
+      }
+    ],
+    "existingPathsChanged": 0
+  },
+  "sourceDefect": {
+    "terminal": "MUGI_NATIVE_SOURCE_FACADE_RAIL_UNRESOLVED_EXACT_STATIC_DIAGNOSIS",
+    "sourceSVGsha": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+    "zone6BoxXYWH": [
+      368.74,
+      671.33,
+      146.52,
+      30
+    ],
+    "zone3BoxXYWH": [
+      322.51,
+      549.54,
+      156.32,
+      46.75
+    ],
+    "zone6LabelMode": "reference",
+    "zone6RouteClearanceSVG": "0.00",
+    "zone6Lead": "M 445.66666666666663 605.3333333333334 L 445.66666666666663 671.3333333333334",
+    "facadeSourceRows": [
+      {
+        "role": "facade-design-label",
+        "sourceText": "FACADE 10 BAY · GL 62% · 9600mm",
+        "x": 444,
+        "baselineY": 676.3333333333334,
+        "baselineInsideZone6OpaqueCard": true
+      },
+      {
+        "role": "facade-material-signage-schedule",
+        "sourceText": "MATERIAL timber · GLASS clear-low-e · SIGN MUGI NO NIWA · halo · H420mm",
+        "x": 444,
+        "baselineY": 698.3333333333334,
+        "baselineInsideZone6OpaqueCard": true
+      },
+      {
+        "role": "street-label",
+        "sourceText": "▼ 道路・入口側",
+        "x": 444,
+        "baselineY": 720.3333333333334,
+        "baselineInsideZone6OpaqueCard": false
+      }
+    ],
+    "threeOpeningLeadersSeparateIssue": [
+      {
+        "mark": "D01",
+        "rawPath": "M 482.3333333333333 617.3333333333334 L 481.14285714285717 745.0000000000001"
+      },
+      {
+        "mark": "W01",
+        "rawPath": "M 382.33333333333337 617.3333333333334 L 376 745.0000000000001"
+      },
+      {
+        "mark": "W03",
+        "rawPath": "M 320.6666666666667 367.3333333333333 L 124.00000000000003 367.3333333333333"
+      }
+    ],
+    "oldSourceCanonicalUnchanged": true,
+    "noActualNewRaster": true
+  },
+  "sourceDefectProof": "9148e7c92d9ca46b057d3e266d5e4e9dc8a2d335",
+  "priorActualSparseCompact": "c3b7169852d72e68bed8cbe583047bc85472b7b3",
+  "priorActualSixOpeningSeparate": "0a2dc50b6def70a56b164af51f22e141a3d1b76c",
+  "nativeActualOrdinarySvgSHA": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+  "sourceActualRawGroupLineage": "49 of 52 root child serialized XML exact ordinary vs prior sparse hatch B; only metadata, defs hatch pattern and reference footer differ. Prior independent source XML blocker audit222/31 relevant applies to exact registered source geometry. OLD3/OLD6 exact raw unique. This adapter pins original source full-hatch SHA, no hatch change or reuse of unknown geometry from other sources.",
+  "staticPureAndInverse": {
+    "terminal": "ACTUAL_SMALL_PURE_SOLVER_AND_STATIC_REFERENCE_INVERSE_PASS_ONLY",
+    "sourceCandidateSHA": "ae3fc9814e8a75135c82464cf7cbc95a0c6125416097631a31f70a8f72c9c477",
+    "actualOriginalSVGsha": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+    "predictedReferenceSvgSHA": "307101a75dc314cd3100e70d2ec0982f249958564d96d542878837165e1b1cf0",
+    "predictedBytes": 105833,
+    "exactInverse": true,
+    "chosen": {
+      "ok": true,
+      "mode": "two",
+      "target": {
+        "x": 412,
+        "y": 576,
+        "box": [
+          412,
+          576,
+          479,
+          598
+        ],
+        "clearance": 14.783333333333417,
+        "score": 0.3726779962499056
+      },
+      "targetCandidateCount": 22,
+      "partner": {
+        "x": 348,
+        "y": 548,
+        "box": [
+          348,
+          548,
+          406,
+          570
+        ],
+        "clearance": 2.8999999999999773,
+        "score": 23.681333483474994
+      },
+      "partnerCandidateCount": 2075
+    },
+    "sourceParserNotExecuted": true,
+    "actualSvgRendererNotExecuted": true,
+    "actualRasterNotExecuted": true,
+    "defaultSourceUnchanged": true
+  },
+  "contract": [
+    "New pure deterministic geometry solver tries one target unresolved card first, then one explicitly linked neighbour only. Existing old card becomes fixed blocker for one-card attempt; exact audited rectangular source areas and source physical+other annotation bounds, 2.8px zone inset, ≥2px blockers, ≥4 pair/card gap, bounded grid/pair budgets, no forced fallback. General pure solver reusable, first source admission only exact MUGI, all other unresolved source HOLD. No source guessing.",
+    "Existing buildPlanSvg ordinary output unchanged; independent wrapper calls it without new options/activation, absent unresolved returns same exact SVG, source capture before/after. For exact MUGI ordinary full-hatch source one unresolved zone6, source full native names/area/dimensions in original schedule, only zones3/6 display condensed Japanese; prior unresolved mark and leader captured in reference metadata, clear no physical claim. Source profile reference-only and drawing identity new, exact raw inverse to original. All other geometry, opening tags/leaders, façade rows/ceiling hatch, schedule and source data untouched. Existing 2 long opening leaders still separate issue, not claim fixed.",
+    "Source-only targeted tests new6 (generic one/two/no-solution, exact MUGI micro solver, MRS old relocated no-op, dense34 unresolved explicit HOLD, bundled LOCAL MART ceil1 5 opening no-op). Actual FOS6 prior exact control separately pinned; no bundled sample confused with FOS6 modified source. Existing facade rail test old MRS/dense counts unchanged. Future actual worker exact current source/base re-pin, real MUGI native input fbc145...→ ordinary3c... exact, actual source variant predicted307101a7... 105833 bytes, A0/B/A1 and C diagnostic only, strict source full schedule/physical raw groups and area/dims exact, pixel masks from old/new target rectangles/old leader exact before raster, outside0, actual facade obstruction compared to no-old card control and real Japanese text glyph margins with no shrink below14. FOS6 raw no-op exact, MRS existing native repair old exact and dense ordinary HOLD/retained label. No current test/render, no default/runtime UI integration or JIS."
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/compactUnresolvedFacadeRailReferenceV1.ts",
+      "sha": "429e19aa7f2f38caafa76d73fdcf1f8f0ae3b421"
+    },
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/compactUnresolvedFacadeRailReferenceV1.test.ts",
+      "sha": "cc813727995cc432ae43699eb786e13d2bdb2630"
+    },
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/source-defect-audit.py",
+      "sha": "bad138548b568468e569c479d78931d2e8e3a1c0"
+    },
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/source-defect-audit.json",
+      "sha": "9148e7c92d9ca46b057d3e266d5e4e9dc8a2d335"
+    },
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/static-pure-solver-inverse.js",
+      "sha": "b0d4e9574a6fe652f18e6fcc1d401e2012e3c942"
+    },
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-prereg-20261229/static-pure-solver-inverse.json",
+      "sha": "988ebfcb185f61fbf8b5046965059de37eba148a"
+    }
+  ],
+  "actualPureMicroReadOnly": true,
+  "actualUnitRun": false,
+  "actualRasterRun": false,
+  "adoption": false,
+  "publicActivation": false
+}

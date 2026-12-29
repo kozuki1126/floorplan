@@ -1,0 +1,114 @@
+{
+  "terminal": "ROOT_VERIFIED_A3_IMAGEBITMAP_CANDIDATE_DEVELOPMENT_ADOPTION_READY",
+  "predecessor": {
+    "commit": "e28ddbc0e9da879f2ad949da225b880ad34903b7",
+    "source": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ]
+  },
+  "candidateSource": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "changedPaths": {
+    "src/lib/planSvg.worker.ts": {
+      "pre": [
+        12375,
+        "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83"
+      ],
+      "post": [
+        12665,
+        "e1802cf00cd5ead47df85df067d7d066329ca8eff811de4a8a016e9fbc00cf90"
+      ]
+    },
+    "src/lib/planSvgRasterImageLifecycle.test.ts": {
+      "pre": null,
+      "post": [
+        6081,
+        "326954e686927a6f32ca24657c04f751c42c9da0360238d6074568c3d15a2ea1"
+      ]
+    }
+  },
+  "full": {
+    "files": 502,
+    "tests": 5056,
+    "receiptSHA": "e13f4ab9ce2574f93a580d7fa0336dc9d54e2cb60d79f6d9bffb916d1d06e80a"
+  },
+  "offBuild": {
+    "nonIndexExact": 7,
+    "receiptSHA": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423"
+  },
+  "raw4": [
+    {
+      "mode": "historical",
+      "path": "worker/offline-diagnostic.glb",
+      "size": 10356780,
+      "sha256": "12d92d61afc1c8c19f6066fe8c53d0962a2b109d64d6090bed11275f19313701",
+      "byteExact": true
+    },
+    {
+      "mode": "historical",
+      "path": "worker/receipt.json",
+      "size": 8211142,
+      "sha256": "5707d31ae230b1bc467e0e95b049a1d0e89389f157c470337fb85fdbb30b2a24",
+      "byteExact": true
+    },
+    {
+      "mode": "p0",
+      "path": "worker/offline-diagnostic.glb",
+      "size": 10284932,
+      "sha256": "e77fedb4f4006d9e1fbc4d0bef5c45f73d8b9591c65eb5cfd9bb57f6ebc2aa9d",
+      "byteExact": true
+    },
+    {
+      "mode": "p0",
+      "path": "worker/receipt.json",
+      "size": 8234675,
+      "sha256": "a235aa2e0bc03a09d3ccca54add23cbc9086c6d930a9e118d1a4514a1185b3d2",
+      "byteExact": true
+    },
+    {
+      "mode": "passive",
+      "path": "worker/offline-diagnostic.glb",
+      "size": 10389884,
+      "sha256": "76cb140ec8ceaf07954661fa43b5c408d2477b980d47e377877f8ff90d3038ce",
+      "byteExact": true
+    },
+    {
+      "mode": "passive",
+      "path": "worker/receipt.json",
+      "size": 8300872,
+      "sha256": "65b8484599bdd4dea5f9d4d2e554700efa7d2109e0a42ae05a4687038fcc3fd6",
+      "byteExact": true
+    },
+    {
+      "mode": "active",
+      "path": "worker/offline-diagnostic.glb",
+      "size": 10389808,
+      "sha256": "65e92ec78742f2a5f63f0040d0298c97b43681cc6b2342fec11a0b332807ecf5",
+      "byteExact": true
+    },
+    {
+      "mode": "active",
+      "path": "worker/receipt.json",
+      "size": 8299491,
+      "sha256": "aa2ee5d82f8ff8a29f03f49cf8c583a9348a15610a23514babb0f59195fc26f7",
+      "byteExact": true
+    }
+  ],
+  "raw4TotalBytes": 74467584,
+  "cpuPDFParity": {
+    "rawExact9": true,
+    "underlayActualChangedImagePixels": 12342,
+    "archive": "2ac7b95856bd19884190fbc1e28a8d4edd4c9154"
+  },
+  "pureTests": 27,
+  "targetTests": 41,
+  "actualBrowser": false,
+  "measuredMemoryGain": false,
+  "publicDeployment": false,
+  "runtimePrivateFlagsOff": true,
+  "raw4Archive": "e5b1612d670bf54c5878d515f68be7ec7dc8766f",
+  "pendingProofSHA": "d9e732ab37a43e2ed8da439050b0f11a06e092ff87e85adfa3af612072beb4c6"
+}

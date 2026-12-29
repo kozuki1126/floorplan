@@ -1,0 +1,156 @@
+{
+  "terminal": "GENERIC_PRIVATE_UI_CONDITIONAL_REBASE_ON_A3_WORKER_1317_SOURCE_ONLY",
+  "conditionalBase": {
+    "source": [
+      1317,
+      "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+    ],
+    "rootStage": "/tmp/a3-worker-raster-imagebitmap-1316-b",
+    "conditionalAdoptionPending": true,
+    "actualFull": [
+      502,
+      5056
+    ],
+    "actualOffReceiptSHA": "4b3e5c7ae7a3a7d145ecfaac91c7a3758525f1a1a2b26d12568a1c5ebf7d7423",
+    "actualOffIndex": [
+      37399734,
+      "adedd8dd45f7ec6036c556f4371c7f825870edad0a44e37ab6910dbcf761dbb0"
+    ],
+    "a3Delta": {
+      "src/lib/planSvg.worker.ts": {
+        "old": {
+          "bytes": 12375,
+          "sha256": "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83",
+          "git": "bd637e1f7f96f09b2b5add95ce22c5483d662d30",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 12665,
+          "sha256": "e1802cf00cd5ead47df85df067d7d066329ca8eff811de4a8a016e9fbc00cf90",
+          "git": "06c7f4330be59a4d5a55bf1d0c72dc34d9122c3a",
+          "mode": "100644"
+        }
+      },
+      "src/lib/planSvgRasterImageLifecycle.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 6081,
+          "sha256": "326954e686927a6f32ca24657c04f751c42c9da0360238d6074568c3d15a2ea1",
+          "git": "d3de98534fc4377f6369cf1d72176a102acb23f1",
+          "mode": "100644"
+        }
+      }
+    },
+    "rootReportedRaw4EightExact": true,
+    "rootReportedCpuPdf9Exact": true,
+    "currentCommit": "PENDING_ROOT_LEASE_AND_ARCHIVE",
+    "sourcePrior1316": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ]
+  },
+  "candidate": [
+    1324,
+    "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+  ],
+  "sourceDelta": {
+    "src/lib/genericOpeningDetailPrivateActionV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 6762,
+        "sha256": "2c56a0909354fff38570f3eb2da25f89744ffef681daccebc2c039bbf9f42c72",
+        "git": "12721fc9a6398094c14f5131c4c7f9e026b5e6b3",
+        "mode": "100644"
+      }
+    },
+    "src/components/GenericOpeningDetailPrivateDownload.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4290,
+        "sha256": "ed817bf4bbd30435119043b17cc4346f299f15c955e30ea8614656a7a2ec1672",
+        "git": "7346849a10a178db88844a8072f774fee7fddcff",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateActionV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4659,
+        "sha256": "18b39e223e8007fceeda663ec914e08fe623997846215ae6409f790d54eacef3",
+        "git": "e90a572f2835575a1d77af40b8fb6603d86fc64e",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 2296,
+        "sha256": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+        "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 3095,
+        "sha256": "a999c76eb196daab61bc7a7d2a6a0466c48fc5c6f17de4c17bfb61a1b8650d8e",
+        "git": "024ce322c152db6fc0480fab1f11c433de06035b",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5367,
+        "sha256": "e108619256372e528014013855edff2dcb858d592443a7a502183df2e565ff67",
+        "git": "cbcbe2ccddaa481a1f36277ea56a1c8002281278",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 16822,
+        "sha256": "ccad900223ab25fcab182a06081f670e7a6b4f8f3a7bf471f1908b211012d0d4",
+        "git": "5e68d586adba623721435f4bbacc76153955ad16",
+        "mode": "100644"
+      }
+    }
+  },
+  "priorRebaseManifest": "2593ef76eeb4e67168b6fa9fb29a23377e7e7062",
+  "priorRunPrereg": "f810114ede686687a18596d10fdb2a43958711b6",
+  "priorCurrentProjectionActual": "b61d83791d356ef32934c887fa366068079c0c37",
+  "criticalUIPathsUnchanged": true,
+  "disjoint": true,
+  "priorActualEvidenceSeparate": true,
+  "targetExpected": [
+    9,
+    57
+  ],
+  "targetAddition": "src/lib/planSvgRasterImageLifecycle.test.ts (10 root-confirmed new tests; add to prior8/47)",
+  "fullExpected": [
+    505,
+    5068
+  ],
+  "sourceOnlyRecipe": "After A3 adoption, fresh source base stage copy, add exact existing seven src blobs + vite config from old generic1323 candidate; all eight OIDs unchanged, current App/Panel transform pins unchanged. New stage/target/actual action/static runner repin source inventory1324, base actual adoption proof and OFF reference adedd8dd; prior current source projection actual remains separate; fresh exact action/old pair parity/default OFF8/new ON/flag conflict/native actual. Native contract critical planSvg.worker now e1802... qualified by A3 actual, do not reuse stale f338 pin.",
+  "testsExecuted": false,
+  "buildExecuted": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
