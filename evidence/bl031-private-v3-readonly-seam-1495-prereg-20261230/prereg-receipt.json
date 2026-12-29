@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_ONLY_PRIVATE_V3_SEAM_READY_NO_ACTUAL",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1495,
+    "7d7d4a4e4aa6cd407e755d2009165d21f68ba8fb745bb3278580eb9f50062305"
+  ],
+  "transformedSource": [
+    1495,
+    "4e0dd72200563bfa730992bf1098b6b0dc24cbfb06f58b7736a6123f766d2b9c"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "baseViteSHA256": "21f12af3fe6bf2167722dc82f9b752b0e48088e872e03c052c4d30cb0cecd9eb",
+  "candidateViteSHA256": "a908b17e5f3353cd524a7caaa6772a7e21e49032ff94c58b68d3f8f09d834656",
+  "baseAppSHA256": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+  "baseV1PanelSHA256": "b2e9061422d922345fca5499a6fb1c9106e39cd0124eb79c4e6371f15dd9a147",
+  "transformedAppSHA256": "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602",
+  "transformedPanelSHA256": "65b8fab9ecb20ee29abbdbae2d12c9a50906d00992907f7e07a927a91b5b069b",
+  "delta": {
+    "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx": {
+      "bytes": 7071,
+      "sha256": "16f0d3528f451a19a7ef349254217e3f2673062b5bae41e2bb67e85b52cc35cb"
+    },
+    "src/lib/archiveBL031PrivateLegacyTransformV1.ts": {
+      "bytes": 1708,
+      "sha256": "faed79ec53e687ade758343785c51cacececb8b4877ae0a8d02628adbe54088c"
+    },
+    "src/lib/archiveBL031PlanComparisonV1.ts": {
+      "bytes": 7223,
+      "sha256": "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6"
+    },
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx": {
+      "bytes": 7537,
+      "sha256": "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6"
+    },
+    "src/components/ArchiveBL031PlanComparisonCardV1.tsx": {
+      "bytes": 4647,
+      "sha256": "71d2acc08f63d206e1cd7d70412787c6f77c340e4689bbbbbe9e3015d4db099a"
+    }
+  },
+  "existingSourceUnchanged": true,
+  "newFlag": false,
+  "ordinaryMutation": false,
+  "sourceOnly": true,
+  "actualExecuted": false
+}
