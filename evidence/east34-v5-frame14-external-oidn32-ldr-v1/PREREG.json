@@ -1,0 +1,52 @@
+{
+  "terminal": "SOURCE_ONLY_EAST34_FRAME14_EXTERNAL_OIDN32_LDR_V1",
+  "actual": false,
+  "scope": "Single existing actual 640x360 frame14 Cycles32 spp SDR PNG, display-domain external postprocess only, not HDR nor Cycles integration/native/render/video/whole quality admission",
+  "source": {
+    "historicalReceiptSHA": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6",
+    "historicalPngSHA": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+    "historicalDecodedSHA": "423fe59567ec1543c3276f286e080b216a1f5084efaa264a0b7a46fa58d55105",
+    "sourceOwnerMaskSHA": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "snapshotSHA": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "priorIntegratedHOLDReceiptGit": "becb389149a8caa70960f6c1b6600f3541874afd",
+    "priorExternalHDRPreregGit": "7659f5626dc9a80f27bb6a55ba5b84a184fec068"
+  },
+  "arms": "A0/A1 exact PNG byte copies and normalized PFM derived from same original; not independent renders. B official external OIDN CPU, RT LDR srgb no guides or input scale, no extra tone/gamma/contrast/clamp. B finite [0,1] required, nearest 8-bit quantization only. Standard Blender AgX SDR sRGB transfer convention, no explicit sRGB chunk in source PNG; no scene-linear reconstruction.",
+  "oidn": {
+    "version": "2.5.1",
+    "verifiedRestorationReceiptSHA": "78aeb2f248e332ca552e5eacff0f8f79201cf627b1225ac8c10cd0065c81461d",
+    "localOfficialDocsSHA": "410e567b58c1b7e097e88e5a8a6d8fb57049fd02ee7ef937860b456219230cc8",
+    "cli": "-d cpu -f RT --ldr A0.pfm --srgb -o B.pfm --threads 1 --affinity 0 -q high"
+  },
+  "gates": {
+    "fixedROIHpReductionMin": 0.35,
+    "displayMeanDeltaAbsDN": 3,
+    "displayMedianDeltaAbsDN": 5,
+    "hotspotMeanMedianP95AbsDN": [
+      2,
+      3,
+      3
+    ],
+    "globalChannelMeanAbsDN": 3,
+    "nearWhiteClipIncreaseMax": 0.001,
+    "edgeContrastRatio": [
+      0.85,
+      1.15
+    ],
+    "edgeShiftMaxPx": 0.75,
+    "edgeWidthGrowthMaxPx": 0.5,
+    "sceneLinearNotEvaluated": true,
+    "sRGBDecodedDisplayLinearMeansInformationalOnly": true,
+    "preMemKiB": 4500000,
+    "preDiskMiBEach": 300,
+    "actualTraceMemFloorKiB": 3145728,
+    "filterWallAtMost30Seconds": true,
+    "separateParentAndChildHwmSumAtMost512MiB": true,
+    "postprocessTimingNotRenderSpeedClaim": true
+  },
+  "sourceFile": "east34-external-oidn32-ldr-v1.py",
+  "sourceGit": "9fd1c805fecd7ae6a67e95d84e420e8bd296d367",
+  "sourceSHA256": "a9a12b01900598469a6f5908c199198df3f55db8ad126ce425ab29d4014589be",
+  "sourceValidation": "AST PASS; no filter execution by child; root only actual",
+  "priorHOLDsRetained": true
+}
