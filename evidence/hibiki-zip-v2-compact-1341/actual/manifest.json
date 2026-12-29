@@ -1,0 +1,82 @@
+{
+  "schema": "floorplan-private-actual-proof-v1",
+  "scope": "HIBIKI V2 ZIP pure composition on adopted compact actual",
+  "sourceProof": "e8d98c722b909260981aabe8dc95a944eca83afc",
+  "priorTypedActual": "946e2bd99c67c0aa14554ead88b4196a55c89cd9",
+  "baseCommit": "56de24474540cd61af2f8b5b5f6022a5741b8577",
+  "source": [
+    1341,
+    "08e9bd7c05422ec7c7f3cf9d8c2d13655bbd0ca7ac4b6d85fb092e67d1109123"
+  ],
+  "sourceDelta": [
+    "src/lib/continuationScheduleReferenceZipV2.ts:7aec7c9e1cc2e896ccaf2b3217bd0cd867e639ce",
+    "src/lib/continuationScheduleReferenceZipV2.test.ts:80e5d3766202eaa1e580ba81e9e04279f4195dad"
+  ],
+  "archive": {
+    "sha256": "a8f3d71e1f7ea7dc4e31056d84e674d30d1242d1bff48cc76b527c9406d0252a",
+    "bytes": 71702,
+    "logicalFiles": 54,
+    "uniqueFiles": 45,
+    "dedupHardlinks": 9
+  },
+  "actualZip": {
+    "bytes": 89453,
+    "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+    "members": 4,
+    "nativeRows": [
+      9,
+      7
+    ]
+  },
+  "priorTypedZipDirectExact": true,
+  "threeBuilds8DirectExactAdoptedCompact": true,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "jisCertification": false,
+  "physicalAdmission": false,
+  "publicDeployment": false,
+  "adoption": false,
+  "branchUpdate": false,
+  "files": [
+    {
+      "name": "part-000.bin",
+      "bytes": 71702,
+      "sha256": "a8f3d71e1f7ea7dc4e31056d84e674d30d1242d1bff48cc76b527c9406d0252a",
+      "git": "2cee96ad975c22b8ab413a1ffe4775e2d5b9f6ed",
+      "storedEncoding": "base64-text-verified",
+      "originalBinaryGit": "b9e5c29cc46089c420495f4da2955a92c0080dbc"
+    },
+    {
+      "name": "archive-map.json",
+      "bytes": 13133,
+      "sha256": "e6be3af2af5c0a248bcd6a8f13423f28b26a2e3887bd57889f35cc38d12a6059",
+      "git": "da0a41b5483be6312d977b6e5aeed50ca80b9232",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent.json",
+      "bytes": 3254,
+      "sha256": "495ab2353b4bad5c9834790003b8b997fcb4ef26c4ad50376a22d6f4599a1cff",
+      "git": "8e9e52ecd42b1573cefb34e9e5acc7688620734d",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "independent.py",
+      "bytes": 5668,
+      "sha256": "d6f88a030fb62cd271b7750512d07c757661e272b822c35e7314b0b00c9a96da",
+      "git": "62b51eceb45d5844ed6af167e0a4a4410f2e6491",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    },
+    {
+      "name": "build-dedup.py",
+      "bytes": 3425,
+      "sha256": "5814cf0aa716de2f429cb42bd3b5a8311e02a4f0b2c4071affeae5ae25747dde",
+      "git": "ca04f154ba592f904bbfb2044597729adbc513f1",
+      "storedEncoding": "utf-8",
+      "originalBinaryGit": null
+    }
+  ]
+}

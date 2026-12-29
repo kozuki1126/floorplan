@@ -1,0 +1,399 @@
+{
+  "terminal": "EXACT_ORIGINAL_DEDUP_ARCHIVE_LOCAL_VERIFIED",
+  "archiveBytes": 71702,
+  "archiveSHA256": "a8f3d71e1f7ea7dc4e31056d84e674d30d1242d1bff48cc76b527c9406d0252a",
+  "logicalFiles": 54,
+  "uniqueFiles": 45,
+  "dedupHardlinks": 9,
+  "logicalOriginalBytes": 971327,
+  "originalEveryMemberByteExact": true,
+  "files": [
+    {
+      "name": "actual/A0-old-reference.zip",
+      "bytes": 48926,
+      "sha256": "d994d68eb4726b8065def2a84e7aa4f99399928f3aba1bacb8ed484cd0ec5afd",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/A0-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/A1-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/A0-ordinary.dxf"
+    },
+    {
+      "name": "actual/README.txt",
+      "bytes": 645,
+      "sha256": "664047abbb958625e9b4317ee432e1efb045afbd4a54cf9e404e149b08367465",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/continuation-full-width-v2.zip",
+      "bytes": 89453,
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/independent-zip.json",
+      "bytes": 1275,
+      "sha256": "35ec8b2890c180b4c74f04bb4d75b3c5b627354eca46351c6cfe523ccf5eb54c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/manifest.json",
+      "bytes": 43502,
+      "sha256": "82fef6ac72db485e99ffb42dab82c313843e01cba1888af9c478f326a682a33e",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/receipt.json",
+      "bytes": 2572,
+      "sha256": "84decc7fb4846bac7cb0fab8f60d038324508f00ef356ba4a28f0d242f326c77",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/sheets/A-01-O01.svg",
+      "bytes": 25510,
+      "sha256": "5b394b63a3bd18bdd9cb03d39bc80960240eae73007fb1a4b84d0dd7b9759e77",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/sheets/A-01-Z01.svg",
+      "bytes": 19348,
+      "sha256": "80fc91346e144c59910bedc22899d81f439ed63ab7370cdca17a462444f619c4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/build-dedup.py",
+      "bytes": 3425,
+      "sha256": "5814cf0aa716de2f429cb42bd3b5a8311e02a4f0b2c4071affeae5ae25747dde",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.json",
+      "bytes": 3254,
+      "sha256": "495ab2353b4bad5c9834790003b8b997fcb4ef26c4ad50376a22d6f4599a1cff",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.py",
+      "bytes": 5668,
+      "sha256": "d6f88a030fb62cd271b7750512d07c757661e272b822c35e7314b0b00c9a96da",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-app-tsc.json",
+      "bytes": 485,
+      "sha256": "5154b1e9699ffd8b7fce2e06b81a4d5aad0741491b2ca175abfd19e1d6bb92e2",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-app-tsc.log",
+      "bytes": 408,
+      "sha256": "2729397de9a64251eee7dbab3bac446cfbdbd18fdfdd21bf266b6fa9d70de022",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-stage.json",
+      "bytes": 1073,
+      "sha256": "b0751a836b8ed818f6b86406a76831b7da944846c90f43039b16bcf7ace2fbb6",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-target.json",
+      "bytes": 874,
+      "sha256": "638e4c5d9c3fdd4c1bfc41fd74b5ef6cec84aa02b549159d5edc45d3402e853d",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "original-hold/hibiki-continuation-zip-v2-1339-target.log",
+      "bytes": 233,
+      "sha256": "f21da7ea318abb05e34539ee2e26a6947ac8631730ab58c3b7c95ffa818d2e23",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/A0-ordinary.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/A0-ordinary.dxf"
+    },
+    {
+      "name": "prior-full-width/independent-render.json",
+      "bytes": 1278,
+      "sha256": "17d5b32293b92b5d9e10a54197638d2c6c0d334af24c03726dee12cf2530b828",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/manifest.json",
+      "bytes": 36281,
+      "sha256": "2cd1d1b0b8a5ebc2ddb7c9d078a1f73a320c3f19bede04a4c2519147b6278e5b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/receipt.json",
+      "bytes": 1577,
+      "sha256": "7c76752b487aaddcd4eae05c249e5998d6b171b78d8bd86f77f28da554a6278d",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-full-width/sheets/A-01-O01.svg",
+      "bytes": 25510,
+      "sha256": "5b394b63a3bd18bdd9cb03d39bc80960240eae73007fb1a4b84d0dd7b9759e77",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/sheets/A-01-O01.svg"
+    },
+    {
+      "name": "prior-full-width/sheets/A-01-Z01.svg",
+      "bytes": 19348,
+      "sha256": "80fc91346e144c59910bedc22899d81f439ed63ab7370cdca17a462444f619c4",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/sheets/A-01-Z01.svg"
+    },
+    {
+      "name": "prior-full-width/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/source.canonical.json"
+    },
+    {
+      "name": "prior-typed/continuation-full-width-v2.zip",
+      "bytes": 89453,
+      "sha256": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/continuation-full-width-v2.zip"
+    },
+    {
+      "name": "prior-typed/independent-zip.json",
+      "bytes": 1236,
+      "sha256": "73888ae9eda1416622e7cd8e1cd51b577e4bf71ec84107b9e48b121dd1e229bb",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-v1/continuation-reference.zip",
+      "bytes": 48926,
+      "sha256": "d994d68eb4726b8065def2a84e7aa4f99399928f3aba1bacb8ed484cd0ec5afd",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/A0-old-reference.zip"
+    },
+    {
+      "name": "prior-v1/independent-render.json",
+      "bytes": 1511,
+      "sha256": "379b1a3777480bc39b10e32d954e105b0ce893b7f61cbcaf322d8110385492e5",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-v1/manifest.json",
+      "bytes": 27921,
+      "sha256": "170eb8639b871d1abdfb9740820001310db874efcee47cabe3c0ce5965d86e99",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-v1/receipt.json",
+      "bytes": 1846,
+      "sha256": "4d1301b2f552d7cba94fbcbc26ab47d013565c508626a6d99c580058a2b3af33",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-v1/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/source.canonical.json"
+    },
+    {
+      "name": "source-proof/payload/continuationScheduleReferenceZipV2.test.ts",
+      "bytes": 8100,
+      "sha256": "1297b2af24e71a9ebf1edb4d742f0d11fa138d84a65f66306eec024cdc268cb0",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/payload/continuationScheduleReferenceZipV2.ts",
+      "bytes": 12092,
+      "sha256": "de6e9d8146fdba601b72a401da3b017f646d12faf8fb6c2419fb5d5c01736a32",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.log",
+      "bytes": 224,
+      "sha256": "3ba8912b70a29ce9f6d62d12f13dae706c86763c001bd97623fdea200a9ab7d4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.test.ts",
+      "bytes": 3900,
+      "sha256": "770df6b765e14602ed6237d4a35912a737bf5565fe9019d4690ff6ac2aa407ec",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/build-gates.py",
+      "bytes": 2042,
+      "sha256": "73a2f572eabb67de3aee9bcf71381d1f24e65ebf345e4552ee8d89967aa7dbbe",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/independent-zip.py",
+      "bytes": 3147,
+      "sha256": "996fbd3231c68d62bd4a679ffbe735a294ac9457c7b9a5b6e7e31cf24c657bd5",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/run-actual.py",
+      "bytes": 2212,
+      "sha256": "8239f14b8d0635df79886a0745282a30a747c7d747cd42f0b77c0a9f470c69b4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/stage-target-tsc.py",
+      "bytes": 10169,
+      "sha256": "5ee7cd063f892c47d0a638b28a8253d936ea6054191583a67720a9b2de82d649",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-app-tsc.json",
+      "bytes": 498,
+      "sha256": "f4044709c8344687da82f19f14e2135f2fe2b79a6c620540b06623e1ba98c11b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-atelier.json",
+      "bytes": 2012,
+      "sha256": "482c7c2c45d26b31d23467bcd81eafe38865c36814a94f5906262cc4e37d3ae9",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-atelier.log",
+      "bytes": 1305,
+      "sha256": "4b616045515b53a42e4367ad19ed1959b5e30a261c94ac0c2f4a92a666db5bbf",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-floor.json",
+      "bytes": 2008,
+      "sha256": "40135440cde202b3b82662bba60cb87a81457d58ef33df5e672f3ad4c1377d8c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-floor.log",
+      "bytes": 998,
+      "sha256": "c689cf3d0cbba5c1a4667cbb78b8b5643dc32cdd943e329e42fca06726028ce0",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-off.json",
+      "bytes": 2004,
+      "sha256": "3460902ecec3c068a18cab3a385c8dd689d88ab4a38780eeedcc21d9750b53ec",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-build-off.log",
+      "bytes": 945,
+      "sha256": "1b2df93a5de49519804763f2e15f9d864279b23c6f538c1e8d7eb40a18c79e89",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-node-tsc.json",
+      "bytes": 500,
+      "sha256": "fe44b4efb91977f127d2ccac43f56f33dfda919d12b72032e26e9b065a6dd03a",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": "validation/hibiki-zip-v2-compact-1341-app-tsc.log"
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-stage.json",
+      "bytes": 1068,
+      "sha256": "9ff0ab43caad157120d4468f31c073fabfdca235d6374291ba4f27906bc98a7c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-target.json",
+      "bytes": 939,
+      "sha256": "5a3812abe03a2d43e081ab1340476fd92a4ad13bb815ef6570886dd56edce65f",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zip-v2-compact-1341-target.log",
+      "bytes": 228,
+      "sha256": "eeeb4edcd2d3dcaa898c72f13fee3883d67ca8284af54ff79654c3097c919c8b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    }
+  ],
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "offset": 0,
+      "bytes": 71702,
+      "sha256": "a8f3d71e1f7ea7dc4e31056d84e674d30d1242d1bff48cc76b527c9406d0252a",
+      "git": "b9e5c29cc46089c420495f4da2955a92c0080dbc"
+    }
+  ]
+}
