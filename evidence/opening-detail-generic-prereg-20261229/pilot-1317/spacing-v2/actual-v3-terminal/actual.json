@@ -1,0 +1,35 @@
+{
+  "terminal": "ACTUAL_PASS_ONLY",
+  "source": [
+    1317,
+    "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "scripts/generic-opening-detail-1317-v3.actual.test.ts",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**"
+  ],
+  "returncode": 0,
+  "logSHA": "d3a8d8d7253dd09e0f4fab630ce812b3278b2b152ff47e6984e9d4366883d1b4",
+  "logBytes": 237,
+  "MemAvailableKiB": 4597240,
+  "sourceExact": true,
+  "actualCounts": [
+    1,
+    1
+  ],
+  "expectedCounts": [
+    1,
+    1
+  ],
+  "exactCounts": true,
+  "workerReceiptSHA": "bdbf755bcf57b39dbafc654f2baf1089b7f479b8b748f81ac103a1a32621eeb8",
+  "publicActivation": false,
+  "adoption": false
+}

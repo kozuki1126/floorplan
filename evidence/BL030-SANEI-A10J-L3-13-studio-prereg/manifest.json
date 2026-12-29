@@ -1,0 +1,135 @@
+{
+  "schema": "sanei-a10j-l3-13-x300-studio-prereg-v1",
+  "status": "SOURCE_ONLY_NO_ACTUAL_RENDER",
+  "modelPreregGit": "91d21ae30b2da1ffe392738a3c4b099f11c4fd51",
+  "studioSource": {
+    "path": "evidence/BL030-SANEI-A10J-L3-13-studio-prereg/studio.py",
+    "git": "fc16cc1dc29c9d34613bb662ad6cf80fcdaa0486",
+    "sha256": "7f9f8b630d8306d4d7371150d800300d03c891afdb3bcb426fde9fca0f823ecc",
+    "bytes": 5101,
+    "syntax": "AST PASS"
+  },
+  "input": {
+    "dir": "/tmp/sanei-a10j-l3-13-v1",
+    "requiredTerminal": "SANEI_A10J_L3_RAW_STATIC_DATUM_REFERENCE_PASS_ONLY",
+    "requireIndependentExactShaPins": "Three arguments supplied from root's completed actual Near GLB/raw-proof/manifest verified bytes; no fallback or predicted current raw hash. All 3 LOD GLB hashes reread against actual raw proof and manifest.",
+    "nearTriangles": 4064,
+    "nearMeshes": 9,
+    "expectedModeledBoundsM": [
+      [
+        -0.028,
+        -0.014,
+        0
+      ],
+      [
+        0.028,
+        0.389,
+        0.153
+      ]
+    ],
+    "sourceGeometryExactNotFullProductDimensions": true
+  },
+  "execution": {
+    "restore": "/tmp/sanei-a10j-l3-13-source-v1/studio.py",
+    "commandTemplate": "blender -b -t 1 --python-exit-code 23 --python /tmp/sanei-a10j-l3-13-source-v1/studio.py -- VIEW OUT NEAR_SHA256 RAW_PROOF_SHA256 GENERATION_MANIFEST_SHA256",
+    "views": [
+      {
+        "id": "front-side",
+        "dir": "/tmp/sanei-a10j-l3-13-studio-front-v1",
+        "cameraM": [
+          0.92,
+          0.22,
+          0.31
+        ]
+      },
+      {
+        "id": "oblique",
+        "dir": "/tmp/sanei-a10j-l3-13-studio-oblique-v1",
+        "cameraM": [
+          0.84,
+          0.6,
+          0.53
+        ]
+      }
+    ],
+    "targetM": [
+      0,
+      0.1875,
+      0.0765
+    ],
+    "orthoscaleM": 0.56,
+    "cyclesCPU": true,
+    "threads": 1,
+    "samples": 48,
+    "seed": 20261229,
+    "adaptive": false,
+    "denoise": false,
+    "size": [
+      640,
+      640
+    ],
+    "RGB8": true,
+    "outputEach": [
+      "studio.png",
+      "receipt.json"
+    ],
+    "expectedTerminal": "SANEI_A10J_L3_STUDIO_CAPTURE_ONLY_VISUAL_AUDIT_PENDING"
+  },
+  "visualQA": {
+    "scope": "Source photo and geometry separately; do not declare PASS from screenshot convenience. Whole visual acceptance requires strict independent human evaluation. No physical or installation admission.",
+    "officialPhoto": "https://www.sanei.ltd/library/products/img/sei/a10j-l3-13.jpg",
+    "partPhoto": "https://www.sanei.ltd/library/products/img/sei/pa10j-61x3-16.jpg",
+    "drawing": "https://www.sanei.ltd/library/products/dl/pdf/a10j-l3-13.pdf",
+    "gates": [
+      "Side view must clearly show long shallow 300mm spout center distance with two curved ends and downward outlet; no generic straight rectangular/tap proxy. Part view must remain distinguishable at oblique without hiding the union.",
+      "Triangular rounded three-arm handle with blue index cap distinguishable from body/hex bonnet; chrome-like body, hex spout union, 46mm seat, stub all identifiable. No invented markings, thread detail or actual bore.",
+      "Raw datum verification only: 380mm wall-seat to outlet center, 14 projection, 46 seat, 95 connection height, 45/80 axes, 153 drawn span. Handle W56, lip radius9, OD16 reference, bend R30, cast details are estimated. Do not claim exact product envelope. 5mm lift note remains source only, no tested valve motion.",
+      "Source photo perspective/illumination not calibrated; no pixel matching, color/BRDF/finish certification. Bright flat plastic-like sheen, faceted curves, weak trim/feet/edges, noise, or material mismatch = explicit whole visual HOLD, even if local shape is useful.",
+      "Ground plane 45mm below outlet lip for isolated render; not a physical scene, no wall/sink/placement. No procedural or source-image textures. Source raw/hash/artifacts before/after exact."
+    ]
+  },
+  "registryAudit": {
+    "assetLedgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "search": "157 exact rows scanned for 水栓/faucet/蛇口/自在/給水栓/tap; registry and source files searched for exact A10J-L3-13 and PA10J-61X3-16. No standalone SKU entry. Existing all-in-one wash unit BSHD-064H includes center faucet and dispensers, not substitute for independent SKU. TOTO LS705#NW1 explicitly vessel only, faucet and drain separate. BS2-126N explicitly without faucet/piping. Existing basin sink models remain unchanged; no duplicate regeneration.",
+    "nativeSamples": [
+      {
+        "id": "YORU24",
+        "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+        "sinkId": "fixture-fictional-ramen-yoru-sink",
+        "sinkPoseMm": [
+          4600,
+          250,
+          0
+        ],
+        "existingFaucetCount": 0,
+        "hostWall": "none authored rear; only front on Y11500"
+      },
+      {
+        "id": "MUGI17",
+        "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "sinkId": "fixture-fictional-bakery-mugi-20261227-sink",
+        "sinkPoseMm": [
+          6450,
+          350,
+          0
+        ],
+        "existingFaucetCount": 0,
+        "hostWall": "rear Y0 t160 inner face80, explicit wall but no support edge/utility admission"
+      },
+      {
+        "id": "HIBIKI28",
+        "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "sinkId": "fixture-fictional-mini-super-hibiki-20261227-sink",
+        "sinkPoseMm": [
+          10050,
+          350,
+          0
+        ],
+        "existingFaucetCount": 0,
+        "hostWall": "rear Y0 t160 inner face80, explicit wall but no support edge/utility admission"
+      }
+    ],
+    "nativeOrientation": "All sink rotation0; plan front local −Y per measureDoubleBowlSinkReferencePoints (asset 180deg front correction); current rear wall is toward sink front. Previous assumed rear rim +10 invalid; axis Y460 is inside footprint only; actual first hit bowl aperture, FL, swivel/operation, wall support/pipe, front access not verified. No automatic linkage. Required count null."
+  },
+  "scope": "No actual render until root permission, no registration, no native modifications, price or fit claims."
+}

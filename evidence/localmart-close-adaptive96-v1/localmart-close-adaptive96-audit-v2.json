@@ -1,0 +1,171 @@
+{
+  "terminal": "HOLD_LOCALMART_ADAPTIVE96_QUALITY_OR_EFFICIENCY",
+  "scope": "same original source/camera/stock/lighting, no postfilter/denoise or guides; local ROI, actual CPU timing/RSS only, no whole visual/physical/adoption/throughput certification",
+  "historicalFixed96FreshDecodedExact": true,
+  "flatRegions": [
+    {
+      "owner": "Wall_Back_Cell_9",
+      "noise32Fixed96Adaptive96DN": [
+        21.489399999999982,
+        13.961899999999993,
+        14.0
+      ],
+      "median32Fixed96Adaptive96DN": [
+        140.8152,
+        146.8238,
+        146.8238
+      ],
+      "fixedGain": 0.3502889796830063,
+      "adaptiveGain": 0.3485160125457196,
+      "adaptiveOverFixedNoise": 1.0027288549552718,
+      "medianShiftVsFixed": 0.0,
+      "fixedOldPass": true,
+      "adaptiveOldPass": true,
+      "adaptiveVsFixedPass": true
+    },
+    {
+      "owner": "fx-mart-chilled1",
+      "noise32Fixed96Adaptive96DN": [
+        17.995999999999995,
+        10.28479999999999,
+        10.284800000000018
+      ],
+      "median32Fixed96Adaptive96DN": [
+        175.8175,
+        175.92379999999997,
+        175.92379999999997
+      ],
+      "fixedGain": 0.4284952211602583,
+      "adaptiveGain": 0.4284952211602566,
+      "adaptiveOverFixedNoise": 1.0000000000000027,
+      "medianShiftVsFixed": 0.0,
+      "fixedOldPass": true,
+      "adaptiveOldPass": true,
+      "adaptiveVsFixedPass": true
+    },
+    {
+      "owner": "fx-mart-chilled2",
+      "noise32Fixed96Adaptive96DN": [
+        17.94040000000004,
+        10.0,
+        9.998000000000019
+      ],
+      "median32Fixed96Adaptive96DN": [
+        176.85359999999997,
+        177.10229999999999,
+        177.10229999999999
+      ],
+      "fixedGain": 0.44259882722793376,
+      "adaptiveGain": 0.4427103074624871,
+      "adaptiveOverFixedNoise": 0.9998000000000019,
+      "medianShiftVsFixed": 0.0,
+      "fixedOldPass": true,
+      "adaptiveOldPass": true,
+      "adaptiveVsFixedPass": true
+    }
+  ],
+  "edgeRegions": [
+    {
+      "id": "outer-top",
+      "edge32": [
+        30.955299999999994,
+        82.21065958076336,
+        3.5657321608174612
+      ],
+      "edgeFixed96": [
+        32.26174999999998,
+        81.87652420768418,
+        3.3658269952465787
+      ],
+      "edgeAdaptive96": [
+        32.26174999999998,
+        81.87652420768418,
+        3.3658269952465787
+      ],
+      "adaptiveOverFixedContrast": 1.0,
+      "adaptiveShiftVsFixedPx": 0.0,
+      "adaptiveWidthGrowthVsFixedPx": 0.0,
+      "fixedOldPass": true,
+      "adaptiveOldPass": true,
+      "adaptiveVsFixedPass": true
+    },
+    {
+      "id": "fascia-opening",
+      "edge32": [
+        114.60250000000002,
+        116.30137265499567,
+        1.4574761046062008
+      ],
+      "edgeFixed96": [
+        93.79739999999998,
+        116.22830721600978,
+        1.5205510253692722
+      ],
+      "edgeAdaptive96": [
+        93.90369999999999,
+        116.22756733731369,
+        1.5238911164819484
+      ],
+      "adaptiveOverFixedContrast": 1.0011332936733854,
+      "adaptiveShiftVsFixedPx": 0.00073987869609482,
+      "adaptiveWidthGrowthVsFixedPx": 0.003340091112676191,
+      "fixedOldPass": true,
+      "adaptiveOldPass": true,
+      "adaptiveVsFixedPass": true
+    }
+  ],
+  "clipFractionsFixedAdaptive": [
+    0.0,
+    0.0
+  ],
+  "localQualityPass": true,
+  "actualSeconds": {
+    "render": [
+      275.0845388320013,
+      291.0568025609973
+    ],
+    "childWall": [
+      293.0373779770016,
+      307.4570313239965
+    ],
+    "renderGain": -0.05806310960555505,
+    "childWallGain": -0.049207556546341236,
+    "pass": false
+  },
+  "rssSeparateMetrics": {
+    "ruMaxRSSChildrenKiB": {
+      "fixed": 697048,
+      "adaptive": 702116,
+      "deltaKiB": 5068,
+      "gain": -0.007270661417865032,
+      "nonregression": true,
+      "meaningfulReduction": false
+    },
+    "maxObservedVmHWMKiB": {
+      "fixed": 698000,
+      "adaptive": 702404,
+      "deltaKiB": 4404,
+      "gain": -0.006309455587392598,
+      "nonregression": true,
+      "meaningfulReduction": false
+    },
+    "maxSampleRSSKiB": {
+      "fixed": 698000,
+      "adaptive": 702404,
+      "deltaKiB": 4404,
+      "gain": -0.006309455587392598,
+      "nonregression": true,
+      "meaningfulReduction": false
+    }
+  },
+  "memoryNonregressionPass": true,
+  "measuredMeaningfulMemoryReduction": false,
+  "sourceReceipts": [
+    "42e4b99633d7cbce23bbf7f76bc93b7f349620bdf29504547a3c1760d8994b67",
+    "ba33a13e976b030ef45ca483354750f9c2f59a0e9860bbb9774e994e0e3f475d"
+  ],
+  "processReceipts": [
+    "2a37820ce163ed461cd4f400aab7cd9879fe5e8608ceff9de13c2b65b8ca6d1e",
+    "758d3edbdc4786c5b544cf9b70c3dafaf20aeb05dd0aad7e8a725bd28e6e5a1d"
+  ]
+}

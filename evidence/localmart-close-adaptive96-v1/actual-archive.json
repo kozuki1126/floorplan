@@ -1,0 +1,143 @@
+{
+  "groups": [
+    {
+      "group": "A0",
+      "bytes": 598530,
+      "sha256": "f86ee252503d02de25baa54963108e5e08695d211d47970482ca1fab3af8f37e",
+      "partCount": 1
+    },
+    {
+      "group": "B",
+      "bytes": 599555,
+      "sha256": "c2849fedbae367f32da1d252d379ac8777142caa7fb522072974d154d4f9191d",
+      "partCount": 1
+    },
+    {
+      "group": "comparison",
+      "bytes": 640616,
+      "sha256": "328844e1c4a61266bef80b9db0a7f411e086fcb35811c03105de4bf1db910e7b",
+      "partCount": 1
+    }
+  ],
+  "partSize": 786432,
+  "segmentSize": 196608,
+  "rows": [
+    {
+      "group": "A0",
+      "path": "localmart-close-adaptive96-A0-proc-v1/child.log",
+      "bytes": 252956,
+      "sha256": "c0c01d36c1fa0d2aabca8c2cfe204ad4d17497d45370d371e106b391d687f33a"
+    },
+    {
+      "group": "A0",
+      "path": "localmart-close-adaptive96-A0-proc-v1/rss-samples.jsonl",
+      "bytes": 235037,
+      "sha256": "03eb9403ea5f151e6dc15a7f5d680db7015f1f0cf42992b797afdb760f153581"
+    },
+    {
+      "group": "A0",
+      "path": "localmart-close-adaptive96-A0-proc-v1/rss-summary.json",
+      "bytes": 457,
+      "sha256": "2a37820ce163ed461cd4f400aab7cd9879fe5e8608ceff9de13c2b65b8ca6d1e"
+    },
+    {
+      "group": "A0",
+      "path": "localmart-close-adaptive96-A0-v1/B96-LOCALMART-cold-bank-close.png",
+      "bytes": 507174,
+      "sha256": "108596b3121858fc9a0f3fd64a98c58d55a2a22b64d865b121514984e1f785f1"
+    },
+    {
+      "group": "A0",
+      "path": "localmart-close-adaptive96-A0-v1/receipt.json",
+      "bytes": 792169,
+      "sha256": "42e4b99633d7cbce23bbf7f76bc93b7f349620bdf29504547a3c1760d8994b67"
+    },
+    {
+      "group": "B",
+      "path": "localmart-close-adaptive96-B-proc-v1/child.log",
+      "bytes": 252955,
+      "sha256": "366f3b49dd7975996d3d76c659d488f0024a2bef46bd9cbded73c8604b489394"
+    },
+    {
+      "group": "B",
+      "path": "localmart-close-adaptive96-B-proc-v1/rss-samples.jsonl",
+      "bytes": 246586,
+      "sha256": "d2186f066d3a7b2859800fe9da563675a49ebf514c7328b117c77dff41c13bab"
+    },
+    {
+      "group": "B",
+      "path": "localmart-close-adaptive96-B-proc-v1/rss-summary.json",
+      "bytes": 457,
+      "sha256": "758d3edbdc4786c5b544cf9b70c3dafaf20aeb05dd0aad7e8a725bd28e6e5a1d"
+    },
+    {
+      "group": "B",
+      "path": "localmart-close-adaptive96-B-v1/B96-LOCALMART-cold-bank-close.png",
+      "bytes": 507222,
+      "sha256": "25062258cfc7eea163799085355c50a21478b994483240c152996747dc457e4f"
+    },
+    {
+      "group": "B",
+      "path": "localmart-close-adaptive96-B-v1/receipt.json",
+      "bytes": 792263,
+      "sha256": "ba33a13e976b030ef45ca483354750f9c2f59a0e9860bbb9774e994e0e3f475d"
+    },
+    {
+      "group": "comparison",
+      "path": "LOCAL-MART-adaptive96-actual-comparison.png",
+      "bytes": 644076,
+      "sha256": "b18edab0e4dad02563752de09261a9d897046feb948e41b87c6ebc6a0f87e77b"
+    }
+  ],
+  "parts": [
+    {
+      "group": "A0",
+      "part": 0,
+      "bytes": 598530,
+      "sha256": "f86ee252503d02de25baa54963108e5e08695d211d47970482ca1fab3af8f37e",
+      "git": "9e2e5447c72529c327f998ee8cb6eee08e0f2581"
+    },
+    {
+      "group": "B",
+      "part": 0,
+      "bytes": 599555,
+      "sha256": "c2849fedbae367f32da1d252d379ac8777142caa7fb522072974d154d4f9191d",
+      "git": "c354f45c9749dd7a172f0eb097efb8d50e3cdb59"
+    },
+    {
+      "group": "comparison",
+      "part": 0,
+      "bytes": 640616,
+      "sha256": "328844e1c4a61266bef80b9db0a7f411e086fcb35811c03105de4bf1db910e7b",
+      "git": "3f1d24a3111d9f81aed375821c378075c0ae2ae6"
+    }
+  ],
+  "schema": "localmart-close-adaptive96-actual-v1-and-serializer-v2-exact-archive",
+  "sourceManifestGit": "2bf8e0b3d2eec447dbf4ef98ec578dfdcd783f25",
+  "originalAuditV1": {
+    "sourceGit": "9339e63fe269d9a041210258086340250b86469c",
+    "sha256": "733abbd9dee7c0615da944a800f718c5b9f696032cd33b75bb1df077f3b4fb7b",
+    "terminalObservedByRoot": "exit1 TypeError numpy.bool_ not JSON serializable at final line68",
+    "scope": "No separate local command log or output exists; first actual tool exit retained by root, summary only (not recreated traceback)."
+  },
+  "auditV2": [
+    {
+      "path": "/tmp/localmart-close-adaptive96-audit-v2.py",
+      "git": "3edcec2af0315c174d5041dcac2cbb48eeb03ad1",
+      "sha256": "8e0106ac3640673245402df7074d15c1fd663e898a838bc9749c6692bfb133e9",
+      "bytes": 743
+    },
+    {
+      "path": "/tmp/localmart-close-adaptive96-audit-v2.json",
+      "git": "a08a6b0e8ef4b827bd7d424669f60479c25803f3",
+      "sha256": "da6ef1f458b9e10d44a8f238fc48a3c7abfa85b4751dd4743bd0fbb275e227af",
+      "bytes": 4654
+    }
+  ],
+  "terminal": "HOLD_LOCALMART_ADAPTIVE96_QUALITY_OR_EFFICIENCY",
+  "reconstruction": "For each group sort numeric part index, verify part SHA/Git and bytes, reconstruct ZIP group SHA, unzip into /tmp, verify every raw and derivative SHA/size. Restore serializer and independent V2 receipt separately from exact Git objects listed. No rendering or threshold changes.",
+  "visualReview": "Both actual fixed96 and adaptive96 640x360 outputs viewed. Effectively indistinguishable, still noticeable fine noise in wall and white cold-case fascias, generic repetitive props and flat casing. Whole visual HOLD, no improvement claim; image side-by-side is root-authored derivative separate from exact raw PNGs.",
+  "localQualityPass": true,
+  "efficiencyPass": false,
+  "measuredMeaningfulMemoryReduction": false
+}

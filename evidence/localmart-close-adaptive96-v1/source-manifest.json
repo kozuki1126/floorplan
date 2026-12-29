@@ -1,0 +1,44 @@
+{
+  "schema": "localmart-close-adaptive96-source-only-prereg-v1",
+  "status": "SOURCE_ONLY_AST_PASS_NO_ACTUAL",
+  "source": [
+    {
+      "path": "/tmp/localmart-close-adaptive96-driver-v1.py",
+      "bytes": 4520,
+      "sha256": "f0d2d6cfbb41c456c6957022cecab4ef75e15c802eebba8d38447b3bd0ab0e61",
+      "git": "32b60c83e3c1346ced17c5990be93f466143b406"
+    },
+    {
+      "path": "/tmp/localmart-close-adaptive96-audit-v1.py",
+      "bytes": 7340,
+      "sha256": "733abbd9dee7c0615da944a800f718c5b9f696032cd33b75bb1df077f3b4fb7b",
+      "git": "9339e63fe269d9a041210258086340250b86469c"
+    }
+  ],
+  "baseDriver": {
+    "path": "/tmp/localmart-close-96-render.py",
+    "sha": "10a7206f7e88d91c98984158a5d319dd1b3b816295726a0990e7f9f8e3399fbf"
+  },
+  "prior": {
+    "fixed96ReceiptSHA": "b3187b37e08596c7f4e538e76a16f418414b2fc0aa83b098b2510fd98fa9ea84",
+    "fixed96ImageSHA": "7387ad740a3576a9a186ebe31cc4558639f9db7a935ab035bce63bb5b2d68710",
+    "fixed96DecodedSHA": "e414d24719f72c742db3d92a6411e8d4c39918bd8ea42fb26b79405a500cd60d",
+    "fixed96Seconds": 266.5042777350027,
+    "old32ReceiptSHA": "adeb91a64ef6bc6da6f4cd055a95493aca9ecbbaa547d376ffe65f0acf10cba9",
+    "old32ImageSHA": "e2fe9a6eb52cd3827de739049202d9757b72469c2f903b16a96c21cbbc308c2e",
+    "frozenRoiSHA": "4a6d7a96f23a61d2004fcf89f955a8b37f1784c20d29a5ccb6d705c9752e6d76",
+    "oldFOS6Adaptive025HoldSHA": "515e8905cd78babfa37d853459d327147b1545a5daa7a168b930e45c35d0f720",
+    "oldFOS6Fixed96Seconds": 300.4453839880007,
+    "oldFOS6Adaptive96Seconds": 279.64414719601336
+  },
+  "officialBlender432": [
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/properties.py#L507-L527",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/scene/integrator.cpp#L344-L381",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/film/adaptive_sampling.h#L9-L80",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/film/adaptive_sampling.h#L83-L140"
+  ],
+  "scope": "Adaptive samples may stop per-pixel based on estimated error; explicit threshold .05×internal5, min32 and checks16, adjacent-pixel extension; cap96 constant. Not guarantee speed, quality, or memory saving. FOS6 prior .025 separate source strict HOLD retained; no parameter tuning after actual. One variable active toggle, both configure .05/min32, A0 off and B on. Direct PNG legacy path unchanged, no debug sample-count compositor added, no actual per-pixel sample count claim; actual render and child elapsed/RSS separate. Fresh A0 independent process must reproduce previous fixed96 decoded exactly or stop before B. B fresh source import, source dimensions/material/126 stock CG props+10920tri/15 lights/rig/camera unchanged. No A1 duplicate heavy render; prior historical fixed96 is independently restored by fresh A0, no production mutation. Whole quality separately human HOLD until reviewed.",
+  "gates": "Original fixed32 ROI thresholds each noise≥25%/two≥35% median shift≤10DN, both original edge thresholds; verify fresh A0 and B. Against fixed96 B noise≤1.15× per ROI, median≤3DN, edge contrast≥.8/shift≤1px/width growth≤1px, new all-channel clipping≤1 percentage point. Actual measured B render≤.85 A0 and child wall≤.90 A0; memory kernel ru_maxrss/proc HWM/sample all no increase >20MiB or >10%, meaningful memory reduction only if all decrease≥20MiB and≥5%, not implied by quality/elapsed PASS. All separately reported, stop first genuine source/control HOLD.",
+  "static": "Two-level composed AST 37304 chars, one render loop unchanged, audit AST pass. Primary official source read only, no source changes or new runtime.",
+  "launch": "set -e\nR=/tmp/localmart-xfx12-raw-v2\nrunclose() {\n test \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304\n LOCALMART_ADAPTIVE_ARM=\"$1\" python /tmp/scene-memory-source-v1/rss-monitor.py \"/tmp/localmart-close-adaptive96-$1-proc-v1\" 420 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/localmart-close-adaptive96-driver-v1.py -- --native /tmp/localmart-xfx12-industry-1255.floorplan.json --canonical \"$R/canonical-source.json\" --glb \"$R/offline-diagnostic.glb\" --raw-receipt \"$R/receipt.json\" --plan /tmp/localmart-close-cold-plan-v2.json --independent-raw-receipt /tmp/localmart-xfx12-off-raw-v2-compare.json --camera-receipt /tmp/localmart-close-cold-camera-v2.json --expected-plan-sha 86347214e2bc8f44fc7d87aca33e82a44f63b0a771bbdf0c2022914d730f3bd6 --stock-manifest /tmp/localmart-cold-stock-manifest-v2.json --out \"/tmp/localmart-close-adaptive96-$1-v1\"\n}\nrunclose A0\n# Only after actual fixed A0 exact output and source full terminal, explicit root continuation.\nrunclose B\npython /tmp/localmart-close-adaptive96-audit-v1.py /tmp/localmart-close-adaptive96-A0-v1 /tmp/localmart-close-adaptive96-B-v1 /tmp/localmart-close-adaptive96-A0-proc-v1 /tmp/localmart-close-adaptive96-B-proc-v1 /tmp/localmart-close-adaptive96-audit-v1.json"
+}
