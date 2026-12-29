@@ -1,0 +1,283 @@
+{
+  "schema": "fixture-spec-compact-delta1350-source-prereg-v1",
+  "terminal": "FIXTURE_SPEC_COMPACT_DELTA_1350_SOURCE_ONLY_PREREG",
+  "auditExisting": {
+    "source": "src/lib/fixtureSpecificationAudit.ts",
+    "registeredVsAuthoredDeltaExists": true,
+    "signedUpToSixDecimalMm": true,
+    "customReferenceAndIndependentFillerExisting": true,
+    "priceAndCsvExisting": true,
+    "uiGap": "closed FixtureSpecificationCard summary shows no deviation until expanded"
+  },
+  "base": {
+    "source": [
+      1349,
+      "bd1642a479598b93e63b049448d8f24bc1074ed19765672bb86a40c6d37b32cd"
+    ],
+    "devCommit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+    "viteSHA": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+    "hibikiDelta": [
+      "src/components/useHibikiContinuationDrawingReferenceAppActionV2.test.tsx",
+      "src/components/useHibikiContinuationDrawingReferenceAppActionV2.tsx",
+      "src/lib/hibikiContinuationReferencePrivateBuildTransformV2.test.ts",
+      "src/lib/hibikiContinuationReferencePrivateBuildTransformV2.ts",
+      "src/lib/hibikiContinuationReferenceSessionV2.test.ts",
+      "src/lib/hibikiContinuationReferenceSessionV2.ts"
+    ],
+    "noOverlap": true
+  },
+  "candidate": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "originalIsolated": {
+    "base": [
+      1343,
+      "e7a6a73353749f239ee17a3200c39fa7a97445e4f91597219e979d8933d4b9d0"
+    ],
+    "candidate": [
+      1344,
+      "6d5afbee859b919679fa58e7885cd54e657a94e3fc4e552fdb75ec8126a696c5"
+    ],
+    "payloadUnchanged": true
+  },
+  "sourceDelta": {
+    "src/components/FixtureSpecificationCard.tsx": {
+      "old": {
+        "bytes": 7399,
+        "sha256": "44d76f5cdb7669520f4f5cd162a5bc34a6aae6990fbe7e8b6f5f9cef5dc0cce9",
+        "git": "0822d11c08d071639aa72d38bfe97b05b40ea5e2",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 9890,
+        "sha256": "b6e4b170b29e4ce3f2dadcdc5a58898c2bb3b2b80c75a0a314d769453a6b65ee",
+        "git": "60329f347145b9366fd7f5720f554cf603975156",
+        "mode": "100644"
+      }
+    },
+    "src/components/FixtureSpecificationCard.compactDelta.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 5185,
+        "sha256": "f1a411b0644536b6a4bda9ce1ded554ca3467cfda89e495ebcf47791938cdc14",
+        "git": "2b68ae07e0e2b172e0556e0cfc8889208beccf9c",
+        "mode": "100644"
+      }
+    }
+  },
+  "sourceReadback": [
+    {
+      "path": "src/components/FixtureSpecificationCard.tsx",
+      "bytes": 9890,
+      "sha256": "b6e4b170b29e4ce3f2dadcdc5a58898c2bb3b2b80c75a0a314d769453a6b65ee",
+      "git": "60329f347145b9366fd7f5720f554cf603975156",
+      "mode": "100644",
+      "readbackExact": true
+    },
+    {
+      "path": "src/components/FixtureSpecificationCard.compactDelta.test.tsx",
+      "bytes": 5185,
+      "sha256": "f1a411b0644536b6a4bda9ce1ded554ca3467cfda89e495ebcf47791938cdc14",
+      "git": "2b68ae07e0e2b172e0556e0cfc8889208beccf9c",
+      "mode": "100644",
+      "readbackExact": true
+    }
+  ],
+  "sourcePrecheck": {
+    "terminal": "FIXTURE_SPEC_COMPACT_DELTA_1350_SOURCE_BASE_EXACT_ONLY",
+    "actualExit": 0,
+    "readOnly": true
+  },
+  "design": {
+    "sharedCardOnly": true,
+    "normalSummaryUnchangedTextForExactProduct": true,
+    "attentionVisibleOnlyForDeltaUnknownOrCustomIdentity": true,
+    "nativeSummary44px": true,
+    "readOnlyNoNewControls": true,
+    "sourceVsCustomVsFillerDistinct": true,
+    "noAutoScale": true,
+    "unknownHeightExplicit": true,
+    "priceSupportAdjustmentInputsAndAuditCsvSourceUnchanged": true,
+    "appPanelViteInspectorUnchanged": true,
+    "actualBrowserNotRun": true
+  },
+  "runner": {
+    "git": "5c68a3d1e854a5fd66c2e99063f7ec88b36949dc",
+    "path": "/tmp/run-fixture-spec-compact-delta1350.py",
+    "payloadTree": "two exact repo-relative source paths",
+    "dependency": "/tmp/hibiki-continuation-ui-v2-nudge-1349-runners/stage-target-tsc.py",
+    "dependencySHA": "b9a15b7689b19397dd86643b66b681e69bf97cd371f0fa7a15a0f7baf8e6509a"
+  },
+  "target": {
+    "expected": [
+      7,
+      150
+    ],
+    "derivation": "new6 + fixture audit6 + MPR3 2 + VTB20 2 + manufacturer26 plain +25 catalog =51 + Inspector55 + ReadonlyPanels28 =150",
+    "files": [
+      "src/lib/fixtureSpecificationAudit.test.ts",
+      "src/components/FixtureSpecificationCard.mpr3.test.tsx",
+      "src/components/FixtureSpecificationCard.vtb20.test.tsx",
+      "src/lib/manufacturerReferenceBudget.test.tsx",
+      "src/components/Inspector.test.tsx",
+      "src/components/ReadonlyPanels.test.tsx",
+      "src/components/FixtureSpecificationCard.compactDelta.test.tsx"
+    ],
+    "unchangedTestPins": {
+      "src/lib/fixtureSpecificationAudit.test.ts": [
+        4288,
+        "d140f80fa14f57569afef1482c82bda573db65b2bdb61cb2505b00b8ff37a048"
+      ],
+      "src/components/FixtureSpecificationCard.mpr3.test.tsx": [
+        1990,
+        "8e931d69e8cdfc4e52a15511d43883b8e395ab5fb1acb4e64ec1e47ca5854e60"
+      ],
+      "src/components/FixtureSpecificationCard.vtb20.test.tsx": [
+        1287,
+        "c5c9b7239b19833e8b4f49b002f92fac34767686229e406a7eeeee5cbd223642"
+      ],
+      "src/lib/manufacturerReferenceBudget.test.tsx": [
+        76696,
+        "426b039a2b5df375f7638922c8392f1b3c73069cc8319ff9e78137454ec50351"
+      ],
+      "src/components/Inspector.test.tsx": [
+        42589,
+        "e2cf48efc0fac371c2e11541ef70afa52516d6ea6db24cbbd1e26b82260cd1e8"
+      ],
+      "src/components/ReadonlyPanels.test.tsx": [
+        24860,
+        "b1e5862bc528a6e54d3d612ec457029acc4c9def85e7d68a8bc5aa1e6aa4d2aa"
+      ]
+    },
+    "priorInspectorCountProof": "10c536af676f05fee3ce6ee9126edd996ec5e344"
+  },
+  "static": {
+    "modes": [
+      "off",
+      "floor",
+      "atelier",
+      "hibiki"
+    ],
+    "eachSevenNonIndexDirectByteExactLatest": true,
+    "eachIndexIntentionalSummaryDelta": true,
+    "allStableWarningAndPrivateMarkerCountsExact": true,
+    "markerNewOnce": true,
+    "allFlagsDefaultOff": true
+  },
+  "raw": {
+    "workerGit": "fcc33a6fffeba62fadea1783fdcfd1abe00fa4d3",
+    "workerPlacement": "private-raw-worker/actual.test.ts",
+    "independentRunnerGit": "55c753adbbf4984d100177d5b1cd18ed4a9fcdb7",
+    "independentPath": "/tmp/verify-fixture-spec-compact-delta1350-raw.py",
+    "env": {
+      "HIBIKI_CONTINUATION_PRIVATE_RAW_ARM": "A0|B|A1"
+    },
+    "allEightFlagsAbsent": true,
+    "perArm": {
+      "ordinaryRaw": 14,
+      "positiveOrdinarySvg": 2,
+      "hibikiExactNegativeNoSvg": true,
+      "specificationAuditCsv": 3,
+      "privateHibikiZipStub": 1,
+      "total": 18
+    },
+    "historicalOrdinary14AndPrivateZipDirectExact": true,
+    "specificationCsvNewExactABA": true,
+    "privateZipSha": "555ae7f236df1ddbe1cdda1806076badce754add8a592093fd953ae695df1fef",
+    "actualBrowser": false,
+    "realDownload": false,
+    "privateControllerConsentStubOnly": true
+  },
+  "fullDirectExpected": {
+    "count": [
+      519,
+      5117
+    ],
+    "sourceTestFiles": 516,
+    "scriptsTestFiles": 3,
+    "notExecuted": true,
+    "derived": "previous expected515/5101 + HIBIKI UI3/10 + new1/6"
+  },
+  "historicalProofPins": {
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-stage.json": {
+      "bytes": 2790,
+      "sha256": "4e0b1af1e247812ea01777c4b3a1e0019e1af84de5c88676b6e8ae863a90dd94",
+      "git": "74ae5017e178dc28b001bd1ba6e830adde388d40",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-target.json": {
+      "bytes": 1136,
+      "sha256": "a106aa660da7381b41ea6f15cbeb1c5f2f7d3067592a82885e0cea9b53484751",
+      "git": "f04dc2c2447d84142541fe18d5dd094f9583ad09",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-app-tsc.json": {
+      "bytes": 498,
+      "sha256": "a9f88fa0ce60215bb2b0308bd523958cf12dad7acf7e4088fce2bdf002baea1f",
+      "git": "599fc4ab852cdd1ab8fe62e8c3929374a2d48ef0",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-node-tsc.json": {
+      "bytes": 500,
+      "sha256": "10238edb2f475acbf4c5b11d8e633d913908060db84b9fad1ea9d2451f7f9637",
+      "git": "c24cfa542201612c36d19d459ac611e9e8444a95",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-build-off.json": {
+      "bytes": 2021,
+      "sha256": "e81d337756e325106fe021958825a0998203b9c3fa6eb11044fa566caa45ee0e",
+      "git": "e6261e8ed90a3b6a2aa929ffbd2f854613c54ce9",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-build-floor.json": {
+      "bytes": 2025,
+      "sha256": "ec7437e5e08fd9ba25c35f61d0d008f3ed85ae2f53172f2b71ac40abe4ac87c4",
+      "git": "3d14d3278007f3ad576f819917668d682ae1d6ed",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-build-atelier.json": {
+      "bytes": 2029,
+      "sha256": "a0ae12bbdeda2731670e0304acb98c21a47ee485fd4faea880ba102cdaed2717",
+      "git": "126d1b43f176eeed8c98226dd93691698e2991c1",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-build-hibiki.json": {
+      "bytes": 2120,
+      "sha256": "123c980b3f7e5178da02395444e4420c4ce5411b611cee47d36ae9fdfe0f3de9",
+      "git": "33300655eb23b90b492611ff4c3c429f2e730976",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-transformed-tsc.json": {
+      "bytes": 633,
+      "sha256": "ecb05f815f49787795f4d8b4a46751dc4c7210b353f58757d7b346d0b80ecc16",
+      "git": "df1cd639530d67f06a23ab166c5d7fba4ed47787",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-raw-A0/receipt.json": {
+      "bytes": 2856,
+      "sha256": "4ab26751856e131baabb74d67bf9270452047b4fe56ed23db4323e398ee39ee6",
+      "git": "4bf5e95aa1b45dfeca2f983e7aa235e85a6156c2",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-raw-B/receipt.json": {
+      "bytes": 2944,
+      "sha256": "efbe97e8ef0e88b818c6183d180c426a3cde9e95ad056422dac28757bc01fe94",
+      "git": "42f552a2eb6b8b0839dfd36b2916b94c7617a9ab",
+      "mode": "100644"
+    },
+    "/tmp/hibiki-continuation-ui-v2-nudge-1349-raw-A1/receipt.json": {
+      "bytes": 2856,
+      "sha256": "ae0596e3c731f469d2a2d7a44bfee97292b6195fc50261f208ead85485a35b53",
+      "git": "fda3fa98172c285666436312357eabb026c9b2d5",
+      "mode": "100644"
+    }
+  },
+  "actualNewTests": false,
+  "actualNewBuild": false,
+  "actualNewRaw": false,
+  "actualBrowser": false,
+  "publicActivation": false,
+  "adoption": false,
+  "branchChanged": false
+}

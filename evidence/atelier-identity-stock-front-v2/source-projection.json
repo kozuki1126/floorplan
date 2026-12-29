@@ -1,0 +1,171 @@
+{
+  "terminal": "PASS_IDENTITY_SOURCE_PROJECTION_ONLY",
+  "gates": {
+    "staffOpeningClearance": true,
+    "leftClearance": true,
+    "host31x31": true,
+    "denseOnlyHost": true,
+    "widthHeight": true,
+    "historicWallSupport": true,
+    "fontEstimate": true,
+    "oldClothNotOccluded": true,
+    "nativeSignOffOutOfView": true
+  },
+  "preregBlob": "95f04020f21dc5c3ec5340b28510d9bd1bab9d51",
+  "host": {
+    "baseOffset": 0,
+    "end": {
+      "x": 2.8,
+      "y": 2.5
+    },
+    "height": 2.8,
+    "id": "wall-atelier-stock-front",
+    "levelId": "level_ground",
+    "locked": false,
+    "materialId": "mat_wall_white",
+    "name": "\u5728\u5eab\u9593\u4ed5\u5207\u308a\uff08\u8a2d\u8a08\uff09",
+    "phase": "new",
+    "start": {
+      "x": 0,
+      "y": 2.5
+    },
+    "thickness": 0.12
+  },
+  "door": {
+    "handing": "left",
+    "height": 2.1,
+    "hostWallId": "wall-atelier-stock-front",
+    "id": "opening-atelier-stock",
+    "kind": "door",
+    "leafCount": 1,
+    "locked": false,
+    "name": "\u30b9\u30bf\u30c3\u30d5\u5728\u5eab\u53e3",
+    "offset": 1.65,
+    "operation": "sliding",
+    "sillHeight": 0,
+    "width": 1.1
+  },
+  "sourceBrand": {
+    "signText": "ATELIER 8.4",
+    "frameColor": "#303932",
+    "panelColor": "#eee9df",
+    "accentColor": "#a48c67"
+  },
+  "proposedCGSurfaceBoundsM": [
+    [
+      -4.05,
+      2.838,
+      5.8
+    ],
+    [
+      -3.2,
+      2.838,
+      6.45
+    ]
+  ],
+  "clearanceMm": {
+    "west": 90.00000000000036,
+    "door": 99.99999999999987
+  },
+  "projectedBoundsPx": [
+    [
+      129.93152880100453,
+      102.48675669048457
+    ],
+    [
+      175.5934266271528,
+      138.7204790563348
+    ]
+  ],
+  "projectedPatchPixels": 1598,
+  "patchOwners": {
+    "wall-atelier-stock-front": 1598
+  },
+  "sampled31x31": 961,
+  "historicalActualWallRays": [
+    {
+      "owner": "wall-atelier-stock-front",
+      "object": "Mesh_1",
+      "pointM": [
+        -3.930872678756714,
+        2.8400001525878906,
+        5.826663017272949
+      ],
+      "distanceM": 8.55885124206543
+    },
+    {
+      "owner": "wall-atelier-stock-front",
+      "object": "Mesh_1",
+      "pointM": [
+        -3.539067268371582,
+        2.840001106262207,
+        5.826625347137451
+      ],
+      "distanceM": 8.372101783752441
+    },
+    {
+      "owner": "wall-atelier-stock-front",
+      "object": "Mesh_1",
+      "pointM": [
+        -3.9134862422943115,
+        2.8400001525878906,
+        6.215291500091553
+      ],
+      "distanceM": 8.559399604797363
+    },
+    {
+      "owner": "wall-atelier-stock-front",
+      "object": "Mesh_1",
+      "pointM": [
+        -3.5237886905670166,
+        2.840001106262207,
+        6.213048934936523
+      ],
+      "distanceM": 8.374333381652832
+    }
+  ],
+  "fontRows": [
+    {
+      "text": "ATELIER",
+      "worldWidthM": 0.76,
+      "estimatedWorldHeightM": 0.1363622938715235,
+      "centerZ": 6.28,
+      "projectedPx": [
+        [
+          132.49979723708222,
+          108.22210511325123
+        ],
+        [
+          172.45663262500997,
+          116.09027719937298
+        ]
+      ],
+      "estimatedProjectedHeightPx": 7.868172086121746
+    },
+    {
+      "text": "8.4",
+      "worldWidthM": 0.48,
+      "estimatedWorldHeightM": 0.22825595984943536,
+      "centerZ": 6.01,
+      "projectedPx": [
+        [
+          140.25819365583504,
+          120.77362469435944
+        ],
+        [
+          165.71210145676048,
+          133.45471467968127
+        ]
+      ],
+      "estimatedProjectedHeightPx": 12.681089985321833
+    }
+  ],
+  "sourceClothPixels": 8842,
+  "sourceCGOnly": true,
+  "actualRender": false,
+  "physicalSupportAdmission": false,
+  "nativeMutation": false,
+  "visualAdmission": false,
+  "priceContribution": 0,
+  "stockContribution": 0
+}

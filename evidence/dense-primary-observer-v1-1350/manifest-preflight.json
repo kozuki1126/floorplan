@@ -1,0 +1,86 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "Dense primary no-export pre-throw observer V1 rebase on adopted 1349",
+  "priorObserverProof": "9f76ec0abf6d87acd0bef516eb9f9166bdb1a2bc",
+  "baseActualProof": "814cebef2ada03cf518563f6dd1e2e70c594b635",
+  "baseCommit": "450c9ed001489d6edafea8871b736d3b282c6f23",
+  "base": [
+    1349,
+    "bd1642a479598b93e63b049448d8f24bc1074ed19765672bb86a40c6d37b32cd"
+  ],
+  "candidate": [
+    1350,
+    "a7c7bfbdb60f4f4f9c27abf3287fda4317782ac8325f5d2672466f67b22f0610"
+  ],
+  "expectedTargets": [
+    6,
+    21
+  ],
+  "actualOrdinaryNumber": "FP-01",
+  "priorTablePlaceholder": "A-01",
+  "allPriorPayloadExact": true,
+  "configSHA256": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+  "diagnosticOnly": true,
+  "normalPrimaryHold": true,
+  "primaryPlanRendered": false,
+  "svgExported": false,
+  "rasterRendered": false,
+  "branchUpdate": false,
+  "status": "SOURCE_PREREG_ONLY",
+  "files": [
+    {
+      "name": "payload/planSvg.ts",
+      "bytes": 292729,
+      "sha256": "c84d754e84bc3deb82ad8c9a3d6062e9112b8981163fd6cef5b107c29d505ea3",
+      "git": "e89248c81672373e05068f63c570dc4f10d0fb8d"
+    },
+    {
+      "name": "payload/densePrimaryLayoutObservationV1.test.ts",
+      "bytes": 5303,
+      "sha256": "e84b0c65a2562dc15b825a099bd1b7561c809f485e7fcd2e3e717c7af0e00631",
+      "git": "507414e91453a4efcc2553a1894bc05f85341c4d"
+    },
+    {
+      "name": "runner/PREREG.md",
+      "bytes": 1164,
+      "sha256": "11e0706cfe4499b4b0d5f75353b9506d505ea7002f1e30b0d5cfa27a90ba82db",
+      "git": "a9a907c0fe85e99c06c0894e20d0c7f442dd4f36"
+    },
+    {
+      "name": "runner/actual-worker.test.ts",
+      "bytes": 2640,
+      "sha256": "6f790b3649326ff40f54f33ed0af7afd0b21576020f334ea8c19b5919b14334e",
+      "git": "c5f37b848343d3d3f2c5c34a3d3ee3c12ea74cd3"
+    },
+    {
+      "name": "runner/independent-observation.py",
+      "bytes": 5290,
+      "sha256": "49d8e8e64201105fe38572ca286959dae5c7cff89c70af3789dd976d2b37e0db",
+      "git": "7e67ad06d7840983a6cefdb415b2e3280bbad067"
+    },
+    {
+      "name": "runner/planSvg-observer-only.patch",
+      "bytes": 7546,
+      "sha256": "31bfcd1c9a5abc7e08d48e408fcaa86a913572e30c0212332893d09e13e25f78",
+      "git": "a8b4e2e26e5eb76307ac1d46dd6baafb53300264"
+    },
+    {
+      "name": "runner/run-actual.py",
+      "bytes": 2232,
+      "sha256": "e4e63ac3b17d572457b52eff72a94442d6fe5558dd14b444a82947b227394785",
+      "git": "e0ceed6189a39c65e6365c5388d5f0c9a77a93ff"
+    },
+    {
+      "name": "runner/source-pins.json",
+      "bytes": 1078,
+      "sha256": "31ceaba9a32fd133eb5e0801aaeceb22d237ce6d92bdf2c746423b7441fadbf0",
+      "git": "030341b413b42cf7fba7b5231cd9d1a33e331139"
+    },
+    {
+      "name": "runner/stage-target-tsc.py",
+      "bytes": 9103,
+      "sha256": "431b951881e7039c40b551f52911143f40b8fddbb9403fa2d9e041b20151e110",
+      "git": "a8bf154fe270d12d9e5f4b809f145c1e25b49c9a"
+    }
+  ]
+}
