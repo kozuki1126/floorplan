@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "archive": "/tmp/w5-v4-orchestration-v1/restored/archive",
+    "native": "/tmp/w5-v4-orchestration-v1/restored/native",
+    "originalSidecar": "/tmp/w5-v4-orchestration-v1/restored/originalSidecar",
+    "worker": "/tmp/w5-v4-orchestration-v1/restored/worker",
+    "supervisor": "/tmp/w5-v4-orchestration-v1/restored/supervisor"
+  },
+  "pins": {
+    "archive": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "native": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "originalSidecar": "81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877",
+    "worker": "2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3",
+    "supervisor": "8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5"
+  },
+  "settings": {
+    "profile": "planned-private-v4-cycles-not-admitted",
+    "width": 1280,
+    "height": 720,
+    "samples": 96,
+    "seed": 17
+  },
+  "proofs": {
+    "static": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/static.json",
+    "import": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/import.json",
+    "external": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/external.json",
+    "fixedStill": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/fixedStill.json",
+    "fixedStillArm": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/fixedStillArm.json"
+  },
+  "expectedJobSha": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+  "expectedFrameManifestSha": "37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c"
+}

@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ccdb7c42ce26/floorplan-restored/scripts/walkthrough_frame_ledger_v1.py", line 49, in strict_json
+    try:return json.loads(raw.decode('utf-8'),object_pairs_hook=pairs,parse_constant=bad)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 1026)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/w5-private-presentation-reference-gate-v1-focused/test_walkthrough_renderer_reference_gate_v1.py", line 56, in <module>
+    if a.actual_manifest:actual_test(a.actual_manifest)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-private-presentation-reference-gate-v1-focused/test_walkthrough_renderer_reference_gate_v1.py", line 37, in actual_test
+    a,r=gate.prepare(raw,**args);assert H(a)==gate.MUGI_ALIAS and gate.consume_for_private_qualification(raw,a,r,H(r),**args)==a
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-private-presentation-reference-gate-v1-focused/walkthrough_renderer_reference_gate_v1.py", line 51, in prepare
+    proof=proof_set(proofs);out,static=rimg.prepare_renderer_reference(scene_raw,enabled=True,expected_source_sha=MUGI_RAW)
+          ^^^^^^^^^^^^^^^^^
+  File "/tmp/w5-private-presentation-reference-gate-v1-focused/walkthrough_renderer_reference_gate_v1.py", line 33, in proof_set
+    x=ledger.strict_json(b,'reference-proof-json-'+name);need(type(x)is dict and x.get('terminal')==terminal,'reference-proof-terminal-'+name);out[name]=x
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ccdb7c42ce26/floorplan-restored/scripts/walkthrough_frame_ledger_v1.py", line 50, in strict_json
+    except (UnicodeError,ValueError,RecursionError)as e:raise Hold(code)from e
+                                                        ^^^^^^^^^^^^^^^^^^^^^^
+walkthrough_frame_ledger_v1.Hold: reference-proof-json-static
