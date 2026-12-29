@@ -1,0 +1,54 @@
+{
+  "schema": "OBSOLETE_IME_DIST_OFF_SAFE_RELEASE_V1_SOURCE_GUARD",
+  "terminal": "READONLY_CANDIDATE_VERIFIED_RELEASE_NOT_EXECUTED",
+  "scope": "Exactly root-generated historical /workspace/scratch/ccdb7c42ce26/floor-point-ime-boundary1450-work/dist-off cache, 8 regular files and 6 dirs only; no sources, user data, active caches, raw actual evidence, protected replicas or archive deletion.",
+  "estimatedAllocatedBytes": 38494208,
+  "priorArchiveCommit": "99342c9966d3645f5664d37e307d3614f0ba7eeb",
+  "priorArchiveRemoteReadbackCommit": "db1fe9117464eb573fb314373679dcc90f50f4c9",
+  "localArchiveSHA": "f9bea1de7b01ed507b4413c3b4f56ba19b58a8f3d4b1fc0f8936384c843b0118",
+  "archiveBytes": 9077045,
+  "sourceProofFiles": [
+    {
+      "path": "evidence/obsolete-ime-dist-off-release-v1/verify-current-ime-dist-off-readonly.py",
+      "git": "e5c10a6bcf5092735275254f5dff728be5423528"
+    },
+    {
+      "path": "evidence/obsolete-ime-dist-off-release-v1/current-readonly-proof.json",
+      "git": "ad0e703d44cf3dedf9dc1f8a481a901c20608365"
+    }
+  ],
+  "guard": {
+    "path": "evidence/obsolete-ime-dist-off-release-v1/guard-old-ime-dist-off-release-v1.py",
+    "restore": "/tmp/guard-old-ime-dist-off-release-v1.py",
+    "git": "ae4265ae24020c3a380d177185ab587fce2f25ce",
+    "sha256": "75e832a0c21d7634dffc66c57e2e5b3fb666e0fd61f75c6dce76e7f7a4055491",
+    "bytes": 11109
+  },
+  "requiredRestoreInputs": [
+    {
+      "restore": "/tmp/verify-current-ime-dist-off-readonly.py",
+      "git": "e5c10a6bcf5092735275254f5dff728be5423528"
+    },
+    {
+      "restore": "/tmp/obsolete-ime-dist-off-remote-readback.json",
+      "git": "491f2d5f5680c42e25682a76aef9846956a49e46"
+    },
+    {
+      "restore": "/tmp/obsolete-ime-dist-off-remote-manifest.json",
+      "git": "7645bd83178541eef1c96394efe9de1c9ee7e900"
+    },
+    {
+      "restore": "/tmp/floorplan-obsolete-dist-lossless-one-map.json",
+      "git": "03d0ee75ffaaa238989200850c11847c9be3985e"
+    }
+  ],
+  "verifyCommand": "python -B /tmp/guard-old-ime-dist-off-release-v1.py --verify-only",
+  "rootDecisionRequired": true,
+  "releaseCommand": "python -B /tmp/guard-old-ime-dist-off-release-v1.py --root-authorized-release-exact-old-generated-cache --no-active-consumer-attested",
+  "releaseReceipt": "/workspace/scratch/ccdb7c42ce26/dist-prune-audit-ime-off-lossless-v1/original-generated-cache-only-release-receipt.json",
+  "restoreCommand": "python -B /tmp/guard-old-ime-dist-off-release-v1.py --root-authorized-restore-exact-old-generated-cache --no-active-consumer-attested",
+  "recovery": "Archive and remote19 parts remain. Guard verifies SHA and exact PAX metadata, creates distinct verified sibling restore stage, restores file/directory mode UID GID mtimeNs, uses Linux no-clobber atomic rename, rechecks original path all8 SHA/Git and metadata. ctime/atime/inode not restorable, previous actual already documented. Parent directory mtime/ctime naturally change when cache released.",
+  "activeRefs": "Current sealed1490 combined1504 matrix runner/plan exact and no candidate old reference in 22 relevant recorded roots /121 files. Historical compact-touch1454 plan exact path reference exists; restore original before using it. Root no active consumer attestation required in addition to current visible proc cwd/FD scan; unknown future references not certified.",
+  "safety": "Read-only current proof actual complete. Source-only release guard AST validated, not executed, not yet runtime proven. Root runs verify-only and checks current no active consumer; release is exact allowlisted file FD checks and rmdir only, no broad rmtree, old archive/remote proof/sibling metadata checks after. Any unexpected change abort; if interrupted mid-release, archive still exists and restore original after root separately resolves partial path. No automatic cleanup or overwrite of source/user path.",
+  "noActionByAgent": true
+}
