@@ -1,0 +1,427 @@
+{
+  "terminal": "ALREADY_IMPLEMENTED_ROTATION_SOURCE_AUDIT_ONLY",
+  "source": [
+    1481,
+    "193fb97b5eee1d721d95b3c05c59f2080f5d1b669751855ba430249e924f530c"
+  ],
+  "earlier1458Source": [
+    1458,
+    "8f5a7a07bc2c4026b908744c3b9306d71822c6b241717ee5edface897f9511d2"
+  ],
+  "identicalSourceAndTestFiles": {
+    "src/AppFloorPointPilot.tsx": {
+      "current": {
+        "bytes": 277520,
+        "sha256": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+        "git": "c48c4b4f3f1c281d57e612909e07f50080724256"
+      },
+      "previous1458": {
+        "bytes": 277520,
+        "sha256": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+        "git": "c48c4b4f3f1c281d57e612909e07f50080724256"
+      },
+      "exact": true
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "current": {
+        "bytes": 15557,
+        "sha256": "935ae45f4e507090155629675c8e91356a267ddff727993a83254ca172f9304b",
+        "git": "b17a730d54436c69abacf391dbf136b017ff248c"
+      },
+      "previous1458": {
+        "bytes": 15557,
+        "sha256": "935ae45f4e507090155629675c8e91356a267ddff727993a83254ca172f9304b",
+        "git": "b17a730d54436c69abacf391dbf136b017ff248c"
+      },
+      "exact": true
+    },
+    "src/components/Editor2DFloorPointPilot.tsx": {
+      "current": {
+        "bytes": 322263,
+        "sha256": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+        "git": "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2"
+      },
+      "previous1458": {
+        "bytes": 322263,
+        "sha256": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+        "git": "c22b4c4dc0c476d3792a7a37b38204f1bd44a7e2"
+      },
+      "exact": true
+    },
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "current": {
+        "bytes": 9995,
+        "sha256": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+        "git": "4d8bb73814a231432f586b4fdc164c806ec59956"
+      },
+      "previous1458": {
+        "bytes": 9995,
+        "sha256": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+        "git": "4d8bb73814a231432f586b4fdc164c806ec59956"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointPlacementIntentV1.ts": {
+      "current": {
+        "bytes": 13589,
+        "sha256": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "git": "f42ee023c2978a645f62670bead2612208143386"
+      },
+      "previous1458": {
+        "bytes": 13589,
+        "sha256": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "git": "f42ee023c2978a645f62670bead2612208143386"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointPlacementIntentV1.test.ts": {
+      "current": {
+        "bytes": 11702,
+        "sha256": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+        "git": "976ea15a878bed2d83182556ff7805bd9af39769"
+      },
+      "previous1458": {
+        "bytes": 11702,
+        "sha256": "45d20c83018dd747f83a7957724d6ff87b0e1a5cdb8ba95da759d3a285dedbe9",
+        "git": "976ea15a878bed2d83182556ff7805bd9af39769"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointNudgeIntentV1.ts": {
+      "current": {
+        "bytes": 1465,
+        "sha256": "91b83a0b7d7fa96fa7117a13d4239f293955d6cd597e56a6704851c5b4209f2a",
+        "git": "1655afb35afc54ce6af8dd48eff8538f87024714"
+      },
+      "previous1458": {
+        "bytes": 1465,
+        "sha256": "91b83a0b7d7fa96fa7117a13d4239f293955d6cd597e56a6704851c5b4209f2a",
+        "git": "1655afb35afc54ce6af8dd48eff8538f87024714"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointNudgeIntentV1.test.tsx": {
+      "current": {
+        "bytes": 8328,
+        "sha256": "bb315e49330f538be1a7d13509b170519e5744441414c66f622fb7bcb71d5919",
+        "git": "ba3b50796ed2cf6699d652b6688a4e8cef5dca9b"
+      },
+      "previous1458": {
+        "bytes": 8328,
+        "sha256": "bb315e49330f538be1a7d13509b170519e5744441414c66f622fb7bcb71d5919",
+        "git": "ba3b50796ed2cf6699d652b6688a4e8cef5dca9b"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointKeyboardAnchorPrivateBuildV1.ts": {
+      "current": {
+        "bytes": 5951,
+        "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+        "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+      },
+      "previous1458": {
+        "bytes": 5951,
+        "sha256": "516818ebcd79f693ca543006861424d875c002f2be07f24b37297df0e1dacaba",
+        "git": "d3b4eb97892d4f5977e0ca11bf968b91f4bc1d22"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointKeyboardAnchorV1.ts": {
+      "current": {
+        "bytes": 1494,
+        "sha256": "35b69f0107d19c3d70ea2583c0fb2591e4002f013146552ff2826ca03e6d0a33",
+        "git": "d25ad22efc4bff09168e0207e7718e2985a1c269"
+      },
+      "previous1458": {
+        "bytes": 1494,
+        "sha256": "35b69f0107d19c3d70ea2583c0fb2591e4002f013146552ff2826ca03e6d0a33",
+        "git": "d25ad22efc4bff09168e0207e7718e2985a1c269"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointImePrivateBuildV1.ts": {
+      "current": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      },
+      "previous1458": {
+        "bytes": 7712,
+        "sha256": "46861e1afcb306d5cb00ca98a582b9ae74b7885d962f05cdf1fe2ace6aa399f8",
+        "git": "316f993e5b9d2d462faf768dcb2e1190e75f3a7f"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointImeBoundaryV1.ts": {
+      "current": {
+        "bytes": 1635,
+        "sha256": "1d178072e0e3d6dab4d90afc1d9aa603411d7d936e427be58792e3239f67036a",
+        "git": "31c531368b9db5aa513e2cc69bb5dc10965df1a3"
+      },
+      "previous1458": {
+        "bytes": 1635,
+        "sha256": "1d178072e0e3d6dab4d90afc1d9aa603411d7d936e427be58792e3239f67036a",
+        "git": "31c531368b9db5aa513e2cc69bb5dc10965df1a3"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointCompactTouchPrivateBuildV1.ts": {
+      "current": {
+        "bytes": 14662,
+        "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+        "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+      },
+      "previous1458": {
+        "bytes": 14662,
+        "sha256": "4eb2170ad332c73eae5bb9da732e7ec7385d0bf50439659825dea12164c65679",
+        "git": "102901078aa645fd0f73b88a48cda8829c16d99e"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointCompactTouchV1.ts": {
+      "current": {
+        "bytes": 3955,
+        "sha256": "074573afbff02359bf90085ba39c659b3a77327f31115e70f297189bcf2d8e81",
+        "git": "62c9c894a46fd111e4acdd120fc9f8b87584d99f"
+      },
+      "previous1458": {
+        "bytes": 3955,
+        "sha256": "074573afbff02359bf90085ba39c659b3a77327f31115e70f297189bcf2d8e81",
+        "git": "62c9c894a46fd111e4acdd120fc9f8b87584d99f"
+      },
+      "exact": true
+    },
+    "src/lib/floorPointExtendedPrivateBuildV2.ts": {
+      "current": {
+        "bytes": 9490,
+        "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+        "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+      },
+      "previous1458": {
+        "bytes": 9490,
+        "sha256": "573f87bc61d0706331a386e5ffb65fc2988b83d76c2b97923a156df6d298a28f",
+        "git": "12519815e3a052eb36ee5703a352aa98961bff34"
+      },
+      "exact": true
+    },
+    "src/components/InspectorFloorPointPilot.tsx": {
+      "current": {
+        "bytes": 212379,
+        "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+        "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4"
+      },
+      "previous1458": {
+        "bytes": 212379,
+        "sha256": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2",
+        "git": "bcd47d32c5e2e0834c6bedfb855992c5aa8df6e4"
+      },
+      "exact": true
+    },
+    "src/lib/fixtureAutoPlacement.ts": {
+      "current": {
+        "bytes": 29879,
+        "sha256": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+        "git": "5bb8595c7b3b93fe1ed5dfbe7c3682897974799f"
+      },
+      "previous1458": {
+        "bytes": 29879,
+        "sha256": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+        "git": "5bb8595c7b3b93fe1ed5dfbe7c3682897974799f"
+      },
+      "exact": true
+    },
+    "src/lib/geometry.ts": {
+      "current": {
+        "bytes": 27912,
+        "sha256": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+        "git": "cc9f24461ccf940148020e3cb7b72a86e5f5d54e"
+      },
+      "previous1458": {
+        "bytes": 27912,
+        "sha256": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+        "git": "cc9f24461ccf940148020e3cb7b72a86e5f5d54e"
+      },
+      "exact": true
+    },
+    "src/components/SurfaceQuickRotationControls.tsx": {
+      "current": {
+        "bytes": 3323,
+        "sha256": "aa42d31bce3986b706204ed5040084c81baefb234517d5b23c882060d6b59350",
+        "git": "ddba49873bd8be8d3aa1d0a7e4794b153591ebb9"
+      },
+      "previous1458": {
+        "bytes": 3323,
+        "sha256": "aa42d31bce3986b706204ed5040084c81baefb234517d5b23c882060d6b59350",
+        "git": "ddba49873bd8be8d3aa1d0a7e4794b153591ebb9"
+      },
+      "exact": true
+    },
+    "src/components/SurfaceQuickRotationControls.test.tsx": {
+      "current": {
+        "bytes": 4791,
+        "sha256": "794b8065f16ec8dfd4bbb114259375db6e34b827c32da46ef31389edc1145431",
+        "git": "b91d0f0e4d6c60cba4afd4f3dc10b77f67548fcc"
+      },
+      "previous1458": {
+        "bytes": 4791,
+        "sha256": "794b8065f16ec8dfd4bbb114259375db6e34b827c32da46ef31389edc1145431",
+        "git": "b91d0f0e4d6c60cba4afd4f3dc10b77f67548fcc"
+      },
+      "exact": true
+    }
+  },
+  "profiles": {
+    "floor": {
+      "transformedSourceSHA": {
+        "app": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+        "editor": "12b8555f63455e8e5e5e99d37f97baadb4e0f0697387e1fede7e71b3c8498735",
+        "controls": "59ec9a6d37ed60130bf085548e3f4d7b0cf5800852248d0d15ce37377c3c6ea9",
+        "intent": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "inspector": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2"
+      },
+      "latest1481StaticReceipt": {
+        "bytes": 500,
+        "sha256": "f9900c70d2b75c94159a8e61161f4302b1712c0c64003966009a4ecc315b1b3b",
+        "git": "6cb95c1b6051aabb4d77bad82f9393ef4b77239b"
+      },
+      "latest1481StaticIndependentReceipt": {
+        "bytes": 181,
+        "sha256": "6bb00cb7d03b9cd05a265e8f51e811459f59c8ae802af18f924d808193771549",
+        "git": "07b87ec4c3996309f8aa9f3d59c6d501e01bcb43"
+      },
+      "priorOutputsExact": true,
+      "browserActual": false
+    },
+    "keyboard": {
+      "transformedSourceSHA": {
+        "app": "11683c9db9618b4547b60d00a2ddf17fc25fdd93bc1787b0fc6aa52c1f32adc2",
+        "editor": "4dd8379b6ce3c4aa52867c329e7c97030535e19e19f12c3d0b6a1e7ddd3f875e",
+        "controls": "38fb068c2a4a8a1fcb5610d7b46b9496555591af6b3b383722e184b1bc69b7ab",
+        "intent": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "inspector": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2"
+      },
+      "latest1481StaticReceipt": {
+        "bytes": 506,
+        "sha256": "06309cd7f5dcb056d5a4e356e1467a4ed254c6a06662665298fb9ed5680fcb63",
+        "git": "946a9cc54e7ef0b4bcd9325f35cb692b11536e6f"
+      },
+      "latest1481StaticIndependentReceipt": {
+        "bytes": 184,
+        "sha256": "096f0e47480af7ac2256b26a9426bc5a63c0b31e9f64de18fb0bd4366c16bf71",
+        "git": "6d85792d6fa03fe234f1627a1127eeb15e02bcc2"
+      },
+      "priorOutputsExact": true,
+      "browserActual": false
+    },
+    "ime": {
+      "transformedSourceSHA": {
+        "app": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+        "editor": "30292ace507f7961e3621a769fe31b14196fef3a07a298d141a0bd95e9107b06",
+        "controls": "a5dcc53efe3fd948cd484691f3be3637e830a026e4c03d2d0c1d9a7a6746d84f",
+        "intent": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "inspector": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2"
+      },
+      "latest1481StaticReceipt": {
+        "bytes": 496,
+        "sha256": "baba97029b7b10594ba00c2d0c6c26412095b25cd19ba05f26f4725d8d9a851c",
+        "git": "cede19e5f36f876f1e7a253231b2a10e3923383c"
+      },
+      "latest1481StaticIndependentReceipt": {
+        "bytes": 179,
+        "sha256": "c0e75524ef9ebdfd81aa97adfc6c310cb60c341643cade680a0ec0935bc5fa28",
+        "git": "c0285c44f37efe74ed5ac737a8fd37898cc525d2"
+      },
+      "priorOutputsExact": true,
+      "browserActual": false
+    },
+    "compact": {
+      "transformedSourceSHA": {
+        "app": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+        "editor": "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098",
+        "controls": "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458",
+        "intent": "7aef8e639fd51b45c71f61ae25bc3e4bbcde8bca115e07cb8ef47256ddc2b6fa",
+        "inspector": "258a7a24ca98fefe42208aa0724a7a75decd7eb825f88a93580128c58c0061a2"
+      },
+      "latest1481StaticReceipt": {
+        "bytes": 504,
+        "sha256": "d184207680eed0d40518776e575cb79f1376d75ad5bcd03a8cdbe577780a2f7d",
+        "git": "21c334032e50d6cd3f9b0fb2e9a4ecaae11562d4"
+      },
+      "latest1481StaticIndependentReceipt": {
+        "bytes": 183,
+        "sha256": "fc008079756144db21c29b02fe1194352b898fce20c8b8ed6e04460dc144573f",
+        "git": "1a8c8b6364a520166e009cb5bf4dba22396b85bd"
+      },
+      "priorOutputsExact": true,
+      "browserActual": false
+    },
+    "compact-extended": {
+      "transformedSourceSHA": {
+        "app": "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5",
+        "editor": "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098",
+        "controls": "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458",
+        "intent": "6f4b8c55c4fa67365bd54d736e40fd89faa4008797ab055d8f213f579fadfb00",
+        "inspector": "ee762750dd50b719837f6e4ee9e45b482df3e31239981e3382cfe197b1872407"
+      },
+      "latest1481StaticReceipt": {
+        "bytes": 522,
+        "sha256": "5e8affb985c1bef708360d18fb22576b9d22555d17c11c0cfd0a83582c14baaa",
+        "git": "776c9c90108a2e398339c9f080f25d74a1cfa31d"
+      },
+      "latest1481StaticIndependentReceipt": {
+        "bytes": 192,
+        "sha256": "6eb07b2cf617a2e32a97f44b9cb9a3bc5b7cc2fcf6fa28b7078aed367a1d6b45",
+        "git": "953b9845a12da324803ab710b5eaeffc09589005"
+      },
+      "priorOutputsExact": true,
+      "browserActual": false
+    }
+  },
+  "priorActualTargetReceipts": {
+    "target": {
+      "tests": 61,
+      "receipt": {
+        "bytes": 1072,
+        "sha256": "8f96954c2d9b318dbe513c221463f1901aae629013e0083bb8a41c10a7f7b492",
+        "git": "79e18782297a2ddc4db62d480ee256d626818e8d"
+      },
+      "log": {
+        "bytes": 276,
+        "sha256": "95b8123e3a94847eab0f695778db98638352a6c2c78c6b0e14d2987120231c52",
+        "git": "7539ce10e0695489b411664bf030d1cf2aa193ff"
+      }
+    },
+    "compact-mode-target": {
+      "tests": 61,
+      "receipt": {
+        "bytes": 1072,
+        "sha256": "7382fdeff115befe0df80887492b0445257adfcc6b867cb11a2ce05e80ad37f3",
+        "git": "207da5dee39c345acab1a4801c85bcfb6b3f2aa1"
+      },
+      "log": {
+        "bytes": 276,
+        "sha256": "fc334b02b15b0df289ba5061c3c546ad8fbc3a9f10ea33fe8ce21705490b818c",
+        "git": "c7f02f5c6d221988e030bc34911b1d2f7a2b97b7"
+      }
+    },
+    "compact-extended-mode-target": {
+      "tests": 35,
+      "receipt": {
+        "bytes": 929,
+        "sha256": "9c7a467d790224a9fdce473adc959dad2fa4f157e4700a6c75ba83ae1672a288",
+        "git": "98dca15bdfa175a1048c4575aebaa380e58a40ff"
+      },
+      "log": {
+        "bytes": 274,
+        "sha256": "28de702add3fb1da805e27e4068764e9b12da89bd6a0708c3bebf6c98097b37e",
+        "git": "afb22c89f2bfe1446cb23d4cb274fee4f0301f7e"
+      }
+    }
+  },
+  "priorActual1458Git": "d13a3f6fa52ed0e44b27327b51ab7cc9b9701365",
+  "latestRootReportedAdopted": true,
+  "noNewRuntimeNeeded": true,
+  "noNewTestsOrBrowser": true,
+  "defaultFlagOff": true,
+  "completeActiveBrowserAdmission": false
+}
