@@ -1,0 +1,39 @@
+{
+  "terminal": "ADAPTIVE_192_SOURCE_ONLY_PRIOR96_EXACT_RAW_AND_PNG_GATE",
+  "map": [
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/render.py",
+      "sha": "a2fe7e01f05e43e2ff08d659473f9bb29fba1bb0"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/audit.py",
+      "sha": "bd9726ade2ee3483b8e80dd6ee22f42f1bc40641"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/run.py",
+      "sha": "faa2070795513880b403d3434bf3bc12c878edc0"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/exr-multichannel.py",
+      "sha": "4c0961b8fcb8f739620dc5332b47d0b2919a672d"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/roi-freeze.json",
+      "sha": "98aa0808d494fb0d8a63e41d84d249803faae49f"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/pins.txt",
+      "sha": "176a1403bc12fd5d1e8de7045434e0fa3734ffd9"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/PREREG.md",
+      "sha": "44d6c33b5efb1873113d2631cd62206112baafef"
+    },
+    {
+      "path": "evidence/atelier-adaptive-192-source-v1/DIRECT-INDIRECT-NEXT.md",
+      "sha": "f523acff669a0364bad6f948aacb418713e931ff"
+    }
+  ],
+  "checks": "AST4;91 exact pins; actual small adaptive count variation and five channel fixed count supported; no full render. Denoiser/path guiding unsupported. Prior 32/96/32 HOLD remains.",
+  "wholeVisualAdmission": false
+}
