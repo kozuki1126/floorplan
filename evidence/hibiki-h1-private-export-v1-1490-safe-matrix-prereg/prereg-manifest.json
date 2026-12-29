@@ -1,0 +1,47 @@
+{
+  "terminal": "H1_SAFE_FRESH_104_SOURCE_ONLY_PREREG",
+  "candidateSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "sourcePreregGit": "d38837e8c35bba1ca5472799df5cb428f4ca689a",
+  "prior81MustFreshRerun": true,
+  "newH1Positive1": true,
+  "newH1Negative22": true,
+  "expectedPositive27": true,
+  "expectedNegative77": true,
+  "raw54Plus22SeparateNotRun": true,
+  "pack": {
+    "bytes": 47665,
+    "sha256": "8d4e967e213cc288ab0561916bcfd7d3b5b9424c115bf49783e7219788d364d8",
+    "git": "bab18811e05e9b493af97891a7073c4ccce4aee3"
+  },
+  "files": {
+    "prepare-plan.py": {
+      "bytes": 4313,
+      "sha256": "1303e10867f5eae259fe275beeef514e4dbad2a7cab8301cd5d2ecb37b6a11c5",
+      "git": "73397b532ccb084f2e46b4a3c1c5c5171bae9a52"
+    },
+    "plan.json": {
+      "bytes": 197958,
+      "sha256": "a137e00b88b4d77c6d880573c3b5e69c16474cb26a4a5a0156d55fc31f209c2d",
+      "git": "67ace38cc5f2cd631e89803f4da0bb58a4d4f24c"
+    },
+    "verify-safe.py": {
+      "bytes": 13706,
+      "sha256": "bb5bbbb1ec314687cf2b75270ae99c0ad9bd9195d1d5d6ac4a05f3bbe083ff95",
+      "git": "aeab73ffc33c726dbef09d1cae1ff148d6acf3b6"
+    }
+  },
+  "chunks": [
+    {
+      "name": "prereg.tar.gz.part-000",
+      "bytes": 47665,
+      "sha256": "8d4e967e213cc288ab0561916bcfd7d3b5b9424c115bf49783e7219788d364d8",
+      "git": "bab18811e05e9b493af97891a7073c4ccce4aee3"
+    }
+  ],
+  "actualNotRun": true,
+  "cleanupAuthorizationRequired": true,
+  "sourceEvidenceOldDistsNeverCleanup": true
+}
