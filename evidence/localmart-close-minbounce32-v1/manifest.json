@@ -1,0 +1,44 @@
+{
+  "schema": "localmart-close-minbounce32-single-variable-prereg-v1",
+  "status": "SOURCE_ONLY_AST_PASS_NO_ACTUAL",
+  "source": [
+    {
+      "path": "/tmp/localmart-close-minbounce32-driver-v1.py",
+      "bytes": 5307,
+      "sha256": "08dc6999a1709edeaaa80a90ea765dc9ae2416998aa4d2d51e029ac8f0680f76",
+      "git": "5aacaf77d112e0d506b68e19fe33672ed0cae77b"
+    },
+    {
+      "path": "/tmp/localmart-close-minbounce32-audit-v1.py",
+      "bytes": 7577,
+      "sha256": "496dd5700339842037733f3cf4694f608673c47616ccba475d8f2a34fabe28dc",
+      "git": "ed282507c4aada8aa5331ca6246d816b089db207"
+    }
+  ],
+  "baseDriver": {
+    "path": "/tmp/localmart-close-96-render.py",
+    "sha256": "10a7206f7e88d91c98984158a5d319dd1b3b816295726a0990e7f9f8e3399fbf"
+  },
+  "previousActualEvidence": {
+    "adaptive96StrictHoldArchiveGit": "b26aab0021aeffab7886d7dbffa9334eddc8f744",
+    "mugiSixGuideHoldArchiveGit": "00b1abdeb567c915227561c56fed97c0564bf70c",
+    "mugiSampleOffsetHoldArchiveGit": "4850e59b6d3f033b66bd682455f2f040da96bdb2",
+    "oldLocalmart32ReceiptSHA": "adeb91a64ef6bc6da6f4cd055a95493aca9ecbbaa547d376ffe65f0acf10cba9",
+    "oldLocalmart32DecodedSHA": "d8cced5e7696440a9e35c37f4ba4669a46f16372b9761d175581cf0bf135da7c",
+    "fixed96ReceiptSHA": "b3187b37e08596c7f4e538e76a16f418414b2fc0aa83b098b2510fd98fa9ea84",
+    "roiSHA": "4a6d7a96f23a61d2004fcf89f955a8b37f1784c20d29a5ccb6d705c9752e6d76",
+    "actualCurrentSamplerA0ReceiptSHA": "42e4b99633d7cbce23bbf7f76bc93b7f349620bdf29504547a3c1760d8994b67"
+  },
+  "officialPrimary": [
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/properties.py#L561-L567",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/sync.cpp#L290-L299",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/scene/integrator.cpp#L167-L177",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/integrator/path_state.h#L235-L259",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/integrator/intersect_closest.h#L50-L79",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/integrator/shade_surface.h#L526-L539"
+  ],
+  "hypothesis": "Current actual close fixed96 still broad noise in source wall/cold-case surfaces; no actual path distribution telemetry, so mechanism only. Setting min nontransparent light bounces RNA 0→2 delays throughput-based Russian roulette (internal offset+1), survival throughput divided by continuation probability, minimizes potentially noisy early path termination without changing max bounces/material/energy or adding biased fake light. Existing clamp and max path truncation left exactly unchanged, no physical unbiased certification. Might increase cost with no noise improvement. Current actual min0 unrecorded: strict pre-render actual readback must prove 0, else HOLD. Existing actual light tree=true, guiding/denoise/adaptive=false, AUTO blue noise, source profile max6/diffuse3/glossy3/trans4, source15 lights and original stock126 props. Alternative light tree disabling likely adverse; no clamp or another adaptive threshold. LOCAL MART valid-guide wide prior display roundtrip HOLD and MUGI invalid, no use of invalid guides.",
+  "gates": "Fresh original direct PNG A0 640×360 32spp/actual min0 exact historical32 decoded and source full provenance, then B fresh min2 only. Original 3 frozen ROI/2 edges ≥25% noise each and ≥35% two, median shift≤10DN, edge ratio≥.75/min15/shift≤2/width growth≤2; B vs historical fixed96 independently noise≤1.15×, median≤3DN, edge≥.8 shift/width≤1px; no new clip>1ppt. Observed current same-machine B render and whole child wall ≤1.25× A0, all3 external RSS nonregression ≤20MiB and≤10%, actual memory reduction separately ≥20MiB and≥5%. Historical96 time only reference, no cross-date speed guarantee. If any gate fail preserve HOLD no min3/threshold tuning. Whole human before/after requiring visibly less grain and retaining product/source context separately, no AAA/physical/video claim.",
+  "static": "Composed driver AST36727 chars, original 1-render task loop. Independent audit AST. No actual Blender/guide or filter.",
+  "launch": "set -e\nR=/tmp/localmart-xfx12-raw-v2\nrunmin() {\n test \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304\n LOCALMART_MIN_BOUNCE_ARM=\"$1\" python /tmp/scene-memory-source-v1/rss-monitor.py \"/tmp/localmart-close-minbounce32-$1-proc-v1\" 240 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/localmart-close-minbounce32-driver-v1.py -- --native /tmp/localmart-xfx12-industry-1255.floorplan.json --canonical \"$R/canonical-source.json\" --glb \"$R/offline-diagnostic.glb\" --raw-receipt \"$R/receipt.json\" --plan /tmp/localmart-close-cold-plan-v2.json --independent-raw-receipt /tmp/localmart-xfx12-off-raw-v2-compare.json --camera-receipt /tmp/localmart-close-cold-camera-v2.json --expected-plan-sha 86347214e2bc8f44fc7d87aca33e82a44f63b0a771bbdf0c2022914d730f3bd6 --stock-manifest /tmp/localmart-cold-stock-manifest-v2.json --out \"/tmp/localmart-close-minbounce32-$1-v1\"\n}\nrunmin A0\n# Only after fresh exact original32 control and root explicit B grant\nrunmin B\npython /tmp/localmart-close-minbounce32-audit-v1.py /tmp/localmart-close-minbounce32-A0-v1 /tmp/localmart-close-minbounce32-B-v1 /tmp/localmart-close-minbounce32-A0-proc-v1 /tmp/localmart-close-minbounce32-B-proc-v1 /tmp/localmart-close-minbounce32-audit-v1.json"
+}
