@@ -1,0 +1,37 @@
+{
+  "method": "concatenate decoded base64 parts in order then gzip decompress",
+  "files": [
+    {
+      "rawFile": "mesh-recipe.json",
+      "rawBytes": 193751,
+      "rawSHA256": "0daa02ab84364f5ba3371159c9152fd9fb6dc7ce9c2f565c4f7fe68a34288895",
+      "rawGit": "114e6a82f7a4737b707b282dc5d5dff80cd29808",
+      "gzipBytes": 22008,
+      "gzipSHA256": "f31c459e098fa31df816b5456d013811c994f682591c50539d4309b19aed73b3",
+      "parts": [
+        {
+          "path": "mesh-recipe.json.gz.part-00.base64",
+          "git": "f2305708f3860ad1528f3d38ea23838a05ed6c5a",
+          "rawChunkSHA": "f31c459e098fa31df816b5456d013811c994f682591c50539d4309b19aed73b3",
+          "rawChunkBytes": 22008
+        }
+      ]
+    },
+    {
+      "rawFile": "projected-audit.json",
+      "rawBytes": 30665,
+      "rawSHA256": "3799bcb4fe6b5b0e0927b0de9752ca1d067b0386cee5e71684a9505baefbb37f",
+      "rawGit": "6ae242448581461fcbe32cab5b32bfa64040fa7b",
+      "gzipBytes": 3453,
+      "gzipSHA256": "334f3326b777d71fdb8d133a9b343eecaf204d48b7e2055fe0b88a05e0a36ddb",
+      "parts": [
+        {
+          "path": "projected-audit.json.gz.part-00.base64",
+          "git": "d721b990597e6c7959a982c157847e74df951160",
+          "rawChunkSHA": "334f3326b777d71fdb8d133a9b343eecaf204d48b7e2055fe0b88a05e0a36ddb",
+          "rawChunkBytes": 3453
+        }
+      ]
+    }
+  ]
+}

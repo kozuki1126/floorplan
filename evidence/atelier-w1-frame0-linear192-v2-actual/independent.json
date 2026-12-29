@@ -1,0 +1,885 @@
+{
+  "terminal": "W1_FRAME0_LINEAR192_V2_LOCAL_CONVERGENCE_PASS_ONLY",
+  "raw": {
+    "H32": {
+      "pngSHA": "6ef2122c5271a168829f0abe8d3ab2bae08fb58cd55978e8d182da2a741c0c89",
+      "rgbDecodedSHA": "ac44a7b69c836263108a52dfe764caa5d9d354c09c1381caa0ada9359591a461",
+      "samples": 32,
+      "exrSHA": "f04550e07b957238067f11044fbcd526c58eb4680dedfcb39861390b2423e082",
+      "floatDecodedSHA": "10a70de70cc1a2d07e0d20475aff9602c4d9dff4486b1cf7c200e11e5576ed6c",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.0,
+        2.2719364166259766
+      ]
+    },
+    "A0": {
+      "pngSHA": "81562d5337761e1956e5b684418d471f5ce03087aa3c06484f9710e4c39071f2",
+      "rgbDecodedSHA": "4b7479285bad87bcc7ac7bf8597afdda201aec2c80f9d644d31198460c7f543e",
+      "samples": 96,
+      "exrSHA": "7a5b3a7e682f8063fa75f429cec1f5367b596ceeb4388f5364acc2f23af06f52",
+      "floatDecodedSHA": "f30f1363d82c2069284efa43046e972f83b16ab5d762bca7e86a178e62af85a7",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.0,
+        1.4353582859039307
+      ]
+    },
+    "B192": {
+      "pngSHA": "05926710f5e748d091e9cd2b63cb77fdb092c4af011541bbb76b9e07af328739",
+      "rgbDecodedSHA": "8b5873bc9e8c51c94a8ea65f530939d842e85ce77bcc7a59ae371a27affa199d",
+      "samples": 192,
+      "exrSHA": "80d3fea4808cc1cf26198b7e67bf614f34ef6fd2b2aa529722b297da5d920714",
+      "floatDecodedSHA": "c45dbc8e1ec5e2ae2445590ff01f9f6ed9e851ed37ff94070e020e32fb5167a8",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.0007173074409365654,
+        1.2447092533111572
+      ]
+    },
+    "A1": {
+      "pngSHA": "4af5ce912774f8a14149dc725140f7c33274a5dcbe2487a70ec0be25824b2b73",
+      "rgbDecodedSHA": "4b7479285bad87bcc7ac7bf8597afdda201aec2c80f9d644d31198460c7f543e",
+      "samples": 96,
+      "exrSHA": "a2137ebeacc615a1afbc894c301326c26385d53dc751066bdd3a27a949fed340",
+      "floatDecodedSHA": "f30f1363d82c2069284efa43046e972f83b16ab5d762bca7e86a178e62af85a7",
+      "exr": {
+        "dataWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "displayWindow": [
+          0,
+          0,
+          319,
+          179
+        ],
+        "channels": [
+          "B",
+          "G",
+          "R"
+        ],
+        "codec": "ZIP",
+        "floatBits": 32
+      },
+      "linearRange": [
+        0.0,
+        1.4353582859039307
+      ]
+    }
+  },
+  "gates": {
+    "A0A1DecodedExact": true,
+    "historicalW1Frame0H32DecodedExact": true,
+    "A0A1LinearFloatBitExact": true,
+    "allCombinedLinearNonnegative": true,
+    "ceilingLinearMeanRelative5pct": true,
+    "ceilingLinearMedianRelative10pct": true,
+    "ceilingNoiseDrop25": true,
+    "ceilingMeanDNWithin5": true,
+    "rearWallLinearMeanRelative5pct": true,
+    "rearWallLinearMedianRelative10pct": true,
+    "rearWallNoiseDrop25": true,
+    "rearWallMeanDNWithin5": true,
+    "floorLinearMeanRelative5pct": true,
+    "floorLinearMedianRelative10pct": true,
+    "floorNoiseDrop25": true,
+    "floorMeanDNWithin5": true,
+    "rearWallFloorContrast80to125": true,
+    "rearWallFloorShiftWithin1Px": true,
+    "rearWallFloorWidthGrowthWithin1Px": true,
+    "stockDoorLeftContrast80to125": true,
+    "stockDoorLeftShiftWithin1Px": true,
+    "stockDoorLeftWidthGrowthWithin1Px": true,
+    "right2CoatRightSilhouetteContrast80to125": true,
+    "right2CoatRightSilhouetteShiftWithin1Px": true,
+    "right2CoatRightSilhouetteWidthGrowthWithin1Px": true,
+    "preArmAvailable4GiB": true,
+    "minDuringArm3GiB": true,
+    "BPeakRssWithin15pctOr128MiBOfA0": true,
+    "A1PostBStartRssWithinBound": true,
+    "B192TimeWithin4x96": true
+  },
+  "noise": {
+    "ceiling": {
+      "roi": [
+        130,
+        5,
+        170,
+        20
+      ],
+      "owner": "ceiling-atelier-facility-fitout-reference",
+      "pixels": 600,
+      "A0HighPassMedianDN": 11.699725,
+      "B192HighPassMedianDN": 8.087174999999988,
+      "A1HighPassMedianDN": 11.699725,
+      "dropFraction": 0.3087722147315439,
+      "meanDNDifference": 2.3690003333333323
+    },
+    "rearWall": {
+      "roi": [
+        135,
+        47,
+        170,
+        80
+      ],
+      "owner": "wall-atelier-facility-rear-reference",
+      "pixels": 1155,
+      "A0HighPassMedianDN": 9.265050000000002,
+      "B192HighPassMedianDN": 6.845150000000004,
+      "A1HighPassMedianDN": 9.265050000000002,
+      "dropFraction": 0.26118585436667885,
+      "meanDNDifference": 1.0404585281385437
+    },
+    "floor": {
+      "roi": [
+        120,
+        122,
+        190,
+        155
+      ],
+      "owner": "Shell_Floor",
+      "pixels": 2310,
+      "A0HighPassMedianDN": 15.462175000000002,
+      "B192HighPassMedianDN": 8.836025000000006,
+      "A1HighPassMedianDN": 15.462175000000002,
+      "dropFraction": 0.4285393225726649,
+      "meanDNDifference": 1.8963406926406776
+    }
+  },
+  "linearConvergence": {
+    "ceiling": {
+      "A0": {
+        "mean": 0.2720165563293311,
+        "median": 0.2635307630367577,
+        "p5": 0.1575478469480574,
+        "p95": 0.41796081200197327,
+        "p99": 0.4842412750299869,
+        "max": 0.6291781709015369,
+        "top1pctTailFraction": 0.020577502331003795
+      },
+      "B192": {
+        "mean": 0.27648660854962714,
+        "median": 0.27128684763163324,
+        "p5": 0.19162729099467396,
+        "p95": 0.37708460898965596,
+        "p99": 0.4124518092852234,
+        "max": 0.5140539400100708,
+        "top1pctTailFraction": 0.016513333370469323
+      },
+      "A1": {
+        "mean": 0.2720165563293311,
+        "median": 0.2635307630367577,
+        "p5": 0.1575478469480574,
+        "p95": 0.41796081200197327,
+        "p99": 0.4842412750299869,
+        "max": 0.6291781709015369,
+        "top1pctTailFraction": 0.020577502331003795
+      },
+      "meanRelativeAbsDrift": 0.016433015256924872,
+      "medianRelativeAbsDrift": 0.029431420094942397
+    },
+    "rearWall": {
+      "A0": {
+        "mean": 0.21871624324498884,
+        "median": 0.2110092654287815,
+        "p5": 0.1167310890547931,
+        "p95": 0.35150305637627827,
+        "p99": 0.4521420922096968,
+        "max": 0.49190477430224416,
+        "top1pctTailFraction": 0.0222967755309451
+      },
+      "B192": {
+        "mean": 0.2189253696188021,
+        "median": 0.21758987696766852,
+        "p5": 0.12918143251895903,
+        "p95": 0.3150606672424078,
+        "p99": 0.3642129339709282,
+        "max": 0.45773693923950187,
+        "top1pctTailFraction": 0.0188315457888554
+      },
+      "A1": {
+        "mean": 0.21871624324498884,
+        "median": 0.2110092654287815,
+        "p5": 0.1167310890547931,
+        "p95": 0.35150305637627827,
+        "p99": 0.4521420922096968,
+        "max": 0.49190477430224416,
+        "top1pctTailFraction": 0.0222967755309451
+      },
+      "meanRelativeAbsDrift": 0.0009561538306920123,
+      "medianRelativeAbsDrift": 0.031186362956692297
+    },
+    "floor": {
+      "A0": {
+        "mean": 0.303787959928987,
+        "median": 0.30271248459443445,
+        "p5": 0.14092474920179696,
+        "p95": 0.49291754684805844,
+        "p99": 0.5807584206819831,
+        "max": 0.7527163128495217,
+        "top1pctTailFraction": 0.021470841437095455
+      },
+      "B192": {
+        "mean": 0.30157102828600896,
+        "median": 0.3007972843550145,
+        "p5": 0.18538848859220744,
+        "p95": 0.4227609461866318,
+        "p99": 0.48038869013771396,
+        "max": 0.5481142449617386,
+        "top1pctTailFraction": 0.01720960261951051
+      },
+      "A1": {
+        "mean": 0.303787959928987,
+        "median": 0.30271248459443445,
+        "p5": 0.14092474920179696,
+        "p95": 0.49291754684805844,
+        "p99": 0.5807584206819831,
+        "max": 0.7527163128495217,
+        "top1pctTailFraction": 0.021470841437095455
+      },
+      "meanRelativeAbsDrift": 0.007297628396781307,
+      "medianRelativeAbsDrift": 0.006326796339390708
+    }
+  },
+  "historical32To192Diagnostic": {
+    "ceiling": {
+      "H32HighPassMedianDN": 22.565275,
+      "B192HighPassMedianDN": 8.087174999999988,
+      "noiseDropFraction": 0.6416097299944279,
+      "displayMeanDeltaDN": 8.35528233333332,
+      "rawMeanRelativeAbsDrift": 0.050777097875970054,
+      "rawMedianRelativeAbsDrift": 0.19207864021213777,
+      "diagnosticParity": false
+    },
+    "rearWall": {
+      "H32HighPassMedianDN": 15.579000000000008,
+      "B192HighPassMedianDN": 6.845150000000004,
+      "noiseDropFraction": 0.560616856024135,
+      "displayMeanDeltaDN": 3.40128588744588,
+      "rawMeanRelativeAbsDrift": 0.013745487130787843,
+      "rawMedianRelativeAbsDrift": 0.06878110457961907,
+      "diagnosticParity": true
+    },
+    "floor": {
+      "H32HighPassMedianDN": 26.266050000000014,
+      "B192HighPassMedianDN": 8.836025000000006,
+      "noiseDropFraction": 0.6635952113088949,
+      "displayMeanDeltaDN": 9.923431082251057,
+      "rawMeanRelativeAbsDrift": 0.00572722567543631,
+      "rawMedianRelativeAbsDrift": 0.413915948998507,
+      "diagnosticParity": false
+    }
+  },
+  "historical32To192DisplayLinearParity": "HOLD_DIAGNOSTIC_ONLY",
+  "edges": {
+    "rearWallFloor": {
+      "A0": {
+        "contrastDN": 54.36729999999996,
+        "positionPx": -0.2028690690934768,
+        "width10to90Px": 1.3343556721785388,
+        "profileDN": [
+          141.73398536585364,
+          147.95582926829263,
+          145.36189756097562,
+          144.16491707317067,
+          145.5746829268293,
+          146.07826829268294,
+          144.50772195121948,
+          110.77773658536583,
+          80.15808292682928,
+          77.87078536585366,
+          84.36657073170733,
+          87.62412195121952,
+          92.87315121951218,
+          83.95180975609757,
+          97.29834634146341
+        ]
+      },
+      "B192": {
+        "contrastDN": 55.80207804878046,
+        "positionPx": -0.14486299962229365,
+        "width10to90Px": 1.4673230793217185,
+        "profileDN": [
+          146.23804390243902,
+          146.27114146341455,
+          146.69147804878048,
+          145.91486341463414,
+          147.1468585365854,
+          145.63242439024395,
+          143.0391219512195,
+          114.20014146341461,
+          81.1211414634146,
+          78.15741463414633,
+          83.2088731707317,
+          87.54929268292682,
+          93.01729756097562,
+          86.10947317073172,
+          95.23115121951218
+        ]
+      },
+      "contrastRatio": 1.0263904598679814,
+      "edgeShiftPx": 0.05800606947118314,
+      "edgeWidthGrowthPx": 0.13296740714317967,
+      "ownerEdgeCoords": [
+        [
+          103,
+          135
+        ],
+        [
+          103,
+          136
+        ],
+        [
+          103,
+          137
+        ],
+        [
+          103,
+          138
+        ],
+        [
+          103,
+          139
+        ],
+        [
+          103,
+          140
+        ],
+        [
+          103,
+          141
+        ],
+        [
+          103,
+          142
+        ],
+        [
+          103,
+          143
+        ],
+        [
+          103,
+          144
+        ],
+        [
+          103,
+          145
+        ],
+        [
+          103,
+          146
+        ],
+        [
+          103,
+          147
+        ],
+        [
+          103,
+          148
+        ],
+        [
+          103,
+          149
+        ],
+        [
+          103,
+          150
+        ],
+        [
+          103,
+          151
+        ],
+        [
+          103,
+          152
+        ],
+        [
+          103,
+          153
+        ],
+        [
+          103,
+          154
+        ],
+        [
+          103,
+          155
+        ],
+        [
+          103,
+          156
+        ],
+        [
+          103,
+          157
+        ],
+        [
+          103,
+          158
+        ],
+        [
+          103,
+          159
+        ],
+        [
+          103,
+          160
+        ],
+        [
+          103,
+          161
+        ],
+        [
+          103,
+          162
+        ],
+        [
+          103,
+          163
+        ],
+        [
+          103,
+          164
+        ],
+        [
+          103,
+          165
+        ],
+        [
+          103,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          103,
+          168
+        ],
+        [
+          103,
+          169
+        ],
+        [
+          103,
+          170
+        ],
+        [
+          103,
+          171
+        ],
+        [
+          103,
+          172
+        ],
+        [
+          103,
+          173
+        ],
+        [
+          103,
+          174
+        ],
+        [
+          103,
+          175
+        ]
+      ],
+      "profilePolarity": 1
+    },
+    "stockDoorLeft": {
+      "A0": {
+        "contrastDN": 62.101050000000015,
+        "positionPx": -0.452016149102372,
+        "width10to90Px": 1.2724447190957304,
+        "profileDN": [
+          165.84726399999997,
+          165.66008000000002,
+          167.91236800000001,
+          166.96229599999998,
+          166.90869600000005,
+          168.03761599999999,
+          161.61539199999999,
+          114.04024,
+          102.85787199999997,
+          105.06584799999999,
+          106.480064,
+          103.011896,
+          105.48747199999998,
+          105.497304,
+          103.98113599999999
+        ]
+      },
+      "B192": {
+        "contrastDN": 61.60181,
+        "positionPx": -0.38826005189814583,
+        "width10to90Px": 1.3420079404946246,
+        "profileDN": [
+          166.07094399999997,
+          165.588904,
+          167.13173599999993,
+          169.180928,
+          169.14759999999998,
+          169.84408,
+          163.98577599999993,
+          118.552168,
+          101.53555999999999,
+          104.30788799999999,
+          103.44285599999998,
+          104.1216,
+          104.68437599999999,
+          105.89135999999996,
+          106.86793599999999
+        ]
+      },
+      "contrastRatio": 0.991960844462372,
+      "edgeShiftPx": 0.06375609720422615,
+      "edgeWidthGrowthPx": 0.06956322139889415,
+      "ownerEdgeCoords": [
+        [
+          58,
+          78
+        ],
+        [
+          59,
+          78
+        ],
+        [
+          60,
+          78
+        ],
+        [
+          61,
+          78
+        ],
+        [
+          62,
+          78
+        ],
+        [
+          63,
+          78
+        ],
+        [
+          64,
+          78
+        ],
+        [
+          65,
+          78
+        ],
+        [
+          66,
+          78
+        ],
+        [
+          67,
+          78
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          70,
+          78
+        ],
+        [
+          71,
+          78
+        ],
+        [
+          72,
+          78
+        ],
+        [
+          73,
+          78
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          76,
+          78
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          78,
+          78
+        ],
+        [
+          79,
+          78
+        ],
+        [
+          80,
+          78
+        ],
+        [
+          81,
+          78
+        ],
+        [
+          82,
+          78
+        ]
+      ],
+      "profilePolarity": 1
+    },
+    "right2CoatRightSilhouette": {
+      "A0": {
+        "contrastDN": 115.41720499999997,
+        "positionPx": -0.7653736407536509,
+        "width10to90Px": 1.823400580682038,
+        "profileDN": [
+          -45.50649,
+          -47.67864,
+          -49.45703999999999,
+          -49.30973,
+          -49.20363000000001,
+          -55.14297999999999,
+          -90.50106,
+          -155.26581000000004,
+          -160.10985,
+          -161.34661,
+          -161.94031,
+          -162.21451999999996,
+          -161.52352,
+          -164.59111,
+          -165.29156999999998
+        ]
+      },
+      "B192": {
+        "contrastDN": 119.38409,
+        "positionPx": -0.7943056733144099,
+        "width10to90Px": 1.9067142909253663,
+        "profileDN": [
+          -44.65878,
+          -45.62781,
+          -46.20548999999999,
+          -47.383570000000006,
+          -49.613339999999994,
+          -54.78956999999999,
+          -93.10625,
+          -154.142,
+          -163.39849999999998,
+          -161.78348999999997,
+          -162.32312,
+          -162.0167,
+          -165.76604,
+          -166.61263,
+          -167.01664
+        ]
+      },
+      "contrastRatio": 1.034369962433244,
+      "edgeShiftPx": 0.028932032560759047,
+      "edgeWidthGrowthPx": 0.08331371024332834,
+      "ownerEdgeCoords": [
+        [
+          100,
+          302
+        ],
+        [
+          101,
+          303
+        ],
+        [
+          102,
+          303
+        ],
+        [
+          103,
+          303
+        ],
+        [
+          104,
+          303
+        ],
+        [
+          105,
+          303
+        ],
+        [
+          106,
+          303
+        ],
+        [
+          107,
+          303
+        ],
+        [
+          108,
+          303
+        ],
+        [
+          109,
+          303
+        ],
+        [
+          110,
+          303
+        ],
+        [
+          111,
+          303
+        ],
+        [
+          112,
+          303
+        ],
+        [
+          113,
+          303
+        ],
+        [
+          114,
+          303
+        ],
+        [
+          115,
+          303
+        ],
+        [
+          116,
+          303
+        ],
+        [
+          117,
+          303
+        ],
+        [
+          118,
+          303
+        ],
+        [
+          119,
+          302
+        ]
+      ],
+      "profilePolarity": -1
+    }
+  },
+  "memoryAndTime": {
+    "H32": {
+      "memAvailableBeforeKiB": 4703820,
+      "memAvailableMinKiB": 4678168,
+      "rssBeforeKiB": 406644,
+      "rssPeakKiB": 458128,
+      "processHighWaterKiB": 464192,
+      "seconds": 32.00434889100143,
+      "samples": 126
+    },
+    "A0": {
+      "memAvailableBeforeKiB": 4673544,
+      "memAvailableMinKiB": 4673544,
+      "rssBeforeKiB": 435016,
+      "rssPeakKiB": 467788,
+      "processHighWaterKiB": 477824,
+      "seconds": 80.14665654900091,
+      "samples": 317
+    },
+    "B192": {
+      "memAvailableBeforeKiB": 4681104,
+      "memAvailableMinKiB": 4656628,
+      "rssBeforeKiB": 431712,
+      "rssPeakKiB": 471044,
+      "processHighWaterKiB": 477824,
+      "seconds": 146.15248172299835,
+      "samples": 577
+    },
+    "A1": {
+      "memAvailableBeforeKiB": 4667576,
+      "memAvailableMinKiB": 4641920,
+      "rssBeforeKiB": 428840,
+      "rssPeakKiB": 472600,
+      "processHighWaterKiB": 477824,
+      "seconds": 70.58752359400023,
+      "samples": 280
+    }
+  },
+  "sourceExact": true,
+  "wholeVisualAdmission": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "noDenoisingOrFiltering": true,
+  "noResolutionChange": true,
+  "priorSamplingHoldRetained": true,
+  "scope": "W1 single frame0 local 96→192 convergence only, H32 exact source replay and separate 32→192 diagnostics not quality admission. Prior C2 32→96 HOLD remains, no whole clip/temporal/AAA/installation/material/camera adoption."
+}
