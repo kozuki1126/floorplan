@@ -1,0 +1,78 @@
+{
+  "terminal": "SOURCE_ONLY_PRIVATE_W5_REFERENCE_QUEUE_V1",
+  "actual": false,
+  "baselineRemotePaths": [
+    {
+      "path": "scripts/walkthrough_private_v4_work_manifest_v1.py",
+      "git": "990e0e3df9bf9b02e939254716a75390e7d53744",
+      "len": 8188,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_frame_observation_v1.py",
+      "git": "c53074a652f7f61fa6d95e9c4ccd2778f689efdb",
+      "len": 12846,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_raw_exr_diagnostic_v1.py",
+      "git": "eb62d96b2019f6ba188121e82053a24f0a04bd9f",
+      "len": 5337,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_job.py",
+      "git": "a1abc2fd74782b503ef91701434fe35594170eb7",
+      "len": 16390,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_renderer_reference_gate_v1.py",
+      "git": "7ebc6f46101637e1b47bc1e28b1bb7d4cdaaa0ac",
+      "len": 10072,
+      "error": false
+    },
+    {
+      "path": "scripts/walkthrough_dispatch_plan_v1.py",
+      "git": "46e7deccb5aecc2609365cc8873e07dbe493f1ff",
+      "len": 6861,
+      "error": false
+    }
+  ],
+  "candidatePaths": [
+    {
+      "path": "scripts/walkthrough_private_v4_reference_queue_v1.py",
+      "git": "25bdf62588cde48b0ad53976110aaa32e5553095",
+      "sha256": "2b93a7af60077b933f6ae34705a7f4b0ef399e22d41b021f8ab57ef8628bbb66"
+    },
+    {
+      "path": "scripts/test_walkthrough_private_v4_reference_queue_v1.py",
+      "git": "868dc8842dff60ef98795d11e82e00ceaa280644",
+      "sha256": "658b50c408f983065ca9ddad7ad3386f23c34f9520a4413743b32b7f441070d4"
+    }
+  ],
+  "actualFixture": {
+    "referenceManifest": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/manifest.json",
+    "observationManifestGit": "a4efa2e663eeeb9570fe0642bda66454808c8470",
+    "observationManifestPath": "/tmp/w5-private-reference-queue-v1-observation-manifest.json",
+    "observationAllSixSHAExact": true,
+    "actualJobSha": "be74d646267d295da4d061410413b301d676fa14a8a7892b0332583aa48ff5fd",
+    "actualFrameManifestSha": "37db3985894b88eee0c1b15fea0fdaea192dccf515aa721af3499737e500190c",
+    "expectedRows": 144,
+    "expectedStagedOriginalSlot": 48,
+    "expectedPendingUnrendered": 143,
+    "expectedBenchmarkCandidateIndices": [
+      0,
+      23,
+      47,
+      71,
+      95,
+      96,
+      119,
+      143
+    ]
+  },
+  "architecture": "Current private V4 work manifest one-shot selection and observation code already exist; separate deterministic read-only multi-slot queue binds exact original scene and private derivative reference only after current W5 preflight and gate recomputation. Existing original raw staged slot48 never claimed alias render. Ordered frame identities and pose hashes exact; previous queue identity/observations monotonic; sticky cancellation; no renderer command/dispatch/accepted/rendered counts. No stationary hold reuse credits. No current capacity claim from queue, single-frame work manifest and independent actual gates/permit still needed.",
+  "tests": "8 opt-in pure tests: OFF no output, deterministic queue and no credits, staged original distinction, ordering, duplicate/stale, monotonic cancellation, reference/identity tamper. Actual archived positive A0/A1 exact, original observation preserved counts144/143/1, eight deterministic candidates, stale job/removed prior/cancel reopening rejected. No render. AST PASS only, no tests executed by child.",
+  "scope": "Two new dormant Python paths only; no App, Vite, renderer source producer, ledger schema, native/ordinary GLB/ZIP changes. Default OFF, source-only prereg no branch."
+}

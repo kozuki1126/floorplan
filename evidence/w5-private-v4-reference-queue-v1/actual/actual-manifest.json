@@ -1,0 +1,71 @@
+{
+  "terminal": "PASS_EXACT_PRIVATE_W5_REFERENCE_QUEUE_ACTUAL_SOURCE_ONLY",
+  "sourceGit": "25bdf62588cde48b0ad53976110aaa32e5553095",
+  "testGit": "868dc8842dff60ef98795d11e82e00ceaa280644",
+  "sourceSHA": "2b93a7af60077b933f6ae34705a7f4b0ef399e22d41b021f8ab57ef8628bbb66",
+  "testSHA": "658b50c408f983065ca9ddad7ad3386f23c34f9520a4413743b32b7f441070d4",
+  "inputs": {
+    "referenceManifest": "/tmp/w5-private-presentation-reference-gate-v1-positive-fixture/manifest.json",
+    "observationManifestGit": "a4efa2e663eeeb9570fe0642bda66454808c8470",
+    "observationManifestDelivery": "exact bytes via anonymous pipe /proc/self/fd, no filesystem write or extra copy",
+    "currentModules": "V3 focused reference gate and exact 1413 requal scripts; all dependency SHA assertions in source passed"
+  },
+  "actual": {
+    "pure": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "elapsedSeconds": 0.01533003900112817,
+      "processHwmKiB": 29840,
+      "preAvailableKiB": 4634800
+    },
+    "positive": {
+      "exitCode": 0,
+      "elapsedSeconds": 9.97950828300236,
+      "processHwmKiB": 131760,
+      "preAvailableKiB": 4629432,
+      "postAvailableKiB": 4540324,
+      "A0A1Exact": true,
+      "queueSHA": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+      "cancelSHA": "8fa4379bd5fd67794cfbfa78bd66bd94a17aaa8d65e743fca99e45940ee7147c",
+      "referenceBinding": "0612b8edfe97fa9e2ede41c0babc3bbb61e49bddf87ee4b0a01f991089e859da",
+      "counts": {
+        "declaredSlots": 144,
+        "pendingUnrendered": 143,
+        "stagedOriginalPreviewOnly": 1,
+        "acceptedFrames": null,
+        "renderedFrames": null,
+        "stationaryHoldImageReuseCredit": 0
+      },
+      "originalObservationPreserved": true,
+      "benchmarkCandidateIndices": [
+        0,
+        23,
+        47,
+        71,
+        95,
+        96,
+        119,
+        143
+      ],
+      "dispatchAllowed": false,
+      "staleJobRemovedObservationCancelReopenRejected": true
+    }
+  },
+  "entries": [
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/actual/pure.log",
+      "git": "4ac71a816f3582fb7343d3e75f876f92c6aa1e2e",
+      "bytes": 1240,
+      "sha256": "49bad5db34a42f4706b375944c8549f2332af15e6dc73c7ff4a4e2a4a5abed10"
+    },
+    {
+      "path": "evidence/w5-private-v4-reference-queue-v1/actual/positive.log",
+      "git": "733c82757cd9372639a54f78683ec97ce2cb1260",
+      "bytes": 816,
+      "sha256": "abd239d1fdc3cfd57641631becb99e4ada8a4d5b7d1219cb8fe3ff3b163dbfb4"
+    }
+  ],
+  "execution": "Exact candidate/test source bytes verified SHA then compiled into ephemeral Python module in read-only environment; unittest test class and exact optional positive function executed without writing source fixture; original observation manifest via exact Git-verified anonymous pipe. No branch/ref moves. Logs exact tool output; queue/cancel bytes not retained in original test, SHA recorded, deterministic replay separate if needed.",
+  "scope": "Read-only deterministic private reference queue preview; no renderer, no native/ordinary data change, no app runtime/public default, no quality/video/dispatch admission. Prior staged original only. No adoption by child."
+}
