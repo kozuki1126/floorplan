@@ -12,6 +12,8 @@ import {resolveHibikiLinkedPrimaryPrivateBuildV3,transformHibikiLinkedPrimaryPri
 import {transformHibikiLinkedPrimaryPlanSvgV3} from './src/lib/hibikiLinkedPrimaryPrivatePlanTransformV3';
 import {resolveFosPrivateReferenceBuildV1,transformFosPrivateReferenceAppV1} from './src/lib/fosPrivateReferenceBuildTransformV1';
 import {resolveHibikiLinkedPrimaryPrivateBuildV4,transformHibikiLinkedPrimaryPrivateAppV4,transformHibikiLinkedPrimaryPrivatePanelV4} from './src/lib/hibikiLinkedPrimaryPrivateAppTransformV4';
+import {resolveHibikiNativeContinuationPdfBuildV1,transformHibikiNativeContinuationPdfAppV1,transformHibikiNativeContinuationPdfPanelV1} from './src/lib/hibikiNativeContinuationPdfPrivateBuildV1';
+import {A3_NATIVE_VECTOR_FONT_SPEC_V1} from './src/lib/a3NativeVectorFontSpecV1';
 import {resolveArchiveGeneratedPrivateBuildV1,transformArchiveGeneratedPrivateAppV1} from './src/lib/archiveGeneratedPrivateBuildTransformV1';
 import {resolveArchiveGeneratedPrivateBuildV2,transformArchiveGeneratedPrivateAppV2,BAGGING_PRIVATE_TRANSPORTS_V2,baggingPrivateTransportFileV2} from './src/lib/archiveGeneratedPrivateBuildTransformV2';
 import {resolveFloorPointExtendedPrivateBuildV2,transformFloorPointExtendedIntentV2,transformFloorPointExtendedInspectorV2} from './src/lib/floorPointExtendedPrivateBuildV2';
@@ -26,6 +28,7 @@ const atelierReferencePrivate=resolveAtelierDrawingReferencePrivateBuildV1(proce
 const hibikiContinuationPrivate=resolveHibikiContinuationDrawingReferencePrivateBuildV2(process.env);
 const hibikiLinkedPrimaryPrivate=resolveHibikiLinkedPrimaryPrivateBuildV3(process.env);
 const hibikiLinkedPrimaryV4Private=resolveHibikiLinkedPrimaryPrivateBuildV4(process.env);
+const hibikiNativeContinuationPdf=resolveHibikiNativeContinuationPdfBuildV1(process.env);
 const fosPrivateReference=resolveFosPrivateReferenceBuildV1(process.env);
 const archiveGeneratedPrivate=resolveArchiveGeneratedPrivateBuildV1(process.env);
 const archiveGeneratedV2Private=resolveArchiveGeneratedPrivateBuildV2(process.env);
@@ -65,6 +68,17 @@ const hibikiLinkedPrimaryV4Plugin:Plugin={name:'floorplan-private-hibiki-linked-
   if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
   return null;
 }};
+const hibikiNativeContinuationPdfPlugin:Plugin={name:'floorplan-private-hibiki-native-continuation-pdf-v1',enforce:'pre',transform(code,id){
+  const path=id.replace(/\\/g,'/');
+  if(path===openingPairAppPath)return {code:transformHibikiNativeContinuationPdfAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===openingPairPanelPath)return {code:transformHibikiNativeContinuationPdfPanelV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  if(path===hibikiLinkedPrimaryPlanPath)return {code:transformHibikiLinkedPrimaryPlanSvgV3(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};
+  return null;
+},generateBundle(){
+  const bytes=readFileSync(new URL('./src/lib/a3NativeVectorFontPackV1.json',import.meta.url));
+  if(bytes.length!==A3_NATIVE_VECTOR_FONT_SPEC_V1.bytes||createHash('sha256').update(bytes).digest('hex')!==A3_NATIVE_VECTOR_FONT_SPEC_V1.sha256)throw Error('Native continuation PDF font pack integrity HOLD.');
+  this.emitFile({type:'asset',fileName:'a3-vector-fonts/v1.floorplan-a3-native-vector-fontpack.json',source:bytes});
+}};
 const fosPrivateReferencePlugin:Plugin={name:'floorplan-private-fos-reference-v1',enforce:'pre',transform(code,id){
   const path=id.replace(/\\/g,'/');
   return path===openingPairAppPath?{code:transformFosPrivateReferenceAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;
@@ -88,9 +102,9 @@ const pilotAliases=[
 ];
 export default defineConfig({
   assetsInclude: ['**/*.glb'],
-  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}) },
+  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}) },
   ...(pilotAliases.length?{resolve:{alias:pilotAliases}}:{}),
-  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private?[hibikiLinkedPrimaryV4Plugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
+  plugins: [...(openingPairPrivate?[openingPairPlugin]:[]),...(atelierReferencePrivate?[atelierReferencePlugin]:[]),...(hibikiContinuationPrivate?[hibikiContinuationPlugin]:[]),...(hibikiLinkedPrimaryPrivate?[hibikiLinkedPrimaryPlugin]:[]),...(hibikiLinkedPrimaryV4Private&&!hibikiNativeContinuationPdf?[hibikiLinkedPrimaryV4Plugin]:[]),...(hibikiNativeContinuationPdf?[hibikiNativeContinuationPdfPlugin]:[]),...(fosPrivateReference?[fosPrivateReferencePlugin]:[]),...(archiveGeneratedPrivate?[archiveGeneratedPrivatePlugin]:[]),...(archiveGeneratedV2Private?[baggingPrivateTransportPlugin]:[]),...(floorPointExtended?[floorPointExtendedPlugin]:[]), react(), viteSingleFile()],
   build: {
     chunkSizeWarningLimit: 4096,
   },
