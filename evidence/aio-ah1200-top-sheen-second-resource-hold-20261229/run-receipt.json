@@ -1,0 +1,50 @@
+{
+  "status": "HOLD",
+  "rows": [
+    {
+      "phase": "B-probe",
+      "initialMemAvailableKiB": 4979124,
+      "tmpFreeKiB": 1298684,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/aio-ah1200-material/studio-ab.py",
+        "--",
+        "probe",
+        "/tmp/aio-ah1200-material/raw-B/aio-ah1200-serving-table-reference-UNADOPTED-top-sheen-near.glb",
+        "/tmp/aio-ah1200-model/actual-run/raw-receipt.json",
+        "B",
+        "/tmp/aio-ah1200-material/actual-resume/B-probe"
+      ],
+      "status": "HOLD_RESOURCE_PRE_GATE"
+    }
+  ],
+  "sourceSHA256": {
+    "RESUME-PREREG.md": "3811dd0c9a4458a3f82f91452b76b4533466376c9033a295681f78562a5119be",
+    "resume-preflight.json": "73c945250b6633cde80a518448265a29c78a26a051df276e8dca9fe9b4d24faf",
+    "hold-archive-receipt.json": "6e20f19be9a1fd72cbf4ef8668e57ea19e9cd2b693a132e17ed316bf81f3d35e",
+    "patch.py": "a7d94cb83679170c448913cfeabd6c1d43690b2f04c9d25239933b3ed1effd11",
+    "patch-preflight.json": "8ad1400b8e045fc19ea4865d205529d5edd95cc7da3e67f5de7ac5334929e7e3",
+    "freeze-masks.py": "8c2b16db59faf05f7092ae8f4823f0613d6584e554bf9c1345c0d2e17c3c93ea",
+    "frozen-mask-receipt.json": "4b20c2be9d781575d7de3c50efd53bc9e412fd3cbca527b4637ac6927acbb08c",
+    "frozen-mask-archive-receipt.json": "96b0406cb272d4c40ba11ae0ee361b57cec78c190b6347dc936fa22da649570b",
+    "frozen-masks.b64": "eb0a845f26aefb289bf1484a68ce44ddc695c3bdf02e5760c93d021f9fc5faf2",
+    "studio-ab.py": "16756683ecab9596009da843cb4fbd6c16ae304e03352788bcf823d120394e58",
+    "audit-visual.py": "98e2a0a9229e2ada58308e59bacdb377cfcbf08f6d92f31522752778fbebd3a7"
+  },
+  "originalSourceGit": "15cfe1b5c8cdf81ca250c2a20a865a74ba64cc5c",
+  "priorResourceHOLDImmutable": true,
+  "regenerated": false,
+  "A0Rerendered": false,
+  "wholeVisual": "HOLD",
+  "physicalAdmission": false,
+  "nativeAdmission": false,
+  "noiseImprovementClaim": false,
+  "hostMemGateKiB": 5000000,
+  "tmpGateKiB": 81920
+}
