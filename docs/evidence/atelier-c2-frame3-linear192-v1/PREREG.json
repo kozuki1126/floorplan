@@ -1,0 +1,83 @@
+{
+  "terminal": "C2_FRAME3_LINEAR192_ABA_SOURCE_PREREG_ONLY",
+  "previousSamplingHoldArchive": "9c7a9c3b1dbe204974ea4fdd913242b6aab06908",
+  "previousSamplingPrereg": "d0e6c3f33ac13691c3144d77fc20361c8f179c44",
+  "anchors": {
+    "prev96PNG": "c213d2e3116c3f873b4fafb888f45fa483fe99fcbf6bbef2fc8b790008f35393",
+    "previousCapture": "8861db2a0e4751d37b4c6392d2144dab64674373e646eca72f24fd3341b0e31a",
+    "previousIndependent": "fe5bd5d4807bf57b5ebcf726bdabc0b6c796f5fac73f13ee809b2e7c282f16dd",
+    "olderLinearDiagnostic": "a3133b90fa51fe5d5d2e2443aedf7f0eede0282dce0ddc7f0e146f852675cac7",
+    "olderAdaptive192HOLD": "2a32c24f6b04a251132efcf1c630815091c92e3a404fd25b12249bf7033889af",
+    "ownerNPZ": "bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe",
+    "static": "90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06",
+    "sourcePlanGit": "fa8b3c3da72ef38ba4c96a685888ac4213a2615e",
+    "sourcePermit": "3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c",
+    "historicalParserSHA": "69da3e419fd5d0926ae2f41b3a14e4b9647ad46936830623a22c19f3aaa239d6"
+  },
+  "experiment": {
+    "frame": 3,
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": [
+      96,
+      192,
+      96
+    ],
+    "seed": 17,
+    "cpuThreads": 1,
+    "noDenoise": true,
+    "noAdaptive": true,
+    "sceneLinearCombined": "Same Render Result OPEN_EXR RGB 32-bit ZIP, native color policy, no second render; no clipping, no alpha/guide correction, no exposure/material/geometry/light/camera changes.",
+    "baseline96NoiseMedianDN": [
+      13.5689,
+      8.552149999999997,
+      17.14992499999999
+    ],
+    "baseline96EdgeContrastDN": [
+      55.79960121951221,
+      62.716446666666684
+    ],
+    "baseline96EdgeWidthPx": [
+      1.2735850746510167,
+      1.2078902499582558
+    ],
+    "gates": {
+      "A0A1DecodedPNGExact": true,
+      "history96PNGDecodedExact": true,
+      "A0A1EXRFloatBitExact": true,
+      "allEXRFiniteAndNonnegative": true,
+      "minimumNoiseDropFraction": 0.25,
+      "meanDNMax": 5,
+      "edgeContrastRatio": [
+        0.8,
+        1.25
+      ],
+      "edgeShiftAndWidthGrowthPx": 1,
+      "linearROIMeanRelativeAbsMax": 0.05,
+      "linearROIMedianRelativeAbsMax": 0.1,
+      "preImportMemKiB": 4500000,
+      "preArmMemKiB": 4194304,
+      "minDuringArmMemKiB": 3145728,
+      "rssBound": "max(A0 peak×1.15,A0 peak+131072KiB)",
+      "timeRatioToMax96": 4,
+      "diskMinMiB": 50
+    }
+  },
+  "runners": {
+    "render": {
+      "oid": "6b70038765a6e8b23568d39fb9aa3429f700d632",
+      "exact": true
+    },
+    "exr": {
+      "oid": "d5280404a83540c9aa30ee4c0e4ff902375ad4d0",
+      "exact": true
+    },
+    "independent": {
+      "oid": "0f3d2e147a47b3697830ec8bc9c99a4a4ca63f88",
+      "exact": true
+    }
+  },
+  "verification": "Nested generated runtime AST source-only PASS; independent/parser AST PASS. No actual new render, EXR, PNG, memory or quality outcome. Prior 32/96 failure unchanged. Root serial CPU1 execution only."
+}
