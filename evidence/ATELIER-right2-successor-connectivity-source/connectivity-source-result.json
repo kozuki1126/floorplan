@@ -1,0 +1,204 @@
+{
+  "terminal": "SOURCE_ONLY_INTERIOR_CONNECTIVITY_PASS_ACTUAL_NEW_BRIDGES_HOLD",
+  "sourcePins": {
+    "native": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+    "raw": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+    "priorStatic": "f4a628d4c5fcc4cdfd550ca0f6684ca4a2f10558fa64ec3ffb4e8721f30518e1",
+    "currentW1": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+    "historicalA3ReceiptSHA": "8af7282b46fd2cfb6c42920cc45750aa3067de534fc04d7c7aaa9ca142e01a2a",
+    "q2PlanGit": "0af1417b5c76257a4cf5093359fcb395d5013a8c"
+  },
+  "currentSourceTriangles": 71516,
+  "rawNodeCount": 202,
+  "entry": {
+    "native": {
+      "handing": "left",
+      "height": 2.25,
+      "hostWallId": "wall-atelier-front",
+      "id": "opening-atelier-entry",
+      "kind": "passage",
+      "leafCount": 1,
+      "locked": false,
+      "name": "計画正面入口",
+      "offset": 4.2,
+      "operation": "none",
+      "sillHeight": 0,
+      "width": 2.4
+    },
+    "rawMetadataNode": 35,
+    "rawRenderableMeshCount": 0,
+    "innerZone": {
+      "color": "#7fb7a8",
+      "depth": 1.8,
+      "id": "zone-fiction-atelier-7",
+      "kind": "entrance",
+      "levelId": "level_ground",
+      "locked": false,
+      "name": "共用通路側入口",
+      "notes": "架空設計条件・法令/面積/施工未確認",
+      "required": false,
+      "width": 2.4,
+      "x": 3,
+      "y": 9
+    },
+    "sourceFloorNode": 2,
+    "commonAreaId": "atelier-common",
+    "commonAreaReferencePolygon": [
+      {
+        "x": 0,
+        "y": 10.8
+      },
+      {
+        "x": 8.4,
+        "y": 10.8
+      },
+      {
+        "x": 8.4,
+        "y": 14
+      },
+      {
+        "x": 0,
+        "y": 14
+      }
+    ],
+    "commonAreaRawMatchedNodeCount": 0,
+    "upperLimitState": "unknown",
+    "landlordApprovalKnown": false,
+    "exteriorRouteAdmission": false
+  },
+  "sourceConservativeAABBCount": 20,
+  "newBridges": {
+    "A3_to_W1start": {
+      "samples": 301,
+      "rateHz": 120,
+      "pathM": 1.1011357772772616,
+      "minClearanceM": 0.5400000000000009,
+      "minimumBodyMarginM": 0.19000000000000095,
+      "start": {
+        "world": [
+          -0.95,
+          -3.95,
+          5.82
+        ],
+        "plan": [
+          3.25,
+          9.350000000000001
+        ],
+        "insideNativeEntryZone": true,
+        "nearestDistanceM": 1.173413822996814,
+        "nearestId": "fx-atelier-sign",
+        "bodyMarginM": 0.8234138229968141,
+        "t": 0.0
+      },
+      "end": {
+        "world": [
+          -0.25,
+          -4.8,
+          5.82
+        ],
+        "plan": [
+          3.95,
+          10.2
+        ],
+        "insideNativeEntryZone": true,
+        "nearestDistanceM": 0.5400000000000009,
+        "nearestId": "wall-atelier-front",
+        "bodyMarginM": 0.19000000000000095,
+        "t": 2.5
+      },
+      "maximumStepM": 0.005505597320773229,
+      "recordsSHA256": "cf2fa578fc9d0323dc5d09ae18e989335757db9ef9171e01d7dfba2b4234db72"
+    },
+    "W1end_to_Q2position": {
+      "samples": 61,
+      "rateHz": 120,
+      "pathM": 0.05830951894845272,
+      "minClearanceM": 0.4900000000000002,
+      "minimumBodyMarginM": 0.14000000000000024,
+      "start": {
+        "world": [
+          0.85,
+          -4.82,
+          5.82
+        ],
+        "plan": [
+          5.05,
+          10.22
+        ],
+        "insideNativeEntryZone": true,
+        "nearestDistanceM": 0.5199999999999996,
+        "nearestId": "wall-atelier-front",
+        "bodyMarginM": 0.1699999999999996,
+        "t": 0.0
+      },
+      "end": {
+        "world": [
+          0.9,
+          -4.85,
+          5.82
+        ],
+        "plan": [
+          5.1000000000000005,
+          10.25
+        ],
+        "insideNativeEntryZone": true,
+        "nearestDistanceM": 0.4900000000000002,
+        "nearestId": "wall-atelier-front",
+        "bodyMarginM": 0.14000000000000024,
+        "t": 0.5
+      },
+      "maximumStepM": 0.001457198070758144,
+      "recordsSHA256": "c5657243ea426bfb59d84e8e390dbabc95c55a5362cc633438e0500a3ac1c8c0"
+    }
+  },
+  "aimAngles": {
+    "A3": [
+      -24.71744091108339,
+      -12.519331674225525
+    ],
+    "W1start": [
+      0.5305013166738103,
+      -5.500177145371579
+    ],
+    "W1end": [
+      -10.963923091817467,
+      -5.380800997992416
+    ],
+    "Q2": [
+      54.61067966909348,
+      -25.48563911175837
+    ],
+    "A3toW1yawDelta": 25.2479422277572,
+    "W1toQ2yawDelta": 65.57460276091095,
+    "W1toQ2hardCutRequired": true
+  },
+  "Q2OriginalSourceProjection": {
+    "counter": {
+      "bboxPx": [
+        194.92117971529254,
+        62.464857614203275,
+        421.01955865612524,
+        334.4759643332398
+      ],
+      "minEdgeMarginPx": 25.5240356667602,
+      "areaPx": 61501.27028307601
+    },
+    "QT300": {
+      "bboxPx": [
+        273.62233120388333,
+        40.90518795643612,
+        366.3090258095591,
+        148.24697594401079
+      ],
+      "minEdgeMarginPx": 40.90518795643612,
+      "areaPx": 9949.155521631528
+    }
+  },
+  "Q2OriginalQ0Q1ActualHoldsPreserved": true,
+  "actualNewBridge": false,
+  "actualQ2": false,
+  "actualRender": false,
+  "videoAdmission": false,
+  "nativeMutation": false,
+  "exteriorRouteAdmission": false
+}

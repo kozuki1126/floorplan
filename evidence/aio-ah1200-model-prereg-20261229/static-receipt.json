@@ -1,0 +1,1655 @@
+{
+  "status": "PASS_SOURCE_ONLY_NO_BLENDER",
+  "rows": [
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "near",
+      "triangles": 844,
+      "draws": 5,
+      "closedParts": 33,
+      "boundsMm": [
+        [
+          -600,
+          600
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          0,
+          800
+        ]
+      ],
+      "positivePartAabbOverlapCount": 0,
+      "explicitShelfLegAabbTangencies": [
+        [
+          "pipe_-574_-270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_-270",
+          "plate_0_fold_front"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0_fold_rear"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5_fold_front"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5_fold_rear"
+        ]
+      ],
+      "rays": [
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "central_shelf_gap",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "empty": true
+        },
+        {
+          "name": "open_mid_height_service_space",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            400
+          ],
+          "limitMm": null,
+          "empty": true
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0000000000001,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "front_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -299.5
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        },
+        {
+          "name": "side_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            599.5,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    },
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "mid",
+      "triangles": 588,
+      "draws": 5,
+      "closedParts": 33,
+      "boundsMm": [
+        [
+          -600,
+          600
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          0,
+          800
+        ]
+      ],
+      "positivePartAabbOverlapCount": 0,
+      "explicitShelfLegAabbTangencies": [
+        [
+          "pipe_-574_-270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_-270",
+          "plate_0_fold_front"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0_fold_rear"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5_fold_front"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5_fold_rear"
+        ]
+      ],
+      "rays": [
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "central_shelf_gap",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "empty": true
+        },
+        {
+          "name": "open_mid_height_service_space",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            400
+          ],
+          "limitMm": null,
+          "empty": true
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0000000000001,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "front_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -299.5
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        },
+        {
+          "name": "side_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            599.5,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    },
+    {
+      "status": "PASS_SOURCE_GEOMETRY_ONLY",
+      "lod": "far",
+      "triangles": 460,
+      "draws": 5,
+      "closedParts": 33,
+      "boundsMm": [
+        [
+          -600,
+          600
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          0,
+          800
+        ]
+      ],
+      "positivePartAabbOverlapCount": 0,
+      "explicitShelfLegAabbTangencies": [
+        [
+          "pipe_-574_-270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_-270",
+          "plate_0_fold_front"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0"
+        ],
+        [
+          "pipe_-574_270",
+          "plate_0_fold_rear"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_-270",
+          "plate_5_fold_front"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5"
+        ],
+        [
+          "pipe_574_270",
+          "plate_5_fold_rear"
+        ]
+      ],
+      "rays": [
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            -574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": -593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            -270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            -270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "four_proxy_floor_contacts",
+          "rayAxis": 2,
+          "uvMm": [
+            574,
+            270
+          ],
+          "limitMm": null,
+          "hitMm": 0.0,
+          "role": "adjusters"
+        },
+        {
+          "name": "leg_OD38_extremum",
+          "rayAxis": 0,
+          "uvMm": [
+            270,
+            450
+          ],
+          "limitMm": null,
+          "hitMm": 593.0,
+          "role": "legs"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            103,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            284,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "six_separate_shelf_plate_FL200",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 200.0,
+          "role": "shelf"
+        },
+        {
+          "name": "thin_shelf_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 199.0,
+          "role": "shelf"
+        },
+        {
+          "name": "folded_shelf_32mm",
+          "rayAxis": 2,
+          "uvMm": [
+            465,
+            -269.5
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "hitMm": 168.0,
+          "role": "shelf"
+        },
+        {
+          "name": "central_shelf_gap",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            0,
+            500
+          ],
+          "empty": true
+        },
+        {
+          "name": "open_mid_height_service_space",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            400
+          ],
+          "limitMm": null,
+          "empty": true
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            -590,
+            -290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": null,
+          "hitMm": 800.0000000000001,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            590,
+            290
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "flat_top_FL800",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": null,
+          "hitMm": 800.0,
+          "role": "top"
+        },
+        {
+          "name": "thin_top_1mm",
+          "rayAxis": 2,
+          "uvMm": [
+            300,
+            200
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 799.0,
+          "role": "top"
+        },
+        {
+          "name": "front_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -299.5
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        },
+        {
+          "name": "side_fold_height40",
+          "rayAxis": 2,
+          "uvMm": [
+            599.5,
+            0
+          ],
+          "limitMm": [
+            750,
+            800
+          ],
+          "hitMm": 760.0,
+          "role": "top"
+        }
+      ],
+      "allAuthoritiesFalse": true
+    }
+  ]
+}

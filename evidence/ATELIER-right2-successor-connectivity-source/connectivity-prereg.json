@@ -1,0 +1,56 @@
+{
+  "terminal": "SOURCE_PREREG_ONLY_W1_ARRIVAL_AND_Q2_CHECKOUT_CONNECTIVITY",
+  "currentExactSourceArchive": "afe896e7e6b154d3453caebaf28bf918136d91ee",
+  "currentActualW1Archive": "85ebc6942d8b1bb96056e1aa505aa852ea3829c2",
+  "currentW1ScopedSourceArchive": "7fa49fe57cf82dddcd6adb31ae9cd9e7a0801313",
+  "sourceConnectivityMath": "5ca8f2943c62be0c2b396fdfcab31fe4b82d98c0",
+  "sourceConnectivityResult": "f09503ee38b8bbdd9c96a1dd4cce665d7425c34a",
+  "orderedNext": [
+    {
+      "id": "Q2",
+      "kind": "fixed_checkout_hard_cut_only",
+      "pose": "0af1417b5c76257a4cf5093359fcb395d5013a8c",
+      "prereg": "f1347094cb162cd12e4cb33e5020950253a232b0",
+      "sourceMath": "7ee378644217c96b890038f726585d9195184220",
+      "actualStaticRunner": "fed612b69c438161d0b5504d520dd66157f2360e",
+      "gates": "Original unchanged: exact current71516 source, body31 >=.34998m, floor/head and near5 clear, full source projection margin>=12px, coarse531 counter>=60/device>=6/screen>=3, dense640 counter>=16000/device>=2400/screen>=800 and unknown/outerGlass0. Stop on HOLD. If PASS, new actual fixed still only; no continuous route/exterior."
+    },
+    {
+      "id": "A3toW1",
+      "kind": "possible source-backed interior arrival bridge, later actual separate",
+      "trajectory": "A3(-.95,-3.95,5.82) to W1start(-.25,-4.8,5.82), 2.5s smoothstep q=3u²-2u³, fixed human eye FL1620/lens24/sensor36×20.25; interpolate yaw −24.71744 to +.53050 and pitch −12.51933 to −5.50018 on q, endpoint pose exact using original W1 aim, no roll. Current A3 still must be independently checked on 71516 scene before using. All source path positions inside native entry zone with min AABB540mm, 301 at120Hz max step5.5056mm.",
+      "actualStaticGates": "New separate trial: exact scene71516, source imagery39/55, raw geometry and no identity; at source120Hz all301 body31>=.34998, owner floor/head exact, all near5, no outside; independently stratified531 on 61 24fps endpoint-included poses and dense320 owner masks for each 4fps diagnostic frame+end; coarse old cloth≥8/floor≥30/wall≥30 each, unknown/outerGlass0; dense old cloth≥1000/floor≥1000/wall≥1000 and unknown/outerGlass0 each. For exact W1 endpoint repeat accepted original geometry/pose/owner and W1 all prior gate values unmodified. No exact camera/owner path claim until actual imported gate. Separate later 10 native 4fps diagnostic frames t0..2.25 (endpoint W1 start distinct, no duplicate), or 60 true24fps production samples from t0..2.4583 only after actual per-pose validation; no interpolation, no audio. No mixing prior lower-source A3 still into current video."
+    },
+    {
+      "id": "W1endToQ2",
+      "kind": "translation only source connectivity, no continuous orientation",
+      "prereg": "Pose separation58.3095mm, min native clearance490mm, but yaw+65.5746° and pitch -20.1048°. Separate hard cut to Q2 only after Q2 actual PASS, no fabricated intermediate pan/checkout operation. Existing W1 actual8-frame clip remains exact."
+    }
+  ],
+  "exterior": {
+    "terminal": "HOLD_UNMODELED_LANDLORD_COMMON_SIDE",
+    "nativeEntryWidthMm": 2400,
+    "nativeEntryHeightMm": 2250,
+    "entryRawMetadataNode": 35,
+    "entryRawRenderableMeshCount": 0,
+    "commonAreaReferenceY": [
+      10.8,
+      14
+    ],
+    "commonAreaRawMatchedNodeCount": 0,
+    "upperHeightUnknown": true,
+    "requiredBeforeCrossing": [
+      "separate source-authorized shared-side floor/walls/ceiling and actual landlord frontage constraints",
+      "exact legal/physical lease line and opening/threshold/height/handoff documentation",
+      "actual imported geometric floor/near/body checks across complete proposed path and view owner/visibility, source revisions separate from current native"
+    ],
+    "allowedNow": "Tenant-owned interior shots only; if conceptual facade or shared-side reference image later, explicitly separate hypothetical scenario and no fake continuity."
+  },
+  "sourceOnly": true,
+  "actualQ2": false,
+  "actualBridge": false,
+  "actualNewRender": false,
+  "newVideoAdmission": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false
+}

@@ -1,0 +1,117 @@
+{
+  "terminal": "PRIMARY_NATIVE_PDF_INCREMENTAL_VERIFICATION_PREREG_ONLY",
+  "baseCommit": "24cb736050d70da34c441548c648854a08323d39",
+  "baseSource": [
+    1427,
+    "512903cb35da33816fce3a536409e86eec12d132f064d4755209b29e1213a1c3"
+  ],
+  "grammarSource": [
+    1429,
+    "c8a765d25f249f1d9fcc88a1ca8e0bf6959d2726aeac1f85a74de80ccab45523"
+  ],
+  "sinkSource": [
+    1433,
+    "81d4d835a6db2104fc0c3e0b45576f077feb7d18a3ad57d846ce811fdcdc5d8d"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "grammarPrereg": "dce8c5f2aada360f6dcbf84be35192e48c8ea3c6",
+  "sinkPrereg": "16dacb82a41fcaeceaf32ba6c84cafa25766967c",
+  "originalIndependentTape": "1e5393a2147ffc48cc55973a300b743357f0ad89",
+  "originalFixedRoiPrereg": "c42a1c081abc8c44b1e03d6540c309d73822f549",
+  "runners": [
+    {
+      "n": "stage-incremental.py",
+      "sha": "b56b85c6a54edfe895637f571305556d099ac1bf",
+      "sha256": "c6f4e670a39e5db2b429540aee0d8ca8828703bb77b06c943061852e13c45589",
+      "bytes": 7407,
+      "actual": "b56b85c6a54edfe895637f571305556d099ac1bf",
+      "match": true
+    },
+    {
+      "n": "independent-tape-v2.py",
+      "sha": "06a823964b8362d78b4049b8d3ae08a672a0514f",
+      "sha256": "0610dcd749a1342840bcddd13d4a36d9c4059122963bcd02072587067ee45508",
+      "bytes": 6509,
+      "actual": "06a823964b8362d78b4049b8d3ae08a672a0514f",
+      "match": true
+    },
+    {
+      "n": "independent-primary-pdf.py",
+      "sha": "dc657cb629cd5ec9a6f3b32cd4b4bc0c777e8c1f",
+      "sha256": "32e207eaf96f6df041e746bbcc19a0bd2eb87e99c6bfc51187c1c090e7e2bcae",
+      "bytes": 15684,
+      "actual": "dc657cb629cd5ec9a6f3b32cd4b4bc0c777e8c1f",
+      "match": true
+    },
+    {
+      "n": "independent-primary-raster.py",
+      "sha": "3a124d103e3557d9ab2ca2234474af1daf170363",
+      "sha256": "9aa41e05b71a48f2e166a083bdc0eefb89c5aa045f8c569ab54a65c3ae15a348",
+      "bytes": 7202,
+      "actual": "3a124d103e3557d9ab2ca2234474af1daf170363",
+      "match": true
+    }
+  ],
+  "basegateReadOnlyActualPass": true,
+  "pythonSyntaxCheckOnly": true,
+  "actualHeavy": false,
+  "grammarTarget": {
+    "files": 1,
+    "tests": 3,
+    "tsc": 2,
+    "actualWorker": 1,
+    "independentXmlLeaves": 484,
+    "sourcePathsExact": true,
+    "metadataExact": true,
+    "clipGroupDeclarations": 2,
+    "clipPaintedLeaves": 30
+  },
+  "sinkTarget": {
+    "files": 3,
+    "tests": 8,
+    "tsc": 2,
+    "actualWorker": 1,
+    "deterministicRepeat": true,
+    "nativeGeometryOps": 421,
+    "nativeTextRuns": 64,
+    "haloPaths": 8,
+    "clipPaintedLeaves": 30,
+    "nativeOperatorComparison": true,
+    "physicalScaleWitnessMm": {
+      "frontage": 128,
+      "depth": 164,
+      "scaleBar": 50
+    },
+    "fontToolsGlyphOutlineComparison": true,
+    "externalTextExtraction": true
+  },
+  "rasterClarificationBeforeActual": {
+    "textDarkMaxRGB": 100,
+    "geometryCoverageProjectionThreshold": 0.25,
+    "sourceGeometryBackground": [
+      252,
+      251,
+      247
+    ],
+    "dimensionSourceStroke": [
+      87,
+      99,
+      106
+    ],
+    "scaleBarSourceStroke": [
+      38,
+      52,
+      47
+    ],
+    "fixedRoisAndThresholdsUnchanged": true
+  },
+  "visualReviewRequired": true,
+  "ordinarySourceUnchanged": true,
+  "publicActivation": false,
+  "primaryReferenceApproved": false,
+  "jisCertification": false,
+  "physicalPrintTested": false
+}
