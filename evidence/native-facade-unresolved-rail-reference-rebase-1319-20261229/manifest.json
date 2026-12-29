@@ -1,0 +1,62 @@
+{
+  "terminal": "CONDITIONAL_SOURCE_ONLY_ADDITION_REBASE_EXACT",
+  "base": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "baseRoot": "/tmp/a3-worker-raster-imagebitmap-1316-b",
+  "baseAdoptionMustBeConfirmedByRoot": true,
+  "candidate": [
+    1319,
+    "1cca5a2f8d038589a28388b658b9b2b663e19cabf6f8018722520cf741228bc3"
+  ],
+  "historicalManifest": "a10da4dca1e154b7d097d0c648bff197fdb2c6f2",
+  "independentActualCJKManifest": "150992e59a792957ef71fc1978bbd753c42c5a55",
+  "sourceAdditions": [
+    {
+      "path": "src/lib/compactUnresolvedFacadeRailReferenceV1.ts",
+      "bytes": 15431,
+      "sha256": "ae3fc9814e8a75135c82464cf7cbc95a0c6125416097631a31f70a8f72c9c477",
+      "git": "429e19aa7f2f38caafa76d73fdcf1f8f0ae3b421"
+    },
+    {
+      "path": "src/lib/compactUnresolvedFacadeRailReferenceV1.test.ts",
+      "bytes": 4573,
+      "sha256": "46a71d6068e476037583690263db13a0f15623fb532acd59b47ae4eb0be4da84",
+      "git": "cc813727995cc432ae43699eb786e13d2bdb2630"
+    }
+  ],
+  "basePathsChanged": 0,
+  "verifiedCore": [
+    "src/lib/planSvg.ts d2ade7002559d868cdf0dadd0c29d9aef5c7a0bed1fc540b40d96ebf6fd1da04",
+    "src/lib/planSvgFacadeRailCollisionOnly.test.ts de50899934e9518934010f7c983cae8fa2d918032af1c1ef1d21b4d22f6e7ba3"
+  ],
+  "targetExpected": [
+    2,
+    8
+  ],
+  "rootOnlyRunner": {
+    "git": "8508d161c24918b3731ef7cf70415deea521cc0c",
+    "restore": "/tmp/compact-unresolved-facade-rail-1319-run.py",
+    "payload": "/tmp/compact-unresolved-facade-rail-1319-payload/<basename>",
+    "commands": [
+      "pre",
+      "stage",
+      "target",
+      "app-tsc"
+    ],
+    "memoryKiB": 4194304,
+    "cpu": 1,
+    "actualPrivateSourceOnly": true
+  },
+  "map": [
+    {
+      "path": "evidence/native-facade-unresolved-rail-reference-rebase-1319-20261229/run.py",
+      "sha": "8508d161c24918b3731ef7cf70415deea521cc0c"
+    }
+  ],
+  "actualRun": false,
+  "ordinaryProductionChanged": false,
+  "publicActivation": false,
+  "actualGate": "After source target PASS, use independently exact source fbc145... and raw ordinary3c5368... full-hatch. Root actual A0/B/A1/C diagnostic, actual source inverse/geometry/schedule/labels, target SHA307101..., fixed precomputed old/new card/leader masks; no broad mask, old facade obstruction vs C, FOS6 no-op control, actual MRS old relocated no-op, dense34 unresolved no output. No native PDF source/normal change."
+}
