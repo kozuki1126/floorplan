@@ -1,0 +1,35 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/fixtureSpecificationAudit.test.ts",
+    "src/components/FixtureSpecificationCard.mpr3.test.tsx",
+    "src/components/FixtureSpecificationCard.vtb20.test.tsx",
+    "src/lib/manufacturerReferenceBudget.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/components/FixtureSpecificationCard.compactDelta.test.tsx"
+  ],
+  "logSHA": "767e4869317b194d6faa7d681edb47fef89e9717e2517bab44f7c18d6ed6339c",
+  "MemAvailableKiB": 5331768,
+  "sourceExact": true,
+  "expectedCounts": [
+    7,
+    150
+  ],
+  "exactCounts": true,
+  "browserActual": false,
+  "adoption": false
+}
