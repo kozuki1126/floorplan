@@ -1,0 +1,102 @@
+{
+  "schema": "east34-seat0-v5-cg-only-causal-source-prereg-v1",
+  "state": "SOURCE_ONLY_ACTUAL_B_STATIC_NOT_EXECUTED",
+  "purpose": "One already-existing CG-only four-object coffee-serving recipe on one visible table to improve hospitality context. Baseline actual frame14 visual HOLD severe grain, lighting pools, sparse tables. Separate parallel with OIDN/noise, not a substitute or whole quality remedy.",
+  "existingSourceDelta": {
+    "git": "17b281ee76b21596650206b3f10695925c37eb32",
+    "sha256": "927ea2be95c7e32a1670ba8e1b01a7688af10e2c2b54cc1cd6968154b5e818ff",
+    "nativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "host": "fixture-fictional-cafe-morning-light-seat0-t",
+    "worldBlenderM": [
+      -1.73,
+      -1.655,
+      0.75
+    ],
+    "recipeSHA256": "08d0c77383d8dcd6d9d054c28a183628cce491eabc6d6f9490922cf9e7ec16f4",
+    "triangles": 1344,
+    "newObjects": 4,
+    "newTextures": 0,
+    "horizontalEnvelopeMinEdgeMm": 70,
+    "projectionUpperBoundPx": 344,
+    "projectionNonHostUpperBoundPx": 0,
+    "unprovenActualSupportVisibility": true,
+    "priorOriginalOffsetSourceRejectedRiskNonHost": 43,
+    "hostNativeMaskPx": 3386,
+    "strictActualHostRetentionMinPct": 90,
+    "maximumActualHostPixelsOccluded": 338.6,
+    "note": "Source projection upper-bound344 may fail actual host retention; strict actual gates unchanged; preserve HOLD if no pass. No offset or threshold tuning after actual."
+  },
+  "sourceEvidence": {
+    "baseV5SnapshotSHA256": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "baseV5MaterializationReceiptSHA256": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+    "baseV5ArchiveManifestGit": "d711c5098752f61653c0081f726e446ac3b380e0",
+    "baselineFrame14ReceiptSHA256": "ba75cd902e037938fa7dcc9904fc4b699d709f77b1069b0c2b74629bb3cca5d6",
+    "baselineFrame14PngSHA256": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+    "baselineFrame14DecodedRGBSHA256": "423fe59567ec1543c3276f286e080b216a1f5084efaa264a0b7a46fa58d55105",
+    "actualV5CaptureManifestGit": "f4f86c2f010a73a4ec72a3c95341ec12ed2d1bd3",
+    "acceptedV3StaticReceiptSHA256": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+    "historicalV3MaskSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+    "baseTriangleCount": 190800,
+    "baseMeshCount": 987,
+    "base14Lighting": true,
+    "candidateTriangleCount": 192144,
+    "candidateMeshCount": 991
+  },
+  "sources": [
+    {
+      "name": "seat0-v5-render-B.py",
+      "oid": "377aff6d304fc9f510ba41091c8bae7ce8c11629",
+      "sha256": "b5258501713a717ac6cfcd30c8f10aeb1a2edb40d05e65e74893fab5b6b1f9f4"
+    },
+    {
+      "name": "seat0-v5-materialize-B.py",
+      "oid": "4bea726e1282795c998edf16e69c10d7b8193065",
+      "sha256": "173dc5a286b2113ba2e5c34265317e544fe2d45dded3fb45b5e7ee64635b311c"
+    },
+    {
+      "name": "seat0-v5-causal-audit.py",
+      "oid": "9d2fd1f6d178070ed990f6f9c509471069975f7e",
+      "sha256": "de3fab005ecc0f4a8f693e56390d102759a2d0fc0b914590074b18710af27238"
+    },
+    {
+      "name": "seat0-v5-render-A0A1.py",
+      "oid": "7b1884ce604b7edaeb687e550ba8efda8d471651",
+      "sha256": "1ee2d2ee19b8c79459054d2b8edbf0b57c90abec79dea798a4f2d0665bde4098"
+    }
+  ],
+  "environment": {
+    "baseSnapshot": "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/materialized-scene/east34-accepted-v5.blend",
+    "candidateStageRoot": "/workspace/scratch/ccdb7c42ce26/east34-seat0-cg-delta-v1",
+    "commonEnv": {
+      "EAST34_ENTRY_STATIC_SHA": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+      "EAST34_ENTRY_V5_MATERIALIZED_SHA": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+      "EAST34_SEAT0_B_MATERIALIZED_SHA": "<actual candidate B static receipt SHA after PASS only, initially unknown>"
+    }
+  },
+  "stageB": {
+    "command": "EAST34_ENTRY_STATIC_SHA=<exact> EAST34_ENTRY_V5_MATERIALIZED_SHA=<exact> blender -b <baseSnapshot> --disable-autoexec -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/seat0-v5-materialize-B.py -- materialize-seat0",
+    "actualRequired": [
+      "Fresh exact base V5 source snapshot, source owner/material/UV packed images/14 lights/world/18 poses unchanged; current baseline frame14 exact PNG/receipt; one CG-only placement at exact transformed center.",
+      "9 actual downward support rays at +/-100, +/-60 mm, contact top FL750mm within2e-5 m distance .1m; no positive source triangle volume; only coplanar allowed contacts, no physical/load/install claim.",
+      "Historical V3 base frame14 mask exact re-raster from actual current V5 snapshot; actual source triangle190800/987, four props exactly1344tri/no textures, actual candidate intersection only same seat0; host retained≥90%, frame margin≥12, visible union≥100, tray≥30, saucer≥10, cup≥20, napkin≥8.",
+      "Candidate-only geometric route collision check 183 samples≥350mm, 915 near rays zero new hits, 33 accepted actual source witness rays retained, two closed-door first hits preserved; original V3 proof immutable, no new physical route or video.",
+      "Original native/CG source/rig/camera exact before/after B snapshot save, source original V5 snapshot read-only SHA; no source mutation. Compressed B snapshot cap≤100MiB, 300MiB reserve, min32MiB safe cap, live OS RLIMIT_FSIZE. No render in materialization; initial original4.5M gate unchanged."
+    ],
+    "result": "MATERIALIZED_EAST34_SEAT0_CG_B_STATIC_PASS_PENDING_FRESH_CAUSAL_STILLS only all strict gates; else HOLD preserved; no A0/B/A1 actual rendering admitted.",
+    "snapshot": "<candidateStageRoot>/materialized-B/seat0-B-accepted.blend",
+    "candidateMask": "<candidateStageRoot>/materialized-B/seat0-actual-owner-masks.npz"
+  },
+  "causal": {
+    "order": [
+      "A0 fresh base snapshot frame14, source/memory gates, exact decoded prior baseline before CAPTURED",
+      "B fresh candidate snapshot frame14, exact candidate actual B static PASS receipt and raw snapshot/mask/source/rig/18 transforms/candidate source geometry/material fresh reopen; same fixed RGB8 640×36032spp CPU1 seed17, no other changes",
+      "A1 fresh base original snapshot frame14, identical source/camera/rig, exact baseline decoded before CAPTURED"
+    ],
+    "baseCommand": "<3 env> blender -b <baseSnapshot> --disable-autoexec -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/seat0-v5-render-A0A1.py -- A0 (then A1)",
+    "bCommand": "<3 env> blender -b <candidateStaticSnapshot> --disable-autoexec -t 1 --python-exit-code 1 -P /tmp/east34-entry-source-v1/seat0-v5-render-B.py -- B",
+    "conditions": "Each fresh process two in-process MemAvailable≥4500000KiB and ≥300MiB reserve; no simultaneous heavy. Preserve source/masks only as immutable historical candidate static proof after exact fresh snapshot revalidation; no repeat route/masks in renderer. No source edits or native asset changes.",
+    "independentAudit": "<EAST34_SEAT0_B_MATERIALIZED_SHA> python /tmp/east34-entry-source-v1/seat0-v5-causal-audit.py",
+    "exactControls": "Prior actual base→A0 and A0→A1 decoded RGB exact, IDAT exact, nonvolatile PNG chunks exact; only explicitly allowed historical render-time metadata. Local medianΔ≥15DN and ≥45% target pixels max-channel Δ≥20DN; protected and floor each≤2% pixels ≥20DN, detailed per-role values; human visual quality pending and whole scene HOLD."
+  },
+  "future": "No actual support, visible candidate, local improvement or causal image until root executes. If actual local effect passes, does not solve severe grain or generalized store realism. Keep lighting/noise independent A/B experiment and preserve true closed-door cuts. Video future distinct 4fps18 frame pilot then separate actual108 planned poses24fps, no interpolation or music."
+}
