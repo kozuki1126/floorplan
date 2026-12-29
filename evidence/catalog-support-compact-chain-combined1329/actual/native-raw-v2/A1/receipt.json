@@ -1,0 +1,130 @@
+{
+  "terminal": "CATALOG_SUPPORT_RAW_V2_CHAIN_COMBINED_A1_PASS_ONLY",
+  "lane": "chain-combined",
+  "mode": "A1",
+  "source": [
+    1327,
+    "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+  ],
+  "expectedFiles": 14,
+  "expectedPositiveSVG": 2,
+  "expectedNegativeSVG": 1,
+  "oldA0HoldPreserved": true,
+  "cases": [
+    {
+      "case": "yoru",
+      "pass": true,
+      "inputSHA": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "errorMessage": null,
+      "ordinarySVGStatus": "SVG_WRITTEN",
+      "projectId": "business-sample-fictional-ramen-yoru",
+      "nativeRevision": "2026-12-27T09:45:08.151Z",
+      "canonicalSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "files": {
+        "ordinary-plan.svg": {
+          "bytes": 73154,
+          "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296"
+        },
+        "plan.dxf": {
+          "bytes": 53163,
+          "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802"
+        },
+        "native.json": {
+          "bytes": 49032,
+          "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1"
+        },
+        "fixtures.csv": {
+          "bytes": 9795,
+          "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0"
+        },
+        "zones.csv": {
+          "bytes": 860,
+          "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b"
+        }
+      },
+      "firstHoldPositiveYoruRawExact": true,
+      "directExactA0": true,
+      "directExactIsolatedA0": true,
+      "sourceUnchanged": true,
+      "documentUnchanged": true
+    },
+    {
+      "case": "atelier",
+      "pass": true,
+      "inputSHA": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "errorMessage": null,
+      "ordinarySVGStatus": "SVG_WRITTEN",
+      "projectId": "fiction-atelier-facility-reference-v1",
+      "nativeRevision": "2026-12-27T09:40:00.000Z",
+      "canonicalSHA": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "files": {
+        "ordinary-plan.svg": {
+          "bytes": 73739,
+          "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42"
+        },
+        "plan.dxf": {
+          "bytes": 42606,
+          "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4"
+        },
+        "native.json": {
+          "bytes": 36719,
+          "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc"
+        },
+        "fixtures.csv": {
+          "bytes": 5417,
+          "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044"
+        },
+        "zones.csv": {
+          "bytes": 1318,
+          "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e"
+        }
+      },
+      "historicalV3FiveHashExact": true,
+      "directExactA0": true,
+      "directExactIsolatedA0": true,
+      "sourceUnchanged": true,
+      "documentUnchanged": true
+    },
+    {
+      "case": "hibiki",
+      "pass": true,
+      "inputSHA": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "errorMessage": "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "ordinarySVGStatus": "EXACT_HOLD_NO_SVG",
+      "noSvgOutput": true,
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "nativeRevision": "2026-12-27T09:00:00.000Z",
+      "canonicalSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "files": {
+        "plan.dxf": {
+          "bytes": 82672,
+          "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57"
+        },
+        "native.json": {
+          "bytes": 55794,
+          "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c"
+        },
+        "fixtures.csv": {
+          "bytes": 15520,
+          "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863"
+        },
+        "zones.csv": {
+          "bytes": 1616,
+          "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e"
+        }
+      },
+      "directExactA0": true,
+      "directExactIsolatedA0": true,
+      "sourceUnchanged": true,
+      "documentUnchanged": true
+    }
+  ],
+  "actualBrowser": false,
+  "uiEventActual": false,
+  "realDownload": false,
+  "pdfActual": false,
+  "glbActual": false,
+  "zipActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

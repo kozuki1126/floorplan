@@ -1,0 +1,1279 @@
+{
+  "schema": "floorplan-chain-compact-1329-actual-v1",
+  "terminal": "CHAIN_COMPACT_COMBINED_1329_ACTUAL_TARGET_TSC_STATIC_RAW_ARCHIVE_ONLY",
+  "candidate": [
+    1329,
+    "8f62b4be2e3e5e40dc2180107a4f025de0699c41cbe5016807dd4e5af6acc5af"
+  ],
+  "base": [
+    1327,
+    "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+  ],
+  "preregGit": "99227034a9db4415574fe7fe9b8334c506a8b23b",
+  "actual": {
+    "target": [
+      23,
+      304
+    ],
+    "appTsc": true,
+    "nodeTsc": true,
+    "staticSeven": true,
+    "raw": {
+      "terminal": "CATALOG_SUPPORT_RAW_V2_CHAIN_COMBINED_ABA_RAW_PASS_ONLY",
+      "sourceBase": [
+        1327,
+        "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+      ],
+      "candidate": [
+        1329,
+        "8f62b4be2e3e5e40dc2180107a4f025de0699c41cbe5016807dd4e5af6acc5af"
+      ],
+      "receipts": {
+        "A0": {
+          "receiptSHA256": "ec8e6a6c1c5feff58f63b8e66e514be6e95078a6462897e7382fac320715bf65",
+          "logSHA256": "baafd6d75ba376efba1c3f33d5d2a239532dce259533a2ca324eecf3e0b42dde"
+        },
+        "B": {
+          "receiptSHA256": "2dd6a1e148147eea5981ee6af75890b1c4262726ee3398fa87c05394374dca0f",
+          "logSHA256": "94b7aad6c7924db6ad8bc0d74e2aff6fd9d0ce4c70dadab45d15697b21077e3f"
+        },
+        "A1": {
+          "receiptSHA256": "fed1de45530a0c58b4311af162136afa434f76d882b71d72853002f29b67019e",
+          "logSHA256": "ee8350361911bdcac549a478e1817cdcd41f8f453f7e1d826f826a4179735f75"
+        }
+      },
+      "actualRawFilesPerArm": 14,
+      "directExactA0BA1": true,
+      "positiveSvgCases": 2,
+      "negativeExactHibikiNoSvg": true,
+      "fourOutputsAllThree": true,
+      "crossExactIsolatedA0": true,
+      "oldFirstHoldPreserved": true,
+      "actualBrowser": false,
+      "uiEventActual": false,
+      "realDownload": false,
+      "pdfActual": false,
+      "glbActual": false,
+      "zipActual": false,
+      "publicActivation": false,
+      "adoption": false,
+      "totalRawFiles": 42,
+      "newPayloadBlobsNeeded": 0
+    }
+  },
+  "rawOriginals": [
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "arm": "A0",
+      "relative": "atelier/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/fixtures.csv",
+        "bytes": 5417,
+        "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "arm": "A0",
+      "relative": "atelier/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/native.json",
+        "bytes": 36719,
+        "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "arm": "A0",
+      "relative": "atelier/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/ordinary-plan.svg",
+        "bytes": 73739,
+        "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "arm": "A0",
+      "relative": "atelier/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/plan.dxf",
+        "bytes": 42606,
+        "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "arm": "A0",
+      "relative": "atelier/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/zones.csv",
+        "bytes": 1318,
+        "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "arm": "A0",
+      "relative": "hibiki/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/fixtures.csv",
+        "bytes": 15520,
+        "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+        "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "arm": "A0",
+      "relative": "hibiki/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/native.json",
+        "bytes": 55794,
+        "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+        "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "arm": "A0",
+      "relative": "hibiki/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/plan.dxf",
+        "bytes": 82672,
+        "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+        "git": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "arm": "A0",
+      "relative": "hibiki/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/zones.csv",
+        "bytes": 1616,
+        "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+        "git": "aefcde49518b1d56ef84312491bda7097b74016b"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "arm": "A0",
+      "relative": "yoru/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/fixtures.csv",
+        "bytes": 9795,
+        "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "arm": "A0",
+      "relative": "yoru/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/native.json",
+        "bytes": 49032,
+        "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "arm": "A0",
+      "relative": "yoru/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/ordinary-plan.svg",
+        "bytes": 73154,
+        "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "arm": "A0",
+      "relative": "yoru/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/plan.dxf",
+        "bytes": 53163,
+        "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+        "git": "dd1838edca689944721b0baee455879323a739ae"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "arm": "A0",
+      "relative": "yoru/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/zones.csv",
+        "bytes": 860,
+        "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "arm": "B",
+      "relative": "atelier/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/fixtures.csv",
+        "bytes": 5417,
+        "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "arm": "B",
+      "relative": "atelier/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/native.json",
+        "bytes": 36719,
+        "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "arm": "B",
+      "relative": "atelier/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/ordinary-plan.svg",
+        "bytes": 73739,
+        "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "arm": "B",
+      "relative": "atelier/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/plan.dxf",
+        "bytes": 42606,
+        "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "arm": "B",
+      "relative": "atelier/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/zones.csv",
+        "bytes": 1318,
+        "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "arm": "B",
+      "relative": "hibiki/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/fixtures.csv",
+        "bytes": 15520,
+        "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+        "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "arm": "B",
+      "relative": "hibiki/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/native.json",
+        "bytes": 55794,
+        "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+        "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "arm": "B",
+      "relative": "hibiki/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/plan.dxf",
+        "bytes": 82672,
+        "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+        "git": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "arm": "B",
+      "relative": "hibiki/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/zones.csv",
+        "bytes": 1616,
+        "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+        "git": "aefcde49518b1d56ef84312491bda7097b74016b"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "arm": "B",
+      "relative": "yoru/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/fixtures.csv",
+        "bytes": 9795,
+        "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "arm": "B",
+      "relative": "yoru/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/native.json",
+        "bytes": 49032,
+        "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "arm": "B",
+      "relative": "yoru/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/ordinary-plan.svg",
+        "bytes": 73154,
+        "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "arm": "B",
+      "relative": "yoru/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/plan.dxf",
+        "bytes": 53163,
+        "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+        "git": "dd1838edca689944721b0baee455879323a739ae"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "arm": "B",
+      "relative": "yoru/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/zones.csv",
+        "bytes": 860,
+        "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88",
+      "arm": "A1",
+      "relative": "atelier/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/fixtures.csv",
+        "bytes": 5417,
+        "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+        "git": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380",
+      "arm": "A1",
+      "relative": "atelier/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/native.json",
+        "bytes": 36719,
+        "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+        "git": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "git": "e260750136d0a87ed37a24592e901cf2568d3ea9",
+      "arm": "A1",
+      "relative": "atelier/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/ordinary-plan.svg",
+        "bytes": 73739,
+        "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+        "git": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45",
+      "arm": "A1",
+      "relative": "atelier/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/plan.dxf",
+        "bytes": 42606,
+        "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+        "git": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50",
+      "arm": "A1",
+      "relative": "atelier/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/atelier/zones.csv",
+        "bytes": 1318,
+        "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+        "git": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/atelier/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c",
+      "arm": "A1",
+      "relative": "hibiki/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/fixtures.csv",
+        "bytes": 15520,
+        "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+        "git": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88",
+      "arm": "A1",
+      "relative": "hibiki/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/native.json",
+        "bytes": 55794,
+        "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+        "git": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "git": "15702a74e38594e7208ba92fbabe8cc9402966f6",
+      "arm": "A1",
+      "relative": "hibiki/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/plan.dxf",
+        "bytes": 82672,
+        "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+        "git": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "git": "aefcde49518b1d56ef84312491bda7097b74016b",
+      "arm": "A1",
+      "relative": "hibiki/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/hibiki/zones.csv",
+        "bytes": 1616,
+        "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+        "git": "aefcde49518b1d56ef84312491bda7097b74016b"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/hibiki/zones.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5",
+      "arm": "A1",
+      "relative": "yoru/fixtures.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/fixtures.csv",
+        "bytes": 9795,
+        "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+        "git": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/fixtures.csv"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c",
+      "arm": "A1",
+      "relative": "yoru/native.json",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/native.json",
+        "bytes": 49032,
+        "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+        "git": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/native.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd",
+      "arm": "A1",
+      "relative": "yoru/ordinary-plan.svg",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/ordinary-plan.svg",
+        "bytes": 73154,
+        "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+        "git": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/ordinary-plan.svg"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "git": "dd1838edca689944721b0baee455879323a739ae",
+      "arm": "A1",
+      "relative": "yoru/plan.dxf",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/plan.dxf",
+        "bytes": 53163,
+        "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+        "git": "dd1838edca689944721b0baee455879323a739ae"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/plan.dxf"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625",
+      "arm": "A1",
+      "relative": "yoru/zones.csv",
+      "historicalOriginal": {
+        "path": "/tmp/catalog-support-compact1319-native-raw-v2-A0/yoru/zones.csv",
+        "bytes": 860,
+        "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+        "git": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+      },
+      "directExact": true,
+      "gitReadbackPriorManifest": "a9860dc38f74f63bdefd199822de9bea7230c8c8",
+      "aliasOf": "evidence/catalog-support-compact1319/native-raw-v2-actual/A0/yoru/zones.csv"
+    }
+  ],
+  "proofOriginals": [
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-app-tsc.json",
+      "bytes": 498,
+      "sha256": "88d9d52de9a03346b596ef2ce86e86b4e2ed1a3d28214e4cfef8aeb74b00f079",
+      "git": "75a4309c1cebede219e3f66be23e6d090c00c0be",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/app-tsc.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/app-tsc.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-chain-on-b.json",
+      "bytes": 3847,
+      "sha256": "4d4bc4ca5aa3a5403b41bbab241fa3e33ce5cdddddf08272c75794680bd55ea8",
+      "git": "613abf0bab28420a88b4f1c7534d2146cf2acf16",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-chain-on-b.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-chain-on-b.log",
+      "bytes": 1307,
+      "sha256": "92e8fffa0dd2069b742282b72c78eb5f56b04f2d891d15080570c821c977f346",
+      "git": "c6989639c2e422045c9ac997752fbbc8a700ddc0",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-chain-on-b.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-a0.json",
+      "bytes": 3818,
+      "sha256": "b7c1048380f4662e73adbed8797112333ca8ad4cd8fcfaf0fbb1014f850b9f8d",
+      "git": "97e959f2dc854ffb4a766411c9a844801f359faf",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a0.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-a0.log",
+      "bytes": 813,
+      "sha256": "09900e9d929ac87c8c9e332d52d5cf07cd31c49fd6127fc11d5849bc971b7a5f",
+      "git": "6c942f9449528e6c42fafdc3c6ba048282bac925",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a0.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-a1.json",
+      "bytes": 3846,
+      "sha256": "a944eebe0c0c9a47d894f80ea8f8c18a3e6b49ed59985c7337335cf86e6601e5",
+      "git": "23241c87126ff64a0e8c8fa00f9098e1e8ff9686",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a1.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-a1.log",
+      "bytes": 834,
+      "sha256": "690f402b37960745eccfaba36156f16d8e902ed7c7018a6af9e7758b842c50fc",
+      "git": "2dbe76c8870efd5e2c9583cfdf4590a733613202",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a1.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-b.json",
+      "bytes": 3837,
+      "sha256": "2db6e4293146c62d10e351cbdf7aee9c8e9355331cbd02f80df9b9baee42705a",
+      "git": "eb13391bb3f337a74da8f4b97440b4cb22014575",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-b.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-floor-b.log",
+      "bytes": 959,
+      "sha256": "12cd33a44e8d0b881a75efe65d66c2fafc2087abb30e21624da27f02f9832643",
+      "git": "1f3429456ee5d9bce014bae7071daf4bb33fc120",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-b.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-a0.json",
+      "bytes": 3815,
+      "sha256": "3cd1c74cf216404085b7638a8ea4b470b6774c8056e9920099634102c20d8f28",
+      "git": "a25537f5f0f454b08547e7ee62e2b5a5e472ec85",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a0.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-a0.log",
+      "bytes": 787,
+      "sha256": "d6a129858940582e6af0c123392b592acaa76079d613c7205d62a440b0abb862",
+      "git": "e71e48283d5fb8e5e4ca683b6e58b25a2dbf083c",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a0.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-a1.json",
+      "bytes": 3843,
+      "sha256": "804de385a7141f7b8fd39bee568af7e9042f1db625f4b5699720406c8ad99375",
+      "git": "d3af5acc1de5944ee85b68a14703a647d2483ba8",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a1.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-a1.log",
+      "bytes": 1299,
+      "sha256": "25ef00a31685d151577932a49852171f4086116420aa11dc868214e9a7338a6e",
+      "git": "371a47a9363c022150852ad69758ed5c7fdcb1ee",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a1.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-b.json",
+      "bytes": 3879,
+      "sha256": "b4ec94b128142c26f1768941084a63c4b835060b9bdd8ab39ad64414a23578a2",
+      "git": "17fbcea60c011dbe6ea79b9f28d52158d9306614",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-b.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-build-off-b.log",
+      "bytes": 805,
+      "sha256": "0f60827c2b2ff21e41be1cdb0ebe70adac99b920dd9922aac1c9491dff59f549",
+      "git": "a41d0e89434aedd0b8b113640fdd1b24c4a1731d",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-b.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0.log",
+      "bytes": 259,
+      "sha256": "baafd6d75ba376efba1c3f33d5d2a239532dce259533a2ca324eecf3e0b42dde",
+      "git": "6a93160d21ef2268ade931036dd0f65b1c58adb1",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A0/receipt.json",
+      "bytes": 4435,
+      "sha256": "ec8e6a6c1c5feff58f63b8e66e514be6e95078a6462897e7382fac320715bf65",
+      "git": "761aeb03db8f370c831caf6d0fedd618f58d4835",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/receipt.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1.log",
+      "bytes": 257,
+      "sha256": "ee8350361911bdcac549a478e1817cdcd41f8f453f7e1d826f826a4179735f75",
+      "git": "b68d548be4902db2b46492599f171829e2314f9c",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A1.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-A1/receipt.json",
+      "bytes": 4522,
+      "sha256": "fed1de45530a0c58b4311af162136afa434f76d882b71d72853002f29b67019e",
+      "git": "201049629a12e2b04b1299f4fd0e63c66554d5b0",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A1/receipt.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B.log",
+      "bytes": 258,
+      "sha256": "94b7aad6c7924db6ad8bc0d74e2aff6fd9d0ce4c70dadab45d15697b21077e3f",
+      "git": "db286e2b5b488f87d1975e0290509d7dd55f58eb",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/B.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-B/receipt.json",
+      "bytes": 4520,
+      "sha256": "2dd6a1e148147eea5981ee6af75890b1c4262726ee3398fa87c05394374dca0f",
+      "git": "1cfb1474f1fe974e27af5ee2117a1f6b895d006b",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/B/receipt.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-independent.json",
+      "bytes": 1298,
+      "sha256": "09d86a9b8be4441e0962a00abaf87348a90100f87907a4bb8111639aa80f8655",
+      "git": "bafadd8469a4e167af4b4cc5ebcbbc6548fcc0c5",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/independent.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-node-tsc.json",
+      "bytes": 500,
+      "sha256": "6733d5e5bffbbb2511262a78d1c867be6d6f06bf55008271cc7343b7940df9fe",
+      "git": "f6b4bbd09b36d2c08691fc4ef45079cfd6a569a6",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/node-tsc.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/node-tsc.log"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-stage.json",
+      "bytes": 6198,
+      "sha256": "336a3cc2fad18559cae0f298cab5ee27a05c349cf06427f2840a8a5b3fc6d8db",
+      "git": "b0d2327e2acc2c408ab33933014f65a967e94a20",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/stage.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-static-build-gates.json",
+      "bytes": 3835,
+      "sha256": "3f8450a49e25125c5e02fbd168a0d01a53e9d215ada7da9a1ca4424e35817ed8",
+      "git": "22fa2798e96579bfbf1cf49db7fb916d3855f713",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/static-build-gates.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-target.json",
+      "bytes": 1745,
+      "sha256": "902a1c3a8a6ac93b94858557f09312aff10636bee7a85cf1b8a05ddcf2ac6ecb",
+      "git": "a58196535fc41039e5d625f4dc5a360faa5964b8",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/target.json"
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-target.log",
+      "bytes": 250,
+      "sha256": "6a79ec7bb4e6692651b7055c5e13b585ed7bd2b5fb69df5d1e598e8ce5217e53",
+      "git": "3e49c29fa06d9a932e1ccaa09685cbc89d72b442",
+      "gitReadbackExact": true,
+      "remotePath": "evidence/catalog-support-compact-chain-combined1329/actual/target.log"
+    }
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/atelier/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f277b9a61a570f0465b3ae384fc22d02e31c88"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/atelier/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc5c053ec41bca0b3ead55eeecda7e341d36380"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/atelier/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e260750136d0a87ed37a24592e901cf2568d3ea9"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/atelier/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a3f7c717e5fd95609f01a4ebd8bc92f0c6ef45"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/atelier/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c641a765b7f9cd1c2dbc6e741af9a56f1b7fe50"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/hibiki/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed3c2b5f1ac079a478f898e594417d38343bf22c"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/hibiki/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dc12f0c870d6a673436da2f399cf20a6b281a88"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/hibiki/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15702a74e38594e7208ba92fbabe8cc9402966f6"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/hibiki/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aefcde49518b1d56ef84312491bda7097b74016b"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/yoru/fixtures.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfd760eaf4528cf14ac17537a25b75ea8f75d0e5"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/yoru/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f21638a8d009b7aa16ad5784786c09f4a9fb93c"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/yoru/ordinary-plan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5b80b73b2ea3b7e995f096b3495274067aa44bd"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/yoru/plan.dxf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd1838edca689944721b0baee455879323a739ae"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/yoru/zones.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53100fb62e713011b2d7ef1b3eec1ac0dacce625"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/app-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75a4309c1cebede219e3f66be23e6d090c00c0be"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/app-tsc.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-chain-on-b.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "613abf0bab28420a88b4f1c7534d2146cf2acf16"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-chain-on-b.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6989639c2e422045c9ac997752fbbc8a700ddc0"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97e959f2dc854ffb4a766411c9a844801f359faf"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a0.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c942f9449528e6c42fafdc3c6ba048282bac925"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23241c87126ff64a0e8c8fa00f9098e1e8ff9686"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-a1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dbe76c8870efd5e2c9583cfdf4590a733613202"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-b.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb13391bb3f337a74da8f4b97440b4cb22014575"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-floor-b.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f3429456ee5d9bce014bae7071daf4bb33fc120"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a25537f5f0f454b08547e7ee62e2b5a5e472ec85"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a0.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e71e48283d5fb8e5e4ca683b6e58b25a2dbf083c"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3af5acc1de5944ee85b68a14703a647d2483ba8"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-a1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "371a47a9363c022150852ad69758ed5c7fdcb1ee"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-b.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17fbcea60c011dbe6ea79b9f28d52158d9306614"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/build-off-b.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a41d0e89434aedd0b8b113640fdd1b24c4a1731d"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a93160d21ef2268ade931036dd0f65b1c58adb1"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A0/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "761aeb03db8f370c831caf6d0fedd618f58d4835"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b68d548be4902db2b46492599f171829e2314f9c"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/A1/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "201049629a12e2b04b1299f4fd0e63c66554d5b0"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/B.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db286e2b5b488f87d1975e0290509d7dd55f58eb"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/B/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cfb1474f1fe974e27af5ee2117a1f6b895d006b"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/native-raw-v2/independent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bafadd8469a4e167af4b4cc5ebcbbc6548fcc0c5"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/node-tsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6b4bbd09b36d2c08691fc4ef45079cfd6a569a6"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/node-tsc.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/stage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0d2327e2acc2c408ab33933014f65a967e94a20"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/static-build-gates.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22fa2798e96579bfbf1cf49db7fb916d3855f713"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/target.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a58196535fc41039e5d625f4dc5a360faa5964b8"
+    },
+    {
+      "path": "evidence/catalog-support-compact-chain-combined1329/actual/target.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e49c29fa06d9a932e1ccaa09685cbc89d72b442"
+    }
+  ],
+  "rawAliasRule": "all 42 local originals directly byte equal corresponding isolated A0 originals; prior isolated Git readback exact all14; only 14 raw tree aliases, B/A1 bytes recoverable exactly",
+  "fullDirectNotRunHere": true,
+  "actualBrowser": false,
+  "adoption": false,
+  "branchChanged": false
+}

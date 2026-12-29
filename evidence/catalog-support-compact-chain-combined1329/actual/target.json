@@ -1,0 +1,52 @@
+{
+  "terminal": "TARGET_PASS_ONLY",
+  "source": [
+    1329,
+    "8f62b4be2e3e5e40dc2180107a4f025de0699c41cbe5016807dd4e5af6acc5af"
+  ],
+  "actualExit": 0,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/floorPointPlacementIntentV1.test.ts",
+    "src/AppFloorPointPilot.test.tsx",
+    "src/lib/fixtureAutoPlacement.test.ts",
+    "src/components/FixturePlacementModeControls.test.tsx",
+    "src/components/InspectorBasicPlacementOrder.test.tsx",
+    "src/App.test.ts",
+    "src/lib/walkthroughPrivateFlagV4.test.ts",
+    "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+    "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+    "src/lib/openingPairPrivateZipV2.test.tsx",
+    "src/lib/assetStoreReadLifecycle.test.ts",
+    "src/lib/assetValidationImageBitmapLifecycle.test.ts",
+    "src/lib/planSvgRasterImageLifecycle.test.ts",
+    "src/lib/atelierSchedulePanelReferenceV2.test.ts",
+    "src/lib/atelierZone7RailReferenceV1.test.ts",
+    "src/lib/atelierP01NearbyTagReferenceV1.test.ts",
+    "src/lib/atelierJapaneseLabelReferenceV1.test.ts",
+    "src/lib/atelierDrawingReferenceChainV1.test.ts",
+    "src/components/CatalogSupportPlacementDisclosure.test.tsx",
+    "src/components/Inspector.test.tsx",
+    "src/components/ReadonlyPanels.test.tsx",
+    "src/lib/catalogSearch.test.ts",
+    "src/components/CatalogPresetIdentity.test.tsx"
+  ],
+  "logSHA": "6a79ec7bb4e6692651b7055c5e13b585ed7bd2b5fb69df5d1e598e8ce5217e53",
+  "MemAvailableKiB": 6551416,
+  "sourceExact": true,
+  "expectedCounts": [
+    23,
+    304
+  ],
+  "exactCounts": true,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}
