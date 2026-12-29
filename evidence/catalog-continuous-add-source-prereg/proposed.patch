@@ -1,0 +1,322 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -2283,7 +2283,7 @@
+   }, [activeLevelId, activeLevelIsLocked, commit]);
+ 
+   /** Moves a new fixture to the nearest free spot (zone first) instead of stacking it on others. */
+-  const settleNewFixture = useCallback((fixture: Fixture, preferred: { x: number; y: number }, hostZone?: Zone) => {
++  const settleNewFixture = useCallback((fixture: Fixture, preferred: { x: number; y: number }, hostZone?: Zone, onClearanceWarning?:()=>void) => {
+     const current = presentRef.current;
+     // Without an explicit zone, stay in the room the preferred point falls in.
+     const zoneAtPoint = hostZone ?? current.zones.find((zone) => zone.levelId === fixture.levelId
+@@ -2303,6 +2303,7 @@
+     if (placement.found) Object.assign(fixture, { x: placement.x, y: placement.y, rotation: placement.rotation });
+     const { clearance } = placement;
+     if (placement.found && clearance.usedPerFixtureM !== null && clearance.usedPerFixtureM < clearance.requestedPerFixtureM) {
++      onClearanceWarning?.();
+       const mm = (metres: number | null) => metres === null ? '対象なし' : `約${Math.round(metres * 1000)} mm`;
+       void showAlert({
+         title: '什器の配置間隔を縮めました',
+@@ -2337,6 +2338,7 @@
+   const handleAddAssetPreset = useCallback(
+     (presetId: string, explicitSupportId?: string) => {
+       if (activeLevelIsLocked()) return;
++      let clearanceWarning=false;
+       const preset = findAssetPreset(presetId);
+       if (!preset) return;
+       const { project: p, zones: zs, fixtures: currentFixtures } = presentRef.current;
+@@ -2375,7 +2377,7 @@
+         }
+         Object.assign(fixture,supported);
+       } else if(!fixture.hostWallId) {
+-        if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
++        if (!settleNewFixture(fixture, { x: cx, y: cy }, host,()=>{clearanceWarning=true;})) return;
+       }
+       const type = fixtureTypeFromFixture(fixture);
+       fixture.fixtureTypeId = type.id;
+@@ -2407,6 +2409,7 @@
+         recovery:'モデルライブラリと寸法を確認してください。',
+         tone:'warning',
+       });
++      else if(!clearanceWarning)return fixture.id; // presentation receipt only; native commit/selection already complete
+     },
+     [activeLevelId, activeLevelIsLocked, commit, selection, settleNewFixture, showAlert],
+   );
+--- a/src/AppFloorPointPilot.tsx
++++ b/src/AppFloorPointPilot.tsx
+@@ -2313,7 +2313,7 @@
+   }, [activeLevelId, activeLevelIsLocked, commit]);
+ 
+   /** Moves a new fixture to the nearest free spot (zone first) instead of stacking it on others. */
+-  const settleNewFixture = useCallback((fixture: Fixture, preferred: { x: number; y: number }, hostZone?: Zone) => {
++  const settleNewFixture = useCallback((fixture: Fixture, preferred: { x: number; y: number }, hostZone?: Zone, onClearanceWarning?:()=>void) => {
+     const current = presentRef.current;
+     // Without an explicit zone, stay in the room the preferred point falls in.
+     const zoneAtPoint = hostZone ?? current.zones.find((zone) => zone.levelId === fixture.levelId
+@@ -2333,6 +2333,7 @@
+     if (placement.found) Object.assign(fixture, { x: placement.x, y: placement.y, rotation: placement.rotation });
+     const { clearance } = placement;
+     if (placement.found && clearance.usedPerFixtureM !== null && clearance.usedPerFixtureM < clearance.requestedPerFixtureM) {
++      onClearanceWarning?.();
+       const mm = (metres: number | null) => metres === null ? '対象なし' : `約${Math.round(metres * 1000)} mm`;
+       void showAlert({
+         title: '什器の配置間隔を縮めました',
+@@ -2367,6 +2368,7 @@
+   const handleAddAssetPreset = useCallback(
+     (presetId: string, explicitSupportId?: string) => {
+       if (activeLevelIsLocked()) return;
++      let clearanceWarning=false;
+       const preset = findAssetPreset(presetId);
+       if (!preset) return;
+       const { project: p, zones: zs, fixtures: currentFixtures } = presentRef.current;
+@@ -2405,7 +2407,7 @@
+         }
+         Object.assign(fixture,supported);
+       } else if(!fixture.hostWallId) {
+-        if (!settleNewFixture(fixture, { x: cx, y: cy }, host)) return;
++        if (!settleNewFixture(fixture, { x: cx, y: cy }, host,()=>{clearanceWarning=true;})) return;
+       }
+       const type = fixtureTypeFromFixture(fixture);
+       fixture.fixtureTypeId = type.id;
+@@ -2437,6 +2439,7 @@
+         recovery:'モデルライブラリと寸法を確認してください。',
+         tone:'warning',
+       });
++      else if(!clearanceWarning)return fixture.id; // presentation receipt only; native commit/selection already complete
+     },
+     [activeLevelId, activeLevelIsLocked, commit, selection, settleNewFixture, showAlert],
+   );
+--- a/src/components/Inspector.tsx
++++ b/src/components/Inspector.tsx
+@@ -9,6 +9,7 @@
+ import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+ import { CatalogSupportPlacementDisclosure } from './CatalogSupportPlacementDisclosure';
+ import { CatalogSearchResultStatus, CatalogSearchEmptyState } from './CatalogSearchResultStatus';
++import {matchesCatalogAddReceipt} from '../lib/catalogContinuousAdd';
+ import { FixturePlacementModeControls } from './FixturePlacementModeControls';
+ import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';
+ import { FixtureSpecificationCard } from './FixtureSpecificationCard';
+@@ -383,7 +384,7 @@
+   onUpdateOpening: (id: string, patch: Partial<Opening>) => void;
+   onUpdateCeiling: (id: string, patch: Partial<Ceiling>) => void;
+   onAddFixture: (kind: FixtureKind) => void;
+-  onAddAssetPreset: (presetId: string, explicitSupportId?: string) => void;
++  onAddAssetPreset: (presetId: string, explicitSupportId?: string) => string | void;
+   onAddObstacle: (kind: ObstacleKind) => void;
+   onAddWall: () => void;
+   onAddOpening: (kind: OpeningKind) => void;
+@@ -472,7 +473,7 @@
+   const onUpdateOpening = guardMutation(commitOpeningUpdate);
+   const onUpdateCeiling = guardMutation(commitCeilingUpdate);
+   const onAddFixture = guardMutation(commitAddFixture);
+-  const onAddAssetPreset = guardMutation(commitAddAssetPreset);
++  const onAddAssetPreset = (presetId:string, explicitSupportId?:string) => readOnly?undefined:commitAddAssetPreset(presetId,explicitSupportId);
+   const onAddObstacle = guardMutation(commitAddObstacle);
+   const onAddWall = guardMutation(commitAddWall);
+   const onAddOpening = guardMutation(commitAddOpening);
+@@ -604,15 +605,34 @@
+   const [assetModelFilter,setAssetModelFilter]=useState<CatalogModelFilter>('all');
+   const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
+   const selectedPanelRef = useRef<HTMLFieldSetElement>(null);
++  const catalogAddScrollToken=useRef<string|null>(null);
++  const [catalogAddedFixtureId,setCatalogAddedFixtureId]=useState<string|null>(null);
++  const rememberCatalogAddition=(id:string|void)=>{
++    const receipt=typeof id==='string'&&id?id:null;
++    catalogAddScrollToken.current=receipt;
++    setCatalogAddedFixtureId(receipt);
++  };
+   const assetSearchRef = useRef<HTMLInputElement>(null);
+   const assetCatalogRef = useRef<HTMLDetailsElement>(null);
+   const assetPresetListRef = useRef<HTMLDivElement>(null);
+   const catalogThumbnails=useCatalogThumbnails(assetCatalogRef,assetPresetListRef);
+   useEffect(() => {
+-    if (!selection) return;
++    const receipt=catalogAddScrollToken.current;
++    catalogAddScrollToken.current=null;
++    const keepCatalog=matchesCatalogAddReceipt(receipt,selection);
++    if(!keepCatalog)setCatalogAddedFixtureId(null);
++    if (!selection||keepCatalog) return;
+     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+-    requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
++    const frame=requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
++    return ()=>cancelAnimationFrame(frame);
+   }, [selection?.id, selection?.type]);
++  const editCatalogAddition=()=>{
++    if(readOnly||!catalogAddedFixtureId||selection?.type!=='fixture'||selection.id!==catalogAddedFixtureId)return;
++    const panel=selectedPanelRef.current;if(!panel)return;
++    panel.focus({preventScroll:true});
++    const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
++    panel.scrollIntoView({block:'start',behavior});
++  };
+   const catalogIndex=useMemo(()=>buildCatalogSearchIndex(FIXTURE_ASSET_PRESETS),[]);
+   const catalogResults=useMemo(()=>searchCatalog(catalogIndex,assetQuery,assetCategory,assetModelFilter),[catalogIndex,assetQuery,assetCategory,assetModelFilter]);
+   const filteredPresets=useMemo(()=>catalogResults.results.map(entry=>entry.preset),[catalogResults]);
+@@ -950,7 +970,7 @@
+       )}
+ 
+       {fixture && (
+-        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
++        <fieldset ref={selectedPanelRef} tabIndex={-1} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+           <div className="block-header">
+             <h2>選択中アセット</h2>
+             <div className="inline-tools">
+@@ -1968,7 +1988,7 @@
+                   </button>
+                 )}
+               </div>
+-              <CatalogSearchResultStatus resultCount={filteredPresets.length} totalCount={FIXTURE_ASSET_PRESETS.length} activeFilters={Boolean(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')} readOnly={readOnly} onReset={resetCatalogFilters}/>
++              <CatalogSearchResultStatus resultCount={filteredPresets.length} totalCount={FIXTURE_ASSET_PRESETS.length} activeFilters={Boolean(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')} readOnly={readOnly} onReset={resetCatalogFilters} onEditCurrent={catalogAddedFixtureId&&selection?.type==='fixture'&&selection.id===catalogAddedFixtureId?editCatalogAddition:undefined}/>
+               <div
+                 className="asset-category-tabs"
+                 role="toolbar"
+@@ -2040,7 +2060,7 @@
+                       tabIndex={preset.id === focusedPresetId ? 0 : -1}
+                       onFocus={() => setFocusedPresetId(preset.id)}
+                       onKeyDown={movePresetFocus}
+-                      onClick={() => onAddAssetPreset(preset.id, explicitCatalogSupport?.id)}
++                      onClick={() => rememberCatalogAddition(onAddAssetPreset(preset.id, explicitCatalogSupport?.id))}
+                     >
+                       <span className="asset-preset-main">
+                         <span className="asset-preset-name">{preset.label}</span>
+--- a/src/components/InspectorFloorPointPilot.tsx
++++ b/src/components/InspectorFloorPointPilot.tsx
+@@ -10,6 +10,7 @@
+ import { CatalogPresetIdentity } from './CatalogPresetIdentity';
+ import { CatalogSupportPlacementDisclosure } from './CatalogSupportPlacementDisclosure';
+ import { CatalogSearchResultStatus, CatalogSearchEmptyState } from './CatalogSearchResultStatus';
++import {matchesCatalogAddReceipt} from '../lib/catalogContinuousAdd';
+ import { FixturePlacementModeControls } from './FixturePlacementModeControls';
+ import { SurfaceQuickRotationControls } from './SurfaceQuickRotationControls';
+ import { FixtureSpecificationCard } from './FixtureSpecificationCard';
+@@ -384,7 +385,7 @@
+   onUpdateOpening: (id: string, patch: Partial<Opening>) => void;
+   onUpdateCeiling: (id: string, patch: Partial<Ceiling>) => void;
+   onAddFixture: (kind: FixtureKind) => void;
+-  onAddAssetPreset: (presetId: string, explicitSupportId?: string) => void;
++  onAddAssetPreset: (presetId: string, explicitSupportId?: string) => string | void;
+   floorPointPilot?:{enabled:boolean;onBegin:(id:string)=>void;presence:(id:string)=>ReturnType<typeof inspectCatalogPresetPlacementPresence>};
+   onAddObstacle: (kind: ObstacleKind) => void;
+   onAddWall: () => void;
+@@ -475,7 +476,7 @@
+   const onUpdateOpening = guardMutation(commitOpeningUpdate);
+   const onUpdateCeiling = guardMutation(commitCeilingUpdate);
+   const onAddFixture = guardMutation(commitAddFixture);
+-  const onAddAssetPreset = guardMutation(commitAddAssetPreset);
++  const onAddAssetPreset = (presetId:string, explicitSupportId?:string) => readOnly?undefined:commitAddAssetPreset(presetId,explicitSupportId);
+   const onAddObstacle = guardMutation(commitAddObstacle);
+   const onAddWall = guardMutation(commitAddWall);
+   const onAddOpening = guardMutation(commitAddOpening);
+@@ -608,15 +609,34 @@
+   const [assetModelFilter,setAssetModelFilter]=useState<CatalogModelFilter>('all');
+   const [focusedPresetId, setFocusedPresetId] = useState<string | null>(FIXTURE_ASSET_PRESETS[0]?.id ?? null);
+   const selectedPanelRef = useRef<HTMLFieldSetElement>(null);
++  const catalogAddScrollToken=useRef<string|null>(null);
++  const [catalogAddedFixtureId,setCatalogAddedFixtureId]=useState<string|null>(null);
++  const rememberCatalogAddition=(id:string|void)=>{
++    const receipt=typeof id==='string'&&id?id:null;
++    catalogAddScrollToken.current=receipt;
++    setCatalogAddedFixtureId(receipt);
++  };
+   const assetSearchRef = useRef<HTMLInputElement>(null);
+   const assetCatalogRef = useRef<HTMLDetailsElement>(null);
+   const assetPresetListRef = useRef<HTMLDivElement>(null);
+   const catalogThumbnails=useCatalogThumbnails(assetCatalogRef,assetPresetListRef);
+   useEffect(() => {
+-    if (!selection) return;
++    const receipt=catalogAddScrollToken.current;
++    catalogAddScrollToken.current=null;
++    const keepCatalog=matchesCatalogAddReceipt(receipt,selection);
++    if(!keepCatalog)setCatalogAddedFixtureId(null);
++    if (!selection||keepCatalog) return;
+     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+-    requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
++    const frame=requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ block: 'start', behavior }));
++    return ()=>cancelAnimationFrame(frame);
+   }, [selection?.id, selection?.type]);
++  const editCatalogAddition=()=>{
++    if(readOnly||!catalogAddedFixtureId||selection?.type!=='fixture'||selection.id!==catalogAddedFixtureId)return;
++    const panel=selectedPanelRef.current;if(!panel)return;
++    panel.focus({preventScroll:true});
++    const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
++    panel.scrollIntoView({block:'start',behavior});
++  };
+   const catalogIndex=useMemo(()=>buildCatalogSearchIndex(floorPointMode?FIXTURE_ASSET_PRESETS.filter(p=>Object.prototype.hasOwnProperty.call(FLOOR_POINT_PILOT_PRESETS,p.id)):FIXTURE_ASSET_PRESETS),[floorPointMode]);
+   const catalogResults=useMemo(()=>searchCatalog(catalogIndex,assetQuery,assetCategory,assetModelFilter),[catalogIndex,assetQuery,assetCategory,assetModelFilter]);
+   const filteredPresets=useMemo(()=>catalogResults.results.map(entry=>entry.preset),[catalogResults]);
+@@ -954,7 +974,7 @@
+       )}
+ 
+       {fixture && (
+-        <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
++        <fieldset ref={selectedPanelRef} tabIndex={-1} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+           <div className="block-header">
+             <h2>選択中アセット</h2>
+             <div className="inline-tools">
+@@ -1973,7 +1993,7 @@
+                   </button>
+                 )}
+               </div>
+-              <CatalogSearchResultStatus resultCount={filteredPresets.length} totalCount={floorPointMode?Object.keys(FLOOR_POINT_PILOT_PRESETS).length:FIXTURE_ASSET_PRESETS.length} activeFilters={Boolean(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')} readOnly={readOnly} onReset={resetCatalogFilters}/>
++              <CatalogSearchResultStatus resultCount={filteredPresets.length} totalCount={floorPointMode?Object.keys(FLOOR_POINT_PILOT_PRESETS).length:FIXTURE_ASSET_PRESETS.length} activeFilters={Boolean(assetQuery||assetCategory!=='all'||assetModelFilter!=='all')} readOnly={readOnly} onReset={resetCatalogFilters} onEditCurrent={!floorPointMode&&catalogAddedFixtureId&&selection?.type==='fixture'&&selection.id===catalogAddedFixtureId?editCatalogAddition:undefined}/>
+               <div
+                 className="asset-category-tabs"
+                 role="toolbar"
+@@ -2047,7 +2067,7 @@
+                       tabIndex={preset.id === focusedPresetId ? 0 : -1}
+                       onFocus={() => setFocusedPresetId(preset.id)}
+                       onKeyDown={movePresetFocus}
+-                      onClick={() => {if(floorPointMode){if(pointEligible&&floorPointPilot?.enabled)floorPointPilot.onBegin(preset.id);return;}onAddAssetPreset(preset.id, explicitCatalogSupport?.id);}}
++                      onClick={() => {if(floorPointMode){if(pointEligible&&floorPointPilot?.enabled)floorPointPilot.onBegin(preset.id);return;}rememberCatalogAddition(onAddAssetPreset(preset.id, explicitCatalogSupport?.id));}}
+                     >
+                       <span className="asset-preset-main">
+                         <span className="asset-preset-name">{preset.label}</span>
+--- a/src/components/CatalogSearchResultStatus.tsx
++++ b/src/components/CatalogSearchResultStatus.tsx
+@@ -1,13 +1,14 @@
+ /** Catalog search-only presentation. Reset never adds, moves or edits a fixture.
+  * Keep the same recovery control in the same search row even when no result
+  * exists; the parent owns filters and returns keyboard focus to search. */
+-type Props=Readonly<{resultCount:number;totalCount:number;activeFilters:boolean;readOnly:boolean;onReset:()=>void}>;
+-export function CatalogSearchResultStatus({resultCount,totalCount,activeFilters,readOnly,onReset}:Props){
++type Props=Readonly<{resultCount:number;totalCount:number;activeFilters:boolean;readOnly:boolean;onReset:()=>void;onEditCurrent?:()=>void}>;
++export function CatalogSearchResultStatus({resultCount,totalCount,activeFilters,readOnly,onReset,onEditCurrent}:Props){
+  const mayNavigate=resultCount>0&&!readOnly;
+  return <div className="asset-filter-meta" data-role="catalog-search-result-status">
+   <span id="asset-result-count" className="asset-result-count" role="status" aria-live="polite" aria-atomic="true">{resultCount} / {totalCount}件</span>
+-  {(readOnly||mayNavigate||activeFilters)&&<span style={{display:'inline-flex',alignItems:'center',gap:6,minWidth:0}}>
++  {(readOnly||mayNavigate||activeFilters||onEditCurrent)&&<span style={{display:'inline-flex',alignItems:'center',gap:6,minWidth:0}}>
+    {readOnly?<span>閲覧専用</span>:mayNavigate?<kbd aria-label="下矢印キーで結果へ移動" title="下矢印キーで結果へ移動">↓</kbd>:null}
++   {!readOnly&&onEditCurrent&&<button type="button" className="asset-reset-filter" style={{minHeight:44,minWidth:44}} aria-label="追加した選択中の什器を編集" onKeyDown={e=>{if(e.key===' '||e.key==='Enter'||e.code==='Space')e.stopPropagation();}} onClick={onEditCurrent}>編集</button>}
+    {activeFilters&&<button type="button" className="asset-reset-filter" style={{minHeight:44,minWidth:44}} aria-label="検索・カテゴリ・3Dモデル絞り込みを解除" aria-controls="asset-preset-results" onKeyDown={e=>{if(e.key===' '||e.key==='Enter'||e.code==='Space')e.stopPropagation();}} onClick={onReset}>全解除</button>}
+   </span>}
+  </div>;
+--- /dev/null
++++ b/src/lib/catalogContinuousAdd.ts
+@@ -0,0 +1,4 @@
++/** Only a fresh exact auto-add fixture receipt may keep the catalog viewport. Caller consumes the receipt. */
++export function matchesCatalogAddReceipt(receipt:string|null,selection:{type:string;id:string}|null|undefined):boolean{
++ return Boolean(receipt&&selection?.type==='fixture'&&receipt===selection.id);
++}
+--- /dev/null
++++ b/src/lib/catalogContinuousAdd.test.tsx
+@@ -0,0 +1,20 @@
++import {describe,it,expect,vi} from 'vitest';
++import {renderToStaticMarkup} from 'react-dom/server';
++import {matchesCatalogAddReceipt} from './catalogContinuousAdd';
++import {CatalogSearchResultStatus} from '../components/CatalogSearchResultStatus';
++describe('continuous catalog addition presentation contract',()=>{
++ it('requires an exact newly committed fixture receipt',()=>{
++  expect(matchesCatalogAddReceipt('new',{type:'fixture',id:'new'})).toBe(true);
++  for(const selection of [null,undefined,{type:'fixture',id:'old'},{type:'zone',id:'new'},{type:'wall',id:'new'}])expect(matchesCatalogAddReceipt('new',selection)).toBe(false);
++  expect(matchesCatalogAddReceipt(null,{type:'fixture',id:'new'})).toBe(false);
++  expect(matchesCatalogAddReceipt('',{type:'fixture',id:''})).toBe(false);
++ });
++ it('shows a separate one-click 44px edit action only when explicitly available in editable catalog',()=>{
++  const reset=vi.fn(),edit=vi.fn();
++  const html=(readOnly:boolean,onEditCurrent?:()=>void)=>renderToStaticMarkup(<CatalogSearchResultStatus resultCount={2} totalCount={4} activeFilters={true} readOnly={readOnly} onReset={reset} onEditCurrent={onEditCurrent}/>);
++  const active=html(false,edit);expect(active).toContain('2 / 4件');expect(active).toContain('全解除');
++  const control=active.match(/<button[^>]*aria-label="追加した選択中の什器を編集"[^>]*>編集<\/button>/)?.[0]??'';
++  expect(control).toContain('min-height:44px;min-width:44px');expect(control).toContain('type="button"');
++  expect(html(false)).not.toContain('追加した選択中の什器を編集');expect(html(true,edit)).not.toContain('追加した選択中の什器を編集');expect(reset).not.toHaveBeenCalled();expect(edit).not.toHaveBeenCalled();
++ });
++});
