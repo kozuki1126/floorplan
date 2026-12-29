@@ -1,0 +1,194 @@
+{
+  "evidence": "NFX-OS bare reference actual studio 1 shot; exact source geometry and preflight",
+  "terminal": "ACTUAL_NFXOS_BARE_STUDIO_REFERENCE_ONLY_WHOLE_VISUAL_HOLD",
+  "priorRawManifest": "7918796f4bccad212cf7dda6bf275e46f30d0545",
+  "priorSourceManifest": "16da81487ea305242a662ac56b42f33d26fb188d",
+  "sourceModelSHA": "10d501e061cbc05c2702e4231dc8f674b9a4b4208e52b734e837814e92009bd7",
+  "sourcePreregGit": [
+    {
+      "path": "studio.py",
+      "local": "91d2dc8d24922b93c553059f5dc85b135b4a0501cfa948dc23c02f5f27e8a693  studio.py\nfda8cb2b19706a5c3e00c071e6a93aa9c523e5d9\n",
+      "git": "fda8cb2b19706a5c3e00c071e6a93aa9c523e5d9",
+      "exact": true
+    },
+    {
+      "path": "studio-prereg.json",
+      "local": "85d8cc05fa1e30e4956aca3fae9b09b5e0ef624a0d3669532aac90c1e07568f7  studio-prereg.json\n27aea066908725e9f05b8abd89b57e5976358126\n",
+      "git": "27aea066908725e9f05b8abd89b57e5976358126",
+      "exact": true
+    }
+  ],
+  "archive": {
+    "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip",
+    "sha256": "960795c8e160df3f74f8233d09fd21cd638b159b489ef61563a59cec742d2ee0",
+    "archiveAllFilesCmpExact": true,
+    "base64ReconstructionCmpExact": true,
+    "codec": "concatenate ordered UTF-8 base64 parts, decode once, verify SHA and studio-archive-local.json"
+  },
+  "actualImages": [
+    {
+      "path": "studio/bare-unit-front-elevated.png",
+      "size": [
+        520,
+        520
+      ],
+      "sha256": "16d61045b4d299ac244f4f940f0888a0ccfdfd29de00c6351f2b4a6a85b69e66"
+    },
+    {
+      "path": "studio/NFXOS-actual-bare-reference.png",
+      "size": [
+        1100,
+        725
+      ],
+      "sha256": "d766cd0e6726c07968040831d027b7d264fc5a1bd9780bf823659640284c15a2"
+    }
+  ],
+  "actualRenderer": {
+    "blender": "4.3.2",
+    "engine": "Cycles",
+    "CPU": 1,
+    "spp": 32,
+    "seconds": 27.63803,
+    "memAvailableBeforeKiB": 5369120,
+    "reportedCyclesPeakMB": 30.54,
+    "notRSS": true
+  },
+  "cameraPreflight": {
+    "gates": 4,
+    "portOUTFirstHit": 92,
+    "portINFirstHit": 96,
+    "body": 4796,
+    "cap": 910,
+    "portBboxesDisjoint": true,
+    "thresholdUnchanged": true
+  },
+  "gitExactReadback": [
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-aa",
+      "sha": "25c5d9a3e36036b14eb8413ca71a7ebbd1b60ca4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ab",
+      "sha": "261a37f8323507178aea8d2923a5ba1d6c40a6a2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ac",
+      "sha": "2523206511bcc03ce289d637a946340d3a851a16",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ad",
+      "sha": "ed677c6443f97fb9c101eb4748e613a6d4a299c3",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ae",
+      "sha": "f1ee9406b4d47bdfd56678790315e198311cc4aa",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-af",
+      "sha": "3400e0dde7afe0476b5cf965bb4b7af1780de220",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ag",
+      "sha": "9f920c85fccfb1268b48b372c294496f2e04f174",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ah",
+      "sha": "4d84b4db853f7c11e8545f47c043363369cb5a3b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ai",
+      "sha": "74e5858fb0e0526628c0da34ee9ca1aa2a0e10d7",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-aj",
+      "sha": "0764acd8b8bccf55a65c74fa93eefb0372c85bff",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-ak",
+      "sha": "6712454e57ed622facb7170e0d093dc9dad36923",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "NFXOS-CNFXOS-R1-actual-studio-exact.zip.b64.part-al",
+      "sha": "0a2027718570c4eb5818c16e760b481bf1cfc85a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 6132
+    },
+    {
+      "path": "studio-archive-local.json",
+      "sha": "d5fa7fd6433101f5cf7500e8b0793d10cfb41706",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1742
+    },
+    {
+      "path": "studio/probe.json",
+      "sha": "e4d1983ea45351728ec2e8c55532556249def4f4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 903
+    },
+    {
+      "path": "studio/render-receipt.json",
+      "sha": "8203c1be72b2b4abdd853e90736ba530fe3eaddf",
+      "shaExact": true,
+      "exact": true,
+      "chars": 589
+    },
+    {
+      "path": "studio/visual-review.json",
+      "sha": "0955b852ad6a33293fc9d54eb6b58c4aa8389624",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1572
+    },
+    {
+      "path": "studio-plate.py",
+      "sha": "ead41af46cf2f19dd53db46b7c2d6e57be2bdec1",
+      "shaExact": true,
+      "exact": true,
+      "chars": 1561
+    }
+  ],
+  "wholeVisual": "HOLD",
+  "sourceBareOnly": true,
+  "physicalSupport": false,
+  "waterPressureOrFlowFunction": false,
+  "registry": false,
+  "placement": false,
+  "estimate": false,
+  "thirdPartyPDFPhotoBytes": false
+}

@@ -1,0 +1,378 @@
+{
+  "terminal": "EXACT_ORIGINAL_DEDUP_ARCHIVE_LOCAL_VERIFIED",
+  "archiveBytes": 381025,
+  "archiveSHA256": "009290c5d3e0afb1097e19e43cb76b1df83330a75ab4e93c501a93d76b872729",
+  "logicalFiles": 47,
+  "uniqueFiles": 39,
+  "dedupHardlinks": 8,
+  "logicalOriginalBytes": 1617313,
+  "originalEveryMemberByteExact": true,
+  "files": [
+    {
+      "name": "actual/a0-inkscape.log",
+      "bytes": 3636,
+      "sha256": "777cd7c7caee2f837e82fcda36f06e8cddfe0b8c3f6b644a3c20b6049a04c4b6",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/a0.crop.png",
+      "bytes": 48596,
+      "sha256": "bfb574f470827b390a87ac9c875dab95a236acec1412f87f28e71793337ebcf7",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/a0.crop.svg",
+      "bytes": 126557,
+      "sha256": "f202faf280ffea6bbae8a7e18b292057a0a13f36476223bc45bb1aab51f193c7",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/a0.fragment.txt",
+      "bytes": 126547,
+      "sha256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/a1-inkscape.log",
+      "bytes": 3636,
+      "sha256": "38aad71540972321732508ab3f79a16404a13b124fcb92fabeb9f9abc876599d",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/a1.crop.png",
+      "bytes": 48596,
+      "sha256": "bfb574f470827b390a87ac9c875dab95a236acec1412f87f28e71793337ebcf7",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/a0.crop.png"
+    },
+    {
+      "name": "actual/a1.crop.svg",
+      "bytes": 126557,
+      "sha256": "f202faf280ffea6bbae8a7e18b292057a0a13f36476223bc45bb1aab51f193c7",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/a0.crop.svg"
+    },
+    {
+      "name": "actual/a1.fragment.txt",
+      "bytes": 126547,
+      "sha256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/a0.fragment.txt"
+    },
+    {
+      "name": "actual/b-inkscape.log",
+      "bytes": 3636,
+      "sha256": "4f07debaac2d3967733c1e096f9daa1df14dcc18f98aa19896a800f9de439259",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b-query-inkscape.log",
+      "bytes": 3636,
+      "sha256": "4aebaa385598e8dce258696e06f281953f628c4dd5c98c373da1f65bad4515b4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b-query.crop.png",
+      "bytes": 58214,
+      "sha256": "02c272893cbbd2c39f3487461bb6e83a04f67a4e237a5bbb4e611355c41a0978",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b-query.crop.svg",
+      "bytes": 127764,
+      "sha256": "fd60a3681660e580f618991c77c7c537f49a78a56b794e8003caf0c1f14a33cf",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b-query.csv",
+      "bytes": 18181,
+      "sha256": "142a4ed50182fb66e7d43442a68c696709989eab26a83f8d9b62fc3e014e3a86",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b.crop.png",
+      "bytes": 58214,
+      "sha256": "02c272893cbbd2c39f3487461bb6e83a04f67a4e237a5bbb4e611355c41a0978",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/b-query.crop.png"
+    },
+    {
+      "name": "actual/b.crop.svg",
+      "bytes": 127382,
+      "sha256": "dba61d56a2b377bc2e7efd402baee18d7aa4f4cbb14284e35d855ebcf582f108",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/b.fragment.txt",
+      "bytes": 127372,
+      "sha256": "5c6f81648ad242492044f58bf9eeca55428476f607238a6035a04b833358baa4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/independent-crop.json",
+      "bytes": 1195,
+      "sha256": "f10b3e411b8dba8bed6c90dbd88d440bc6f403ae04465d436478fa2871146214",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/manifest.json",
+      "bytes": 1666,
+      "sha256": "e44be55a4591cb77863b031425cde4297c5bf642bc50439704f29544a542719c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/observation.json",
+      "bytes": 10533,
+      "sha256": "325839179bb3820a9b1e118d8d2d40b874c407e15e1b331fcd1a11fcfd5f6943",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/receipt.json",
+      "bytes": 1223,
+      "sha256": "f9a23987988a236b8d84dc9218988f9c33c9471d00267d3f9817a4165013cac1",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "actual/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/build-dedup.py",
+      "bytes": 2871,
+      "sha256": "5cd08679848f7a9bd9404f6010bbd0fe15fee00b706289d24d74eaf9be316b61",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.json",
+      "bytes": 1825,
+      "sha256": "e098cd42c792af5084f357a0ea4d67d30ec1d5fab55bdaee6265b9a8ab5e2aa5",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "independent/independent.py",
+      "bytes": 4006,
+      "sha256": "4b4d03982e94731fb1f06680c33deaced3f9dc4bbd7a8837a90b03f0cebee6d0",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-hold/independent-hold-diagnosis.json",
+      "bytes": 1773,
+      "sha256": "e010bc9a938793a2ac56297bdfbceb038fd0bc064cda90e3d012f11cefd559a6",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-hold/observation.json",
+      "bytes": 10533,
+      "sha256": "325839179bb3820a9b1e118d8d2d40b874c407e15e1b331fcd1a11fcfd5f6943",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/observation.json"
+    },
+    {
+      "name": "prior-hold/primary-common-prefix.fragment.txt",
+      "bytes": 126547,
+      "sha256": "809783d0938725dfc7542c4f35f29ad9171c48ff7a0e0830cd4d3dbf54859af4",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/a0.fragment.txt"
+    },
+    {
+      "name": "prior-hold/receipt.json",
+      "bytes": 1161,
+      "sha256": "d0f433fb2a66178255b0d7177a9e2df9c2299b070c0aff6e616cdc239f83412b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "prior-hold/source.canonical.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "mode": "0o644",
+      "dedupHardlinkTo": "actual/source.canonical.json"
+    },
+    {
+      "name": "report/compare.py",
+      "bytes": 3020,
+      "sha256": "bdf665ce0ad727f4b0f313484739dbfc7f34620cc7ac3fb89193fe93b765cd5a",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "report/receipt.json",
+      "bytes": 757,
+      "sha256": "936f5b9a6421f0d8a04d0d7e803a9a4a77333c13312400ed44344946aeb8dec5",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "report/zone6-comparison-report.png",
+      "bytes": 167689,
+      "sha256": "b0f5763d7bee673a051befcecea61b4fc3124f9b5168a37ca64c0c65f721a820",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/payload/hibikiZone6BoundaryMarkReferenceV1.test.ts",
+      "bytes": 3583,
+      "sha256": "c0afb9b93327abd04d80d5d89aafa1cdadc361964f921ec6109f898eaa8bc027",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/payload/hibikiZone6BoundaryMarkReferenceV1.ts",
+      "bytes": 6404,
+      "sha256": "7b18b26054d90e6e853c66ba52a4d1cf763168dbee6995026e1e428170297d75",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.log",
+      "bytes": 238,
+      "sha256": "c10ca625da773053c7f33df6fb6873f7dd1ecba54c3c4b55bb3ed019bad5b57b",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/actual-worker.test.ts",
+      "bytes": 2786,
+      "sha256": "b46c5de5fe4002e4981b3055f4fcdbf02b94deee3cac09e3f22327017b319fec",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/independent-crop.py",
+      "bytes": 7224,
+      "sha256": "ef5a29ce03626091c9280cbaf8cf512c297d211d42c59f220a8a317a30f67747",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/run-actual.py",
+      "bytes": 2287,
+      "sha256": "b79dc520a24501817e233f452b63df530901e9b4950b4514f4da21c7fc6213b8",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/source-pins.json",
+      "bytes": 879,
+      "sha256": "5bd43ee8f25a28d5372ae888f41ee865945d8ff91782b5855101f7fba751fd9a",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "source-proof/runners/stage-target-tsc.py",
+      "bytes": 9362,
+      "sha256": "805ca09e83cb57d711047d37bcc51ee108cd23f21ed73fa0ce46e4e615de8640",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-app-tsc.json",
+      "bytes": 498,
+      "sha256": "73709c1f5e5928c1ff2df78ce92702f4ff137d34fcc2d7c549a0157a757f5212",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-app-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-node-tsc.json",
+      "bytes": 500,
+      "sha256": "3aebafdbd5ee9caf684b6fe95f6d4f40f510495273145ab1b34f39be68ca498a",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-node-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "dedupHardlinkTo": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-app-tsc.log"
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-stage.json",
+      "bytes": 1082,
+      "sha256": "d399f72d2ba46278a584c3474315ce8bef11c7bccc45502e67e295857b9a0866",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-target.json",
+      "bytes": 769,
+      "sha256": "8690b2cfa9f3a875d7f2669f6b73ec4eb24758ddd53ee91aaa4d85a56b75e7c1",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    },
+    {
+      "name": "validation/hibiki-zone6-boundary-mark-v1-direct-1352-target.log",
+      "bytes": 243,
+      "sha256": "1bb9f293888f75e6ff02d5bf23d411e4c2feb9ad64011248caee2c010590c7b4",
+      "mode": "0o644",
+      "dedupHardlinkTo": null
+    }
+  ],
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "offset": 0,
+      "bytes": 90000,
+      "sha256": "e422fee33cdd4a79691b959264d55ae013901979416745fbd07a2e7b01a239a5",
+      "git": "c3dfc88a54cefcbea06dd2cbb5e2b7bc74b27047"
+    },
+    {
+      "name": "part-001.bin",
+      "offset": 90000,
+      "bytes": 90000,
+      "sha256": "6fcaff2e694c9b614a813d539aa584fffce10b0af37ecb7c5489ed29fe7db207",
+      "git": "20a66ee8526cc348e3660bb67f66ee35bf5a4aa8"
+    },
+    {
+      "name": "part-002.bin",
+      "offset": 180000,
+      "bytes": 90000,
+      "sha256": "fb6f534378a72d0ee4c7ad7da23969000ae4a89fdac7d8ad3250b74a4df980fc",
+      "git": "aeba73a6bb5bedc1d15eef499dda3fbfc144aeea"
+    },
+    {
+      "name": "part-003.bin",
+      "offset": 270000,
+      "bytes": 90000,
+      "sha256": "a41957a31a16e5e7e1e489156e00dd3f2adfd15f37e7214c64a6805108867db2",
+      "git": "d662f6d76b24c59adccaa167b39038f7d64ee27e"
+    },
+    {
+      "name": "part-004.bin",
+      "offset": 360000,
+      "bytes": 21025,
+      "sha256": "b37dac99d6df470272ea9468bc9c6124a6dd7ae1b8cfba75abfcb48bd65bdb86",
+      "git": "2da58d7d5e58a9485e49885728a7924eed4ffd74"
+    }
+  ]
+}

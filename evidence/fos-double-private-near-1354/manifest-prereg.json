@@ -1,0 +1,100 @@
+{
+  "terminal": "FOS_DOUBLE_PRIVATE_NEAR_1354_EXACT_STAGE_ONLY_TARGET_STATIC_RAW_GATES_PREREG",
+  "baseCommit": "86492f33eda8ab3da9a9085f59d031610f2a8e97",
+  "base": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "candidate": [
+    1354,
+    "cbd6590a1e1101b6e66ffa71232f8723de8850deca82f6be3320bf4089b81ab0"
+  ],
+  "historicalPureSourceManifest": "6a965268a0435a66b166ccb8cffb5888c87a7d9c",
+  "sourceDelta": [
+    [
+      "src/lib/__fixtures__/fos-double-9999-8181rk1512-unadopted-near.glb",
+      "1fc4a60e200c52f7c969e2ed102f8e18052831eb"
+    ],
+    [
+      "src/lib/fosDoublePrivateNear.test.ts",
+      "13b020e9369e7bd8711f0fba09c4ab696a08591a"
+    ],
+    [
+      "src/lib/fosDoublePrivateNear.ts",
+      "21ee9a73ac2af31af0ae3cd84326f738d65ed885"
+    ],
+    [
+      "src/lib/fosDoublePrivateTrialDescriptor.ts",
+      "a48ac4b116dfa10e5b3621d78bf7f8d239e74df0"
+    ]
+  ],
+  "allExistingSourcePathsExact": true,
+  "historicalRelevantEightDependencyHashesExact": true,
+  "actualStageOnly": true,
+  "allNewCandidateTestsNotYetExecuted": true,
+  "plannedTargetFiles": 5,
+  "expectedTargetTests": 23,
+  "plannedStaticBuildFlags": [
+    "off",
+    "floor",
+    "atelier",
+    "hibiki"
+  ],
+  "plannedStaticEightEachExact": true,
+  "plannedRaw18EachABA": true,
+  "plannedRaw54DirectByteExactAdopted1350": true,
+  "sourcePrivateUIPlanGit": "ac43c3cb88916b2b5f16c3d25937ce68a753ba0b",
+  "privateUIImplementationNotExecuted": true,
+  "files": [
+    {
+      "path": "stage.py",
+      "git": "74c441d8091b31b2aab8e8de01b0e4e5ecad03a3",
+      "sha256": "51cdb6bd940845a59cf8b2a3f3ebe0fd3246c80e64ce26bc23b441d8fab5f4fd",
+      "bytes": 8105,
+      "readbackExact": true
+    },
+    {
+      "path": "stage.json",
+      "git": "97ee050fffaa9f95fb5f1dd50d6b120fa58f4c2e",
+      "sha256": "6a80476c62ca26669dcfe7bff0100aeb7495ac13639064179813f09c36e815a3",
+      "bytes": 3033,
+      "readbackExact": true
+    },
+    {
+      "path": "build-gates.py",
+      "git": "47acc97e55ac1f00dae6aba9a7a222ebd6f0895a",
+      "sha256": "722bc000d44251b05f40faf81d051e22ac8d1d0b0a7730699912fbee12b49304",
+      "bytes": 2239,
+      "readbackExact": true
+    },
+    {
+      "path": "raw.worker.ts",
+      "git": "12a9786c30173a4b5d0c33bd9e60373c25ed95bf",
+      "sha256": "0a2ca8e7f1b08a67345454277cf7cd6022b305856e960e3a773a07308e6320c5",
+      "bytes": 7587,
+      "readbackExact": true
+    },
+    {
+      "path": "raw-gates.py",
+      "git": "02d66fe4a453308707e189dd50e0bab2613858f7",
+      "sha256": "eeae5829c0f56d7602ad22b8176cb774c8774ce0cc692d9fecd39754234b83f3",
+      "bytes": 4454,
+      "readbackExact": true
+    },
+    {
+      "path": "PRIVATE-UI-PLAN.md",
+      "git": "ac43c3cb88916b2b5f16c3d25937ce68a753ba0b",
+      "sha256": "33b7729d535608c25a4511a3eea0a8dcade9cde86bb8c01c36e66d8bd5c7dd67",
+      "bytes": 7830,
+      "readbackExact": true
+    }
+  ],
+  "normalRegistryAdmission": false,
+  "ordinaryAppImport": false,
+  "nativeMutation": false,
+  "placementAdmission": false,
+  "publicActivation": false,
+  "stockOrPriceAdmission": false,
+  "physicalSupportAdmission": false,
+  "adoption": false
+}

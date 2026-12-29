@@ -1,0 +1,80 @@
+{
+  "terminal": "FOS_DOUBLE_PRIVATE_NEAR_1354_STAGED_EXACT_FOUR_ADDITIONS_ONLY",
+  "base": [
+    1350,
+    "984185870579f946522b7089caaf0991e348b54f679b8b778529a1fccd61e025"
+  ],
+  "baseCommit": "86492f33eda8ab3da9a9085f59d031610f2a8e97",
+  "source": [
+    1354,
+    "cbd6590a1e1101b6e66ffa71232f8723de8850deca82f6be3320bf4089b81ab0"
+  ],
+  "sourceExact": true,
+  "delta": {
+    "src/lib/__fixtures__/fos-double-9999-8181rk1512-unadopted-near.glb": {
+      "old": null,
+      "new": {
+        "sha256": "0745b2915d4b186dfc26d07ee5c377213918470489ea6cc22481fa8ad3708efc",
+        "git": "1fc4a60e200c52f7c969e2ed102f8e18052831eb",
+        "bytes": 32204,
+        "mode": "100644"
+      }
+    },
+    "src/lib/fosDoublePrivateNear.test.ts": {
+      "old": null,
+      "new": {
+        "sha256": "ac421336b09eac3207150e49bd71ac94536b24134af6b2bf07139d42c44b7c8f",
+        "git": "13b020e9369e7bd8711f0fba09c4ab696a08591a",
+        "bytes": 7295,
+        "mode": "100644"
+      }
+    },
+    "src/lib/fosDoublePrivateNear.ts": {
+      "old": null,
+      "new": {
+        "sha256": "e2c29f55533252961b31bd0825b2d2ec1c8b9a55129d103f4388cd7eefcaa40e",
+        "git": "21ee9a73ac2af31af0ae3cd84326f738d65ed885",
+        "bytes": 6967,
+        "mode": "100644"
+      }
+    },
+    "src/lib/fosDoublePrivateTrialDescriptor.ts": {
+      "old": null,
+      "new": {
+        "sha256": "a2f2c23b09763a737a557e33d8e1c931472f4e7c9f568008782436c9d240668f",
+        "git": "a48ac4b116dfa10e5b3621d78bf7f8d239e74df0",
+        "bytes": 6946,
+        "mode": "100644"
+      }
+    }
+  },
+  "existingEightDependencyHashesExactHistorical": {
+    "src/types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+    "src/lib/storage.ts": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+    "src/lib/rcs612nTrialContract.ts": "785c7be3f4ecd0524081f193b7ebc5778b275cfb0abeb8c151ab92bf01deb4d1",
+    "src/lib/rcs612nTrialRoles.ts": "44cbcd26416fd761f5c41652ad665b203f9cedeb659ee346fb6eba7eaaa9a271",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/lib/builtinAssets.ts": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+    "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599"
+  },
+  "viteUnchangedSHA": "b2a65d987bfef70924b4eac0db4a25bf3d2706a5d68d94d9d4e2bce4c89483c5",
+  "allExistingSourcePathsExact": true,
+  "privateMeasurementContractOnly": true,
+  "normalCatalogOrRegistryAdmission": false,
+  "applicationRuntimeImport": false,
+  "placementAdmission": false,
+  "actualBrowser": false,
+  "targetFiles": [
+    "src/lib/fosDoublePrivateNear.test.ts",
+    "src/lib/rcs612nTrialContract.test.ts",
+    "src/lib/rcs612nCatalogTrial.test.ts",
+    "src/lib/rcs612nAppTrial.test.ts",
+    "src/lib/w900AppTrial.test.ts"
+  ],
+  "expectedTargetCounts": [
+    5,
+    23
+  ],
+  "adoption": false
+}

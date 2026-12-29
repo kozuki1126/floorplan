@@ -1,0 +1,43 @@
+{
+  "terminal": "LOCAL_BARE_GEOMETRY_RECOGNIZABLE_WHOLE_PRODUCT_VISUAL_HOLD",
+  "scope": "One actual render; post-view descriptive ROI only, not preset quality threshold. No manufacturer photo repro, no hanger/clamp, no flow path or installation.",
+  "visible": "Both symbolic open-looking blind socket mouths, metallic cylinder and cap recognizable; deliberate absence of clamp/hanger/label disqualifies whole-product likeness.",
+  "defects": [
+    "Upper cap is strongly overbright and polygon facets are visible; top silhouette/ports recognizable but finish unrealistic.",
+    "Body is uniformly gray metallic and grainy; real product finish not calibrated.",
+    "No mounting/hose/hanger or clamp or manufacturer branding is depicted. Bare reference not operating product or installed fixture."
+  ],
+  "descriptive": {
+    "body": {
+      "postViewROI": [
+        230,
+        185,
+        290,
+        431
+      ],
+      "meanLumaDN": 182.07212086720867,
+      "stdLumaDN": 5.435337721377492,
+      "allRGBAtLeast245Fraction": 0.0
+    },
+    "upperCap": {
+      "postViewROI": [
+        218,
+        85,
+        302,
+        106
+      ],
+      "meanLumaDN": 228.50302074829932,
+      "stdLumaDN": 27.568178100362992,
+      "allRGBAtLeast245Fraction": 0.5153061224489796
+    }
+  },
+  "sourceCameraPreflight4GatesPassed": true,
+  "sourceFirstHitOUT": 92,
+  "sourceFirstHitIN": 96,
+  "actualModelUnchanged": true,
+  "memAvailableBeforeKiB": 5369120,
+  "reportedCyclesPeakMB": 30.54,
+  "notProcessRSS": true,
+  "wholeVisualAdmission": false,
+  "physicalSupport": false
+}
