@@ -1,0 +1,42 @@
+{
+  "terminal": "INDEPENDENT_SCREEN_NO_FULL_TRIAL_BOTH_POLICIES_FAILED",
+  "A0A1DecodedRawCountOwnerExact": true,
+  "A0DecodedSHA": "e38ff3b76711750b61302d985f5199b959dd632dfbffb6b6c5298226871499c2",
+  "policies": [
+    {
+      "policy": "C05",
+      "failedGates": [
+        "meanSamples"
+      ],
+      "meanSamples": 123.95444444444445,
+      "noiseRatios": {
+        "floor": 0.720113603463249,
+        "wall": 0.8707327936283388,
+        "cloth": 0.8384497176756476
+      },
+      "earlyStopFraction": 0.13680555555555557,
+      "renderRatio": 1.233450140359378,
+      "wallRatio": 1.0328237707849233,
+      "peakRssRatio": 0.999428230497688
+    },
+    {
+      "policy": "C10",
+      "failedGates": [
+        "wallNoise",
+        "clothNoise"
+      ],
+      "meanSamples": 80.76666666666667,
+      "noiseRatios": {
+        "floor": 0.8418650821005605,
+        "wall": 1.1421834473001657,
+        "cloth": 1.2312200700450275
+      },
+      "earlyStopFraction": 0.8159722222222222,
+      "renderRatio": 0.9486832358015929,
+      "wallRatio": 0.9002610023323105,
+      "peakRssRatio": 0.9999627106846318
+    }
+  ],
+  "decision": "None merits a full trial under frozen gates. C05 near max and mean exceeds120; C10 wall/cloth proxy worsens. Fixed96 remains honest prior baseline; no threshold retune, no full image quality claim.",
+  "wholeVisualAdmission": false
+}

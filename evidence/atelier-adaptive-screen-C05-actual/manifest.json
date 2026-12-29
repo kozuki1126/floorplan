@@ -1,0 +1,116 @@
+{
+  "terminal": "SMALL_SCREEN_C05_ACTUAL_ORIGINALS_PLUS_DERIVATIVES_ONLY",
+  "archiveSHA256": "3138b5958f932639c72a8e1d39d3ac1d6e1760df12c92a8adcce2fb9f86362d4",
+  "archiveBytes": 384747,
+  "files": [
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05/C05.png",
+      "bytes": 32778,
+      "sha256": "66351469c6ece6df1ed668b8a2a8422cf1086da925edeae987981e66fb5b7328",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05/C05.exr",
+      "bytes": 178395,
+      "sha256": "9f603040a34bd890d7e5a554b5ec016f1a0d38ac8e9ddcf0332063c0546802dc",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05/owner-mask.npz",
+      "bytes": 7654,
+      "sha256": "eb480dca8b23b38371fbb0812b0321dc39f1bd7dd325dde277e6611f9c266d38",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05/small-owner.npy",
+      "bytes": 14528,
+      "sha256": "a37eade88782935b55d4d04414a43466dbdb8b962d7f600e7556dddeec751217",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05/receipt.json",
+      "bytes": 46364,
+      "sha256": "304febf6f7708f8f5e1400a871a38f9955050322415ab9f567b76dc1dc153011",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05-perf.json",
+      "bytes": 254,
+      "sha256": "479eb8bc7863c28ec22bc505e8e7ed882276f8cc1fc42a5302422dfca764d9a6",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-actual-v1/C05-render.log",
+      "bytes": 29238,
+      "sha256": "804f94dcb2b19fbbd9b26f370e59476a3b1ac65d8c8b6cd427bf89e3b732cd96",
+      "decodedDerivative": false
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-derived-v1/C05/combined-rgb.npy",
+      "bytes": 172928,
+      "sha256": "d4331dac9e26f578946659514b3bd9c408372b0b2a49b2de2d405eaa9286e067",
+      "decodedDerivative": true
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-derived-v1/C05/sample-count.npy",
+      "bytes": 28928,
+      "sha256": "231e09b0b5dc6fca9df9442525a186e2e9a7e5ef02b571144038a48475b36863",
+      "decodedDerivative": true
+    },
+    {
+      "path": "atelier-adaptive-policy-screen-derived-v1/C05/derivative-receipt.json",
+      "bytes": 998,
+      "sha256": "53d6c18997719127b7f92bdddb2456933cb79bebf1480a7e3b451e8f165c1dcd",
+      "decodedDerivative": true
+    }
+  ],
+  "parts": [
+    {
+      "local": "/tmp/atelier-adaptive-screen-C05-part000.bin",
+      "bytes": 100000,
+      "sha256": "1943947b83f9d60adcf236a1064d2bd4642e7bee1332de553294a9d0bc38c129",
+      "gitBlob": "aaca41005f19682837ccb2a4ad9e253abbd218a7"
+    },
+    {
+      "local": "/tmp/atelier-adaptive-screen-C05-part001.bin",
+      "bytes": 100000,
+      "sha256": "0dabd8a464a7fdd7d484dc68fba00e362a6a7c63fcfc3841313d0d7fb333e536",
+      "gitBlob": "b831dbef8adba1993e1845e74883b19bf61103bb"
+    },
+    {
+      "local": "/tmp/atelier-adaptive-screen-C05-part002.bin",
+      "bytes": 100000,
+      "sha256": "9cbbc3c3282329f0cfc55f26a398109c274b2744118a7d531fbac64270421bc1",
+      "gitBlob": "11909f3a481ac5f5c573b20e9d7e200296023e6f"
+    },
+    {
+      "local": "/tmp/atelier-adaptive-screen-C05-part003.bin",
+      "bytes": 84747,
+      "sha256": "e2e50806217b952aa01f83a8ff65930fc78a71f04e32ba76c23203970ecf0511",
+      "gitBlob": "c0c4411d23f96955b324a9b63cb9d8c5387da04e"
+    }
+  ],
+  "sourceManifestGit": "cddf42779304f3bcb8609332939405d330a86b85",
+  "priorAdaptive192HOLD": true,
+  "fullHistoricalParityClaim": false,
+  "wholeVisualAdmission": false,
+  "map": [
+    {
+      "path": "evidence/atelier-adaptive-screen-C05-actual/part000.bin",
+      "sha": "aaca41005f19682837ccb2a4ad9e253abbd218a7"
+    },
+    {
+      "path": "evidence/atelier-adaptive-screen-C05-actual/part001.bin",
+      "sha": "b831dbef8adba1993e1845e74883b19bf61103bb"
+    },
+    {
+      "path": "evidence/atelier-adaptive-screen-C05-actual/part002.bin",
+      "sha": "11909f3a481ac5f5c573b20e9d7e200296023e6f"
+    },
+    {
+      "path": "evidence/atelier-adaptive-screen-C05-actual/part003.bin",
+      "sha": "c0c4411d23f96955b324a9b63cb9d8c5387da04e"
+    }
+  ],
+  "verification": "exact original local tar readback; derivative arrays labeled, binary Git OIDs exact; parent attached path readback"
+}
