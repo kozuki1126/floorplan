@@ -1,0 +1,105 @@
+{
+  "schema": "floor-point-ghost-precision-v2-resource-recovery-prereg-v1",
+  "terminal": "GHOST_PRECISION_V2_RESOURCE_ONLY_RETRY_PREREG",
+  "source": [
+    1317,
+    "c70aba0eb49005fb1e50b2869d450c227c74355ac690c5c11bd5f24326faa6ce"
+  ],
+  "adopted": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "sourcePrereg": "4268c6fbdae645278a778e8f5ac22a859288a01b",
+  "priorActual": {
+    "terminal": "HOLD",
+    "rootResult": {
+      "testFilesPassed": 12,
+      "testFilesExpected": 13,
+      "testsPassed": 164,
+      "testsExpected": 165
+    },
+    "sourceExact": true,
+    "actualExit": 1,
+    "observedFailure": "ENOENT on actual Vitest test at evidence/fictional-store-audit-20261227/ramen.floorplan.json. First read failed before HIBIKI read. Both required native inputs absent from restored sparse checkout. No distinct code assertion reported. New candidate not adopted.",
+    "originals": [
+      {
+        "path": "/tmp/floor-point-ghost-precision1317-v2-target.json",
+        "bytes": 1223,
+        "sha256": "e610180ca1183a875dee5743815b1290510cc25ee45d2abc5dd5f175de3063d0",
+        "git": "a8f4dc16ce199a17609324e40ff0815a6bac4b8d"
+      },
+      {
+        "path": "/tmp/floor-point-ghost-precision1317-v2-target.log",
+        "bytes": 1540,
+        "sha256": "105d5444f475a89e28617cad938603d30589b110b61530d69d823347bb37ec2f",
+        "git": "94979a332b7643d248fd791356c91cb5fb9fc19f"
+      },
+      {
+        "path": "/tmp/floor-point-ghost-precision1317-v2-stage.json",
+        "bytes": 1351,
+        "sha256": "d442c943b2338684be6568575ed09f1bac4475735262e8247cc489e8ca26bdda",
+        "git": "6eb1e7eaf79eaa5f46351fc8c8ce484e83a79124"
+      }
+    ],
+    "rawPreservedByteExact": true
+  },
+  "requiredNativeInputs": [
+    {
+      "path": "evidence/fictional-store-audit-20261227/ramen.floorplan.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 38226,
+      "sha256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "git": "304435bc1926646317f9b20b6770f8506897cd1d",
+      "projectId": "business-sample-fictional-ramen-yoru",
+      "name": "架空店舗｜夜凪麺房 YORU",
+      "revision": "2026-12-27T09:45:08.151Z",
+      "fixtures": 24,
+      "levels": [
+        "level_ground"
+      ],
+      "canonicalSourceShape": 4
+    },
+    {
+      "path": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+      "ref": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "bytes": 55795,
+      "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "git": "17b61029a56ad74f28dd3b4ba02adfa8dd1997da",
+      "projectId": "fictional-mini-super-hibiki-20261227",
+      "name": "ひびき市場｜近隣食品小売・日配と冷凍食品",
+      "revision": "2026-12-27T09:00:00.000Z",
+      "fixtures": 28,
+      "levels": [
+        "level_ground"
+      ],
+      "canonicalSourceShape": 4
+    }
+  ],
+  "inputEvidence": "Read exact GitHub file paths at adopted commit ea0849372e0b66490639eb006a2dc92b216df449. Independently checked full delivered UTF-8 bytes, SHA256, Git SHA-1 equals fetch_file sha; fetch_blob direct readback exact; JSON project/revision/version/fixture-count/level recording. No reconstructed or altered data. Source tree actual symlink A/evidence and B/evidence point to sparse restored checkout evidence; root restores only these exact leaf files into those original paths.",
+  "newRunnerFiles": [
+    {
+      "path": "/tmp/run-floor-point-ghost-precision1317-v2-resource-retry.py",
+      "bytes": 5193,
+      "sha256": "627bd63e1dafecb87abbb25253bb6b98a40399f3123e11d1194b409190b47666",
+      "git": "85d916c7821d603ab9eea1dc9ac8573259c8d3b6"
+    },
+    {
+      "path": "/tmp/build-floor-point-ghost-precision1317-v2-resource-retry.py",
+      "bytes": 8396,
+      "sha256": "69cb96cb68dc9c4cd0d3efa667a319a4aa0dc8ddf88211a5c9026c14b46f6660",
+      "git": "1aacf0943c3664fe3323e3af199d6dff30281067"
+    }
+  ],
+  "runnerDesign": "Import exact original V2 stage runner, re-use original exact physical candidate stage and stage receipt, preserve old resource-HOLD raw pins, add independent both A/B resolved resource bytes/identity pre/post check. Only output prefix changes to -resource-retry; source/test target commands flags and 4194304 KiB memory gate unchanged. Target13/165, full502/5059 unchanged. Static original checks retained, re-pinned to resource retry and separate output files. No skipped tests/threshold weakening. Python compile source syntax only.",
+  "rootExecution": [
+    "Restore two original Git blobs at exact adopted file paths under floorplan-restored/evidence; verify raw SHA256 and Git SHA1, no branch ref change or source edits.",
+    "Run python -B /tmp/run-floor-point-ghost-precision1317-v2-resource-retry.py pre; distinct precheck receipt, verify; target; app-tsc; node-tsc; full separately after necessary gates. Preserve all first terminal logs and receipts; new target output only suffix.",
+    "Run python -B /tmp/build-floor-point-ghost-precision1317-v2-resource-retry.py pre; off; floor-a0; floor-b; floor-a1; final serial after resource retry target/TSC PASS. Adopted OFF8 exact/pilot A0/A1 all8 and B7+marker. Browser/actual touch/key/click and native raw4 separate."
+  ],
+  "retryExecuted": false,
+  "sourceModified": false,
+  "testsModified": false,
+  "publicActivation": false,
+  "actualBrowser": false,
+  "adoption": false
+}
