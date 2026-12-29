@@ -1,0 +1,431 @@
+{
+  "schema": "TEN_OLD_GENERATED_SOURCE_STAGE_RELOCATION_V1_PREREG",
+  "terminal": "READONLY_EXACT_SOURCE_METADATA_VERIFIED_ROOT_GUARD_SOURCE_ONLY",
+  "count": 10,
+  "totalTmpAllocatedBytes": 376209408,
+  "estimatedTmpFreedMiB": 358.78125,
+  "sourceMetadataGroups": [
+    {
+      "group": 0,
+      "restore": "/tmp/obsolete-source-relocation10-group0.json.gz",
+      "rawBytes": 3105406,
+      "rawSHA256": "799efa19f2238f8bcf9a1bb03226b8aff583c7a11b8580528c828e27171bec34",
+      "gzipBytes": 718370,
+      "gzipSHA256": "2c79d323df70498c55c42d8d931183e0903f1f5f064e424edba2537e80bd4698",
+      "gzipGit": "0f3d25b970b80afa483ea085c6426aeb016dabfc",
+      "parts": [
+        {
+          "path": "evidence/obsolete-source-stage-relocation10-v1/group0-metadata.json.gz.part00",
+          "git": "e40174b5343d802e72b3d2db2d0d33e7b4530706",
+          "bytes": 491520,
+          "sha256": "6ef5b68c4d0527d56e7184ff6422e6254200993867f33b597d98c90773083f89",
+          "offset": 0
+        },
+        {
+          "path": "evidence/obsolete-source-stage-relocation10-v1/group0-metadata.json.gz.part01",
+          "git": "e12c8f0dc9c0fe0f3a80ba6c1dfe25b610bac7b9",
+          "bytes": 226850,
+          "sha256": "b6a9ab3da99771b76ef935bb33746f07c8a90a56c6df51f34c7efe5109a1309c",
+          "offset": 491520
+        }
+      ],
+      "summary": {
+        "terminal": "OLD_GENERATED_SOURCE_STAGE_RELOCATION_READONLY_MAP_ONLY",
+        "group": 0,
+        "stages": [
+          {
+            "name": "generic-opening-private-ui-1324-private",
+            "old": "/tmp/generic-opening-private-ui-1324-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-private",
+            "source": [
+              1324,
+              "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-stage.json",
+              "git": "a3e0435ee23badde125eac0868315cc9569627e0",
+              "sha256": "adc6fdaaf20a40990acf9ae34ecfc1aec9e14279ab30e8f5827cdc34f570ec1e",
+              "terminal": "GENERIC_PRIVATE_UI_1324_STAGE_EXACT_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37629952,
+            "fileCount": 1398,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "generic-opening-private-ui-1324-action-private",
+            "old": "/tmp/generic-opening-private-ui-1324-action-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-action-private",
+            "source": [
+              1324,
+              "9a1634c07c06fe021a1f39c1cec7d257e2af0a83be37618a4a269675e2a59edf"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-action-actual/receipt.json",
+              "git": "4176daa9f92e1e3b55e65fc00f100ada111049b8",
+              "sha256": "cb8e6b98f591931bc1eebd8fc35ea0369c706696dec2c2cf24335d64a055bca7",
+              "terminal": "GENERIC_PRIVATE_UI_1324_CURRENT_ACTION_RAW_PASS_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37642240,
+            "fileCount": 1399,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "generic-opening-private-ui-1324-injected-tsc-private",
+            "old": "/tmp/generic-opening-private-ui-1324-injected-tsc-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-injected-tsc-private",
+            "source": [
+              1324,
+              "2d55ce3542730d733f0fd0c70b9c5d1319c01771d5c36afc3950ec962503291b"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-private-injected-app-tsc.json",
+              "git": "38e4f8c601c299c15a1aefb645421c5e0cd18a0d",
+              "sha256": "49976a41683632142448fe37fb4e5d445e5aafd5bb836ba8247681ab9274e7a6",
+              "terminal": "HOLD",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37629952,
+            "fileCount": 1398,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "generic-opening-private-ui-1324-v2-action-private",
+            "old": "/tmp/generic-opening-private-ui-1324-v2-action-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-v2-action-private",
+            "source": [
+              1324,
+              "fcf815181141e38456977f6447189da11d4faa4d17518cd6e6890566d5c68b13"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-v2-action-actual/receipt.json",
+              "git": "cf90970e9175b0add3c02d8c2b90e4a721aa95af",
+              "sha256": "0528e9bbc262c01d32c7f33a0fddc6841add4d40ab0f413dfc50185b5412637b",
+              "terminal": "GENERIC_PRIVATE_UI_1324_V2_CURRENT_ACTION_RAW_PASS_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37646336,
+            "fileCount": 1399,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "generic-opening-private-ui-1324-v2-injected-tsc-private",
+            "old": "/tmp/generic-opening-private-ui-1324-v2-injected-tsc-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-v2-injected-tsc-private",
+            "source": [
+              1324,
+              "258d7a62506b4ad8b3291104b8ac10efa782547b2954d790db876973ddd8ed60"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-v2-private-injected-app-tsc.json",
+              "git": "deed89e8601bd9585deb83e1a1d27582de5ad4b8",
+              "sha256": "b7bbbceafb99555f0603240c89f9e1ab7c013f763474486ef8d167957af0d503",
+              "terminal": "PRIVATE_INJECTED_APP_TSC_PASS_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37634048,
+            "fileCount": 1398,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          }
+        ],
+        "bytes": 188182528,
+        "references": {
+          "filesScanned": 1145,
+          "hits": [
+            {
+              "path": "/tmp/run-catalog-support-compact1319.py",
+              "candidates": [
+                "catalog-support-compact1319-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            },
+            {
+              "path": "/tmp/run-generic-opening-private-ui-1324-restored.py",
+              "candidates": [
+                "generic-opening-private-ui-1324-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            },
+            {
+              "path": "/tmp/run-generic-opening-private-ui-1324.py",
+              "candidates": [
+                "generic-opening-private-ui-1324-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            }
+          ],
+          "currentActiveDirectReferences": 0,
+          "scope": "Recorded current and explicit future paths only; root must attest no active consumer, historical rerun requiring physical stage must restore."
+        }
+      }
+    },
+    {
+      "group": 1,
+      "restore": "/tmp/obsolete-source-relocation10-group1.json.gz",
+      "rawBytes": 3104201,
+      "rawSHA256": "315bbac8c27465e702c22de5ee6232de5376cb48c730a4fc60e2a63bb8954130",
+      "gzipBytes": 711720,
+      "gzipSHA256": "c3273da9055d1d9f23921bd67ca130ffc5187f191d101122f33634cfc16a4b2c",
+      "gzipGit": "02d896f2d4d7c87f20e2fd1388092062e56ae59e",
+      "parts": [
+        {
+          "path": "evidence/obsolete-source-stage-relocation10-v1/group1-metadata.json.gz.part00",
+          "git": "105c26883466a989ef02d04149a2745ba7448a59",
+          "bytes": 491520,
+          "sha256": "d4cdce9e6a512d4dedf7926609b3645b47942c1298e618da783e38a689f99286",
+          "offset": 0
+        },
+        {
+          "path": "evidence/obsolete-source-stage-relocation10-v1/group1-metadata.json.gz.part01",
+          "git": "35233968ba478d8790f730448178886ff8943c28",
+          "bytes": 220200,
+          "sha256": "7db3454f80dd2ef66a6c0fc4435a725dfdeebd9dabc5c8d09ce22b8e211884e3",
+          "offset": 491520
+        }
+      ],
+      "summary": {
+        "terminal": "OLD_GENERATED_SOURCE_STAGE_RELOCATION_READONLY_MAP_ONLY",
+        "group": 1,
+        "stages": [
+          {
+            "name": "generic-opening-private-ui-1324-v2-ssr-matrix-stage-B",
+            "old": "/tmp/generic-opening-private-ui-1324-v2-ssr-matrix-stage-B",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-v2-ssr-matrix-stage-B",
+            "source": [
+              1324,
+              "258d7a62506b4ad8b3291104b8ac10efa782547b2954d790db876973ddd8ed60"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-v2-ssr-matrix-B/receipt.json",
+              "git": "fdaa3ca8dd385d2b5d953bbf9391920f12347e3e",
+              "sha256": "aad9ed98e6578fbb872bb9dbceaf1919a765b64924e646667f7375bf08ca2f64",
+              "terminal": "GENERIC_1324_V2_SSR_B_PASS_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37650432,
+            "fileCount": 1399,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "generic-opening-private-ui-1324-v2-ssr-matrix-stage-A1",
+            "old": "/tmp/generic-opening-private-ui-1324-v2-ssr-matrix-stage-A1",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/generic-opening-private-ui-1324-v2-ssr-matrix-stage-A1",
+            "source": [
+              1324,
+              "fcf815181141e38456977f6447189da11d4faa4d17518cd6e6890566d5c68b13"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/generic-opening-private-ui-1324-v2-ssr-matrix-A1/receipt.json",
+              "git": "c5a2f29fe92d9bd42d8cf471b95cab164271ecf4",
+              "sha256": "38fa9243c35850c2ee20513e1648c30a5aa0f09f44f14020dfbd13de2235969e",
+              "terminal": "GENERIC_1324_V2_SSR_A1_PASS_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37650432,
+            "fileCount": 1399,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "catalog-support-compact1319-native-raw-stage-A0",
+            "old": "/tmp/catalog-support-compact1319-native-raw-stage-A0",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/catalog-support-compact1319-native-raw-stage-A0",
+            "source": [
+              1317,
+              "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/a3-raster-imagebitmap-1317-root-adoption-proof.json",
+              "git": "216ecc8a45a20cfad530f68c936f8a751d081330",
+              "sha256": "ed0ba44837e213b91522ccfaf50fea090542ae24071f3028306752b9073e3a2e",
+              "terminal": "ROOT_VERIFIED_ADOPTED_A3_IMAGEBITMAP_BASE",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37572608,
+            "fileCount": 1392,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "catalog-support-compact1319-native-raw-stage-B",
+            "old": "/tmp/catalog-support-compact1319-native-raw-stage-B",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/catalog-support-compact1319-native-raw-stage-B",
+            "source": [
+              1319,
+              "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/catalog-support-compact1319-stage.json",
+              "git": "2c8519c9999f4407548a9c75a2dba29275853439",
+              "sha256": "5f9b75b737ed6d99c2948d61bf49380fd271317bbb05b9629b5e0ded62752079",
+              "terminal": "CATALOG_SUPPORT_COMPACT_1319_STAGE_EXACT_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37580800,
+            "fileCount": 1394,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          },
+          {
+            "name": "catalog-support-compact1319-private",
+            "old": "/tmp/catalog-support-compact1319-private",
+            "destination": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/catalog-support-compact1319-private",
+            "source": [
+              1319,
+              "b265f62c0158a0f59a62e4a74444c1d992d7b79e61830f5ab69bcc5ea772d123"
+            ],
+            "historicalReceipt": {
+              "path": "/tmp/catalog-support-compact1319-stage.json",
+              "git": "2c8519c9999f4407548a9c75a2dba29275853439",
+              "sha256": "5f9b75b737ed6d99c2948d61bf49380fd271317bbb05b9629b5e0ded62752079",
+              "terminal": "CATALOG_SUPPORT_COMPACT_1319_STAGE_EXACT_ONLY",
+              "notToDelete": true
+            },
+            "allocatedBytes": 37572608,
+            "fileCount": 1393,
+            "dirCount": 19,
+            "linkCount": 306,
+            "canonicalSourceExact": true,
+            "allLinksAbsoluteExternalExistingSourceTextOnly": true,
+            "allRegularNlink1": true
+          }
+        ],
+        "bytes": 188026880,
+        "references": {
+          "filesScanned": 1145,
+          "hits": [
+            {
+              "path": "/tmp/run-catalog-support-compact1319.py",
+              "candidates": [
+                "catalog-support-compact1319-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            },
+            {
+              "path": "/tmp/run-generic-opening-private-ui-1324-restored.py",
+              "candidates": [
+                "generic-opening-private-ui-1324-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            },
+            {
+              "path": "/tmp/run-generic-opening-private-ui-1324.py",
+              "candidates": [
+                "generic-opening-private-ui-1324-private"
+              ],
+              "historicalOnly": true,
+              "guardResolveSelf": false
+            }
+          ],
+          "currentActiveDirectReferences": 0,
+          "scope": "Recorded current and explicit future paths only; root must attest no active consumer, historical rerun requiring physical stage must restore."
+        }
+      }
+    }
+  ],
+  "readOnlyAudit": {
+    "path": "evidence/obsolete-source-stage-relocation10-v1/verify-obsolete-source-relocation10.py",
+    "restore": "/tmp/verify-obsolete-source-relocation10.py",
+    "git": "f1401aa9d77c1e933f88181eec30098ce6a40051",
+    "actualReadOnlyInventoryCompleted": true
+  },
+  "guard": {
+    "path": "evidence/obsolete-source-stage-relocation10-v1/guard-obsolete-source-relocation10.py",
+    "restore": "/tmp/guard-obsolete-source-relocation10.py",
+    "git": "29bcc0b62a5059bba16a5a10c11d8e44f8e05dba",
+    "sha256": "4eb3044a65757202587056ddd6d6ddbd33e840d4b72682ee030fd10cc7a65c41",
+    "bytes": 11339
+  },
+  "destinationRoot": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1",
+  "destinationMustBeAbsent": true,
+  "sourceScope": "Exactly 10 historical generated test/source stage physical copies; no live user files, no raw actual output directories, no repo or shared symlink target. All src canonical digests equal old source/transform receipts; historical HOLD is preserved. All regular file hashes SHA/Git, symlink absolute text, modes/uid/gid/mtimeNs/ctimeNs/dev/ino/nlink frozen. Old source stages remain reachable via new absolute symlink after verified relocation. Remote new raw byte archive not claimed: physical destination is the preserved bytes, metadata remote maps.",
+  "refs": {
+    "filesScanned": 1145,
+    "hits": [
+      {
+        "path": "/tmp/run-catalog-support-compact1319.py",
+        "candidates": [
+          "catalog-support-compact1319-private"
+        ],
+        "historicalOnly": true,
+        "guardResolveSelf": false
+      },
+      {
+        "path": "/tmp/run-generic-opening-private-ui-1324-restored.py",
+        "candidates": [
+          "generic-opening-private-ui-1324-private"
+        ],
+        "historicalOnly": true,
+        "guardResolveSelf": false
+      },
+      {
+        "path": "/tmp/run-generic-opening-private-ui-1324.py",
+        "candidates": [
+          "generic-opening-private-ui-1324-private"
+        ],
+        "historicalOnly": true,
+        "guardResolveSelf": false
+      }
+    ],
+    "currentActiveDirectReferences": 0,
+    "scope": "Recorded current and explicit future paths only; root must attest no active consumer, historical rerun requiring physical stage must restore."
+  },
+  "workspaceResource": {
+    "measuredEarlierRelocatedStageOverheadBytes": [
+      1433600,
+      1433600
+    ],
+    "estimatedTenExtraBytes": 14336000,
+    "currentWorkspaceObservedFreeBytes": 829100032,
+    "expectedPostCopyFreeApproxBytes": 438554624,
+    "baselineWorkspaceReserveBytes": 419430400,
+    "preflightNeedBytes": 812417024,
+    "perStageNeed": "estimated stage allocation + 402MiB, and actual post-copy free at least400MiB before exchange",
+    "scope": "New relocation disk planning only; render memory/disk gates unchanged. Previous ext4 overhead 1.43MB each from two actual relocations; new exact copied size/free must be measured."
+  },
+  "verifyCommand": "python -B /tmp/guard-obsolete-source-relocation10.py --verify-only",
+  "rootRelocateCommand": "python -B /tmp/guard-obsolete-source-relocation10.py --root-authorized-relocate-old-generated-stages --no-active-consumer-attested --remote-map-readback-attested",
+  "rootRestoreCommand": "python -B /tmp/guard-obsolete-source-relocation10.py --root-authorized-restore-physical-stage --name <old basename> --no-active-consumer-attested --remote-map-readback-attested",
+  "receipt": "/workspace/scratch/ccdb7c42ce26/relocated-obsolete-source-stages-v1/relocation-receipt.json",
+  "safety": "Sequential per-stage copytree symlinks=True; direct old/destination file bytes SHA/Git and restorable metadata exact pre-exchange, absolute symlink same target text. Linux renameat2 RENAME_EXCHANGE atomically exchanges original directory with precreated absolute symlink; validate alias and backup physical direct bytes + metadata. If post exchange mismatch before backup release, exchange back, remove only temporary symlink. Discard original physical duplicate only after pair reverified; if interrupted during backup deletion leave verified destination and original alias live, never roll back partial original. Restoration from workspace to original temp path then atomic exchange retains workspace copy; restore physical old path before historical guards relying on physical dir. ctime/atime/inode/dev not restorable. Root no active consumer, remote map exact readback, no concurrent heavy; actual not executed.",
+  "noActionByChild": true
+}
