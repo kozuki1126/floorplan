@@ -1,0 +1,136 @@
+{
+  "scope": "Actual hypothetical detail local PASS; original wide BREAD1 actual without POS and prior 95% whole-host overview HOLD unchanged; no native/physical/stock/price/video or whole visual claim.",
+  "historicalWideBREAD1B_SHA256": "a5890d058ed765c2b5491ebb08ebf75f4002737f76ddd97d57e97915695d6975",
+  "historicalWideArchive": "docs/audit-evidence/2026-12-29-mugi-bread1-actual/manifest.json",
+  "actualStaticTree": "5f30bfd3588dda51d339b76aac760f542a6fee43",
+  "priorOverviewHOLDTree": "c2def63581f4ce81849ee89839bc589296bcb737",
+  "sourceAuthorityReference": "4ad61c714cd334a7390d8e498b86d8a0cac9dff4",
+  "archive": "mugi-detail-actual-final.tar.gz",
+  "archiveBytes": 2552068,
+  "archiveSHA256": "03c9b666b65d40d9f370989583e019da146ce9a96f81ba8efe09b012200b4650",
+  "memberReadbackExact": true,
+  "members": {
+    "ACTUAL-DETAIL-RUN-PREREG.md": {
+      "bytes": 3578,
+      "sha256": "b705e19d035b86dba6d773e9e60ece5fea888e6265a7812fac06ba1c14535dd3"
+    },
+    "TWO-SHOT-DETAIL-PREREG.md": {
+      "bytes": 3779,
+      "sha256": "429f6d749f837ae2c3bd045e0df877940c8b9d2f8dfe4b03c033c633cc3cbd84"
+    },
+    "detail-actual-render/A0.png": {
+      "bytes": 530146,
+      "sha256": "42fdf996e827960648b8843f21bab06a9f88f2c3a805cbff01e34b3e6771446f"
+    },
+    "detail-actual-render/A1.png": {
+      "bytes": 530146,
+      "sha256": "3e4d4134784ad841ff5358e6b83ebce14d503b2a2bb06ff56e499eb3f8ea21e8"
+    },
+    "detail-actual-render/B.png": {
+      "bytes": 530515,
+      "sha256": "916d35a9c6638e560ccdf8d1d4d76d3ae8e08f6caa16a6245b2d634847222070"
+    },
+    "detail-actual-render/direct-readback.json": {
+      "bytes": 1215,
+      "sha256": "179edcad930c0d7d39820e8dfb0c68499b7ccfb75b1523ccade1d9dfe16f7a9b"
+    },
+    "detail-actual-render/independent.json": {
+      "bytes": 5801,
+      "sha256": "c53eddea5453ef700e854f08e1a926eff9bbc4d265f0b7e6307676dfa3171e02"
+    },
+    "detail-actual-render/masks.npz": {
+      "bytes": 30931,
+      "sha256": "1bf6ad518a8fca308015ee467b30a848e6d3b0e592b054252b19576e51a67ccb"
+    },
+    "detail-actual-render/receipt.json": {
+      "bytes": 9095,
+      "sha256": "54600c3fbb9a4771893b29812bde5753e88fee5837ddb606ed4925963446e642"
+    },
+    "detail-actual-render/visual-review.md": {
+      "bytes": 2809,
+      "sha256": "73668b4d3deb4c1d5c7b5b050ca0f753c97de5b3d1063c971c7ed32120230352"
+    },
+    "detail-actual-run.py": {
+      "bytes": 10912,
+      "sha256": "831f43c7af060d3bab0ea07c38a59e6c17389fbd88993d9f1e407b2ae754d05f"
+    },
+    "detail-independent.py": {
+      "bytes": 6149,
+      "sha256": "b5d77921280153ce031dc8930f214761c7fb55e16cab697d2532e861c550e59a"
+    },
+    "detail-readback.py": {
+      "bytes": 2191,
+      "sha256": "881b732d635691a88e31e05863b2b53281f047e7299761847c19abaf0d4ef003"
+    },
+    "detail-render-root.log": {
+      "bytes": 718190,
+      "sha256": "c4780358141070bed531f8a63c5eebb9099bcb35734850414bc389dbd6efcaf8"
+    },
+    "mugi-detail-actual-compare-root.png": {
+      "bytes": 869133,
+      "sha256": "601f0eece4db0c73d0a11f244e3c1155ddf39da894632760c44f4f668aa8191d"
+    },
+    "two-shot-detail-source.json": {
+      "bytes": 1491,
+      "sha256": "5635bad9fe692441de06f1da02ee7ef5177806091e4fc5f2e9b862d44b0215a3"
+    }
+  },
+  "parts": [
+    {
+      "path": "part00.bin",
+      "bytes": 360000,
+      "sha256": "656baa8d61378b75a697203d6434b08437137195b92c985ced6243f21391d125",
+      "offset": 0,
+      "git": "4892145d1c0ffb9a0b6b57e4022566265d57380b"
+    },
+    {
+      "path": "part01.bin",
+      "bytes": 360000,
+      "sha256": "c6d7a6c0a1f445209203649b861bf89e52194258c37405d5ee0c69af9281fa8c",
+      "offset": 360000,
+      "git": "79e478d7f552aef41d73bd16cc1e0a8c5ba6dc62"
+    },
+    {
+      "path": "part02.bin",
+      "bytes": 360000,
+      "sha256": "e901f083fc73daa41c09cb587509415de1b03fbb78491f5b3d2f26e690c6bccd",
+      "offset": 720000,
+      "git": "4c9a7ba2e6c8edc0f2d3e0becb3f50f5c2956c11"
+    },
+    {
+      "path": "part03.bin",
+      "bytes": 360000,
+      "sha256": "374d2e705a6696d08b520e3e0f3b55dfde03fb3fa9d884f9c54c685036993667",
+      "offset": 1080000,
+      "git": "7269748f960d9567b7d8255c88f4504bedc3dc27"
+    },
+    {
+      "path": "part04.bin",
+      "bytes": 360000,
+      "sha256": "4d06f14403144d8a23423766cdaf311532093525cb2f6f392734c75b1c3be94a",
+      "offset": 1440000,
+      "git": "ef50add124696691d7af9bb00e5650dd1ccdddcc"
+    },
+    {
+      "path": "part05.bin",
+      "bytes": 360000,
+      "sha256": "bb996129760f98e30728eea24be07cb68bbd453b123e6e54ac4bf31e2243d075",
+      "offset": 1800000,
+      "git": "37dabed3e060c1a812fcfad1827c16a2451e8b4b"
+    },
+    {
+      "path": "part06.bin",
+      "bytes": 360000,
+      "sha256": "60b93f94f18332f78479c3dec65c803034bfe904306d8b911bdc49f882913895",
+      "offset": 2160000,
+      "git": "56ce0093c9d18bc61ea8a8b13d7cc2472607b248"
+    },
+    {
+      "path": "part07.bin",
+      "bytes": 32068,
+      "sha256": "3e40c5bea5e546e8f62b4884e39e8d5934b1bfddcfc8962334c7cdf704988d53",
+      "offset": 2520000,
+      "git": "9d28d6b0a017331561b9a2eedc512e615e0666c5"
+    }
+  ]
+}
