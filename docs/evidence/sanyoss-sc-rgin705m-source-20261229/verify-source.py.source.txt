@@ -1,0 +1,25 @@
+import json,collections,math
+from geometry import geometry,bounds,cross,sub,dot,norm,ASSET,SKU
+LIM={'near':12000,'mid':3000,'far':500}
+def verify_mesh(m):
+ # Every primitive must be index-wise closed, oriented and finite. Intersecting rods are
+ # stylized union proxies, not proved welded manufacturing geometry.
+ edges=collections.Counter();signed=0
+ for a,b,c in m.tris:
+  p,q,r=[m.vertices[i] for i in (a,b,c)]
+  assert all(math.isfinite(x) for v in (p,q,r) for x in v)
+  n=cross(sub(q,p),sub(r,p));assert norm(n)>1e-6
+  for e in [(a,b),(b,c),(c,a)]:edges[e]+=1
+  signed+=dot(p,cross(q,r))/6
+ assert all(n==edges[(b,a)]==1 for (a,b),n in edges.items())
+ assert signed>0
+ return {'triangles':len(m.tris),'parts':len(m.parts),'boundsMm':bounds(m.vertices)}
+out={}
+for lod,lim in LIM.items():
+ g=geometry(lod); total=sum(len(m.tris) for m in g.values());assert total<=lim,(lod,total)
+ b=bounds([p for m in g.values() for p in m.vertices]);assert b==[[-240,240],[-295,295],[0,950]],(lod,b)
+ wheel=g['wheel']; assert len(wheel.parts)==4 and all(p['boundsMm'][2]==[0,78] for p in wheel.parts)
+ assert len([p for p in g['polymer'].parts if p['name'].startswith('split_grip')])==2
+ assert len(g)==5
+ out[lod]={'triangles':total,'draws':len(g),'outerMm':[480,590,950],'boundsMm':b,'roles':{k:verify_mesh(m) for k,m in g.items()},'wheelCount':4,'noInsertedBasket':True,'openUnderFrame':True}
+print(json.dumps({'status':'PASS_SOURCE_GEOMETRY_PREFLIGHT_NOT_BLENDER_RAW','asset':ASSET,'sku':SKU,'scope':'All specific part positions/radii are exterior proxy estimates; source nominal 480x590x950 only; no cart-in insertion, control, load or support approval','rows':out},indent=2))

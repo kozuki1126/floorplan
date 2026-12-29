@@ -1,0 +1,23 @@
+import json,re,zipfile,subprocess
+from pathlib import Path
+R=Path('/workspace/scratch/ccdb7c42ce26/floorplan-restored')
+pat=re.compile(r'sc[\W_]*rgin[\W_]*705[\W_]*m',re.I)
+paths=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],cwd=R,text=True).splitlines()
+match=[x for x in paths if pat.search(x)]
+text=[]
+for d in [R/'assets/catalog',R/'src/data']:
+ for f in d.rglob('*'):
+  if f.is_file() and f.suffix in {'.json','.csv','.ts','.md','.tsx'}:
+   try:t=f.read_text()
+   except:continue
+   if pat.search(t):text.append(str(f.relative_to(R)))
+zips=[f for f in (R/'assets/pilots').glob('*.zip') if f.is_file()]
+unreadable=[];members=[]
+for f in zips:
+ try:
+  with zipfile.ZipFile(f) as z:
+   for n in z.namelist():
+    if pat.search(n):members.append([str(f.relative_to(R)),n])
+ except Exception:unreadable.append(str(f.relative_to(R)))
+assert not match and not members
+print(json.dumps({'status':'BOUNDED_NO_MODEL_PATH_OR_PILOT_MEMBER_FOUND','gitPathCount':len(paths),'gitMatches':match,'catalogOrRuntimeTextMentionPaths':text,'localPilotZipCount':len(zips),'unreadableZipPaths':unreadable,'zipMemberMatches':members,'universalAbsenceNotClaimed':True},indent=2))

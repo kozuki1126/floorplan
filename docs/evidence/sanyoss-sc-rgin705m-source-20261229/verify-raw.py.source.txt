@@ -1,0 +1,104 @@
+"""Independent GLB binary parser + raw checks and authored triangle parity."""
+import struct,json,sys,collections,hashlib,math
+from pathlib import Path
+from geometry import ASSET,SKU,geometry,bounds,cross,sub,dot,norm
+P=Path(sys.argv[1]);LIM={'near':12000,'mid':3000,'far':500}; EXPECTED={'near':3264,'mid':1736,'far':492}
+def canon(v):return tuple(round(x,4) for x in v)
+def cycle(t):return min(tuple(t[i:]+t[:i]) for i in range(3))
+def access(j,b,i):
+ a=j['accessors'][i];v=j['bufferViews'][a['bufferView']]
+ assert v['buffer']==0 and not a.get('sparse')
+ fmt={5126:'f',5123:'H',5125:'I',5121:'B'}[a['componentType']]
+ n={'SCALAR':1,'VEC3':3}[a['type']];st=struct.Struct('<'+fmt*n)
+ o=v.get('byteOffset',0)+a.get('byteOffset',0);s=v.get('byteStride',st.size)
+ assert o+(a['count']-1)*s+st.size<=len(b)
+ return [st.unpack_from(b,o+s*i) for i in range(a['count'])]
+def read(p):
+ b=p.read_bytes();magic,v,n=struct.unpack_from('<4sII',b);assert magic==b'glTF' and v==2 and len(b)==n
+ l,k=struct.unpack_from('<I4s',b,12);assert k==b'JSON';j=json.loads(b[20:20+l])
+ q,k=struct.unpack_from('<I4s',b,20+l);assert k==b'BIN\0' and 28+l+q==len(b)
+ assert len(j['buffers'])==1 and 'uri' not in j['buffers'][0] and not j.get('images') and not j.get('animations') and not j.get('extensionsRequired')
+ return b,j,b[28+l:]
+def coord(p):return (p[0]*1000,-p[2]*1000,p[1]*1000)
+def normal(p):return (p[0],-p[2],p[1])
+def map_source(v,expected):
+ bins=collections.defaultdict(list)
+ for p in set(canon(x) for x in expected):bins[tuple(round(x*100) for x in p)].append(p)
+ out=[]
+ for q in v:
+  b=tuple(round(x*100) for x in q);choices=[]
+  for i in (-1,0,1):
+   for j in (-1,0,1):
+    for k in (-1,0,1):
+     for p in bins.get((b[0]+i,b[1]+j,b[2]+k),[]):
+      dist=max(abs(a-b) for a,b in zip(p,q))
+      if dist<=.001:choices.append((dist,p))
+  assert choices,('unmatched source vertex',q)
+  choices.sort();assert len(choices)==1 or choices[0][0]<choices[1][0]-1e-6,('ambiguous source match',q)
+  out.append(choices[0][1])
+ return out
+def components(tris):
+ adj=collections.defaultdict(set)
+ for a,b,c in tris:
+  for x,y in [(a,b),(b,c),(c,a)]:adj[x].add(y);adj[y].add(x)
+ seen=set();out=[]
+ for p in adj:
+  if p in seen:continue
+  todo=[p];seen.add(p);group=[]
+  while todo:
+   a=todo.pop();group.append(a)
+   for b in adj[a]:
+    if b not in seen:seen.add(b);todo.append(b)
+  out.append(group)
+ return out
+def hits_x(tris,y,z):
+ hits=[]
+ for a,b,c in tris:
+  den=(b[2]-c[2])*(a[1]-c[1])+(c[1]-b[1])*(a[2]-c[2])
+  if abs(den)<1e-8:continue
+  u=((b[2]-c[2])*(y-c[1])+(c[1]-b[1])*(z-c[2]))/den
+  v=((c[2]-a[2])*(y-c[1])+(a[1]-c[1])*(z-c[2]))/den
+  w=1-u-v
+  if min(u,v,w)>1e-8:hits.append(round(u*a[0]+v*b[0]+w*c[0],5))
+ return hits
+receipt={}
+for lod,limit in LIM.items():
+ expected=geometry(lod);p=P/(ASSET+'-'+lod+'.glb');b,j,bin=read(p)
+ assert any(n.get('extras',{}).get('model')==SKU and n['extras'].get('assetId')==ASSET and n['extras'].get('lod')==lod for n in j['nodes'])
+ assert all(not any(k in n for k in ('matrix','rotation','scale','translation')) for n in j['nodes'])
+ meshes={m['name']:m for m in j['meshes']};assert set(meshes)==set(expected) and len(j['materials'])==5
+ roles={};alltri=[];allv=[]
+ for role,m in meshes.items():
+  assert len(m['primitives'])==1
+  q=m['primitives'][0]; assert q.get('mode',4)==4
+  v=[coord(x)for x in access(j,bin,q['attributes']['POSITION'])]
+  normals=[normal(x)for x in access(j,bin,q['attributes']['NORMAL'])]
+  ix=[x[0]for x in access(j,bin,q['indices'])];assert len(ix)%3==0
+  mp=map_source(v,expected[role].vertices)
+  wanted=collections.Counter(cycle([canon(expected[role].vertices[k])for k in t])for t in expected[role].tris)
+  mid=collections.Counter();weldedges=collections.Counter();tris=[];nmins=[];vol=0
+  for i in range(0,len(ix),3):
+   ids=ix[i:i+3];assert all(k<len(v)for k in ids)
+   t=[mp[x]for x in ids];mid[cycle(t)]+=1
+   a,c,d=[v[k] for k in ids];n=cross(sub(c,a),sub(d,a));assert norm(n)>1e-6
+   n=tuple(x/norm(n) for x in n)
+   nmin=min(dot(n,normals[k])for k in ids);assert nmin>=.999,nmin;nmins.append(nmin)
+   vol+=dot(a,cross(c,d))/6
+   for u,w in [(t[0],t[1]),(t[1],t[2]),(t[2],t[0])]:weldedges[(u,w)]+=1
+   tris.append(t)
+  assert mid==wanted,(lod,role,'raw oriented triangle mismatch')
+  assert vol>0 and all(n==weldedges[(b,a)]==1 for (a,b),n in weldedges.items()),(lod,role,'weld manifold')
+  alltri+=tris;allv+=v
+  bb=bounds(v);roles[role]={'triangles':len(tris),'normalMin':min(nmins),'boundsMm':bb,'orientedParity':True}
+  if role=='wheel':
+   comps=components(tris);assert len(comps)==4 and all(bounds(c)[2]==[0,78]for c in comps)
+   roles[role]['independentWheelBoundsMm']=[bounds(c)for c in comps]
+ assert len(alltri)==EXPECTED[lod] and len(alltri)<=limit and len(b)<=1024*1024
+ assert len(set(tuple(sorted(t))for t in alltri))==len(alltri)
+ ext=bounds(allv);wanted=[[-240,240],[-295,295],[0,950]]
+ assert max(abs(a-b)for c,d in zip(ext,wanted)for a,b in zip(c,d))<=.001
+ # Use raw geometry to check the middle of cart remains open, no solid body block.
+ assert hits_x(alltri,0,400)==[] and hits_x(alltri,-50,450)==[]
+ receipt[lod]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':len(p.read_bytes()),'triangles':len(alltri),'draws':5,'rawBoundsMm':ext,'roles':roles,'openMidbodyRays':2,'zeroExactDuplicateTriangles':True}
+out={'status':'PASS_RAW_EXTERIOR_PROXY_ONLY','sku':SKU,'sourceOuterMm':[480,590,950],'specificPartGeometry':'inferred proxy','cartInFit':None,'nativeAdmission':False,'operation':False,'installation':False,'rows':receipt}
+(P/'raw-receipt.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))

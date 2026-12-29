@@ -1,0 +1,38 @@
+"""Synthetic GLB parser unit preflight only. Never actual Blender proof."""
+import tempfile,struct,json,subprocess,sys,math
+from pathlib import Path
+from geometry import ASSET,SKU,LODS,geometry,cross,sub,norm
+def fake(lod):
+ j={'asset':{'version':'2.0','generator':'SYNTHETIC_TEST_NOT_BLENDER'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'name':ASSET,'extras':{'assetId':ASSET,'model':SKU,'lod':lod},'children':[]}],'meshes':[],'materials':[],'accessors':[],'bufferViews':[],'buffers':[]}
+ binary=bytearray()
+ def acc(values,fmt,ty,ct):
+  while len(binary)%4:binary.append(0)
+  st=len(binary);data=b''.join(struct.pack('<'+fmt,*v)for v in values);binary.extend(data)
+  view=len(j['bufferViews']);j['bufferViews'].append({'buffer':0,'byteOffset':st,'byteLength':len(data)})
+  i=len(j['accessors']);j['accessors'].append({'bufferView':view,'componentType':ct,'count':len(values),'type':ty});return i
+ for role,m in geometry(lod).items():
+  vs=[];ns=[];ix=[]
+  for tri in m.tris:
+   p,q,r=[m.vertices[i] for i in tri];n=cross(sub(q,p),sub(r,p));n=tuple(x/norm(n) for x in n)
+   for v in (p,q,r):
+    ix.append((len(vs),));vs.append((v[0]/1000,v[2]/1000,-v[1]/1000));ns.append((n[0],n[2],-n[1]))
+  a=acc(vs,'fff','VEC3',5126);b=acc(ns,'fff','VEC3',5126);c=acc(ix,'I','SCALAR',5125)
+  node=len(j['nodes']);mi=len(j['meshes']);mat=len(j['materials'])
+  j['nodes'][0]['children'].append(node);j['nodes'].append({'name':role,'mesh':mi});j['meshes'].append({'name':role,'primitives':[{'attributes':{'POSITION':a,'NORMAL':b},'indices':c,'material':mat}]});j['materials'].append({'name':role})
+ j['buffers']=[{'byteLength':len(binary)}]
+ js=json.dumps(j,separators=(',',':')).encode();js+=b' '*((-len(js))%4);binary+=b'\0'*((-len(binary))%4)
+ payload=struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binary),b'BIN\0')+binary
+ return struct.pack('<4sII',b'glTF',2,len(payload)+12)+payload
+with tempfile.TemporaryDirectory(prefix='synthetic-only-sc-rgin-') as d:
+ p=Path(d)
+ for lod in LODS:(p/(ASSET+'-'+lod+'.glb')).write_bytes(fake(lod))
+ o=subprocess.run([sys.executable,'verify-raw.py',d],capture_output=True,text=True)
+ assert o.returncode==0,(o.stdout,o.stderr)
+ parsed=json.loads(o.stdout)
+ assert parsed['status']=='PASS_RAW_EXTERIOR_PROXY_ONLY'
+ target=p/(ASSET+'-far.glb');data=target.read_bytes()
+ target.write_bytes(data[:-1]);bad=subprocess.run([sys.executable,'verify-raw.py',d],capture_output=True,text=True);assert bad.returncode!=0
+ target.write_bytes(data)
+ # same byte count, corrupt JSON header magic.
+ target.write_bytes(b'fake'+data[4:]);bad2=subprocess.run([sys.executable,'verify-raw.py',d],capture_output=True,text=True);assert bad2.returncode!=0
+ print(json.dumps({'status':'PASS_PARSER_SYNTHETIC_ONLY','positiveLods':3,'negativeTests':2,'actualBlenderRun':False,'actualRawProof':False,'triangles':{k:v['triangles']for k,v in parsed['rows'].items()}},indent=2))

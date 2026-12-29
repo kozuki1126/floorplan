@@ -1,0 +1,41 @@
+{
+  "sku": "SC-RGIN705M",
+  "manufacturer": "三洋スーパースタンド株式会社",
+  "role": "basket-on-cart checkout/packing companion, not receiving roll-box pallet, not generic shopping cart",
+  "nominalSourceWDHMm": [480,590,950],
+  "sourceScope": "external empty cart reference only; current exact SKU product-table plus older official catalog exact SKU, photographic exterior proxy. Current physical measurements and exact revisions not verified.",
+  "sources": {
+    "currentProduct": "https://www.sanyoss.jp/products/register/cart/shopping-cart-sm/shopping-cart.html",
+    "exactProductTable": {"H":950,"D":590,"W":480,"sku":"SC-RGIN705M"},
+    "currentPhoto": "https://www.sanyoss.jp/archives/002/202002/d4206e3f63a06b9f6f7ee832feb1f33e.jpg",
+    "manufacturerCatalogP232": "https://www.sanyo-asco.co.jp/shopping/catalog/img/pdf/catalog-vol2_P213-P233-around-regi-juki.pdf#page=20",
+    "catalogExactSKU": {"nominalWDHMm":[480,590,950],"massKg":8,"nestingMm":150,"frame":"steel with PP coating","caster":"TPE (earth)","grip":"PVC","bumper":"PE","aori":"PP","basketSupport":"upper and lower each one","photoVisualRead":true},
+    "retailerCorroboration": "https://www.shokubi.jp/shop/g/g101239581/",
+    "dedicatedCartUse": "https://www.sanyoss.jp/products/register/checker/checker-sacker/cart-in.html",
+    "manufacturerCartInCatalogP220": "https://www.sanyo-asco.co.jp/shopping/catalog/img/pdf/catalog-vol2_P213-P233-around-regi-juki.pdf#page=8"
+  },
+  "explicitConflict": "Current product page adjacent copy W480 D590 H910, 6kg, aluminum/ABS differs from exact SC-RGIN705M table H950 and official catalog exact SKU H950, 8kg, steel/PP, PVC grip. Do not silently reconcile or transfer from adjacent SC-AC705MA. Model pins only exact SKU-table outer envelope 480×590×950; visual material proxy follows exact catalog/photo, uncertainty remains.",
+  "sourceAppearance": ["open upper shallow wire support tray", "split dark handles", "pair tapered/slanted rear uprights", "lower open basket support", "four dark wheels/caster form", "gray front bumper", "rear upper plate", "no inserted removable basket or products"],
+  "referenceGeometryEstimated": {
+    "wheelDiameterMm":78,
+    "wheelWidthMm":24,
+    "upperTrayRimFLMm":770,
+    "upperFloorFLMm":655,
+    "lowerRackFLMm":121,
+    "upperRimRadiusMm":6,
+    "handleGripRadiusMm":15,
+    "frameMainTubeRadiusMm":9,
+    "allOtherPartPositionsAndProfilesNotDimensioned":true,
+    "cartNestingAndSteeringNotModeled":true
+  },
+  "fit": {
+    "RCS512N": "source W1525 D600 H1200, top D550, reference top underside770 and approximate bay width709.98. Source cart envelope W480 D590 H950. Arithmetic +229.98 bay-width residual, cart D590 minus top depth550=40, overall H950 minus underside770=180; no inference of insertion fit or nonfit from these totals because handle may remain outside. Actual front section profile, cart underbody/shelf and table bracket/foot geometry, approach angle, support, actual permissible top height/adjustment and route unknown.",
+    "RCS612N": "existing distinct RCS612N 1825-wide reference, same source family. Dedicated cart recommended; exact compatibility/clearances not verified by geometry.",
+    "actualInsertion": null,
+    "actualInstalledEnvelope": null,
+    "actualSupport": null,
+    "actualOperation": null
+  },
+  "admission": {"nativeRegistry":false,"placement":false,"physicalSupport":false,"operation":false,"render":false,"estimate":false,"cartInFit":false,"requirementFulfillment":false},
+  "sourcePhotoOrPDFBytesStored":false
+}
