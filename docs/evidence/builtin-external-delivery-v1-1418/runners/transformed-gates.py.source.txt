@@ -1,0 +1,9 @@
+from pathlib import Path as P
+import importlib.util,json,shutil,subprocess,os,re
+D=P('/tmp/floorplan-builtin-external-delivery-v1-draft');sp=importlib.util.spec_from_file_location('stage',D/'stage-target.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);g.gate();W=g.W/'transformed-typecheck';assert not W.exists();shutil.copytree(g.B,W,symlinks=True)
+for k,m in g.M['source4TransformInverseProof'].items():
+ p=W/'src/lib'/k;b=(D/('transformed-'+k)).read_bytes();assert g.H(p.read_bytes())==m['sourceSHA'] and g.H(b)==m['transformedSHA'] and m['inverseExact'];p.write_bytes(b)
+assert g.fp(g.inv(W,'src'))==g.M['transformed'];old=g.inv(g.B,'src');new=g.inv(W,'src');assert {k for k in old if old[k]!=new[k]}=={'src/lib/'+k for k in g.M['source4TransformInverseProof']};r=g.run('transformed-tsc',['./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json'],cwd=W);assert g.fp(g.inv(W,'src'))==g.M['transformed'];r.update({'transformed':g.M['transformed'],'inverseExact':True});(g.W/'transformed-tsc.json').write_text(json.dumps(r,indent=2)+'\n')
+mem=g.mem();env=g.env();env['FLOORPLAN_EXTERNAL_BUILTIN_TRANSFORMED_TEST']='1';cpu=re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M)[1];log=g.W/'transformed-target.log';assert not log.exists();cmd=['taskset','-c',cpu,'./node_modules/.bin/vitest','run','--maxWorkers=1','src/lib/externalBuiltinDeliveryTransformedV1.test.ts']
+with log.open('xb')as f:p=subprocess.run(cmd,cwd=W,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=180)
+g.gate();assert g.fp(g.inv(W,'src'))==g.M['transformed'];(g.W/'transformed-target.json').write_text(json.dumps({'terminal':'PASS_ONLY'if p.returncode==0 else'HOLD','source':g.M['candidate'],'transformed':g.M['transformed'],'actualExit':p.returncode,'MemAvailableKiB':mem,'logSHA':g.H(log.read_bytes()),'actualBrowser':False,'fetchInjected':True},indent=2)+'\n');assert p.returncode==0

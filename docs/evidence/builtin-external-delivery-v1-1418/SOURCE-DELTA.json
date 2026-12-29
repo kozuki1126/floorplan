@@ -1,0 +1,118 @@
+{
+  "status": "SOURCE_ONLY_NOT_EXECUTED_EXTERNAL_BUILTIN_DELIVERY_V1",
+  "baseCommit": "ab028c27f6a2d0f8761ab664d649d263e6695374",
+  "baseTree": "35e08dd13c9382c64b1fd5d9e4d86ae61ee2e78a",
+  "baseSource": [
+    1413,
+    "483def018985ccdbbd4b840d1a2732808e2871ea1262d8e2de67cdd89cf7e008"
+  ],
+  "adoptedScripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "candidate": [
+    1418,
+    "8a5bcf438c5a80bf836bd516267ae60c03db1df396bd81c3a047d6a028156157"
+  ],
+  "transformed": [
+    1418,
+    "fbc64c7cddd0470ffc5bba5201e6ee3d6445f56ed36fb514a5760139c6b56cdc"
+  ],
+  "delta": {
+    "src/lib/externalBuiltinDeliveryBuildV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 4574,
+        "sha256": "9c71f01495d335c58c0ee6a63ce927e36b6d47d0b1d0a5ec70662a2ff4c133d6",
+        "git": "e9d2db81131753bed6d3bfecd5d740c8b4a3cf91",
+        "mode": "100644"
+      }
+    },
+    "src/lib/externalBuiltinDeliveryPinsV1.json": {
+      "old": null,
+      "new": {
+        "bytes": 72866,
+        "sha256": "1ebc35b5a88ded8c67d5fc91e5f5f6d4d55903cdc33cbc02fdf03c5f3a39c903",
+        "git": "1f5cfffc53ae0da6f1f8da4f3d7dd1475bf5f993",
+        "mode": "100644"
+      }
+    },
+    "src/lib/externalBuiltinDeliveryTransformedV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2084,
+        "sha256": "380bf3e9f352935fbfd8adb8ec0aac7abfee0d3de3db8d15f75e758eeb71d743",
+        "git": "2a883c9e69da3f873667657c449254c72f824e49",
+        "mode": "100644"
+      }
+    },
+    "src/lib/externalBuiltinDeliveryV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 7165,
+        "sha256": "ae2df2a2c11856ce9ce42a153b069d2633eb0d0047a24eb0ab8404fde77e738b",
+        "git": "a916d20feeec87f46dae5288993b95d3130de79f",
+        "mode": "100644"
+      }
+    },
+    "src/lib/externalBuiltinDeliveryV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5885,
+        "sha256": "4235be5abb205fb3301c3a8b13206e61d7ec71f102a8086a36c414be84f709a0",
+        "git": "26497217ccad6785fe87318b32dd93fb0dc4cf83",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 9990,
+        "sha256": "52cb0f5445a0ca6d3e0740ffd55562389f51030ffa27061081d4e9f4f8920d48",
+        "git": "c08c429a496e57cbecdd979518c8e4174fedf7f9",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 11376,
+        "sha256": "e8a1dd1f28463db21b9efd681f98acc18e72d29e986dc37002afd277e11be6d1",
+        "git": "c4a06747624477ccece15fa71c528b9f3aadacdf",
+        "mode": "100644"
+      }
+    }
+  },
+  "source4TransformInverseProof": {
+    "builtinAssets.ts": {
+      "sourceSHA": "379bd089d9e70086f924d68a82351277479cddc68f0323b985f28848d2f1c733",
+      "transformedSHA": "d17c71e983b658ccd47ccafa0c37d0894c542b6c573100ab6c4bdecf6c09333b",
+      "bytes": 71142,
+      "edits": 253,
+      "inverseExact": true
+    },
+    "fixtureGeometryInspection.ts": {
+      "sourceSHA": "d30afd5d03aaf02a131b65e7f788d136c2601488802df0cfab24ad6bd32b4e9d",
+      "transformedSHA": "11d931633f1eaad11ec789d12c676243868c18bfd6866d223f50b9574ef7f482",
+      "bytes": 6986,
+      "edits": 1,
+      "inverseExact": true
+    },
+    "tenantDepthFixturePreflight.ts": {
+      "sourceSHA": "a7260130b6b72551cb5159df50a8834b2a230fbed104b470bebeeefcc1323c0e",
+      "transformedSHA": "1c964d795938bd018ea273f2a752543af64063600c3cb0a0207424336ac62f44",
+      "bytes": 3447,
+      "edits": 1,
+      "inverseExact": true
+    },
+    "tenantDepthFixtureRosterScene.ts": {
+      "sourceSHA": "7e889b64c7f4f74375709f6a5aebb639910a7fc91697bcfee00abac22f0c1e9e",
+      "transformedSHA": "e5e42f6750584ed3440bd821c513525a623fc5805f301030fd6d91e050d01e9a",
+      "bytes": 14214,
+      "edits": 1,
+      "inverseExact": true
+    }
+  },
+  "readOnlyAuditManifest": "a41bd352ba0ffd17c60e7de85f23e91d03fc245a",
+  "flag": "VITE_BUILTIN_EXTERNAL_DELIVERY_V1",
+  "defaultOfflineUnchanged": true,
+  "actualBrowser": false,
+  "heapMeasured": false,
+  "adoption": false
+}

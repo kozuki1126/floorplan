@@ -1,0 +1,146 @@
+"""A3 vector continuation source-only stage on adopted archive V2 route1413 with exact scripts76 overlay, ordinary source unchanged."""
+from pathlib import Path as P
+import argparse,hashlib,json,os,re,subprocess,shutil,stat
+ROOT=P('/tmp/a3-worker-raster-imagebitmap-1316-b');A=P('/workspace/scratch/ccdb7c42ce26/archive-bagging-private-panel-v2-typed-work/candidate-private');B=P('/workspace/scratch/ccdb7c42ce26/hibiki-v4-native-continuation-pdf-modifier-archive1427-work/candidate-private');PREFIX=P('/workspace/scratch/ccdb7c42ce26/hibiki-v4-native-continuation-pdf-modifier-archive1427-work/evidence')
+SCRIPTS_ROOT=P('/tmp/w5-v4-orchestration-1413-requal/overlay');OLD_SCRIPTS73=[73,'b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1'];SCRIPTS76=[76,'600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c']
+ROOTBASE=[1317,'08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5']
+BASE=[1413, '483def018985ccdbbd4b840d1a2732808e2871ea1262d8e2de67cdd89cf7e008']
+CANDIDATE=[1427, '512903cb35da33816fce3a536409e86eec12d132f064d4755209b29e1213a1c3']
+DELTA={'src/lib/hibikiNativeContinuationPdfPrivateBuildV1.test.ts': {'old': None, 'new': {'bytes': 2396, 'sha256': '198f318384113ff9932cfa5cb23fc629de1af471c4e0b4466f8ebdeba59b38a1', 'git': '77cde35c552cf29f113f05057673dc09a49658d5', 'mode': '100644'}}, 'src/components/useHibikiNativeContinuationPdfAppActionV1.test.tsx': {'old': None, 'new': {'bytes': 1620, 'sha256': '8fde4d28846815d749d7bc3a1f519ab3d8f14758aafb1f7a6b7d4ffc795033b2', 'git': '1ddf4d503fac05ed9978cde284e4c6d53f2b72a5', 'mode': '100644'}}, 'src/lib/hibikiNativeContinuationPdfSessionV1.test.ts': {'old': None, 'new': {'bytes': 6110, 'sha256': 'ec21d7be1776e73e7cf9e5b2320ffa7134c2126dbc9ab9b38691fbc0c5a4c24e', 'git': '7722159eeee5d80f9f68dcfbb7d605738c2a7000', 'mode': '100644'}}, 'src/lib/hibikiV4NativeContinuationPdfPackageV1.test.ts': {'old': None, 'new': {'bytes': 1467, 'sha256': '53a4d6192a292070fb75641780c202894b8ab4f2864b875e4b17ffdd610d6d59', 'git': 'c470b1ea3bd4bcab76ff87a6cc03ecb3f4c5a5dc', 'mode': '100644'}}, 'src/lib/a3NativeVectorFontLoaderV1.test.ts': {'old': None, 'new': {'bytes': 1715, 'sha256': '8e05f5f705354c25fc5b23c25a19af480c243dbe57b6d1d9c901e84c35211ba6', 'git': '4dd620a0fc93592e9545feba125f2f949b6b266e', 'mode': '100644'}}, 'src/lib/hibikiNativeContinuationPdfPrivateBuildV1.ts': {'old': None, 'new': {'bytes': 2846, 'sha256': '915f3ceb122b8bbd02d51a4f2ab362c001dfa35fb2e5ac75a77f66fd840aa711', 'git': '2e51ffa0f33ceb9015f6a5f016e29ef5d9a96589', 'mode': '100644'}}, 'src/components/useHibikiNativeContinuationPdfAppActionV1.tsx': {'old': None, 'new': {'bytes': 4608, 'sha256': '94fea9f11db4e40352f210331de999bd1c53e5acb8683db2a0611a7c084f8238', 'git': 'c65e7b2785554c9e03547234ad2c4b13e02b09d1', 'mode': '100644'}}, 'src/lib/hibikiNativeContinuationPdfSessionV1.ts': {'old': None, 'new': {'bytes': 7730, 'sha256': '8ae4e291416887080c8ffc5d29478ca336ebdabd064194ce092f587b81910fb8', 'git': '346415143dcfbbd8a1c84fb7111458ff6d35f184', 'mode': '100644'}}, 'src/lib/a3NativeVectorFontLoaderV1.ts': {'old': None, 'new': {'bytes': 1956, 'sha256': 'a4e3e5bff1305181309ba51d323865999b705b40b8d216c2a0204d0e3cdb5dc4', 'git': 'e81f0c418d16c7e0a7af73be4517db2fa0c97491', 'mode': '100644'}}, 'src/lib/hibikiV4NativeContinuationPdfPackageV1.ts': {'old': None, 'new': {'bytes': 9580, 'sha256': '41cbfd2d3deaa9e6c0db88f386b817ce4255df9f66e329e4fceebefe556c9518', 'git': '6c537a309415302771ae8f3397c8d27a230c5fb2', 'mode': '100644'}}, 'src/lib/a3NativeVectorFontSpecV1.ts': {'old': None, 'new': {'bytes': 227, 'sha256': '99ad9e09c7c1fa01f31298f2e1e24ee43f71bc1c826317ecf3b8fbc50137a6aa', 'git': 'f0cc48ab4220dd1c19f83c71bd0008461c3eb56a', 'mode': '100644'}}, 'src/lib/a3NativeVectorFontPackV1.json': {'old': None, 'new': {'bytes': 217274, 'sha256': '4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071', 'git': '151797236a3c4a12189ed75fd9d1649f7854a249', 'mode': '100644'}}, 'src/lib/a3ContinuationVectorReferenceV1.ts': {'old': None, 'new': {'bytes': 15901, 'sha256': '2f24c2a2867e9354ead137df8b54a841e0e6381485713cafd74dd4098ed4f755', 'git': 'de4f47575e969f0f316332a303e60aecd51ddcb7', 'mode': '100644'}}, 'src/lib/a3ContinuationVectorReferenceV1.test.ts': {'old': None, 'new': {'bytes': 2615, 'sha256': '1f55ad686a8a9c36fb02daa28baa0285c2d54e773c332a0160d214b96af6814a', 'git': 'e64a395d828431af91910c65a1860451b33de211', 'mode': '100644'}}}
+CONFIG={'old': {'bytes': 9990, 'sha256': '52cb0f5445a0ca6d3e0740ffd55562389f51030ffa27061081d4e9f4f8920d48', 'git': 'c08c429a496e57cbecdd979518c8e4174fedf7f9', 'mode': '100644'}, 'new': {'bytes': 11700, 'sha256': 'fcafbb92702d2c3ddcaf6017b0c87a14fab45f3f347ca6ca8081365da7f1f385', 'git': 'd9e17ff4ec5c2b89a7fd72c87d1be08fc99a7e15', 'mode': '100644'}}
+FLAGS=['VITE_FLOOR_POINT_PLACEMENT_PILOT','VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE','VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE','VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE','VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE','VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE','VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE','VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE','VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE','VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1','VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1','VITE_FLOOR_POINT_EXTENDED_PRESETS_V2','VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE','VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V2','VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1']
+TARGET=['src/lib/continuationDrawingSetPreflightV1.test.ts', 'src/lib/continuationDrawingSetScheduleSvgV1.test.ts', 'src/lib/continuationScheduleReferenceZipV1.test.ts', 'src/lib/continuationScheduleTableReferenceV2.test.ts', 'src/lib/continuationScheduleReferenceZipV2.test.ts', 'src/lib/hibikiContinuationReferenceSessionV2.test.ts', 'src/lib/hibikiContinuationReferencePrivateBuildTransformV2.test.ts', 'src/components/useHibikiContinuationDrawingReferenceAppActionV2.test.tsx', 'src/lib/hibikiLinkedPrimaryReferenceV3.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceSessionV3.test.ts', 'src/lib/hibikiLinkedPrimaryPrivateTransformsV3.test.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV3.test.tsx', 'src/lib/hibikiLinkedPrimaryPrivateTransformsV4.test.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx', 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceV4.test.ts', 'src/lib/hibikiRow7InternalReferenceV2.test.ts', 'src/lib/hibikiNativeContinuationPdfPrivateBuildV1.test.ts', 'src/components/useHibikiNativeContinuationPdfAppActionV1.test.tsx', 'src/lib/hibikiNativeContinuationPdfSessionV1.test.ts', 'src/lib/hibikiV4NativeContinuationPdfPackageV1.test.ts', 'src/lib/a3NativeVectorFontLoaderV1.test.ts', 'src/lib/a3ContinuationVectorReferenceV1.test.ts']
+H=lambda b:hashlib.sha256(b).hexdigest()
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  while z:=f.read(1048576):h.update(z)
+ return h.hexdigest()
+def exact(a,b):
+ if a.stat().st_size!=b.stat().st_size:return False
+ with a.open('rb')as f,b.open('rb')as g:
+  while True:
+   x,y=f.read(1048576),g.read(1048576)
+   if x!=y:return False
+   if not x:return True
+def inv(r,sub=''):
+ d={}
+ for f in (r/sub).rglob('*'):
+  assert not f.is_symlink()
+  if f.is_file():d[f.relative_to(r).as_posix()]=[f.stat().st_size,sha(f)]
+ return d
+def fp(d):return H(''.join(f'{k}\0{n}\0{h}\n'for k,(n,h)in sorted(d.items())).encode())
+def assets(r):
+ d={}
+ for f in (r/'assets').rglob('*'):
+  k=f.relative_to(r).as_posix()
+  if f.is_symlink():
+   assert f.is_file();d[k]=['link',os.readlink(f),f.stat().st_size,sha(f)]
+  elif f.is_file():d[k]=['file',f.stat().st_size,sha(f)]
+  else:assert f.is_dir();d[k]=['dir']
+ return d
+def checkblob(p,v):
+ if v is None:assert not os.path.lexists(p);return
+ assert p.is_file()and not p.is_symlink()and stat.S_IMODE(p.stat().st_mode)==0o644
+ b=p.read_bytes();assert len(b)==v['bytes'] and H(b)==v['sha256'] and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v['git']
+def basegate():
+ p=P('/tmp/a3-raster-imagebitmap-1317-root-adoption-proof.json');assert sha(p)=='ed0ba44837e213b91522ccfaf50fea090542ae24071f3028306752b9073e3a2e';assert json.loads(p.read_bytes())['source']==ROOTBASE
+ root=inv(ROOT,'src');assert [len(root),fp(root)]==ROOTBASE
+ srcproof=P('/workspace/scratch/ccdb7c42ce26/archive-bagging-private-panel-v2-typed-work')
+ for n in ('stage','target','app-tsc','node-tsc','transformed-tsc'):
+  r=json.loads((srcproof/(n+'.json')).read_bytes());assert r['source']==BASE and r['scripts']==OLD_SCRIPTS73
+  if n!='stage':assert r['actualExit']==0 and r['terminal']=='PASS_ONLY'
+  else:assert r['terminal']=='SOURCE1413_EXACT_STAGED_ONLY'
+ for n in ('off','floor','extended-v2','atelier','hibiki','hibiki-v3','fos','archive','archive-v2','catalog','opening','generic-opening','hibiki-v1','walkthrough','v4'):
+  r=json.loads((srcproof/('build-'+n+'.json')).read_bytes());assert r['source']==BASE and r['scripts']==OLD_SCRIPTS73 and r['actualExit']==0 and r['terminal']=='ARCHIVE_V2_STATIC_PASS_ONLY'
+  assert r['exactArtifactCount']==(12 if n=='archive-v2'else 10 if n=='archive'else 8) and (r['privateV2AddedExact']if n=='archive-v2'else r['priorDirectExact'])
+ conflicts=[p for p in srcproof.glob('conflict-*.json')];assert len(conflicts)==13
+ for q in conflicts:
+  r=json.loads(q.read_bytes());assert r['source']==BASE and r['actualExit']!=0 and r['expectedRejection'] and r['logSHA']==sha(q.with_suffix('.log'))
+ r=json.loads((srcproof/'raw-independent.json').read_bytes());assert r['terminal']=='ARCHIVE_V2_1413_RAW18_ABA_DIRECT_EXACT_ADOPTED1401'and r['all54FilesDirectExact']and r['source']==BASE
+ prior=P('/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work')
+ r=json.loads((prior/'independent-raw.json').read_bytes());assert r['terminal']=='HIBIKI_COMPLETE_PRIVATE_UI_V4_1401_RAW_SCOPE_ONLY' and r['ordinary17EachDirectExact'] and r['historicalV3ArchiveDirectExact'] and r['V4ArchiveActualMatchesIndependentPrediction'] and r['continuationBothByteExact'] and r['ordinaryPrimaryDenseHoldPreserved']
+ assert sha(prior/'raw-B/private-linked-primary-reference-v4.zip')=='2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3'
+ assert sha(prior/'raw-B/private-linked-primary-reference.zip')=='c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f'
+ actual=P('/workspace/scratch/ccdb7c42ce26/a3-native-vector-reference-v1-1403-s73-v2-work');r=json.loads((actual/'independent-pdf-qa/independent-receipt.json').read_bytes());assert r['terminal']=='A3_VECTOR_TWO_NATIVE_NTS_PDFS_INDEPENDENT_SCOPE_ONLY' and r['fontSHA256']=='4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071' and r['ordinary17DirectExactAllArms']
+ assert sha(actual/'fontpack-A0/a3-native-vector-fontpack-v1.json')=='4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071'
+ checkblob(A/'vite.config.ts',CONFIG['old'])
+ a=inv(A,'src');assert [len(a),fp(a)]==BASE
+ assert not any(k.endswith('.actual.test.ts') for k in a)
+ scripts=inv(A,'scripts');assert [len(scripts),fp(scripts)]==OLD_SCRIPTS73 and not any(k.endswith('.actual.test.ts')for k in scripts)
+ requal=P('/tmp/w5-v4-orchestration-1413-requal');e=json.loads((requal/'entry-map.json').read_bytes());assert e['parent']=='656eff54ac563824f4485e957733ece42bfc8b48'and e['sourceInventory']==BASE and e['scriptsBase']==OLD_SCRIPTS73 and e['scriptsCandidate']==SCRIPTS76 and len(e['entries'])==3 and e['noRuntimeChange']
+ overlay=inv(SCRIPTS_ROOT,'scripts');assert [len(overlay),fp(overlay)]==SCRIPTS76 and len(set(overlay)-set(scripts))==3 and all(overlay.get(k)==v for k,v in scripts.items()) and not any(k.endswith('.actual.test.ts')for k in overlay)
+ assert set(overlay)-set(scripts)=={x['path']for x in e['entries']}
+ for x in e['entries']:
+  b=(SCRIPTS_ROOT/x['path']).read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==x['sha']
+ for k,v in DELTA.items():checkblob(A/k,v['old'])
+ return a
+def srcgate():
+ a=basegate();b=inv(B,'src');assert [len(b),fp(b)]==CANDIDATE and not any(k.endswith('.actual.test.ts') for k in b)
+ assert {k for k in set(a)|set(b)if a.get(k)!=b.get(k)}=={k for k in DELTA if k.startswith('src/')}
+ for k,v in DELTA.items():checkblob(B/k,v['new'])
+ for k in a:assert not os.path.samefile(A/k,B/k)
+ a,b=inv(A,'scripts'),inv(B,'scripts');assert b==inv(SCRIPTS_ROOT,'scripts') and [len(b),fp(b)]==SCRIPTS76 and [len(a),fp(a)]==OLD_SCRIPTS73 and all(b.get(k)==v for k,v in a.items())
+ a,b=assets(A),assets(B);assert a==b and len([v for v in a.values()if v[0]!='dir'])==301
+ for k in ['package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','index.html','README.md']:assert sha(A/k)==sha(B/k)
+ for k in ['public','node_modules','docs','evidence','artifacts']:assert (A/k).is_symlink()and (B/k).is_symlink()and os.readlink(A/k)==os.readlink(B/k)
+ checkblob(A/'vite.config.ts',CONFIG['old']);checkblob(B/'vite.config.ts',CONFIG['new'])
+ assert sha(B/'src/App.tsx')=='cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601' and sha(B/'src/components/ExportPanel.tsx')=='19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd'
+def fresh(p):assert not os.path.lexists(p),str(p)
+def rec(n):return P(str(PREFIX)+'-'+n+'.json')
+def log(n):return P(str(PREFIX)+'-'+n+'.log')
+def write(p,v):
+ with p.open('x')as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+def cpu():return re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M).group(1)
+def mem():
+ m=int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M).group(1));print('MEM_GATE_AVAILABLE_KIB',m,flush=True);assert m>=4194304,'HOLD_BEFORE_EXECUTION';return m
+def env(flag=None):
+ e=dict(os.environ)
+ for k in FLAGS:e.pop(k,None)
+ e.pop('NODE_OPTIONS',None)
+ if flag:e[flag]='1'
+ return e
+def overlay_scripts(target):
+ old=inv(target,'scripts');source=inv(SCRIPTS_ROOT,'scripts')
+ assert [len(source),fp(source)]==SCRIPTS76 and [len(old),fp(old)]==OLD_SCRIPTS73 and all(source.get(k)==v for k,v in old.items()) and len(set(source)-set(old))==3
+ for k in sorted(set(source)-set(old)):assert not (target/k).exists();shutil.copy2(SCRIPTS_ROOT/k,target/k)
+ assert inv(target,'scripts')==source
+def stage(payload):
+ basegate();fresh(B);fresh(rec('stage'))
+ PLOAD=P(payload);assert PLOAD.is_dir()
+ for k,v in DELTA.items():checkblob(PLOAD/P(k).name,v['new'])
+ checkblob(PLOAD/'vite.config.ts',CONFIG['new'])
+ mem();assert shutil.disk_usage(B.parent.parent).free>=120*1024*1024;B.parent.mkdir(exist_ok=False)
+ shutil.copytree(A,B,symlinks=True);overlay_scripts(B)
+ for k,v in DELTA.items():shutil.copy2(PLOAD/P(k).name,B/k)
+ shutil.copy2(PLOAD/'vite.config.ts',B/'vite.config.ts')
+ srcgate()
+ write(rec('stage'),{'terminal':'HIBIKI_V4_NATIVE_PDF_MODIFIER_1427_STAGE_EXACT_ONLY','base':BASE,'source':CANDIDATE,'delta':DELTA,'configDelta':CONFIG,'scriptsInventory':SCRIPTS76,'oldPhysicalScripts73Preserved':True,'threeOfflineOverlayExact':True,'ordinaryAppPanelUnchanged':True,'sourceExact':True,'adoption':False})
+def stagegate():
+ srcgate();r=json.loads(rec('stage').read_bytes());assert r['terminal']=='HIBIKI_V4_NATIVE_PDF_MODIFIER_1427_STAGE_EXACT_ONLY' and r['source']==CANDIDATE and r['sourceExact']
+def prior(n):
+ r=json.loads(rec(n).read_bytes());assert r['terminal']==n.upper()+'_PASS_ONLY' and r['source']==CANDIDATE and r['sourceExact']and r['actualExit']==0 and r['logSHA']==sha(log(n))
+ return r
+def counts(raw,expected):
+ return all(re.search(rf'{k}\s+{v} passed \({v}\)',raw)for k,v in zip(['Test Files','Tests'],expected))
+def run(n):
+ stagegate();want=None
+ if n=='target':cmd=['./node_modules/.bin/vitest','run','--maxWorkers=1','--exclude','evidence/**',*TARGET];want=[23,61]
+ elif n in ('app-tsc','node-tsc'):
+  prior('target');cmd=['./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json'if n=='app-tsc'else'tsconfig.node.json']
+ else:raise ValueError(n)
+ fresh(log(n));fresh(rec(n));cmd=['taskset','-c',cpu(),*cmd];m=mem()
+ with log(n).open('xb')as f:r=subprocess.run(cmd,cwd=B,env=env(),stdout=f,stderr=subprocess.STDOUT)
+ ok=r.returncode==0;extra={}
+ try:stagegate();extra['sourceExact']=True
+ except Exception as e:ok=False;extra.update(sourceExact=False,sourceError=str(e))
+ raw=log(n).read_text()
+ if want:good=counts(raw,want);ok=ok and good;extra.update(expectedCounts=want,exactCounts=good)
+ write(rec(n),{'terminal':n.upper()+'_PASS_ONLY'if ok else'HOLD','source':CANDIDATE,'actualExit':r.returncode,'argv':cmd,'logSHA':sha(log(n)),'MemAvailableKiB':m,**extra,'browserActual':False,'publicActivation':False,'adoption':False})
+ if not ok:raise SystemExit(r.returncode or 2)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['base','stage','verify','target','app-tsc','node-tsc']);p.add_argument('--payload');a=p.parse_args()
+ if a.mode=='base':basegate();print('HIBIKI_V4_NATIVE_PDF_MODIFIER_1427_EXACT_ADOPTED_ARCHIVE_V2_1413_BASE')
+ elif a.mode=='stage':assert a.payload;stage(a.payload)
+ elif a.mode=='verify':stagegate();print('HIBIKI_V4_NATIVE_PDF_MODIFIER_1427_EXACT_STAGE')
+ else:run(a.mode)

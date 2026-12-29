@@ -1,0 +1,657 @@
+{
+  "terminal": "HIBIKI_V4_NATIVE_CONTINUATION_PDF_MODIFIER_FROZEN1415_SOURCE_ONLY_PREREG",
+  "baseCommit": "f87d81efc31fe017d2f37ac1bc02801caa8f4b8d",
+  "base": [
+    1401,
+    "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+  ],
+  "candidate": [
+    1415,
+    "a8ffe7b5d1d253922be94eafdc009396b63c7163a4b7d88f8b45379d1c285bba"
+  ],
+  "transformed": [
+    1415,
+    "5fbb15b7c031408d5ff485ce908e0401ff65c96082dd483be5bc2fb9f939dd81"
+  ],
+  "sourcePins": {
+    "base": [
+      1401,
+      "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+    ],
+    "candidate": [
+      1415,
+      "a8ffe7b5d1d253922be94eafdc009396b63c7163a4b7d88f8b45379d1c285bba"
+    ],
+    "transformed": [
+      1415,
+      "5fbb15b7c031408d5ff485ce908e0401ff65c96082dd483be5bc2fb9f939dd81"
+    ],
+    "transformedFiles": {
+      "src/App.tsx": {
+        "bytes": 272081,
+        "sha256": "92fbabffa77dcb02cfc33954ace78f2a444905f56e2a1504d22896fcefcaf178",
+        "git": "b7cf6ee3ecfe3f72ff1d759248549684159dc197",
+        "mode": "100644"
+      },
+      "src/components/ExportPanel.tsx": {
+        "bytes": 40877,
+        "sha256": "f61b82db866422fbc43738ec50b8427c9974da614ec69036e14ba9b778d729a3",
+        "git": "1b0ad0263e834ce0cf4c4e8cf839e2c496cf2eb8",
+        "mode": "100644"
+      },
+      "src/lib/planSvg.ts": {
+        "bytes": 299588,
+        "sha256": "513b4af51b009b83143ec65782195353ce0587093d73cf5fcee6980dc63fba4a",
+        "git": "dfbc70f10b4b6703bc0b6ad657c4ea5838235522",
+        "mode": "100644"
+      }
+    },
+    "delta": {
+      "vite.config.ts": {
+        "old": {
+          "bytes": 9029,
+          "sha256": "d6fc18733077305dd4ebf771246f65417c209853e2c3800eaf6ca9044f9f72c9",
+          "git": "219551c10b7d6653c8bdd31815e1c273a253b099",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 10779,
+          "sha256": "7a3ef9ee532e9dba85ff93d53daea85c8d2af7a6a77b2b3956ad05e141539e27",
+          "git": "e42435a2a109c7f081328e4f2c7a7a15b02ce27f",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiNativeContinuationPdfPrivateBuildV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2264,
+          "sha256": "70ef4ab4081265bbf87ad8fe1d9e650551e09ca9a84836a78bb1e3989ec04896",
+          "git": "870ce6d9a2a869fe0a5e715551976dda31a8f32e",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiNativeContinuationPdfAppActionV1.test.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 1620,
+          "sha256": "8fde4d28846815d749d7bc3a1f519ab3d8f14758aafb1f7a6b7d4ffc795033b2",
+          "git": "1ddf4d503fac05ed9978cde284e4c6d53f2b72a5",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiNativeContinuationPdfSessionV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 5656,
+          "sha256": "a9d6e4a0278a06ac26b424b1a59981eb8ad0fbac746c1c1f427a514f623fdb8a",
+          "git": "4e2ce51e1f4a8ac5a42a9f3a53b1aeda1dac6c7a",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiV4NativeContinuationPdfPackageV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1467,
+          "sha256": "53a4d6192a292070fb75641780c202894b8ab4f2864b875e4b17ffdd610d6d59",
+          "git": "c470b1ea3bd4bcab76ff87a6cc03ecb3f4c5a5dc",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3NativeVectorFontLoaderV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1715,
+          "sha256": "8e05f5f705354c25fc5b23c25a19af480c243dbe57b6d1d9c901e84c35211ba6",
+          "git": "4dd620a0fc93592e9545feba125f2f949b6b266e",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiNativeContinuationPdfPrivateBuildV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2714,
+          "sha256": "32171e1d32c93b8fdd0838a421890f275adf918be0f77f52b456c2b48cafaf39",
+          "git": "d947827cca5ece644ad918f70db2ac19107c3fce",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiNativeContinuationPdfAppActionV1.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 4608,
+          "sha256": "94fea9f11db4e40352f210331de999bd1c53e5acb8683db2a0611a7c084f8238",
+          "git": "c65e7b2785554c9e03547234ad2c4b13e02b09d1",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiNativeContinuationPdfSessionV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 7730,
+          "sha256": "8ae4e291416887080c8ffc5d29478ca336ebdabd064194ce092f587b81910fb8",
+          "git": "346415143dcfbbd8a1c84fb7111458ff6d35f184",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3NativeVectorFontLoaderV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 1956,
+          "sha256": "a4e3e5bff1305181309ba51d323865999b705b40b8d216c2a0204d0e3cdb5dc4",
+          "git": "e81f0c418d16c7e0a7af73be4517db2fa0c97491",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiV4NativeContinuationPdfPackageV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 9580,
+          "sha256": "41cbfd2d3deaa9e6c0db88f386b817ce4255df9f66e329e4fceebefe556c9518",
+          "git": "6c537a309415302771ae8f3397c8d27a230c5fb2",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3NativeVectorFontSpecV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 227,
+          "sha256": "99ad9e09c7c1fa01f31298f2e1e24ee43f71bc1c826317ecf3b8fbc50137a6aa",
+          "git": "f0cc48ab4220dd1c19f83c71bd0008461c3eb56a",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3NativeVectorFontPackV1.json": {
+        "old": null,
+        "new": {
+          "bytes": 217274,
+          "sha256": "4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071",
+          "git": "151797236a3c4a12189ed75fd9d1649f7854a249",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3ContinuationVectorReferenceV1.ts": {
+        "old": null,
+        "new": {
+          "bytes": 15901,
+          "sha256": "2f24c2a2867e9354ead137df8b54a841e0e6381485713cafd74dd4098ed4f755",
+          "git": "de4f47575e969f0f316332a303e60aecd51ddcb7",
+          "mode": "100644"
+        }
+      },
+      "src/lib/a3ContinuationVectorReferenceV1.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2615,
+          "sha256": "1f55ad686a8a9c36fb02daa28baa0285c2d54e773c332a0160d214b96af6814a",
+          "git": "e64a395d828431af91910c65a1860451b33de211",
+          "mode": "100644"
+        }
+      }
+    },
+    "baseCommit": "f87d81efc31fe017d2f37ac1bc02801caa8f4b8d",
+    "scripts": [
+      73,
+      "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+    ]
+  },
+  "files": {
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/build-gates.py": {
+      "bytes": 5399,
+      "sha256": "3cac8df89b8dcc080b9fd91d6330334f254ffca6957e8a01fdc013144a678c59",
+      "git": "eb2b51ceb773a1e5dde740bd11f7e3d08b08348e"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/independent-raw.py": {
+      "bytes": 4548,
+      "sha256": "17f9deb67d0ba2ec00e47972b85d3673e10848fd4cd490d15a2dbe2d34bae4af",
+      "git": "068acabe68bbfee05788e41ea0a66789b4de00b6"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/raw-gate.py": {
+      "bytes": 1620,
+      "sha256": "dda17363cc7d94ad766a91769766a98b8e39bf8028fc69db3c3d08f0ff6a3661",
+      "git": "3fe7f7aeba220ff552ad10e1a7dc6daa67602e58"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/raw-worker-B.test.ts": {
+      "bytes": 13055,
+      "sha256": "38613b1798a58e7dd434591c0c2e7e094e9bb9a77f0146d72a65db6ad6a5f9d6",
+      "git": "600860340a074b8e68820c0b24a7aa75bafd7739"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/raw-worker-common.test.ts": {
+      "bytes": 8744,
+      "sha256": "cc257dc35796c2a90369c2ace6e423751dc09dcd31368997fea19cb33c4ec480",
+      "git": "a177fdb5f08b854565bf4f659e2609e6386d1ce3"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/source-pins.json": {
+      "bytes": 5854,
+      "sha256": "1cc7c2157f7d6558bcaadbf54f0564a177f7d0ecc80addf494405e4e8c76c002",
+      "git": "1eeec313d93cba2db534fed71f5b57ce717a9991"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/stage-target-tsc.py": {
+      "bytes": 15885,
+      "sha256": "5f89a21aba92cfc890b192284cd43a99f54c81cec298a4266a7b8e6191cbc939",
+      "git": "24ad0e58b35dca9d50db90578a15a595d1a2a398"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-frozen-runners/transformed-typecheck.py": {
+      "bytes": 3234,
+      "sha256": "528d8d0434904e61012c498e3e85c78977d1cee21a1182aca3d9aa1e27a4cbf2",
+      "git": "e5bd5d86722f262bbe588d8adeaea11064fe69e5"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3ContinuationVectorReferenceV1.test.ts": {
+      "bytes": 2615,
+      "sha256": "1f55ad686a8a9c36fb02daa28baa0285c2d54e773c332a0160d214b96af6814a",
+      "git": "e64a395d828431af91910c65a1860451b33de211"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3ContinuationVectorReferenceV1.ts": {
+      "bytes": 15901,
+      "sha256": "2f24c2a2867e9354ead137df8b54a841e0e6381485713cafd74dd4098ed4f755",
+      "git": "de4f47575e969f0f316332a303e60aecd51ddcb7"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3NativeVectorFontLoaderV1.test.ts": {
+      "bytes": 1715,
+      "sha256": "8e05f5f705354c25fc5b23c25a19af480c243dbe57b6d1d9c901e84c35211ba6",
+      "git": "4dd620a0fc93592e9545feba125f2f949b6b266e"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3NativeVectorFontLoaderV1.ts": {
+      "bytes": 1956,
+      "sha256": "a4e3e5bff1305181309ba51d323865999b705b40b8d216c2a0204d0e3cdb5dc4",
+      "git": "e81f0c418d16c7e0a7af73be4517db2fa0c97491"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3NativeVectorFontPackV1.json": {
+      "bytes": 217274,
+      "sha256": "4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071",
+      "git": "151797236a3c4a12189ed75fd9d1649f7854a249"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/a3NativeVectorFontSpecV1.ts": {
+      "bytes": 227,
+      "sha256": "99ad9e09c7c1fa01f31298f2e1e24ee43f71bc1c826317ecf3b8fbc50137a6aa",
+      "git": "f0cc48ab4220dd1c19f83c71bd0008461c3eb56a"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiNativeContinuationPdfPrivateBuildV1.test.ts": {
+      "bytes": 2264,
+      "sha256": "70ef4ab4081265bbf87ad8fe1d9e650551e09ca9a84836a78bb1e3989ec04896",
+      "git": "870ce6d9a2a869fe0a5e715551976dda31a8f32e"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiNativeContinuationPdfPrivateBuildV1.ts": {
+      "bytes": 2714,
+      "sha256": "32171e1d32c93b8fdd0838a421890f275adf918be0f77f52b456c2b48cafaf39",
+      "git": "d947827cca5ece644ad918f70db2ac19107c3fce"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiNativeContinuationPdfSessionV1.test.ts": {
+      "bytes": 5656,
+      "sha256": "a9d6e4a0278a06ac26b424b1a59981eb8ad0fbac746c1c1f427a514f623fdb8a",
+      "git": "4e2ce51e1f4a8ac5a42a9f3a53b1aeda1dac6c7a"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiNativeContinuationPdfSessionV1.ts": {
+      "bytes": 7730,
+      "sha256": "8ae4e291416887080c8ffc5d29478ca336ebdabd064194ce092f587b81910fb8",
+      "git": "346415143dcfbbd8a1c84fb7111458ff6d35f184"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiV4NativeContinuationPdfPackageV1.test.ts": {
+      "bytes": 1467,
+      "sha256": "53a4d6192a292070fb75641780c202894b8ab4f2864b875e4b17ffdd610d6d59",
+      "git": "c470b1ea3bd4bcab76ff87a6cc03ecb3f4c5a5dc"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/hibikiV4NativeContinuationPdfPackageV1.ts": {
+      "bytes": 9580,
+      "sha256": "41cbfd2d3deaa9e6c0db88f386b817ce4255df9f66e329e4fceebefe556c9518",
+      "git": "6c537a309415302771ae8f3397c8d27a230c5fb2"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/useHibikiNativeContinuationPdfAppActionV1.test.tsx": {
+      "bytes": 1620,
+      "sha256": "8fde4d28846815d749d7bc3a1f519ab3d8f14758aafb1f7a6b7d4ffc795033b2",
+      "git": "1ddf4d503fac05ed9978cde284e4c6d53f2b72a5"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/useHibikiNativeContinuationPdfAppActionV1.tsx": {
+      "bytes": 4608,
+      "sha256": "94fea9f11db4e40352f210331de999bd1c53e5acb8683db2a0611a7c084f8238",
+      "git": "c65e7b2785554c9e03547234ad2c4b13e02b09d1"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-payload/vite.config.ts": {
+      "bytes": 10779,
+      "sha256": "7a3ef9ee532e9dba85ff93d53daea85c8d2af7a6a77b2b3956ad05e141539e27",
+      "git": "e42435a2a109c7f081328e4f2c7a7a15b02ce27f"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/FONT-LICENSE.txt": {
+      "bytes": 4248,
+      "sha256": "21ab11429ef1a3d58653fced1cf687ad2837935cb4fd644e77126c27e33142fa",
+      "git": "e4f1abf3e058f0bf7a68dcba78ca179aeadc5f8e"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/README.txt": {
+      "bytes": 656,
+      "sha256": "b2f06128bc2d465fce1f9770b9783c6f28c2d3114aa3d553f29671e5f2cfffa0",
+      "git": "c89a67de1e25494788dc9fda1d2b41ecb8a24bb9"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/manifest.json": {
+      "bytes": 57045,
+      "sha256": "d1f282e83e5f5a887960224536f1c1c786566e74ac248a689cff11f4680f3655",
+      "git": "ece638946cc3ca59b85c119dca7b2efddd073c45"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predict-zip.py": {
+      "bytes": 1869,
+      "sha256": "964f926caa9b7d154539520e8004e9212cab9b0209dffb01f788d836232c93fd",
+      "git": "de807ed96240e1850413425d20464d27fbaa64a8"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predict.cjs": {
+      "bytes": 2701,
+      "sha256": "6c98bf77df7c23d2abcae84026ffc654132174dca63f9ad1a86e1352c46ee396",
+      "git": "4cb6e9f9d30c50465a2d98850b0b51ae51dfa4fd"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-00.bin": {
+      "bytes": 80000,
+      "sha256": "1537973ca8f88031c73fe4783d3f7f061c61eebcd5ae345f2112f42d41619fae",
+      "git": "8291a19e179f7a66827012e9898601539fe6d297"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-01.bin": {
+      "bytes": 80000,
+      "sha256": "bcf01c44fb1748b28025a5b85fc7c02b3584f2b1a99aff0a0a70a18f74ea18eb",
+      "git": "86b199b8028d6efafe18abe4a78ca1fce9115980"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-02.bin": {
+      "bytes": 80000,
+      "sha256": "b03b3d181b47316e2d523f1dd5bbbbf07dc63fa7326329f8be932664d33d628f",
+      "git": "111515c7dd8601937da948214c9d2de8ba6d0939"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-03.bin": {
+      "bytes": 80000,
+      "sha256": "7b396ed82ab4af33ed575fb8d1c63d296301f2ca58ec77c5464b39e33394dc84",
+      "git": "ae0a1d7cbbe3cfaed534f12eb200bf342b24c94c"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-04.bin": {
+      "bytes": 26090,
+      "sha256": "8ed4a332b7a0f5b2b17e3d5f7d6e20684e8c92ac05529f7b415fc3bfc66e946c",
+      "git": "c529c4473cb4a5855b952aed819c147a34eab5da"
+    },
+    "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/prediction.json": {
+      "bytes": 1767,
+      "sha256": "227e61a1ff036f1d69f8868571381fbb4aae731b44a2f49772141bc13eef58af",
+      "git": "954a985ce1cc36332588a921f3d5734d6a3a2136"
+    }
+  },
+  "baseActualProofFiles": {
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-v4.json": {
+      "bytes": 2161,
+      "sha256": "26dbc36e9cb06de0018d7d59d884e2bf54acf40235efd3ca15e45b5269171f77",
+      "git": "5c8611fa7941c5c92b83eac84e27ffccfb13d003"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-hibiki-v1.json": {
+      "bytes": 2098,
+      "sha256": "47fb981a059c973affffdaf7fae5981751953f2498829b6d2a4e03aaf3aaf7b0",
+      "git": "d7eee3d553d7482b703fc53dad41ffb2d90c7dcc"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-node-tsc.json": {
+      "bytes": 500,
+      "sha256": "45ec92b22994efe566505fdfc868459a81885040fa025b773222aa85eb38bd0d",
+      "git": "be1eead90d91894a44ca7474d9847375456b8f66"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-floor.json": {
+      "bytes": 2090,
+      "sha256": "128768b203ede4caaa41a575e6a42dc9cab7ce7cb6a69597e8f1c937f5ac3c05",
+      "git": "c920814cf87a3912779a7e7a28bbb497a29725ca"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-stage.json": {
+      "bytes": 3926,
+      "sha256": "58097aae350c0725ae497ebd3d64e3a6310fbf1baf82d6c29e28648fd999cc0a",
+      "git": "72ab92a4d5292ee2a42e12870f377e78140ef5f7"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-hibiki.json": {
+      "bytes": 2092,
+      "sha256": "45e676a545e2caf50ca3b477f191398b1d5637d446a5b2774149342f567c0882",
+      "git": "83cec599f745767f47ce67127d8256c5201a3a46"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-4.json": {
+      "bytes": 734,
+      "sha256": "39dd3c81188a1e4cd4844e73d6bcc0a22f88648ff5563b680e50e2d0c6cdd613",
+      "git": "ce47aed6723dc7368554bac2e663554661f987fa"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-fos.json": {
+      "bytes": 2086,
+      "sha256": "eba944e7f685ee45f861c5f611dc3337a9732612e0c7fbe61c758b429f4d2464",
+      "git": "d1c09227bba35e2d96b4ed465a4f5328dd7d8a43"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-v4-modifier-alone.json": {
+      "bytes": 748,
+      "sha256": "3e88d0477a556d782d42cacc5e8fd65a0ffd668e8f1315aeae3c127e4a4262e0",
+      "git": "d4f821530611380a9b9139e301a0a72164f30456"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-8.json": {
+      "bytes": 746,
+      "sha256": "b7f7a4f4040b5a8cb22aa31040f9cc99efa4853b397cb716467d7717fba16c85",
+      "git": "b3b23a9791b3a50b2dd3cfb2147d306b2dc3487e"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-atelier.json": {
+      "bytes": 2094,
+      "sha256": "23e92b1546a1a2c41f69acdc23d452f1ef6a1678e00b21cfa89fe8c551815220",
+      "git": "d63b7f87ed6913ab11821c27fc4196ac2cab4948"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/independent-raw.json": {
+      "bytes": 3690,
+      "sha256": "8f18c531a7c3b9e2c8df1225ae3d79600c80c87a3e52a1e883e0a9ee4c11c0ce",
+      "git": "dee3638618b4394a066139a8ac85306ed8f19158"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-generic-opening.json": {
+      "bytes": 2110,
+      "sha256": "f72b012422b82d4948b5f19559ed84cbce735db45bdb1be20cab36dd1cca8b50",
+      "git": "a0e779d346284eb601f692ab3e107c338e6b43bd"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-7.json": {
+      "bytes": 745,
+      "sha256": "ec9993ef3921dc0630e1279952c53e1051342221c780d045e688729f787a264a",
+      "git": "8f92b1a18f512cb82650d08c7faabce630e832c6"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-modifier-alone.json": {
+      "bytes": 742,
+      "sha256": "390f919cf097b9dce1b9a87cc48752386d49cb370b632b7f9a9702e647bc5de8",
+      "git": "5c3d15bec02671f6d73310aae814c0c4a3f6be11"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-9.json": {
+      "bytes": 753,
+      "sha256": "aba5da2e4ed10c4df429d9029ae08e607c8ad5344cbf3e6fdec776ed680b7a13",
+      "git": "8026754072c706a828f8151e22a452939103b084"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-catalog.json": {
+      "bytes": 2094,
+      "sha256": "c64844a7a085f42ca14f22a071fb9a0ae7c6607f6fec89752414c6da95892adc",
+      "git": "5aca4810864b8c646ca449a6b3c50f66da7ceb18"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-app-tsc.json": {
+      "bytes": 498,
+      "sha256": "556138747b17a71871497a759506e7999447258115aa66e1eca558ee3a92f3c6",
+      "git": "f24837786c14ef55ba6147394f198cb62bb2b04c"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-archive.json": {
+      "bytes": 2444,
+      "sha256": "461718bb3bb162e31775bc13a067df8eb8370b6c6f1e7ab97cc0678c0e343b5a",
+      "git": "f2d75b99e80488e8ce05a16879c1fc5834feb7f0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-3.json": {
+      "bytes": 753,
+      "sha256": "5f795ee21054b562cfd6b7459b02c9feedfb9554c6a1943ac795306328ded496",
+      "git": "176e7855155ec4dde55105268b8d546edcb7cf78"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-11.json": {
+      "bytes": 735,
+      "sha256": "e5d88be7b4794f9dc0d56851e91a3e56963f499ea9f2feaff2fd9afce5adcad8",
+      "git": "c20eef0f8f5631cb7a36ddb91070f3da30e6f267"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-walkthrough.json": {
+      "bytes": 2102,
+      "sha256": "89831ff17280e97a26bd0a53e350d4af1965b191f45b643fa24c88f64906b3c4",
+      "git": "449a0143746a9085cf36a240cab49e6c93389456"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-10.json": {
+      "bytes": 735,
+      "sha256": "42e057ca988426c05966132aa9f10453bb41b43675c139d2a89840f2caf588c0",
+      "git": "031bc0d7c15fdbbf90de6bfe86cd34cc618bb675"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-transformed-tsc.json": {
+      "bytes": 632,
+      "sha256": "a3f992cb9c539242963903ef615b4127149054db307887a768f331681a9c5213",
+      "git": "073f6825de60914388b5739db15f85b60c3a335e"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-2.json": {
+      "bytes": 753,
+      "sha256": "2c3f228aa724be2583e4bd39bfd69e3a7dd01e50103b0c23ed61385dcaa40c15",
+      "git": "de15566738ccefc0deefe19d416c4b72e0e2b9cf"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-opening.json": {
+      "bytes": 2094,
+      "sha256": "f7d9e59065814e749316f88d18bd4552afb4be6cfa0a1528deb8d05c6067627a",
+      "git": "f1cced01cff2100684c70e13e77c7457db2389d4"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-5.json": {
+      "bytes": 739,
+      "sha256": "0e5eab293b2b3c4f0b60b00b7d0186aa07f229edabd88a81b3cd8b2d1263b521",
+      "git": "8dc9446c9360565ed8c4dddd578072df96a82e4f"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-0.json": {
+      "bytes": 730,
+      "sha256": "3f6d022671ecb6bf199088e74d685f91ba769e36ab7d8d145c5b82dfaf9e1349",
+      "git": "7e118cc9b225af52a23833a3088a6347eaa4e049"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-hibiki-v3.json": {
+      "bytes": 2098,
+      "sha256": "07f96a2cb5a3c942aee26d854225db613893312f45b2711409d9c4a5b3d0419d",
+      "git": "54008ac9490d6201f76da64c2c69ea73fecee542"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-extended-v2.json": {
+      "bytes": 2102,
+      "sha256": "7e3d3a7b6c3e7529ffa7080c94e9eaa139aefcafc012bac85e099606c77499ae",
+      "git": "a9d030a08c2f340ee23180a934dd47937bf92f8d"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-target.json": {
+      "bytes": 1644,
+      "sha256": "d8a5c518bc107e400f432c26a190a032336429d8b520a95958c88e9e82fd45db",
+      "git": "0d248668a6282efb19c40b55887e61edcca6236e"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-1.json": {
+      "bytes": 745,
+      "sha256": "533c71f2c250a1b0d99d9a75fce68bb98183bd73dd08c9414aeaae4498fed5ad",
+      "git": "afd63111f655885edb4a58a758a93c05830e7090"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-conflict-6.json": {
+      "bytes": 738,
+      "sha256": "f8bf7e18c7f6d6cf1f0212e57401947ad7a3f2365b1dcf5074893a247e93bd36",
+      "git": "78108b77b14a50b42ab460677b151343aca6138a"
+    },
+    "/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence-build-off.json": {
+      "bytes": 2086,
+      "sha256": "fa92bd94576e9688ff50276225df876b85a21543e2496fef77b48ea0c0419173",
+      "git": "26e7e19a5c5e128fad562ca05184430237b172d0"
+    }
+  },
+  "nativePdfActualArchiveManifestGit": "0d4f3e3be248869375c3e5da9748d2140ecb60a2",
+  "priorV4ZipSHA256": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+  "prediction": {
+    "terminal": "HIBIKI_V4_NATIVE_CONTINUATION_PDF_PACKAGE_PREDICTION_ONLY",
+    "oldV4ReconstructedExact": true,
+    "archiveBytes": 346090,
+    "archiveSHA256": "a82789ed5a067ea51e4aa25588fcbeda0324084e5a928cf96065ed2bc41a26d8",
+    "memberProofs": [
+      {
+        "path": "README.txt",
+        "bytes": 656,
+        "sha256": "b2f06128bc2d465fce1f9770b9783c6f28c2d3114aa3d553f29671e5f2cfffa0",
+        "crc32": "23ca6582"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 57045,
+        "sha256": "d1f282e83e5f5a887960224536f1c1c786566e74ac248a689cff11f4680f3655",
+        "crc32": "4aae3a3e"
+      },
+      {
+        "path": "sheets/FP-01.svg",
+        "bytes": 136508,
+        "sha256": "0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d",
+        "crc32": "4e5f5b86"
+      },
+      {
+        "path": "sheets/FP-01-Z01.svg",
+        "bytes": 19475,
+        "sha256": "aca0260bed132c5a6fe2f69225d48d21e11d954ad2720f3db13c39c3cc8cbd1b",
+        "crc32": "cf6c3d11"
+      },
+      {
+        "path": "sheets/FP-01-O01.svg",
+        "bytes": 27925,
+        "sha256": "e1792003961a17f2ff1d3ed233d840325ccb3b5bc3cba8d413180bc08ac0b27f",
+        "crc32": "f9de06e5"
+      },
+      {
+        "path": "sheets/FP-01-Z01_A3-native-vector-reference.pdf",
+        "bytes": 46648,
+        "sha256": "22a3727e97646e9239739d836695f5e4f46dfe162812104cfdc65ff4eb0f8b2b",
+        "crc32": "09065cf4"
+      },
+      {
+        "path": "sheets/FP-01-O01_A3-native-vector-reference.pdf",
+        "bytes": 52577,
+        "sha256": "91404dc57c4fa41d904cb2f9c7108536f66fc8d2c2d32573f26f0a486608f35a",
+        "crc32": "35895cb1"
+      },
+      {
+        "path": "FONT-LICENSE.txt",
+        "bytes": 4248,
+        "sha256": "21ab11429ef1a3d58653fced1cf687ad2837935cb4fd644e77126c27e33142fa",
+        "crc32": "731d665d"
+      }
+    ],
+    "actualRuntime": false
+  },
+  "predictionZipChunks": [
+    {
+      "path": "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-00.bin",
+      "bytes": 80000,
+      "sha256": "1537973ca8f88031c73fe4783d3f7f061c61eebcd5ae345f2112f42d41619fae",
+      "git": "8291a19e179f7a66827012e9898601539fe6d297"
+    },
+    {
+      "path": "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-01.bin",
+      "bytes": 80000,
+      "sha256": "bcf01c44fb1748b28025a5b85fc7c02b3584f2b1a99aff0a0a70a18f74ea18eb",
+      "git": "86b199b8028d6efafe18abe4a78ca1fce9115980"
+    },
+    {
+      "path": "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-02.bin",
+      "bytes": 80000,
+      "sha256": "b03b3d181b47316e2d523f1dd5bbbbf07dc63fa7326329f8be932664d33d628f",
+      "git": "111515c7dd8601937da948214c9d2de8ba6d0939"
+    },
+    {
+      "path": "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-03.bin",
+      "bytes": 80000,
+      "sha256": "7b396ed82ab4af33ed575fb8d1c63d296301f2ca58ec77c5464b39e33394dc84",
+      "git": "ae0a1d7cbbe3cfaed534f12eb200bf342b24c94c"
+    },
+    {
+      "path": "/tmp/hibiki-v4-native-continuation-pdf-modifier-prediction/predicted-zip-part-04.bin",
+      "bytes": 26090,
+      "sha256": "8ed4a332b7a0f5b2b17e3d5f7d6e20684e8c92ac05529f7b415fc3bfc66e946c",
+      "git": "c529c4473cb4a5855b952aed819c147a34eab5da"
+    }
+  ],
+  "privateModifierFlag": "VITE_HIBIKI_NATIVE_CONTINUATION_PDF_V1",
+  "requiresFlag": "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE",
+  "fontPack": {
+    "bytes": 217274,
+    "sha256": "4f8e83e1608b4b670f13b30cc1c719cbcad6f83d3c14c01a6aaa6c0557b13071",
+    "license": "SIL OFL-1.1",
+    "emitOnlyModifierBuild": true,
+    "noDefaultFetchOrArtifact": true,
+    "includedLicenseInZip": true
+  },
+  "gates": [
+    "source1401+scripts73 exact;14 additions incl actual font payload, Vite config companion only",
+    "target23/61; app/node/physical transformed TSC exact inverse modifier→V4→V3→ordinary",
+    "all14 historical builds direct exact archive10 and rest8; valid modifier paired V4 expected9 only new exact emitted font + index; other7 direct exact",
+    "modifier-alone rejection; 12 other private conflicts incl floor modifier pair; old V4 flag-alone exact",
+    "raw17+V2 all arms exact; B old V3 and V4 ZIP exact, new 8 member package actual equals independent prediction; font same-origin bounded explicit consent fetch simulated; invalidation abort lease",
+    "all3 SVGs historic V4 exact, 2 native NTS PDF exact actual vector1403, OFL license exact, source IDs/row count preserved, primaryNativePdf:false and ordinary Dense HOLD"
+  ],
+  "nextRebaseRequired": "wait adopted1413 source plus scripts76; add archive V2 paired mode12 artifact and standalone/paired conflict; preserve old source1415 proof",
+  "actualRuntime": false,
+  "browserActual": false,
+  "realDownload": false,
+  "sourceAdopted": false,
+  "publicDeployment": false,
+  "jisCertification": false
+}

@@ -1,0 +1,13 @@
+from pathlib import Path as P
+import importlib.util,shutil,re,sys,subprocess,json
+D=P('/tmp/floorplan-builtin-external-delivery-v1-draft');sp=importlib.util.spec_from_file_location('stage',D/'stage-target.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g)
+def run(mode):
+ assert mode in ['A0','B','A1'];g.gate();g.mem();W=g.W/('raw-stage-'+mode);O=g.W/('raw-'+mode);G=g.W/('glb-'+mode);assert not W.exists()and not O.exists()and not G.exists();S=g.W/'transformed-typecheck'if mode=='B'else g.A;shutil.copytree(S,W,symlinks=True)
+ if mode!='B':
+  for k in set(g.inv(g.S,'scripts'))-set(g.inv(g.A,'scripts')):shutil.copy2(g.S/k,W/k)
+ pin=g.M['transformed']if mode=='B'else g.M['baseSource'];assert g.fp(g.inv(W,'src'))==pin and g.fp(g.inv(W,'scripts'))==g.M['adoptedScripts'];x=W/'private-raw-worker';x.mkdir();shutil.copy2(D/'raw-worker.test.ts',x/'actual.test.ts');shutil.copy2(D/'glb-worker.test.ts',x/'glb.test.ts');env=g.env();env['HIBIKI_CONTINUATION_PRIVATE_RAW_ARM']=mode;env['EXT_GLB_ARM']=mode;env['EXT_GLB_OUTPUT']=str(G);cpu=re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M)[1];log=g.W/('raw-'+mode+'.log')
+ with log.open('xb')as f:r=subprocess.run(['taskset','-c',cpu,'./node_modules/.bin/vitest','run','private-raw-worker/actual.test.ts','private-raw-worker/glb.test.ts','--maxWorkers=1'],cwd=W,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=240)
+ assert r.returncode==0 and g.fp(g.inv(W,'src'))==pin;g.gate();print(log.read_text())
+def verify():
+ roots=[g.W/('raw-'+mode)for mode in ['A0','B','A1']];rows=[{p.relative_to(r).as_posix():p for p in r.rglob('*')if p.is_file()and p.name!='receipt.json'}for r in roots];old=g.A.parent/'raw-B';assert len(rows[0])==18 and all(set(x)==set(rows[0])for x in rows);assert all(p.read_bytes()==(old/k).read_bytes() for row in rows for k,p in row.items());glb=[(g.W/('glb-'+m)/'native.glb').read_bytes()for m in ['A0','B','A1']];assert glb[0]==glb[1]==glb[2];(g.W/'raw-independent.json').write_text(json.dumps({'terminal':'EXTERNAL_BUILTIN_1418_RAW18_ABA_AND_CPU_GLB_EXACT','source':g.M['candidate'],'transformed':g.M['transformed'],'all54FilesDirectExact':True,'CPUProductionGlbByteExact':True,'glbBytes':len(glb[0]),'glbSHA':g.H(glb[0]),'actualBrowser':False,'actualNetwork':False,'heapMeasured':False},indent=2)+'\n')
+if __name__=='__main__':verify()if sys.argv[1]=='verify'else run(sys.argv[1])

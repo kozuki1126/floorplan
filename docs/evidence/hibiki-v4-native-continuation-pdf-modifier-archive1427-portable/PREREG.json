@@ -1,0 +1,120 @@
+{
+  "terminal": "SOURCE1427_PORTABLE_NATIVE_CONTINUATION_PDF_MODIFIER_PREREG_ONLY",
+  "baseCommit": "ab028c27f6a2d0f8761ab664d649d263e6695374",
+  "baseSource": [
+    1413,
+    "483def018985ccdbbd4b840d1a2732808e2871ea1262d8e2de67cdd89cf7e008"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "source": [
+    1427,
+    "512903cb35da33816fce3a536409e86eec12d132f064d4755209b29e1213a1c3"
+  ],
+  "transformed": [
+    1427,
+    "f56ac31d4bf9a9e0759d2fd96089e5f5cb75db4588916dda35aa14a85b9bc260"
+  ],
+  "frozen1415Prereg": "ef36a8efc8b449875d4310074654220c1ca450ae",
+  "original1427Partial": "7ae59adcf3e00ee474c5ccbf4bf666df7f3f03b3",
+  "portable1427Partial": "a28b6d3c873baa086f541c5cfa68e95eea569459",
+  "earlierActualVectorPdfArchive": "0d4f3e3be248869375c3e5da9748d2140ecb60a2",
+  "sourcePins": "71f846fb8ad3123385605ed6d87c11da7a0bec04",
+  "runners": [
+    {
+      "n": "source-pins.json",
+      "sha": "71f846fb8ad3123385605ed6d87c11da7a0bec04",
+      "sha256": "dbb14ea0cff7a225030a87528023ce8d1f860294636122de4f60b3f05f9010de",
+      "bytes": 6286,
+      "actual": "71f846fb8ad3123385605ed6d87c11da7a0bec04",
+      "match": true
+    },
+    {
+      "n": "stage-target-tsc.py",
+      "sha": "edf4e8d37d7ee965d29c13ee46fadf766b34abfd",
+      "sha256": "4aaba5b256551285d26064e5e9674649db5c78007362721ff34cc06135b96e85",
+      "bytes": 17166,
+      "actual": "edf4e8d37d7ee965d29c13ee46fadf766b34abfd",
+      "match": true
+    },
+    {
+      "n": "transformed-typecheck.py",
+      "sha": "411fbdea8c300d8c09f75da74666086826fcac7d",
+      "sha256": "2b099bb021c0d8ea4c1107445ef0bdca23d23c053a0b26cdbdadb236b2cbf167",
+      "bytes": 3248,
+      "actual": "411fbdea8c300d8c09f75da74666086826fcac7d",
+      "match": true
+    },
+    {
+      "n": "build-gates.py",
+      "sha": "76aaed881d9d91cee57d5a825539fcd586b20ec4",
+      "sha256": "1fda2fe7799e28882733944f12dfc9bb365fa5ca24885af44c4e5a8afdb901b6",
+      "bytes": 6057,
+      "actual": "76aaed881d9d91cee57d5a825539fcd586b20ec4",
+      "match": true
+    },
+    {
+      "n": "raw-gate.py",
+      "sha": "7c3a3f82e86762c9700e97ff4741485b83022b03",
+      "sha256": "dffeee984e833942bb8e94a2e8794fb6f5d7e6e52cf1fed9ac0ff256f7c45449",
+      "bytes": 1634,
+      "actual": "7c3a3f82e86762c9700e97ff4741485b83022b03",
+      "match": true
+    },
+    {
+      "n": "raw-worker-common.test.ts",
+      "sha": "71b99083e810a9ff3dd7e717980f487d4f6494c4",
+      "sha256": "1204bbaf75114a04423734f239fce5d27149b7fbd20c6a850abbd887ebf3017d",
+      "bytes": 9036,
+      "actual": "71b99083e810a9ff3dd7e717980f487d4f6494c4",
+      "match": true
+    },
+    {
+      "n": "raw-worker-B.test.ts",
+      "sha": "4b9c11e175ac88c3c2bde45768a13df7b8791fd6",
+      "sha256": "2d548e0a4c518a717261050a42bbab7b2c5b5995d064709db1caeaedfd144a2e",
+      "bytes": 13354,
+      "actual": "4b9c11e175ac88c3c2bde45768a13df7b8791fd6",
+      "match": true
+    },
+    {
+      "n": "independent-raw.py",
+      "sha": "54e916a07155d0c00657cb2c1064cfbaf1d6cb3c",
+      "sha256": "ebf2ffa4a8248bed340f875a74e03b2ed6347c322bf150e5241ec42774c66e87",
+      "bytes": 4710,
+      "actual": "54e916a07155d0c00657cb2c1064cfbaf1d6cb3c",
+      "match": true
+    }
+  ],
+  "runtimeSourceUntouchedExceptArchiveConflictCompanion": true,
+  "unitSyntheticVerifiedEvidenceOnAbortOwnerOnly": true,
+  "realRawBStillAuthenticTransformedRenderer": true,
+  "basegateReadOnlyActualPass": true,
+  "actualHeavy": false,
+  "adoption": false,
+  "publicActivation": false,
+  "browserActual": false,
+  "physicalPrint": false,
+  "jisCertification": false,
+  "expected": {
+    "targetFiles": 23,
+    "targetTests": 61,
+    "tsc": 3,
+    "historicalStatic": 15,
+    "historicalCounts": {
+      "archive": 10,
+      "archive-v2": 12,
+      "others": 8
+    },
+    "pairedModifierStatic": 9,
+    "negativeStatic": 16,
+    "rawArms": 3,
+    "normalRawEach": 18,
+    "newPackageBytes": 346090,
+    "newPackageSha256": "a82789ed5a067ea51e4aa25588fcbeda0324084e5a928cf96065ed2bc41a26d8",
+    "nativeContinuationPdfCount": 2,
+    "primaryNativePdf": false
+  }
+}
