@@ -1,0 +1,26 @@
+{
+  "phase": "app-tsc",
+  "resource": {
+    "memoryKiB": 4813336,
+    "workspaceFreeBytes": 452947968,
+    "tmpFreeBytes": 1635307520,
+    "pass": true
+  },
+  "candidateSource": [
+    1493,
+    "aeba9a5eb7dd3b0e5537572d515874dde413a1dc58bc62dc5e62221615924473"
+  ],
+  "noAdoption": true,
+  "status": "HOLD",
+  "exit": 1,
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.app.json"
+  ],
+  "logSHA256": "26514ad556c5ce76fc7244c905f98de357f769518d2c21b3ba6db6204e298b92"
+}

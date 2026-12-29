@@ -1,0 +1,38 @@
+{
+  "status": "PASS_SOURCE_REBASE_NO_EXECUTION",
+  "baseCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1493,
+    "731879f594e90c453420b71696c1b598c65a3c4a4b0d99f0e5d3a75ae6eaf7a2"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "viteSHA256": "21f12af3fe6bf2167722dc82f9b752b0e48088e872e03c052c4d30cb0cecd9eb",
+  "appSHA256": "cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601",
+  "delta": {
+    "src/components/ArchiveBL031PlanComparisonCardV1.tsx": {
+      "bytes": 4159,
+      "sha256": "261383e6d53a9c95afc4ee1b66c18604ba2e665492e19349bce00134ea124637"
+    },
+    "src/lib/archiveBL031PlanComparisonV1.ts": {
+      "bytes": 7223,
+      "sha256": "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6"
+    },
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx": {
+      "bytes": 7537,
+      "sha256": "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6"
+    }
+  },
+  "baseConnectedProofSHA256": "82b39a59ea2d7c8b9d1071f9e1f39310a156f1935bdc7419582868fee83b27ae",
+  "sourceCandidateTypeGuardV2Only": true,
+  "sourceOnly": true,
+  "runtimeMutation": false,
+  "testsExecuted": false,
+  "noNativeAdmission": true
+}
