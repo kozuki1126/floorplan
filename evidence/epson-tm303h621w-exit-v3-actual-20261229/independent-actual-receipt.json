@@ -1,0 +1,329 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_RAW_AND_AVAILABLE_STILLS_ONLY",
+  "rawRows": [
+    {
+      "lod": "near",
+      "originalSHA": "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+      "derivativeSHA": "4d27afd1b0cbc0967d39d42f50b12f8c9f555c73d4c28980e3e158fee446eb3d",
+      "bytes": 40400,
+      "changedBytes": 96,
+      "changedVertices": 24,
+      "zDeltaMmMinMax": [
+        5.090005695819855,
+        5.090005695819855
+      ],
+      "allOtherBytesExact": true,
+      "boundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": 736,
+      "rays": 18
+    },
+    {
+      "lod": "mid",
+      "originalSHA": "07265636c57477e66bc17c1d1863e9e865d70d3027e0a310288dfdb05e23d63b",
+      "derivativeSHA": "d7d1bd69d665377aafa93ebea8e2cf97ecc683478f7004ea6c20bc36a89c4802",
+      "bytes": 30100,
+      "changedBytes": 96,
+      "changedVertices": 24,
+      "zDeltaMmMinMax": [
+        5.090005695819855,
+        5.090005695819855
+      ],
+      "allOtherBytesExact": true,
+      "boundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": 512,
+      "rays": 18
+    },
+    {
+      "lod": "far",
+      "originalSHA": "04d376c8962302b1eb595e09c2aa9ec9264ecf847c304b2db97dc1b09a0e1f07",
+      "derivativeSHA": "e173d4026a25b82944b493c01a707b6649d9ebf3ad4ede8751fd8f3f155335ff",
+      "bytes": 25348,
+      "changedBytes": 96,
+      "changedVertices": 24,
+      "zDeltaMmMinMax": [
+        5.090005695819855,
+        5.090005695819855
+      ],
+      "allOtherBytesExact": true,
+      "boundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": 400,
+      "rays": 18
+    }
+  ],
+  "actualStills": [
+    {
+      "variant": "A0",
+      "imageSHA": "05ca91d473d80bb4060e91a4b17f028962ccabafaf27b5fde77d5d5f94fc79c0",
+      "bytes": 302808,
+      "normalizedProbeExact": true
+    },
+    {
+      "variant": "B",
+      "imageSHA": "c03474d892a5993d9287ca48290f27ddfe3c8cd0c11b4f19f093c37508098271",
+      "bytes": 302518,
+      "normalizedProbeExact": true
+    },
+    {
+      "variant": "A1",
+      "imageSHA": "6a4c33589d9484143fac40b87bf3a46806197539ac709cdf38bab549e3dfe231",
+      "bytes": 302808,
+      "normalizedProbeExact": true
+    }
+  ],
+  "runnerStatus": "PASS_LOCAL_SYMBOLIC_ONLY",
+  "runPhases": [
+    {
+      "phase": "patch",
+      "initialMemAvailableKiB": 5041408,
+      "tmpFreeKiB": 1329572,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/epson-exit-v3-prereg/patch.py",
+        "--write",
+        "/tmp/epson-exit-v3-prereg/raw-B"
+      ],
+      "exitCode": 0,
+      "elapsedS": 0.15158789199995226,
+      "minMemAvailableKiB": 5041408,
+      "finalMemAvailableKiB": 5033768,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "verify",
+      "initialMemAvailableKiB": 5033768,
+      "tmpFreeKiB": 1329468,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/epson-exit-v3-prereg/verify_v3.py",
+        "/tmp/epson-exit-v3-prereg/raw-B"
+      ],
+      "exitCode": 0,
+      "elapsedS": 0.45477404900157126,
+      "minMemAvailableKiB": 5033768,
+      "finalMemAvailableKiB": 5033768,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A0-probe",
+      "initialMemAvailableKiB": 5033768,
+      "tmpFreeKiB": 1329436,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "probe",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A0-probe"
+      ],
+      "exitCode": 0,
+      "elapsedS": 3.6273709790002613,
+      "minMemAvailableKiB": 4895832,
+      "finalMemAvailableKiB": 5020056,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A0-render",
+      "initialMemAvailableKiB": 5020056,
+      "tmpFreeKiB": 1329424,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "render",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A0-render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 26.06998642599865,
+      "minMemAvailableKiB": 4884360,
+      "finalMemAvailableKiB": 5041692,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "B-probe",
+      "initialMemAvailableKiB": 5041692,
+      "tmpFreeKiB": 1329104,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "probe",
+        "/tmp/epson-exit-v3-prereg/raw-B/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-visual-lip-v3-near.glb",
+        "/tmp/epson-exit-v3-prereg/actual-v3/raw-B-receipt.json",
+        "4d27afd1b0cbc0967d39d42f50b12f8c9f555c73d4c28980e3e158fee446eb3d",
+        "/tmp/epson-exit-v3-prereg/actual-v3/B-probe"
+      ],
+      "exitCode": 0,
+      "elapsedS": 4.262619237000763,
+      "minMemAvailableKiB": 4903308,
+      "finalMemAvailableKiB": 5027976,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "B-render",
+      "initialMemAvailableKiB": 5027976,
+      "tmpFreeKiB": 1329068,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "render",
+        "/tmp/epson-exit-v3-prereg/raw-B/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-visual-lip-v3-near.glb",
+        "/tmp/epson-exit-v3-prereg/actual-v3/raw-B-receipt.json",
+        "4d27afd1b0cbc0967d39d42f50b12f8c9f555c73d4c28980e3e158fee446eb3d",
+        "/tmp/epson-exit-v3-prereg/actual-v3/B-render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 25.430588989998796,
+      "minMemAvailableKiB": 4870448,
+      "finalMemAvailableKiB": 5028164,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A1-probe",
+      "initialMemAvailableKiB": 5028164,
+      "tmpFreeKiB": 1328644,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "probe",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A1-probe"
+      ],
+      "exitCode": 0,
+      "elapsedS": 3.340765403001569,
+      "minMemAvailableKiB": 4893876,
+      "finalMemAvailableKiB": 5007696,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "A1-render",
+      "initialMemAvailableKiB": 5007468,
+      "tmpFreeKiB": 1328600,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "render",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A1-render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 25.80542974400305,
+      "minMemAvailableKiB": 4872288,
+      "finalMemAvailableKiB": 5023532,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "phase": "audit",
+      "initialMemAvailableKiB": 5023532,
+      "tmpFreeKiB": 1328280,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/epson-exit-v3-prereg/audit-visual.py",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A0-render",
+        "/tmp/epson-exit-v3-prereg/actual-v3/B-render",
+        "/tmp/epson-exit-v3-prereg/actual-v3/A1-render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 0.4536290200012445,
+      "minMemAvailableKiB": 4994536,
+      "finalMemAvailableKiB": 4994536,
+      "status": "PASS_PROCESS_ONLY"
+    }
+  ],
+  "wholeVisual": "HOLD",
+  "physicalAdmission": false,
+  "nativeAdmission": false,
+  "manufacturerActualExitDepthKnown": false,
+  "actualTargetPixels": 175,
+  "actualTargetMedianDropDN": 44.14040000000003,
+  "actualTargetFractionDrop8DN": 1.0,
+  "A0A1RGBExact": true,
+  "historicalA0RGBExact": true,
+  "originalPreregisteredLocalGate": "PASS_LOCAL_SYMBOLIC_VISIBILITY_ONLY"
+}
