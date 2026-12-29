@@ -1,0 +1,31 @@
+{
+  "schema": "nfx-os-bare-source-connector-reference-v1",
+  "sku": "NFX-OS",
+  "manufacturer": "MEISUI",
+  "scope": "historical source drawing and current catalog semantic annotation to exact bare symbolic model, not fluid-path or connection definition",
+  "source": {
+    "approvedDrawing": "https://www.lucky-coffee-machine.co.jp/assets/pdf/approved/dc3a7b5ca9f7cf0e1c96b9b30d34eb7023e2f19e.pdf#page=1",
+    "drawingId": "CNFXOS",
+    "revision": "R1",
+    "date": "2005-04-20",
+    "catalog": "https://www.meisui.co.jp/common/pdf/c05.pdf#page=2",
+    "visualRecheck": "Both top-view and section show central OUT on paper left, offset IN paper right. Section labels IN-side check valve. Catalog p2 same arrangement. Drawing exact center distance 35mm; top elevation 415mm; extension27mm.",
+    "currentRevisionR2GeometryVerified": false
+  },
+  "existingSourceSHA256": "82c7d3372fcf66c4e233c4a08a11ae18c78198c17d62cebe36802b1339081d48",
+  "rawReceiptSHA256": "51628eabe67943b8c2d48c4ec192ed6688f78cc7a5f8158de822b07f2d79d793",
+  "coordinateBasis": "authored local +X toward offset socket, +Z above bare bottom; matches R1 top view relative to cylinder center, not placement/world axes",
+  "ports": [
+    {"id":"out-source-reference", "meaning":"OUT", "localCenterMm":[0,0,415], "sourceThreadLabel":"G1/2", "connected":false, "physicalConnector":null},
+    {"id":"in-source-reference", "meaning":"IN", "localCenterMm":[35,0,415], "sourceThreadLabel":"G1/2", "sourceCheckValveShown":true, "modeledCheckValve":false, "connected":false, "physicalConnector":null}
+  ],
+  "existingRawLODsha256": {
+    "near":"10d501e061cbc05c2702e4231dc8f674b9a4b4208e52b734e837814e92009bd7",
+    "mid":"51ebb3441efec8700b555614be2d152b98ccdea2a4badd0a1c974354e380d30d",
+    "far":"9fd8bd4f5da15fd598aaadd19c9f6288c25069e9a80235938f1fd848ec19cd84"
+  },
+  "installationSpaceMm": null,
+  "installationSpaceProhibition": "Do not transfer NFX-MC 300x400x400 reference or any different-SKU condition. Exact NFX-OS installation manual/R2 not currently verified.",
+  "geometry": "Existing bare model only. Raw centers [0,0] and [35,0], both blind center ray 388..408 and rim 388..415; no fluid path, valve, true thread or hose.",
+  "admission": {"registry":false,"placement":false,"functionalConnection":false,"automaticRouting":false,"installation":false,"pressureOrFlow":false,"render":false,"budget":false}
+}
