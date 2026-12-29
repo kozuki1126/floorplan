@@ -171,6 +171,7 @@ import { uid } from './types';
 
 import {beginFloorPointPlacement,previewFloorPointPlacement,prepareFloorPointConfirmation,inspectCatalogPresetPlacementPresence,nextFloorPointQuarterTurn,type FloorPointTicks,type FloorPointQuarterTurn} from './lib/floorPointPlacementIntentV1';
 import {walkthroughSourceCanonicalV1 as floorPointCanonical} from './lib/walkthroughPlanV1';
+import {floorPointNudgeTarget,type FloorPointNudgeDirection,type FloorPointNudgeStep} from './lib/floorPointNudgeIntentV1';
 import {floorPointDraftMayCommit,type FloorPointPilotCanvasSession,type FloorPointPreview} from './components/FloorPointPlacementPilotControls';
 type FloorPointLease=Extract<ReturnType<typeof beginFloorPointPlacement>,{ok:true}>['lease'];
 type FloorPointShown=Extract<FloorPointPreview,{ok:true}>;
@@ -3427,6 +3428,14 @@ function FloorplanEditorApp() {
     if(JSON.stringify(draft.point)===JSON.stringify(point)&&draft.chosen===chosen&&!draft.numericDirty)return;
     floorPointSet({...draft,point,result:point?previewFloorPointPlacement(draft.lease,live.documentValue,draft.lease.epoch,point,draft.rotation):null,chosen,numericDirty:false});
   };
+  const floorPointNudge=(expectedEpoch:number,direction:FloorPointNudgeDirection,step:FloorPointNudgeStep)=>{
+    const draft=floorPointDraftRef.current,live=floorPointLive.current;
+    // A button rendered for an earlier lease must not nudge its replacement.
+    if(!draft||draft.lease.epoch!==expectedEpoch)return;
+    if(!floorPointCurrent(draft,live)||floorPointPending.current){floorPointCancel();return;}
+    const point=floorPointNudgeTarget(draft,expectedEpoch,direction,step);
+    if(point)floorPointChoose(point,true); // Re-preview only; explicit confirmation is unchanged.
+  };
   const floorPointNumericEdit=()=>{
     const draft=floorPointDraftRef.current,live=floorPointLive.current;
     if(!draft||!floorPointCurrent(draft,live)||floorPointPending.current){floorPointCancel();return;}
@@ -3469,7 +3478,7 @@ function FloorplanEditorApp() {
   },[]);
   const floorPointCanvas:FloorPointPilotCanvasSession|undefined=floorPointDraft&&floorPointCurrent(floorPointDraft)?{
     presetId:floorPointDraft.lease.presetId,label:findAssetPreset(floorPointDraft.lease.presetId)?.label??floorPointDraft.lease.presetId,
-    point:floorPointDraft.point,result:floorPointDraft.result,chosen:floorPointDraft.chosen,rotation:floorPointDraft.rotation,numericDirty:floorPointDraft.numericDirty,onNumericEdit:floorPointNumericEdit,onPoint:floorPointChoose,onRotate:floorPointRotate,onCancel:floorPointCancel,onConfirm:floorPointConfirm,
+    point:floorPointDraft.point,result:floorPointDraft.result,chosen:floorPointDraft.chosen,rotation:floorPointDraft.rotation,numericDirty:floorPointDraft.numericDirty,onNumericEdit:floorPointNumericEdit,onPoint:floorPointChoose,onNudge:(direction,step)=>floorPointNudge(floorPointDraft.lease.epoch,direction,step),onRotate:floorPointRotate,onCancel:floorPointCancel,onConfirm:floorPointConfirm,
   }:undefined;
 
   const walkthroughSidecar=useWalkthroughSidecarAppSession(documentValue,walkthroughReplacementEpoch,walkthroughReplacementRef,{

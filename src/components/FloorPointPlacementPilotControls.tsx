@@ -1,10 +1,11 @@
 import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';
 import {FLOOR_POINT_PILOT_PRESETS,floorPointTicksFromNumeric,floorPointTicksFromPointer,type FloorPointTicks,type FloorPointQuarterTurn,floorPointRotateShortcut,previewFloorPointPlacement} from '../lib/floorPointPlacementIntentV1';
+import {FLOOR_POINT_NUDGE_STEPS,isFloorPointNudgeStep,type FloorPointNudgeDirection,type FloorPointNudgeStep} from '../lib/floorPointNudgeIntentV1';
 export type FloorPointPreview=ReturnType<typeof previewFloorPointPlacement>;
 export interface FloorPointPilotCanvasSession {
  presetId:keyof typeof FLOOR_POINT_PILOT_PRESETS;
  label:string; point:FloorPointTicks|null; result:FloorPointPreview|null; chosen:boolean; rotation:FloorPointQuarterTurn; numericDirty:boolean; onNumericEdit:()=>void;
- onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onRotate:()=>void;onCancel:()=>void;onConfirm:()=>void;
+ onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onNudge?:(direction:FloorPointNudgeDirection,step:FloorPointNudgeStep)=>void;onRotate:()=>void;onCancel:()=>void;onConfirm:()=>void;
 }
 type PreviewDraft=Pick<FloorPointPilotCanvasSession,'point'|'result'|'rotation'|'numericDirty'>&(
  {presetId:FloorPointPilotCanvasSession['presetId']}|{lease:{presetId:FloorPointPilotCanvasSession['presetId']}}
@@ -55,6 +56,7 @@ export function FloorPointPilotGhost({session,scale}:{session:FloorPointPilotCan
 }
 export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession}){
  const [x,setX]=useState(''),[y,setY]=useState('');
+ const [nudgeStep,setNudgeStep]=useState<FloorPointNudgeStep>(100);
  const xRef=useRef<HTMLInputElement>(null);
  useEffect(()=>{if(session.point){setX(floorPointMmText(session.point.xDeciMm));setY(floorPointMmText(session.point.yDeciMm));}},[session.point]);
  const [w,d,h]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
@@ -63,14 +65,22 @@ export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvas
  const presentation=floorPointGhostPresentation(session);
  const status=session.numericDirty?'座標未確認 · 座標確認を押す':presentation==='selected'?'点を選択済み・未配置':presentation==='hover'?'候補点をクリック・タップ':session.result&&!session.result.ok?issues[session.result.reason]??'位置未確認':presentation==='blocked'?'位置未確認':'図面をタップ・クリック';
  const apply=()=>{const px=parseFloorPointMmText(x),py=parseFloorPointMmText(y);if(px===null||py===null)return;session.onPoint(floorPointTicksFromNumeric(px,py),true);};
- const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();return;}if((event.target as HTMLElement).tagName==='INPUT'&&event.key==='Enter'){event.preventDefault();apply();return;}if((event.target as HTMLElement).tagName!=='INPUT'&&floorPointRotateShortcut(event)){event.preventDefault();session.onRotate();}};
+ const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();return;}const tag=(event.target as HTMLElement).tagName;if(tag==='SELECT')return;if(tag==='INPUT'&&event.key==='Enter'){event.preventDefault();apply();return;}if(tag!=='INPUT'&&floorPointRotateShortcut(event)){event.preventDefault();session.onRotate();}};
+ const canNudge=!!session.point&&session.chosen&&!session.numericDirty;
  return <section data-floor-point-controls="" aria-label="図面配置候補" onKeyDown={key} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>
   <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>
   <div role="status" aria-live="polite" aria-atomic="true" style={{fontSize:12}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>
   <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>
    <label>中心 X (mm)<input ref={xRef} aria-label="配置中心 X ミリメートル" inputMode="decimal" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>
    <label>中心 Y (mm)<input aria-label="配置中心 Y ミリメートル" inputMode="decimal" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>
-  </div><div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:6}}>
+  </div>
+  {session.onNudge&&<div data-floor-point-nudge="" role="group" aria-label="配置候補の方向調整" style={{display:'grid',gridTemplateColumns:'minmax(65px,1.6fr) repeat(4,minmax(44px,1fr))',gap:4}}>
+   <select aria-label="配置候補の移動量" value={nudgeStep} style={{minHeight:44,minWidth:0,width:'100%'}} onChange={e=>{const v=Number(e.target.value);if(isFloorPointNudgeStep(v))setNudgeStep(v);}}>
+    {FLOOR_POINT_NUDGE_STEPS.map(step=><option key={step} value={step}>{step/10} mm</option>)}
+   </select>
+   {([['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']] as const).map(([direction,ja,arrow])=><button key={direction} type="button" aria-label={`配置候補を${ja}へ${nudgeStep/10} mm`} style={{minHeight:44,minWidth:44,padding:0}} disabled={!canNudge} onClick={()=>session.onNudge?.(direction,nudgeStep)}>{arrow}</button>)}
+  </div>}
+  <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:6}}>
    <button type="button" style={{minHeight:44,minWidth:0}} disabled={currentX===null||currentY===null} onClick={apply}>座標確認</button>
    <button type="button" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts="R" style={{minHeight:44,minWidth:0,padding:'4px 2px',overflowWrap:'anywhere'}} onClick={session.onRotate}>90°回転</button>
    <button type="button" style={{minHeight:44,minWidth:0}} disabled={!floorPointDraftMayCommit(session)||!exactShown} onClick={session.onConfirm}>配置確定</button>
