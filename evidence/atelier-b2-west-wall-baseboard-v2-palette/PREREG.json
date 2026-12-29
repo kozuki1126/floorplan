@@ -1,0 +1,116 @@
+{
+  "schema": "B2_WEST_WALL_BASEBOARD_V2_PALETTE_SOURCE_ONLY_PREREG",
+  "terminal": "SOURCE_ONLY_NO_NEW_MODEL_RENDER_OR_RUNTIME_CHANGE",
+  "priorV1": {
+    "actualManifestGit": "08dd215f50bc08491945f4a983a38693e9890711",
+    "actualReceiptSHA": "d09c5bb10bb47fe50306949af74ddbf4cf9d7ed8275c02cd092ca19520cc65e6",
+    "actualIndependentSHA": "096357ecf4b44c54b1ca278b5fdf87f03acd992664ff273e43ee41823829b0d1",
+    "terminal": "HOLD_B2_WEST_WALL_BASEBOARD_V1_LOCAL",
+    "gates": "32/33",
+    "failed": "TrimEdgeContrastAtLeast4DN60pctColumns",
+    "actualContrastFraction": 0.4540059347181009,
+    "required": 0.6,
+    "sourceGeometryAndProtectedOwnerExact": true,
+    "oldB2SamplingHOLDUnchanged": true,
+    "priorV1NoRetune": true
+  },
+  "intent": "Distinct fictional finish palette proposal: muted matte charcoal trim tying existing black rack hardware to wall/floor junction. Not a product, warranty, manufacturer reconstruction or causal inference; change is a physical material base-color selection, not an image effect, darkened borders or exposure tuning. Do not repeat V1 or reduce any threshold.",
+  "palette": {
+    "nativeGLBSHA": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+    "sourceRack": {
+      "owner": "fx-atelier-left1",
+      "materialIndex": 55,
+      "name": "Black powder coated slim steel pipe",
+      "baseColorLinear": [
+        0.02199999988079071,
+        0.02500000037252903,
+        0.02800000086426735
+      ],
+      "sourceRoughness": 0.5699999928474426,
+      "sourceMetallic": 0.10000000149011612
+    },
+    "sourceWall": {
+      "owner": "wall-atelier-facility-west-reference",
+      "materialIndex": 37,
+      "name": "壁・白塗装",
+      "baseColorLinear": [
+        0.85499260812105,
+        0.8148465722120952,
+        0.7230551289161951
+      ]
+    },
+    "formula": "0.95 * existing rack linear RGB + 0.05 * existing wall linear RGB; fictional muted charcoal visual intent, not spectral/real paint match. This single mix fixed before new render.",
+    "candidateBaseColorLinear": [
+      0.06364963029280368,
+      0.06449232896450734,
+      0.06275275726686373
+    ],
+    "approxSRGBHex": "#474847",
+    "candidateRoughness": 0.55,
+    "candidateMetallic": 0,
+    "candidateEmission": 0,
+    "materialChangeOnlyOneSocket": "CG_ONLY_ATELIER_WEST_BASEBOARD_mat Principled Base Color",
+    "noTextureOrLightChange": true
+  },
+  "geometry": {
+    "exactV1OwnerNPZSHA": "f4d2cff562e564606dd5eaeddc5d2f193391fdf070ab9c6f640e3b4b03a557d0",
+    "baselineOwnerDigest": "c916eebe9c3e082d14dbf7235c70b69a3dbb15593dd95cd99d4e252a8848e51e",
+    "candidateOwnerDigest": "ce37ba8edafa8c6f8a1e7824d3a21d5faf563a5d5eb07d469bd77f4575843efa",
+    "sameActualTrim2100px349Columns": true,
+    "actualEdgeColumns337": true,
+    "sourceControls": {
+      "floor": 12556,
+      "wall": 9697,
+      "cloth": 3222
+    },
+    "sourceMeshAndFixtureClearanceAndRouteGate": "same exact V1 actual eight contact witnesses, allowed host BVH, no overlap, min gap282.0mm route 350.00038mm,271/271 all near5; freshly re-evaluate and compare all protected owner full640 arrays exact. No native mutation, source geometry/material/camera/light/price unchanged."
+  },
+  "efficiencyPlan": {
+    "historicalA0": {
+      "from": "/tmp/atelier-b2-west-wall-baseboard-v1-actual/A0.png + A0.exr",
+      "pngSHA": "bcfa5ada0b3bf33f4841b631159f96cca6e5c4851f8d41d7192c8b7ff3b8cf9e",
+      "exrSHA": "9a11ff83bb8bf6b1760ea5f219d8108c686fcb09397aff4641d6768c952f1d7f",
+      "floatSHA": "ef94889911c5d04971e08eacedf6ef5c0c60e7e8129768929197b7910ef713fd",
+      "oldA1PNG": "691312daf25ae5586172ad2eda770ec6ed3c7b6b691c25927fb37cd1846658a2",
+      "oldA1EXR": "da809a9cbf649f298aaf283475f51eaf210eb8e2913ff98d00cfc7efbc6f17e6",
+      "oldDecodedAndFloatExact": true,
+      "sourcePinnedAndReadOnly": true
+    },
+    "currentStateDigest": "131adf8a3a7e2386b312c3e4361959f5fc57912d7869b593ac65bd0778d025bd",
+    "cropStateDigest": "5fc26949db4fc867cd1924df2c9780d524667336c2ec36e2471f24caf2b8f70a",
+    "fixed96SameCameraTrueCrop": [
+      0,
+      110,
+      440,
+      215
+    ],
+    "currentFreshArms": [
+      "B2 muted matte charcoal baseboard",
+      "A1 inverse baseline black rack and no baseboard"
+    ],
+    "historicalA0NotNewCapture": true,
+    "admissionRule": "Exact historical A0/oldA1 original files and decoded/float match; current exact same source state, crop state, pose, owner masks. Fresh inverse A1 must have decoded PNG and FLOAT EXR bit-exact against both historical A0/old A1; if mismatch HOLD and do not use historical baseline for conclusions. Unknown VM identity alone not proof; compare exact actual current source and fresh inverse. Do not fabricate current A0 by copying old files. If same-source exact isn't possible, separate fresh A0/B/A1 required; only with prior root choice and new prereg.",
+    "timeSavingEstimate": "2 instead of3 render arms, ~69s or one third of raytrace time based on V1, not guaranteed total time; same full preflight overhead. Mixed-session time/RSS used only as original bounded controls, report fresh B2 vs fresh A1 separately; no speed claim or renderer adoption."
+  },
+  "fixedOriginalV1Gates": {
+    "sameExactRawOwnerAndPriorSource": true,
+    "minTrimAreaPx": 1200,
+    "minTrimColumns": 250,
+    "minEdgeEligibleColumns": 150,
+    "edgeCriterion": "At least 60% eligible columns abs median trim vs upper adjacent wall >=4DN, exact geometry-defined same clip/columns; no smoothing or posthoc ROI",
+    "allControlMinimumPixels": 100,
+    "controlsSameGeometryMasks": true,
+    "controlMaxDisplayDN": 3,
+    "controlMaxLinearMeanRelative": 0.05,
+    "clipMaxIncrease": 0.001,
+    "renderRatioMax": 1.2,
+    "rssRatioMax": 1.05,
+    "memAvailableStartKiB": 4500000,
+    "perArmPreKiB": 4194304,
+    "minRuntimeKiB": 3145728,
+    "tempMinMiB": 50,
+    "originalOldHOLDsUnchanged": true
+  },
+  "visualReview": "Check genuine actual B2 against historical A0 and prior same-wall-color V1 B; separate new charcoal material from noise and physical fit. No claim that darker is automatically better; assess whether narrow dark stripe ties existing fixture palette or visually distracts. Keep exact V1 HOLD and separate quality adjudication. Still not whole CG/high-quality walkthrough, source construction or manufacturer proof.",
+  "next": "Source plan only. Root combined regression lane first; no execution until explicit coordination and resource headroom."
+}
