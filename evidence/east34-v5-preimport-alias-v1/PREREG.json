@@ -1,0 +1,64 @@
+{
+  "terminal": "SOURCE_ONLY_EAST34_V5_PREIMPORT_ALIAS_V1",
+  "actualHeavy": false,
+  "staticActualReadOnlyProof": {
+    "sourceSHA": "b2168f37c7bf1c4d7509d5229d41a9a4211d892108d60567c23634ae119a2755",
+    "sourceBytes": 9963616,
+    "candidateSHA": "93311613b762e15ee06843de3f2b90ab061501772ed8073aa67367d445828791",
+    "candidateBytes": 9951236,
+    "originalImages": 293,
+    "candidateImages": 16,
+    "textureWrappers": 295,
+    "samplers": 295,
+    "materials": 242,
+    "sourceBINExact": true,
+    "nonImageJSONExact": true,
+    "materialSlotWrapperSamplerUVUnchanged": true,
+    "logicalRGBABytes": [
+      79167488,
+      6553600
+    ],
+    "logicalMipBytes": [
+      105556260,
+      8738112
+    ],
+    "logicalPackedBytes": [
+      14917068,
+      841092
+    ],
+    "utilitySHA": "c6542bbd38dc2427d8dd1e9fe31b69e7f45c45c2ec79fb04235b6faf4b470239",
+    "scope": "pure existing _analyze_exact read-only static, candidate generated in memory only; not admitted existing public utility allowlist, no actual renderer/memory yet"
+  },
+  "originalSnapshot": {
+    "sha": "07b935657149c55cb247a61aa0218014f8c4ccbd3c070c572bbf1bfaf33176d3",
+    "receiptSha": "12bac38291e924b733b24c256d81a00d5d41eb85f4bb0b75025f73e346ea3e89",
+    "staticReceiptSha": "9d791cfb907d9266353a29b9985338c7acd9098253eff447ac9cb0c32ba37c43",
+    "staticMaskSha": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb"
+  },
+  "actualPlan": "Rebuild exact original private derivative then alias before import; original materializer per-node geometry and material, pane precision, all18 camera, rig/world/source hashes unchanged via original material-node image identity normalization only. Exact packed SHA/color/alpha/size/source mapped all historical image node uses, 16 unique actual decoded Blender pixels vs independent source PNG decoder, source roles/actual samplers recorded, original source not saved/altered. Separate compressed materialization source proof. Fresh separate processes A0 original/B preimport derivative/A1 original fixed14 32spp CPU1; no extra decoded cache warming; exact all decoded RGB vs historical; actual peak RSS 10% AND32MiB lower, controls peak spread <=max5%,32MiB, time<=1.25x. If resource or pixel or scope fails HOLD; no lowered gate.",
+  "resources": "Original materializer post startup pre-import 4.5M memory and disk300MiB, compressed save existing cap +300 reserve; original fresh per-arm prereg 4.5M at fresh load/pre-render,300MiB each,3GiB trace min. No source/user deletion, no actual launch child.",
+  "files": [
+    [
+      "east34-v5-preimport-alias-helper.py",
+      "a2913f15498a2a4d5cb3418e54cef6dc242223dd"
+    ],
+    [
+      "east34-v5-preimport-alias-materialize.py",
+      "3faf5c902cbf0522fc240b9cf699553926f90879"
+    ],
+    [
+      "east34-v5-preimport-alias-fresh-render.py",
+      "e0897e31c9c44379f3bb371cda40a8b953d0b43e"
+    ],
+    [
+      "east34-v5-preimport-alias-audit.py",
+      "106fde96992b54dc2161106dff04cd48461ef64a"
+    ],
+    [
+      "east34-v5-image-alias-contract.py",
+      "7a2c45a26a5fe24b0f68b52f756f78f38169a759"
+    ]
+  ],
+  "sourceValidation": "all AST + dynamic V5 wrappers generated AST PASS; no actual.",
+  "scope": "Private CG reference only, no ordinary GLB/ZIP/native project change; fixed view memory only if actual passes; whole CG/video/GPU/physical HOLD distinct."
+}
