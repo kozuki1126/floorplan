@@ -1,0 +1,90 @@
+{
+  "terminal": "SOURCE_ONLY_FOS6_CARTON_MATERIAL_PREREG_READY",
+  "scope": "No new Blender actual render or static execution. 42 original private CG cartons material only; 204 props/geometry/owners/support source unchanged. Historical whole quality HOLD.",
+  "paths": [
+    {
+      "path": "docs/evidence/localmart-fos6-inner204-carton-material-v1-20261230/source-prereg/fixed-roi-source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4c7853e76f0553c743f590958c8494973b7a3df",
+      "sha256": "967bb0a3d75344713cbaa7ef43a1e50a83e81eae75b1c607ee1bb5805f437401",
+      "bytes": 4062
+    },
+    {
+      "path": "docs/evidence/localmart-fos6-inner204-carton-material-v1-20261230/source-prereg/carton-material-actual.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fc635325d35f5481bf3be3dc34a7c770bac8873",
+      "sha256": "57fb828b00eb16263474485de4287cb0553d625b98c1e16a4381d322cf36a1e0",
+      "bytes": 14650
+    },
+    {
+      "path": "docs/evidence/localmart-fos6-inner204-carton-material-v1-20261230/source-prereg/carton-material-independent.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a68659cc3a380df4645a805329050677ec5b45",
+      "sha256": "8785b51223d487479d72f19e00eda7b7889e7613ded86a7fe07c2a6fdbbd60ff",
+      "bytes": 4712
+    },
+    {
+      "path": "docs/evidence/localmart-fos6-inner204-carton-material-v1-20261230/source-prereg/PREREG-CARTON-MATERIAL-V1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32ce35587957efc69fa3acbe4e10b9ff0a033725",
+      "sha256": "43650d217a92fe39b58ab72bc7253fc11d3f0df5a5c1e11b91945c83fecf5b72",
+      "bytes": 4321
+    },
+    {
+      "path": "docs/evidence/localmart-fos6-inner204-carton-material-v1-20261230/source-prereg/fixed-roi-source.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3c0cf433e4df69745a47ec52b987a508e959267",
+      "sha256": "c7871ea8136f5009ce90e337f51c6c0c95ca2fc0117b31d6bcb4b5d4b661ffe5",
+      "bytes": 71008
+    }
+  ],
+  "fixedROIUncompressed": {
+    "sha256": "320e560b45addc85ce5e64c722ada05c60a166340486f70aa5442ba6df885958",
+    "git": "6aaaf0cd326925be38d24eeb1cbab96ca072ba0d",
+    "bytes": 2658248,
+    "restore": "gzip -dc fixed-roi-source.json.gz > fixed-roi-source.json; verify SHA and OID."
+  },
+  "historicalActualArchive": {
+    "gitManifest": "1e44a62841d87002bdec107145c5dd41966968f8",
+    "path": "evidence/localmart-fos6-cg-props-reference-20261229/inner204-actual/actual/manifest.json",
+    "sha256": "1e2ca3efdfd82bea02c0d838bce1cbfa8893e8839da14440c85d6f5d953e61e9",
+    "members": {
+      "BImage": "392b4d051095739571f83c9c806f4569c9c2789efd3c53fd4c347fcc88770e01",
+      "BReceipt": "ee444c022927516d0fc9fccb848a6ab6c69d3ee7a12e308d9dc013dfaeb0056f",
+      "staticProps": "a5ada1ec5891005067a2aae2fd568b32a73b7a5d56cddd1911db88e67188a1cb"
+    }
+  },
+  "actualRootLoader": {
+    "path": "evidence/localmart-fos-outer-link-v1/full-scene-e5c.py",
+    "git": "41f4014509bf1e534a6a8947476f443bf5e92697",
+    "sha256": "bcb78ef1d4efbde9ddb2baefb05a74d7cdac52f5226b0ce01a704d52da1521da",
+    "local": "/tmp/localmart-fos-outer-link-v1/full-scene-e5c.py",
+    "previousRestoreManifest": "009343913fc8f2851cf781edbd43815dcd914084",
+    "sourceBRawSHA": "e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d",
+    "sourceNativeSHA": "7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25"
+  },
+  "historicalDerivedROI": {
+    "selectedCartons": 42,
+    "firstHitCartonSamples": 785,
+    "groupCounts": {
+      "ochre-lower": 86,
+      "ochre-upper": 100,
+      "ochre-center": 162,
+      "ochre-uncertain": 144,
+      "slate-lower": 25,
+      "slate-upper": 78,
+      "slate-center": 66,
+      "slate-uncertain": 124
+    },
+    "allGroupOwnerCount": 6,
+    "fixedControls": 12565,
+    "sourceNativeControls": 10747,
+    "otherPropControls": 1818
+  },
+  "verification": "Source ROI executed read-only against exact recovered historical actual; full composed Blender source and independent verifier compiled, no actual Blender invocation."
+}
