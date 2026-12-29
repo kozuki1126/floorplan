@@ -1,0 +1,50 @@
+{
+  "terminal": "PASS_TINY_ACTUAL_LIGHT_PASS_RECONSTRUCTION_DIAGNOSTIC_ONLY",
+  "sourceEXRSHA256": "6c694dc30df2bb140eb26659665eb212cbc250a19ad20393c5c9458de6032754",
+  "size": [
+    64,
+    36
+  ],
+  "channels": 38,
+  "closureMaxAbsLinearRGB": 3.3877976512997066e-07,
+  "closureMeanAbsLinearRGB": 2.8447381609118216e-08,
+  "componentsGe1e-5": 0,
+  "componentSignalRanges": {
+    "DiffDir": [
+      0.0,
+      1.059776506517693
+    ],
+    "DiffInd": [
+      0.0006993600499800162,
+      1.004589365626856
+    ],
+    "GlossDir": [
+      0.0,
+      0.15219293415724877
+    ],
+    "GlossInd": [
+      0.00019238170532966115,
+      0.28877091522534926
+    ],
+    "TransDir": [
+      0.0,
+      0.0
+    ],
+    "TransInd": [
+      0.0,
+      0.0
+    ],
+    "Emit": [
+      0.0,
+      0.0
+    ],
+    "Env": [
+      0.0,
+      0.0
+    ]
+  },
+  "wholeVisualAdmission": false,
+  "imageQualityClaim": false,
+  "causeEstablished": false,
+  "note": "This confirms direct/indirect/color pass closure for the tiny source experiment only. No role-specific full-resolution attribution and no claim about actual floor illumination convergence until source-bound full pass test."
+}
