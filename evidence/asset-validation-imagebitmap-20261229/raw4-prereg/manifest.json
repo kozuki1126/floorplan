@@ -1,0 +1,61 @@
+{
+  "schema": "asset-validation-imagebitmap-1316-raw4-repin-prereg-v1",
+  "terminal": "SOURCE_ONLY_NOT_RUN",
+  "source": [
+    1316,
+    "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+  ],
+  "previous": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "adoptedBase": "c5115491ae553656e3a093a03183fd5f33b8b6c0",
+  "priorActualRaw4Archive": "a89a444261604be09d20a54c3b67b87f2dcae8d8",
+  "targetActualArchive": "ef5875458401c5d6c63bd5ace6dc9d26420ad391",
+  "files": [
+    {
+      "name": "contract.mjs",
+      "bytes": 17072,
+      "sha": "9f6ce8962fc6744912e72ce8d6ca26d83f52364b60edbc87f68dca4fae2ba211",
+      "git": "af6a047f3433f4d5b03a9d6b5d6e85e178c3f21c"
+    },
+    {
+      "name": "raw4-streaming.py",
+      "bytes": 17410,
+      "sha": "e7e750010091396e9fd8a1f3b74d02ee4baf9daa4e69a640d8863884ffa89a6c",
+      "git": "83f8a41c6e3cb989d54bc1e28ab6957599e71d3c"
+    },
+    {
+      "name": "qualification-pins.json",
+      "bytes": 9348,
+      "sha": "5c27966a898315c23baa3132066b1dd911be5221d460e42ce061cc648186c14b",
+      "git": "f58c657e359b2ffa10141be09fcc3c9181099f86"
+    }
+  ],
+  "restoreDirectory": "/tmp/asset-validation-imagebitmap-1316-native-prereg",
+  "requires": "Root independent terminal full/off receipts actual exact SHA passed explicitly; full501/5046, normal OFF all7 static direct byte exact unchanged marker counts, new index; no execution pre-gate.",
+  "command": "python /tmp/asset-validation-imagebitmap-1316-native-prereg/raw4-streaming.py <mode> --full-receipt-sha <64hex> --off-receipt-sha <64hex>",
+  "modes": [
+    "prepare",
+    "pure",
+    "historical",
+    "p0",
+    "passive",
+    "active"
+  ],
+  "actualWorkerOutput": "/tmp/offline-cg-result-pack-validation-imagebitmap-1316-{mode}",
+  "expected": "pure27 names and counts exact; raw4 GLB+worker receipt 8 direct exact vs adopted1315, same worker/config/budgets, private contract only new source inventory",
+  "limits": {
+    "noRun": true,
+    "noNormalZIPAdmission": true,
+    "noBrowser": true,
+    "noVideo": true,
+    "noMemoryQuantity": true,
+    "noAdoption": true
+  },
+  "resource": {
+    "minimumAvailableKiB": 4194304,
+    "boundedWaitSeconds": 90,
+    "originalPolicyUnchanged": true
+  }
+}

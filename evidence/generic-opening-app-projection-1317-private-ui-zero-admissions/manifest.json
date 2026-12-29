@@ -1,0 +1,84 @@
+{
+  "terminal": "GENERIC_OPENING_PRIVATE_UI_SCAFFOLD_SOURCE_ONLY_ZERO_ADMISSIONS_HOLD",
+  "base": {
+    "source": [
+      1317,
+      "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+    ],
+    "adopted1315": "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  },
+  "candidate": [
+    1322,
+    "389bad6242d9c3772b2929087eb1aef53c1643a073063b7774c57ab6285045dd"
+  ],
+  "sourceDelta": {
+    "src/lib/genericOpeningDetailPrivateActionV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5590,
+        "sha256": "c649378541ba3fc906d25216027021e927dfd5dd87d23c98d18131bd0e449438",
+        "git": "7410d3bd3597b7b8a24622bfb138b08eccb04cfc",
+        "mode": "100644"
+      }
+    },
+    "src/components/GenericOpeningDetailPrivateDownload.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4290,
+        "sha256": "ed817bf4bbd30435119043b17cc4346f299f15c955e30ea8614656a7a2ec1672",
+        "git": "7346849a10a178db88844a8072f774fee7fddcff",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateActionV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4659,
+        "sha256": "18b39e223e8007fceeda663ec914e08fe623997846215ae6409f790d54eacef3",
+        "git": "e90a572f2835575a1d77af40b8fb6603d86fc64e",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 2296,
+        "sha256": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+        "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 3095,
+        "sha256": "a999c76eb196daab61bc7a7d2a6a0466c48fc5c6f17de4c17bfb61a1b8650d8e",
+        "git": "024ce322c152db6fc0480fab1f11c433de06035b",
+        "mode": "100644"
+      }
+    }
+  },
+  "priorPlanGit": "fe139d904951498d833af1a211f83df70ecf4be1",
+  "projectionPreregGit": "87cfcf18af1494ee81b627784948edc0d66a84d3",
+  "admissionPins": 0,
+  "reason": "Current App makeDocument always generates new updatedAt; old fixed native full SHA never matches runtime. Actual projection identity/revision/shape/geometry witness pending. Empty pins deliberately means no user control even if private flag ON, no downloads. Not a completed runtime feature or proposed adoption.",
+  "implementation": "Exact transform separate private flag, source identity and owner guards, standalone SVG with metadata comparison-only, no stale output. All ordinary App and ExportPanel files unchanged, no default graph imports. Source-only synthetic test cases author explicit fixture test lease, not actual UI or native admission.",
+  "testPlan": "After actual projection PASS only, fill exact measured pins, source repin & independent source/raw worker, target transform/action/old paired/generic builder/related source, app/node TSC incl transformed private stage, default OFF8 exact, private generic ON marker and other7 exact, paired-only old byte equivalence, conflicts, full; actual native raw4; separate supported browser triad. If actual projection HOLD no pin changes or output.",
+  "actualTests": false,
+  "actualBrowser": false,
+  "adoption": false
+}
