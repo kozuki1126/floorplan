@@ -1,0 +1,408 @@
+{
+  "terminal": "HOLD_EAST34_EXTERNAL_OIDN32_LDR_LOCAL",
+  "sourceActualPNG": true,
+  "noRender": true,
+  "A0A1ImmutableCopiesNotRerenders": true,
+  "LDRDisplayDomainOnly": true,
+  "sRGBTransferInterpretation": "Blender AgX SDR PNG convention; original PNG has no explicit sRGB chunk; no HDR or physical radiance reconstruction",
+  "sceneLinearRadiometryNotMeasured": true,
+  "noGuides": true,
+  "noClamp": true,
+  "noAdditionalToneTransform": true,
+  "wholeVisualAdmission": false,
+  "videoAdmission": false,
+  "priorIntegratedAndHDRSeparate": true,
+  "priorMugiW1HOLDUnchanged": true,
+  "command": [
+    "/tmp/oidn-v2.5.1-isolated/unpacked/oidn-2.5.1.x86_64.linux/bin/oidnDenoise",
+    "-d",
+    "cpu",
+    "-f",
+    "RT",
+    "--ldr",
+    "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/external-oidn32-ldr-v1/A0.pfm",
+    "--srgb",
+    "-o",
+    "/workspace/scratch/ccdb7c42ce26/east34-v5-snapshot/external-oidn32-ldr-v1/B.pfm",
+    "--threads",
+    "1",
+    "--affinity",
+    "0",
+    "-q",
+    "high"
+  ],
+  "filterWallSeconds": 1.1801672399960808,
+  "trace": [
+    [
+      4644700,
+      8
+    ],
+    [
+      4644928,
+      38048
+    ],
+    [
+      4629196,
+      60396
+    ],
+    [
+      4605028,
+      77616
+    ],
+    [
+      4596820,
+      85908
+    ],
+    [
+      4596820,
+      85908
+    ],
+    [
+      4596820,
+      85908
+    ],
+    [
+      4600172,
+      85908
+    ],
+    [
+      4600172,
+      85908
+    ],
+    [
+      4600172,
+      85908
+    ],
+    [
+      4600172,
+      90864
+    ],
+    [
+      4592192,
+      96576
+    ],
+    [
+      4584212,
+      102352
+    ],
+    [
+      4576004,
+      110080
+    ],
+    [
+      4568024,
+      118000
+    ],
+    [
+      4568024,
+      124732
+    ],
+    [
+      4560044,
+      131716
+    ],
+    [
+      4551836,
+      137980
+    ],
+    [
+      4543856,
+      142464
+    ],
+    [
+      4543856,
+      144788
+    ],
+    [
+      4543856,
+      144788
+    ],
+    [
+      4543856,
+      144788
+    ],
+    [
+      4554116,
+      31424
+    ]
+  ],
+  "hostAvailableBeforeKiB": 4644700,
+  "minimumHostAvailableKiB": 4543856,
+  "childHwmKiB": 147464,
+  "childObservedRSSKiB": 144788,
+  "parentHwmKiB": 79552,
+  "outputFloatRange": [
+    0.0,
+    0.9462680816650391
+  ],
+  "outputFloatSHA": "c153011fdfced11865fc7f1d10684011f071c7302e9424dde89676e4f5e9daf4",
+  "roi": {
+    "floor": {
+      "box": [
+        250,
+        260,
+        370,
+        320
+      ],
+      "pixels": 7200,
+      "owner": "Shell_Floor",
+      "beforeHP": 19.436629109379545,
+      "afterHP": 0.19154588360943609,
+      "residualReduction": 0.9901451078511859,
+      "displayMeanDeltaDN": 3.1187458611111083,
+      "displayMedianDeltaDN": 4.0801999999999765,
+      "displayLinearMeanRelativeDeltaInformational": 0.02096798698868696,
+      "sRGBLumaP05P50P95A0": [
+        99.265,
+        127.20100000000001,
+        157.06728999999996
+      ],
+      "sRGBLumaP05P50P95B": [
+        124.50699999999999,
+        131.28119999999998,
+        135.1408
+      ]
+    },
+    "wall": {
+      "box": [
+        90,
+        125,
+        180,
+        185
+      ],
+      "pixels": 5400,
+      "owner": "wall-fictional-cafe-service-redesign-kitchen-front",
+      "beforeHP": 28.58530475857579,
+      "afterHP": 0.23532337343336696,
+      "residualReduction": 0.9917676800922415,
+      "displayMeanDeltaDN": 5.578594148148156,
+      "displayMedianDeltaDN": 5.542699999999996,
+      "displayLinearMeanRelativeDeltaInformational": 0.04097774000699861,
+      "sRGBLumaP05P50P95A0": [
+        65.71813999999999,
+        108.9999,
+        150.98042000000004
+      ],
+      "sRGBLumaP05P50P95B": [
+        101.96484999999998,
+        114.5426,
+        125.04919999999998
+      ]
+    },
+    "ceiling": {
+      "box": [
+        120,
+        15,
+        210,
+        55
+      ],
+      "pixels": 3600,
+      "owner": "ceiling-fictional-cafe-P0-service-reference-v1",
+      "beforeHP": 21.368730909663558,
+      "afterHP": 0.2597202811553914,
+      "residualReduction": 0.9878457788507253,
+      "displayMeanDeltaDN": 3.6992865555555454,
+      "displayMedianDeltaDN": -0.8489999999999895,
+      "displayLinearMeanRelativeDeltaInformational": 0.028446154555066938,
+      "sRGBLumaP05P50P95A0": [
+        75.56367999999999,
+        123.16579999999999,
+        178.94325999999987
+      ],
+      "sRGBLumaP05P50P95B": [
+        101.8142,
+        122.3168,
+        177.922
+      ]
+    },
+    "farFloor": {
+      "box": [
+        230,
+        230,
+        420,
+        255
+      ],
+      "pixels": 4750,
+      "owner": "Shell_Floor",
+      "beforeHP": 27.064468901024593,
+      "afterHP": 0.2417886027444169,
+      "residualReduction": 0.9910661981349553,
+      "displayMeanDeltaDN": 4.946433473684223,
+      "displayMedianDeltaDN": 8.531800000000004,
+      "displayLinearMeanRelativeDeltaInformational": 0.027158793261897962,
+      "sRGBLumaP05P50P95A0": [
+        69.5192,
+        104.3414,
+        148.18839999999997
+      ],
+      "sRGBLumaP05P50P95B": [
+        98.78379999999999,
+        112.8732,
+        120.0858
+      ]
+    }
+  },
+  "hotspot": {
+    "box": [
+      240,
+      0,
+      390,
+      30
+    ],
+    "meanDeltaDN": 0.4561552888889082,
+    "medianDeltaDN": 0.17650000000000432,
+    "p95DeltaDN": -1.0722000000000094,
+    "displayLinearMeanRelativeDeltaInformational": 0.003985892644328359
+  },
+  "edges": {
+    "rightTableTop": {
+      "A0": {
+        "contrastDN": 60.21216266666667,
+        "positionPx": -0.41602878191406445,
+        "widthPx": 1.254062537813808,
+        "profileDN": [
+          132.609352,
+          126.91308,
+          128.69343999999998,
+          127.18231199999998,
+          79.43491999999999,
+          66.783736,
+          73.209968,
+          67.58568000000001
+        ],
+        "sourceSupport": 25
+      },
+      "B": {
+        "contrastDN": 59.496154666666655,
+        "positionPx": -0.43986226741049805,
+        "widthPx": 2.083708726569366,
+        "profileDN": [
+          132.59984800000004,
+          130.90671999999998,
+          128.675088,
+          121.209712,
+          85.09257600000001,
+          72.031976,
+          73.092504,
+          68.56871199999999
+        ],
+        "sourceSupport": 25
+      },
+      "contrastRetention": 0.9881085819161849,
+      "shiftPx": 0.023833485496433604,
+      "widthGrowthPx": 0.8296461887555582
+    },
+    "leftChairSilhouette": {
+      "A0": {
+        "contrastDN": 60.869162295082006,
+        "positionPx": -0.5254930972128685,
+        "widthPx": 1.572444791478303,
+        "profileDN": [
+          101.75390819672134,
+          102.68868196721311,
+          92.25552131147538,
+          49.11851475409835,
+          40.74893770491802,
+          41.95532786885243
+        ],
+        "sourceSupport": 61
+      },
+      "B": {
+        "contrastDN": 59.99848032786885,
+        "positionPx": -0.4976257913372505,
+        "widthPx": 1.9723350476271135,
+        "profileDN": [
+          104.80362295081967,
+          104.23742622950816,
+          92.29660327868852,
+          56.91397704918031,
+          42.74372459016392,
+          46.30036393442622
+        ],
+        "sourceSupport": 61
+      },
+      "contrastRetention": 0.9856958444245995,
+      "shiftPx": 0.02786730587561803,
+      "widthGrowthPx": 0.39989025614881046
+    }
+  },
+  "globalRgbChannelMeanDeltaDN": [
+    5.425316840277778,
+    3.5211197916666666,
+    4.152356770833333
+  ],
+  "globalNearWhiteClipFractions": {
+    "A0": 0.0,
+    "B": 0.0,
+    "A1": 0.0
+  },
+  "scope": "Fixed actual 640x360 frame14 postprocessed sRGB LDR; source scene-linear gates not evaluated, no HDR claim. Display-linear means informational only. Not a render speed or memory savings claim.",
+  "raw": {
+    "oidn.log": {
+      "sha256": "fed7dc05b4af5a35d346f2de78b937622e01aed82c2c7df0937a989025cdaec0",
+      "bytes": 575
+    },
+    "B.pfm": {
+      "sha256": "27cb984368804cfcb1ea2f5f3518d37a3e392061f2d4e476be62606ed7919d0a",
+      "bytes": 2764816
+    },
+    "A0.pfm": {
+      "sha256": "d09fee53d209c0ae06f178868c90dec99a94eeee89e67f9af68825fa2cc28f94",
+      "bytes": 2764816
+    },
+    "A0.png": {
+      "sha256": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+      "bytes": 589378
+    },
+    "B.png": {
+      "sha256": "bd07c960567f733e92cabec46ca46ac62b8a7ed3eb1e88185f2abda9d563942b",
+      "bytes": 169600
+    },
+    "A1.png": {
+      "sha256": "bed7f5ac9559a9ae484f9446ed02a110ce02ae27395e258714156d59862400b6",
+      "bytes": 589378
+    },
+    "A1.pfm": {
+      "sha256": "d09fee53d209c0ae06f178868c90dec99a94eeee89e67f9af68825fa2cc28f94",
+      "bytes": 2764816
+    }
+  },
+  "gates": {
+    "A0A1OriginalBytesAndPFMExact": true,
+    "HistoricalSourceOwnerMaskExact": true,
+    "OutputLDRRangeNoClamp": true,
+    "OutputPNGExactNearestQuantization": true,
+    "ResourceTraceAndMin": true,
+    "floorExactPureOwner": true,
+    "floorHPResidualReduction35pct": true,
+    "floorDisplayMeanWithin3DN": false,
+    "floorDisplayMedianWithin5DN": true,
+    "wallExactPureOwner": true,
+    "wallHPResidualReduction35pct": true,
+    "wallDisplayMeanWithin3DN": false,
+    "wallDisplayMedianWithin5DN": false,
+    "ceilingExactPureOwner": true,
+    "ceilingHPResidualReduction35pct": true,
+    "ceilingDisplayMeanWithin3DN": false,
+    "ceilingDisplayMedianWithin5DN": true,
+    "farFloorExactPureOwner": true,
+    "farFloorHPResidualReduction35pct": true,
+    "farFloorDisplayMeanWithin3DN": false,
+    "farFloorDisplayMedianWithin5DN": false,
+    "HotspotExactPureOwner": true,
+    "HotspotMeanWithin2DN": true,
+    "HotspotMedianWithin3DN": true,
+    "HotspotP95Within3DN": true,
+    "GlobalRGBChannelMeansWithin3DN": false,
+    "GlobalNearWhiteClipIncreaseAtMost0p1PercentagePoint": true,
+    "rightTableTopContrast85to115pct": true,
+    "rightTableTopShiftMax0p75Px": true,
+    "rightTableTopWidthGrowthMax0p5Px": false,
+    "leftChairSilhouetteContrast85to115pct": true,
+    "leftChairSilhouetteShiftMax0p75Px": true,
+    "leftChairSilhouetteWidthGrowthMax0p5Px": true,
+    "FilterWallAtMost30Seconds": true,
+    "SeparateProcessPeakSumAtMost512MiB": true,
+    "SourceSnapshotAndOriginalPNGUnchanged": true
+  }
+}
