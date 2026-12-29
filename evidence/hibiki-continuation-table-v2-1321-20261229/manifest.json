@@ -1,0 +1,61 @@
+{
+  "schema": "floorplan-private-source-proof-v1",
+  "scope": "HIBIKI full-width A3 NTS table reference V2",
+  "oldActual": "b0dc3364fe49fbb346ec6e6f23c364806a960a70",
+  "base": [
+    1319,
+    "dd81411d4f5fb30af80605f0bc359558c5583921328d6c9abf135c324a6f05eb"
+  ],
+  "candidate": [
+    1321,
+    "ecb9873ce57425ed93761e364ed3198a3f1f4f928fc5be88956319b0d8676c9f"
+  ],
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "branchUpdate": false,
+  "normalPrimaryHold": true,
+  "rasterGate": {
+    "actualGlyphMarginMinSvgUnits": 3,
+    "queryDiagnosticDecodedExact": true,
+    "all16nativeRowsExact": true,
+    "ordinaryDxfRawExact": true,
+    "oldSvgRawExact": true
+  },
+  "files": [
+    {
+      "name": "payload/continuationScheduleTableReferenceV2.test.ts",
+      "bytes": 7161,
+      "sha256": "b62b2e6a516f8b1c4d65bb8d04f1b12b0b8bd6865e1057a23a2dcc470332158c",
+      "git": "75bb39ecd1746ee1327c296c9148bfef2bb41a9f"
+    },
+    {
+      "name": "payload/continuationScheduleTableReferenceV2.ts",
+      "bytes": 14404,
+      "sha256": "0b7b41459932f01b22dd6049e279644f38ee0cdf672f9d4d4aefb5f74cdd211a",
+      "git": "2a69af39b76916aa5d684275c6ab400b2354717b"
+    },
+    {
+      "name": "runner/actual-worker.test.ts",
+      "bytes": 3083,
+      "sha256": "1fa3f65cc3f3c78cccb398556e568a28fb1587bb32f62f12d0ac41dedd1394cf",
+      "git": "8837c9ca2f436dbd9a52f327654d1da3d1cbaf21"
+    },
+    {
+      "name": "runner/independent-render.py",
+      "bytes": 5605,
+      "sha256": "03783e6837483f852ea9b5e390a5f8c898c1697b657929c16ffb0194e2447e92",
+      "git": "65d388533fec406e3969f4d8c56594b2fcfbf458"
+    },
+    {
+      "name": "runner/run-actual.py",
+      "bytes": 2164,
+      "sha256": "f46e3465e14f5d4639521f19171aae210661d341de6515c427114498a6a6047d",
+      "git": "c943ffcaedde9135aa61e4f0a46e9dadbc3199e5"
+    },
+    {
+      "name": "runner/stage-target-tsc.py",
+      "bytes": 8406,
+      "sha256": "966e99c8fa3ec08976567fa4d5605e0d5646ab98fdffa7ca5b8b6e0e77089b4e",
+      "git": "d498e33717f691198411c6ad375ca22f6846dd92"
+    }
+  ]
+}
