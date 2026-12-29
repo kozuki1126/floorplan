@@ -1,0 +1,52 @@
+{
+  "terminal": "ORIGINAL_B2_PREVIEW_HOLD_EXACT_ARCHIVE_AND_POINTER_DIAGNOSIS_SOURCE_ONLY",
+  "dir": "evidence/ATELIER-right2-successor-b2-preview-hold-pointer-diagnosis/",
+  "directSources": {
+    "b2-preview-original.py": "5c32c0a41a8f85973ec62a185c53deb79d94caa0",
+    "b2-preview-original-prereg.json": "b3dfacd67fa49c946fb8210789111992073b3c5d",
+    "historical-pointer-proof.py": "f1df919446ede93a61d8e846f8af801b27be5504",
+    "historical-pointer-proof.json": "cd334b9fe35382921646945ed1daeb30451f3891",
+    "b2-pointer-diagnose.py": "15ea9c8ebe0a7c7ecce01dc59354b394f541718e",
+    "b2-pointer-diagnosis-prereg.json": "fd52ca96b927c46cb64566eb100756dca4dc3673"
+  },
+  "files": [
+    {
+      "path": "receipt.json",
+      "bytes": 541,
+      "sha256": "c608a8af13b1200b7a9855ce062a8c39942d0439c84087fc5744789804e85667",
+      "encoding": "base64 text chunks",
+      "chunks": [
+        {
+          "bytes": 541,
+          "sha256": "c608a8af13b1200b7a9855ce062a8c39942d0439c84087fc5744789804e85667",
+          "gitBlob": "0f7298475ecfa531664d200430fc17ff92f56bd0",
+          "repoPath": "chunks/receipt.json.b64"
+        }
+      ]
+    },
+    {
+      "path": "b2-preview-actual.log",
+      "bytes": 4262,
+      "sha256": "d85668c6aaaa5f34ae0b4fac3e32324559f6e0d318d2624c157f303954e86705",
+      "encoding": "base64 text chunks",
+      "chunks": [
+        {
+          "bytes": 4262,
+          "sha256": "d85668c6aaaa5f34ae0b4fac3e32324559f6e0d318d2624c157f303954e86705",
+          "gitBlob": "14c5364d74a49b417779b450b29bcedac5ce2ccd",
+          "repoPath": "chunks/b2-preview-actual.log.b64"
+        }
+      ]
+    }
+  ],
+  "acceptedB2StaticArchive": "faa6249f3b6267adc4bdae11ac59bc177cab333f",
+  "acceptedStaticStillPassRemains": true,
+  "originalPreviewHOLD": "all-field exact B2 static replication; no B1/B2 gate relaxation",
+  "originalPreviewPNGCount": 0,
+  "observedHistoricalPointerDifferences": "39 image raw addresses and55 material links differ across existing independent actual sessions, all semantic rows and links exact after one-to-one pointer remap; sorted material links raw Python tuples vs persisted JSON lists. This does not prove original failed preview's new result other fields; instrument-only actual pending.",
+  "actualDiagnosticRecompute": false,
+  "actualRender": false,
+  "actualVideo": false,
+  "thresholdRelaxation": false,
+  "nativeMutation": false
+}

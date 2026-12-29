@@ -1,0 +1,56 @@
+{
+  "terminal": "B2_ACTUAL_STILL_PREREG_SOURCE_ONLY_REQUIRES_FULL_B2_ACTUAL_PASS",
+  "sourcePlan": "ba97d8edd517cb147535992e295b6f4aa517e883",
+  "staticRunCode": "6bcaafa2a5d408c3fe6feadbbffd7abf71346115",
+  "staticPrereg": "e1b73741837be7d5b010892ee525180129a98d89",
+  "priorB1ActualHold": "6f3f9f4dfe683244ea6360b2588dcc889ef0d9ae",
+  "currentSource": "afe896e7e6b154d3453caebaf28bf918136d91ee",
+  "selectedFixedFrame": 4,
+  "pose": {
+    "timeSeconds": 1,
+    "position": [
+      0.43319615912208503,
+      -1.7165980795610425,
+      5.82
+    ],
+    "aim": [
+      -2.4,
+      0.05,
+      4.55
+    ],
+    "lens": 28,
+    "eyeFLm": 1.62,
+    "yawDeg": -58.05500047705768,
+    "pitchDeg": -20.825380363185495
+  },
+  "sourceTriangles": 71516,
+  "sourceImages": 39,
+  "materialLinks": 55,
+  "noKnits": true,
+  "noSAFELEFT": true,
+  "noIdentity": true,
+  "render": {
+    "resolution": [
+      640,
+      360
+    ],
+    "spp": 32,
+    "seed": 17,
+    "CPUThreads": 1,
+    "denoise": false,
+    "adaptive": false
+  },
+  "gates": [
+    "Strict prerequisite original B2 actual full PASS (body271/projection60/all10 dense/coarse and balance). Root supplies exact B2 terminal marker+raw log SHA; recompute all fields and owner NPZ exact against accepted previous proof. If HOLD no actual render, preserve B1/B2. No camera pose retuning.",
+    "Fixed frame4 diagnostic source pose. Actual 320 owner bytes/hash/quaternion exact prior accepted frame4. Additional 640 dense native owner mask before actual render and after exact. Both racks≥240px each, cloth1≥2800, cloth2≥4800, each of eight exact garment owners≥240px, min cloth1:cloth2 balance≥.65, floor/wall≥4000 each, unknown/outerGlass0. These are preregistered 4x existing 320 dense gate thresholds, no altered old static criteria; if any fails HOLD before render.",
+    "All original 71516 scene, current native/raw and right2/left1 props exact, 39 source rows/55 links, owner/source fingerprints before and after unchanged; permitted runtime Render Result only. No knit/SAFELEFT/identity, no source geometry/material/light mods.",
+    "One actual 640×360 PNG, no interpolation, no clip, no quality claim before independent review. Preserve exact source/masks/receipt/log."
+  ],
+  "expectedActualSeconds": "~220–330 including full original B2 static recomputation plus one 640 still",
+  "memAvailableKiB": 4500000,
+  "actualRender": false,
+  "actualVideo": false,
+  "wholeVisualAdmission": false,
+  "nativeMutation": false,
+  "exteriorAdmission": false
+}

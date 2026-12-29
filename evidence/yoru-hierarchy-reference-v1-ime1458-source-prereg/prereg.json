@@ -1,0 +1,46 @@
+{
+  "terminal": "YORU_Y1_EXACT_IME1454_REBASE_SOURCE_PREREG_ONLY",
+  "adoptedBaseCommitPrefix": "1d29da",
+  "latestEvidenceOnlyHeadPrefix": "779c1ee",
+  "base": [
+    1454,
+    "f5539da9f43cefa0823fe4b8ae2f0a3213b54e74d769ce00b461ee134a7b3b8f"
+  ],
+  "candidate": [
+    1458,
+    "5bf7b55c64e30c1c577dcdce5d87dfe06c134ae893914f2a881375878c16b09f"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "viteGit": "0b97f08cbc7a37e079cf7faf46f4cca9b2190fc2",
+  "priorY1SourcePreregGit": "adfab5a6ed5e27928405a2911d2a11991d4aa1f9",
+  "priorHierarchyAuditGit": "e873bd20190086c2a3055f8ac8502d92a99b866f",
+  "actualBaseReadonlyGatePass": true,
+  "candidateSourceDelta": {
+    "src/lib/a3YoruHierarchyReferenceV1.ts": "afe2a1e9975bdfa07d5e98c6bcb7ad88456d92d4",
+    "src/lib/a3YoruHierarchyReferenceV1.test.ts": "02a871ecd1470d6ec0c02dc05f0893261f8def04",
+    "src/lib/yoruHierarchyPanelV1.ts": "1a2935450157b1caa8cc726a065251a7fd115066",
+    "src/lib/yoruHierarchySourceDataV1.ts": "5ca84cb6680a035df41d586efc361782eed50704"
+  },
+  "firstTarget": [
+    1,
+    2
+  ],
+  "actualWorkerExpected": [
+    1,
+    1
+  ],
+  "runner": {
+    "bytes": 6942,
+    "sha256": "b2970ee0a3e25c75ee2a3d2ccc2d41b519966b8bdf77c84d6f8e99f781e6d259",
+    "git": "b036f25b77cb40fe5dee16f664896b4161934f10"
+  },
+  "sourceOnly": true,
+  "ordinaryExistingSourceAndConfigUnchanged": true,
+  "normalBuildActuallyRun": false,
+  "newRasterProduced": false,
+  "newPdfProduced": false,
+  "adoption": false
+}

@@ -1,0 +1,34 @@
+{
+  "terminal": "PROVEN_CROSS_PROCESS_POINTER_AND_TUPLE_JSON_SCHEMA_DIFFERENCE_NOT_NEW_RECOMPUTE_PROOF",
+  "sourceDefinitionSHA": "8fc251df4f26f6826c2875cb1c1e6360e432e5ada0a04db94b0bf3509caf1c69",
+  "acceptedB2MarkerSHA": "7792af6f83c9b630281cf654b50639ae1112c4571e82b4f0f9644f95b03d0016",
+  "failedPreviewReceiptSHA": "c608a8af13b1200b7a9855ce062a8c39942d0439c84087fc5744789804e85667",
+  "historicalComparisons": [
+    {
+      "name": "Q2 exact actual",
+      "receiptSHA": "e56840253ef2cbe97bd2d4b2e045122bdc14f975d23c27b1bed093ddf3c6fb73",
+      "rowPointersDiffer": 39,
+      "linkPointersDiffer": 55,
+      "allNonPointerRowsExact": true,
+      "allSemanticLinksExact": true,
+      "bijectionCount": 39,
+      "allLinkIdentityConsistent": true,
+      "remappedCompleteRosterExact": true
+    },
+    {
+      "name": "W1 exact actual",
+      "receiptSHA": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+      "rowPointersDiffer": 39,
+      "linkPointersDiffer": 55,
+      "allNonPointerRowsExact": true,
+      "allSemanticLinksExact": true,
+      "bijectionCount": 39,
+      "allLinkIdentityConsistent": true,
+      "remappedCompleteRosterExact": true
+    }
+  ],
+  "tupleOrigin": "roster links=sorted((material,node,image,pointer)...) produces Python tuples; exact JSON persistence uses lists.",
+  "scope": "Existing independent actual Q2/W1 and B2 receipts prove cross-session raw pointer identities are non-portable and semantic roster is stable. This does not prove failed B2 preview all other actual fields matched; separate instrument-only recomputation is required.",
+  "actualRender": false,
+  "previewHoldPreserved": true
+}
