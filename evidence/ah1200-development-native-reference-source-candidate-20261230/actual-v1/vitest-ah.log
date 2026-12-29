@@ -1,0 +1,62 @@
+
+ RUN  v4.1.10 /workspace/scratch/ccdb7c42ce26/ah1200-reference-actual-v1/candidate
+
+ ✓ src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > real catalog add attachment path accepts exact source with no mutation of existing records 11ms
+ ✓ src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > source SKU distinct, no Mid/Far registration or ordinary priced total; old trials unchanged 13ms
+ ✓ src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > explicit visual HOLD for status and catalog; forbidden support; no Fast preview 22ms
+ ✓ src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > rejects malformed raw AH1200 host/support/adjustment before normalization and preserves valid edited size or wrong source as unadmitted 5ms
+ ✓ src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > authenticated Near material/geometry contract and strict negative admission 46ms
+ × src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > detailed ordinary artifact cannot silently substitute AH1200 proxy; valid native and unrelated behavior retained 405ms
+   → document is not defined
+ × src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > ordinary A3 envelope and CSV retain exact size/source, read-only 34ms
+   → expected '番号,什器ID,階ID,階名,名称,種別,メーカー,型番,X(m),Y(m…' to contain '視覚HOLD'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > detailed ordinary artifact cannot silently substitute AH1200 proxy; valid native and unrelated behavior retained
+ReferenceError: document is not defined
+ ❯ makeCanvas src/lib/threeMaterials.ts:521:18
+    519|
+    520| function makeCanvas(size = TEXTURE_SIZE): HTMLCanvasElement {
+    521|   const canvas = document.createElement('canvas');
+       |                  ^
+    522|   canvas.width = size;
+    523|   canvas.height = size;
+ ❯ getContactShadowTexture src/lib/threeMaterials.ts:492:18
+ ❯ createFixtureContactShadow src/lib/threeMaterials.ts:200:19
+ ❯ addInstancedFixtureContactShadows src/components/ThreePreview.tsx:12702:21
+ ❯ run src/components/ThreePreview.tsx:11188:40
+ ❯ withArchitecturalSceneBuildSession src/components/ThreePreview.tsx:468:12
+ ❯ buildStackedStoreModel src/components/ThreePreview.tsx:7524:7
+ ❯ createDetailedExportScene src/components/ThreePreview.tsx:22084:3
+ ❯ make src/lib/ah1200AppTrial.test.ts:106:190
+ ❯ src/lib/ah1200AppTrial.test.ts:109:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/ah1200AppTrial.test.ts > AH1200 exact isolated near-only planning reference > ordinary A3 envelope and CSV retain exact size/source, read-only
+AssertionError: expected '番号,什器ID,階ID,階名,名称,種別,メーカー,型番,X(m),Y(m…' to contain '視覚HOLD'
+
+- Expected
++ Received
+
+- 視覚HOLD
++ 番号,什器ID,階ID,階名,名称,種別,メーカー,型番,X(m),Y(m),幅(mm),奥行(mm),高さ(mm),回転(度),寸法ソース,設置方式,支持什器ID,壁ID,壁名,壁側,FL下端参考(mm),壁付ホスト状態,載置支持状態,XY位置基準,平面投影Xmin(mm),平面投影Ymin(mm),平面投影X幅(mm),平面投影Y幅(mm)
++ 1,ah1200-isolated,level_ground,1階,AH-1200 配膳台（開発配置参考・外観HOLD）,その他什器,アイオ産業,AH-1200,2.850,3.450,1200,600,800,0,https://www.aio.co.jp/wp/images/drawing/pdf/prokitchen/AH.pdf#page=1,floor,,,,,,,,回転前基準矩形左上（X右・Y下、登録幅・奥行は局所軸）,2850,3450,1200,600
+
+ ❯ src/lib/ah1200AppTrial.test.ts:136:125
+    134|   expect(meta.registeredDimensionsMm).toEqual({width:1200,depth:600,he…
+    135|   const dxf=buildEquipmentDrawingDxf(d,f.id);for(const text of ['REGIS…
+    136|   const csv=await fixturesCsvBlob(d).text();expect(csv).toContain('AH-…
+       |                                                                                                                             ^
+    137|  });
+    138| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  05:46:36
+   Duration  22.12s (transform 16.31s, setup 0ms, import 21.21s, tests 538ms, environment 0ms)
+
