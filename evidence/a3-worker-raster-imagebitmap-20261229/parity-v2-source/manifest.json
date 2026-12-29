@@ -1,0 +1,53 @@
+{
+  "schema": "a3-worker-native-cpu-parity-v2-private-config-correction",
+  "terminal": "SOURCE_ONLY_AFTER_PRESERVED_V1_IMPORT_HOLD",
+  "priorPrereg": "db362a6fc4124dacb78b6ee76bcb2accaaa60f64",
+  "priorTargetAndHoldActual": "880e4f94bb4ab113cd49371df4b07ec79e69b00e",
+  "firstHold": {
+    "logGit": "a1566ca903cc76815ce952ac5621226eac1a1150",
+    "sha256": "4ea70012efb753789cfea18d937ce5498c5ae6ab8881a723d256463ec41db01c",
+    "actualTests": 0,
+    "outputEmpty": true,
+    "phase": "Vite import-analysis .glb?inline invalid JS, standalone config lacks standard assetsInclude. No worker/PDF execution."
+  },
+  "correction": {
+    "normalViteConfigSHA": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+    "provenExistingOfflineConfig": "scripts/offline-cg/vitest.offline.config.ts uses mergeConfig(base,defineConfig(...)); normal assetsInclude ['**/*.glb']",
+    "scope": "private config now merges exact normal base, existing flags remain unset. Worker and comparator only output path literal +v2, all source data/logic/gates unchanged."
+  },
+  "files": [
+    {
+      "name": "scripts/offline-cg/a3WorkerRasterParity.worker.ts",
+      "preGit": "960a3f97f73894a397e418de89f981ff44815677",
+      "git": "31afb33dda6ff383f1c0188e6d5e8097b8f8c715",
+      "bytes": 7753,
+      "sha256": "f84e7f515120cfb2f4828dcf157510277e1b98418e38de8663a09b4adfe79e25"
+    },
+    {
+      "name": "scripts/offline-cg/vitest.a3-worker-raster-parity.config.ts",
+      "preGit": "58599ce7ffaeaa494b6c67daa47b3418e6ff231b",
+      "git": "71a7be9903358ff25cd950ca5e82cbd775897068",
+      "bytes": 379,
+      "sha256": "5a89e7fec810fe8268b820e4c362f4eface3aeabe31fe137cc57dc3102fd789f"
+    },
+    {
+      "name": "compare.py",
+      "preGit": "a8857ffd4b3bb9f3aa5adacfc532898c391b7481",
+      "git": "0732010c380b9cf3983d00b18eb71f0f10160be0",
+      "bytes": 3137,
+      "sha256": "662161b994048f18704e741f02a33fc9546c3175435283794b33ba7078fb1da7"
+    }
+  ],
+  "stage": "/tmp/a3-worker-raster-parity-v2-stage-{a0,b,a1}",
+  "output": "/tmp/a3-worker-raster-parity-v2-{a0,b,a1}",
+  "sameCommand": "cd <V2 private stage>; FLOORPLAN_A3_WORKER_ARM=<a0|b|a1> FLOORPLAN_A3_WORKER_OUT=<V2 output> taskset -c 0 node node_modules/vitest/vitest.mjs run --config scripts/offline-cg/vitest.a3-worker-raster-parity.config.ts",
+  "compare": "python /tmp/a3-worker-raster-parity-v2-compare.py --out /tmp/a3-worker-raster-parity-v2-independent.json",
+  "resource": "no other heavy, 4GiB/CPU1 strict, no new browser/network/flags",
+  "expected": "same9 exact raw and decoded PDF actual pixel support, A0 then B/A1 only after pass; first real HOLD preserved; no retries or threshold change without new documented cause",
+  "limitations": {
+    "noActualYet": true,
+    "noBrowser": true,
+    "noMemoryBytes": true,
+    "noSourceMutation": true
+  }
+}

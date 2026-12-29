@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/atelier-facility-garment-reuse-source/static.py", line 41, in <module>
+    h=st.ray(b,bi,br,np.array(e),np.array(d));assert h and h['owner']==w['owner']and h['name']==w['name']and np.linalg.norm(np.array(h['pointM'])-np.array(w['pointM']))<=2e-6
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/atelier-v2-authority-B-diagnostic-source/static.py", line 39, in ray
+    i=ii[np.argmin(dist[ii])];r=rows[ids[i]];return dict(node=r['node'],name=r['name'],owner=r['owner'],props=r['props'],distanceM=float(dist[i]),pointM=(e+dist[i]*d).tolist())
+                                                                                                              ~^^^^^^^^^
+KeyError: 'props'

@@ -1,0 +1,29 @@
+{
+  "terminal": "B_TARGET_PASS_ONLY",
+  "arm": "b",
+  "step": "target",
+  "source": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=1",
+    "src/lib/planSvgRasterImageLifecycle.test.ts",
+    "src/lib/planSvgAsync.test.ts",
+    "src/lib/planSvgOwnTimeoutProvenance.test.ts"
+  ],
+  "cwd": "/tmp/a3-worker-raster-imagebitmap-1316-b",
+  "MemAvailableKiB": 4269232,
+  "actualExit": 0,
+  "logSHA": "9db503a0611f2033f6d32c6c54f675573dbdb37d113318d3ce6f2cb3d4f248e1",
+  "logBytes": 227,
+  "adoption": false,
+  "actualBrowser": false,
+  "sourceExact": true
+}

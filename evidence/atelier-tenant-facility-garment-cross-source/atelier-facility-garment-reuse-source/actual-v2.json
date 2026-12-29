@@ -1,0 +1,817 @@
+{
+  "terminal": "PASS_ATELIER_DISTINCT_FICTIONAL_FACILITY_GARMENT_REUSE_SOURCE_ONLY",
+  "sourcePins": {
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+    "/tmp/atelier-offline-raw-industry-b-1255/offline-diagnostic.glb": "c07742095ba1539a58b85712ef97e92606bb48203386c43e628712ff3eccc22b",
+    "/tmp/atelier-facility-raw-source/atelier-facility-reference-v1.floorplan.json": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+    "/tmp/atelier-facility-raw-ref/offline-diagnostic.glb": "044d20fdfb298eff643519a5ca1d686860ffb363ae8ab87cb95dd3c8bd93e5ba",
+    "/tmp/atelier-facility-raw-source/compare-facility-raw.py": "8b455d89a9f19bda41b5388a87b6a07f024efa0d8db311a4aae4e9441f0b9741",
+    "/tmp/atelier-v2-authority-B-diagnostic-source/static.py": "3f6bdba3dc32c6f7eac5780f0e959201f2b7981651bf530cc2ee2a3153bd46f6",
+    "/tmp/atelier-facility-raw-compare.log": "9178fcbf7c52e5e61c3c87d32c95e225890490512eb4de2b5ec61b568ea20310",
+    "/tmp/atelier-garment-cg1-source/mesh-data.json": "229127714805e42f100a915631cb024a20533b56ad9869336e4a5d903d11ba98",
+    "/tmp/atelier-garment-cg1-source/mesh-audit.json": "886841d06cdff9a083db6ed236bbdf249515c8dde8c25d0a0c26edcc6538fbb1",
+    "/tmp/atelier-garment-cg1-source/actual.json": "92d39fb5af4f77e7cc7b0a8969044c04e5dc7b391bc3a43597612e75718e2152",
+    "/tmp/atelier-facility-same-camera-actual/receipt.json": "c58c40992785ddc2d2af7b971744f6bb8288ff870edf9f6d0d45ae0828b683a3",
+    "/tmp/atelier-facility-same-camera-actual/interior-side-and-sales.png": "44769b23cb764d4bfb7ff1d77d768148159a13d7302de074f9e1a96e2f4f9687"
+  },
+  "oldSourceMutated": false,
+  "newSourceMutated": false,
+  "existingDistinctFacilityNativeReference": true,
+  "existingWallCeilingSource": {
+    "newWallIds": [
+      "wall-atelier-facility-rear-reference",
+      "wall-atelier-facility-east-reference",
+      "wall-atelier-facility-west-reference"
+    ],
+    "ceilingId": "ceiling-atelier-facility-fitout-reference",
+    "ceilingFLMm": 2740,
+    "ceilingThicknessMm": 60,
+    "mirrorOnlySourceFixtureChange": "-120mm x",
+    "actualFacilityEvidenceUnknown": true,
+    "sharedCorridorUnknown": true
+  },
+  "rackIdsExact": [
+    "fx-atelier-left1",
+    "fx-atelier-left2",
+    "fx-atelier-left3",
+    "fx-atelier-right1",
+    "fx-atelier-right2"
+  ],
+  "allFiveRawSubtreesExact": true,
+  "barTrianglePositionsExact": true,
+  "sourceBarTriangles": 1136,
+  "sourceBarOwnerRays16": [
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.03600007534027049,
+      "pointM": [
+        -2.935,
+        -0.7350000000000003,
+        5.353999924659729
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.03600003719329869,
+      "pointM": [
+        -2.935,
+        -0.7350000000000003,
+        5.3360000371932985
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265984124,
+      "pointM": [
+        -2.935,
+        -0.7439999977340161,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265983985,
+      "pointM": [
+        -2.935,
+        -0.7260000022659844,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.0360000753402705,
+      "pointM": [
+        -2.6950000000000003,
+        -0.7350000000000003,
+        5.353999924659729
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.036000037193298695,
+      "pointM": [
+        -2.6950000000000003,
+        -0.7350000000000003,
+        5.3360000371932985
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265984075,
+      "pointM": [
+        -2.6950000000000003,
+        -0.7439999977340161,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.05600000226598402,
+      "pointM": [
+        -2.6950000000000003,
+        -0.7260000022659844,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.0360000753402705,
+      "pointM": [
+        -2.455,
+        -0.7350000000000003,
+        5.353999924659729
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.036000037193298695,
+      "pointM": [
+        -2.455,
+        -0.7350000000000003,
+        5.3360000371932985
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.05600000226598403,
+      "pointM": [
+        -2.455,
+        -0.7439999977340163,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265984075,
+      "pointM": [
+        -2.455,
+        -0.7260000022659845,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.0360000753402705,
+      "pointM": [
+        -2.2150000000000003,
+        -0.7350000000000003,
+        5.353999924659729
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.036000037193298695,
+      "pointM": [
+        -2.2150000000000003,
+        -0.7350000000000003,
+        5.3360000371932985
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265983985,
+      "pointM": [
+        -2.2150000000000003,
+        -0.7439999977340163,
+        5.345
+      ]
+    },
+    {
+      "node": 103,
+      "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+      "owner": "fx-atelier-left2",
+      "props": {
+        "selectableType": "fixture",
+        "selectableId": "fx-atelier-left2"
+      },
+      "distanceM": 0.056000002265984124,
+      "pointM": [
+        -2.2150000000000003,
+        -0.7260000022659845,
+        5.345
+      ]
+    }
+  ],
+  "CG1RecipeNonBarAabbClear": [
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_1_cloth",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_1_hook",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 64
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_1_hanger_left",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_1_hanger_right",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_2_cloth",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_2_hook",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 64
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_2_hanger_left",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_2_hanger_right",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_3_cloth",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_3_hook",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 64
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_3_hanger_left",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_3_hanger_right",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_4_cloth",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_4_hook",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 64
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_4_hanger_left",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    },
+    {
+      "name": "CG_ONLY_ATELIER_GARMENT_4_hanger_right",
+      "nonBarAabbIntersections": 0,
+      "sameExactBarAabbIntersections": 0
+    }
+  ],
+  "oldPhysicalSupportHOLD": true,
+  "priorLightCenterRayDiagnostic": [
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_1",
+      "priorIllustrativeLight": "DIAG corridor broad soft key",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 5.241276549014955,
+        "pointM": [
+          -1.306305277612533,
+          -5.321426535104742,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_1",
+      "priorIllustrativeLight": "DIAG overhead broad fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 1.9991582129690804,
+        "pointM": [
+          -2.5716483515230837,
+          -0.4493706292721568,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_1",
+      "priorIllustrativeLight": "DIAG interior opposite fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 3.9218329101537677,
+        "pointM": [
+          -0.05270911261429978,
+          1.0788764051197288,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_2",
+      "priorIllustrativeLight": "DIAG corridor broad soft key",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 33,
+        "name": "",
+        "owner": "wall-atelier-front",
+        "props": {
+          "selectableType": "wall",
+          "selectableId": "wall-atelier-front"
+        },
+        "distanceM": 5.228769298135722,
+        "pointM": [
+          -1.1934301266044436,
+          -5.340000001341105,
+          6.93459165211625
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_2",
+      "priorIllustrativeLight": "DIAG overhead broad fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 2.014464122205917,
+        "pointM": [
+          -2.4223833166899635,
+          -0.4466931478663643,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_2",
+      "priorIllustrativeLight": "DIAG interior opposite fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 3.8746659283250646,
+        "pointM": [
+          0.09251549041358054,
+          1.0931598519218124,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_3",
+      "priorIllustrativeLight": "DIAG corridor broad soft key",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 5.178597215392706,
+        "pointM": [
+          -1.0895590322485893,
+          -5.331891893468599,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_3",
+      "priorIllustrativeLight": "DIAG overhead broad fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 1.9838303758596005,
+        "pointM": [
+          -2.27762711858323,
+          -0.4484745761729102,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_3",
+      "priorIllustrativeLight": "DIAG interior opposite fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 3.7662708527324056,
+        "pointM": [
+          0.2011706111227567,
+          1.0836612708604028,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_4",
+      "priorIllustrativeLight": "DIAG corridor broad soft key",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 33,
+        "name": "",
+        "owner": "wall-atelier-front",
+        "props": {
+          "selectableType": "wall",
+          "selectableId": "wall-atelier-front"
+        },
+        "distanceM": 5.156207275513632,
+        "pointM": [
+          -0.980871143016268,
+          -5.340000001341105,
+          6.939019964274337
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_4",
+      "priorIllustrativeLight": "DIAG overhead broad fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 1.987687752345735,
+        "pointM": [
+          -2.1309253731056383,
+          -0.447582089454158,
+          6.940000000670553
+        ]
+      }
+    },
+    {
+      "id": "CG_ONLY_ATELIER_GARMENT_4",
+      "priorIllustrativeLight": "DIAG interior opposite fill",
+      "centerRayBlocked": true,
+      "sourceFirstHit": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 3.6970243066239625,
+        "pointM": [
+          0.33095652260793385,
+          1.0884223608706871,
+          6.940000000670553
+        ]
+      }
+    }
+  ],
+  "priorLightCenterRayBlockedCount": 12,
+  "futureReferenceLightStationHypotheses": [
+    {
+      "planCenterMm": [
+        2300,
+        4300
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.050000000670553206,
+        "pointM": [
+          -1.9000000000000004,
+          1.1000000000000005,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    },
+    {
+      "planCenterMm": [
+        6100,
+        4300
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.05000000067055322,
+        "pointM": [
+          1.8999999999999995,
+          1.1000000000000005,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    },
+    {
+      "planCenterMm": [
+        2300,
+        6100
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.050000000670553206,
+        "pointM": [
+          -1.9000000000000004,
+          -0.6999999999999993,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    },
+    {
+      "planCenterMm": [
+        6100,
+        6100
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.05000000067055322,
+        "pointM": [
+          1.8999999999999995,
+          -0.6999999999999993,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    },
+    {
+      "planCenterMm": [
+        1500,
+        8700
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.050000000670553206,
+        "pointM": [
+          -2.7,
+          -3.299999999999999,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    },
+    {
+      "planCenterMm": [
+        6900,
+        8700
+      ],
+      "referenceModel": "panasonic-xfx450denle9",
+      "nominalMm": [
+        1250,
+        230,
+        50
+      ],
+      "referenceBottomFLMm": 2690,
+      "referenceTopFLMm": 2740,
+      "orientationDeg": 0,
+      "sourceCeilingRay": {
+        "node": 59,
+        "name": "Ceiling_架空内装_天井FL2740_設計仮定_",
+        "owner": "ceiling-atelier-facility-fitout-reference",
+        "props": {
+          "selectableType": "ceiling",
+          "selectableId": "ceiling-atelier-facility-fitout-reference"
+        },
+        "distanceM": 0.05000000067055322,
+        "pointM": [
+          2.7,
+          -3.299999999999999,
+          6.940000000670553
+        ]
+      },
+      "nativeFixtureCreated": false,
+      "physicalMount": null,
+      "actualPowerLuxIES": null
+    }
+  ],
+  "proposedNativeLightCountCommitted": 0,
+  "proposedPriceCommittedYen": 0,
+  "formalPhotometryAdmission": false,
+  "actualRender": false,
+  "qualityAdmission": false,
+  "noNativeChanges": true
+}

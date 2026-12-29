@@ -1,0 +1,42 @@
+{
+  "terminal": "A0_EXPECTED_CLOSE_FAILURES_PASS_ONLY",
+  "arm": "a0",
+  "step": "target",
+  "source": [
+    1317,
+    "b531e4a12aeea557a385a63c714839af37e477801d087a544951c0eca0d3824c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=1",
+    "src/lib/planSvgRasterImageLifecycle.test.ts"
+  ],
+  "cwd": "/tmp/a3-worker-raster-imagebitmap-1316-a0",
+  "MemAvailableKiB": 4323604,
+  "actualExit": 1,
+  "logSHA": "e2adf2146962948608d92f52cf01abe1ff8d2de4867b6af5dbe8ac1fa486e9dc",
+  "logBytes": 2515,
+  "adoption": false,
+  "actualBrowser": false,
+  "sourceExact": true,
+  "expectedFailureNames": [
+    "construct keeps original failure response and closes each decoded owner exactly once",
+    "context-null keeps original failure response and closes each decoded owner exactly once",
+    "context-throw keeps original failure response and closes each decoded owner exactly once",
+    "main-throw keeps original failure response and closes each decoded owner exactly once",
+    "nonrect-main-throw keeps original failure response and closes each decoded owner exactly once"
+  ],
+  "sourceMatcherLocation": [
+    88,
+    31
+  ],
+  "failed": 5,
+  "passed": 5,
+  "otherFailures": 0,
+  "reporterFailureGroups": 1
+}

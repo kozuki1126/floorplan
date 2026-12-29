@@ -1,0 +1,227 @@
+{
+  "schema": "a3-worker-raster-parity-v2-actual-archive-v1",
+  "terminal": "PASS_PRIVATE_NATIVE_CPU_WORKER_A0_B_A1_EXACT9_RAW_PDF_PARITY_ONLY",
+  "sourcePrereg": "db362a6fc4124dacb78b6ee76bcb2accaaa60f64",
+  "firstHoldActual": "880e4f94bb4ab113cd49371df4b07ec79e69b00e",
+  "v2SourceCorrection": "ebf112036fb2d8bfbe321f2f036700d365d31df0",
+  "source": {
+    "a0": [
+      1317,
+      "b531e4a12aeea557a385a63c714839af37e477801d087a544951c0eca0d3824c"
+    ],
+    "b": [
+      1317,
+      "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+    ],
+    "a1": [
+      1317,
+      "b531e4a12aeea557a385a63c714839af37e477801d087a544951c0eca0d3824c"
+    ]
+  },
+  "actual": {
+    "sourceSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "totalUniqueCanonicalBytes": 1680391,
+    "rgb": {
+      "ordinary": "b89334ce61d084fe2a7ea6a6559c6ce7869a1c27232033914d2b2a5f3084a4a9",
+      "privateUnderlay": "e7ae0bfaf000d13d84ff2091c72be10481329a5aa246b184b5e3394b4989c6d0"
+    },
+    "actualPixels": 12342,
+    "names": [
+      "ordinary.dxf",
+      "ordinary.pdf",
+      "ordinary.svg",
+      "private-underlay.dxf",
+      "private-underlay.pdf",
+      "private-underlay.png",
+      "private-underlay.svg",
+      "source-original.json",
+      "source-private-underlay.json"
+    ],
+    "arms": 3,
+    "testsEach1": true,
+    "logicalEqualFiles": 27,
+    "canonicalPerArmBytes": 1680391,
+    "closeCounts": "ordinary decode0/close0, private underlay native CPU decode1/wrapper close1 each; not browser ImageBitmap",
+    "sourceOriginalAndDerivedUnchanged": true
+  },
+  "aliasRestore": {
+    "canonical": "a3-worker-raster-parity-v2-a0",
+    "otherArms": [
+      "b",
+      "a1"
+    ],
+    "names": [
+      "ordinary.dxf",
+      "ordinary.pdf",
+      "ordinary.svg",
+      "private-underlay.dxf",
+      "private-underlay.pdf",
+      "private-underlay.png",
+      "private-underlay.svg",
+      "source-original.json",
+      "source-private-underlay.json"
+    ],
+    "byteExact": true,
+    "originalsStillLocal": true
+  },
+  "smallArchive": {
+    "archiveBytes": 33548,
+    "archiveSHA": "041382bfd25143ce0082ecd7e3a3e5bfd456e55dbf980d472b1bc9d711bf2442",
+    "git": "26c39ff80f6b5c619dc92730be56b64a69ff9533",
+    "files": [
+      {
+        "name": "a3-worker-raster-parity-v2-a0-root.log",
+        "bytes": 226,
+        "sha256": "2bf33c9a776ae5769751f583409d27385c29a990b847808bf655eb5ccf8552d6",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0-root.log"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/ordinary.dxf",
+        "bytes": 76208,
+        "sha256": "05024d215afca13aed7f623bc04595123b247f4381b8815dba505f9bfc233815",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/ordinary.dxf"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/ordinary.svg",
+        "bytes": 106361,
+        "sha256": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/ordinary.svg"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/private-underlay.dxf",
+        "bytes": 76208,
+        "sha256": "05024d215afca13aed7f623bc04595123b247f4381b8815dba505f9bfc233815",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/private-underlay.dxf"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/private-underlay.png",
+        "bytes": 93,
+        "sha256": "1cee8dbc707c91d53cc048c3d5cc0de166d9a1d059e0faa2efa7c067860c33a9",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/private-underlay.png"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/private-underlay.svg",
+        "bytes": 106754,
+        "sha256": "756a2e22c51784e7069c7c9d4d13498c21b3f9d2159facd52de724a451d57272",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/private-underlay.svg"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/receipt.json",
+        "bytes": 1304,
+        "sha256": "962275d44f71c28e16ba5ef1f62763e54b3a0b3e488e8e7b72fa9acff3e8ba15",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/receipt.json"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/source-original.json",
+        "bytes": 40611,
+        "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/source-original.json"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a0/source-private-underlay.json",
+        "bytes": 41035,
+        "sha256": "e6b62a691bfe91fecdb6f8cd21440f97941a6280041ce740ef9cd53aaee88099",
+        "local": "/tmp/a3-worker-raster-parity-v2-a0/source-private-underlay.json"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a1-root.log",
+        "bytes": 226,
+        "sha256": "5d347b8f38fb2db93046191863980be0909d2a358ab79a0d84331a15c26687df",
+        "local": "/tmp/a3-worker-raster-parity-v2-a1-root.log"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-a1/receipt.json",
+        "bytes": 1304,
+        "sha256": "16aaddc9a2d66bdf3c6e47778a5a277e9ba1ebb7b6b2c7832544de28d18b85fe",
+        "local": "/tmp/a3-worker-raster-parity-v2-a1/receipt.json"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-b-root.log",
+        "bytes": 225,
+        "sha256": "4ef7afccb3e04065890f1f79d054073db51b683507a157f148a9007bd353ad5a",
+        "local": "/tmp/a3-worker-raster-parity-v2-b-root.log"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-b/receipt.json",
+        "bytes": 1303,
+        "sha256": "f8803f1371f5971de2a3f22cb01f42b6243c35bca8328332ec488ed4eacd4785",
+        "local": "/tmp/a3-worker-raster-parity-v2-b/receipt.json"
+      },
+      {
+        "name": "a3-worker-raster-parity-v2-independent.json",
+        "bytes": 5361,
+        "sha256": "42cf7df8db3fd8c44607bdf2e990bd84936f6e7e9b115d9c7531b1ddddb30fcc",
+        "local": "/tmp/a3-worker-raster-parity-v2-independent.json"
+      }
+    ],
+    "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/small-unique.tar.zst",
+    "format": "USTAR deterministic mtime0/mode0644 + zstd -6 -T1, exact individual extraction readback"
+  },
+  "pdfs": [
+    {
+      "pdf": "ordinary.pdf",
+      "bytes": 614493,
+      "sha256": "94df8a7890d4e0fe64ebf06fd8a4efe60716c8b6431d5536835670f305c69c7c",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 300000,
+          "sha256": "f46b57f8dc3ba1052f9ab946a6706261821fc1663f98c95e4fe89609a7c645ff",
+          "git": "5ddaefb744c99abe291dd82b805fc9e7d595adca",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/ordinary.pdf/part000.bin"
+        },
+        {
+          "offset": 300000,
+          "bytes": 300000,
+          "sha256": "fc8f19e45b67c4f74b3ab0bc0962870eeed28dfe29e69155b45d861c745235b9",
+          "git": "feb74e81bb77f08d64d5851f07fe4528e57bf44b",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/ordinary.pdf/part001.bin"
+        },
+        {
+          "offset": 600000,
+          "bytes": 14493,
+          "sha256": "495cdd2a7bf20310ed33a2ec2136a33bc500def85abd48499d72ef833820e47a",
+          "git": "ed004f8d2fe0599d5aff3c8ce3cc081c2cc6accf",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/ordinary.pdf/part002.bin"
+        }
+      ]
+    },
+    {
+      "pdf": "private-underlay.pdf",
+      "bytes": 618628,
+      "sha256": "7aa41004d67090926a6050bbeea641f28c1e3cb30c3f6e7b9255895ec9fd5a7f",
+      "parts": [
+        {
+          "offset": 0,
+          "bytes": 300000,
+          "sha256": "96ecbb277e4fab1a6aa2708dd2c6810c557e02c6cc1f279aee48c05b47dafb8a",
+          "git": "062da069b491249832f31cb171445d194dbdceec",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/private-underlay.pdf/part000.bin"
+        },
+        {
+          "offset": 300000,
+          "bytes": 300000,
+          "sha256": "512a03b57834312609525c3a726391f7afabed52ee239b867a038e8e2514c50f",
+          "git": "5dfd754bd0be961a3cd18fea4588ed2b4e8ec408",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/private-underlay.pdf/part001.bin"
+        },
+        {
+          "offset": 600000,
+          "bytes": 18628,
+          "sha256": "8af457d0dd750a2baf4d496f49ca4d01f26bb010fdedcd38257ee5862e8cd0f2",
+          "git": "fa9b07593b9204ba793534586704bc5104ee1520",
+          "gitPath": "evidence/a3-worker-raster-imagebitmap-20261229/parity-v2-actual/private-underlay.pdf/part002.bin"
+        }
+      ]
+    }
+  ],
+  "limitations": {
+    "nativeBrowser": false,
+    "realMemoryQuantity": false,
+    "physicalPrintJis": false,
+    "normalAppAdmission": false,
+    "fullOffThisArchive": false,
+    "raw4": false,
+    "adoption": false
+  }
+}

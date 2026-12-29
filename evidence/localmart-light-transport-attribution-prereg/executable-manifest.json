@@ -1,0 +1,39 @@
+{
+  "schema": "localmart-close-lightgroup32-actual-ready-source-only-v1",
+  "status": "SOURCE_ONLY_AST_PASS_NO_ACTUAL",
+  "parentPlanGit": "e58af2d3f0f3be7846e7c4ab71d34103aa27e157",
+  "source": [
+    {
+      "path": "/tmp/localmart-close-lightgroup32-driver-v1.py",
+      "bytes": 10709,
+      "sha256": "7b16cc14b490060bfdc1e5519ce74e45bd3e5b5e41029c854d2eab4c57f7cd67",
+      "git": "ec76fa436f1a6f87f99b1fdc51887debe3da56df"
+    },
+    {
+      "path": "/tmp/localmart-close-lightgroup32-audit-v1.py",
+      "bytes": 10088,
+      "sha256": "20e79d598f357d2480b506be64697871786e09f467d8fea1be7a250afa70b4cb",
+      "git": "dfc93b42dd5b30a7ce96d1a2782888ec6efef8d4"
+    }
+  ],
+  "pinnedPreimages": {
+    "minbounceDriver": "/tmp/localmart-close-minbounce32-driver-v1.py SHA08dc6999a1709edeaaa80a90ea765dc9ae2416998aa4d2d51e029ac8f0680f76",
+    "priorMin0ActualReceiptSHA": "4752236871b827cb8b5d95e22d5e5e74b73ed2cc2cb90853b3a4c86bd5343e09",
+    "priorMin0ActualImageSHA": "da9bb32038f58d59cb98e3a43845204e6789d9eae02dab1f8ec82259fab2207b",
+    "previousMinbounceHoldArchiveGit": "5709cd70421f5f661ac7d648d2f40a4fc3beb024",
+    "oldClose32DecoderSHA": "d8cced5e7696440a9e35c37f4ba4669a46f16372b9761d175581cf0bf135da7c",
+    "EXRParser": "/tmp/cafe-p0-guide-source-plan/exr32.py SHA8f54653e519204a24ef7115f8eac0ab92af944b47b464b1edad14429082b0fd1"
+  },
+  "officialAPI": [
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_scene.cc#L4321-L4337",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_object.cc#L3336-L3343",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_world.cc#L245-L250",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/scripts/startup/bl_ui/properties_view_layer.py#L201-L214",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/sync.cpp#L696-L707",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/engine.py#L236-L248"
+  ],
+  "static": "Two-level existing source composition AST44687 chars with one render call; independent audit AST. No actual Blender or source changes. Official API exact source inspected. Runtime API/group socket/cleanup-poll gates remain strict, unexpected support HOLD.",
+  "scope": "Original raw source, min0, 32spp, CPU1, 15 lamps, native/stock geometry/material digest exact, no light energy/color/material changes. All scene meshes incl 18 CG stock objects grouped for emission attribution only; all 12 verified source-linked analytic lights,3 illustrative exterior lights, world separate. No light linking/actual emission visibility claim. Original per-object/world lightgroups required empty. Four group assignments + exact five compositor outputs (Combined RGBA float32 to verify opaque alpha + 4 RGB floats), identity PNG only, no visual compositing/filters. Record all original/actual assignments, potential/unknown emission sockets, no source-energy implied; restore membership/group definitions and disable private compositor (tree existence may differ private in memory; no .blend saved).",
+  "closure": "Exact true FLOAT32 data, ZIP, all finite/nonnegative, full RGBA alpha1, group sum numerical f64 only. Same prior predeclared 2 gamma_(32*32+4)*max(sum,abs(combined))+float32 tiny bound, count conservative hypothesis not actual bounces proof. Any outside => HOLD attribution, no threshold relaxation or image reconstruction; actual RSS/elapsed still logged. Historical direct decoded difference separately measured (and original product parity explicitly HOLD if different), cannot upgrade quality. Three existing source planar ROIs, group mean fractions/linear adjacent differences/signed covariance share with Combined, not pure MC noise, no unproven lighting modification. Runtime capture five EXRs uncompressed14,745,600B (RGBA alpha explicit); CPU1 cap240s start≥4GiB stop<2GiB monitor. No efficiency claim.",
+  "launch": "R=/tmp/localmart-xfx12-raw-v2\ntest \"$(awk '/MemAvailable:/{print $2}' /proc/meminfo)\" -ge 4194304 && python /tmp/scene-memory-source-v1/rss-monitor.py /tmp/localmart-close-lightgroup32-proc-v1 240 nice -n12 blender -b -t 1 --python-exit-code 23 --python /tmp/localmart-close-lightgroup32-driver-v1.py -- --native /tmp/localmart-xfx12-industry-1255.floorplan.json --canonical \"$R/canonical-source.json\" --glb \"$R/offline-diagnostic.glb\" --raw-receipt \"$R/receipt.json\" --plan /tmp/localmart-close-cold-plan-v2.json --independent-raw-receipt /tmp/localmart-xfx12-off-raw-v2-compare.json --camera-receipt /tmp/localmart-close-cold-camera-v2.json --expected-plan-sha 86347214e2bc8f44fc7d87aca33e82a44f63b0a771bbdf0c2022914d730f3bd6 --stock-manifest /tmp/localmart-cold-stock-manifest-v2.json --out /tmp/localmart-close-lightgroup32-actual-v1 && python /tmp/localmart-close-lightgroup32-audit-v1.py /tmp/localmart-close-lightgroup32-actual-v1 /tmp/localmart-close-lightgroup32-proc-v1 /tmp/localmart-close-lightgroup32-audit-v1.json"
+}
