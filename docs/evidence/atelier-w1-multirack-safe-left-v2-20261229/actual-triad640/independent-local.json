@@ -1,0 +1,64 @@
+{
+  "terminal": "PASS_SAFELEFT_640_LOCAL_PIXEL_SIGNAL_ONLY",
+  "gates": {
+    "A0_A1DecodedExact": true,
+    "A0_A1IDATExact": true,
+    "nonVolatilePNGChunksExact": true,
+    "targetPixelsMin1600": true,
+    "oldClothRetention95pct": true,
+    "targetMedianDNMin15": true,
+    "target20DNFraction45pct": true,
+    "rightControl20DNMax2pct": true,
+    "centralFloorControl20DNMax2pct": true
+  },
+  "rawA0A1Exact": false,
+  "rawA0SHA": "563fc126cc86cbea750072bd06b9badc303fec751c7aa330eac1be42ab1753c5",
+  "rawA1SHA": "cb4c915ccf6c9448d71a8018461bdfcfbc6c4dcdbe372c71990cd33c941bcbf4",
+  "predeclaredVolatileTextDiffs": [
+    {
+      "index": 5,
+      "key": "Date",
+      "A0": "2026/12/29 23:17:25",
+      "A1": "2026/12/29 23:21:29"
+    },
+    {
+      "index": 10,
+      "key": "RenderTime",
+      "A0": "01:52.74",
+      "A1": "01:46.81"
+    },
+    {
+      "index": 12,
+      "key": "cycles.ViewLayer.total_time",
+      "A0": "01:52.64",
+      "A1": "01:46.74"
+    },
+    {
+      "index": 13,
+      "key": "cycles.ViewLayer.render_time",
+      "A0": "01:52.47",
+      "A1": "01:46.63"
+    },
+    {
+      "index": 14,
+      "key": "cycles.ViewLayer.synchronization_time",
+      "A0": "00:00.17",
+      "A1": "00:00.10"
+    }
+  ],
+  "priorKnitStrictRawHOLDUnchanged": true,
+  "targetPixels": 2225,
+  "targetMedianDeltaDN": 80.0,
+  "target20DNFraction": 0.9092134831460674,
+  "rightControl20DNFraction": 0.0012731481481481483,
+  "centralFloor20DNFraction": 0.0002564102564102564,
+  "wholeClothPctFrame0Before": 5.55078125,
+  "wholeClothPctFrame0After": 6.381944444444445,
+  "oldClothRetention": 0.9757604191101727,
+  "parentDensityTargetHOLD": true,
+  "wholeQualityAdmission": false,
+  "physicalSupportAdmission": false,
+  "nativeMutation": false,
+  "actualRender": true,
+  "visualReviewPending": true
+}

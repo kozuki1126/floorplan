@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/atelier-w1-multirack-safe-left-v2/render-triad640.py", line 5, in <module>
+    a=ast.parse(raw.decode());a.body[-1:]=ast.parse("compile(s+t,'<prior-safeleft-static>','exec')").body;ast.fix_missing_locations(a);ns={};exec(compile(a,'<safeleft-triad-wrapper>','exec'),ns);s=ns['s'];t=ns['t']
+                                                                                                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<safeleft-triad-wrapper>", line 5, in <module>
+  File "<multirack-static-wrapper>", line 5, in <module>
+  File "<w1-rack-density-static-wrapper>", line 5, in <module>
+  File "<right2-current-wrapper>", line 3, in <module>
+AssertionError: right2 pre-import memory/disk budget
+
+Error: script failed, file: '/tmp/atelier-w1-multirack-safe-left-v2/render-triad640.py', exiting.
+Blender 4.3.2
+
+Blender quit

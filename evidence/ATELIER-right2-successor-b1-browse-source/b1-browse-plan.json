@@ -1,0 +1,2282 @@
+{
+  "terminal": "PASS_B1_BROWSE_SOURCE_GEOMETRY_CLOTH_ONLY_OCCLUSION_ONLY",
+  "sourcePins": {
+    "native": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+    "raw": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+    "leftOriginal": "229127714805e42f100a915631cb024a20533b56ad9869336e4a5d903d11ba98",
+    "left1Actual": "ccdce5c7c24c1d0173742abe6dacae7e64571c99b119a1e3ec569584f67989f9",
+    "right2Current": "b7e8343c67fcfe3dbfc576c6b4ffd1d02cfb57150a6bb9c2bd20fabb2a53f44a",
+    "W1Actual": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+    "Q2Actual": "e56840253ef2cbe97bd2d4b2e045122bdc14f975d23c27b1bed093ddf3c6fb73"
+  },
+  "sourceTriangles": 71516,
+  "cgOnlyOriginalRight2": true,
+  "SAFELEFTNotIncluded": true,
+  "start": [
+    0.2,
+    -2.0,
+    5.82
+  ],
+  "end": [
+    -0.4,
+    -1.6,
+    5.82
+  ],
+  "aim": [
+    -2.4,
+    0.05,
+    4.55
+  ],
+  "lens": 24,
+  "sensorMm": [
+    36,
+    20.25
+  ],
+  "eyeFLm": 1.62,
+  "durationSeconds": 2.5,
+  "travelSeconds": 2.25,
+  "diagnosticFPS": 4,
+  "diagnosticFrames": [
+    {
+      "frame": 0,
+      "pose": {
+        "timeSeconds": 0.0,
+        "position": [
+          0.2,
+          -2.0,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.74557964748283,
+        "pitchDeg": -20.98550424197041
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            354.05737079555564,
+            60.433334704003,
+            490.06949957433966,
+            201.65713349794004
+          ],
+          "minEdgeMarginPx": 60.433334704003
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            149.97586427584162,
+            75.98098661141508,
+            298.3708796202339,
+            285.35274508381576
+          ],
+          "minEdgeMarginPx": 74.64725491618424
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            375.9151554212491,
+            70.06979195049315,
+            459.4212319890387,
+            144.00349243619894
+          ],
+          "margin": 70.06979195049315,
+          "area": 6173.91325369937
+        },
+        "LEFT2": {
+          "bbox": [
+            170.7501702678705,
+            90.5225472405816,
+            273.0438453540758,
+            199.45991833179312
+          ],
+          "margin": 90.5225472405816,
+          "area": 11143.604043149768
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1137,
+        "LEFT2": 1823
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 160,
+          "isolatedPixels": 589,
+          "visibility": 0.27164685908319186
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 185,
+          "isolatedPixels": 246,
+          "visibility": 0.7520325203252033
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 374,
+          "isolatedPixels": 888,
+          "visibility": 0.42117117117117114
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 303,
+          "isolatedPixels": 365,
+          "visibility": 0.8301369863013699
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 279,
+          "isolatedPixels": 785,
+          "visibility": 0.3554140127388535
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 270,
+          "isolatedPixels": 309,
+          "visibility": 0.8737864077669902
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1010,
+          "isolatedPixels": 1010,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 379,
+          "isolatedPixels": 379,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 1,
+      "pose": {
+        "timeSeconds": 0.25,
+        "position": [
+          0.17942386831275722,
+          -1.9862825788751715,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.711269341793034,
+        "pitchDeg": -21.12907160674882
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            354.1493401009365,
+            59.4896634152787,
+            491.1209322366363,
+            201.62839582260005
+          ],
+          "minEdgeMarginPx": 59.4896634152787
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            148.62647410407342,
+            75.2490099471398,
+            298.2739797632146,
+            286.51411039998703
+          ],
+          "minEdgeMarginPx": 73.48588960001297
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            376.1674834926821,
+            69.19981954105427,
+            460.2107434808597,
+            143.61764795362114
+          ],
+          "margin": 69.19981954105427,
+          "area": 6254.316901032949
+        },
+        "LEFT2": {
+          "bbox": [
+            169.58666253111576,
+            89.94476913808172,
+            272.71735777759466,
+            199.9059058472257
+          ],
+          "margin": 89.94476913808172,
+          "area": 11340.368478907132
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1154,
+        "LEFT2": 1864
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 153,
+          "isolatedPixels": 600,
+          "visibility": 0.255
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 190,
+          "isolatedPixels": 250,
+          "visibility": 0.76
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 392,
+          "isolatedPixels": 915,
+          "visibility": 0.4284153005464481
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 309,
+          "isolatedPixels": 367,
+          "visibility": 0.8419618528610354
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 275,
+          "isolatedPixels": 802,
+          "visibility": 0.3428927680798005
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 272,
+          "isolatedPixels": 306,
+          "visibility": 0.8888888888888888
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1044,
+          "isolatedPixels": 1044,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 383,
+          "isolatedPixels": 383,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 2,
+      "pose": {
+        "timeSeconds": 0.5,
+        "position": [
+          0.1242798353909465,
+          -1.949519890260631,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.61672761211036,
+        "pitchDeg": -21.523195631039936
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            354.39436712563514,
+            56.88964262290415,
+            494.00297838458613,
+            201.5362389543116
+          ],
+          "minEdgeMarginPx": 56.88964262290415
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            144.90008660121103,
+            73.2389869127234,
+            298.0135204400363,
+            289.72902004670004
+          ],
+          "minEdgeMarginPx": 70.27097995329996
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            376.8535468320555,
+            66.80302036554522,
+            462.36985296675743,
+            142.54963866550958
+          ],
+          "margin": 66.80302036554522,
+          "area": 6477.570999208168
+        },
+        "LEFT2": {
+          "bbox": [
+            166.37783818356934,
+            88.36339697633382,
+            271.82183471274715,
+            201.15669431347663
+          ],
+          "margin": 88.36339697633382,
+          "area": 11893.376052932208
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1190,
+        "LEFT2": 1936
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 170,
+          "isolatedPixels": 625,
+          "visibility": 0.272
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 198,
+          "isolatedPixels": 255,
+          "visibility": 0.7764705882352941
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 392,
+          "isolatedPixels": 940,
+          "visibility": 0.41702127659574467
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 316,
+          "isolatedPixels": 380,
+          "visibility": 0.8315789473684211
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 283,
+          "isolatedPixels": 837,
+          "visibility": 0.33811230585424135
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 284,
+          "isolatedPixels": 319,
+          "visibility": 0.890282131661442
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1091,
+          "isolatedPixels": 1091,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 392,
+          "isolatedPixels": 392,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 3,
+      "pose": {
+        "timeSeconds": 0.75,
+        "position": [
+          0.04444444444444445,
+          -1.8962962962962964,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.47277152481561,
+        "pitchDeg": -22.119124425439047
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            354.7443391125661,
+            52.93177800583081,
+            498.34898238482197,
+            201.35996908500186
+          ],
+          "minEdgeMarginPx": 52.93177800583081
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            139.20279556100533,
+            70.19831991742626,
+            297.63546587405665,
+            294.6628644791891
+          ],
+          "minEdgeMarginPx": 65.33713552081088
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            377.87263352412594,
+            63.15503018854639,
+            465.6118319443431,
+            140.91042652765077
+          ],
+          "margin": 63.15503018854639,
+          "area": 6822.196147639307
+        },
+        "LEFT2": {
+          "bbox": [
+            161.48421427652877,
+            85.98605665780151,
+            270.4701687847379,
+            203.1221378744223
+          ],
+          "margin": 85.98605665780151,
+          "area": 12766.187618744521
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1241,
+        "LEFT2": 2061
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 176,
+          "isolatedPixels": 665,
+          "visibility": 0.2646616541353383
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 207,
+          "isolatedPixels": 267,
+          "visibility": 0.7752808988764045
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 415,
+          "isolatedPixels": 999,
+          "visibility": 0.41541541541541543
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 331,
+          "isolatedPixels": 395,
+          "visibility": 0.8379746835443038
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 298,
+          "isolatedPixels": 893,
+          "visibility": 0.3337066069428891
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 298,
+          "isolatedPixels": 329,
+          "visibility": 0.9057750759878419
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1172,
+          "isolatedPixels": 1172,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 405,
+          "isolatedPixels": 405,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 4,
+      "pose": {
+        "timeSeconds": 1.0,
+        "position": [
+          -0.05020576131687243,
+          -1.8331961591220851,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.290259108723575,
+        "pitchDeg": -22.86729282722192
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            355.1492971192396,
+            47.91680883167683,
+            503.78628017802055,
+            201.07577086106133
+          ],
+          "minEdgeMarginPx": 47.91680883167683
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            131.93868545689332,
+            66.3789179758303,
+            297.18851782508483,
+            300.97688462444046
+          ],
+          "minEdgeMarginPx": 59.02311537555954
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            379.1214279903962,
+            58.53375280158983,
+            469.644324549033,
+            138.81120769101332
+          ],
+          "margin": 58.53375280158983,
+          "area": 7266.947744945913
+        },
+        "LEFT2": {
+          "bbox": [
+            155.26730470629283,
+            83.02619533729352,
+            268.7780640956321,
+            205.71756952521312
+          ],
+          "margin": 83.02619533729352,
+          "area": 13926.791054592331
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1314,
+        "LEFT2": 2233
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 190,
+          "isolatedPixels": 720,
+          "visibility": 0.2638888888888889
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 220,
+          "isolatedPixels": 278,
+          "visibility": 0.7913669064748201
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 449,
+          "isolatedPixels": 1090,
+          "visibility": 0.41192660550458715
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 353,
+          "isolatedPixels": 412,
+          "visibility": 0.8567961165048543
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 327,
+          "isolatedPixels": 969,
+          "visibility": 0.33746130030959753
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 316,
+          "isolatedPixels": 346,
+          "visibility": 0.9132947976878613
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1267,
+          "isolatedPixels": 1267,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 425,
+          "isolatedPixels": 425,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 5,
+      "pose": {
+        "timeSeconds": 1.25,
+        "position": [
+          -0.14979423868312763,
+          -1.766803840877915,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -51.08278306963016,
+        "pitchDeg": -23.707638917566793
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            355.55930710453714,
+            42.221554119337924,
+            509.87001518610145,
+            200.67317310444264
+          ],
+          "minEdgeMarginPx": 42.221554119337924
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            123.62458933330254,
+            62.08728566508147,
+            296.7245999076222,
+            308.22000094610047
+          ],
+          "minEdgeMarginPx": 51.77999905389953
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            380.4841651886959,
+            53.287271033125776,
+            474.1250854727733,
+            136.39899611609144
+          ],
+          "margin": 53.287271033125776,
+          "area": 7782.658423166145
+        },
+        "LEFT2": {
+          "bbox": [
+            148.1841372324213,
+            79.7370236375914,
+            266.8853310868716,
+            208.80472824436742
+          ],
+          "margin": 79.7370236375914,
+          "area": 15320.490624877848
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1405,
+        "LEFT2": 2433
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 201,
+          "isolatedPixels": 781,
+          "visibility": 0.2573623559539053
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 237,
+          "isolatedPixels": 296,
+          "visibility": 0.8006756756756757
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 493,
+          "isolatedPixels": 1190,
+          "visibility": 0.4142857142857143
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 377,
+          "isolatedPixels": 432,
+          "visibility": 0.8726851851851852
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 362,
+          "isolatedPixels": 1054,
+          "visibility": 0.34345351043643263
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 341,
+          "isolatedPixels": 370,
+          "visibility": 0.9216216216216216
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1377,
+          "isolatedPixels": 1377,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 450,
+          "isolatedPixels": 450,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 6,
+      "pose": {
+        "timeSeconds": 1.5,
+        "position": [
+          -0.24444444444444446,
+          -1.7037037037037037,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -50.86909842973612,
+        "pitchDeg": -24.56167425269253
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            355.9283225572516,
+            36.36410320332806,
+            516.0294115593265,
+            200.17381187615698
+          ],
+          "minEdgeMarginPx": 36.36410320332806
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            114.99800952603664,
+            57.72515781325022,
+            296.2960349159289,
+            315.73476719183776
+          ],
+          "minEdgeMarginPx": 44.26523280816224
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            381.82663596229725,
+            47.89353579475417,
+            478.627929324315,
+            133.9327071658126
+          ],
+          "margin": 47.89353579475417,
+          "area": 8328.703068514746
+        },
+        "LEFT2": {
+          "bbox": [
+            140.87292871422858,
+            76.43573389111263,
+            264.9720695116747,
+            212.131033343717
+          ],
+          "margin": 76.43573389111263,
+          "area": 16839.670072320365
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1491,
+        "LEFT2": 2645
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 221,
+          "isolatedPixels": 852,
+          "visibility": 0.25938967136150237
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 255,
+          "isolatedPixels": 313,
+          "visibility": 0.8146964856230032
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 523,
+          "isolatedPixels": 1290,
+          "visibility": 0.4054263565891473
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 401,
+          "isolatedPixels": 458,
+          "visibility": 0.8755458515283843
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 396,
+          "isolatedPixels": 1157,
+          "visibility": 0.34226447709593777
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 364,
+          "isolatedPixels": 379,
+          "visibility": 0.9604221635883905
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1505,
+          "isolatedPixels": 1505,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 471,
+          "isolatedPixels": 471,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 7,
+      "pose": {
+        "timeSeconds": 1.75,
+        "position": [
+          -0.32427983539094657,
+          -1.650480109739369,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -50.67483744158853,
+        "pitchDeg": -25.32786348403252
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            356.21920292158507,
+            31.047966508601405,
+            521.5367837378624,
+            199.64863468383368
+          ],
+          "minEdgeMarginPx": 31.047966508601405
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            107.09881944658542,
+            53.81236953944105,
+            295.94974034452514,
+            322.5988321896426
+          ],
+          "minEdgeMarginPx": 37.40116781035738
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            382.99518408738186,
+            43.0004193021914,
+            482.6253434857929,
+            131.71380768825313
+          ],
+          "margin": 43.0004193021914,
+          "area": 8838.529025676475
+        },
+        "LEFT2": {
+          "bbox": [
+            134.21371600933716,
+            73.51248345480056,
+            263.26611003481963,
+            215.2791119121776
+          ],
+          "margin": 73.51248345480056,
+          "area": 18295.322795345597
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1571,
+        "LEFT2": 2854
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 240,
+          "isolatedPixels": 916,
+          "visibility": 0.26200873362445415
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 269,
+          "isolatedPixels": 324,
+          "visibility": 0.8302469135802469
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 560,
+          "isolatedPixels": 1389,
+          "visibility": 0.4031677465802736
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 419,
+          "isolatedPixels": 474,
+          "visibility": 0.8839662447257384
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 418,
+          "isolatedPixels": 1249,
+          "visibility": 0.33466773418734985
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 389,
+          "isolatedPixels": 408,
+          "visibility": 0.9534313725490197
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1636,
+          "isolatedPixels": 1636,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 494,
+          "isolatedPixels": 494,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 8,
+      "pose": {
+        "timeSeconds": 2.0,
+        "position": [
+          -0.37942386831275726,
+          -1.6137174211248286,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -50.53238060049918,
+        "pitchDeg": -25.88348920899865
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            356.406706870658,
+            27.155701391444353,
+            525.5205174443332,
+            199.22225051780032
+          ],
+          "minEdgeMarginPx": 27.155701391444353
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            101.27149908540801,
+            50.97593264914252,
+            295.72191696837535,
+            327.6435134957666
+          ],
+          "minEdgeMarginPx": 32.356486504233374
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            383.82165267772683,
+            39.41931116105843,
+            485.4998791607163,
+            130.07775151111105
+          ],
+          "margin": 39.41931116105843,
+          "area": 9217.989430507243
+        },
+        "LEFT2": {
+          "bbox": [
+            129.3236283886868,
+            71.41697382489097,
+            262.03612192111996,
+            217.65989379861225
+          ],
+          "margin": 71.41697382489097,
+          "area": 19408.26257117662
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1627,
+        "LEFT2": 3009
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 250,
+          "isolatedPixels": 965,
+          "visibility": 0.25906735751295334
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 283,
+          "isolatedPixels": 335,
+          "visibility": 0.844776119402985
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 586,
+          "isolatedPixels": 1465,
+          "visibility": 0.4
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 437,
+          "isolatedPixels": 492,
+          "visibility": 0.8882113821138211
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 441,
+          "isolatedPixels": 1315,
+          "visibility": 0.33536121673003805
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 401,
+          "isolatedPixels": 417,
+          "visibility": 0.9616306954436451
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1732,
+          "isolatedPixels": 1732,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 506,
+          "isolatedPixels": 506,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    },
+    {
+      "frame": 9,
+      "pose": {
+        "timeSeconds": 2.25,
+        "position": [
+          -0.4000000000000001,
+          -1.6,
+          5.82
+        ],
+        "aim": [
+          -2.4,
+          0.05,
+          4.55
+        ],
+        "lens": 24,
+        "eyeFLm": 1.62,
+        "yawDeg": -50.47736872882887,
+        "pitchDeg": -26.096630850004583
+      },
+      "sourceRackProjection": {
+        "fx-atelier-left1": {
+          "bboxPx": [
+            356.4734527141808,
+            25.654175069083436,
+            527.0465725071356,
+            199.04854925522076
+          ],
+          "minEdgeMarginPx": 25.654175069083436
+        },
+        "fx-atelier-left2": {
+          "bboxPx": [
+            99.01331444317691,
+            49.888200159151125,
+            295.63983171217455,
+            329.5927497305861
+          ],
+          "minEdgeMarginPx": 30.407250269413908
+        }
+      },
+      "sourceClothProjection": {
+        "LEFT1": {
+          "bbox": [
+            384.1340544067844,
+            38.03816665952482,
+            486.5972492888128,
+            129.4441508372162
+          ],
+          "margin": 38.03816665952482,
+          "area": 9365.749170182396
+        },
+        "LEFT2": {
+          "bbox": [
+            127.43388148638644,
+            70.61882872318147,
+            261.5660366586153,
+            218.59513222870544
+          ],
+          "margin": 70.61882872318147,
+          "area": 19848.380503615772
+        }
+      },
+      "clothOnlySoftwareMaskCounts": {
+        "LEFT1": 1655,
+        "LEFT2": 3068
+      },
+      "perGarmentSourceClothOnly": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": {
+          "candidatePixels": 257,
+          "isolatedPixels": 985,
+          "visibility": 0.2609137055837564
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": {
+          "candidatePixels": 286,
+          "isolatedPixels": 340,
+          "visibility": 0.8411764705882353
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": {
+          "candidatePixels": 593,
+          "isolatedPixels": 1494,
+          "visibility": 0.3969210174029451
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": {
+          "candidatePixels": 450,
+          "isolatedPixels": 502,
+          "visibility": 0.896414342629482
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": {
+          "candidatePixels": 451,
+          "isolatedPixels": 1351,
+          "visibility": 0.3338267949666913
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": {
+          "candidatePixels": 406,
+          "isolatedPixels": 416,
+          "visibility": 0.9759615384615384
+        },
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": {
+          "candidatePixels": 1767,
+          "isolatedPixels": 1767,
+          "visibility": 1.0
+        },
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": {
+          "candidatePixels": 513,
+          "isolatedPixels": 513,
+          "visibility": 1.0
+        }
+      },
+      "nonHostOpaqueAABBBlockersToGarmentCenters": {
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_1_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_2_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_3_cloth": [],
+        "CG_ONLY_ATELIER_LEFT2_GARMENT_4_cloth": [],
+        "CG_ONLY_ATELIER_LEFT1_GARMENT_4_cloth": []
+      }
+    }
+  ],
+  "productionFPS": 24,
+  "productionFrames": [
+    {
+      "timeSeconds": 0.0,
+      "position": [
+        0.2,
+        -2.0,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.74557964748283,
+      "pitchDeg": -20.98550424197041
+    },
+    {
+      "timeSeconds": 0.041666666666666664,
+      "position": [
+        0.1993903368388965,
+        -1.9995935578925976,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.74457039193314,
+      "pitchDeg": -20.98973140134205
+    },
+    {
+      "timeSeconds": 0.08333333333333333,
+      "position": [
+        0.19759183051364124,
+        -1.9983945536757608,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.74159049146847,
+      "pitchDeg": -21.00221096596383
+    },
+    {
+      "timeSeconds": 0.125,
+      "position": [
+        0.1946502057613169,
+        -1.9964334705075446,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.736708210749924,
+      "pitchDeg": -21.022652911501797
+    },
+    {
+      "timeSeconds": 0.16666666666666666,
+      "position": [
+        0.19061118731900625,
+        -1.9937407915460041,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.729987570994844,
+      "pitchDeg": -21.050782609263525
+    },
+    {
+      "timeSeconds": 0.20833333333333334,
+      "position": [
+        0.1855204999237921,
+        -1.9903469999491947,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.72148889972761,
+      "pitchDeg": -21.0863387846321
+    },
+    {
+      "timeSeconds": 0.25,
+      "position": [
+        0.17942386831275722,
+        -1.9862825788751715,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.711269341793034,
+      "pitchDeg": -21.12907160674882
+    },
+    {
+      "timeSeconds": 0.2916666666666667,
+      "position": [
+        0.1723670172229843,
+        -1.9815780114819896,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.69938333745571,
+      "pitchDeg": -21.178740891552984
+    },
+    {
+      "timeSeconds": 0.3333333333333333,
+      "position": [
+        0.16439567139155617,
+        -1.9762637809277042,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.68588307266668,
+      "pitchDeg": -21.235114402532226
+    },
+    {
+      "timeSeconds": 0.375,
+      "position": [
+        0.15555555555555556,
+        -1.9703703703703703,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.67081890593639,
+      "pitchDeg": -21.297966235524683
+    },
+    {
+      "timeSeconds": 0.4166666666666667,
+      "position": [
+        0.14589239445206523,
+        -1.9639282629680435,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.65423977569208,
+      "pitchDeg": -21.36707527569083
+    },
+    {
+      "timeSeconds": 0.4583333333333333,
+      "position": [
+        0.13545191281816799,
+        -1.9569679418787786,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.63619359150246,
+      "pitchDeg": -21.44222371637514
+    },
+    {
+      "timeSeconds": 0.5,
+      "position": [
+        0.1242798353909465,
+        -1.949519890260631,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.61672761211036,
+      "pitchDeg": -21.523195631039936
+    },
+    {
+      "timeSeconds": 0.5416666666666666,
+      "position": [
+        0.11242188690748363,
+        -1.9416145912716558,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.595888812813016,
+      "pitchDeg": -21.609775590803938
+    },
+    {
+      "timeSeconds": 0.5833333333333334,
+      "position": [
+        0.09992379210486203,
+        -1.933282528069908,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.573724244360456,
+      "pitchDeg": -21.701747321380576
+    },
+    {
+      "timeSeconds": 0.625,
+      "position": [
+        0.08683127572016458,
+        -1.924554183813443,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.550281385196385,
+      "pitchDeg": -21.798892394407883
+    },
+    {
+      "timeSeconds": 0.6666666666666666,
+      "position": [
+        0.07319006249047402,
+        -1.915460041660316,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.52560848853545,
+      "pitchDeg": -21.900988949310737
+    },
+    {
+      "timeSeconds": 0.7083333333333334,
+      "position": [
+        0.059045877152873016,
+        -1.9060305847685821,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.4997549254493,
+      "pitchDeg": -22.007810442953406
+    },
+    {
+      "timeSeconds": 0.75,
+      "position": [
+        0.04444444444444445,
+        -1.8962962962962964,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.47277152481561,
+      "pitchDeg": -22.119124425439047
+    },
+    {
+      "timeSeconds": 0.7916666666666666,
+      "position": [
+        0.029431489102270975,
+        -1.886287659401514,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.44471091066315,
+      "pitchDeg": -22.234691341504163
+    },
+    {
+      "timeSeconds": 0.8333333333333334,
+      "position": [
+        0.014052735863435417,
+        -1.8760351572422902,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.415627837119104,
+      "pitchDeg": -22.354263358049096
+    },
+    {
+      "timeSeconds": 0.875,
+      "position": [
+        -0.0016460905349794386,
+        -1.8655692729766804,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.385579520826155,
+      "pitchDeg": -22.477583219446498
+    },
+    {
+      "timeSeconds": 0.9166666666666666,
+      "position": [
+        -0.017619265355890867,
+        -1.8549204897627396,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.35462597034442,
+      "pitchDeg": -22.6043831333841
+    },
+    {
+      "timeSeconds": 0.9583333333333334,
+      "position": [
+        -0.033821063862216116,
+        -1.8441192907585227,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.322830311683724,
+      "pitchDeg": -22.73438369112623
+    },
+    {
+      "timeSeconds": 1.0,
+      "position": [
+        -0.05020576131687243,
+        -1.8331961591220851,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.290259108723575,
+      "pitchDeg": -22.86729282722192
+    },
+    {
+      "timeSeconds": 1.0416666666666667,
+      "position": [
+        -0.06672763298277706,
+        -1.822181578011482,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.25698267686953,
+      "pitchDeg": -23.002804824841814
+    },
+    {
+      "timeSeconds": 1.0833333333333333,
+      "position": [
+        -0.08334095412284714,
+        -1.8111060305847686,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.22307538786643,
+      "pitchDeg": -23.1405993740859
+    },
+    {
+      "timeSeconds": 1.125,
+      "position": [
+        -0.10000000000000003,
+        -1.8,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.1886159632416,
+      "pitchDeg": -23.280340691761207
+    },
+    {
+      "timeSeconds": 1.1666666666666667,
+      "position": [
+        -0.11665904587715292,
+        -1.7888939694152315,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.1536877533872,
+      "pitchDeg": -23.42167671227022
+    },
+    {
+      "timeSeconds": 1.2083333333333333,
+      "position": [
+        -0.133272367017223,
+        -1.777818421988518,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.11837899881462,
+      "pitchDeg": -23.56423836036269
+    },
+    {
+      "timeSeconds": 1.25,
+      "position": [
+        -0.14979423868312763,
+        -1.766803840877915,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.08278306963016,
+      "pitchDeg": -23.707638917566793
+    },
+    {
+      "timeSeconds": 1.2916666666666667,
+      "position": [
+        -0.1661789361377839,
+        -1.7558807092414774,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.04699867879909,
+      "pitchDeg": -23.85147349510893
+    },
+    {
+      "timeSeconds": 1.3333333333333333,
+      "position": [
+        -0.1823807346441092,
+        -1.7450795102372607,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -51.0111300642922,
+      "pitchDeg": -23.995318627029494
+    },
+    {
+      "timeSeconds": 1.375,
+      "position": [
+        -0.19835390946502063,
+        -1.7344307270233197,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.975287134759505,
+      "pitchDeg": -24.138731997977267
+    },
+    {
+      "timeSeconds": 1.4166666666666667,
+      "position": [
+        -0.21405273586343554,
+        -1.7239648427577097,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.93958557296172,
+      "pitchDeg": -24.281252320785974
+    },
+    {
+      "timeSeconds": 1.4583333333333333,
+      "position": [
+        -0.229431489102271,
+        -1.713712340598486,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.90414689083007,
+      "pitchDeg": -24.422399379370603
+    },
+    {
+      "timeSeconds": 1.5,
+      "position": [
+        -0.24444444444444446,
+        -1.7037037037037037,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.86909842973612,
+      "pitchDeg": -24.56167425269253
+    },
+    {
+      "timeSeconds": 1.5416666666666667,
+      "position": [
+        -0.25904587715287314,
+        -1.693969415231418,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.83457329935834,
+      "pitchDeg": -24.69855973549517
+    },
+    {
+      "timeSeconds": 1.5833333333333333,
+      "position": [
+        -0.2731900624904741,
+        -1.684539958339684,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.800710248452376,
+      "pitchDeg": -24.832520971169576
+    },
+    {
+      "timeSeconds": 1.625,
+      "position": [
+        -0.28683127572016465,
+        -1.675445816186557,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.767653460892724,
+      "pitchDeg": -24.963006311435652
+    },
+    {
+      "timeSeconds": 1.6666666666666667,
+      "position": [
+        -0.2999237921048622,
+        -1.666717471930092,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.73555227057888,
+      "pitchDeg": -25.089448416486295
+    },
+    {
+      "timeSeconds": 1.7083333333333333,
+      "position": [
+        -0.3124218869074837,
+        -1.6583854087283443,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.704560789213616,
+      "pitchDeg": -25.21126560780756
+    },
+    {
+      "timeSeconds": 1.75,
+      "position": [
+        -0.32427983539094657,
+        -1.650480109739369,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.67483744158853,
+      "pitchDeg": -25.32786348403252
+    },
+    {
+      "timeSeconds": 1.7916666666666667,
+      "position": [
+        -0.33545191281816805,
+        -1.6430320581212214,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.646544403871665,
+      "pitchDeg": -25.4386368078899
+    },
+    {
+      "timeSeconds": 1.8333333333333333,
+      "position": [
+        -0.34589239445206527,
+        -1.6360717370319566,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.619846941501734,
+      "pitchDeg": -25.5429716695591
+    },
+    {
+      "timeSeconds": 1.875,
+      "position": [
+        -0.3555555555555557,
+        -1.6296296296296298,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.59491264466195,
+      "pitchDeg": -25.64024792853848
+    },
+    {
+      "timeSeconds": 1.9166666666666667,
+      "position": [
+        -0.3643956713915562,
+        -1.623736219072296,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.571910560938164,
+      "pitchDeg": -25.72984193248188
+    },
+    {
+      "timeSeconds": 1.9583333333333333,
+      "position": [
+        -0.37236701722298443,
+        -1.6184219885180107,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.55101022665366,
+      "pitchDeg": -25.811129507380702
+    },
+    {
+      "timeSeconds": 2.0,
+      "position": [
+        -0.37942386831275726,
+        -1.6137174211248286,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.53238060049918,
+      "pitchDeg": -25.88348920899865
+    },
+    {
+      "timeSeconds": 2.0416666666666665,
+      "position": [
+        -0.38552049992379217,
+        -1.6096530000508054,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.516188905413046,
+      "pitchDeg": -25.946305820653087
+    },
+    {
+      "timeSeconds": 2.0833333333333335,
+      "position": [
+        -0.3906111873190063,
+        -1.606259208453996,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.50259938716837,
+      "pitchDeg": -25.998974077344155
+    },
+    {
+      "timeSeconds": 2.125,
+      "position": [
+        -0.394650205761317,
+        -1.6035665294924555,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.49177200073749,
+      "pitchDeg": -26.04090259093965
+    },
+    {
+      "timeSeconds": 2.1666666666666665,
+      "position": [
+        -0.3975918305136413,
+        -1.6016054463242393,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.48386103815617,
+      "pitchDeg": -26.0715179457251
+    },
+    {
+      "timeSeconds": 2.2083333333333335,
+      "position": [
+        -0.39939033683889663,
+        -1.6004064421074025,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.479013714220955,
+      "pitchDeg": -26.090268928233897
+    },
+    {
+      "timeSeconds": 2.25,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    },
+    {
+      "timeSeconds": 2.2916666666666665,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    },
+    {
+      "timeSeconds": 2.3333333333333335,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    },
+    {
+      "timeSeconds": 2.375,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    },
+    {
+      "timeSeconds": 2.4166666666666665,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    },
+    {
+      "timeSeconds": 2.4583333333333335,
+      "position": [
+        -0.4000000000000001,
+        -1.6,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 24,
+      "eyeFLm": 1.62,
+      "yawDeg": -50.47736872882887,
+      "pitchDeg": -26.096630850004583
+    }
+  ],
+  "actualProduction": false,
+  "sourceSweep": {
+    "sampleCount": 271,
+    "rateHz": 120,
+    "minimumBodyAABBClearanceM": 1.6731407591712062,
+    "minimumBodyMarginM": 1.3231407591712063,
+    "minRackMarginPx": 25.654175069083436,
+    "minClothMarginPx": 38.03816665952482,
+    "maxStepM": 0.004006094811455949,
+    "sourceSweepDigest": "c5ea0230fb53e74e7fa4a3508072f2a05063247ac8217d3ba68898de05eb79ec",
+    "maxSpeedApproxMPerS": 0.48073137737471394
+  },
+  "sourceConnectors": {
+    "W1endToB1start": {
+      "pathM": 2.8939419482774706,
+      "samples": 481,
+      "minClearanceM": 0.5200000000000005,
+      "pureTranslationOnly": true,
+      "actualCameraRoute": false,
+      "hardCutUntilSeparateActualPath": true
+    },
+    "B1endToQ2": {
+      "pathM": 3.500357124637427,
+      "samples": 601,
+      "minClearanceM": 0.4900000000000011,
+      "pureTranslationOnly": true,
+      "actualCameraRoute": false,
+      "hardCutUntilSeparateActualPath": true
+    }
+  },
+  "sourceMasksScope": "Cloth-only software z-buffer at320\u00d7180 (eight original cloth meshes, no native host geometry/hangers/other props); visibility is a source upper estimate, not actual owner pixels. Nonhost conservative AABB center rays separate.",
+  "spatialStory": "W1 wide same current source interior/fitting context; B1 close two racks only (not entrance/fitting/checkout simultaneously); Q2 fixed actual checkout still only. Distinct hard cuts until new current-source actual gates; no outside/portal traversal; shared corridor reference only.",
+  "actualStatic": false,
+  "actualRender": false,
+  "actualVideo": false,
+  "nativeMutation": false,
+  "physicalSupportAdmission": false,
+  "exteriorAdmission": false
+}

@@ -1,0 +1,58 @@
+{
+  "terminal": "B1_SOURCE_ONLY_ACTUAL_IMPORT_STATIC_PREREG",
+  "sourcePlan": "48dc0ff905e79bf24f37590221dd6661006a2d89",
+  "sourceMath": "efa3dda08728637f58b753a4f2ec46e929ad82e9",
+  "currentRight2Source": "afe896e7e6b154d3453caebaf28bf918136d91ee",
+  "currentW1Actual": "85ebc6942d8b1bb96056e1aa505aa852ea3829c2",
+  "currentQ2Actual": "44e597d70d2666b78019f791fecbec6c2b270d24",
+  "sourceTriangles": 71516,
+  "noSAFELEFT": true,
+  "noKnits": true,
+  "noIdentity": true,
+  "shotScope": "Local merchandise browse showing exact left1 and left2 source racks and eight original garment meshes. Not an entrance/fitting/checkout view; those context shots are separate W1 and Q2. No continuous multi-shot connection admitted; hard cuts only after actual proof, no exterior/shared corridor crossing.",
+  "camera": {
+    "start": [
+      0.2,
+      -2,
+      5.82
+    ],
+    "end": [
+      -0.4,
+      -1.6,
+      5.82
+    ],
+    "aim": [
+      -2.4,
+      0.05,
+      4.55
+    ],
+    "eyeFLm": 1.62,
+    "lensMm": 24,
+    "sensor": [
+      36,
+      20.25
+    ],
+    "travelSeconds": 2.25,
+    "clipDurationSeconds": 2.5,
+    "sourceMotion": "smoothstep q=3u²−2u³, clamp u=t/2.25 at1; 10 exact diagnostic frames4fps t0..2.25, later 60 true24fps source poses t0..2.4583 separate, no interpolation."
+  },
+  "actualImportGates": [
+    "Canonical original current 71516 exact source, original right2 fingerprints, 39 source image rows/55 material links, source identity unchanged, no SAFELEFT/knit/identity and no native mutation.",
+    "All271 actual BVH samples at120Hz, floor eye distance1.62±2e−5m owner Shell_Floor, head1.12±2e−5m owner tenant ceiling, 31 nearest body points ≥.34998m, five near frustum rays clear; no outside.",
+    "All60 true24fps source pose projection from actual imported native owner mesh vertices: left1&left2 rack entire bbox ≥12px margin at640×360; each exact garment cloth mesh per group entire bbox ≥12px margin; no proxy crop. Record actual projection all60.",
+    "At each10 diagnostic 320×180 actual dense owner grid left1 cloth≥700, left2 cloth≥1200, all8 exact individual cloth owners≥60px; both host native rack owners≥60px each, floor/wall≥1000 each, unknown=outerGlass=0. These separate actual trial targets are intentionally below source cloth-only zbuffer bound and not equivalent to it; no prior W1 threshold changes.",
+    "Actual 531 coarse rays each diagnostic left1 cloth≥4, left2 cloth≥6, each host rack native owner≥1, floor/wall≥30 each, unknown=outerGlass=0. Preserve raw owner/depth rows, dense mask NPZ and per garment counts. Every gate must pass; otherwise HOLD (do not retry by gate tuning).",
+    "All60 native camera poses source math and full projection actual; no actual 24fps capture or temporal/smoothness gate yet. Actual dense/coarse verified only 10 diagnostic poses.",
+    "Q2 and W1 source proof SHA retained, previous Q0/Q1 HOLD preserved. No source object insertion/removal or physical/operation/stock/price claim."
+  ],
+  "resource": {
+    "CPUThreads": 1,
+    "minMemAvailableKiB": 4500000,
+    "minTmpFreeMiB": 40,
+    "noRender": true,
+    "expectedSeconds": "~60–120 static imports/body/10 dense rays; source-only until root authorization"
+  },
+  "actualRender": false,
+  "actualVideo": false,
+  "wholeVisualAdmission": false
+}
