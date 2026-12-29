@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/guard-retained-dist-duplicates11.py", line 140, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/guard-retained-dist-duplicates11.py", line 118, in main
+    a=argparse.ArgumentParser();m=a.add_mutually_exclusive_group(required=True);m.add_argument('--verify-only',action='store_true');m.add_argument('--root-authorized-release-eleven-obsolete-retained-dist-copies',action='store_true');m.add_argument('--root-authorized-restore-retained-dist-copy',action='store_true');a.add_argument('--name',action='append');a.add_argument('--no-active-consumer-attested',action='store_true');a.add_argument('--map-and-receipt-proof-remote-readback-attested',action='store_true');v=a.parse_args();q=load()
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^^^^^^
+  File "/tmp/guard-retained-dist-duplicates11.py", line 12, in load
+    assert r['terminal']=='ALL20_HISTORICAL_BUILD_RECEIPT_TEXT_EXACT_GIT_READBACK'and len(r['records'])==20 and all(x['remoteExact']for x in r['records'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
