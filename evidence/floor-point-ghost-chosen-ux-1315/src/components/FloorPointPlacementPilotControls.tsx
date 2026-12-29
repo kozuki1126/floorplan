@@ -1,0 +1,63 @@
+import {useEffect,useRef,useState,type KeyboardEvent,type PointerEvent} from 'react';
+import {FLOOR_POINT_PILOT_PRESETS,floorPointTicksFromNumeric,floorPointTicksFromPointer,type FloorPointTicks,type FloorPointQuarterTurn,floorPointRotateShortcut,previewFloorPointPlacement} from '../lib/floorPointPlacementIntentV1';
+export type FloorPointPreview=ReturnType<typeof previewFloorPointPlacement>;
+export interface FloorPointPilotCanvasSession {
+ presetId:keyof typeof FLOOR_POINT_PILOT_PRESETS;
+ label:string; point:FloorPointTicks|null; result:FloorPointPreview|null; chosen:boolean; rotation:FloorPointQuarterTurn; numericDirty:boolean; onNumericEdit:()=>void;
+ onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onRotate:()=>void;onCancel:()=>void;onConfirm:()=>void;
+}
+export function floorPointDraftMayCommit(draft:Pick<FloorPointPilotCanvasSession,'numericDirty'|'chosen'|'result'|'rotation'>):boolean{return !draft.numericDirty&&draft.chosen&&draft.result?.ok===true&&draft.result.ghost.rotation===draft.rotation;}
+/** Presentation only. Selected is an uncommitted draft, never placement/physical admission. */
+export function floorPointGhostPresentation(session:Pick<FloorPointPilotCanvasSession,'point'|'result'|'numericDirty'|'chosen'|'rotation'>):'none'|'hover'|'selected'|'blocked' {
+ if(!session.point)return 'none';
+ if(session.numericDirty||session.result?.ok!==true||session.result.ghost.rotation!==session.rotation)return 'blocked';
+ return floorPointDraftMayCommit(session)?'selected':'hover';
+}
+export function floorPointMmText(t:number){return (t/10).toFixed(1);}
+export function parseFloorPointMmText(s:string):number|null{
+ if(!/^-?\d{1,6}(?:\.\d)?$/.test(s.trim()))return null;
+ const [whole,fraction='0']=s.trim().replace(/^-/,'').split('.');
+ const ticks=(Number(whole)*10+Number(fraction))*(s.trim().startsWith('-')?-1:1);
+ return Number.isSafeInteger(ticks)&&Math.abs(ticks)<=5000000?(ticks===0?0:ticks):null;
+}
+export function floorPointPointerSample(e:Pick<PointerEvent<SVGSVGElement>,'clientX'|'clientY'>,toMeters:(x:number,y:number)=>{x:number;y:number},snapStep:number|null){
+ const p=toMeters(e.clientX,e.clientY);return floorPointTicksFromPointer(p.x,p.y,snapStep);
+}
+const issues:Record<string,string>={'unsupported-preset':'対象外モデル','source-unconfirmed':'原本未確認','level-locked':'階ロック','stale-lease':'図面が変更されました','invalid-point':'座標未確認','outside':'外形外','fixture':'什器重複','wall':'壁重複','obstacle':'障害物重複','core':'コア重複','invalid':'位置未確認','asset-conflict':'モデル情報不一致','invalid-id':'識別子不一致'};
+export function FloorPointPilotGhost({session,scale}:{session:FloorPointPilotCanvasSession;scale:number}){
+ if(!session.point)return null;
+ const [w,d]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+ const cx=session.point.xDeciMm/10000,cy=session.point.yDeciMm/10000;
+ const x=cx-w/2000,y=cy-d/2000;
+ const state=floorPointGhostPresentation(session);
+ const valid=state==='hover'||state==='selected';
+ const stroke=state==='hover'?'#185b9f':state==='selected'?'#118459':'#bf2626';
+ const fill=state==='hover'?'#4c9edb':state==='selected'?'#26b986':'#e25454';
+ const dash=state==='selected'?undefined:state==='hover'?`${7/scale} ${4/scale}`:`${2/scale} ${4/scale}`;
+ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-commit-state={state} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={fill} fillOpacity={.22} stroke={stroke} strokeWidth={2/scale} strokeDasharray={dash}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={stroke} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={stroke} strokeWidth={2/scale}/></g>
+}
+export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession}){
+ const [x,setX]=useState(''),[y,setY]=useState('');
+ const xRef=useRef<HTMLInputElement>(null);
+ useEffect(()=>{if(session.point){setX(floorPointMmText(session.point.xDeciMm));setY(floorPointMmText(session.point.yDeciMm));}},[session.point]);
+ const [w,d,h]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+ const currentX=parseFloorPointMmText(x),currentY=parseFloorPointMmText(y);
+ const exactShown=!!session.point&&currentX===session.point.xDeciMm&&currentY===session.point.yDeciMm;
+ const presentation=floorPointGhostPresentation(session);
+ const status=session.numericDirty?'座標未確認 · 座標確認を押す':presentation==='selected'?'点を選択済み・未配置':presentation==='hover'?'候補点をクリック・タップ':session.result&&!session.result.ok?issues[session.result.reason]??'位置未確認':presentation==='blocked'?'位置未確認':'図面をタップ・クリック';
+ const apply=()=>{const px=parseFloorPointMmText(x),py=parseFloorPointMmText(y);if(px===null||py===null)return;session.onPoint(floorPointTicksFromNumeric(px,py),true);};
+ const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();return;}if((event.target as HTMLElement).tagName==='INPUT'&&event.key==='Enter'){event.preventDefault();apply();return;}if((event.target as HTMLElement).tagName!=='INPUT'&&floorPointRotateShortcut(event)){event.preventDefault();session.onRotate();}};
+ return <section data-floor-point-controls="" aria-label="図面配置候補" onKeyDown={key} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>
+  <strong style={{fontSize:13,overflowWrap:'anywhere'}}>{session.label} · {w}×{d}×{h} mm</strong>
+  <div role="status" aria-live="polite" aria-atomic="true" style={{fontSize:12}}>{status} · 向き {session.rotation}° ／ 施工・通路未確認</div>
+  <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:6}}>
+   <label>中心 X (mm)<input ref={xRef} aria-label="配置中心 X ミリメートル" inputMode="decimal" value={x} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setX(e.target.value);}}/></label>
+   <label>中心 Y (mm)<input aria-label="配置中心 Y ミリメートル" inputMode="decimal" value={y} style={{width:'100%',minWidth:0,minHeight:44,boxSizing:'border-box'}} onChange={e=>{session.onNumericEdit();setY(e.target.value);}}/></label>
+  </div><div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:6}}>
+   <button type="button" style={{minHeight:44,minWidth:0}} disabled={currentX===null||currentY===null} onClick={apply}>座標確認</button>
+   <button type="button" aria-label={`配置候補を90度回転、現在 ${session.rotation} 度`} aria-keyshortcuts="R" style={{minHeight:44,minWidth:0,padding:'4px 2px',overflowWrap:'anywhere'}} onClick={session.onRotate}>90°回転</button>
+   <button type="button" style={{minHeight:44,minWidth:0}} disabled={!floorPointDraftMayCommit(session)||!exactShown} onClick={session.onConfirm}>配置確定</button>
+   <button type="button" style={{minHeight:44,minWidth:0}} onClick={session.onCancel}>取消</button>
+  </div>
+ </section>;
+}

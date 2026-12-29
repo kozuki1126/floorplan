@@ -1,0 +1,773 @@
+{
+  "terminal": "PASS_ATELIER_ONE_RACK_GARMENT_PROPOSAL_STATIC_ONLY",
+  "gates": {
+    "registered5RackSourceExact": true,
+    "unregisteredBL043ArchiveExact": true,
+    "registeredUnplacedBasketDistinct": true,
+    "actualBar16OwnerRaysExact": true,
+    "bodySourceAabbNonoverlap": true,
+    "fullFrameAllFour": true,
+    "eachAtLeastTwoClearSamples": true
+  },
+  "sourcePins": {
+    "/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo/evidence/fictional-retail-tenant-convenience-20261227/atelier-v2.floorplan.json": "c7090c33818523224691d958ac35ee2972c59787b3f989f8af724aca05d6eb17",
+    "/tmp/atelier-offline-raw-industry-b-1255/offline-diagnostic.glb": "c07742095ba1539a58b85712ef97e92606bb48203386c43e628712ff3eccc22b",
+    "/tmp/atelier-offline-raw-industry-b-1255/receipt.json": "7be0bd06baff584ed6a16c9de91ca638757b4d10d54e6e9deaec488369c960f2",
+    "/tmp/atelier-industry-1255-B-stills/receipt.json": "237c8205b75e8e1722ac466e08747be91b496c902fbeac5e500241b8f64d07db",
+    "/tmp/atelier-industry-1255-B-stills/interior-side-and-sales.png": "181edba0025163ff67ab8b76ed0f11c0f8d56af112ca82af72638d55b36ebe3d",
+    "/tmp/atelier-industry-1255-B-raw-requalification.json": "9eee20bfde63420aedf12eb4d3a491f9ae4421ffb03ca829e8cf6838dbccbbbd",
+    "/tmp/atelier-v2-authority-B-diagnostic-source/static.py": "3f6bdba3dc32c6f7eac5780f0e959201f2b7981651bf530cc2ee2a3153bd46f6",
+    "/tmp/combined-dirty-idb-1315-private/assets/catalog/asset-ledger.csv": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "/tmp/combined-dirty-idb-1315-private/assets/catalog/business-asset-backlog.csv": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "/tmp/combined-dirty-idb-1315-private/src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2"
+  },
+  "sourceFixtureCount": 13,
+  "sourceRawTriangles": 47576,
+  "sourceRackCount": 5,
+  "sourceRackTriangleCountEach": 5088,
+  "unregisteredGeneratedBL043": {
+    "sku": "61-827-8-3",
+    "archive": "assets/pilots/storeexpress-61-827-8-3-black-fixed1500-empty-reference-v0.1.0-visual-HOLD.zip",
+    "archiveSHA": "51c95bb7c5ae55949863c3ae63fe037469858b223875eaf1fc5d5d1285eb8654",
+    "sizeMm": [
+      900,
+      400,
+      1500
+    ],
+    "visual": "HOLD",
+    "modelGenerated": true,
+    "registered": false,
+    "repurposeAutomatic": false
+  },
+  "registeredUnplacedAlternative": {
+    "sku": "61-778-61-2",
+    "presetId": "storeexpress-61-778-61-2-black-net-basket-three-tier",
+    "sizeMm": [
+      320,
+      345,
+      900
+    ],
+    "samplePlacementCount": 0,
+    "useDemandUnknown": true,
+    "supportUnknown": true,
+    "notAutoPlaced": true
+  },
+  "registeredPlacedBare": {
+    "sku": "61-818-91-2",
+    "presetId": "storeexpress-61-818-91-2-black-min1160",
+    "placedIds": [
+      "fx-atelier-left1",
+      "fx-atelier-left2",
+      "fx-atelier-left3",
+      "fx-atelier-right1",
+      "fx-atelier-right2"
+    ],
+    "rawPresent": true,
+    "garmentsPresent": false,
+    "missingRenderLink": false
+  },
+  "selectedHost": "fx-atelier-left2",
+  "hostBoundsWorldM": [
+    [
+      -3.2,
+      -0.969999999403954,
+      4.2
+    ],
+    [
+      -1.9500000000000002,
+      -0.5000000005960467,
+      5.359999966621399
+    ]
+  ],
+  "sourceBarCenterWorldM": [
+    -2.575,
+    -0.7350000000000003,
+    5.345
+  ],
+  "rawBarDiameterM": 0.018,
+  "candidateProps": [
+    {
+      "presentationId": "CG_ONLY_ATELIER_GARMENT_1",
+      "hostId": "fx-atelier-left2",
+      "sourceSku": null,
+      "stockCountContribution": 0,
+      "positionWorldM": [
+        -2.935,
+        -0.7350000000000003,
+        5.345
+      ],
+      "garmentEnvelopeM": [
+        [
+          -2.96,
+          -0.9300000000000004,
+          4.7
+        ],
+        [
+          -2.91,
+          -0.5400000000000003,
+          5.29
+        ]
+      ],
+      "shapeIntent": "short-sleeve-top",
+      "colorSrgb": "#C9C0AE",
+      "hook": {
+        "wireRadiusM": 0.0015,
+        "centerlineRadiusM": 0.0115,
+        "innerRadiusM": 0.01,
+        "centerZRelativeToBarM": -0.001,
+        "topInnerContactM": 5.354,
+        "plane": "YZ; open arc (not structural assembly validation)"
+      },
+      "hangerShoulderSpanM": 0.37,
+      "modelGenerated": false,
+      "barFourWitnesses": [
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.03600007534027049,
+          "pointM": [
+            -2.935,
+            -0.7350000000000003,
+            5.353999924659729
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.03600003719329869,
+          "pointM": [
+            -2.935,
+            -0.7350000000000003,
+            5.3360000371932985
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265984124,
+          "pointM": [
+            -2.935,
+            -0.7439999977340161,
+            5.345
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265983985,
+          "pointM": [
+            -2.935,
+            -0.7260000022659844,
+            5.345
+          ]
+        }
+      ],
+      "sourceGarmentBodyAabbOverlap": 0,
+      "projectedBoundsNoOcclusionPx": [
+        [
+          159.73405739904294,
+          201.08664570231952
+        ],
+        [
+          193.49930805996578,
+          265.02498212232933
+        ]
+      ],
+      "clearSourceAndOtherBodySamples": [
+        {
+          "pointM": [
+            -2.91,
+            -0.8520000000000003,
+            4.8475
+          ],
+          "projectedPx": [
+            170.63097726251496,
+            248.64530629187948
+          ]
+        },
+        {
+          "pointM": [
+            -2.91,
+            -0.8520000000000003,
+            5.0245
+          ],
+          "projectedPx": [
+            170.21019403969174,
+            231.1111939201835
+          ]
+        },
+        {
+          "pointM": [
+            -2.91,
+            -0.8520000000000003,
+            5.172
+          ],
+          "projectedPx": [
+            169.8577261008054,
+            216.42379168397122
+          ]
+        }
+      ],
+      "candidateFullFrame5pxMargin": true
+    },
+    {
+      "presentationId": "CG_ONLY_ATELIER_GARMENT_2",
+      "hostId": "fx-atelier-left2",
+      "sourceSku": null,
+      "stockCountContribution": 0,
+      "positionWorldM": [
+        -2.6950000000000003,
+        -0.7350000000000003,
+        5.345
+      ],
+      "garmentEnvelopeM": [
+        [
+          -2.7225,
+          -0.9500000000000003,
+          4.64
+        ],
+        [
+          -2.6675000000000004,
+          -0.5200000000000004,
+          5.29
+        ]
+      ],
+      "shapeIntent": "long-sleeve-top",
+      "colorSrgb": "#54646A",
+      "hook": {
+        "wireRadiusM": 0.0015,
+        "centerlineRadiusM": 0.0115,
+        "innerRadiusM": 0.01,
+        "centerZRelativeToBarM": -0.001,
+        "topInnerContactM": 5.354,
+        "plane": "YZ; open arc (not structural assembly validation)"
+      },
+      "hangerShoulderSpanM": 0.41,
+      "modelGenerated": false,
+      "barFourWitnesses": [
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.0360000753402705,
+          "pointM": [
+            -2.6950000000000003,
+            -0.7350000000000003,
+            5.353999924659729
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.036000037193298695,
+          "pointM": [
+            -2.6950000000000003,
+            -0.7350000000000003,
+            5.3360000371932985
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265984075,
+          "pointM": [
+            -2.6950000000000003,
+            -0.7439999977340161,
+            5.345
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.05600000226598402,
+          "pointM": [
+            -2.6950000000000003,
+            -0.7260000022659844,
+            5.345
+          ]
+        }
+      ],
+      "sourceGarmentBodyAabbOverlap": 0,
+      "projectedBoundsNoOcclusionPx": [
+        [
+          175.9268903196051,
+          202.1150538036078
+        ],
+        [
+          212.4415191367101,
+          274.80872603390435
+        ]
+      ],
+      "clearSourceAndOtherBodySamples": [
+        {
+          "pointM": [
+            -2.6675000000000004,
+            -0.8640000000000003,
+            4.8025
+          ],
+          "projectedPx": [
+            187.9478219630413,
+            256.0898946549295
+          ]
+        },
+        {
+          "pointM": [
+            -2.6675000000000004,
+            -0.8640000000000003,
+            4.9975
+          ],
+          "projectedPx": [
+            187.52607186121833,
+            236.2346253687914
+          ]
+        },
+        {
+          "pointM": [
+            -2.6675000000000004,
+            -0.8640000000000003,
+            5.16
+          ],
+          "projectedPx": [
+            187.17255004775149,
+            219.5914265300288
+          ]
+        }
+      ],
+      "candidateFullFrame5pxMargin": true
+    },
+    {
+      "presentationId": "CG_ONLY_ATELIER_GARMENT_3",
+      "hostId": "fx-atelier-left2",
+      "sourceSku": null,
+      "stockCountContribution": 0,
+      "positionWorldM": [
+        -2.455,
+        -0.7350000000000003,
+        5.345
+      ],
+      "garmentEnvelopeM": [
+        [
+          -2.48,
+          -0.9350000000000003,
+          4.68
+        ],
+        [
+          -2.43,
+          -0.5350000000000004,
+          5.29
+        ]
+      ],
+      "shapeIntent": "short-jacket",
+      "colorSrgb": "#AE826A",
+      "hook": {
+        "wireRadiusM": 0.0015,
+        "centerlineRadiusM": 0.0115,
+        "innerRadiusM": 0.01,
+        "centerZRelativeToBarM": -0.001,
+        "topInnerContactM": 5.354,
+        "plane": "YZ; open arc (not structural assembly validation)"
+      },
+      "hangerShoulderSpanM": 0.38,
+      "modelGenerated": false,
+      "barFourWitnesses": [
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.0360000753402705,
+          "pointM": [
+            -2.455,
+            -0.7350000000000003,
+            5.353999924659729
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.036000037193298695,
+          "pointM": [
+            -2.455,
+            -0.7350000000000003,
+            5.3360000371932985
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.05600000226598403,
+          "pointM": [
+            -2.455,
+            -0.7439999977340163,
+            5.345
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265984075,
+          "pointM": [
+            -2.455,
+            -0.7260000022659845,
+            5.345
+          ]
+        }
+      ],
+      "sourceGarmentBodyAabbOverlap": 0,
+      "projectedBoundsNoOcclusionPx": [
+        [
+          196.2951087373314,
+          203.58875384418153
+        ],
+        [
+          229.4188028405822,
+          273.57108652657934
+        ]
+      ],
+      "clearSourceAndOtherBodySamples": [
+        {
+          "pointM": [
+            -2.43,
+            -0.8550000000000003,
+            4.8325
+          ],
+          "projectedPx": [
+            207.28476034629887,
+            255.59376419994072
+          ]
+        },
+        {
+          "pointM": [
+            -2.43,
+            -0.8550000000000003,
+            5.0155
+          ],
+          "projectedPx": [
+            206.9383448212919,
+            236.48575155294657
+          ]
+        },
+        {
+          "pointM": [
+            -2.43,
+            -0.8550000000000003,
+            5.168
+          ],
+          "projectedPx": [
+            206.6480344724767,
+            220.47245706620862
+          ]
+        },
+        {
+          "pointM": [
+            -2.43,
+            -0.7350000000000003,
+            4.8325
+          ],
+          "projectedPx": [
+            215.85515941021,
+            252.91424910100193
+          ]
+        },
+        {
+          "pointM": [
+            -2.43,
+            -0.7350000000000003,
+            5.0155
+          ],
+          "projectedPx": [
+            215.5433138449294,
+            234.2895289615749
+          ]
+        },
+        {
+          "pointM": [
+            -2.43,
+            -0.7350000000000003,
+            5.168
+          ],
+          "projectedPx": [
+            215.2820123739736,
+            218.68351332305338
+          ]
+        }
+      ],
+      "candidateFullFrame5pxMargin": true
+    },
+    {
+      "presentationId": "CG_ONLY_ATELIER_GARMENT_4",
+      "hostId": "fx-atelier-left2",
+      "sourceSku": null,
+      "stockCountContribution": 0,
+      "positionWorldM": [
+        -2.2150000000000003,
+        -0.7350000000000003,
+        5.345
+      ],
+      "garmentEnvelopeM": [
+        [
+          -2.24,
+          -0.9450000000000003,
+          4.66
+        ],
+        [
+          -2.1900000000000004,
+          -0.5250000000000004,
+          5.29
+        ]
+      ],
+      "shapeIntent": "long-sleeve-top",
+      "colorSrgb": "#E0D8C9",
+      "hook": {
+        "wireRadiusM": 0.0015,
+        "centerlineRadiusM": 0.0115,
+        "innerRadiusM": 0.01,
+        "centerZRelativeToBarM": -0.001,
+        "topInnerContactM": 5.354,
+        "plane": "YZ; open arc (not structural assembly validation)"
+      },
+      "hangerShoulderSpanM": 0.39999999999999997,
+      "modelGenerated": false,
+      "barFourWitnesses": [
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.0360000753402705,
+          "pointM": [
+            -2.2150000000000003,
+            -0.7350000000000003,
+            5.353999924659729
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.036000037193298695,
+          "pointM": [
+            -2.2150000000000003,
+            -0.7350000000000003,
+            5.3360000371932985
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265983985,
+          "pointM": [
+            -2.2150000000000003,
+            -0.7439999977340163,
+            5.345
+          ]
+        },
+        {
+          "node": 93,
+          "name": "Material_batch_Black_powder_coated_slim_steel_pipe",
+          "owner": "fx-atelier-left2",
+          "props": {
+            "selectableType": "fixture",
+            "selectableId": "fx-atelier-left2"
+          },
+          "distanceM": 0.056000002265984124,
+          "pointM": [
+            -2.2150000000000003,
+            -0.7260000022659845,
+            5.345
+          ]
+        }
+      ],
+      "sourceGarmentBodyAabbOverlap": 0,
+      "projectedBoundsNoOcclusionPx": [
+        [
+          215.61417366446875,
+          204.85118151336005
+        ],
+        [
+          249.21690095381769,
+          279.51809327721566
+        ]
+      ],
+      "clearSourceAndOtherBodySamples": [
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.8610000000000003,
+            4.8175
+          ],
+          "projectedPx": [
+            226.85737048157472,
+            260.2753466490453
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.8610000000000003,
+            5.0065
+          ],
+          "projectedPx": [
+            226.55304402601502,
+            239.97680296932205
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.8610000000000003,
+            5.164
+          ],
+          "projectedPx": [
+            226.29791538229145,
+            222.95974834274512
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.7350000000000003,
+            4.8175
+          ],
+          "projectedPx": [
+            235.5584841120455,
+            257.25636944955573
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.7350000000000003,
+            5.0065
+          ],
+          "projectedPx": [
+            235.2902384390124,
+            237.5111773784468
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.7350000000000003,
+            5.164
+          ],
+          "projectedPx": [
+            235.06539504661689,
+            220.96076700809468
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.6090000000000003,
+            4.8175
+          ],
+          "projectedPx": [
+            243.79145000229002,
+            254.39982287834647
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.6090000000000003,
+            5.0065
+          ],
+          "projectedPx": [
+            243.55589081407132,
+            235.1786203746897
+          ]
+        },
+        {
+          "pointM": [
+            -2.1900000000000004,
+            -0.6090000000000003,
+            5.164
+          ],
+          "projectedPx": [
+            243.35847622909515,
+            219.06994830931072
+          ]
+        }
+      ],
+      "candidateFullFrame5pxMargin": true
+    }
+  ],
+  "camera": "interior-side-and-sales",
+  "newModelsGenerated": false,
+  "rendered": false,
+  "nativeSourceModified": false,
+  "physicalSupportVerified": false,
+  "stockContribution": 0,
+  "priceContribution": 0,
+  "wholeQualityAdmission": false
+}

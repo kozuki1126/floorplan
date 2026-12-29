@@ -1,0 +1,61 @@
+{
+  "terminal": "DORMANT_FLOORPOINT_GHOST_STATE_DIAGNOSIS_AND_SOURCE_CANDIDATE_ONLY",
+  "base": {
+    "source": [
+      1315,
+      "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+    ],
+    "srcTree": "4430b8bfcc5776d27225bbfdc14d5a7cb4aff5e5",
+    "normalIndex": "ec5db237b62772e5dad1aeee0c965a3da13fa9b82648b6be4be99ffb4c6c1d61"
+  },
+  "sourceDiagnosis": "Editor2DFloorPointPilot pointer move chooses false hover; pointer click/tap true; App draft may commit only chosen & clean & valid matching rotation. Existing FloorPointPilotGhost validity color ignores chosen, and status '閉形状の位置候補' identical on hover/selected, leaving confirm button sole cue. Source inference only, historical private browser startup HOLD. No real user defect or current screen claim.",
+  "candidate": [
+    1315,
+    "8f77b2edb283053e57861224445be15b8c362fd9ccd58810330f2eb30d7b73da"
+  ],
+  "sourceDelta": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": {
+        "bytes": 6633,
+        "sha256": "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "git": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 7514,
+        "sha256": "fa2b579b60b9fe1fba1d7dc666a77214a3b5e3ce829904b74ece8ef3a1d5a028",
+        "git": "842146aee4d3b03f9080936400912d9deaf10cec",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "old": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 10742,
+        "sha256": "c92041d75ac5ebc87d4010db9445b15d120d2f048ad02562f5736f8bce8fd79e",
+        "git": "6c98b1364395bb333879bc3c4233c56d4f3cb20b",
+        "mode": "100644"
+      }
+    }
+  },
+  "patchGit": "d5f25b1e76f940c0ee2f4b9b5fa52b0a39f8d70e",
+  "sourceWitnessGit": "2245a6d0c624767c3afb22e904d34438a256a17f",
+  "sourceInverseExact": true,
+  "change": "Read-only presentation helper classifies none/hover/selected/blocked using existing draft commit predicate; preserve existing data-floor-point-ghost valid/blocked marker and dirty marker. Hover blue long dash; selected-uncommitted green solid; blocked red fine dash; status text hover instruction vs selected-unplaced, exact dirty and collision warning retained. Distinguish shape pattern and text not color alone. No source/pose coordinates, rotation, pointer taps, snap, commit, cancel, CAS, Undo/Redo, authority, pricing, support, native mutation. Unchanged exact App/Editor/Intent source.",
+  "nonoverlap": "Only two current floorpoint dormant paths; standalone main Inspector candidate three paths and generic opening five+config disjoint. Current IDB runtime untouched. No new flag, existing floorpoint default OFF. No activation.",
+  "testPlan": {
+    "authored": "one additional SSR+pure state test over same fixture/rotation/exact geometry, statuses and all four guards; existing tests preserved",
+    "targetExpected": "same prior combined 11 files /146 tests (previous145+1); standalone prior dirty10 /136; full500 /5040 prospective, no tests run",
+    "static": "OFF all8 exact adopted1315; floor-only A0/A1 eight exact, B seven same plus new marker, preserve prior rotate+dirty flags, no ordinary output changes. Native raw4 all four plus worker receipts direct bytes exact old current.",
+    "actualBrowser": "Future supported 1440/390/320 A0/B/A1. Mouse hover then click exact point and click other, touch tap (no hover), keyboard nudge/R/Enter, dirty text, blocked collision, cancel, lock/viewer/Undo/Redo. Verify patterns/text and contrast against light/dark backgrounds, 44px controls/no scroll overflow, no design writes before commit, exact position, source. Existing startup HOLD preserved; SSR/static not actual."
+  },
+  "actualTests": false,
+  "buildActual": false,
+  "browserActual": false,
+  "adoption": false
+}

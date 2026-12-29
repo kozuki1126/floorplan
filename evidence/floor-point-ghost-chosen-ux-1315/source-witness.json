@@ -1,0 +1,65 @@
+from pathlib import Path as P
+import hashlib,json,difflib,sys,base64
+A=P('/tmp/combined-dirty-idb-1315-private')
+paths=['src/components/FloorPointPlacementPilotControls.tsx','src/AppFloorPointPilot.test.tsx']
+H=lambda b:hashlib.sha256(b).hexdigest()
+G=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+originals=[(A/k).read_bytes()for k in paths]
+assert [H(b)for b in originals]==['181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a','073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32']
+s,t=[b.decode()for b in originals];assert '\r' not in s and '\r' not in t
+anchor="export function floorPointMmText(t:number){return (t/10).toFixed(1);}"
+insert='''/** Presentation only. Selected is an uncommitted draft, never placement/physical admission. */
+export function floorPointGhostPresentation(session:Pick<FloorPointPilotCanvasSession,'point'|'result'|'numericDirty'|'chosen'|'rotation'>):'none'|'hover'|'selected'|'blocked' {
+ if(!session.point)return 'none';
+ if(session.numericDirty||session.result?.ok!==true||session.result.ghost.rotation!==session.rotation)return 'blocked';
+ return floorPointDraftMayCommit(session)?'selected':'hover';
+}
+'''
+assert s.count(anchor)==1;s2=s.replace(anchor,insert+anchor)
+old=""" const valid=!session.numericDirty&&session.result?.ok===true&&session.result.ghost.rotation===session.rotation;
+ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={valid?'#26b986':'#e25454'} fillOpacity={.22} stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale} strokeDasharray={`${7/scale} ${4/scale}`}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={valid?'#118459':'#bf2626'} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale}/></g>"""
+new=""" const state=floorPointGhostPresentation(session);
+ const valid=state==='hover'||state==='selected';
+ const stroke=state==='hover'?'#185b9f':state==='selected'?'#118459':'#bf2626';
+ const fill=state==='hover'?'#4c9edb':state==='selected'?'#26b986':'#e25454';
+ const dash=state==='selected'?undefined:state==='hover'?`${7/scale} ${4/scale}`:`${2/scale} ${4/scale}`;
+ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-commit-state={state} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={fill} fillOpacity={.22} stroke={stroke} strokeWidth={2/scale} strokeDasharray={dash}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={stroke} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={stroke} strokeWidth={2/scale}/></g>"""
+assert s2.count(old)==1;s2=s2.replace(old,new)
+oldStatus=" const status=session.numericDirty?'座標未確認 · 座標確認を押す':session.result?.ok?'閉形状の位置候補':session.result?issues[session.result.reason]??'位置未確認':'図面をタップ・クリック';"
+newStatus=""" const presentation=floorPointGhostPresentation(session);
+ const status=session.numericDirty?'座標未確認 · 座標確認を押す':presentation==='selected'?'点を選択済み・未配置':presentation==='hover'?'候補点をクリック・タップ':session.result&&!session.result.ok?issues[session.result.reason]??'位置未確認':presentation==='blocked'?'位置未確認':'図面をタップ・クリック';"""
+assert s2.count(oldStatus)==1;s2=s2.replace(oldStatus,newStatus)
+# Exact inverse for non-presentation source bytes, all handlers and coordinates untouched.
+assert s2.replace(insert,'').replace(new,old).replace(newStatus,oldStatus)==s
+t2=t.replace('parseFloorPointMmText,floorPointDraftMayCommit}', 'parseFloorPointMmText,floorPointDraftMayCommit,floorPointGhostPresentation}')
+assert t2!=t and t2.endswith(' });\n});\n')
+newTest=''' it('distinguishes hover, selected-uncommitted and blocked ghosts without changing coordinates or confirmation authority',()=>{
+  const {shown,point}=setup(90);const confirm=vi.fn(),onPoint=vi.fn();
+  const hover={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:90 as const,numericDirty:false,onNumericEdit:vi.fn(),onPoint,onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
+  const selected={...hover,chosen:true},blocked={...selected,numericDirty:true},mismatch={...selected,rotation:180 as const};
+  expect([hover,selected,blocked,mismatch,{...hover,point:null,result:null}].map(floorPointGhostPresentation)).toEqual(['hover','selected','blocked','blocked','none']);
+  expect([hover,selected,blocked,mismatch].map(floorPointDraftMayCommit)).toEqual([false,true,false,false]);
+  const markup=(session:typeof hover)=>renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
+  const h=markup(hover),r=markup(selected),b=markup(blocked);
+  for(const g of [h,r,b]){expect(g).toContain('rotate(90 2.26 2.5002)');expect(g).toContain('width="1.2"');expect(g).toContain('height="0.683"');expect(g).toContain('pointer-events="none"');expect(g).toContain('aria-hidden="true"');}
+  expect(h).toContain('data-floor-point-ghost="valid"');expect(r).toContain('data-floor-point-ghost="valid"');expect(b).toContain('data-floor-point-ghost="blocked"');
+  expect(h).toContain('data-floor-point-commit-state="hover"');expect(r).toContain('data-floor-point-commit-state="selected"');expect(b).toContain('data-floor-point-commit-state="blocked"');
+  expect(h).toContain('stroke-dasharray="0.175 0.1"');expect(r).not.toContain('stroke-dasharray');expect(b).toContain('stroke-dasharray="0.05 0.1"');
+  for(const [session,text]of [[hover,'候補点をクリック・タップ'],[selected,'点を選択済み・未配置'],[blocked,'座標未確認 · 座標確認を押す']] as const){
+   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain(text);expect(controls).toContain('施工・通路未確認');expect(controls).toContain('aria-live="polite"');
+  }
+  expect(confirm).not.toHaveBeenCalled();expect(onPoint).not.toHaveBeenCalled();
+ });
+'''
+# Type annotation on markup inferred hover rotation literal; selected, blocked keep 90, mismatch not passed.
+t2=t2[:-4]+newTest+'});\n'
+out=dict(zip(paths,[s2.encode(),t2.encode()]))
+inv={str(f.relative_to(A)):(f.stat().st_size,H(f.read_bytes()))for f in (A/'src').rglob('*')if f.is_file()}
+fp=lambda d:H(''.join(f'{k}\0{n}\0{h}\n'for k,(n,h)in sorted(d.items())).encode())
+assert [len(inv),fp(inv)]==[1315,'c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad']
+for k,b in out.items():inv[k]=(len(b),H(b))
+row=lambda b:{'bytes':len(b),'sha256':H(b),'git':G(b),'mode':'100644'}
+if len(sys.argv)>1:
+ k=sys.argv[1];print(base64.b64encode(out[k]).decode())
+else:
+ print(json.dumps({'source':[len(inv),fp(inv)],'delta':{k:{'old':row(x),'new':row(out[k])}for k,x in zip(paths,originals)},'patch':''.join(''.join(difflib.unified_diff(x.decode().splitlines(True),out[k].decode().splitlines(True),fromfile='a/'+k,tofile='b/'+k))for k,x in zip(paths,originals))}))

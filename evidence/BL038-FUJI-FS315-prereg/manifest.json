@@ -1,0 +1,235 @@
+{
+  "schema": "floorplan-source-model-prereg-v1",
+  "status": "STATIC_SOURCE_GENERATOR_AND_INDEPENDENT_GATE_ONLY_NOT_ACTUAL",
+  "candidate": {
+    "id": "fujiimpulse-fs315-off-rest-reference",
+    "manufacturer": "富士インパルス",
+    "sku": "FS-315",
+    "purpose": "卓上手動包装シール機",
+    "priority": "P1 existing MUGI packaging equipment requirement; exact SKU and quantity not specified by native source; no new demand row. Related BL038/039 only, not an ingredient container/scale replacement.",
+    "classification": "Genuinely absent by model and function in current searchable ledger, builtin registry, evidence/source text and named artifact paths; no duplicate FS315/Fuji Impulse/packaging sealer found. Check full archive index separately before production if needed."
+  },
+  "source": {
+    "product": "https://fujiimpulse.co.jp/docs/prdcts/fs315/fs315.html",
+    "spec": "https://fujiimpulse.co.jp/docs/prdcts/fs315/fs315_spec.html",
+    "catalogIndex": "https://fujiimpulse.co.jp/docs/ctlg/0002pg.html",
+    "catalog": "https://fujiimpulse.co.jp/docs/ctlg/_pdf_data/0002_709,1j.pdf#page=8",
+    "edition": "2026.08 Ver7.09.1J (official index public date 2026-08-20)",
+    "drawingEvidence": "Actual current catalogue p8 orthographic screenshot; FS215 and FS315 shared drawing, parenthesized 365 and 317 explicitly FS315. Side depth376 and base240/height198 shared.",
+    "specDatums": {
+      "tableAttachedWdhMm": [
+        365,
+        376,
+        198
+      ],
+      "tableDimensionMm": [
+        317,
+        180
+      ],
+      "baseDepthMm": 240,
+      "sealLengthMm": 300,
+      "sealWidthMm": [
+        5,
+        2
+      ],
+      "powerV": 100,
+      "powerW": 530,
+      "weightKg": 5.8,
+      "sealOnly": true,
+      "manual": true,
+      "noPowerSwitch": true
+    },
+    "scope": "Source operating specs are factual product documentation only, do not use for actual electrical, pressure, heat, bag process or certification. Fixed OFF/rest pose; no simulated sealing.",
+    "exactPhotoFrontOblique": "https://fujiimpulse.co.jp/docs/prdcts/fs315/_img_pht/_hgrd/001_ls-side/fs315_2017_w380.jpg",
+    "exactPhotoFront": "https://fujiimpulse.co.jp/docs/prdcts/fs315/_img_pht/_hgrd/005_frnt/fs315_2017_frnt_w380.jpg",
+    "familyPhotoSide": "https://fujiimpulse.co.jp/docs/prdcts/fs215/_img_pht/_hgrd/006_l-side/fs215_2017_lft-side_w380.jpg",
+    "photoEvidence": "Actual FS315 2017 photos show rounded white/cream housing, wide front table, raised transverse top pressure lever, dark silicone/rubber pad/visible brown lower sheet, right timer knob and status indicators. Side photo link actually FS215, scope as family shape only; not exact FS315 side. No source photo pixels or label reproduction.",
+    "manual": "https://fujiimpulse.co.jp/docs/spprt/clssfd_prdcts/00pdf/003hw-use/category01-01/0002fs_hw-use-707j.pdf",
+    "manualEdition": "Ver7.07J p12 named components visual; p13 horizontal suitable bench and falling hazard near table end/cable. No actual support certification; dimensions and depiction preserved."
+  },
+  "native": {
+    "ledgerSha256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+    "backlogSha256": "06bf447fdd420629d9db9b0798da4c5fe2843cedb20a3cb805d6a9ba39fd0da0",
+    "candidateCount": 1,
+    "exactRequiredQuantity": null,
+    "currentNativePlacements": 0,
+    "sourceRows": [
+      {
+        "sample": "MUGI original17",
+        "source": "evidence/fictional-bakery-foodretail-20261227/bakery.project.json",
+        "sha256": "4817aac8ebdeb3add9cfdbe627c9c5989e481426449cdad2589774adf5c223b6",
+        "requirement": "秤・トレー・包装什器／載置先・荷重・回転率未確定",
+        "existingBench": [
+          {
+            "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+            "sku": "TRE-WT-180NB",
+            "poseMm": [
+              1650,
+              3650,
+              180
+            ],
+            "wdhMm": [
+              1800,
+              600,
+              850
+            ]
+          },
+          {
+            "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+            "sku": "TRE-WT-150NB",
+            "poseMm": [
+              4000,
+              3650,
+              180
+            ],
+            "wdhMm": [
+              1500,
+              600,
+              850
+            ]
+          },
+          {
+            "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+            "sku": "TRE-WT-90NB",
+            "poseMm": [
+              6050,
+              3650,
+              180
+            ],
+            "wdhMm": [
+              900,
+              600,
+              850
+            ]
+          }
+        ],
+        "sourceNote": "Existing models present; no packing-specific device or native support child. Requirement is broad, sealer optional only; bag material/size and workflow selection unknown."
+      },
+      {
+        "sample": "MUGI private30",
+        "source": "/tmp/mugi-bl039-link-v1.floorplan.json",
+        "sha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+        "existingSupportChild": {
+          "id": "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1",
+          "preset": "UDS-211W-10",
+          "hostId": "fixture-fictional-bakery-mugi-20261227-prep-large",
+          "poseMm": [
+            2426,
+            3815
+          ],
+          "wdMm": [
+            248,
+            270
+          ]
+        },
+        "sourceNote": "Same broad packaging request, scale linked independently. Existing large top occupied partly; never auto-place sealer there. Mid/small are potential comparison only."
+      },
+      {
+        "sample": "HIBIKI original28",
+        "source": "evidence/fictional-bakery-foodretail-20261227/food-retail.project.json",
+        "sha256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+        "potentialBench": {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+          "sku": "TRE-WT-150NB",
+          "poseMm": [
+            8200,
+            350,
+            0
+          ],
+          "wdhMm": [
+            1500,
+            600,
+            850
+          ]
+        },
+        "sourceNote": "Stock/prep and bagging zone are explicit; heat-sealing/food wrapping requirement is not explicit. Cross-industry reuse candidate only, not fulfillment."
+      }
+    ],
+    "arithmetic": {
+      "small900OuterResidualWdMm": [
+        535,
+        224
+      ],
+      "mid1500OuterResidualWdMm": [
+        1135,
+        224
+      ],
+      "large1800OuterResidualWdMm": [
+        1435,
+        224
+      ],
+      "scope": "Outer projection difference only. No table supporting area, foot position, operational front overhang/controls, cable, hand reach, actual loaded stability, removal and bag clearance claim. No auto selection or position."
+    },
+    "priorAlternative": {
+      "candidate": "CAMBRO IBS37148",
+      "state": "HOLD_NO_NEW_MODEL",
+      "sources": [
+        "https://www.cambro.com/Products/food-storage/mobile-ingredient-bins/ingredient-bins/",
+        "https://cambro.widen.net/content/sgmixwktk6/webp/IBS37.webp",
+        "https://www.cambro.com/globalassets/pdfs/intl-equipment-brochure-asia-pacific-eng-021125.pdf#page=45"
+      ],
+      "metricWdhMm": [
+        550,
+        750,
+        710
+      ],
+      "reason": "Distinct ungenerated ingredient bin, but BL038 already has TO-500 SA1208 generated/unregistered W412D570H700, source-only use/readiness before new duplicate function. IBS37 depth750 exceeds 600 table by150 in ordinary orientation; operational fit unknown. No new CAMBRO generation, preserve existing TO500/HOLD."
+    }
+  },
+  "modeled": {
+    "wdhMm": [
+      365,
+      376,
+      198
+    ],
+    "boundsMm": [
+      -182.5,
+      0,
+      0,
+      182.5,
+      376,
+      198
+    ],
+    "sourceDatums": [
+      "assembled static envelope",
+      "table plan projection317x180 (actual physical slope length not measured)",
+      "base depth240",
+      "source seal length300, covered visible strip proxy W300; no exact exposed heater representation"
+    ],
+    "estimated": [
+      "absolute table FL91..118.4, table angle, all panel fillets and housing cross-sections, crest profile, 4 feet placement/radius, bracket and lever sections, 14mm visible rest gap, dark lower sheet D20, controls dimensions and color; no fake markings or warning labels"
+    ],
+    "states": "OFF unpowered, no power switch, no cord, no bag, no heating simulation or moving mechanism. Casing/covers/arms may adjoining overlap internally; no physical assembly claim. Uncalibrated cream resin proxy."
+  },
+  "sourceFiles": {
+    "generate.py": {
+      "sha": "f98c39137f603ef5b109b18e5a068127fe7584ab",
+      "static": "e05627e0fc34b4248f7352f8cc66864562ed662f48d92f14ab00f98245a8962c 7138"
+    },
+    "verify_raw.py": {
+      "sha": "f3c8b660e47c1742dfc843c0696b1bd1e989c009",
+      "static": "33e956c3fb5dcecf7ec19d2324f751d5d78e2d7a6e817b85f963f3b1135a888a 8190"
+    }
+  },
+  "preflight": {
+    "status": "AST and pure analytic independent verifier pass synthetic arrays only. No Blender or actual GLB.",
+    "lodTriangles": [
+      1916,
+      1100,
+      764
+    ],
+    "draws": 10,
+    "raySetsEach": 23,
+    "gates": "Exact outer source/reference plan extents, 4 isolated floor contacts, closed oriented positive component volumes, finite flat raw normals, duplicate per role0, pressure-separation and table/covered strip bounds, 3 front gap rays before y200; no operation/hand clearance certification."
+  },
+  "execution": {
+    "restore": "/tmp/fs315-source-v1/{generate.py,verify_raw.py}",
+    "commands": [
+      "blender -b -t 1 --python-exit-code 23 --python /tmp/fs315-source-v1/generate.py -- /tmp/fs315-v1",
+      "python /tmp/fs315-source-v1/verify_raw.py /tmp/fs315-v1 > /tmp/fs315-v1/raw-proof.json"
+    ],
+    "expected": "FUJI_FS315_RAW_OFF_REST_REFERENCE_PASS_ONLY",
+    "studioPlan": "After actual raw gate and root slot: fixed front/oblique two actual images 640² CPU1 48spp, original material source proxy; rounded body, table, visible jaw gap and dark timer panel verified, source side family note and exact unmeasured shape remain HOLD. No image textures or source logo/text copied."
+  },
+  "scope": "No native, registry, ordinary export, budget/price, requirement fulfillment or electrical/installation/sanitation/physical certification. Priority TO500 use readiness retained separately. No heavy child execution."
+}

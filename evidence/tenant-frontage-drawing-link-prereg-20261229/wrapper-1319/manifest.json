@@ -1,0 +1,182 @@
+{
+  "terminal": "SOURCE_ONLY_TENANT_LINKED_REFERENCE_WRAPPER_LOCKED_PENDING_ACTUAL_E01_L01",
+  "conditionalBase": {
+    "path": "/tmp/generic-opening-detail-1317-v2-private",
+    "source": [
+      1317,
+      "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+    ],
+    "genericActualReference": "b30c441f7b009028d487cb71603e8b7a22e2b79a",
+    "notAssumedAdopted": true
+  },
+  "candidate": {
+    "source": [
+      1319,
+      "c2ef2b2b185ca65597ff9c35c5a2a3a3b52bc9336b2a76c764bbf95a7c0fb0cf"
+    ],
+    "additions": [
+      {
+        "path": "src/lib/tenantDrawingReferenceLinkV1.ts",
+        "bytes": 17670,
+        "sha256": "d0799f6366f28527f78eaef06631c439741fc5fda0888665c6bce7aba106c31a",
+        "git": "41063af057cba440f743e6e60e3f1671f8ca6222"
+      },
+      {
+        "path": "src/lib/tenantDrawingReferenceLinkV1.test.ts",
+        "bytes": 6169,
+        "sha256": "1b174998c8cc9e05501a517603694c9e28c61d29176ea77afde903b709984117",
+        "git": "a59522c63c2af837d5241ab4514ded28c3ada398"
+      }
+    ],
+    "existingPathsChanged": 0
+  },
+  "priorPlan": "c200de7b40bdb3dcbfcb15330e0d47ec31a5fce8",
+  "staticAnchorProof": {
+    "terminal": "STATIC_PRIOR_ACTUAL_SVG_ANCHOR_AND_INVERSE_PASS_ONLY",
+    "sourcePrimarySHA": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+    "sourceOpeningSHA": "e534c1d558cb64345ab37374ca3b892efd83f6d1e861af7695ae4941cc0881d2",
+    "primaryAnchorsUnique": true,
+    "openingAnchorsUnique": true,
+    "placeholderStaticInverseExact": true,
+    "oldKallaxWarningRetained": true,
+    "primaryRail": {
+      "text": "別図 O01 建具｜E01 正面｜L01 区画",
+      "estimatedWidthSVG": 271.03999999999996,
+      "candidateLeftx": 1038.96,
+      "sourceFooterTexts": [
+        [
+          {
+            "x": "107",
+            "y": "965"
+          },
+          "バックヤード"
+        ],
+        [
+          {
+            "x": "225",
+            "y": "965"
+          },
+          "試着室"
+        ],
+        [
+          {
+            "x": "343",
+            "y": "965"
+          },
+          "売場"
+        ],
+        [
+          {
+            "x": "461",
+            "y": "965"
+          },
+          "ディスプレイ"
+        ],
+        [
+          {
+            "x": "579",
+            "y": "965"
+          },
+          "レジ"
+        ],
+        [
+          {
+            "x": "697",
+            "y": "965"
+          },
+          "レジ待ち"
+        ],
+        [
+          {
+            "x": "815",
+            "y": "965"
+          },
+          "出入口"
+        ]
+      ]
+    },
+    "openingRail": {
+      "lastExistingCardBottom": 689,
+      "panelBottom": 776,
+      "proposedLines": [
+        {
+          "text": "正面対応 E01（数値参考・権利未確認）",
+          "baselineY": 707,
+          "estimatedWidthSVG": 264.32
+        },
+        {
+          "text": "W02 ↔ E01　位置 300–2700 / FL 200–2250",
+          "baselineY": 723,
+          "estimatedWidthSVG": 376.32
+        },
+        {
+          "text": "P01 ↔ E02　位置 3000–5400 / FL 0–2250",
+          "baselineY": 739,
+          "estimatedWidthSVG": 366.23999999999995
+        },
+        {
+          "text": "W01 ↔ E03　位置 5700–8100 / FL 200–2250",
+          "baselineY": 755,
+          "estimatedWidthSVG": 386.4
+        },
+        {
+          "text": "D01 内部／E04 看板（別種）",
+          "baselineY": 771,
+          "estimatedWidthSVG": 206.64
+        }
+      ]
+    },
+    "actualGlyphFitPending": true,
+    "actualPacketNotGenerated": true,
+    "actualE01L01PermitEmpty": true
+  },
+  "sourceProof": "5a516f47ad9a25fcfbf85edf374c9602d0f66f5a",
+  "implementation": [
+    "Raw explicit selection only, no nearest matching; canonical source before/after; reverse-oriented same-numeric station projection with tight 1e-6mm numerical tolerance (never 0.1mm display rounding), complete all3 source explicit frontage IDs, D01 interior/E04 sign outside; wall ownership unknown, construction rights/physical datum unknown, source edge shared does not confer permission.",
+    "Locked gate intentionally empty APPROVED_PRIVATE_REFERENCE_MEASUREMENTS. No packet/file/manifest emitted absent actual E01/L01 witness, syntactically fabricated matching SHA cannot pass empty list. Private future source-only permit addition must pin already independently measured actual receipt and current same-native source; independent runner checks actual source/GLB not inferred, actual both E01/L01 glyph/scale/reference lines and file hashes; wrappers still require same canonical SVG hash and regenerate existing helpers, their errors/audit HOLD retain. No user-facing UI/default/runtime import.",
+    "Once independently permitted, old primary and generic O01 same source; exact reversible edits only primary reference title/profile and footer cross-link rail, O01 actual blank panel rail + standalone-warning reference copy footer + packet metadata. Existing E01/L01 raw source unchanged and all old view/scales/geometry/safety/rows/native output protected. Atomic in-memory four SVG reference packet, no ZIP/pdf/external write, no actual packet yet. Cannot certify source owner/lease/building/JIS."
+  ],
+  "targetPlan": {
+    "authoredNew": 8,
+    "staticExpected": [
+      6,
+      53
+    ],
+    "files": [
+      "src/lib/tenantDrawingReferenceLinkV1.test.ts",
+      "src/lib/tenantFrontageFrame.test.ts",
+      "src/lib/tenantFrontageElevationSvg.test.ts",
+      "src/lib/tenantLeaseReferenceSvg.test.ts",
+      "src/lib/tenantFrontageOpeningComparisonV1.test.ts",
+      "src/lib/genericOpeningDetailReferenceV1.test.ts"
+    ],
+    "staticCountNote": "6+18 (17 calls incl one 2-case test.each)+4+10+7+8=53; actual count terminal required",
+    "appTSC": true,
+    "nodeTSCOptional": true,
+    "command": "vitest run explicit files --maxWorkers=1 --exclude 'evidence/**'; tsc --noEmit -p tsconfig.app.json; root only after CPU/memory gate",
+    "actualNext": "Run E01/L01 generators in separate isolated worker from exact ATELIER native raw/full canonical. Existing helpers source success and auditState reference-only; actual A3 metadata/scale, source station & FL/lease common polygon/unknown source statuses, actual PNG glyph/rail/no overlaps; snapshot after exact. Preserve any HOLD and no permit. If both actual independently pass, add narrow exact allowlist receipt pin as new source candidate and actual wrapper output tests, test forged/stale rejection and actual packet inverse/pixel/cross-link/glyph checks. No claim before."
+  },
+  "gitPathMap": [
+    {
+      "path": "evidence/tenant-frontage-drawing-link-prereg-20261229/wrapper-1319/tenantDrawingReferenceLinkV1.ts",
+      "sha": "41063af057cba440f743e6e60e3f1671f8ca6222"
+    },
+    {
+      "path": "evidence/tenant-frontage-drawing-link-prereg-20261229/wrapper-1319/tenantDrawingReferenceLinkV1.test.ts",
+      "sha": "a59522c63c2af837d5241ab4514ded28c3ada398"
+    },
+    {
+      "path": "evidence/tenant-frontage-drawing-link-prereg-20261229/wrapper-1319/static-actual-anchor-check.py",
+      "sha": "7f688a14c807dc1c9fdd40627e34cf24dc810926"
+    },
+    {
+      "path": "evidence/tenant-frontage-drawing-link-prereg-20261229/wrapper-1319/static-actual-anchor-check.json",
+      "sha": "5a516f47ad9a25fcfbf85edf374c9602d0f66f5a"
+    }
+  ],
+  "actualUnitRun": false,
+  "actualRendererRun": false,
+  "actualE01L01PermitEmpty": true,
+  "publicActivation": false,
+  "adoption": false
+}

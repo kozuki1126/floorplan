@@ -1,0 +1,73 @@
+--- a/src/components/FloorPointPlacementPilotControls.tsx
++++ b/src/components/FloorPointPlacementPilotControls.tsx
+@@ -7,6 +7,12 @@
+  onPoint:(point:FloorPointTicks|null,chosen:boolean)=>void;onRotate:()=>void;onCancel:()=>void;onConfirm:()=>void;
+ }
+ export function floorPointDraftMayCommit(draft:Pick<FloorPointPilotCanvasSession,'numericDirty'|'chosen'|'result'|'rotation'>):boolean{return !draft.numericDirty&&draft.chosen&&draft.result?.ok===true&&draft.result.ghost.rotation===draft.rotation;}
++/** Presentation only. Selected is an uncommitted draft, never placement/physical admission. */
++export function floorPointGhostPresentation(session:Pick<FloorPointPilotCanvasSession,'point'|'result'|'numericDirty'|'chosen'|'rotation'>):'none'|'hover'|'selected'|'blocked' {
++ if(!session.point)return 'none';
++ if(session.numericDirty||session.result?.ok!==true||session.result.ghost.rotation!==session.rotation)return 'blocked';
++ return floorPointDraftMayCommit(session)?'selected':'hover';
++}
+ export function floorPointMmText(t:number){return (t/10).toFixed(1);}
+ export function parseFloorPointMmText(s:string):number|null{
+  if(!/^-?\d{1,6}(?:\.\d)?$/.test(s.trim()))return null;
+@@ -23,8 +29,12 @@
+  const [w,d]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+  const cx=session.point.xDeciMm/10000,cy=session.point.yDeciMm/10000;
+  const x=cx-w/2000,y=cy-d/2000;
+- const valid=!session.numericDirty&&session.result?.ok===true&&session.result.ghost.rotation===session.rotation;
+- return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={valid?'#26b986':'#e25454'} fillOpacity={.22} stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale} strokeDasharray={`${7/scale} ${4/scale}`}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={valid?'#118459':'#bf2626'} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={valid?'#118459':'#bf2626'} strokeWidth={2/scale}/></g>
++ const state=floorPointGhostPresentation(session);
++ const valid=state==='hover'||state==='selected';
++ const stroke=state==='hover'?'#185b9f':state==='selected'?'#118459':'#bf2626';
++ const fill=state==='hover'?'#4c9edb':state==='selected'?'#26b986':'#e25454';
++ const dash=state==='selected'?undefined:state==='hover'?`${7/scale} ${4/scale}`:`${2/scale} ${4/scale}`;
++ return <g pointerEvents="none" aria-hidden="true" data-floor-point-ghost={valid?'valid':'blocked'} data-floor-point-commit-state={state} data-floor-point-rotation={session.rotation} transform={`rotate(${session.rotation} ${cx} ${cy})`}><rect x={x} y={y} width={w/1000} height={d/1000} fill={fill} fillOpacity={.22} stroke={stroke} strokeWidth={2/scale} strokeDasharray={dash}/><path d={`M ${x+w/2000-5/scale} ${y+d/2000} h ${10/scale} M ${x+w/2000} ${y+d/2000-5/scale} v ${10/scale}`} stroke={stroke} strokeWidth={1.5/scale}/><path d={`M ${cx-5/scale} ${y+5/scale} L ${cx} ${y} L ${cx+5/scale} ${y+5/scale}`} fill="none" stroke={stroke} strokeWidth={2/scale}/></g>
+ }
+ export function FloorPointPilotControls({session}:{session:FloorPointPilotCanvasSession}){
+  const [x,setX]=useState(''),[y,setY]=useState('');
+@@ -33,7 +43,8 @@
+  const [w,d,h]=FLOOR_POINT_PILOT_PRESETS[session.presetId].mm;
+  const currentX=parseFloorPointMmText(x),currentY=parseFloorPointMmText(y);
+  const exactShown=!!session.point&&currentX===session.point.xDeciMm&&currentY===session.point.yDeciMm;
+- const status=session.numericDirty?'座標未確認 · 座標確認を押す':session.result?.ok?'閉形状の位置候補':session.result?issues[session.result.reason]??'位置未確認':'図面をタップ・クリック';
++ const presentation=floorPointGhostPresentation(session);
++ const status=session.numericDirty?'座標未確認 · 座標確認を押す':presentation==='selected'?'点を選択済み・未配置':presentation==='hover'?'候補点をクリック・タップ':session.result&&!session.result.ok?issues[session.result.reason]??'位置未確認':presentation==='blocked'?'位置未確認':'図面をタップ・クリック';
+  const apply=()=>{const px=parseFloorPointMmText(x),py=parseFloorPointMmText(y);if(px===null||py===null)return;session.onPoint(floorPointTicksFromNumeric(px,py),true);};
+  const key=(event:KeyboardEvent)=>{event.stopPropagation();if(event.key==='Escape'){event.preventDefault();session.onCancel();return;}if((event.target as HTMLElement).tagName==='INPUT'&&event.key==='Enter'){event.preventDefault();apply();return;}if((event.target as HTMLElement).tagName!=='INPUT'&&floorPointRotateShortcut(event)){event.preventDefault();session.onRotate();}};
+  return <section data-floor-point-controls="" aria-label="図面配置候補" onKeyDown={key} style={{position:'absolute',left:8,right:8,bottom:8,zIndex:6,background:'var(--panel-bg,#fff)',color:'var(--text,#202830)',border:'1px solid #87929c',borderRadius:8,padding:8,display:'grid',gap:6,maxWidth:480,margin:'auto',boxShadow:'0 3px 12px #0003'}}>
+--- a/src/AppFloorPointPilot.test.tsx
++++ b/src/AppFloorPointPilot.test.tsx
+@@ -3,7 +3,7 @@
+ import {createDefaultProject} from './data/templates';
+ import {makeDocument} from './lib/storage';
+ import {beginFloorPointPlacement,previewFloorPointPlacement,floorPointTicksFromNumeric,type FloorPointQuarterTurn} from './lib/floorPointPlacementIntentV1';
+-import {FloorPointPilotControls,FloorPointPilotGhost,parseFloorPointMmText,floorPointDraftMayCommit} from './components/FloorPointPlacementPilotControls';
++import {FloorPointPilotControls,FloorPointPilotGhost,parseFloorPointMmText,floorPointDraftMayCommit,floorPointGhostPresentation} from './components/FloorPointPlacementPilotControls';
+ import {builtinAssetForPreset} from './lib/builtinAssets';
+ import {historyReducer,historyStateFromDocument} from './AppFloorPointPilot';
+ const id='hoshizaki-hr120bt-handle683',levelId='level_ground';
+@@ -75,4 +75,21 @@
+   expect(ghost).toContain('data-floor-point-ghost="valid"');expect(ghost).toContain('pointer-events="none"');expect(ghost).toContain('width="1.2"');
+   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain('配置中心 X');expect(controls).toContain('施工・通路未確認');expect(controls).toMatch(/<button[^>]*disabled=""[^>]*>配置確定/);expect(confirm).not.toHaveBeenCalled();
+  });
++ it('distinguishes hover, selected-uncommitted and blocked ghosts without changing coordinates or confirmation authority',()=>{
++  const {shown,point}=setup(90);const confirm=vi.fn(),onPoint=vi.fn();
++  const hover={presetId:id as typeof id,label:'冷蔵庫',point,result:shown,chosen:false,rotation:90 as const,numericDirty:false,onNumericEdit:vi.fn(),onPoint,onRotate:vi.fn(),onCancel:vi.fn(),onConfirm:confirm};
++  const selected={...hover,chosen:true},blocked={...selected,numericDirty:true},mismatch={...selected,rotation:180 as const};
++  expect([hover,selected,blocked,mismatch,{...hover,point:null,result:null}].map(floorPointGhostPresentation)).toEqual(['hover','selected','blocked','blocked','none']);
++  expect([hover,selected,blocked,mismatch].map(floorPointDraftMayCommit)).toEqual([false,true,false,false]);
++  const markup=(session:typeof hover)=>renderToStaticMarkup(<svg><FloorPointPilotGhost session={session} scale={40}/></svg>);
++  const h=markup(hover),r=markup(selected),b=markup(blocked);
++  for(const g of [h,r,b]){expect(g).toContain('rotate(90 2.26 2.5002)');expect(g).toContain('width="1.2"');expect(g).toContain('height="0.683"');expect(g).toContain('pointer-events="none"');expect(g).toContain('aria-hidden="true"');}
++  expect(h).toContain('data-floor-point-ghost="valid"');expect(r).toContain('data-floor-point-ghost="valid"');expect(b).toContain('data-floor-point-ghost="blocked"');
++  expect(h).toContain('data-floor-point-commit-state="hover"');expect(r).toContain('data-floor-point-commit-state="selected"');expect(b).toContain('data-floor-point-commit-state="blocked"');
++  expect(h).toContain('stroke-dasharray="0.175 0.1"');expect(r).not.toContain('stroke-dasharray');expect(b).toContain('stroke-dasharray="0.05 0.1"');
++  for(const [session,text]of [[hover,'候補点をクリック・タップ'],[selected,'点を選択済み・未配置'],[blocked,'座標未確認 · 座標確認を押す']] as const){
++   const controls=renderToStaticMarkup(<FloorPointPilotControls session={session}/>);expect(controls).toContain(text);expect(controls).toContain('施工・通路未確認');expect(controls).toContain('aria-live="polite"');
++  }
++  expect(confirm).not.toHaveBeenCalled();expect(onPoint).not.toHaveBeenCalled();
++ });
+ });

@@ -1,0 +1,126 @@
+{
+  "schema": "a3-worker-owned-raster-imagebitmap-close-v1",
+  "terminal": "SOURCE_ONLY_NO_TEST_NO_ADOPTION",
+  "base": [
+    1315,
+    "c01b962b22f2072d2ec10016ba40e9bd8f771bd1fa6e41a350565e9b92a3c1ad"
+  ],
+  "baseCommit": "c5115491ae553656e3a093a03183fd5f33b8b6c0",
+  "sourceDelta": [
+    {
+      "path": "src/lib/planSvg.worker.ts",
+      "old": [
+        12375,
+        "f3381792e4d5f7893891cdd60184bd720e45c11ee504f5c5ab66792c32711a83",
+        "bd637e1f7f96f09b2b5add95ce22c5483d662d30"
+      ],
+      "new": [
+        12665,
+        "e1802cf00cd5ead47df85df067d7d066329ca8eff811de4a8a016e9fbc00cf90",
+        "06c7f4330be59a4d5a55bf1d0c72dc34d9122c3a"
+      ]
+    },
+    {
+      "path": "src/lib/planSvgRasterImageLifecycle.test.ts",
+      "old": null,
+      "new": [
+        6081,
+        "326954e686927a6f32ca24657c04f751c42c9da0360238d6074568c3d15a2ea1",
+        "d3de98534fc4377f6369cf1d72176a102acb23f1"
+      ]
+    }
+  ],
+  "standalone": {
+    "a0": [
+      1316,
+      "2793374f90f3c1e20b6f2843a427641022833eb8a6804a5d01e09a0c28b58ad2"
+    ],
+    "b": [
+      1316,
+      "cccfd07b329ffbb42a38c23c40c691d11bb46e67c63ec7b3f81d0562c8b502b3"
+    ],
+    "fullExpected": [
+      501,
+      5049
+    ]
+  },
+  "conditionalAfterValidationOnly": {
+    "base": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ],
+    "a0": [
+      1317,
+      "b531e4a12aeea557a385a63c714839af37e477801d087a544951c0eca0d3824c"
+    ],
+    "b": [
+      1317,
+      "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+    ],
+    "fullExpected": [
+      502,
+      5056
+    ],
+    "noRunBeforeAdoption": true
+  },
+  "reason": {
+    "worker": "src/lib/planSvg.worker.ts:54–64,146–169,209–219",
+    "asyncOwner": "src/lib/planSvgAsync.ts:114–118,284–303 (shared long-lived worker)",
+    "asyncSHA": "a3bf588febbce6b97d2f14d3d3f1a615587d986f3d64de47db4e4c600a31319a",
+    "soleOwner": "Decode each unique href once into request-local Map; collectImageHrefs Set; all draw consumers local; never exported/shared; response contains PDF buffer only. Current context creation / canvas constructor / main draw throw bypass success close; old nonrect catch handles earlier tail failures only. New local try/finally wraps allocation/context/tail/main draw, removes duplicate close; closes each decoded bitmap exactly once before readback on success as existing. Original error message/worker response and cache failure path unchanged; no added worker abort/timeout/resurrection, no forced native disposal."
+  },
+  "tests": {
+    "new10": {
+      "a0Expected": {
+        "failed": 5,
+        "passed": 5,
+        "failNames": [
+          "construct",
+          "context-null",
+          "context-throw",
+          "main-throw",
+          "nonrect-main-throw"
+        ],
+        "failure": "original exact worker error reply then first.close call count expected1 actual0; all other five must pass (nonrect tail/readback existing cleanup, normal/nonrect normal/partial decode)"
+      },
+      "bExpected": 10
+    },
+    "existing": [
+      "src/lib/planSvgAsync.test.ts",
+      "src/lib/planSvgOwnTimeoutProvenance.test.ts"
+    ],
+    "existingCounts": [
+      11,
+      20
+    ],
+    "targetExpected": [
+      3,
+      41
+    ],
+    "command": "taskset -c 0 node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/lib/planSvgRasterImageLifecycle.test.ts src/lib/planSvgAsync.test.ts src/lib/planSvgOwnTimeoutProvenance.test.ts",
+    "a0Command": "taskset -c 0 node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/lib/planSvgRasterImageLifecycle.test.ts",
+    "existingShas": [
+      "c54711617b42235d95c34ec6ddfad26e129b5c023363cfb401ee0ef468548d30",
+      "9fbb5136cb6175a91626406053908130cfb1d3717d8921dff4deed9429d6d582"
+    ],
+    "note": "New tests actual production worker module onmessage through mock canvas/decoder/PDF writer boundary. No native browser. Node CompressionStream actual, output mock writer buffer and transfer identity proof only. Existing timeouts preserve main-side termination. Actual terminated worker cannot guarantee JS finally runs; no claim."
+  },
+  "gates": {
+    "memoryKiB": 4194304,
+    "cpu1": true,
+    "tsc": [
+      "app",
+      "node"
+    ],
+    "normalBuild": "index expected changed from worker private finally; other7 static files exact, default flags off",
+    "ordinaryActual": "Independent raw native raw4 and ordinary A3 PDF/ZIP pixel/raw exact required. Browser startup HOLD persists; source-only test cannot certify PDF byte equivalence or memory savings."
+  },
+  "limitations": {
+    "noActual": true,
+    "noMemoryMeasured": true,
+    "noBrowser": true,
+    "noMugiViewSwitchCausalClaim": true,
+    "noProd": true
+  },
+  "warmCacheSeparate": "4c26d08992aa6085379b267a86d843ca87a386a5"
+}
