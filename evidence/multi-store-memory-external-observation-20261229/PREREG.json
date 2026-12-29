@@ -1,0 +1,27 @@
+{
+  "terminal": "MULTI_STORE_MEMORY_EXTERNAL_OBSERVATION_SOURCE_ONLY",
+  "sourceHEAD": "a38b6210cc023e87990c640d1ae7da37d8535aa8",
+  "scope": "Disposable authorized actual browser test profile only; no production/user project, no runtime code changes, no browser launch bypass, no garbage-collection forcing, no forceContextLoss beyond unchanged existing app behavior.",
+  "sourceObservations": [
+    "ThreePreview.tsx 4279–4285 already exposes drawCalls, renderedTriangles, renderedLines, shaderProgramCount on actual render canvas. focusViewResources is conditional; missing is unknown, not zero.",
+    "ThreePreview.tsx 4598–4638 already disconnects observer, cancels three RAFs, disposes controls/scene/GLTF cache/environment/texture pool/CPU caches/shader lease/renderer and invokes renderer.forceContextLoss on unmount; probe must not add cleanup or force loss.",
+    "App.tsx 2978–2999 imports a full native document with confirmation, resets history, claims active level, clears selection; only synthetic disposable projects are suitable. User data untouched."
+  ],
+  "matrix": [
+    "Single exact actual build, all private flags off, existing supported browser harness and native files verified source hashes.",
+    "A/B/A = two contrasting stores ATELIER and HIBIKI (source fixture counts from pinned native JSON); compare identical A against repeat A, not differing project sizes.",
+    "Separate arms same-tab document import while 3D remains mounted (if actual supported flow), and ordinary 3D→2D→3D navigation. Alternate A/B/A twice, use existing normally completed source/UI transitions; no synthetic dispatch or forced sleeps after a failed gate.",
+    "Sample monotonic time before/after each actual render-ready transition, then 5s and 20s idle with no extra interactions; bounded max two repeats, 1Hz sampler only."
+  ],
+  "metrics": [
+    "Canvas count + existing data attrs drawCalls/renderedTriangles/renderedLines/shaderProgramCount; conditional focusViewResources if naturally present; absence null.",
+    "Use only exact browser process tree PIDs/starttime from supported harness or already documented endpoint, no unrelated browser/process enumeration. Read /proc/<pid>/smaps_rollup Pss (sum) + Rss (sum upper bound), process count, VmHWM per PID, host MemAvailable. If permissions deny report unavailable; no escalation/bypass.",
+    "Optional supported Chrome Performance.getMetrics JSHeapUsedSize/JSHeapTotalSize and Nodes/Documents for same page if advertised; null when unavailable. Never equate heap/PSS with native GPU VRAM.",
+    "Compare repeated same project A after idle and report slope/residual and peak without invented pass threshold. Compare per-round native source SHA/export identity and actual readiness counts, pageerrors/timeout/abandoned transitions. Mark rising repeat residual a suspect, not proof of leak."
+  ],
+  "safety": [
+    "No app edits, no user-native changes, no browser bypass; separate from rendering-memory effects. Do not collect page data beyond necessary exact synthetic fixture IDs and metric counters.",
+    "Run only parent-approved resource window; if actual browser cannot open supported session preserve launch HOLD and do not infer memory from source. No observed measurements or admission yet."
+  ],
+  "status": "Source-only proposal; no actual browser or process-memory run, no claim of memory savings."
+}

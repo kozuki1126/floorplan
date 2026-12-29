@@ -1,0 +1,53 @@
+{
+  "terminal": "YORU_CAIRO_SPLASH_SAME_VERSION_ENGINE_DIAGNOSTIC_PREREG_ONLY",
+  "priorActual1456HoldGit": "a60e6f0837e839b7de4f049e013579a29b1ef653",
+  "priorOriginalPdfHoldGit": "9868b193703387775c751518874669ff1e3613b8",
+  "centroidDecompositionGit": "1513c1b9c19df36562585ff87dd9749672a52d0b",
+  "sourceSvgSHA256": "ddefa1952e9315bb0da4a5f5e93007c84af0821b91a13da73f6802c8a9d9c0f3",
+  "explicitSourcePngSHA256": "5a49b9ab321938c6aef2daa4f0acd4b64cd94c61a835fe13ed7c2346f21f1677",
+  "sameNativePdfSHA256": "9c8edcf28861348279c9ff9b3e46a8117a602a958cb7c9e7c6624dc5d4a9820a",
+  "priorSplash26_05PngSHA256": "6c887c3a14d9ae26cf1c5f78cdd413f7e453c354b8b064fb25a27cc6f9bd363a",
+  "priorRasterReceiptSHA256": "fdca1458dec7bd51de915699a70d2ee438f84a972c71df86f3d9a7b8515efbf8",
+  "fixedOriginalRoiThresholdSHA256": "d1e8c30620b2f3f511b1631e185ca939ae6309028ba51cff26a9b3ff8c3df59a",
+  "priorPathSplashVersion": "26.05.0 (PATH override)",
+  "newSameVersionControls": {
+    "systemSplash25": {
+      "path": "/usr/bin/pdftoppm",
+      "version": "25.03.0",
+      "sha256": "f22d753dfb4c31c9f0198d608982dac5b06a3c5d9a08d7d9bf0c6004f08a1a56"
+    },
+    "systemCairo25": {
+      "path": "/usr/bin/pdftocairo",
+      "version": "25.03.0",
+      "sha256": "fae8b2fcb657cd4243be875978db1f5c0f5cfad6ef5b4e5d4b6f524867567e0e"
+    }
+  },
+  "expectedImagePx": [
+    1400,
+    990
+  ],
+  "renderArgs": [
+    "-png",
+    "-singlefile",
+    "-scale-to-x",
+    "1400",
+    "-scale-to-y",
+    "990"
+  ],
+  "memoryGateKiB": 4194304,
+  "cpuPinned": 1,
+  "noRendererKnobTuning": true,
+  "oldHoldPreserved": true,
+  "sameSourceAndPdf": true,
+  "sameRoiThresholdsAndMetricCode": true,
+  "interpretation": "Compare Cairo vs Splash under same Poppler 25.03 version; historical PATH Splash26.05 is retained control not same-version A/B. Even if a new engine passes, original Splash26.05 HOLD stays and cross-engine acceptance not implied.",
+  "sourceOnly": true,
+  "actualRendered": false,
+  "adoption": false,
+  "referenceApproved": false,
+  "runner": {
+    "bytes": 7334,
+    "sha256": "6fdb771f6bfa07f7387d79bd43598c893bd61bccd9852edd643a42f95a7e54ac",
+    "git": "7d72ae9e991ffc722ccdf813033f9c0c91374538"
+  }
+}
