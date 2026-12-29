@@ -1,0 +1,162 @@
+{
+  "terminal": "TWO_OLD_GENERATED_TMP_STAGE_DUPLICATES_READONLY_SOURCE_AND_METADATA_PROOF_NO_REMOVAL",
+  "inventorySourceGit": "107797dde49ca3a57a1c43dd5f685aa8df186459",
+  "summary": {
+    "terminal": "TWO_HISTORICAL_RAW_STAGE_DUPLICATE_READONLY_EXACT_INVENTORY_ONLY",
+    "results": [
+      {
+        "kept": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A0",
+        "candidate": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1",
+        "actualRawIndependentPath": "/tmp/catalog-support-compact1319-native-raw-v2-independent.json",
+        "actualRawIndependentSHA": "f73aa0c6ebc55c01b1f30b604bb79f3a5eef7da414a6378f77d8ee29987c7563",
+        "actualRawIndependentGit": "c7a34fcfbde158449dd73a039c207abd74f5b136",
+        "sourceBase": [
+          1317,
+          "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+        ],
+        "rawReceiptPins": {
+          "A0": {
+            "receiptSHA256": "2923040025879be57e37977da26184a0ca2787588e0e77504792affe3414a6ec",
+            "logSHA256": "dd11884cd8bf118bcfdfa6fc263ee9b8481383af71d5d8b8a758deec0e111783"
+          },
+          "B": {
+            "receiptSHA256": "e5f6c6b96798eeafb6f7234dc7c18bcc7e37a07f39dacca027c6130a7760cc7e",
+            "logSHA256": "b035960b3adc07ab31dc91b121a201b64e30fb8da58cdb898e2f14c23ca884ba"
+          },
+          "A1": {
+            "receiptSHA256": "e69eeaf40948f27c422ef642b3d133c5366dfbe57195f744fc78260973318f78",
+            "logSHA256": "43ffb96953eacfa2f666cecadf01e5f9ddac5b3c703ac071e073cb2026d51ff9"
+          }
+        },
+        "rowCount": 1717,
+        "files": 1392,
+        "symlinks": 306,
+        "dirs": 19,
+        "candidateAllocatedRegularBytes": 37515264,
+        "fileMtimeEqual": 1391
+      },
+      {
+        "kept": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A0",
+        "candidate": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1",
+        "actualRawIndependentPath": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-independent.json",
+        "actualRawIndependentSHA": "09d86a9b8be4441e0962a00abaf87348a90100f87907a4bb8111639aa80f8655",
+        "actualRawIndependentGit": "bafadd8469a4e167af4b4cc5ebcbbc6548fcc0c5",
+        "sourceBase": [
+          1327,
+          "ac2eb0d36dba155b2d612796e79b199d9b83db8b4c27e01385b40cebf4c5f3e7"
+        ],
+        "rawReceiptPins": {
+          "A0": {
+            "receiptSHA256": "ec8e6a6c1c5feff58f63b8e66e514be6e95078a6462897e7382fac320715bf65",
+            "logSHA256": "baafd6d75ba376efba1c3f33d5d2a239532dce259533a2ca324eecf3e0b42dde"
+          },
+          "B": {
+            "receiptSHA256": "2dd6a1e148147eea5981ee6af75890b1c4262726ee3398fa87c05394374dca0f",
+            "logSHA256": "94b7aad6c7924db6ad8bc0d74e2aff6fd9d0ce4c70dadab45d15697b21077e3f"
+          },
+          "A1": {
+            "receiptSHA256": "fed1de45530a0c58b4311af162136afa434f76d882b71d72853002f29b67019e",
+            "logSHA256": "ee8350361911bdcac549a478e1817cdcd41f8f453f7e1d826f826a4179735f75"
+          }
+        },
+        "rowCount": 1727,
+        "files": 1402,
+        "symlinks": 306,
+        "dirs": 19,
+        "candidateAllocatedRegularBytes": 37617664,
+        "fileMtimeEqual": 1401
+      }
+    ],
+    "noWriteNoDelete": true,
+    "scope": "Only root-generated A0/A1 old stage copies, regular file direct bytes, exact source fp, symlink target text only; no user or attached external data touched."
+  },
+  "metadataTrees": [
+    {
+      "path": "/tmp/catalog-support-compact1319-native-raw-v2-stage-A1",
+      "git": "bd81ba08d7b0d211af99037b6176f15981eb637f",
+      "rows": 1717
+    },
+    {
+      "path": "/tmp/catalog-support-compact-chain-combined1329-native-raw-v2-stage-A1",
+      "git": "d8bfb71031de8bb0efa2ad580bec41e3e7263a2f",
+      "rows": 1727
+    }
+  ],
+  "sourceGitCommits": [
+    {
+      "requested": "ea0849372e0b66490639eb006a2dc92b216df449",
+      "sha": "ea0849372e0b66490639eb006a2dc92b216df449"
+    },
+    {
+      "requested": "a60d26e",
+      "sha": "a60d26e70cfdff10b436c35d4460e32cc391b04b"
+    }
+  ],
+  "remoteSourceWorkersAndEvidence": [
+    {
+      "git": "a42e64ab79d24a527d9c533cf503df22d22b993c",
+      "available": true,
+      "chars": 12281
+    },
+    {
+      "git": "d02e006bcb181e332c7df8229ec0f6378e1d17ec",
+      "available": true,
+      "chars": 12926
+    },
+    {
+      "git": "c7a34fcfbde158449dd73a039c207abd74f5b136",
+      "available": true,
+      "chars": 1293
+    },
+    {
+      "git": "bafadd8469a4e167af4b4cc5ebcbbc6548fcc0c5",
+      "available": true,
+      "chars": 1298
+    },
+    {
+      "git": "216ecc8a45a20cfad530f68c936f8a751d081330",
+      "available": true,
+      "chars": 711
+    },
+    {
+      "git": "b0d2327e2acc2c408ab33933014f65a967e94a20",
+      "available": true,
+      "chars": 6198
+    }
+  ],
+  "actualReferenceExclusion": {
+    "currentExplicitRoots": [
+      "/tmp/cafe-tabletop-context-v1",
+      "/tmp/atelier-right2-successor-v1",
+      "/tmp/hibiki-h1-private-export-v1-1490-safe-matrix",
+      "/tmp/hibiki-h1-private-export-v1-1490-safe-raw-prereg",
+      "/tmp/generated-equipment-reference-v3-integration-1470",
+      "/tmp/yoru-hierarchy-private-export-v1-compact1470-matrix"
+    ],
+    "readFiles": 79,
+    "exactCandidateStagePathHits": 0,
+    "foundProtectedHistoricalRawOutputReferences": [
+      "H1 safe-raw raw-worker-full.test.ts",
+      "V3 raw-worker-full.test.ts",
+      "Yoru matrix plan and raw-worker-full.test.ts"
+    ],
+    "protectedHistoricalRawOutputPath": "/tmp/catalog-support-compact1319-native-raw-v2-A0",
+    "guard": "These raw output paths, every A0 stage kept copy, other old stage/evidence/source/assets/logs/receipt remain untouched. This is current explicit runner-reference screen only, not proof every future runner will never require old stage. Future historical runner use requires restoration prior to invocation."
+  },
+  "estimate": {
+    "candidateCount": 2,
+    "allocatedRegularBytes": 75132928,
+    "allocatedRegularMiB": 71.65234375,
+    "actualCurrentMemoryAvailabilitySnapshotKiB": 4721492,
+    "earlierAvailabilitySnapshotKiB": 4349236,
+    "actualSavings": 0,
+    "scope": "tmpfs pages; freeing would potentially recover resident space but MemAvailable relation not guaranteed. No actual memory gain."
+  },
+  "restoreMethod": [
+    "Only if root later chooses after separate explicit scope approval. Keep A0 counterpart, actual raw outputs, evidence receipts/logs and sources. Fresh candidate path must be absent, never use hardlinks or point alias; use copytree of exact kept A0 generated stage with symlinks=True (target string not dereferenced), copy2 regular files. Apply saved candidate per-path mode/uid/gid and mtimeNs decimal string; for symlinks use follow_symlinks=False and check symlink mode/target; directories restore metadata bottom-up. ctime/inode/atime cannot be restored, retained audit values only.",
+    "Before any deletion, independently test restoration in isolated scratch and exact direct bytes/hash/symlink target and per-file/dir/symlink mtime/mode/uid/gid against metadata. Current source commits and worker blobs exact remote; if VM reset reconstruct source from identified private Git commit 1317 or 1327 and exact archived worker then verify entire metadata inventory. Do not claim cross-VM inode/ctime restoration. If any symlink target or external library path unavailable, HOLD rather than infer contents.",
+    "Root may decide candidate stage is old evidence and disallow removal; prefer no prune. Never delete a raw output or stage still referenced by active runner. No automated deletion script."
+  ],
+  "recommendation": "Memory has naturally recovered above 4.5M prelaunch. Leave all source stages intact; only launch independent process after previous child terminal and fresh memory gate. Wait for idle/normal process termination, no forced cache drop/GC and no threshold relaxation. Keep current /workspace free risk separate from tmpfs, no move or compression now. If later persistently constrained, consider a fresh Git-backed VM with exact source and actual proof restored, not old in-flight state.",
+  "status": "No file write/delete/move/compression, no new render or test. Read-only byte proof and metadata saved in Git; branch not changed."
+}
