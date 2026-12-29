@@ -1,0 +1,75 @@
+import {describe,it,expect,vi} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {parseDocument,makeDocument} from './storage';
+import {captureCanonicalDocument,recoverySha} from './a3RecoveryCanonicalSource';
+import {captureAtelierReferenceNativeSourceV1,atelierReferenceDesignWithoutUpdatedAtV1,inspectAtelierReferenceEligibilityV1,createAtelierReferenceActionControllerV1,sameAtelierReferenceOwnershipV1,type AtelierReferenceScopeV1,type AtelierReferenceNativeSourceV1} from './atelierDrawingReferenceSessionV1';
+const RAW=readFileSync('assets/samples/fictional-projects/atelier-facility.floorplan.json','utf8');
+const native=()=>{const d=parseDocument(RAW);if(!d)throw Error('source');return d};
+const live=()=>{const d=native();return makeDocument(d.project,d.zones,d.fixtures,d.obstacles,{levels:d.levels,verticalConnections:d.verticalConnections,walls:d.walls,openings:d.openings,ceilings:d.ceilings,fixtureTypes:d.fixtureTypes,materials:d.materials,assets:d.assets,underlays:d.underlays,viewSettings:d.viewSettings})};
+const auth=(epoch=1)=>{const s=captureAtelierReferenceNativeSourceV1(native(),'confirmed-import',epoch,RAW);if(!s)throw Error('auth hold');return s};
+const scope=(source:AtelierReferenceNativeSourceV1|null=auth()):AtelierReferenceScopeV1=>({source,liveDocument:live(),owner:{},presentOwner:{},replacementEpoch:1,levelId:'level_ground',levelGeneration:1,modeGeneration:1,interactionMode:'editing',viewMode:'plan',scopeAllowed:true,startAllowed:true});
+describe('private ATELIER authentic native provenance/session contract',()=>{
+ it('actual imported original and real App makeDocument current state compare excluding only updatedAt; exact ordinary and source revision remain original',async()=>{
+  const d=native(),source=auth(),s=scope(source);
+  expect(source.revision).toBe('2026-12-27T09:40:00.000Z');
+  expect(s.liveDocument.updatedAt).not.toBe(source.revision);
+  expect(atelierReferenceDesignWithoutUpdatedAtV1(captureCanonicalDocument(d)!)).toBe(atelierReferenceDesignWithoutUpdatedAtV1(captureCanonicalDocument(s.liveDocument)!));
+  const q=await inspectAtelierReferenceEligibilityV1(s);
+  expect(q).toMatchObject({ok:true,sourceCanonicalSHA256:'e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4',sourceOrdinarySHA256:'0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42',expectedFinalSHA256:'3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15'});
+  expect(source.native.updatedAt).toBe(d.updatedAt);
+  expect(captureAtelierReferenceNativeSourceV1(d,'initial-restoration',0)?.revision).toBe(d.updatedAt);
+  expect(captureAtelierReferenceNativeSourceV1(d,'confirmed-snapshot-restore',2)?.origin).toBe('confirmed-snapshot-restore');
+  expect(captureAtelierReferenceNativeSourceV1(d,'confirmed-import',1)).toBeNull();
+  expect(captureAtelierReferenceNativeSourceV1(d,'confirmed-import',1,'{}')).toBeNull();
+  const different=native();different.updatedAt='2026-12-28T00:00:00.000Z';
+  expect(captureAtelierReferenceNativeSourceV1(different,'confirmed-import',2,JSON.stringify(different))).toBeNull();
+ },30000);
+ it('edit and view-settings changes disable, exact undo restores eligibility; no source authorizations after replacement or unknown provenance',async()=>{
+  const source=auth(),s=scope(source);
+  const edit=structuredClone(s.liveDocument);edit.fixtures[0]!.x+=.001;
+  expect(await inspectAtelierReferenceEligibilityV1({...s,liveDocument:edit,owner:{},presentOwner:{}})).toMatchObject({ok:false});
+  const view=structuredClone(s.liveDocument);view.viewSettings.showGrid=!view.viewSettings.showGrid;
+  expect(await inspectAtelierReferenceEligibilityV1({...s,liveDocument:view})).toMatchObject({ok:false});
+  expect(await inspectAtelierReferenceEligibilityV1({...s,liveDocument:live(),owner:{},presentOwner:{}})).toMatchObject({ok:true});
+  expect(await inspectAtelierReferenceEligibilityV1({...s,source:null})).toMatchObject({ok:false});
+  expect(await inspectAtelierReferenceEligibilityV1({...s,replacementEpoch:2})).toMatchObject({ok:false});
+  expect(await inspectAtelierReferenceEligibilityV1({...s,levelId:'other'})).toMatchObject({ok:false});
+  expect(await inspectAtelierReferenceEligibilityV1({...s,viewMode:'three'})).toMatchObject({ok:false});
+  source.native.project.name+='tamper';expect(await inspectAtelierReferenceEligibilityV1(s)).toMatchObject({ok:false});
+ },30000);
+ it('only one consent/lease even same tick, stale owner during consent and cancellation never save',async()=>{
+  let s=scope(),res!: (ok:boolean)=>void,called!:()=>void;
+  const consentEntered=new Promise<void>(v=>called=v),consent=new Promise<boolean>(v=>res=v);
+  const confirm=vi.fn(()=>{called();return consent}),save=vi.fn();
+  const c=createAtelierReferenceActionControllerV1({enabled:true,readScope:()=>s,stillLive:()=>true,confirm,save});
+  const first=c.request();expect(c.isPending()).toBe(true);expect(await c.request()).toMatchObject({state:'busy'});await consentEntered;
+  expect(confirm).toHaveBeenCalledTimes(1);
+  s={...s,owner:{},presentOwner:{}};res(true);
+  expect(await first).toMatchObject({state:'hold'});expect(save).not.toHaveBeenCalled();expect(c.isPending()).toBe(false);
+  const cancel=createAtelierReferenceActionControllerV1({enabled:true,readScope:()=>s,stillLive:()=>true,confirm:async()=>false,save});
+  expect(await cancel.request()).toMatchObject({state:'cancelled'});expect(save).not.toHaveBeenCalled();
+ },30000);
+ it('owner/epoch/level/mode/view/scope changes invalidate; duplicate prepare cannot unlock, read-only viewing may export exact one final SVG',async()=>{
+  let s=scope();
+  for(const patch of [{owner:{}},{presentOwner:{}},{replacementEpoch:2},{levelId:'other'},{levelGeneration:2},{modeGeneration:2},{interactionMode:'viewing' as const},{viewMode:'three'},{scopeAllowed:false}])expect(sameAtelierReferenceOwnershipV1(s,{...s,...patch})).toBe(false);
+  const save=vi.fn(),confirm=vi.fn(async()=>true);
+  const blocked=createAtelierReferenceActionControllerV1({enabled:false,readScope:()=>{throw Error('must not read off')},stillLive:()=>true,confirm,save});
+  expect(await blocked.request()).toMatchObject({state:'hold'});expect(confirm).not.toHaveBeenCalled();
+  s={...scope(),interactionMode:'viewing'};
+  const before=captureCanonicalDocument(s.liveDocument),srcBefore=captureCanonicalDocument(s.source!.native);
+  const c=createAtelierReferenceActionControllerV1({enabled:true,readScope:()=>s,stillLive:()=>true,confirm,save});
+  expect(await c.request()).toMatchObject({state:'saved'});expect(confirm).toHaveBeenCalledTimes(1);expect(save).toHaveBeenCalledTimes(1);
+  const [blob,filename]=save.mock.calls[0]!;expect(filename).toBe('ATELIER-FP-01-private-japanese-reference.svg');
+  expect(blob.type).toBe('image/svg+xml');expect(await recoverySha(await blob.text())).toBe('3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15');
+  expect(captureCanonicalDocument(s.liveDocument)).toEqual(before);expect(captureCanonicalDocument(s.source!.native)).toEqual(srcBefore);
+ },30000);
+ it('inflight invalidation after consent cannot deliver and cannot unlock a pending producer',async()=>{
+  let s=scope(),entered!:()=>void,release!:(x:any)=>void;
+  const seen=new Promise<void>(r=>entered=r),producer=new Promise<any>(r=>release=r);
+  const save=vi.fn(),prepare=vi.fn(async()=>{entered();return producer});
+  const c=createAtelierReferenceActionControllerV1({enabled:true,readScope:()=>s,stillLive:()=>true,confirm:async()=>true,save,prepare});
+  const p=c.request();await seen;c.invalidate();expect(c.isPending()).toBe(true);
+  expect(await c.request()).toMatchObject({state:'busy'});s={...s,modeGeneration:2,interactionMode:'viewing'};
+  release({ok:false,issue:'producer hold'});expect(await p).toMatchObject({state:'hold'});expect(c.isPending()).toBe(false);expect(save).not.toHaveBeenCalled();
+ },30000);
+});

@@ -1,0 +1,82 @@
+{
+  "schema": "floorplan-private-actual-proof-v1",
+  "scope": "ATELIER UI 1333 exact scoped native raw and build proof",
+  "sourceProof": "2e57dcbcf51d37b6f3eb9778f983e485144db4a2",
+  "source": [
+    1333,
+    "af7fad9a1c91d27b8fdf519ec91331c8b9dd0e2d3ab72a57294e7860469bcd44"
+  ],
+  "archive": {
+    "sha256": "7f5001a94c12ed78d71db757f2905e9c7336e5465eb8a01b88a08e94f1851cff",
+    "bytes": 281440,
+    "logicalFiles": 102,
+    "uniqueFiles": 67,
+    "dedupHardlinks": 35
+  },
+  "includes": "all raw A0/B/A1, prior exact Japanese/canonical/native, target/TSC/logs/build receipts, sources+transformed App/Panel, independent script/receipt",
+  "distArtifacts": "exact direct comparator verified all 16 local files; build binaries not duplicated in this archive, only receipts/logs",
+  "browserActual": false,
+  "realDownload": false,
+  "pdfGlbZipActual": false,
+  "publicDeployment": false,
+  "adoption": false,
+  "branchUpdate": false,
+  "files": [
+    {
+      "name": "chunk-000.bin",
+      "bytes": 100000,
+      "sha256": "862a34bb532fd9a61626b65001a597f51211a0deab19ef172b41f1bd4802d2fe",
+      "git": "d3c49f5f697d8754ee4e9073ac21b1c21e248b14",
+      "storedEncoding": "base64-text-verified",
+      "binaryGit": "3982caa55f47384ae40ec6318719ee7796e539a5"
+    },
+    {
+      "name": "chunk-001.bin",
+      "bytes": 100000,
+      "sha256": "e06dad159a9d8764841157a140509e40a0fd210c867497e3ea67f01a3b7828d7",
+      "git": "3a808201366487a427cc33cbecbcf427433fd081",
+      "storedEncoding": "base64-text-verified",
+      "binaryGit": "56fc78dbc77914a59c30043561bb73736c3ddb5d"
+    },
+    {
+      "name": "chunk-002.bin",
+      "bytes": 81440,
+      "sha256": "a0df55ec16203392dd927845f2c710ff34452a30e2bfd6310c12feb9d488371e",
+      "git": "24aa759caf9260663d8a998dc973c154c32da668",
+      "storedEncoding": "base64-text-verified",
+      "binaryGit": "8d6a03b5734e7f5320a77332ff1f768bd9d2eeac"
+    },
+    {
+      "name": "archive-map-100k.json",
+      "bytes": 24917,
+      "sha256": "561b4ce7a4064f70ddda1c50f02f08e576ca08b20821607df87632750a1fc705",
+      "git": "24e4af46949f794b15df4dd8f700bed4b08479ef",
+      "storedEncoding": "utf-8",
+      "binaryGit": null
+    },
+    {
+      "name": "independent.json",
+      "bytes": 7078,
+      "sha256": "9c53e03f220bd43d80a0d20bfa046041cfea930e1d4b298418028ee7fc2d34fe",
+      "git": "908360b681029b0357914f4051d457026dba4052",
+      "storedEncoding": "utf-8",
+      "binaryGit": null
+    },
+    {
+      "name": "independent.py",
+      "bytes": 6361,
+      "sha256": "67a20f5a33e85a1b2573c8d9d79fe8068ce1b4a8e759d40d7f3ac2453d63d8ce",
+      "git": "2e1810d8d54a50e58df3e3a7491cc5b53fd1fc45",
+      "storedEncoding": "utf-8",
+      "binaryGit": null
+    },
+    {
+      "name": "build-dedup.py",
+      "bytes": 3215,
+      "sha256": "926d20eef8492cf6ed5e87620cd2669e79d45e2f35612f96db459f2a95672121",
+      "git": "81b90d593529fd38660a90ee7aefd46db0b09351",
+      "storedEncoding": "utf-8",
+      "binaryGit": null
+    }
+  ]
+}

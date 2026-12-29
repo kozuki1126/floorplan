@@ -1,0 +1,183 @@
+{
+  "terminal": "ATELIER_UI_1333_INDEPENDENT_NATIVE_RAW_BUILD_SCOPE_ONLY",
+  "source": [
+    1333,
+    "af7fad9a1c91d27b8fdf519ec91331c8b9dd0e2d3ab72a57294e7860469bcd44"
+  ],
+  "nativeRawInputSHA256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+  "neutralCanonicalSHA256": "e05fd22069eebdd71f63f327f55206bd3163447cd64b8d1b9b56335f6e1c92e4",
+  "authenticRevision": "2026-12-27T09:40:00.000Z",
+  "nativeAndPinnedNeutralCanonicalAllFieldsExceptDocumentedTimeViewExact": true,
+  "rawOrdinaryCases": 3,
+  "rawOrdinaryFilesPerArm": 14,
+  "crossArmAndHistoricalBytesExact": 42,
+  "ordinaryRawFiles": [
+    {
+      "path": "yoru/ordinary-plan.svg",
+      "bytes": 73154,
+      "sha256": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "yoru/plan.dxf",
+      "bytes": 53163,
+      "sha256": "831005b891ceff3673c061dc4c7a81003bcd1b3896b73761734a38c561246802",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "yoru/native.json",
+      "bytes": 49032,
+      "sha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "yoru/fixtures.csv",
+      "bytes": 9795,
+      "sha256": "09e1a5b3e274f93ff84cb975ab03bd9234d7bdd88f62cb9e2020f3df72e32cb0",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "yoru/zones.csv",
+      "bytes": 860,
+      "sha256": "31aa881153c4922833cbe030fb2185670dbbf7572983dc8477ab67a48461564b",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "atelier/ordinary-plan.svg",
+      "bytes": 73739,
+      "sha256": "0c492e37c74da15cfc3d7765b91190deb57304ac8e2b8eb1cad35e207c168c42",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "atelier/plan.dxf",
+      "bytes": 42606,
+      "sha256": "9f55616587f20aca76b9e71011c3a32cdd1f36b618840b4cd9e1e5080e6bcaa4",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "atelier/native.json",
+      "bytes": 36719,
+      "sha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "atelier/fixtures.csv",
+      "bytes": 5417,
+      "sha256": "4cf63e7ed837b09ffd9188a1f1779eac29dfc0dbb465f702d21656e15ec71044",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "atelier/zones.csv",
+      "bytes": 1318,
+      "sha256": "7450653271f26060092513b610b36f4af40f461bc974514c2224f4a80f121f4e",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "hibiki/plan.dxf",
+      "bytes": 82672,
+      "sha256": "61ce5ce03132c9218b6e9fb998752a16daf3b60980f40ce9d755fbe9d863bc57",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "hibiki/native.json",
+      "bytes": 55794,
+      "sha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "hibiki/fixtures.csv",
+      "bytes": 15520,
+      "sha256": "e5f382b6f949364a34ff10841479d9c5f95cf0caa50dbbc6732cf2e719909863",
+      "all3AndHistoricalDirectByteExact": true
+    },
+    {
+      "path": "hibiki/zones.csv",
+      "bytes": 1616,
+      "sha256": "15e61cfae3d62206cb74678e861274be4a6c79e01eb22250fd699d2dd3ea9c4e",
+      "all3AndHistoricalDirectByteExact": true
+    }
+  ],
+  "privateSvgBytes": 84412,
+  "privateSvgSHA256": "3640ec989e3d82aa79739a3edc831e9009d3186091c91bd30609796cb5cacb15",
+  "privatePriorJapaneseA0A1BytesExact": true,
+  "consentSaveStubOneEach": true,
+  "ownerEpochLevelModeStaleDuplicateCancellationTestsIncludedIn22Passed": true,
+  "validation": [
+    {
+      "gate": "target",
+      "terminal": "TARGET_PASS_ONLY",
+      "receiptSHA256": "760aa757924c49744b2f8492a298f29341689b0c3e18463c479435c0e5611037",
+      "logSHA256": "4a77089bdc933940bb8800c7cc5e4c0b93f32c11beeabfa009d80f7f09281ddd"
+    },
+    {
+      "gate": "app-tsc",
+      "terminal": "APP-TSC_PASS_ONLY",
+      "receiptSHA256": "eacb8a1e931021728fa2515d38147013b353234b72986fe91d871c7d92643950",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "node-tsc",
+      "terminal": "NODE-TSC_PASS_ONLY",
+      "receiptSHA256": "0d28c9691763026ccfa80d6aae3fe214652a20e46826e76b5caf40d603da834c",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "transformed-tsc",
+      "terminal": "TRANSFORMED_APP_TSC_PASS_ONLY",
+      "receiptSHA256": "c865e6da9d393d99fb138346110d77af0e348957ab1791d02a4cc2f0197067af",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "build-default-off",
+      "terminal": "ATELIER_UI_DEFAULT_OFF_STATIC_EXACT_ONLY",
+      "receiptSHA256": "2ed816171c958b285a4ea43a3f6ad2a86069400932d5885bc93c689c44259e77",
+      "logSHA256": "b2c1f82206f56085d1d9aa575c5af110047d4f55916cf2f3dc51608ac66d0630"
+    },
+    {
+      "gate": "build-private-on",
+      "terminal": "ATELIER_UI_PRIVATE_ON_STATIC_BUILD_ONLY",
+      "receiptSHA256": "2ded2800d22fdca711261a6a057ecf4fa7e05abd5d4c0b5933171cf8d4418d42",
+      "logSHA256": "e909f2d20946853de4541872e460707d7d98ee3414a94d950aca141e31ff8270"
+    },
+    {
+      "gate": "build-conflict-0",
+      "terminal": "ATELIER_UI_FLAG_CONFLICT_FAIL_CLOSED_ONLY",
+      "receiptSHA256": "aa0de6f3a9088bc9005a69d3a38e878fcc4db1b7e87c88d2dc67129963c89d60",
+      "logSHA256": "d45bc95008c3fba1612ce43ca739bdaea299585a4169044dc0069dc72f049854"
+    },
+    {
+      "gate": "build-conflict-1",
+      "terminal": "ATELIER_UI_FLAG_CONFLICT_FAIL_CLOSED_ONLY",
+      "receiptSHA256": "602f1e2c8ddedb7738af10403694f3c728e8a7725db65ee8b86605e7232e319a",
+      "logSHA256": "9cfe8701e70c18773b9aea38c121f68ee250210bda1d1cf667e7375d3af5a965"
+    },
+    {
+      "gate": "build-conflict-2",
+      "terminal": "ATELIER_UI_FLAG_CONFLICT_FAIL_CLOSED_ONLY",
+      "receiptSHA256": "a74021a27e1cd7144f1873971af96fb65f7c67671883b3dab0b7f53640779758",
+      "logSHA256": "829d8799e22adb2a61093770c3481b7be1b5e6c4c20e2ba3abef986630f3f7e8"
+    },
+    {
+      "gate": "build-conflict-3",
+      "terminal": "ATELIER_UI_FLAG_CONFLICT_FAIL_CLOSED_ONLY",
+      "receiptSHA256": "d06c4212af2abdf6d5756a7564fb233e49293e9c5fd402c1784ff91149c65b6c",
+      "logSHA256": "cb2438341c9a5be1cde76cf0778b54fdd0149f6b1b606bdd0b560d6712f32162"
+    },
+    {
+      "gate": "build-conflict-4",
+      "terminal": "ATELIER_UI_FLAG_CONFLICT_FAIL_CLOSED_ONLY",
+      "receiptSHA256": "523007ef211b8af59b4b928da183e0837a5f3461a8fac5588acfe4252296a0a8",
+      "logSHA256": "7dbdd89c9e40984d7a207a5d7e522945d0859893bd241cc0f08e54d8f27522f3"
+    }
+  ],
+  "actualBuildFilesVerified": 16,
+  "defaultOff8Exact": true,
+  "privateOn7NonIndexExact": true,
+  "fiveConflictFailsClosed": true,
+  "browserActual": false,
+  "realDownload": false,
+  "pdfGlbZipActual": false,
+  "publicDeployment": false,
+  "drawingCertification": false,
+  "adoption": false
+}
